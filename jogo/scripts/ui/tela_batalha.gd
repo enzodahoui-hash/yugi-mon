@@ -25,6 +25,9 @@ var escolhidos: Array[String] = []
 var inimigo_id := ""
 var grade_escolha: GridContainer
 var info_inimigo: Label
+var els_ini: Label
+var _cenario_cv: Control
+var _grad_ceu: Gradient
 var btn_comecar: Button
 
 # batalha
@@ -169,8 +172,10 @@ func _montar_batalha() -> void:
 	# céu e chão
 	var ceu := TextureRect.new()
 	var grad := Gradient.new()
-	grad.set_color(0, Color("#2b3f7a"))
-	grad.set_color(1, Color("#9fc6e8"))
+	var tema := _tema_cenario()
+	grad.set_color(0, tema.ceu0)
+	grad.set_color(1, tema.ceu1)
+	_grad_ceu = grad
 	var gt := GradientTexture2D.new()
 	gt.gradient = grad
 	gt.fill_from = Vector2(0, 0)
@@ -182,6 +187,7 @@ func _montar_batalha() -> void:
 	cenario.size = Vector2(1280, 720)
 	cenario.draw.connect(func(): _desenhar_cenario(cenario))
 	tela.add_child(cenario)
+	_cenario_cv = cenario
 
 	arte_ini = ArteCriatura.new()
 	arte_ini.position = Vector2(770, 120)
@@ -189,8 +195,8 @@ func _montar_batalha() -> void:
 	tela.add_child(arte_ini)
 	arte_jog = ArteCriatura.new()
 	arte_jog.costas = true
-	arte_jog.position = Vector2(150, 250)
-	arte_jog.size = Vector2(340, 340)
+	arte_jog.position = Vector2(150, 200)
+	arte_jog.size = Vector2(330, 330)
 	tela.add_child(arte_jog)
 
 	# painel do inimigo (topo direito)
@@ -206,8 +212,13 @@ func _montar_batalha() -> void:
 	hi.add_child(sub_ini)
 	hp_ini = _barra_hp()
 	vi.add_child(hp_ini)
+	var hi2 := HBoxContainer.new()
+	vi.add_child(hi2)
+	els_ini = Tema.label("", 14, Tema.TEXTO_SUAVE)
+	els_ini.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hi2.add_child(els_ini)
 	buffs_ini = Tema.label("", 14, Tema.OURO)
-	vi.add_child(buffs_ini)
+	hi2.add_child(buffs_ini)
 
 	# painel do jogador (topo esquerdo)
 	var pj := _painel(Vector2(20, 18), Vector2(420, 118))
@@ -306,34 +317,107 @@ func _montar_batalha() -> void:
 	tela.add_child(sobreposicao)
 
 
+## Cenário da batalha conforme o elemento principal do Místico selvagem.
+func _tema_cenario() -> Dictionary:
+	var el := "floresta"
+	if batalha and batalha.inimigo and not batalha.inimigo.elementos.is_empty():
+		el = String(batalha.inimigo.elementos[0])
+	var temas := {
+		"fogo": {"ceu0": Color("#3a1730"), "ceu1": Color("#f08a4b"), "monte": Color("#5a2f2f"), "colina": Color("#8a5a3a"), "chao": Color("#b98a55"), "tufo": Color("#9a6b3f"), "plat": Color("#d4a76a"), "deco": "brasas"},
+		"agua": {"ceu0": Color("#1f4f8f"), "ceu1": Color("#bfe6f5"), "monte": Color("#4f7fa8"), "colina": Color("#e8d49a"), "chao": Color("#e9d8a6"), "tufo": Color("#cdb77c"), "plat": Color("#f3e6bb"), "deco": "ondas"},
+		"floresta": {"ceu0": Color("#2b3f7a"), "ceu1": Color("#a8d4ee"), "monte": Color("#3f6f55"), "colina": Color("#4f8a4a"), "chao": Color("#6fae5f"), "tufo": Color("#5d9a50"), "plat": Color("#8ccf78"), "deco": "arvores"},
+		"neve": {"ceu0": Color("#5a6f9a"), "ceu1": Color("#e4eef8"), "monte": Color("#9fb3cc"), "colina": Color("#dfe8f2"), "chao": Color("#eef4fa"), "tufo": Color("#c9d6e6"), "plat": Color("#ffffff"), "deco": "neve"},
+		"pantano": {"ceu0": Color("#2c3a2f"), "ceu1": Color("#a8b88a"), "monte": Color("#3f5240"), "colina": Color("#56683f"), "chao": Color("#6b7a45"), "tufo": Color("#4f5f35"), "plat": Color("#8a9a5a"), "deco": "bolhas"},
+		"vento": {"ceu0": Color("#3d6fb0"), "ceu1": Color("#d8f0ff"), "monte": Color("#7fa0c8"), "colina": Color("#8cc07a"), "chao": Color("#9fd08a"), "tufo": Color("#86bb72"), "plat": Color("#b6e3a2"), "deco": "nuvens"},
+		"pedra": {"ceu0": Color("#4a4458"), "ceu1": Color("#d8c8a8"), "monte": Color("#6a5f58"), "colina": Color("#8a7a68"), "chao": Color("#a8977e"), "tufo": Color("#8f7f68"), "plat": Color("#c4b49a"), "deco": "rochas"},
+	}
+	return temas.get(el, temas.floresta)
+
+
 func _desenhar_cenario(c: Control) -> void:
-	# colinas e chão
-	var pts := PackedVector2Array([Vector2(0, 330)])
+	var tm := _tema_cenario()
+	var t := Time.get_ticks_msec() / 1000.0
+	# sol / brilho
+	c.draw_circle(Vector2(1040, 110), 120, Color(1, 1, 0.9, 0.08))
+	c.draw_circle(Vector2(1040, 110), 60, Color(1, 1, 0.9, 0.12))
+	# nuvens lentas
+	for i in 5:
+		var nx := fmod(i * 310.0 + t * (8 + i * 2), 1600.0) - 160
+		var ny := 50.0 + i * 34
+		for k in 4:
+			c.draw_circle(Vector2(nx + k * 34, ny + (k % 2) * 6), 26 - abs(k - 1.5) * 4, Color(1, 1, 1, 0.22))
+	# montanhas distantes
+	var m := PackedVector2Array([Vector2(0, 330)])
+	for i in 17:
+		m.append(Vector2(i * 80, 230 + (55 if i % 2 == 0 else 0) + sin(i * 1.3) * 25))
+	m.append(Vector2(1280, 330))
+	c.draw_colored_polygon(m, tm.monte.darkened(0.05))
+	# colinas
+	var pts := PackedVector2Array([Vector2(0, 340)])
 	for i in 33:
-		pts.append(Vector2(i * 40, 300 + sin(i * 0.7) * 14 + cos(i * 1.9) * 6))
-	pts.append(Vector2(1280, 330))
-	c.draw_colored_polygon(pts, Color("#5c8f5a"))
-	c.draw_rect(Rect2(0, 328, 1280, 240), Color("#6fae5f"))
-	for i in 60:
+		pts.append(Vector2(i * 40, 296 + sin(i * 0.7) * 14 + cos(i * 1.9) * 6))
+	pts.append(Vector2(1280, 340))
+	c.draw_colored_polygon(pts, tm.colina)
+	# decoração no horizonte
+	match String(tm.deco):
+		"arvores":
+			for i in 14:
+				var x := 30 + i * 92 + (i % 3) * 17
+				var y := 300 + sin(i * 0.7) * 10
+				c.draw_rect(Rect2(x - 4, y - 6, 8, 18), Color("#4a3426"))
+				c.draw_circle(Vector2(x, y - 22), 22 + (i % 3) * 4, Color("#2f6a3e"))
+				c.draw_circle(Vector2(x - 8, y - 30), 12, Color("#3f8a4e"))
+		"rochas":
+			for i in 9:
+				var x := 60 + i * 140
+				c.draw_colored_polygon(PackedVector2Array([Vector2(x - 40, 320), Vector2(x - 18, 268 - (i % 3) * 14), Vector2(x + 14, 276), Vector2(x + 40, 320)]), Color("#6f6258"))
+		"neve":
+			for i in 50:
+				var sx := fmod(i * 131.0 + sin(t + i) * 20, 1280.0)
+				var sy := fmod(i * 47.0 + t * 30, 560.0)
+				c.draw_circle(Vector2(sx, sy), 2 + (i % 3), Color(1, 1, 1, 0.8))
+		"brasas":
+			for i in 30:
+				var bx := fmod(i * 173.0 + sin(t * 2 + i) * 10, 1280.0)
+				var by := 560 - fmod(i * 61.0 + t * 40, 520.0)
+				c.draw_circle(Vector2(bx, by), 2 + (i % 2), Color(1, 0.6, 0.2, 0.7))
+		"ondas":
+			c.draw_rect(Rect2(0, 300, 1280, 36), Color("#4aa0d8"))
+			for i in 20:
+				var wx := fmod(i * 70.0 + t * 20, 1300.0)
+				c.draw_line(Vector2(wx, 312 + (i % 3) * 7), Vector2(wx + 26, 312 + (i % 3) * 7), Color(1, 1, 1, 0.6), 2)
+		"bolhas":
+			for i in 14:
+				var bx := 40 + i * 90
+				var fase := fmod(t * 0.6 + i * 0.37, 1.0)
+				c.draw_arc(Vector2(bx, 420 - fase * 60), 4 + fase * 5, 0, TAU, 12, Color(0.8, 1, 0.6, 1.0 - fase), 2)
+		"nuvens":
+			for i in 8:
+				var vx := fmod(i * 190.0 + t * 60, 1400.0) - 60
+				c.draw_line(Vector2(vx, 200 + i * 40), Vector2(vx + 80, 200 + i * 40), Color(1, 1, 1, 0.35), 3)
+	# chão
+	c.draw_rect(Rect2(0, 334, 1280, 240), tm.chao)
+	for i in 70:
 		var x := fmod(i * 97.0, 1280.0)
-		var y := 340 + fmod(i * 53.0, 210.0)
-		c.draw_line(Vector2(x, y), Vector2(x + 3, y - 9), Color("#5d9a50"), 2)
+		var y := 345 + fmod(i * 53.0, 205.0)
+		c.draw_line(Vector2(x, y), Vector2(x + 3, y - 9), tm.tufo, 2)
+		c.draw_line(Vector2(x + 5, y), Vector2(x + 7, y - 7), tm.tufo, 2)
 	# plataformas
-	_plataforma(c, Vector2(895, 352), Vector2(170, 36))
-	_plataforma(c, Vector2(320, 560), Vector2(250, 52))
+	_plataforma(c, Vector2(895, 352), Vector2(170, 36), tm.plat)
+	_plataforma(c, Vector2(315, 515), Vector2(240, 46), tm.plat)
 
 
-func _plataforma(c: Control, centro: Vector2, r: Vector2) -> void:
+func _plataforma(c: Control, centro: Vector2, r: Vector2, cor: Color = Color("#8ccf78")) -> void:
 	var pts := PackedVector2Array()
 	for i in 41:
 		var a := TAU * i / 40.0
 		pts.append(centro + Vector2(cos(a) * r.x, sin(a) * r.y))
-	c.draw_colored_polygon(pts, Color("#8ccf78"))
-	c.draw_polyline(pts, Color("#4f8a45"), 4, true)
+	c.draw_colored_polygon(pts, cor)
+	c.draw_polyline(pts, cor.darkened(0.35), 4, true)
 	var pts2 := PackedVector2Array()
 	for p in pts:
 		pts2.append(centro + (p - centro) * 0.75)
-	c.draw_colored_polygon(pts2, Color("#a0dc8a"))
+	c.draw_colored_polygon(pts2, cor.lightened(0.15))
 
 
 func _painel(pos: Vector2, tam: Vector2) -> PanelContainer:
@@ -357,6 +441,9 @@ func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
 	tela.show()
 	var deck: Array = jogador.deck if jogador else Dados.config_cartas.deck_inicial_teste
 	batalha = Batalha.new(t, ini, deck)
+	var tema := _tema_cenario()
+	_grad_ceu.set_color(0, tema.ceu0)
+	_grad_ceu.set_color(1, tema.ceu1)
 	batalha.evento.connect(func(txt, tipo): _fila.append({"tipo": "texto", "texto": txt, "cor": tipo}))
 	batalha.golpe_acertou.connect(func(alvo_ini, valor, mult, hp, hpm): _fila.append({"tipo": "dano", "ini": alvo_ini, "valor": valor, "mult": mult, "hp": hp, "max": hpm}))
 	batalha.troca.connect(func(i): _fila.append({"tipo": "troca", "i": i}))
@@ -463,6 +550,7 @@ func _atualizar() -> void:
 	sub_jog.text = "Nv %d · PM %d" % [a.nivel, a.pm()]
 	nome_ini.text = ini.nome
 	sub_ini.text = "Nv %d · PM %d%s" % [ini.nivel, ini.pm(), "  · aprisionado" if batalha.aprisionado else ""]
+	els_ini.text = "%s   ·   %s" % [_els(ini.elementos), ini.raridade.capitalize()]
 	_barra(hp_jog, _hp_vis.jog[0], _hp_vis.jog[1], not _tocando)
 	_barra(hp_ini, _hp_vis.ini[0], _hp_vis.ini[1], not _tocando)
 	hp_txt_jog.text = "HP %d / %d   ·   %s" % [_hp_vis.jog[0], _hp_vis.jog[1], _els(a.elementos)]
@@ -686,3 +774,8 @@ func _buffs(m: Mistico) -> String:
 		var extra := (" " + Dados.nome_elemento(m.buffs[k].elemento)) if k == "fusao" else ""
 		t.append("%s%s (%d)" % [nomes[k], extra, m.buffs[k].turnos])
 	return "   ".join(t)
+
+
+func _process(_dt: float) -> void:
+	if _cenario_cv and is_instance_valid(_cenario_cv) and _cenario_cv.is_visible_in_tree():
+		_cenario_cv.queue_redraw()

@@ -5,7 +5,8 @@ Remove o fundo branco (preenchimento a partir das bordas, com tolerância),
 suaviza a borda, recorta o espaço vazio e salva um PNG transparente
 em jogo/arte/criaturas/<id>.png.
 
-Uso: python3 ferramentas/preparar_sprite.py <imagem> <id_especie> [tamanho=512]
+Uso: python3 ferramentas/preparar_sprite.py <imagem> <id_especie> [tamanho=512] [--buracos]
+--buracos também apaga áreas brancas fechadas (entre pernas, sob asas).
 """
 import sys
 from collections import deque
@@ -40,17 +41,52 @@ def remover_fundo(im, tol=38):
             if fundo[y][x]:
                 mp[x, y] = 0
     mask = mask.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
-    im.putalpha(mask)
+    # mantém a transparência que a imagem já tinha (reprocessar um PNG pronto)
+    from PIL import ImageChops
+    im.putalpha(ImageChops.darker(mask, im.getchannel("A")))
+    return im
+
+def remover_buracos(im, tol=38, minimo=120):
+    """Remove áreas brancas fechadas (ex.: fundo entre as pernas) maiores que 'minimo' px.
+    Use só em criaturas sem partes brancas grandes no corpo (opção --buracos)."""
+    im = im.convert("RGBA")
+    w, h = im.size
+    px = im.load()
+    def claro(p):
+        r, g, b, a = p
+        return a > 0 and r > 255 - tol and g > 255 - tol and b > 255 - tol and max(r, g, b) - min(r, g, b) < tol
+    visto = bytearray(w * h)
+    for y0 in range(h):
+        for x0 in range(w):
+            if visto[y0 * w + x0] or not claro(px[x0, y0]):
+                continue
+            comp, fila = [], deque([(x0, y0)])
+            visto[y0 * w + x0] = 1
+            while fila:
+                x, y = fila.popleft()
+                comp.append((x, y))
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < w and 0 <= ny < h and not visto[ny * w + nx] and claro(px[nx, ny]):
+                        visto[ny * w + nx] = 1
+                        fila.append((nx, ny))
+            if len(comp) >= minimo:
+                for x, y in comp:
+                    px[x, y] = (0, 0, 0, 0)
     return im
 
 def main():
-    origem, id_esp = sys.argv[1], sys.argv[2]
-    tam = int(sys.argv[3]) if len(sys.argv) > 3 else 512
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    buracos = "--buracos" in sys.argv
+    origem, id_esp = args[0], args[1]
+    tam = int(args[2]) if len(args) > 2 else 512
     im = Image.open(origem)
     # amplia antes de remover o fundo para uma borda mais limpa
     if im.width < tam:
         im = im.resize((tam, tam), Image.LANCZOS)
     im = remover_fundo(im)
+    if buracos:
+        im = remover_buracos(im)
     caixa = im.getbbox()
     if caixa:
         im = im.crop(caixa)

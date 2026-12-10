@@ -22,29 +22,29 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 - ⬜ Efeitos de status (aguardando Q2-18)
 - ⬜ Batalha contra magos NPC (3 contra 3, com cartas do inimigo)
 - ⬜ Filhotes no estábulo (herança de IV)
-- ⬜ Missões (motor de objetivos e recompensas)
+- ✅ Missões (motor de objetivos e recompensas)
 
 ## Fase 2: telas
-- 🔨 Tela de batalha (versão com arte temporária pronta)
+- ✅ Tela de batalha (cenário muda conforme o elemento do selvagem, arte final das criaturas)
 - ✅ Tela de detalhes da criatura (GDD 12.2): arco de nível, PM, IV, Fortalecer, Evoluir, companheiro, estatísticas
-- ⬜ Estábulo e coleção (filtros por elemento, PM e IV)
+- 🔨 Estábulo e coleção (tela da criatura pronta; faltam filtros por elemento, PM e IV)
 - ⬜ Montagem de deck e álbum de cartas
 - ⬜ Bestiário
-- ⬜ Diário do Mago (estatísticas)
-- ⬜ Menu principal, novo jogo, escolha da criatura inicial com Ozne
+- 🔨 Diário do Mago (estatísticas básicas na mesa da casa)
+- ✅ Menu principal, novo jogo, escolha da criatura inicial
 
 ## Fase 3: mundo
-- ⬜ Mapa do primeiro reino (TileMap), movimento por clique e WASD
-- ⬜ Encontros na grama alta
-- ⬜ Pedras de mineração no mapa, com animação de picareta
-- ⬜ Arbustos de coleta
-- ⬜ Névoa de guerra
-- ⬜ Vila com NPCs e Ozne (diálogos)
-- ⬜ Casa do jogador
+- ✅ Mapa do primeiro reino (100x70, pixel art própria), movimento por clique e WASD
+- ✅ Encontros na grama alta (espécies por região)
+- ✅ Pedras de mineração no mapa, com animação de picareta
+- ✅ Arbustos de coleta
+- ✅ Névoa de guerra (a cidade começa revelada) e minimapa
+- ✅ Cidade de Ozne: guilda, biblioteca, torre, santuário (cura), arena, mercado (loja), praça, NPCs e Ozne
+- ✅ Casa do jogador (interior: cama salva e cura, baú abre o estábulo, mesa abre o diário)
 
 ## Fase 4: conteúdo
-- ⬜ Criaturas reais (a partir das fichas do Q3)
-- ⬜ Arte final (estilo definido no Q2)
+- 🔨 Criaturas reais: 7 linhas iniciais com 2 evoluções + Fumarel (faltam fichas do Q3 para as próximas)
+- 🔨 Arte final: 18 de 22 criaturas prontas (faltam Gelirão, Nevascor, Lodrasco, Mangrakor)
 - ⬜ 7 reinos, guardiões e a Ordem do Eclipse
 - ⬜ Campanha completa e confronto com Ozne
 
