@@ -225,32 +225,46 @@ def kingdom(k):
         "Style: clean cartoon/anime fantasy background painting, cel shading with at most "
         "three tones per color, soft outlines, vivid colors, no photorealism.\n\n" + BATTLE))
     out.append(f"Formato: **16:9** · Arquivo: `batalha_{id_}.png`\n")
+    estilo3d = (
+        "Style: stylized low-poly 3D game diorama like a cozy city-builder, soft studio "
+        "lighting from the top left, gentle ambient occlusion, clean cartoon materials with "
+        "the same bright colors as the reference, crisp readable shapes, tilt-shift miniature "
+        "feel, the island edges show layers of soil and rock. Plain soft dark blue background. "
+        "The island fills about 90% of the image width, but nothing is cut by the image edge.\n\n"
+        "Medieval fantasy setting only: no asphalt, no painted lane markings, no cars, no "
+        "modern street lamps, no power lines, no modern buildings.\n\n"
+        "No text, no labels, no UI, no characters, no creatures, no logo, no watermark.")
+    distritos = (
+        "The city is big and dense, organized in clear districts separated by a network of "
+        "wide medieval cobblestone avenues and narrow alleys:\n"
+        "1. a market square with colorful stalls, awnings, crates and a fountain in the middle;\n"
+        "2. two or three residential districts with 20 to 30 of the attached houses in rows and "
+        "small blocks, with backyards, gardens, fences and laundry lines;\n"
+        "3. a craftsmen street with workshops, a smithy, a tavern and a stable;\n"
+        "4. a small park or garden plaza with benches and statues;\n"
+        "5. an outer ring with farms, fields and the kingdom's natural landscape: "
+        + concept + ";\n"
+        "6. a city wall or low stone border with two gates and the main road leaving the island.\n"
+        "Scatter the kingdom's props through the streets: " + ", ".join(props) + ".")
     out.append("### 6. Vista do reino em 3D (anexe a arte conceitual, a escola e as casas)\n")
     out.append(bloco(
         f"Use the attached images as the exact designs: the reference of {nome}, its magic "
         f"school ({school}) and its houses. Keep every building identical in shape, colors and "
         "materials.\n\n"
-        f"A 3D isometric diorama of {capital}, the capital of the kingdom of {nome}, seen from "
-        "above at a 3/4 angle like a miniature model on a floating square island of land. "
-        f"The {school} stands at the top center as the biggest landmark, with a wide plaza "
-        "and a staircase in front of it. A clear main street of medieval cobblestone runs from "
-        "the bottom edge of the island up to the school, and a second cobblestone street "
-        "crosses it left to right. Eight to twelve "
-        "of the attached houses line the roads in small neighborhoods, with gardens, fences "
-        "and the kingdom's props between them: "
-        + ", ".join(props[:6]) + f". Natural features of the kingdom fill the corners: {concept}. "
-        f"Look: {look}. Palette: {pal}.\n\n"
-        "Style: stylized low-poly 3D game diorama like a cozy strategy game, soft studio "
-        "lighting from the top left, gentle ambient occlusion, clean cartoon materials with "
-        "the same bright colors as the reference, crisp readable shapes, tilt-shift miniature "
-        "feel, the island edges show layers of soil and rock. Plain soft dark blue background "
-        "around the island. Zoomed out enough that the whole island, the roots under it and "
-        "the top of the tallest tower or tree fit inside the image with a clear margin on "
-        "every side; nothing is cut by the image edge.\n\n"
-        "Medieval fantasy setting only: no asphalt, no painted lane markings, no cars, no "
-        "modern street lamps, no power lines, no modern buildings.\n\n"
-        "No text, no labels, no UI, no characters, no creatures, no logo, no watermark."))
+        f"A large 3D isometric diorama of {capital}, the capital of the kingdom of {nome}, seen "
+        "from above at a 3/4 angle like a detailed miniature model on a wide floating island. "
+        f"The {school} stands at the back center as the biggest landmark, with a wide plaza "
+        "and a grand staircase. " + distritos + f"\nLook: {look}. Palette: {pal}.\n\n" + estilo3d))
     out.append(f"Formato: **16:9** · Arquivo: `vista_{id_}.png`\n")
+    out.append("### 7. Cidade em 3D, só os bairros (anexe a arte conceitual e as casas)\n")
+    out.append(bloco(
+        f"Use the attached images as the exact designs: the reference of {nome} and its houses. "
+        "Keep every building identical in shape, colors and materials.\n\n"
+        f"A large 3D isometric diorama of the city districts of {capital}, in the kingdom of "
+        f"{nome}, seen from above at a 3/4 angle like a detailed miniature model on a wide "
+        "floating island. There is NO school and no castle: the whole island is city. "
+        + distritos + f"\nLook: {look}. Palette: {pal}.\n\n" + estilo3d))
+    out.append(f"Formato: **16:9** · Arquivo: `cidade_{id_}.png`\n")
     return "\n".join(out)
 
 
