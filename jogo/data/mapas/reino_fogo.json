@@ -1,0 +1,318 @@
+{
+ "_comentario": "Capital do Reino de Brasária. Gerado por ferramentas/gerar_mapas_reinos.py; editável à mão.",
+ "id": "reino_fogo",
+ "nome": "Reino de Brasária",
+ "reino": "fogo",
+ "tema": "fogo",
+ "largura": 72,
+ "altura": 60,
+ "exterior": true,
+ "chegada": [
+  35,
+  53
+ ],
+ "casas": [
+  "casa_fogo_0",
+  "casa_fogo_1",
+  "casa_fogo_2"
+ ],
+ "sprites": {
+  "T": [
+   "arvore_outono",
+   "obj_fogo_rocha_vulcanica",
+   "arvore_outono"
+  ],
+  "!": [
+   "obj_fogo_arbusto_seco"
+  ],
+  "$": [
+   "obj_fogo_barril_carvao"
+  ],
+  "%": [
+   "obj_fogo_bigorna"
+  ],
+  "&": [
+   "obj_fogo_braseiro"
+  ],
+  "*": [
+   "obj_fogo_cristal_fogo"
+  ],
+  "+": [
+   "obj_fogo_estatua_salamandra"
+  ],
+  "?": [
+   "obj_fogo_fenda_lava"
+  ],
+  "|": [
+   "obj_fogo_lanterna"
+  ],
+  ";": [
+   "obj_fogo_rocha_vulcanica"
+  ]
+ },
+ "predios": {
+  "E": "academia_arcana"
+ },
+ "bloqueia": "!$%&*+?|;",
+ "sobre_agua": "",
+ "legenda": {
+  "E": "Escola da Chama Eterna",
+  "x": "porta da escola",
+  "X": "Portão dos Reinos",
+  "C": "casa",
+  "d": "porta",
+  "K": "barraca do mercado",
+  "F": "fonte",
+  "8": "pedra de mineração (melhora com a campanha)",
+  "9": "pedra de mineração (melhora com a campanha)",
+  "0": "pedra de mineração (melhora com a campanha)",
+  "!": "objeto: arbusto_seco",
+  "$": "objeto: barril_carvao",
+  "%": "objeto: bigorna",
+  "&": "objeto: braseiro",
+  "*": "objeto: cristal_fogo",
+  "+": "objeto: estatua_salamandra",
+  "?": "objeto: fenda_lava",
+  "|": "objeto: lanterna",
+  ";": "objeto: rocha_vulcanica"
+ },
+ "especies_selvagens": [
+  "brasalim",
+  "brasarion",
+  "brasoberano",
+  "fumarel",
+  "granitor",
+  "ramagal",
+  "ventrilho"
+ ],
+ "zonas": [
+  {
+   "nome": "Brasária",
+   "ret": [
+    21,
+    2,
+    50,
+    27
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Brasária",
+   "ret": [
+    4,
+    27,
+    67,
+    45
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Brasária",
+   "ret": [
+    31,
+    46,
+    40,
+    59
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Encosta de Cinzas",
+   "ret": [
+    0,
+    0,
+    20,
+    26
+   ],
+   "especies": [
+    "brasalim",
+    "fumarel",
+    "granitor"
+   ]
+  },
+  {
+   "nome": "Bosque Chamuscado",
+   "ret": [
+    51,
+    0,
+    71,
+    26
+   ],
+   "especies": [
+    "brasalim",
+    "ramagal",
+    "ventrilho"
+   ]
+  },
+  {
+   "nome": "Campos de Brasa",
+   "ret": [
+    0,
+    46,
+    30,
+    59
+   ],
+   "especies": [
+    "brasalim",
+    "brasarion",
+    "fumarel"
+   ]
+  },
+  {
+   "nome": "Margem do Rio de Lava",
+   "ret": [
+    41,
+    46,
+    71,
+    59
+   ],
+   "especies": [
+    "brasarion",
+    "granitor",
+    "brasoberano"
+   ]
+  }
+ ],
+ "placas": {
+  "37,15": "Escola da Chama Eterna. Bem-vindo à escola do Reino de Brasária.",
+  "34,27": "Praça de Brasária. Mercado, fonte e a escola logo acima.",
+  "33,53": "↓ Portão dos Reinos",
+  "22,21": "← Encosta de Cinzas",
+  "49,21": "→ Bosque Chamuscado",
+  "34,45": "↙ Campos de Brasa · ↘ Margem do Rio de Lava"
+ },
+ "npcs": {
+  "33,15": {
+   "nome": "Prof. Brann",
+   "sprite": "prof_brann",
+   "falas": [
+    "{neutro}Prof. Brann: \"Bem-vindo a Brasária, a cidade sobre o vulcão! Aqui fica a Escola da Chama Eterna.\"",
+    "{explicando}Prof. Brann: \"Fogo vence Floresta e Neve, mas sofre contra Água e Pedra. Escolha seu time pensando nisso.\"",
+    "{orgulhoso}Prof. Brann: \"Treine nos Campos de Cinza e volte. A escola testa quem tem chama de verdade.\""
+   ]
+  },
+  "27,22": {
+   "nome": "Ferreira",
+   "sprite": "aldeao_0",
+   "falas": [
+    "Ferreira: \"O Aço Negro daqui sai mais duro: a forja usa o calor do próprio vulcão.\""
+   ]
+  },
+  "44,22": {
+   "nome": "Vigia",
+   "sprite": "aldeao_1",
+   "falas": [
+    "Vigia: \"Não encoste no rio de lava. Os Místicos de Fogo atravessam nadando, nós não!\""
+   ]
+  },
+  "20,32": {
+   "nome": "Aluna",
+   "sprite": "aldeao_2",
+   "falas": [
+    "Aluna: \"Na Escola da Chama Eterna a primeira prova é acender uma vela só com a vontade.\""
+   ]
+  },
+  "26,45": {
+   "nome": "Mercador",
+   "sprite": "aldeao_0",
+   "falas": [
+    "Mercador: \"Selos e poções! Quem vai pros Campos de Brasa precisa de muita cura.\""
+   ]
+  },
+  "38,54": {
+   "nome": "Guardiã do Portão",
+   "sprite": "aldeao_2",
+   "falas": [
+    "Guardiã do Portão: \"Este é o Portão dos Reinos. Ele leva a todos os reinos que você já tem força para visitar.\"",
+    "Guardiã do Portão: \"Fique de frente para o portão e examine-o para viajar.\""
+   ]
+  }
+ },
+ "portas": {},
+ "loja": {
+  "pocao": 20,
+  "super_pocao": 60,
+  "reviver": 120,
+  "selo_cobre": 15,
+  "selo_prata": 45,
+  "selo_ouro": 120
+ },
+ "falas_portas": {
+  "x": [
+   "Escola da Chama Eterna. Lá dentro, alunos treinam com seus Místicos sob o olhar de Prof. Brann.",
+   "(Em breve: aulas, quadro de missões e a prova do reino.)"
+  ],
+  "d": [
+   "A porta está trancada. Alguém lá dentro diz: \"Volte mais tarde, aprendiz.\""
+  ],
+  "n": [
+   "Você se senta um pouco e observa o movimento de Brasária."
+  ],
+  "2": [
+   "A boca da mina sopra um ar quente e metálico.",
+   "(Em breve: as galerias profundas de Durmont.)"
+  ]
+ },
+ "grade": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT.........................TTTTTTTTTTTTTTTTTT.TTTTTTTTTT..............TT",
+  "TT.T........TT...............EEEEEEEEEEEEEE.T.TTTTTTTTT\"\"\"\"\"\"\"\"\"\"T\"\"\"\"TT",
+  "TT.T.......................T.EEEEEEEEEEEEEE.T.TTTTTT\"\"\"\"\"\"\"...\"\"\"T\"\"\"\"TT",
+  "TT....T.T.T..TT..T...........EEEEEEEEEEEEEE...........\"\"\"\"T\"..\"\"T\"\"\"\"\"TT",
+  "TTT........T.....T.9.........EEEEEEEEEEEEEE.........0.\"?\"\"\"\"\"\"\"\"\"\"\"\"\".TT",
+  "TT..TT...TT.....\"\".........T.EEEEEEEEEEEEEE.T.........\"\"\"\"\"\"\"T\".....T.TT",
+  "TT.T.T.......;T\"\"\"\"\"\"......T.EEEEEEEEEEEEEE.T......\"\"\"\"\"\"\"\"\"\"\"\"...T...TT",
+  "TT...T...TT..\"\"\"\"\"\"\"\"....,.T.EEEEEEEEEEEEEE.T......\"\"\"\"\"\"\"\"\"\"*\"...T...TT",
+  "TTT....TT.T.\"\"\"\"\"\"\"\"!...,,...EEEEEEEEEEEEEE.T......\"....\"T\"?\"\"..T?...TTT",
+  "TT\"T\".....TT\"\"\"T\"\"\"\"\"...,,.T.EEEEEEEEEEEEEE.T......T.;..T.\"\"\".........TT",
+  "TT.\"\"\"\".b.\"\"\"\"!\"\"\"\"\"\"...,,...EEEEEEEEEEEEEE........\"....T.......b.....TT",
+  "TT..\"\"T...\"\"TTT\"\";\".....,,...EEEEEExxEEEEEE........\".*.....T........T.TT",
+  "TT..\"\"\"\"T\"\"\"\"\"\"...T....::::::::::::::::::::::::::..\"\"........T.TT.\"\"\"TTT",
+  "TT..\"TT\"\"\"\"\"T\"....T...:|:::::::::N:::s::::::::::|:.\"TT..TT.T.T.T.\"\"\"\"TTT",
+  "TT..\"\"\"\"\"\"\"\"\"\".T.,,,.T:::::::::|::::::::|:::::::::..\"...T..TTTT.\"\"\"\"*\"TT",
+  "TT\"\"\"\"\"\"\"T\"\"\",,T,,,,,.::::&::::::::::::::::::+::::T...T*...*...T\"\"\"\"\"TTT",
+  "TT\"\"\"T\"\"\"\"\"\",,,,,,T,,T::::::::::&::FF::+::::::::::T..........T.\"\"\"T\"TTTT",
+  "TT\"*\"\"\"\"..T,T,,,,,T,,.:::::::::::::FF:::::::::::::...TTT...\"\"\"\"\"\"\"\"TTTTT",
+  "TT\"\"\"\"?.T,,T,,========::::::::n::::::::::n::::::::========\"\"\"\"\"\"\"\"\"TTTTT",
+  "TT\"\"....T,,,,TT,,.\"\"!.s:::::::::&::::::+:::::::::s......\"\"\"\"\"\"\"\"\"...TTTT",
+  "TTT?.v..T,,,,,,.b.\"T*.:::::N::::::::::::::::N:::::......T\"\"\"\"\"\"\"!.8.TTTT",
+  "TT\"\".....TT,TTT...\"\"\".::::::::::::::::::::::::::::.....\"\"\"\"\"\"T\"\"\".,.TTTT",
+  "TTT.T.!..TTT,T,\"\"\"\"\"\".:::KKKKKK::::::::::KKKKKK:::.!\"*\"\"\"\"\"\"\"\"\"?\".,TTTTT",
+  "TTTTTT.......;.\"\"\"\"\"\".:|::::::::::::::::::::::::|:.\"\"\"\"\"\"\"\"\"\"\"\"...TTTTTT",
+  "TTTTT.................=:::::::::::::::::::::::::=..............*...TTTTT",
+  "TTTTT.................=...........s==...........=..................TTTTT",
+  "TTTTT.................=..........T.==.T.........=..........,........TTTT",
+  "TTTTT..CCCC.CCCC.CCCC.=CCCC.CCCC...==..CCCC.CCCC=CCCC.,CCCC,CCCC......TT",
+  "TTTTT..CCdC$CCdC$CCdC.=CCdC.CCdC..$==..CCdC.CCdC=CCdC,,CCdC,CCdC%.....TT",
+  "TTTT================================================================..TT",
+  "TTTTT.|....=.|......N......|.....||==.|..|......|..,,,,|,,,=,,|.......TT",
+  "TTTTT......=...$.............T.....==..............,,,,,,,,=,,,..$..*.TT",
+  "TTTT.......=.........%.............==..............,,,$,,$,=,,........TT",
+  "TTTT.......=......$....%.%.........==......%.......,,%,,%,,=,.........TT",
+  "TTT........=.....................T.==.T.............,,,,,,.=..........TT",
+  "~~~~~~~~~~~_~~~~~~~~~~~~~~~~~~~~~~~__~~~~~~~~~~~~~~~~~~~~~~_~~~~~~~~~~~~",
+  "~~~~~~~~~~~_~~~~~~~~~~~~~~~~~~~~~~~__~~~~~~~~~~~~~~~~~~~~~~_~~~~~~~~~~~~",
+  "TT.........=.......................==..,,,,,,,,,...........=..........TT",
+  "TT........T=.....T...............|.==.|.$..,.T$...T....TT..=..........TT",
+  "TT......$..=..........$%.%$........==$,....,.............T.=.....$....TT",
+  "TT.....CCCC=CCCC.CCCC..CCCC.CCCC...==,,CCCC,CCCC.CCCC..CCCC=CCCC......TT",
+  "TT.....CCdC=CCdC.CCdC..CCdC.CCdC$$.==,,CCdC,CCdC.CCdC..CCdC=CCdC......TT",
+  "TT..================================================================..TT",
+  "TT....|......|......|.....N|......s==,,,,|,,,,..|......|......|.......TT",
+  "TT\"\"\"\"\"\"\"\"\"\"\"\"...\"\"\"\"\"\"\"\"\"\"\"\"\"..T..==..,,,,..\"\"\"\"\"\"\"\"\"\"\"....\"\"\"\"\"\"\"\"\"\"TT",
+  "TT\"\"\"\"\"!\"\"\"\"\"\"....\"\"...\"\"\"\"\"\"..T...==........\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TT",
+  "TT\"\"\"\"\"\"\"\"\"\"\"\"\"....\".b.\"\"\"...T...|.==.|....;\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TT",
+  "TT\"\"\"...\"\"\"\"\"\"\"\"........!..8.......==.......\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"TT",
+  "TT\"\"\".w.\"\"\"\"\"\"\"\";....*T.,,,,,......==......\"\"\"\"\"\"\"\"\"\"\"\"*\"\"\"\"\"\"\"\"\"\"\"\"\".TT",
+  "TT\"*\"...\"\"?\"\"\"...\"...T.,,,,,,,,.T..==.!..\"\"\"!\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"....TT",
+  "TTTT\"\"\"\"...\"\"\".b.\".....,,,,,,,,..T.==.T..\"\"\"\"\"*\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".....TT",
+  "TTTTT\"\"\".v.\"\"\"...\"?....,,,,,,,,..s.S=....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"!\"\"\"\"\"*\"..T...TT",
+  "TTTTT;.T...\"\"\"\"\"\"T......!,,,,,w....==.N..\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".......TT",
+  "TTTTTTTTT.\"\"*\"\"\"\".T...T...TTT......XX...!\"\"\"...*.\"\"\"\"\"\"\"\"*\"\"\"\"\".......TT",
+  "TTTTTTTTTTT.\"\"\"\"...T.TT.v.TTTTTT..|XX|...\"\"\".b.\"..\"\"\"\"\"\"TTTTTTTT....T.TT",
+  "TTTTTTTTTTTTT.......TTT...TTTTT....XX....;\"\"...\"\"\"\"\"\"\"\"TTTTTTTTTTTTT.?TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

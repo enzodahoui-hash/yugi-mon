@@ -2,32 +2,46 @@
   "_comentario": "Reinos (GDD 3). A ordem da campanha é calculada por campanha.gd a partir do elemento inicial. Nomes provisórios.",
   "reinos": {
     "fogo": {
-      "nome": "Reino do Fogo",
-      "inicial": "brasalim"
+      "nome": "Reino de Brasária",
+      "inicial": "brasalim",
+      "capital": "Brasária",
+      "escola": "Escola da Chama Eterna"
     },
     "agua": {
-      "nome": "Reino da Água",
-      "inicial": "marevoa"
+      "nome": "Reino de Maréolis",
+      "inicial": "marevoa",
+      "capital": "Maréolis",
+      "escola": "Academia das Marés"
     },
     "floresta": {
-      "nome": "Reino da Floresta",
-      "inicial": "ramagal"
+      "nome": "Reino de Silvânia",
+      "inicial": "ramagal",
+      "capital": "Silvânia",
+      "escola": "Colégio do Carvalho Ancestral"
     },
     "pedra": {
-      "nome": "Reino da Pedra",
-      "inicial": "granitor"
+      "nome": "Reino de Durmont",
+      "inicial": "granitor",
+      "capital": "Durmont",
+      "escola": "Forja das Runas"
     },
     "vento": {
-      "nome": "Reino do Vento",
-      "inicial": "ventrilho"
+      "nome": "Reino de Aerília",
+      "inicial": "ventrilho",
+      "capital": "Aerília",
+      "escola": "Academia dos Ventos Altos"
     },
     "neve": {
-      "nome": "Reino da Neve",
-      "inicial": "gelino"
+      "nome": "Reino de Nevália",
+      "inicial": "gelino",
+      "capital": "Nevália",
+      "escola": "Instituto da Aurora Gelada"
     },
     "pantano": {
-      "nome": "Reino do Pântano",
-      "inicial": "lodrako"
+      "nome": "Reino de Brumávia",
+      "inicial": "lodrako",
+      "capital": "Brumávia",
+      "escola": "Escola das Brumas"
     }
   },
   "nemesis": {
@@ -38,5 +52,17 @@
     "vento": "neve",
     "agua": "pantano",
     "pedra": "vento"
+  },
+  "viagem": {
+    "_comentario": "Nível de mago para abrir cada reino no Portão dos Reinos, na ordem da campanha do jogador (1º = reino natal). Conquistar o reino anterior também abre o próximo.",
+    "niveis": [
+      1,
+      5,
+      10,
+      16,
+      23,
+      31,
+      40
+    ]
   }
 }

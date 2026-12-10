@@ -5,6 +5,10 @@
  "largura": 100,
  "altura": 70,
  "exterior": true,
+ "chegada": [
+  93,
+  45
+ ],
  "legenda": {
   ".": "grama",
   ",": "flores",

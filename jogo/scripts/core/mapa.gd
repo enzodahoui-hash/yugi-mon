@@ -4,7 +4,7 @@ extends RefCounted
 ## portas entre mapas e caminhos (BFS). A legenda de cada mapa está no JSON.
 
 ## Tiles que bloqueiam a passagem (exterior e interior).
-const BLOQUEIA := "#~^TPYrfslRQbwvHCMFXONGuZzJjVaKUnqkhIidmWBtcApLEx1234567"
+const BLOQUEIA := "#~^TPYrfslRQbwvHCMFXONGuZzJjVaKUnqkhIidmWBtcApLEx1234567890"
 ## Tiles de chão "puro" (o resto é objeto em cima de um chão).
 const CHAO := ".,\"=:g~_^#Wje"
 ## Prédios de vários tiles: letra do prédio -> letras de porta que fazem parte dele.
@@ -23,6 +23,19 @@ var npcs: Dictionary = {}
 var portas: Dictionary = {}
 var loja: Dictionary = {}
 var falas_portas: Dictionary = {}
+## Tema visual do reino (chão chao_<tema>.png, casas, objetos e escola).
+var tema := ""
+var reino := ""
+var casas: Array = []
+## letra -> [sprites] de objetos de 1 tile e letra -> sprite de prédio (somam-se aos padrões)
+var sprites: Dictionary = {}
+var predios: Dictionary = {}
+## letras extras que bloqueiam a passagem (objetos do reino)
+var bloqueia := ""
+## onde o jogador aparece ao chegar de viagem (-1 = início "S")
+var chegada := Vector2i(-1, -1)
+## letras de objetos que ficam sobre a água (o chão embaixo deles é água)
+var sobre_agua := ""
 
 
 static func carregar(p_id: String) -> Mapa:
@@ -45,6 +58,16 @@ static func carregar(p_id: String) -> Mapa:
 	m.portas = d.get("portas", {})
 	m.loja = d.get("loja", {})
 	m.falas_portas = d.get("falas_portas", {})
+	m.tema = d.get("tema", "")
+	m.reino = d.get("reino", "")
+	m.casas = d.get("casas", [])
+	m.sprites = d.get("sprites", {})
+	m.predios = d.get("predios", {})
+	m.bloqueia = d.get("bloqueia", "")
+	m.sobre_agua = d.get("sobre_agua", "")
+	var ch: Array = d.get("chegada", [])
+	if ch.size() == 2:
+		m.chegada = Vector2i(int(ch[0]), int(ch[1]))
 	return m
 
 
@@ -57,7 +80,10 @@ func tile(c: Vector2i) -> String:
 
 
 func passavel(c: Vector2i) -> bool:
-	return dentro(c) and not tile(c) in BLOQUEIA
+	if not dentro(c):
+		return false
+	var t := tile(c)
+	return not t in BLOQUEIA and (bloqueia == "" or not t in bloqueia)
 
 
 func encontrar(t: String) -> Array[Vector2i]:
@@ -96,6 +122,8 @@ func chao_de(c: Vector2i) -> String:
 		return t
 	if not exterior:
 		return "."
+	if sobre_agua != "" and t in sobre_agua:
+		return "~"
 	# chão debaixo de prédios grandes que ficam fora da grama
 	if t in "12":
 		return "g"

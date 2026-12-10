@@ -45,7 +45,10 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 ## Fase 4: conteúdo
 - 🔨 Criaturas reais: 7 linhas iniciais com 2 evoluções + Fumarel (faltam fichas do Q3 para as próximas)
 - ✅ Arte final das 22 criaturas atuais (7 linhas iniciais completas + Fumarel)
-- ⬜ 7 reinos, guardiões e a Ordem do Eclipse
+- ✅ 7 capitais de reino jogáveis (72x60): escola no alto, praça com fonte e mercado, 20 casas do reino, objetos, canais/lago/pedreira, 4 áreas selvagens, pedras que melhoram com a campanha (ferramentas/gerar_mapas_reinos.py)
+- ✅ Portão dos Reinos: viagem na ordem da campanha, abertura por nível de mago, tela de chegada com a vista 3D
+- ⬜ Interior das escolas, aulas e prova de cada reino
+- ⬜ Guardiões e a Ordem do Eclipse
 - ⬜ Campanha completa e confronto com Ozne
 
 ## Fase 5: polimento e plataformas

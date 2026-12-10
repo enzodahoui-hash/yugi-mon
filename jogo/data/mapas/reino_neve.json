@@ -1,0 +1,321 @@
+{
+ "_comentario": "Capital do Reino de Nevália. Gerado por ferramentas/gerar_mapas_reinos.py; editável à mão.",
+ "id": "reino_neve",
+ "nome": "Reino de Nevália",
+ "reino": "neve",
+ "tema": "neve",
+ "largura": 72,
+ "altura": 60,
+ "exterior": true,
+ "chegada": [
+  35,
+  53
+ ],
+ "casas": [
+  "casa_neve_0",
+  "casa_neve_1",
+  "casa_neve_2",
+  "casa_neve_3",
+  "casa_neve_4",
+  "casa_neve_5"
+ ],
+ "sprites": {
+  "T": [
+   "pinheiro_0",
+   "pinheiro_1",
+   "obj_neve_pinheiro"
+  ],
+  "!": [
+   "obj_neve_bandeira"
+  ],
+  "$": [
+   "obj_neve_boneco_neve"
+  ],
+  "%": [
+   "obj_neve_cristal"
+  ],
+  "&": [
+   "obj_neve_fogueira"
+  ],
+  "*": [
+   "obj_neve_lanterna"
+  ],
+  "+": [
+   "obj_neve_lenha"
+  ],
+  "?": [
+   "obj_neve_pinheiro"
+  ],
+  "|": [
+   "obj_neve_rocha"
+  ],
+  ";": [
+   "obj_neve_treno"
+  ]
+ },
+ "predios": {
+  "E": "escola_neve"
+ },
+ "bloqueia": "!$%&*+?|;",
+ "sobre_agua": "",
+ "legenda": {
+  "E": "Instituto da Aurora Gelada",
+  "x": "porta da escola",
+  "X": "Portão dos Reinos",
+  "C": "casa",
+  "d": "porta",
+  "K": "barraca do mercado",
+  "F": "fonte",
+  "8": "pedra de mineração (melhora com a campanha)",
+  "9": "pedra de mineração (melhora com a campanha)",
+  "0": "pedra de mineração (melhora com a campanha)",
+  "!": "objeto: bandeira",
+  "$": "objeto: boneco_neve",
+  "%": "objeto: cristal",
+  "&": "objeto: fogueira",
+  "*": "objeto: lanterna",
+  "+": "objeto: lenha",
+  "?": "objeto: pinheiro",
+  "|": "objeto: rocha",
+  ";": "objeto: treno"
+ },
+ "especies_selvagens": [
+  "gelino",
+  "gelirao",
+  "glaciomar",
+  "granitor",
+  "marevoa",
+  "nevascor",
+  "ventrilho"
+ ],
+ "zonas": [
+  {
+   "nome": "Nevália",
+   "ret": [
+    21,
+    2,
+    50,
+    27
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Nevália",
+   "ret": [
+    4,
+    27,
+    67,
+    45
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Nevália",
+   "ret": [
+    31,
+    46,
+    40,
+    59
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Pinheiral Branco",
+   "ret": [
+    0,
+    0,
+    20,
+    26
+   ],
+   "especies": [
+    "gelino",
+    "ventrilho",
+    "granitor"
+   ]
+  },
+  {
+   "nome": "Encosta da Aurora",
+   "ret": [
+    51,
+    0,
+    71,
+    26
+   ],
+   "especies": [
+    "gelino",
+    "gelirao",
+    "marevoa"
+   ]
+  },
+  {
+   "nome": "Planície Gelada",
+   "ret": [
+    0,
+    46,
+    30,
+    59
+   ],
+   "especies": [
+    "gelino",
+    "gelirao",
+    "ventrilho"
+   ]
+  },
+  {
+   "nome": "Margem do Lago Congelado",
+   "ret": [
+    41,
+    46,
+    71,
+    59
+   ],
+   "especies": [
+    "gelirao",
+    "glaciomar",
+    "nevascor"
+   ]
+  }
+ ],
+ "placas": {
+  "37,15": "Instituto da Aurora Gelada. Bem-vindo à escola do Reino de Nevália.",
+  "34,27": "Praça de Nevália. Mercado, fonte e a escola logo acima.",
+  "33,53": "↓ Portão dos Reinos",
+  "22,21": "← Pinheiral Branco",
+  "49,21": "→ Encosta da Aurora",
+  "34,45": "↙ Planície Gelada · ↘ Margem do Lago Congelado"
+ },
+ "npcs": {
+  "33,15": {
+   "nome": "Profa. Hela",
+   "sprite": "profa_hela",
+   "falas": [
+    "{neutro}Profa. Hela: \"Bem-vindo a Nevália. Agasalhe-se: o Instituto da Aurora Gelada não aceita alunos com frio.\"",
+    "{explicando}Profa. Hela: \"Neve congela Pântano e Vento. Fogo e Floresta são o nosso problema.\"",
+    "{neutro}Profa. Hela: \"Nas noites de aurora, os Místicos mais fortes descem das montanhas. Fique atento.\""
+   ]
+  },
+  "27,22": {
+   "nome": "Lenhadora",
+   "sprite": "aldeao_0",
+   "falas": [
+    "Lenhadora: \"Sem lenha não tem fogueira, e sem fogueira não tem Nevália. Simples assim.\""
+   ]
+  },
+  "44,22": {
+   "nome": "Criança",
+   "sprite": "aldeao_1",
+   "falas": [
+    "Criança: \"Fiz um boneco de neve tão bonito que um Gelino ficou com ciúmes!\""
+   ]
+  },
+  "20,32": {
+   "nome": "Aluno",
+   "sprite": "aldeao_2",
+   "falas": [
+    "Aluno: \"A Profa. Hela nunca levanta a voz. Ela só olha, e a sala inteira congela.\""
+   ]
+  },
+  "26,45": {
+   "nome": "Mercadora",
+   "sprite": "aldeao_0",
+   "falas": [
+    "Mercadora: \"Poções quentinhas! Bebe rápido antes que congelem.\""
+   ]
+  },
+  "38,54": {
+   "nome": "Guardiã do Portão",
+   "sprite": "aldeao_2",
+   "falas": [
+    "Guardiã do Portão: \"Este é o Portão dos Reinos. Ele leva a todos os reinos que você já tem força para visitar.\"",
+    "Guardiã do Portão: \"Fique de frente para o portão e examine-o para viajar.\""
+   ]
+  }
+ },
+ "portas": {},
+ "loja": {
+  "pocao": 20,
+  "super_pocao": 60,
+  "reviver": 120,
+  "selo_cobre": 15,
+  "selo_prata": 45,
+  "selo_ouro": 120
+ },
+ "falas_portas": {
+  "x": [
+   "Instituto da Aurora Gelada. Lá dentro, alunos treinam com seus Místicos sob o olhar de Profa. Hela.",
+   "(Em breve: aulas, quadro de missões e a prova do reino.)"
+  ],
+  "d": [
+   "A porta está trancada. Alguém lá dentro diz: \"Volte mais tarde, aprendiz.\""
+  ],
+  "n": [
+   "Você se senta um pouco e observa o movimento de Nevália."
+  ],
+  "2": [
+   "A boca da mina sopra um ar quente e metálico.",
+   "(Em breve: as galerias profundas de Durmont.)"
+  ]
+ },
+ "grade": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT................TTTTTTTT.TTTTTTTTTTTTTTTTTT.TTTTTTTTT...............TT",
+  "TT\"T\"\"\"\"\"?\"\".T....TTTTTTTT.T.EEEEEEEEEEEEEE.T.TTTTTTTT.....T.T.\"\"\"\"\"\"|TT",
+  "TTT\"\"\"\"\"\"T\"..TT.TTTTTTTTTT.T.EEEEEEEEEEEEEE.T.TTTTTT.TT..T..T.\"\"?\"\"\"\"\"TT",
+  "TT\"\"\"\"\"\"\"\"\"...TTTT..,,,,,,.T.EEEEEEEEEEEEEE.T.,,,........T..|.\"\"\"\"\"\"T\"TT",
+  "TT\"\"\"\"\"T\"....T...T.9.,,,,,.T.EEEEEEEEEEEEEE.........0.......\"\"\"\"?\"\"T\"\"TT",
+  "TT\"\"\"..%.......T....,T,,,,.T.EEEEEEEEEEEEEE............T\"\"\"\"\"\"\"\"\"\"\"\"\"\"TT",
+  "TT\"T....T|T..T......,,,,,,...EEEEEEEEEEEEEE.T.......?..\"T\"\"\"\"\"\"\"\".\"\"\"\"TT",
+  "TT\"..T.TT.T.......TT.......T.EEEEEEEEEEEEEE.T......T..\"\"\"\"\"\"\"\"\"\"...\"\"TTT",
+  "TT\"....T.T.T...............T.EEEEEEEEEEEEEE.T.........\"\"\"\"\"T\"T\"T|%..T\"TT",
+  "TT...TT.....T....\"\"\"\"........EEEEEEEEEEEEEE.T.......\"\"\"\"\"\"\"\"\"T\".......TT",
+  "TTT|TT..b.T....T\"\"\"\"\"........EEEEEEEEEEEEEE........\"\"\"\"\"\"\"\"T\"\"\".b....TTT",
+  "TTTTT.,,,,TTT...\"\"\"\"\"........EEEEEExxEEEEEE........\"\"\"\"\"\"T\"\"\"T\".....TTTT",
+  "TTTTT,T%\"T,,,...\"\"\"\"\"..::::::::::::::::::::::::::..\"\"\"\"\"......|\"\"\"..TTTT",
+  "TTTTT,\"\"\"\"\",,...\"\"\"\"\".:*:::::::::N:::s::::::::::*:.\"\"\"|\".T..T.T\"T..TTTTT",
+  "TTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".:::::::::*::::::::*:::::::::.\"\"\"\"..T.....,,,,TTTTT",
+  "TTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".::::!::::::::::::::::::&::::.\"\"\"\"........,|,TTTTTT",
+  "TTTTT,\"\"\"T\"\"\"\"\"\"T\"\"...::::::::::!::FF::&::::::::::.\"\".T...TT...T,?,TTTTT",
+  "TTTTT,,\"\"TT\"\"\"\"\"\"\"..T.:::::::::::::FF:::::::::::::T.T..........,T?,TTTTT",
+  "TTTTT,,,\"T\"\"\"\"========::::::::n::::::::::n::::::::========..TT.T..TTTTTT",
+  "TTTT....\"\"\"T\"\"\"...T...s:::::::::!::::::&:::::::::sT..T.T......TT....TTTT",
+  "TTTT.v.T\"\"T\"\"\"\".b.T.T.:::::N::::::::::::::::N:::::...TT........T..8.TTTT",
+  "TTTT...\"%\"\".......TT..::::::::::::::::::::::::::::.........T..\"\"|...TTTT",
+  "TTT\"T\"\"\"\"T............:::KKKKKK::::::::::KKKKKK:::T.TTTTTTT..\"\"\"\"T\"\"TTTT",
+  "TTT\"\"\"\"\"\"..T...|T.....:*::::::::::::::::::::::::*:,T,,TTTTT.\"\"\"\"\"\"\"\"\"TTT",
+  "TT..%.................=:::::::::::::::::::::::::=,,,,,,..............TTT",
+  "TT....................=...........s==...........=....,,..............TTT",
+  "TT....................=..........T.==.T.........=....,,...............TT",
+  "TT.....CCCC.CCCC.CCCC.=CCCC.CCCC...==..CCCC.CCCC=CCCC,,CCCC.CCCC......TT",
+  "TT.....CCdC.CCdC.CCdC.=CCdC.CCdC...==..CCdC.CCdC=CCdC,,CCdC.CCdC......TT",
+  "TT..================================================================..TT",
+  "TT....*....=.*......N......*.....**==.*..*......*......*...=..*.......TT",
+  "TT.....T;..=.+.$.+............T$...==..T...+.............;.=$.....;...TT",
+  "TT..;..T...=................T.;....==,,,...;.....T.....+...=.;........TT",
+  "TT.........=...........+.......+,,,==,,,,..................=..+.......TT",
+  "TT.........=...................,,T,==,T,,..................=..........TT",
+  "TT.........=..................,,,,,==,,,,..................=..........TT",
+  "TT.........=.................,,,,,,==,,,,..................=..........TT",
+  "TT.........=.................,,,,,,==,,,,..................=..........TT",
+  "TT....$....=..$.................,*,==,*T..$..........+.....=.;..;.;.|.TT",
+  "TT.........=..$.$...............,,,==,,....................=....T.....TT",
+  "TT.....CCCC=CCCC.CCCC..CCCC.CCCC,,,==..CCCC.CCCC.CCCC..CCCC=CCCC......TT",
+  "TT....$CCdC=CCdC.CCdC..CCdC.CCdC.$.==..CCdC.CCdC.CCdC..CCdC=CCdC......TT",
+  "TT..================================================================..TT",
+  "TT....*......*....,,*,,,,,N*......s==....*......*.............*.......TT",
+  "TT\"..T%..%......,T,,,,,,,,.........==....\"\"\"\"\"\"\"\"..~~~~~~~?..........|TT",
+  "TT.............,,,,,,,,,,,....\"....==....\"\"\"\"\"\"\"\"~~~~~~~~~~~...|......TT",
+  "TT|...T.......,,,,,,,b,,\"\"...\"\"..*.==.*..\"\"\"\"\"\"\"~~~~~~~~~~~~~~.T......TT",
+  "TT.%.....%...T?,|,,,,,,\"\"\".8.\"|.?..==....\"%\"\"\"\"~~~~~~~~~~~~~~~~......TTT",
+  "TT.T..w...?...,,,,,,,,,\"\"\"...\"\"....==.......T.~~~~~~~~~~~~~~~~~~.....TTT",
+  "TT............,,,,,,,,\"\"\"\"\"\"\"\"\"....==....|...~~~~~~~~~~~~~~~~~~~.....TTT",
+  "TT.....\"....T.,b,,,,,T\"\"\"\"\"\"\"\"\"..T.==.T......~~~~~~~~~~~~~~~~~~~...TTTTT",
+  "TTT...\"\".v.\"..........\"\"\"\"\"\"\"....s.S=.........~~~~~~~~~~~~~~~~~~T...TTTT",
+  "TTTTT.\"\"...\"\"\"T.T....\"\"\"\"\"\"\"\".w....==.N.T....|.~~~~~~~~~~~~~~~~....TTTTT",
+  "TTTTTTTTTTTTTT\"\"\"\"\"\"\"\"\"...\"\"\"......XX...............~~~~~~~~~.TTTTTTTTTT",
+  "TTTTTTTTTTTTTT\"\"\"\"\"\"\"\"\".v.\"\"\"\"\"...*XX*.......b...........TTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTT\"\"\"\"\"\"%\"...\"\"\"\"\"....XX..........|.......TTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

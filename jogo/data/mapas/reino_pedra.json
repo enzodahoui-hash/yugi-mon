@@ -1,0 +1,323 @@
+{
+ "_comentario": "Capital do Reino de Durmont. Gerado por ferramentas/gerar_mapas_reinos.py; editável à mão.",
+ "id": "reino_pedra",
+ "nome": "Reino de Durmont",
+ "reino": "pedra",
+ "tema": "pedra",
+ "largura": 72,
+ "altura": 60,
+ "exterior": true,
+ "chegada": [
+  35,
+  53
+ ],
+ "casas": [
+  "casa_pedra_0",
+  "casa_pedra_1",
+  "casa_pedra_2",
+  "casa_pedra_3",
+  "casa_pedra_4",
+  "casa_pedra_5"
+ ],
+ "sprites": {
+  "T": [
+   "pinheiro_0",
+   "obj_pedra_rochas_ouro",
+   "pinheiro_1",
+   "rocha"
+  ],
+  "!": [
+   "obj_pedra_barril"
+  ],
+  "$": [
+   "obj_pedra_bigorna"
+  ],
+  "%": [
+   "obj_pedra_cristal"
+  ],
+  "&": [
+   "obj_pedra_estatua"
+  ],
+  "*": [
+   "obj_pedra_picareta"
+  ],
+  "+": [
+   "obj_pedra_pilar_runico"
+  ],
+  "?": [
+   "obj_pedra_rochas_ouro"
+  ],
+  "|": [
+   "obj_pedra_tocha"
+  ],
+  ";": [
+   "obj_pedra_vagonete"
+  ]
+ },
+ "predios": {
+  "E": "escola_pedra"
+ },
+ "bloqueia": "!$%&*+?|;",
+ "sobre_agua": "",
+ "legenda": {
+  "E": "Forja das Runas",
+  "x": "porta da escola",
+  "X": "Portão dos Reinos",
+  "C": "casa",
+  "d": "porta",
+  "K": "barraca do mercado",
+  "F": "fonte",
+  "8": "pedra de mineração (melhora com a campanha)",
+  "9": "pedra de mineração (melhora com a campanha)",
+  "0": "pedra de mineração (melhora com a campanha)",
+  "!": "objeto: barril",
+  "$": "objeto: bigorna",
+  "%": "objeto: cristal",
+  "&": "objeto: estatua",
+  "*": "objeto: picareta",
+  "+": "objeto: pilar_runico",
+  "?": "objeto: rochas_ouro",
+  "|": "objeto: tocha",
+  ";": "objeto: vagonete"
+ },
+ "especies_selvagens": [
+  "basaltor",
+  "brasalim",
+  "brasoberano",
+  "gelino",
+  "granitor",
+  "monturrak",
+  "ramagal",
+  "ventrilho"
+ ],
+ "zonas": [
+  {
+   "nome": "Durmont",
+   "ret": [
+    21,
+    2,
+    50,
+    27
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Durmont",
+   "ret": [
+    4,
+    27,
+    67,
+    45
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Durmont",
+   "ret": [
+    31,
+    46,
+    40,
+    59
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Encosta Rúnica",
+   "ret": [
+    0,
+    0,
+    20,
+    26
+   ],
+   "especies": [
+    "granitor",
+    "basaltor",
+    "brasalim"
+   ]
+  },
+  {
+   "nome": "Desfiladeiro Leste",
+   "ret": [
+    51,
+    0,
+    71,
+    26
+   ],
+   "especies": [
+    "granitor",
+    "ventrilho",
+    "ramagal"
+   ]
+  },
+  {
+   "nome": "Planalto do Sul",
+   "ret": [
+    0,
+    46,
+    30,
+    59
+   ],
+   "especies": [
+    "granitor",
+    "basaltor",
+    "gelino"
+   ]
+  },
+  {
+   "nome": "Pedreira Funda",
+   "ret": [
+    41,
+    46,
+    71,
+    59
+   ],
+   "especies": [
+    "basaltor",
+    "monturrak",
+    "brasoberano"
+   ]
+  }
+ ],
+ "placas": {
+  "37,15": "Forja das Runas. Bem-vindo à escola do Reino de Durmont.",
+  "34,27": "Praça de Durmont. Mercado, fonte e a escola logo acima.",
+  "33,53": "↓ Portão dos Reinos",
+  "22,21": "← Encosta Rúnica",
+  "49,21": "→ Desfiladeiro Leste",
+  "34,45": "↙ Planalto do Sul · ↘ Pedreira Funda"
+ },
+ "npcs": {
+  "33,15": {
+   "nome": "Prof. Dorn",
+   "sprite": "prof_dorn",
+   "falas": [
+    "{neutro}Prof. Dorn: \"Bem-vindo a Durmont, a cidade dentro da montanha. Esta é a Forja das Runas.\"",
+    "{explicando}Prof. Dorn: \"Pedra vence Fogo e Floresta. Água e Vento nos desgastam com o tempo.\"",
+    "{orgulhoso}Prof. Dorn: \"As melhores pedras de mineração do mundo ficam na Pedreira Funda. Vá buscar Aço Negro!\""
+   ]
+  },
+  "27,22": {
+   "nome": "Mineiro",
+   "sprite": "aldeao_0",
+   "falas": [
+    "Mineiro: \"Na Pedreira Funda tem pedra vermelha e até amarela! Leva tempo pra quebrar, mas compensa.\""
+   ]
+  },
+  "44,22": {
+   "nome": "Ferreiro",
+   "sprite": "aldeao_1",
+   "falas": [
+    "Ferreiro: \"Cada runa da Forja foi gravada por um mestre diferente. Algumas ainda brilham sozinhas.\""
+   ]
+  },
+  "20,32": {
+   "nome": "Aluna",
+   "sprite": "aldeao_2",
+   "falas": [
+    "Aluna: \"O Prof. Dorn quebrou uma rocha com um soco só. Ou foi o Místico dele? Não vi direito.\""
+   ]
+  },
+  "26,45": {
+   "nome": "Mercador",
+   "sprite": "aldeao_0",
+   "falas": [
+    "Mercador: \"Picaretas não vendo, mas selos e poções tenho de sobra!\""
+   ]
+  },
+  "38,54": {
+   "nome": "Guardiã do Portão",
+   "sprite": "aldeao_2",
+   "falas": [
+    "Guardiã do Portão: \"Este é o Portão dos Reinos. Ele leva a todos os reinos que você já tem força para visitar.\"",
+    "Guardiã do Portão: \"Fique de frente para o portão e examine-o para viajar.\""
+   ]
+  }
+ },
+ "portas": {},
+ "loja": {
+  "pocao": 20,
+  "super_pocao": 60,
+  "reviver": 120,
+  "selo_cobre": 15,
+  "selo_prata": 45,
+  "selo_ouro": 120
+ },
+ "falas_portas": {
+  "x": [
+   "Forja das Runas. Lá dentro, alunos treinam com seus Místicos sob o olhar de Prof. Dorn.",
+   "(Em breve: aulas, quadro de missões e a prova do reino.)"
+  ],
+  "d": [
+   "A porta está trancada. Alguém lá dentro diz: \"Volte mais tarde, aprendiz.\""
+  ],
+  "n": [
+   "Você se senta um pouco e observa o movimento de Durmont."
+  ],
+  "2": [
+   "A boca da mina sopra um ar quente e metálico.",
+   "(Em breve: as galerias profundas de Durmont.)"
+  ]
+ },
+ "grade": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT....TTTTTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTTT.........................TT",
+  "TT...\"\"\"TTTTTTTTTTTTTTTTTT.T.EEEEEEEEEEEEEE........\"\"\"...T...T.T.\"\"\"\"TTT",
+  "TT.\"\"\"\"T\"\"\"TTTTTTTTTTTTTTT.T.EEEEEEEEEEEEEE.T........T....T.TT..\"\"\"\"\"TTT",
+  "TT\"\"\"\"\"T\"\"T\"\".T,,%,,TT,,...T.EEEEEEEEEEEEEE.T.........%.TT..T..\"\"\"\"TTTTT",
+  "TT\"\"\"\"\"\"%...T.,,TT,,,,,......EEEEEEEEEEEEEE.T...............T\"\"\"\"\"T\"TTTT",
+  "TT\"\"?\"\"%......,%,,,,,,,....T.EEEEEEEEEEEEEE........TTT....\"\"\"\"\"\"\"\"\"\"TTTT",
+  "TT\"\"\"\"....T.T..,,,,T,,.....T.EEEEEEEEEEEEEE.T.....T....?.\"\"\"\"\"\"\"\"T%.TTTT",
+  "TTT\"T\"..T.TTT...,\"\"\".........EEEEEEEEEEEEEE.T......TTT...\"\"\"\"\"\"\"\"\"..TTTT",
+  "TTT\"\"......T?T...\"\"\"\"......T.EEEEEEEEEEEEEE.T........T..\"\"\"\"\"\"\"\"\"\"..TTTT",
+  "TTTT.T..........%\"\"\"\"......T.EEEEEEEEEEEEEE.T.......\"\"\"T\"\"\"\"\"\"\"....TTTTT",
+  "TTTT.T..b.T%.T....\"%\"........EEEEEEEEEEEEEE........\"\"\"\"\"\"\"\"\"T\"\".b..TTTTT",
+  "TTTTT.T...\"\"\"..TT..T\"........EEEEEExxEEEEEE........\"?\"\"\"\"\"\"...%....TTTTT",
+  "TTTTTT..\"\"\"\"\"\"\"....\"\"..::::::::::::::::::::::::::..T\"\"\"\"\"\",,T,,T%,.TTTTT",
+  "TTTTT...\"\"\"\"\"\"\"\"..T\"\".:|:::::::::N:::s::::::::::|:.\"%\"\"T\"\",,,,,T,,,TTTTT",
+  "TTTTT...\"\"T\"\"\"T\"\"\"\"%\"T:::::::::|::::::::|:::::::::.\"\"\"\"\"\",,T,,T,TTTTTTTT",
+  "TTTTT..\"\"\"?\"\"%\"\"\"\"\"\"\".::::&::::::::::::::::::+::::.\"\"\"\"TT,,,,,,,TT.TTTTT",
+  "TTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".::::::::::&::FF::+::::::::::.T....TT,,,,%,,T..T.TT",
+  "TTTTT\"\"\"\"\"\"T\"\"\"T\"\"\"\"..:::::::::::::FF:::::::::::::...T..T,,,,T,,TT.T..TT",
+  "TTTT\"\"\"\"TT..\"\"========::::::::n::::::::::n::::::::========TT,,,,.T.T..TT",
+  "TTT\"?\"\"\"\"...\"\"\"...\".T.s:::::::::&::::::+:::::::::s.T....T....\"\"......TTT",
+  "TT\"\"\"\"\"\"\"\"...?..b.T...:::::N::::::::::::::::N:::::.T.TT......\"\"\"\"\"\"\"\"\"TT",
+  "TT?\"\"T\"\"TT\"\"......T.TT::::::::::::::::::::::::::::TT...T.?....\"\"\"\"\"\"\"TTT",
+  "TT\"\"\"\"T\"\"T\"\".....TT...:::KKKKKK::::::::::KKKKKK:::T.....T......\"\"\"\"\"\"\"TT",
+  "TT...\"\"\"\"T\"\".T.TTT..T.:|::::::::::::::::::::::::|:T..T\"\"...%...\"\"\"\"\"\"\"TT",
+  "TT....................=:::::::::::::::::::::::::=.....................TT",
+  "TT?...................=...........s==......,....=.....................TT",
+  "TT....................=..........T.==.T.........=.....................TT",
+  "TT.....CCCC.CCCC.CCCC,=CCCC.CCCC...==..CCCC.CCCC=CCCC..CCCC.CCCC......TT",
+  "TT.....CCdC.CCdC.CCdC,=CCdC.CCdC*$.==..CCdC.CCdC=CCdC..CCdC*CCdC......TT",
+  "TT..================================================================..TT",
+  "TT....|....=.|...,,,N,,,,,,|.....||==.|..|......|......|...=..|.......TT",
+  "TT.........=!...$,,,;,,,,,.........==....!..$.;...........*=T...;.....TT",
+  "TT........!=.....,,T,,,,,,......$..==.*..*.................=...!....?.TT",
+  "TT..*......=.......T,,,............==....$T..............!.=..........TT",
+  "TT.........=.....................T.==.T....................=..........TT",
+  "TTT........=.......................==......................=.........TTT",
+  "TTTTT,,,,,,=.......................==......................=........TTTT",
+  "TTTTT,,,,,,=.......................==......................=.......TTTTT",
+  "TTTTT,,....=......*..........!...*.==.|......*....T*.......=..$.,,.TTTTT",
+  "TTTTT,,....=......*..............*.==..$...;*$.........T!!.=....,,,TTTTT",
+  "TTTTT,,CCCC=CCCC.CCCC..CCCC.CCCC...==..CCCC.CCCC.CCCC..CCCC=CCCC,,,TTTTT",
+  "TTTTT,,CCdC=CCdC$CCdC..CCdC.CCdC!.;==.*CCdC.CCdC.CCdC..CCdC=CCdC,,,TTTTT",
+  "TTTT================================================================TTTT",
+  "TTTTT,|,,,...|......|.....N|......s==....^^^^^ggg^^^^^^^^^^^^^^^^^^^TTTT",
+  "TTTTT,,.\"\"\"\"\"%\"\"\"\"\"\"\"\"\"%\"\"\"\"\"\"\"....==....^ggggggggggggg^^^^^^^^gggg^TTTT",
+  "TTTTT...\"\"\"\"\"\"\"\"\"\"\"\"...\"\"\"...T.....==....^ggggggggggggg^^^^^^^^gggg^TTTT",
+  "TTTT.?.\"\"\"\"\"\"\"\"\"\"\"\"\".b.\".........|.==.|..^ggggggggggggg^^^^^^^^gggg^TTTT",
+  "TTT....\"\"\"\"\"\"\"\"\"\"\"\"?...T...........==....^ggggggggggggg11111111gggg^TTTT",
+  "TT%....\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".?...T....T..==...b^ggg0gggggg9gg11122111gggg^.TTT",
+  "TT....\"\"\"\"\"\"\"?...\"\"\"\"\"%........%.?.==....^gggggggggggggggggggg0gggg^.TTT",
+  "TT\"\"\"\"\"\"\"\"\"\"\"\".b.\"\"\"\"....T....T..T.==.T..^ggggggggggggggggggggggggg^.%TT",
+  "TT\"\"\"\"\"\"\"\"\"\"\"\"...\"\"\".............s.S=....^gggggg9gggggggg8ggggggggg^..TT",
+  "TT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\".TT.?..?.....?...==.N..^gg8gggggggggggggggggggggg^..TT",
+  "TT\"\"\"\"\"\"\"\"\"\"\"\"...........%.........XX...%^ggggggggwgggggggggvggg8gg^..TT",
+  "TT\"\"\"\"\"\"\"%\"\"...................%..|XX|..T^ggggggggggggggggggggggggg^..TT",
+  "TT\"\"\"\"\"\"\"\"\".T........T..T..?.......XX...TTTTTTTTTTTTTTTTTT...?........TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

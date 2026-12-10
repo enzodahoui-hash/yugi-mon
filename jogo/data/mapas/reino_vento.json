@@ -1,0 +1,321 @@
+{
+ "_comentario": "Capital do Reino de Aerília. Gerado por ferramentas/gerar_mapas_reinos.py; editável à mão.",
+ "id": "reino_vento",
+ "nome": "Reino de Aerília",
+ "reino": "vento",
+ "tema": "vento",
+ "largura": 72,
+ "altura": 60,
+ "exterior": true,
+ "chegada": [
+  35,
+  53
+ ],
+ "casas": [
+  "casa_vento_0",
+  "casa_vento_1",
+  "casa_vento_2",
+  "casa_vento_3",
+  "casa_vento_4",
+  "casa_vento_5"
+ ],
+ "sprites": {
+  "T": [
+   "arvore_0",
+   "arvore_1"
+  ],
+  "!": [
+   "obj_vento_arbusto_vento"
+  ],
+  "$": [
+   "obj_vento_balao"
+  ],
+  "%": [
+   "obj_vento_bandeiras"
+  ],
+  "&": [
+   "obj_vento_caixotes"
+  ],
+  "*": [
+   "obj_vento_cata_vento"
+  ],
+  "+": [
+   "obj_vento_moinho"
+  ],
+  "?": [
+   "obj_vento_pipa"
+  ],
+  "|": [
+   "obj_vento_rocha_amarrada"
+  ],
+  ";": [
+   "obj_vento_sinos"
+  ]
+ },
+ "predios": {
+  "E": "escola_vento"
+ },
+ "bloqueia": "!$%&*+?|;",
+ "sobre_agua": "",
+ "legenda": {
+  "E": "Academia dos Ventos Altos",
+  "x": "porta da escola",
+  "X": "Portão dos Reinos",
+  "C": "casa",
+  "d": "porta",
+  "K": "barraca do mercado",
+  "F": "fonte",
+  "8": "pedra de mineração (melhora com a campanha)",
+  "9": "pedra de mineração (melhora com a campanha)",
+  "0": "pedra de mineração (melhora com a campanha)",
+  "!": "objeto: arbusto_vento",
+  "$": "objeto: balao",
+  "%": "objeto: bandeiras",
+  "&": "objeto: caixotes",
+  "*": "objeto: cata_vento",
+  "+": "objeto: moinho",
+  "?": "objeto: pipa",
+  "|": "objeto: rocha_amarrada",
+  ";": "objeto: sinos"
+ },
+ "especies_selvagens": [
+  "ciclonarca",
+  "fumarel",
+  "granitor",
+  "marevoa",
+  "ramagal",
+  "silvanteon",
+  "ventrilho",
+  "zefireon"
+ ],
+ "zonas": [
+  {
+   "nome": "Aerília",
+   "ret": [
+    21,
+    2,
+    50,
+    27
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Aerília",
+   "ret": [
+    4,
+    27,
+    67,
+    45
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Aerília",
+   "ret": [
+    31,
+    46,
+    40,
+    59
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Penhascos do Oeste",
+   "ret": [
+    0,
+    0,
+    20,
+    26
+   ],
+   "especies": [
+    "ventrilho",
+    "zefireon",
+    "granitor"
+   ]
+  },
+  {
+   "nome": "Prados Ventosos",
+   "ret": [
+    51,
+    0,
+    71,
+    26
+   ],
+   "especies": [
+    "ventrilho",
+    "ramagal",
+    "fumarel"
+   ]
+  },
+  {
+   "nome": "Campos de Moinhos",
+   "ret": [
+    0,
+    46,
+    30,
+    59
+   ],
+   "especies": [
+    "ventrilho",
+    "zefireon",
+    "marevoa"
+   ]
+  },
+  {
+   "nome": "Margem do Lago do Céu",
+   "ret": [
+    41,
+    46,
+    71,
+    59
+   ],
+   "especies": [
+    "zefireon",
+    "ciclonarca",
+    "silvanteon"
+   ]
+  }
+ ],
+ "placas": {
+  "37,15": "Academia dos Ventos Altos. Bem-vindo à escola do Reino de Aerília.",
+  "34,27": "Praça de Aerília. Mercado, fonte e a escola logo acima.",
+  "33,53": "↓ Portão dos Reinos",
+  "22,21": "← Penhascos do Oeste",
+  "49,21": "→ Prados Ventosos",
+  "34,45": "↙ Campos de Moinhos · ↘ Margem do Lago do Céu"
+ },
+ "npcs": {
+  "33,15": {
+   "nome": "Profa. Brisa",
+   "sprite": "profa_brisa",
+   "falas": [
+    "{neutro}Profa. Brisa: \"Bem-vinda, bem-vindo a Aerília! A Academia dos Ventos Altos fica no penhasco mais alto.\"",
+    "{explicando}Profa. Brisa: \"Vento vence Água e Pedra, mas sofre contra Neve e Pântano.\"",
+    "{neutro}Profa. Brisa: \"Siga a direção dos cata-ventos. Eles sempre apontam para onde os Místicos estão.\""
+   ]
+  },
+  "27,22": {
+   "nome": "Moleira",
+   "sprite": "aldeao_0",
+   "falas": [
+    "Moleira: \"Os moinhos de Aerília nunca param. O vento daqui não tira folga!\""
+   ]
+  },
+  "44,22": {
+   "nome": "Balonista",
+   "sprite": "aldeao_1",
+   "falas": [
+    "Balonista: \"Do alto do balão dá pra ver os sete reinos de uma vez. Um dia eu te levo!\""
+   ]
+  },
+  "20,32": {
+   "nome": "Aluno",
+   "sprite": "aldeao_2",
+   "falas": [
+    "Aluno: \"A Profa. Brisa corre tão rápido que chega na aula antes do sino tocar.\""
+   ]
+  },
+  "26,45": {
+   "nome": "Mercadora",
+   "sprite": "aldeao_0",
+   "falas": [
+    "Mercadora: \"Selos leves como pena. Não deixe o vento levar!\""
+   ]
+  },
+  "38,54": {
+   "nome": "Guardiã do Portão",
+   "sprite": "aldeao_2",
+   "falas": [
+    "Guardiã do Portão: \"Este é o Portão dos Reinos. Ele leva a todos os reinos que você já tem força para visitar.\"",
+    "Guardiã do Portão: \"Fique de frente para o portão e examine-o para viajar.\""
+   ]
+  }
+ },
+ "portas": {},
+ "loja": {
+  "pocao": 20,
+  "super_pocao": 60,
+  "reviver": 120,
+  "selo_cobre": 15,
+  "selo_prata": 45,
+  "selo_ouro": 120
+ },
+ "falas_portas": {
+  "x": [
+   "Academia dos Ventos Altos. Lá dentro, alunos treinam com seus Místicos sob o olhar de Profa. Brisa.",
+   "(Em breve: aulas, quadro de missões e a prova do reino.)"
+  ],
+  "d": [
+   "A porta está trancada. Alguém lá dentro diz: \"Volte mais tarde, aprendiz.\""
+  ],
+  "n": [
+   "Você se senta um pouco e observa o movimento de Aerília."
+  ],
+  "2": [
+   "A boca da mina sopra um ar quente e metálico.",
+   "(Em breve: as galerias profundas de Durmont.)"
+  ]
+ },
+ "grade": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTTT.........................TT",
+  "TTT..TTTTTTTTTTTTTTTTTTTT..T.EEEEEEEEEEEEEE.......T.....T.TT..TT..\"\"TTTT",
+  "TT\"\"..TTTTTTTTTTTTTTT........EEEEEEEEEEEEEE.T.....TTT....T..T.T...\"TTTTT",
+  "TT\"\"\"\"\"\"\"T\"\"\"\",T,T...T.....T.EEEEEEEEEEEEEE.T..........T..T..T..\"\"\"TTTTT",
+  "TT\"\"\"\"\"\"\",,T,,TT,,.9.......T.EEEEEEEEEEEEEE.T.......0.T.T...\"\"\"\"\"\"\"TTTTT",
+  "TT\"\"T\"\",,TT,T,,,,T...........EEEEEEEEEEEEEE.T.....T...T!..\"\"\"\"\"\"\"\"\"TTTTT",
+  "TT\"\"T\"\",,,TT,,T,T..\"\"......T.EEEEEEEEEEEEEE...............|T\"\"\"\"T\"\"TTTTT",
+  "TTT\"\"\"\",,,T,,,,,,\"\"\"\"......T.EEEEEEEEEEEEEE.T.......T.....\"T\"\"\"\"\"\"\"TTTTT",
+  "TTT\"!\".+,,T,T,,..\"\"\"\"......T.EEEEEEEEEEEEEE.T......\"..T..\"T\"\"\"\"\"\"\"\"TTTTT",
+  "TTTT.....,,T,...\"\"\"T\"........EEEEEEEEEEEEEE........\"\"\"\"\"T\"\"\"\"\"\"...TTTTTT",
+  "TTTT....b....|.T\"\"\"\"\"........EEEEEEEEEEEEEE........\"\"\"\"\"\"\"\"\"\"\"T.b.,TTTTT",
+  "TTTT..T....\"\"\"\"TT\"\"\"\"........EEEEEExxEEEEEE........\"\"\"\"\"\"\"\"\"\"......TTTTT",
+  "TTTTTT....\"\"\"\"T\"\"\"\"\"\"..::::::::::::::::::::::::::..\"T\"\"\"\"\"\"\"T.T.....TTTT",
+  "TTTT.T...\"\"\"\"\"\"\"\"\"....:l:::::::::N:::s::::::::::l:T\"\"\"\"\"\"\"\",T.T.......TT",
+  "TTTT.T..\"\"\"\"\"\"\"\"\"\"|.+.:::::::::l::::::::l:::::::::.\"\"\"\"\"\"\",,T..+...T.\"TT",
+  "TTTTT.T\"T\"\"\"\"\"\"\"\"\"\"...::::$::::::::::::::::::?::::.\"\"\"\"\"\",,,,T.......\"TT",
+  "TTTT\"\"\"\"+T\"\"\"\"\"\"\"\"\"...::::::::::$::FF::?::::::::::.\"T,,,T,,TT....TTT..TT",
+  "TTT\"\"\"T\"\"\"\"\"+\"T\"\"\"\"\"..:::::::::::::FF:::::::::::::.,,,T,,T,,..........TT",
+  "TTT\"\"\"\"\"\"\"\"...========::::::::n::::::::::n::::::::========,,..\"\"\"T\"..TTT",
+  "TTT\"...\"\"\".TT.....\"\"..s:::::::::$::::::?:::::::::s,T,,,,T,T..\"\"\"\".....TT",
+  "TT\"\".v.\"\"\"......b.....:::::N::::::::::::::::N:::::,,T,,T,....\"\"T\".8.\"\"TT",
+  "TT++...\"\"...TTT...T.TT::::::::::::::::::::::::::::...T......\"\"\"\"\"...\"\"TT",
+  "TT\"\"\"\"\"\".....TT...TT..:::KKKKKK::::::::::KKKKKK:::...T.....+\"\"\"\"\"!T\"\"TTT",
+  "TT\"\"..........T....TTT:l::::::::::::::::::::::::l:....\"\"\"\"\"\"\"\"\"TTT\"\"\"\"TT",
+  "TT....................=:::::::::::::::::::::::::=........!............TT",
+  "TT....................=...........s==,,....,....=.....................TT",
+  "TT....................=..........T.==,T....,....=.....................TT",
+  "TT.....CCCC.CCCC.CCCC.=CCCC.CCCC...==,,CCCC,CCCC=CCCC..CCCC.CCCC......TT",
+  "TT.....CCdC.CCdC.CCdC.=CCdC.CCdC...==,,CCdC%CCdC=CCdC..CCdC.CCdC......TT",
+  "TT..================================================================.TTT",
+  "TT....l....=,l,,,,,.N......l.....ll==.l,.l......l......l...=..l......TTT",
+  "TT.....T...=,,,,,,,.T..............==....................%.=......T.+TTT",
+  "TT.........=,,,,,,,................==.......&..&..;........=.........TTT",
+  "TT.........=,,,,,,,................==.&.....&....T....*....=.........TTT",
+  "TT.........=...,,,...............T.==.T....................=.........TTT",
+  "TTT........=.......................==......................=.........TTT",
+  "TTTT.......=.......................==......................=..........TT",
+  "TTTTT......=.......................==......................=..........TT",
+  "TTTTT......=........*T...........lT==.%.......*...........*=.%........TT",
+  "TTTTT......=................T....T.==....&.................=*....;....TT",
+  "TTTTT,.CCCC=CCCC.CCCC..CCCC.CCCC...==..CCCC.CCCC.CCCC..CCCC=CCCC......TT",
+  "TTTTT,.CCdC=CCdC.CCdC..CCdC.CCdC..*==..CCdC.CCdC*CCdC..CCdC=CCdC.*....TT",
+  "TTTT================================================================..TT",
+  "TTTTT.l......l......l.....Nl......s==....l......l......,,,,,,.l.......TT",
+  "TTTTT\"\"....T...................T...==....\"\"\"\"\"\"\"\"\"\"\"~~~~~~,,,\"\"\".....TTT",
+  "TTTTT\".............................==....\"\"\"\"|\"\"\"\"~~~~~~~~~~T.\"\"\"...TTTT",
+  "TTTT\"................b.\".........l.==.l..\"\"\"\"\"\"\"~~~~~~~~~~~~~..\"\"\".TTTTT",
+  "TTT\"...............T...\"\"..8...T...==....\"\"\"\"\"\"~~~~~~~~~~~~~~~~....TTTTT",
+  "TT\"\"..w......+....T.\"\"\"\"\"\".....T...==....\"\"\"\"\"~~~~~~~~~~~~~~~~~~..TTTTTT",
+  "TT\".................\"\"\"\"\"\"+\"\"\"\"....==.!.+\"\"\"\"\"~~~~~~~~~~~~~~~~~~~..TTTTT",
+  "TT....|........b....\"\"\"\"\"\"\"\"\"\"\"..T.==.T..\"\"\"\"\"~~~~~~~~~~~~~~~~~~~..TTTTT",
+  "TT....T..v...........\"\"\"\"\"\"\"\"....s.S=..+.\"\"\"\"\",~~~~~~~~~~~~~~~~~~..TTTTT",
+  "TT...!................\"\"\"\"\"\"\".w....==.N..\",,T,,,.~~~~~~~~~~~~~~~....TTTT",
+  "TTT.....T.................\"\"\"......XX...TTTT...TTT.~~~~~~~~~~~.......TTT",
+  "TT......\"\"\"\"\"\"\"\".T....T.v.\"\"\"\"\"...lXXl..TTTT.b.TTTT...~~~~~+.........\"TT",
+  "TT.....\"\"\"\"\"\"\"\"\"\".........\"\"\"\"\"....XX...TTTT...TTTTTT\"\"\".....T.......\"TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

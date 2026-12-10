@@ -1,0 +1,323 @@
+{
+ "_comentario": "Capital do Reino de Silvânia. Gerado por ferramentas/gerar_mapas_reinos.py; editável à mão.",
+ "id": "reino_floresta",
+ "nome": "Reino de Silvânia",
+ "reino": "floresta",
+ "tema": "floresta",
+ "largura": 72,
+ "altura": 60,
+ "exterior": true,
+ "chegada": [
+  35,
+  53
+ ],
+ "casas": [
+  "casa_floresta_0",
+  "casa_floresta_1",
+  "casa_floresta_2",
+  "casa_floresta_3",
+  "casa_floresta_4",
+  "casa_floresta_5"
+ ],
+ "sprites": {
+  "T": [
+   "arvore_0",
+   "arvore_1",
+   "arvore_2",
+   "arvore_2"
+  ],
+  "!": [
+   "obj_floresta_arbusto_frutas"
+  ],
+  "$": [
+   "obj_floresta_cerca"
+  ],
+  "%": [
+   "obj_floresta_cogumelo"
+  ],
+  "&": [
+   "obj_floresta_colmeia"
+  ],
+  "*": [
+   "obj_floresta_flor"
+  ],
+  "+": [
+   "obj_floresta_lanterna"
+  ],
+  "?": [
+   "obj_floresta_rocha_musgo"
+  ],
+  "|": [
+   "obj_floresta_toco"
+  ],
+  ";": [
+   "obj_floresta_tronco"
+  ]
+ },
+ "predios": {
+  "E": "escola_floresta"
+ },
+ "bloqueia": "!$%&*+?|;",
+ "sobre_agua": "",
+ "legenda": {
+  "E": "Colégio do Carvalho Ancestral",
+  "x": "porta da escola",
+  "X": "Portão dos Reinos",
+  "C": "casa",
+  "d": "porta",
+  "K": "barraca do mercado",
+  "F": "fonte",
+  "8": "pedra de mineração (melhora com a campanha)",
+  "9": "pedra de mineração (melhora com a campanha)",
+  "0": "pedra de mineração (melhora com a campanha)",
+  "!": "objeto: arbusto_frutas",
+  "$": "objeto: cerca",
+  "%": "objeto: cogumelo",
+  "&": "objeto: colmeia",
+  "*": "objeto: flor",
+  "+": "objeto: lanterna",
+  "?": "objeto: rocha_musgo",
+  "|": "objeto: toco",
+  ";": "objeto: tronco"
+ },
+ "especies_selvagens": [
+  "bosquerval",
+  "gelino",
+  "lodrako",
+  "mangrakor",
+  "marevoa",
+  "ramagal",
+  "silvanteon",
+  "ventrilho"
+ ],
+ "zonas": [
+  {
+   "nome": "Silvânia",
+   "ret": [
+    21,
+    2,
+    50,
+    27
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Silvânia",
+   "ret": [
+    4,
+    27,
+    67,
+    45
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Silvânia",
+   "ret": [
+    31,
+    46,
+    40,
+    59
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Bosque Antigo",
+   "ret": [
+    0,
+    0,
+    20,
+    26
+   ],
+   "especies": [
+    "ramagal",
+    "bosquerval",
+    "lodrako"
+   ]
+  },
+  {
+   "nome": "Trilha dos Cogumelos",
+   "ret": [
+    51,
+    0,
+    71,
+    26
+   ],
+   "especies": [
+    "ramagal",
+    "ventrilho",
+    "gelino"
+   ]
+  },
+  {
+   "nome": "Clareira do Sul",
+   "ret": [
+    0,
+    46,
+    30,
+    59
+   ],
+   "especies": [
+    "ramagal",
+    "bosquerval",
+    "marevoa"
+   ]
+  },
+  {
+   "nome": "Lago das Raízes",
+   "ret": [
+    41,
+    46,
+    71,
+    59
+   ],
+   "especies": [
+    "lodrako",
+    "mangrakor",
+    "silvanteon"
+   ]
+  }
+ ],
+ "placas": {
+  "37,15": "Colégio do Carvalho Ancestral. Bem-vindo à escola do Reino de Silvânia.",
+  "34,27": "Praça de Silvânia. Mercado, fonte e a escola logo acima.",
+  "33,53": "↓ Portão dos Reinos",
+  "22,21": "← Bosque Antigo",
+  "49,21": "→ Trilha dos Cogumelos",
+  "34,45": "↙ Clareira do Sul · ↘ Lago das Raízes"
+ },
+ "npcs": {
+  "33,15": {
+   "nome": "Prof. Silvo",
+   "sprite": "prof_silvo",
+   "falas": [
+    "{neutro}Prof. Silvo: \"Bem-vindo a Silvânia. O Colégio do Carvalho Ancestral cresceu junto com a cidade.\"",
+    "{explicando}Prof. Silvo: \"Floresta vence Neve e Pântano, mas teme Fogo e Pedra. Cuide bem do seu time.\"",
+    "{neutro}Prof. Silvo: \"Escute as árvores do Bosque Antigo. Os Místicos mais raros se escondem entre as raízes.\""
+   ]
+  },
+  "27,22": {
+   "nome": "Apicultora",
+   "sprite": "aldeao_0",
+   "falas": [
+    "Apicultora: \"As colmeias de Silvânia dão o mel que vira poção de cura. Experimente!\""
+   ]
+  },
+  "44,22": {
+   "nome": "Lenhador",
+   "sprite": "aldeao_1",
+   "falas": [
+    "Lenhador: \"Aqui só se corta tronco caído. As árvores vivas têm nome, sabia?\""
+   ]
+  },
+  "20,32": {
+   "nome": "Aluna",
+   "sprite": "aldeao_2",
+   "falas": [
+    "Aluna: \"No Colégio a gente aprende a falar com os Místicos de Floresta. Eles respondem com folhas!\""
+   ]
+  },
+  "26,45": {
+   "nome": "Mercador",
+   "sprite": "aldeao_0",
+   "falas": [
+    "Mercador: \"Selos de captura com cheiro de pinho, só aqui!\""
+   ]
+  },
+  "38,54": {
+   "nome": "Guardiã do Portão",
+   "sprite": "aldeao_2",
+   "falas": [
+    "Guardiã do Portão: \"Este é o Portão dos Reinos. Ele leva a todos os reinos que você já tem força para visitar.\"",
+    "Guardiã do Portão: \"Fique de frente para o portão e examine-o para viajar.\""
+   ]
+  }
+ },
+ "portas": {},
+ "loja": {
+  "pocao": 20,
+  "super_pocao": 60,
+  "reviver": 120,
+  "selo_cobre": 15,
+  "selo_prata": 45,
+  "selo_ouro": 120
+ },
+ "falas_portas": {
+  "x": [
+   "Colégio do Carvalho Ancestral. Lá dentro, alunos treinam com seus Místicos sob o olhar de Prof. Silvo.",
+   "(Em breve: aulas, quadro de missões e a prova do reino.)"
+  ],
+  "d": [
+   "A porta está trancada. Alguém lá dentro diz: \"Volte mais tarde, aprendiz.\""
+  ],
+  "n": [
+   "Você se senta um pouco e observa o movimento de Silvânia."
+  ],
+  "2": [
+   "A boca da mina sopra um ar quente e metálico.",
+   "(Em breve: as galerias profundas de Durmont.)"
+  ]
+ },
+ "grade": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT...................TTTTT.TTTTTTTTTTTTTTTTTT.T.......................TT",
+  "TTTTT......\"\"\"\"\"\"!\"TTTTTTT.T.EEEEEEEEEEEEEE.T......\"T\"T\"\"\"\"\"....TT....TT",
+  "TTTTT.T....\"\"\"\"\"\"\"TTTTTTTT.T.EEEEEEEEEEEEEE.T......\"T\"\"\"\"TT\"..........TT",
+  "TT!....T..\"T\"T\"\"\"\"...,,,,,...EEEEEEEEEEEEEE.T.........\"T\"\"\"\"..T..TTT..TT",
+  "TT\"....T..\"\"\"\"\"\"\"\".9,,,,,,.T.EEEEEEEEEEEEEE.........0...\"\"!\"...T....TTTT",
+  "TT\"T\"....\"T\"\"\"\"\"\"\".,.,,,,,.T.EEEEEEEEEEEEEE......................T....TT",
+  "TT\"\"\"\"\"\"\"\"!\"T\"\"\"\"\",,,,,,,,...EEEEEEEEEEEEEE.T..........T.......TT....\"TT",
+  "TT\"\"T\"\"\"?\"\"\"\"\"T\",,,!,,,,,,.T.EEEEEEEEEEEEEE.T........T...T!%.....T.\"T\"TT",
+  "TT\"\"\"\"\"\"\"T\"T\"...,T,T,,,,,,.T.EEEEEEEEEEEEEE.T......T...T!....T..\"\"\"!\"\"TT",
+  "TT\"\"\"\"\"...\"\"...T,TT,,T,,,,.T.EEEEEEEEEEEEEE..........T.T..TT......T\"\"\"TT",
+  "TT\"\"\"\"\".b.\".T...,,T,,,,,.....EEEEEEEEEEEEEE.......T|.T.T.TT.TT\".b.\"\"\"TTT",
+  "TTT\"\"\"\"...!.......TT.........EEEEEExxEEEEEE..........T.......\"\"...\"%TTTT",
+  "TTTTT\"\"\"\"..TT.T.TT.....::::::::::::::::::::::::::......|....\"\"\"\"\"\"\"TTTTT",
+  "TTTTT,,,,,?,?T..T.....:+:::::::::N:::s::::::::::+:......\"\"\"\"\"\"\"\"\"\"\"TTTTT",
+  "TTTTT,TT,,,,,.........:::::::::+::::::::+:::::::::.....\"\"\"T\"\"\"\"\"\"\",TTTTT",
+  "TTTTTT,,,,T,,.\"TT\"\"..T::::*::::::::::::::::::*::::.T..\"\"\"\"\"\"\"\"\"\",,,TTTTT",
+  "TTTTT,,T,T,,,T\"\"\"\"\"\"\".::::::::::*::FF::*::::::::::TT.%\"\"\"\"\"\"\"\"\",,TTTTTTT",
+  "TTTTT,,,,,,T,\"\"\"\"\"\"\"\".:::::::::::::FF:::::::::::::...\"\"\"\"TT\"\"\"\",,,TTTTTT",
+  "TTTTTT,T,%T,T\"========::::::::n::::::::::n::::::::========\"\"\"\",,T,TTTTTT",
+  "TTTT..,,,,,\"T\"\"...\"\"\".s:::::::::*::::::*:::::::::s.\"\"\"\"%\"\"\",,,,,,.,.TTTT",
+  "TTTT.v,\"\"?\"\"\"\"\".b.\"\"\".:::::N::::::::::::::::N:::::.T\"\"\"\"..,,T,T,,,8.TTTT",
+  "TTTT...\"\"\"\"\"\"\"\"...\"\"\".::::::::::::::::::::::::::::.\"T\"\"\".T,,,T,T,,,.TTTT",
+  "TTTT.\"\"\"\"\"\"\"\"\"...T\"T\".:::KKKKKK::::::::::KKKKKK:::.\"\"\"\"..T..,T,T..\"TTTTT",
+  "TTT.\"!\"\"\"\"\"\"?\"\"...\"\"\".:+::::::::::::::::::::::::+:.\"T\".T....T.....\"T\".TT",
+  "TT....................=:::::::::::::::::::::::::=,,,,,,,..............TT",
+  "TT....................=...........s==...........=....,,...............TT",
+  "TT%...................=..........T.==.T.........=....,,...............TT",
+  "TT.....CCCC.CCCC.CCCC.=CCCC.CCCC...==..CCCC.CCCC=CCCC,,CCCC.CCCC......TT",
+  "TT....&CCdC.CCdC.CCdC.=CCdC.CCdC...==..CCdC.CCdC=CCdC;,CCdC.CCdC......TT",
+  "TT..================================================================..TT",
+  "TT....+....=.+......N......+.....++==.+..+..,,,,+,,,,,.+...=..+.......TT",
+  "TT........;=...T.........;.........==.......,,,,,,,,,.T$$T.=...;......TT",
+  "TT....;....=......;................==.....;...,;,;.........=..........TT",
+  "TT..T.;....=..&...&.......;...;....==............;.;.......=....;.....TT",
+  "TT.........=.....................T.==.T....................=..........TT",
+  "TT.........=....................,,,==,.....................=..........TT",
+  "TT.........=..................,,,,,==,,....................=..........TT",
+  "TT.........=..................,,,,,==,,,...................=..........TT",
+  "TT|........=;&...$......$..T.;..,+T==,+.......$$&........T.=..........TT",
+  "TT...T.....=...............;..$.,,,==,,..&.................=..........TT",
+  "TT.....CCCC=CCCC.CCCC..CCCC.CCCC,,,==,.CCCC.CCCC.CCCC..CCCC=CCCC......TT",
+  "TT.....CCdC=CCdC&CCdC..CCdC.CCdC,,,==..CCdC.CCdC.CCdC..CCdC=CCdC.....TTT",
+  "TT..================================================================TTTT",
+  "TT....+,,,,,,+......+.....N+......s==....+......+......+......+.....TTTT",
+  "TTTT\"\"\"\"\"\"?\"\"\"\"\"\"\"\"..............?.==?.....\"\"\"\"\"\"\"\"\"\"\"\"%\"\"\"\"\"\"\"\"\"\"\"\"TTTT",
+  "TTTT\"\"\"\"\"\"\"\"\"\"\"\".................%.==..T...\"\"\"\"\"\"\"\"\"\"~~~~~~~~~\"\"\"...TTTT",
+  "TTTT\"\"\"\"\"\"\"\"\"\".T.....b...........+.==.+.....\"\"\"\"\"\"\"~~~~~~~~~~~~.....TTTT",
+  "TTTT\"...\"\"\"\"%..............8..\"....==.......\"\"\"\"\"~~~~~~~~~~~~~~~....TTTT",
+  "TTTT\".w.\"\"\"\"\".........%......\"\"....==......\"?\"\"\"~~~~~~~~~~~~~~~~~T...TTT",
+  "TTTT\"...\"\"\"\"................\"\"\"....==......\"\"\"\"~~~~~~~~~~~~~~~~~~....TTT",
+  "TTTT\"\"\"\"...\"...b...%T....%.\"\"\"\"|.T.==.T..%\"\"\"\"\"~~~~~~~~~~~~~~~~~~.T..TTT",
+  "TTT\"\"\"\"\".v...............T.\"\"....s.S=....\"\"\"\"\"\"~~~~~~~~~~~~~~~~~~....TTT",
+  "TTT\"\"\"\"T...................\"\".w....==.N..\"\"\"\"\"\"?~~~~~~~~~~~~~~~.....TTTT",
+  "TTTT|...............?......\"\"......XX....\"\"\"...\"T~~~~~~~~~~~~........TTT",
+  "TTTT.......T............v.\"\"\"\"\"...+XX+...\"\"\".b.TTTT~~~~~~TTTT........TTT",
+  "TTTTTT............\"\"\"\"\"...\"\"\"\"\"....XX....\"\"\"...TTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

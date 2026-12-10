@@ -37,6 +37,7 @@ var _borboletas: Array = []
 var _minimapa_img: Image
 var _minimapa_tex: ImageTexture
 var _cores_mini := {}
+var _mini_chao: Image
 
 # interface
 var mundo_cv: Control
@@ -82,12 +83,14 @@ func _ready() -> void:
 
 # ================================================================ mapas
 
-func _entrar_mapa(id: String, onde: Vector2i) -> void:
+func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 	_comp_vis = Vector2.INF
 	if mapa:
 		_salvar_estado_mundo()
 	mapa = Mapa.carregar(id)
 	jogador.mundo.mapa = mapa.id
+	if na_chegada and mapa.chegada != Vector2i(-1, -1):
+		onde = mapa.chegada
 	if not mapa.passavel(onde):
 		var s: Array[Vector2i] = mapa.encontrar("S")
 		onde = s[0] if not s.is_empty() else Vector2i(mapa.largura / 2, mapa.altura / 2)
@@ -126,11 +129,14 @@ func _carregar_estado_mundo() -> void:
 							revelado[y * mapa.largura + x] = 1
 	pedras.clear()
 	var agora := Time.get_unix_time_from_system()
-	for c in mapa.encontrar("w") + mapa.encontrar("v"):
-		var p := PedraMineracao.criar("branca" if mapa.tile(c) == "w" else "verde")
+	var cels_pedra: Array[Vector2i] = []
+	for letra in PEDRA_LETRA:
+		cels_pedra.append_array(mapa.encontrar(letra))
+	for c in cels_pedra:
+		var p := PedraMineracao.criar(_tipo_pedra(mapa.tile(c)))
 		var k := _k(c)
-		if jogador.mundo.pedras.has(k):
-			var d: Dictionary = jogador.mundo.pedras[k]
+		if jogador.mundo.pedras.has(_ks(c)):
+			var d: Dictionary = jogador.mundo.pedras[_ks(c)]
 			p.batidas_restantes = int(d.batidas)
 			var falta := float(d.pronta_em) - agora
 			if falta > 0:
@@ -149,7 +155,8 @@ func _salvar_estado_mundo() -> void:
 	var agora := Time.get_unix_time_from_system()
 	for k in pedras:
 		var p: PedraMineracao = pedras[k]
-		jogador.mundo.pedras[k] = {"batidas": p.batidas_restantes, "pronta_em": agora + p.recarga_restante}
+		var pk: PackedStringArray = String(k).split(",")
+		jogador.mundo.pedras[_ks(Vector2i(int(pk[0]), int(pk[1])))] = {"batidas": p.batidas_restantes, "pronta_em": agora + p.recarga_restante}
 
 
 func salvar() -> void:
@@ -160,6 +167,28 @@ func salvar() -> void:
 
 func _k(c: Vector2i) -> String:
 	return "%d,%d" % [c.x, c.y]
+
+
+## Chave salva no jogo: o reino inicial guarda só "x,y" (saves antigos); os outros mapas, "mapa:x,y".
+func _ks(c: Vector2i) -> String:
+	return _k(c) if mapa.id == "reino_inicial" else "%s:%d,%d" % [mapa.id, c.x, c.y]
+
+
+## Letra da grade -> tipo de pedra de mineração.
+const PEDRA_LETRA := {"w": "branca", "v": "verde", "8": "azul", "9": "vermelha", "0": "amarela"}
+
+
+## Nos reinos, as pedras "8", "9" e "0" melhoram conforme o reino fica mais
+## adiante na campanha do jogador (do 1º ao 7º reino da ordem dele).
+func _tipo_pedra(letra: String) -> String:
+	if mapa.reino == "" or not letra in "890":
+		return PEDRA_LETRA[letra]
+	if not Dados.reinos.nemesis.has(jogador.elemento_inicial):
+		return "azul"
+	var etapa := Campanha.ordem_reinos(jogador.elemento_inicial).find(mapa.reino) + 1
+	var escada := ["verde", "azul", "azul", "vermelha", "vermelha", "amarela", "amarela"]
+	var deslocamento: int = {"8": 0, "9": 1, "0": 2}[letra]
+	return escada[clampi(etapa - 1 + deslocamento - 1, 0, 6)] if etapa > 0 else "verde"
 
 
 # ================================================================ arte: chão
@@ -173,7 +202,10 @@ func _textura(nome: String) -> Texture2D:
 
 func _montar_chao() -> void:
 	var info = JSON.parse_string(FileAccess.get_file_as_string(ARTE + "chao.json"))
-	var atlas: Image = (load(ARTE + "chao.png") as Texture2D).get_image()
+	var arq := ARTE + "chao.png"
+	if mapa.tema != "" and ResourceLoader.exists(ARTE + "chao_%s.png" % mapa.tema):
+		arq = ARTE + "chao_%s.png" % mapa.tema
+	var atlas: Image = (load(arq) as Texture2D).get_image()
 	if atlas.is_compressed():
 		atlas.decompress()
 	atlas.convert(Image.FORMAT_RGBA8)
@@ -187,6 +219,10 @@ func _montar_chao() -> void:
 				var esc := _tile_chao(c, quadro, tiles)
 				img.blit_rect(atlas, Rect2i(int(esc[0]) * 16, int(esc[1]) * 16, 16, 16), Vector2i(x * 16, y * 16))
 		_chao.append(ImageTexture.create_from_image(img))
+		if quadro == 0:
+			# cores do minimapa: a média de cada tile do chão do próprio reino
+			_mini_chao = img.duplicate()
+			_mini_chao.resize(mapa.largura, mapa.altura, Image.INTERPOLATE_LANCZOS)
 
 
 func _mascara(c: Vector2i, iguais: String) -> int:
@@ -248,6 +284,12 @@ const SPRITE_PREDIO := {
 	"H": "casa_jogador", "M": "torre_ozne", "G": "salao_guilda", "E": "academia_arcana", "1": "mina_entrada", "3": "templo_ruina", "Z": "biblioteca", "J": "santuario", "V": "arena",
 	"F": "fonte", "X": "portao", "U": "estatua",
 }
+## Objetos dos reinos que brilham (parte do nome -> cor da luz).
+const LUZ_OBJ := {
+	"lanterna": Color(1, 0.82, 0.45, 0.22), "tocha": Color(1, 0.7, 0.35, 0.24), "braseiro": Color(1, 0.55, 0.25, 0.26),
+	"fogueira": Color(1, 0.6, 0.3, 0.26), "fenda_lava": Color(1, 0.45, 0.15, 0.22), "cristal": Color(0.65, 0.8, 1.0, 0.22),
+	"caldeirao": Color(0.55, 1.0, 0.55, 0.16),
+}
 const SPRITE_PREDIO_INT := {"L": "cama", "t": "mesa", "g": "tapete"}
 
 
@@ -260,7 +302,9 @@ func _montar_objetos() -> void:
 		regioes["C"] = ""
 		regioes["I"] = ""
 		regioes["K"] = ""
-	var simples := SPRITE_1 if mapa.exterior else SPRITE_1_INT
+	regioes.merge(mapa.predios, true)
+	var simples: Dictionary = (SPRITE_1 if mapa.exterior else SPRITE_1_INT).duplicate()
+	simples.merge(mapa.sprites, true)
 	for y in mapa.altura:
 		for x in mapa.largura:
 			var c := Vector2i(x, y)
@@ -274,7 +318,8 @@ func _montar_objetos() -> void:
 				var h := absi(hash(r.position))
 				match t:
 					"C":
-						nome = ["casa_vermelha", "casa_verde", "casa_azul"][h % 3]
+						var lista_casas: Array = mapa.casas if not mapa.casas.is_empty() else ["casa_vermelha", "casa_verde", "casa_azul"]
+						nome = lista_casas[(r.position.x * 7 + r.position.y * 13) % lista_casas.size()]
 					"I":
 						nome = ["sobrado_0", "sobrado_1"][h % 2]
 					"K":
@@ -290,6 +335,12 @@ func _montar_objetos() -> void:
 					_luzes.append({"p": (Vector2(c) + Vector2(0.5, -0.6)) * T, "r": T * 1.6, "cor": Color(1, 0.85, 0.45, 0.22)})
 				if t == "c":
 					_luzes.append({"p": (Vector2(c) + Vector2(0.5, 0.2)) * T, "r": T * 1.8, "cor": Color(0.7, 0.6, 1.0, 0.25)})
+				var nome_obj: String = lista[h2 % lista.size()]
+				if nome_obj.begins_with("obj_"):
+					for chave in LUZ_OBJ:
+						if chave in nome_obj:
+							_luzes.append({"p": (Vector2(c) + Vector2(0.5, 0.1)) * T, "r": T * 1.7, "cor": LUZ_OBJ[chave]})
+							break
 	# borboletas e vaga-lumes
 	_borboletas.clear()
 	if mapa.exterior:
@@ -362,8 +413,18 @@ func _montar_minimapa() -> void:
 
 func _pintar_mini(c: Vector2i) -> void:
 	var t := mapa.tile(c)
-	var cor: Color = _cores_mini.get(t, Color("#d9d2c0") if t in "HCMGZJVIKFX" else _cores_mini.get(mapa.chao_de(c), Color("#6fbf62")))
-	if t in "wv":
+	var cor: Color
+	if t in "HCMGZJVIKFXE13" or mapa.predios.has(t):
+		cor = Color("#d9d2c0")
+	elif _cores_mini.has(t) and not mapa.sprites.has(t) and (mapa.tema == "" or t in "TPY"):
+		cor = _cores_mini[t]
+	elif _mini_chao and mapa.exterior:
+		cor = _mini_chao.get_pixelv(c)
+		if not mapa.passavel(c):
+			cor = cor.darkened(0.35)
+	else:
+		cor = _cores_mini.get(mapa.chao_de(c), Color("#6fbf62"))
+	if PEDRA_LETRA.has(t):
 		cor = Color("#e8f4ff")
 	_minimapa_img.set_pixelv(c, cor)
 
@@ -742,20 +803,20 @@ func _texto_dica(f: Vector2i) -> String:
 				return "[E] Examinar"
 		return ""
 	match t:
-		"w", "v":
+		"w", "v", "8", "9", "0":
 			var p: PedraMineracao = pedras.get(_k(f))
 			if p == null:
 				return ""
 			return ("[E] Minerar %s (%d batidas)" % [p.dados().nome, p.batidas_restantes]) if not p.esgotada() else "Pedra esgotada: renasce em %ds" % int(p.recarga_restante)
 		"b":
-			var pronta := float(jogador.mundo.arbustos.get(_k(f), 0)) <= Time.get_unix_time_from_system()
+			var pronta := float(jogador.mundo.arbustos.get(_ks(f), 0)) <= Time.get_unix_time_from_system()
 			return "[E] Coletar no arbusto" if pronta else "Arbusto vazio: volte mais tarde"
 		"O":
 			return "[E] Falar com Ozne"
 		"N":
 			return "[E] Conversar com %s" % mapa.npcs.get(_k(f), {}).get("nome", "aldeão")
 		"X":
-			return "[E] Examinar o Portão Selado"
+			return "[E] Usar o Portão dos Reinos"
 		"s":
 			return "[E] Ler a placa"
 		"K":
@@ -798,7 +859,7 @@ func interagir(c: Vector2i) -> void:
 				_dialogo(["Os cristais zumbem baixinho quando você se aproxima. Parecem reagir à sua Percepção."])
 		return
 	match t:
-		"w", "v":
+		"w", "v", "8", "9", "0":
 			var p: PedraMineracao = pedras[_k(c)]
 			if p.esgotada():
 				_toast("Esta pedra está esgotada. Renasce em %d s." % int(p.recarga_restante), Tema.TEXTO_SUAVE)
@@ -815,7 +876,7 @@ func interagir(c: Vector2i) -> void:
 		"s":
 			_dialogo([String(mapa.placas.get(_k(c), "A placa está apagada pelo tempo."))])
 		"X":
-			_dialogo(["Um portão antigo, selado por runas que pulsam devagar.", "Ozne: \"Este caminho leva aos outros reinos. Ele só se abrirá para um mago mais forte… por enquanto.\""])
+			abrir_viagem()
 		"K":
 			abrir_loja()
 		"j":
@@ -859,12 +920,12 @@ func _processar_mineracao(dt: float) -> void:
 
 func _coletar(c: Vector2i) -> void:
 	var agora := Time.get_unix_time_from_system()
-	if float(jogador.mundo.arbustos.get(_k(c), 0)) > agora:
+	if float(jogador.mundo.arbustos.get(_ks(c), 0)) > agora:
 		_toast("O arbusto ainda está se recuperando.", Tema.TEXTO_SUAVE)
 		return
 	Missoes.garantir()
 	var cfg: Dictionary = Missoes.dados.coleta
-	jogador.mundo.arbustos[_k(c)] = agora + float(cfg.recarga)
+	jogador.mundo.arbustos[_ks(c)] = agora + float(cfg.recarga)
 	var ganhos: Array = []
 	for it in cfg.drops:
 		var q := rng.randi_range(int(cfg.drops[it][0]), int(cfg.drops[it][1]))
@@ -1286,6 +1347,139 @@ func abrir_loja() -> void:
 	_abrir_modal(raiz)
 
 
+# ================================================================ viagem entre reinos
+
+## Destinos do Portão dos Reinos: o Reino de Ozne e os 7 reinos na ordem da campanha.
+func _destinos_viagem() -> Array:
+	var r := [{"id": "reino_inicial", "tema": "", "nome": "Reino de Ozne", "sub": "Cidade de Ozne · Academia Arcana", "nivel": 1, "aberto": true}]
+	var ordem: Array = Campanha.ordem_reinos(jogador.elemento_inicial) if Dados.reinos.nemesis.has(jogador.elemento_inicial) else Dados.reinos.reinos.keys()
+	var niveis: Array = Dados.reinos.get("viagem", {}).get("niveis", [1, 5, 10, 16, 23, 31, 40])
+	for i in ordem.size():
+		var tema: String = ordem[i]
+		var info: Dictionary = Dados.reinos.reinos[tema]
+		var nv := int(niveis[mini(i, niveis.size() - 1)])
+		var aberto := jogador.nivel >= nv or i <= jogador.reinos_conquistados.size()
+		r.append({"id": "reino_" + tema, "tema": tema, "nome": info.nome, "nivel": nv, "aberto": aberto, "etapa": i + 1,
+			"sub": "%s · %s" % [Dados.nome_elemento(tema), info.get("escola", "")]})
+	return r
+
+
+func abrir_viagem() -> void:
+	if bloqueado:
+		return
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var fundo := ColorRect.new()
+	fundo.color = Color(0.02, 0.01, 0.06, 0.82)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.add_child(fundo)
+	var p := PanelContainer.new()
+	p.position = Vector2(34, 22)
+	p.size = Vector2(1212, 636)
+	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 18, Tema.OURO, 2, 18))
+	raiz.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	p.add_child(v)
+	v.add_child(Tema.label("Portão dos Reinos", 30, Tema.OURO, true))
+	v.add_child(Tema.label("As runas se acendem. Escolha para onde viajar. Os reinos abrem conforme você sobe de nível na sua campanha.", 15, Tema.TEXTO_SUAVE))
+	var grade := GridContainer.new()
+	grade.columns = 4
+	grade.add_theme_constant_override("h_separation", 12)
+	grade.add_theme_constant_override("v_separation", 12)
+	v.add_child(grade)
+	for d in _destinos_viagem():
+		grade.add_child(_cartao_destino(d, raiz))
+	_abrir_modal(raiz)
+
+
+func _cartao_destino(d: Dictionary, raiz: Control) -> Control:
+	var aqui: bool = mapa.id == d.id
+	var cor: Color = Tema.cor_elemento(d.tema) if d.tema != "" else Tema.OURO
+	var cartao := PanelContainer.new()
+	cartao.custom_minimum_size = Vector2(285, 262)
+	cartao.add_theme_stylebox_override("panel", Tema.caixa(Color(0.08, 0.06, 0.16), 12, cor if d.aberto else Color(0.3, 0.28, 0.4), 2, 8))
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	cartao.add_child(v)
+	var img := TextureRect.new()
+	img.custom_minimum_size = Vector2(269, 151)
+	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	img.texture = _imagem_reino(d.tema)
+	if not d.aberto:
+		img.modulate = Color(0.32, 0.3, 0.42)
+	v.add_child(img)
+	var titulo := Tema.label(("%d. " % d.etapa if d.has("etapa") else "") + String(d.nome), 18, cor.lightened(0.3) if d.aberto else Tema.TEXTO_SUAVE, true)
+	v.add_child(titulo)
+	var sub := Tema.label(d.sub, 13, Tema.TEXTO_SUAVE)
+	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	sub.custom_minimum_size = Vector2(269, 0)
+	v.add_child(sub)
+	if aqui:
+		v.add_child(Tema.label("Você está aqui", 15, Tema.BOM))
+	elif d.aberto:
+		v.add_child(Tema.botao("Viajar", func(): _fechar_modal(raiz); _viajar(d), true))
+	else:
+		v.add_child(Tema.label("Abre no nível %d de mago" % d.nivel, 15, Tema.RUIM))
+	return cartao
+
+
+func _imagem_reino(tema: String) -> Texture2D:
+	for nome in ["vista_" + tema, "cidade_" + tema, tema + "_conceito"] if tema != "" else []:
+		var arq := "res://arte/reinos/%s.png" % nome
+		if ResourceLoader.exists(arq):
+			return load(arq)
+	return load("res://arte/batalha/inicial.png") if ResourceLoader.exists("res://arte/batalha/inicial.png") else null
+
+
+## Tela de chegada: a vista 3D do reino, o nome e a escola; depois entra no mapa.
+func _viajar(d: Dictionary) -> void:
+	bloqueado = true
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
+	var tela := Control.new()
+	tela.set_anchors_preset(Control.PRESET_FULL_RECT)
+	tela.modulate.a = 0.0
+	camada_modal.add_child(tela)
+	var preto := ColorRect.new()
+	preto.color = Color.BLACK
+	preto.set_anchors_preset(Control.PRESET_FULL_RECT)
+	tela.add_child(preto)
+	var img := TextureRect.new()
+	img.set_anchors_preset(Control.PRESET_FULL_RECT)
+	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	img.texture = _imagem_reino(d.tema)
+	img.pivot_offset = Vector2(640, 360)
+	tela.add_child(img)
+	var faixa := ColorRect.new()
+	faixa.color = Color(0, 0, 0, 0.62)
+	faixa.position = Vector2(0, 540)
+	faixa.size = Vector2(1280, 180)
+	tela.add_child(faixa)
+	var cor: Color = Tema.cor_elemento(d.tema) if d.tema != "" else Tema.OURO
+	var nome := Tema.label(d.nome, 46, cor.lightened(0.35), true)
+	nome.position = Vector2(60, 560)
+	tela.add_child(nome)
+	var sub := Tema.label(d.sub, 20, Tema.TEXTO)
+	sub.position = Vector2(64, 630)
+	tela.add_child(sub)
+	var tw := create_tween()
+	tw.tween_property(tela, "modulate:a", 1.0, 0.6)
+	tw.parallel().tween_property(img, "scale", Vector2(1.06, 1.06), 3.4).from(Vector2.ONE)
+	tw.tween_interval(2.0)
+	tw.tween_callback(func():
+		_entrar_mapa(d.id, Vector2i(-1, -1), true)
+		jogador.diario["viagens"] = int(jogador.diario.get("viagens", 0)) + 1
+		salvar())
+	tw.tween_property(tela, "modulate:a", 0.0, 0.8)
+	tw.tween_callback(func():
+		tela.queue_free()
+		camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bloqueado = false
+		_atualizar_hud())
+
+
 func _painel_texto(titulo: String, linhas: Array) -> Control:
 	var raiz := Control.new()
 	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -1362,7 +1556,7 @@ func _desenhar_mundo() -> void:
 			"pedra":
 				_desenhar_pedra(c, o.cel)
 			"arbusto":
-				var pronto := float(jogador.mundo.arbustos.get(_k(o.cel), 0)) <= Time.get_unix_time_from_system()
+				var pronto := float(jogador.mundo.arbustos.get(_ks(o.cel), 0)) <= Time.get_unix_time_from_system()
 				_desenhar_sprite_cel(c, "arbusto" if pronto else "arbusto_vazio", o.cel)
 			_:
 				if o.tipo in "TPY":
@@ -1373,7 +1567,9 @@ func _desenhar_mundo() -> void:
 					c.draw_texture_rect(o.tex, Rect2(o.rect.position - camera, o.rect.size), false)
 	# grama alta por cima dos pés do jogador
 	if mapa.exterior and mapa.tile(pos) == "\"" and pos_vis.distance_to(Vector2(pos)) < 0.5:
-		var frente := _textura("grama_alta_frente")
+		var frente := _textura("grama_alta_frente_" + mapa.tema) if mapa.tema != "" else null
+		if frente == null:
+			frente = _textura("grama_alta_frente")
 		if frente:
 			c.draw_texture_rect(frente, Rect2(Vector2(pos) * T - camera, Vector2(T, T)), false)
 	# alvo do clique
@@ -1402,7 +1598,7 @@ func _desenhar_sprite_cel(c: Control, nome: String, cel: Vector2i, mod := Color.
 
 func _desenhar_pedra(c: Control, cel: Vector2i) -> void:
 	var p: PedraMineracao = pedras.get(_k(cel))
-	var nome := "pedra_branca" if mapa.tile(cel) == "w" else "pedra_verde"
+	var nome := "pedra_" + (p.tipo if p else String(PEDRA_LETRA.get(mapa.tile(cel), "branca")))
 	if p and p.esgotada():
 		_desenhar_sprite_cel(c, "rocha", cel, Color(0.6, 0.6, 0.68, 0.9))
 		return

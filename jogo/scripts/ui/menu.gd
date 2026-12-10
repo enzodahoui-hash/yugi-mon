@@ -429,7 +429,7 @@ func _selecionar(id: String) -> void:
 	var ordem := Campanha.ordem_reinos(el)
 	var nomes := []
 	for r in ordem:
-		nomes.append(Dados.reinos.reinos[r].nome.replace("Reino ", "").replace("do ", "").replace("da ", ""))
+		nomes.append("%s (%s)" % [Dados.reinos.reinos[r].get("capital", Dados.nome_elemento(r)), Dados.nome_elemento(r)])
 	var linha := [id]
 	var x := id
 	while Dados.especies[x].has("evolucao"):

@@ -1,0 +1,322 @@
+{
+ "_comentario": "Capital do Reino de Brumávia. Gerado por ferramentas/gerar_mapas_reinos.py; editável à mão.",
+ "id": "reino_pantano",
+ "nome": "Reino de Brumávia",
+ "reino": "pantano",
+ "tema": "pantano",
+ "largura": 72,
+ "altura": 60,
+ "exterior": true,
+ "chegada": [
+  35,
+  53
+ ],
+ "casas": [
+  "casa_pantano_0",
+  "casa_pantano_1",
+  "casa_pantano_2",
+  "casa_pantano_3",
+  "casa_pantano_4",
+  "casa_pantano_5"
+ ],
+ "sprites": {
+  "T": [
+   "arvore_2",
+   "arvore_1",
+   "obj_pantano_toco"
+  ],
+  "!": [
+   "obj_pantano_caldeirao"
+  ],
+  "$": [
+   "obj_pantano_canoa"
+  ],
+  "%": [
+   "obj_pantano_lanterna"
+  ],
+  "&": [
+   "obj_pantano_lotus"
+  ],
+  "*": [
+   "obj_pantano_pier"
+  ],
+  "+": [
+   "obj_pantano_rocha_musgo"
+  ],
+  "?": [
+   "obj_pantano_taboa"
+  ],
+  "|": [
+   "obj_pantano_toco"
+  ],
+  ";": [
+   "obj_pantano_vitoria_regia"
+  ]
+ },
+ "predios": {
+  "E": "escola_pantano"
+ },
+ "bloqueia": "!$%&*+?|;",
+ "sobre_agua": "$&*;",
+ "legenda": {
+  "E": "Escola das Brumas",
+  "x": "porta da escola",
+  "X": "Portão dos Reinos",
+  "C": "casa",
+  "d": "porta",
+  "K": "barraca do mercado",
+  "F": "fonte",
+  "8": "pedra de mineração (melhora com a campanha)",
+  "9": "pedra de mineração (melhora com a campanha)",
+  "0": "pedra de mineração (melhora com a campanha)",
+  "!": "objeto: caldeirao",
+  "$": "objeto: canoa",
+  "%": "objeto: lanterna",
+  "&": "objeto: lotus",
+  "*": "objeto: pier",
+  "+": "objeto: rocha_musgo",
+  "?": "objeto: taboa",
+  "|": "objeto: toco",
+  ";": "objeto: vitoria_regia"
+ },
+ "especies_selvagens": [
+  "gelino",
+  "lodrako",
+  "lodrasco",
+  "mangrakor",
+  "marevoa",
+  "monturrak",
+  "ramagal",
+  "ventrilho"
+ ],
+ "zonas": [
+  {
+   "nome": "Brumávia",
+   "ret": [
+    21,
+    2,
+    50,
+    27
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Brumávia",
+   "ret": [
+    4,
+    27,
+    67,
+    45
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Brumávia",
+   "ret": [
+    31,
+    46,
+    40,
+    59
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Mangue das Névoas",
+   "ret": [
+    0,
+    0,
+    20,
+    26
+   ],
+   "especies": [
+    "lodrako",
+    "ramagal",
+    "marevoa"
+   ]
+  },
+  {
+   "nome": "Charco Leste",
+   "ret": [
+    51,
+    0,
+    71,
+    26
+   ],
+   "especies": [
+    "lodrako",
+    "lodrasco",
+    "ventrilho"
+   ]
+  },
+  {
+   "nome": "Brejo do Sul",
+   "ret": [
+    0,
+    46,
+    30,
+    59
+   ],
+   "especies": [
+    "lodrako",
+    "lodrasco",
+    "gelino"
+   ]
+  },
+  {
+   "nome": "Margem dos Canais",
+   "ret": [
+    41,
+    46,
+    71,
+    59
+   ],
+   "especies": [
+    "lodrasco",
+    "mangrakor",
+    "monturrak"
+   ]
+  }
+ ],
+ "placas": {
+  "37,15": "Escola das Brumas. Bem-vindo à escola do Reino de Brumávia.",
+  "34,27": "Praça de Brumávia. Mercado, fonte e a escola logo acima.",
+  "33,53": "↓ Portão dos Reinos",
+  "22,21": "← Mangue das Névoas",
+  "49,21": "→ Charco Leste",
+  "34,45": "↙ Brejo do Sul · ↘ Margem dos Canais"
+ },
+ "npcs": {
+  "33,15": {
+   "nome": "Prof. Lodo",
+   "sprite": "prof_lodo",
+   "falas": [
+    "{neutro}Prof. Lodo: \"Hehe, bem-vindo a Brumávia! A Escola das Brumas fica lá no alto, entre as raízes.\"",
+    "{explicando}Prof. Lodo: \"Pântano vence Vento e Água. Fuja de Floresta e Neve, que eles nos secam.\"",
+    "{neutro}Prof. Lodo: \"Não tenha medo da névoa. Quase nada que borbulha por aqui morde... quase.\""
+   ]
+  },
+  "27,22": {
+   "nome": "Herborista",
+   "sprite": "aldeao_0",
+   "falas": [
+    "Herborista: \"Cada caldeirão de Brumávia tem uma receita diferente. O meu cura até tosse de Místico!\""
+   ]
+  },
+  "44,22": {
+   "nome": "Barqueiro",
+   "sprite": "aldeao_1",
+   "falas": [
+    "Barqueiro: \"Canoa é o melhor jeito de cruzar os canais. As pontes rangem, mas aguentam.\""
+   ]
+  },
+  "20,32": {
+   "nome": "Aluna",
+   "sprite": "aldeao_2",
+   "falas": [
+    "Aluna: \"Na Escola das Brumas a primeira lição é se perder na névoa... e achar o caminho de volta.\""
+   ]
+  },
+  "26,45": {
+   "nome": "Mercador",
+   "sprite": "aldeao_0",
+   "falas": [
+    "Mercador: \"Selos à prova d'água! Indispensáveis no brejo.\""
+   ]
+  },
+  "38,54": {
+   "nome": "Guardiã do Portão",
+   "sprite": "aldeao_2",
+   "falas": [
+    "Guardiã do Portão: \"Este é o Portão dos Reinos. Ele leva a todos os reinos que você já tem força para visitar.\"",
+    "Guardiã do Portão: \"Fique de frente para o portão e examine-o para viajar.\""
+   ]
+  }
+ },
+ "portas": {},
+ "loja": {
+  "pocao": 20,
+  "super_pocao": 60,
+  "reviver": 120,
+  "selo_cobre": 15,
+  "selo_prata": 45,
+  "selo_ouro": 120
+ },
+ "falas_portas": {
+  "x": [
+   "Escola das Brumas. Lá dentro, alunos treinam com seus Místicos sob o olhar de Prof. Lodo.",
+   "(Em breve: aulas, quadro de missões e a prova do reino.)"
+  ],
+  "d": [
+   "A porta está trancada. Alguém lá dentro diz: \"Volte mais tarde, aprendiz.\""
+  ],
+  "n": [
+   "Você se senta um pouco e observa o movimento de Brumávia."
+  ],
+  "2": [
+   "A boca da mina sopra um ar quente e metálico.",
+   "(Em breve: as galerias profundas de Durmont.)"
+  ]
+ },
+ "grade": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TT...TTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTTTTT....................TTTTTTT",
+  "TT\"\"\"TTTTTTTTTTTTTTTTTT......EEEEEEEEEEEEEE............T.T..\"\"\"\"\".TTTTTT",
+  "TTTTTTTTTTTTTTTTTTTT.......T.EEEEEEEEEEEEEE.T.....T+......\"\"\"\"\"T\"?..TTTT",
+  "TTTTT\"\"....T.?..T..........T.EEEEEEEEEEEEEE.T...........T.\"\"?\"\"\"\"\"\".TTTT",
+  "TTTTT\"\".TT..T....T.9.........EEEEEEEEEEEEEE.T.......0.+T.\"\"\"\"\"\"\"\"\"\"\"TTTT",
+  "TTTTT\",........T...........T.EEEEEEEEEEEEEE.T...........\"\"\"\"\"\"\"\"T\"\"\"\"TTT",
+  "TTTTT,,..T.....T.............EEEEEEEEEEEEEE.T.......T\"\"\"\"\"\"\"T\"T\"\"\"\"\"\"\"TT",
+  "TTTTT,,.....T.TT....\"........EEEEEEEEEEEEEE.T......\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"T\"TT",
+  "TTTTT,,T..+.....TT..\"......T.EEEEEEEEEEEEEE.T......\"\"\"T\"\"\"\",,,,\"\"\"\"T\"\"TT",
+  "TTTTT,....\"T...T...\"\"......T.EEEEEEEEEEEEEE........\"\"\"\"\"\"\"\",,,,,..\"\"\".TT",
+  "TTTTTT..b.\"\"T....\"T\"\"........EEEEEEEEEEEEEE........T\"\"\"\"\"\"\",,,,,b.....TT",
+  "TTTTT......\"\"\"\"\"T\"\"\"\"........EEEEEExxEEEEEE........\"TT\"\"\"\"\"\",,,...T.T.TT",
+  "TTTTT...T..\"\"\"T\"\"\"TT\"..::::::::::::::::::::::::::..\"\"\"\"\"\"\"\"\"\",.T.T...TTT",
+  "TTT.....T...\"\"\"\"\"\"\"\"\".:%:::::::::N:::s::::::::::%:.\".....\"\"\"\"..TT...TTTT",
+  "TT\"\"\"\".....\"\"\"\"T\"\"\"\"\".:::::::::%::::::::%:::::::::...TTT..T\"\"..T...T.TTT",
+  "TT?\"\"\"\"\"..\"T\"\"\"\"\"\"\"\"..::::!::::::::::::::::::!::::..TT.........T.T...TTT",
+  "TT\"\"\"\"\"\"\"+\"\"\"\"\"\"\"\"\"...::::::::::!::FF::!::::::::::.....T..T...T....T.TTT",
+  "TT\"\"\"\"\"\"TT\"\"\"\"\"\"....T.:::::::::::::FF:::::::::::::......T...TT...T.\"\"TTT",
+  "TT\"\"\"T\"\"\"\"\"\"\"\"========::::::::n::::::::::n::::::::========.TT....\"\"\"\"TTT",
+  "TT.\"...\"\"\"\"\"\".T......Ts:::::::::!::::::!:::::::::s.+...T++.|....\"...\"\"TT",
+  "TT...v.\"\"\"\"\"\"...b.|...:::::N::::::::::::::::N:::::......TT.....\"\".8.\"\"TT",
+  "TTT\"...?T\"\"\".......T..::::::::::::::::::::::::::::.....T|......\"\"...\"\"TT",
+  "TT+\"\"\"T\"\"....T.TT.....:::KKKKKK::::::::::KKKKKK:::..........\"T\"\"\"\"\"\"\"\"TT",
+  "TT\"\"\"+..T..T+TT.......:%::::::::::::::::::::::::%:.TT...T\"\"\"\"T\"\"\"\"\"\"\"\"TT",
+  "TT....................=:::::::::::::::::::::::::=.....................TT",
+  "TT....................=...........s==...........=.....................TT",
+  "TT....................=....,....,T.==.T.........=.....................TT",
+  "TT.....CCCC.CCCC.CCCC.=CCCC,CCCC,,.==..CCCC.CCCC=CCCC..CCCC.CCCC......TT",
+  "TT.....CCdC.CCdC.CCdC.=CCdC,CCdC,,.==..CCdC.CCdC=CCdC..CCdC.CCdC......TT",
+  "TT..================================================================..TT",
+  "TTT...%....=.%......N.,,,,,%,,,,,%%==.%..%......%......%...=..%.......TT",
+  "TTTT.......=T.........,,,,,,,,,,,..==.T................T...=..........TT",
+  "TTTT......T=........T..,,,,T,,,,...==....T....TT.T...T.T...=..........TT",
+  "TTTT.......=...........,,,,,,,.....==....T.T...............=..........TT",
+  "TTTT.......=.....................T.==.T....................=..........TT",
+  "~~~~~~~~~~~_~~~~~*~~~~~~~;~~~~~~~~~__;$~~~~*~&~~~~~~~~~~$~&_*~~~~&*~~~~~",
+  "&~~~~~~&~&~_~~~~~~~~*~~~~&~*~~~$~~~__~*~~~~~*~;$~~~~~~~~~~~_~~~~~~~~*~~~",
+  "TTTT......,=,,,,,..................==......................=.......TTTTT",
+  "TTT........=....,.........T......T.==.T....................=.......TTTTT",
+  "TT.....T...=....,.....T.....T......==.TT.................T.=..T...,TTTTT",
+  "TT.....CCCC=CCCC,CCCC..CCCC.CCCC...==..CCCC.CCCC.CCCC..CCCC=CCCC.,,TTTTT",
+  "TT.....CCdC=CCdC,CCdC..CCdC.CCdC...==..CCdC.CCdC.CCdC..CCdC=CCdC.,,TTTTT",
+  "TT..================================================================TTTT",
+  "TT....%....,,%......%.....N%......s==....%......%......%......%..,,TTTTT",
+  "TT\"\"\"\".......T....?...\"\"\"\"\"\"\"\"\"....==....\"\"\"\"\"\"\"\"\"\"\"|..........T.,,TTTTT",
+  "TTT\"\"\".............+...\"\"\"\"\"\"\"\".+..==....\"\"\"\"\"+\"\"\"+\"..........|...TTTTTT",
+  "TTT..+......|........b.\"\"\"...|\"..%.==.%..\"\"\"\"\"\"+\"\"\".......T....?...TTTTT",
+  "TTT............+...T...\"\"\".8.\"\"....==....\"\"\"\"\"\"\"\".....??...........\"TTTT",
+  "TTTT..w.......T...\"\"\"\"\"\"\"\"...\"\"..+.==....\"\"...+......?,,,,,.....T..\"\"\"TT",
+  "TTTT......T......\"\"\"\"\"\"\"\"\"\"\"\"\"\"....==..............,,,|,,,,,,......\"\"\"TT",
+  "TTTT........\"\".b.\"\"\"\"\"\"\"\"\"\"\"\"\"\"..T.==.T.........T..,,,,T,,,,,\"\"\"\"..\"\"?TT",
+  "TTTT.....v.\"\"\"...\"\"\"\"\"\"\"\"\"+\"\"....s.S=.....T........,,,|,,\"\"\"\"\"\"\"\"|\"..\"TT",
+  "TTT........\"\"\"\"\"|\"\"\"\"\"\"\"\"\"..\".w....==.N....+.......T|,,,\"\"\"\"\"\"\"\"\"\"\"\"..TT",
+  "TTT......\"\"\"\"\"\"\"\"\"\"\"\"\"\".....T......XX............TTTTTTTTTTTT\"\"\"|\"\"\"\".TT",
+  "TTT.....\"\"\"\"\"\"\"\"\"\"\"\"\"\"|.v.TTTTTT..%XX%.......b..TTTTTTTTTTTTT|\"\"\"|\"\"\"\"TT",
+  "TT......\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...TTTTTT...XX...T......TTTTTTTTTTTTTT\"\"\"\"\"\"\"\"\"TT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

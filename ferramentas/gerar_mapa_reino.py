@@ -357,6 +357,7 @@ mapa = {
     "largura": W,
     "altura": H,
     "exterior": True,
+    "chegada": [93, 45],
     "legenda": LEGENDA,
     "especies_selvagens": ["brasalim", "marevoa", "ramagal", "granitor", "ventrilho", "gelino", "lodrako", "fumarel"],
     "zonas": ZONAS,

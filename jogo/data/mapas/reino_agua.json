@@ -1,0 +1,321 @@
+{
+ "_comentario": "Capital do Reino de Maréolis. Gerado por ferramentas/gerar_mapas_reinos.py; editável à mão.",
+ "id": "reino_agua",
+ "nome": "Reino de Maréolis",
+ "reino": "agua",
+ "tema": "agua",
+ "largura": 72,
+ "altura": 60,
+ "exterior": true,
+ "chegada": [
+  35,
+  53
+ ],
+ "casas": [
+  "casa_agua_0",
+  "casa_agua_1",
+  "casa_agua_2",
+  "casa_agua_3",
+  "casa_agua_4",
+  "casa_agua_5"
+ ],
+ "sprites": {
+  "T": [
+   "arvore_0",
+   "arvore_1"
+  ],
+  "!": [
+   "obj_agua_bau"
+  ],
+  "$": [
+   "obj_agua_chafariz"
+  ],
+  "%": [
+   "obj_agua_coral"
+  ],
+  "&": [
+   "obj_agua_lanterna"
+  ],
+  "*": [
+   "obj_agua_pilar"
+  ],
+  "+": [
+   "obj_agua_vaso"
+  ],
+  "?": [
+   "obj_agua_vaso_2"
+  ],
+  "|": [
+   "obj_agua_barco"
+  ],
+  ";": [
+   "obj_agua_redes"
+  ]
+ },
+ "predios": {
+  "E": "escola_agua"
+ },
+ "bloqueia": "!$%&*+?|;",
+ "sobre_agua": "|567",
+ "legenda": {
+  "E": "Academia das Marés",
+  "x": "porta da escola",
+  "X": "Portão dos Reinos",
+  "C": "casa",
+  "d": "porta",
+  "K": "barraca do mercado",
+  "F": "fonte",
+  "8": "pedra de mineração (melhora com a campanha)",
+  "9": "pedra de mineração (melhora com a campanha)",
+  "0": "pedra de mineração (melhora com a campanha)",
+  "!": "objeto: bau",
+  "$": "objeto: chafariz",
+  "%": "objeto: coral",
+  "&": "objeto: lanterna",
+  "*": "objeto: pilar",
+  "+": "objeto: vaso",
+  "?": "objeto: vaso_2",
+  "|": "objeto: barco",
+  ";": "objeto: redes"
+ },
+ "especies_selvagens": [
+  "ciclonarca",
+  "gelino",
+  "glaciomar",
+  "granitor",
+  "lodrako",
+  "marevoa",
+  "ondaris",
+  "ventrilho"
+ ],
+ "zonas": [
+  {
+   "nome": "Maréolis",
+   "ret": [
+    21,
+    2,
+    50,
+    27
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Maréolis",
+   "ret": [
+    4,
+    27,
+    67,
+    45
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Maréolis",
+   "ret": [
+    31,
+    46,
+    40,
+    59
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Praia Oeste",
+   "ret": [
+    0,
+    0,
+    20,
+    26
+   ],
+   "especies": [
+    "marevoa",
+    "ventrilho",
+    "lodrako"
+   ]
+  },
+  {
+   "nome": "Recife Leste",
+   "ret": [
+    51,
+    0,
+    71,
+    26
+   ],
+   "especies": [
+    "marevoa",
+    "ondaris",
+    "gelino"
+   ]
+  },
+  {
+   "nome": "Dunas do Sul",
+   "ret": [
+    0,
+    46,
+    30,
+    59
+   ],
+   "especies": [
+    "marevoa",
+    "granitor",
+    "ventrilho"
+   ]
+  },
+  {
+   "nome": "Margem dos Canais",
+   "ret": [
+    41,
+    46,
+    71,
+    59
+   ],
+   "especies": [
+    "ondaris",
+    "glaciomar",
+    "ciclonarca"
+   ]
+  }
+ ],
+ "placas": {
+  "37,15": "Academia das Marés. Bem-vindo à escola do Reino de Maréolis.",
+  "34,27": "Praça de Maréolis. Mercado, fonte e a escola logo acima.",
+  "33,53": "↓ Portão dos Reinos",
+  "22,21": "← Praia Oeste",
+  "49,21": "→ Recife Leste",
+  "34,45": "↙ Dunas do Sul · ↘ Margem dos Canais"
+ },
+ "npcs": {
+  "33,15": {
+   "nome": "Profa. Maré",
+   "sprite": "profa_mare",
+   "falas": [
+    "{neutro}Profa. Maré: \"Bem-vindo a Maréolis, o porto entre o céu e o mar. Esta é a Academia das Marés.\"",
+    "{explicando}Profa. Maré: \"Água vence Pedra e Fogo. Pântano e Vento, porém, nos dão trabalho.\"",
+    "{neutro}Profa. Maré: \"Explore as praias e as margens dos canais. Os Místicos daqui adoram a maré cheia.\""
+   ]
+  },
+  "27,22": {
+   "nome": "Pescador",
+   "sprite": "aldeao_0",
+   "falas": [
+    "Pescador: \"A maré traz de tudo: conchas, Místicos perdidos... e às vezes um selo de captura!\""
+   ]
+  },
+  "44,22": {
+   "nome": "Marinheira",
+   "sprite": "aldeao_1",
+   "falas": [
+    "Marinheira: \"Os canais ligam todos os bairros. Em Maréolis quem não tem barco anda pelas pontes.\""
+   ]
+  },
+  "20,32": {
+   "nome": "Aluno",
+   "sprite": "aldeao_2",
+   "falas": [
+    "Aluno: \"A Profa. Maré diz que a água sempre encontra um caminho. Eu só encontro o caminho da cantina.\""
+   ]
+  },
+  "26,45": {
+   "nome": "Vendedora",
+   "sprite": "aldeao_0",
+   "falas": [
+    "Vendedora: \"Poções fresquinhas, feitas com água do mar encantada!\""
+   ]
+  },
+  "38,54": {
+   "nome": "Guardiã do Portão",
+   "sprite": "aldeao_2",
+   "falas": [
+    "Guardiã do Portão: \"Este é o Portão dos Reinos. Ele leva a todos os reinos que você já tem força para visitar.\"",
+    "Guardiã do Portão: \"Fique de frente para o portão e examine-o para viajar.\""
+   ]
+  }
+ },
+ "portas": {},
+ "loja": {
+  "pocao": 20,
+  "super_pocao": 60,
+  "reviver": 120,
+  "selo_cobre": 15,
+  "selo_prata": 45,
+  "selo_ouro": 120
+ },
+ "falas_portas": {
+  "x": [
+   "Academia das Marés. Lá dentro, alunos treinam com seus Místicos sob o olhar de Profa. Maré.",
+   "(Em breve: aulas, quadro de missões e a prova do reino.)"
+  ],
+  "d": [
+   "A porta está trancada. Alguém lá dentro diz: \"Volte mais tarde, aprendiz.\""
+  ],
+  "n": [
+   "Você se senta um pouco e observa o movimento de Maréolis."
+  ],
+  "2": [
+   "A boca da mina sopra um ar quente e metálico.",
+   "(Em breve: as galerias profundas de Durmont.)"
+  ]
+ },
+ "grade": [
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~.TTTTTTTTTTTTTTTTTT.~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~\"...\"\"\"\"\"\"\"\"\"%..TT........EEEEEEEEEEEEEE.T.~...TT.......TT...T%.\"\"~~~",
+  "~~~\"\"\"\"T\"\"\"\"%\"\"\"...TTT.......EEEEEEEEEEEEEE.T.~...TT.T....T.......\"\"\"~~~",
+  "~~~\"\"T\"\"\"\"T\"\"....T.........T.EEEEEEEEEEEEEE.T...........T.......\"\"\"\"\"~~~",
+  "~~~\"\"\"\"\"\"\"....T.T..9.........EEEEEEEEEEEEEE.T.......0...T.T..\"\"\"\"\"\"\"%~~~",
+  "~~~\"\"\"\"\"\"..T...T.T.........T.EEEEEEEEEEEEEE.T.........T.....\"\"\"\"\"\"\"\"\"~~~",
+  "~~~\"\"\"\"\"\".TT.......\"\"......T.EEEEEEEEEEEEEE.T.........T..T.\"\"\"\"\"\"\"\"\"\"~~~",
+  "~~~\"\"\"TT...TT.T.T..%\"......T.EEEEEEEEEEEEEE.T..........T...\"\"\"\"\"\"\"\"\"\"~~~",
+  "~~~%\"\"..TT.....TT.\"\"\".,,,,.T.EEEEEEEEEEEEEE........\"T....\"T\"\"\"T\"\"\"\"\"%~~~",
+  "~~~.%......T....T.\"\"\".,,,,...EEEEEEEEEEEEEE.T.....TT\"\"\"\"\"\"\"\"\"\"\"...\"..~~~",
+  "~~~TT...b.%....\"T\"\"\"T.,,,,...EEEEEEEEEEEEEE........\"\"\"\"\"\"\"\"\"\"\"\".b....~~~",
+  "~~~..T.....\"\"\"\"\"\"\"\"\"\".,,,,...EEEEEExxEEEEEE........\"\"T\"\"\"\"\"\"\".T......~~~",
+  "~~~TT......\"\"\"\"\"\"\"\",,,,::::::::::::::::::::::::::..\"\"\"\"\"\"\"\"\"\".....TT.~~~",
+  "~~~T....T.\"\"\"T\"\"\"\"T\",,:&:::::::::N:::s::::::::::&:T\"\"\"\"\"\"\"%\".T.TT....~~~",
+  "~~~~...T.\"\"\"\"\"T\"\"\"T\"\".:::::::::&::::::::&:::::::::.\"\"\"\"\"\"\"\"..T.......~~~",
+  "~~~~~..\"\"\"T\"\"\"\"\"\"\"T\"\".::::$::::::::::::::::::*::::.\"\"\"\"\"...%T.%T.T...~~~",
+  "~~~~~~\"\"\"\"\"\"\"\"\"\"\"\"T\"\".::::::::::$::FF::*::::::::::.T\"..T....T....TT.~~~~",
+  "~~~~~~\"\"\"T\"\"\"..\"\"\"\"\"\".:::::::::::::FF:::::::::::::.\"\".T....T......~~~~~~",
+  "~~~~~~\"T\"\"\"T%.========::::::::n::::::::::n::::::::========.TT..\"\"\"~~~~~~",
+  "~~~~~~.\"\"\"T..T.....\"..s:::::::::$::::::*:::::::::s......%T..T.\"\"\".~~~~~~",
+  "~~~~~v.\"\"\"T\"....b...%T:::::N::::::::::::::::N:::::..T.T.T...T.\"\"\".8~~~~~",
+  "~~~~~~.\"\"T\"\"......T.T.::::::::::::::::::::::::::::.TT........,,\"\".~~~~~~",
+  "~~~~~~TT,\"\"\"\"T....T.T.:::KKKKKK::::::::::KKKKKK:::TTTT...T\"\",,,,\"%~~~~~~",
+  "~~~~~~,,,,,\"\"...T.T...:&::::::::::::::::::::::::&:.....\"%\"\"\"\"\",,,T~~~~~~",
+  "~~~~~~,,,,,...%.......=:::::::::::::::::::::::::=...........,,,,,,~~~~~~",
+  "~~~~~~................=...........s==...........=...............,,~~~~~~",
+  "~~~~~~................=..........T.==.T.........=...............,,~~~~~~",
+  "~~~~~~.CCCC.CCCC.CCCC.=CCCC.CCCC...==..CCCC.CCCC=CCCC..CCCC.CCCC,,~~~~~~",
+  "~~~....CCdC.CCdC.CCdC.=CCdC;CCdC.!;==..CCdC.CCdC=CCdC..CCdC;CCdC+.~~~~~~",
+  "~~~.================================================================.~~~",
+  "~~~%..&....=.&......N......&.....&&==.&..&......&......&...=..&......~~~",
+  "~~~........=....?...............!..==..........,,,,,,,,...!=..?+.....~~~",
+  "~~~........=.T....!......!.........==.........,,,,,,,,,....=..;......~~~",
+  "~~~........=.......................==.........,,,,!,,,,....=.........~~~",
+  "~~~........=.....................T.==.T.......,,,,,,,,,....=.........~~~",
+  "~~~~~~~|~~~_~~~~~~~~~~~~~~||~~~~~~~__~~~~~~~|~~~~~~~~~~~~~~_~~~~|~~~|~~|",
+  "~~~~~~~~~~~_~~|~|~~~~~~~~~~~~~~~~~~__~~~~~~~~~~~|~~~~~~~~~~_~~~~~~~~~~~~",
+  "~~~........=...........,,,,,,......==......................=.........~~~",
+  "~~~........=...............,.....&.==.&...;.......!........=.!...?...~~~",
+  "~~~...;....=.......!.......,......T==......!!.........!..+.=...;T!!..~~~",
+  "~~~....CCCC=CCCC.CCCC..CCCC,CCCC...==..CCCC.CCCC.CCCC..CCCC=CCCC.....~~~",
+  "~~~%...CCdC=CCdC.CCdC..CCdC.CCdC?+.==..CCdC.CCdC.CCdC..CCdC=CCdC.....~~~",
+  "~~~.================================================================.~~~",
+  "~~~...&......&......&.....N&......s==....&......&.............&......~~~",
+  "~~~T.......,\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"....==...%%...T....~~~|~~..\"\"\"%\"\"\"\"\"~~~~~",
+  "~~~..~..,,,\"\"\"\"\"\"\"\"\"...\"\"\"\"\"\"\"%....==..........T.~~~~~~~~~~\"\"\"\"\"\"\"~~~~~~",
+  "~~~.~~.,,,,\"\"\"\"\"\"\"\"\".b.\"\"\"...\"%..&.==.&........~~~~~~~~~~~~~~|\"\"\"\"~~~~~~",
+  "~~~~~~.,,\"\"\"\"\"\"\"\"\"\"\"...\"\"\".8.\"\"....==..%.%.....~~~~~~~~~~~~~~|~\"\"\"~~~~~~",
+  "~~~~~~w.\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...\"\"....==.........~5~~~~~~~~~~~~~~~\"\"\"~~~~~~",
+  "~~~~~~..\"\"\"\"\"\"...\"\"\"\"\"\"\"\"\"\"\"\"\"\"....==.....%...~~~~~~~~~~~~~~~~~~\"\"~~~~~~",
+  "~~~~~~\"\"...\"\"\".b.\"\"\"%\"\"\"\"\"\"\"\"\"\"%.T.==.T........~~~~~~~~~~~~~~~~|\"\"~~~~~~",
+  "~~~~~~\"\".v.\"\"\"....\"\"\"\"\"\"\"\"\"\"\"....s.S=.........\"\"~~~~~~~~~~~~~~~5\"\"~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~\"\"\"\"\"\"\"\"\".w....==.N.%.....\"\"\"~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~\"...\"\"\"......XX..........\"\"\"\"~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~v.\".......&XX&.....%.b.\"\"%\"~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~.~~XX~~.~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+ ]
+}
