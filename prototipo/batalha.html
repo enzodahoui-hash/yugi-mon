@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protótipo — Batalha de Místicos</title>
+<style>
+  :root{
+    --bg:#0f0c1d; --panel:#1b1631; --panel2:#251e42; --line:#3a2f63; --text:#ece8ff; --muted:#a59cc9; --gold:#f2c14e;
+    --Fogo:#ff6b35; --Agua:#3fa7ff; --Floresta:#4caf50; --Pedra:#b08d74; --Vento:#7fe3d6; --Neve:#cfe8ff; --Pantano:#8fa33a; --Neutro:#9a94b5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:radial-gradient(ellipse at top,#2a1f52 0%,var(--bg) 60%);color:var(--text);min-height:100vh}
+  header{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+  header h1{margin:0;font-size:18px;letter-spacing:.5px}
+  header small{color:var(--muted)}
+  main{max-width:1100px;margin:0 auto;padding:18px}
+  .hidden{display:none!important}
+  button{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;transition:.15s}
+  button:hover:not(:disabled){border-color:var(--gold);transform:translateY(-1px)}
+  button:disabled{opacity:.4;cursor:not-allowed}
+  button.primary{background:linear-gradient(135deg,#6b3fd1,#a64fd6);border:none;font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .pick{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px;text-align:center;cursor:pointer;transition:.15s}
+  .pick.sel{border-color:var(--gold);box-shadow:0 0 18px #f2c14e55}
+  .orb{width:64px;height:64px;border-radius:50%;margin:4px auto 8px;display:grid;place-items:center;font-size:30px;box-shadow:inset 0 -6px 12px #0006,0 0 18px var(--glow,#fff3)}
+  .orb.big{width:110px;height:110px;font-size:54px}
+  .tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;color:#111;font-weight:700;margin:1px}
+  .stats{font-size:12px;color:var(--muted)}
+  .arena{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .side{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
+  .side h3{margin:0 0 4px}
+  .bar{height:12px;background:#0007;border-radius:99px;overflow:hidden;margin:6px 0}
+  .bar>div{height:100%;background:linear-gradient(90deg,#3ddc84,#9be15d);transition:width .35s}
+  .bar.low>div{background:linear-gradient(90deg,#ff4d4d,#ff9a3d)}
+  .center{text-align:center}
+  .bench{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .bench button{font-size:13px;padding:6px 10px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:16px}
+  .mana{display:flex;gap:4px}
+  .mana span{width:16px;height:16px;border-radius:50%;background:#2a2450;border:1px solid #4a3f80}
+  .mana span.on{background:radial-gradient(circle at 35% 35%,#b3e5ff,#3f7bff);box-shadow:0 0 8px #3f7bff}
+  .card{width:190px;min-height:130px;border-radius:14px;padding:12px;background:linear-gradient(160deg,#3b2a6e,#1d1638);border:2px solid var(--gold);box-shadow:0 0 18px #f2c14e33}
+  .card .cost{float:right;background:#3f7bff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-weight:700}
+  .card h4{margin:0 0 6px}
+  .card p{margin:0;font-size:13px;color:#d8d0ff}
+  .rar{font-size:11px;color:var(--gold)}
+  #log{height:160px;overflow:auto;font-size:13px;line-height:1.5;color:#d6d0f5}
+  #log .eff{color:#7dffa0} #log .bad{color:#ff8a7a} #log .sys{color:var(--gold)}
+  .buffs{font-size:12px;color:var(--gold);min-height:16px}
+  .turn{font-size:13px;color:var(--muted)}
+  @keyframes hit{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  .hit{animation:hit .3s}
+  @media (max-width:700px){.arena{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>✦ Protótipo de batalha — Místicos</h1>
+  <small>arte temporária · números para balancear depois</small>
+</header>
+<main>
+
+<!-- TELA 1: escolher time -->
+<section id="telaTime">
+  <h2>Escolha 3 Místicos para a batalha</h2>
+  <p class="stats">Dica: confira o elemento do inimigo antes de escolher. Ele aparece abaixo.</p>
+  <div class="panel row" id="previewInimigo"></div>
+  <div class="grid" id="listaTime" style="margin-top:14px"></div>
+  <div style="margin-top:16px" class="row">
+    <button class="primary" id="btnComecar" disabled>Começar batalha (0/3)</button>
+    <button id="btnOutroInimigo">Sortear outro inimigo</button>
+  </div>
+</section>
+
+<!-- TELA 2: batalha -->
+<section id="telaBatalha" class="hidden">
+  <div class="arena">
+    <div class="side" id="ladoJogador"></div>
+    <div class="side" id="ladoInimigo"></div>
+  </div>
+
+  <div class="panel">
+    <div class="row" style="justify-content:space-between">
+      <div class="row"><strong>Mana</strong><div class="mana" id="mana"></div><span id="manaTxt" class="stats"></span></div>
+      <div class="turn" id="turnoTxt"></div>
+    </div>
+    <div class="row" style="margin-top:12px;align-items:flex-start">
+      <div id="cartaAtual"></div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <button class="primary" id="btnUsarCarta">Usar carta (ação extra)</button>
+        <button id="btnRodar">Descartar e sortear outra</button>
+        <span class="stats" id="deckInfo"></span>
+      </div>
+      <div style="flex:1;min-width:220px">
+        <strong>Ação do turno</strong>
+        <div class="row" id="golpes" style="margin-top:8px"></div>
+        <div class="stats" style="margin-top:8px">Trocar de Místico também gasta o turno.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel hidden" id="painelCaptura"></div>
+  <div class="panel"><strong>Registro</strong><div id="log"></div></div>
+</section>
+</main>
+
+<script>
+// ================== DADOS ==================
+const EL = {
+  Fogo:{icon:'🔥',cor:'var(--Fogo)'}, Agua:{icon:'💧',cor:'var(--Agua)',nome:'Água'}, Floresta:{icon:'🌿',cor:'var(--Floresta)'},
+  Pedra:{icon:'🪨',cor:'var(--Pedra)'}, Vento:{icon:'🌪️',cor:'var(--Vento)'}, Neve:{icon:'❄️',cor:'var(--Neve)'},
+  Pantano:{icon:'🫧',cor:'var(--Pantano)',nome:'Pântano'}, Neutro:{icon:'✦',cor:'var(--Neutro)'}
+};
+const nomeEl = e => e && EL[e] ? (EL[e].nome || e) : '';
+// Tabela de tipos aprovada (GDD 4.5): cada um vence 2 e perde para 2
+const FORTE = {
+  Fogo:['Floresta','Neve'], Floresta:['Neve','Pantano'], Neve:['Pantano','Vento'], Pantano:['Vento','Agua'], Vento:['Agua','Pedra'], Agua:['Pedra','Fogo'], Pedra:['Fogo','Floresta']
+};
+function mult(golpeEl, defEls){
+  if(golpeEl==='Neutro') return 1;
+  let m=1;
+  for(const d of defEls){
+    if(FORTE[golpeEl]?.includes(d)) m*=2;
+    else if(FORTE[d]?.includes(golpeEl)) m*=0.5;
+  }
+  return m;
+}
+
+const ESPECIES = [
+  {nome:'Brasalim', els:['Fogo'], hp:92, atk:62, def:46, rar:'Comum', golpes:[{n:'Chama Viva',el:'Fogo',p:55},{n:'Investida',el:'Neutro',p:40}]},
+  {nome:'Marévoa', els:['Agua'], hp:100, atk:54, def:56, rar:'Comum', golpes:[{n:'Jato Marinho',el:'Agua',p:55},{n:'Investida',el:'Neutro',p:40}]},
+  {nome:'Ramagal', els:['Floresta'], hp:106, atk:51, def:58, rar:'Comum', golpes:[{n:'Chicote de Raiz',el:'Floresta',p:55},{n:'Esmagar',el:'Neutro',p:40}]},
+  {nome:'Granitor', els:['Pedra'], hp:118, atk:56, def:70, rar:'Incomum', golpes:[{n:'Avalanche',el:'Pedra',p:58},{n:'Esmagar',el:'Neutro',p:40}]},
+  {nome:'Ventrilho', els:['Vento'], hp:82, atk:66, def:42, rar:'Incomum', golpes:[{n:'Lâmina de Vento',el:'Vento',p:60},{n:'Rasante',el:'Neutro',p:42}]},
+  {nome:'Gelino', els:['Neve'], hp:94, atk:57, def:52, rar:'Comum', golpes:[{n:'Sopro Gélido',el:'Neve',p:55},{n:'Investida',el:'Neutro',p:40}]},
+  {nome:'Lodrako', els:['Pantano'], hp:104, atk:55, def:55, rar:'Comum', golpes:[{n:'Lama Tóxica',el:'Pantano',p:55},{n:'Mordida',el:'Neutro',p:42}]},
+  {nome:'Fumarel', els:['Fogo','Vento'], hp:96, atk:64, def:50, rar:'Rara', golpes:[{n:'Redemoinho de Brasa',el:'Fogo',p:62}]}, // só 1 golpe, forte
+];
+const ICONE_ESP = {Brasalim:'🦊',Marévoa:'🐢',Ramagal:'🦌',Granitor:'🦏',Ventrilho:'🦅',Gelino:'🦭',Lodrako:'🐊',Fumarel:'🐉'};
+
+const CARTAS = [
+  {id:'forca', n:'Fúria Arcana', c:2, rar:'Comum', d:'Seu Místico ativo ganha +50% de ATK por 3 turnos.'},
+  {id:'escudo', n:'Escudo de Runas', c:2, rar:'Comum', d:'Seu Místico ativo ganha +50% de DEF por 3 turnos.'},
+  {id:'fraco', n:'Maldição da Fraqueza', c:2, rar:'Comum', d:'O inimigo perde 30% de ATK por 3 turnos.'},
+  {id:'cura', n:'Bênção Restauradora', c:3, rar:'Incomum', d:'Cura 35% do HP máximo do seu Místico ativo.'},
+  {id:'reforco', n:'Chamado de Reforço', c:3, rar:'Incomum', d:'Um Místico da reserva entra e dá um golpe rápido no inimigo.'},
+  {id:'fusao', n:'Fusão Elemental', c:4, rar:'Rara', d:'Por 3 turnos, seus golpes também contam como o elemento mais forte contra o inimigo.'},
+  {id:'prisao', n:'Selo de Aprisionamento', c:5, rar:'Épica', d:'Se o inimigo for derrotado nesta batalha, a captura é garantida.'},
+];
+const DECK_BASE = ['forca','forca','forca','escudo','escudo','fraco','fraco','cura','cura','reforco','reforco','fusao','fusao','prisao'];
+
+const SELOS = [{n:'Selo de Cobre',m:1,q:5},{n:'Selo de Prata',m:1.4,q:3},{n:'Selo de Ouro',m:1.9,q:1}];
+const BASE_CAPTURA = {Comum:.55,Incomum:.42,Rara:.3,'Épica':.18};
+
+// ================== ESTADO ==================
+let S, escolhidos=[], inimigoBase;
+const $ = id => document.getElementById(id);
+const rnd = (a,b)=>a+Math.random()*(b-a);
+const pick = a=>a[Math.floor(Math.random()*a.length)];
+const shuffle = a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function inst(esp, nivel, boss=false){
+  const f = 1+(nivel-10)*0.03;
+  const hp = Math.round(esp.hp*f*(boss?1.7:1));
+  return {...esp, nivel, maxHp:hp, hp, atk:Math.round(esp.atk*f*(boss?1.1:1)), def:Math.round(esp.def*f), buffs:{}};
+}
+function tags(els){return els.map(e=>`<span class="tag" style="background:${EL[e].cor}">${EL[e].icon} ${nomeEl(e)}</span>`).join('')}
+function orb(esp,big){const e=esp.els[0];return `<div class="orb ${big?'big':''}" style="background:radial-gradient(circle at 35% 30%,#fff4,${EL[e].cor});--glow:${EL[e].cor}">${ICONE_ESP[esp.nome]}</div>`}
+
+// ================== TELA DE TIME ==================
+function sortearInimigo(){ inimigoBase = pick(ESPECIES); renderTime(); }
+function renderTime(){
+  $('previewInimigo').innerHTML = `${orb(inimigoBase)}<div><strong>Místico selvagem: ${inimigoBase.nome}</strong> <span class="stats">(${inimigoBase.rar})</span><br>${tags(inimigoBase.els)}
+    <div class="stats">Vence: ${inimigoBase.els.flatMap(e=>FORTE[e]).map(nomeEl).join(', ')}</div></div>`;
+  $('listaTime').innerHTML = ESPECIES.map((e,i)=>{
+    const vant = e.golpes.reduce((m,g)=>Math.max(m,mult(g.el,inimigoBase.els)),0);
+    const dica = vant>1?'<div class="stats" style="color:#7dffa0">▲ vantagem</div>':vant<1?'<div class="stats" style="color:#ff8a7a">▼ desvantagem</div>':'<div class="stats">— neutro</div>';
+    return `<div class="pick ${escolhidos.includes(i)?'sel':''}" data-i="${i}">${orb(e)}<strong>${e.nome}</strong><br>${tags(e.els)}
+      <div class="stats">HP ${e.hp} · ATK ${e.atk} · DEF ${e.def}</div>${dica}</div>`}).join('');
+  document.querySelectorAll('.pick').forEach(el=>el.onclick=()=>{
+    const i=+el.dataset.i;
+    if(escolhidos.includes(i)) escolhidos=escolhidos.filter(x=>x!==i);
+    else if(escolhidos.length<3) escolhidos.push(i);
+    renderTime();
+  });
+  $('btnComecar').disabled = escolhidos.length!==3;
+  $('btnComecar').textContent = `Começar batalha (${escolhidos.length}/3)`;
+}
+$('btnOutroInimigo').onclick = sortearInimigo;
+$('btnComecar').onclick = iniciar;
+
+// ================== BATALHA ==================
+function iniciar(){
+  S = {
+    time: escolhidos.map(i=>inst(ESPECIES[i],12)),
+    ativo:0,
+    ini: inst(inimigoBase,12,true),
+    mana:1, manaMax:10, turno:0,
+    deck: shuffle([...DECK_BASE]), carta:null, cartaUsada:false, descartes:2,
+    prisao:false, fim:false, falhas:0, selos: SELOS.map(s=>({...s})), aguardandoTroca:false
+  };
+  $('telaTime').classList.add('hidden'); $('telaBatalha').classList.remove('hidden');
+  $('painelCaptura').classList.add('hidden'); $('log').innerHTML='';
+  log(`Um ${S.ini.nome} selvagem apareceu! Ele parece muito forte.`,'sys');
+  novoTurno();
+}
+function log(t,c=''){ $('log').innerHTML = `<div class="${c}">${t}</div>` + $('log').innerHTML; }
+const ativo = ()=>S.time[S.ativo];
+
+function comprar(){
+  if(!S.deck.length){ S.carta=null; return; }
+  S.carta = CARTAS.find(c=>c.id===S.deck.shift());
+}
+function novoTurno(){
+  S.turno++; S.jogou=false; S.mana=Math.min(S.manaMax,S.mana+2); S.cartaUsada=false;
+  tickBuffs(ativo()); tickBuffs(S.ini);
+  if(!S.carta) comprar();
+  S.jogadorPrimeiro = Math.random()<0.5;
+  log(`— Turno ${S.turno}: ${S.jogadorPrimeiro?'você age primeiro':'o inimigo age primeiro'} —`,'sys');
+  render();
+  if(!S.jogadorPrimeiro){ S.esperaInimigo=true; render(); setTimeout(()=>{ S.esperaInimigo=false; inimigoAge(); if(!S.fim) render(); },500); }
+}
+function tickBuffs(m){ for(const k in m.buffs){ m.buffs[k].t--; if(m.buffs[k].t<=0) delete m.buffs[k]; } }
+
+function stat(m,s){
+  let v=m[s];
+  if(s==='atk'&&m.buffs.forca) v*=1.5;
+  if(s==='atk'&&m.buffs.fraco) v*=0.7;
+  if(s==='def'&&m.buffs.escudo) v*=1.5;
+  return v;
+}
+function calcDano(atac, alvo, golpe){
+  let m = mult(golpe.el, alvo.els), elUsado = golpe.el;
+  if(atac.buffs.fusao){
+    const fe = atac.buffs.fusao.el, mf = mult(fe, alvo.els);
+    if(mf>m){ m=mf; elUsado=fe; }
+  }
+  const stab = atac.els.includes(golpe.el)?1.2:1;
+  const dano = Math.max(1, Math.round(golpe.p * (stat(atac,'atk')/stat(alvo,'def')) * m * stab * rnd(.9,1.1) * 0.55));
+  return {dano, m, elUsado};
+}
+function aplicar(atac, alvo, golpe, quem){
+  const {dano,m,elUsado} = calcDano(atac,alvo,golpe);
+  alvo.hp = Math.max(0, alvo.hp-dano);
+  let txt = `${atac.nome} usou <b>${golpe.n}</b>${elUsado!==golpe.el?` (fundido com ${nomeEl(elUsado)})`:''} e causou ${dano} de dano.`;
+  if(m>1) txt+=' <span class="eff">É super eficaz!</span>'; else if(m<1) txt+=' <span class="bad">Não é muito eficaz…</span>';
+  log(txt, quem==='j'?'':'bad');
+  const el = quem==='j' ? $('ladoInimigo') : $('ladoJogador');
+  el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
+}
+
+function jogadorGolpe(i){
+  if(S.fim||S.aguardandoTroca||S.jogou||S.esperaInimigo) return;
+  aplicar(ativo(), S.ini, ativo().golpes[i], 'j');
+  fimAcaoJogador();
+}
+function jogadorTroca(i){
+  if(S.fim) return;
+  const livre = S.aguardandoTroca;
+  S.ativo=i; log(`Você chamou ${ativo().nome}!`);
+  if(livre){ S.aguardandoTroca=false; render(); if(S.pendenteNovoTurno){S.pendenteNovoTurno=false; novoTurno();} return; }
+  if(S.jogou||S.esperaInimigo) return;
+  fimAcaoJogador();
+}
+function fimAcaoJogador(){
+  S.jogou=true; render();
+  if(checar()) return;
+  if(S.jogadorPrimeiro){
+    setTimeout(()=>{ inimigoAge(); if(S.fim) return; if(S.aguardandoTroca){ S.pendenteNovoTurno=true; render(); return;} S.jogou=false; novoTurno(); },550);
+  } else { setTimeout(()=>{ S.jogou=false; novoTurno(); },450); }
+}
+function inimigoAge(){
+  if(S.fim) return;
+  const alvo = ativo();
+  const g = S.ini.golpes.reduce((b,x)=> calcDano(S.ini,alvo,x).dano > calcDano(S.ini,alvo,b).dano ? x : b);
+  aplicar(S.ini, alvo, g, 'i');
+  checar();
+  render();
+}
+function checar(){
+  if(S.ini.hp<=0){ S.fim=true; render(); faseCaptura(); return true; }
+  if(ativo().hp<=0){
+    log(`${ativo().nome} caiu!`,'bad');
+    const vivos = S.time.map((m,i)=>m.hp>0?i:-1).filter(i=>i>=0);
+    if(!vivos.length){ S.fim=true; log('Todos os seus Místicos caíram. Você foi derrotado e voltou para casa.','bad'); render(); fimDeJogo(false); return true; }
+    S.aguardandoTroca=true; log('Escolha outro Místico para entrar.','sys');
+  }
+  return false;
+}
+
+// ---------- cartas ----------
+$('btnUsarCarta').onclick = ()=>{
+  const c=S.carta; if(!c||S.cartaUsada||S.mana<c.c||S.fim) return;
+  S.mana-=c.c; S.cartaUsada=true; const a=ativo();
+  if(c.id==='forca'){ a.buffs.forca={t:3}; log(`Carta <b>${c.n}</b>: ${a.nome} está mais forte!`,'eff'); }
+  if(c.id==='escudo'){ a.buffs.escudo={t:3}; log(`Carta <b>${c.n}</b>: ${a.nome} está protegido!`,'eff'); }
+  if(c.id==='fraco'){ S.ini.buffs.fraco={t:3}; log(`Carta <b>${c.n}</b>: ${S.ini.nome} enfraqueceu!`,'eff'); }
+  if(c.id==='cura'){ const v=Math.round(a.maxHp*.35); a.hp=Math.min(a.maxHp,a.hp+v); log(`Carta <b>${c.n}</b>: ${a.nome} recuperou ${v} HP.`,'eff'); }
+  if(c.id==='reforco'){
+    const res=S.time.filter((m,i)=>i!==S.ativo&&m.hp>0);
+    if(res.length){ const r=pick(res); aplicar(r,S.ini,{...r.golpes[0],p:Math.round(r.golpes[0].p*.6)},'j'); log(`${r.nome} veio de reforço!`,'eff'); if(checar()) return; }
+    else log('Não há Místicos na reserva para ajudar.','bad');
+  }
+  if(c.id==='fusao'){
+    const best=Object.keys(FORTE).reduce((b,e)=>mult(e,S.ini.els)>mult(b,S.ini.els)?e:b,'Fogo');
+    a.buffs.fusao={t:3,el:best}; log(`Carta <b>${c.n}</b>: ${a.nome} fundiu seu poder com ${EL[best].icon} ${nomeEl(best)}!`,'eff');
+  }
+  if(c.id==='prisao'){ S.prisao=true; log(`Carta <b>${c.n}</b>: um selo de aprisionamento envolve ${S.ini.nome}…`,'eff'); }
+  S.carta=null; comprar(); // carta usada só volta ao deck depois da batalha (GDD 5.1)
+  render();
+};
+$('btnRodar').onclick = ()=>{
+  if(!S.carta||S.descartes<=0||S.cartaUsada||S.fim) return;
+  log(`Você descartou <b>${S.carta.n}</b>. Ela não volta nesta batalha.`);
+  S.descartes--; comprar(); render();
+};
+
+// ---------- captura ----------
+function faseCaptura(){
+  log(`${S.ini.nome} foi derrotado e está enfraquecido!`,'eff');
+  if(S.prisao){ log(`O Selo de Aprisionamento se fecha… ${S.ini.nome} foi capturado!`,'sys'); fimDeJogo(true,true); return; }
+  const p=$('painelCaptura'); p.classList.remove('hidden');
+  const base = BASE_CAPTURA[S.ini.rar];
+  p.innerHTML = `<strong>Tentar captura</strong> <span class="stats">(${S.ini.rar} · tentativas restantes: ${3-S.falhas})</span>
+    <div class="row" style="margin-top:8px">${S.selos.map((s,i)=>`<button data-s="${i}" ${s.q<=0?'disabled':''}>${s.n} ×${s.q} · ${Math.round(Math.min(.95,base*s.m)*100)}%</button>`).join('')}</div>`;
+  p.querySelectorAll('button').forEach(b=>b.onclick=()=>tentar(+b.dataset.s));
+}
+function tentar(i){
+  const s=S.selos[i]; if(s.q<=0) return; s.q--;
+  const ch=Math.min(.95,BASE_CAPTURA[S.ini.rar]*s.m);
+  if(Math.random()<ch){ log(`O ${s.n} brilhou… ${S.ini.nome} foi capturado!`,'sys'); fimDeJogo(true,true); return; }
+  S.falhas++;
+  if(S.falhas>=3 || S.selos.every(x=>x.q<=0)){ log(`${S.ini.nome} se libertou e fugiu!`,'bad'); fimDeJogo(true,false); return; }
+  log(`${S.ini.nome} escapou do selo! (${S.falhas}/3)`,'bad'); faseCaptura();
+}
+function fimDeJogo(venceu,capturou){
+  const p=$('painelCaptura'); p.classList.remove('hidden');
+  const t = !venceu?'Derrota':capturou?`Captura! ${S.ini.nome} entrou para o seu estábulo.`:'Vitória, mas ele fugiu.';
+  p.innerHTML=`<strong>${t}</strong><div class="row" style="margin-top:10px"><button class="primary" id="btnDeNovo">Nova batalha</button></div>`;
+  $('btnDeNovo').onclick=()=>{ escolhidos=[]; $('telaBatalha').classList.add('hidden'); $('telaTime').classList.remove('hidden'); sortearInimigo(); };
+  render();
+}
+
+// ---------- render ----------
+function lado(m, titulo){
+  const pct=Math.round(m.hp/m.maxHp*100);
+  const bf=Object.entries(m.buffs).map(([k,v])=>({forca:'ATK↑',escudo:'DEF↑',fraco:'ATK↓',fusao:`Fusão ${nomeEl(v.el)}`}[k]+` (${v.t})`)).join(' · ');
+  return `<div class="stats">${titulo}</div><div class="center">${orb(m,true)}</div>
+    <h3>${m.nome} <span class="stats">Nv. ${m.nivel}</span></h3>${tags(m.els)}
+    <div class="bar ${pct<30?'low':''}"><div style="width:${pct}%"></div></div>
+    <div class="stats">HP ${m.hp}/${m.maxHp} · ATK ${Math.round(stat(m,'atk'))} · DEF ${Math.round(stat(m,'def'))}</div>
+    <div class="buffs">${bf}</div>`;
+}
+function render(){
+  const a=ativo();
+  $('ladoJogador').innerHTML = lado(a,'SEU MÍSTICO') + `<div class="bench">${S.time.map((m,i)=>
+    `<button data-t="${i}" ${i===S.ativo||m.hp<=0||S.fim||((S.jogou||S.esperaInimigo)&&!S.aguardandoTroca)?'disabled':''}>${ICONE_ESP[m.nome]} ${m.nome} ${m.hp<=0?'(caído)':`${m.hp}/${m.maxHp}`}</button>`).join('')}</div>`;
+  $('ladoJogador').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>jogadorTroca(+b.dataset.t));
+  $('ladoInimigo').innerHTML = lado(S.ini,'MÍSTICO SELVAGEM' + (S.prisao?' · 🔒 aprisionado':''));
+  $('mana').innerHTML = Array.from({length:S.manaMax},(_,i)=>`<span class="${i<S.mana?'on':''}"></span>`).join('');
+  $('manaTxt').textContent = `${S.mana}/${S.manaMax}  (+2 por turno)`;
+  $('turnoTxt').textContent = `Turno ${S.turno}`;
+  const c=S.carta;
+  $('cartaAtual').innerHTML = c?`<div class="card"><span class="cost">${c.c}</span><h4>${c.n}</h4><div class="rar">${c.rar}</div><p style="margin-top:6px">${c.d}</p></div>`:`<div class="card"><p>Sem cartas no deck.</p></div>`;
+  const bloq = S.fim||S.aguardandoTroca||S.jogou||S.esperaInimigo;
+  $('btnUsarCarta').disabled = !c||S.cartaUsada||S.mana<c.c||S.fim||S.aguardandoTroca;
+  $('btnUsarCarta').textContent = S.cartaUsada?'Carta já usada neste turno':'Usar carta (ação extra)';
+  $('btnRodar').disabled = !c||S.descartes<=0||S.cartaUsada||S.fim;
+  $('btnRodar').textContent = `Descartar e sortear outra (${S.descartes})`;
+  $('deckInfo').textContent = `${S.deck.length} cartas restantes no deck`;
+  $('golpes').innerHTML = a.golpes.map((g,i)=>{
+    const m = mult(g.el,S.ini.els);
+    return `<button data-g="${i}" ${bloq?'disabled':''} style="border-color:${EL[g.el].cor}">${EL[g.el].icon} ${g.n} <span class="stats">· poder ${g.p}${m>1?' · ▲':m<1?' · ▼':''}</span></button>`}).join('');
+  $('golpes').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>jogadorGolpe(+b.dataset.g));
+}
+
+sortearInimigo();
+</script>
+</body>
+</html>

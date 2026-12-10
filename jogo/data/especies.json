@@ -1,0 +1,240 @@
+{
+  "_comentario": "Criaturas temporárias para testes. 'evolucao' é opcional e varia por espécie (pedra e/ou fragmentos). Espécies não listadas aqui não evoluem.",
+  "especies": {
+    "brasalim": {
+      "nome": "Brasalim",
+      "elementos": [
+        "fogo"
+      ],
+      "raridade": "comum",
+      "hp": 92,
+      "atk": 62,
+      "def": 46,
+      "golpes": [
+        "chama_viva",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "brasarion",
+        "nivel": 16,
+        "pedra": "fogo",
+        "fragmentos": 25
+      },
+      "peso_kg": 8,
+      "altura_m": 0.5
+    },
+    "marevoa": {
+      "nome": "Marévoa",
+      "elementos": [
+        "agua"
+      ],
+      "raridade": "comum",
+      "hp": 100,
+      "atk": 54,
+      "def": 56,
+      "golpes": [
+        "jato_marinho",
+        "investida"
+      ],
+      "peso_kg": 20,
+      "altura_m": 0.9
+    },
+    "ramagal": {
+      "nome": "Ramagal",
+      "elementos": [
+        "floresta"
+      ],
+      "raridade": "comum",
+      "hp": 106,
+      "atk": 51,
+      "def": 58,
+      "golpes": [
+        "chicote_raiz",
+        "esmagar"
+      ],
+      "peso_kg": 20,
+      "altura_m": 0.9
+    },
+    "granitor": {
+      "nome": "Granitor",
+      "elementos": [
+        "pedra"
+      ],
+      "raridade": "incomum",
+      "hp": 118,
+      "atk": 56,
+      "def": 70,
+      "golpes": [
+        "avalanche",
+        "esmagar"
+      ],
+      "peso_kg": 20,
+      "altura_m": 0.9
+    },
+    "ventrilho": {
+      "nome": "Ventrilho",
+      "elementos": [
+        "vento"
+      ],
+      "raridade": "incomum",
+      "hp": 82,
+      "atk": 66,
+      "def": 42,
+      "golpes": [
+        "lamina_vento",
+        "rasante"
+      ],
+      "peso_kg": 20,
+      "altura_m": 0.9
+    },
+    "gelino": {
+      "nome": "Gelino",
+      "elementos": [
+        "neve"
+      ],
+      "raridade": "comum",
+      "hp": 94,
+      "atk": 57,
+      "def": 52,
+      "golpes": [
+        "sopro_gelido",
+        "investida"
+      ],
+      "peso_kg": 20,
+      "altura_m": 0.9
+    },
+    "lodrako": {
+      "nome": "Lodrako",
+      "elementos": [
+        "pantano"
+      ],
+      "raridade": "comum",
+      "hp": 104,
+      "atk": 55,
+      "def": 55,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "peso_kg": 20,
+      "altura_m": 0.9
+    },
+    "fumarel": {
+      "nome": "Fumarel",
+      "elementos": [
+        "fogo",
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 96,
+      "atk": 64,
+      "def": 50,
+      "golpes": [
+        "redemoinho_brasa"
+      ],
+      "peso_kg": 20,
+      "altura_m": 0.9
+    },
+    "brasarion": {
+      "nome": "Brasarion",
+      "elementos": [
+        "fogo"
+      ],
+      "raridade": "incomum",
+      "hp": 118,
+      "atk": 82,
+      "def": 60,
+      "golpes": [
+        "chama_viva",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "brasoberano",
+        "nivel": 32,
+        "pedra": "fogo",
+        "fragmentos": 75
+      },
+      "peso_kg": 34,
+      "altura_m": 1.1
+    },
+    "brasoberano": {
+      "nome": "Brasoberano",
+      "elementos": [
+        "fogo",
+        "pedra"
+      ],
+      "raridade": "rara",
+      "hp": 150,
+      "atk": 104,
+      "def": 82,
+      "golpes": [
+        "chama_viva",
+        "avalanche"
+      ],
+      "peso_kg": 210,
+      "altura_m": 2.3
+    }
+  },
+  "golpes": {
+    "investida": {
+      "nome": "Investida",
+      "elemento": "neutro",
+      "poder": 40
+    },
+    "esmagar": {
+      "nome": "Esmagar",
+      "elemento": "neutro",
+      "poder": 40
+    },
+    "rasante": {
+      "nome": "Rasante",
+      "elemento": "neutro",
+      "poder": 42
+    },
+    "mordida": {
+      "nome": "Mordida",
+      "elemento": "neutro",
+      "poder": 42
+    },
+    "chama_viva": {
+      "nome": "Chama Viva",
+      "elemento": "fogo",
+      "poder": 55
+    },
+    "jato_marinho": {
+      "nome": "Jato Marinho",
+      "elemento": "agua",
+      "poder": 55
+    },
+    "chicote_raiz": {
+      "nome": "Chicote de Raiz",
+      "elemento": "floresta",
+      "poder": 55
+    },
+    "avalanche": {
+      "nome": "Avalanche",
+      "elemento": "pedra",
+      "poder": 58
+    },
+    "lamina_vento": {
+      "nome": "Lâmina de Vento",
+      "elemento": "vento",
+      "poder": 60
+    },
+    "sopro_gelido": {
+      "nome": "Sopro Gélido",
+      "elemento": "neve",
+      "poder": 55
+    },
+    "lama_toxica": {
+      "nome": "Lama Tóxica",
+      "elemento": "pantano",
+      "poder": 55
+    },
+    "redemoinho_brasa": {
+      "nome": "Redemoinho de Brasa",
+      "elemento": "fogo",
+      "poder": 62
+    }
+  }
+}

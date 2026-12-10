@@ -1,0 +1,37 @@
+{
+  "_comentario": "Progressão do mago e dos Místicos (GDD 2, 4.1, 4.2, 9.1).",
+  "mistico": {
+    "nivel_max": 50,
+    "xp_base": 30, "xp_expoente": 1.6,
+    "fortalecer": {"po_por_nivel": 120, "po_crescimento": 1.12, "fragmentos_por_nivel": 1, "niveis_por_uso": 1}
+  },
+  "mago": {
+    "nivel_max": 60,
+    "xp_base": 100, "xp_expoente": 1.5,
+    "pontos_atributo_por_nivel": 1,
+    "classes": [
+      {"id": "aprendiz",   "nome": "Aprendiz",   "nivel_min": 1,  "deck_max": 10},
+      {"id": "iniciado",   "nome": "Iniciado",   "nivel_min": 10, "deck_max": 12},
+      {"id": "conjurador", "nome": "Conjurador", "nivel_min": 20, "deck_max": 15},
+      {"id": "mago",       "nome": "Mago",       "nivel_min": 35, "deck_max": 18},
+      {"id": "arquimago",  "nome": "Arquimago",  "nivel_min": 50, "deck_max": 20}
+    ],
+    "atributos": {
+      "percepcao":  {"nome": "Percepção",  "texto": "Mais encontros, encontros mais fortes e raros; vê coletas escondidas."},
+      "arcano":     {"nome": "Arcano",     "texto": "Mais mana máxima e mais mana por turno."},
+      "sabedoria":  {"nome": "Sabedoria",  "texto": "Deck maior e mais descartes por batalha."},
+      "vinculo":    {"nome": "Vínculo",    "texto": "Mais chance de captura, XP do companheiro e filhotes."},
+      "vigor":      {"nome": "Vigor",      "texto": "Minera e anda mais rápido."},
+      "fortuna":    {"nome": "Fortuna",    "texto": "Mais itens raros em mineração e coleta."},
+      "lideranca":  {"nome": "Liderança",  "texto": "Pequeno bônus de atributos para os Místicos em batalha."}
+    }
+  },
+  "encontros": {
+    "chance_por_passo_base": 0.06,
+    "chance_por_ponto_percepcao": 0.004,
+    "chance_max": 0.18,
+    "variacao_nivel": 3,
+    "lendaria_nivel_min_jogador": 50,
+    "lendaria_chance_base": 0.0005
+  }
+}

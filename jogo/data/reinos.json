@@ -1,0 +1,42 @@
+{
+  "_comentario": "Reinos (GDD 3). A ordem da campanha é calculada por campanha.gd a partir do elemento inicial. Nomes provisórios.",
+  "reinos": {
+    "fogo": {
+      "nome": "Reino do Fogo",
+      "inicial": "brasalim"
+    },
+    "agua": {
+      "nome": "Reino da Água",
+      "inicial": "marevoa"
+    },
+    "floresta": {
+      "nome": "Reino da Floresta",
+      "inicial": "ramagal"
+    },
+    "pedra": {
+      "nome": "Reino da Pedra",
+      "inicial": "granitor"
+    },
+    "vento": {
+      "nome": "Reino do Vento",
+      "inicial": "ventrilho"
+    },
+    "neve": {
+      "nome": "Reino da Neve",
+      "inicial": "gelino"
+    },
+    "pantano": {
+      "nome": "Reino do Pântano",
+      "inicial": "lodrako"
+    }
+  },
+  "nemesis": {
+    "fogo": "agua",
+    "floresta": "pedra",
+    "neve": "fogo",
+    "pantano": "floresta",
+    "vento": "neve",
+    "agua": "pantano",
+    "pedra": "vento"
+  }
+}

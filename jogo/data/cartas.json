@@ -1,0 +1,113 @@
+{
+  "_comentario": "Cartas de mago. 'efeito' é interpretado por scripts/core/batalha.gd.",
+  "cartas": {
+    "furia_arcana": {
+      "nome": "Fúria Arcana",
+      "custo": 2,
+      "raridade": "comum",
+      "efeito": "buff_atk",
+      "valor": 0.5,
+      "turnos": 3,
+      "texto": "Seu Místico ativo ganha +50% de ATK por 3 turnos."
+    },
+    "escudo_runas": {
+      "nome": "Escudo de Runas",
+      "custo": 2,
+      "raridade": "comum",
+      "efeito": "buff_def",
+      "valor": 0.5,
+      "turnos": 3,
+      "texto": "Seu Místico ativo ganha +50% de DEF por 3 turnos."
+    },
+    "maldicao": {
+      "nome": "Maldição da Fraqueza",
+      "custo": 2,
+      "raridade": "comum",
+      "efeito": "debuff_atk",
+      "valor": 0.3,
+      "turnos": 3,
+      "texto": "O inimigo perde 30% de ATK por 3 turnos."
+    },
+    "bencao": {
+      "nome": "Bênção Restauradora",
+      "custo": 3,
+      "raridade": "incomum",
+      "efeito": "cura",
+      "valor": 0.35,
+      "texto": "Cura 35% do HP máximo do seu Místico ativo."
+    },
+    "reforco": {
+      "nome": "Chamado de Reforço",
+      "custo": 3,
+      "raridade": "incomum",
+      "efeito": "reforco",
+      "valor": 0.6,
+      "texto": "Um Místico da reserva entra e dá um golpe rápido no inimigo."
+    },
+    "fusao": {
+      "nome": "Fusão Elemental",
+      "custo": 4,
+      "raridade": "rara",
+      "efeito": "fusao",
+      "turnos": 3,
+      "texto": "Por 3 turnos, seus golpes também contam como o elemento mais forte contra o inimigo."
+    },
+    "aprisionamento": {
+      "nome": "Selo de Aprisionamento",
+      "custo": 5,
+      "raridade": "epica",
+      "efeito": "prisao",
+      "texto": "Se o inimigo for derrotado nesta batalha, a captura é garantida."
+    }
+  },
+  "deck_inicial_teste": [
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "escudo_runas",
+    "escudo_runas",
+    "maldicao",
+    "maldicao",
+    "bencao",
+    "bencao",
+    "reforco",
+    "reforco",
+    "fusao",
+    "fusao",
+    "aprisionamento"
+  ],
+  "selos": {
+    "cobre": {
+      "nome": "Selo de Cobre",
+      "multiplicador": 1.0
+    },
+    "prata": {
+      "nome": "Selo de Prata",
+      "multiplicador": 1.4
+    },
+    "ouro": {
+      "nome": "Selo de Ouro",
+      "multiplicador": 1.9
+    }
+  },
+  "captura_base": {
+    "comum": 0.55,
+    "incomum": 0.42,
+    "rara": 0.3,
+    "epica": 0.18,
+    "lendaria": 0.08
+  },
+  "captura_max_tentativas": 3,
+  "mana": {
+    "inicial": 1,
+    "por_turno": 2,
+    "maximo": 10
+  },
+  "descartes_por_batalha": 2,
+  "selvagem": {
+    "_comentario": "Força das criaturas selvagens (batalha 3 contra 1). Ajustado com 300 batalhas simuladas: ~17% de derrota com time aleatório.",
+    "mult_hp": 2.8,
+    "mult_atk": 1.4,
+    "nivel_teste": 12
+  }
+}

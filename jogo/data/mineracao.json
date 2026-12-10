@@ -1,0 +1,18 @@
+{
+  "_comentario": "Mineração (GDD 6). Tempos em segundos. Drops: chance por batida; 'fortuna' do mago multiplica as chances.",
+  "duracao_batida": 7.0,
+  "pedras": {
+    "branca":   {"nome": "Pedra Branca",   "tamanho": "pequena", "batidas": 60,  "aco_por_batida": 1,  "recarga": 300,  "nivel_regiao": 1},
+    "verde":    {"nome": "Pedra Verde",    "tamanho": "pequena", "batidas": 90,  "aco_por_batida": 2,  "recarga": 480,  "nivel_regiao": 1},
+    "azul":     {"nome": "Pedra Azul",     "tamanho": "média",   "batidas": 125, "aco_por_batida": 4,  "recarga": 900,  "nivel_regiao": 2},
+    "vermelha": {"nome": "Pedra Vermelha", "tamanho": "grande",  "batidas": 190, "aco_por_batida": 7,  "recarga": 1500, "nivel_regiao": 3},
+    "amarela":  {"nome": "Pedra Amarela",  "tamanho": "alta",    "batidas": 340, "aco_por_batida": 12, "recarga": 1800, "nivel_regiao": 4}
+  },
+  "drops": {
+    "branca":   {"pocao": 0.010, "reviver": 0.003, "fragmento_minerio": 0.020},
+    "verde":    {"pocao": 0.015, "reviver": 0.005, "fragmento_minerio": 0.030, "pedra_elemento": 0.002},
+    "azul":     {"pocao": 0.020, "reviver": 0.008, "fragmento_minerio": 0.040, "pedra_elemento": 0.005, "selo_prata": 0.004},
+    "vermelha": {"pocao": 0.025, "reviver": 0.012, "fragmento_minerio": 0.050, "pedra_elemento": 0.010, "selo_prata": 0.008, "pedra_universal": 0.0008, "carta_aleatoria": 0.004},
+    "amarela":  {"pocao": 0.030, "reviver": 0.015, "fragmento_minerio": 0.060, "pedra_elemento": 0.015, "selo_ouro": 0.004, "pedra_universal": 0.0020, "carta_aleatoria": 0.008}
+  }
+}

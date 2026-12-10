@@ -1,0 +1,96 @@
+extends SceneTree
+## Testes de mineração, progressão, evolução, campanha e save.
+##   godot --headless --path . --script res://tests/teste_sistemas.gd
+
+var falhas := 0
+
+
+func _initialize() -> void:
+	Dados.garantir()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+
+	# ---------- campanha
+	var ordem := Campanha.ordem_reinos("fogo")
+	print("Ordem da campanha (Fogo): ", ordem)
+	_checar(ordem.size() == 7, "7 reinos na ordem")
+	_checar(ordem[0] == "fogo" and ordem[-1] == "agua", "Fogo começa em casa e termina na Água")
+	for el in Dados.reinos.reinos:
+		var o := Campanha.ordem_reinos(el)
+		_checar(o.size() == 7 and o[-1] == Dados.reinos.nemesis[el], "ordem válida para " + el)
+		_checar(Dados.reinos.nemesis[el] in Dados.counters_de(el), "nêmesis de %s vence %s" % [el, el])
+
+	# ---------- encontros
+	_checar(Campanha.chance_encontro(0) < Campanha.chance_encontro(20), "Percepção aumenta encontros")
+	_checar(Campanha.chance_encontro(999) <= 0.18, "chance de encontro tem teto")
+
+	# ---------- mineração
+	var p := PedraMineracao.criar("branca")
+	var aco := 0
+	var drops := {}
+	var batidas := 0
+	while not p.esgotada():
+		var r := p.bater(rng)
+		aco += r.aco
+		batidas += 1
+		for k in r.itens:
+			drops[k] = drops.get(k, 0) + r.itens[k]
+	_checar(batidas == 60 and aco == 60, "pedra branca: 60 batidas, 1 aço cada")
+	_checar(p.bater(rng).is_empty(), "pedra esgotada não minera")
+	p.avancar(299)
+	_checar(p.esgotada(), "ainda recarregando")
+	p.avancar(2)
+	_checar(not p.esgotada() and p.batidas_restantes == 60, "pedra renasce cheia")
+	var am := PedraMineracao.criar("amarela")
+	var aco_am := 0
+	var drops_am := {}
+	while not am.esgotada():
+		var r := am.bater(rng, 10)
+		aco_am += r.aco
+		for k in r.itens:
+			drops_am[k] = drops_am.get(k, 0) + r.itens[k]
+	print("Pedra amarela: %d aço, %.0f min de batidas, drops %s" % [aco_am, 340 * PedraMineracao.duracao_batida() / 60.0, drops_am])
+	_checar(aco_am == 340 * 12, "pedra amarela: 12 aço por batida")
+
+	# ---------- progressão / evolução
+	var j := Jogador.novo("Teste", "fogo", rng)
+	var b := j.estabulo[0]
+	_checar(b.especie_id == "brasalim" and b.nivel == 5, "inicial de Fogo é Brasalim nv 5")
+	var subiu := Progressao.dar_xp(b, 100000)
+	_checar(b.nivel > 15, "XP sobe nível (subiu %d)" % subiu)
+	var c := Progressao.checar_evolucao(b, j.inventario)
+	_checar(not c.pode, "sem pedra/fragmentos não evolui: %s" % [c.faltando])
+	j.inventario.adicionar("frag_brasalim", 30)
+	j.inventario.adicionar("pedra_universal")
+	var atk_antes := b.atk
+	_checar(Progressao.evoluir(b, j.inventario), "evolui com Pedra Universal")
+	_checar(b.especie_id == "brasarion" and b.atk > atk_antes, "virou Brasarion e ficou mais forte")
+	_checar(Progressao.chave_fragmento("brasarion") == "frag_brasalim", "fragmentos compartilhados pela linha evolutiva")
+	j.inventario.adicionar("po_arcano", 100000)
+	j.inventario.adicionar("frag_brasalim", 50)
+	var nv := b.nivel
+	_checar(Progressao.fortalecer(b, j.inventario) and b.nivel == nv + 1, "fortalecer sobe 1 nível")
+	_checar(Progressao.classe_do_mago(1).id == "aprendiz" and Progressao.classe_do_mago(50).id == "arquimago", "classes do mago")
+	j.dar_xp(5000)
+	_checar(j.nivel > 1 and j.pontos_livres == j.nivel - 1, "mago sobe de nível e ganha pontos")
+
+	# ---------- save / load
+	j.diario.batalhas = 12
+	var caminho := "user://teste_save.json"
+	_checar(j.salvar(caminho), "salvou")
+	var j2 := Jogador.carregar(caminho)
+	_checar(j2 != null, "carregou")
+	if j2:
+		_checar(j2.estabulo[0].especie_id == "brasarion" and j2.estabulo[0].nivel == b.nivel, "Místico preservado no save")
+		_checar(j2.estabulo[0].atk == b.atk and j2.estabulo[0].iv == b.iv, "atributos e IV preservados")
+		_checar(j2.inventario.quantidade("selo_cobre") == 10 and j2.diario.batalhas == 12, "inventário e diário preservados")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(caminho))
+
+	print("TESTES: %s" % ("OK" if falhas == 0 else "%d FALHAS" % falhas))
+	quit(1 if falhas > 0 else 0)
+
+
+func _checar(cond: bool, nome: String) -> void:
+	if not cond:
+		falhas += 1
+		print("FALHOU: ", nome)

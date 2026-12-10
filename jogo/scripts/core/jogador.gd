@@ -1,0 +1,124 @@
+class_name Jogador
+extends RefCounted
+## Estado completo do jogador e o save/load (GDD 9.1, 10, 12).
+
+const CAMINHO_SAVE := "user://save.json"
+const VERSAO_SAVE := 1
+
+var nome := "Aprendiz"
+var nivel := 1
+var xp := 0
+var elemento_inicial := ""
+var atributos := {"percepcao": 0, "arcano": 0, "sabedoria": 0, "vinculo": 0, "vigor": 0, "fortuna": 0, "lideranca": 0}
+var pontos_livres := 0
+var inventario := Inventario.new()
+var estabulo: Array[Mistico] = []
+var time_ids: Array = []  # uids dos Místicos no time
+var companheiro_uid := ""
+var deck: Array = []
+var reinos_conquistados: Array = []
+var missoes: Dictionary = {}  # id -> {estado, progresso}
+## Diário do Mago: registro de tudo que o jogador fez.
+var diario := {
+	"batalhas": 0, "vitorias": 0, "derrotas": 0, "capturas": 0, "fugas": 0,
+	"batidas_mineracao": 0, "aco_total": 0, "missoes_concluidas": 0, "tempo_jogo_s": 0.0,
+	"especies_vistas": {}, "especies_capturadas": {},
+}
+
+
+static func novo(p_nome: String, elemento: String, rng: RandomNumberGenerator) -> Jogador:
+	Dados.garantir()
+	var j := Jogador.new()
+	j.nome = p_nome
+	j.elemento_inicial = elemento
+	var inicial := Mistico.criar(Dados.reinos.reinos[elemento].inicial, 5, rng)
+	j.adicionar_mistico(inicial, "Escolha inicial")
+	j.time_ids = [inicial.uid]
+	j.companheiro_uid = inicial.uid
+	j.deck = ["furia_arcana", "escudo_runas", "bencao"]  # quase nenhuma carta no começo (tutorial)
+	for c in j.deck:
+		j.inventario.cartas[c] = j.inventario.cartas.get(c, 0) + 1
+	j.inventario.adicionar("selo_cobre", 10)
+	j.inventario.adicionar("pocao", 5)
+	return j
+
+
+func adicionar_mistico(m: Mistico, local := "") -> void:
+	m.capturado_em = {"data": Time.get_datetime_string_from_system(false, true), "local": local}
+	estabulo.append(m)
+	var base := Progressao.especie_base(m.especie_id)
+	inventario.adicionar(Progressao.chave_fragmento(m.especie_id), 3)  # capturar dá fragmentos da espécie
+	diario.especies_capturadas[base] = diario.especies_capturadas.get(base, 0) + 1
+
+
+func buscar(uid: String) -> Mistico:
+	for m in estabulo:
+		if m.uid == uid:
+			return m
+	return null
+
+
+func classe() -> Dictionary:
+	return Progressao.classe_do_mago(nivel)
+
+
+func dar_xp(q: int) -> int:
+	var subiu := 0
+	xp += q
+	while nivel < int(Dados.progressao.mago.nivel_max) and xp >= Progressao.xp_para_nivel_mago(nivel):
+		xp -= Progressao.xp_para_nivel_mago(nivel)
+		nivel += 1
+		subiu += 1
+		pontos_livres += int(Dados.progressao.mago.pontos_atributo_por_nivel)
+	return subiu
+
+
+func to_dict() -> Dictionary:
+	var est: Array = []
+	for m in estabulo:
+		est.append(m.to_dict())
+	return {
+		"versao": VERSAO_SAVE, "nome": nome, "nivel": nivel, "xp": xp, "elemento_inicial": elemento_inicial,
+		"atributos": atributos, "pontos_livres": pontos_livres, "inventario": inventario.to_dict(),
+		"estabulo": est, "time_ids": time_ids, "companheiro_uid": companheiro_uid, "deck": deck,
+		"reinos_conquistados": reinos_conquistados, "missoes": missoes, "diario": diario,
+	}
+
+
+static func from_dict(d: Dictionary) -> Jogador:
+	var j := Jogador.new()
+	j.nome = d.nome
+	j.nivel = int(d.nivel)
+	j.xp = int(d.xp)
+	j.elemento_inicial = d.elemento_inicial
+	for k in d.atributos:
+		j.atributos[k] = int(d.atributos[k])
+	j.pontos_livres = int(d.get("pontos_livres", 0))
+	j.inventario = Inventario.from_dict(d.inventario)
+	for md in d.estabulo:
+		j.estabulo.append(Mistico.from_dict(md))
+	j.time_ids = d.time_ids
+	j.companheiro_uid = d.companheiro_uid
+	j.deck = d.deck
+	j.reinos_conquistados = d.reinos_conquistados
+	j.missoes = d.missoes
+	for k in d.diario:
+		j.diario[k] = d.diario[k]
+	return j
+
+
+func salvar(caminho := CAMINHO_SAVE) -> bool:
+	var f := FileAccess.open(caminho, FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(JSON.stringify(to_dict(), "\t"))
+	return true
+
+
+static func carregar(caminho := CAMINHO_SAVE) -> Jogador:
+	if not FileAccess.file_exists(caminho):
+		return null
+	var d = JSON.parse_string(FileAccess.get_file_as_string(caminho))
+	if not d is Dictionary:
+		return null
+	return from_dict(d)

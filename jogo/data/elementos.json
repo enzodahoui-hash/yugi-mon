@@ -1,0 +1,68 @@
+{
+  "_comentario": "Tabela de tipos (GDD 4.5). Circular: cada elemento vence os 2 seguintes na roda Fogo→Floresta→Neve→Pântano→Vento→Água→Pedra→Fogo e perde para os 2 anteriores.",
+  "multiplicador_forte": 2.0,
+  "multiplicador_fraco": 0.5,
+  "elementos": {
+    "fogo": {
+      "nome": "Fogo",
+      "cor": "#ff6b35",
+      "forte_contra": [
+        "floresta",
+        "neve"
+      ]
+    },
+    "agua": {
+      "nome": "Água",
+      "cor": "#3fa7ff",
+      "forte_contra": [
+        "pedra",
+        "fogo"
+      ]
+    },
+    "floresta": {
+      "nome": "Floresta",
+      "cor": "#4caf50",
+      "forte_contra": [
+        "neve",
+        "pantano"
+      ]
+    },
+    "pedra": {
+      "nome": "Pedra",
+      "cor": "#b08d74",
+      "forte_contra": [
+        "fogo",
+        "floresta"
+      ]
+    },
+    "vento": {
+      "nome": "Vento",
+      "cor": "#7fe3d6",
+      "forte_contra": [
+        "agua",
+        "pedra"
+      ]
+    },
+    "neve": {
+      "nome": "Neve",
+      "cor": "#cfe8ff",
+      "forte_contra": [
+        "pantano",
+        "vento"
+      ]
+    },
+    "pantano": {
+      "nome": "Pântano",
+      "cor": "#8fa33a",
+      "forte_contra": [
+        "vento",
+        "agua"
+      ]
+    },
+    "neutro": {
+      "nome": "Neutro",
+      "cor": "#9a94b5",
+      "forte_contra": []
+    }
+  }
+}
