@@ -324,7 +324,7 @@ func _montar_objetos() -> void:
 						nome = ["sobrado_0", "sobrado_1"][h % 2]
 					"K":
 						nome = ["barraca_0", "barraca_1", "barraca_2"][h % 3]
-				_add_sprite(nome, r, t, r.position, t == "g")
+				_add_sprite(nome, r, t, r.position, t in mapa.no_chao)
 				if t in "JGZME":
 					_luzes.append({"p": (Vector2(r.position) + Vector2(r.size.x / 2.0, r.size.y)) * T, "r": T * 2.2, "cor": Color(1, 0.85, 0.5, 0.18)})
 			elif simples.has(t):
@@ -591,7 +591,7 @@ func _atualizar_hud() -> void:
 			continue
 		var d := Missoes.def(id)
 		var pronta: bool = st.estado == "pronta"
-		linhas.append("[color=#f2c14e][b]%s[/b][/color]\n[color=#c9c2ee]%s[/color]\n%s" % [d.titulo, d.texto, "[color=#7dffa0]Pronta! Fale com Ozne.[/color]" if pronta else "Progresso: %d / %d" % [st.progresso, d.objetivo.quantidade]])
+		linhas.append("[color=#f2c14e][b]%s[/b][/color]\n[color=#c9c2ee]%s[/color]\n%s" % [d.titulo, d.texto, "[color=#7dffa0]Pronta! Fale com %s.[/color]" % Missoes.nome_giver(id) if pronta else "Progresso: %d / %d" % [st.progresso, d.objetivo.quantidade]])
 	hud_missao.text = "\n\n".join(linhas) if not linhas.is_empty() else "[color=#a89fd0]Nenhuma missão ativa.[/color]"
 	_atualizar_companheiro()
 
@@ -975,7 +975,7 @@ func _dialogo_ozne_intro() -> void:
 
 func _falar_ozne() -> void:
 	for id in jogador.missoes.keys():
-		if jogador.missoes[id].estado == "pronta":
+		if jogador.missoes[id].estado == "pronta" and Missoes.giver(id) == "ozne":
 			var d := Missoes.def(id)
 			var rec := Missoes.entregar(jogador, id)
 			var linhas := ["Ozne: \"%s… muito bem. Você aprende rápido.\"" % d.titulo, "Recompensa: " + rec]
@@ -987,7 +987,7 @@ func _falar_ozne() -> void:
 			await _dialogo(linhas)
 			_atualizar_hud()
 			return
-	var ativas := Missoes.ativas(jogador)
+	var ativas: Array = Missoes.ativas(jogador).filter(func(m): return Missoes.giver(m) == "ozne")
 	if ativas.is_empty():
 		_dialogo(["{serio}Ozne: \"O portão a leste ainda não reconhece sua força. Continue treinando, jovem mago.\""])
 	else:
@@ -995,9 +995,9 @@ func _falar_ozne() -> void:
 		_dialogo(["Ozne: \"%s\"" % d.texto])
 
 
-func _missao_pronta() -> bool:
+func _missao_pronta(giver := "ozne") -> bool:
 	for id in jogador.missoes:
-		if jogador.missoes[id].estado == "pronta":
+		if jogador.missoes[id].estado == "pronta" and Missoes.giver(id) == giver:
 			return true
 	return false
 

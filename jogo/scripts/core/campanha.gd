@@ -88,7 +88,7 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 		resumo.texto.append("+%d XP para o time, +%d Pó Arcano, +%d Aço Negro" % [xp, po, aco])
 		if j.dar_xp(15 + ini.nivel * 3) > 0:
 			resumo.texto.append("Você subiu para o nível de mago %d!" % j.nivel)
-		resumo.missoes_prontas.append_array(Missoes.registrar(j, "vencer"))
+		resumo.missoes_prontas.append_array(Missoes.registrar(j, "vencer", 1, Dados.especies[ini.especie_id].elementos))
 		resumo.missoes_prontas.append_array(Missoes.registrar(j, "nivel_mago"))
 	else:
 		j.diario.derrotas += 1
@@ -104,7 +104,7 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 		if j.time_ids.size() < 3:
 			j.time_ids.append(ini.uid)
 		resumo.texto.append("%s foi para o seu estábulo! (+3 fragmentos, +100 Pó Arcano)" % ini.nome)
-		resumo.missoes_prontas.append_array(Missoes.registrar(j, "capturar"))
+		resumo.missoes_prontas.append_array(Missoes.registrar(j, "capturar", 1, Dados.especies[ini.especie_id].elementos))
 	elif b.estado == Batalha.Estado.FUGIU:
 		j.diario.fugas += 1
 	return resumo

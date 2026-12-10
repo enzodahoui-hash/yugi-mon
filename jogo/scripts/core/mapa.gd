@@ -36,6 +36,8 @@ var bloqueia := ""
 var chegada := Vector2i(-1, -1)
 ## letras de objetos que ficam sobre a água (o chão embaixo deles é água)
 var sobre_agua := ""
+## letras de prédios/tapetes desenhados rente ao chão (o jogador anda por cima)
+var no_chao := "g"
 
 
 static func carregar(p_id: String) -> Mapa:
@@ -65,6 +67,7 @@ static func carregar(p_id: String) -> Mapa:
 	m.predios = d.get("predios", {})
 	m.bloqueia = d.get("bloqueia", "")
 	m.sobre_agua = d.get("sobre_agua", "")
+	m.no_chao = d.get("no_chao", "g")
 	var ch: Array = d.get("chegada", [])
 	if ch.size() == 2:
 		m.chegada = Vector2i(int(ch[0]), int(ch[1]))
@@ -82,6 +85,8 @@ func tile(c: Vector2i) -> String:
 func passavel(c: Vector2i) -> bool:
 	if not dentro(c):
 		return false
+	if portas.has("%d,%d" % [c.x, c.y]):
+		return true
 	var t := tile(c)
 	return not t in BLOQUEIA and (bloqueia == "" or not t in bloqueia)
 

@@ -21,6 +21,15 @@ static func iniciar(j: Jogador, id: String) -> void:
 	j.missoes[id] = {"estado": "ativa", "progresso": 0}
 
 
+## Quem entrega a missão ("ozne" ou "escola_<reino>") e o nome dele para o HUD.
+static func giver(id: String) -> String:
+	return String(def(id).get("giver", "ozne"))
+
+
+static func nome_giver(id: String) -> String:
+	return String(def(id).get("giver_nome", "Ozne"))
+
+
 static func ativas(j: Jogador) -> Array:
 	var r: Array = []
 	for id in j.missoes:
@@ -30,12 +39,15 @@ static func ativas(j: Jogador) -> Array:
 
 
 ## Registra um evento (capturar, vencer, minerar_batidas, coletar, nivel_mago).
-## Retorna os ids das missões que ficaram prontas para entregar.
-static func registrar(j: Jogador, tipo: String, qtd := 1) -> Array:
+## "elementos" são os do Místico envolvido: missões com objetivo.elemento só contam
+## quando ele é desse elemento. Retorna os ids das missões que ficaram prontas.
+static func registrar(j: Jogador, tipo: String, qtd := 1, elementos: Array = []) -> Array:
 	var prontas: Array = []
 	for id in ativas(j):
 		var obj: Dictionary = def(id).objetivo
 		if obj.tipo != tipo:
+			continue
+		if obj.has("elemento") and not obj.elemento in elementos:
 			continue
 		if tipo == "nivel_mago":
 			j.missoes[id].progresso = j.nivel
