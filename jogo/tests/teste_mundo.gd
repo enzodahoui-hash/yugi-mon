@@ -12,9 +12,14 @@ func _initialize() -> void:
 	rng.seed = 7
 	cena = load("res://scenes/mundo.tscn").instantiate()
 	cena.jogador = Jogador.novo("Teste", "fogo", rng)
+	cena.jogador.tom_pele = 4
 	root.add_child(cena)
 	for i in 30: await process_frame
 	await _print("mundo_ozne")
+	# segunda fala: o protagonista responde, com retrato e tom de pele
+	cena._avancou.emit()
+	for i in 30: await process_frame
+	await _print("mundo_dialogo_retrato")
 	# avança o diálogo de introdução
 	for i in 40:
 		if not cena.bloqueado:

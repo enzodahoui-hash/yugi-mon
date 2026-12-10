@@ -6,9 +6,13 @@ Uso:
       -> jogo/arte/personagens/<id>_frente.png, _perfil.png, _costas.png (altura 512)
   python3 ferramentas/processar_personagem.py retratos <imagem> <id> [exp1 exp2 exp3 exp4]
       -> jogo/arte/personagens/<id>_<exp>.png (256x256); padrão: neutro feliz determinado surpreso
-  python3 ferramentas/processar_personagem.py mapa <imagem> <id> [--quadro=24x36] [--cores=24]
+  python3 ferramentas/processar_personagem.py mapa <imagem> <id> [--quadro=32x48] [--cores=24]
       -> jogo/arte/mapa/<id>.png: folha de pixel art 3 colunas x 4 linhas
          (linhas: baixo, esquerda, direita (espelho da esquerda), cima)
+      --altura=0.83 faz a figura mais alta ocupar 83% do quadro (crianças menores que adultos)
+
+Cada imagem gerada ganha uma máscara de pele (<nome>_pele.png, branco = pele) que o
+jogo usa para trocar o tom de pele escolhido pelo jogador (scripts/ui/pele.gd).
 
 A imagem de mapa deve ser uma grade 3x3: linha 1 de frente, linha 2 de perfil
 para a esquerda, linha 3 de costas; colunas: parado, passo, passo.
@@ -16,7 +20,8 @@ para a esquerda, linha 3 de costas; colunas: parado, passo, passo.
 import os
 import sys
 from collections import deque
-from PIL import Image
+import colorsys
+from PIL import Image, ImageFilter
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PASTA_PERS = os.path.join(RAIZ, "jogo", "arte", "personagens")
@@ -42,6 +47,43 @@ def remover_verde(im):
             elif verde > 8:
                 px[x, y] = (r, max(r, b) + 4, b, a)
     return im
+
+
+def _hsv(r, g, b):
+    h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+    return h * 360, s, v
+
+
+def mascara_pele(im):
+    """Máscara da pele (L, 255 = pele). Núcleo: o tom de pele da paleta (#F2C9A0) e suas
+    sombras. Borda: pixels mais escuros de mesma matiz, só quando encostam no núcleo
+    (assim dourados, cabelo e mangas creme não entram)."""
+    w, h = im.size
+    px = im.load()
+    nucleo = Image.new("L", (w, h), 0)
+    solta = Image.new("L", (w, h), 0)
+    pn, ps = nucleo.load(), solta.load()
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            if a < 20:
+                continue
+            hh, ss, vv = _hsv(r, g, b)
+            if 22 <= hh <= 37 and 0.30 <= ss <= 0.56:
+                if vv >= 0.78:
+                    pn[x, y] = 255
+                elif vv >= 0.38:
+                    ps[x, y] = 255
+    perto = nucleo.filter(ImageFilter.MaxFilter(5))
+    borda = Image.composite(solta, Image.new("L", (w, h), 0), perto)
+    return Image.composite(Image.new("L", (w, h), 255), borda, nucleo)
+
+
+def salvar_com_pele(im, caminho):
+    salvar(im, caminho)
+    m = mascara_pele(im)
+    if m.getbbox():
+        m.save(caminho[:-4] + "_pele.png")
 
 
 def recortar(im):
@@ -91,7 +133,8 @@ def cmd_referencia(img, id_):
     im = remover_verde(Image.open(img))
     for nome, fig in zip(("frente", "perfil", "costas"), componentes_por_terco(im)):
         f = 512 / fig.height
-        salvar(fig.resize((max(1, round(fig.width * f)), 512), Image.LANCZOS), os.path.join(PASTA_PERS, f"{id_}_{nome}.png"))
+        salvar_com_pele(fig.resize((max(1, round(fig.width * f)), 512), Image.LANCZOS),
+                        os.path.join(PASTA_PERS, f"{id_}_{nome}.png"))
 
 
 def cmd_retratos(img, id_, exps):
@@ -102,21 +145,49 @@ def cmd_retratos(img, id_, exps):
         lado = max(cel.size)
         q = Image.new("RGBA", (lado, lado), (0, 0, 0, 0))
         q.paste(cel, ((lado - cel.width) // 2, lado - cel.height))
-        salvar(q.resize((256, 256), Image.LANCZOS), os.path.join(PASTA_PERS, f"{id_}_{exp}.png"))
+        salvar_com_pele(q.resize((256, 256), Image.LANCZOS), os.path.join(PASTA_PERS, f"{id_}_{exp}.png"))
+
+
+CONTORNO = (0x2B, 0x1D, 0x1A)
 
 
 def pixelizar(cel, qw, qh, escala, cores):
-    """Reduz a figura para o quadro de pixel art: pés embaixo, centralizada, alfa binário, paleta curta."""
-    nova = cel.resize((max(1, round(cel.width * escala)), max(1, round(cel.height * escala))), Image.LANCZOS)
+    """Reduz a figura para o quadro de pixel art sem borrar: em cada pixel novo fica a cor
+    dominante do bloco de origem (o contorno escuro ganha prioridade para não sumir),
+    alfa binário, paleta curta e 1 px de contorno em volta da silhueta."""
+    import numpy as np
+    pal = cel.convert("RGB").quantize(colors=cores, method=Image.Quantize.MEDIANCUT)
+    idx = np.array(pal)
+    cores_pal = np.array(pal.getpalette()[: cores * 3]).reshape(-1, 3)
+    alfa = np.array(cel.getchannel("A")) >= 110
+    escuro = cores_pal.sum(axis=1) < 200  # tons do contorno
+    nw, nh = max(1, round(cel.width * escala)), max(1, round(cel.height * escala))
+    fig = Image.new("RGBA", (nw, nh), (0, 0, 0, 0))
+    fp = fig.load()
+    for y in range(nh):
+        y0, y1 = int(y / escala), max(int(y / escala) + 1, int((y + 1) / escala))
+        for x in range(nw):
+            x0, x1 = int(x / escala), max(int(x / escala) + 1, int((x + 1) / escala))
+            a = alfa[y0:y1, x0:x1]
+            if a.mean() < 0.45:
+                continue
+            cont = np.bincount(idx[y0:y1, x0:x1][a], minlength=len(cores_pal))
+            esc = cont * escuro
+            k = int(esc.argmax()) if esc.sum() >= 0.30 * a.sum() else int(cont.argmax())
+            fp[x, y] = tuple(int(c) for c in cores_pal[k]) + (255,)
     quadro = Image.new("RGBA", (qw, qh), (0, 0, 0, 0))
-    quadro.paste(nova, ((qw - nova.width) // 2, qh - nova.height - 1), nova)
-    alfa = quadro.getchannel("A").point(lambda a: 255 if a >= 110 else 0)
-    rgb = quadro.convert("RGB").quantize(colors=cores, method=Image.Quantize.MEDIANCUT).convert("RGB")
-    rgb.putalpha(alfa)
-    return rgb
+    quadro.paste(fig, ((qw - nw) // 2, qh - nh - 1), fig)
+    # contorno de 1 px fora da silhueta
+    a = np.array(quadro.getchannel("A")) > 0
+    viz = np.zeros_like(a)
+    viz[1:, :] |= a[:-1, :]; viz[:-1, :] |= a[1:, :]; viz[:, 1:] |= a[:, :-1]; viz[:, :-1] |= a[:, 1:]
+    qp = quadro.load()
+    for y, x in zip(*np.nonzero(viz & ~a)):
+        qp[int(x), int(y)] = CONTORNO + (255,)
+    return quadro
 
 
-def cmd_mapa(img, id_, qw, qh, cores):
+def cmd_mapa(img, id_, qw, qh, cores, altura=None):
     im = Image.open(img).convert("RGBA")
     cels = [[recortar(remover_verde(c)) for c in linha] for linha in grade(im, 3, 3)]
     # escala pelo tamanho do quadro da grade: um adulto (80% da altura do quadro, como pede
@@ -125,12 +196,14 @@ def cmd_mapa(img, id_, qw, qh, cores):
     alt = max(c.height for linha in cels for c in linha)
     larg = max(c.width for linha in cels for c in linha)
     escala = min((qh - 2) / (im.height / 3 * 0.80), (qh - 2) / alt, (qw - 2) / larg)
+    if altura:
+        escala = min(qh * altura / alt, (qw - 2) / larg)
     folha = Image.new("RGBA", (qw * 3, qh * 4), (0, 0, 0, 0))
     linhas = [cels[0], cels[1], [c.transpose(Image.FLIP_LEFT_RIGHT) for c in cels[1]], cels[2]]
     for l, linha in enumerate(linhas):
         for q, cel in enumerate(linha):
             folha.paste(pixelizar(cel, qw, qh, escala, cores), (q * qw, l * qh))
-    salvar(folha, os.path.join(PASTA_MAPA, f"{id_}.png"))
+    salvar_com_pele(folha, os.path.join(PASTA_MAPA, f"{id_}.png"))
 
 
 def main():
@@ -145,8 +218,9 @@ def main():
     elif modo == "retratos":
         cmd_retratos(img, id_, resto or ["neutro", "feliz", "determinado", "surpreso"])
     elif modo == "mapa":
-        qw, qh = (int(v) for v in opc.get("quadro", "24x36").split("x"))
-        cmd_mapa(img, id_, qw, qh, int(opc.get("cores", "24")))
+        qw, qh = (int(v) for v in opc.get("quadro", "32x48").split("x"))
+        cmd_mapa(img, id_, qw, qh, int(opc.get("cores", "24")),
+                 float(opc["altura"]) if "altura" in opc else None)
     else:
         print(__doc__)
         sys.exit(1)

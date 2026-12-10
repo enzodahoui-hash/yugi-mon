@@ -7,6 +7,7 @@ const VERSAO_SAVE := 1
 
 var nome := "Aprendiz"
 var genero := "menino"  # "menino" ou "menina": escolhe as artes do protagonista
+var tom_pele := 0  # índice em Pele.TONS
 var nivel := 1
 var xp := 0
 var elemento_inicial := ""
@@ -101,9 +102,19 @@ func fase_vida() -> String:
 	return fase_por_nivel(nivel)
 
 
+## Identificador das artes do protagonista (gênero + fase de vida).
+static func id_arte(p_genero: String, fase: String) -> String:
+	return "protagonista_%s_%s" % [p_genero, fase]
+
+
 ## Nome da folha de sprites do mapa (arte/mapa/<nome>.png) para a fase atual.
 func sprite_mapa() -> String:
-	return "protagonista_%s_%s" % [genero, fase_vida()]
+	return id_arte(genero, fase_vida())
+
+
+## Caminho do retrato com a expressão pedida (neutro, feliz, determinado, surpreso).
+func caminho_retrato(expressao := "neutro") -> String:
+	return "res://arte/personagens/%s_%s.png" % [sprite_mapa(), expressao]
 
 
 func classe() -> Dictionary:
@@ -126,7 +137,7 @@ func to_dict() -> Dictionary:
 	for m in estabulo:
 		est.append(m.to_dict())
 	return {
-		"versao": VERSAO_SAVE, "nome": nome, "genero": genero, "nivel": nivel, "xp": xp, "elemento_inicial": elemento_inicial,
+		"versao": VERSAO_SAVE, "nome": nome, "genero": genero, "tom_pele": tom_pele, "nivel": nivel, "xp": xp, "elemento_inicial": elemento_inicial,
 		"atributos": atributos, "pontos_livres": pontos_livres, "inventario": inventario.to_dict(),
 		"estabulo": est, "time_ids": time_ids, "companheiro_uid": companheiro_uid, "deck": deck,
 		"reinos_conquistados": reinos_conquistados, "missoes": missoes, "diario": diario, "mundo": mundo,
@@ -137,6 +148,7 @@ static func from_dict(d: Dictionary) -> Jogador:
 	var j := Jogador.new()
 	j.nome = d.nome
 	j.genero = String(d.get("genero", "menino"))
+	j.tom_pele = int(d.get("tom_pele", 0))
 	j.nivel = int(d.nivel)
 	j.xp = int(d.xp)
 	j.elemento_inicial = d.elemento_inicial

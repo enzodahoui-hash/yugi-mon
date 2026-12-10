@@ -896,6 +896,7 @@ func _dialogo_ozne_intro() -> void:
 	var ini := jogador.estabulo[0]
 	await _dialogo([
 		"???: \"Ah… então você finalmente chegou.\"",
+		"{surpreso}%s: \"Quem… quem é você? Como sabe que eu vinha?\"" % jogador.nome,
 		"Ozne: \"Sou Ozne. Observo os sete reinos há mais tempo do que você imagina.\"",
 		"Ozne: \"%s escolheu você. Os Místicos vivem em outro plano: só um mago sente a presença deles.\"" % ini.nome,
 		"Ozne: \"Ande pela grama alta e eles virão. Vença, enfraqueça… e use um selo para criar um vínculo.\"",
@@ -904,6 +905,8 @@ func _dialogo_ozne_intro() -> void:
 		"Ozne: \"O Santuário de Cura e a cama da sua casa restauram seus Místicos.\"",
 		"Ozne: \"Mova-se com WASD ou clicando. [E] interage. Venha falar comigo quando cumprir minhas tarefas.\"",
 		"Ozne: \"…Os magos renegados da Ordem do Eclipse estão inquietos. Fique forte. Eu estarei por perto.\"",
+		"{determinado}%s: \"Pode deixar. Eu vou me formar na Academia e ficar mais forte que todo mundo!\"" % jogador.nome,
+		"{feliz}%s: \"Vamos, %s!\"" % [jogador.nome, ini.nome],
 	])
 	_atualizar_hud()
 
@@ -937,30 +940,49 @@ func _missao_pronta() -> bool:
 	return false
 
 
+## Mostra falas uma a uma. Formato de cada linha: "Nome: texto" (ou só narração).
+## Um prefixo "{expressão}" escolhe o retrato: "{feliz}Ana: \"Oi!\"".
 func _dialogo(linhas: Array) -> void:
 	bloqueado = true
 	minerando = Vector2i(-1, -1)
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	var p := PanelContainer.new()
-	p.position = Vector2(140, 520)
-	p.size = Vector2(1000, 130)
+	p.position = Vector2(140, 496)
+	p.size = Vector2(1000, 150)
 	p.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.97), 16, Tema.OURO, 2, 16))
 	p.set_meta("dialogo", true)
 	camada_modal.add_child(p)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 16)
+	p.add_child(h)
+	var retrato := TextureRect.new()
+	retrato.custom_minimum_size = Vector2(118, 118)
+	retrato.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	retrato.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	h.add_child(retrato)
 	var v := VBoxContainer.new()
-	p.add_child(v)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(v)
+	var quem := Tema.label("", 17, Tema.OURO, true)
+	v.add_child(quem)
 	var l := Tema.label("", 19)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD
-	l.custom_minimum_size = Vector2(960, 70)
+	l.custom_minimum_size = Vector2(820, 64)
 	v.add_child(l)
 	var seg := Tema.label("[clique ou E para continuar]", 13, Tema.TEXTO_SUAVE)
 	seg.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	v.add_child(seg)
 	for linha in linhas:
-		l.text = linha
+		var fala := _partes_fala(String(linha))
+		quem.text = fala.nome
+		quem.visible = fala.nome != ""
+		retrato.texture = _retrato_de(fala.nome, fala.expressao)
+		retrato.visible = retrato.texture != null
+		l.custom_minimum_size.x = 820.0 if retrato.visible else 960.0
+		l.text = fala.texto
 		l.visible_ratio = 0.0
 		var tw := create_tween()
-		tw.tween_property(l, "visible_ratio", 1.0, minf(1.2, String(linha).length() * 0.012))
+		tw.tween_property(l, "visible_ratio", 1.0, minf(1.2, fala.texto.length() * 0.012))
 		await _esperar_avanco()
 		if tw.is_running():
 			tw.kill()
@@ -969,6 +991,33 @@ func _dialogo(linhas: Array) -> void:
 	p.queue_free()
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bloqueado = false
+
+
+static func _partes_fala(linha: String) -> Dictionary:
+	var exp := ""
+	if linha.begins_with("{") and linha.find("}") > 0:
+		exp = linha.substr(1, linha.find("}") - 1)
+		linha = linha.substr(linha.find("}") + 1)
+	var dois := linha.find(": ")
+	if dois > 0 and dois <= 24 and not linha.substr(0, dois).contains("\""):
+		return {"nome": linha.substr(0, dois), "texto": linha.substr(dois + 2), "expressao": exp}
+	return {"nome": "", "texto": linha, "expressao": exp}
+
+
+## Retrato de quem fala: o protagonista (com o tom de pele escolhido) ou um personagem
+## com arte em res://arte/personagens/<id>_<expressão>.png. Sem arte, sem retrato.
+func _retrato_de(nome: String, exp: String) -> Texture2D:
+	if nome == "":
+		return null
+	var e := exp if exp != "" else "neutro"
+	if nome == jogador.nome:
+		var t := Pele.textura(jogador.caminho_retrato(e), jogador.tom_pele)
+		return t if t else Pele.textura(jogador.caminho_retrato("neutro"), jogador.tom_pele)
+	var id: String = {"Ozne": "ozne", "???": "ozne"}.get(nome, nome.to_lower().replace(" ", "_"))
+	var cam := "res://arte/personagens/%s_%s.png" % [id, e]
+	if not ResourceLoader.exists(cam):
+		cam = "res://arte/personagens/%s_neutro.png" % id
+	return load(cam) if ResourceLoader.exists(cam) else null
 
 
 signal _avancou
@@ -1394,11 +1443,13 @@ func _desenhar_jogador(c: Control) -> void:
 		Vector2i.UP:
 			linha = 3
 	var quadro := (1 + _passos % 2) if andando else 0
-	# a arte do protagonista muda com a fase de vida; sem a arte ainda, usa o mago provisório
+	# a arte do protagonista muda com a fase de vida e leva o tom de pele escolhido;
+	# sem a arte ainda, usa o mago provisório
 	var spr := jogador.sprite_mapa()
-	if _textura(spr) == null:
-		spr = "mago"
-	_desenhar_pessoa(c, spr, pos_vis, linha, quadro)
+	var chave := "%s#%d" % [spr, jogador.tom_pele]
+	if not _tex.has(chave):
+		_tex[chave] = Pele.textura(ARTE + spr + ".png", jogador.tom_pele)
+	_desenhar_pessoa(c, chave if _tex[chave] else "mago", pos_vis, linha, quadro)
 	if minerando != Vector2i(-1, -1):
 		# picareta balançando
 		var centro := pos_vis * T - camera + Vector2(T * 0.5, T * 0.2)
