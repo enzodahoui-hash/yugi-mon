@@ -98,15 +98,20 @@ def mascara_pele(im):
             hh, ss, vv = _hsv(r, g, b)
             if abs(hh - h0) <= 7 and s0 - 0.08 <= ss <= s0 + 0.16 and vv >= 0.68:
                 pn[x, y] = 255
-            elif abs(hh - h0) <= 14 and s0 - 0.12 <= ss <= s0 + 0.35 and vv >= 0.3:
+            elif (abs(hh - h0) <= 14 and s0 - 0.12 <= ss <= s0 + 0.35 and vv >= 0.3) or \
+                    (abs(hh - h0) <= 9 and s0 - 0.2 <= ss and vv >= 0.8):
+                # sombras, transições para o contorno e brilhos/luz de contorno da pele
                 ps[x, y] = 255
     # pele de verdade forma áreas contínuas (rosto, mãos, pescoço): descarta fragmentos
     # pequenos e soltos, como pedaços de acabamento dourado com cor parecida
     nucleo = _sem_fragmentos(nucleo, max(4, int(0.0004 * w * h)))
-    # borda: só o que encosta no núcleo (1 px), em duas passadas para pegar o degradê
-    perto = nucleo.filter(ImageFilter.MaxFilter(3))
-    nucleo2 = Image.composite(Image.new("L", (w, h), 255), Image.composite(solta, Image.new("L", (w, h), 0), perto), nucleo)
-    perto = nucleo2.filter(ImageFilter.MaxFilter(3))
+    # borda: cresce a partir da pele confirmada, 1 px por passada, só por pixels "soltos"
+    # (no máximo 6 px: brilhos e degradês grudados no rosto entram, mangas e luvas não)
+    branco, preto = Image.new("L", (w, h), 255), Image.new("L", (w, h), 0)
+    for _ in range(6):
+        perto = nucleo.filter(ImageFilter.MaxFilter(3))
+        nucleo = Image.composite(branco, Image.composite(solta, preto, perto), nucleo)
+    perto = nucleo
     borda = Image.composite(solta, Image.new("L", (w, h), 0), perto)
     return Image.composite(Image.new("L", (w, h), 255), borda, nucleo)
 
