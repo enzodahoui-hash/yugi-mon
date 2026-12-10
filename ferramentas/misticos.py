@@ -75,10 +75,21 @@ def achar_godot():
         p = shutil.which(n)
         if p:
             candidatos.append(p)
-    pasta = os.path.join(RAIZ, "godot")
-    # no Windows o "_console.exe" mostra a saída no cmd; preferimos ele
-    candidatos += sorted(glob.glob(os.path.join(pasta, "*console*.exe"))) + sorted(glob.glob(os.path.join(pasta, "*.exe")))
-    candidatos += sorted(glob.glob(os.path.join(pasta, "Godot*"))) + sorted(glob.glob(os.path.join(pasta, "godot*")))
+    # pasta "godot" do projeto (em qualquer nível) e, por conveniência, Área de Trabalho e Downloads
+    casa = os.path.expanduser("~")
+    lugares = [os.path.join(RAIZ, "godot")]
+    for p in ("Desktop", "Área de Trabalho", "OneDrive/Desktop", "OneDrive/Área de Trabalho", "Downloads"):
+        lugares.append(os.path.join(casa, p))
+    for i, pasta in enumerate(lugares):
+        fundo = ["", "*", "*/*"] if i == 0 else ["", "*"]
+        for nivel in fundo:
+            base = os.path.join(pasta, nivel) if nivel else pasta
+            # no Windows o "_console.exe" mostra a saída no cmd; preferimos ele
+            candidatos += sorted(glob.glob(os.path.join(base, "Godot_v4.5*console*.exe")))
+            candidatos += sorted(glob.glob(os.path.join(base, "Godot_v4.5*.exe")))
+            if i == 0:
+                candidatos += sorted(glob.glob(os.path.join(base, "*.exe")))
+                candidatos += sorted(glob.glob(os.path.join(base, "Godot*"))) + sorted(glob.glob(os.path.join(base, "godot*")))
     for c in candidatos:
         if c and os.path.isfile(c):
             return c
@@ -91,7 +102,7 @@ def godot_ou_sair():
         print(cor("Godot não encontrado.", "erro"))
         print("Baixe o Godot 4.5 (versão padrão, não a .NET) em https://godotengine.org/download")
         print("e faça UMA destas coisas:")
-        print("  1) descompacte na pasta \"godot\" na raiz do projeto (use o arquivo _console.exe no Windows), ou")
+        print("  1) descompacte na pasta \"godot\" do projeto, na Área de Trabalho ou em Downloads, ou")
         print("  2) defina a variável:  setx GODOT \"C:\\caminho\\Godot_v4.5.1-stable_win64_console.exe\"")
         sys.exit(1)
     return g
