@@ -265,3 +265,232 @@ Siga as regras de estilo do jogo. Fundo branco liso, formato quadrado.
 - Gero a **versão pequena em pixel art** para o mapa (companheiro que segue
   o mago) a partir dessa mesma arte, então não precisa pedir ao ChatGPT.
 - Gero as variantes (rara/brilhante, efeito de dano, caída) por código.
+
+
+---
+
+# Pessoas: Ozne, o mago do jogador, vilões e moradores
+
+As pessoas seguem **o mesmo estilo** das criaturas (cel shading, contorno grosso,
+cores chapadas). Cada personagem precisa de **duas imagens**:
+
+1. **Folha de referência grande** (a mais importante): o personagem de corpo
+   inteiro, em pé, de frente, de lado e de costas, na mesma imagem. É a partir
+   dela que eu desenho a versão em pixel art que anda pelo mapa, então quanto
+   maior e mais clara, melhor. Peça em formato **horizontal** (3:2).
+2. **Retratos de expressão** (busto) para as caixas de diálogo e menus:
+   formato **quadrado**, 1 expressão por imagem, sempre o mesmo enquadramento.
+
+## Mensagem de estilo para pessoas (cole uma vez, depois da mensagem de estilo)
+```
+Agora vamos desenhar as PESSOAS do jogo, no MESMO estilo das criaturas:
+cel shading chapado, contorno escuro grosso e uniforme, paleta limitada
+(no máximo 16 cores por personagem), formas simples e legíveis, sem
+realismo, sem pintura, sem texturas finas. Proporção de personagem de RPG
+2D: cabeça um pouco grande (cerca de 1/5 da altura), corpo estilizado.
+Fundo branco liso, sem cenário, sem sombra no chão, sem texto.
+
+Para cada personagem vou pedir:
+1) FOLHA DE REFERÊNCIA: imagem horizontal 3:2, o personagem de corpo
+   inteiro, em pé, braços relaxados, repetido 3 vezes lado a lado na
+   mesma escala e mesma altura: DE FRENTE, DE LADO (virado para a
+   esquerda) e DE COSTAS. Roupas e cores idênticas nas 3 vistas.
+2) RETRATOS: imagem quadrada 1:1, busto (do peito para cima), rosto
+   levemente virado para a direita, uma expressão por imagem, sempre
+   o mesmo enquadramento e tamanho de cabeça.
+
+Confirme que entendeu e aguarde o primeiro personagem.
+```
+
+## Pedido de folha de referência (modelo)
+```
+FOLHA DE REFERÊNCIA de NOME: DESCRIÇÃO.
+Corpo inteiro, de frente, de lado e de costas, lado a lado, formato 3:2,
+seguindo as regras de estilo.
+```
+
+## Pedido de retrato (modelo, um por expressão)
+```
+RETRATO de NOME, expressão: EXPRESSÃO. Mesmo personagem da folha de
+referência, busto, formato quadrado, seguindo as regras de estilo.
+```
+
+> Dica: peça a folha de referência primeiro e **anexe-a** em todos os pedidos de
+> retrato do mesmo personagem. Assim o rosto e as roupas ficam iguais.
+
+## Pedidos prontos
+
+### ozne: Ozne (mentor, e vilão secreto)
+Folha de referência:
+```
+FOLHA DE REFERÊNCIA de Ozne: mago idoso e alto, barba branca longa, manto violeta-escuro com bordados dourados de runas, chapéu pontudo largo, cajado de madeira com um cristal azul na ponta. Rosto de avô gentil, mas o sorriso tem algo levemente inquietante. Detalhe escondido: um pequeno broche em forma de olho dourado no manto (pista de que ele lidera a Ordem do Eclipse).
+Corpo inteiro, de frente, de lado e de costas, lado a lado, formato 3:2,
+seguindo as regras de estilo.
+```
+Retratos (4): neutro (sorriso gentil), falando, mão erguida explicando, sério e misterioso, sorriso sombrio (para o final).
+```
+RETRATO de Ozne, expressão: <uma das expressões acima>.
+Mesmo personagem da folha de referência anexada, busto, formato quadrado,
+seguindo as regras de estilo.
+```
+
+### mago_a: Mago jogador (versão A)
+Folha de referência:
+```
+FOLHA DE REFERÊNCIA de Mago jogador: jovem aprendiz de mago, manto azul simples com capuz, chapéu pontudo azul com uma faixa dourada, bolsa de couro de lado com cartas mágicas aparecendo, botas marrons, cabelo castanho curto, expressão curiosa e corajosa.
+Corpo inteiro, de frente, de lado e de costas, lado a lado, formato 3:2,
+seguindo as regras de estilo.
+```
+Retratos (4): neutro, feliz, determinado, surpreso.
+```
+RETRATO de Mago jogador, expressão: <uma das expressões acima>.
+Mesmo personagem da folha de referência anexada, busto, formato quadrado,
+seguindo as regras de estilo.
+```
+
+### mago_b: Mago jogador (versão B)
+Folha de referência:
+```
+FOLHA DE REFERÊNCIA de Mago jogador: jovem aprendiz de maga, manto azul simples com capuz, chapéu pontudo azul com uma faixa dourada, bolsa de couro de lado com cartas mágicas aparecendo, botas marrons, cabelo ruivo preso em trança, expressão curiosa e corajosa.
+Corpo inteiro, de frente, de lado e de costas, lado a lado, formato 3:2,
+seguindo as regras de estilo.
+```
+Retratos (4): neutro, feliz, determinada, surpresa.
+```
+RETRATO de Mago jogador, expressão: <uma das expressões acima>.
+Mesmo personagem da folha de referência anexada, busto, formato quadrado,
+seguindo as regras de estilo.
+```
+
+### eclipse_soldado: Ordem do Eclipse: mago renegado
+Folha de referência:
+```
+FOLHA DE REFERÊNCIA de Ordem do Eclipse: mago renegado: mago renegado de manto negro com detalhes vermelho-sangue, capuz, máscara de metal escuro com um eclipse gravado na testa, faixa vermelha na cintura, mãos com runas brilhando em vermelho.
+Corpo inteiro, de frente, de lado e de costas, lado a lado, formato 3:2,
+seguindo as regras de estilo.
+```
+Retratos (3): neutro ameaçador, atacando, mão para frente com runa vermelha, derrotado, ajoelhado.
+```
+RETRATO de Ordem do Eclipse: mago renegado, expressão: <uma das expressões acima>.
+Mesmo personagem da folha de referência anexada, busto, formato quadrado,
+seguindo as regras de estilo.
+```
+
+### eclipse_lider: Ordem do Eclipse: comandante
+Folha de referência:
+```
+FOLHA DE REFERÊNCIA de Ordem do Eclipse: comandante: comandante da Ordem do Eclipse, armadura leve negra e vermelha sob um manto longo rasgado na barra, ombreiras com o símbolo do eclipse, máscara que cobre só metade do rosto, olhos vermelhos, cajado com uma lua negra na ponta.
+Corpo inteiro, de frente, de lado e de costas, lado a lado, formato 3:2,
+seguindo as regras de estilo.
+```
+Retratos (3): neutro ameaçador, rindo, furioso.
+```
+RETRATO de Ordem do Eclipse: comandante, expressão: <uma das expressões acima>.
+Mesmo personagem da folha de referência anexada, busto, formato quadrado,
+seguindo as regras de estilo.
+```
+
+### lia: Lia (moradora da praça)
+Folha de referência:
+```
+FOLHA DE REFERÊNCIA de Lia: jovem moradora, vestido verde-claro com avental creme, cabelo castanho em coque, cesta de flores no braço, sorridente.
+Corpo inteiro, de frente, de lado e de costas, lado a lado, formato 3:2,
+seguindo as regras de estilo.
+```
+Retratos (2): neutro, feliz.
+```
+RETRATO de Lia, expressão: <uma das expressões acima>.
+Mesmo personagem da folha de referência anexada, busto, formato quadrado,
+seguindo as regras de estilo.
+```
+
+### bento: Bento (minerador)
+Folha de referência:
+```
+FOLHA DE REFERÊNCIA de Bento: homem forte de meia-idade, roupa de minerador marrom com suspensórios, capacete de couro com lanterna, picareta no ombro, bigode, sujo de pó de pedra.
+Corpo inteiro, de frente, de lado e de costas, lado a lado, formato 3:2,
+seguindo as regras de estilo.
+```
+Retratos (2): neutro, orgulhoso.
+```
+RETRATO de Bento, expressão: <uma das expressões acima>.
+Mesmo personagem da folha de referência anexada, busto, formato quadrado,
+seguindo as regras de estilo.
+```
+
+### iara: Iara (guia dos Místicos)
+Folha de referência:
+```
+FOLHA DE REFERÊNCIA de Iara: jovem estudiosa de Místicos, túnica azul-petróleo, óculos redondos, cabelo preto longo, caderno de anotações na mão, lupa pendurada no cinto.
+Corpo inteiro, de frente, de lado e de costas, lado a lado, formato 3:2,
+seguindo as regras de estilo.
+```
+Retratos (2): neutro, explicando.
+```
+RETRATO de Iara, expressão: <uma das expressões acima>.
+Mesmo personagem da folha de referência anexada, busto, formato quadrado,
+seguindo as regras de estilo.
+```
+
+### mercadora: Mercadora do mercado
+Folha de referência:
+```
+FOLHA DE REFERÊNCIA de Mercadora do mercado: mercadora simpática de meia-idade, roupas vermelhas e mostarda, lenço na cabeça, avental com bolsos cheios de frascos de poção.
+Corpo inteiro, de frente, de lado e de costas, lado a lado, formato 3:2,
+seguindo as regras de estilo.
+```
+Retratos (2): neutro, oferecendo um item.
+```
+RETRATO de Mercadora do mercado, expressão: <uma das expressões acima>.
+Mesmo personagem da folha de referência anexada, busto, formato quadrado,
+seguindo as regras de estilo.
+```
+
+### guarda: Guarda da guilda
+Folha de referência:
+```
+FOLHA DE REFERÊNCIA de Guarda da guilda: guarda da cidade, armadura leve prateada e azul com o brasão da guilda (uma estrela de 7 pontas), lança, capacete aberto, postura séria.
+Corpo inteiro, de frente, de lado e de costas, lado a lado, formato 3:2,
+seguindo as regras de estilo.
+```
+Retratos (2): neutro, bloqueando o caminho.
+```
+RETRATO de Guarda da guilda, expressão: <uma das expressões acima>.
+Mesmo personagem da folha de referência anexada, busto, formato quadrado,
+seguindo as regras de estilo.
+```
+
+### cacador: Caçador da floresta
+Folha de referência:
+```
+FOLHA DE REFERÊNCIA de Caçador da floresta: caçador da floresta, capa verde com capuz, roupas de couro, arco nas costas, barba curta, olhar atento.
+Corpo inteiro, de frente, de lado e de costas, lado a lado, formato 3:2,
+seguindo as regras de estilo.
+```
+Retratos (2): neutro, apontando para a floresta.
+```
+RETRATO de Caçador da floresta, expressão: <uma das expressões acima>.
+Mesmo personagem da folha de referência anexada, busto, formato quadrado,
+seguindo as regras de estilo.
+```
+
+### pescadora: Pescadora do lago
+Folha de referência:
+```
+FOLHA DE REFERÊNCIA de Pescadora do lago: pescadora idosa, chapéu de palha largo, roupa azul desbotada, vara de pescar, sorriso calmo.
+Corpo inteiro, de frente, de lado e de costas, lado a lado, formato 3:2,
+seguindo as regras de estilo.
+```
+Retratos (2): neutro, pensativa.
+```
+RETRATO de Pescadora do lago, expressão: <uma das expressões acima>.
+Mesmo personagem da folha de referência anexada, busto, formato quadrado,
+seguindo as regras de estilo.
+```
+
+## Checklist das pessoas
+- [ ] Mesmo estilo das criaturas (contorno grosso, cores chapadas)
+- [ ] Folha de referência: frente, lado e costas, mesma altura e mesmas roupas
+- [ ] Fundo branco liso, sem cenário e sem texto
+- [ ] Retratos: mesmo enquadramento em todas as expressões
+- [ ] Nomes dos arquivos: `ozne_referencia`, `ozne_neutro`, `ozne_falando`...
