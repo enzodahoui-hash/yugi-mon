@@ -53,7 +53,13 @@
   "n": "banco",
   "q": "poço",
   "k": "barris e caixas",
-  "h": "cerca viva"
+  "h": "cerca viva",
+  "E": "Academia Arcana",
+  "x": "porta da Academia",
+  "1": "Entrada das Minas",
+  "2": "boca da mina",
+  "3": "Templo em ruínas",
+  "4": "porta do templo"
  },
  "especies_selvagens": [
   "brasalim",
@@ -167,7 +173,7 @@
  ],
  "placas": {
   "42,45": "Cidade de Ozne. Guilda, Biblioteca, Santuário, Mercado e Arena.",
-  "51,35": "↑ Rota do Norte · Ruínas Antigas",
+  "51,35": "↑ Academia Arcana · Rota do Norte · Ruínas Antigas",
   "28,45": "← Floresta Sussurrante",
   "69,45": "→ Pedreira do Aço Negro · Portão Selado",
   "52,60": "↓ Campo das Flores",
@@ -225,7 +231,7 @@
     "Pescadora: \"O Lago Espelhado reflete o céu de um jeito estranho... como se houvesse outro mundo embaixo.\""
    ]
   },
-  "64,40": {
+  "62,26": {
    "nome": "Diretora Ilvara",
    "sprite": "diretora_ilvara",
    "falas": [
@@ -265,6 +271,55 @@
     "{neutro}Prof. Brann: \"Sou Brann, professor de Fogo da Academia. Vim à cidade buscar Aço Negro para a forja.\"",
     "{explicando}Prof. Brann: \"Uma dica: Místicos de Fogo queimam Floresta e Neve, mas sofrem contra Água e Pedra.\"",
     "{orgulhoso}Prof. Brann: \"Treine bastante. Quero ver você na minha turma!\""
+   ]
+  },
+  "54,28": {
+   "nome": "Profa. Maré",
+   "sprite": "profa_mare",
+   "falas": [
+    "{neutro}Profa. Maré: \"Sou Maré, professora de Água. A água sempre encontra um caminho.\"",
+    "{explicando}Profa. Maré: \"Água vence Pedra e Fogo. Mas cuidado com Pântano e Vento: eles nos vencem.\""
+   ]
+  },
+  "56,28": {
+   "nome": "Prof. Silvo",
+   "sprite": "prof_silvo",
+   "falas": [
+    "{neutro}Prof. Silvo: \"Silvo, professor de Floresta. Escute as árvores: elas lembram de tudo.\"",
+    "{explicando}Prof. Silvo: \"Floresta vence Neve e Pântano, mas teme Fogo e Pedra.\""
+   ]
+  },
+  "58,29": {
+   "nome": "Profa. Hela",
+   "sprite": "profa_hela",
+   "falas": [
+    "{neutro}Profa. Hela: \"Hela, de Neve. Paciência e frieza vencem mais batalhas que a pressa.\"",
+    "{explicando}Profa. Hela: \"Neve congela Pântano e Vento. Fogo e Floresta são o nosso problema.\""
+   ]
+  },
+  "61,29": {
+   "nome": "Prof. Lodo",
+   "sprite": "prof_lodo",
+   "falas": [
+    "{neutro}Prof. Lodo: \"Lodo, de Pântano. Hehe, nem tudo que borbulha é perigoso... quase nada.\"",
+    "{explicando}Prof. Lodo: \"Pântano vence Vento e Água. Fuja de Floresta e Neve.\""
+   ]
+  },
+  "63,28": {
+   "nome": "Profa. Brisa",
+   "sprite": "profa_brisa",
+   "falas": [
+    "{neutro}Profa. Brisa: \"Brisa, de Vento. Leve e rápida, sempre um passo à frente.\"",
+    "{explicando}Profa. Brisa: \"Vento vence Água e Pedra, mas sofre contra Neve e Pântano.\""
+   ]
+  },
+  "65,28": {
+   "nome": "Prof. Dorn",
+   "sprite": "prof_dorn",
+   "falas": [
+    "{neutro}Prof. Dorn: \"Dorn, de Pedra. As runas nos meus braços contam cada batalha que venci.\"",
+    "{explicando}Prof. Dorn: \"Pedra vence Fogo e Floresta. Água e Vento nos desgastam.\"",
+    "{orgulhoso}Prof. Dorn: \"Volte forte, aprendiz, e eu te ensino a forjar Aço Negro.\""
    ]
   }
  },
@@ -315,6 +370,18 @@
   ],
   "n": [
    "Você se senta um pouco e observa a cidade."
+  ],
+  "x": [
+   "Academia Arcana. No salão, alunos praticam feitiços com seus Místicos.",
+   "(Em breve: aulas, quadro de missões e provas de classe.)"
+  ],
+  "2": [
+   "Minas de Aço Negro. Um vento frio sai lá de dentro, com cheiro de metal.",
+   "(Em breve: as galerias profundas, com pedras azuis, vermelhas e amarelas.)"
+  ],
+  "4": [
+   "O templo está em silêncio. No altar, um cristal roxo pulsa fraco quando você se aproxima...",
+   "Por um instante, você jura ouvir a voz de Ozne."
   ]
  },
  "casas_trancadas": "A porta está trancada. Alguém lá dentro murmura: \"Volte mais tarde, aprendiz.\"",
@@ -323,33 +390,33 @@
   "TTTTTTPPPPTPPPPPPTPPPPPTTTTTTTPTPPTPTPTTPPPPPTPTTPPTTTTTTTTPPTTTPTTPTPTTPPPTTPTTTTTTTTTTPPTTTTTTPTPT",
   "TT.......................TPTPPPPPT............TTTTPPT.....PTTTPPPTP.......T....TPPPPTTPT.....T..TPTP",
   "TT...........PPPT.......TTPTTTTPPT...........PPTTTPTPTTTTPTPTPPTTPT...........TPTTTTPTTTP......PTPTP",
-  "TT.........................................................................~~~P.................PTPT",
-  "TT...................................:::.::.:\"..:.:::.:.......P..........~~~~~~~~~......P.......PTPP",
-  "TT...................................:::::.:.\"...:::::.:\"\"....P......P.~~~~~~~~~~~~~....P.....P.PPPP",
-  "TT...................................:::Q::Q:.Q.\"R::R:.Q.....P........~~~~~~~~~~~~~~~~~~~~~.T...TTPT",
-  "PT...................................:::.::.\".....:::::\"\"..........P.~~~~~~~~~~~~~~~~~~~~~~~~PP.PTTP",
-  "PT...................................:::::::.:::::::::.::\"\"\"........~~~~~~~~~~~~~~~~~~~~~~~~~~..TPTT",
-  "TP...................................:::.::.\"::::::::.:::.....P.....~~~~~~~~~~~~~~~~~~~~~~~~~~~.TPPT",
-  "TP...................................:..::\"..::::::::::...\".......P~~~~~~~~~~~~~~~~~~~~~~~~~~~~.TTPP",
-  "TP...\"\"\"..\"\"\"\"\"..P.P.TP....\"\"\"\"\".....::::.\".\"..\"..==\"\".\"\"..........~~~~~~~~~~~~~~~~~...~~~~~~~~~PTTT",
+  "TT.......................................::::::::..........................~~~P.................PTPT",
+  "TT...................................:::.::::::::.:::.:.......P..........~~~~~~~~~......P.......PTPP",
+  "TT...................................:::::::::::::::::.:\"\"....P......P.~~~~~~~~~~~~~....P.....P.PPPP",
+  "TT...................................:::Q::::::::R::R:.Q.....P........~~~~~~~~~~~~~~~~~~~~~.T...TTPT",
+  "PT...................................:::.::::::::.:::::\"\"..........P.~~~~~~~~~~~~~~~~~~~~~~~~PP.PTTP",
+  "PT...................................:::::::::::::::::.::\"\"\"........~~~~~~~~~~~~~~~~~~~~~~~~~~..TPTT",
+  "TP...................................:::.33333333::::.:::.....P.....~~~~~~~~~~~~~~~~~~~~~~~~~~~.TPPT",
+  "TP...................................:..:33344333::::::...\".......P~~~~~~~~~~~~~~~~~~~~~~~~~~~~.TTPP",
+  "TP...\"\"\"..\"\"\"\"\"..P.P.TP....\"\"\"\"\".....::::.\".========\"\".\"\"..........~~~~~~~~~~~~~~~~~...~~~~~~~~~PTTT",
   "TP...\"\"\"\".\"\"\"...PTTTPTT...\"\"\"\".\".......:R..R..Q..Q==R.\"Q...\"......P~~~~~~~~~~~~~~~~~.TT~~~~~~~~~TTPT",
   "TP...\"\"\"\".\"\"...PT..P.PTT...\".\".\".....::.\"...\"....\"==...............~~~~~~~~~~~~~~~~~...~~~~~~~~~TTPP",
   "PT....\"\"\".\"\"...PP.TPPPPP...\".\".\".....::.\".....\"...==...............~~~~~~~~~~~~~~~~~~~~~~~~~~~~~PPPT",
-  "TT.....\".\"\"...PPPTTPPP.T....\"\"\"............\"......==........T.....T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~PPTP",
-  "PT...........PTTPPPP.PT....\"\"\".............\"......==\"...\"\".\"..P.....~~~~~~~~~~~~~~~~~~~~~~~~~~~.PPTP",
-  "PT.P........PPPPPPTP.TTPT...\"....T................==........P.......~~~~~~~~~~~~~~~~~~~~~~~~~~~.TPPT",
-  "PP.T.PP....P..PPTPP...TPT........P.............s..==..........T......~~~~~~~~~~~~~~~~~~~~~~~~~~.TPTT",
-  "PP.TTPPT.P.T.P.PTTT.b.PT........PT..........\"\"\"\"\"\"==\"\"\"\"..r..\".......~~~~~~~~~~~~~~~~~~~~~~~~~.PPTPT",
-  "PT.P..TTT.TTPTTTPTT...TP........PP..........\"\"\"\"\"\"==\"\"\"..............P~~~~~~~~~~~~~~~~~~~~~~~~..TTTT",
-  "PP..PPPTPP.PTTTPTPPPPPPT........TP....T.....\"\"\"\"\"\"==\"\".................~~~~~~~~~~~~~~~~~~~~~~...PPPT",
-  "PP.PTTTPTTPP..TTPP.TPPT....\"...P.P............\"\"\"\"==\".................P.~~~~~~~~~~~~~~~~~~~....PTTPT",
-  "TTPPTP.P.PTPTPT.TPTTPPP...\"\"\"..PPT..........b.\"\"\"\"==........P.....P.....~~~~~~~~~~~~~~~~~....P..PTPP",
-  "TTTTP.PPPTTPT.PTTTTTPT.....\"...PTP.......r....\"\"\"\"==...........P.T......~~~~~~~~~~~~~......T....TTPT",
-  "TTTPTPT..P..PPTTTPPPP...\"\"\"\"....PP.........T.\"\"\"\"\"==.....r..\"\"\"\"\"\"\"\".P.P.~~.~~~~~....T...P......TPTT",
-  "PTTPTT.TT.........T.....\"\"\".\"\"..PP...........\"\"\"\"\"==........\"\"\"\"\"\"\"......~~P.......P....T.......TPTT",
-  "TPTTPPPP........b......\"\"\"\"\"....P...........T\"\"\"\".==T....b..\"\"\"\"\"\"\"......~~......T..............TPTP",
-  "PPPTPP.....\"\"\"........\".\"\"\"\"\"\"..T.............\"\"..==T.......\"\"\"\"\"\"..P....~~.......P....T........TTTP",
-  "PPTPPT...\"\".===================.P.............\"\"r.==....r...\"\"\"\"\"........~~..........T.........PTTTT",
+  "TT.....\".\"\"...PPPTTPPP.T....\"\"\"............\"......==...............~~~~~~~~~~~~~~~~~~~~~~~~~~~~~PPTP",
+  "PT...........PTTPPPP.PT....\"\"\".............\"......==................~~~~~~~~~~~~~~~~~~~~~~~~~~~.PPTP",
+  "PT.P........PPPPPPTP.TTPT...\"....T................==................~~~~~~~~~~~~~~~~~~~~~~~~~~~.TPPT",
+  "PP.T.PP....P..PPTPP...TPT........P.............s..==.................~~~~~~~~~~~~~~~~~~~~~~~~~~.TPTT",
+  "PP.TTPPT.P.T.P.PTTT.b.PT........PT..........\"\"\"\"\"\"==.................~~~~~~~~~~~~~~~~~~~~~~~~~.PPTPT",
+  "PT.P..TTT.TTPTTTPTT...TP........PP..........\"\"\"\"\"\"==.................P~~~~~~~~~~~~~~~~~~~~~~~~..TTTT",
+  "PP..PPPTPP.PTTTPTPPPPPPT........TP....T.....\"\"\"\"\"\"==...................~~~~~~~~~~~~~~~~~~~~~~...PPPT",
+  "PP.PTTTPTTPP..TTPP.TPPT....\"...P.P............\"\"\"\"==.EEEEEEEEEEEEEE...P.~~~~~~~~~~~~~~~~~~~....PTTPT",
+  "TTPPTP.P.PTPTPT.TPTTPPP...\"\"\"..PPT..........b.\"\"\"\"==.EEEEEEEEEEEEEE.....~~~~~~~~~~~~~~~~~....P..PTPP",
+  "TTTTP.PPPTTPT.PTTTTTPT.....\"...PTP.......r....\"\"\"\"==.EEEEEExxEEEEEE.....~~~~~~~~~~~~~......T....TTPT",
+  "TTTPTPT..P..PPTTTPPPP...\"\"\"\"....PP.........T.\"\"\"\"\"===========.N....\".P.P.~~.~~~~~....T...P......TPTT",
+  "PTTPTT.TT.........T.....\"\"\".\"\"..PP...........\"\"\"\"\"==.....................~~P.......P....T.......TPTT",
+  "TPTTPPPP........b......\"\"\"\"\"....P...........T\"\"\"\".==..N.N......N.N.......~~......T..............TPTP",
+  "PPPTPP.....\"\"\"........\".\"\"\"\"\"\"..T.............\"\"..==......N..N......P....~~.......P....T........TTTP",
+  "PPTPPT...\"\".===================.P.............\"\"r.==.....................~~..........T.........PTTTT",
   "PTTPPP..\"\"\".==\"\".\"..\"\"\"\"\"\"\".\".=.TT............T...==........\"\"\"P...T....~~......................PPTT",
   "TTTPPT...\"\".==\".\"....\".\"\"\".\"\".=.PT............\".T.==........\"\"\".........~~......................PTTT",
   "PTPPT...\"\".\"==\"\"\"\"....\".\"\"\"\"\".=...................==........\"...........~~......................PPTP",
@@ -357,9 +424,9 @@
   "TTPTT..\"\"\"\".==\"\"..............=...................=s......Y.............~~......................PPPT",
   "TP.P...\"\"\"\"\"==.\"...TPP..b.....=...........Y.......==...................~~...^^^^^^^^^^^^^^^^^^^^^TPP",
   "PT.TPP...\"\"\"==\"....PPTP.......=..GGGGGGGG.........==..MMM..ZZZZZZ......~~...^^^^^^^^^^^^^^^^^^^^^TTT",
-  "PT.PP...\"\"\"\"==..PTTT.PTP..P.P.=Y.GGGGGGGG..HHHH...==..MmM..ZZZZZZ......~~...^^gggggggggggggggggg^.PT",
-  "PT.TTP.....\"==..PPPP.TPTTTTPP.=..GGGuuGGG..HHDH...==...=...ZZzzZZ......~~...^^ggggggwgggggggggrg^.TT",
-  "TT.PPP..b.\"\"==..TPPPPPTPPTPTT.=.....==.N.....=.hh.==hh.========.N......~~...^^ggwgggggggggggggvg^.TT",
+  "PT.PP...\"\"\"\"==..PTTT.PTP..P.P.=Y.GGGGGGGG..HHHH...==..MmM..ZZZZZZ......~~...^^gggggg11111111gggg^.PT",
+  "PT.TTP.....\"==..PPPP.TPTTTTPP.=..GGGuuGGG..HHDH...==...=...ZZzzZZ......~~...^^gggggg11122111ggrg^.TT",
+  "TT.PPP..b.\"\"==..TPPPPPTPPTPTT.=.....==.N.....=.hh.==hh.========........~~...^^ggwgggggggggggggvg^.TT",
   "TT.PTT....\".==PTTPPTPTTPPTPPP.=.....==N......S...l==l..=O=.............~~...^^gggggggggggrwggggg^.PT",
   "PT..PT......==PPPPTPPT.PTPPPT.=CCCC.==......l::::::::::::l.............~~...^^ggggggrggggggggggg^.TT",
   "PP..TP......==TPTP.TP.T.PP.PP.=CCdC.==......:::UU::::UU:::.IIII........~~...^^gggggggggggggggggg^TPT",

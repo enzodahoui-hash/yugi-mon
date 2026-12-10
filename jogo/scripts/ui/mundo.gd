@@ -244,7 +244,7 @@ const SPRITE_1 := {
 }
 const SPRITE_1_INT := {"B": ["estante"], "c": ["cristais"], "A": ["bau"], "k": ["caldeirao"], "p": ["vaso"], "e": ["capacho"]}
 const SPRITE_PREDIO := {
-	"H": "casa_jogador", "M": "torre", "G": "salao_guilda", "Z": "biblioteca", "J": "santuario", "V": "arena",
+	"H": "casa_jogador", "M": "torre_ozne", "G": "salao_guilda", "E": "academia_arcana", "1": "mina_entrada", "3": "templo_ruina", "Z": "biblioteca", "J": "santuario", "V": "arena",
 	"F": "fonte", "X": "portao", "U": "estatua",
 }
 const SPRITE_PREDIO_INT := {"L": "cama", "t": "mesa", "g": "tapete"}
@@ -279,7 +279,7 @@ func _montar_objetos() -> void:
 					"K":
 						nome = ["barraca_0", "barraca_1", "barraca_2"][h % 3]
 				_add_sprite(nome, r, t, r.position, t == "g")
-				if t in "JGZM":
+				if t in "JGZME":
 					_luzes.append({"p": (Vector2(r.position) + Vector2(r.size.x / 2.0, r.size.y)) * T, "r": T * 2.2, "cor": Color(1, 0.85, 0.5, 0.18)})
 			elif simples.has(t):
 				var lista: Array = simples[t]

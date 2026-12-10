@@ -28,6 +28,8 @@ LEGENDA = {
     "J": "Santuário de Cura", "j": "porta do Santuário (cura o time)", "V": "Arena de Duelos", "a": "portão da Arena",
     "I": "sobrado", "i": "porta de sobrado", "K": "barraca do mercado (loja)", "U": "estátua", "n": "banco",
     "q": "poço", "k": "barris e caixas", "h": "cerca viva",
+    "E": "Academia Arcana", "x": "porta da Academia", "1": "Entrada das Minas", "2": "boca da mina",
+    "3": "Templo em ruínas", "4": "porta do templo",
 }
 
 
@@ -190,7 +192,7 @@ area(50, 46, 51, 47, "F")                      # fonte
 def predio(x, y, w, h, c, portas):
     area(x, y, x + w - 1, y + h - 1, c)
     for (px_, py_) in portas:
-        put(px_, py_, {"H": "D", "M": "m", "C": "d"}.get(c, c.lower()))
+        put(px_, py_, {"H": "D", "M": "m", "C": "d", "E": "x", "1": "2", "3": "4"}.get(c, c.lower()))
 
 
 predio(33, 37, 8, 3, "G", [(36, 39), (37, 39)])   # Salão da Guilda
@@ -237,7 +239,7 @@ for x in range(64, 69):
 # placas
 PLACAS = {
     (42, 45): "Cidade de Ozne. Guilda, Biblioteca, Santuário, Mercado e Arena.",
-    (51, 35): "↑ Rota do Norte · Ruínas Antigas",
+    (51, 35): "↑ Academia Arcana · Rota do Norte · Ruínas Antigas",
     (28, 45): "← Floresta Sussurrante",
     (69, 45): "→ Pedreira do Aço Negro · Portão Selado",
     (52, 60): "↓ Campo das Flores",
@@ -247,6 +249,27 @@ PLACAS = {
 for (x, y) in PLACAS:
     put(x, y, "s")
 put(56, 41, "O")
+
+
+def limpar(x0, y0, x1, y1, c="."):
+    """Abre espaço (sem mexer em água) para um prédio grande e o que ele cobre."""
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1):
+            if dentro(x, y) and g[y][x] != "~":
+                g[y][x] = c
+
+
+# Academia Arcana ao norte da cidade, à direita da estrada (sprite 14x11 tiles)
+limpar(52, 14, 66, 30)
+predio(53, 23, 14, 3, "E", [(59, 25), (60, 25)])
+area(59, 26, 60, 26, "=")
+area(52, 26, 58, 26, "=")
+# Entrada das Minas no paredão norte da pedreira (sprite 8x6 tiles)
+predio(84, 38, 8, 2, "1", [(87, 39), (88, 39)])
+# Templo em ruínas no meio das Ruínas Antigas (sprite 8x7 tiles)
+limpar(41, 4, 48, 11, ":")
+predio(41, 10, 8, 2, "3", [(44, 11), (45, 11)])
+area(44, 12, 49, 12, "=")
 NPCS = {
     (48, 48): {"nome": "Lia", "sprite": "aldeao_2", "falas": ["Lia: \"A fonte da praça nunca congela, nem no inverno. Dizem que foi Ozne quem a encantou.\""]},
     (54, 54): {"nome": "Bento", "sprite": "aldeao_0", "falas": ["Bento: \"Fui minerar na pedreira e voltei com Aço Negro no bolso. Cada batida rende sempre a mesma coisa... mas às vezes cai algo raro!\""]},
@@ -256,7 +279,7 @@ NPCS = {
     (20, 46): {"nome": "Caçador", "sprite": "aldeao_0", "falas": ["Caçador: \"Esta floresta sussurra à noite. Os Místicos de Floresta e Pântano adoram a umidade daqui.\""]},
     (70, 34): {"nome": "Pescadora", "sprite": "aldeao_2", "falas": ["Pescadora: \"O Lago Espelhado reflete o céu de um jeito estranho... como se houvesse outro mundo embaixo.\""]},
     # personagens da história (arte em jogo/arte/mapa e retratos em jogo/arte/personagens)
-    (64, 40): {"nome": "Diretora Ilvara", "sprite": "diretora_ilvara", "falas": [
+    (62, 26): {"nome": "Diretora Ilvara", "sprite": "diretora_ilvara", "falas": [
         "{neutro}Diretora Ilvara: \"Então você é o novo aprendiz de Ozne. Sou Ilvara, diretora da Academia Arcana.\"",
         "{aprovacao}Diretora Ilvara: \"Mostre disciplina e um vínculo forte com seus Místicos, e as portas da Academia se abrirão.\"",
         "{preocupada}Diretora Ilvara: \"...E tome cuidado com quem você confia. Nem todo mestre ensina por bondade.\""]},
@@ -273,6 +296,26 @@ NPCS = {
         "{neutro}Prof. Brann: \"Sou Brann, professor de Fogo da Academia. Vim à cidade buscar Aço Negro para a forja.\"",
         "{explicando}Prof. Brann: \"Uma dica: Místicos de Fogo queimam Floresta e Neve, mas sofrem contra Água e Pedra.\"",
         "{orgulhoso}Prof. Brann: \"Treine bastante. Quero ver você na minha turma!\""]},
+    # professores na frente da Academia Arcana
+    (54, 28): {"nome": "Profa. Maré", "sprite": "profa_mare", "falas": [
+        "{neutro}Profa. Maré: \"Sou Maré, professora de Água. A água sempre encontra um caminho.\"",
+        "{explicando}Profa. Maré: \"Água vence Pedra e Fogo. Mas cuidado com Pântano e Vento: eles nos vencem.\""]},
+    (56, 28): {"nome": "Prof. Silvo", "sprite": "prof_silvo", "falas": [
+        "{neutro}Prof. Silvo: \"Silvo, professor de Floresta. Escute as árvores: elas lembram de tudo.\"",
+        "{explicando}Prof. Silvo: \"Floresta vence Neve e Pântano, mas teme Fogo e Pedra.\""]},
+    (58, 29): {"nome": "Profa. Hela", "sprite": "profa_hela", "falas": [
+        "{neutro}Profa. Hela: \"Hela, de Neve. Paciência e frieza vencem mais batalhas que a pressa.\"",
+        "{explicando}Profa. Hela: \"Neve congela Pântano e Vento. Fogo e Floresta são o nosso problema.\""]},
+    (61, 29): {"nome": "Prof. Lodo", "sprite": "prof_lodo", "falas": [
+        "{neutro}Prof. Lodo: \"Lodo, de Pântano. Hehe, nem tudo que borbulha é perigoso... quase nada.\"",
+        "{explicando}Prof. Lodo: \"Pântano vence Vento e Água. Fuja de Floresta e Neve.\""]},
+    (63, 28): {"nome": "Profa. Brisa", "sprite": "profa_brisa", "falas": [
+        "{neutro}Profa. Brisa: \"Brisa, de Vento. Leve e rápida, sempre um passo à frente.\"",
+        "{explicando}Profa. Brisa: \"Vento vence Água e Pedra, mas sofre contra Neve e Pântano.\""]},
+    (65, 28): {"nome": "Prof. Dorn", "sprite": "prof_dorn", "falas": [
+        "{neutro}Prof. Dorn: \"Dorn, de Pedra. As runas nos meus braços contam cada batalha que venci.\"",
+        "{explicando}Prof. Dorn: \"Pedra vence Fogo e Floresta. Água e Vento nos desgastam.\"",
+        "{orgulhoso}Prof. Dorn: \"Volte forte, aprendiz, e eu te ensino a forjar Aço Negro.\""]},
 }
 for (x, y) in NPCS:
     put(x, y, "N")
@@ -296,6 +339,11 @@ for y in range(26, 34):
     for x in range(60, 72):
         if g[y][x] == "." and ruido(x, y, 4) > 0.1:
             g[y][x] = '"'
+# frente da Academia sem grama alta
+for y in range(26, 31):
+    for x in range(52, 67):
+        if g[y][x] == '"':
+            g[y][x] = "."
 
 grade = ["".join(l) for l in g]
 k = lambda t: "%d,%d" % t
@@ -322,7 +370,10 @@ mapa = {
         "m": ["A Torre de Ozne. A porta não tem fechadura... nem maçaneta.", "Ozne: \"Ainda não, jovem mago. Ainda não.\""],
         "U": ["Estátua do Primeiro Arquimago. A placa está apagada pelo tempo... só se lê \"O...e\"."],
         "q": ["Um poço antigo. Lá no fundo, algo brilha por um instante."],
-        "n": ["Você se senta um pouco e observa a cidade."]
+        "n": ["Você se senta um pouco e observa a cidade."],
+        "x": ["Academia Arcana. No salão, alunos praticam feitiços com seus Místicos.", "(Em breve: aulas, quadro de missões e provas de classe.)"],
+        "2": ["Minas de Aço Negro. Um vento frio sai lá de dentro, com cheiro de metal.", "(Em breve: as galerias profundas, com pedras azuis, vermelhas e amarelas.)"],
+        "4": ["O templo está em silêncio. No altar, um cristal roxo pulsa fraco quando você se aproxima...", "Por um instante, você jura ouvir a voz de Ozne."]
     },
     "casas_trancadas": "A porta está trancada. Alguém lá dentro murmura: \"Volte mais tarde, aprendiz.\"",
     "grade": grade,

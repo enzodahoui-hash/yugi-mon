@@ -4,11 +4,11 @@ extends RefCounted
 ## portas entre mapas e caminhos (BFS). A legenda de cada mapa está no JSON.
 
 ## Tiles que bloqueiam a passagem (exterior e interior).
-const BLOQUEIA := "#~^TPYrfslRQbwvHCMFXONGuZzJjVaKUnqkhIidmWBtcApL"
+const BLOQUEIA := "#~^TPYrfslRQbwvHCMFXONGuZzJjVaKUnqkhIidmWBtcApLEx1234"
 ## Tiles de chão "puro" (o resto é objeto em cima de um chão).
 const CHAO := ".,\"=:g~_^#Wje"
 ## Prédios de vários tiles: letra do prédio -> letras de porta que fazem parte dele.
-const PREDIOS := {"H": "D", "C": "d", "M": "m", "G": "u", "Z": "z", "J": "j", "V": "a", "I": "i", "F": "", "X": "", "K": "", "U": "", "L": "", "t": "", "g": ""}
+const PREDIOS := {"H": "D", "C": "d", "M": "m", "G": "u", "Z": "z", "J": "j", "V": "a", "I": "i", "E": "x", "1": "2", "3": "4", "F": "", "X": "", "K": "", "U": "", "L": "", "t": "", "g": ""}
 
 var id: String
 var nome: String
@@ -96,6 +96,11 @@ func chao_de(c: Vector2i) -> String:
 		return t
 	if not exterior:
 		return "."
+	# chão debaixo de prédios grandes que ficam fora da grama
+	if t in "12":
+		return "g"
+	if t in "34":
+		return ":"
 	var conta := {}
 	for d in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
 		var n := tile(c + d)
@@ -105,7 +110,7 @@ func chao_de(c: Vector2i) -> String:
 		return ":"
 	if conta.has("g"):
 		return "g"
-	if conta.get("=", 0) >= 1 and t in "SDONdumzjai":
+	if conta.get("=", 0) >= 1 and t in "SDONdumzjaix":
 		return "="
 	if conta.get("=", 0) >= 2:
 		return "="

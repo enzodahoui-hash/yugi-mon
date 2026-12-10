@@ -353,15 +353,20 @@ func _tema_cenario() -> Dictionary:
 var _fundos_pintados := {}
 
 
-## Pintura de fundo (arte/batalha/<elemento>.png), se existir. Sem ela, o cenário
-## é desenhado pelo código com as cores do elemento.
+## Pintura de fundo: arte/batalha/<elemento>.png ou, sem ela, arte/batalha/inicial.png.
+## Sem nenhuma das duas, o cenário é desenhado pelo código com as cores do elemento.
 func _fundo_pintado() -> Texture2D:
 	var el := "inicial"
 	if batalha and batalha.inimigo and not batalha.inimigo.elementos.is_empty():
 		el = String(batalha.inimigo.elementos[0])
 	if not _fundos_pintados.has(el):
-		var caminho := "res://arte/batalha/%s.png" % el
-		_fundos_pintados[el] = load(caminho) if ResourceLoader.exists(caminho) else null
+		_fundos_pintados[el] = null
+		# primeiro o fundo do elemento do inimigo; senão, o do reino inicial
+		for k in [el, "inicial"]:
+			var caminho := "res://arte/batalha/%s.png" % k
+			if ResourceLoader.exists(caminho):
+				_fundos_pintados[el] = load(caminho)
+				break
 	return _fundos_pintados[el]
 
 
