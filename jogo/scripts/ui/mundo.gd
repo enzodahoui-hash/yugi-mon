@@ -1374,8 +1374,13 @@ func _desenhar_pessoa(c: Control, nome: String, cel_vis: Vector2, linha: int, qu
 	var s := _textura("sombra")
 	if s:
 		c.draw_texture_rect(s, Rect2(base + Vector2(0, T - 12), Vector2(T, 18)), false)
-	var dest := Rect2(base + Vector2(0, T - 24 * ESC + 2), Vector2(16, 24) * ESC)
-	c.draw_texture_rect_region(tex, dest, Rect2(quadro * 16, linha * 24, 16, 24))
+	# a folha tem 3 colunas x 4 linhas; o tamanho do quadro vem da própria imagem
+	# (16x24 nos sprites antigos, 24x36 nos personagens processados do ChatGPT)
+	var q := Vector2(tex.get_width() / 3.0, tex.get_height() / 4.0)
+	var esc := roundf(24.0 * ESC / q.y)  # sempre ~72 px de altura, com pixels inteiros
+	var tam := q * esc
+	var dest := Rect2(base + Vector2((T - tam.x) / 2.0, T - tam.y + 2), tam)
+	c.draw_texture_rect_region(tex, dest, Rect2(Vector2(quadro, linha) * q, q))
 
 
 func _desenhar_jogador(c: Control) -> void:
@@ -1389,7 +1394,11 @@ func _desenhar_jogador(c: Control) -> void:
 		Vector2i.UP:
 			linha = 3
 	var quadro := (1 + _passos % 2) if andando else 0
-	_desenhar_pessoa(c, "mago", pos_vis, linha, quadro)
+	# a arte do protagonista muda com a fase de vida; sem a arte ainda, usa o mago provisório
+	var spr := jogador.sprite_mapa()
+	if _textura(spr) == null:
+		spr = "mago"
+	_desenhar_pessoa(c, spr, pos_vis, linha, quadro)
 	if minerando != Vector2i(-1, -1):
 		# picareta balançando
 		var centro := pos_vis * T - camera + Vector2(T * 0.5, T * 0.2)

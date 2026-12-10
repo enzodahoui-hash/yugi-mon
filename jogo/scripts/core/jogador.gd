@@ -6,6 +6,7 @@ const CAMINHO_SAVE := "user://save.json"
 const VERSAO_SAVE := 1
 
 var nome := "Aprendiz"
+var genero := "menino"  # "menino" ou "menina": escolhe as artes do protagonista
 var nivel := 1
 var xp := 0
 var elemento_inicial := ""
@@ -85,6 +86,26 @@ func buscar(uid: String) -> Mistico:
 	return null
 
 
+## Fase de vida do protagonista (GDD 2.2): ele cresce conforme sobe de nível.
+static func fase_por_nivel(n: int) -> String:
+	if n >= 50:
+		return "mestre"
+	if n >= 30:
+		return "formado"
+	if n >= 15:
+		return "adolescente"
+	return "crianca"
+
+
+func fase_vida() -> String:
+	return fase_por_nivel(nivel)
+
+
+## Nome da folha de sprites do mapa (arte/mapa/<nome>.png) para a fase atual.
+func sprite_mapa() -> String:
+	return "protagonista_%s_%s" % [genero, fase_vida()]
+
+
 func classe() -> Dictionary:
 	return Progressao.classe_do_mago(nivel)
 
@@ -105,7 +126,7 @@ func to_dict() -> Dictionary:
 	for m in estabulo:
 		est.append(m.to_dict())
 	return {
-		"versao": VERSAO_SAVE, "nome": nome, "nivel": nivel, "xp": xp, "elemento_inicial": elemento_inicial,
+		"versao": VERSAO_SAVE, "nome": nome, "genero": genero, "nivel": nivel, "xp": xp, "elemento_inicial": elemento_inicial,
 		"atributos": atributos, "pontos_livres": pontos_livres, "inventario": inventario.to_dict(),
 		"estabulo": est, "time_ids": time_ids, "companheiro_uid": companheiro_uid, "deck": deck,
 		"reinos_conquistados": reinos_conquistados, "missoes": missoes, "diario": diario, "mundo": mundo,
@@ -115,6 +136,7 @@ func to_dict() -> Dictionary:
 static func from_dict(d: Dictionary) -> Jogador:
 	var j := Jogador.new()
 	j.nome = d.nome
+	j.genero = String(d.get("genero", "menino"))
 	j.nivel = int(d.nivel)
 	j.xp = int(d.xp)
 	j.elemento_inicial = d.elemento_inicial
