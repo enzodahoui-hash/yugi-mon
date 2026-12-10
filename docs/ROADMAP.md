@@ -44,7 +44,7 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 
 ## Fase 4: conteúdo
 - 🔨 Criaturas reais: 7 linhas iniciais com 2 evoluções + Fumarel (faltam fichas do Q3 para as próximas)
-- 🔨 Arte final: 19 de 22 criaturas prontas (faltam Nevascor, Lodrasco, Mangrakor)
+- 🔨 Arte final: 20 de 22 criaturas prontas (faltam Lodrasco e Mangrakor)
 - ⬜ 7 reinos, guardiões e a Ordem do Eclipse
 - ⬜ Campanha completa e confronto com Ozne
 
