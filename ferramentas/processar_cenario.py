@@ -160,7 +160,10 @@ def cmd_tela(img, pasta, id_):
     escuro = lambda p: max(p) < 85 and max(p) - min(p) < 16
     x0, y0 = max(0, w - 252), max(0, h - 64)
     n = sum(1 for y in range(y0, h) for x in range(x0, w) if escuro(px[x, y]))
-    if n > (w - x0) * (h - y0) * 0.18:
+    # o aviso pode estar meio cortado pela borda de baixo: confere também só as últimas linhas
+    yb = max(0, h - 16)
+    nb = sum(1 for y in range(yb, h) for x in range(x0, w) if escuro(px[x, y]))
+    if n > (w - x0) * (h - y0) * 0.18 or nb > (w - x0) * (h - yb) * 0.45:
         for x in range(x0, w):
             for y in range(y0, h):
                 px[x, y] = px[x, max(0, 2 * y0 - y - 1)]
