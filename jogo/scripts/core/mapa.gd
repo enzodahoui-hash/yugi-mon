@@ -1,28 +1,50 @@
 class_name Mapa
 extends RefCounted
-## Grade do mapa (data/mapas/*.json), passabilidade e caminhos (BFS).
+## Grade do mapa (data/mapas/*.json): passabilidade, zonas, placas, NPCs,
+## portas entre mapas e caminhos (BFS). A legenda de cada mapa está no JSON.
 
-const BLOQUEIA := "#~HMOwvbX"
-const INTERAGE := "Dmwvb" + "OX"
+## Tiles que bloqueiam a passagem (exterior e interior).
+const BLOQUEIA := "#~^TPYrfslRQbwvHCMFXONGuZzJjVaKUnqkhIidmWBtcApL"
+## Tiles de chão "puro" (o resto é objeto em cima de um chão).
+const CHAO := ".,\"=:g~_^#Wje"
+## Prédios de vários tiles: letra do prédio -> letras de porta que fazem parte dele.
+const PREDIOS := {"H": "D", "C": "d", "M": "m", "G": "u", "Z": "z", "J": "j", "V": "a", "I": "i", "F": "", "X": "", "K": "", "U": "", "L": "", "t": "", "g": ""}
 
 var id: String
 var nome: String
 var largura: int
 var altura: int
+var exterior := true
 var grade: Array[String] = []
 var especies_selvagens: Array = []
+var zonas: Array = []
+var placas: Dictionary = {}
+var npcs: Dictionary = {}
+var portas: Dictionary = {}
+var loja: Dictionary = {}
+var falas_portas: Dictionary = {}
 
 
 static func carregar(p_id: String) -> Mapa:
-	var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/mapas/%s.json" % p_id))
+	var caminho_arq := "res://data/mapas/%s.json" % p_id
+	if not FileAccess.file_exists(caminho_arq):
+		caminho_arq = "res://data/mapas/reino_inicial.json"
+	var d = JSON.parse_string(FileAccess.get_file_as_string(caminho_arq))
 	var m := Mapa.new()
 	m.id = d.id
 	m.nome = d.nome
 	m.largura = int(d.largura)
 	m.altura = int(d.altura)
+	m.exterior = d.get("exterior", true)
 	for linha in d.grade:
 		m.grade.append(linha)
-	m.especies_selvagens = d.especies_selvagens
+	m.especies_selvagens = d.get("especies_selvagens", [])
+	m.zonas = d.get("zonas", [])
+	m.placas = d.get("placas", {})
+	m.npcs = d.get("npcs", {})
+	m.portas = d.get("portas", {})
+	m.loja = d.get("loja", {})
+	m.falas_portas = d.get("falas_portas", {})
 	return m
 
 
@@ -45,6 +67,49 @@ func encontrar(t: String) -> Array[Vector2i]:
 			if grade[y][x] == t:
 				r.append(Vector2i(x, y))
 	return r
+
+
+func porta_em(c: Vector2i) -> Dictionary:
+	return portas.get("%d,%d" % [c.x, c.y], {})
+
+
+func zona_em(c: Vector2i) -> Dictionary:
+	for z in zonas:
+		var r: Array = z.ret
+		if c.x >= int(r[0]) and c.y >= int(r[1]) and c.x <= int(r[2]) and c.y <= int(r[3]):
+			return z
+	return {}
+
+
+## Espécies que aparecem nesta posição (a zona pode restringir a lista do mapa).
+func especies_em(c: Vector2i) -> Array:
+	var z := zona_em(c)
+	if not z.is_empty() and not (z.get("especies", []) as Array).is_empty():
+		return z.especies
+	return especies_selvagens
+
+
+## Chão que fica embaixo de um objeto (para desenhar o tile certo).
+func chao_de(c: Vector2i) -> String:
+	var t := tile(c)
+	if t in CHAO:
+		return t
+	if not exterior:
+		return "."
+	var conta := {}
+	for d in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+		var n := tile(c + d)
+		if n in ".,\"=:g":
+			conta[n] = conta.get(n, 0) + 1
+	if conta.has(":"):
+		return ":"
+	if conta.has("g"):
+		return "g"
+	if conta.get("=", 0) >= 1 and t in "SDONdumzjai":
+		return "="
+	if conta.get("=", 0) >= 2:
+		return "="
+	return "."
 
 
 ## Caminho mais curto (4 direções). Se o destino bloqueia, vai até um vizinho dele.

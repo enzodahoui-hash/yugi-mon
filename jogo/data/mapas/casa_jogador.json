@@ -1,0 +1,46 @@
+{
+ "_comentario": "Interior da casa do jogador (escritório de mago).",
+ "id": "casa_jogador",
+ "nome": "Sua casa",
+ "largura": 14,
+ "altura": 9,
+ "exterior": false,
+ "legenda": {
+  "#": "borda",
+  "W": "parede",
+  "j": "janela",
+  ".": "piso de madeira",
+  "B": "estante",
+  "t": "mesa (diário)",
+  "c": "cristais",
+  "A": "baú (estábulo)",
+  "k": "caldeirão",
+  "p": "vaso",
+  "g": "tapete rúnico",
+  "L": "cama (cura e salva)",
+  "e": "capacho",
+  "E": "saída"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {},
+ "portas": {
+  "6,8": {
+   "mapa": "reino_inicial",
+   "x": 45,
+   "y": 40
+  }
+ },
+ "grade": [
+  "##############",
+  "#WWjWWWWWWjWW#",
+  "#BB.tt..c.Akp#",
+  "#............#",
+  "#..ggg.......#",
+  "#L.ggg.....p.#",
+  "#L...........#",
+  "#.....e......#",
+  "######E#######"
+ ]
+}

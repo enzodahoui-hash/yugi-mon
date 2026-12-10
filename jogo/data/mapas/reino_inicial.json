@@ -1,25 +1,59 @@
 {
- "_comentario": "Mapa do reino inicial (protótipo). Legenda em 'legenda'. Gerado por script e editável à mão.",
+ "_comentario": "Reino inicial. Gerado por ferramentas/gerar_mapa_reino.py; editável à mão.",
  "id": "reino_inicial",
- "nome": "Bosque de Ozne",
- "largura": 64,
- "altura": 40,
+ "nome": "Reino de Ozne",
+ "largura": 100,
+ "altura": 70,
+ "exterior": true,
  "legenda": {
-  "#": "árvore (bloqueia)",
   ".": "grama",
-  "=": "caminho",
+  ",": "flores",
   "\"": "grama alta (encontros)",
-  "~": "água (bloqueia)",
-  "H": "casa do jogador",
-  "D": "porta de casa (cura o time e salva)",
-  "M": "Torre Arcana",
-  "m": "porta da Torre",
-  "O": "Ozne",
-  "S": "início",
-  "w": "pedra branca",
-  "v": "pedra verde",
+  "=": "caminho de terra",
+  ":": "piso de pedra",
+  "g": "cascalho",
+  "~": "água",
+  "_": "ponte",
+  "^": "penhasco",
+  "T": "árvore",
+  "P": "pinheiro",
+  "Y": "árvore de outono",
+  "r": "rocha",
+  "f": "cerca",
+  "s": "placa",
+  "l": "poste de luz",
+  "R": "pilar antigo",
+  "Q": "pilar quebrado",
   "b": "arbusto de coleta",
-  "X": "portão do próximo reino (bloqueado)"
+  "w": "pedra de mineração branca",
+  "v": "pedra de mineração verde",
+  "H": "casa do jogador",
+  "D": "porta da casa do jogador",
+  "C": "casa da vila",
+  "d": "porta de casa da vila",
+  "M": "Torre de Ozne",
+  "m": "porta da torre",
+  "F": "fonte",
+  "X": "Portão Selado",
+  "O": "Ozne",
+  "N": "aldeão",
+  "S": "início",
+  "G": "Salão da Guilda",
+  "u": "porta da Guilda",
+  "Z": "Biblioteca Arcana",
+  "z": "porta da Biblioteca",
+  "J": "Santuário de Cura",
+  "j": "porta do Santuário (cura o time)",
+  "V": "Arena de Duelos",
+  "a": "portão da Arena",
+  "I": "sobrado",
+  "i": "porta de sobrado",
+  "K": "barraca do mercado (loja)",
+  "U": "estátua",
+  "n": "banco",
+  "q": "poço",
+  "k": "barris e caixas",
+  "h": "cerca viva"
  },
  "especies_selvagens": [
   "brasalim",
@@ -31,46 +65,287 @@
   "lodrako",
   "fumarel"
  ],
+ "zonas": [
+  {
+   "nome": "Cidade de Ozne",
+   "ret": [
+    29,
+    33,
+    70,
+    62
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Rota do Norte",
+   "ret": [
+    36,
+    19,
+    63,
+    35
+   ],
+   "especies": [
+    "brasalim",
+    "ramagal",
+    "ventrilho",
+    "granitor",
+    "gelino"
+   ]
+  },
+  {
+   "nome": "Ruínas Antigas",
+   "ret": [
+    34,
+    3,
+    61,
+    18
+   ],
+   "especies": [
+    "ventrilho",
+    "gelino",
+    "granitor",
+    "fumarel"
+   ]
+  },
+  {
+   "nome": "Floresta Sussurrante",
+   "ret": [
+    2,
+    10,
+    35,
+    52
+   ],
+   "especies": [
+    "ramagal",
+    "lodrako",
+    "ventrilho"
+   ]
+  },
+  {
+   "nome": "Campo das Flores",
+   "ret": [
+    2,
+    53,
+    37,
+    67
+   ],
+   "especies": [
+    "ramagal",
+    "ventrilho",
+    "brasalim",
+    "marevoa"
+   ]
+  },
+  {
+   "nome": "Lago Espelhado",
+   "ret": [
+    60,
+    2,
+    98,
+    33
+   ],
+   "especies": [
+    "marevoa",
+    "gelino",
+    "lodrako"
+   ]
+  },
+  {
+   "nome": "Pedreira do Aço Negro",
+   "ret": [
+    75,
+    35,
+    97,
+    63
+   ],
+   "especies": [
+    "granitor",
+    "brasalim",
+    "fumarel"
+   ]
+  }
+ ],
+ "placas": {
+  "42,45": "Cidade de Ozne. Guilda, Biblioteca, Santuário, Mercado e Arena.",
+  "51,35": "↑ Rota do Norte · Ruínas Antigas",
+  "28,45": "← Floresta Sussurrante",
+  "69,45": "→ Pedreira do Aço Negro · Portão Selado",
+  "52,60": "↓ Campo das Flores",
+  "78,44": "Pedreira do Aço Negro. Pedras brancas e verdes: boas para iniciantes.",
+  "47,19": "Ruínas Antigas. Ninguém lembra quem as construiu."
+ },
+ "npcs": {
+  "48,48": {
+   "nome": "Lia",
+   "sprite": "aldeao_2",
+   "falas": [
+    "Lia: \"A fonte da praça nunca congela, nem no inverno. Dizem que foi Ozne quem a encantou.\""
+   ]
+  },
+  "54,54": {
+   "nome": "Bento",
+   "sprite": "aldeao_0",
+   "falas": [
+    "Bento: \"Fui minerar na pedreira e voltei com Aço Negro no bolso. Cada batida rende sempre a mesma coisa... mas às vezes cai algo raro!\""
+   ]
+  },
+  "63,45": {
+   "nome": "Iara",
+   "sprite": "aldeao_1",
+   "falas": [
+    "Iara: \"Na grama alta os Místicos sentem a sua presença. Quanto maior sua Percepção, mais deles aparecem.\"",
+    "Iara: \"Se o seu time cair, o Santuário de Cura ou a sua cama resolvem.\""
+   ]
+  },
+  "51,49": {
+   "nome": "Mercadora",
+   "sprite": "aldeao_2",
+   "falas": [
+    "Mercadora: \"As barracas aceitam Aço Negro! Selos, poções e reviver para a sua jornada.\""
+   ]
+  },
+  "38,41": {
+   "nome": "Guarda",
+   "sprite": "aldeao_0",
+   "falas": [
+    "Guarda: \"O Salão da Guilda só abre as portas para magos de classe Iniciado ou acima.\""
+   ]
+  },
+  "20,46": {
+   "nome": "Caçador",
+   "sprite": "aldeao_0",
+   "falas": [
+    "Caçador: \"Esta floresta sussurra à noite. Os Místicos de Floresta e Pântano adoram a umidade daqui.\""
+   ]
+  },
+  "70,34": {
+   "nome": "Pescadora",
+   "sprite": "aldeao_2",
+   "falas": [
+    "Pescadora: \"O Lago Espelhado reflete o céu de um jeito estranho... como se houvesse outro mundo embaixo.\""
+   ]
+  }
+ },
+ "portas": {
+  "45,39": {
+   "mapa": "casa_jogador",
+   "x": 6,
+   "y": 7
+  }
+ },
+ "loja": {
+  "pocao": 20,
+  "super_pocao": 60,
+  "reviver": 120,
+  "selo_cobre": 15,
+  "selo_prata": 45,
+  "selo_ouro": 120
+ },
+ "falas_portas": {
+  "u": [
+   "O Salão da Guilda dos Magos. Um selo na porta diz: \"Apenas Iniciados e acima.\"",
+   "(Alcance o nível 10 de mago para entrar. Em breve.)"
+  ],
+  "z": [
+   "Biblioteca Arcana. Pelas janelas, livros flutuam sozinhos entre as estantes.",
+   "(Em breve: pesquise cartas e a história do mundo.)"
+  ],
+  "a": [
+   "Arena de Duelos. Gritos e luzes mágicas vêm lá de dentro.",
+   "(Em breve: duelos contra magos e rankings.)"
+  ],
+  "d": [
+   "A porta está trancada. Alguém lá dentro murmura: \"Volte mais tarde, aprendiz.\""
+  ],
+  "i": [
+   "Um sobrado bem cuidado. Cheiro de pão quente vem da janela.",
+   "(Ninguém atende.)"
+  ],
+  "m": [
+   "A Torre de Ozne. A porta não tem fechadura... nem maçaneta.",
+   "Ozne: \"Ainda não, jovem mago. Ainda não.\""
+  ],
+  "U": [
+   "Estátua do Primeiro Arquimago. A placa está apagada pelo tempo... só se lê \"O...e\"."
+  ],
+  "q": [
+   "Um poço antigo. Lá no fundo, algo brilha por um instante."
+  ],
+  "n": [
+   "Você se senta um pouco e observa a cidade."
+  ]
+ },
+ "casas_trancadas": "A porta está trancada. Alguém lá dentro murmura: \"Volte mais tarde, aprendiz.\"",
  "grade": [
-  "################################################################",
-  "################################################################",
-  "###..#..#...###..#....##.######...#.##....####.#.#..##.#.##..###",
-  "####..####.#.##.#.####..#.##..#.##.####.#.##.#...............###",
-  "###...............................................w..w..v.....##",
-  "###...............................==============...........v.###",
-  "###.................#...................#....b...............###",
-  "##.....HHH..MMM...####........\".......#####........w..v..w...###",
-  "##.#...HHH..MMM....##.##...\"\"\"\"\"\"\"....##.#.#.................###",
-  "####....D....m....#####...\"\"\"\"\"\"\"\"\"....####..................###",
-  "##.#................#....\"\"\"\"\"\"\"\"\"\"\"...................#..=.####",
-  "##......S====================================================X##",
-  "####.......O......b........\"\"\"\"\"\"\"=.................####.##.####",
-  "##............................\"...=..................#.###..#.##",
-  "###...............................=....................#....#.##",
-  "###...............................=.......b...................##",
-  "##..........\"\"\"\"\".................=...........................##",
-  "###........\"\"\"\"\"\"\"................=.................\".........##",
-  "###.......\".\"\"\"\"\"\"\"..............#=...............\"\"\"\"\".......##",
-  "##.#.......\".\"\"\"\"\"..............##=#.............\"\"\"\"\"\"\"......##",
-  "###..........\"\"\"\".............####=.#............\"\"\"\"\"\"\"\".....##",
-  "##.#..........\".................##=#.............\"\"\"\"\"\"\"......##",
-  "###.......................b.......=...............\"\"\"\"\".....#.##",
-  "###...............................=.................\".......####",
-  "##.#......b.............\".........=...........~...............##",
-  "####.................\"\"\"\"\"\"\"......=........~~~~~~~......b...#.##",
-  "####...............\"\"\"\"\"\"\"\"\"\"\"....=......~~~~~~~~~~~..........##",
-  "###................\"\"\"\"\"\"\".\"\"\"....=......~~~~~~~~~~~........#.##",
-  "####..............\"\".\"\"\"\"\".\"\"\"\"...=.\"\"\"\"\"~~~~~~~~~~~~.........##",
-  "##.#......#.##.....\"\"\"\"\"\"\"\"\"\"\"....=\"\"\"\"\"\"\"~~~~~~~~~~.........###",
-  "####.....#..####...\"\"..\"\"\"\"\"\"\"....=\"\"\"\"\"\"\"\"~~~~~~~~~..........##",
-  "##........#####......\"\"\"\"\"\"\"......=\"\"\"\"\"\"\".~~~~~~~..........####",
-  "####........#...........\".........=.\"\"\".\".....~.............####",
-  "##.#..............................=...\".....................#.##",
-  "##.#................b...............b.......................####",
-  "##.#..........................................................##",
-  "###.####.###.#.....#####.###....#..#..##..#....#.#....#.....#.##",
-  "##.###..##.#.##.##.....#.##.#.....##..#....#...#..#..#.#.#..####",
-  "################################################################",
-  "################################################################"
+  "PPTPPTPPTPTTTPTTTPPTTTTPPPTTPTPPPTTTTPPPPTTPPTPTTPTPTTTPPPPTTTPTPTPPTPPTTTTTTTTPPPPTPTTTPPTTPPTTTTTT",
+  "TTTTTTPPPPTPPPPPPTPPPPPTTTTTTTPTPPTPTPTTPPPPPTPTTPPTTTTTTTTPPTTTPTTPTPTTPPPTTPTTTTTTTTTTPPTTTTTTPTPT",
+  "TT.......................TPTPPPPPT............TTTTPPT.....PTTTPPPTP.......T....TPPPPTTPT.....T..TPTP",
+  "TT...........PPPT.......TTPTTTTPPT...........PPTTTPTPTTTTPTPTPPTTPT...........TPTTTTPTTTP......PTPTP",
+  "TT.........................................................................~~~P.................PTPT",
+  "TT...................................:::.::.:\"..:.:::.:.......P..........~~~~~~~~~......P.......PTPP",
+  "TT...................................:::::.:.\"...:::::.:\"\"....P......P.~~~~~~~~~~~~~....P.....P.PPPP",
+  "TT...................................:::Q::Q:.Q.\"R::R:.Q.....P........~~~~~~~~~~~~~~~~~~~~~.T...TTPT",
+  "PT...................................:::.::.\".....:::::\"\"..........P.~~~~~~~~~~~~~~~~~~~~~~~~PP.PTTP",
+  "PT...................................:::::::.:::::::::.::\"\"\"........~~~~~~~~~~~~~~~~~~~~~~~~~~..TPTT",
+  "TP...................................:::.::.\"::::::::.:::.....P.....~~~~~~~~~~~~~~~~~~~~~~~~~~~.TPPT",
+  "TP...................................:..::\"..::::::::::...\".......P~~~~~~~~~~~~~~~~~~~~~~~~~~~~.TTPP",
+  "TP...\"\"\"..\"\"\"\"\"..P.P.TP....\"\"\"\"\".....::::.\".\"..\"..==\"\".\"\"..........~~~~~~~~~~~~~~~~~...~~~~~~~~~PTTT",
+  "TP...\"\"\"\".\"\"\"...PTTTPTT...\"\"\"\".\".......:R..R..Q..Q==R.\"Q...\"......P~~~~~~~~~~~~~~~~~.TT~~~~~~~~~TTPT",
+  "TP...\"\"\"\".\"\"...PT..P.PTT...\".\".\".....::.\"...\"....\"==...............~~~~~~~~~~~~~~~~~...~~~~~~~~~TTPP",
+  "PT....\"\"\".\"\"...PP.TPPPPP...\".\".\".....::.\".....\"...==...............~~~~~~~~~~~~~~~~~~~~~~~~~~~~~PPPT",
+  "TT.....\".\"\"...PPPTTPPP.T....\"\"\"............\"......==........T.....T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~PPTP",
+  "PT...........PTTPPPP.PT....\"\"\".............\"......==\"...\"\".\"..P.....~~~~~~~~~~~~~~~~~~~~~~~~~~~.PPTP",
+  "PT.P........PPPPPPTP.TTPT...\"....T................==........P.......~~~~~~~~~~~~~~~~~~~~~~~~~~~.TPPT",
+  "PP.T.PP....P..PPTPP...TPT........P.............s..==..........T......~~~~~~~~~~~~~~~~~~~~~~~~~~.TPTT",
+  "PP.TTPPT.P.T.P.PTTT.b.PT........PT..........\"\"\"\"\"\"==\"\"\"\"..r..\".......~~~~~~~~~~~~~~~~~~~~~~~~~.PPTPT",
+  "PT.P..TTT.TTPTTTPTT...TP........PP..........\"\"\"\"\"\"==\"\"\"..............P~~~~~~~~~~~~~~~~~~~~~~~~..TTTT",
+  "PP..PPPTPP.PTTTPTPPPPPPT........TP....T.....\"\"\"\"\"\"==\"\".................~~~~~~~~~~~~~~~~~~~~~~...PPPT",
+  "PP.PTTTPTTPP..TTPP.TPPT....\"...P.P............\"\"\"\"==\".................P.~~~~~~~~~~~~~~~~~~~....PTTPT",
+  "TTPPTP.P.PTPTPT.TPTTPPP...\"\"\"..PPT..........b.\"\"\"\"==........P.....P.....~~~~~~~~~~~~~~~~~....P..PTPP",
+  "TTTTP.PPPTTPT.PTTTTTPT.....\"...PTP.......r....\"\"\"\"==...........P.T......~~~~~~~~~~~~~......T....TTPT",
+  "TTTPTPT..P..PPTTTPPPP...\"\"\"\"....PP.........T.\"\"\"\"\"==.....r..\"\"\"\"\"\"\"\".P.P.~~.~~~~~....T...P......TPTT",
+  "PTTPTT.TT.........T.....\"\"\".\"\"..PP...........\"\"\"\"\"==........\"\"\"\"\"\"\"......~~P.......P....T.......TPTT",
+  "TPTTPPPP........b......\"\"\"\"\"....P...........T\"\"\"\".==T....b..\"\"\"\"\"\"\"......~~......T..............TPTP",
+  "PPPTPP.....\"\"\"........\".\"\"\"\"\"\"..T.............\"\"..==T.......\"\"\"\"\"\"..P....~~.......P....T........TTTP",
+  "PPTPPT...\"\".===================.P.............\"\"r.==....r...\"\"\"\"\"........~~..........T.........PTTTT",
+  "PTTPPP..\"\"\".==\"\".\"..\"\"\"\"\"\"\".\".=.TT............T...==........\"\"\"P...T....~~......................PPTT",
+  "TTTPPT...\"\".==\".\"....\".\"\"\".\"\".=.PT............\".T.==........\"\"\".........~~......................PTTT",
+  "PTPPT...\"\".\"==\"\"\"\"....\".\"\"\"\"\".=...................==........\"...........~~......................PPTP",
+  "PTPPT...\"\"\"\"==\"\"........\".\"\"..=...................==............b.....N.~~......................PTTT",
+  "TTPTT..\"\"\"\".==\"\"..............=...................=s......Y.............~~......................PPPT",
+  "TP.P...\"\"\"\"\"==.\"...TPP..b.....=...........Y.......==...................~~...^^^^^^^^^^^^^^^^^^^^^TPP",
+  "PT.TPP...\"\"\"==\"....PPTP.......=..GGGGGGGG.........==..MMM..ZZZZZZ......~~...^^^^^^^^^^^^^^^^^^^^^TTT",
+  "PT.PP...\"\"\"\"==..PTTT.PTP..P.P.=Y.GGGGGGGG..HHHH...==..MmM..ZZZZZZ......~~...^^gggggggggggggggggg^.PT",
+  "PT.TTP.....\"==..PPPP.TPTTTTPP.=..GGGuuGGG..HHDH...==...=...ZZzzZZ......~~...^^ggggggwgggggggggrg^.TT",
+  "TT.PPP..b.\"\"==..TPPPPPTPPTPTT.=.....==.......=.hh.==hh.========........~~...^^ggwgggggggggggggvg^.TT",
+  "TT.PTT....\".==PTTPPTPTTPPTPPP.=.....==N......S...l==l..=O=.............~~...^^gggggggggggrwggggg^.PT",
+  "PT..PT......==PPPPTPPT.PTPPPT.=CCCC.==......l::::::::::::l.............~~...^^ggggggrggggggggggg^.TT",
+  "PP..TP......==TPTP.TP.T.PP.PP.=CCdC.==......:::UU::::UU:::.IIII........~~...^^gggggggggggggggggg^TPT",
+  "PT.PPP......==P.PTTTP..T.TT...=..=..==.kl...::::::::::::::.IIiI.............^^sgggwggggggggggggg^PPT",
+  "TT.PT.......==.TP.TT.TPTTP..s.=..=..==....s.::n::::::::n::...=.N.....s......ggggggggggggwgggggXX^PTT",
+  "PP.PP===============N=======================::::::FF::::::==================ggggggggggggggggggXX^PTP",
+  "TT.T.=======================================::::::FF::::::==================gggggggggggggggggggg^PPT",
+  "PT..........==TT.PPPPTPT..\"\"\".Y...........q.::n:N::::::n::..l...............^^gggggggggggggggggg^PTP",
+  "PTPT........==PP..TPTP......................k::::::N:::::k..................^^gggggggggggggggwgg^PTT",
+  "PTTP........==.PPPP.P...\"\"..b....JJJJJJ.....:KKKK::::KKKK:.......T..........^^ggggggggvggggggggg^TPT",
+  "PTPT........==TPPP.TP..\"\".\"...Y..JJJJJJ.....l::::::::::::l..................^^gggggggggggrgggggg^TTP",
+  "TTPT........==...................JJjjJJ...........==...........k....Y.......^^ggwggggggggggggggg^TTT",
+  "TPTP,,.,.,..==.,,..,,,Y.,,,........=================......VVVVVVVVVV........^^ggggggggggggggvggg^TPP",
+  "PPPP.,..,.,.==.,...,,,...\"\".......................==..N...VVVVVVVVVV........^^gggggggggggggggggg^PTT",
+  "TTPP.Y..,...==..,,,.,...\"\"\"\",.....................==......VVVVVVVVVV........^^grgggggwgggggggggg^PPT",
+  "TTPP,..,,,..==.,..,,,.,\"\"\"\"\"\".ffffffff............==......VVVVaaVVVV........^^ggggggggggrggggggg^TTP",
+  "PPTT.,.,..,,==.,,,.,..\"\"\"\"\"\"\".f,,,,,,f..IIII......==============............^^gggrgggggggggwgggg^TPP",
+  "PTPT,.,...,,==,,,,b..\"\"\"\"\"\"\"\".f,,,,,,...IIiI......==................Y.......^^gwggggrggrgggggggg^TTT",
+  "PTTP.,.,,...==.,..,.\"\"\"\"\"\"\"\"\".f,,,,,,f....==========........................^^gggggvggggggggrgrg^TTT",
+  "TTP..,..,.,.==.,.,.\"\"\"\"\"\"\"\"\"\".f,,,,,,f............==s.......................^^gggggggggggvrggggg^TTT",
+  "TP....,\"\"\",,==....\"\"\"\"\"\"\"\"\"\"\".ffffffff......Y.....==....Y.........T.........^^gggggggggggggggggg^PPT",
+  "PP..,,\"\"\"\"\"\"==,.,.\"\"\"\"\"\"\"\"\"\"\".....................==........................^^^^^^^^^^^^^^^^^^^^^.PP",
+  "PT..,,\"\"\"\"\"\"========================================..............................................TT",
+  "TP....\"\"\"\"\"\"========================================..............................................TP",
+  "TP..,,\"\"\"\"\"\"\"\"\"..\"\"\"\"\"\"\"\"\"\"\".,,.,.,...............................................................TT",
+  "PP..,.,\"\"\"\"\"\"PPTPT\"\"\"\"\"\"\"PPTPTTT.,,.,........TTTPPTTT.........................PPTTTPTPP...........TT",
+  "PP..........PTPPTPTT.....TTTPTTP............TPTTTPPTPT.......................TTPPPTTTPP...........TT",
+  "TTPTTTTPPPPPTTTPTPTPPTTPTPTTPTPPTPPPTPTPTPTTPTTTPPTPTPPPTPTPTPTPTTTTTTPPPPPTPPPTPTTTPTPTPTPTTPPTPPTT",
+  "PPPPPTTTPPPTTTTPPTPPTTTPPTPTPTTPPTPPTPTTTTPTTTTTPPTPPTTTTPPTPPPTPTTPPTTTPPTPPPTPPPTPTTPTTPTPPTPPTTPP"
  ]
 }

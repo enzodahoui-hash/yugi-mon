@@ -1,30 +1,48 @@
 extends Control
-## Mundo explorável (GDD 3, 4.4, 6, 8, 10, 12).
-## Movimento por WASD/setas ou clique, encontros na grama alta, mineração,
-## arbustos de coleta, Ozne (missões), casa (cura e salva), névoa de guerra.
+## Mundo explorável em pixel art (GDD 3, 4.4, 6, 8, 10, 12).
+## Tiles de 16 px desenhados em escala 3x. Chão pré-montado numa textura
+## (2 quadros para a água), objetos e personagens ordenados por profundidade.
+## Movimento por WASD/setas ou clique; [E] interage; portas levam a outros mapas.
 
-const T := 32  # tamanho do tile em pixels
-const PASSO := 0.14  # segundos por passo
+const ESC := 3
+const T := 16 * ESC  # tamanho do tile na tela
+const PASSO := 0.15  # segundos por passo
+const ARTE := "res://arte/mapa/"
 
 var jogador: Jogador
 var mapa: Mapa
 var rng := RandomNumberGenerator.new()
 var pos := Vector2i.ZERO
-var pos_vis := Vector2.ZERO  # posição suave (em tiles)
+var pos_vis := Vector2.ZERO
 var direcao := Vector2i.DOWN
 var caminho: Array[Vector2i] = []
 var _cooldown_passo := 0.0
 var _alvo_interacao := Vector2i(-1, -1)
 var _t := 0.0
+var _passos := 0
 var camera := Vector2.ZERO
 var revelado := PackedByteArray()
 var pedras := {}  # "x,y" -> PedraMineracao
 var minerando := Vector2i(-1, -1)
 var _progresso_batida := 0.0
-var bloqueado := false  # durante diálogo/batalha/menus
+var bloqueado := false
+var _zona_atual := ""
 
+# arte
+var _tex := {}  # nome -> Texture2D
+var _chao: Array[ImageTexture] = []
+var _objetos: Array = []  # [{y, tex, rect, cel, tipo}]
+var _luzes: Array = []  # [{p: Vector2 (mundo), r: float, cor: Color}]
+var _borboletas: Array = []
+var _minimapa_img: Image
+var _minimapa_tex: ImageTexture
+var _cores_mini := {}
+
+# interface
 var mundo_cv: Control
+var efeitos_cv: Control
 var companheiro: ArteCriatura
+var _comp_vis := Vector2.INF
 var hud_info: Label
 var hud_moedas: Label
 var hud_xp: ProgressBar
@@ -35,6 +53,10 @@ var painel_mina: PanelContainer
 var toasts: VBoxContainer
 var camada_modal: Control
 var dica: Label
+var faixa_zona: PanelContainer
+var faixa_zona_lbl: Label
+var minimapa: TextureRect
+var veu: ColorRect
 
 
 func _ready() -> void:
@@ -42,22 +64,15 @@ func _ready() -> void:
 	Dados.garantir()
 	Tema.aplicar(self)
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	clip_contents = true
 	if jogador == null:
 		jogador = Jogador.carregar()
 	if jogador == null:
 		jogador = Jogador.novo("Aprendiz", "fogo", rng)
 	if Missoes.ativas(jogador).is_empty() and jogador.missoes.is_empty():
 		Missoes.iniciar(jogador, "m01_primeira_captura")
-	mapa = Mapa.carregar(jogador.mundo.mapa)
-	if int(jogador.mundo.x) < 0:
-		var s: Array[Vector2i] = mapa.encontrar("S")
-		pos = s[0] if not s.is_empty() else Vector2i(5, 5)
-	else:
-		pos = Vector2i(int(jogador.mundo.x), int(jogador.mundo.y))
-	pos_vis = Vector2(pos)
-	_carregar_estado_mundo()
 	_montar()
-	_revelar()
+	_entrar_mapa(String(jogador.mundo.get("mapa", "reino_inicial")), Vector2i(int(jogador.mundo.x), int(jogador.mundo.y)))
 	_atualizar_hud()
 	if not jogador.mundo.get("tutorial_visto", false):
 		jogador.mundo.tutorial_visto = true
@@ -65,15 +80,51 @@ func _ready() -> void:
 		_dialogo_ozne_intro()
 
 
-# ================================================================ estado
+# ================================================================ mapas
+
+func _entrar_mapa(id: String, onde: Vector2i) -> void:
+	_comp_vis = Vector2.INF
+	if mapa:
+		_salvar_estado_mundo()
+	mapa = Mapa.carregar(id)
+	jogador.mundo.mapa = mapa.id
+	if not mapa.passavel(onde):
+		var s: Array[Vector2i] = mapa.encontrar("S")
+		onde = s[0] if not s.is_empty() else Vector2i(mapa.largura / 2, mapa.altura / 2)
+	pos = onde
+	pos_vis = Vector2(pos)
+	caminho.clear()
+	minerando = Vector2i(-1, -1)
+	_zona_atual = ""
+	_carregar_estado_mundo()
+	_montar_chao()
+	_montar_objetos()
+	_montar_minimapa()
+	_revelar()
+	_checar_zona()
+	minimapa.get_parent().visible = mapa.exterior
+
 
 func _carregar_estado_mundo() -> void:
+	revelado = PackedByteArray()
 	revelado.resize(mapa.largura * mapa.altura)
-	var salvo: String = jogador.mundo.get("revelado", "")
-	if salvo != "":
-		var b := Marshalls.base64_to_raw(salvo)
-		if b.size() == revelado.size():
-			revelado = b
+	if not mapa.exterior:
+		revelado.fill(1)
+	else:
+		var salvo: String = jogador.mundo.get("revelado_" + mapa.id, "")
+		if salvo != "":
+			var b := Marshalls.base64_to_raw(salvo)
+			if b.size() == revelado.size():
+				revelado = b
+		# zonas seguras (cidades) já começam conhecidas
+		for z in mapa.zonas:
+			if (z.get("especies", []) as Array).is_empty():
+				var rr: Array = z.ret
+				for y in range(int(rr[1]), int(rr[3]) + 1):
+					for x in range(int(rr[0]), int(rr[2]) + 1):
+						if mapa.dentro(Vector2i(x, y)):
+							revelado[y * mapa.largura + x] = 1
+	pedras.clear()
 	var agora := Time.get_unix_time_from_system()
 	for c in mapa.encontrar("w") + mapa.encontrar("v"):
 		var p := PedraMineracao.criar("branca" if mapa.tile(c) == "w" else "verde")
@@ -90,9 +141,11 @@ func _carregar_estado_mundo() -> void:
 
 
 func _salvar_estado_mundo() -> void:
+	jogador.mundo.mapa = mapa.id
 	jogador.mundo.x = pos.x
 	jogador.mundo.y = pos.y
-	jogador.mundo.revelado = Marshalls.raw_to_base64(revelado)
+	if mapa.exterior:
+		jogador.mundo["revelado_" + mapa.id] = Marshalls.raw_to_base64(revelado)
 	var agora := Time.get_unix_time_from_system()
 	for k in pedras:
 		var p: PedraMineracao = pedras[k]
@@ -109,28 +162,247 @@ func _k(c: Vector2i) -> String:
 	return "%d,%d" % [c.x, c.y]
 
 
+# ================================================================ arte: chão
+
+func _textura(nome: String) -> Texture2D:
+	if not _tex.has(nome):
+		var p := ARTE + nome + ".png"
+		_tex[nome] = load(p) if ResourceLoader.exists(p) else null
+	return _tex[nome]
+
+
+func _montar_chao() -> void:
+	var info = JSON.parse_string(FileAccess.get_file_as_string(ARTE + "chao.json"))
+	var atlas: Image = (load(ARTE + "chao.png") as Texture2D).get_image()
+	if atlas.is_compressed():
+		atlas.decompress()
+	atlas.convert(Image.FORMAT_RGBA8)
+	var tiles: Dictionary = info.tiles
+	_chao.clear()
+	for quadro in 2:
+		var img := Image.create(mapa.largura * 16, mapa.altura * 16, false, Image.FORMAT_RGBA8)
+		for y in mapa.altura:
+			for x in mapa.largura:
+				var c := Vector2i(x, y)
+				var esc := _tile_chao(c, quadro, tiles)
+				img.blit_rect(atlas, Rect2i(int(esc[0]) * 16, int(esc[1]) * 16, 16, 16), Vector2i(x * 16, y * 16))
+		_chao.append(ImageTexture.create_from_image(img))
+
+
+func _mascara(c: Vector2i, iguais: String) -> int:
+	var m := 0
+	var bits := [[Vector2i.UP, 1], [Vector2i.RIGHT, 2], [Vector2i.DOWN, 4], [Vector2i.LEFT, 8]]
+	for b in bits:
+		var n: Vector2i = c + b[0]
+		if not mapa.dentro(n) or mapa.chao_de(n) in iguais:
+			m |= int(b[1])
+	return m
+
+
+func _tile_chao(c: Vector2i, quadro: int, tiles: Dictionary) -> Array:
+	var h := absi(hash(c * 7919))
+	var t := mapa.chao_de(c)
+	if not mapa.exterior:
+		match mapa.tile(c):
+			"#":
+				return tiles.borda[0]
+			"W":
+				return tiles.parede[0]
+			"j":
+				return tiles.parede[1]
+			"E":
+				return tiles.borda[0]
+		return tiles.madeira[h % tiles.madeira.size()]
+	match t:
+		"~":
+			return tiles["agua%d" % quadro][_mascara(c, "~_")]
+		"_":
+			return tiles.ponte[0]
+		"=":
+			return tiles.caminho[_mascara(c, "=:_")]
+		":":
+			return tiles.piso_pedra[h % 2]
+		"g":
+			return tiles.cascalho[h % 3]
+		"^":
+			var topo := 0 if mapa.tile(c + Vector2i.UP) == "^" else 1
+			var base := 0 if mapa.tile(c + Vector2i.DOWN) == "^" else 2
+			return tiles.penhasco[topo | base]
+		"\"":
+			return tiles.grama_alta[h % 2]
+		",":
+			return tiles.flores[h % 3]
+	return tiles.grama[h % 4] if h % 7 else tiles.flores[h % 3]
+
+
+# ================================================================ arte: objetos
+
+const SPRITE_1 := {
+	"T": ["arvore_0", "arvore_1", "arvore_2"], "P": ["pinheiro_0", "pinheiro_1"], "Y": ["arvore_outono"],
+	"r": ["rocha"], "f": ["cerca"], "s": ["placa"], "l": ["poste"], "R": ["pilar"], "Q": ["pilar_quebrado"],
+	"n": ["banco"], "q": ["poco"], "k": ["barris"], "h": ["cerca_viva_0", "cerca_viva_1"],
+}
+const SPRITE_1_INT := {"B": ["estante"], "c": ["cristais"], "A": ["bau"], "k": ["caldeirao"], "p": ["vaso"], "e": ["capacho"]}
+const SPRITE_PREDIO := {
+	"H": "casa_jogador", "M": "torre", "G": "salao_guilda", "Z": "biblioteca", "J": "santuario", "V": "arena",
+	"F": "fonte", "X": "portao", "U": "estatua",
+}
+const SPRITE_PREDIO_INT := {"L": "cama", "t": "mesa", "g": "tapete"}
+
+
+func _montar_objetos() -> void:
+	_objetos.clear()
+	_luzes.clear()
+	var visto := {}
+	var regioes := SPRITE_PREDIO.duplicate() if mapa.exterior else SPRITE_PREDIO_INT.duplicate()
+	if mapa.exterior:
+		regioes["C"] = ""
+		regioes["I"] = ""
+		regioes["K"] = ""
+	var simples := SPRITE_1 if mapa.exterior else SPRITE_1_INT
+	for y in mapa.altura:
+		for x in mapa.largura:
+			var c := Vector2i(x, y)
+			if visto.has(c):
+				continue
+			var t := mapa.tile(c)
+			if regioes.has(t):
+				var cels := _regiao(c, t, visto)
+				var r := _caixa(cels)
+				var nome: String = regioes[t]
+				var h := absi(hash(r.position))
+				match t:
+					"C":
+						nome = ["casa_vermelha", "casa_verde", "casa_azul"][h % 3]
+					"I":
+						nome = ["sobrado_0", "sobrado_1"][h % 2]
+					"K":
+						nome = ["barraca_0", "barraca_1", "barraca_2"][h % 3]
+				_add_sprite(nome, r, t, r.position, t == "g")
+				if t in "JGZM":
+					_luzes.append({"p": (Vector2(r.position) + Vector2(r.size.x / 2.0, r.size.y)) * T, "r": T * 2.2, "cor": Color(1, 0.85, 0.5, 0.18)})
+			elif simples.has(t):
+				var lista: Array = simples[t]
+				var h2 := absi(hash(c * 31))
+				_add_sprite(lista[h2 % lista.size()], Rect2i(c, Vector2i.ONE), t, c, t == "e")
+				if t == "l":
+					_luzes.append({"p": (Vector2(c) + Vector2(0.5, -0.6)) * T, "r": T * 1.6, "cor": Color(1, 0.85, 0.45, 0.22)})
+				if t == "c":
+					_luzes.append({"p": (Vector2(c) + Vector2(0.5, 0.2)) * T, "r": T * 1.8, "cor": Color(0.7, 0.6, 1.0, 0.25)})
+	# borboletas e vaga-lumes
+	_borboletas.clear()
+	if mapa.exterior:
+		for i in 26:
+			var c := Vector2i(rng.randi_range(0, mapa.largura - 1), rng.randi_range(0, mapa.altura - 1))
+			if mapa.tile(c) in ",.\"":
+				_borboletas.append({"o": Vector2(c) * T, "f": rng.randf() * TAU, "cor": [Color("#ffd1e8"), Color("#fff3a0"), Color("#c6e2ff"), Color("#ffffff")][i % 4]})
+
+
+func _regiao(inicio: Vector2i, t: String, visto: Dictionary) -> Array[Vector2i]:
+	var portas: String = Mapa.PREDIOS.get(t, "")
+	var r: Array[Vector2i] = []
+	var fila: Array[Vector2i] = [inicio]
+	visto[inicio] = true
+	while not fila.is_empty():
+		var c: Vector2i = fila.pop_back()
+		r.append(c)
+		for d in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+			var n: Vector2i = c + d
+			if visto.has(n) or not mapa.dentro(n):
+				continue
+			var tn := mapa.tile(n)
+			# barracas vizinhas são objetos separados (2 tiles cada)
+			if t == "K" and (n.x - inicio.x >= 2 or n.x < inicio.x):
+				continue
+			if tn == t or (portas != "" and tn in portas):
+				visto[n] = true
+				fila.append(n)
+	return r
+
+
+func _caixa(cels: Array[Vector2i]) -> Rect2i:
+	var mn := cels[0]
+	var mx := cels[0]
+	for c in cels:
+		mn = Vector2i(mini(mn.x, c.x), mini(mn.y, c.y))
+		mx = Vector2i(maxi(mx.x, c.x), maxi(mx.y, c.y))
+	return Rect2i(mn, mx - mn + Vector2i.ONE)
+
+
+## Sprite alinhado pela base e centralizado na área (em tiles).
+func _add_sprite(nome: String, area: Rect2i, tipo: String, cel: Vector2i, no_chao := false) -> void:
+	var tex := _textura(nome)
+	if tex == null:
+		return
+	var tam := Vector2(tex.get_size()) * ESC
+	var base_y := float(area.end.y) * T
+	var x := (area.position.x + area.size.x / 2.0) * T - tam.x / 2.0
+	var rect := Rect2(Vector2(x, base_y - tam.y), tam)
+	if no_chao:
+		rect = Rect2(Vector2(area.position) * T + (Vector2(area.size) * T - tam) / 2.0, tam)
+	_objetos.append({"y": -1.0 if no_chao else base_y, "tex": tex, "rect": rect, "cel": cel, "tipo": tipo, "chao": no_chao})
+
+
+# ================================================================ minimapa
+
+func _montar_minimapa() -> void:
+	_cores_mini = {".": Color("#6fbf62"), ",": Color("#84c96a"), "\"": Color("#3f8f4c"), "=": Color("#e2c88e"), ":": Color("#b8b6c6"),
+		"g": Color("#a89c8e"), "~": Color("#4a8de0"), "_": Color("#b0844f"), "^": Color("#8a6448"), "T": Color("#2f7a3e"),
+		"P": Color("#25664a"), "Y": Color("#c97a3a")}
+	_minimapa_img = Image.create(mapa.largura, mapa.altura, false, Image.FORMAT_RGBA8)
+	_minimapa_img.fill(Color(0.04, 0.03, 0.08, 0.85))
+	for y in mapa.altura:
+		for x in mapa.largura:
+			if revelado[y * mapa.largura + x]:
+				_pintar_mini(Vector2i(x, y))
+	_minimapa_tex = ImageTexture.create_from_image(_minimapa_img)
+	minimapa.texture = _minimapa_tex
+
+
+func _pintar_mini(c: Vector2i) -> void:
+	var t := mapa.tile(c)
+	var cor: Color = _cores_mini.get(t, Color("#d9d2c0") if t in "HCMGZJVIKFX" else _cores_mini.get(mapa.chao_de(c), Color("#6fbf62")))
+	if t in "wv":
+		cor = Color("#e8f4ff")
+	_minimapa_img.set_pixelv(c, cor)
+
+
 # ================================================================ interface
 
 func _montar() -> void:
+	var fundo := ColorRect.new()
+	fundo.color = Color("#0b0918")
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fundo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(fundo)
+
 	mundo_cv = Control.new()
 	mundo_cv.set_anchors_preset(Control.PRESET_FULL_RECT)
 	mundo_cv.mouse_filter = Control.MOUSE_FILTER_PASS
+	mundo_cv.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	mundo_cv.draw.connect(_desenhar_mundo)
 	mundo_cv.gui_input.connect(_clique_mundo)
 	add_child(mundo_cv)
 
 	companheiro = ArteCriatura.new()
-	companheiro.size = Vector2(44, 44)
+	companheiro.size = Vector2(62, 62)
 	companheiro.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(companheiro)
-	_atualizar_companheiro()
+
+	efeitos_cv = Control.new()
+	efeitos_cv.set_anchors_preset(Control.PRESET_FULL_RECT)
+	efeitos_cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	efeitos_cv.draw.connect(_desenhar_efeitos)
+	add_child(efeitos_cv)
 
 	# HUD superior esquerdo
 	var p := PanelContainer.new()
 	p.position = Vector2(14, 12)
-	p.custom_minimum_size = Vector2(330, 0)
+	p.custom_minimum_size = Vector2(340, 0)
+	p.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.9), 14, Tema.BORDA, 2, 12))
 	add_child(p)
 	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
 	p.add_child(v)
 	hud_info = Tema.label("", 18, Tema.TEXTO, true)
 	v.add_child(hud_info)
@@ -138,6 +410,7 @@ func _montar() -> void:
 	hud_xp.custom_minimum_size = Vector2(0, 8)
 	hud_xp.show_percentage = false
 	hud_xp.add_theme_stylebox_override("fill", Tema.caixa(Tema.OURO, 4, Color(0, 0, 0, 0), 0, 0))
+	hud_xp.add_theme_stylebox_override("background", Tema.caixa(Color(0, 0, 0, 0.4), 4, Color(0, 0, 0, 0), 0, 0))
 	v.add_child(hud_xp)
 	hud_moedas = Tema.label("", 15, Tema.TEXTO_SUAVE)
 	v.add_child(hud_moedas)
@@ -146,12 +419,26 @@ func _montar() -> void:
 	var pm := PanelContainer.new()
 	pm.position = Vector2(866, 12)
 	pm.custom_minimum_size = Vector2(400, 0)
+	pm.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.88), 14, Tema.BORDA, 2, 12))
 	add_child(pm)
 	hud_missao = RichTextLabel.new()
 	hud_missao.bbcode_enabled = true
 	hud_missao.fit_content = true
 	hud_missao.custom_minimum_size = Vector2(370, 0)
 	pm.add_child(hud_missao)
+
+	# minimapa (inferior direito)
+	var pmini := PanelContainer.new()
+	pmini.position = Vector2(1052, 538)
+	pmini.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.9), 10, Tema.BORDA, 2, 6))
+	add_child(pmini)
+	minimapa = TextureRect.new()
+	minimapa.custom_minimum_size = Vector2(200, 140)
+	minimapa.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	minimapa.stretch_mode = TextureRect.STRETCH_SCALE
+	minimapa.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	minimapa.draw.connect(_desenhar_marcador_mini)
+	pmini.add_child(minimapa)
 
 	# botões inferiores
 	var hb := HBoxContainer.new()
@@ -163,9 +450,9 @@ func _montar() -> void:
 	hb.add_child(Tema.botao("Mochila [B]", abrir_mochila))
 	hb.add_child(Tema.botao("Salvar", salvar))
 
-	dica = Tema.label("", 15, Tema.OURO, true)
-	dica.position = Vector2(420, 628)
-	dica.size = Vector2(440, 24)
+	dica = Tema.label("", 16, Tema.OURO, true)
+	dica.position = Vector2(390, 622)
+	dica.size = Vector2(500, 26)
 	dica.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(dica)
 
@@ -185,8 +472,19 @@ func _montar() -> void:
 	barra_mina.add_theme_stylebox_override("fill", Tema.caixa(Color("#9fe3ff"), 5, Color(0, 0, 0, 0), 0, 0))
 	vm.add_child(barra_mina)
 
+	faixa_zona = PanelContainer.new()
+	faixa_zona.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.FUNDO, 0.85), 12, Tema.OURO, 2, 14))
+	faixa_zona.position = Vector2(440, 90)
+	faixa_zona.custom_minimum_size = Vector2(400, 0)
+	faixa_zona.modulate.a = 0.0
+	faixa_zona.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(faixa_zona)
+	faixa_zona_lbl = Tema.label("", 26, Tema.OURO, true)
+	faixa_zona_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	faixa_zona.add_child(faixa_zona_lbl)
+
 	toasts = VBoxContainer.new()
-	toasts.position = Vector2(866, 140)
+	toasts.position = Vector2(866, 150)
 	toasts.custom_minimum_size = Vector2(400, 0)
 	toasts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(toasts)
@@ -195,6 +493,26 @@ func _montar() -> void:
 	camada_modal.set_anchors_preset(Control.PRESET_FULL_RECT)
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(camada_modal)
+
+	veu = ColorRect.new()
+	veu.color = Color(0, 0, 0, 0)
+	veu.set_anchors_preset(Control.PRESET_FULL_RECT)
+	veu.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(veu)
+
+
+func _desenhar_marcador_mini() -> void:
+	if mapa == null:
+		return
+	var esc := minimapa.size / Vector2(mapa.largura, mapa.altura)
+	var p := (pos_vis + Vector2(0.5, 0.5)) * esc
+	minimapa.draw_circle(p, 3.5 + sin(_t * 5) * 0.8, Color.WHITE)
+	minimapa.draw_circle(p, 2.2, Color("#ff5a7a"))
+	for k in mapa.npcs:
+		pass
+	var oz: Array[Vector2i] = mapa.encontrar("O")
+	for c in oz:
+		minimapa.draw_circle((Vector2(c) + Vector2(0.5, 0.5)) * esc, 2.0, Color("#c9a6ff"))
 
 
 func _atualizar_hud() -> void:
@@ -239,6 +557,21 @@ func _toast(texto: String, cor := Tema.TEXTO) -> void:
 	tw.tween_callback(p.queue_free)
 
 
+func _checar_zona() -> void:
+	var nome := mapa.nome
+	if mapa.exterior:
+		var z := mapa.zona_em(pos)
+		nome = z.get("nome", mapa.nome)
+	if nome == _zona_atual:
+		return
+	_zona_atual = nome
+	faixa_zona_lbl.text = nome
+	var tw := create_tween()
+	tw.tween_property(faixa_zona, "modulate:a", 1.0, 0.35)
+	tw.tween_interval(2.0)
+	tw.tween_property(faixa_zona, "modulate:a", 0.0, 0.6)
+
+
 # ================================================================ loop
 
 func _process(dt: float) -> void:
@@ -249,14 +582,26 @@ func _process(dt: float) -> void:
 		_processar_movimento(dt)
 		_processar_mineracao(dt)
 	pos_vis = pos_vis.move_toward(Vector2(pos), dt / PASSO)
-	var alvo_cam := pos_vis * T + Vector2(T, T) / 2 - size / 2
-	alvo_cam.x = clampf(alvo_cam.x, 0, mapa.largura * T - size.x)
-	alvo_cam.y = clampf(alvo_cam.y, 0, mapa.altura * T - size.y)
-	camera = alvo_cam
-	var atras := pos_vis - Vector2(direcao) * 0.9
-	companheiro.position = atras * T - camera + Vector2(-6, -16) + Vector2(0, sin(_t * 4) * 2)
+	var mundo_px := Vector2(mapa.largura, mapa.altura) * T
+	var alvo := pos_vis * T + Vector2(T, T) / 2 - size / 2
+	for eixo in 2:
+		if mundo_px[eixo] <= size[eixo]:
+			alvo[eixo] = (mundo_px[eixo] - size[eixo]) / 2.0
+		else:
+			alvo[eixo] = clampf(alvo[eixo], 0, mundo_px[eixo] - size[eixo])
+	camera = alvo.round()
+	# companheiro segue um pouco atrás e de lado, sem cobrir o mago
+	var lado := Vector2(0.8, 0.15) if direcao.y != 0 else Vector2(0, 0.1)
+	var atras := pos_vis - Vector2(direcao) * 0.6 + lado
+	if _comp_vis == Vector2.INF:
+		_comp_vis = atras
+	_comp_vis = _comp_vis.lerp(atras, minf(1.0, dt * 7.0))
+	companheiro.position = _comp_vis * T - camera + Vector2(T / 2.0 - 31, T - 58) + Vector2(0, sin(_t * 4) * 2)
+	companheiro.z_index = 0
 	_atualizar_dica()
 	mundo_cv.queue_redraw()
+	efeitos_cv.queue_redraw()
+	minimapa.queue_redraw()
 
 
 func _processar_movimento(dt: float) -> void:
@@ -294,22 +639,51 @@ func _tentar_passo(c: Vector2i) -> void:
 		_cooldown_passo = PASSO * 0.5
 		return
 	pos = c
+	_passos += 1
 	_cooldown_passo = PASSO
 	minerando = Vector2i(-1, -1)
 	_revelar()
-	if mapa.tile(pos) == "\"":
+	_checar_zona()
+	var porta := mapa.porta_em(pos)
+	if not porta.is_empty():
+		caminho.clear()
+		_atravessar(porta)
+		return
+	if mapa.exterior and mapa.tile(pos) == "\"":
 		if rng.randf() < Campanha.chance_encontro(int(jogador.atributos.percepcao)):
 			caminho.clear()
 			_encontro()
 
 
+func _atravessar(porta: Dictionary) -> void:
+	bloqueado = true
+	var tw := create_tween()
+	tw.tween_property(veu, "color:a", 1.0, 0.25)
+	await tw.finished
+	_entrar_mapa(String(porta.mapa), Vector2i(int(porta.x), int(porta.y)))
+	direcao = Vector2i.DOWN if mapa.exterior else Vector2i.UP
+	_process(0.0)
+	var tw2 := create_tween()
+	tw2.tween_property(veu, "color:a", 0.0, 0.3)
+	await tw2.finished
+	bloqueado = false
+
+
 func _revelar() -> void:
-	var raio := 6 + int(jogador.atributos.percepcao / 5)
+	if not mapa.exterior:
+		return
+	var raio := 7 + int(jogador.atributos.percepcao / 5)
+	var mudou := false
 	for y in range(pos.y - raio, pos.y + raio + 1):
 		for x in range(pos.x - raio, pos.x + raio + 1):
 			var c := Vector2i(x, y)
-			if mapa.dentro(c) and (c - pos).length() <= raio + 0.5:
+			if mapa.dentro(c) and (c - pos).length() <= raio + 0.5 and revelado[y * mapa.largura + x] == 0:
 				revelado[y * mapa.largura + x] = 1
+				if _minimapa_img:
+					_pintar_mini(c)
+				mudou = true
+	if mudou and _minimapa_tex:
+		_minimapa_tex.update(_minimapa_img)
 
 
 func _unhandled_input(ev: InputEvent) -> void:
@@ -335,7 +709,7 @@ func _clique_mundo(ev: InputEvent) -> void:
 		if not mapa.dentro(c):
 			return
 		minerando = Vector2i(-1, -1)
-		if mapa.tile(c) in Mapa.INTERAGE and not mapa.passavel(c) or mapa.tile(c) == "D":
+		if not mapa.passavel(c) and _interage(c):
 			if (c - pos).length() <= 1.01:
 				direcao = c - pos if c != pos else direcao
 				interagir(c)
@@ -347,24 +721,55 @@ func _clique_mundo(ev: InputEvent) -> void:
 			_alvo_interacao = Vector2i(-1, -1)
 
 
-func _atualizar_dica() -> void:
-	var f := pos + direcao
+func _interage(c: Vector2i) -> bool:
+	return _texto_dica(c) != ""
+
+
+func _texto_dica(f: Vector2i) -> String:
 	var t := mapa.tile(f) if mapa.dentro(f) else ""
-	var aqui := mapa.tile(pos)
-	var txt := ""
+	if not mapa.exterior:
+		match t:
+			"L":
+				return "[E] Descansar na cama (cura e salva)"
+			"A":
+				return "[E] Abrir o baú (Estábulo)"
+			"t":
+				return "[E] Ler o diário na mesa"
+			"k":
+				return "[E] Examinar o caldeirão"
+			"B", "c":
+				return "[E] Examinar"
+		return ""
 	match t:
 		"w", "v":
 			var p: PedraMineracao = pedras.get(_k(f))
-			txt = ("[E] Minerar %s (%d batidas)" % [p.dados().nome, p.batidas_restantes]) if p and not p.esgotada() else "Pedra esgotada: renasce em %ds" % int(p.recarga_restante if p else 0)
+			if p == null:
+				return ""
+			return ("[E] Minerar %s (%d batidas)" % [p.dados().nome, p.batidas_restantes]) if not p.esgotada() else "Pedra esgotada: renasce em %ds" % int(p.recarga_restante)
 		"b":
 			var pronta := float(jogador.mundo.arbustos.get(_k(f), 0)) <= Time.get_unix_time_from_system()
-			txt = "[E] Coletar no arbusto" if pronta else "Arbusto vazio: volte mais tarde"
+			return "[E] Coletar no arbusto" if pronta else "Arbusto vazio: volte mais tarde"
 		"O":
-			txt = "[E] Falar com Ozne"
+			return "[E] Falar com Ozne"
+		"N":
+			return "[E] Conversar com %s" % mapa.npcs.get(_k(f), {}).get("nome", "aldeão")
 		"X":
-			txt = "[E] Examinar o portão selado"
-	if aqui == "D":
-		txt = "[E] Entrar em casa (curar o time e salvar)"
+			return "[E] Examinar o Portão Selado"
+		"s":
+			return "[E] Ler a placa"
+		"K":
+			return "[E] Comprar no mercado"
+		"j":
+			return "[E] Entrar no Santuário de Cura"
+	if mapa.falas_portas.has(t):
+		return "[E] Examinar"
+	return ""
+
+
+func _atualizar_dica() -> void:
+	var txt := _texto_dica(pos + direcao)
+	if not mapa.porta_em(pos + direcao).is_empty():
+		txt = "Entrar"
 	if minerando != Vector2i(-1, -1):
 		txt = "Minerando… (ande para parar)"
 	dica.text = txt
@@ -373,10 +778,25 @@ func _atualizar_dica() -> void:
 # ================================================================ interações
 
 func interagir(c: Vector2i) -> void:
-	if mapa.tile(pos) == "D" and (c == pos + direcao or c == pos):
-		_entrar_casa()
+	var t := mapa.tile(c)
+	if not mapa.exterior:
+		match t:
+			"L":
+				jogador.curar_time()
+				salvar()
+				_dialogo(["Você dorme profundamente. Seus Místicos recuperaram toda a energia.", "(Jogo salvo.)"])
+			"A":
+				abrir_estabulo()
+			"t":
+				abrir_diario()
+			"k":
+				_dialogo(["Um caldeirão borbulha com uma poção verde que nunca esfria.", "(Em breve: alquimia com as ervas dos arbustos.)"])
+			"B":
+				_dialogo(["Livros sobre os sete reinos. Um deles tem uma página arrancada… justamente a que falava de quem criou os Místicos."])
+			"c":
+				_dialogo(["Os cristais zumbem baixinho quando você se aproxima. Parecem reagir à sua Percepção."])
 		return
-	match mapa.tile(c):
+	match t:
 		"w", "v":
 			var p: PedraMineracao = pedras[_k(c)]
 			if p.esgotada():
@@ -388,10 +808,21 @@ func interagir(c: Vector2i) -> void:
 			_coletar(c)
 		"O":
 			_falar_ozne()
+		"N":
+			var n: Dictionary = mapa.npcs.get(_k(c), {})
+			_dialogo(n.get("falas", ["..."]))
+		"s":
+			_dialogo([String(mapa.placas.get(_k(c), "A placa está apagada pelo tempo."))])
 		"X":
 			_dialogo(["Um portão antigo, selado por runas que pulsam devagar.", "Ozne: \"Este caminho leva aos outros reinos. Ele só se abrirá para um mago mais forte… por enquanto.\""])
-		"D":
-			_entrar_casa()
+		"K":
+			abrir_loja()
+		"j":
+			jogador.curar_time()
+			_dialogo(["Santuário de Cura. Uma luz verde e morna envolve seus Místicos.", "Seus Místicos recuperaram toda a energia!"])
+		_:
+			if mapa.falas_portas.has(t):
+				_dialogo(mapa.falas_portas[t])
 
 
 func _processar_mineracao(dt: float) -> void:
@@ -413,6 +844,7 @@ func _processar_mineracao(dt: float) -> void:
 		jogador.inventario.aco_negro += int(r.aco)
 		jogador.diario.aco_total += int(r.aco)
 		jogador.diario.batidas_mineracao += 1
+		_toast("+%d Aço Negro" % int(r.aco), Color("#9fe3ff"))
 		for it in r.itens:
 			jogador.inventario.adicionar(it, int(r.itens[it]))
 			_toast("Encontrou: %s" % _nome_item(it), Tema.OURO)
@@ -448,12 +880,6 @@ func _coletar(c: Vector2i) -> void:
 	_atualizar_hud()
 
 
-func _entrar_casa() -> void:
-	jogador.curar_time()
-	salvar()
-	_dialogo(["Você descansa em casa. Seus Místicos recuperaram toda a energia.", "(Jogo salvo.)"])
-
-
 func _nome_item(id: String) -> String:
 	if Dados.itens.has(id):
 		return Dados.itens[id].nome
@@ -474,7 +900,8 @@ func _dialogo_ozne_intro() -> void:
 		"Ozne: \"%s escolheu você. Os Místicos vivem em outro plano: só um mago sente a presença deles.\"" % ini.nome,
 		"Ozne: \"Ande pela grama alta e eles virão. Vença, enfraqueça… e use um selo para criar um vínculo.\"",
 		"Ozne: \"Nas batalhas, seu deck de cartas sorteia uma carta por turno. A mana enche a cada turno. Use com sabedoria.\"",
-		"Ozne: \"As minas a nordeste guardam Aço Negro. E a sua casa, aqui na vila, sempre restaura seus Místicos.\"",
+		"Ozne: \"A Pedreira do Aço Negro fica a leste. No Mercado da praça, o Aço compra selos e poções.\"",
+		"Ozne: \"O Santuário de Cura e a cama da sua casa restauram seus Místicos.\"",
 		"Ozne: \"Mova-se com WASD ou clicando. [E] interage. Venha falar comigo quando cumprir minhas tarefas.\"",
 		"Ozne: \"…Os magos renegados da Ordem do Eclipse estão inquietos. Fique forte. Eu estarei por perto.\"",
 	])
@@ -503,6 +930,13 @@ func _falar_ozne() -> void:
 		_dialogo(["Ozne: \"%s\"" % d.texto])
 
 
+func _missao_pronta() -> bool:
+	for id in jogador.missoes:
+		if jogador.missoes[id].estado == "pronta":
+			return true
+	return false
+
+
 func _dialogo(linhas: Array) -> void:
 	bloqueado = true
 	minerando = Vector2i(-1, -1)
@@ -511,6 +945,7 @@ func _dialogo(linhas: Array) -> void:
 	p.position = Vector2(140, 520)
 	p.size = Vector2(1000, 130)
 	p.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.97), 16, Tema.OURO, 2, 16))
+	p.set_meta("dialogo", true)
 	camada_modal.add_child(p)
 	var v := VBoxContainer.new()
 	p.add_child(v)
@@ -525,7 +960,7 @@ func _dialogo(linhas: Array) -> void:
 		l.text = linha
 		l.visible_ratio = 0.0
 		var tw := create_tween()
-		tw.tween_property(l, "visible_ratio", 1.0, minf(1.2, linha.length() * 0.012))
+		tw.tween_property(l, "visible_ratio", 1.0, minf(1.2, String(linha).length() * 0.012))
 		await _esperar_avanco()
 		if tw.is_running():
 			tw.kill()
@@ -558,7 +993,7 @@ func _input(ev: InputEvent) -> void:
 
 func _modal_e_dialogo() -> bool:
 	for c in camada_modal.get_children():
-		if c is PanelContainer and c.position == Vector2(140, 520):
+		if c.has_meta("dialogo"):
 			return true
 	return false
 
@@ -571,14 +1006,14 @@ func _encontro() -> void:
 		if not m.caido():
 			time_vivo.append(m)
 	if time_vivo.is_empty():
-		_toast("Seus Místicos estão sem energia. Volte para casa!", Tema.RUIM)
+		_toast("Seus Místicos estão sem energia. Vá ao Santuário de Cura!", Tema.RUIM)
 		return
-	var id := Campanha.sortear_especie(mapa.especies_selvagens, jogador.nivel, int(jogador.atributos.percepcao), rng)
+	var id := Campanha.sortear_especie(mapa.especies_em(pos), jogador.nivel, int(jogador.atributos.percepcao), rng)
 	var nivel := Campanha.nivel_encontro(maxi(3, _nivel_medio_time()), int(jogador.atributos.percepcao), rng)
 	var ini := Campanha.criar_selvagem(id, nivel, time_vivo.size(), rng)
 	bloqueado = true
 	minerando = Vector2i(-1, -1)
-	# transição
+	# transição: piscadas e fechamento em faixas
 	var flash := ColorRect.new()
 	flash.color = Color(1, 1, 1, 0)
 	flash.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -593,23 +1028,24 @@ func _encontro() -> void:
 	cena.jogador = jogador
 	cena.time_inicial = time_vivo
 	cena.inimigo_inicial = ini
-	cena.local = mapa.nome
+	cena.local = _zona_atual
 	camada_modal.add_child(cena)
 	flash.queue_free()
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	var b: Batalha = await cena.terminou
 	cena.queue_free()
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var res := Campanha.aplicar_resultado(jogador, b, mapa.nome)
+	var res := Campanha.aplicar_resultado(jogador, b, _zona_atual)
 	for t in res.texto:
 		_toast(t, Tema.BOM)
 	for idm in res.missoes_prontas:
 		_toast("Missão pronta: %s. Fale com Ozne!" % Missoes.def(idm).titulo, Tema.BOM)
 	if b.estado == Batalha.Estado.DERROTA:
-		var casa: Array[Vector2i] = mapa.encontrar("D")
-		pos = casa[0]
-		pos_vis = Vector2(pos)
 		jogador.curar_time()
+		var casa: Array[Vector2i] = mapa.encontrar("D")
+		if not casa.is_empty():
+			pos = casa[0] + Vector2i.DOWN
+			pos_vis = Vector2(pos)
 		_toast("Você acordou em casa. Seus Místicos foram curados.", Tema.TEXTO_SUAVE)
 	for m in b.time:
 		m.buffs.clear()
@@ -682,13 +1118,64 @@ func abrir_mochila() -> void:
 	_abrir_modal(_painel_texto("Mochila", linhas))
 
 
+func abrir_loja() -> void:
+	if bloqueado:
+		return
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var fundo := ColorRect.new()
+	fundo.color = Color(0, 0, 0, 0.6)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.add_child(fundo)
+	var p := PanelContainer.new()
+	p.position = Vector2(290, 90)
+	p.size = Vector2(700, 520)
+	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 18, Tema.OURO, 2, 22))
+	raiz.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	p.add_child(v)
+	v.add_child(Tema.label("Mercado da Praça", 30, Tema.OURO, true))
+	var saldo := Tema.label("", 18, Color("#9fe3ff"))
+	v.add_child(saldo)
+	var lista := VBoxContainer.new()
+	lista.add_theme_constant_override("separation", 8)
+	v.add_child(lista)
+	var atualizar := func(): saldo.text = "Seu Aço Negro: %d" % jogador.inventario.aco_negro
+	atualizar.call()
+	for it in mapa.loja:
+		var preco := int(mapa.loja[it])
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 14)
+		var nome := Tema.label(_nome_item(it), 19)
+		nome.custom_minimum_size = Vector2(260, 0)
+		h.add_child(nome)
+		var desc := Tema.label("tem ×%d" % jogador.inventario.quantidade(it), 15, Tema.TEXTO_SUAVE)
+		desc.custom_minimum_size = Vector2(110, 0)
+		h.add_child(desc)
+		var preco_lbl := Tema.label("%d Aço" % preco, 17, Color("#9fe3ff"))
+		preco_lbl.custom_minimum_size = Vector2(100, 0)
+		h.add_child(preco_lbl)
+		var b := Tema.botao("Comprar", func():
+			if jogador.inventario.gastar_aco(preco):
+				jogador.inventario.adicionar(it)
+				desc.text = "tem ×%d" % jogador.inventario.quantidade(it)
+				atualizar.call()
+				_toast("Comprou: %s" % _nome_item(it), Tema.BOM)
+			else:
+				_toast("Aço Negro insuficiente. Visite a Pedreira!", Tema.RUIM), true)
+		h.add_child(b)
+		lista.add_child(h)
+	_abrir_modal(raiz)
+
+
 func _painel_texto(titulo: String, linhas: Array) -> Control:
 	var raiz := Control.new()
 	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
-	var veu := ColorRect.new()
-	veu.color = Color(0, 0, 0, 0.6)
-	veu.set_anchors_preset(Control.PRESET_FULL_RECT)
-	raiz.add_child(veu)
+	var fundo := ColorRect.new()
+	fundo.color = Color(0, 0, 0, 0.6)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.add_child(fundo)
 	var p := PanelContainer.new()
 	p.position = Vector2(240, 80)
 	p.size = Vector2(800, 560)
@@ -703,10 +1190,6 @@ func _painel_texto(titulo: String, linhas: Array) -> Control:
 	return raiz
 
 
-func _gui_input(_ev: InputEvent) -> void:
-	pass
-
-
 func _shortcut_input(ev: InputEvent) -> void:
 	if ev is InputEventKey and ev.pressed and ev.physical_keycode == KEY_ESCAPE:
 		for c in camada_modal.get_children():
@@ -715,159 +1198,205 @@ func _shortcut_input(ev: InputEvent) -> void:
 				return
 
 
-# ================================================================ desenho do mundo
+# ================================================================ desenho
 
 func _desenhar_mundo() -> void:
 	var c := mundo_cv
-	var x0 := maxi(0, int(camera.x / T))
-	var y0 := maxi(0, int(camera.y / T))
-	var x1 := mini(mapa.largura - 1, int((camera.x + size.x) / T) + 1)
-	var y1 := mini(mapa.altura - 1, int((camera.y + size.y) / T) + 1)
-	# chão
-	for y in range(y0, y1 + 1):
-		for x in range(x0, x1 + 1):
-			_desenhar_chao(c, Vector2i(x, y))
-	# objetos (de cima para baixo para sobreposição correta)
-	for y in range(y0, y1 + 1):
-		for x in range(x0, x1 + 1):
-			_desenhar_objeto(c, Vector2i(x, y))
-		if y == pos.y or (y == y1 and pos.y > y1):
-			_desenhar_jogador(c)
+	var area := Rect2(camera - Vector2(T, T) * 2, size + Vector2(T, T) * 8)
+	# chão (2 quadros para a água)
+	var q := int(_t * 1.6) % 2
+	c.draw_texture_rect(_chao[q], Rect2(-camera, Vector2(mapa.largura, mapa.altura) * T), false)
+	# decalques no chão (tapete, capacho)
+	for o in _objetos:
+		if o.chao:
+			c.draw_texture_rect(o.tex, Rect2(o.rect.position - camera, o.rect.size), false)
+	# lista de desenho ordenada por profundidade
+	var lista: Array = []
+	for o in _objetos:
+		if o.chao or not area.intersects(o.rect):
+			continue
+		lista.append(o)
+	lista.append({"y": (pos_vis.y + 1) * T - 0.5, "tipo": "@"})
+	for k in mapa.npcs:
+		var p: PackedStringArray = String(k).split(",")
+		var cel := Vector2i(int(p[0]), int(p[1]))
+		lista.append({"y": (cel.y + 1) * T - 1.0, "tipo": "N", "cel": cel})
+	for oz in mapa.encontrar("O"):
+		lista.append({"y": (oz.y + 1) * T - 1.0, "tipo": "O", "cel": oz})
+	for k in pedras:
+		var p2: PackedStringArray = String(k).split(",")
+		var cel2 := Vector2i(int(p2[0]), int(p2[1]))
+		lista.append({"y": (cel2.y + 1) * T - 2.0, "tipo": "pedra", "cel": cel2})
+	for b in mapa.encontrar("b"):
+		lista.append({"y": (b.y + 1) * T - 2.0, "tipo": "arbusto", "cel": b})
+	lista.sort_custom(func(a, b): return a.y < b.y)
+	for o in lista:
+		match o.tipo:
+			"@":
+				_desenhar_jogador(c)
+			"N":
+				var n: Dictionary = mapa.npcs.get(_k(o.cel), {})
+				_desenhar_pessoa(c, String(n.get("sprite", "aldeao_0")), Vector2(o.cel), _olhar_npc(o.cel), 0, false)
+			"O":
+				_desenhar_pessoa(c, "ozne", Vector2(o.cel), 0, 0, false)
+				var topo := Vector2(o.cel) * T - camera + Vector2(T / 2.0, -T * 0.55 + sin(_t * 3) * 3)
+				if _missao_pronta():
+					_balao(c, topo, "!")
+			"pedra":
+				_desenhar_pedra(c, o.cel)
+			"arbusto":
+				var pronto := float(jogador.mundo.arbustos.get(_k(o.cel), 0)) <= Time.get_unix_time_from_system()
+				_desenhar_sprite_cel(c, "arbusto" if pronto else "arbusto_vazio", o.cel)
+			_:
+				if o.tipo in "TPY":
+					# copas balançam levemente com o vento
+					var sway := sin(_t * 1.3 + o.cel.x * 0.7) * 0.8
+					c.draw_texture_rect(o.tex, Rect2(o.rect.position - camera + Vector2(sway, 0), o.rect.size), false)
+				else:
+					c.draw_texture_rect(o.tex, Rect2(o.rect.position - camera, o.rect.size), false)
+	# grama alta por cima dos pés do jogador
+	if mapa.exterior and mapa.tile(pos) == "\"" and pos_vis.distance_to(Vector2(pos)) < 0.5:
+		var frente := _textura("grama_alta_frente")
+		if frente:
+			c.draw_texture_rect(frente, Rect2(Vector2(pos) * T - camera, Vector2(T, T)), false)
 	# alvo do clique
 	if not caminho.is_empty():
 		var fim: Vector2i = caminho[-1]
-		c.draw_arc(Vector2(fim) * T + Vector2(T, T) / 2 - camera, 9 + sin(_t * 6) * 2, 0, TAU, 20, Color(1, 1, 1, 0.7), 2)
-	# névoa de guerra
-	for y in range(y0, y1 + 1):
-		for x in range(x0, x1 + 1):
-			if revelado[y * mapa.largura + x] == 0:
-				c.draw_rect(Rect2(Vector2(x, y) * T - camera, Vector2(T, T)), Color("#0b0918"))
-	# vinheta leve
-	c.draw_rect(Rect2(Vector2.ZERO, size), Color(0.05, 0.03, 0.12, 0.08))
+		c.draw_arc(Vector2(fim) * T + Vector2(T, T) / 2 - camera, 12 + sin(_t * 6) * 2, 0, TAU, 24, Color(1, 1, 1, 0.75), 3)
 
 
-func _h(cel: Vector2i, n := 0) -> int:
-	return abs(hash(cel * 7919 + Vector2i(n, n * 31))) % 1000
+func _olhar_npc(cel: Vector2i) -> int:
+	if (cel - pos).length() <= 1.5:
+		var d := pos - cel
+		if absi(d.x) > absi(d.y):
+			return 2 if d.x > 0 else 1
+		return 0 if d.y >= 0 else 3
+	return [0, 0, 1, 0, 2, 0][int(_t * 0.4 + absi(hash(cel)) % 7) % 6]
 
 
-func _desenhar_chao(c: Control, cel: Vector2i) -> void:
-	var o := Vector2(cel) * T - camera
-	var t := mapa.tile(cel)
-	var base := Color("#6fae5f")
-	if (cel.x + cel.y) % 2 == 0:
-		base = base.lightened(0.03)
-	match t:
-		"=", "S", "D", "m":
-			base = Color("#d9c08a") if (cel.x + cel.y) % 2 else Color("#d3b97f")
-		"~":
-			base = Color("#3f86c9")
-	c.draw_rect(Rect2(o, Vector2(T, T)), base)
-	match t:
-		".", "#", "O", "b", "w", "v", "H", "M", "X":
-			if _h(cel) < 350:
-				var p := o + Vector2(_h(cel, 1) % 26 + 3, _h(cel, 2) % 24 + 6)
-				c.draw_line(p, p + Vector2(-2, -6), Color("#5c9a4f"), 2)
-				c.draw_line(p, p + Vector2(2, -5), Color("#5c9a4f"), 2)
-			if _h(cel, 5) < 40:
-				c.draw_circle(o + Vector2(_h(cel, 6) % 24 + 4, _h(cel, 7) % 24 + 4), 2.5, [Color("#ffd1e8"), Color("#fff3a0"), Color("#c6e2ff")][_h(cel, 8) % 3])
-		"=", "S", "D", "m":
-			if _h(cel) < 300:
-				c.draw_circle(o + Vector2(_h(cel, 1) % 26 + 3, _h(cel, 2) % 26 + 3), 2, Color("#b89f6b"))
-		"~":
-			var y := 10 + sin(_t * 2 + cel.x * 0.8) * 3
-			c.draw_line(o + Vector2(5, y), o + Vector2(14, y), Color(1, 1, 1, 0.35), 2)
-			c.draw_line(o + Vector2(17, y + 10), o + Vector2(26, y + 10), Color(1, 1, 1, 0.25), 2)
+func _desenhar_sprite_cel(c: Control, nome: String, cel: Vector2i, mod := Color.WHITE) -> void:
+	var tex := _textura(nome)
+	if tex == null:
+		return
+	var tam := Vector2(tex.get_size()) * ESC
+	var p := Vector2(cel.x * T + (T - tam.x) / 2.0, (cel.y + 1) * T - tam.y) - camera
+	c.draw_texture_rect(tex, Rect2(p, tam), false, mod)
 
 
-func _desenhar_objeto(c: Control, cel: Vector2i) -> void:
-	var o := Vector2(cel) * T - camera
-	var t := mapa.tile(cel)
-	var centro := o + Vector2(T, T) / 2
-	match t:
-		"\"":
-			for i in 3:
-				var bx := o.x + 5 + i * 10
-				var sway := sin(_t * 2.5 + cel.x * 0.5 + i) * 2.0
-				c.draw_colored_polygon(PackedVector2Array([Vector2(bx - 5, o.y + T), Vector2(bx + sway, o.y + 4 + (i % 2) * 4), Vector2(bx + 5, o.y + T)]), Color("#3f8a3a") if i % 2 else Color("#4f9c45"))
-		"#":
-			c.draw_circle(centro + Vector2(3, 12), 13, Color(0, 0, 0, 0.2))
-			c.draw_rect(Rect2(centro + Vector2(-3, 2), Vector2(6, 13)), Color("#6b4a2e"))
-			var v := 0.06 * (_h(cel) % 3)
-			c.draw_circle(centro + Vector2(0, -2), 15, Color("#2f6b35").darkened(v))
-			c.draw_circle(centro + Vector2(-5, -6), 9, Color("#3f8a43").darkened(v))
-			c.draw_circle(centro + Vector2(5, -9), 6, Color("#56a85a").darkened(v))
-		"H", "M":
-			# desenha a construção inteira a partir do canto superior esquerdo
-			if mapa.tile(cel + Vector2i.LEFT) != t and mapa.tile(cel + Vector2i.UP) != t:
-				var w := 3 * T
-				var h := 2 * T
-				var cor_teto := Color("#b5453a") if t == "H" else Color("#5b3fa8")
-				c.draw_rect(Rect2(o + Vector2(4, 22), Vector2(w - 8, h - 22)), Color("#efe2c6"))
-				c.draw_rect(Rect2(o + Vector2(4, 22), Vector2(w - 8, h - 22)), Color("#8a6f4a"), false, 2)
-				c.draw_colored_polygon(PackedVector2Array([o + Vector2(-4, 26), o + Vector2(w / 2.0, -14), o + Vector2(w + 4, 26)]), cor_teto)
-				c.draw_rect(Rect2(o + Vector2(w / 2.0 - 9, h - 22), Vector2(18, 22)), Color("#6b4a2e"))
-				c.draw_rect(Rect2(o + Vector2(14, 32), Vector2(14, 12)), Color("#9fd3ff"))
-				c.draw_rect(Rect2(o + Vector2(w - 28, 32), Vector2(14, 12)), Color("#9fd3ff"))
-				if t == "M":
-					c.draw_circle(o + Vector2(w / 2.0, -4), 5 + sin(_t * 3), Color("#c9a6ff"))
-		"w", "v":
-			var p: PedraMineracao = pedras.get(_k(cel))
-			var esg := p != null and p.esgotada()
-			var cor := Color("#e9eef5") if t == "w" else Color("#5fe08a")
-			if esg:
-				c.draw_circle(centro + Vector2(0, 8), 9, Color("#7d7a86"))
-				c.draw_circle(centro + Vector2(6, 10), 5, Color("#6d6a76"))
-			else:
-				c.draw_circle(centro + Vector2(2, 12), 13, Color(0, 0, 0, 0.25))
-				var pts := PackedVector2Array([centro + Vector2(-12, 12), centro + Vector2(-9, -4), centro + Vector2(-2, -14), centro + Vector2(6, -10), centro + Vector2(12, 2), centro + Vector2(10, 12)])
-				c.draw_colored_polygon(pts, cor.darkened(0.25))
-				c.draw_colored_polygon(PackedVector2Array([centro + Vector2(-9, -4), centro + Vector2(-2, -14), centro + Vector2(2, 2), centro + Vector2(-6, 8)]), cor)
-				c.draw_polyline(pts + PackedVector2Array([pts[0]]), cor.darkened(0.55), 2)
-				if fmod(_t + _h(cel) * 0.01, 2.0) < 0.25:
-					c.draw_circle(centro + Vector2(-4, -8), 2.5, Color.WHITE)
-			if cel == minerando:
-				var a := sin(_t * TAU / 1.2) * 0.8
-				var cabo := centro + Vector2(-16, -18)
-				c.draw_line(cabo, cabo + Vector2(cos(a - 0.6), sin(a - 0.6)) * 18, Color("#7a5232"), 3)
-		"b":
-			var pronto := float(jogador.mundo.arbustos.get(_k(cel), 0)) <= Time.get_unix_time_from_system()
-			c.draw_circle(centro + Vector2(0, 6), 12, Color(0, 0, 0, 0.2))
-			c.draw_circle(centro + Vector2(-6, 2), 9, Color("#3e8f46"))
-			c.draw_circle(centro + Vector2(6, 2), 9, Color("#3e8f46"))
-			c.draw_circle(centro + Vector2(0, -4), 10, Color("#4fa456"))
-			if pronto:
-				for i in 4:
-					c.draw_circle(centro + Vector2(-7 + i * 5, -2 + (i % 2) * 6), 2.8, Color("#e0457a"))
-		"O":
-			_desenhar_ozne(c, centro)
-		"X":
-			c.draw_rect(Rect2(o + Vector2(2, -10), Vector2(T - 4, T + 10)), Color("#6e6a7d"))
-			c.draw_rect(Rect2(o + Vector2(8, 0), Vector2(T - 16, T)), Color("#2a2140"))
-			c.draw_circle(centro, 7 + sin(_t * 2) * 1.5, Color(0.7, 0.5, 1.0, 0.8))
+func _desenhar_pedra(c: Control, cel: Vector2i) -> void:
+	var p: PedraMineracao = pedras.get(_k(cel))
+	var nome := "pedra_branca" if mapa.tile(cel) == "w" else "pedra_verde"
+	if p and p.esgotada():
+		_desenhar_sprite_cel(c, "rocha", cel, Color(0.6, 0.6, 0.68, 0.9))
+		return
+	var tremor := Vector2.ZERO
+	if cel == minerando and fmod(_progresso_batida * 10.0, 1.0) < 0.15:
+		tremor = Vector2(rng.randf_range(-2, 2), 0)
+	var tex := _textura(nome)
+	var tam := Vector2(tex.get_size()) * ESC
+	var pp := Vector2(cel.x * T + (T - tam.x) / 2.0, (cel.y + 1) * T - tam.y) - camera + tremor
+	c.draw_texture_rect(tex, Rect2(pp, tam), false)
+	# brilho periódico
+	if fmod(_t + absi(hash(cel)) % 100 * 0.03, 2.4) < 0.2:
+		var s := pp + Vector2(tam.x * 0.4, tam.y * 0.25)
+		c.draw_line(s - Vector2(6, 0), s + Vector2(6, 0), Color.WHITE, 2)
+		c.draw_line(s - Vector2(0, 6), s + Vector2(0, 6), Color.WHITE, 2)
 
 
-func _desenhar_ozne(c: Control, centro: Vector2) -> void:
-	var b := sin(_t * 1.5) * 1.5
-	c.draw_circle(centro + Vector2(0, 13), 10, Color(0, 0, 0, 0.25))
-	c.draw_colored_polygon(PackedVector2Array([centro + Vector2(-11, 14), centro + Vector2(0, -8 + b), centro + Vector2(11, 14)]), Color("#3b2a6e"))
-	c.draw_circle(centro + Vector2(0, -8 + b), 6, Color("#f1d3b5"))
-	c.draw_line(centro + Vector2(-4, -4 + b), centro + Vector2(0, 6 + b), Color("#e8e8f0"), 3)  # barba
-	c.draw_colored_polygon(PackedVector2Array([centro + Vector2(-10, -10 + b), centro + Vector2(2, -30 + b), centro + Vector2(10, -10 + b)]), Color("#4b2f8a"))
-	c.draw_line(centro + Vector2(12, 14), centro + Vector2(12, -14), Color("#8a6a3e"), 2)
-	c.draw_circle(centro + Vector2(12, -16), 3.5 + sin(_t * 4) * 0.8, Color("#9fe3ff"))
-	c.draw_string(ThemeDB.fallback_font, centro + Vector2(-16, -34 + b), "Ozne", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#f2c14e"))
+func _desenhar_pessoa(c: Control, nome: String, cel_vis: Vector2, linha: int, quadro: int, sombra := true) -> void:
+	var tex := _textura(nome)
+	if tex == null:
+		return
+	var base := cel_vis * T - camera
+	var s := _textura("sombra")
+	if s:
+		c.draw_texture_rect(s, Rect2(base + Vector2(0, T - 12), Vector2(T, 18)), false)
+	var dest := Rect2(base + Vector2(0, T - 24 * ESC + 2), Vector2(16, 24) * ESC)
+	c.draw_texture_rect_region(tex, dest, Rect2(quadro * 16, linha * 24, 16, 24))
 
 
 func _desenhar_jogador(c: Control) -> void:
-	var centro := pos_vis * T + Vector2(T, T) / 2 - camera
-	var andando := pos_vis.distance_to(Vector2(pos)) > 0.01
-	var b := absf(sin(_t * 12)) * 2.0 if andando else sin(_t * 2) * 0.8
-	c.draw_circle(centro + Vector2(0, 13), 10, Color(0, 0, 0, 0.25))
-	c.draw_colored_polygon(PackedVector2Array([centro + Vector2(-10, 14), centro + Vector2(0, -6 - b), centro + Vector2(10, 14)]), Color("#2d6fd1"))
-	c.draw_circle(centro + Vector2(0, -7 - b), 6.5, Color("#f1d3b5"))
-	if direcao != Vector2i.UP:
-		var olho := Vector2(direcao.x * 2, 0)
-		c.draw_circle(centro + Vector2(-2.5, -7 - b) + olho, 1.3, Color("#1d1630"))
-		c.draw_circle(centro + Vector2(2.5, -7 - b) + olho, 1.3, Color("#1d1630"))
-	c.draw_colored_polygon(PackedVector2Array([centro + Vector2(-11, -9 - b), centro + Vector2(-1 + direcao.x * 3, -28 - b), centro + Vector2(11, -9 - b)]), Color("#1e4ea3"))
-	c.draw_line(centro + Vector2(-11, -9 - b), centro + Vector2(11, -9 - b), Color("#f2c14e"), 2)
+	var andando := pos_vis.distance_to(Vector2(pos)) > 0.02
+	var linha := 0
+	match direcao:
+		Vector2i.LEFT:
+			linha = 1
+		Vector2i.RIGHT:
+			linha = 2
+		Vector2i.UP:
+			linha = 3
+	var quadro := (1 + _passos % 2) if andando else 0
+	_desenhar_pessoa(c, "mago", pos_vis, linha, quadro)
+	if minerando != Vector2i(-1, -1):
+		# picareta balançando
+		var centro := pos_vis * T - camera + Vector2(T * 0.5, T * 0.2)
+		var a := -0.9 + absf(sin(_progresso_batida * PI * 6.0)) * 1.4
+		var dirv := Vector2(minerando - pos)
+		var ponta := centro + dirv * 22 + Vector2(cos(a), sin(a)) * 18
+		c.draw_line(centro, ponta, Color("#7a5232"), 4)
+		c.draw_line(ponta - Vector2(8, 4), ponta + Vector2(8, -4), Color("#9aa0b0"), 4)
+
+
+func _balao(c: Control, p: Vector2, txt: String) -> void:
+	c.draw_rect(Rect2(p - Vector2(14, 34), Vector2(28, 30)), Color.WHITE)
+	c.draw_rect(Rect2(p - Vector2(14, 34), Vector2(28, 30)), Color("#2a2140"), false, 3)
+	c.draw_colored_polygon(PackedVector2Array([p + Vector2(-5, -5), p + Vector2(5, -5), p + Vector2(0, 3)]), Color.WHITE)
+	c.draw_string(ThemeDB.fallback_font, p + Vector2(-5, -11), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, Color("#e0453a"))
+
+
+## Luz, partículas, névoa de guerra e vinheta (por cima do mundo, filtro suave).
+func _desenhar_efeitos() -> void:
+	var c := efeitos_cv
+	# luzes quentes (postes, janelas, cristais)
+	for l in _luzes:
+		var p: Vector2 = l.p - camera
+		if p.x < -200 or p.y < -200 or p.x > size.x + 200 or p.y > size.y + 200:
+			continue
+		var pulso := 1.0 + sin(_t * 2.0 + p.x * 0.01) * 0.05
+		for i in 4:
+			c.draw_circle(p, l.r * pulso * (1.0 - i * 0.22), Color(l.cor, l.cor.a * 0.45))
+	if mapa.exterior:
+		# borboletas
+		for b in _borboletas:
+			var bp: Vector2 = b.o + Vector2(sin(_t * 0.7 + b.f) * 60, cos(_t * 0.9 + b.f * 1.3) * 30) - camera
+			if bp.x < -20 or bp.y < -20 or bp.x > size.x + 20 or bp.y > size.y + 20:
+				continue
+			var asa := absf(sin(_t * 14 + b.f)) * 5 + 1
+			c.draw_rect(Rect2(bp + Vector2(-asa, -2), Vector2(asa, 4)), b.cor)
+			c.draw_rect(Rect2(bp + Vector2(1, -2), Vector2(asa, 4)), b.cor)
+		# brilhos na água
+		var x0 := maxi(0, int(camera.x / T))
+		var y0 := maxi(0, int(camera.y / T))
+		var x1 := mini(mapa.largura - 1, int((camera.x + size.x) / T) + 1)
+		var y1 := mini(mapa.altura - 1, int((camera.y + size.y) / T) + 1)
+		for y in range(y0, y1 + 1):
+			for x in range(x0, x1 + 1):
+				var cel := Vector2i(x, y)
+				var h := absi(hash(cel * 13))
+				if mapa.tile(cel) == "~" and h % 9 == 0 and fmod(_t * 0.8 + h % 50 * 0.1, 3.0) < 0.35:
+					var sp := Vector2(cel) * T - camera + Vector2(h % 30 + 8, h % 26 + 10)
+					c.draw_line(sp - Vector2(5, 0), sp + Vector2(5, 0), Color(1, 1, 1, 0.8), 2)
+					c.draw_line(sp - Vector2(0, 4), sp + Vector2(0, 4), Color(1, 1, 1, 0.8), 2)
+		# névoa de guerra com borda suave
+		for y in range(y0, y1 + 1):
+			for x in range(x0, x1 + 1):
+				if revelado[y * mapa.largura + x] == 0:
+					var r := Rect2(Vector2(x, y) * T - camera, Vector2(T, T))
+					var viz := 0
+					for d: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+						var n: Vector2i = Vector2i(x, y) + d
+						if mapa.dentro(n) and revelado[n.y * mapa.largura + n.x]:
+							viz += 1
+					c.draw_rect(r, Color(0.04, 0.03, 0.09, 0.78 if viz > 0 else 0.97))
+		# luz do dia: leve tom quente
+		c.draw_rect(Rect2(Vector2.ZERO, size), Color(1.0, 0.92, 0.75, 0.05))
+	else:
+		c.draw_rect(Rect2(Vector2.ZERO, size), Color(0.15, 0.08, 0.25, 0.12))
+	# vinheta
+	var bordas := [[Rect2(0, 0, size.x, 60), true], [Rect2(0, size.y - 60, size.x, 60), false]]
+	for i in 6:
+		var a := 0.05 * (6 - i) / 6.0
+		c.draw_rect(Rect2(0, i * 10, size.x, 10), Color(0, 0, 0, a))
+		c.draw_rect(Rect2(0, size.y - (i + 1) * 10, size.x, 10), Color(0, 0, 0, a))
+		c.draw_rect(Rect2(i * 10, 0, 10, size.y), Color(0, 0, 0, a))
+		c.draw_rect(Rect2(size.x - (i + 1) * 10, 0, 10, size.y), Color(0, 0, 0, a))

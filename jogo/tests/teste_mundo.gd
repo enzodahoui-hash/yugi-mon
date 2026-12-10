@@ -1,28 +1,122 @@
 extends SceneTree
-## Abre o mundo com um jogador novo, anda, fala com Ozne, minera e salva prints.
+## Mundo com um jogador novo (não usa o save real): diálogo de Ozne, andar,
+## encontro na grama alta (batalha jogada até o fim), mineração e prints.
+
+var cena: Control
+
 
 func _initialize() -> void:
 	Dados.garantir()
-	var cena: Control = load("res://scenes/mundo.tscn").instantiate()
-	cena.set_meta("teste", true)
+	Engine.time_scale = 4.0
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	cena = load("res://scenes/mundo.tscn").instantiate()
+	cena.jogador = Jogador.novo("Teste", "fogo", rng)
 	root.add_child(cena)
-	await process_frame
-	await process_frame
-	_print("mundo_inicio")
-	print("pos inicial ", cena.pos)
-	# anda alguns passos
-	for d in [Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.DOWN]:
-		cena._tentar_passo(cena.pos + d)
-		for i in 20: await process_frame
-	print("pos depois ", cena.pos)
 	for i in 30: await process_frame
-	_print("mundo_andou")
+	await _print("mundo_ozne")
+	# avança o diálogo de introdução
+	for i in 40:
+		if not cena.bloqueado:
+			break
+		cena._avancou.emit()
+		for k in 8: await process_frame
+	assert(not cena.bloqueado, "diálogo de introdução não terminou")
+	for d in [Vector2i.RIGHT, Vector2i.DOWN, Vector2i.DOWN]:
+		cena._tentar_passo(cena.pos + d)
+		for i in 12: await process_frame
+	await _print("mundo_andou")
+
+	# encontro na grama alta
+	cena._encontro()
+	var bat: Control = null
+	for i in 400:
+		await process_frame
+		for c in cena.camada_modal.get_children():
+			if c.get("batalha") != null:
+				bat = c
+		if bat and bat.batalha:
+			break
+	assert(bat != null, "batalha não abriu")
+	for i in 60: await process_frame
+	await _print("mundo_batalha")
+	var b: Batalha = bat.batalha
+	var turnos := 0
+	while b.estado in [Batalha.Estado.AGUARDANDO_JOGADOR, Batalha.Estado.TROCA_OBRIGATORIA] and turnos < 60:
+		while bat._tocando:
+			await process_frame
+		if b.estado == Batalha.Estado.TROCA_OBRIGATORIA:
+			for i in b.time.size():
+				if not b.time[i].caido():
+					b.jogador_trocar(i)
+					break
+		else:
+			b.jogador_golpe(0)
+		turnos += 1
+		for i in 10: await process_frame
+	print("batalha terminou em estado ", Batalha.Estado.keys()[b.estado], " após ", turnos, " turnos")
+	if b.estado == Batalha.Estado.CAPTURA:
+		b.desistir_captura()
+	while bat._tocando:
+		await process_frame
+	for i in 30: await process_frame
+	bat.terminou.emit(b)
+	for i in 30: await process_frame
+	assert(not cena.bloqueado, "mundo continuou bloqueado após a batalha")
+	print("aço antes de minerar: ", cena.jogador.inventario.aco_negro)
+
+	# mineração: procura a pedra mais próxima e minera 2 batidas
+	var alvo := Vector2i(-1, -1)
+	for k in cena.pedras:
+		var p: PackedStringArray = String(k).split(",")
+		alvo = Vector2i(int(p[0]), int(p[1]))
+		break
+	cena.minerando = alvo
+	var aco0: int = cena.jogador.inventario.aco_negro
+	for i in 2400:
+		await process_frame
+		if cena.jogador.inventario.aco_negro >= aco0 + 2:
+			break
+	print("aço depois: ", cena.jogador.inventario.aco_negro)
+	assert(cena.jogador.inventario.aco_negro > aco0, "mineração não rendeu aço")
+	await _print("mundo_minerando")
+	cena.minerando = Vector2i(-1, -1)
+
+	# loja do mercado
+	cena.abrir_loja()
+	for i in 20: await process_frame
+	await _print("mundo_loja")
+	for c in cena.camada_modal.get_children():
+		c.queue_free()
+	cena.bloqueado = false
+	for i in 5: await process_frame
+
+	# entra na casa pela porta e volta
+	var porta: Dictionary = cena.mapa.porta_em(Vector2i(45, 39))
+	assert(not porta.is_empty(), "porta da casa não encontrada")
+	await cena._atravessar(porta)
+	for i in 20: await process_frame
+	assert(cena.mapa.id == "casa_jogador", "não entrou na casa")
+	await _print("mundo_casa")
+	var saida: Dictionary = cena.mapa.porta_em(Vector2i(6, 8))
+	assert(not saida.is_empty(), "saída da casa não encontrada")
+	await cena._atravessar(saida)
+	for i in 20: await process_frame
+	assert(cena.mapa.id == "reino_inicial", "não voltou ao reino")
+	# vista da praça e de outras regiões
+	for alvo_vista in [Vector2i(50, 49), Vector2i(62, 58), Vector2i(20, 50), Vector2i(80, 20)]:
+		cena.pos = alvo_vista
+		cena.pos_vis = Vector2(alvo_vista)
+		cena._revelar()
+		for i in 10: await process_frame
+		await _print("mundo_vista_%d_%d" % [alvo_vista.x, alvo_vista.y])
 	print("MUNDO OK")
 	quit()
 
 
 func _print(nome: String) -> void:
+	await process_frame
+	if DisplayServer.get_name() == "headless":
+		return
 	await RenderingServer.frame_post_draw
-	var img := root.get_texture().get_image()
-	if img:
-		img.save_png("res://prints/%s.png" % nome)
+	root.get_texture().get_image().save_png("res://prints/%s.png" % nome)

@@ -59,7 +59,7 @@ func _draw() -> void:
 	if _sprite:
 		_desenhar_sprite()
 		return
-	var s := minf(size.x, size.y) / 200.0 * (0.78 + _estagio * 0.11)
+	var s := minf(size.x, size.y) / 200.0 * escala_estagio()
 	var bob := sin(_t * 2.2) * 4.0 if not caido else 0.0
 	var respira := 1.0 + sin(_t * 2.2 + 0.6) * 0.02
 	var c := Vector2(size.x / 2, size.y * 0.58 + bob)
@@ -70,6 +70,10 @@ func _draw() -> void:
 
 	# sombra no chão
 	_elipse(Vector2(size.x / 2, size.y * 0.9), Vector2(70, 14) * s * (1.0 - bob * 0.01), Color(0, 0, 0, 0.28))
+	if _estagio > 0 and not caido:
+		for i in 3:
+			var pulso := 1.0 + sin(_t * 2.0 + i) * 0.04
+			_elipse(c, Vector2(80 + i * 10, 74 + i * 10) * s * pulso, Color(_cor2.lightened(0.3), 0.07))
 
 	var r := Vector2(62 + (_semente % 5 - 2) * 5, 54 + (int(_semente / 5) % 5 - 2) * 4) * s * respira
 	# detalhes atrás do corpo
@@ -96,6 +100,21 @@ func _draw() -> void:
 	# detalhes na frente
 	for el in _els:
 		_detalhe_frente(el, c, r, s, _cor2 if el == _els[-1] and _els.size() > 1 else corpo)
+	if _estagio >= 1:
+		# marcas do elemento no corpo (listras)
+		for lado in [-1, 1]:
+			for i in _estagio + 1:
+				var p0 := c + Vector2(lado * (r.x / s - 10 - i * 9), -4 + i * 10) * s
+				draw_line(p0, p0 + Vector2(lado * 10, 6) * s, escuro, 4 * s)
+	if _estagio >= 2:
+		# coroa de chifres
+		var cor_chifre := _cor2.lightened(0.45)
+		for i in [-2, -1, 0, 1, 2]:
+			var base := c + Vector2(i * 13, -r.y / s - 4 + absi(i) * 6) * s
+			var alt := (30 - absi(i) * 7) * s
+			var pts := PackedVector2Array([base + Vector2(-6, 6) * s, base + Vector2(0, -alt / s) * s, base + Vector2(6, 6) * s])
+			draw_colored_polygon(pts, cor_chifre)
+			draw_polyline(pts, contorno, 2.2 * s, true)
 	if not costas:
 		_rosto(c + Vector2(0, -12) * s, s)
 
@@ -116,6 +135,9 @@ func _rosto(c: Vector2, s: float) -> void:
 			_elipse(o, Vector2(10, 12) * s, Color.WHITE)
 			_elipse(o + Vector2(lado * 1.5, 2) * s, Vector2(6, 8) * s, Color("#2a2140"))
 			_elipse(o + Vector2(lado * -1 + 2, -3) * s, Vector2(2.5, 2.5) * s, Color.WHITE)
+			if _estagio >= 1:
+				# sobrancelha: olhar determinado
+				draw_line(o + Vector2(-10 * lado, -16 + _estagio) * s, o + Vector2(9 * lado, -10 - _estagio * 2) * s, Color("#2a2140"), (3 + _estagio) * s)
 	# bochechas e boca
 	for lado in [-1, 1]:
 		_elipse(c + Vector2(lado * 34, 12) * s, Vector2(7, 4) * s, Color(1, 0.5, 0.5, 0.35))
@@ -228,6 +250,11 @@ func _elipse(c: Vector2, r: Vector2, cor: Color, contorno := 0.0) -> void:
 		draw_colored_polygon(pts, cor)
 
 
+## Escala visual pelo estágio evolutivo: a forma final fica bem maior que a inicial.
+func escala_estagio() -> float:
+	return [0.68, 0.86, 1.04][clampi(_estagio, 0, 2)]
+
+
 func tem_sprite() -> bool:
 	return _sprite != null
 
@@ -236,7 +263,7 @@ func _desenhar_sprite() -> void:
 	## Desenha a arte final com respiração, sombra e espelhamento (vista de costas = virado para o inimigo).
 	var bob := sin(_t * 2.2) * 4.0 if not caido else 0.0
 	var respira := 1.0 + sin(_t * 2.2 + 0.6) * 0.015
-	var lado := minf(size.x, size.y) * (0.86 + _estagio * 0.07)
+	var lado := minf(size.x, size.y) * (0.62 + escala_estagio() * 0.36)
 	var w := lado * respira
 	var h := lado * (2.0 - respira)
 	_elipse(Vector2(size.x / 2, size.y * 0.92), Vector2(w * 0.32, w * 0.06), Color(0, 0, 0, 0.3))

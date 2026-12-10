@@ -94,6 +94,10 @@ static func evoluir(m: Mistico, inv: Inventario) -> bool:
 		if not inv.remover("pedra_" + String(ev.pedra)):
 			inv.remover("pedra_universal")
 	var e: Dictionary = Dados.especies[ev.para]
+	var antiga: Dictionary = Dados.especies[m.especie_id]
+	# mantém a "personalidade" do tamanho (maior ou menor que a média) na nova forma
+	m.peso_kg = snappedf(m.peso_kg * float(e.get("peso_kg", 20)) / maxf(float(antiga.get("peso_kg", 20)), 0.01), 0.01)
+	m.altura_m = snappedf(m.altura_m * float(e.get("altura_m", 1.0)) / maxf(float(antiga.get("altura_m", 1.0)), 0.01), 0.01)
 	m.especie_id = ev.para
 	m.nome = e.nome
 	m.elementos = e.elementos.duplicate()
