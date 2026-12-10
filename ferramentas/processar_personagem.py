@@ -348,18 +348,22 @@ def figuras(im, area_min=0.015):
 
 
 def retrato_quadrado(fig):
-    """Busto quadrado a partir do topo da figura, centrado na cabeça."""
-    lado = min(fig.width, fig.height)
+    """Busto quadrado a partir do topo da figura, centrado na cabeça. Se a figura for mais
+    larga que alta (mão erguida, cajado), o quadro alarga até 35% para não cortar o gesto."""
+    lado = min(fig.width, int(fig.height * 1.35))
     a = fig.getchannel("A").load()
     soma = peso = 0
-    for y in range(0, int(lado * 0.45)):
+    for y in range(0, int(fig.height * 0.45)):
         for x in range(fig.width):
             if a[x, y] > 100:
                 soma += x
                 peso += 1
     cx = soma // peso if peso else fig.width // 2
     x0 = max(0, min(fig.width - lado, cx - lado // 2))
-    return fig.crop((x0, 0, x0 + lado, lado))
+    corte = fig.crop((x0, 0, x0 + lado, min(lado, fig.height)))
+    q = Image.new("RGBA", (lado, lado), (0, 0, 0, 0))
+    q.paste(corte, (0, lado - corte.height))
+    return q
 
 
 def salvar(im, caminho):
