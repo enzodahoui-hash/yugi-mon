@@ -181,8 +181,10 @@ def kingdom(k):
     out.append(bloco(
         f"Wide panoramic illustration of a fantasy kingdom for a 2D game: the kingdom of "
         f"{nome}, {concept}. Look: {look}. Main palette: {pal}.\n\n"
-        "Style: clean cartoon/anime fantasy illustration, visible outlines, cel shading with "
-        "at most three tones per color, vivid colors, no photorealism.\n\n"
+        "Style: clean cartoon/anime fantasy illustration like a bright 2D game key art, bold "
+        "simple outlines, flat cel shading with at most three tones per color, warm saturated "
+        "vivid colors and a clear colorful sky (never gray or muddy), few big readable "
+        "buildings instead of hundreds of tiny ones, no fine ink hatching, no photorealism.\n\n"
         "No text, no letters, no logo, no UI, no characters in the foreground."))
     out.append(f"Formato: **16:9** · Arquivo: `{id_}_conceito.png`\n")
     out.append("### 2. Escola do reino (anexe a arte conceitual)\n")
@@ -245,6 +247,7 @@ def main():
          "| Problema | Pedido de correção |\n|---|---|\n"
          "| Chão, grama ou sombra em volta | `Keep the building exactly the same, but replace everything around it with a flat solid pure green #00FF00 background: no ground, no grass, no shadow.` |\n"
          "| Vista isométrica (losango) | `Same building, but seen from a classic top-down 3/4 RPG camera: straight horizontal base, front facade facing the viewer, no diamond isometric angle.` |\n"
+         "| Escuro, cinza ou detalhado demais | `Keep the same composition and the same city, but restyle it as a bright 2D cartoon/anime game illustration: warmer and more saturated colors, a vivid sunset sky instead of gray, fewer and bigger buildings, bold simple outlines, flat cel shading with at most three tones per color, much less fine detail and texture.` |\n"
          "| Detalhes demais | `Same design, simplified: bigger shapes, bigger windows, flat cel shading with two shadow tones, no texture.` |\n"
          "| Texto ou placas escritas | `Same image without any text, letters or numbers.` |\n"
          "| Cortado na borda | `Same building, smaller and fully inside the frame, with green margin on every side.` |\n"

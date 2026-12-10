@@ -16,6 +16,7 @@ Mesmo esquema dos personagens: cada bloco funciona sozinho. Os prompts estão em
 |---|---|
 | Chão, grama ou sombra em volta | `Keep the building exactly the same, but replace everything around it with a flat solid pure green #00FF00 background: no ground, no grass, no shadow.` |
 | Vista isométrica (losango) | `Same building, but seen from a classic top-down 3/4 RPG camera: straight horizontal base, front facade facing the viewer, no diamond isometric angle.` |
+| Escuro, cinza ou detalhado demais | `Keep the same composition and the same city, but restyle it as a bright 2D cartoon/anime game illustration: warmer and more saturated colors, a vivid sunset sky instead of gray, fewer and bigger buildings, bold simple outlines, flat cel shading with at most three tones per color, much less fine detail and texture.` |
 | Detalhes demais | `Same design, simplified: bigger shapes, bigger windows, flat cel shading with two shadow tones, no texture.` |
 | Texto ou placas escritas | `Same image without any text, letters or numbers.` |
 | Cortado na borda | `Same building, smaller and fully inside the frame, with green margin on every side.` |
@@ -141,7 +142,7 @@ Capital: Pyre Heights · Escola: School of the Eternal Flame (nomes provisórios
 ```
 Wide panoramic illustration of a fantasy kingdom for a 2D game: the kingdom of Brasaria, the terraced city climbing the slope of a volcano, with the school on the summit. Look: a volcanic city built on terraces of dark basalt, red and orange clay tile roofs, ember lanterns, bronze details, lava rivers in the distance. Main palette: basalt #2E2A2F, warm stone #5A3A32, roof tile red #B8452E, orange #E87A2C, ember gold #F4C45A, wood #8C5A3C, warm light #FFE3A3.
 
-Style: clean cartoon/anime fantasy illustration, visible outlines, cel shading with at most three tones per color, vivid colors, no photorealism.
+Style: clean cartoon/anime fantasy illustration like a bright 2D game key art, bold simple outlines, flat cel shading with at most three tones per color, warm saturated vivid colors and a clear colorful sky (never gray or muddy), few big readable buildings instead of hundreds of tiny ones, no fine ink hatching, no photorealism.
 
 No text, no letters, no logo, no UI, no characters in the foreground.
 ```
@@ -246,7 +247,7 @@ Capital: Sky Harbor · Escola: Academy of the Tides (nomes provisórios).
 ```
 Wide panoramic illustration of a fantasy kingdom for a 2D game: the kingdom of Mareolis, the canal city seen from the top of the harbor, with the academy on a central island. Look: a city of canals and bridges, white marble, turquoise dome roofs, coral and seashell details, boat sails. Main palette: marble #F2EEE6, turquoise #2FA7B8, deep blue #1C5D8C, light water #7FD6E0, coral #F08C7A, golden sand #D9B26A, shadow #3B3F5A.
 
-Style: clean cartoon/anime fantasy illustration, visible outlines, cel shading with at most three tones per color, vivid colors, no photorealism.
+Style: clean cartoon/anime fantasy illustration like a bright 2D game key art, bold simple outlines, flat cel shading with at most three tones per color, warm saturated vivid colors and a clear colorful sky (never gray or muddy), few big readable buildings instead of hundreds of tiny ones, no fine ink hatching, no photorealism.
 
 No text, no letters, no logo, no UI, no characters in the foreground.
 ```
@@ -351,7 +352,7 @@ Capital: Rootvale · Escola: College of the Ancient Oak (nomes provisórios).
 ```
 Wide panoramic illustration of a fantasy kingdom for a 2D game: the kingdom of Silvania, colossal trees holding houses and bridges, with the college inside the largest oak. Look: a village among giant trees, wooden houses with leaf and moss roofs, rope bridges, big mushrooms, firefly lanterns. Main palette: dark leaf #3E6B3A, leaf #6FAE5F, sprout #A7D46F, wood #7A5234, trunk #4A3426, firefly light #E8D48A, mushroom red #C9645A.
 
-Style: clean cartoon/anime fantasy illustration, visible outlines, cel shading with at most three tones per color, vivid colors, no photorealism.
+Style: clean cartoon/anime fantasy illustration like a bright 2D game key art, bold simple outlines, flat cel shading with at most three tones per color, warm saturated vivid colors and a clear colorful sky (never gray or muddy), few big readable buildings instead of hundreds of tiny ones, no fine ink hatching, no photorealism.
 
 No text, no letters, no logo, no UI, no characters in the foreground.
 ```
@@ -456,7 +457,7 @@ Capital: High Frost · Escola: Institute of the Frozen Aurora (nomes provisório
 ```
 Wide panoramic illustration of a fantasy kingdom for a 2D game: the kingdom of Nevalia, a snowy city in a valley between mountains, with the institute's crystal towers. Look: a city of blue-gray stone, steep snow-covered roofs, blue ice crystals, smoking chimneys, an aurora in the sky. Main palette: snow #EEF4FA, snow shadow #C9D6E6, cold stone #7E93B0, dark stone #4A5A78, ice crystal #6FD0F0, wood #9E5A3A, lit window #F2C66B.
 
-Style: clean cartoon/anime fantasy illustration, visible outlines, cel shading with at most three tones per color, vivid colors, no photorealism.
+Style: clean cartoon/anime fantasy illustration like a bright 2D game key art, bold simple outlines, flat cel shading with at most three tones per color, warm saturated vivid colors and a clear colorful sky (never gray or muddy), few big readable buildings instead of hundreds of tiny ones, no fine ink hatching, no photorealism.
 
 No text, no letters, no logo, no UI, no characters in the foreground.
 ```
@@ -561,7 +562,7 @@ Capital: Deepmire · Escola: School of the Mists (nomes provisórios).
 ```
 Wide panoramic illustration of a fantasy kingdom for a 2D game: the kingdom of Brumavia, a stilt village in the middle of the swamp, with the school on a giant root. Look: a village on stilts, dark wood, straw and reed roofs, low mist, green firefly lanterns, mangrove roots. Main palette: shadow #2C3A2F, moss #4F5F35, mud #6B7A45, reed #8A9A5A, dark wood #5A4430, green glow #B6E36A, purple flower #7A6A9A.
 
-Style: clean cartoon/anime fantasy illustration, visible outlines, cel shading with at most three tones per color, vivid colors, no photorealism.
+Style: clean cartoon/anime fantasy illustration like a bright 2D game key art, bold simple outlines, flat cel shading with at most three tones per color, warm saturated vivid colors and a clear colorful sky (never gray or muddy), few big readable buildings instead of hundreds of tiny ones, no fine ink hatching, no photorealism.
 
 No text, no letters, no logo, no UI, no characters in the foreground.
 ```
@@ -666,7 +667,7 @@ Capital: High Sky · Escola: Academy of the High Winds (nomes provisórios).
 ```
 Wide panoramic illustration of a fantasy kingdom for a 2D game: the kingdom of Aerilia, plateaus linked by bridges, with the academy of towers and sails on the highest one. Look: a city on high plateaus above the clouds, windmills, cloth sails, rope bridges, light stone, colorful pennants. Main palette: light stone #F3F0E6, sky #BFD9F0, blue #5E8FC8, tall grass #8CC07A, sail cloth #E8E2C8, wood #A07A50, banner yellow #F2B84B.
 
-Style: clean cartoon/anime fantasy illustration, visible outlines, cel shading with at most three tones per color, vivid colors, no photorealism.
+Style: clean cartoon/anime fantasy illustration like a bright 2D game key art, bold simple outlines, flat cel shading with at most three tones per color, warm saturated vivid colors and a clear colorful sky (never gray or muddy), few big readable buildings instead of hundreds of tiny ones, no fine ink hatching, no photorealism.
 
 No text, no letters, no logo, no UI, no characters in the foreground.
 ```
@@ -771,7 +772,7 @@ Capital: Mother Forge · Escola: Forge of Runes (nomes provisórios).
 ```
 Wide panoramic illustration of a fantasy kingdom for a 2D game: the kingdom of Durmont, the city carved into the mountain, with the forge of runes at the heart of the rock. Look: a city carved into a mountain, stone pillars, massive doors, carved golden runes, forges and ore rails. Main palette: stone #6A5F58, light stone #8A7A68, shadow #3E3634, rune gold #C9A24A, forge orange #B86A3A, blue ore #4F6A7A, dust #E8D8B8.
 
-Style: clean cartoon/anime fantasy illustration, visible outlines, cel shading with at most three tones per color, vivid colors, no photorealism.
+Style: clean cartoon/anime fantasy illustration like a bright 2D game key art, bold simple outlines, flat cel shading with at most three tones per color, warm saturated vivid colors and a clear colorful sky (never gray or muddy), few big readable buildings instead of hundreds of tiny ones, no fine ink hatching, no photorealism.
 
 No text, no letters, no logo, no UI, no characters in the foreground.
 ```
