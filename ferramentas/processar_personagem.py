@@ -92,6 +92,8 @@ def remover_verde(im):
             r, g, b, a = px[x, y]
             if g - max(r, b) > 90 and g > 140:
                 pf[x, y] = 255
+            elif g > 70 and max(r, b) < 25 and g - max(r, b) > 60:
+                pf[x, y] = 255  # linha verde-escura da moldura dos prints
     # manchas pequenas de verde puro dentro da figura (ruído da compressão numa roupa
     # verde) não são fundo; vãos entre braço e corpo são grandes e continuam sendo
     visto = bytearray(w * h)
@@ -113,7 +115,8 @@ def remover_verde(im):
                         pilha.append((nx, ny))
             # o fundo é verde quase puro (~0,255,0); o ruído numa roupa verde é bem menos
             media = sum(px[x, y][1] - max(px[x, y][0], px[x, y][2]) for x, y in bloco) / len(bloco)
-            if not borda and len(bloco) < minimo and media < 170:
+            # (ruído na estola verde da Ilvara: ~92; fundo visto por lentes de óculos: 103+)
+            if not borda and len(bloco) < minimo and media < 100:
                 for x, y in bloco:
                     pf[x, y] = 0
     perto = fundo.filter(ImageFilter.MaxFilter(7))  # até 3 px do fundo
@@ -279,6 +282,86 @@ def componentes_por_terco(im, partes=3):
     return [recortar(s) for s in saidas]
 
 
+def figuras(im, area_min=0.015):
+    """Acha as figuras numa imagem já sem fundo, em qualquer arranjo (grade torta, painéis
+    de tamanhos diferentes, 5 colunas...). Pedaços pequenos se juntam à figura mais próxima.
+    Devolve caixas (x0, y0, x1, y1) em ordem de leitura: colunas da esquerda para a direita
+    e, dentro de cada coluna, de cima para baixo."""
+    w, h = im.size
+    a = im.getchannel("A").point(lambda v: 255 if v >= 60 else 0)
+    a0 = a.load()
+    cob = [sum(1 for y in range(h) if a0[x, y]) / h for x in range(w)]
+    # fecha frestas de 1-2 px (cajado encostado, contorno serrilhado) para não partir a figura
+    a = a.filter(ImageFilter.MaxFilter(5))
+    ap = a.load()
+    # painéis encostados (sem faixa de fundo entre eles): corta no vale de cada trecho de
+    # colunas quase vazias; um pedaço fino que se solte volta para a figura mais próxima
+    x = 0
+    while x < w:
+        if cob[x] < 0.05:
+            ini = x
+            while x < w and cob[x] < 0.05:
+                x += 1
+            if ini > 0 and x < w and max(cob[:ini]) > 0.3 and max(cob[x:]) > 0.3:
+                vale = min(range(ini, x), key=lambda c: cob[c])
+                for c in range(max(0, vale - 2), min(w, vale + 3)):
+                    for y in range(h):
+                        ap[c, y] = 0
+        else:
+            x += 1
+    visto = bytearray(w * h)
+    grandes, pequenos = [], []
+    for y0 in range(h):
+        for x0 in range(w):
+            if visto[y0 * w + x0] or not ap[x0, y0]:
+                continue
+            pilha = [(x0, y0)]
+            visto[y0 * w + x0] = 1
+            n, bx0, by0, bx1, by1 = 0, x0, y0, x0, y0
+            while pilha:
+                x, y = pilha.pop()
+                n += 1
+                bx0, by0, bx1, by1 = min(bx0, x), min(by0, y), max(bx1, x), max(by1, y)
+                for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if 0 <= nx < w and 0 <= ny < h and ap[nx, ny] and not visto[ny * w + nx]:
+                        visto[ny * w + nx] = 1
+                        pilha.append((nx, ny))
+            (grandes if n >= area_min * w * h else pequenos).append([bx0, by0, bx1 + 1, by1 + 1])
+    for p in pequenos:
+        if not grandes:
+            break
+        cx, cy = (p[0] + p[2]) / 2, (p[1] + p[3]) / 2
+        g = min(grandes, key=lambda g: max(0, g[0] - cx, cx - g[2]) + max(0, g[1] - cy, cy - g[3]))
+        if max(0, g[0] - cx, cx - g[2]) + max(0, g[1] - cy, cy - g[3]) < 40:
+            g[0], g[1], g[2], g[3] = min(g[0], p[0]), min(g[1], p[1]), max(g[2], p[2]), max(g[3], p[3])
+    # colunas: figuras cujo centro x cai dentro da faixa de outra ficam juntas
+    grandes.sort(key=lambda g: (g[0] + g[2]) / 2)
+    colunas = []
+    for g in grandes:
+        cx = (g[0] + g[2]) / 2
+        if colunas and colunas[-1][0] <= cx <= colunas[-1][1]:
+            colunas[-1][2].append(g)
+            colunas[-1][0], colunas[-1][1] = min(colunas[-1][0], g[0]), max(colunas[-1][1], g[2])
+        else:
+            colunas.append([g[0], g[2], [g]])
+    return [tuple(g) for c in colunas for g in sorted(c[2], key=lambda g: g[1])]
+
+
+def retrato_quadrado(fig):
+    """Busto quadrado a partir do topo da figura, centrado na cabeça."""
+    lado = min(fig.width, fig.height)
+    a = fig.getchannel("A").load()
+    soma = peso = 0
+    for y in range(0, int(lado * 0.45)):
+        for x in range(fig.width):
+            if a[x, y] > 100:
+                soma += x
+                peso += 1
+    cx = soma // peso if peso else fig.width // 2
+    x0 = max(0, min(fig.width - lado, cx - lado // 2))
+    return fig.crop((x0, 0, x0 + lado, lado))
+
+
 def salvar(im, caminho):
     os.makedirs(os.path.dirname(caminho), exist_ok=True)
     im.save(caminho)
@@ -293,7 +376,7 @@ def cmd_referencia(img, id_):
                         os.path.join(PASTA_PERS, f"{id_}_{nome}.png"))
 
 
-def maior_pedaco(im, alfa_min=60):
+def maior_pedaco(im, alfa_min=60, sem_bordas=False):
     """Mantém a figura (o maior pedaço conectado e outros pedaços grandes): some com
     restos de moldura, avisos e etiquetas de prints de tela."""
     w, h = im.size
@@ -323,10 +406,31 @@ def maior_pedaco(im, alfa_min=60):
     maior = max(len(p) for p in pedacos)
     o = out.load()
     for pts in pedacos:
+        if sem_bordas and len(pts) < 0.2 * maior and any(x in (0, w - 1) for x, _ in pts):
+            continue  # lasca do painel vizinho, cortada pela grade
         if len(pts) == maior or len(pts) >= max(1500, 0.04 * maior):
             for x, y in pts:
                 o[x, y] = px[x, y]
     return out
+
+
+def cmd_retratos_auto(img, id_, exps, grade_cl=None):
+    """Retratos em qualquer arranjo: cada figura achada vira um busto quadrado.
+    Use "-" no lugar de uma expressão para pular aquela figura. Com grade_cl=(cols, lins),
+    painéis encostados são cortados pela grade (ordem: linha a linha)."""
+    im = remover_verde(limpar_aviso(Image.open(img)).convert("RGBA"))
+    if grade_cl:
+        cw, ch = im.width / grade_cl[0], im.height / grade_cl[1]
+        caixas = [(int(c * cw), int(l * ch), int((c + 1) * cw), int((l + 1) * ch))
+                  for l in range(grade_cl[1]) for c in range(grade_cl[0])]
+    else:
+        caixas = figuras(im)
+    print(len(caixas), "figuras:", caixas)
+    for exp, cx in zip(exps, caixas):
+        if exp == "-":
+            continue
+        q = retrato_quadrado(recortar(maior_pedaco(im.crop(cx), sem_bordas=bool(grade_cl))))
+        salvar_com_pele(q.resize((256, 256), Image.LANCZOS), os.path.join(PASTA_PERS, f"{id_}_{exp}.png"))
 
 
 def cmd_retratos(img, id_, exps):
@@ -392,9 +496,9 @@ def pixelizar(cel, qw, qh, escala, cores):
     return quadro
 
 
-def cmd_mapa(img, id_, qw, qh, cores, altura=None):
+def cmd_mapa(img, id_, qw, qh, cores, altura=None, colunas=3, usar=(0, 1, 2)):
     im = limpar_aviso(Image.open(img)).convert("RGBA")
-    cels = [[recortar(remover_verde(c)) for c in linha] for linha in grade(im, 3, 3)]
+    cels = [[recortar(remover_verde(linha[c])) for c in usar] for linha in grade(im, colunas, 3)]
     # escala pelo tamanho do quadro da grade: um adulto (80% da altura do quadro, como pede
     # o pedido do ChatGPT) enche o quadro do jogo; uma criança (65%) fica menor, como no anime.
     # Se alguma figura vier grande demais, reduz para caber.
@@ -403,12 +507,71 @@ def cmd_mapa(img, id_, qw, qh, cores, altura=None):
     escala = min((qh - 2) / (im.height / 3 * 0.80), (qh - 2) / alt, (qw - 2) / larg)
     if altura:
         escala = min(qh * altura / alt, (qw - 2) / larg)
+    if colunas != 3:
+        escala = min(qh * (altura or 0.85) / alt, (qw - 2) / larg)
     folha = Image.new("RGBA", (qw * 3, qh * 4), (0, 0, 0, 0))
     linhas = [cels[0], cels[1], [c.transpose(Image.FLIP_LEFT_RIGHT) for c in cels[1]], cels[2]]
     for l, linha in enumerate(linhas):
         for q, cel in enumerate(linha):
             folha.paste(pixelizar(cel, qw, qh, escala, cores), (q * qw, l * qh))
     salvar_com_pele(folha, os.path.join(PASTA_MAPA, f"{id_}.png"))
+
+
+def cmd_mapa_auto(img, id_, qw, qh, cores, altura=None, perfil="esquerda"):
+    """Sprites do mapa em qualquer arranjo: acha as figuras, agrupa em 3 linhas (frente,
+    perfil, costas) e escolhe em cada linha o quadro parado e dois passos."""
+    im = remover_verde(limpar_aviso(Image.open(img)).convert("RGBA"))
+    caixas = figuras(im, area_min=0.004)
+    caixas.sort(key=lambda c: (c[1] + c[3]) / 2)
+    cys = [(c[1] + c[3]) / 2 for c in caixas]
+    saltos = sorted(range(1, len(cys)), key=lambda i: cys[i] - cys[i - 1])[-2:]
+    cortes = [0] + sorted(saltos) + [len(caixas)]
+    linhas = [sorted(caixas[cortes[k]:cortes[k + 1]], key=lambda c: c[0]) for k in range(3)]
+    print("figuras por linha:", [len(l) for l in linhas])
+    cels = []
+    for l in linhas:
+        n = len(l)
+        # quadros cortados (pela borda da imagem ou pelo aviso do ChatGPT) ficam de fora
+        alt_max = max(c[3] - c[1] for c in l)
+        l = [c for c in l if c[3] - c[1] >= 0.93 * alt_max]
+        n = len(l)
+        idx = [0, 1, 2] if n <= 3 else [0, n // 2, n - 1]
+        cels.append([recortar(im.crop(l[min(i, n - 1)])) for i in idx])
+    if perfil == "direita":
+        cels[1] = [c.transpose(Image.FLIP_LEFT_RIGHT) for c in cels[1]]
+    alt = max(c.height for linha in cels for c in linha)
+    larg = max(c.width for linha in cels for c in linha)
+    escala = min(qh * (altura or 0.85) / alt, (qw - 2) / larg)
+    folha = Image.new("RGBA", (qw * 3, qh * 4), (0, 0, 0, 0))
+    ordem = [cels[0], cels[1], [c.transpose(Image.FLIP_LEFT_RIGHT) for c in cels[1]], cels[2]]
+    for l, linha in enumerate(ordem):
+        for q, cel in enumerate(linha):
+            folha.paste(pixelizar(cel, qw, qh, escala, cores), (q * qw, l * qh))
+    salvar_com_pele(folha, os.path.join(PASTA_MAPA, f"{id_}.png"))
+
+
+def virar_cabeca(fig, fim):
+    """Espelha só a cabeça (do topo até a linha 'fim', em fração da altura), mantendo o
+    pescoço no lugar: conserta perfil com o corpo para um lado e o rosto para o outro."""
+    y1 = int(fig.height * fim)
+    a = fig.getchannel("A").load()
+
+    def centro(y):
+        xs = [x for x in range(fig.width) if a[x, y] > 100]
+        return (min(xs) + max(xs)) / 2 if xs else fig.width / 2
+
+    pescoco_corpo = centro(min(fig.height - 1, y1 + 3))
+    pescoco_cab = centro(y1 - 3)
+    cab = fig.crop((0, 0, fig.width, y1)).transpose(Image.FLIP_LEFT_RIGHT)
+    desloc = int(round(pescoco_corpo - (fig.width - 1 - pescoco_cab)))
+    larg = fig.width + abs(desloc)
+    nova = Image.new("RGBA", (larg, fig.height), (0, 0, 0, 0))
+    base_x = abs(desloc) if desloc < 0 else 0
+    corpo = fig.copy()
+    corpo.paste((0, 0, 0, 0), (0, 0, fig.width, y1))
+    nova.alpha_composite(corpo, (base_x, 0))
+    nova.alpha_composite(cab, (base_x + desloc, 0))
+    return recortar(nova)
 
 
 def main():
@@ -422,12 +585,28 @@ def main():
     opc = dict(a[2:].split("=", 1) for a in sys.argv[4:] if a.startswith("--") and "=" in a)
     if modo == "referencia":
         cmd_referencia(img, id_)
+    elif modo == "virar-cabeca":
+        # img = arquivo já recortado (ex.: jogo/arte/personagens/lina_perfil.png)
+        fig = virar_cabeca(Image.open(img).convert("RGBA"), float(opc.get("fim", "0.26")))
+        if opc.get("espelhar", "sim") == "sim":
+            fig = fig.transpose(Image.FLIP_LEFT_RIGHT)
+        f = 512 / fig.height
+        salvar_com_pele(fig.resize((max(1, round(fig.width * f)), 512), Image.LANCZOS), img)
+    elif modo == "mapa-auto":
+        qw, qh = (int(v) for v in opc.get("quadro", "32x48").split("x"))
+        cmd_mapa_auto(img, id_, qw, qh, int(opc.get("cores", "24")),
+                      float(opc["altura"]) if "altura" in opc else None, opc.get("perfil", "esquerda"))
+    elif modo == "retratos-auto":
+        cmd_retratos_auto(img, id_, resto,
+                          tuple(int(v) for v in opc["grade"].split("x")) if "grade" in opc else None)
     elif modo == "retratos":
         cmd_retratos(img, id_, resto or ["neutro", "feliz", "determinado", "surpreso"])
     elif modo == "mapa":
         qw, qh = (int(v) for v in opc.get("quadro", "32x48").split("x"))
+        usar = tuple(int(v) for v in opc.get("usar", "0,1,2").split(","))
         cmd_mapa(img, id_, qw, qh, int(opc.get("cores", "24")),
-                 float(opc["altura"]) if "altura" in opc else None)
+                 float(opc["altura"]) if "altura" in opc else None,
+                 int(opc.get("colunas", "3")), usar)
     else:
         print(__doc__)
         sys.exit(1)
