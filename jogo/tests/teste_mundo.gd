@@ -20,6 +20,10 @@ func _initialize() -> void:
 	cena._avancou.emit()
 	for i in 30: await process_frame
 	await _print("mundo_dialogo_retrato")
+	# terceira fala: Ozne se apresenta, com o retrato dele
+	cena._avancou.emit()
+	for i in 30: await process_frame
+	await _print("mundo_dialogo_ozne")
 	# avança o diálogo de introdução
 	for i in 40:
 		if not cena.bloqueado:

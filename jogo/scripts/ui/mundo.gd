@@ -895,7 +895,7 @@ func _nome_item(id: String) -> String:
 func _dialogo_ozne_intro() -> void:
 	var ini := jogador.estabulo[0]
 	await _dialogo([
-		"???: \"Ah… então você finalmente chegou.\"",
+		"{sombrio}???: \"Ah… então você finalmente chegou.\"",
 		"{surpreso}%s: \"Quem… quem é você? Como sabe que eu vinha?\"" % jogador.nome,
 		"Ozne: \"Sou Ozne. Observo os sete reinos há mais tempo do que você imagina.\"",
 		"Ozne: \"%s escolheu você. Os Místicos vivem em outro plano: só um mago sente a presença deles.\"" % ini.nome,
@@ -904,7 +904,7 @@ func _dialogo_ozne_intro() -> void:
 		"Ozne: \"A Pedreira do Aço Negro fica a leste. No Mercado da praça, o Aço compra selos e poções.\"",
 		"Ozne: \"O Santuário de Cura e a cama da sua casa restauram seus Místicos.\"",
 		"Ozne: \"Mova-se com WASD ou clicando. [E] interage. Venha falar comigo quando cumprir minhas tarefas.\"",
-		"Ozne: \"…Os magos renegados da Ordem do Eclipse estão inquietos. Fique forte. Eu estarei por perto.\"",
+		"{serio}Ozne: \"…Os magos renegados da Ordem do Eclipse estão inquietos. Fique forte. Eu estarei por perto.\"",
 		"{determinado}%s: \"Pode deixar. Eu vou me formar na Academia e ficar mais forte que todo mundo!\"" % jogador.nome,
 		"{feliz}%s: \"Vamos, %s!\"" % [jogador.nome, ini.nome],
 	])
@@ -921,13 +921,13 @@ func _falar_ozne() -> void:
 				if not nova == id:
 					linhas.append("Nova missão: %s. %s" % [Missoes.def(nova).titulo, Missoes.def(nova).texto])
 			if id == "m03_time_completo" or Missoes.ativas(jogador).is_empty():
-				linhas.append("Ozne: \"Às vezes me pergunto se você entende o que está despertando…\" (ele sorri de um jeito estranho)")
+				linhas.append("{sombrio}Ozne: \"Às vezes me pergunto se você entende o que está despertando…\" (ele sorri de um jeito estranho)")
 			await _dialogo(linhas)
 			_atualizar_hud()
 			return
 	var ativas := Missoes.ativas(jogador)
 	if ativas.is_empty():
-		_dialogo(["Ozne: \"O portão a leste ainda não reconhece sua força. Continue treinando, jovem mago.\""])
+		_dialogo(["{serio}Ozne: \"O portão a leste ainda não reconhece sua força. Continue treinando, jovem mago.\""])
 	else:
 		var d := Missoes.def(ativas[0])
 		_dialogo(["Ozne: \"%s\"" % d.texto])

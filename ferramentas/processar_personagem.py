@@ -36,14 +36,38 @@ def limpar_aviso(im):
     im = im.convert("RGB")
     w, h = im.size
     px = im.load()
-    xs, ys = [], []
-    for y in range(max(0, h - 70), h):
-        for x in range(max(0, w - 320), w):
+    x_ini, y_ini = max(0, w - 320), max(0, h - 70)
+    marcados = set()
+    for y in range(y_ini, h):
+        for x in range(x_ini, w):
             r, g, b = px[x, y]
             if g < 90 and g > r + 8 and g > b + 4:  # verde-escuro do balão
-                xs.append(x)
-                ys.append(y)
-    if len(xs) < 200:
+                marcados.add((x, y))
+    # o balão é um bloco cheio; contornos escuros encostados no verde também passam no
+    # teste acima, mas ficam espalhados em linhas finas: fica só o maior bloco denso
+    melhor = []
+    visto = set()
+    for ini in marcados:
+        if ini in visto:
+            continue
+        pilha, bloco = [ini], []
+        visto.add(ini)
+        while pilha:
+            x, y = pilha.pop()
+            bloco.append((x, y))
+            for dx in (-2, -1, 0, 1, 2):
+                for dy in (-2, -1, 0, 1, 2):
+                    v = (x + dx, y + dy)
+                    if v in marcados and v not in visto:
+                        visto.add(v)
+                        pilha.append(v)
+        if len(bloco) > len(melhor):
+            melhor = bloco
+    if len(melhor) < 600:
+        return im
+    xs = [p[0] for p in melhor]
+    ys = [p[1] for p in melhor]
+    if len(melhor) / ((max(xs) - min(xs) + 1) * (max(ys) - min(ys) + 1)) < 0.15:
         return im
     x0, x1, y0, y1 = min(xs) - 6, w, min(ys) - 6, min(h, max(ys) + 6)
     for y in range(y0, y1):
@@ -168,8 +192,13 @@ def _sem_fragmentos(m, minimo):
     return m
 
 
+COM_PELE = True  # só o protagonista troca o tom de pele
+
+
 def salvar_com_pele(im, caminho):
     salvar(im, caminho)
+    if not COM_PELE:
+        return
     m = mascara_pele(im)
     if m.getbbox():
         m.save(caminho[:-4] + "_pele.png")
@@ -267,6 +296,19 @@ def cmd_retratos(img, id_, exps):
     cels = [c for linha in grade(im, 2, 2) for c in linha]
     for exp, cel in zip(exps, cels):
         cel = recortar(maior_pedaco(remover_verde(cel)))
+        if cel.width > cel.height * 1.15:
+            # retrato largo (cajado, chapéu aberto): quadrado centrado no rosto, que fica
+            # na faixa do meio da altura; a barba/queixo puxam o centro para a cabeça
+            a = cel.getchannel("A").load()
+            soma = peso = 0
+            for y in range(int(cel.height * 0.3), int(cel.height * 0.7)):
+                for x in range(cel.width):
+                    if a[x, y] > 100:
+                        soma += x
+                        peso += 1
+            cx = soma // peso if peso else cel.width // 2
+            x0 = max(0, min(cel.width - cel.height, cx - cel.height // 2))
+            cel = cel.crop((x0, 0, x0 + cel.height, cel.height))
         lado = max(cel.size)
         q = Image.new("RGBA", (lado, lado), (0, 0, 0, 0))
         q.paste(cel, ((lado - cel.width) // 2, lado - cel.height))
@@ -336,6 +378,8 @@ def main():
         print(__doc__)
         sys.exit(1)
     modo, img, id_ = sys.argv[1], sys.argv[2], sys.argv[3]
+    global COM_PELE
+    COM_PELE = id_.startswith("protagonista")
     resto = [a for a in sys.argv[4:] if not a.startswith("--")]
     opc = dict(a[2:].split("=", 1) for a in sys.argv[4:] if a.startswith("--") and "=" in a)
     if modo == "referencia":
