@@ -227,12 +227,12 @@ def cmd_referencia(img, id_):
 
 
 def maior_pedaco(im, alfa_min=60):
-    """Mantém só o maior pedaço conectado (a figura): some com restos de moldura,
-    avisos e etiquetas de prints de tela."""
+    """Mantém a figura (o maior pedaço conectado e outros pedaços grandes): some com
+    restos de moldura, avisos e etiquetas de prints de tela."""
     w, h = im.size
     px = im.load()
     visto = bytearray(w * h)
-    melhor = []
+    pedacos = []
     for y0 in range(h):
         for x0 in range(w):
             if visto[y0 * w + x0] or px[x0, y0][3] < alfa_min:
@@ -247,12 +247,18 @@ def maior_pedaco(im, alfa_min=60):
                     if 0 <= nx < w and 0 <= ny < h and not visto[ny * w + nx] and px[nx, ny][3] >= alfa_min:
                         visto[ny * w + nx] = 1
                         fila.append((nx, ny))
-            if len(pts) > len(melhor):
-                melhor = pts
+            pedacos.append(pts)
     out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    if not pedacos:
+        return out
+    # o maior pedaço e os que forem grandes também (um cajado na mão, por exemplo);
+    # restos de moldura e avisos são bem menores
+    maior = max(len(p) for p in pedacos)
     o = out.load()
-    for x, y in melhor:
-        o[x, y] = px[x, y]
+    for pts in pedacos:
+        if len(pts) == maior or len(pts) >= max(1500, 0.04 * maior):
+            for x, y in pts:
+                o[x, y] = px[x, y]
     return out
 
 
