@@ -5,6 +5,18 @@ Este documento consolida as respostas do Questionário 1 e as revisões da v0.2.
 
 ---
 
+## 0. Origem: o anime
+O jogo é a adaptação de um **anime original** (a ser criado). O jogo e o anime
+compartilham o mesmo universo, os mesmos personagens e a mesma linha do tempo.
+- **Premissa:** o protagonista é uma **criança órfã** que entra numa **escola de
+  magia**. A magia do universo existe de duas formas: **cartas** (feitiços) e
+  **criaturas invocadas** (Místicos).
+- **Arco do protagonista:** ele cresce de verdade ao longo do jogo. A cada faixa
+  de nível muda a idade, a aparência e o papel na escola, até a formatura e a
+  vida adulta de mago (veja 2.2).
+- **Todos os magos são órfãos.** As escolas acolhem crianças sem família; isso é
+  parte do mistério do mundo (pista ligada a Ozne: veja Q5).
+
 ## 1. Visão geral
 - **Gênero:** RPG 2D de mundo aberto, com coleção de criaturas, batalha por turnos e cartas mágicas.
 - **Fantasia central:** você é um aprendiz de mago que explora reinos, minera, captura criaturas místicas, monta um deck de cartas e sobe de classe até se tornar um mago experiente.
@@ -23,6 +35,33 @@ Este documento consolida as respostas do Questionário 1 e as revisões da v0.2.
 - **Ameaças crescentes:** ao longo da campanha, o jogador enfrenta ameaças cada vez mais fortes do lado oculto. É isso que faz a dificuldade subir.
 - **História:** existe uma campanha principal, mas sem obrigação de terminar. O mundo é aberto, as missões paralelas são opcionais e a dificuldade cresce, obrigando o jogador a se fortalecer.
 - **Progressão de classe do mago:** Aprendiz → Iniciado → Conjurador → Mago → Arquimago. Cada classe libera regiões, cartas e capacidade de deck.
+
+### 2.1 Escolas de magia
+- **Cada reino tem uma escola de magia**: uma estrutura grande (campus) que é o
+  coração da cidade principal do reino.
+- **Centro de missões:** o quadro de missões, as aulas (tutoriais), as provas de
+  classe e os duelos entre alunos acontecem na escola.
+- **Espaços da escola:** salão principal, quadro de missões, salas de aula,
+  biblioteca, arena de treino, dormitório/refeitório e a sala do diretor.
+- A escola do reino inicial é a **Academia Arcana**. As escolas dos outros reinos
+  ficam disponíveis conforme o reino é desbloqueado, cada uma com missões e
+  professores do seu elemento.
+
+### 2.2 Crescimento do mago (idade por nível)
+O mago do jogador cresce conforme sobe de nível. Faixas propostas:
+
+| Nível | Fase | Papel na escola | Aparência |
+|---|---|---|---|
+| 1 a 14 | Criança | aluno do 1º ciclo | baixinho, uniforme azul de aluno |
+| 15 a 29 | Adolescente | aluno do 2º ciclo | mais alto, uniforme com faixa dourada |
+| 30 a 49 | Jovem adulto | **formado** (formatura no nível 30) | altura adulta, manto de mago com capa |
+| 50+ | Adulto | mestre | manto roxo e dourado, cajado |
+
+- A **formatura** (nível 30) é um evento da história: libera o casamento e a
+  casa própria ampliada.
+- As classes do mago (Aprendiz → Arquimago) continuam existindo e acompanham
+  essas fases.
+
 
 ## 3. Reinos e mapa
 - **Reinos:** Fogo, Água, Floresta, Neve, Pântano, Vento e Pedra.
@@ -178,12 +217,25 @@ O mago fica mais forte por dois caminhos:
 | **Liderança** | pequeno bônus de atributos para as criaturas em batalha | Pena do Comando |
 
 ## 10. Casa do jogador (base)
-- É o ponto de retorno quando o jogador morre.
-- Ela **cresce e é melhorada** com Aço Negro, liberando novos cômodos e funções. Exemplos:
+- O protagonista é órfão: começa num **quarto pequeno** (cedido pela escola) e
+  conquista a própria casa com o tempo.
+- É o ponto de retorno quando o jogador é derrotado.
+- **Casa personalizável:** o jogador compra móveis e decorações com Aço Negro
+  (e itens raros com a moeda escassa) e **posiciona cada um onde quiser** no
+  modo Decorar. A disposição fica salva.
+- Ela **cresce** com melhorias, liberando cômodos e funções:
   - depósito de itens
   - estábulo (detalhado abaixo)
   - mesa de cartas para montar decks
   - forja para picaretas melhores, que mineram mais rápido
+  - cômodos da família (depois do casamento)
+
+### 10.2 Casamento e família (a partir do nível 30)
+- Depois da formatura (nível 30), o jogador pode **se casar** com um personagem
+  do mundo, após uma sequência de missões de amizade.
+- **Família:** o casal pode ter filhos, que crescem com o tempo e moram na casa.
+- Detalhes (quem pode casar, o que os filhos fazem, se lutam ou ajudam) estão no
+  **Questionário 5**.
 
 ### 10.1 Estábulo
 - Funciona como uma "bolsa" de criaturas. O estábulo é **melhorado** para caber mais criaturas.
