@@ -54,13 +54,40 @@ def _hsv(r, g, b):
     return h * 360, s, v
 
 
-def mascara_pele(im):
-    """Máscara da pele (L, 255 = pele). Núcleo: o tom de pele da paleta (#F2C9A0) e suas
-    sombras. Borda: pixels mais escuros de mesma matiz, só quando encostam no núcleo
-    (assim dourados, cabelo e mangas creme não entram)."""
+def tom_de_pele(im):
+    """Descobre a cor base da pele desta imagem: a cor clara mais comum (matiz de pele)
+    na metade de cima da figura, onde fica o rosto. Cada arte do ChatGPT sai com um tom
+    um pouco diferente, então a máscara se ajusta a ela."""
+    from collections import Counter
     w, h = im.size
     px = im.load()
+    caixa = im.getbbox() or (0, 0, w, h)
+    cont = Counter()
+    for y in range(caixa[1], caixa[1] + (caixa[3] - caixa[1]) // 2):
+        for x in range(caixa[0], caixa[2]):
+            r, g, b, a = px[x, y]
+            if a < 200:
+                continue
+            hh, ss, vv = _hsv(r, g, b)
+            if 12 <= hh <= 40 and 0.15 <= ss <= 0.6 and vv >= 0.8:
+                cont[(round(hh / 2) * 2, round(ss * 25) / 25)] += 1
+    if not cont:
+        return None
+    (h0, s0), _ = cont.most_common(1)[0]
+    return h0, s0
+
+
+def mascara_pele(im):
+    """Máscara da pele (L, 255 = pele). Núcleo: a cor base da pele desta imagem e suas
+    sombras. Borda: pixels mais escuros de mesma matiz, só quando encostam no núcleo
+    (assim dourados, luvas, cabelo e mangas creme não entram)."""
+    w, h = im.size
     nucleo = Image.new("L", (w, h), 0)
+    tom = tom_de_pele(im)
+    if tom is None:
+        return nucleo
+    h0, s0 = tom
+    px = im.load()
     solta = Image.new("L", (w, h), 0)
     pn, ps = nucleo.load(), solta.load()
     for y in range(h):
@@ -69,14 +96,45 @@ def mascara_pele(im):
             if a < 20:
                 continue
             hh, ss, vv = _hsv(r, g, b)
-            if 22 <= hh <= 37 and 0.30 <= ss <= 0.56:
-                if vv >= 0.78:
-                    pn[x, y] = 255
-                elif vv >= 0.38:
-                    ps[x, y] = 255
-    perto = nucleo.filter(ImageFilter.MaxFilter(5))
+            if abs(hh - h0) <= 7 and s0 - 0.08 <= ss <= s0 + 0.16 and vv >= 0.68:
+                pn[x, y] = 255
+            elif abs(hh - h0) <= 14 and s0 - 0.12 <= ss <= s0 + 0.35 and vv >= 0.3:
+                ps[x, y] = 255
+    # pele de verdade forma áreas contínuas (rosto, mãos, pescoço): descarta fragmentos
+    # pequenos e soltos, como pedaços de acabamento dourado com cor parecida
+    nucleo = _sem_fragmentos(nucleo, max(4, int(0.0004 * w * h)))
+    # borda: só o que encosta no núcleo (1 px), em duas passadas para pegar o degradê
+    perto = nucleo.filter(ImageFilter.MaxFilter(3))
+    nucleo2 = Image.composite(Image.new("L", (w, h), 255), Image.composite(solta, Image.new("L", (w, h), 0), perto), nucleo)
+    perto = nucleo2.filter(ImageFilter.MaxFilter(3))
     borda = Image.composite(solta, Image.new("L", (w, h), 0), perto)
     return Image.composite(Image.new("L", (w, h), 255), borda, nucleo)
+
+
+def _sem_fragmentos(m, minimo):
+    """Apaga da máscara os pedaços conectados com menos de `minimo` pixels."""
+    w, h = m.size
+    pm = m.load()
+    visto = bytearray(w * h)
+    for y0 in range(h):
+        for x0 in range(w):
+            if visto[y0 * w + x0] or not pm[x0, y0]:
+                continue
+            pts, fila = [], deque([(x0, y0)])
+            visto[y0 * w + x0] = 1
+            while fila:
+                x, y = fila.popleft()
+                pts.append((x, y))
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        nx, ny = x + dx, y + dy
+                        if 0 <= nx < w and 0 <= ny < h and not visto[ny * w + nx] and pm[nx, ny]:
+                            visto[ny * w + nx] = 1
+                            fila.append((nx, ny))
+            if len(pts) < minimo:
+                for x, y in pts:
+                    pm[x, y] = 0
+    return m
 
 
 def salvar_com_pele(im, caminho):
