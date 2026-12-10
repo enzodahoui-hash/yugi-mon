@@ -244,7 +244,9 @@ def kingdom(k):
         "lighting from the top left, gentle ambient occlusion, clean cartoon materials with "
         "the same bright colors as the reference, crisp readable shapes, tilt-shift miniature "
         "feel, the island edges show layers of soil and rock. Plain soft dark blue background "
-        "around the island.\n\n"
+        "around the island. Zoomed out enough that the whole island, the roots under it and "
+        "the top of the tallest tower or tree fit inside the image with a clear margin on "
+        "every side; nothing is cut by the image edge.\n\n"
         "Medieval fantasy setting only: no asphalt, no painted lane markings, no cars, no "
         "modern street lamps, no power lines, no modern buildings.\n\n"
         "No text, no labels, no UI, no characters, no creatures, no logo, no watermark."))
@@ -271,6 +273,7 @@ def main():
          "| Problema | Pedido de correção |\n|---|---|\n"
          "| Chão, grama ou sombra em volta | `Keep the building exactly the same, but replace everything around it with a flat solid pure green #00FF00 background: no ground, no grass, no shadow.` |\n"
          "| Vista isométrica (losango) | `Same building, but seen from a classic top-down 3/4 RPG camera: straight horizontal base, front facade facing the viewer, no diamond isometric angle.` |\n"
+         "| Vista 3D cortada na borda | `Zoom out: show the whole island with a clear margin on every side, including the top of the tallest tower or tree. Keep everything else the same.` |\n"
          "| Ruas de asfalto ou coisas modernas na vista 3D | `Keep everything the same, but replace the asphalt roads and lane markings with medieval cobblestone streets, and remove anything modern (cars, modern lamps, wires).` |\n"
          "| Escuro, cinza ou detalhado demais | `Keep the same composition and the same city, but restyle it as a bright 2D cartoon/anime game illustration: warmer and more saturated colors, a vivid sunset sky instead of gray, fewer and bigger buildings, bold simple outlines, flat cel shading with at most three tones per color, much less fine detail and texture.` |\n"
          "| Detalhes demais | `Same design, simplified: bigger shapes, bigger windows, flat cel shading with two shadow tones, no texture.` |\n"
