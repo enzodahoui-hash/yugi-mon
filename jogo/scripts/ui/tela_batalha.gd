@@ -350,8 +350,31 @@ func _tema_cenario() -> Dictionary:
 	return temas.get(el, temas.floresta)
 
 
+var _fundos_pintados := {}
+
+
+## Pintura de fundo (arte/batalha/<elemento>.png), se existir. Sem ela, o cenário
+## é desenhado pelo código com as cores do elemento.
+func _fundo_pintado() -> Texture2D:
+	var el := "inicial"
+	if batalha and batalha.inimigo and not batalha.inimigo.elementos.is_empty():
+		el = String(batalha.inimigo.elementos[0])
+	if not _fundos_pintados.has(el):
+		var caminho := "res://arte/batalha/%s.png" % el
+		_fundos_pintados[el] = load(caminho) if ResourceLoader.exists(caminho) else null
+	return _fundos_pintados[el]
+
+
 func _desenhar_cenario(c: Control) -> void:
 	var tm := _tema_cenario()
+	var pintura := _fundo_pintado()
+	if pintura:
+		c.draw_texture_rect(pintura, Rect2(0, 0, 1280, 720), false)
+		var base: Color = tm.plat
+		base.a = 0.55
+		_plataforma(c, Vector2(895, 352), Vector2(170, 36), base)
+		_plataforma(c, Vector2(315, 515), Vector2(240, 46), base)
+		return
 	var t := Time.get_ticks_msec() / 1000.0
 	# sol / brilho
 	c.draw_circle(Vector2(1040, 110), 120, Color(1, 1, 0.9, 0.08))
