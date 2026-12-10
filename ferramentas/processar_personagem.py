@@ -28,6 +28,32 @@ PASTA_PERS = os.path.join(RAIZ, "jogo", "arte", "personagens")
 PASTA_MAPA = os.path.join(RAIZ, "jogo", "arte", "mapa")
 
 
+def limpar_aviso(im):
+    """Apaga o aviso do ChatGPT ("Encontrando segmentos") que aparece no canto de baixo à
+    direita quando a imagem vem de um print de tela. Só troca por verde os pixels do aviso
+    (fundo verde-escuro, texto e ícone claros), mantendo o que é do personagem (marrons e
+    peles têm mais vermelho que verde)."""
+    im = im.convert("RGB")
+    w, h = im.size
+    px = im.load()
+    xs, ys = [], []
+    for y in range(max(0, h - 70), h):
+        for x in range(max(0, w - 320), w):
+            r, g, b = px[x, y]
+            if g < 90 and g > r + 8 and g > b + 4:  # verde-escuro do balão
+                xs.append(x)
+                ys.append(y)
+    if len(xs) < 200:
+        return im
+    x0, x1, y0, y1 = min(xs) - 6, w, min(ys) - 6, min(h, max(ys) + 6)
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            r, g, b = px[x, y]
+            if g >= r - 4:
+                px[x, y] = (0, 255, 0)
+    return im
+
+
 def remover_verde(im):
     """Fundo verde chapado -> transparente, com borda suave e sem 'halo' verde."""
     im = im.convert("RGBA")
@@ -193,7 +219,7 @@ def salvar(im, caminho):
 
 
 def cmd_referencia(img, id_):
-    im = remover_verde(Image.open(img))
+    im = remover_verde(limpar_aviso(Image.open(img)))
     for nome, fig in zip(("frente", "perfil", "costas"), componentes_por_terco(im)):
         f = 512 / fig.height
         salvar_com_pele(fig.resize((max(1, round(fig.width * f)), 512), Image.LANCZOS),
@@ -231,7 +257,7 @@ def maior_pedaco(im, alfa_min=60):
 
 
 def cmd_retratos(img, id_, exps):
-    im = Image.open(img).convert("RGBA")
+    im = limpar_aviso(Image.open(img)).convert("RGBA")
     cels = [c for linha in grade(im, 2, 2) for c in linha]
     for exp, cel in zip(exps, cels):
         cel = recortar(maior_pedaco(remover_verde(cel)))
@@ -281,7 +307,7 @@ def pixelizar(cel, qw, qh, escala, cores):
 
 
 def cmd_mapa(img, id_, qw, qh, cores, altura=None):
-    im = Image.open(img).convert("RGBA")
+    im = limpar_aviso(Image.open(img)).convert("RGBA")
     cels = [[recortar(remover_verde(c)) for c in linha] for linha in grade(im, 3, 3)]
     # escala pelo tamanho do quadro da grade: um adulto (80% da altura do quadro, como pede
     # o pedido do ChatGPT) enche o quadro do jogo; uma criança (65%) fica menor, como no anime.
