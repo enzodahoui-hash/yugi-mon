@@ -13,6 +13,10 @@ A ordem importa:
 
 ---
 
+> **Importante:** antes de pedir qualquer criatura, use o guia de estilo em
+> [`estilo-jogo-chatgpt.md`](estilo-jogo-chatgpt.md). Ele evita imagens realistas ou
+> detalhadas demais para o jogo.
+
 ## Imagens de referência para anexar
 
 Estão no repositório em `jogo/arte/criaturas/`:
