@@ -2,6 +2,7 @@ extends SceneTree
 ## Abre o menu, cria o aprendiz (gênero e tom de pele), escolhe Marévoa e salva prints.
 
 func _initialize() -> void:
+	Jogador.caminho_save = "user://teste_save_teste_menu.json"  # nunca toca no save real
 	Dados.garantir()
 	var cena: Control = load("res://scenes/menu.tscn").instantiate()
 	root.add_child(cena)
@@ -28,6 +29,9 @@ func _initialize() -> void:
 
 
 func _print(nome: String) -> void:
+	await process_frame
+	if DisplayServer.get_name() == "headless":
+		return
 	await RenderingServer.frame_post_draw
 	var img := root.get_texture().get_image()
 	if img:

@@ -1,0 +1,59 @@
+# Místicos — contexto para o Claude Code
+
+Leia isto antes de qualquer tarefa. O pacote completo do projeto (história, decisões,
+arquitetura, pipeline de arte e backlog) está em [docs/PACOTE_COMPLETO.md](docs/PACOTE_COMPLETO.md).
+
+## O projeto
+- RPG 2D de mundo aberto em **Godot 4.5 (GDScript)**: aprendiz de mago órfão, escolas de
+  magia, captura de criaturas (**Místicos**), batalha por turnos 3 contra 1 com **cartas de mago**,
+  mineração de **Aço Negro**, 7 reinos elementais. Uso pessoal do dono do projeto.
+- **Idioma:** tudo em português do Brasil (código, comentários, textos, commits, respostas).
+- **Nome:** "Místicos" é provisório. O repositório chama yugi-mon, mas o jogo **não** usa esse nome.
+
+## Regras que não mudam
+1. **Nada de propriedade intelectual de terceiros**: sem nomes, criaturas, golpes, sprites, músicas,
+   mapas ou visual de Pokémon, Yu-Gi-Oh ou qualquer jogo existente. Tudo é original.
+2. Não remover funcionalidades, não mudar regras de combate nem balanceamento sem pedido.
+3. Não quebrar o formato do save (`user://save.json`); campos novos sempre com valor padrão.
+4. Não criar botões ou interações falsas: se ainda não existe, o texto diz "Em breve".
+5. Pixel art nítida (filtro *nearest*), resolução de referência **1280x720**, tile 16 px desenhado em escala 3 (48 px).
+6. Antes de dizer que terminou: rodar os testes e olhar os prints (veja abaixo).
+
+## Comandos (Windows cmd, na raiz do projeto)
+```
+misticos verificar          confere Python, Pillow e Godot
+misticos jogar              abre o jogo            misticos editor     abre o editor
+misticos testes             todos os testes sem janela (rápido)
+misticos testes teste_reinos   só um teste
+misticos prints             testes com janela: salva telas em jogo/prints/
+misticos importar           reimporta artes novas no Godot
+misticos mapas              regera os mapas (Reino de Ozne, casa, 7 capitais)
+misticos pixelart           regera a pixel art original e o chão dos reinos
+misticos docs               regera os pedidos de arte e a página do Google Flow
+misticos cenario|personagem|sprite|folha|itens|moldura <args>   ferramentas de arte
+```
+Fora do Windows: `python ferramentas/misticos.py <comando>`. O Godot é achado pela variável
+`GODOT`, pelo PATH ou na pasta `godot/` da raiz (no Windows use o `*_console.exe`).
+Python: `python -m pip install -r ferramentas/requirements.txt` (só Pillow).
+
+## Mapa do código
+| Onde | O quê |
+|---|---|
+| `jogo/data/*.json` | Conteúdo editável: espécies e golpes, elementos, cartas, itens, mineração, progressão, missões, reinos |
+| `jogo/data/mapas/*.json` | Mapas em grade de caracteres (legenda dentro de cada JSON). **Gerados** por `ferramentas/gerar_mapa*.py`: edite o gerador, não o JSON |
+| `jogo/scripts/core/` | Regras sem tela: `batalha`, `mistico`, `progressao`, `campanha`, `missoes`, `mineracao`, `jogador` (save), `inventario`, `mapa`, `dados` (autoload) |
+| `jogo/scripts/ui/` | Telas: `menu`, `mundo` (exploração, HUD, diálogos, viagem), `tela_batalha`, `tela_criatura`, `carta_visual`, `tema` (cores e componentes), `pele` (tom de pele) |
+| `jogo/arte/` | `criaturas/` 512 px, `personagens/` folhas e retratos, `mapa/` tiles e sprites 16 px, `batalha/` fundos, `reinos/` vistas 3D, `cartas/`, `itens/` |
+| `jogo/tests/` | Testes automáticos (cada um imprime `... OK` no fim) e galerias de prints |
+| `ferramentas/` | Python: geradores de mapa e pixel art, conversores de arte, documentos de pedidos de arte |
+| `docs/` | GDD, roadmap, questionários, pedidos de arte, briefings |
+
+## Convenções
+- Mapas: letra da grade → tile/objeto. Prédios são regiões de letras iguais com a porta na
+  linha de baixo; o sprite fica alinhado pela base e cresce para cima (ordenado por Y).
+  Por reino, o JSON traz `tema`, `casas`, `sprites`, `predios`, `bloqueia`, `sobre_agua`, `no_chao`, `chegada`.
+- Arte nova: o dono gera no Google Flow/ChatGPT com fundo verde `#00FF00` (cenário e personagens)
+  ou branco (criaturas e itens); a ferramenta certa converte e salva no lugar certo; depois `misticos importar`.
+- Diálogos: `"{expressão}Nome: \"fala\""`; a expressão escolhe o retrato em `arte/personagens/<id>_<expressão>.png`.
+- Testes usam um save próprio (`Jogador.caminho_save`), nunca o save real.
+- Commits pequenos, em português, explicando o porquê.

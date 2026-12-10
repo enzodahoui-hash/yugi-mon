@@ -1,2 +1,7 @@
 .godot/
 __pycache__/
+
+# Godot local (baixado por você) e executáveis exportados
+/godot/
+/builds/
+__pycache__/

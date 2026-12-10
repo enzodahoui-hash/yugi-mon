@@ -6,6 +6,7 @@ var cena: Control
 
 
 func _initialize() -> void:
+	Jogador.caminho_save = "user://teste_save_teste_mundo.json"  # nunca toca no save real
 	Dados.garantir()
 	Engine.time_scale = 4.0
 	var rng := RandomNumberGenerator.new()

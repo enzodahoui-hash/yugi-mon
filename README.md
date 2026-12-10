@@ -1,32 +1,45 @@
-# yugi-mon: jogo de magos e criaturas místicas
+# Místicos (nome provisório)
 
-> O nome do repositório é provisório. O nome do jogo será definido no Questionário 2.
+> O repositório se chama yugi-mon, mas o jogo **não** usa esse nome.
 
-Jogo 2D de mundo aberto feito em **Godot 4.5**. Você é um aprendiz de mago que explora os 7 reinos, minera Aço Negro, captura **Místicos** e monta um **deck de cartas de mago** para mudar o rumo das batalhas. Tudo isso guiado por Ozne, o mentor misterioso que talvez não seja quem parece.
+RPG 2D de mundo aberto feito em **Godot 4.5**. Você é um aprendiz de mago órfão que estuda nas
+escolas de magia dos 7 reinos, minera Aço Negro, captura **Místicos** e monta um **deck de cartas
+de mago** para virar as batalhas. Tudo isso guiado por Ozne, o mentor misterioso que talvez não
+seja quem parece.
+
+**Comece por aqui:** [docs/PACOTE_COMPLETO.md](docs/PACOTE_COMPLETO.md), o pacote completo do
+projeto (visão, regras, como rodar, arquitetura, pipeline de arte e próximos passos).
+
+## Rodar no Windows (cmd)
+1. Instale o Python 3.10+ (marque "Add to PATH") e baixe o [Godot 4.5](https://godotengine.org/download)
+   (versão padrão, não a .NET).
+2. Descompacte o Godot numa pasta `godot` na raiz do projeto, ou aponte a variável `GODOT` para o
+   `Godot_v4.5.1-stable_win64_console.exe`.
+3. Na raiz do projeto:
+```
+python -m pip install -r ferramentas\requirements.txt
+misticos verificar
+misticos importar
+misticos jogar
+```
+
+| Comando | O que faz |
+|---|---|
+| `misticos jogar` / `misticos editor` | abre o jogo / o editor do Godot |
+| `misticos testes` | roda todos os testes automáticos |
+| `misticos prints` | roda os testes com janela e salva as telas em `jogo/prints/` |
+| `misticos importar` | reimporta artes novas |
+| `misticos mapas` / `misticos pixelart` / `misticos docs` | regera mapas, pixel art e pedidos de arte |
+
+Fora do Windows: `python ferramentas/misticos.py <comando>`.
 
 ## O que tem aqui
 | Pasta | Conteúdo |
 |---|---|
-| [`jogo/`](jogo/) | O projeto Godot. Abra o `jogo/project.godot` no Godot 4.5 e aperte F5. |
-| [`docs/GDD.md`](docs/GDD.md) | Documento de design: todas as regras e decisões. |
-| [`docs/ROADMAP.md`](docs/ROADMAP.md) | O que já está pronto e o que vem depois. |
-| [`docs/questionarios/`](docs/questionarios/) | Questionários para definir o jogo (Q2: criaturas e batalha, Q3: ficha de criatura, Q4: mundo e história). |
-| [`prototipo/batalha.html`](prototipo/batalha.html) | Primeiro rascunho da batalha no navegador. Basta abrir o arquivo. |
+| [`jogo/`](jogo/) | O projeto Godot (`jogo/project.godot`). |
+| [`ferramentas/`](ferramentas/) | Comando `misticos`, geradores de mapa e pixel art, conversores de arte. |
+| [`docs/`](docs/) | Pacote completo, GDD, roadmap, questionários, pedidos de arte e briefings. |
+| [`CLAUDE.md`](CLAUDE.md) | Contexto para o Claude Code trabalhar no projeto. |
 
-## Como jogar o protótipo
-1. Instale o [Godot 4.5](https://godotengine.org/download) (versão padrão, não a ".NET").
-2. No Godot, clique em **Importar** e escolha `jogo/project.godot`.
-3. Aperte **F5**: escolha 3 Místicos, batalhe usando golpes e cartas e tente capturar.
-4. Para ver a tela da criatura: abra `scenes/criatura.tscn` e aperte **F6**.
-
-![Batalha](jogo/prints/prints_batalha.png)
-![Tela da criatura](jogo/prints/criatura_outra.png)
-
-## Testes
-```
-cd jogo
-godot --headless --path . --script res://tests/teste_batalha.gd
-godot --headless --path . --script res://tests/teste_sistemas.gd
-godot --headless --path . --script res://tests/teste_tela.gd
-godot --headless --path . --script res://tests/teste_tela_criatura.gd
-```
+![Reino de Brasária](jogo/prints/reino_fogo_35_16.png)
+![Batalha](jogo/prints/batalha_batalha.png)

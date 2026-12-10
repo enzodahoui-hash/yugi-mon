@@ -3,6 +3,8 @@ extends RefCounted
 ## Estado completo do jogador e o save/load (GDD 9.1, 10, 12).
 
 const CAMINHO_SAVE := "user://save.json"
+## Onde o jogo salva. Os testes trocam para um arquivo próprio e nunca mexem no save real.
+static var caminho_save := CAMINHO_SAVE
 const VERSAO_SAVE := 1
 
 var nome := "Aprendiz"
@@ -170,7 +172,9 @@ static func from_dict(d: Dictionary) -> Jogador:
 	return j
 
 
-func salvar(caminho := CAMINHO_SAVE) -> bool:
+func salvar(caminho := "") -> bool:
+	if caminho == "":
+		caminho = caminho_save
 	var f := FileAccess.open(caminho, FileAccess.WRITE)
 	if f == null:
 		return false
@@ -178,7 +182,9 @@ func salvar(caminho := CAMINHO_SAVE) -> bool:
 	return true
 
 
-static func carregar(caminho := CAMINHO_SAVE) -> Jogador:
+static func carregar(caminho := "") -> Jogador:
+	if caminho == "":
+		caminho = caminho_save
 	if not FileAccess.file_exists(caminho):
 		return null
 	var d = JSON.parse_string(FileAccess.get_file_as_string(caminho))

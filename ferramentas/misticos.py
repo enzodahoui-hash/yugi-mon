@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""Linha de comando única do projeto Místicos (Windows cmd, PowerShell, Linux e macOS).
+
+No Windows use o atalho da raiz:  misticos <comando>
+Em qualquer sistema:             python ferramentas/misticos.py <comando>
+
+Comandos do jogo (Godot)
+  verificar              confere Python, Pillow e Godot
+  jogar                  abre o jogo
+  editor                 abre o projeto no editor do Godot
+  importar               reimporta as artes novas (rode depois de adicionar PNGs)
+  testes [nome ...]      roda os testes sem janela (padrão: todos)
+  prints [nome ...]      roda os testes com janela e salva os prints em jogo/prints/
+  exportar               gera o executável do Windows em builds/ (precisa dos export templates)
+
+Geradores (mapas, pixel art e documentos)
+  mapas                  regera o Reino de Ozne, a casa e as 7 capitais, e reimporta
+  pixelart               regera a pixel art original e o chão dos 7 reinos, e reimporta
+  docs                   regera os pedidos de arte (ChatGPT e Google Flow) e a página HTML
+
+Ferramentas de arte (os argumentos vão direto para a ferramenta; use -h para ver o uso)
+  cenario ...            processar_cenario.py   (prédios, casas, objetos, fundos de batalha, artes)
+  personagem ...         processar_personagem.py (folha de referência, retratos, sprites do mapa)
+  sprite ...             preparar_sprite.py     (criatura com fundo branco)
+  folha ...              separar_folha.py       (várias criaturas numa folha)
+  itens ...              recortar_itens.py      (folha de ícones)
+  moldura ...            preparar_moldura.py    (moldura da carta)
+
+Onde ele procura o Godot (4.5): variável GODOT, depois o PATH (godot, godot4,
+Godot_v4.5*), depois a pasta "godot" na raiz do projeto.
+"""
+import glob
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+JOGO = os.path.join(RAIZ, "jogo")
+FERR = os.path.join(RAIZ, "ferramentas")
+WINDOWS = os.name == "nt"
+
+# ordem: rápidos primeiro
+TESTES = ["teste_sistemas", "teste_batalha", "teste_reinos", "teste_mundo", "teste_tela",
+          "teste_tela_criatura", "teste_menu"]
+GALERIAS = ["galeria", "galeria_cartas", "galeria_evolucoes"]
+FERRAMENTAS = {
+    "cenario": "processar_cenario.py", "personagem": "processar_personagem.py", "sprite": "preparar_sprite.py",
+    "folha": "separar_folha.py", "itens": "recortar_itens.py", "moldura": "preparar_moldura.py",
+}
+
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+except (AttributeError, ValueError):
+    pass
+
+
+def cor(txt, c):
+    if not sys.stdout.isatty():
+        return txt
+    if WINDOWS:
+        os.system("")  # liga as cores ANSI no cmd
+    return "\033[%sm%s\033[0m" % ({"ok": "92", "erro": "91", "aviso": "93", "info": "96"}[c], txt)
+
+
+def achar_godot():
+    candidatos = []
+    if os.environ.get("GODOT"):
+        candidatos.append(os.environ["GODOT"])
+    nomes = ["godot", "godot4", "Godot", "godot.exe", "Godot_v4.5.1-stable_win64_console.exe",
+             "Godot_v4.5.1-stable_win64.exe", "Godot_v4.5-stable_win64_console.exe", "Godot_v4.5-stable_win64.exe"]
+    for n in nomes:
+        p = shutil.which(n)
+        if p:
+            candidatos.append(p)
+    pasta = os.path.join(RAIZ, "godot")
+    # no Windows o "_console.exe" mostra a saída no cmd; preferimos ele
+    candidatos += sorted(glob.glob(os.path.join(pasta, "*console*.exe"))) + sorted(glob.glob(os.path.join(pasta, "*.exe")))
+    candidatos += sorted(glob.glob(os.path.join(pasta, "Godot*"))) + sorted(glob.glob(os.path.join(pasta, "godot*")))
+    for c in candidatos:
+        if c and os.path.isfile(c):
+            return c
+    return None
+
+
+def godot_ou_sair():
+    g = achar_godot()
+    if not g:
+        print(cor("Godot não encontrado.", "erro"))
+        print("Baixe o Godot 4.5 (versão padrão, não a .NET) em https://godotengine.org/download")
+        print("e faça UMA destas coisas:")
+        print("  1) descompacte na pasta \"godot\" na raiz do projeto (use o arquivo _console.exe no Windows), ou")
+        print("  2) defina a variável:  setx GODOT \"C:\\caminho\\Godot_v4.5.1-stable_win64_console.exe\"")
+        sys.exit(1)
+    return g
+
+
+def rodar(cmd, cwd=RAIZ, tempo=None, capturar=False):
+    try:
+        r = subprocess.run(cmd, cwd=cwd, timeout=tempo, capture_output=capturar,
+                           text=True, encoding="utf-8", errors="replace")
+        return r
+    except subprocess.TimeoutExpired as e:
+        return subprocess.CompletedProcess(cmd, 124, e.stdout or "", e.stderr or "")
+
+
+def python_ferramenta(nome, args):
+    return rodar([sys.executable, os.path.join(FERR, nome)] + list(args)).returncode
+
+
+# ---------------------------------------------------------------- comandos
+def cmd_verificar(_):
+    ok = True
+    print("Python %s" % sys.version.split()[0], cor("ok", "ok") if sys.version_info >= (3, 9) else cor("precisa 3.9+", "erro"))
+    try:
+        import PIL
+        print("Pillow %s %s" % (PIL.__version__, cor("ok", "ok")))
+    except ImportError:
+        ok = False
+        print(cor("Pillow não instalado:", "erro"), "rode  python -m pip install -r ferramentas/requirements.txt")
+    g = achar_godot()
+    if g:
+        v = rodar([g, "--version"], capturar=True, tempo=60)
+        versao = (v.stdout or "").strip().splitlines()[-1] if v.stdout else "?"
+        bom = versao.startswith("4.5")
+        print("Godot %s em %s %s" % (versao, g, cor("ok", "ok") if bom else cor("(o projeto usa 4.5)", "aviso")))
+    else:
+        ok = False
+        print(cor("Godot não encontrado", "erro"), "(veja: misticos jogar)")
+    return 0 if ok else 1
+
+
+def cmd_jogar(_):
+    return rodar([godot_ou_sair(), "--path", JOGO]).returncode
+
+
+def cmd_editor(_):
+    return rodar([godot_ou_sair(), "-e", "--path", JOGO]).returncode
+
+
+def cmd_importar(_):
+    g = godot_ou_sair()
+    print("Importando artes no Godot…")
+    r = rodar([g, "--headless", "--path", JOGO, "--import"], capturar=True, tempo=900)
+    erros = [l for l in (r.stdout + r.stderr).splitlines() if "ERROR" in l and "import" in l.lower()]
+    for l in erros[:10]:
+        print(cor(l, "erro"))
+    print(cor("Importação concluída.", "ok") if not erros else cor("Importação com erros.", "erro"))
+    return 1 if erros else 0
+
+
+def _rodar_testes(nomes, com_janela):
+    g = godot_ou_sair()
+    falhas = 0
+    for n in nomes:
+        n = n.replace(".gd", "")
+        if not os.path.exists(os.path.join(JOGO, "tests", n + ".gd")):
+            print(cor("não existe: tests/%s.gd" % n, "erro"))
+            falhas += 1
+            continue
+        cmd = [g, "--path", JOGO, "--script", "res://tests/%s.gd" % n]
+        if not com_janela:
+            cmd.insert(1, "--headless")
+        elif not WINDOWS and not os.environ.get("DISPLAY") and shutil.which("xvfb-run"):
+            cmd = ["xvfb-run", "-a", "-s", "-screen 0 1280x720x24"] + cmd + ["--rendering-driver", "opengl3"]
+        t0 = time.time()
+        r = rodar(cmd, tempo=600, capturar=True)
+        saida = (r.stdout or "") + (r.stderr or "")
+        passou = r.returncode == 0 and any(l.strip().endswith("OK") for l in saida.splitlines()) \
+            and "SCRIPT ERROR" not in saida and "Parse Error" not in saida
+        print("%-22s %s  (%.0fs)" % (n, cor("OK", "ok") if passou else cor("FALHOU", "erro"), time.time() - t0))
+        if not passou:
+            falhas += 1
+            linhas = [l for l in saida.splitlines() if l.strip()]
+            importantes = [l for l in linhas if any(k in l for k in ("ERROR", "Assert", "at:", "FALHA", "TRAVOU"))]
+            for l in (importantes or linhas)[-14:]:
+                print("    " + l)
+            if r.returncode == 124:
+                print(cor("    (passou do tempo limite de 10 minutos)", "aviso"))
+    print(cor("Tudo certo." if not falhas else "%d com problema." % falhas, "ok" if not falhas else "erro"))
+    return 1 if falhas else 0
+
+
+def cmd_testes(args):
+    return _rodar_testes(args or TESTES, False)
+
+
+def cmd_prints(args):
+    r = _rodar_testes(args or TESTES + GALERIAS, True)
+    print("Prints em", os.path.join(JOGO, "prints"))
+    return r
+
+
+def cmd_exportar(_):
+    g = godot_ou_sair()
+    if not os.path.exists(os.path.join(JOGO, "export_presets.cfg")):
+        print(cor("Falta o preset de exportação.", "aviso"),
+              "No editor: Projeto > Exportar > Adicionar > Windows Desktop, e instale os Export Templates quando ele pedir.")
+        return 1
+    os.makedirs(os.path.join(RAIZ, "builds"), exist_ok=True)
+    destino = os.path.join(RAIZ, "builds", "Misticos.exe" if WINDOWS else "misticos.x86_64")
+    preset = "Windows Desktop" if WINDOWS else "Linux"
+    return rodar([g, "--headless", "--path", JOGO, "--export-release", preset, destino]).returncode
+
+
+def cmd_mapas(_):
+    for f in ["gerar_mapa_reino.py", "gerar_mapas_reinos.py"]:
+        print(cor("→ " + f, "info"))
+        if python_ferramenta(f, []) != 0:
+            return 1
+    return cmd_importar([]) if achar_godot() else 0
+
+
+def cmd_pixelart(_):
+    for f in ["gerar_pixelart.py", "gerar_chao_reinos.py"]:
+        print(cor("→ " + f, "info"))
+        if python_ferramenta(f, []) != 0:
+            return 1
+    return cmd_importar([]) if achar_godot() else 0
+
+
+def cmd_docs(_):
+    for f in ["gerar_doc_personagens.py", "gerar_doc_mapa.py", "gerar_doc_flow.py", "gerar_pagina_flow.py"]:
+        print(cor("→ " + f, "info"))
+        if python_ferramenta(f, []) != 0:
+            return 1
+    return 0
+
+
+COMANDOS = {
+    "verificar": cmd_verificar, "jogar": cmd_jogar, "editor": cmd_editor, "importar": cmd_importar,
+    "testes": cmd_testes, "prints": cmd_prints, "exportar": cmd_exportar, "mapas": cmd_mapas,
+    "pixelart": cmd_pixelart, "docs": cmd_docs,
+}
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help", "ajuda"):
+        print(__doc__)
+        return 0
+    c, args = sys.argv[1], sys.argv[2:]
+    if c in FERRAMENTAS:
+        return python_ferramenta(FERRAMENTAS[c], args)
+    if c not in COMANDOS:
+        print(cor("Comando desconhecido: %s" % c, "erro"))
+        print(__doc__)
+        return 2
+    return COMANDOS[c](args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

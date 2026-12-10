@@ -2,6 +2,7 @@ extends SceneTree
 ## Abre a tela da criatura, fortalece, evolui e navega. Com vídeo, salva prints.
 
 func _initialize() -> void:
+	Jogador.caminho_save = "user://teste_save_teste_tela_criatura.json"  # nunca toca no save real
 	var cena: Control = load("res://scenes/criatura.tscn").instantiate()
 	root.add_child(cena)
 	await _print("criatura_antes")

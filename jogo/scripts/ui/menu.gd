@@ -134,7 +134,7 @@ func _montar_inicio() -> void:
 	caixa.size = Vector2(300, 220)
 	caixa.add_theme_constant_override("separation", 14)
 	_tela_inicio.add_child(caixa)
-	var tem_save := FileAccess.file_exists(Jogador.CAMINHO_SAVE)
+	var tem_save := FileAccess.file_exists(Jogador.caminho_save)
 	if tem_save:
 		var j := Jogador.carregar()
 		var txt := "Continuar"
@@ -399,7 +399,7 @@ func _montar_escolha() -> void:
 	lado.size = Vector2(370, 290)
 	lado.add_theme_constant_override("separation", 12)
 	_tela_escolha.add_child(lado)
-	if FileAccess.file_exists(Jogador.CAMINHO_SAVE):
+	if FileAccess.file_exists(Jogador.caminho_save):
 		var aviso := Tema.label("Começar um novo jogo substitui o progresso salvo.", 14, Tema.RUIM)
 		aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		aviso.custom_minimum_size = Vector2(370, 0)

@@ -2,6 +2,7 @@ extends SceneTree
 ## Abre a tela de batalha (modo teste), joga uma partida pela interface e salva prints (com vídeo).
 
 func _initialize() -> void:
+	Jogador.caminho_save = "user://teste_save_teste_tela.json"  # nunca toca no save real
 	Engine.time_scale = 4.0
 	var cena: Control = load("res://scenes/batalha.tscn").instantiate()
 	root.add_child(cena)
