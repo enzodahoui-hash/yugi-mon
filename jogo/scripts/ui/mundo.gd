@@ -241,6 +241,7 @@ const SPRITE_1 := {
 	"T": ["arvore_0", "arvore_1", "arvore_2"], "P": ["pinheiro_0", "pinheiro_1"], "Y": ["arvore_outono"],
 	"r": ["rocha"], "f": ["cerca"], "s": ["placa"], "l": ["poste"], "R": ["pilar"], "Q": ["pilar_quebrado"],
 	"n": ["banco"], "q": ["poco"], "k": ["barris"], "h": ["cerca_viva_0", "cerca_viva_1"],
+	"5": ["obj_agua_barco"], "6": ["obj_agua_redes"], "7": ["obj_agua_ancora"],
 }
 const SPRITE_1_INT := {"B": ["estante"], "c": ["cristais"], "A": ["bau"], "k": ["caldeirao"], "p": ["vaso"], "e": ["capacho"]}
 const SPRITE_PREDIO := {

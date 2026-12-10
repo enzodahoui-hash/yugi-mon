@@ -30,6 +30,7 @@ LEGENDA = {
     "q": "poço", "k": "barris e caixas", "h": "cerca viva",
     "E": "Academia Arcana", "x": "porta da Academia", "1": "Entrada das Minas", "2": "boca da mina",
     "3": "Templo em ruínas", "4": "porta do templo",
+    "5": "barco a remo", "6": "redes e boias", "7": "âncora",
 }
 
 
@@ -270,6 +271,8 @@ predio(84, 38, 8, 2, "1", [(87, 39), (88, 39)])
 limpar(41, 4, 48, 11, ":")
 predio(41, 10, 8, 2, "3", [(44, 11), (45, 11)])
 area(44, 12, 49, 12, "=")
+# cantinho da Pescadora, na beira do rio
+put(71, 33, "5"); put(69, 35, "6"); put(68, 34, "7")
 NPCS = {
     (48, 48): {"nome": "Lia", "sprite": "aldeao_2", "falas": ["Lia: \"A fonte da praça nunca congela, nem no inverno. Dizem que foi Ozne quem a encantou.\""]},
     (54, 54): {"nome": "Bento", "sprite": "aldeao_0", "falas": ["Bento: \"Fui minerar na pedreira e voltei com Aço Negro no bolso. Cada batida rende sempre a mesma coisa... mas às vezes cai algo raro!\""]},

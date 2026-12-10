@@ -4,7 +4,7 @@ extends RefCounted
 ## portas entre mapas e caminhos (BFS). A legenda de cada mapa está no JSON.
 
 ## Tiles que bloqueiam a passagem (exterior e interior).
-const BLOQUEIA := "#~^TPYrfslRQbwvHCMFXONGuZzJjVaKUnqkhIidmWBtcApLEx1234"
+const BLOQUEIA := "#~^TPYrfslRQbwvHCMFXONGuZzJjVaKUnqkhIidmWBtcApLEx1234567"
 ## Tiles de chão "puro" (o resto é objeto em cima de um chão).
 const CHAO := ".,\"=:g~_^#Wje"
 ## Prédios de vários tiles: letra do prédio -> letras de porta que fazem parte dele.

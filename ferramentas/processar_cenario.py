@@ -27,7 +27,7 @@ TILE = 16
 
 
 def abrir_recortado(caminho):
-    im = Image.open(caminho).convert("RGBA")
+    im = desfazer_selecao(Image.open(caminho)).convert("RGBA")
     im = pp.limpar_aviso(im)
     return pp.remover_verde(im)
 
@@ -38,6 +38,59 @@ def encaixar(fig, qw, qh, cores):
     fig = pp.recortar(fig)
     escala = min((qw - 2) / fig.width, (qh - 2) / fig.height)
     return pp.pixelizar(fig, qw, qh, escala, cores)
+
+
+def desfazer_selecao(im):
+    """O Flow clareia (mistura com branco) a área selecionada com o mouse. Acha o
+    retângulo onde o verde do fundo ficou mais claro e desfaz a mistura ali."""
+    im = im.convert("RGB")
+    px = im.load()
+    w, h = im.size
+    br, bg_, bb = px[2, 2]
+    claro = lambda p: (p[1] > 225 and p[0] - br > 10 and p[2] - bb > 10
+                       and p[0] < 130 and p[2] < 130 and abs(p[0] - p[2]) < 25)
+    # maior mancha conexa de fundo clareado (em passos de 2 px): o retângulo dela é a seleção
+    gw, gh = w // 2, h // 2
+    m = bytearray(gw * gh)
+    for y in range(gh):
+        for x in range(gw):
+            if claro(px[x * 2, y * 2]):
+                m[y * gw + x] = 1
+    comps = []
+    for k in range(gw * gh):
+        if m[k] != 1:
+            continue
+        pilha, n = [k], 0
+        m[k] = 2
+        xa, ya, xb, yb = gw, gh, 0, 0
+        while pilha:
+            q = pilha.pop()
+            n += 1
+            qx, qy = q % gw, q // gw
+            xa, xb, ya, yb = min(xa, qx), max(xb, qx), min(ya, qy), max(yb, qy)
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nx, ny = qx + dx, qy + dy
+                if 0 <= nx < gw and 0 <= ny < gh and m[ny * gw + nx] == 1:
+                    m[ny * gw + nx] = 2
+                    pilha.append(ny * gw + nx)
+        comps.append((n, xa * 2, ya * 2, xb * 2 + 2, yb * 2 + 2))
+    if not comps or max(c[0] for c in comps) < 1200:
+        return im
+    maior = max(c[0] for c in comps)
+    # a casa no meio parte o fundo clareado em pedaços: junta os pedaços grandes
+    grandes = [c for c in comps if c[0] >= maior * 0.15]
+    x0, y0 = min(c[1] for c in grandes), min(c[2] for c in grandes)
+    x1, y1 = max(c[3] for c in grandes), max(c[4] for c in grandes)
+    dentro = [px[x, y] for y in range(y0, y1, 3) for x in range(x0, x1, 3) if claro(px[x, y])]
+    rb = sorted(p[0] for p in dentro)[len(dentro) // 2]
+    fora = px[2, 2]
+    a = max(0.02, min(0.6, (rb - fora[0]) / max(1, 255 - fora[0])))
+    for y in range(max(0, y0 - 2), min(h, y1 + 3)):
+        for x in range(max(0, x0 - 2), min(w, x1 + 3)):
+            r, g, b = px[x, y]
+            px[x, y] = tuple(max(0, min(255, round((c - 255 * a) / (1 - a)))) for c in (r, g, b))
+    print("seleção desfeita", (x0, y0, x1, y1), "a=%.2f" % a)
+    return im
 
 
 def cmd_predio(img, id_, w, h, cores=32):
@@ -57,19 +110,28 @@ def _figuras_ordenadas(im, area_min):
     return [pp.maior_pedaco(pp.recortar(im.crop(c))) for c in caixas]
 
 
-def cmd_casas(img, reino, cores=28):
+def cmd_casas(img, reino, cores=28, inicio=0):
     im = abrir_recortado(img)
     figs = _figuras_ordenadas(im, 0.03)[:3]
     # mesma escala para as três (a porta tem o mesmo tamanho)
     escala = min(min(62 / f.width, 62 / f.height) for f in figs)
     for i, f in enumerate(figs):
         out = pp.pixelizar(f, 64, 64, escala, cores)
-        pp.salvar(out, os.path.join(MAPA, f"casa_{reino}_{i}.png"))
+        pp.salvar(out, os.path.join(MAPA, f"casa_{reino}_{inicio + i}.png"))
 
 
 def cmd_objetos(img, reino, nomes, cores=20):
     im = abrir_recortado(img)
-    figs = _figuras_ordenadas(im, 0.004)[:9]
+    if len(nomes) == 9:
+        # folha 3x3: cada figura vai para a casa da grade onde está o centro dela
+        caixas = sorted(pp.figuras(im, area_min=0.004), key=lambda c: -(c[2] - c[0]) * (c[3] - c[1]))
+        celula = {}
+        for c in caixas:
+            k = (min(2, (c[1] + c[3]) * 3 // (2 * im.height)), min(2, (c[0] + c[2]) * 3 // (2 * im.width)))
+            celula.setdefault(k, c)
+        figs = [pp.maior_pedaco(pp.recortar(im.crop(celula[k]))) for k in sorted(celula)]
+    else:
+        figs = _figuras_ordenadas(im, 0.004)[: max(9, len(nomes))]
     for i, f in enumerate(figs):
         alto = f.height / max(1, f.width) > 1.4
         qw, qh = (TILE, TILE * 2) if alto else (TILE, TILE)
@@ -87,7 +149,21 @@ def cobrir(im, w=1280, h=720):
 
 
 def cmd_tela(img, pasta, id_):
-    im = pp.limpar_aviso(Image.open(img).convert("RGBA"))
+    im = Image.open(img).convert("RGB")
+    # aviso "Encontrando segmentos" do Flow no canto de baixo: pílula cinza-escura.
+    # Acha o retângulo dela e repete ali a pintura que está logo acima.
+    px = im.load()
+    w, h = im.size
+    pts = [(x, y) for y in range(int(h * 0.86), h) for x in range(int(w * 0.72), w)
+           if max(px[x, y]) < 70 and max(px[x, y]) - min(px[x, y]) < 14]
+    if len(pts) > 400:
+        xs = sorted(p[0] for p in pts); ys = sorted(p[1] for p in pts)
+        x0, x1 = xs[len(xs) // 50] - 16, xs[-len(xs) // 50 - 1] + 8
+        y0, y1 = ys[len(ys) // 50] - 6, min(h - 1, ys[-len(ys) // 50 - 1] + 6)
+        if (x1 - x0) * (y1 - y0) < w * h * 0.03:
+            for x in range(max(0, x0), min(w, x1 + 1)):
+                for y in range(max(0, y0), y1 + 1):
+                    px[x, y] = px[x, max(0, y0 - 1 - (y - y0) % 6)]
     destino = os.path.join(RAIZ, "jogo", "arte", pasta)
     os.makedirs(destino, exist_ok=True)
     cobrir(im).save(os.path.join(destino, id_ + ".png"))
@@ -104,7 +180,7 @@ def main():
     if modo == "predio":
         cmd_predio(img, id_, int(a[3]), int(a[4]), int(op.get("cores", 32)))
     elif modo == "casas":
-        cmd_casas(img, id_)
+        cmd_casas(img, id_, inicio=int(op.get("inicio", 0)))
     elif modo == "objetos":
         cmd_objetos(img, id_, a[3:])
     elif modo == "batalha":

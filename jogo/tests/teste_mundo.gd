@@ -129,7 +129,7 @@ func _initialize() -> void:
 	for i in 20: await process_frame
 	assert(cena.mapa.id == "reino_inicial", "não voltou ao reino")
 	# vista da praça e de outras regiões
-	for alvo_vista in [Vector2i(50, 49), Vector2i(62, 58), Vector2i(20, 50), Vector2i(80, 20), Vector2i(59, 29), Vector2i(87, 43), Vector2i(45, 15), Vector2i(55, 42)]:
+	for alvo_vista in [Vector2i(50, 49), Vector2i(62, 58), Vector2i(20, 50), Vector2i(80, 20), Vector2i(59, 29), Vector2i(87, 43), Vector2i(45, 15), Vector2i(55, 42), Vector2i(69, 36)]:
 		cena.pos = alvo_vista
 		cena.pos_vis = Vector2(alvo_vista)
 		cena._revelar()
