@@ -132,7 +132,7 @@ Siga as regras de estilo do jogo. Fundo branco liso, formato quadrado.
 ### glaciomar: Glaciomar
 ```
 Criatura: Glaciomar (Água e Neve), forma 3 de Marévoa.
-Aparência: grande fera marinha azul e branca, juba de ondas que viram gelo, coral rosa, placas de gelo nas patas.
+Aparência: lobo de gelo azul-marinho e branco, crista de cristais de gelo pontiagudos na cabeça e nas costas, cauda azul em forma de chama de água, garras e tornozeleiras de cristal de gelo, olhos turquesa.
 Siga as regras de estilo do jogo. Fundo branco liso, formato quadrado.
 ```
 
@@ -160,21 +160,21 @@ Siga as regras de estilo do jogo. Fundo branco liso, formato quadrado.
 ### granitor: Granitor
 ```
 Criatura: Granitor (Pedra), forma 1.
-Aparência: rinoceronte filhote de pedra cinza-marrom, chifre de marfim, pequenos cristais laranja no dorso, faixas de metal escuro nas patas.
+Aparência: filhote quadrúpede de pedra cinza-escura e marrom, rosto claro com olhos laranja grandes, um cristal laranja grande na testa e outros no dorso, placas de pedra nas patas.
 Siga as regras de estilo do jogo. Fundo branco liso, formato quadrado.
 ```
 
 ### basaltor: Basaltor
 ```
 Criatura: Basaltor (Pedra), forma 2 de Granitor.
-Aparência: rinoceronte de basalto escuro, rachaduras douradas, cristais âmbar grandes nas costas, chifre maior.
+Aparência: fera quadrúpede de basalto escuro mais alta e esguia, peito claro, cristais laranja grandes na cabeça e nas costas, rachaduras de magma laranja nas patas, pequenas pedras flutuando ao redor.
 Siga as regras de estilo do jogo. Fundo branco liso, formato quadrado.
 ```
 
 ### monturrak: Monturrak
 ```
 Criatura: Monturrak (Pedra e Pântano), forma 3 de Granitor.
-Aparência: rinoceronte-colosso de pedra coberto de musgo verde, cristais verdes e âmbar nas costas, dois chifres, cogumelos pequenos no dorso.
+Aparência: golem colossal de pedra escura em pé sobre duas pernas, braços enormes de rocha, rachaduras de magma laranja pelo corpo, cristais laranja nos ombros e na cabeça, pequenas pedras flutuando ao redor.
 Siga as regras de estilo do jogo. Fundo branco liso, formato quadrado.
 ```
 

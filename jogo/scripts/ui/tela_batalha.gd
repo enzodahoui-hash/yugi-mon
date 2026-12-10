@@ -50,6 +50,9 @@ var carta_nome: Label
 var carta_custo: Label
 var carta_texto: Label
 var carta_rar: Label
+var carta_vis: CartaVisual
+var zoom_carta: CartaVisual
+var _carta_mostrada := "-"
 var btn_usar: Button
 var btn_descartar: Button
 var deck_lbl: Label
@@ -264,14 +267,27 @@ func _montar_batalha() -> void:
 
 	# carta
 	carta_painel = PanelContainer.new()
-	carta_painel.custom_minimum_size = Vector2(300, 136)
+	carta_painel.custom_minimum_size = Vector2(330, 136)
 	h.add_child(carta_painel)
+	var hcarta := HBoxContainer.new()
+	hcarta.add_theme_constant_override("separation", 10)
+	carta_painel.add_child(hcarta)
+	var suporte := Control.new()
+	suporte.custom_minimum_size = Vector2(80, 120)
+	hcarta.add_child(suporte)
+	carta_vis = CartaVisual.new()
+	carta_vis.size = Vector2(80, 120)
+	carta_vis.virada = true
+	carta_vis.mouse_entered.connect(_mostrar_zoom_carta.bind(true))
+	carta_vis.mouse_exited.connect(_mostrar_zoom_carta.bind(false))
+	suporte.add_child(carta_vis)
 	var vc := VBoxContainer.new()
 	vc.add_theme_constant_override("separation", 2)
-	carta_painel.add_child(vc)
+	vc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hcarta.add_child(vc)
 	var hc := HBoxContainer.new()
 	vc.add_child(hc)
-	carta_nome = Tema.label("", 18, Tema.OURO, true)
+	carta_nome = Tema.label("", 16, Tema.OURO, true)
 	carta_nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hc.add_child(carta_nome)
 	carta_custo = Tema.label("", 18, Color.WHITE)
@@ -279,9 +295,9 @@ func _montar_batalha() -> void:
 	hc.add_child(carta_custo)
 	carta_rar = Tema.label("", 12, Tema.TEXTO_SUAVE)
 	vc.add_child(carta_rar)
-	carta_texto = Tema.label("", 14)
+	carta_texto = Tema.label("", 13)
 	carta_texto.autowrap_mode = TextServer.AUTOWRAP_WORD
-	carta_texto.custom_minimum_size = Vector2(268, 0)
+	carta_texto.custom_minimum_size = Vector2(214, 0)
 	vc.add_child(carta_texto)
 
 	var vb := VBoxContainer.new()
@@ -308,7 +324,7 @@ func _montar_batalha() -> void:
 	vg.add_child(aviso)
 
 	caixa_troca = VBoxContainer.new()
-	caixa_troca.custom_minimum_size = Vector2(230, 0)
+	caixa_troca.custom_minimum_size = Vector2(190, 0)
 	h.add_child(caixa_troca)
 
 	sobreposicao = Control.new()
@@ -574,6 +590,17 @@ func _atualizar() -> void:
 
 	var c := batalha.carta()
 	var rar_cor := {"comum": Color("#b8b2d6"), "incomum": Color("#6fd6a6"), "rara": Color("#5aa8ff"), "epica": Color("#c77dff")}
+	var cid: String = batalha.carta_atual
+	if cid != _carta_mostrada:
+		_carta_mostrada = cid
+		carta_vis.carta_id = cid
+		if cid != "":
+			carta_vis.virar_para_frente()
+		else:
+			carta_vis.virada = true
+	carta_vis.apagada = cid == "" or batalha.carta_usada_no_turno
+	if zoom_carta and zoom_carta.visible:
+		zoom_carta.carta_id = cid
 	if c.is_empty():
 		carta_nome.text = "Deck vazio"
 		carta_custo.text = ""
@@ -779,3 +806,21 @@ func _buffs(m: Mistico) -> String:
 func _process(_dt: float) -> void:
 	if _cenario_cv and is_instance_valid(_cenario_cv) and _cenario_cv.is_visible_in_tree():
 		_cenario_cv.queue_redraw()
+
+
+## Carta grande ao passar o mouse sobre a carta pequena.
+func _mostrar_zoom_carta(mostrar: bool) -> void:
+	if zoom_carta == null:
+		zoom_carta = CartaVisual.new()
+		zoom_carta.size = Vector2(240, 360)
+		zoom_carta.position = Vector2(20, 190)
+		zoom_carta.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		zoom_carta.z_index = 20
+		tela.add_child(zoom_carta)
+	zoom_carta.visible = mostrar and batalha != null and batalha.carta_atual != ""
+	if zoom_carta.visible:
+		zoom_carta.carta_id = batalha.carta_atual
+		zoom_carta.apagada = batalha.carta_usada_no_turno
+		zoom_carta.scale = Vector2(0.9, 0.9)
+		zoom_carta.pivot_offset = Vector2(0, zoom_carta.size.y)
+		create_tween().tween_property(zoom_carta, "scale", Vector2.ONE, 0.12)

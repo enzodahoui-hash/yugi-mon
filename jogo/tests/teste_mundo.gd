@@ -90,6 +90,16 @@ func _initialize() -> void:
 		c.queue_free()
 	cena.bloqueado = false
 	for i in 5: await process_frame
+	cena.jogador.inventario.adicionar("reviver", 2)
+	cena.jogador.inventario.adicionar("erva_cura", 3)
+	cena.jogador.inventario.adicionar("pedra_universal")
+	cena.abrir_mochila()
+	for i in 20: await process_frame
+	await _print("mundo_mochila")
+	for c in cena.camada_modal.get_children():
+		c.queue_free()
+	cena.bloqueado = false
+	for i in 5: await process_frame
 
 	# entra na casa pela porta e volta
 	var porta: Dictionary = cena.mapa.porta_em(Vector2i(45, 39))

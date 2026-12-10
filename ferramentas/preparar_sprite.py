@@ -7,6 +7,7 @@ em jogo/arte/criaturas/<id>.png.
 
 Uso: python3 ferramentas/preparar_sprite.py <imagem> <id_especie> [tamanho=512] [--buracos]
 --buracos também apaga áreas brancas fechadas (entre pernas, sob asas).
+--buracos-abaixo=0.6 faz o mesmo só na parte de baixo (preserva o branco dos olhos).
 """
 import sys
 from collections import deque
@@ -46,7 +47,7 @@ def remover_fundo(im, tol=38):
     im.putalpha(ImageChops.darker(mask, im.getchannel("A")))
     return im
 
-def remover_buracos(im, tol=38, minimo=120):
+def remover_buracos(im, tol=38, minimo=120, so_abaixo=0.0):
     """Remove áreas brancas fechadas (ex.: fundo entre as pernas) maiores que 'minimo' px.
     Use só em criaturas sem partes brancas grandes no corpo (opção --buracos)."""
     im = im.convert("RGBA")
@@ -70,23 +71,29 @@ def remover_buracos(im, tol=38, minimo=120):
                     if 0 <= nx < w and 0 <= ny < h and not visto[ny * w + nx] and claro(px[nx, ny]):
                         visto[ny * w + nx] = 1
                         fila.append((nx, ny))
-            if len(comp) >= minimo:
+            cy = sum(p[1] for p in comp) / len(comp)
+            if len(comp) >= minimo and cy >= h * so_abaixo:
                 for x, y in comp:
                     px[x, y] = (0, 0, 0, 0)
     return im
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    buracos = "--buracos" in sys.argv
+    buracos = "--buracos" in sys.argv or any(a.startswith("--buracos-abaixo=") for a in sys.argv)
+    so_abaixo = 0.0
+    for a in sys.argv:
+        if a.startswith("--buracos-abaixo="):
+            so_abaixo = float(a.split("=")[1])
     origem, id_esp = args[0], args[1]
     tam = int(args[2]) if len(args) > 2 else 512
     im = Image.open(origem)
     # amplia antes de remover o fundo para uma borda mais limpa
-    if im.width < tam:
-        im = im.resize((tam, tam), Image.LANCZOS)
+    if max(im.size) < tam:
+        f = tam / max(im.size)
+        im = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS)
     im = remover_fundo(im)
     if buracos:
-        im = remover_buracos(im)
+        im = remover_buracos(im, so_abaixo=so_abaixo)
     caixa = im.getbbox()
     if caixa:
         im = im.crop(caixa)

@@ -106,3 +106,35 @@ static func etiqueta_elemento(el: String) -> PanelContainer:
 	var l := label(Dados.nome_elemento(el), 14, Color("#16122a"))
 	p.add_child(l)
 	return p
+
+
+## Ícone de um item (arte/itens/<id>.png). Sem arte: círculo colorido com a inicial.
+static func icone_item(id: String, tam := 40) -> Control:
+	var p := "res://arte/itens/%s.png" % id
+	if not ResourceLoader.exists(p):
+		# pedras/fragmentos de elemento usam a cor do elemento
+		var base := id
+		for pre in ["pedra_", "frag_"]:
+			if id.begins_with(pre):
+				base = id.substr(pre.length())
+				if ResourceLoader.exists("res://arte/itens/pedra_universal.png") and pre == "pedra_" and base == "universal":
+					p = "res://arte/itens/pedra_universal.png"
+	if ResourceLoader.exists(p):
+		var t := TextureRect.new()
+		t.texture = load(p)
+		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		t.custom_minimum_size = Vector2(tam, tam)
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		return t
+	var el := id.get_slice("_", id.get_slice_count("_") - 1)
+	var cor := cor_elemento(el) if ["fogo", "agua", "floresta", "neve", "pantano", "vento", "pedra"].has(el) else Color("#8a7fc0")
+	var c := PanelContainer.new()
+	c.custom_minimum_size = Vector2(tam, tam)
+	c.add_theme_stylebox_override("panel", caixa(cor, tam / 2, cor.lightened(0.4), 2, 0))
+	var l := label(id.substr(0, 1).to_upper(), int(tam * 0.45), Color.WHITE, true)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	c.add_child(l)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return c

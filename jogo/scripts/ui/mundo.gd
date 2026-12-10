@@ -1108,14 +1108,72 @@ func abrir_diario() -> void:
 func abrir_mochila() -> void:
 	if bloqueado:
 		return
-	var linhas: Array = ["Aço Negro: %d   ·   Essência Arcana: %d" % [jogador.inventario.aco_negro, jogador.inventario.essencia_arcana], ""]
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var fundo := ColorRect.new()
+	fundo.color = Color(0, 0, 0, 0.6)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.add_child(fundo)
+	var p := PanelContainer.new()
+	p.position = Vector2(160, 60)
+	p.size = Vector2(960, 600)
+	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 18, Tema.OURO, 2, 22))
+	raiz.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	p.add_child(v)
+	var topo := HBoxContainer.new()
+	topo.add_theme_constant_override("separation", 10)
+	v.add_child(topo)
+	var titulo := Tema.label("Mochila", 30, Tema.OURO, true)
+	titulo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	topo.add_child(titulo)
+	topo.add_child(Tema.icone_item("aco_negro", 32))
+	topo.add_child(Tema.label("%d" % jogador.inventario.aco_negro, 20, Color("#9fe3ff")))
+	topo.add_child(Tema.icone_item("po_arcano", 32))
+	topo.add_child(Tema.label("Essência %d" % jogador.inventario.essencia_arcana, 20, Color("#d6b8ff")))
+	# itens em grade
+	var grade := GridContainer.new()
+	grade.columns = 4
+	grade.add_theme_constant_override("h_separation", 10)
+	grade.add_theme_constant_override("v_separation", 10)
+	v.add_child(grade)
 	var ids: Array = jogador.inventario.itens.keys()
 	ids.sort()
 	for it in ids:
-		linhas.append("%s  ×%d" % [_nome_item(it), jogador.inventario.itens[it]])
-	linhas.append("")
-	linhas.append("Deck (%d cartas): %s" % [jogador.deck.size(), ", ".join(jogador.deck.map(func(c): return Dados.cartas[c].nome))])
-	_abrir_modal(_painel_texto("Mochila", linhas))
+		if int(jogador.inventario.itens[it]) <= 0:
+			continue
+		var slot := PanelContainer.new()
+		slot.custom_minimum_size = Vector2(218, 64)
+		slot.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL_2, 12, Tema.BORDA, 1, 8))
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 8)
+		slot.add_child(h)
+		h.add_child(Tema.icone_item(it, 46))
+		var vv := VBoxContainer.new()
+		vv.add_theme_constant_override("separation", 0)
+		h.add_child(vv)
+		vv.add_child(Tema.label(_nome_item(it), 15))
+		vv.add_child(Tema.label("×%d" % jogador.inventario.itens[it], 15, Tema.OURO))
+		grade.add_child(slot)
+	if grade.get_child_count() == 0:
+		v.add_child(Tema.label("Nenhum item ainda. Gire pontos de coleta e minere na pedreira!", 16, Tema.TEXTO_SUAVE))
+	# deck
+	v.add_child(Tema.label("Deck (%d cartas)" % jogador.deck.size(), 20, Tema.OURO, true))
+	var cartas := HBoxContainer.new()
+	cartas.add_theme_constant_override("separation", 8)
+	v.add_child(cartas)
+	for cid in jogador.deck:
+		var sup := Control.new()
+		sup.custom_minimum_size = Vector2(100, 150)
+		var cv := CartaVisual.new()
+		cv.size = Vector2(100, 150)
+		cv.carta_id = cid
+		cv.tooltip_text = "%s (%d de mana)\n%s" % [Dados.cartas[cid].nome, Dados.cartas[cid].custo, Dados.cartas[cid].texto]
+		sup.add_child(cv)
+		cartas.add_child(sup)
+	v.add_child(Tema.label("[Esc] fechar", 14, Tema.TEXTO_SUAVE))
+	_abrir_modal(raiz)
 
 
 func abrir_loja() -> void:
@@ -1141,14 +1199,19 @@ func abrir_loja() -> void:
 	var lista := VBoxContainer.new()
 	lista.add_theme_constant_override("separation", 8)
 	v.add_child(lista)
+	var hs := HBoxContainer.new()
+	v.add_child(hs)
+	hs.add_child(Tema.icone_item("aco_negro", 30))
+	saldo.reparent(hs)
 	var atualizar := func(): saldo.text = "Seu Aço Negro: %d" % jogador.inventario.aco_negro
 	atualizar.call()
 	for it in mapa.loja:
 		var preco := int(mapa.loja[it])
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 14)
+		h.add_child(Tema.icone_item(it, 44))
 		var nome := Tema.label(_nome_item(it), 19)
-		nome.custom_minimum_size = Vector2(260, 0)
+		nome.custom_minimum_size = Vector2(220, 0)
 		h.add_child(nome)
 		var desc := Tema.label("tem ×%d" % jogador.inventario.quantidade(it), 15, Tema.TEXTO_SUAVE)
 		desc.custom_minimum_size = Vector2(110, 0)
