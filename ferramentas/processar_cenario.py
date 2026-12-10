@@ -154,16 +154,17 @@ def cmd_tela(img, pasta, id_):
     # Acha o retângulo dela e repete ali a pintura que está logo acima.
     px = im.load()
     w, h = im.size
-    pts = [(x, y) for y in range(int(h * 0.86), h) for x in range(int(w * 0.72), w)
-           if max(px[x, y]) < 70 and max(px[x, y]) - min(px[x, y]) < 14]
-    if len(pts) > 400:
-        xs = sorted(p[0] for p in pts); ys = sorted(p[1] for p in pts)
-        x0, x1 = xs[len(xs) // 50] - 16, xs[-len(xs) // 50 - 1] + 8
-        y0, y1 = ys[len(ys) // 50] - 6, min(h - 1, ys[-len(ys) // 50 - 1] + 6)
-        if (x1 - x0) * (y1 - y0) < w * h * 0.03:
-            for x in range(max(0, x0), min(w, x1 + 1)):
-                for y in range(max(0, y0), y1 + 1):
-                    px[x, y] = px[x, max(0, y0 - 1 - (y - y0) % 6)]
+    # O aviso fica sempre no mesmo canto da tela do Flow (embaixo, à direita), com cerca
+    # de 210 x 34 px. Se ali houver bastante cinza-escuro neutro, cobre esse canto com o
+    # reflexo da pintura logo acima.
+    escuro = lambda p: max(p) < 85 and max(p) - min(p) < 16
+    x0, y0 = max(0, w - 252), max(0, h - 64)
+    n = sum(1 for y in range(y0, h) for x in range(x0, w) if escuro(px[x, y]))
+    if n > (w - x0) * (h - y0) * 0.18:
+        for x in range(x0, w):
+            for y in range(y0, h):
+                px[x, y] = px[x, max(0, 2 * y0 - y - 1)]
+        print("aviso do Flow coberto")
     destino = os.path.join(RAIZ, "jogo", "arte", pasta)
     os.makedirs(destino, exist_ok=True)
     cobrir(im).save(os.path.join(destino, id_ + ".png"))
