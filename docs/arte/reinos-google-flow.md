@@ -236,6 +236,20 @@ Composition (fixed, the game places the creatures on top): the horizon line sits
 
 Formato: **16:9** · Arquivo: `batalha_fogo.png`
 
+### 6. Vista do reino em 3D (anexe a arte conceitual, a escola e as casas)
+
+```
+Use the attached images as the exact designs: the reference of Brasaria, its magic school (School of the Eternal Flame) and its houses. Keep every building identical in shape, colors and materials.
+
+A 3D isometric diorama of Pyre Heights, the capital of the kingdom of Brasaria, seen from above at a 3/4 angle like a miniature model on a floating square island of land. The School of the Eternal Flame stands at the top center as the biggest landmark, with a wide plaza and a staircase in front of it. A clear main road runs from the bottom edge of the island up to the school, and a second road crosses it left to right. Eight to twelve of the attached houses line the roads in small neighborhoods, with gardens, fences and the kingdom's props between them: a lit bronze brazier, an ember lantern on a post, a volcanic rock, a small glowing lava crack in the ground seen from above, a barrel of coal, a small salamander statue. Natural features of the kingdom fill the corners: the terraced city climbing the slope of a volcano, with the school on the summit. Look: a volcanic city built on terraces of dark basalt, red and orange clay tile roofs, ember lanterns, bronze details, lava rivers in the distance. Palette: basalt #2E2A2F, warm stone #5A3A32, roof tile red #B8452E, orange #E87A2C, ember gold #F4C45A, wood #8C5A3C, warm light #FFE3A3.
+
+Style: stylized low-poly 3D game diorama like a cozy strategy game, soft studio lighting from the top left, gentle ambient occlusion, clean cartoon materials with the same bright colors as the reference, crisp readable shapes, tilt-shift miniature feel, the island edges show layers of soil and rock. Plain soft dark blue background around the island.
+
+No text, no labels, no UI, no characters, no creatures, no logo, no watermark.
+```
+
+Formato: **16:9** · Arquivo: `vista_fogo.png`
+
 ---
 
 ## Reino de Maréolis  (elemento: agua)
@@ -340,6 +354,20 @@ Composition (fixed, the game places the creatures on top): the horizon line sits
 ```
 
 Formato: **16:9** · Arquivo: `batalha_agua.png`
+
+### 6. Vista do reino em 3D (anexe a arte conceitual, a escola e as casas)
+
+```
+Use the attached images as the exact designs: the reference of Mareolis, its magic school (Academy of the Tides) and its houses. Keep every building identical in shape, colors and materials.
+
+A 3D isometric diorama of Sky Harbor, the capital of the kingdom of Mareolis, seen from above at a 3/4 angle like a miniature model on a floating square island of land. The Academy of the Tides stands at the top center as the biggest landmark, with a wide plaza and a staircase in front of it. A clear main road runs from the bottom edge of the island up to the school, and a second road crosses it left to right. Eight to twelve of the attached houses line the roads in small neighborhoods, with gardens, fences and the kingdom's props between them: a seashell lantern on a post, a rowboat seen from above, a pile of nets and buoys, a seashell fountain, pink coral, a wet treasure chest. Natural features of the kingdom fill the corners: the canal city seen from the top of the harbor, with the academy on a central island. Look: a city of canals and bridges, white marble, turquoise dome roofs, coral and seashell details, boat sails. Palette: marble #F2EEE6, turquoise #2FA7B8, deep blue #1C5D8C, light water #7FD6E0, coral #F08C7A, golden sand #D9B26A, shadow #3B3F5A.
+
+Style: stylized low-poly 3D game diorama like a cozy strategy game, soft studio lighting from the top left, gentle ambient occlusion, clean cartoon materials with the same bright colors as the reference, crisp readable shapes, tilt-shift miniature feel, the island edges show layers of soil and rock. Plain soft dark blue background around the island.
+
+No text, no labels, no UI, no characters, no creatures, no logo, no watermark.
+```
+
+Formato: **16:9** · Arquivo: `vista_agua.png`
 
 ---
 
@@ -446,6 +474,20 @@ Composition (fixed, the game places the creatures on top): the horizon line sits
 
 Formato: **16:9** · Arquivo: `batalha_floresta.png`
 
+### 6. Vista do reino em 3D (anexe a arte conceitual, a escola e as casas)
+
+```
+Use the attached images as the exact designs: the reference of Silvania, its magic school (College of the Ancient Oak) and its houses. Keep every building identical in shape, colors and materials.
+
+A 3D isometric diorama of Rootvale, the capital of the kingdom of Silvania, seen from above at a 3/4 angle like a miniature model on a floating square island of land. The College of the Ancient Oak stands at the top center as the biggest landmark, with a wide plaza and a staircase in front of it. A clear main road runs from the bottom edge of the island up to the school, and a second road crosses it left to right. Eight to twelve of the attached houses line the roads in small neighborhoods, with gardens, fences and the kingdom's props between them: a giant red mushroom, a fallen mossy log, a tree stump, a firefly lantern, a berry bush, a mossy rock. Natural features of the kingdom fill the corners: colossal trees holding houses and bridges, with the college inside the largest oak. Look: a village among giant trees, wooden houses with leaf and moss roofs, rope bridges, big mushrooms, firefly lanterns. Palette: dark leaf #3E6B3A, leaf #6FAE5F, sprout #A7D46F, wood #7A5234, trunk #4A3426, firefly light #E8D48A, mushroom red #C9645A.
+
+Style: stylized low-poly 3D game diorama like a cozy strategy game, soft studio lighting from the top left, gentle ambient occlusion, clean cartoon materials with the same bright colors as the reference, crisp readable shapes, tilt-shift miniature feel, the island edges show layers of soil and rock. Plain soft dark blue background around the island.
+
+No text, no labels, no UI, no characters, no creatures, no logo, no watermark.
+```
+
+Formato: **16:9** · Arquivo: `vista_floresta.png`
+
 ---
 
 ## Reino de Nevália  (elemento: neve)
@@ -550,6 +592,20 @@ Composition (fixed, the game places the creatures on top): the horizon line sits
 ```
 
 Formato: **16:9** · Arquivo: `batalha_neve.png`
+
+### 6. Vista do reino em 3D (anexe a arte conceitual, a escola e as casas)
+
+```
+Use the attached images as the exact designs: the reference of Nevalia, its magic school (Institute of the Frozen Aurora) and its houses. Keep every building identical in shape, colors and materials.
+
+A 3D isometric diorama of High Frost, the capital of the kingdom of Nevalia, seen from above at a 3/4 angle like a miniature model on a floating square island of land. The Institute of the Frozen Aurora stands at the top center as the biggest landmark, with a wide plaza and a staircase in front of it. A clear main road runs from the bottom edge of the island up to the school, and a second road crosses it left to right. Eight to twelve of the attached houses line the roads in small neighborhoods, with gardens, fences and the kingdom's props between them: a snowman, a snowy pine tree, a large ice crystal, a sled, an ice lantern, a woodpile. Natural features of the kingdom fill the corners: a snowy city in a valley between mountains, with the institute's crystal towers. Look: a city of blue-gray stone, steep snow-covered roofs, blue ice crystals, smoking chimneys, an aurora in the sky. Palette: snow #EEF4FA, snow shadow #C9D6E6, cold stone #7E93B0, dark stone #4A5A78, ice crystal #6FD0F0, wood #9E5A3A, lit window #F2C66B.
+
+Style: stylized low-poly 3D game diorama like a cozy strategy game, soft studio lighting from the top left, gentle ambient occlusion, clean cartoon materials with the same bright colors as the reference, crisp readable shapes, tilt-shift miniature feel, the island edges show layers of soil and rock. Plain soft dark blue background around the island.
+
+No text, no labels, no UI, no characters, no creatures, no logo, no watermark.
+```
+
+Formato: **16:9** · Arquivo: `vista_neve.png`
 
 ---
 
@@ -656,6 +712,20 @@ Composition (fixed, the game places the creatures on top): the horizon line sits
 
 Formato: **16:9** · Arquivo: `batalha_pantano.png`
 
+### 6. Vista do reino em 3D (anexe a arte conceitual, a escola e as casas)
+
+```
+Use the attached images as the exact designs: the reference of Brumavia, its magic school (School of the Mists) and its houses. Keep every building identical in shape, colors and materials.
+
+A 3D isometric diorama of Deepmire, the capital of the kingdom of Brumavia, seen from above at a 3/4 angle like a miniature model on a floating square island of land. The School of the Mists stands at the top center as the biggest landmark, with a wide plaza and a staircase in front of it. A clear main road runs from the bottom edge of the island up to the school, and a second road crosses it left to right. Eight to twelve of the attached houses line the roads in small neighborhoods, with gardens, fences and the kingdom's props between them: a green lantern on a crooked post, a log canoe, a large water lily, a stump with mushrooms, a bubbling cauldron, a clump of reeds. Natural features of the kingdom fill the corners: a stilt village in the middle of the swamp, with the school on a giant root. Look: a village on stilts, dark wood, straw and reed roofs, low mist, green firefly lanterns, mangrove roots. Palette: shadow #2C3A2F, moss #4F5F35, mud #6B7A45, reed #8A9A5A, dark wood #5A4430, green glow #B6E36A, purple flower #7A6A9A.
+
+Style: stylized low-poly 3D game diorama like a cozy strategy game, soft studio lighting from the top left, gentle ambient occlusion, clean cartoon materials with the same bright colors as the reference, crisp readable shapes, tilt-shift miniature feel, the island edges show layers of soil and rock. Plain soft dark blue background around the island.
+
+No text, no labels, no UI, no characters, no creatures, no logo, no watermark.
+```
+
+Formato: **16:9** · Arquivo: `vista_pantano.png`
+
 ---
 
 ## Reino de Aerília  (elemento: vento)
@@ -761,6 +831,20 @@ Composition (fixed, the game places the creatures on top): the horizon line sits
 
 Formato: **16:9** · Arquivo: `batalha_vento.png`
 
+### 6. Vista do reino em 3D (anexe a arte conceitual, a escola e as casas)
+
+```
+Use the attached images as the exact designs: the reference of Aerilia, its magic school (Academy of the High Winds) and its houses. Keep every building identical in shape, colors and materials.
+
+A 3D isometric diorama of High Sky, the capital of the kingdom of Aerilia, seen from above at a 3/4 angle like a miniature model on a floating square island of land. The Academy of the High Winds stands at the top center as the biggest landmark, with a wide plaza and a staircase in front of it. A clear main road runs from the bottom edge of the island up to the school, and a second road crosses it left to right. Eight to twelve of the attached houses line the roads in small neighborhoods, with gardens, fences and the kingdom's props between them: a small windmill, a weather vane, a kite tied to a post, a colorful pennant, a small tethered balloon, a light stone. Natural features of the kingdom fill the corners: plateaus linked by bridges, with the academy of towers and sails on the highest one. Look: a city on high plateaus above the clouds, windmills, cloth sails, rope bridges, light stone, colorful pennants. Palette: light stone #F3F0E6, sky #BFD9F0, blue #5E8FC8, tall grass #8CC07A, sail cloth #E8E2C8, wood #A07A50, banner yellow #F2B84B.
+
+Style: stylized low-poly 3D game diorama like a cozy strategy game, soft studio lighting from the top left, gentle ambient occlusion, clean cartoon materials with the same bright colors as the reference, crisp readable shapes, tilt-shift miniature feel, the island edges show layers of soil and rock. Plain soft dark blue background around the island.
+
+No text, no labels, no UI, no characters, no creatures, no logo, no watermark.
+```
+
+Formato: **16:9** · Arquivo: `vista_vento.png`
+
 ---
 
 ## Reino de Durmont  (elemento: pedra)
@@ -865,5 +949,19 @@ Composition (fixed, the game places the creatures on top): the horizon line sits
 ```
 
 Formato: **16:9** · Arquivo: `batalha_pedra.png`
+
+### 6. Vista do reino em 3D (anexe a arte conceitual, a escola e as casas)
+
+```
+Use the attached images as the exact designs: the reference of Durmont, its magic school (Forge of Runes) and its houses. Keep every building identical in shape, colors and materials.
+
+A 3D isometric diorama of Mother Forge, the capital of the kingdom of Durmont, seen from above at a 3/4 angle like a miniature model on a floating square island of land. The Forge of Runes stands at the top center as the biggest landmark, with a wide plaza and a staircase in front of it. A clear main road runs from the bottom edge of the island up to the school, and a second road crosses it left to right. Eight to twelve of the attached houses line the roads in small neighborhoods, with gardens, fences and the kingdom's props between them: a mine cart with ore, a pillar with a golden rune, an anvil, a pile of stones, a blue crystal, a barrel. Natural features of the kingdom fill the corners: the city carved into the mountain, with the forge of runes at the heart of the rock. Look: a city carved into a mountain, stone pillars, massive doors, carved golden runes, forges and ore rails. Palette: stone #6A5F58, light stone #8A7A68, shadow #3E3634, rune gold #C9A24A, forge orange #B86A3A, blue ore #4F6A7A, dust #E8D8B8.
+
+Style: stylized low-poly 3D game diorama like a cozy strategy game, soft studio lighting from the top left, gentle ambient occlusion, clean cartoon materials with the same bright colors as the reference, crisp readable shapes, tilt-shift miniature feel, the island edges show layers of soil and rock. Plain soft dark blue background around the island.
+
+No text, no labels, no UI, no characters, no creatures, no logo, no watermark.
+```
+
+Formato: **16:9** · Arquivo: `vista_pedra.png`
 
 ---

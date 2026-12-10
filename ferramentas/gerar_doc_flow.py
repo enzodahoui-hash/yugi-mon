@@ -225,6 +225,27 @@ def kingdom(k):
         "Style: clean cartoon/anime fantasy background painting, cel shading with at most "
         "three tones per color, soft outlines, vivid colors, no photorealism.\n\n" + BATTLE))
     out.append(f"Formato: **16:9** · Arquivo: `batalha_{id_}.png`\n")
+    out.append("### 6. Vista do reino em 3D (anexe a arte conceitual, a escola e as casas)\n")
+    out.append(bloco(
+        f"Use the attached images as the exact designs: the reference of {nome}, its magic "
+        f"school ({school}) and its houses. Keep every building identical in shape, colors and "
+        "materials.\n\n"
+        f"A 3D isometric diorama of {capital}, the capital of the kingdom of {nome}, seen from "
+        "above at a 3/4 angle like a miniature model on a floating square island of land. "
+        f"The {school} stands at the top center as the biggest landmark, with a wide plaza "
+        "and a staircase in front of it. A clear main road runs from the bottom edge of the "
+        "island up to the school, and a second road crosses it left to right. Eight to twelve "
+        "of the attached houses line the roads in small neighborhoods, with gardens, fences "
+        "and the kingdom's props between them: "
+        + ", ".join(props[:6]) + f". Natural features of the kingdom fill the corners: {concept}. "
+        f"Look: {look}. Palette: {pal}.\n\n"
+        "Style: stylized low-poly 3D game diorama like a cozy strategy game, soft studio "
+        "lighting from the top left, gentle ambient occlusion, clean cartoon materials with "
+        "the same bright colors as the reference, crisp readable shapes, tilt-shift miniature "
+        "feel, the island edges show layers of soil and rock. Plain soft dark blue background "
+        "around the island.\n\n"
+        "No text, no labels, no UI, no characters, no creatures, no logo, no watermark."))
+    out.append(f"Formato: **16:9** · Arquivo: `vista_{id_}.png`\n")
     return "\n".join(out)
 
 
