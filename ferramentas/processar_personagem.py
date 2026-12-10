@@ -73,6 +73,8 @@ def limpar_aviso(im):
     for y in range(y0, y1):
         for x in range(x0, x1):
             r, g, b = px[x, y]
+            # o que estava embaixo do balão se perdeu; marrons e peles (mais vermelho
+            # que verde) ficam, o resto do balão vira fundo
             if g >= r - 4:
                 px[x, y] = (0, 255, 0)
     return im
