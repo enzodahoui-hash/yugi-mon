@@ -17,6 +17,10 @@ Jogo 2D de mundo aberto feito em **Godot 4.5**. Você é um aprendiz de mago que
 1. Instale o [Godot 4.5](https://godotengine.org/download) (versão padrão, não a ".NET").
 2. No Godot, clique em **Importar** e escolha `jogo/project.godot`.
 3. Aperte **F5**: escolha 3 Místicos, batalhe usando golpes e cartas e tente capturar.
+4. Para ver a tela da criatura: abra `scenes/criatura.tscn` e aperte **F6**.
+
+![Batalha](jogo/prints/prints_batalha.png)
+![Tela da criatura](jogo/prints/criatura_outra.png)
 
 ## Testes
 ```
@@ -24,4 +28,5 @@ cd jogo
 godot --headless --path . --script res://tests/teste_batalha.gd
 godot --headless --path . --script res://tests/teste_sistemas.gd
 godot --headless --path . --script res://tests/teste_tela.gd
+godot --headless --path . --script res://tests/teste_tela_criatura.gd
 ```

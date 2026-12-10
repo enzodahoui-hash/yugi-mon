@@ -26,7 +26,7 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 
 ## Fase 2: telas
 - 🔨 Tela de batalha (versão com arte temporária pronta)
-- ⬜ Tela de detalhes da criatura (GDD 12.2)
+- ✅ Tela de detalhes da criatura (GDD 12.2): arco de nível, PM, IV, Fortalecer, Evoluir, companheiro, estatísticas
 - ⬜ Estábulo e coleção (filtros por elemento, PM e IV)
 - ⬜ Montagem de deck e álbum de cartas
 - ⬜ Bestiário
