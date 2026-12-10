@@ -200,11 +200,41 @@ def cmd_referencia(img, id_):
                         os.path.join(PASTA_PERS, f"{id_}_{nome}.png"))
 
 
+def maior_pedaco(im, alfa_min=60):
+    """Mantém só o maior pedaço conectado (a figura): some com restos de moldura,
+    avisos e etiquetas de prints de tela."""
+    w, h = im.size
+    px = im.load()
+    visto = bytearray(w * h)
+    melhor = []
+    for y0 in range(h):
+        for x0 in range(w):
+            if visto[y0 * w + x0] or px[x0, y0][3] < alfa_min:
+                continue
+            pts, fila = [], deque([(x0, y0)])
+            visto[y0 * w + x0] = 1
+            while fila:
+                x, y = fila.popleft()
+                pts.append((x, y))
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < w and 0 <= ny < h and not visto[ny * w + nx] and px[nx, ny][3] >= alfa_min:
+                        visto[ny * w + nx] = 1
+                        fila.append((nx, ny))
+            if len(pts) > len(melhor):
+                melhor = pts
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    o = out.load()
+    for x, y in melhor:
+        o[x, y] = px[x, y]
+    return out
+
+
 def cmd_retratos(img, id_, exps):
     im = Image.open(img).convert("RGBA")
     cels = [c for linha in grade(im, 2, 2) for c in linha]
     for exp, cel in zip(exps, cels):
-        cel = recortar(remover_verde(cel))
+        cel = recortar(maior_pedaco(remover_verde(cel)))
         lado = max(cel.size)
         q = Image.new("RGBA", (lado, lado), (0, 0, 0, 0))
         q.paste(cel, ((lado - cel.width) // 2, lado - cel.height))

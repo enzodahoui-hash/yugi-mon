@@ -1011,8 +1011,12 @@ func _retrato_de(nome: String, exp: String) -> Texture2D:
 		return null
 	var e := exp if exp != "" else "neutro"
 	if nome == jogador.nome:
-		var t := Pele.textura(jogador.caminho_retrato(e), jogador.tom_pele)
-		return t if t else Pele.textura(jogador.caminho_retrato("neutro"), jogador.tom_pele)
+		# se faltar a expressão pedida, usa outra que exista
+		for tentativa in [e, "neutro", "feliz", "determinado", "surpreso"]:
+			var t := Pele.textura(jogador.caminho_retrato(tentativa), jogador.tom_pele)
+			if t:
+				return t
+		return null
 	var id: String = {"Ozne": "ozne", "???": "ozne"}.get(nome, nome.to_lower().replace(" ", "_"))
 	var cam := "res://arte/personagens/%s_%s.png" % [id, e]
 	if not ResourceLoader.exists(cam):
