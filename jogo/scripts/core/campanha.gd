@@ -49,3 +49,62 @@ static func sortear_especie(especies_area: Array, nivel_jogador: int, percepcao:
 		if r <= 0.0:
 			return id
 	return especies_area[-1]
+
+
+## Cria um selvagem com força ajustada ao tamanho do time (balanceado para 3 contra 1).
+static func criar_selvagem(id: String, nivel: int, tamanho_time: int, rng: RandomNumberGenerator) -> Mistico:
+	var cfg: Dictionary = Dados.config_cartas.selvagem
+	var f := clampf(tamanho_time / 3.0, 0.34, 1.0)
+	var mh := 1.0 + (float(cfg.mult_hp) - 1.0) * f
+	var ma := 1.0 + (float(cfg.mult_atk) - 1.0) * f
+	return Mistico.criar(id, nivel, rng, null, mh, ma)
+
+
+## Aplica o resultado de uma batalha selvagem no jogador. Retorna um resumo legível.
+static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictionary:
+	var resumo := {"texto": [], "missoes_prontas": []}
+	var ini := b.inimigo
+	var venceu := b.estado == Batalha.Estado.CAPTURADO or b.estado == Batalha.Estado.FUGIU
+	j.diario.batalhas += 1
+	var base := Progressao.especie_base(ini.especie_id)
+	j.diario.especies_vistas[base] = j.diario.especies_vistas.get(base, 0) + 1
+	for m in b.time:
+		m.estatisticas.batalhas += 1
+	if venceu:
+		j.diario.vitorias += 1
+		var xp := 20 + ini.nivel * 6
+		for m in b.time:
+			if not m.caido():
+				m.estatisticas.vitorias += 1
+				var subiu := Progressao.dar_xp(m, xp)
+				if subiu > 0:
+					resumo.texto.append("%s subiu para o nível %d!" % [m.nome_exibido(), m.nivel])
+		var po := 60 + ini.nivel * 5
+		j.inventario.adicionar("po_arcano", po)
+		j.inventario.adicionar(Progressao.chave_fragmento(ini.especie_id), 1)
+		var aco := 5 + ini.nivel
+		j.inventario.aco_negro += aco
+		j.diario.aco_total += aco
+		resumo.texto.append("+%d XP para o time, +%d Pó Arcano, +%d Aço Negro" % [xp, po, aco])
+		if j.dar_xp(15 + ini.nivel * 3) > 0:
+			resumo.texto.append("Você subiu para o nível de mago %d!" % j.nivel)
+		resumo.missoes_prontas.append_array(Missoes.registrar(j, "vencer"))
+		resumo.missoes_prontas.append_array(Missoes.registrar(j, "nivel_mago"))
+	else:
+		j.diario.derrotas += 1
+		for m in b.time:
+			m.estatisticas.derrotas += 1
+	if b.estado == Batalha.Estado.CAPTURADO:
+		ini.hp = ini.hp_max
+		ini.buffs.clear()
+		ini.recalcular(false)  # remove o bônus de selvagem: volta aos atributos normais da espécie
+		j.adicionar_mistico(ini, local)
+		j.diario.capturas += 1
+		j.inventario.adicionar("po_arcano", 100)
+		if j.time_ids.size() < 3:
+			j.time_ids.append(ini.uid)
+		resumo.texto.append("%s foi para o seu estábulo! (+3 fragmentos, +100 Pó Arcano)" % ini.nome)
+		resumo.missoes_prontas.append_array(Missoes.registrar(j, "capturar"))
+	elif b.estado == Batalha.Estado.FUGIU:
+		j.diario.fugas += 1
+	return resumo

@@ -1,7 +1,8 @@
 extends SceneTree
-## Abre a tela de batalha, joga uma partida pelos botões e (se houver vídeo) salva prints.
+## Abre a tela de batalha (modo teste), joga uma partida pela interface e salva prints (com vídeo).
 
 func _initialize() -> void:
+	Engine.time_scale = 4.0
 	var cena: Control = load("res://scenes/batalha.tscn").instantiate()
 	root.add_child(cena)
 	await process_frame
@@ -9,20 +10,27 @@ func _initialize() -> void:
 	for i in 3:
 		cena._alternar(ids[i], true)
 	await _print("escolha")
-	cena._comecar()
-	await process_frame
+	cena._comecar_teste()
 	var passos := 0
-	while passos < 300 and cena.batalha != null:
+	var printou := false
+	while passos < 30000 and cena.batalha != null:
 		passos += 1
+		await process_frame
+		if cena._tocando:
+			continue
 		var b: Batalha = cena.batalha
 		match b.estado:
 			Batalha.Estado.AGUARDANDO_JOGADOR:
-				if b.pode_usar_carta():
+				if b.pode_usar_carta() and not cena.btn_usar.disabled:
 					cena.btn_usar.pressed.emit()
-				if b.estado == Batalha.Estado.AGUARDANDO_JOGADOR:
-					if passos == 3:
-						await _print("batalha")
-					cena.caixa_golpes.get_child(-1).pressed.emit()
+					continue
+				if not printou and b.turno >= 2:
+					printou = true
+					await _print("batalha")
+				for n in cena.caixa_golpes.get_children():
+					if n is Button and not n.disabled:
+						n.pressed.emit()
+						break
 			Batalha.Estado.TROCA_OBRIGATORIA:
 				for n in cena.caixa_troca.get_children():
 					if n is Button and not n.disabled:
@@ -30,13 +38,13 @@ func _initialize() -> void:
 						break
 			Batalha.Estado.CAPTURA:
 				await _print("captura")
-				cena.caixa_captura.get_child(-1).pressed.emit()
+				cena._tentar("ouro")
+				await create_timer(2.0).timeout
 			_:
 				print("Fim: ", Batalha.Estado.keys()[b.estado], " em ", b.turno, " turnos")
 				await _print("fim")
 				break
-		await process_frame
-	print("TELA OK")
+	print("TELA OK" if passos < 30000 else "TELA TRAVOU")
 	quit()
 
 
@@ -45,4 +53,4 @@ func _print(nome: String) -> void:
 	await process_frame
 	if DisplayServer.get_name() == "headless":
 		return
-	root.get_texture().get_image().save_png("res://prints/%s.png" % nome)
+	root.get_texture().get_image().save_png("res://prints/batalha_%s.png" % nome)

@@ -18,6 +18,8 @@ var companheiro_uid := ""
 var deck: Array = []
 var reinos_conquistados: Array = []
 var missoes: Dictionary = {}  # id -> {estado, progresso}
+## Estado do mundo: posição, névoa revelada, pedras e arbustos (recarga em tempo real).
+var mundo := {"mapa": "reino_inicial", "x": -1, "y": -1, "revelado": "", "pedras": {}, "arbustos": {}, "tutorial_visto": false}
 ## Diário do Mago: registro de tudo que o jogador fez.
 var diario := {
 	"batalhas": 0, "vitorias": 0, "derrotas": 0, "capturas": 0, "fugas": 0,
@@ -51,6 +53,31 @@ func adicionar_mistico(m: Mistico, local := "") -> void:
 	diario.especies_capturadas[base] = diario.especies_capturadas.get(base, 0) + 1
 
 
+## Místicos do time (até 3), na ordem escolhida.
+func time() -> Array[Mistico]:
+	var r: Array[Mistico] = []
+	for uid in time_ids:
+		var m := buscar(uid)
+		if m:
+			r.append(m)
+	return r
+
+
+## Coloca automaticamente no time os melhores Místicos até completar 3.
+func completar_time() -> void:
+	var resto := estabulo.filter(func(m): return not m.uid in time_ids)
+	resto.sort_custom(func(a, b): return a.pm() > b.pm())
+	for m in resto:
+		if time_ids.size() >= 3:
+			break
+		time_ids.append(m.uid)
+
+
+func curar_time() -> void:
+	for m in estabulo:
+		m.hp = m.hp_max
+
+
 func buscar(uid: String) -> Mistico:
 	for m in estabulo:
 		if m.uid == uid:
@@ -81,7 +108,7 @@ func to_dict() -> Dictionary:
 		"versao": VERSAO_SAVE, "nome": nome, "nivel": nivel, "xp": xp, "elemento_inicial": elemento_inicial,
 		"atributos": atributos, "pontos_livres": pontos_livres, "inventario": inventario.to_dict(),
 		"estabulo": est, "time_ids": time_ids, "companheiro_uid": companheiro_uid, "deck": deck,
-		"reinos_conquistados": reinos_conquistados, "missoes": missoes, "diario": diario,
+		"reinos_conquistados": reinos_conquistados, "missoes": missoes, "diario": diario, "mundo": mundo,
 	}
 
 
@@ -104,6 +131,8 @@ static func from_dict(d: Dictionary) -> Jogador:
 	j.missoes = d.missoes
 	for k in d.diario:
 		j.diario[k] = d.diario[k]
+	for k in d.get("mundo", {}):
+		j.mundo[k] = d.mundo[k]
 	return j
 
 

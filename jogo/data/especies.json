@@ -1,5 +1,5 @@
 {
-  "_comentario": "Criaturas temporárias para testes. 'evolucao' é opcional e varia por espécie (pedra e/ou fragmentos). Espécies não listadas aqui não evoluem.",
+  "_comentario": "Criaturas. As 7 iniciais (uma por reino) têm 2 evoluções (nível 16 e 32, pedra do elemento + fragmentos). Espécies sem 'evolucao' não evoluem.",
   "especies": {
     "brasalim": {
       "nome": "Brasalim",
@@ -37,7 +37,13 @@
         "investida"
       ],
       "peso_kg": 20,
-      "altura_m": 0.9
+      "altura_m": 0.9,
+      "evolucao": {
+        "para": "ondaris",
+        "nivel": 16,
+        "pedra": "agua",
+        "fragmentos": 25
+      }
     },
     "ramagal": {
       "nome": "Ramagal",
@@ -53,7 +59,13 @@
         "esmagar"
       ],
       "peso_kg": 20,
-      "altura_m": 0.9
+      "altura_m": 0.9,
+      "evolucao": {
+        "para": "bosquerval",
+        "nivel": 16,
+        "pedra": "floresta",
+        "fragmentos": 25
+      }
     },
     "granitor": {
       "nome": "Granitor",
@@ -69,7 +81,13 @@
         "esmagar"
       ],
       "peso_kg": 20,
-      "altura_m": 0.9
+      "altura_m": 0.9,
+      "evolucao": {
+        "para": "basaltor",
+        "nivel": 16,
+        "pedra": "pedra",
+        "fragmentos": 25
+      }
     },
     "ventrilho": {
       "nome": "Ventrilho",
@@ -85,7 +103,13 @@
         "rasante"
       ],
       "peso_kg": 20,
-      "altura_m": 0.9
+      "altura_m": 0.9,
+      "evolucao": {
+        "para": "zefireon",
+        "nivel": 16,
+        "pedra": "vento",
+        "fragmentos": 25
+      }
     },
     "gelino": {
       "nome": "Gelino",
@@ -101,7 +125,13 @@
         "investida"
       ],
       "peso_kg": 20,
-      "altura_m": 0.9
+      "altura_m": 0.9,
+      "evolucao": {
+        "para": "gelirao",
+        "nivel": 16,
+        "pedra": "neve",
+        "fragmentos": 25
+      }
     },
     "lodrako": {
       "nome": "Lodrako",
@@ -117,7 +147,13 @@
         "mordida"
       ],
       "peso_kg": 20,
-      "altura_m": 0.9
+      "altura_m": 0.9,
+      "evolucao": {
+        "para": "lodrasco",
+        "nivel": 16,
+        "pedra": "pantano",
+        "fragmentos": 25
+      }
     },
     "fumarel": {
       "nome": "Fumarel",
@@ -173,6 +209,240 @@
       ],
       "peso_kg": 210,
       "altura_m": 2.3
+    },
+    "ondaris": {
+      "nome": "Ondaris",
+      "elementos": [
+        "agua"
+      ],
+      "raridade": "incomum",
+      "hp": 128,
+      "atk": 70,
+      "def": 72,
+      "golpes": [
+        "jato_marinho",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "glaciomar",
+        "nivel": 32,
+        "pedra": "agua",
+        "fragmentos": 75
+      },
+      "peso_kg": 80,
+      "altura_m": 1.71
+    },
+    "glaciomar": {
+      "nome": "Glaciomar",
+      "elementos": [
+        "agua",
+        "neve"
+      ],
+      "raridade": "rara",
+      "hp": 160,
+      "atk": 89,
+      "def": 90,
+      "golpes": [
+        "jato_marinho",
+        "sopro_gelido"
+      ],
+      "peso_kg": 400,
+      "altura_m": 3.42
+    },
+    "bosquerval": {
+      "nome": "Bosquerval",
+      "elementos": [
+        "floresta"
+      ],
+      "raridade": "incomum",
+      "hp": 136,
+      "atk": 66,
+      "def": 74,
+      "golpes": [
+        "chicote_raiz",
+        "esmagar"
+      ],
+      "evolucao": {
+        "para": "silvanteon",
+        "nivel": 32,
+        "pedra": "floresta",
+        "fragmentos": 75
+      },
+      "peso_kg": 80,
+      "altura_m": 1.71
+    },
+    "silvanteon": {
+      "nome": "Silvanteon",
+      "elementos": [
+        "floresta",
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 170,
+      "atk": 84,
+      "def": 93,
+      "golpes": [
+        "chicote_raiz",
+        "lamina_vento"
+      ],
+      "peso_kg": 400,
+      "altura_m": 3.42
+    },
+    "basaltor": {
+      "nome": "Basaltor",
+      "elementos": [
+        "pedra"
+      ],
+      "raridade": "incomum",
+      "hp": 151,
+      "atk": 73,
+      "def": 90,
+      "golpes": [
+        "avalanche",
+        "esmagar"
+      ],
+      "evolucao": {
+        "para": "monturrak",
+        "nivel": 32,
+        "pedra": "pedra",
+        "fragmentos": 75
+      },
+      "peso_kg": 80,
+      "altura_m": 1.71
+    },
+    "monturrak": {
+      "nome": "Monturrak",
+      "elementos": [
+        "pedra",
+        "pantano"
+      ],
+      "raridade": "rara",
+      "hp": 189,
+      "atk": 92,
+      "def": 112,
+      "golpes": [
+        "avalanche",
+        "lama_toxica"
+      ],
+      "peso_kg": 400,
+      "altura_m": 3.42
+    },
+    "zefireon": {
+      "nome": "Zefireon",
+      "elementos": [
+        "vento"
+      ],
+      "raridade": "incomum",
+      "hp": 105,
+      "atk": 86,
+      "def": 54,
+      "golpes": [
+        "lamina_vento",
+        "rasante"
+      ],
+      "evolucao": {
+        "para": "ciclonarca",
+        "nivel": 32,
+        "pedra": "vento",
+        "fragmentos": 75
+      },
+      "peso_kg": 80,
+      "altura_m": 1.71
+    },
+    "ciclonarca": {
+      "nome": "Ciclonarca",
+      "elementos": [
+        "vento",
+        "agua"
+      ],
+      "raridade": "rara",
+      "hp": 131,
+      "atk": 109,
+      "def": 67,
+      "golpes": [
+        "lamina_vento",
+        "jato_marinho"
+      ],
+      "peso_kg": 400,
+      "altura_m": 3.42
+    },
+    "gelirao": {
+      "nome": "Gelirão",
+      "elementos": [
+        "neve"
+      ],
+      "raridade": "incomum",
+      "hp": 120,
+      "atk": 74,
+      "def": 67,
+      "golpes": [
+        "sopro_gelido",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "nevascor",
+        "nivel": 32,
+        "pedra": "neve",
+        "fragmentos": 75
+      },
+      "peso_kg": 80,
+      "altura_m": 1.71
+    },
+    "nevascor": {
+      "nome": "Nevascor",
+      "elementos": [
+        "neve",
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 150,
+      "atk": 94,
+      "def": 83,
+      "golpes": [
+        "sopro_gelido",
+        "lamina_vento"
+      ],
+      "peso_kg": 400,
+      "altura_m": 3.42
+    },
+    "lodrasco": {
+      "nome": "Lodrasco",
+      "elementos": [
+        "pantano"
+      ],
+      "raridade": "incomum",
+      "hp": 133,
+      "atk": 72,
+      "def": 70,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "mangrakor",
+        "nivel": 32,
+        "pedra": "pantano",
+        "fragmentos": 75
+      },
+      "peso_kg": 80,
+      "altura_m": 1.71
+    },
+    "mangrakor": {
+      "nome": "Mangrakor",
+      "elementos": [
+        "pantano",
+        "floresta"
+      ],
+      "raridade": "rara",
+      "hp": 166,
+      "atk": 91,
+      "def": 88,
+      "golpes": [
+        "lama_toxica",
+        "chicote_raiz"
+      ],
+      "peso_kg": 400,
+      "altura_m": 3.42
     }
   },
   "golpes": {

@@ -1,17 +1,95 @@
 {
   "_comentario": "Itens (GDD 8). 'uso': onde pode ser usado. Itens NÃO são usados dentro da batalha (só cartas e golpes).",
   "itens": {
-    "pocao":              {"nome": "Poção",                 "raridade": "comum",    "uso": "fora_batalha", "texto": "Cura 50 HP de um Místico."},
-    "super_pocao":        {"nome": "Super Poção",           "raridade": "incomum",  "uso": "fora_batalha", "texto": "Cura 150 HP de um Místico."},
-    "reviver":            {"nome": "Essência de Retorno",   "raridade": "incomum",  "uso": "fora_batalha", "texto": "Revive um Místico caído com metade do HP."},
-    "selo_cobre":         {"nome": "Selo de Cobre",         "raridade": "comum",    "uso": "captura",      "texto": "Selo de captura básico."},
-    "selo_prata":         {"nome": "Selo de Prata",         "raridade": "incomum",  "uso": "captura",      "texto": "Captura 40% melhor que o de cobre."},
-    "selo_ouro":          {"nome": "Selo de Ouro",          "raridade": "rara",     "uso": "captura",      "texto": "Captura 90% melhor que o de cobre."},
-    "pedra_elemento":     {"nome": "Pedra Elemental",       "raridade": "rara",     "uso": "evolucao",     "texto": "Sai de um elemento aleatório (ex.: Pedra de Fogo). Usada para evoluir."},
-    "pedra_universal":    {"nome": "Pedra Universal",       "raridade": "épica",    "uso": "evolucao",     "texto": "Substitui qualquer pedra elemental."},
-    "fragmento_minerio":  {"nome": "Fragmento de Minério",  "raridade": "comum",    "uso": "casa",         "texto": "Material para melhorar a casa e a forja."},
-    "po_arcano":          {"nome": "Pó Arcano",             "raridade": "comum",    "uso": "fortalecer",   "texto": "Recurso para aumentar o PM dos Místicos."},
-    "troca_habilidade":   {"nome": "Pergaminho do Esquecer","raridade": "rara",     "uso": "fora_batalha", "texto": "Troca um golpe do Místico."},
-    "carta_aleatoria":    {"nome": "Envelope de Carta",     "raridade": "rara",     "uso": "abrir",        "texto": "Contém uma carta de mago aleatória."}
+    "pocao": {
+      "nome": "Poção",
+      "raridade": "comum",
+      "uso": "fora_batalha",
+      "texto": "Cura 50 HP de um Místico."
+    },
+    "super_pocao": {
+      "nome": "Super Poção",
+      "raridade": "incomum",
+      "uso": "fora_batalha",
+      "texto": "Cura 150 HP de um Místico."
+    },
+    "reviver": {
+      "nome": "Essência de Retorno",
+      "raridade": "incomum",
+      "uso": "fora_batalha",
+      "texto": "Revive um Místico caído com metade do HP."
+    },
+    "selo_cobre": {
+      "nome": "Selo de Cobre",
+      "raridade": "comum",
+      "uso": "captura",
+      "texto": "Selo de captura básico."
+    },
+    "selo_prata": {
+      "nome": "Selo de Prata",
+      "raridade": "incomum",
+      "uso": "captura",
+      "texto": "Captura 40% melhor que o de cobre."
+    },
+    "selo_ouro": {
+      "nome": "Selo de Ouro",
+      "raridade": "rara",
+      "uso": "captura",
+      "texto": "Captura 90% melhor que o de cobre."
+    },
+    "pedra_elemento": {
+      "nome": "Pedra Elemental",
+      "raridade": "rara",
+      "uso": "evolucao",
+      "texto": "Sai de um elemento aleatório (ex.: Pedra de Fogo). Usada para evoluir."
+    },
+    "pedra_universal": {
+      "nome": "Pedra Universal",
+      "raridade": "épica",
+      "uso": "evolucao",
+      "texto": "Substitui qualquer pedra elemental."
+    },
+    "fragmento_minerio": {
+      "nome": "Fragmento de Minério",
+      "raridade": "comum",
+      "uso": "casa",
+      "texto": "Material para melhorar a casa e a forja."
+    },
+    "po_arcano": {
+      "nome": "Pó Arcano",
+      "raridade": "comum",
+      "uso": "fortalecer",
+      "texto": "Recurso para aumentar o PM dos Místicos."
+    },
+    "troca_habilidade": {
+      "nome": "Pergaminho do Esquecer",
+      "raridade": "rara",
+      "uso": "fora_batalha",
+      "texto": "Troca um golpe do Místico."
+    },
+    "carta_aleatoria": {
+      "nome": "Envelope de Carta",
+      "raridade": "rara",
+      "uso": "abrir",
+      "texto": "Contém uma carta de mago aleatória."
+    },
+    "erva_cura": {
+      "nome": "Erva de Cura",
+      "raridade": "comum",
+      "uso": "alquimia",
+      "texto": "Ingrediente de poções."
+    },
+    "flor_visao": {
+      "nome": "Flor da Visão",
+      "raridade": "épica",
+      "uso": "atributo",
+      "texto": "+1 de Percepção ao usar."
+    },
+    "trevo_dourado": {
+      "nome": "Trevo Dourado",
+      "raridade": "épica",
+      "uso": "atributo",
+      "texto": "+1 de Fortuna ao usar."
+    }
   }
 }

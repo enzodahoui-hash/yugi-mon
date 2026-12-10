@@ -1,0 +1,249 @@
+class_name ArteCriatura
+extends Control
+## Arte procedural de um Místico (substitui sprites até a arte final chegar).
+## Cada espécie ganha forma e cor próprias; o elemento define os detalhes
+## (chama, concha, galhada, chifre, asas, cristais, bolhas). Evoluções ficam maiores.
+
+@export var especie_id := "brasalim":
+	set(v):
+		especie_id = v
+		_preparar()
+@export var costas := false  # vista de costas (seu Místico na batalha)
+@export var animar := true
+
+var _t := 0.0
+var _cor := Color.WHITE
+var _cor2 := Color.WHITE
+var _els: Array = []
+var _estagio := 0
+var _semente := 0
+var caido := false
+var _sprite: Texture2D = null  # arte final (res://arte/criaturas/<id>.png), se existir
+
+
+func _ready() -> void:
+	_preparar()
+
+
+func _process(dt: float) -> void:
+	if animar:
+		_t += dt
+		queue_redraw()
+
+
+func _preparar() -> void:
+	Dados.garantir()
+	if not Dados.especies.has(especie_id):
+		return
+	var e: Dictionary = Dados.especies[especie_id]
+	_els = e.elementos
+	_semente = hash(especie_id)
+	_cor = Color(Dados.elementos[_els[0]].cor)
+	# variação de tom por espécie para não ficarem iguais
+	_cor = _cor.from_hsv(fposmod(_cor.h + ((_semente % 7) - 3) * 0.012, 1.0), clampf(_cor.s * 0.95, 0.2, 1.0), clampf(_cor.v * 0.95, 0.3, 1.0))
+	_cor2 = Color(Dados.elementos[_els[-1]].cor)
+	_estagio = 0
+	var caminho := "res://arte/criaturas/%s.png" % especie_id
+	_sprite = load(caminho) if ResourceLoader.exists(caminho) else null
+	var base := Progressao.especie_base(especie_id)
+	var atual := base
+	while atual != especie_id and Dados.especies[atual].has("evolucao"):
+		atual = Dados.especies[atual].evolucao.para
+		_estagio += 1
+	queue_redraw()
+
+
+func _draw() -> void:
+	if _els.is_empty():
+		return
+	if _sprite:
+		_desenhar_sprite()
+		return
+	var s := minf(size.x, size.y) / 200.0 * (0.78 + _estagio * 0.11)
+	var bob := sin(_t * 2.2) * 4.0 if not caido else 0.0
+	var respira := 1.0 + sin(_t * 2.2 + 0.6) * 0.02
+	var c := Vector2(size.x / 2, size.y * 0.58 + bob)
+	var corpo := _cor if not caido else Color(0.35, 0.35, 0.4)
+	var claro := corpo.lightened(0.35)
+	var escuro := corpo.darkened(0.35)
+	var contorno := corpo.darkened(0.6)
+
+	# sombra no chão
+	_elipse(Vector2(size.x / 2, size.y * 0.9), Vector2(70, 14) * s * (1.0 - bob * 0.01), Color(0, 0, 0, 0.28))
+
+	var r := Vector2(62 + (_semente % 5 - 2) * 5, 54 + (int(_semente / 5) % 5 - 2) * 4) * s * respira
+	# detalhes atrás do corpo
+	for el in _els:
+		_detalhe_atras(el, c, r, s, _cor2 if el == _els[-1] and _els.size() > 1 else corpo)
+
+	# pés
+	for lado in [-1, 1]:
+		_elipse(c + Vector2(lado * 30, 44) * s, Vector2(17, 11) * s, escuro)
+	# corpo
+	_elipse(c, r, corpo)
+	_elipse(c, r, contorno, 3.5 * s)
+	if not costas:
+		_elipse(c + Vector2(0, 14) * s, Vector2(38, 30) * s, claro)  # barriga
+	else:
+		_elipse(c + Vector2(0, -6) * s, Vector2(46, 34) * s, corpo.darkened(0.1))
+	# cabeça (mesmo blob, orelhas por espécie)
+	var orelha := 12 + (_semente % 3) * 5
+	for lado in [-1, 1]:
+		var base := c + Vector2(lado * 34, -36) * s
+		var pts := PackedVector2Array([base + Vector2(-12 * lado, 6) * s, base + Vector2(lado * 6, -orelha * 1.6) * s, base + Vector2(14 * lado, 10) * s])
+		draw_colored_polygon(pts, corpo)
+		draw_polyline(pts, contorno, 2.5 * s, true)
+	# detalhes na frente
+	for el in _els:
+		_detalhe_frente(el, c, r, s, _cor2 if el == _els[-1] and _els.size() > 1 else corpo)
+	if not costas:
+		_rosto(c + Vector2(0, -12) * s, s)
+
+
+func _rosto(c: Vector2, s: float) -> void:
+	if caido:
+		for lado in [-1, 1]:
+			var o := c + Vector2(lado * 20, 0) * s
+			draw_line(o + Vector2(-6, -6) * s, o + Vector2(6, 6) * s, Color("#2a2140"), 3 * s)
+			draw_line(o + Vector2(-6, 6) * s, o + Vector2(6, -6) * s, Color("#2a2140"), 3 * s)
+		return
+	var piscar := fmod(_t + (_semente % 10) * 0.3, 4.0) < 0.12
+	for lado in [-1, 1]:
+		var o := c + Vector2(lado * 20, 0) * s
+		if piscar:
+			draw_line(o + Vector2(-8, 0) * s, o + Vector2(8, 0) * s, Color("#2a2140"), 3 * s)
+		else:
+			_elipse(o, Vector2(10, 12) * s, Color.WHITE)
+			_elipse(o + Vector2(lado * 1.5, 2) * s, Vector2(6, 8) * s, Color("#2a2140"))
+			_elipse(o + Vector2(lado * -1 + 2, -3) * s, Vector2(2.5, 2.5) * s, Color.WHITE)
+	# bochechas e boca
+	for lado in [-1, 1]:
+		_elipse(c + Vector2(lado * 34, 12) * s, Vector2(7, 4) * s, Color(1, 0.5, 0.5, 0.35))
+	var boca := PackedVector2Array()
+	for i in 9:
+		var a := lerpf(0.2, PI - 0.2, i / 8.0)
+		boca.append(c + Vector2(cos(a) * 7, 10 + sin(a) * 4) * s)
+	draw_polyline(boca, Color("#2a2140"), 2.2 * s, true)
+
+
+func _detalhe_atras(el: String, c: Vector2, r: Vector2, s: float, cor: Color) -> void:
+	var t := _t
+	match el:
+		"fogo":  # cauda de chamas
+			for i in 3:
+				var p := c + Vector2(58 + i * 14, 10 - i * 18) * s
+				var h := (26 + i * 6 + sin(t * 8 + i) * 4) * s
+				_chama(p, h, Color("#ffcf4a"), Color("#ff6b35"))
+		"agua":  # concha nas costas
+			_elipse(c + Vector2(0, -18) * s, Vector2(58, 40) * s, Color("#2f7fd6"))
+			for i in 4:
+				draw_arc(c + Vector2(0, -18) * s, (14 + i * 11) * s, PI * 1.05, PI * 1.95, 16, Color("#bfe3ff", 0.6), 2 * s, true)
+		"vento":  # asas
+			for lado in [-1, 1]:
+				var bat := sin(t * 6) * 10
+				var raiz := c + Vector2(lado * 40, -10) * s
+				var pts := PackedVector2Array([raiz, raiz + Vector2(lado * 80, -50 - bat) * s, raiz + Vector2(lado * 62, -8) * s, raiz + Vector2(lado * 70, 18 - bat * 0.5) * s, raiz + Vector2(lado * 20, 22) * s])
+				draw_colored_polygon(pts, Color("#c9fff6", 0.9))
+				draw_polyline(pts, Color("#3aa99a"), 2 * s, true)
+		"neve":  # cristais nas costas
+			for i in 5:
+				var a := lerpf(-2.5, -0.65, i / 4.0)
+				var base := c + Vector2(cos(a) * r.x * 0.8, sin(a) * r.y * 0.8)
+				var ponta := base + Vector2(cos(a), sin(a)) * (26 + (i % 2) * 14) * s
+				var lado := Vector2(-sin(a), cos(a)) * 7 * s
+				var pts := PackedVector2Array([base - lado, ponta, base + lado])
+				draw_colored_polygon(pts, Color("#e8f6ff"))
+				draw_polyline(pts, Color("#7fb6e0"), 2 * s, true)
+
+
+func _detalhe_frente(el: String, c: Vector2, r: Vector2, s: float, cor: Color) -> void:
+	var t := _t
+	match el:
+		"fogo":
+			_chama(c + Vector2(0, -r.y + 4 * s), (22 + sin(t * 9) * 3) * s, Color("#fff07a"), Color("#ff8a3d"))
+		"floresta":  # galhada com folhas
+			for lado in [-1, 1]:
+				var b := c + Vector2(lado * 22, -r.y + 6 * s)
+				var p1 := b + Vector2(lado * 10, -34) * s
+				var p2 := p1 + Vector2(lado * 18, -16) * s
+				var p3 := p1 + Vector2(-lado * 6, -22) * s
+				for seg in [[b, p1], [p1, p2], [p1, p3]]:
+					draw_line(seg[0], seg[1], Color("#7a5232"), 5 * s, true)
+				for p in [p2, p3]:
+					_elipse(p, Vector2(9, 6) * s, Color("#6bdc6b"))
+		"pedra":  # chifre e placas
+			var base := c + Vector2(0, -r.y + 2 * s)
+			var pts := PackedVector2Array([base + Vector2(-12, 4) * s, base + Vector2(0, -36) * s, base + Vector2(12, 4) * s])
+			draw_colored_polygon(pts, Color("#e7dccb"))
+			draw_polyline(pts, Color("#6b5a48"), 2.5 * s, true)
+			for i in 3:
+				var p := c + Vector2((-30 + i * 30) * s, -r.y * 0.55)
+				var q := PackedVector2Array([p + Vector2(-10, 6) * s, p + Vector2(-4, -8) * s, p + Vector2(8, -6) * s, p + Vector2(11, 6) * s])
+				draw_colored_polygon(q, Color("#8c7462"))
+		"pantano":  # bolhas e manchas
+			for i in 3:
+				var fase := fmod(t * 0.6 + i * 0.33, 1.0)
+				var p := c + Vector2(-40 + i * 40, -r.y - fase * 60) * s
+				draw_arc(p, (5 + i * 2) * s, 0, TAU, 16, Color("#d7f28a", 1.0 - fase), 2 * s, true)
+			for i in 4:
+				_elipse(c + Vector2(-30 + i * 20, 20 + (i % 2) * 10) * s, Vector2(6, 4) * s, Color("#5f6f22", 0.6))
+		"agua":  # barbatana na cabeça
+			var b := c + Vector2(0, -r.y + 4 * s)
+			var pts := PackedVector2Array([b + Vector2(-14, 4) * s, b + Vector2(4, -26) * s, b + Vector2(16, 4) * s])
+			draw_colored_polygon(pts, Color("#7cc6ff"))
+		"vento":  # topete de penas
+			for i in 3:
+				var b := c + Vector2(-8 + i * 8, -r.y + 4 * s)
+				draw_line(b, b + Vector2(-6 + i * 6, -24 - (i % 2) * 8) * s, Color("#e8fffb"), 5 * s, true)
+		"neve":
+			for lado in [-1, 1]:
+				_elipse(c + Vector2(lado * 48, 4) * s, Vector2(14, 12) * s, Color("#f4fbff"))
+
+
+func _chama(base: Vector2, altura: float, miolo: Color, borda: Color) -> void:
+	var pts := PackedVector2Array()
+	for i in 17:
+		var a := lerpf(0, TAU, i / 16.0)
+		var raio := altura * 0.42
+		var y := sin(a) * raio
+		var x := cos(a) * raio * 0.75
+		if y < 0:
+			y *= 2.1  # ponta da chama para cima
+		pts.append(base + Vector2(x, y))
+	draw_colored_polygon(pts, borda)
+	var miolo_pts := PackedVector2Array()
+	for p in pts:
+		miolo_pts.append(base + (p - base) * 0.55 + Vector2(0, altura * 0.08))
+	draw_colored_polygon(miolo_pts, miolo)
+
+
+func _elipse(c: Vector2, r: Vector2, cor: Color, contorno := 0.0) -> void:
+	var pts := PackedVector2Array()
+	for i in 33:
+		var a := TAU * i / 32.0
+		pts.append(c + Vector2(cos(a) * r.x, sin(a) * r.y))
+	if contorno > 0.0:
+		draw_polyline(pts, cor, contorno, true)
+	else:
+		draw_colored_polygon(pts, cor)
+
+
+func tem_sprite() -> bool:
+	return _sprite != null
+
+
+func _desenhar_sprite() -> void:
+	## Desenha a arte final com respiração, sombra e espelhamento (vista de costas = virado para o inimigo).
+	var bob := sin(_t * 2.2) * 4.0 if not caido else 0.0
+	var respira := 1.0 + sin(_t * 2.2 + 0.6) * 0.015
+	var lado := minf(size.x, size.y) * (0.86 + _estagio * 0.07)
+	var w := lado * respira
+	var h := lado * (2.0 - respira)
+	_elipse(Vector2(size.x / 2, size.y * 0.92), Vector2(w * 0.32, w * 0.06), Color(0, 0, 0, 0.3))
+	var pos := Vector2((size.x - w) / 2, size.y * 0.94 - h + bob)
+	var mod := Color.WHITE if not caido else Color(0.45, 0.45, 0.5, 0.85)
+	if costas:
+		draw_set_transform(Vector2(size.x, 0), 0.0, Vector2(-1, 1))
+		pos.x = size.x - pos.x - w
+	draw_texture_rect(_sprite, Rect2(pos, Vector2(w, h)), false, mod)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

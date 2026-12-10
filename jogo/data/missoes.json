@@ -1,0 +1,50 @@
+{
+  "_comentario": "Missões. 'objetivo.tipo': capturar | vencer | minerar_batidas | coletar | falar. 'proxima' encadeia a história.",
+  "missoes": {
+    "m01_primeira_captura": {
+      "titulo": "O primeiro vínculo",
+      "giver": "ozne",
+      "texto": "Ozne quer ver você capturar seu primeiro Místico selvagem na grama alta.",
+      "objetivo": {"tipo": "capturar", "quantidade": 1},
+      "recompensa": {"aco_negro": 50, "itens": {"selo_cobre": 5, "po_arcano": 300}, "cartas": {"maldicao": 1}, "xp_mago": 120},
+      "proxima": "m02_aco_negro"
+    },
+    "m02_aco_negro": {
+      "titulo": "O brilho do Aço Negro",
+      "giver": "ozne",
+      "texto": "Vá até as minas a nordeste e minere 20 vezes as pedras brancas ou verdes.",
+      "objetivo": {"tipo": "minerar_batidas", "quantidade": 20},
+      "recompensa": {"aco_negro": 80, "itens": {"pocao": 3, "reviver": 1}, "cartas": {"reforco": 1}, "xp_mago": 150},
+      "proxima": "m03_time_completo"
+    },
+    "m03_time_completo": {
+      "titulo": "Três contra o mundo",
+      "giver": "ozne",
+      "texto": "Um mago precisa de um time. Tenha 3 Místicos e vença 5 batalhas.",
+      "objetivo": {"tipo": "vencer", "quantidade": 5},
+      "recompensa": {"aco_negro": 150, "itens": {"selo_prata": 3, "po_arcano": 800}, "cartas": {"fusao": 1}, "xp_mago": 300},
+      "proxima": "m04_coleta"
+    },
+    "m04_coleta": {
+      "titulo": "Ervas do bosque",
+      "giver": "ozne",
+      "texto": "Colete 6 vezes nos arbustos do bosque. Alquimia será importante.",
+      "objetivo": {"tipo": "coletar", "quantidade": 6},
+      "recompensa": {"aco_negro": 120, "itens": {"super_pocao": 2}, "cartas": {"aprisionamento": 1}, "xp_mago": 300},
+      "proxima": "m05_portao"
+    },
+    "m05_portao": {
+      "titulo": "O portão selado",
+      "giver": "ozne",
+      "texto": "Chegue ao nível de mago 5. Dizem que o portão a leste reage à força dos magos…",
+      "objetivo": {"tipo": "nivel_mago", "quantidade": 5},
+      "recompensa": {"aco_negro": 300, "essencia_arcana": 5, "xp_mago": 0},
+      "proxima": ""
+    }
+  },
+  "coleta": {
+    "recarga": 240,
+    "drops": {"po_arcano": [20, 60], "erva_cura": [1, 2]},
+    "raros": {"pocao": 0.25, "fragmento_minerio": 0.2, "flor_visao": 0.04, "trevo_dourado": 0.03}
+  }
+}

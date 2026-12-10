@@ -9,6 +9,9 @@ extends RefCounted
 
 signal evento(texto: String, tipo: String)  # tipo: "info", "bom", "ruim", "sistema"
 signal estado_mudou(novo: String)
+## Para animações: alvo_inimigo = true quando o inimigo levou o golpe.
+signal golpe_acertou(alvo_inimigo: bool, valor: int, mult: float, hp_restante: int, hp_max: int)
+signal troca(indice: int)
 
 enum Estado { AGUARDANDO_JOGADOR, TROCA_OBRIGATORIA, CAPTURA, CAPTURADO, FUGIU, DERROTA }
 
@@ -95,6 +98,7 @@ func jogador_trocar(indice: int) -> void:
 		return
 	if estado == Estado.TROCA_OBRIGATORIA:
 		ativo = indice
+		troca.emit(indice)
 		_emitir("Você chamou %s!" % mistico_ativo().nome, "info")
 		_mudar_estado(Estado.AGUARDANDO_JOGADOR)
 		if _novo_turno_pendente:
@@ -104,6 +108,7 @@ func jogador_trocar(indice: int) -> void:
 	if not pode_agir():
 		return
 	ativo = indice
+	troca.emit(indice)
 	_emitir("Você chamou %s!" % mistico_ativo().nome, "info")
 	_fim_acao_jogador()
 
@@ -156,6 +161,7 @@ func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: boo
 	var r := _calcular(atac, alvo, g)
 	var dano := maxi(1, roundi(r.dano * escala))
 	alvo.hp = maxi(0, alvo.hp - dano)
+	golpe_acertou.emit(alvo == inimigo, dano, r.mult, alvo.hp, alvo.hp_max)
 	var txt := "%s usou %s e causou %d de dano." % [atac.nome, g.nome, dano]
 	if r.elemento != g.elemento:
 		txt = "%s usou %s (fundido com %s) e causou %d de dano." % [atac.nome, g.nome, Dados.nome_elemento(r.elemento), dano]

@@ -3,7 +3,7 @@ config_version=5
 
 [application]
 config/name="Místicos (nome provisório)"
-run/main_scene="res://scenes/batalha.tscn"
+run/main_scene="res://scenes/menu.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 
 [display]

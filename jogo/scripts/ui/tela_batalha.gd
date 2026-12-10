@@ -1,80 +1,109 @@
 extends Control
-## Tela de batalha jogável (arte temporária: círculos coloridos no lugar das criaturas).
-## Layout segue o GDD 12.3: inimigo ao fundo, seu Místico em primeiro plano,
-## painéis no topo, golpes + carta embaixo, troca no canto.
+## Tela de batalha (GDD 5 e 12.3).
+## - Com `jogador` definido: usa o time e os selos do inventário e emite `terminou`.
+## - Sem jogador (F6 nesta cena): modo de teste com escolha livre de 3 Místicos.
+## As regras ficam em Batalha; aqui só há apresentação. Os eventos entram numa
+## fila e são tocados em sequência (texto, dano, tremor, barras) para dar ritmo.
 
-const COR_FUNDO := Color("#0f0c1d")
-const COR_PAINEL := Color("#1b1631")
-const COR_OURO := Color("#f2c14e")
+signal terminou(batalha: Batalha)
 
+const RITMO := 0.55
+
+var jogador: Jogador
+var time_inicial: Array[Mistico] = []
+var inimigo_inicial: Mistico
+var local := "Bosque"
 var rng := RandomNumberGenerator.new()
 var batalha: Batalha
+var _fila: Array = []
+var _tocando := false
+var _hp_vis := {"jog": [0, 1], "ini": [0, 1]}
+
+# escolha (modo teste)
+var tela_escolha: Control
 var escolhidos: Array[String] = []
 var inimigo_id := ""
-
-# nós da tela de escolha
-var tela_escolha: Control
-var lista_escolha: GridContainer
+var grade_escolha: GridContainer
 var info_inimigo: Label
 var btn_comecar: Button
 
-# nós da batalha
-var tela_batalha: Control
-var painel_jog: Label
-var painel_ini: Label
-var orbe_jog: Panel
-var orbe_ini: Panel
+# batalha
+var tela: Control
+var arte_jog: ArteCriatura
+var arte_ini: ArteCriatura
 var nome_jog: Label
 var nome_ini: Label
+var sub_jog: Label
+var sub_ini: Label
 var hp_jog: ProgressBar
 var hp_ini: ProgressBar
-var caixa_golpes: HBoxContainer
-var caixa_troca: VBoxContainer
-var carta_titulo: Label
+var hp_txt_jog: Label
+var marcadores: HBoxContainer
+var buffs_jog: Label
+var buffs_ini: Label
+var mana_orbes: HBoxContainer
+var carta_painel: PanelContainer
+var carta_nome: Label
+var carta_custo: Label
 var carta_texto: Label
+var carta_rar: Label
 var btn_usar: Button
 var btn_descartar: Button
-var mana_lbl: Label
-var log_txt: RichTextLabel
-var caixa_captura: HBoxContainer
+var deck_lbl: Label
+var caixa_golpes: HBoxContainer
+var caixa_troca: VBoxContainer
+var log_lbl: RichTextLabel
+var aviso: Label
+var sobreposicao: Control
+var _log_linhas: Array = []
 
 
 func _ready() -> void:
 	rng.randomize()
 	Dados.garantir()
-	var fundo := ColorRect.new()
-	fundo.color = COR_FUNDO
-	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(fundo)
-	_montar_escolha()
+	Tema.aplicar(self)
+	set_anchors_preset(Control.PRESET_FULL_RECT)
 	_montar_batalha()
-	_sortear_inimigo()
+	if jogador == null and inimigo_inicial == null:
+		_montar_escolha()
+		_sortear_inimigo()
+	else:
+		_iniciar(time_inicial, inimigo_inicial)
 
 
-# ================================================================ ESCOLHA
+# =============================================================== modo teste
 
 func _montar_escolha() -> void:
-	tela_escolha = MarginContainer.new()
+	tela.hide()
+	tela_escolha = Control.new()
 	tela_escolha.set_anchors_preset(Control.PRESET_FULL_RECT)
-	for m in ["left", "right", "top", "bottom"]:
-		tela_escolha.add_theme_constant_override("margin_" + m, 32)
 	add_child(tela_escolha)
+	var fundo := ColorRect.new()
+	fundo.color = Tema.FUNDO
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	tela_escolha.add_child(fundo)
+	var m := MarginContainer.new()
+	m.set_anchors_preset(Control.PRESET_FULL_RECT)
+	for k in ["left", "right", "top", "bottom"]:
+		m.add_theme_constant_override("margin_" + k, 28)
+	tela_escolha.add_child(m)
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 14)
-	tela_escolha.add_child(v)
-	v.add_child(_label("Escolha 3 Místicos para a batalha", 26, COR_OURO))
-	info_inimigo = _label("", 18)
+	v.add_theme_constant_override("separation", 12)
+	m.add_child(v)
+	v.add_child(Tema.label("Modo de teste: escolha 3 Místicos", 28, Tema.OURO, true))
+	info_inimigo = Tema.label("", 17, Tema.TEXTO_SUAVE)
 	v.add_child(info_inimigo)
-	lista_escolha = GridContainer.new()
-	lista_escolha.columns = 4
-	lista_escolha.add_theme_constant_override("h_separation", 12)
-	lista_escolha.add_theme_constant_override("v_separation", 12)
-	v.add_child(lista_escolha)
+	grade_escolha = GridContainer.new()
+	grade_escolha.columns = 5
+	grade_escolha.add_theme_constant_override("h_separation", 10)
+	grade_escolha.add_theme_constant_override("v_separation", 10)
+	v.add_child(grade_escolha)
 	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 10)
 	v.add_child(h)
-	btn_comecar = _botao("Começar batalha (0/3)", _comecar)
+	btn_comecar = Tema.botao("Começar batalha", _comecar_teste, true)
 	h.add_child(btn_comecar)
-	h.add_child(_botao("Sortear outro inimigo", _sortear_inimigo))
+	h.add_child(Tema.botao("Sortear outro inimigo", _sortear_inimigo))
 
 
 func _sortear_inimigo() -> void:
@@ -90,23 +119,27 @@ func _atualizar_escolha() -> void:
 	for el in e.elementos:
 		for x in Dados.elementos[el].forte_contra:
 			vence.append(Dados.nome_elemento(x))
-	info_inimigo.text = "Místico selvagem: %s  [%s]  ·  raridade %s  ·  vence: %s" % [e.nome, _els(e.elementos), e.raridade, ", ".join(vence)]
-	for c in lista_escolha.get_children():
+	info_inimigo.text = "Inimigo: %s (%s)  ·  vence %s" % [e.nome, _els(e.elementos), ", ".join(vence)]
+	for c in grade_escolha.get_children():
 		c.queue_free()
 	for id in Dados.especies:
 		var esp: Dictionary = Dados.especies[id]
 		var melhor := 0.0
 		for g in esp.golpes:
 			melhor = maxf(melhor, Dados.multiplicador(Dados.golpes[g].elemento, e.elementos))
-		var dica := "▲ vantagem" if melhor > 1.0 else ("▼ desvantagem" if melhor < 1.0 else "— neutro")
 		var b := Button.new()
 		b.toggle_mode = true
 		b.button_pressed = id in escolhidos
-		b.custom_minimum_size = Vector2(280, 70)
-		b.text = "%s  [%s]\nHP %d · ATK %d · DEF %d   %s" % [esp.nome, _els(esp.elementos), esp.hp, esp.atk, esp.def, dica]
-		b.add_theme_color_override("font_color", _cor(esp.elementos[0]))
+		b.custom_minimum_size = Vector2(236, 180)
+		b.text = "\n\n\n\n\n%s\n%s" % [esp.nome, "▲ vantagem" if melhor > 1 else ("▼ desvantagem" if melhor < 1 else "neutro")]
 		b.toggled.connect(func(on: bool): _alternar(id, on))
-		lista_escolha.add_child(b)
+		var a := ArteCriatura.new()
+		a.especie_id = id
+		a.position = Vector2(58, 4)
+		a.size = Vector2(120, 110)
+		a.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(a)
+		grade_escolha.add_child(b)
 	btn_comecar.disabled = escolhidos.size() != 3
 	btn_comecar.text = "Começar batalha (%d/3)" % escolhidos.size()
 
@@ -119,253 +152,525 @@ func _alternar(id: String, on: bool) -> void:
 	_atualizar_escolha()
 
 
-func _comecar() -> void:
-	var cfg: Dictionary = Dados.config_cartas.selvagem
-	var time: Array[Mistico] = []
+func _comecar_teste() -> void:
+	var t: Array[Mistico] = []
 	for id in escolhidos:
-		time.append(Mistico.criar(id, cfg.nivel_teste, rng))
-	var ini := Mistico.criar(inimigo_id, cfg.nivel_teste, rng, null, cfg.mult_hp, cfg.mult_atk)
-	batalha = Batalha.new(time, ini, Dados.config_cartas.deck_inicial_teste)
-	batalha.evento.connect(_ao_evento)
-	batalha.estado_mudou.connect(func(_e): _atualizar_batalha())
-	log_txt.clear()
+		t.append(Mistico.criar(id, 12, rng))
 	tela_escolha.hide()
-	tela_batalha.show()
-	batalha.comecar()
-	_atualizar_batalha()
+	_iniciar(t, Campanha.criar_selvagem(inimigo_id, 12, 3, rng))
 
 
-# ================================================================ BATALHA
+# =============================================================== montagem
 
 func _montar_batalha() -> void:
-	tela_batalha = Control.new()
-	tela_batalha.set_anchors_preset(Control.PRESET_FULL_RECT)
-	tela_batalha.hide()
-	add_child(tela_batalha)
+	tela = Control.new()
+	tela.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(tela)
+	# céu e chão
+	var ceu := TextureRect.new()
+	var grad := Gradient.new()
+	grad.set_color(0, Color("#2b3f7a"))
+	grad.set_color(1, Color("#9fc6e8"))
+	var gt := GradientTexture2D.new()
+	gt.gradient = grad
+	gt.fill_from = Vector2(0, 0)
+	gt.fill_to = Vector2(0, 1)
+	ceu.texture = gt
+	ceu.size = Vector2(1280, 330)
+	tela.add_child(ceu)
+	var cenario := Control.new()
+	cenario.size = Vector2(1280, 720)
+	cenario.draw.connect(func(): _desenhar_cenario(cenario))
+	tela.add_child(cenario)
 
-	# chão da arena
-	var chao := ColorRect.new()
-	chao.color = Color("#1d2a1f")
-	chao.position = Vector2(0, 300)
-	chao.size = Vector2(1280, 420)
-	tela_batalha.add_child(chao)
+	arte_ini = ArteCriatura.new()
+	arte_ini.position = Vector2(770, 120)
+	arte_ini.size = Vector2(250, 250)
+	tela.add_child(arte_ini)
+	arte_jog = ArteCriatura.new()
+	arte_jog.costas = true
+	arte_jog.position = Vector2(150, 250)
+	arte_jog.size = Vector2(340, 340)
+	tela.add_child(arte_jog)
 
-	# painéis do topo
-	painel_jog = _painel_topo(Vector2(20, 16))
-	painel_ini = _painel_topo(Vector2(880, 16))
-	painel_ini.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	# painel do inimigo (topo direito)
+	var pi := _painel(Vector2(840, 18), Vector2(420, 96))
+	var vi := VBoxContainer.new()
+	pi.add_child(vi)
+	var hi := HBoxContainer.new()
+	vi.add_child(hi)
+	nome_ini = Tema.label("", 22, Tema.TEXTO, true)
+	nome_ini.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hi.add_child(nome_ini)
+	sub_ini = Tema.label("", 15, Tema.TEXTO_SUAVE)
+	hi.add_child(sub_ini)
+	hp_ini = _barra_hp()
+	vi.add_child(hp_ini)
+	buffs_ini = Tema.label("", 14, Tema.OURO)
+	vi.add_child(buffs_ini)
 
-	# inimigo ao fundo
-	orbe_ini = _orbe(Vector2(760, 150), 150)
-	nome_ini = _label("", 18)
-	nome_ini.position = Vector2(720, 112)
-	tela_batalha.add_child(nome_ini)
-	hp_ini = _barra(Vector2(720, 136), 230)
+	# painel do jogador (topo esquerdo)
+	var pj := _painel(Vector2(20, 18), Vector2(420, 118))
+	var vj := VBoxContainer.new()
+	pj.add_child(vj)
+	var hj := HBoxContainer.new()
+	vj.add_child(hj)
+	nome_jog = Tema.label("", 22, Tema.TEXTO, true)
+	nome_jog.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hj.add_child(nome_jog)
+	sub_jog = Tema.label("", 15, Tema.TEXTO_SUAVE)
+	hj.add_child(sub_jog)
+	hp_jog = _barra_hp()
+	vj.add_child(hp_jog)
+	var hj2 := HBoxContainer.new()
+	vj.add_child(hj2)
+	hp_txt_jog = Tema.label("", 14, Tema.TEXTO_SUAVE)
+	hp_txt_jog.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hj2.add_child(hp_txt_jog)
+	marcadores = HBoxContainer.new()
+	hj2.add_child(marcadores)
+	buffs_jog = Tema.label("", 14, Tema.OURO)
+	vj.add_child(buffs_jog)
 
-	# seu Místico em primeiro plano (maior, mais perto da câmera)
-	orbe_jog = _orbe(Vector2(170, 300), 230)
-	nome_jog = _label("", 20)
-	nome_jog.position = Vector2(150, 250)
-	tela_batalha.add_child(nome_jog)
-	hp_jog = _barra(Vector2(150, 276), 270)
+	# registro (texto da ação atual)
+	var pl := _painel(Vector2(20, 150), Vector2(470, 0))
+	pl.add_theme_stylebox_override("panel", Tema.caixa(Color(0, 0, 0, 0.45), 12))
+	log_lbl = RichTextLabel.new()
+	log_lbl.bbcode_enabled = true
+	log_lbl.fit_content = true
+	log_lbl.custom_minimum_size = Vector2(440, 0)
+	log_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+	log_lbl.scroll_active = false
+	log_lbl.add_theme_font_size_override("normal_font_size", 15)
+	pl.add_child(log_lbl)
 
-	# troca no canto direito
-	caixa_troca = VBoxContainer.new()
-	caixa_troca.position = Vector2(1060, 330)
-	tela_batalha.add_child(caixa_troca)
-
-	# barra inferior: golpes + carta + mana
-	var base := PanelContainer.new()
-	base.position = Vector2(0, 560)
-	base.size = Vector2(1280, 160)
-	base.add_theme_stylebox_override("panel", _estilo(COR_PAINEL, 0))
-	tela_batalha.add_child(base)
+	# barra inferior
+	var base := _painel(Vector2(0, 560), Vector2(1280, 160))
+	base.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.97), 0, Tema.BORDA, 0, 10))
 	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 18)
+	h.add_theme_constant_override("separation", 16)
 	base.add_child(h)
 
-	var col_carta := VBoxContainer.new()
-	col_carta.custom_minimum_size = Vector2(300, 0)
-	h.add_child(col_carta)
-	mana_lbl = _label("", 16, Color("#8fb8ff"))
-	col_carta.add_child(mana_lbl)
-	carta_titulo = _label("", 18, COR_OURO)
-	col_carta.add_child(carta_titulo)
-	carta_texto = _label("", 13)
+	# carta
+	carta_painel = PanelContainer.new()
+	carta_painel.custom_minimum_size = Vector2(300, 136)
+	h.add_child(carta_painel)
+	var vc := VBoxContainer.new()
+	vc.add_theme_constant_override("separation", 2)
+	carta_painel.add_child(vc)
+	var hc := HBoxContainer.new()
+	vc.add_child(hc)
+	carta_nome = Tema.label("", 18, Tema.OURO, true)
+	carta_nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hc.add_child(carta_nome)
+	carta_custo = Tema.label("", 18, Color.WHITE)
+	carta_custo.add_theme_stylebox_override("normal", Tema.caixa(Tema.MANA, 14, Color.WHITE, 1, 2))
+	hc.add_child(carta_custo)
+	carta_rar = Tema.label("", 12, Tema.TEXTO_SUAVE)
+	vc.add_child(carta_rar)
+	carta_texto = Tema.label("", 14)
 	carta_texto.autowrap_mode = TextServer.AUTOWRAP_WORD
-	carta_texto.custom_minimum_size = Vector2(300, 0)
-	col_carta.add_child(carta_texto)
+	carta_texto.custom_minimum_size = Vector2(268, 0)
+	vc.add_child(carta_texto)
 
-	var col_btn := VBoxContainer.new()
-	h.add_child(col_btn)
-	btn_usar = _botao("Usar carta", func(): batalha.usar_carta(); _atualizar_batalha())
-	btn_descartar = _botao("Descartar", func(): batalha.descartar_carta(); _atualizar_batalha())
-	col_btn.add_child(btn_usar)
-	col_btn.add_child(btn_descartar)
+	var vb := VBoxContainer.new()
+	vb.custom_minimum_size = Vector2(170, 0)
+	h.add_child(vb)
+	mana_orbes = HBoxContainer.new()
+	mana_orbes.add_theme_constant_override("separation", 3)
+	vb.add_child(mana_orbes)
+	btn_usar = Tema.botao("Usar carta", func(): _agir(func(): batalha.usar_carta()), true)
+	vb.add_child(btn_usar)
+	btn_descartar = Tema.botao("Descartar", func(): _agir(func(): batalha.descartar_carta()))
+	vb.add_child(btn_descartar)
+	deck_lbl = Tema.label("", 12, Tema.TEXTO_SUAVE)
+	vb.add_child(deck_lbl)
 
-	var col_golpes := VBoxContainer.new()
-	h.add_child(col_golpes)
-	col_golpes.add_child(_label("Golpes", 16))
+	var vg := VBoxContainer.new()
+	vg.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(vg)
+	vg.add_child(Tema.label("GOLPES", 13, Tema.TEXTO_SUAVE))
 	caixa_golpes = HBoxContainer.new()
-	col_golpes.add_child(caixa_golpes)
-	caixa_captura = HBoxContainer.new()
-	col_golpes.add_child(caixa_captura)
+	caixa_golpes.add_theme_constant_override("separation", 10)
+	vg.add_child(caixa_golpes)
+	aviso = Tema.label("", 15, Tema.OURO)
+	vg.add_child(aviso)
 
-	log_txt = RichTextLabel.new()
-	log_txt.position = Vector2(20, 120)
-	log_txt.size = Vector2(560, 120)
-	log_txt.bbcode_enabled = true
-	log_txt.scroll_following = true
-	tela_batalha.add_child(log_txt)
+	caixa_troca = VBoxContainer.new()
+	caixa_troca.custom_minimum_size = Vector2(230, 0)
+	h.add_child(caixa_troca)
+
+	sobreposicao = Control.new()
+	sobreposicao.set_anchors_preset(Control.PRESET_FULL_RECT)
+	sobreposicao.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tela.add_child(sobreposicao)
 
 
-func _atualizar_batalha() -> void:
+func _desenhar_cenario(c: Control) -> void:
+	# colinas e chão
+	var pts := PackedVector2Array([Vector2(0, 330)])
+	for i in 33:
+		pts.append(Vector2(i * 40, 300 + sin(i * 0.7) * 14 + cos(i * 1.9) * 6))
+	pts.append(Vector2(1280, 330))
+	c.draw_colored_polygon(pts, Color("#5c8f5a"))
+	c.draw_rect(Rect2(0, 328, 1280, 240), Color("#6fae5f"))
+	for i in 60:
+		var x := fmod(i * 97.0, 1280.0)
+		var y := 340 + fmod(i * 53.0, 210.0)
+		c.draw_line(Vector2(x, y), Vector2(x + 3, y - 9), Color("#5d9a50"), 2)
+	# plataformas
+	_plataforma(c, Vector2(895, 352), Vector2(170, 36))
+	_plataforma(c, Vector2(320, 560), Vector2(250, 52))
+
+
+func _plataforma(c: Control, centro: Vector2, r: Vector2) -> void:
+	var pts := PackedVector2Array()
+	for i in 41:
+		var a := TAU * i / 40.0
+		pts.append(centro + Vector2(cos(a) * r.x, sin(a) * r.y))
+	c.draw_colored_polygon(pts, Color("#8ccf78"))
+	c.draw_polyline(pts, Color("#4f8a45"), 4, true)
+	var pts2 := PackedVector2Array()
+	for p in pts:
+		pts2.append(centro + (p - centro) * 0.75)
+	c.draw_colored_polygon(pts2, Color("#a0dc8a"))
+
+
+func _painel(pos: Vector2, tam: Vector2) -> PanelContainer:
+	var p := PanelContainer.new()
+	p.position = pos
+	p.size = tam
+	tela.add_child(p)
+	return p
+
+
+func _barra_hp() -> ProgressBar:
+	var b := ProgressBar.new()
+	b.custom_minimum_size = Vector2(0, 14)
+	b.show_percentage = false
+	return b
+
+
+# =============================================================== batalha
+
+func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
+	tela.show()
+	var deck: Array = jogador.deck if jogador else Dados.config_cartas.deck_inicial_teste
+	batalha = Batalha.new(t, ini, deck)
+	batalha.evento.connect(func(txt, tipo): _fila.append({"tipo": "texto", "texto": txt, "cor": tipo}))
+	batalha.golpe_acertou.connect(func(alvo_ini, valor, mult, hp, hpm): _fila.append({"tipo": "dano", "ini": alvo_ini, "valor": valor, "mult": mult, "hp": hp, "max": hpm}))
+	batalha.troca.connect(func(i): _fila.append({"tipo": "troca", "i": i}))
+	_hp_vis.jog = [batalha.mistico_ativo().hp, batalha.mistico_ativo().hp_max]
+	_hp_vis.ini = [ini.hp, ini.hp_max]
+	_atualizar()
+	batalha.comecar()
+	_tocar_fila()
+
+
+## Executa uma ação do jogador e toca a fila de eventos gerada.
+func _agir(acao: Callable) -> void:
+	if _tocando or batalha == null:
+		return
+	acao.call()
+	_tocar_fila()
+
+
+func _tocar_fila() -> void:
+	if _tocando:
+		return
+	_tocando = true
+	_atualizar()
+	while not _fila.is_empty():
+		var ev: Dictionary = _fila.pop_front()
+		match ev.tipo:
+			"texto":
+				_adicionar_log(ev.texto, ev.cor)
+				if ev.texto.begins_with("—"):
+					continue
+				await get_tree().create_timer(RITMO * 0.6).timeout
+			"dano":
+				await _animar_dano(ev)
+			"troca":
+				arte_jog.especie_id = batalha.time[ev.i].especie_id
+				_hp_vis.jog = [batalha.time[ev.i].hp, batalha.time[ev.i].hp_max]
+				arte_jog.scale = Vector2(0.2, 0.2)
+				arte_jog.pivot_offset = arte_jog.size / 2
+				var tw := create_tween()
+				tw.tween_property(arte_jog, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK)
+				await tw.finished
+		_atualizar()
+	_tocando = false
+	_atualizar()
+	_verificar_fim()
+
+
+func _animar_dano(ev: Dictionary) -> void:
+	var alvo: ArteCriatura = arte_ini if ev.ini else arte_jog
+	var atac: ArteCriatura = arte_jog if ev.ini else arte_ini
+	# avanço do atacante
+	var orig_a := atac.position
+	var dir := (alvo.position - atac.position).normalized() * 40
+	var tw := create_tween()
+	tw.tween_property(atac, "position", orig_a + dir, 0.12)
+	tw.tween_property(atac, "position", orig_a, 0.16)
+	await get_tree().create_timer(0.12).timeout
+	# tremor e flash no alvo
+	var orig := alvo.position
+	var tw2 := create_tween()
+	for i in 4:
+		tw2.tween_property(alvo, "position", orig + Vector2(10 if i % 2 == 0 else -10, 0), 0.04)
+	tw2.tween_property(alvo, "position", orig, 0.04)
+	alvo.modulate = Color(2, 2, 2)
+	create_tween().tween_property(alvo, "modulate", Color.WHITE, 0.3)
+	# número flutuante
+	var n := Tema.label(str(ev.valor), 34 if ev.mult > 1 else 26, Color("#ffe066") if ev.mult > 1 else (Color("#b0b0c0") if ev.mult < 1 else Color.WHITE), true)
+	n.position = alvo.position + Vector2(alvo.size.x * 0.45, alvo.size.y * 0.15)
+	sobreposicao.add_child(n)
+	var tw3 := create_tween().set_parallel()
+	tw3.tween_property(n, "position:y", n.position.y - 60, 0.8)
+	tw3.tween_property(n, "modulate:a", 0.0, 0.8).set_delay(0.3)
+	tw3.chain().tween_callback(n.queue_free)
+	# barra de HP animada
+	var chave := "ini" if ev.ini else "jog"
+	_hp_vis[chave] = [ev.hp, ev.max]
+	var barra := hp_ini if ev.ini else hp_jog
+	create_tween().tween_property(barra, "value", float(ev.hp), 0.35)
+	if ev.hp <= 0:
+		alvo.caido = true
+	await get_tree().create_timer(RITMO).timeout
+
+
+func _adicionar_log(texto: String, tipo: String) -> void:
+	var cor: String = {"info": "#efeaff", "bom": "#7dffa0", "ruim": "#ff9d8f", "sistema": "#f2c14e"}.get(tipo, "#efeaff")
+	_log_linhas.append("[color=%s]%s[/color]" % [cor, texto])
+	while _log_linhas.size() > 3:
+		_log_linhas.pop_front()
+	log_lbl.text = "\n".join(_log_linhas)
+
+
+func _atualizar() -> void:
 	if batalha == null:
 		return
 	var a := batalha.mistico_ativo()
 	var ini := batalha.inimigo
-	var marcadores := ""
+	if arte_jog.especie_id != a.especie_id and not _tocando:
+		arte_jog.especie_id = a.especie_id
+	if arte_ini.especie_id != ini.especie_id:
+		arte_ini.especie_id = ini.especie_id
+	arte_jog.caido = _hp_vis.jog[0] <= 0
+	arte_ini.caido = _hp_vis.ini[0] <= 0
+	nome_jog.text = a.nome_exibido()
+	sub_jog.text = "Nv %d · PM %d" % [a.nivel, a.pm()]
+	nome_ini.text = ini.nome
+	sub_ini.text = "Nv %d · PM %d%s" % [ini.nivel, ini.pm(), "  · aprisionado" if batalha.aprisionado else ""]
+	_barra(hp_jog, _hp_vis.jog[0], _hp_vis.jog[1], not _tocando)
+	_barra(hp_ini, _hp_vis.ini[0], _hp_vis.ini[1], not _tocando)
+	hp_txt_jog.text = "HP %d / %d   ·   %s" % [_hp_vis.jog[0], _hp_vis.jog[1], _els(a.elementos)]
+	for c in marcadores.get_children():
+		c.queue_free()
 	for m in batalha.time:
-		marcadores += "○ " if m.caido() else "● "
-	painel_jog.text = "%s   PM %d\n%s  ·  Mana %d/%d" % [a.nome, a.pm(), marcadores, batalha.mana, batalha.mana_max]
-	painel_ini.text = "PM %d   %s\n%s" % [ini.pm(), ini.nome, "🔒 aprisionado" if batalha.aprisionado else "selvagem"]
-	_pintar_orbe(orbe_jog, a)
-	_pintar_orbe(orbe_ini, ini)
-	nome_jog.text = "%s  Nv.%d  [%s]%s" % [a.nome, a.nivel, _els(a.elementos), _buffs(a)]
-	nome_ini.text = "%s  Nv.%d  [%s]%s" % [ini.nome, ini.nivel, _els(ini.elementos), _buffs(ini)]
-	_hp(hp_jog, a)
-	_hp(hp_ini, ini)
-	mana_lbl.text = "Mana %d/%d  (+%d por turno)  ·  Turno %d" % [batalha.mana, batalha.mana_max, batalha.mana_por_turno, batalha.turno]
+		var o := Panel.new()
+		o.custom_minimum_size = Vector2(16, 16)
+		o.add_theme_stylebox_override("panel", Tema.caixa(Color("#555") if m.caido() else Tema.cor_elemento(m.elementos[0]), 8, Color.WHITE, 1, 0))
+		marcadores.add_child(o)
+	buffs_jog.text = _buffs(a)
+	buffs_ini.text = _buffs(ini)
+
+	for c in mana_orbes.get_children():
+		c.queue_free()
+	for i in batalha.mana_max:
+		var o := Panel.new()
+		o.custom_minimum_size = Vector2(13, 13)
+		o.add_theme_stylebox_override("panel", Tema.caixa(Tema.MANA if i < batalha.mana else Color(1, 1, 1, 0.1), 7, Color(1, 1, 1, 0.3), 1, 0))
+		mana_orbes.add_child(o)
 
 	var c := batalha.carta()
-	carta_titulo.text = ("%s  ·  custo %d  ·  %s" % [c.nome, c.custo, c.raridade]) if not c.is_empty() else "Sem cartas no deck"
-	carta_texto.text = c.get("texto", "")
-	btn_usar.disabled = not batalha.pode_usar_carta()
-	btn_descartar.disabled = c.is_empty() or batalha.descartes <= 0 or batalha.carta_usada_no_turno or not batalha.pode_agir()
+	var rar_cor := {"comum": Color("#b8b2d6"), "incomum": Color("#6fd6a6"), "rara": Color("#5aa8ff"), "epica": Color("#c77dff")}
+	if c.is_empty():
+		carta_nome.text = "Deck vazio"
+		carta_custo.text = ""
+		carta_rar.text = ""
+		carta_texto.text = "Você usou todas as cartas desta batalha."
+		carta_painel.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL_2, 14, Tema.BORDA, 2))
+	else:
+		carta_nome.text = c.nome
+		carta_custo.text = " %d " % c.custo
+		carta_rar.text = String(c.raridade).to_upper()
+		carta_texto.text = c.texto
+		var rc: Color = rar_cor.get(c.raridade, Tema.OURO)
+		carta_painel.add_theme_stylebox_override("panel", Tema.caixa(Color("#2b1f55"), 14, rc, 3))
+		carta_rar.add_theme_color_override("font_color", rc)
+	var livre := not _tocando
+	btn_usar.disabled = not livre or not batalha.pode_usar_carta()
+	btn_usar.text = "Carta já usada" if batalha.carta_usada_no_turno else ("Usar carta" if c.is_empty() or batalha.mana >= int(c.get("custo", 0)) else "Mana insuficiente")
+	btn_descartar.disabled = not livre or c.is_empty() or batalha.descartes <= 0 or batalha.carta_usada_no_turno or not batalha.pode_agir()
 	btn_descartar.text = "Descartar (%d)" % batalha.descartes
+	deck_lbl.text = "Mana %d/%d (+%d)  ·  Deck %d" % [batalha.mana, batalha.mana_max, batalha.mana_por_turno, batalha.deck.size()]
 
 	for n in caixa_golpes.get_children():
 		n.queue_free()
 	for i in a.golpes.size():
 		var g: Dictionary = Dados.golpes[a.golpes[i]]
 		var m := Dados.multiplicador(g.elemento, ini.elementos)
-		var b := _botao("%s · %d%s" % [g.nome, g.poder, " ▲" if m > 1 else (" ▼" if m < 1 else "")], func(): batalha.jogador_golpe(i); _atualizar_batalha())
-		b.add_theme_color_override("font_color", _cor(g.elemento))
-		b.disabled = not batalha.pode_agir()
+		var b := Tema.botao("%s\n%s · poder %d%s" % [g.nome, Dados.nome_elemento(g.elemento), g.poder, "  ▲ eficaz" if m > 1 else ("  ▼ fraco" if m < 1 else "")], func(): _agir(func(): batalha.jogador_golpe(i)))
+		b.custom_minimum_size = Vector2(250, 76)
+		var cor := Tema.cor_elemento(g.elemento)
+		b.add_theme_stylebox_override("normal", Tema.caixa(cor.darkened(0.55), 12, cor, 3))
+		b.add_theme_stylebox_override("hover", Tema.caixa(cor.darkened(0.4), 12, Tema.OURO, 3))
+		b.disabled = not livre or not batalha.pode_agir()
 		caixa_golpes.add_child(b)
 
 	for n in caixa_troca.get_children():
 		n.queue_free()
-	caixa_troca.add_child(_label("Trocar", 14))
-	var pode_trocar := batalha.pode_agir() or batalha.estado == Batalha.Estado.TROCA_OBRIGATORIA
+	var obrig := batalha.estado == Batalha.Estado.TROCA_OBRIGATORIA
+	caixa_troca.add_child(Tema.label("ESCOLHA QUEM ENTRA" if obrig else "TROCAR", 13, Tema.OURO if obrig else Tema.TEXTO_SUAVE))
 	for i in batalha.time.size():
 		var m: Mistico = batalha.time[i]
-		var b := _botao("%s %s" % [m.nome, "(caído)" if m.caido() else "%d/%d" % [m.hp, m.hp_max]], func(): batalha.jogador_trocar(i); _atualizar_batalha())
-		b.disabled = i == batalha.ativo or m.caido() or not pode_trocar
+		var b := Tema.botao("%s  %s" % [m.nome_exibido(), "caído" if m.caido() else "%d/%d" % [m.hp, m.hp_max]], func(): _agir(func(): batalha.jogador_trocar(i)))
+		b.custom_minimum_size = Vector2(0, 30)
+		b.add_theme_font_size_override("font_size", 14)
+		for st in ["normal", "hover", "pressed", "disabled"]:
+			var sb: StyleBoxFlat = b.get_theme_stylebox(st).duplicate()
+			sb.content_margin_top = 4
+			sb.content_margin_bottom = 4
+			b.add_theme_stylebox_override(st, sb)
+		b.disabled = not livre or i == batalha.ativo or m.caido() or not (batalha.pode_agir() or obrig)
 		caixa_troca.add_child(b)
+	aviso.text = "" if livre else "…"
+	if livre and batalha.pode_agir():
+		aviso.text = "Seu turno: use uma carta (opcional) e escolha um golpe ou troque."
 
-	for n in caixa_captura.get_children():
-		n.queue_free()
+
+func _barra(b: ProgressBar, hp: int, mx: int, aplicar_valor: bool) -> void:
+	b.max_value = mx
+	if aplicar_valor:
+		b.value = hp
+	var pct := float(hp) / maxf(1.0, mx)
+	var cor := Color("#3ddc84") if pct > 0.5 else (Color("#ffc23d") if pct > 0.2 else Color("#ff4d4d"))
+	b.add_theme_stylebox_override("fill", Tema.caixa(cor, 8, Color(0, 0, 0, 0), 0, 0))
+
+
+# =============================================================== captura e fim
+
+func _verificar_fim() -> void:
 	match batalha.estado:
 		Batalha.Estado.CAPTURA:
-			for sid in Dados.config_cartas.selos:
-				var s: Dictionary = Dados.config_cartas.selos[sid]
-				caixa_captura.add_child(_botao("%s · %d%%" % [s.nome, roundi(batalha.chance_captura(sid) * 100)], func(): batalha.tentar_captura(sid); _atualizar_batalha()))
+			_mostrar_captura()
 		Batalha.Estado.CAPTURADO, Batalha.Estado.FUGIU, Batalha.Estado.DERROTA:
-			caixa_captura.add_child(_botao("Nova batalha", _voltar))
+			_mostrar_fim()
 
 
-func _voltar() -> void:
-	batalha = null
-	tela_batalha.hide()
-	tela_escolha.show()
-	_sortear_inimigo()
+func _janela(titulo: String) -> VBoxContainer:
+	for c in sobreposicao.get_children():
+		c.queue_free()
+	var veu := ColorRect.new()
+	veu.color = Color(0, 0, 0, 0.55)
+	veu.set_anchors_preset(Control.PRESET_FULL_RECT)
+	sobreposicao.add_child(veu)
+	sobreposicao.mouse_filter = Control.MOUSE_FILTER_STOP
+	var p := PanelContainer.new()
+	p.position = Vector2(390, 170)
+	p.size = Vector2(500, 300)
+	sobreposicao.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	p.add_child(v)
+	var t := Tema.label(titulo, 26, Tema.OURO, true)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(t)
+	return v
 
 
-func _ao_evento(texto: String, tipo: String) -> void:
-	var cor: String = {"info": "#d6d0f5", "bom": "#7dffa0", "ruim": "#ff8a7a", "sistema": "#f2c14e"}[tipo]
-	log_txt.append_text("[color=%s]%s[/color]\n" % [cor, texto])
+func _mostrar_captura() -> void:
+	var v := _janela("%s está enfraquecido!" % batalha.inimigo.nome)
+	v.add_child(Tema.label("Escolha um selo. Tentativas restantes: %d" % (int(Dados.config_cartas.captura_max_tentativas) - batalha.falhas_captura), 16, Tema.TEXTO_SUAVE))
+	var tem_selo := false
+	for sid in Dados.config_cartas.selos:
+		var s: Dictionary = Dados.config_cartas.selos[sid]
+		var qtd := jogador.inventario.quantidade("selo_" + sid) if jogador else 99
+		var b := Tema.botao("%s   ×%d   ·   %d%% de chance" % [s.nome, qtd, roundi(batalha.chance_captura(sid) * 100)], func(): _tentar(sid))
+		b.disabled = qtd <= 0
+		tem_selo = tem_selo or qtd > 0
+		v.add_child(b)
+	v.add_child(Tema.botao("Deixar ir", func(): batalha.desistir_captura(); _mostrar_fim()))
+	if not tem_selo:
+		v.add_child(Tema.label("Você não tem selos!", 15, Tema.RUIM))
 
 
-# ================================================================ helpers visuais
-
-func _label(t: String, tam := 16, cor := Color("#ece8ff")) -> Label:
-	var l := Label.new()
-	l.text = t
-	l.add_theme_font_size_override("font_size", tam)
-	l.add_theme_color_override("font_color", cor)
-	return l
-
-
-func _botao(t: String, acao: Callable) -> Button:
-	var b := Button.new()
-	b.text = t
-	b.custom_minimum_size = Vector2(0, 40)
-	b.pressed.connect(acao)
-	return b
-
-
-func _estilo(cor: Color, raio := 14) -> StyleBoxFlat:
-	var s := StyleBoxFlat.new()
-	s.bg_color = cor
-	s.set_corner_radius_all(raio)
-	s.content_margin_left = 16
-	s.content_margin_right = 16
-	s.content_margin_top = 12
-	s.content_margin_bottom = 12
-	return s
-
-
-func _painel_topo(pos: Vector2) -> Label:
-	var l := _label("", 17)
-	l.position = pos
-	l.size = Vector2(380, 70)
-	l.add_theme_stylebox_override("normal", _estilo(Color(1, 1, 1, 0.08)))
-	tela_batalha.add_child(l)
-	return l
+func _tentar(sid: String) -> void:
+	if jogador:
+		if not jogador.inventario.remover("selo_" + sid):
+			return
+	for c in sobreposicao.get_children():
+		c.queue_free()
+	# animação do selo balançando
+	var selo := Panel.new()
+	selo.size = Vector2(70, 70)
+	selo.position = arte_ini.position + arte_ini.size / 2 - Vector2(35, 35)
+	selo.pivot_offset = Vector2(35, 35)
+	var cor: Color = {"cobre": Color("#c87533"), "prata": Color("#d8dde6"), "ouro": Color("#f2c14e")}[sid]
+	selo.add_theme_stylebox_override("panel", Tema.caixa(cor, 35, Color.WHITE, 3, 0))
+	sobreposicao.add_child(selo)
+	arte_ini.visible = false
+	var r := batalha.tentar_captura(sid)
+	var tw := create_tween()
+	for i in 3:
+		tw.tween_property(selo, "rotation", 0.35, 0.15)
+		tw.tween_property(selo, "rotation", -0.35, 0.15)
+		tw.tween_property(selo, "rotation", 0.0, 0.1)
+		tw.tween_interval(0.25)
+	await tw.finished
+	selo.queue_free()
+	if r == "capturado":
+		_mostrar_fim()
+	else:
+		arte_ini.visible = r != "fugiu"
+		_fila.clear()
+		_adicionar_log("%s escapou do selo!" % batalha.inimigo.nome if r == "escapou" else "%s fugiu!" % batalha.inimigo.nome, "ruim")
+		if r == "fugiu":
+			_mostrar_fim()
+		else:
+			_mostrar_captura()
 
 
-func _orbe(pos: Vector2, tam: float) -> Panel:
-	var p := Panel.new()
-	p.position = pos
-	p.size = Vector2(tam, tam)
-	tela_batalha.add_child(p)
-	return p
+func _mostrar_fim() -> void:
+	var titulo: String = {Batalha.Estado.CAPTURADO: "Captura!", Batalha.Estado.FUGIU: "Vitória", Batalha.Estado.DERROTA: "Derrota"}.get(batalha.estado, "Fim")
+	var v := _janela(titulo)
+	var txt := ""
+	match batalha.estado:
+		Batalha.Estado.CAPTURADO:
+			txt = "%s entrou para o seu estábulo." % batalha.inimigo.nome
+			var a := ArteCriatura.new()
+			a.especie_id = batalha.inimigo.especie_id
+			a.custom_minimum_size = Vector2(160, 140)
+			v.add_child(a)
+		Batalha.Estado.FUGIU:
+			txt = "Você venceu, mas %s foi embora." % batalha.inimigo.nome
+		Batalha.Estado.DERROTA:
+			txt = "Seus Místicos caíram. Você volta para casa para se recuperar, sem perder itens."
+	var l := Tema.label(txt, 17)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD
+	l.custom_minimum_size = Vector2(460, 0)
+	v.add_child(l)
+	v.add_child(Tema.botao("Continuar", _sair, true))
 
 
-func _pintar_orbe(p: Panel, m: Mistico) -> void:
-	var s := StyleBoxFlat.new()
-	s.bg_color = _cor(m.elementos[0]) if not m.caido() else Color(0.3, 0.3, 0.3)
-	s.set_corner_radius_all(int(p.size.x / 2))
-	if m.elementos.size() > 1:
-		s.border_color = _cor(m.elementos[1])
-		s.set_border_width_all(10)
-	s.shadow_color = Color(s.bg_color, 0.5)
-	s.shadow_size = 24
-	p.add_theme_stylebox_override("panel", s)
+func _sair() -> void:
+	if jogador:
+		terminou.emit(batalha)
+	else:
+		for c in sobreposicao.get_children():
+			c.queue_free()
+		sobreposicao.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		arte_ini.visible = true
+		arte_ini.caido = false
+		batalha = null
+		tela.hide()
+		tela_escolha.show()
+		_sortear_inimigo()
 
 
-func _barra(pos: Vector2, largura: float) -> ProgressBar:
-	var b := ProgressBar.new()
-	b.position = pos
-	b.size = Vector2(largura, 14)
-	b.show_percentage = false
-	tela_batalha.add_child(b)
-	return b
-
-
-func _hp(b: ProgressBar, m: Mistico) -> void:
-	b.max_value = m.hp_max
-	b.value = m.hp
-	var s := StyleBoxFlat.new()
-	s.bg_color = Color("#3ddc84") if m.hp > m.hp_max * 0.3 else Color("#ff4d4d")
-	s.set_corner_radius_all(7)
-	b.add_theme_stylebox_override("fill", s)
-
-
-func _cor(el: String) -> Color:
-	return Color(Dados.elementos[el].cor)
-
+# =============================================================== util
 
 func _els(els: Array) -> String:
 	var n: Array = []
@@ -375,10 +680,9 @@ func _els(els: Array) -> String:
 
 
 func _buffs(m: Mistico) -> String:
-	if m.buffs.is_empty():
-		return ""
-	var nomes := {"buff_atk": "ATK↑", "buff_def": "DEF↑", "debuff_atk": "ATK↓", "fusao": "Fusão"}
+	var nomes := {"buff_atk": "ATK ↑", "buff_def": "DEF ↑", "debuff_atk": "ATK ↓", "fusao": "Fusão"}
 	var t: Array = []
 	for k in m.buffs:
-		t.append("%s(%d)" % [nomes[k], m.buffs[k].turnos])
-	return "   " + " ".join(t)
+		var extra := (" " + Dados.nome_elemento(m.buffs[k].elemento)) if k == "fusao" else ""
+		t.append("%s%s (%d)" % [nomes[k], extra, m.buffs[k].turnos])
+	return "   ".join(t)
