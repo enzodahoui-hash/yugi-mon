@@ -31,6 +31,12 @@ func _initialize() -> void:
 		cena._avancou.emit()
 		for k in 8: await process_frame
 	assert(not cena.bloqueado, "diálogo de introdução não terminou")
+	# personagens da história: fala da Lina com o retrato dela
+	cena._dialogo(["{feliz}Lina: \"Oi! Você é novo por aqui?\""])
+	for i in 20: await process_frame
+	await _print("mundo_dialogo_lina")
+	cena._avancou.emit()
+	for i in 10: await process_frame
 	for d in [Vector2i.RIGHT, Vector2i.DOWN, Vector2i.DOWN]:
 		cena._tentar_passo(cena.pos + d)
 		for i in 12: await process_frame

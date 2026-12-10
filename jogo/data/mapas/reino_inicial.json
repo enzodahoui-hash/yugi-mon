@@ -224,6 +224,48 @@
    "falas": [
     "Pescadora: \"O Lago Espelhado reflete o céu de um jeito estranho... como se houvesse outro mundo embaixo.\""
    ]
+  },
+  "64,40": {
+   "nome": "Diretora Ilvara",
+   "sprite": "diretora_ilvara",
+   "falas": [
+    "{neutro}Diretora Ilvara: \"Então você é o novo aprendiz de Ozne. Sou Ilvara, diretora da Academia Arcana.\"",
+    "{aprovacao}Diretora Ilvara: \"Mostre disciplina e um vínculo forte com seus Místicos, e as portas da Academia se abrirão.\"",
+    "{preocupada}Diretora Ilvara: \"...E tome cuidado com quem você confia. Nem todo mestre ensina por bondade.\""
+   ]
+  },
+  "65,57": {
+   "nome": "Darian",
+   "sprite": "darian",
+   "falas": [
+    "{arrogante}Darian: \"Você? Aprendiz do Ozne? Hah. Meu Místico derrotaria o seu antes do primeiro turno.\"",
+    "{irritado}Darian: \"Quando a Arena abrir, eu vou provar quem é o melhor da turma.\""
+   ]
+  },
+  "59,49": {
+   "nome": "Lina",
+   "sprite": "lina",
+   "falas": [
+    "{feliz}Lina: \"Oi! Você é novo por aqui? Eu sou a Lina! Vamos ser da mesma turma na Academia!\"",
+    "{corajosa}Lina: \"Se o Darian implicar com você, me chama. Eu não tenho medo dele!\""
+   ]
+  },
+  "60,49": {
+   "nome": "Tobi",
+   "sprite": "tobi",
+   "falas": [
+    "{neutro}Tobi: \"A-ah, oi... Eu sou o Tobi. Estou estudando a roda dos elementos.\"",
+    "{pensativo}Tobi: \"Cada elemento vence os dois seguintes na roda: Fogo vence Floresta e Neve, Floresta vence Neve e Pântano...\""
+   ]
+  },
+  "39,40": {
+   "nome": "Prof. Brann",
+   "sprite": "prof_brann",
+   "falas": [
+    "{neutro}Prof. Brann: \"Sou Brann, professor de Fogo da Academia. Vim à cidade buscar Aço Negro para a forja.\"",
+    "{explicando}Prof. Brann: \"Uma dica: Místicos de Fogo queimam Floresta e Neve, mas sofrem contra Água e Pedra.\"",
+    "{orgulhoso}Prof. Brann: \"Treine bastante. Quero ver você na minha turma!\""
+   ]
   }
  },
  "portas": {
@@ -317,7 +359,7 @@
   "PT.TPP...\"\"\"==\"....PPTP.......=..GGGGGGGG.........==..MMM..ZZZZZZ......~~...^^^^^^^^^^^^^^^^^^^^^TTT",
   "PT.PP...\"\"\"\"==..PTTT.PTP..P.P.=Y.GGGGGGGG..HHHH...==..MmM..ZZZZZZ......~~...^^gggggggggggggggggg^.PT",
   "PT.TTP.....\"==..PPPP.TPTTTTPP.=..GGGuuGGG..HHDH...==...=...ZZzzZZ......~~...^^ggggggwgggggggggrg^.TT",
-  "TT.PPP..b.\"\"==..TPPPPPTPPTPTT.=.....==.......=.hh.==hh.========........~~...^^ggwgggggggggggggvg^.TT",
+  "TT.PPP..b.\"\"==..TPPPPPTPPTPTT.=.....==.N.....=.hh.==hh.========.N......~~...^^ggwgggggggggggggvg^.TT",
   "TT.PTT....\".==PTTPPTPTTPPTPPP.=.....==N......S...l==l..=O=.............~~...^^gggggggggggrwggggg^.PT",
   "PT..PT......==PPPPTPPT.PTPPPT.=CCCC.==......l::::::::::::l.............~~...^^ggggggrggggggggggg^.TT",
   "PP..TP......==TPTP.TP.T.PP.PP.=CCdC.==......:::UU::::UU:::.IIII........~~...^^gggggggggggggggggg^TPT",
@@ -326,7 +368,7 @@
   "PP.PP===============N=======================::::::FF::::::==================ggggggggggggggggggXX^PTP",
   "TT.T.=======================================::::::FF::::::==================gggggggggggggggggggg^PPT",
   "PT..........==TT.PPPPTPT..\"\"\".Y...........q.::n:N::::::n::..l...............^^gggggggggggggggggg^PTP",
-  "PTPT........==PP..TPTP......................k::::::N:::::k..................^^gggggggggggggggwgg^PTT",
+  "PTPT........==PP..TPTP......................k::::::N:::::k.NN...............^^gggggggggggggggwgg^PTT",
   "PTTP........==.PPPP.P...\"\"..b....JJJJJJ.....:KKKK::::KKKK:.......T..........^^ggggggggvggggggggg^TPT",
   "PTPT........==TPPP.TP..\"\".\"...Y..JJJJJJ.....l::::::::::::l..................^^gggggggggggrgggggg^TTP",
   "TTPT........==...................JJjjJJ...........==...........k....Y.......^^ggwggggggggggggggg^TTT",
@@ -334,7 +376,7 @@
   "PPPP.,..,.,.==.,...,,,...\"\".......................==..N...VVVVVVVVVV........^^gggggggggggggggggg^PTT",
   "TTPP.Y..,...==..,,,.,...\"\"\"\",.....................==......VVVVVVVVVV........^^grgggggwgggggggggg^PPT",
   "TTPP,..,,,..==.,..,,,.,\"\"\"\"\"\".ffffffff............==......VVVVaaVVVV........^^ggggggggggrggggggg^TTP",
-  "PPTT.,.,..,,==.,,,.,..\"\"\"\"\"\"\".f,,,,,,f..IIII......==============............^^gggrgggggggggwgggg^TPP",
+  "PPTT.,.,..,,==.,,,.,..\"\"\"\"\"\"\".f,,,,,,f..IIII......==============.N..........^^gggrgggggggggwgggg^TPP",
   "PTPT,.,...,,==,,,,b..\"\"\"\"\"\"\"\".f,,,,,,...IIiI......==................Y.......^^gwggggrggrgggggggg^TTT",
   "PTTP.,.,,...==.,..,.\"\"\"\"\"\"\"\"\".f,,,,,,f....==========........................^^gggggvggggggggrgrg^TTT",
   "TTP..,..,.,.==.,.,.\"\"\"\"\"\"\"\"\"\".f,,,,,,f............==s.......................^^gggggggggggvrggggg^TTT",

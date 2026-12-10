@@ -255,6 +255,24 @@ NPCS = {
     (38, 41): {"nome": "Guarda", "sprite": "aldeao_0", "falas": ["Guarda: \"O Salão da Guilda só abre as portas para magos de classe Iniciado ou acima.\""]},
     (20, 46): {"nome": "Caçador", "sprite": "aldeao_0", "falas": ["Caçador: \"Esta floresta sussurra à noite. Os Místicos de Floresta e Pântano adoram a umidade daqui.\""]},
     (70, 34): {"nome": "Pescadora", "sprite": "aldeao_2", "falas": ["Pescadora: \"O Lago Espelhado reflete o céu de um jeito estranho... como se houvesse outro mundo embaixo.\""]},
+    # personagens da história (arte em jogo/arte/mapa e retratos em jogo/arte/personagens)
+    (64, 40): {"nome": "Diretora Ilvara", "sprite": "diretora_ilvara", "falas": [
+        "{neutro}Diretora Ilvara: \"Então você é o novo aprendiz de Ozne. Sou Ilvara, diretora da Academia Arcana.\"",
+        "{aprovacao}Diretora Ilvara: \"Mostre disciplina e um vínculo forte com seus Místicos, e as portas da Academia se abrirão.\"",
+        "{preocupada}Diretora Ilvara: \"...E tome cuidado com quem você confia. Nem todo mestre ensina por bondade.\""]},
+    (65, 57): {"nome": "Darian", "sprite": "darian", "falas": [
+        "{arrogante}Darian: \"Você? Aprendiz do Ozne? Hah. Meu Místico derrotaria o seu antes do primeiro turno.\"",
+        "{irritado}Darian: \"Quando a Arena abrir, eu vou provar quem é o melhor da turma.\""]},
+    (59, 49): {"nome": "Lina", "sprite": "lina", "falas": [
+        "{feliz}Lina: \"Oi! Você é novo por aqui? Eu sou a Lina! Vamos ser da mesma turma na Academia!\"",
+        "{corajosa}Lina: \"Se o Darian implicar com você, me chama. Eu não tenho medo dele!\""]},
+    (60, 49): {"nome": "Tobi", "sprite": "tobi", "falas": [
+        "{neutro}Tobi: \"A-ah, oi... Eu sou o Tobi. Estou estudando a roda dos elementos.\"",
+        "{pensativo}Tobi: \"Cada elemento vence os dois seguintes na roda: Fogo vence Floresta e Neve, Floresta vence Neve e Pântano...\""]},
+    (39, 40): {"nome": "Prof. Brann", "sprite": "prof_brann", "falas": [
+        "{neutro}Prof. Brann: \"Sou Brann, professor de Fogo da Academia. Vim à cidade buscar Aço Negro para a forja.\"",
+        "{explicando}Prof. Brann: \"Uma dica: Místicos de Fogo queimam Floresta e Neve, mas sofrem contra Água e Pedra.\"",
+        "{orgulhoso}Prof. Brann: \"Treine bastante. Quero ver você na minha turma!\""]},
 }
 for (x, y) in NPCS:
     put(x, y, "N")

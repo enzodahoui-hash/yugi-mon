@@ -517,7 +517,7 @@ def cmd_mapa(img, id_, qw, qh, cores, altura=None, colunas=3, usar=(0, 1, 2)):
     salvar_com_pele(folha, os.path.join(PASTA_MAPA, f"{id_}.png"))
 
 
-def cmd_mapa_auto(img, id_, qw, qh, cores, altura=None, perfil="esquerda"):
+def cmd_mapa_auto(img, id_, qw, qh, cores, altura=None, perfil="esquerda", quadros_perfil=None):
     """Sprites do mapa em qualquer arranjo: acha as figuras, agrupa em 3 linhas (frente,
     perfil, costas) e escolhe em cada linha o quadro parado e dois passos."""
     im = remover_verde(limpar_aviso(Image.open(img)).convert("RGBA"))
@@ -529,14 +529,15 @@ def cmd_mapa_auto(img, id_, qw, qh, cores, altura=None, perfil="esquerda"):
     linhas = [sorted(caixas[cortes[k]:cortes[k + 1]], key=lambda c: c[0]) for k in range(3)]
     print("figuras por linha:", [len(l) for l in linhas])
     cels = []
-    for l in linhas:
-        n = len(l)
+    for k, l in enumerate(linhas):
         # quadros cortados (pela borda da imagem ou pelo aviso do ChatGPT) ficam de fora
         alt_max = max(c[3] - c[1] for c in l)
         l = [c for c in l if c[3] - c[1] >= 0.93 * alt_max]
         n = len(l)
         idx = [0, 1, 2] if n <= 3 else [0, n // 2, n - 1]
-        cels.append([recortar(im.crop(l[min(i, n - 1)])) for i in idx])
+        if k == 1 and quadros_perfil:  # quando um quadro do perfil vem virado ao contrário
+            idx = list(quadros_perfil)
+        cels.append([recortar(maior_pedaco(im.crop(l[min(i, n - 1)]))) for i in idx])
     if perfil == "direita":
         cels[1] = [c.transpose(Image.FLIP_LEFT_RIGHT) for c in cels[1]]
     alt = max(c.height for linha in cels for c in linha)
@@ -595,7 +596,8 @@ def main():
     elif modo == "mapa-auto":
         qw, qh = (int(v) for v in opc.get("quadro", "32x48").split("x"))
         cmd_mapa_auto(img, id_, qw, qh, int(opc.get("cores", "24")),
-                      float(opc["altura"]) if "altura" in opc else None, opc.get("perfil", "esquerda"))
+                      float(opc["altura"]) if "altura" in opc else None, opc.get("perfil", "esquerda"),
+                      tuple(int(v) for v in opc["quadros-perfil"].split(",")) if "quadros-perfil" in opc else None)
     elif modo == "retratos-auto":
         cmd_retratos_auto(img, id_, resto,
                           tuple(int(v) for v in opc["grade"].split("x")) if "grade" in opc else None)

@@ -1017,7 +1017,7 @@ func _retrato_de(nome: String, exp: String) -> Texture2D:
 			if t:
 				return t
 		return null
-	var id: String = {"Ozne": "ozne", "???": "ozne"}.get(nome, nome.to_lower().replace(" ", "_"))
+	var id: String = {"Ozne": "ozne", "???": "ozne"}.get(nome, nome.to_lower().replace(".", "").replace(" ", "_"))
 	var cam := "res://arte/personagens/%s_%s.png" % [id, e]
 	if not ResourceLoader.exists(cam):
 		cam = "res://arte/personagens/%s_neutro.png" % id
