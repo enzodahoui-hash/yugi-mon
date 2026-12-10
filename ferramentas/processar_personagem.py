@@ -79,17 +79,55 @@ def limpar_aviso(im):
 
 
 def remover_verde(im):
-    """Fundo verde chapado -> transparente, com borda suave e sem 'halo' verde."""
+    """Fundo verde chapado -> transparente, com borda suave e sem 'halo' verde.
+    Só mexe no verde que encosta no fundo: roupas e objetos verdes dentro do contorno
+    (estolas, folhas, gemas) ficam intactos."""
     im = im.convert("RGBA")
     px = im.load()
     w, h = im.size
+    fundo = Image.new("L", (w, h), 0)
+    pf = fundo.load()
     for y in range(h):
         for x in range(w):
             r, g, b, a = px[x, y]
-            verde = g - max(r, b)
-            if verde > 90 and g > 140:
+            if g - max(r, b) > 90 and g > 140:
+                pf[x, y] = 255
+    # manchas pequenas de verde puro dentro da figura (ruído da compressão numa roupa
+    # verde) não são fundo; vãos entre braço e corpo são grandes e continuam sendo
+    visto = bytearray(w * h)
+    minimo = max(300, w * h // 2500)
+    for y0 in range(h):
+        for x0 in range(w):
+            if not pf[x0, y0] or visto[y0 * w + x0]:
+                continue
+            pilha, bloco, borda = [(x0, y0)], [], False
+            visto[y0 * w + x0] = 1
+            while pilha:
+                x, y = pilha.pop()
+                bloco.append((x, y))
+                if x in (0, w - 1) or y in (0, h - 1):
+                    borda = True
+                for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if 0 <= nx < w and 0 <= ny < h and pf[nx, ny] and not visto[ny * w + nx]:
+                        visto[ny * w + nx] = 1
+                        pilha.append((nx, ny))
+            # o fundo é verde quase puro (~0,255,0); o ruído numa roupa verde é bem menos
+            media = sum(px[x, y][1] - max(px[x, y][0], px[x, y][2]) for x, y in bloco) / len(bloco)
+            if not borda and len(bloco) < minimo and media < 170:
+                for x, y in bloco:
+                    pf[x, y] = 0
+    perto = fundo.filter(ImageFilter.MaxFilter(7))  # até 3 px do fundo
+    pp = perto.load()
+    for y in range(h):
+        for x in range(w):
+            if pf[x, y]:
                 px[x, y] = (0, 0, 0, 0)
-            elif verde > 35:
+                continue
+            if not pp[x, y]:
+                continue
+            r, g, b, a = px[x, y]
+            verde = g - max(r, b)
+            if verde > 35:
                 # borda (inclusive onde o contorno escuro encosta no verde):
                 # parcialmente transparente e sem o verde vazando
                 alfa = max(0, min(255, int(255 * (90 - verde) / 55)))
