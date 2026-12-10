@@ -34,12 +34,13 @@ def remover_verde(im):
             verde = g - max(r, b)
             if verde > 90 and g > 140:
                 px[x, y] = (0, 0, 0, 0)
-            elif verde > 35 and g > 110:
-                # borda: parcialmente transparente e sem o verde vazando
-                alfa = int(255 * (90 - verde) / 55)
+            elif verde > 35:
+                # borda (inclusive onde o contorno escuro encosta no verde):
+                # parcialmente transparente e sem o verde vazando
+                alfa = max(0, min(255, int(255 * (90 - verde) / 55)))
                 px[x, y] = (r, max(r, b), b, min(a, alfa))
-            elif verde > 0:
-                px[x, y] = (r, max(r, b) + verde // 3, b, a)
+            elif verde > 8:
+                px[x, y] = (r, max(r, b) + 4, b, a)
     return im
 
 
