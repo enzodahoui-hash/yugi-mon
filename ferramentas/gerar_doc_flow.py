@@ -233,8 +233,9 @@ def kingdom(k):
         f"A 3D isometric diorama of {capital}, the capital of the kingdom of {nome}, seen from "
         "above at a 3/4 angle like a miniature model on a floating square island of land. "
         f"The {school} stands at the top center as the biggest landmark, with a wide plaza "
-        "and a staircase in front of it. A clear main road runs from the bottom edge of the "
-        "island up to the school, and a second road crosses it left to right. Eight to twelve "
+        "and a staircase in front of it. A clear main street of medieval cobblestone runs from "
+        "the bottom edge of the island up to the school, and a second cobblestone street "
+        "crosses it left to right. Eight to twelve "
         "of the attached houses line the roads in small neighborhoods, with gardens, fences "
         "and the kingdom's props between them: "
         + ", ".join(props[:6]) + f". Natural features of the kingdom fill the corners: {concept}. "
@@ -244,6 +245,8 @@ def kingdom(k):
         "the same bright colors as the reference, crisp readable shapes, tilt-shift miniature "
         "feel, the island edges show layers of soil and rock. Plain soft dark blue background "
         "around the island.\n\n"
+        "Medieval fantasy setting only: no asphalt, no painted lane markings, no cars, no "
+        "modern street lamps, no power lines, no modern buildings.\n\n"
         "No text, no labels, no UI, no characters, no creatures, no logo, no watermark."))
     out.append(f"Formato: **16:9** · Arquivo: `vista_{id_}.png`\n")
     return "\n".join(out)
@@ -268,6 +271,7 @@ def main():
          "| Problema | Pedido de correção |\n|---|---|\n"
          "| Chão, grama ou sombra em volta | `Keep the building exactly the same, but replace everything around it with a flat solid pure green #00FF00 background: no ground, no grass, no shadow.` |\n"
          "| Vista isométrica (losango) | `Same building, but seen from a classic top-down 3/4 RPG camera: straight horizontal base, front facade facing the viewer, no diamond isometric angle.` |\n"
+         "| Ruas de asfalto ou coisas modernas na vista 3D | `Keep everything the same, but replace the asphalt roads and lane markings with medieval cobblestone streets, and remove anything modern (cars, modern lamps, wires).` |\n"
          "| Escuro, cinza ou detalhado demais | `Keep the same composition and the same city, but restyle it as a bright 2D cartoon/anime game illustration: warmer and more saturated colors, a vivid sunset sky instead of gray, fewer and bigger buildings, bold simple outlines, flat cel shading with at most three tones per color, much less fine detail and texture.` |\n"
          "| Detalhes demais | `Same design, simplified: bigger shapes, bigger windows, flat cel shading with two shadow tones, no texture.` |\n"
          "| Texto ou placas escritas | `Same image without any text, letters or numbers.` |\n"
