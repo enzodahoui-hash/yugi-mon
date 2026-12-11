@@ -56,3 +56,10 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 - ⬜ Exportação para PC
 - ⬜ Versão para celular (controles de toque e interface maior)
 - ⬜ Multiplayer (futuro, com servidor)
+
+## Plano de aprimoramento completo ([briefing](briefings/aprimoramento-completo.md))
+- ⬜ Etapa 1: efeitos visuais nas batalhas
+- ⬜ Etapa 2: universo otimizado
+- ⬜ Etapa 3: prédios e cidades mais bonitos, vida no mundo
+- ⬜ Etapa 4: casa do jogador aprimorada e decoração
+- ⬜ Etapa 5: pronto para expandir (COMO_EXPANDIR e misticos validar)

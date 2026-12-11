@@ -36,6 +36,10 @@ Fora do Windows: `python ferramentas/misticos.py <comando>`. O Godot é achado p
 `GODOT`, pelo PATH ou na pasta `godot/` da raiz (no Windows use o `*_console.exe`).
 Python: `python -m pip install -r ferramentas/requirements.txt` (só Pillow).
 
+## Plano de trabalho atual
+O plano de aprimoramento em etapas está em [docs/briefings/aprimoramento-completo.md](docs/briefings/aprimoramento-completo.md).
+O comando `/aprimorar` (ou `/aprimorar 2` para uma etapa específica) executa a próxima etapa.
+
 ## Mapa do código
 | Onde | O quê |
 |---|---|
