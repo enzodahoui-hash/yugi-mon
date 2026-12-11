@@ -21,6 +21,9 @@ var _alvo_interacao := Vector2i(-1, -1)
 var _t := 0.0
 var _passos := 0
 var camera := Vector2.ZERO
+const AUTOSALVAR_A_CADA := 120.0  # segundos explorando
+var _tempo_autosave := 0.0
+var aviso_salvando: Label
 var revelado := PackedByteArray()
 var pedras := {}  # "x,y" -> PedraMineracao
 var minerando := Vector2i(-1, -1)
@@ -75,6 +78,9 @@ func _ready() -> void:
 	_montar()
 	_entrar_mapa(String(jogador.mundo.get("mapa", "reino_inicial")), Vector2i(int(jogador.mundo.x), int(jogador.mundo.y)))
 	_atualizar_hud()
+	# entrada com fade: cobre a montagem do mapa (nada de quadro cinza)
+	veu.color.a = 1.0
+	create_tween().tween_property(veu, "color:a", 0.0, 0.35)
 	if not jogador.mundo.get("tutorial_visto", false):
 		jogador.mundo.tutorial_visto = true
 		_autosalvar()
@@ -175,7 +181,10 @@ func _autosalvar() -> void:
 	if mapa == null or jogador == null:
 		return
 	_salvar_estado_mundo()
-	jogador.salvar()
+	_tempo_autosave = 0.0
+	if jogador.salvar() and aviso_salvando and is_inside_tree():
+		aviso_salvando.modulate.a = 1.0
+		create_tween().tween_property(aviso_salvando, "modulate:a", 0.0, 1.2).set_delay(0.6)
 
 
 func _notification(what: int) -> void:
@@ -538,8 +547,8 @@ func _montar() -> void:
 	add_child(dica)
 
 	painel_mina = PanelContainer.new()
-	painel_mina.position = Vector2(470, 540)
-	painel_mina.custom_minimum_size = Vector2(340, 0)
+	painel_mina.position = Vector2(400, 540)
+	painel_mina.custom_minimum_size = Vector2(480, 0)
 	painel_mina.visible = false
 	add_child(painel_mina)
 	var vm := VBoxContainer.new()
@@ -574,6 +583,12 @@ func _montar() -> void:
 	camada_modal.set_anchors_preset(Control.PRESET_FULL_RECT)
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(camada_modal)
+
+	aviso_salvando = Tema.label("salvando…", 14, Tema.TEXTO_SUAVE)
+	aviso_salvando.position = Vector2(1052, 512)
+	aviso_salvando.modulate.a = 0.0
+	aviso_salvando.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(aviso_salvando)
 
 	veu = ColorRect.new()
 	veu.color = Color(0, 0, 0, 0)
@@ -662,6 +677,9 @@ func _process(dt: float) -> void:
 	if not bloqueado:
 		_processar_movimento(dt)
 		_processar_mineracao(dt)
+		_tempo_autosave += dt
+		if _tempo_autosave >= AUTOSALVAR_A_CADA:
+			_autosalvar()
 	pos_vis = pos_vis.move_toward(Vector2(pos), dt / PASSO)
 	_atualizar_camera()
 	# companheiro segue um pouco atrás e de lado, sem cobrir o mago
@@ -858,7 +876,7 @@ func _atualizar_dica() -> void:
 	if not mapa.porta_em(pos + direcao).is_empty():
 		txt = "Entrar"
 	if minerando != Vector2i(-1, -1):
-		txt = "Minerando… (ande para parar)"
+		txt = ""
 	dica.text = txt
 
 
@@ -921,7 +939,7 @@ func _processar_mineracao(dt: float) -> void:
 	var dur := PedraMineracao.duracao_batida(int(jogador.atributos.vigor))
 	_progresso_batida += dt / dur
 	barra_mina.value = _progresso_batida
-	barra_mina_lbl.text = "Minerando %s… %d s   (%d/%d)" % [p.dados().nome, ceili((1.0 - _progresso_batida) * dur), p.batidas_restantes, int(p.dados().batidas)]
+	barra_mina_lbl.text = "Minerando %s… %d s   (%d/%d)   ·   ande para parar" % [p.dados().nome, ceili((1.0 - _progresso_batida) * dur), p.batidas_restantes, int(p.dados().batidas)]
 	if _progresso_batida >= 1.0:
 		_progresso_batida = 0.0
 		var r := p.bater(rng, int(jogador.atributos.fortuna))
@@ -1034,8 +1052,8 @@ func _dialogo(linhas: Array) -> void:
 	minerando = Vector2i(-1, -1)
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	var p := PanelContainer.new()
-	p.position = Vector2(140, 496)
-	p.size = Vector2(1000, 150)
+	p.position = Vector2(24, 496)
+	p.size = Vector2(1010, 150)
 	p.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.97), 16, Tema.OURO, 2, 16))
 	p.set_meta("dialogo", true)
 	camada_modal.add_child(p)
@@ -1325,7 +1343,6 @@ func abrir_mochila() -> void:
 		cv.tooltip_text = "%s (%d de mana)\n%s" % [Dados.cartas[cid].nome, Dados.cartas[cid].custo, Dados.cartas[cid].texto]
 		sup.add_child(cv)
 		cartas.add_child(sup)
-	v.add_child(Tema.label("[Esc] fechar", 14, Tema.TEXTO_SUAVE))
 	_abrir_modal(raiz)
 
 
@@ -1693,7 +1710,7 @@ func _desenhar_jogador(c: Control) -> void:
 		# picareta balançando
 		var centro := pos_vis * T - camera + Vector2(T * 0.5, T * 0.2)
 		var a := -0.9 + absf(sin(_progresso_batida * PI * 6.0)) * 1.4
-		var dirv := Vector2(minerando - pos)
+		var dirv := Vector2(minerando - pos).normalized()
 		var ponta := centro + dirv * 22 + Vector2(cos(a), sin(a)) * 18
 		c.draw_line(centro, ponta, Color("#7a5232"), 4)
 		c.draw_line(ponta - Vector2(8, 4), ponta + Vector2(8, -4), Color("#9aa0b0"), 4)

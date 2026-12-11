@@ -136,6 +136,34 @@ func _initialize() -> void:
 		cena._revelar()
 		for i in 10: await process_frame
 		await _print("mundo_vista_%d_%d" % [alvo_vista.x, alvo_vista.y])
+
+	# salvamento automático: captura, "fecha a janela" e carrega de novo
+	var rng2 := RandomNumberGenerator.new()
+	var cap := Mistico.criar(cena.jogador.estabulo[0].especie_id, 4, rng2)
+	cena.jogador.adicionar_mistico(cap, "teste")
+	var n_estabulo: int = cena.jogador.estabulo.size()
+	cena._notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
+	var recarregado := Jogador.carregar()
+	assert(recarregado != null, "save não foi gravado ao fechar")
+	assert(recarregado.estabulo.size() == n_estabulo, "captura perdida ao fechar a janela")
+	assert(recarregado.buscar(cap.uid) != null, "Místico capturado não está no save")
+	assert(recarregado.mundo.get("tutorial_visto", false), "tutorial_visto não foi gravado")
+
+	# entrar com um save sem "revelado": a câmera já está no jogador antes do 1º desenho
+	recarregado.mundo.erase("revelado_reino_inicial")
+	recarregado.mundo.x = 60
+	recarregado.mundo.y = 50
+	cena.queue_free()
+	await process_frame
+	var cena2: Control = load("res://scenes/mundo.tscn").instantiate()
+	cena2.jogador = recarregado
+	root.add_child(cena2)
+	assert(cena2.camera != Vector2.ZERO, "câmera ficou no canto do mapa ao entrar")
+	var na_tela: Vector2 = Vector2(cena2.pos) * cena2.T - cena2.camera
+	assert(Rect2(200, 150, 880, 420).has_point(na_tela), "jogador fora da tela ao entrar: %s" % na_tela)
+	for i in 3: await process_frame
+	await _print("mundo_entrada")
+	cena = cena2
 	print("MUNDO OK")
 	quit()
 

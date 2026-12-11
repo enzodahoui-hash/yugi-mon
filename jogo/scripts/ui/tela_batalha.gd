@@ -675,14 +675,24 @@ func _dissolver(v: float, a: ArteCriatura) -> void:
 		m.set_shader_parameter("progresso", v)
 
 
-## Desmaio: a criatura se desfaz em blocos de pixel (o inimigo fica só meio desfeito, enfraquecido).
+const COR_CAIDO := Color(0.5, 0.48, 0.62)
+
+## Desmaio: a criatura se desfaz em blocos de pixel; o inimigo fica escurecido e caído (enfraquecido).
 func _desmaiar(a: ArteCriatura, inimigo: bool) -> void:
 	var m := batalha.inimigo if inimigo else batalha.mistico_ativo()
 	var cs := EfeitosBatalha.cores(String(m.elementos[0]))
 	(a.material as ShaderMaterial).set_shader_parameter("cor_borda", cs[0])
 	var tw := create_tween()
 	tw.tween_interval(0.25)
-	tw.tween_method(_dissolver.bind(a), 0.0, 0.45 if inimigo else 1.0, 0.9)
+	if inimigo:
+		# o inimigo não some: fica escurecido e tombado, claramente "enfraquecido" (pode ser selado)
+		a.pivot_offset = Vector2(a.size.x / 2, a.size.y * 0.92)
+		tw.set_parallel()
+		tw.tween_property(a, "modulate", COR_CAIDO, 0.6).set_delay(0.25)
+		tw.tween_property(a, "rotation", 0.22, 0.6).set_delay(0.25).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+		tw.tween_property(a, "scale", Vector2(1.04, 0.9), 0.6).set_delay(0.25).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+		return
+	tw.tween_method(_dissolver.bind(a), 0.0, 1.0, 0.9)
 	if Config.efeitos_completos():
 		EfeitosBatalha.poeira_dissolucao(camada_fx, Rect2(a.position + a.size * Vector2(0.25, 0.25), a.size * Vector2(0.5, 0.65)), cs[1])
 
@@ -974,6 +984,7 @@ func _tentar(sid: String) -> void:
 	await tw1.finished
 	arte_ini.visible = false
 	arte_ini.scale = Vector2.ONE
+	arte_ini.rotation = 0.0
 	arte_ini.modulate = Color.WHITE
 	var faiscas: CPUParticles2D = null
 	if completo:
@@ -1008,7 +1019,10 @@ func _tentar(sid: String) -> void:
 		selo.queue_free()
 		arte_ini.visible = r != "fugiu"
 		arte_ini.modulate = Color(3, 3, 3)
-		create_tween().tween_property(arte_ini, "modulate", Color.WHITE, 0.35)
+		if arte_ini.caido:
+			arte_ini.rotation = 0.22
+			arte_ini.scale = Vector2(1.04, 0.9)
+		create_tween().tween_property(arte_ini, "modulate", COR_CAIDO if arte_ini.caido else Color.WHITE, 0.35)
 		_fila.clear()
 		_adicionar_log("%s escapou do selo!" % batalha.inimigo.nome if r == "escapou" else "%s fugiu!" % batalha.inimigo.nome, "ruim")
 		await get_tree().create_timer(0.4).timeout
@@ -1050,6 +1064,7 @@ func _sair() -> void:
 		arte_ini.visible = true
 		arte_ini.caido = false
 		arte_ini.scale = Vector2.ONE
+		arte_ini.rotation = 0.0
 		arte_ini.modulate = Color.WHITE
 		_dissolver(0.0, arte_ini)
 		_dissolver(0.0, arte_jog)
