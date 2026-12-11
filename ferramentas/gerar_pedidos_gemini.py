@@ -245,6 +245,35 @@ LENDARIAS = [
     ("abissalena", "Abissalena", ["agua", "neve"], "lendaria", "baleia-jubarte",
      "a legendary humpback whale floating in the air, deep blue skin with pale icy grooves on the belly, long pectoral fins like wings, small glowing runes along the back, ancient calm eyes",
      "Lendária: canta sob o gelo e acalma os mares."),
+    ("heptarion", "Heptárion", ["neutro", "dragon"], "lendaria", None,
+     "a colossal legendary dragon whose long body is divided in seven armored segments, each one a different element "
+     "(ember-red fire, deep-blue water, leaf-green forest, ice-white snow, moss-olive swamp, sky-blue wind, granite-gray stone), "
+     "a crown of seven horns each tipped with its element color, two pairs of huge wings (one pair of flame, one pair of ice crystal), "
+     "a long tail ending in a stone blade, golden eyes, a single simple halo ring of seven colored dots behind its head, "
+     "imposing rearing pose with open jaws",
+     "Lendária suprema: o primeiro dragão, de quando os sete reinos eram um só. Usa golpes dos 7 elementos."),
+    ("invictor", "Invictor", ["pedra", "fogo", "fighter"], "lendaria", None,
+     "a towering legendary martial-arts titan with two massive arms wearing huge magma-and-granite gauntlets, and two extra "
+     "floating elemental fists hovering beside its shoulders (one of crystal ice, one of storm cloud), a long tattered cape "
+     "fastened by a ring of seven small element stones, glowing white eyes behind a smooth stone face plate, cloth hand wraps, "
+     "stone-gray skin with glowing orange cracks, calm unbeatable stance with one fist forward",
+     "Lendária lutadora: o campeão invicto das arenas antigas; ninguém o derrubou em mil anos."),
+    ("axolunia", "Axolúnia", ["agua", "neve"], "lendaria", "axolote",
+     "a legendary large axolotl floating in the air, pearl-white skin with soft lilac shading, six long feathery gills that glow "
+     "like moonlight, a crescent moon mark on the forehead, long elegant tail fin with star dots, serene smiling face",
+     "Lendária: surge nas noites de lua cheia e regenera tudo que toca."),
+    ("tempestauro", "Tempestauro", ["vento", "fogo"], "lendaria", "touro",
+     "a legendary storm bull made of muscle and thunderclouds, dark slate-blue body, a mane of storm clouds, huge curved horns "
+     "crackling with simple yellow lightning shapes, glowing ember hooves, nose ring of runic gold, charging pose",
+     "Lendária: cada passo é um trovão; quando corre, chove no reino inteiro."),
+    ("cervarvore", "Cervárvore", ["floresta", "pedra"], "lendaria", "cervo-do-pantanal",
+     "a legendary giant deer whose antlers are a whole living tree with small glowing golden fruits, mossy bark-like fur on the "
+     "shoulders, stone hooves, a long flowing mane of leaves, calm ancient eyes, regal standing pose",
+     "Lendária: as florestas nascem onde ela dorme."),
+    ("brumorfo", "Brumorfo", ["pantano", "vento"], "lendaria", "mariposa",
+     "a legendary colossal moth made of swamp mist, four wide dusky violet wings with big eye-spots that glow like lanterns, "
+     "a fluffy pale collar, feathery antennae, a mist trail under the wings drawn as two simple shapes, mysterious elegant pose",
+     "Lendária: guia os perdidos na névoa dos pântanos, ou os perde para sempre."),
 ]
 
 # Classe DRAGÃO: raros e poderosos, aparecem em TODOS os reinos e podem usar golpes de qualquer
@@ -331,6 +360,70 @@ DRAGOES = [
     ]),
 ]
 
+# Classe LUTADOR: criaturas imaginárias (não precisam ser bichos reais), artistas marciais com luvas,
+# faixas nas mãos, caneleiras, cinturões. Golpes físicos muito fortes. Visual 100% original.
+LUTADORES = [
+    # (estilo, [(id, nome, elementos, raridade, forma, descricao), ...])
+    ("boxeador de magma", [
+        ("socalim", "Socalim", ["fogo"], "incomum",
+         "a small round imp made of cooled black lava rock with glowing orange cracks, oversized puffy boxing gloves made of red-hot magma, "
+         "a tiny flame tuft on the head, big determined eyes, bouncing on its feet ready to punch",
+         "Treina socando pedras de vulcão até virarem cascalho."),
+        ("socabrasa", "Socabrasa", ["fogo"], "rara",
+         "a medium muscular lava-rock fighter with glowing cracks, heavy magma boxing gloves, a short flame mohawk, a cloth belt with an ember knot, "
+         "guard stance with fists raised",
+         "Cada soco solta uma rajada de faíscas."),
+        ("vulcassoco", "Vulcassoco", ["fogo", "pedra"], "epica",
+         "a big powerful lava-rock champion fighter, broad shoulders with small volcano-shaped pauldrons that puff smoke, giant magma gauntlets, "
+         "a flame mane, a wide belt with a golden ember buckle, battle-ready stance",
+         "Seus golpes abrem crateras no chão da arena."),
+    ]),
+    ("lutador de pedra (agarrão e força)", [
+        ("pedrunho", "Pedrunho", ["pedra"], "incomum",
+         "a small cheerful stone golem kid with a round pebble body, fists wrapped in white cloth tape, a little moss tuft on top, chunky legs, "
+         "flexing one tiny arm",
+         "Desafia qualquer um para uma queda de braço."),
+        ("rochamurro", "Rochamurro", ["pedra"], "rara",
+         "a medium stone golem fighter with blocky granite muscles, cloth-taped fists, a rope belt, moss patches on the shoulders, "
+         "cracked knuckles, confident grin",
+         "Ergue rochas do tamanho de casas só para treinar."),
+        ("titamurro", "Titamurro", ["pedra", "neve"], "epica",
+         "a huge stone titan wrestler with massive granite arms, frost-covered shoulder boulders, thick cloth hand wraps, a heavy rune-carved stone belt, "
+         "small glowing blue eyes, grappling stance with open arms",
+         "Agarra o oponente e não solta: a pedra do seu braço congela tudo."),
+    ]),
+    ("lutador de chutes giratórios das águas", [
+        ("gingota", "Gingota", ["agua"], "incomum",
+         "a small living water-drop creature with a translucent blue body, a white headband with two long tails, little wrapped feet, "
+         "a playful kicking pose on one leg",
+         "Gira o tempo todo como se dançasse uma luta."),
+        ("maregolpe", "Marégolpe", ["agua", "vento"], "epica",
+         "a tall agile water fighter with a flowing translucent blue body, long legs with coral shin guards, a white headband with long flowing tails, "
+         "wave-shaped forearm guards, spinning high-kick pose",
+         "Seus chutes giratórios viram redemoinhos de água."),
+    ]),
+    ("monge da floresta (golpes de palma e equilíbrio)", [
+        ("galhito", "Galhito", ["floresta"], "incomum",
+         "a small sapling creature with a round wooden face, two leaf sprouts on the head, a tiny robe made of big leaves, fists wrapped in green vines, "
+         "balancing on one leg in a calm training pose",
+         "Medita no alto dos galhos e cai em pé de qualquer altura."),
+        ("carvalhaco", "Carvalhaço", ["floresta", "pedra"], "epica",
+         "a tall strong oak monk with bark skin, a leafy crown, a sleeveless robe of woven bark tied with a thick vine cord, vine-wrapped forearms, "
+         "mossy stone knuckle guards, open-palm strike stance",
+         "Um golpe de palma dele derruba árvores sem quebrar uma folha."),
+    ]),
+    ("lutador relâmpago de golpes cortantes do gelo", [
+        ("pingelo", "Pingelo", ["neve"], "incomum",
+         "a small frost spirit fighter shaped like an icicle with a round face, tiny crystal fingerless gloves, a short scarf, "
+         "quick bouncing stance with small fists up",
+         "Ataca tão rápido que o adversário só sente o frio depois."),
+        ("gelochute", "Gelochute", ["neve", "vento"], "epica",
+         "a tall sleek frost fighter with a crystalline ice body, sharp ice-blade forearm guards, fingerless crystal gloves, a long scarf flowing in the wind, "
+         "flying kick pose with frost trail drawn as one simple shape",
+         "Corta o vento com as canelas de gelo; nunca erra um chute."),
+    ]),
+]
+
 # Personagens que ainda faltam (sprites do mapa; alguns com retratos).
 PERSONAGENS = [
     ("mascate_moveis", "Mascate de móveis (loja da casa)", True,
@@ -374,7 +467,8 @@ ANIMAL_EN = {"arraia-manta": "manta ray", "baleia-jubarte": "humpback whale", "b
              "lobo-guará": "maned wolf", "louva-a-deus": "praying mantis", "morcego": "bat", "moreia": "moray eel",
              "morsa": "walrus", "onça-pintada": "jaguar", "pangolim": "pangolin", "sapo-cururu": "cane toad",
              "sucuri": "anaconda", "tamanduá-bandeira": "giant anteater", "tatu-bola": "three-banded armadillo",
-             "teiú": "tegu lizard", "tubarão-martelo": "hammerhead shark", "tucano": "toucan",
+             "teiú": "tegu lizard", "axolote": "axolotl", "touro": "bull",
+             "cervo-do-pantanal": "marsh deer", "mariposa": "moth", "tubarão-martelo": "hammerhead shark", "tucano": "toucan",
              "urubu-rei": "king vulture", "vagalume": "firefly", "água-viva": "jellyfish"}
 
 
@@ -383,10 +477,14 @@ INSETOS = {"vagalume", "louva-a-deus", "libélula", "escaravelho"}
 
 
 def pedido_criatura(nome, elementos, forma, animal, estagio, total):
-    animal = ANIMAL_EN.get(animal, animal)
+    animal = ANIMAL_EN.get(animal, animal) if animal else None
     els = " and ".join(EL_EN.get(e, e.upper()) for e in elementos if e != "dragon")
+    els = " and ".join(EL_EN.get(e, e.upper()) for e in elementos if e not in ("dragon", "fighter"))
     if "dragon" in elementos:
         els = (els + " " if els else "") + "DRAGON-class (rare, powerful, can use attacks of many elements)"
+    if "fighter" in elementos:
+        els = (els + " " if els else "") + ("FIGHTER-class (martial artist creature that wears fighting gloves, hand wraps "
+                                            "or guards; strong physical punches and kicks; must NOT resemble any existing fighting creature)")
     evo = ""
     if total > 1:
         if estagio == 1:
@@ -395,7 +493,8 @@ def pedido_criatura(nome, elementos, forma, animal, estagio, total):
             evo = (f" This is stage {estagio} of {total} of an evolution line: use the ATTACHED image as the "
                    "previous stage and keep the same colors, markings and face features, but bigger, "
                    "stronger and a little more elaborate, at the same level of detail.")
-    return (f"Creature design: {nome}, a {els} type creature inspired by the real {animal}. "
+    origem = f"inspired by the real {animal}" if animal else "fully imaginative (not based on any real animal)"
+    return (f"Creature design: {nome}, a {els} type creature {origem}. "
             f"Appearance: {forma}.{evo}\n\n{ESTILO}")
 
 
@@ -412,11 +511,12 @@ MARCA_FEMEA = {
 
 def pedido_femea(nome, elementos, animal, estagio, nome_ant):
     """Versão fêmea: mesma espécie, com 2-3 diferenças pequenas e iguais em toda a linha."""
-    animal = ANIMAL_EN.get(animal, animal)
+    animal = ANIMAL_EN.get(animal, animal) if animal else None
     marca = MARCA_FEMEA.get(elementos[0], "a small decorative marking on the head")
     ref = (f"the ATTACHED male {nome} for species, body shape, size, pose and design"
            + (f", and the ATTACHED female {nome_ant} for her markings" if nome_ant else ""))
-    return (f"Female version of {nome}, a creature inspired by the real {animal}. Use {ref}. "
+    origem = f"a creature inspired by the real {animal}" if animal else "an original imaginative creature"
+    return (f"Female version of {nome}, {origem}. Use {ref}. "
             "Keep her clearly the same creature as the male, with only 2-3 small differences: "
             f"slightly lighter and warmer colors, {marca}, and slightly longer eyelashes. "
             "Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, "
@@ -462,7 +562,7 @@ def montar():
     ficha = {}
     cores = {"fogo": "#C7432B", "agua": "#1C8AA3", "floresta": "#3B7A3A", "neve": "#4F75AA",
              "pantano": "#56693A", "vento": "#3F7FC4", "pedra": "#7A5F50"}
-    nomes_el = {"fogo": "Fogo", "agua": "Água", "floresta": "Floresta", "neve": "Neve",
+    nomes_el = {"neutro": "Neutro", "fogo": "Fogo", "agua": "Água", "floresta": "Floresta", "neve": "Neve",
                 "pantano": "Pântano", "vento": "Vento", "pedra": "Pedra"}
     por_el = {}
     for el, animal, estagios in LINHAS:
@@ -496,14 +596,46 @@ def montar():
                                             "e das lendárias. Nunca está entre os mais fortes do jogo.")
         secoes.append((el, nomes_el[el], f"{len({i['id'].replace('_femea', '') for i in itens})} criaturas (macho e fêmea)", cores[el], itens))
     itens = []
+    extra = {"dragon": "Dragão", "fighter": "Lutador"}
     for id_, nome, els, rar, animal, forma, desc in LENDARIAS:
-        itens.append({"id": id_, "titulo": f"{nome} ({'/'.join(nomes_el[e] for e in els)})",
-                      "nota": f"Inspirado em: {animal}. {desc}", "arquivo": f"{id_}.png",
-                      "comando": f"misticos sprite imagem.png {id_}",
+        base = [e for e in els if e not in extra]
+        rot = "/".join([nomes_el[e] for e in base] + [extra[e] for e in els if e in extra])
+        itens.append({"id": id_, "titulo": f"{nome} ({rot})",
+                      "nota": (f"Inspirado em: {animal}. " if animal else "Criatura imaginária. ") + desc,
+                      "arquivo": f"{id_}.png", "comando": f"misticos sprite imagem.png {id_}",
                       "prompt": pedido_criatura(nome, els, forma, animal, 1, 1)})
-        ficha[id_] = {"nome": nome, "elementos": els, "raridade": rar, "inspiracao": animal,
+        ficha[id_] = {"nome": nome, "elementos": base, "raridade": rar, "inspiracao": animal or "imaginária",
                       "descricao": desc, "estagio": 1, "linha": [id_], "nivel_minimo_jogador": 50}
-    secoes.append(("lendarias", "Lendárias", "3 criaturas (só depois do nível 50)", "#B8860B", itens))
+        if "dragon" in els:
+            ficha[id_].update({"classe": "dragao", "golpes_de": "os 7 elementos",
+                               "_regra": "Dragão lendário: o Místico mais forte do jogo; golpes dos 7 elementos."})
+        if "fighter" in els:
+            ficha[id_].update({"classe": "lutador",
+                               "_regra": "Lutador lendário: o maior ATK físico do jogo; campeão das arenas."})
+    secoes.append(("lendarias", "Lendárias", f"{len(LENDARIAS)} criaturas (só depois do nível 50)", "#B8860B", itens))
+    itens = []
+    for estilo, formas in LUTADORES:
+        ids = [f[0] for f in formas]
+        total = len(formas)
+        cadeia = " → ".join(f[1] for f in formas)
+        for k, (id_, nome, els, rar, forma, desc) in enumerate(formas):
+            rot = "/".join(nomes_el[e] for e in els) + "/Lutador"
+            anexe = f" **Anexe a imagem do {formas[k - 1][1]}** antes de enviar." if k else ""
+            itens.append({"id": id_, "titulo": f"{nome} ({rot})",
+                          "nota": f"Criatura imaginária. Estilo: {estilo}. Linha: {cadeia}. {desc}{anexe}",
+                          "arquivo": f"{id_}.png", "comando": f"misticos sprite imagem.png {id_}",
+                          "prompt": pedido_criatura(nome, els + ["fighter"], forma, None, k + 1, total)})
+            itens.append(item_femea(id_, f"{nome} ({rot})", nome, els, None, k + 1,
+                                    formas[k - 1][1] if k else None))
+            ficha[id_] = {"nome": nome, "elementos": els, "raridade": rar, "inspiracao": "imaginária",
+                          "descricao": desc, "estagio": k + 1, "linha": ids, "classe": "lutador", "estilo": estilo,
+                          "_regra": ("Classe lutador: golpes físicos (socos, chutes, agarrões) com ATK e velocidade altos "
+                                     "e defesa especial mais baixa. Aparecem nas arenas e escolas de cada reino. "
+                                     "Forma final com o mesmo poder de outras formas finais, tenha a linha 2 ou 3 formas.")}
+            if k + 1 < total:
+                ficha[id_]["evolui_para"] = ids[k + 1]
+    n = sum(len(f) for _, f in LUTADORES)
+    secoes.append(("lutadores", "Lutadores", f"{n} criaturas: {len(LUTADORES)} linhas de artistas marciais imaginários (macho e fêmea)", "#B03A2E", itens))
     itens = []
     for papel, animal, formas in DRAGOES:
         ids = [f[0] for f in formas]

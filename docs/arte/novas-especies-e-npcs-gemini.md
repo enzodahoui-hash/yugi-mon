@@ -1097,7 +1097,7 @@ Arquivo: `escarabrilho_femea.png` → `misticos sprite imagem.png escarabrilho_f
 Female version of Escarabrilho, a creature inspired by the real scarab beetle. Use the ATTACHED male Escarabrilho for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pink crystal on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
 ```
 
-## Lendárias (3 criaturas (só depois do nível 50))
+## Lendárias (9 criaturas (só depois do nível 50))
 
 ### Jaguaraz (Fogo/Floresta)
 
@@ -1133,6 +1133,344 @@ Arquivo: `abissalena.png` → `misticos sprite imagem.png abissalena`
 Creature design: Abissalena, a WATER and SNOW type creature inspired by the real humpback whale. Appearance: a legendary humpback whale floating in the air, deep blue skin with pale icy grooves on the belly, long pectoral fins like wings, small glowing runes along the back, ancient calm eyes.
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Heptárion (Neutro/Dragão)
+
+Criatura imaginária. Lendária suprema: o primeiro dragão, de quando os sete reinos eram um só. Usa golpes dos 7 elementos.
+
+Arquivo: `heptarion.png` → `misticos sprite imagem.png heptarion`
+
+```
+Creature design: Heptárion, a NEUTRAL DRAGON-class (rare, powerful, can use attacks of many elements) type creature fully imaginative (not based on any real animal). Appearance: a colossal legendary dragon whose long body is divided in seven armored segments, each one a different element (ember-red fire, deep-blue water, leaf-green forest, ice-white snow, moss-olive swamp, sky-blue wind, granite-gray stone), a crown of seven horns each tipped with its element color, two pairs of huge wings (one pair of flame, one pair of ice crystal), a long tail ending in a stone blade, golden eyes, a single simple halo ring of seven colored dots behind its head, imposing rearing pose with open jaws.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Invictor (Pedra/Fogo/Lutador)
+
+Criatura imaginária. Lendária lutadora: o campeão invicto das arenas antigas; ninguém o derrubou em mil anos.
+
+Arquivo: `invictor.png` → `misticos sprite imagem.png invictor`
+
+```
+Creature design: Invictor, a STONE and FIRE FIGHTER-class (martial artist creature that wears fighting gloves, hand wraps or guards; strong physical punches and kicks; must NOT resemble any existing fighting creature) type creature fully imaginative (not based on any real animal). Appearance: a towering legendary martial-arts titan with two massive arms wearing huge magma-and-granite gauntlets, and two extra floating elemental fists hovering beside its shoulders (one of crystal ice, one of storm cloud), a long tattered cape fastened by a ring of seven small element stones, glowing white eyes behind a smooth stone face plate, cloth hand wraps, stone-gray skin with glowing orange cracks, calm unbeatable stance with one fist forward.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Axolúnia (Água/Neve)
+
+Inspirado em: axolote. Lendária: surge nas noites de lua cheia e regenera tudo que toca.
+
+Arquivo: `axolunia.png` → `misticos sprite imagem.png axolunia`
+
+```
+Creature design: Axolúnia, a WATER and SNOW type creature inspired by the real axolotl. Appearance: a legendary large axolotl floating in the air, pearl-white skin with soft lilac shading, six long feathery gills that glow like moonlight, a crescent moon mark on the forehead, long elegant tail fin with star dots, serene smiling face.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Tempestauro (Vento/Fogo)
+
+Inspirado em: touro. Lendária: cada passo é um trovão; quando corre, chove no reino inteiro.
+
+Arquivo: `tempestauro.png` → `misticos sprite imagem.png tempestauro`
+
+```
+Creature design: Tempestauro, a WIND and FIRE type creature inspired by the real bull. Appearance: a legendary storm bull made of muscle and thunderclouds, dark slate-blue body, a mane of storm clouds, huge curved horns crackling with simple yellow lightning shapes, glowing ember hooves, nose ring of runic gold, charging pose.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Cervárvore (Floresta/Pedra)
+
+Inspirado em: cervo-do-pantanal. Lendária: as florestas nascem onde ela dorme.
+
+Arquivo: `cervarvore.png` → `misticos sprite imagem.png cervarvore`
+
+```
+Creature design: Cervárvore, a FOREST and STONE type creature inspired by the real marsh deer. Appearance: a legendary giant deer whose antlers are a whole living tree with small glowing golden fruits, mossy bark-like fur on the shoulders, stone hooves, a long flowing mane of leaves, calm ancient eyes, regal standing pose.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Brumorfo (Pântano/Vento)
+
+Inspirado em: mariposa. Lendária: guia os perdidos na névoa dos pântanos, ou os perde para sempre.
+
+Arquivo: `brumorfo.png` → `misticos sprite imagem.png brumorfo`
+
+```
+Creature design: Brumorfo, a SWAMP and WIND type creature inspired by the real moth. Appearance: a legendary colossal moth made of swamp mist, four wide dusky violet wings with big eye-spots that glow like lanterns, a fluffy pale collar, feathery antennae, a mist trail under the wings drawn as two simple shapes, mysterious elegant pose.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+## Lutadores (12 criaturas: 5 linhas de artistas marciais imaginários (macho e fêmea))
+
+### Socalim (Fogo/Lutador)
+
+Criatura imaginária. Estilo: boxeador de magma. Linha: Socalim → Socabrasa → Vulcassoco. Treina socando pedras de vulcão até virarem cascalho.
+
+Arquivo: `socalim.png` → `misticos sprite imagem.png socalim`
+
+```
+Creature design: Socalim, a FIRE FIGHTER-class (martial artist creature that wears fighting gloves, hand wraps or guards; strong physical punches and kicks; must NOT resemble any existing fighting creature) type creature fully imaginative (not based on any real animal). Appearance: a small round imp made of cooled black lava rock with glowing orange cracks, oversized puffy boxing gloves made of red-hot magma, a tiny flame tuft on the head, big determined eyes, bouncing on its feet ready to punch. This is stage 1 of 3 of an evolution line (the youngest, smallest, cutest form).
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Socalim (Fogo/Lutador) · fêmea
+
+Versão fêmea. **Anexe o Socalim macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
+
+Arquivo: `socalim_femea.png` → `misticos sprite imagem.png socalim_femea`
+
+```
+Female version of Socalim, an original imaginative creature. Use the ATTACHED male Socalim for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small golden ember-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
+```
+
+### Socabrasa (Fogo/Lutador)
+
+Criatura imaginária. Estilo: boxeador de magma. Linha: Socalim → Socabrasa → Vulcassoco. Cada soco solta uma rajada de faíscas. **Anexe a imagem do Socalim** antes de enviar.
+
+Arquivo: `socabrasa.png` → `misticos sprite imagem.png socabrasa`
+
+```
+Creature design: Socabrasa, a FIRE FIGHTER-class (martial artist creature that wears fighting gloves, hand wraps or guards; strong physical punches and kicks; must NOT resemble any existing fighting creature) type creature fully imaginative (not based on any real animal). Appearance: a medium muscular lava-rock fighter with glowing cracks, heavy magma boxing gloves, a short flame mohawk, a cloth belt with an ember knot, guard stance with fists raised. This is stage 2 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Socabrasa (Fogo/Lutador) · fêmea
+
+Versão fêmea. **Anexe o Socabrasa macho e a Socalim fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
+
+Arquivo: `socabrasa_femea.png` → `misticos sprite imagem.png socabrasa_femea`
+
+```
+Female version of Socabrasa, an original imaginative creature. Use the ATTACHED male Socabrasa for species, body shape, size, pose and design, and the ATTACHED female Socalim for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small golden ember-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
+```
+
+### Vulcassoco (Fogo/Pedra/Lutador)
+
+Criatura imaginária. Estilo: boxeador de magma. Linha: Socalim → Socabrasa → Vulcassoco. Seus golpes abrem crateras no chão da arena. **Anexe a imagem do Socabrasa** antes de enviar.
+
+Arquivo: `vulcassoco.png` → `misticos sprite imagem.png vulcassoco`
+
+```
+Creature design: Vulcassoco, a FIRE and STONE FIGHTER-class (martial artist creature that wears fighting gloves, hand wraps or guards; strong physical punches and kicks; must NOT resemble any existing fighting creature) type creature fully imaginative (not based on any real animal). Appearance: a big powerful lava-rock champion fighter, broad shoulders with small volcano-shaped pauldrons that puff smoke, giant magma gauntlets, a flame mane, a wide belt with a golden ember buckle, battle-ready stance. This is stage 3 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Vulcassoco (Fogo/Pedra/Lutador) · fêmea
+
+Versão fêmea. **Anexe o Vulcassoco macho e a Socabrasa fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
+
+Arquivo: `vulcassoco_femea.png` → `misticos sprite imagem.png vulcassoco_femea`
+
+```
+Female version of Vulcassoco, an original imaginative creature. Use the ATTACHED male Vulcassoco for species, body shape, size, pose and design, and the ATTACHED female Socabrasa for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small golden ember-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
+```
+
+### Pedrunho (Pedra/Lutador)
+
+Criatura imaginária. Estilo: lutador de pedra (agarrão e força). Linha: Pedrunho → Rochamurro → Titamurro. Desafia qualquer um para uma queda de braço.
+
+Arquivo: `pedrunho.png` → `misticos sprite imagem.png pedrunho`
+
+```
+Creature design: Pedrunho, a STONE FIGHTER-class (martial artist creature that wears fighting gloves, hand wraps or guards; strong physical punches and kicks; must NOT resemble any existing fighting creature) type creature fully imaginative (not based on any real animal). Appearance: a small cheerful stone golem kid with a round pebble body, fists wrapped in white cloth tape, a little moss tuft on top, chunky legs, flexing one tiny arm. This is stage 1 of 3 of an evolution line (the youngest, smallest, cutest form).
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Pedrunho (Pedra/Lutador) · fêmea
+
+Versão fêmea. **Anexe o Pedrunho macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
+
+Arquivo: `pedrunho_femea.png` → `misticos sprite imagem.png pedrunho_femea`
+
+```
+Female version of Pedrunho, an original imaginative creature. Use the ATTACHED male Pedrunho for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pink crystal on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
+```
+
+### Rochamurro (Pedra/Lutador)
+
+Criatura imaginária. Estilo: lutador de pedra (agarrão e força). Linha: Pedrunho → Rochamurro → Titamurro. Ergue rochas do tamanho de casas só para treinar. **Anexe a imagem do Pedrunho** antes de enviar.
+
+Arquivo: `rochamurro.png` → `misticos sprite imagem.png rochamurro`
+
+```
+Creature design: Rochamurro, a STONE FIGHTER-class (martial artist creature that wears fighting gloves, hand wraps or guards; strong physical punches and kicks; must NOT resemble any existing fighting creature) type creature fully imaginative (not based on any real animal). Appearance: a medium stone golem fighter with blocky granite muscles, cloth-taped fists, a rope belt, moss patches on the shoulders, cracked knuckles, confident grin. This is stage 2 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Rochamurro (Pedra/Lutador) · fêmea
+
+Versão fêmea. **Anexe o Rochamurro macho e a Pedrunho fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
+
+Arquivo: `rochamurro_femea.png` → `misticos sprite imagem.png rochamurro_femea`
+
+```
+Female version of Rochamurro, an original imaginative creature. Use the ATTACHED male Rochamurro for species, body shape, size, pose and design, and the ATTACHED female Pedrunho for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pink crystal on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
+```
+
+### Titamurro (Pedra/Neve/Lutador)
+
+Criatura imaginária. Estilo: lutador de pedra (agarrão e força). Linha: Pedrunho → Rochamurro → Titamurro. Agarra o oponente e não solta: a pedra do seu braço congela tudo. **Anexe a imagem do Rochamurro** antes de enviar.
+
+Arquivo: `titamurro.png` → `misticos sprite imagem.png titamurro`
+
+```
+Creature design: Titamurro, a STONE and SNOW FIGHTER-class (martial artist creature that wears fighting gloves, hand wraps or guards; strong physical punches and kicks; must NOT resemble any existing fighting creature) type creature fully imaginative (not based on any real animal). Appearance: a huge stone titan wrestler with massive granite arms, frost-covered shoulder boulders, thick cloth hand wraps, a heavy rune-carved stone belt, small glowing blue eyes, grappling stance with open arms. This is stage 3 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Titamurro (Pedra/Neve/Lutador) · fêmea
+
+Versão fêmea. **Anexe o Titamurro macho e a Rochamurro fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
+
+Arquivo: `titamurro_femea.png` → `misticos sprite imagem.png titamurro_femea`
+
+```
+Female version of Titamurro, an original imaginative creature. Use the ATTACHED male Titamurro for species, body shape, size, pose and design, and the ATTACHED female Rochamurro for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pink crystal on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
+```
+
+### Gingota (Água/Lutador)
+
+Criatura imaginária. Estilo: lutador de chutes giratórios das águas. Linha: Gingota → Marégolpe. Gira o tempo todo como se dançasse uma luta.
+
+Arquivo: `gingota.png` → `misticos sprite imagem.png gingota`
+
+```
+Creature design: Gingota, a WATER FIGHTER-class (martial artist creature that wears fighting gloves, hand wraps or guards; strong physical punches and kicks; must NOT resemble any existing fighting creature) type creature fully imaginative (not based on any real animal). Appearance: a small living water-drop creature with a translucent blue body, a white headband with two long tails, little wrapped feet, a playful kicking pose on one leg. This is stage 1 of 2 of an evolution line (the youngest, smallest, cutest form).
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Gingota (Água/Lutador) · fêmea
+
+Versão fêmea. **Anexe o Gingota macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
+
+Arquivo: `gingota_femea.png` → `misticos sprite imagem.png gingota_femea`
+
+```
+Female version of Gingota, an original imaginative creature. Use the ATTACHED male Gingota for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pearl-like round marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
+```
+
+### Marégolpe (Água/Vento/Lutador)
+
+Criatura imaginária. Estilo: lutador de chutes giratórios das águas. Linha: Gingota → Marégolpe. Seus chutes giratórios viram redemoinhos de água. **Anexe a imagem do Gingota** antes de enviar.
+
+Arquivo: `maregolpe.png` → `misticos sprite imagem.png maregolpe`
+
+```
+Creature design: Marégolpe, a WATER and WIND FIGHTER-class (martial artist creature that wears fighting gloves, hand wraps or guards; strong physical punches and kicks; must NOT resemble any existing fighting creature) type creature fully imaginative (not based on any real animal). Appearance: a tall agile water fighter with a flowing translucent blue body, long legs with coral shin guards, a white headband with long flowing tails, wave-shaped forearm guards, spinning high-kick pose. This is stage 2 of 2 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Marégolpe (Água/Vento/Lutador) · fêmea
+
+Versão fêmea. **Anexe o Marégolpe macho e a Gingota fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
+
+Arquivo: `maregolpe_femea.png` → `misticos sprite imagem.png maregolpe_femea`
+
+```
+Female version of Marégolpe, an original imaginative creature. Use the ATTACHED male Marégolpe for species, body shape, size, pose and design, and the ATTACHED female Gingota for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pearl-like round marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
+```
+
+### Galhito (Floresta/Lutador)
+
+Criatura imaginária. Estilo: monge da floresta (golpes de palma e equilíbrio). Linha: Galhito → Carvalhaço. Medita no alto dos galhos e cai em pé de qualquer altura.
+
+Arquivo: `galhito.png` → `misticos sprite imagem.png galhito`
+
+```
+Creature design: Galhito, a FOREST FIGHTER-class (martial artist creature that wears fighting gloves, hand wraps or guards; strong physical punches and kicks; must NOT resemble any existing fighting creature) type creature fully imaginative (not based on any real animal). Appearance: a small sapling creature with a round wooden face, two leaf sprouts on the head, a tiny robe made of big leaves, fists wrapped in green vines, balancing on one leg in a calm training pose. This is stage 1 of 2 of an evolution line (the youngest, smallest, cutest form).
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Galhito (Floresta/Lutador) · fêmea
+
+Versão fêmea. **Anexe o Galhito macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
+
+Arquivo: `galhito_femea.png` → `misticos sprite imagem.png galhito_femea`
+
+```
+Female version of Galhito, an original imaginative creature. Use the ATTACHED male Galhito for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pink flower on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
+```
+
+### Carvalhaço (Floresta/Pedra/Lutador)
+
+Criatura imaginária. Estilo: monge da floresta (golpes de palma e equilíbrio). Linha: Galhito → Carvalhaço. Um golpe de palma dele derruba árvores sem quebrar uma folha. **Anexe a imagem do Galhito** antes de enviar.
+
+Arquivo: `carvalhaco.png` → `misticos sprite imagem.png carvalhaco`
+
+```
+Creature design: Carvalhaço, a FOREST and STONE FIGHTER-class (martial artist creature that wears fighting gloves, hand wraps or guards; strong physical punches and kicks; must NOT resemble any existing fighting creature) type creature fully imaginative (not based on any real animal). Appearance: a tall strong oak monk with bark skin, a leafy crown, a sleeveless robe of woven bark tied with a thick vine cord, vine-wrapped forearms, mossy stone knuckle guards, open-palm strike stance. This is stage 2 of 2 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Carvalhaço (Floresta/Pedra/Lutador) · fêmea
+
+Versão fêmea. **Anexe o Carvalhaço macho e a Galhito fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
+
+Arquivo: `carvalhaco_femea.png` → `misticos sprite imagem.png carvalhaco_femea`
+
+```
+Female version of Carvalhaço, an original imaginative creature. Use the ATTACHED male Carvalhaço for species, body shape, size, pose and design, and the ATTACHED female Galhito for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pink flower on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
+```
+
+### Pingelo (Neve/Lutador)
+
+Criatura imaginária. Estilo: lutador relâmpago de golpes cortantes do gelo. Linha: Pingelo → Gelochute. Ataca tão rápido que o adversário só sente o frio depois.
+
+Arquivo: `pingelo.png` → `misticos sprite imagem.png pingelo`
+
+```
+Creature design: Pingelo, a SNOW FIGHTER-class (martial artist creature that wears fighting gloves, hand wraps or guards; strong physical punches and kicks; must NOT resemble any existing fighting creature) type creature fully imaginative (not based on any real animal). Appearance: a small frost spirit fighter shaped like an icicle with a round face, tiny crystal fingerless gloves, a short scarf, quick bouncing stance with small fists up. This is stage 1 of 2 of an evolution line (the youngest, smallest, cutest form).
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Pingelo (Neve/Lutador) · fêmea
+
+Versão fêmea. **Anexe o Pingelo macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
+
+Arquivo: `pingelo_femea.png` → `misticos sprite imagem.png pingelo_femea`
+
+```
+Female version of Pingelo, an original imaginative creature. Use the ATTACHED male Pingelo for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small snowflake-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
+```
+
+### Gelochute (Neve/Vento/Lutador)
+
+Criatura imaginária. Estilo: lutador relâmpago de golpes cortantes do gelo. Linha: Pingelo → Gelochute. Corta o vento com as canelas de gelo; nunca erra um chute. **Anexe a imagem do Pingelo** antes de enviar.
+
+Arquivo: `gelochute.png` → `misticos sprite imagem.png gelochute`
+
+```
+Creature design: Gelochute, a SNOW and WIND FIGHTER-class (martial artist creature that wears fighting gloves, hand wraps or guards; strong physical punches and kicks; must NOT resemble any existing fighting creature) type creature fully imaginative (not based on any real animal). Appearance: a tall sleek frost fighter with a crystalline ice body, sharp ice-blade forearm guards, fingerless crystal gloves, a long scarf flowing in the wind, flying kick pose with frost trail drawn as one simple shape. This is stage 2 of 2 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Gelochute (Neve/Vento/Lutador) · fêmea
+
+Versão fêmea. **Anexe o Gelochute macho e a Pingelo fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
+
+Arquivo: `gelochute_femea.png` → `misticos sprite imagem.png gelochute_femea`
+
+```
+Female version of Gelochute, an original imaginative creature. Use the ATTACHED male Gelochute for species, body shape, size, pose and design, and the ATTACHED female Pingelo for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small snowflake-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
 ```
 
 ## Dragões (20 criaturas: 8 linhas (4 com 3 formas, 4 com 2), raras e em todos os reinos)

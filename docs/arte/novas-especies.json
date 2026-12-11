@@ -834,6 +834,322 @@
    ],
    "nivel_minimo_jogador": 50
   },
+  "heptarion": {
+   "nome": "Heptárion",
+   "elementos": [
+    "neutro"
+   ],
+   "raridade": "lendaria",
+   "inspiracao": "imaginária",
+   "descricao": "Lendária suprema: o primeiro dragão, de quando os sete reinos eram um só. Usa golpes dos 7 elementos.",
+   "estagio": 1,
+   "linha": [
+    "heptarion"
+   ],
+   "nivel_minimo_jogador": 50,
+   "classe": "dragao",
+   "golpes_de": "os 7 elementos",
+   "_regra": "Dragão lendário: o Místico mais forte do jogo; golpes dos 7 elementos."
+  },
+  "invictor": {
+   "nome": "Invictor",
+   "elementos": [
+    "pedra",
+    "fogo"
+   ],
+   "raridade": "lendaria",
+   "inspiracao": "imaginária",
+   "descricao": "Lendária lutadora: o campeão invicto das arenas antigas; ninguém o derrubou em mil anos.",
+   "estagio": 1,
+   "linha": [
+    "invictor"
+   ],
+   "nivel_minimo_jogador": 50,
+   "classe": "lutador",
+   "_regra": "Lutador lendário: o maior ATK físico do jogo; campeão das arenas."
+  },
+  "axolunia": {
+   "nome": "Axolúnia",
+   "elementos": [
+    "agua",
+    "neve"
+   ],
+   "raridade": "lendaria",
+   "inspiracao": "axolote",
+   "descricao": "Lendária: surge nas noites de lua cheia e regenera tudo que toca.",
+   "estagio": 1,
+   "linha": [
+    "axolunia"
+   ],
+   "nivel_minimo_jogador": 50
+  },
+  "tempestauro": {
+   "nome": "Tempestauro",
+   "elementos": [
+    "vento",
+    "fogo"
+   ],
+   "raridade": "lendaria",
+   "inspiracao": "touro",
+   "descricao": "Lendária: cada passo é um trovão; quando corre, chove no reino inteiro.",
+   "estagio": 1,
+   "linha": [
+    "tempestauro"
+   ],
+   "nivel_minimo_jogador": 50
+  },
+  "cervarvore": {
+   "nome": "Cervárvore",
+   "elementos": [
+    "floresta",
+    "pedra"
+   ],
+   "raridade": "lendaria",
+   "inspiracao": "cervo-do-pantanal",
+   "descricao": "Lendária: as florestas nascem onde ela dorme.",
+   "estagio": 1,
+   "linha": [
+    "cervarvore"
+   ],
+   "nivel_minimo_jogador": 50
+  },
+  "brumorfo": {
+   "nome": "Brumorfo",
+   "elementos": [
+    "pantano",
+    "vento"
+   ],
+   "raridade": "lendaria",
+   "inspiracao": "mariposa",
+   "descricao": "Lendária: guia os perdidos na névoa dos pântanos, ou os perde para sempre.",
+   "estagio": 1,
+   "linha": [
+    "brumorfo"
+   ],
+   "nivel_minimo_jogador": 50
+  },
+  "socalim": {
+   "nome": "Socalim",
+   "elementos": [
+    "fogo"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "imaginária",
+   "descricao": "Treina socando pedras de vulcão até virarem cascalho.",
+   "estagio": 1,
+   "linha": [
+    "socalim",
+    "socabrasa",
+    "vulcassoco"
+   ],
+   "classe": "lutador",
+   "estilo": "boxeador de magma",
+   "_regra": "Classe lutador: golpes físicos (socos, chutes, agarrões) com ATK e velocidade altos e defesa especial mais baixa. Aparecem nas arenas e escolas de cada reino. Forma final com o mesmo poder de outras formas finais, tenha a linha 2 ou 3 formas.",
+   "evolui_para": "socabrasa"
+  },
+  "socabrasa": {
+   "nome": "Socabrasa",
+   "elementos": [
+    "fogo"
+   ],
+   "raridade": "rara",
+   "inspiracao": "imaginária",
+   "descricao": "Cada soco solta uma rajada de faíscas.",
+   "estagio": 2,
+   "linha": [
+    "socalim",
+    "socabrasa",
+    "vulcassoco"
+   ],
+   "classe": "lutador",
+   "estilo": "boxeador de magma",
+   "_regra": "Classe lutador: golpes físicos (socos, chutes, agarrões) com ATK e velocidade altos e defesa especial mais baixa. Aparecem nas arenas e escolas de cada reino. Forma final com o mesmo poder de outras formas finais, tenha a linha 2 ou 3 formas.",
+   "evolui_para": "vulcassoco"
+  },
+  "vulcassoco": {
+   "nome": "Vulcassoco",
+   "elementos": [
+    "fogo",
+    "pedra"
+   ],
+   "raridade": "epica",
+   "inspiracao": "imaginária",
+   "descricao": "Seus golpes abrem crateras no chão da arena.",
+   "estagio": 3,
+   "linha": [
+    "socalim",
+    "socabrasa",
+    "vulcassoco"
+   ],
+   "classe": "lutador",
+   "estilo": "boxeador de magma",
+   "_regra": "Classe lutador: golpes físicos (socos, chutes, agarrões) com ATK e velocidade altos e defesa especial mais baixa. Aparecem nas arenas e escolas de cada reino. Forma final com o mesmo poder de outras formas finais, tenha a linha 2 ou 3 formas."
+  },
+  "pedrunho": {
+   "nome": "Pedrunho",
+   "elementos": [
+    "pedra"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "imaginária",
+   "descricao": "Desafia qualquer um para uma queda de braço.",
+   "estagio": 1,
+   "linha": [
+    "pedrunho",
+    "rochamurro",
+    "titamurro"
+   ],
+   "classe": "lutador",
+   "estilo": "lutador de pedra (agarrão e força)",
+   "_regra": "Classe lutador: golpes físicos (socos, chutes, agarrões) com ATK e velocidade altos e defesa especial mais baixa. Aparecem nas arenas e escolas de cada reino. Forma final com o mesmo poder de outras formas finais, tenha a linha 2 ou 3 formas.",
+   "evolui_para": "rochamurro"
+  },
+  "rochamurro": {
+   "nome": "Rochamurro",
+   "elementos": [
+    "pedra"
+   ],
+   "raridade": "rara",
+   "inspiracao": "imaginária",
+   "descricao": "Ergue rochas do tamanho de casas só para treinar.",
+   "estagio": 2,
+   "linha": [
+    "pedrunho",
+    "rochamurro",
+    "titamurro"
+   ],
+   "classe": "lutador",
+   "estilo": "lutador de pedra (agarrão e força)",
+   "_regra": "Classe lutador: golpes físicos (socos, chutes, agarrões) com ATK e velocidade altos e defesa especial mais baixa. Aparecem nas arenas e escolas de cada reino. Forma final com o mesmo poder de outras formas finais, tenha a linha 2 ou 3 formas.",
+   "evolui_para": "titamurro"
+  },
+  "titamurro": {
+   "nome": "Titamurro",
+   "elementos": [
+    "pedra",
+    "neve"
+   ],
+   "raridade": "epica",
+   "inspiracao": "imaginária",
+   "descricao": "Agarra o oponente e não solta: a pedra do seu braço congela tudo.",
+   "estagio": 3,
+   "linha": [
+    "pedrunho",
+    "rochamurro",
+    "titamurro"
+   ],
+   "classe": "lutador",
+   "estilo": "lutador de pedra (agarrão e força)",
+   "_regra": "Classe lutador: golpes físicos (socos, chutes, agarrões) com ATK e velocidade altos e defesa especial mais baixa. Aparecem nas arenas e escolas de cada reino. Forma final com o mesmo poder de outras formas finais, tenha a linha 2 ou 3 formas."
+  },
+  "gingota": {
+   "nome": "Gingota",
+   "elementos": [
+    "agua"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "imaginária",
+   "descricao": "Gira o tempo todo como se dançasse uma luta.",
+   "estagio": 1,
+   "linha": [
+    "gingota",
+    "maregolpe"
+   ],
+   "classe": "lutador",
+   "estilo": "lutador de chutes giratórios das águas",
+   "_regra": "Classe lutador: golpes físicos (socos, chutes, agarrões) com ATK e velocidade altos e defesa especial mais baixa. Aparecem nas arenas e escolas de cada reino. Forma final com o mesmo poder de outras formas finais, tenha a linha 2 ou 3 formas.",
+   "evolui_para": "maregolpe"
+  },
+  "maregolpe": {
+   "nome": "Marégolpe",
+   "elementos": [
+    "agua",
+    "vento"
+   ],
+   "raridade": "epica",
+   "inspiracao": "imaginária",
+   "descricao": "Seus chutes giratórios viram redemoinhos de água.",
+   "estagio": 2,
+   "linha": [
+    "gingota",
+    "maregolpe"
+   ],
+   "classe": "lutador",
+   "estilo": "lutador de chutes giratórios das águas",
+   "_regra": "Classe lutador: golpes físicos (socos, chutes, agarrões) com ATK e velocidade altos e defesa especial mais baixa. Aparecem nas arenas e escolas de cada reino. Forma final com o mesmo poder de outras formas finais, tenha a linha 2 ou 3 formas."
+  },
+  "galhito": {
+   "nome": "Galhito",
+   "elementos": [
+    "floresta"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "imaginária",
+   "descricao": "Medita no alto dos galhos e cai em pé de qualquer altura.",
+   "estagio": 1,
+   "linha": [
+    "galhito",
+    "carvalhaco"
+   ],
+   "classe": "lutador",
+   "estilo": "monge da floresta (golpes de palma e equilíbrio)",
+   "_regra": "Classe lutador: golpes físicos (socos, chutes, agarrões) com ATK e velocidade altos e defesa especial mais baixa. Aparecem nas arenas e escolas de cada reino. Forma final com o mesmo poder de outras formas finais, tenha a linha 2 ou 3 formas.",
+   "evolui_para": "carvalhaco"
+  },
+  "carvalhaco": {
+   "nome": "Carvalhaço",
+   "elementos": [
+    "floresta",
+    "pedra"
+   ],
+   "raridade": "epica",
+   "inspiracao": "imaginária",
+   "descricao": "Um golpe de palma dele derruba árvores sem quebrar uma folha.",
+   "estagio": 2,
+   "linha": [
+    "galhito",
+    "carvalhaco"
+   ],
+   "classe": "lutador",
+   "estilo": "monge da floresta (golpes de palma e equilíbrio)",
+   "_regra": "Classe lutador: golpes físicos (socos, chutes, agarrões) com ATK e velocidade altos e defesa especial mais baixa. Aparecem nas arenas e escolas de cada reino. Forma final com o mesmo poder de outras formas finais, tenha a linha 2 ou 3 formas."
+  },
+  "pingelo": {
+   "nome": "Pingelo",
+   "elementos": [
+    "neve"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "imaginária",
+   "descricao": "Ataca tão rápido que o adversário só sente o frio depois.",
+   "estagio": 1,
+   "linha": [
+    "pingelo",
+    "gelochute"
+   ],
+   "classe": "lutador",
+   "estilo": "lutador relâmpago de golpes cortantes do gelo",
+   "_regra": "Classe lutador: golpes físicos (socos, chutes, agarrões) com ATK e velocidade altos e defesa especial mais baixa. Aparecem nas arenas e escolas de cada reino. Forma final com o mesmo poder de outras formas finais, tenha a linha 2 ou 3 formas.",
+   "evolui_para": "gelochute"
+  },
+  "gelochute": {
+   "nome": "Gelochute",
+   "elementos": [
+    "neve",
+    "vento"
+   ],
+   "raridade": "epica",
+   "inspiracao": "imaginária",
+   "descricao": "Corta o vento com as canelas de gelo; nunca erra um chute.",
+   "estagio": 2,
+   "linha": [
+    "pingelo",
+    "gelochute"
+   ],
+   "classe": "lutador",
+   "estilo": "lutador relâmpago de golpes cortantes do gelo",
+   "_regra": "Classe lutador: golpes físicos (socos, chutes, agarrões) com ATK e velocidade altos e defesa especial mais baixa. Aparecem nas arenas e escolas de cada reino. Forma final com o mesmo poder de outras formas finais, tenha a linha 2 ou 3 formas."
+  },
   "capilume": {
    "nome": "Capilume",
    "elementos": [
