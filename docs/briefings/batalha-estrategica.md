@@ -1,0 +1,59 @@
+# Batalha estratégica 3 contra 3 (proposta do dono, para implementar)
+
+O dono pediu: os 3 Místicos em campo ao mesmo tempo, com sinergia entre eles, cartas que dão buffs
+e curas, ataques que combinam, e cartas que fundem o ataque dos três num golpe supremo diferente para
+cada combinação, com animação própria e mudança no clima da arena.
+
+Esta mudança de regra está **aprovada pelo dono**. As regras de sempre continuam: save compatível,
+nada de IP de terceiros, testes e prints antes de dizer que terminou.
+
+## 1. Campo de batalha
+- Arena com dois lados. Cada lado tem 3 posições: **frente, meio e trás**.
+  - Frente: recebe mais golpes corpo a corpo e dá +10% de dano físico.
+  - Trás: só pode ser atingida por golpes "à distância" enquanto houver alguém na frente; −10% de dano recebido.
+  - Antes da luta, o jogador arrasta os 3 Místicos para as posições. Durante a luta, trocar de posição gasta a ação.
+- Os 3 Místicos do jogador ficam visíveis e animados o tempo todo; o desmaiado some com efeito.
+- **Selvagens:** continua 1 inimigo (maior, com mais vida), para manter a captura. Pode haver selvagens em bando (2 ou 3) nas áreas fortes.
+- **Magos, professores, rivais e Ordem do Eclipse:** 3 contra 3 de verdade, e eles também usam cartas.
+
+## 2. Turno
+- Ordem pela velocidade de todos os 6 (barra de ordem no topo, com retratos).
+- Na vez de cada Místico: escolher golpe e alvo (o jogo mostra a efetividade sobre cada inimigo).
+- Mana do mago continua por turno da rodada; 1 carta por rodada, como hoje (ajustar se ficar fraco).
+
+## 3. Sinergia
+- **Sinergia de elementos:** pares no time dão um bônus passivo, mostrado na tela antes da luta.
+  Exemplos: Fogo+Vento "Brasa ao vento" (+15% dano de fogo); Água+Floresta "Chuva fértil" (cura 3% por turno);
+  Pedra+Neve "Permafrost" (+15% defesa); Pântano+Água "Lodaçal" (inimigo −10% velocidade). Uma tabela para os 28 pares em `data/sinergias.json`.
+- **Ataque combinado:** se dois Místicos atacam o mesmo alvo na mesma rodada com elementos que combinam,
+  o segundo golpe vira um **combo** (+25%, nome do combo na tela, efeito misturando as duas cores).
+- **Medidor de Sinergia** (0 a 100): sobe com combos, golpes super efetivos e cartas; é o que libera a Convergência.
+
+## 4. Cartas novas
+- Cartas de time: cura em área, escudo para os 3, troca instantânea de posição, "Ordem de ataque" (um aliado age de novo).
+- **Cartas de Convergência:** só com o medidor cheio e os 3 de pé. Os 3 Místicos juntam o poder num **golpe supremo de equipe**,
+  que depende dos 3 elementos do time.
+  - 84 combinações possíveis (7 elementos, 3 Místicos, repetição permitida).
+  - Cada combinação tem nome, cor, efeito e animação montados por camadas (uma camada por elemento + uma forma final pelo tipo de combinação),
+    então todas são diferentes sem desenhar 84 à mão.
+  - **12 combinações "assinatura"** com animação feita à mão, as mais épicas (ex.: Fogo+Fogo+Fogo "Sol Nascente", Água+Neve+Vento "Inverno Eterno",
+    Floresta+Pedra+Pântano "Despertar da Terra").
+  - Tabela em `data/convergencias.json` (nome, elementos, dano, efeito, clima que deixa).
+
+## 5. Clima da arena
+- Toda Convergência muda o clima da arena por 3 rodadas, e algumas cartas também.
+- 7 climas: Calor (fogo +20%, neve −20%), Chuva (água +20%, fogo −20%), Floresta viva (cura de floresta), Nevasca (chance de congelar),
+  Névoa tóxica (veneno leve em todos), Ventania (velocidade +, golpes à distância +), Tempestade de areia (pedra +, precisão −).
+- O fundo da arena, a luz e as partículas mudam de verdade (chuva caindo, neve, areia, névoa...).
+
+## 6. Animações
+- Golpe normal, combo, carta, Convergência e mudança de clima com efeitos claramente diferentes em tamanho e duração.
+- Convergência: os 3 Místicos brilham, linhas de energia ligam os três, câmera abre a arena, o golpe ocupa a tela, depois vem o clima novo.
+- Opção "Efeitos: reduzido" encurta tudo.
+
+## 7. Ordem de implementação
+1. Arena 3x3, ordem por velocidade, alvo, posições (sem cartas novas). Testes e prints.
+2. Sinergias e combos.
+3. Medidor, Convergências (as 84 por camadas) e clima.
+4. As 12 assinaturas com animação própria.
+5. Inimigos (magos/professores) usando a mesma lógica; simular 300 batalhas e ajustar o equilíbrio.
