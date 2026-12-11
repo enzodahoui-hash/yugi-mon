@@ -707,7 +707,8 @@ func _animar_convergencia(ev: Dictionary) -> void:
 	var quem: Array = ev.quem
 	var completo := Config.efeitos_completos()
 	var cor_dom := Tema.cor_elemento(String(conv.dominante))
-	var deles: Array = batalha.vivos(time_jogador if ev.ini else time_inimigo)
+	# alvos pela vida mostrada na tela (a lógica já aplicou o dano que esta animação vai mostrar)
+	var deles: Array = (time_jogador if ev.ini else time_inimigo).filter(func(m): return int(_hp_vis.get(m, [m.hp])[0]) > 0)
 	var centros: Array = quem.map(func(m): return _centro(m))
 	var meio := Vector2.ZERO
 	for c in centros:
@@ -789,8 +790,15 @@ func _animar_convergencia(ev: Dictionary) -> void:
 	linhas.queue_free()
 	for m in quem:
 		create_tween().tween_property(_arte[m], "modulate", Color.WHITE, 0.4)
-	# 4) a forma do golpe pelo tipo da combinação
-	if completo:
+	# 4) a forma do golpe: assinatura (animação própria) ou pelo tipo da combinação
+	if completo and Assinaturas.eh_assinatura(String(conv.nome)):
+		var ctx := {"de": meio, "alvo": alvo_c, "alvos": deles.map(func(m): return _centro(m)),
+			"pes": deles.map(func(m): return _pe(m)), "dir": -1.0 if ev.ini else 1.0}
+		var dur_a := Assinaturas.tocar(String(conv.nome), camada_fx, ctx)
+		await get_tree().create_timer(dur_a * 0.78).timeout
+		conv_no_pico = true  # o desenho da assinatura no auge, antes do clarão
+		await get_tree().create_timer(dur_a * 0.22).timeout
+	elif completo:
 		match String(conv.forma):
 			"triplo":  # um só golpe gigante no centro do time inimigo
 				EfeitosBatalha.luz(camada_fx, "brilho", alvo_c, Color(cor_dom, 0.95), 60, 900, 0.7, true)

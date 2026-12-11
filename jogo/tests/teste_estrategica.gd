@@ -151,6 +151,58 @@ func _prints(rng: RandomNumberGenerator, modo: Dictionary) -> void:
 	await _print("fim")
 	_checar(b.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA], "a batalha na tela chegou ao fim")
 	Engine.time_scale = 1.0
+	tela.queue_free()
+	await _prints_assinaturas(rng, modo)
+
+
+## Uma batalha por assinatura, com um time dos elementos dela; print no pico do golpe.
+func _prints_assinaturas(rng: RandomNumberGenerator, modo: Dictionary) -> void:
+	var por_el := {}
+	for id in Dados.especies:
+		var el := String(Dados.especies[id].elementos[0])
+		if not por_el.has(el):
+			por_el[el] = id
+	var feitas := 0
+	for c in BatalhaEstrategica.dados_conv().convergencias:
+		if not c.assinatura:
+			continue
+		var j := Jogador.novo("Aprendiz", "fogo", rng)
+		var t: Array[Mistico] = []
+		for el in c.elementos:
+			t.append(Mistico.criar(String(por_el[el]), 30, rng))
+		var e: Array[Mistico] = [Mistico.criar("granitor", 12, rng), Mistico.criar("gelino", 12, rng), Mistico.criar("lodrako", 12, rng)]
+		tela = TelaEstrategica.new()
+		tela.jogador = j
+		tela.time_jogador = t
+		tela.time_inimigo = e
+		tela.modo = modo
+		tela.nome_adversario = "Treinadora Vela"
+		root.add_child(tela)
+		for i in 5:
+			await process_frame
+		tela.comecar_luta()
+		var b: BatalhaEstrategica = tela.batalha
+		var guarda := 0
+		while not b.pode_agir() and guarda < 30:
+			await _esperar_livre()
+			await process_frame
+			guarda += 1
+		await _esperar_livre()
+		for m in t + e:
+			m.hp = m.hp_max
+		b.medidor[false] = 100
+		_checar(b.convergencia_de(false).nome == c.nome, "time certo para %s" % c.nome)
+		tela._agir(func(): b.jogador_convergencia())
+		var lim := Time.get_ticks_msec() + 8000
+		while not tela.conv_no_pico and Time.get_ticks_msec() < lim:
+			await process_frame
+		await _print("assinatura_" + String(c.id).trim_prefix("conv_"))
+		feitas += 1
+		await _esperar_livre()
+		Engine.time_scale = 1.0
+		tela.queue_free()
+		await process_frame
+	_checar(feitas == 12, "12 prints de assinatura (%d)" % feitas)
 
 
 func _testar_convergencia(rng: RandomNumberGenerator, modo: Dictionary) -> void:
@@ -293,7 +345,7 @@ func _print(nome: String) -> void:
 	await RenderingServer.frame_post_draw
 	var img := root.get_texture().get_image()
 	if img:
-		img.save_png("res://prints/estrategica_%s.png" % nome)
+		img.save_png(("res://prints/%s.png" if nome.begins_with("assinatura_") else "res://prints/estrategica_%s.png") % nome)
 
 
 func _ler_modos() -> Dictionary:

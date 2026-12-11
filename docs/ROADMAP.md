@@ -77,7 +77,8 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
   - ✅ Parte 1: arena com grade 3x3 por lado (frente/meio/trás), formação arrastando antes da luta, ordem pela velocidade dos 6 (barra de retratos), golpe + alvo com dano e efetividade sobre cada inimigo, corpo a corpo só alcança a frente, mover gasta a vez, faixa VS e "Rodada x/15", botão ×1/×2. Entrada: Arena de Ozne (duelo com a Treinadora Vela)
   - ✅ Parte 2: 28 sinergias de elementos (data/sinergias.json) mostradas na formação e no topo; ataque combinado no mesmo alvo vira combo (+25%, faixa com as duas cores)
   - ✅ Parte 3: Medidor de Sinergia (0–100) dos dois lados; 84 Convergências montadas por camadas (data/convergencias.json, gerado por ferramentas/gerar_convergencias.py) com 12 assinaturas; 7 climas por 3 rodadas com partículas e cor do fundo. Hoje sai ~0,34 Convergência por batalha (ritmo a rever na parte 5)
-  - ⬜ Parte 4: 12 assinaturas · ⬜ Parte 5: magos e professores com a mesma lógica + balanceamento · ⬜ Parte 6: os 6 modos
+  - ✅ Parte 4: as 12 Convergências assinatura com animação própria (scripts/ui/assinaturas.gd): sol que nasce e desaba, onda gigante, troncos ancestrais, rochedos do céu, furacão, cristais de gelo, poço de lodo, nevasca com lanças, chão rachando, meteoros, raios no vapor e flores de gelo; prints em prints/assinatura_*.png
+  - ⬜ Parte 5: magos e professores com a mesma lógica + balanceamento · ⬜ Parte 6: os 6 modos
 - ⬜ Fase C: essência geracional (Bestiário, magos NPC, marcos, dicas)
 - ⬜ Fase D: som
 - ⬜ Fase E: interface premium
