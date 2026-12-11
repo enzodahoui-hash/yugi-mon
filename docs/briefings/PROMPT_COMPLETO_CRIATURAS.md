@@ -9,7 +9,7 @@ contradiz o `CLAUDE.md` nem o plano mestre: entra como **Fase H** depois das fas
 ### Artes (todas convertidas para 512x512, fundo transparente, em `jogo/arte/criaturas/`)
 - **135 sprites novos** de criaturas que ainda **não estão** em `jogo/data/especies.json`:
   todas as linhas de fauna, 14 linhas de dragão, 5 de lutador, 16 lendárias e o supremo.
-- **Versões fêmea** salvas como `<id>_femea.png` (42 até agora). Quando não houver `_femea`, a fêmea usa a arte do macho.
+- **Versões fêmea** salvas como `<id>_femea.png` (25 até agora). Quando não houver `_femea`, a fêmea usa a arte do macho.
 - **Ainda sem arte** (o dono vai gerar): `galhito` (novo desenho de bolota), `rubrossauro`, `pingelo`,
   `gelochute`, `colibrelio` (macho; a fêmea já existe) e `lumefogo` (vagalume).
   Até chegar, use um placeholder com o contorno da forma anterior ou um "?" e deixe a espécie cadastrada.
