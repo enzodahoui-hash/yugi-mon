@@ -199,7 +199,10 @@ LINHAS = [
     ("vento", "esquilo-voador", [
         ("planarisco", "Planarisco", ["vento"], "rara",
          "a flying squirrel creature gliding with a wide skin membrane like a kite, fluffy tail like a rudder, sky-blue and cream fur, goggles-like eye rings, joyful",
-         "Raro: plana de montanha em montanha sem bater asas. Não evolui."),
+         "Raro: plana de montanha em montanha sem bater asas. Evolui para Vendarisco."),
+        ("vendarisco", "Vendarisco", ["vento"], "rara",
+         "a big muscular flying squirrel with huge gliding membranes covered in blue swirl patterns, sky-blue and cream fur, fierce eyes, wind wrapped around its body",
+         "Forma final (2 formas): planando, vira um vendaval vivo. Mesmo poder final de uma linha de 3 formas."),
     ]),
     # ---------------------------------------------------------------- PEDRA
     ("pedra", "jabuti", [
@@ -375,6 +378,7 @@ ANIMAL_EN = {"arraia-manta": "manta ray", "baleia-jubarte": "humpback whale", "b
              "urubu-rei": "king vulture", "vagalume": "firefly", "água-viva": "jellyfish"}
 
 
+SO_MACHO = {"morcego"}  # linhas sem fêmea, por decisão do dono
 INSETOS = {"vagalume", "louva-a-deus", "libélula", "escaravelho"}
 
 
@@ -476,18 +480,21 @@ def montar():
                 itens.append({"id": id_, "titulo": titulo, "nota": nota, "arquivo": f"{id_}.png",
                               "comando": f"misticos sprite imagem.png {id_}",
                               "prompt": pedido_criatura(nome, els, forma, animal, i, total)})
-                itens.append(item_femea(id_, titulo, nome, els, animal, i,
-                                        estagios[i - 2][1] if i > 1 else None))
+                if animal not in SO_MACHO:
+                    itens.append(item_femea(id_, titulo, nome, els, animal, i,
+                                            estagios[i - 2][1] if i > 1 else None))
                 ficha[id_] = {"nome": nome, "elementos": els, "raridade": rar, "inspiracao": animal,
                               "descricao": desc, "estagio": i, "linha": [s[0] for s in estagios]}
                 if i < total:
                     ficha[id_]["evolui_para"] = estagios[i][0]
+                if animal in SO_MACHO:
+                    ficha[id_]["sexo"] = "so_macho"
                 if total == 1 and animal in INSETOS:
                     ficha[id_]["classe"] = "inseto"
                     ficha[id_]["_regra"] = ("Inseto sem evolução: status base acima de uma 1ª forma comum para "
                                             "compensar não evoluir, mas abaixo das formas finais fortes, dos dragões "
                                             "e das lendárias. Nunca está entre os mais fortes do jogo.")
-        secoes.append((el, nomes_el[el], f"{len(itens) // 2} criaturas (macho e fêmea)", cores[el], itens))
+        secoes.append((el, nomes_el[el], f"{len({i['id'].replace('_femea', '') for i in itens})} criaturas (macho e fêmea)", cores[el], itens))
     itens = []
     for id_, nome, els, rar, animal, forma, desc in LENDARIAS:
         itens.append({"id": id_, "titulo": f"{nome} ({'/'.join(nomes_el[e] for e in els)})",

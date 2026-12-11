@@ -793,7 +793,7 @@ Arquivo: `libelodo_femea.png` → `misticos sprite imagem.png libelodo_femea`
 Female version of Libelodo, a creature inspired by the real dragonfly. Use the ATTACHED male Libelodo for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small water-lily bud on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
 ```
 
-## Vento (7 criaturas (macho e fêmea))
+## Vento (8 criaturas (macho e fêmea))
 
 ### Colibrisa (Vento)
 
@@ -873,16 +873,6 @@ Creature design: Morceguim, a WIND type creature inspired by the real bat. Appea
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Morceguim (Vento) · fêmea
-
-Versão fêmea. **Anexe o Morceguim macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `morceguim_femea.png` → `misticos sprite imagem.png morceguim_femea`
-
-```
-Female version of Morceguim, a creature inspired by the real bat. Use the ATTACHED male Morceguim for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small curled feather tuft on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
 ### Morcegal (Vento)
 
 Inspirado em: morcego. Linha: Morceguim → Morcegal → Noctivento. Enxerga com o som; seus gritos cortam o ar. **Anexe a imagem de Morceguim** antes de enviar.
@@ -893,16 +883,6 @@ Arquivo: `morcegal.png` → `misticos sprite imagem.png morcegal`
 Creature design: Morcegal, a WIND type creature inspired by the real bat. Appearance: a medium bat with purple-gray fur, big ears with sound-wave rings, wide membranous wings, a cream chest tuft, alert pose. This is stage 2 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
-```
-
-### Morcegal (Vento) · fêmea
-
-Versão fêmea. **Anexe o Morcegal macho e a Morceguim fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `morcegal_femea.png` → `misticos sprite imagem.png morcegal_femea`
-
-```
-Female version of Morcegal, a creature inspired by the real bat. Use the ATTACHED male Morcegal for species, body shape, size, pose and design, and the ATTACHED female Morceguim for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small curled feather tuft on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
 ```
 
 ### Noctivento (Vento/Pântano)
@@ -917,24 +897,14 @@ Creature design: Noctivento, a WIND and SWAMP type creature inspired by the real
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Noctivento (Vento/Pântano) · fêmea
-
-Versão fêmea. **Anexe o Noctivento macho e a Morcegal fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `noctivento_femea.png` → `misticos sprite imagem.png noctivento_femea`
-
-```
-Female version of Noctivento, a creature inspired by the real bat. Use the ATTACHED male Noctivento for species, body shape, size, pose and design, and the ATTACHED female Morcegal for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small curled feather tuft on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
 ### Planarisco (Vento)
 
-Inspirado em: esquilo-voador. Linha: sem evolução. Raro: plana de montanha em montanha sem bater asas. Não evolui.
+Inspirado em: esquilo-voador. Linha: Planarisco → Vendarisco. Raro: plana de montanha em montanha sem bater asas. Evolui para Vendarisco.
 
 Arquivo: `planarisco.png` → `misticos sprite imagem.png planarisco`
 
 ```
-Creature design: Planarisco, a WIND type creature inspired by the real flying squirrel. Appearance: a flying squirrel creature gliding with a wide skin membrane like a kite, fluffy tail like a rudder, sky-blue and cream fur, goggles-like eye rings, joyful.
+Creature design: Planarisco, a WIND type creature inspired by the real flying squirrel. Appearance: a flying squirrel creature gliding with a wide skin membrane like a kite, fluffy tail like a rudder, sky-blue and cream fur, goggles-like eye rings, joyful. This is stage 1 of 2 of an evolution line (the youngest, smallest, cutest form).
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
@@ -947,6 +917,28 @@ Arquivo: `planarisco_femea.png` → `misticos sprite imagem.png planarisco_femea
 
 ```
 Female version of Planarisco, a creature inspired by the real flying squirrel. Use the ATTACHED male Planarisco for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small curled feather tuft on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
+```
+
+### Vendarisco (Vento)
+
+Inspirado em: esquilo-voador. Linha: Planarisco → Vendarisco. Forma final (2 formas): planando, vira um vendaval vivo. Mesmo poder final de uma linha de 3 formas. **Anexe a imagem de Planarisco** antes de enviar.
+
+Arquivo: `vendarisco.png` → `misticos sprite imagem.png vendarisco`
+
+```
+Creature design: Vendarisco, a WIND type creature inspired by the real flying squirrel. Appearance: a big muscular flying squirrel with huge gliding membranes covered in blue swirl patterns, sky-blue and cream fur, fierce eyes, wind wrapped around its body. This is stage 2 of 2 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Vendarisco (Vento) · fêmea
+
+Versão fêmea. **Anexe o Vendarisco macho e a Planarisco fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
+
+Arquivo: `vendarisco_femea.png` → `misticos sprite imagem.png vendarisco_femea`
+
+```
+Female version of Vendarisco, a creature inspired by the real flying squirrel. Use the ATTACHED male Vendarisco for species, body shape, size, pose and design, and the ATTACHED female Planarisco for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small curled feather tuft on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
 ```
 
 ## Pedra (7 criaturas (macho e fêmea))

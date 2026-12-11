@@ -612,7 +612,8 @@
     "morcegal",
     "noctivento"
    ],
-   "evolui_para": "morcegal"
+   "evolui_para": "morcegal",
+   "sexo": "so_macho"
   },
   "morcegal": {
    "nome": "Morcegal",
@@ -628,7 +629,8 @@
     "morcegal",
     "noctivento"
    ],
-   "evolui_para": "noctivento"
+   "evolui_para": "noctivento",
+   "sexo": "so_macho"
   },
   "noctivento": {
    "nome": "Noctivento",
@@ -644,7 +646,8 @@
     "morceguim",
     "morcegal",
     "noctivento"
-   ]
+   ],
+   "sexo": "so_macho"
   },
   "planarisco": {
    "nome": "Planarisco",
@@ -653,10 +656,26 @@
    ],
    "raridade": "rara",
    "inspiracao": "esquilo-voador",
-   "descricao": "Raro: plana de montanha em montanha sem bater asas. Não evolui.",
+   "descricao": "Raro: plana de montanha em montanha sem bater asas. Evolui para Vendarisco.",
    "estagio": 1,
    "linha": [
-    "planarisco"
+    "planarisco",
+    "vendarisco"
+   ],
+   "evolui_para": "vendarisco"
+  },
+  "vendarisco": {
+   "nome": "Vendarisco",
+   "elementos": [
+    "vento"
+   ],
+   "raridade": "rara",
+   "inspiracao": "esquilo-voador",
+   "descricao": "Forma final (2 formas): planando, vira um vendaval vivo. Mesmo poder final de uma linha de 3 formas.",
+   "estagio": 2,
+   "linha": [
+    "planarisco",
+    "vendarisco"
    ]
   },
   "jabutito": {
