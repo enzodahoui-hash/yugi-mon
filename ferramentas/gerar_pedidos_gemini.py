@@ -392,6 +392,40 @@ def pedido_criatura(nome, elementos, forma, animal, estagio, total):
             f"Appearance: {forma}.{evo}\n\n{ESTILO}")
 
 
+MARCA_FEMEA = {
+    "fogo": "a small golden ember-shaped marking on the forehead",
+    "agua": "a small pearl-like round marking on the forehead",
+    "floresta": "a small pink flower on the head",
+    "neve": "a small snowflake-shaped marking on the forehead",
+    "pantano": "a small water-lily bud on the head",
+    "vento": "a small curled feather tuft on the head",
+    "pedra": "a small pink crystal on the forehead",
+}
+
+
+def pedido_femea(nome, elementos, animal, estagio, nome_ant):
+    """Versão fêmea: mesma espécie, com 2-3 diferenças pequenas e iguais em toda a linha."""
+    animal = ANIMAL_EN.get(animal, animal)
+    marca = MARCA_FEMEA.get(elementos[0], "a small decorative marking on the head")
+    ref = (f"the ATTACHED male {nome} for species, body shape, size, pose and design"
+           + (f", and the ATTACHED female {nome_ant} for her markings" if nome_ant else ""))
+    return (f"Female version of {nome}, a creature inspired by the real {animal}. Use {ref}. "
+            "Keep her clearly the same creature as the male, with only 2-3 small differences: "
+            f"slightly lighter and warmer colors, {marca}, and slightly longer eyelashes. "
+            "Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, "
+            "no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. "
+            "Must stay an ORIGINAL design.")
+
+
+def item_femea(id_, titulo, nome, els, animal, estagio, nome_ant):
+    anexe = f"o {nome} macho" + (f" e a {nome_ant} fêmea" if nome_ant else "")
+    return {"id": id_ + "_femea", "titulo": f"{titulo} · fêmea",
+            "nota": f"Versão fêmea. **Anexe {anexe}** em \"+ ingredientes\" antes de enviar. "
+                    "Faça primeiro as formas do macho.",
+            "arquivo": f"{id_}_femea.png", "comando": f"misticos sprite imagem.png {id_}_femea",
+            "prompt": pedido_femea(nome, [e for e in els if e != "dragon"], animal, estagio, nome_ant)}
+
+
 def pedido_personagem_mapa(desc):
     return (
         "Sprite sheet for a 2D top-down fantasy RPG: one ORIGINAL character, " + desc + ". "
@@ -439,11 +473,13 @@ def montar():
                 itens.append({"id": id_, "titulo": titulo, "nota": nota, "arquivo": f"{id_}.png",
                               "comando": f"misticos sprite imagem.png {id_}",
                               "prompt": pedido_criatura(nome, els, forma, animal, i, total)})
+                itens.append(item_femea(id_, titulo, nome, els, animal, i,
+                                        estagios[i - 2][1] if i > 1 else None))
                 ficha[id_] = {"nome": nome, "elementos": els, "raridade": rar, "inspiracao": animal,
                               "descricao": desc, "estagio": i, "linha": [s[0] for s in estagios]}
                 if i < total:
                     ficha[id_]["evolui_para"] = estagios[i][0]
-        secoes.append((el, nomes_el[el], f"{len(itens)} criaturas", cores[el], itens))
+        secoes.append((el, nomes_el[el], f"{len(itens) // 2} criaturas (macho e fêmea)", cores[el], itens))
     itens = []
     for id_, nome, els, rar, animal, forma, desc in LENDARIAS:
         itens.append({"id": id_, "titulo": f"{nome} ({'/'.join(nomes_el[e] for e in els)})",
@@ -464,6 +500,8 @@ def montar():
                           "nota": f"Inspirado em: {animal}. Papel: {papel}. Linha: {cadeia}. {desc}{anexe}",
                           "arquivo": f"{id_}.png", "comando": f"misticos sprite imagem.png {id_}",
                           "prompt": pedido_criatura(nome, els + ["dragon"], forma, animal, k + 1, total)})
+            itens.append(item_femea(id_, f"{nome} ({'/'.join(nomes_el[e] for e in els)}/Dragão)", nome, els,
+                                    animal, k + 1, formas[k - 1][1] if k else None))
             ficha[id_] = {"nome": nome, "elementos": els, "raridade": rar, "inspiracao": animal,
                           "descricao": desc, "estagio": k + 1, "linha": ids, "classe": "dragao",
                           "papel": papel, "aparece_em": "todos os reinos", "golpes_de": "qualquer elemento"}
