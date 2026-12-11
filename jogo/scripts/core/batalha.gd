@@ -14,6 +14,8 @@ signal golpe_acertou(alvo_inimigo: bool, valor: int, mult: float, hp_restante: i
 ## Só para efeitos visuais: elemento que o golpe usou (já com a fusão), emitido logo antes de golpe_acertou.
 signal golpe_elemento(elemento: String, alvo_inimigo: bool)
 signal troca(indice: int)
+## Um golpe de carga começou (o atacante concentra energia neste turno).
+signal golpe_carregando(do_jogador: bool, elemento: String)
 ## Cura (cartas, regeneração, dreno): a tela mostra o número verde e anima a barra.
 signal hp_mudou(alvo_inimigo: bool, valor: int, hp_restante: int, hp_max: int)
 
@@ -91,6 +93,8 @@ func novo_turno() -> void:
 	if carta_atual == "":
 		_comprar()
 	jogador_primeiro = true if guiada else rng.randf() < 0.5
+	if inimigo.buffs.has("primeiro") and not guiada:
+		jogador_primeiro = false
 	if mistico_ativo().buffs.has("primeiro"):
 		jogador_primeiro = true
 	_emitir("— Turno %d: %s —" % [turno, "você age primeiro" if jogador_primeiro else "o inimigo age primeiro"], "sistema")
@@ -107,8 +111,89 @@ func jogador_golpe(indice: int) -> void:
 	if not pode_agir():
 		return
 	var a := mistico_ativo()
-	_aplicar_golpe(a, inimigo, Dados.golpes[a.golpes[indice]], true)
+	if _perde_acao(a):
+		_fim_acao_jogador()
+		return
+	var gid: String = a.golpes[indice]
+	if a.buffs.has("carga"):  # golpe concentrado no turno anterior: solta agora
+		gid = String(a.buffs.carga.golpe)
+	elif not golpe_pronto(a, gid):
+		return
+	_usar_golpe(a, inimigo, gid, true)
 	_fim_acao_jogador()
+
+
+## O golpe está livre? (golpes fortes com recarga esperam alguns turnos)
+func golpe_pronto(m: Mistico, gid: String) -> bool:
+	return not m.buffs.has("recarga_" + gid)
+
+
+## Congelado ou atordoado: perde esta ação (e o estado acaba).
+func _perde_acao(m: Mistico) -> bool:
+	for k in ["congelado", "atordoado"]:
+		if m.buffs.has(k):
+			m.buffs.erase(k)
+			_emitir("%s está %s e não consegue agir!" % [m.nome, "congelado" if k == "congelado" else "atordoado"], "bom" if m == inimigo else "ruim")
+			return true
+	return false
+
+
+## Usa um golpe com todas as mecânicas: carga, recarga, precisão, vários acertos, recuo,
+## dreno, estados e mudanças de atributo.
+func _usar_golpe(atac: Mistico, alvo: Mistico, gid: String, do_jogador: bool) -> void:
+	var g: Dictionary = Dados.golpes[gid]
+	if g.get("carga", false) and not atac.buffs.has("carga"):
+		atac.buffs.carga = {"turnos": 3, "valor": 0, "golpe": gid}
+		golpe_carregando.emit(do_jogador, String(g.elemento))
+		_emitir("%s concentra energia para %s…" % [atac.nome, g.nome], "info" if do_jogador else "ruim")
+		return
+	atac.buffs.erase("carga")
+	if int(g.get("recarga", 0)) > 0:
+		atac.buffs["recarga_" + gid] = {"turnos": int(g.recarga) + 1, "valor": 0}
+	if g.get("rapido", false):
+		atac.buffs.primeiro = {"turnos": 2, "valor": 1}
+	var prec := float(g.get("precisao", 1.0))
+	if atac.buffs.has("cego"):
+		prec -= float(atac.buffs.cego.valor)
+	if not g.get("rapido", false) and rng.randf() > prec:
+		ultimo_golpe = g
+		_emitir("%s usou %s, mas errou!" % [atac.nome, g.nome], "bom" if not do_jogador else "ruim")
+		return
+	var n := 1
+	if g.has("acertos"):
+		n = rng.randi_range(int(g.acertos[0]), int(g.acertos[1]))
+	var total := 0
+	var hits := 0
+	for i in n:
+		if alvo.caido():
+			break
+		total += _aplicar_golpe(atac, alvo, g, do_jogador, 1.0, i, n)
+		hits += 1
+	if n > 1:
+		_emitir("Acertou %d vezes! (%d de dano no total)" % [hits, total], "info" if do_jogador else "ruim")
+	if total <= 0:
+		return
+	if float(g.get("dreno", 0.0)) > 0.0 and not atac.caido():
+		_curar(atac, roundi(total * float(g.dreno)), "%s absorveu energia do golpe" % atac.nome)
+	if float(g.get("recuo", 0.0)) > 0.0 and not atac.caido():
+		var r := mini(roundi(total * float(g.recuo)), atac.hp - 1)
+		if r > 0:
+			atac.hp -= r
+			ultimo_golpe = {"tique": true}
+			golpe_acertou.emit(atac == inimigo, r, 1.0, atac.hp, atac.hp_max)
+			_emitir("%s sofreu %d de recuo." % [atac.nome, r], "ruim" if do_jogador else "bom")
+	if g.has("estado") and not alvo.caido():
+		var e: Dictionary = g.estado
+		if rng.randf() < float(e.chance) and not alvo.buffs.has(e.id):
+			alvo.buffs[e.id] = {"turnos": int(e.turnos), "valor": e.valor}
+			var verbo: String = {"queimadura": "está queimando", "veneno": "foi envenenado", "congelado": "congelou",
+				"atordoado": "ficou atordoado", "cego": "ficou ofuscado"}.get(e.id, e.id)
+			_emitir("%s %s!" % [alvo.nome, verbo], "bom" if do_jogador else "ruim")
+	if g.has("buff"):
+		var b: Dictionary = g.buff
+		var quem: Mistico = atac if b.alvo == "si" else alvo
+		if not quem.caido():
+			quem.buffs[b.stat] = {"turnos": int(b.turnos) + 1, "valor": maxf(float(b.valor), float(quem.buffs.get(b.stat, {}).get("valor", 0.0)))}
 
 
 func jogador_trocar(indice: int) -> void:
@@ -145,20 +230,31 @@ func _fim_acao_jogador() -> void:
 
 
 func _acao_inimigo() -> void:
-	if inimigo.buffs.has("congelado"):
-		inimigo.buffs.erase("congelado")
-		_emitir("%s está congelado e não consegue agir!" % inimigo.nome, "bom")
+	if _perde_acao(inimigo):
 		return
 	var alvo := mistico_ativo()
-	var melhor: Dictionary = {}
-	var melhor_dano := -1.0
+	if inimigo.buffs.has("carga"):
+		_usar_golpe(inimigo, alvo, String(inimigo.buffs.carga.golpe), false)
+		_verificar()
+		return
+	var prontos: Array = []
 	for gid in inimigo.golpes:
+		if golpe_pronto(inimigo, gid):
+			prontos.append(gid)
+	if prontos.is_empty():
+		prontos = inimigo.golpes.duplicate()
+	var melhor: String = prontos[0]
+	var melhor_dano := -1.0
+	for gid in prontos:
 		var g: Dictionary = Dados.golpes[gid]
-		var d: float = _calcular(inimigo, alvo, g, false).dano
+		var d: float = _calcular(inimigo, alvo, g, false).dano * (float(g.acertos[0] + g.acertos[1]) / 2.0 if g.has("acertos") else 1.0)
+		d *= float(g.get("precisao", 1.0)) * (0.6 if g.get("carga", false) else 1.0)
 		if d > melhor_dano:
 			melhor_dano = d
-			melhor = g
-	_aplicar_golpe(inimigo, alvo, melhor, false)
+			melhor = gid
+	if prontos.size() > 1 and rng.randf() < 0.25:  # às vezes varia o golpe
+		melhor = prontos[rng.randi_range(0, prontos.size() - 1)]
+	_usar_golpe(inimigo, alvo, melhor, false)
 	_verificar()
 
 
@@ -175,22 +271,34 @@ func _calcular(atac: Mistico, alvo: Mistico, g: Dictionary, variar := true) -> D
 			el = fe
 	var stab := 1.2 if g.elemento in atac.elementos else 1.0
 	var variacao := rng.randf_range(0.9, 1.1) if variar else 1.0
-	var dano := maxf(1.0, round(g.poder * (atac.atk_efetivo() / alvo.def_efetiva()) * m * stab * variacao * 0.55))
+	var poder := float(g.poder)
+	if g.get("desespero", false):  # até o dobro com pouco HP
+		poder *= 1.0 + (1.0 - float(atac.hp) / maxf(1.0, float(atac.hp_max)))
+	if g.get("contra", false) and atac.buffs.has("apanhou"):
+		poder *= 1.6
+	var defesa := float(alvo.def) if g.get("ignora_escudo", false) else alvo.def_efetiva()
+	if g.get("ignora_escudo", false) and alvo.buffs.has("debuff_def"):
+		defesa = alvo.def_efetiva()
+	var dano := maxf(1.0, round(poder * (atac.atk_efetivo() / maxf(1.0, defesa)) * m * stab * variacao * 0.55))
 	return {"dano": dano, "mult": m, "elemento": el}
 
 
-func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: bool, escala := 1.0) -> void:
+func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: bool, escala := 1.0, acerto := 0, de := 1) -> int:
 	var r := _calcular(atac, alvo, g)
-	ultimo_golpe = g
-	if alvo.buffs.has("esquiva") and rng.randf() < float(alvo.buffs.esquiva.valor):
+	ultimo_golpe = g.duplicate()
+	ultimo_golpe["_i"] = acerto
+	ultimo_golpe["_n"] = de
+	if alvo.buffs.has("esquiva") and not g.get("rapido", false) and rng.randf() < float(alvo.buffs.esquiva.valor):
 		_emitir("%s usou %s, mas %s se esquivou como o vento!" % [atac.nome, g.nome, alvo.nome], "bom" if alvo != inimigo else "ruim")
-		return
+		return 0
 	var dano := maxi(1, roundi(r.dano * escala))
-	var critico := atac.buffs.has("critico") and rng.randf() < float(atac.buffs.critico.valor)
+	var chance_crit := float(g.get("critico", 0.0)) + (float(atac.buffs.critico.valor) if atac.buffs.has("critico") else 0.0)
+	var critico := chance_crit > 0.0 and rng.randf() < chance_crit
 	if critico:
 		dano = roundi(dano * 1.5)
+	ultimo_golpe["_critico"] = critico
 	var absorvido := 0
-	if alvo.buffs.has("escudo"):
+	if alvo.buffs.has("escudo") and not g.get("ignora_escudo", false):
 		absorvido = mini(dano, int(alvo.buffs.escudo.valor))
 		dano -= absorvido
 		alvo.buffs.escudo.valor = int(alvo.buffs.escudo.valor) - absorvido
@@ -199,9 +307,13 @@ func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: boo
 	if guiada and alvo != inimigo:
 		dano = clampi(dano, 0, alvo.hp - 1)
 	alvo.hp = maxi(0, alvo.hp - dano)
+	if dano > 0:
+		alvo.buffs.apanhou = {"turnos": 1, "valor": 0}
 	golpe_elemento.emit(r.elemento, alvo == inimigo)
 	golpe_acertou.emit(alvo == inimigo, dano, r.mult, alvo.hp, alvo.hp_max)
 	var txt := "%s usou %s e causou %d de dano." % [atac.nome, g.nome, dano]
+	if acerto > 0:
+		txt = "  +%d de dano." % dano
 	if critico:
 		txt += " Crítico!"
 	if absorvido > 0:
@@ -212,9 +324,12 @@ func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: boo
 		txt += " É super eficaz!"
 	elif r.mult < 1.0:
 		txt += " Não é muito eficaz…"
+	if acerto > 0 and r.mult != 1.0:
+		txt = "  +%d de dano." % dano + (" Crítico!" if critico else "")
 	_emitir(txt, "info" if do_jogador else "ruim")
 	if atac.buffs.has("dreno") and dano > 0 and not atac.caido():
 		_curar(atac, roundi(dano * float(atac.buffs.dreno.valor)), "%s drenou a vida do golpe" % atac.nome)
+	return dano
 
 
 ## Cura um Místico e avisa a tela (número verde e barra subindo).
@@ -238,7 +353,7 @@ func _efeitos_de_turno() -> bool:
 				if guiada and m != inimigo:
 					d = clampi(d, 0, m.hp - 1)
 				m.hp = maxi(0, m.hp - d)
-				ultimo_golpe = {}
+				ultimo_golpe = {"tique": true}
 				golpe_elemento.emit("fogo" if k == "queimadura" else "pantano", m == inimigo)
 				golpe_acertou.emit(m == inimigo, d, 1.0, m.hp, m.hp_max)
 				_emitir("%s %s e perdeu %d HP." % [m.nome, "queima" if k == "queimadura" else "sofre com o veneno", d], "bom" if m == inimigo else "ruim")
@@ -338,7 +453,7 @@ func usar_carta() -> void:
 		"supremo":
 			supremo_usado = true
 			_emitir("GOLPE SUPREMO: %s!" % c.nome, "sistema")
-			_aplicar_golpe(a, inimigo, {"nome": c.nome, "elemento": el_carta, "poder": int(c.poder), "supremo": true}, true)
+			_aplicar_golpe(a, inimigo, {"nome": c.nome, "elemento": el_carta, "poder": int(c.poder), "supremo": true, "anim": String(c.get("anim", "varre")), "ignora_escudo": c.get("ignora_escudo", false)}, true)
 			if not inimigo.caido() and String(c.get("extra", "")) != "":
 				_efeito_elemental(String(c.extra), c, 1.0)
 		"buff_atk", "buff_def":

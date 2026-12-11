@@ -14,6 +14,12 @@ var hp: int
 var atk: int
 var def: int
 var buffs: Dictionary = {}  # nome -> {turnos, valor, ...}
+## Golpes ensinados por Pergaminho (além dos que a espécie aprende por nível).
+var golpes_ensinados: Array = []
+## Golpes aprendidos acima deste nível são "novos": equipar é grátis. Depois, só com Cristal.
+var golpes_vistos_nivel := 0
+## Pergaminhos ainda não equipados nenhuma vez (equipar é grátis).
+var ensinados_novos: Array = []
 # dados persistentes (coleção)
 var uid := ""
 var apelido := ""
@@ -35,6 +41,7 @@ static func criar(id: String, nv: int, rng: RandomNumberGenerator, iv_fixo = nul
 	m.raridade = e.raridade
 	m.golpes = e.golpes.duplicate()
 	m.nivel = nv
+	m.golpes_vistos_nivel = nv
 	if iv_fixo is Dictionary:
 		m.iv = iv_fixo.duplicate()
 	else:
@@ -72,7 +79,88 @@ func to_dict() -> Dictionary:
 		"uid": uid, "especie": especie_id, "nivel": nivel, "xp": xp, "iv": iv, "hp": hp,
 		"apelido": apelido, "favorito": favorito, "peso_kg": peso_kg, "altura_m": altura_m,
 		"golpes": golpes, "estatisticas": estatisticas, "capturado_em": capturado_em,
+		"golpes_ensinados": golpes_ensinados, "golpes_vistos_nivel": golpes_vistos_nivel,
+		"ensinados_novos": ensinados_novos,
 	}
+
+
+## Nível em que a espécie aprende o golpe (0 se não aprende por nível).
+func nivel_do_golpe(gid: String) -> int:
+	for par in Dados.aprende.get(especie_id, []):
+		if String(par[1]) == gid:
+			return int(par[0])
+	return 0
+
+
+## Equipar este golpe é grátis? (aprendido desde a última visita à tela Golpes, ou Pergaminho novo)
+func golpe_novo(gid: String) -> bool:
+	return gid in ensinados_novos or (nivel_do_golpe(gid) > golpes_vistos_nivel and nivel_do_golpe(gid) <= nivel)
+
+
+## Golpes que este Místico já sabe: os da espécie até o nível atual, os equipados e os ensinados.
+func golpes_aprendidos() -> Array:
+	var r: Array = golpes.duplicate()
+	for par in Dados.aprende.get(especie_id, []):
+		if int(par[0]) <= nivel and not String(par[1]) in r:
+			r.append(String(par[1]))
+	for gid in golpes_ensinados:
+		if not gid in r:
+			r.append(gid)
+	return r
+
+
+## Selvagens e NPCs: equipa 2 golpes variados entre os que já sabem (um do próprio elemento,
+## de preferência um dos mais recentes, e outro sorteado).
+func sortear_golpes(rng: RandomNumberGenerator) -> void:
+	var sabe := golpes_aprendidos()
+	var proprios: Array = []
+	for gid in sabe:
+		if String(Dados.golpes[gid].elemento) in elementos:
+			proprios.append(gid)
+	if proprios.is_empty():
+		return
+	var recentes := proprios.slice(maxi(0, proprios.size() - 4))
+	var a: String = recentes[rng.randi_range(0, recentes.size() - 1)]
+	var resto: Array = sabe.filter(func(x): return x != a)
+	golpes = [a] if resto.is_empty() else [a, resto[rng.randi_range(0, resto.size() - 1)]]
+
+
+## Golpes que a espécie aprende em níveis futuros: [[nível, golpe], ...].
+func golpes_bloqueados() -> Array:
+	var r: Array = []
+	for par in Dados.aprende.get(especie_id, []):
+		if int(par[0]) > nivel and not String(par[1]) in golpes_ensinados:
+			r.append(par)
+	return r
+
+
+## O Pergaminho deste golpe serve para este Místico? (elemento próprio, neutro ou afim)
+func aceita_golpe(gid: String) -> bool:
+	if not Dados.golpes.has(gid):
+		return false
+	var ac: Array = Dados.aceita.get(especie_id, elementos + ["neutro"])
+	return String(Dados.golpes[gid].elemento) in ac
+
+
+func ensinar(gid: String) -> bool:
+	if not aceita_golpe(gid) or gid in golpes_aprendidos():
+		return false
+	golpes_ensinados.append(gid)
+	ensinados_novos.append(gid)
+	return true
+
+
+## Troca o golpe equipado na posição `pos` por outro já aprendido (Cristal de Reaprendizado).
+func trocar_golpe(pos: int, gid: String) -> bool:
+	if pos < 0 or pos >= maxi(golpes.size(), 1) + (1 if golpes.size() < 2 else 0):
+		return false
+	if not gid in golpes_aprendidos() or gid in golpes:
+		return false
+	if pos >= golpes.size():
+		golpes.append(gid)
+	else:
+		golpes[pos] = gid
+	return true
 
 
 static func from_dict(d: Dictionary) -> Mistico:
@@ -94,8 +182,11 @@ static func from_dict(d: Dictionary) -> Mistico:
 	m.altura_m = d.get("altura_m", 0.0)
 	m.estatisticas = d.get("estatisticas", m.estatisticas).duplicate()
 	m.capturado_em = d.get("capturado_em", m.capturado_em).duplicate()
+	m.golpes_ensinados = d.get("golpes_ensinados", []).duplicate()
+	m.ensinados_novos = d.get("ensinados_novos", []).duplicate()
 	m.recalcular(false)
 	m.hp = clampi(int(d.get("hp", m.hp_max)), 0, m.hp_max)
+	m.golpes_vistos_nivel = int(d.get("golpes_vistos_nivel", m.nivel))
 	return m
 
 

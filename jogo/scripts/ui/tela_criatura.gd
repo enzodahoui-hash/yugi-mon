@@ -319,7 +319,16 @@ func _atualizar() -> void:
 		else:
 			h.add_child(Tema.label("Neutro", 13, SUAVE))
 		h.add_child(Tema.label("poder %d" % gd.poder, 15, SUAVE))
+		h.tooltip_text = String(gd.get("texto", ""))
 		golpes_box.add_child(h)
+	var novos := 0
+	for gid in m.golpes_aprendidos():
+		if not gid in m.golpes and m.golpe_novo(gid):
+			novos += 1
+	var bg := Tema.botao("Golpes ▸  %d aprendidos%s" % [m.golpes_aprendidos().size(), ("  ·  %d novo(s)!" % novos) if novos > 0 else ""], _abrir_golpes)
+	bg.custom_minimum_size = Vector2(0, 34)
+	bg.add_theme_font_size_override("font_size", 15)
+	golpes_box.add_child(bg)
 
 	var fk := Progressao.chave_fragmento(m.especie_id)
 	var c := Progressao.custo_fortalecer(m)
@@ -388,6 +397,137 @@ func _desenhar_arco() -> void:
 
 
 # ================================================================ ações
+
+# ================================================================ tela Golpes
+
+var _golpes_tela: Control
+var _slot_escolhido := 0
+
+
+## Tela "Golpes": os 2 equipados, os aprendidos, os bloqueados (com o nível) e os Pergaminhos.
+## Trocar por um golpe novo é grátis; por um antigo gasta 1 Cristal de Reaprendizado.
+func _abrir_golpes() -> void:
+	if _golpes_tela and is_instance_valid(_golpes_tela):
+		_golpes_tela.queue_free()
+	var m := _atual()
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(raiz)
+	_golpes_tela = raiz
+	var veu := ColorRect.new()
+	veu.color = Color(0.03, 0.02, 0.08, 0.82)
+	veu.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.add_child(veu)
+	var p := PanelContainer.new()
+	p.position = Vector2(80, 36)
+	p.size = Vector2(1120, 648)
+	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 18, Tema.OURO, 2, 18))
+	raiz.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	p.add_child(v)
+	var topo := HBoxContainer.new()
+	v.add_child(topo)
+	var titulo := Tema.label("Golpes de %s  ·  Nv %d" % [m.nome_exibido(), m.nivel], 26, Tema.OURO, true)
+	titulo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	topo.add_child(titulo)
+	topo.add_child(Tema.icone_item("cristal_reaprender", 30))
+	topo.add_child(Tema.label("Cristais: %d" % jogador.inventario.quantidade("cristal_reaprender"), 17, Color("#9fe3ff")))
+	var fechar := Tema.botao("Fechar", func():
+		m.golpes_vistos_nivel = m.nivel  # o que era novo deixa de ser
+		raiz.queue_free()
+		_atualizar())
+	topo.add_child(fechar)
+	v.add_child(Tema.label("1) Escolha qual golpe equipado sai.  2) Clique no golpe aprendido que entra.  Novos = grátis; antigos = 1 Cristal.", 14, Tema.TEXTO_SUAVE))
+	# equipados
+	var eq := HBoxContainer.new()
+	eq.add_theme_constant_override("separation", 12)
+	v.add_child(eq)
+	for i in 2:
+		var gid: String = m.golpes[i] if i < m.golpes.size() else ""
+		var txt := "Vazio" if gid == "" else _txt_golpe(gid)
+		var b := Tema.botao(("▶ " if i == _slot_escolhido else "") + txt, func():
+			_slot_escolhido = i
+			_abrir_golpes(), i == _slot_escolhido)
+		b.custom_minimum_size = Vector2(540, 64)
+		b.add_theme_font_size_override("font_size", 15)
+		if gid != "":
+			b.icon = EfeitosBatalha.macia("tipo_" + String(Dados.golpes[gid].get("tipo", "projetil")))
+			b.expand_icon = true
+			b.add_theme_constant_override("icon_max_width", 30)
+			b.tooltip_text = String(Dados.golpes[gid].get("texto", ""))
+		eq.add_child(b)
+	# aprendidos e bloqueados
+	var rol := ScrollContainer.new()
+	rol.custom_minimum_size = Vector2(0, 330)
+	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(rol)
+	var grade := GridContainer.new()
+	grade.columns = 3
+	grade.add_theme_constant_override("h_separation", 8)
+	grade.add_theme_constant_override("v_separation", 6)
+	rol.add_child(grade)
+	for gid in m.golpes_aprendidos():
+		if gid in m.golpes:
+			continue
+		var novo := m.golpe_novo(gid)
+		var b := Tema.botao(("✦ NOVO  " if novo else "") + _txt_golpe(gid), _equipar.bind(gid))
+		b.custom_minimum_size = Vector2(354, 52)
+		b.add_theme_font_size_override("font_size", 13)
+		b.tooltip_text = String(Dados.golpes[gid].get("texto", ""))
+		b.icon = EfeitosBatalha.macia("tipo_" + String(Dados.golpes[gid].get("tipo", "projetil")))
+		b.expand_icon = true
+		b.add_theme_constant_override("icon_max_width", 26)
+		var cor := Tema.cor_elemento(String(Dados.golpes[gid].elemento))
+		b.add_theme_stylebox_override("normal", Tema.caixa(cor.darkened(0.6), 10, Tema.OURO if novo else cor.darkened(0.2), 2))
+		grade.add_child(b)
+	for par in m.golpes_bloqueados():
+		var l := Tema.label("🔒 Nv %d · %s" % [int(par[0]), _txt_golpe(String(par[1]))], 13, Color(0.7, 0.68, 0.8, 0.6))
+		l.custom_minimum_size = Vector2(354, 52)
+		l.tooltip_text = String(Dados.golpes[String(par[1])].get("texto", ""))
+		grade.add_child(l)
+	# pergaminhos que servem para este Místico
+	var perg := HBoxContainer.new()
+	perg.add_theme_constant_override("separation", 8)
+	v.add_child(perg)
+	perg.add_child(Tema.label("Pergaminhos:", 15, Tema.OURO))
+	var algum := false
+	for it in jogador.inventario.itens.keys():
+		if not String(it).begins_with("pergaminho_") or jogador.inventario.quantidade(it) <= 0:
+			continue
+		var gid := String(it).trim_prefix("pergaminho_")
+		var serve := m.aceita_golpe(gid) and not gid in m.golpes_aprendidos()
+		var b := Tema.botao("Ensinar %s" % Dados.golpes[gid].nome if serve else "%s (não serve)" % Dados.golpes[gid].nome, _ensinar.bind(it, gid))
+		b.disabled = not serve
+		b.add_theme_font_size_override("font_size", 13)
+		perg.add_child(b)
+		algum = true
+	if not algum:
+		perg.add_child(Tema.label("nenhum. Eles vêm de baús, chefes, provas e missões.", 14, Tema.TEXTO_SUAVE))
+
+
+func _txt_golpe(gid: String) -> String:
+	var g: Dictionary = Dados.golpes[gid]
+	return "%s\n%s · %s · poder %d" % [g.nome, Dados.nome_elemento(g.elemento), Dados.tipos_golpe.get(String(g.get("tipo", "projetil")), ""), int(g.poder)]
+
+
+func _equipar(gid: String) -> void:
+	var m := _atual()
+	var saiu := String(m.golpes[_slot_escolhido]) if _slot_escolhido < m.golpes.size() else ""
+	var erro := jogador.equipar_golpe(m, _slot_escolhido, gid)
+	if erro != "":
+		msg_lbl.text = erro
+		return
+	msg_lbl.text = "%s agora usa %s%s." % [m.nome_exibido(), Dados.golpes[gid].nome, (" no lugar de %s" % Dados.golpes[saiu].nome) if saiu != "" else ""]
+	_abrir_golpes()
+
+
+func _ensinar(item: String, gid: String) -> void:
+	var m := _atual()
+	if m.ensinar(gid) and jogador.inventario.remover(item):
+		msg_lbl.text = "%s aprendeu %s! (equipar é grátis)" % [m.nome_exibido(), Dados.golpes[gid].nome]
+	_abrir_golpes()
+
 
 func _fortalecer() -> void:
 	if Progressao.fortalecer(_atual(), jogador.inventario):

@@ -73,6 +73,12 @@
       "uso": "abrir",
       "texto": "Contém uma carta de mago aleatória."
     },
+    "cristal_reaprender": {
+      "nome": "Cristal de Reaprendizado",
+      "raridade": "epica",
+      "uso": "golpes",
+      "texto": "Troca um dos 2 golpes equipados por outro que o Místico já aprendeu, mesmo de nível passado. Use na ficha do Místico (Golpes)."
+    },
     "carta_suprema": {
       "nome": "Envelope Supremo",
       "raridade": "lendaria",

@@ -1500,10 +1500,11 @@ func abrir_loja() -> void:
 	v.add_child(hs)
 	hs.add_child(Tema.icone_item("aco_negro", 30))
 	saldo.reparent(hs)
-	var atualizar := func(): saldo.text = "Seu Aço Negro: %d" % jogador.inventario.aco_negro
+	var atualizar := func(): saldo.text = "Seu Aço Negro: %d   ·   Essência Arcana: %d" % [jogador.inventario.aco_negro, jogador.inventario.essencia_arcana]
 	atualizar.call()
 	for it in mapa.loja:
-		var preco := int(mapa.loja[it])
+		var em_essencia: bool = mapa.loja[it] is Dictionary
+		var preco := int(mapa.loja[it].essencia) if em_essencia else int(mapa.loja[it])
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 14)
 		h.add_child(Tema.icone_item(it, 44))
@@ -1513,17 +1514,24 @@ func abrir_loja() -> void:
 		var desc := Tema.label("tem ×%d" % jogador.inventario.quantidade(it), 15, Tema.TEXTO_SUAVE)
 		desc.custom_minimum_size = Vector2(110, 0)
 		h.add_child(desc)
-		var preco_lbl := Tema.label("%d Aço" % preco, 17, Color("#9fe3ff"))
+		var preco_lbl := Tema.label(("%d Essência" if em_essencia else "%d Aço") % preco, 17, Color("#e9a6ff") if em_essencia else Color("#9fe3ff"))
 		preco_lbl.custom_minimum_size = Vector2(100, 0)
 		h.add_child(preco_lbl)
 		var b := Tema.botao("Comprar", func():
-			if jogador.inventario.gastar_aco(preco):
+			var pagou := false
+			if em_essencia:
+				if jogador.inventario.essencia_arcana >= preco:
+					jogador.inventario.essencia_arcana -= preco
+					pagou = true
+			else:
+				pagou = jogador.inventario.gastar_aco(preco)
+			if pagou:
 				jogador.inventario.adicionar(it)
 				desc.text = "tem ×%d" % jogador.inventario.quantidade(it)
 				atualizar.call()
 				_toast("Comprou: %s" % _nome_item(it), Tema.BOM)
 			else:
-				_toast("Aço Negro insuficiente. Visite a Pedreira!", Tema.RUIM), true)
+				_toast("Essência Arcana insuficiente (missões e provas dão Essência)." if em_essencia else "Aço Negro insuficiente. Visite a Pedreira!", Tema.RUIM), true)
 		h.add_child(b)
 		lista.add_child(h)
 	_abrir_modal(raiz)

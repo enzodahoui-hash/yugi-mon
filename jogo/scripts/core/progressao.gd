@@ -102,7 +102,15 @@ static func evoluir(m: Mistico, inv: Inventario) -> bool:
 	m.nome = e.nome
 	m.elementos = e.elementos.duplicate()
 	m.raridade = e.raridade
-	m.golpes = e.golpes.duplicate()
+	# mantém os golpes que o jogador escolheu se a nova forma também os aceita
+	var novos: Array = []
+	for gid in m.golpes:
+		if String(Dados.golpes.get(gid, {}).get("elemento", "")) in Dados.aceita.get(ev.para, e.elementos + ["neutro"]):
+			novos.append(gid)
+	for gid in e.golpes:
+		if novos.size() < 2 and not gid in novos:
+			novos.append(gid)
+	m.golpes = novos
 	m.recalcular()
 	return true
 

@@ -110,7 +110,7 @@ static func etiqueta_elemento(el: String) -> PanelContainer:
 
 ## Ícone de um item (arte/itens/<id>.png). Sem arte: círculo colorido com a inicial.
 static func icone_item(id: String, tam := 40) -> Control:
-	var p := "res://arte/itens/%s.png" % id
+	var p := "res://arte/itens/%s.png" % ("pergaminho" if id.begins_with("pergaminho_") else id)
 	if not ResourceLoader.exists(p):
 		# pedras/fragmentos de elemento usam a cor do elemento
 		var base := id

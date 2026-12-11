@@ -49,6 +49,22 @@ static func novo(p_nome: String, elemento: String, rng: RandomNumberGenerator) -
 	return j
 
 
+## Equipa um golpe aprendido na posição `pos` (0 ou 1). Golpe novo é grátis; antigo gasta
+## 1 Cristal de Reaprendizado. Retorna "" se deu certo, ou o motivo.
+func equipar_golpe(m: Mistico, pos: int, gid: String) -> String:
+	if not gid in m.golpes_aprendidos() or gid in m.golpes:
+		return "Esse golpe não pode ser equipado."
+	var gratis := m.golpe_novo(gid)
+	if not gratis and not inventario.remover("cristal_reaprender"):
+		return "Precisa de 1 Cristal de Reaprendizado (loja da escola ou pedras raras)."
+	if not m.trocar_golpe(pos, gid):
+		if not gratis:
+			inventario.adicionar("cristal_reaprender")
+		return "Não deu para trocar."
+	m.ensinados_novos.erase(gid)
+	return ""
+
+
 ## Põe uma carta na coleção e no deck.
 func ganhar_carta(id: String) -> void:
 	inventario.cartas[id] = int(inventario.cartas.get(id, 0)) + 1

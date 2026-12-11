@@ -57,7 +57,9 @@ static func criar_selvagem(id: String, nivel: int, tamanho_time: int, rng: Rando
 	var f := clampf(tamanho_time / 3.0, 0.34, 1.0)
 	var mh := 1.0 + (float(cfg.mult_hp) - 1.0) * f
 	var ma := 1.0 + (float(cfg.mult_atk) - 1.0) * f
-	return Mistico.criar(id, nivel, rng, null, mh, ma)
+	var m := Mistico.criar(id, nivel, rng, null, mh, ma)
+	m.sortear_golpes(rng)
+	return m
 
 
 ## Aplica o resultado de uma batalha selvagem no jogador. Retorna um resumo legível.

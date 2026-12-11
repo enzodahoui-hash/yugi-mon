@@ -40,6 +40,7 @@ func _initialize() -> void:
 	forte_deck.append_array(["brasa_viva", "mare_serena", "muralha_basalto", "passo_do_vento", "toque_glacial", "raiz_sedenta", "nevoa_toxica", "supremo_fogo", "supremo_neve"])
 	_simular(basico, "deck básico")
 	_simular(forte_deck, "deck com cartas fortes")
+	_simular(basico, "golpes variados nv 20", true)
 	print("TESTES: %s" % ("OK" if falhas == 0 else "%d FALHAS" % falhas))
 	quit(1 if falhas > 0 else 0)
 
@@ -49,7 +50,7 @@ func _checar(cond: bool, nome: String) -> void:
 		falhas += 1
 		print("FALHOU: ", nome)
 
-func _simular(deck_sim: Array, rotulo: String) -> void:
+func _simular(deck_sim: Array, rotulo: String, variados := false) -> void:
 	var resultados := {}
 	var turnos_total := 0
 	var ids: Array = Dados.especies.keys()
@@ -61,8 +62,12 @@ func _simular(deck_sim: Array, rotulo: String) -> void:
 		var escolhidos := ids.duplicate()
 		escolhidos.shuffle()
 		for k in 3:
-			time.append(Mistico.criar(escolhidos[k], 12, rng))
-		var ini := Mistico.criar(ids[rng.randi_range(0, ids.size() - 1)], 12, rng, null, Dados.config_cartas.selvagem.mult_hp, Dados.config_cartas.selvagem.mult_atk)
+			time.append(Mistico.criar(escolhidos[k], 20 if variados else 12, rng))
+			if variados:
+				time[k].sortear_golpes(rng)
+		var ini := Mistico.criar(ids[rng.randi_range(0, ids.size() - 1)], 20 if variados else 12, rng, null, Dados.config_cartas.selvagem.mult_hp, Dados.config_cartas.selvagem.mult_atk)
+		if variados:
+			ini.sortear_golpes(rng)
 		var b := Batalha.new(time, ini, deck_sim, i)
 		b.comecar()
 		var passos := 0
@@ -76,10 +81,13 @@ func _simular(deck_sim: Array, rotulo: String) -> void:
 						continue
 					# bot simples: escolhe o golpe de maior multiplicador
 					var a := b.mistico_ativo()
-					var melhor := 0
+					var melhor := -1
 					for gi in a.golpes.size():
-						if Dados.multiplicador(Dados.golpes[a.golpes[gi]].elemento, ini.elementos) > Dados.multiplicador(Dados.golpes[a.golpes[melhor]].elemento, ini.elementos):
+						if not b.golpe_pronto(a, a.golpes[gi]):
+							continue
+						if melhor < 0 or Dados.multiplicador(Dados.golpes[a.golpes[gi]].elemento, ini.elementos) > Dados.multiplicador(Dados.golpes[a.golpes[melhor]].elemento, ini.elementos):
 							melhor = gi
+					melhor = maxi(melhor, 0)
 					b.jogador_golpe(melhor)
 				Batalha.Estado.TROCA_OBRIGATORIA:
 					for t in time.size():

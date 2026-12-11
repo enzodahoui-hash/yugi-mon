@@ -143,7 +143,8 @@
       "custo": 8,
       "raridade": "suprema",
       "efeito": "supremo",
-      "poder": 150
+      "poder": 150,
+      "anim": "varre"
     },
     "supremo_agua": {
       "nome": "Dilúvio Primordial",
@@ -155,7 +156,8 @@
       "custo": 8,
       "raridade": "suprema",
       "efeito": "supremo",
-      "poder": 150
+      "poder": 150,
+      "anim": "varre"
     },
     "supremo_pedra": {
       "nome": "Queda da Montanha",
@@ -167,7 +169,8 @@
       "custo": 8,
       "raridade": "suprema",
       "efeito": "supremo",
-      "poder": 150
+      "poder": 150,
+      "anim": "ceu"
     },
     "supremo_vento": {
       "nome": "Olho do Ciclone",
@@ -179,7 +182,8 @@
       "custo": 8,
       "raridade": "suprema",
       "efeito": "supremo",
-      "poder": 150
+      "poder": 150,
+      "anim": "varre"
     },
     "supremo_neve": {
       "nome": "Inverno Absoluto",
@@ -190,7 +194,8 @@
       "custo": 8,
       "raridade": "suprema",
       "efeito": "supremo",
-      "poder": 150
+      "poder": 150,
+      "anim": "varre"
     },
     "supremo_floresta": {
       "nome": "Coração da Mata Antiga",
@@ -202,7 +207,8 @@
       "custo": 8,
       "raridade": "suprema",
       "efeito": "supremo",
-      "poder": 150
+      "poder": 150,
+      "anim": "chao"
     },
     "supremo_pantano": {
       "nome": "Abraço do Lodo Ancestral",
@@ -215,7 +221,178 @@
       "custo": 8,
       "raridade": "suprema",
       "efeito": "supremo",
-      "poder": 150
+      "poder": 150,
+      "anim": "chao"
+    },
+    "supremo_fogo_2": {
+      "nome": "Queda do Sol Rubro",
+      "custo": 8,
+      "raridade": "suprema",
+      "efeito": "supremo",
+      "elemento": "fogo",
+      "anim": "ceu",
+      "poder": 175,
+      "texto": "Dano devastador de Fogo (poder 175), sem efeito extra. Golpe supremo: só 1 por batalha."
+    },
+    "supremo_fogo_3": {
+      "nome": "Erupção do Coração da Terra",
+      "custo": 8,
+      "raridade": "suprema",
+      "efeito": "supremo",
+      "elemento": "fogo",
+      "anim": "chao",
+      "poder": 130,
+      "extra": "chama",
+      "ignora_escudo": true,
+      "valor": 0.25,
+      "critico": 0.25,
+      "queima": 0.08,
+      "turnos": 3,
+      "texto": "Dano enorme de Fogo (poder 130) que ignora escudo, mais o efeito do elemento. Golpe supremo: só 1 por batalha."
+    },
+    "supremo_agua_2": {
+      "nome": "Lágrima do Oceano Celeste",
+      "custo": 8,
+      "raridade": "suprema",
+      "efeito": "supremo",
+      "elemento": "agua",
+      "anim": "ceu",
+      "poder": 175,
+      "texto": "Dano devastador de Água (poder 175), sem efeito extra. Golpe supremo: só 1 por batalha."
+    },
+    "supremo_agua_3": {
+      "nome": "Gêiser Abissal",
+      "custo": 8,
+      "raridade": "suprema",
+      "efeito": "supremo",
+      "elemento": "agua",
+      "anim": "chao",
+      "poder": 130,
+      "extra": "mare",
+      "ignora_escudo": true,
+      "valor": 0.12,
+      "turnos": 4,
+      "texto": "Dano enorme de Água (poder 130) que ignora escudo, mais o efeito do elemento. Golpe supremo: só 1 por batalha."
+    },
+    "supremo_pedra_2": {
+      "nome": "Tremor dos Titãs",
+      "custo": 8,
+      "raridade": "suprema",
+      "efeito": "supremo",
+      "elemento": "pedra",
+      "anim": "varre",
+      "poder": 175,
+      "texto": "Dano devastador de Pedra (poder 175), sem efeito extra. Golpe supremo: só 1 por batalha."
+    },
+    "supremo_pedra_3": {
+      "nome": "Despertar do Colosso",
+      "custo": 8,
+      "raridade": "suprema",
+      "efeito": "supremo",
+      "elemento": "pedra",
+      "anim": "chao",
+      "poder": 130,
+      "extra": "escudo",
+      "ignora_escudo": true,
+      "valor": 0.4,
+      "turnos": 3,
+      "texto": "Dano enorme de Pedra (poder 130) que ignora escudo, mais o efeito do elemento. Golpe supremo: só 1 por batalha."
+    },
+    "supremo_vento_2": {
+      "nome": "Martelo dos Céus",
+      "custo": 8,
+      "raridade": "suprema",
+      "efeito": "supremo",
+      "elemento": "vento",
+      "anim": "ceu",
+      "poder": 175,
+      "texto": "Dano devastador de Vento (poder 175), sem efeito extra. Golpe supremo: só 1 por batalha."
+    },
+    "supremo_vento_3": {
+      "nome": "Coluna de Furacão",
+      "custo": 8,
+      "raridade": "suprema",
+      "efeito": "supremo",
+      "elemento": "vento",
+      "anim": "chao",
+      "poder": 130,
+      "extra": "vento",
+      "ignora_escudo": true,
+      "valor": 0.35,
+      "turnos": 3,
+      "texto": "Dano enorme de Vento (poder 130) que ignora escudo, mais o efeito do elemento. Golpe supremo: só 1 por batalha."
+    },
+    "supremo_neve_2": {
+      "nome": "Estrela Glacial Cadente",
+      "custo": 8,
+      "raridade": "suprema",
+      "efeito": "supremo",
+      "elemento": "neve",
+      "anim": "ceu",
+      "poder": 175,
+      "texto": "Dano devastador de Neve (poder 175), sem efeito extra. Golpe supremo: só 1 por batalha."
+    },
+    "supremo_neve_3": {
+      "nome": "Catedral de Gelo",
+      "custo": 8,
+      "raridade": "suprema",
+      "efeito": "supremo",
+      "elemento": "neve",
+      "anim": "chao",
+      "poder": 130,
+      "extra": "congelar",
+      "ignora_escudo": true,
+      "turnos": 1,
+      "texto": "Dano enorme de Neve (poder 130) que ignora escudo, mais o efeito do elemento. Golpe supremo: só 1 por batalha."
+    },
+    "supremo_floresta_2": {
+      "nome": "Chuva de Sementes Estelares",
+      "custo": 8,
+      "raridade": "suprema",
+      "efeito": "supremo",
+      "elemento": "floresta",
+      "anim": "ceu",
+      "poder": 175,
+      "texto": "Dano devastador de Floresta (poder 175), sem efeito extra. Golpe supremo: só 1 por batalha."
+    },
+    "supremo_floresta_3": {
+      "nome": "Vendaval de Pétalas Eternas",
+      "custo": 8,
+      "raridade": "suprema",
+      "efeito": "supremo",
+      "elemento": "floresta",
+      "anim": "varre",
+      "poder": 130,
+      "extra": "dreno",
+      "ignora_escudo": true,
+      "valor": 0.5,
+      "turnos": 3,
+      "texto": "Dano enorme de Floresta (poder 130) que ignora escudo, mais o efeito do elemento. Golpe supremo: só 1 por batalha."
+    },
+    "supremo_pantano_2": {
+      "nome": "Dilúvio Pestilento",
+      "custo": 8,
+      "raridade": "suprema",
+      "efeito": "supremo",
+      "elemento": "pantano",
+      "anim": "ceu",
+      "poder": 175,
+      "texto": "Dano devastador de Pântano (poder 175), sem efeito extra. Golpe supremo: só 1 por batalha."
+    },
+    "supremo_pantano_3": {
+      "nome": "Tempestade de Miasma",
+      "custo": 8,
+      "raridade": "suprema",
+      "efeito": "supremo",
+      "elemento": "pantano",
+      "anim": "varre",
+      "poder": 130,
+      "extra": "veneno",
+      "ignora_escudo": true,
+      "valor": 0.08,
+      "defesa": 0.3,
+      "turnos": 3,
+      "texto": "Dano enorme de Pântano (poder 130) que ignora escudo, mais o efeito do elemento. Golpe supremo: só 1 por batalha."
     }
   },
   "deck_inicial_teste": [

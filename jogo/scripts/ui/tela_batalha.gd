@@ -547,7 +547,11 @@ func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
 	batalha.evento.connect(func(txt, tipo): _fila.append({"tipo": "texto", "texto": txt, "cor": tipo}))
 	batalha.golpe_elemento.connect(func(el, _alvo_ini): _ultimo_el = el)
 	batalha.golpe_acertou.connect(func(alvo_ini, valor, mult, hp, hpm): _fila.append({"tipo": "dano", "ini": alvo_ini, "valor": valor, "mult": mult, "hp": hp, "max": hpm, "el": _ultimo_el,
-		"especial": int(batalha.ultimo_golpe.get("poder", 0)) >= PODER_ESPECIAL, "supremo": batalha.ultimo_golpe.get("supremo", false)}))
+		"especial": int(batalha.ultimo_golpe.get("poder", 0)) >= PODER_ESPECIAL, "supremo": batalha.ultimo_golpe.get("supremo", false),
+		"gtipo": String(batalha.ultimo_golpe.get("tipo", "projetil")), "i": int(batalha.ultimo_golpe.get("_i", 0)),
+		"n": int(batalha.ultimo_golpe.get("_n", 1)), "tique": batalha.ultimo_golpe.get("tique", false),
+		"anim": String(batalha.ultimo_golpe.get("anim", "varre")), "critico": batalha.ultimo_golpe.get("_critico", false)}))
+	batalha.golpe_carregando.connect(func(do_jog, el): _fila.append({"tipo": "carregando", "jog": do_jog, "el": el}))
 	batalha.hp_mudou.connect(func(alvo_ini, valor, hp, hpm): _fila.append({"tipo": "hp", "ini": alvo_ini, "valor": valor, "hp": hp, "max": hpm}))
 	batalha.troca.connect(func(i): _fila.append({"tipo": "troca", "i": i}))
 	_hp_vis.jog = [batalha.mistico_ativo().hp, batalha.mistico_ativo().hp_max]
@@ -594,6 +598,8 @@ func _tocar_fila() -> void:
 				await _animar_carta(ev)
 			"hp":
 				await _animar_cura(ev)
+			"carregando":
+				await _animar_carregando(ev)
 		_atualizar()
 	_tocando = false
 	_atualizar()
@@ -624,7 +630,7 @@ func _animar_cura(ev: Dictionary) -> void:
 
 ## Golpe supremo, parte 1: a tela escurece quase toda, a câmera vai no atacante, uma aura
 ## gigante sobe e o céu da arena ganha raios girando. Retorna o véu escuro (some no fim).
-func _carga_suprema(atac: ArteCriatura, alvo: ArteCriatura, el: String, completo: bool) -> ColorRect:
+func _carga_suprema(atac: ArteCriatura, alvo: ArteCriatura, el: String, completo: bool, anim := "varre") -> ColorRect:
 	var escuro := ColorRect.new()
 	escuro.color = Color(0.01, 0.0, 0.04, 0.0)
 	escuro.size = Vector2(1280, 720)
@@ -654,40 +660,86 @@ func _carga_suprema(atac: ArteCriatura, alvo: ArteCriatura, el: String, completo
 	tela.pivot_offset = Vector2(640, 360)
 	create_tween().tween_property(tela, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 	var ca := _centro(alvo)
-	var dur := EfeitosBatalha.projetil(camada_fx, c, ca, el, 3.0)
-	EfeitosBatalha.luz(camada_fx, "risco", (c + ca) / 2, Color(cor.lightened(0.5), 0.9), 400, 1600, 0.5, true, 0.0, 0.12).rotation = (ca - c).angle()
-	await get_tree().create_timer(dur).timeout
+	var forma: String = EfeitosBatalha.FORMA.get(el, "brilho")
+	match anim:
+		"ceu":  # um astro gigante do elemento cai do céu sobre o alvo
+			var topo := Vector2(ca.x - 260, -220)
+			EfeitosBatalha.luz(camada_fx, "raios", Vector2(ca.x, 0), Color(cor.lightened(0.3), 0.8), 300, 1400, 0.9, true, 0.8)
+			var dur_c := EfeitosBatalha.projetil(camada_fx, topo, ca, el, 4.0)
+			EfeitosBatalha.particulas(camada_fx, topo, {"m": forma, "qtd": 50, "vida": 0.9, "dir": (ca - topo).normalized(), "abertura": 12.0,
+				"vel": [700, 1100], "raio": 80.0, "escala": [0.6, 1.3], "cores": [Color.WHITE, cor, Color(cor, 0)]})
+			await get_tree().create_timer(dur_c).timeout
+		"chao":  # o elemento irrompe do chão numa coluna enorme
+			var b := _base(alvo)
+			for i in 3:
+				EfeitosBatalha.luz(camada_fx, "anel", b, Color(cor.lightened(0.2 * i), 0.9), 80, 1100 - i * 200, 0.6, true, 0.0, 0.3)
+			await get_tree().create_timer(0.3).timeout
+			EfeitosBatalha.luz(camada_fx, "brilho", b + Vector2(0, -300), Color(cor, 0.85), 400, 900, 0.9, true, 0.0, 2.6)
+			EfeitosBatalha.particulas(camada_fx, b, {"m": forma, "qtd": 90, "vida": 1.0, "dir": Vector2.UP, "abertura": 10.0,
+				"vel": [900, 1500], "raio": 120.0, "escala": [0.7, 1.6], "amort": [200, 400], "cores": [Color.WHITE, cor, Color(cor, 0)]})
+			EfeitosBatalha.particulas(camada_fx, b, {"m": "lasca", "qtd": 30, "vida": 1.1, "dir": Vector2.UP, "abertura": 60.0,
+				"vel": [400, 900], "grav": Vector2(0, 1200), "escala": [0.3, 0.6], "cores": [cor.darkened(0.2), cor.darkened(0.6)]})
+			await get_tree().create_timer(0.25).timeout
+		_:  # varre a tela inteira, da esquerda para a direita
+			var faixa := EfeitosBatalha.luz(camada_fx, "risco", Vector2(-200, ca.y), Color(cor.lightened(0.3), 0.95), 1400, 1600, 0.7, true, 0.0, 0.55)
+			create_tween().tween_property(faixa, "position:x", 1500.0, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			var dur := EfeitosBatalha.projetil(camada_fx, c, ca, el, 3.0)
+			EfeitosBatalha.particulas(camada_fx, Vector2(-40, ca.y), {"m": forma, "qtd": 70, "vida": 0.9, "dir": Vector2.RIGHT, "abertura": 14.0,
+				"vel": [1200, 1900], "raio": 160.0, "escala": [0.6, 1.4], "cores": [Color.WHITE, cor, Color(cor, 0)]})
+			await get_tree().create_timer(dur).timeout
 	return escuro
 
 
 ## Golpe supremo, parte 2: o impacto ocupa a tela inteira, câmera lenta de 0,3 s e flash branco.
-func _impacto_supremo(centro: Vector2, el: String, completo: bool) -> void:
+func _impacto_supremo(centro: Vector2, el: String, completo: bool, anim := "varre") -> void:
 	var cor := Tema.cor_elemento(el)
+	# flash bem curto: um lampejo claro e logo a COR DO ELEMENTO domina a tela
 	var flash := ColorRect.new()
-	flash.color = Color(1, 1, 1, 0.9 if completo else 0.5)
+	flash.color = Color(cor.lightened(0.6), 0.75 if completo else 0.4)
 	flash.size = Vector2(1280, 720)
 	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	camada_topo.add_child(flash)
-	# o flash some em tempo real (não fica preso na câmera lenta)
-	create_tween().set_ignore_time_scale(true).tween_property(flash, "color:a", 0.0, 0.22 if completo else 0.18).set_delay(0.04)
-	get_tree().create_timer(0.7).timeout.connect(flash.queue_free)
+	var tf0 := create_tween().set_ignore_time_scale(true)
+	tf0.tween_property(flash, "color", Color(cor.darkened(0.1), 0.42 if completo else 0.2), 0.06)
+	tf0.tween_property(flash, "color:a", 0.0, 0.4 if completo else 0.18)
+	get_tree().create_timer(0.9).timeout.connect(flash.queue_free)
 	if not completo:
 		EfeitosBatalha.impacto(camada_fx, centro, el, 2.0)
 		await get_tree().create_timer(0.12).timeout
 		return
-	# camadas que cobrem a tela: ondas de choque, raios, núcleo e partículas grandes
-	EfeitosBatalha.impacto(camada_fx, centro, el, 3.0)
-	EfeitosBatalha.luz(camada_fx, "brilho", centro, Color(cor, 0.8), 300, 2600, 1.3, true)
-	EfeitosBatalha.luz(camada_fx, "raios", centro, Color(cor.lightened(0.4), 0.95), 300, 2400, 1.0, true, 1.5)
-	EfeitosBatalha.luz(camada_fx, "nucleo", centro, Color(1, 1, 1, 0.95), 200, 1100, 0.6, true)
-	for i in 4:
-		get_tree().create_timer(i * 0.12, true, false, true).timeout.connect(func():
-			EfeitosBatalha.luz(camada_fx, "anel", centro, Color(cor.lightened(0.2 * i), 0.9), 100, 2400 - i * 300, 0.8, true))
+	# o alvo vira silhueta escura contra a explosão colorida
+	var alvo_s: ArteCriatura = arte_ini if centro.distance_to(_centro(arte_ini)) < centro.distance_to(_centro(arte_jog)) else arte_jog
+	alvo_s.modulate = Color(0.06, 0.04, 0.1)
+	# o pico tem a forma do estilo do supremo; a explosão fica ATRÁS da silhueta do alvo
 	var forma: String = EfeitosBatalha.FORMA.get(el, "brilho")
-	EfeitosBatalha.particulas(camada_fx, centro, {"m": forma, "qtd": 90, "vida": 1.4, "vel": [500, 1300], "amort": [300, 500],
-		"raio": 60.0, "escala": [0.8, 1.8], "giro": [-300, 300], "cores": [Color.WHITE, cor, Color(cor.darkened(0.3), 0)]})
-	EfeitosBatalha.particulas(camada_fx, centro, {"m": "faisca", "qtd": 80, "vida": 1.0, "vel": [700, 1600], "amort": [300, 600],
-		"escala": [0.3, 0.6], "add": true, "cores": [Color.WHITE, cor.lightened(0.4), Color(cor, 0)]})
+	var base := _base(alvo_s)
+	EfeitosBatalha.impacto(camada_amb, centro, el, 1.6)
+	match anim:
+		"ceu":  # pilar de luz que desce do céu e cratera no chão
+			var pilar := EfeitosBatalha.luz(camada_amb, "risco", Vector2(centro.x, centro.y - 300), Color(cor.lightened(0.25), 0.95), 1300, 1500, 1.1, true, 0.0, 0.42)
+			pilar.rotation = PI / 2
+			for i in 3:
+				EfeitosBatalha.luz(camada_amb, "anel", base, Color(cor.lightened(0.2 * i), 0.9), 120, 1500 - i * 300, 0.9, true, 0.0, 0.26)
+			EfeitosBatalha.particulas(camada_fx, Vector2(centro.x, -40), {"m": forma, "qtd": 60, "vida": 0.9, "dir": Vector2.DOWN, "abertura": 18.0,
+				"vel": [900, 1500], "raio": 160.0, "escala": [0.5, 1.2], "cores": [cor.lightened(0.5), cor, Color(cor, 0)]})
+			EfeitosBatalha.particulas(camada_fx, base, {"m": "lasca", "qtd": 40, "vida": 1.2, "dir": Vector2.UP, "abertura": 70.0,
+				"vel": [400, 900], "grav": Vector2(0, 1400), "escala": [0.3, 0.7], "cores": [cor.darkened(0.1), cor.darkened(0.6)]})
+		"chao":  # coluna que irrompe do chão com espinhos do elemento
+			var coluna := EfeitosBatalha.luz(camada_amb, "risco", Vector2(centro.x, base.y - 420), Color(cor.lightened(0.2), 0.95), 900, 1100, 1.1, true, 0.0, 0.7)
+			coluna.rotation = PI / 2
+			for i in 4:
+				EfeitosBatalha.luz(camada_amb, "anel", base, Color(cor.lightened(0.15 * i), 0.9), 100, 1800 - i * 300, 0.8 + i * 0.1, true, 0.0, 0.22)
+			EfeitosBatalha.particulas(camada_fx, base, {"m": forma, "qtd": 110, "vida": 1.1, "dir": Vector2.UP, "abertura": 22.0,
+				"vel": [800, 1600], "raio": 260.0, "escala": [0.6, 1.5], "amort": [200, 400], "cores": [cor.lightened(0.5), cor, Color(cor, 0)]})
+		_:  # faixa que varre a tela inteira na horizontal
+			var faixa := EfeitosBatalha.luz(camada_amb, "risco", Vector2(640, centro.y), Color(cor.lightened(0.25), 0.95), 2600, 2800, 1.1, true, 0.0, 0.5)
+			faixa.rotation = 0.0
+			EfeitosBatalha.luz(camada_amb, "brilho", Vector2(640, centro.y), Color(cor, 0.7), 1600, 2400, 1.2, false, 0.0, 0.32)
+			EfeitosBatalha.particulas(camada_fx, Vector2(-60, centro.y), {"m": forma, "qtd": 120, "vida": 1.0, "dir": Vector2.RIGHT, "abertura": 16.0,
+				"vel": [1400, 2200], "raio": 220.0, "escala": [0.6, 1.5], "giro": [-200, 200], "cores": [cor.lightened(0.5), cor, Color(cor, 0)]})
+	EfeitosBatalha.luz(camada_amb, "raios", centro, Color(cor.lightened(0.15), 0.8), 300, 1900, 1.0, true, 1.5)
+	EfeitosBatalha.particulas(camada_fx, centro, {"m": "faisca", "qtd": 70, "vida": 1.0, "vel": [700, 1600], "amort": [300, 600],
+		"escala": [0.3, 0.6], "add": true, "cores": [cor.lightened(0.5), cor.lightened(0.2), Color(cor, 0)]})
 	# o cenário vibra junto
 	var fundo_orig := camada_amb.position
 	var tf := create_tween()
@@ -701,7 +753,7 @@ func _impacto_supremo(centro: Vector2, el: String, completo: bool) -> void:
 
 
 ## Golpes com este poder ou mais ganham a animação de golpe especial.
-const PODER_ESPECIAL := 58
+const PODER_ESPECIAL := 80
 
 
 ## Golpe especial: a tela escurece, a câmera aproxima o atacante e a aura cresce antes do golpe.
@@ -731,30 +783,36 @@ func _animar_dano(ev: Dictionary) -> void:
 	var fraco: bool = ev.mult < 1.0
 	var c_alvo := _centro(alvo)
 	var c_atac := _centro(atac)
+	if ev.get("tique", false):
+		await _animar_tique(ev, alvo)
+		return
 	var supremo: bool = ev.get("supremo", false) and el != ""
-	var especial: bool = (ev.get("especial", false) or supremo) and completo and el != ""
+	var tipo: String = ev.get("gtipo", "projetil")
+	var seguinte: bool = int(ev.get("i", 0)) > 0  # 2º, 3º… acerto de uma sequência
+	var especial: bool = (ev.get("especial", false) or supremo) and completo and el != "" and not seguinte
 	var escuro: ColorRect = null
 	if supremo:
-		escuro = await _carga_suprema(atac, alvo, el, completo)
+		escuro = await _carga_suprema(atac, alvo, el, completo, String(ev.get("anim", "varre")))
 	elif especial:
 		escuro = await _carga_especial(atac, el)
-	# avanço do atacante
-	var orig_a := atac.position
-	var dir := (alvo.position - atac.position).normalized() * 40
-	var tw := create_tween()
-	tw.tween_property(atac, "position", orig_a + dir, 0.12)
-	tw.tween_property(atac, "position", orig_a, 0.16)
-	await get_tree().create_timer(0.12).timeout
-	# golpe viajando até o alvo
+	# avanço do atacante (o corpo a corpo vai até o alvo)
+	if not seguinte and not (tipo == "corpo" and completo and not supremo):
+		var orig_a := atac.position
+		var dir := (alvo.position - atac.position).normalized() * 40
+		var tw := create_tween()
+		tw.tween_property(atac, "position", orig_a + dir, 0.12)
+		tw.tween_property(atac, "position", orig_a, 0.16)
+		await get_tree().create_timer(0.12).timeout
+	# o golpe chega ao alvo do jeito do seu TIPO, na forma do elemento
 	if completo and el != "" and not supremo:
-		await get_tree().create_timer(EfeitosBatalha.projetil(camada_fx, c_atac, c_alvo, el, 1.4 if especial else 1.0)).timeout
-	var forca := (1.5 if forte else (0.75 if fraco else 1.0)) * (1.5 if especial else 1.0) * (1.8 if supremo else 1.0)
+		await _entrega_golpe(tipo, atac, alvo, el, especial, seguinte)
+	var forca := (1.5 if forte else (0.75 if fraco else 1.0)) * (1.5 if especial else 1.0) * (1.5 if supremo else 1.0) * (0.7 if seguinte or tipo == "sequencia" else 1.0)
 	if completo and el != "":
 		EfeitosBatalha.impacto(camada_fx, c_alvo, el, forca, c_atac)
 	# pausa de impacto (60–100 ms) com o alvo estourado de luz
 	alvo.modulate = Color(3, 3, 3)
 	if supremo:
-		await _impacto_supremo(c_alvo, el, completo)
+		await _impacto_supremo(c_alvo, el, completo, String(ev.get("anim", "varre")))
 	else:
 		await get_tree().create_timer(0.1 if (forte or especial) else 0.06).timeout
 	# tremor de tela proporcional ao dano e recuo do alvo
@@ -781,7 +839,9 @@ func _animar_dano(ev: Dictionary) -> void:
 	# número flutuante: dourado e grande no super efetivo, pequeno e cinza no pouco efetivo
 	var cor_n := Color("#ffd23d") if forte else (Color("#9a9aac") if fraco else Color.WHITE)
 	if supremo:
-		cor_n = Color("#fff3b0")
+		cor_n = Tema.cor_elemento(el).lightened(0.55)
+	if ev.get("critico", false) and not supremo:
+		cor_n = Color("#ff6b5a")
 	var n := Tema.label(str(ev.valor), 124 if supremo else (64 if especial else (46 if forte else (22 if fraco else 30))), cor_n, true)
 	n.add_theme_constant_override("outline_size", 18 if supremo else (10 if especial else (8 if forte else 5)))
 	n.add_theme_color_override("font_outline_color", Color("#5a2a00") if forte else Color(0, 0, 0, 0.8))
@@ -811,7 +871,127 @@ func _animar_dano(ev: Dictionary) -> void:
 	if ev.hp <= 0:
 		alvo.caido = true
 		_desmaiar(alvo, ev.ini)
-	await get_tree().create_timer(RITMO).timeout
+	if ev.get("critico", false):
+		_texto_flutuante(alvo, "CRÍTICO!", Color("#ff6b5a"), 26)
+	var fim_n := int(ev.get("n", 1))
+	if fim_n > 1 and int(ev.get("i", 0)) < fim_n - 1 and ev.hp > 0:
+		await get_tree().create_timer(RITMO * 0.3).timeout  # sequência: acertos em ritmo rápido
+	else:
+		await get_tree().create_timer(RITMO).timeout
+
+
+## Como cada TIPO de golpe chega ao alvo (projétil, raio, corpo a corpo, área, chuva, chão,
+## sequência e carga), sempre com a cor e a forma do elemento.
+func _entrega_golpe(tipo: String, atac: ArteCriatura, alvo: ArteCriatura, el: String, especial: bool, seguinte: bool) -> void:
+	var c_atac := _centro(atac)
+	var c_alvo := _centro(alvo)
+	var cor := Tema.cor_elemento(el)
+	var forma: String = EfeitosBatalha.FORMA.get(el, "brilho")
+	var base := _base(alvo)
+	match tipo:
+		"raio":  # feixe contínuo que liga os dois por um instante
+			var meio := (c_atac + c_alvo) / 2
+			var dist := c_atac.distance_to(c_alvo)
+			var ang := (c_alvo - c_atac).angle()
+			var feixe := EfeitosBatalha.luz(camada_fx, "risco", meio, Color(cor.lightened(0.3), 0.95), dist * 1.15, dist * 1.25, 0.55, true, 0.0, 0.16)
+			feixe.rotation = ang
+			var nucleo := EfeitosBatalha.luz(camada_fx, "risco", meio, Color(1, 1, 1, 0.8), dist * 1.1, dist * 1.15, 0.45, true, 0.0, 0.05)
+			nucleo.rotation = ang
+			EfeitosBatalha.luz(camada_fx, "brilho", c_atac, Color(cor, 0.8), 80, 200, 0.5, true)
+			var p := EfeitosBatalha.particulas(camada_fx, c_atac, {"m": forma, "qtd": 30, "vida": 0.4, "dir": Vector2.from_angle(ang),
+				"abertura": 8.0, "vel": [dist * 1.6, dist * 2.2], "escala": [0.25, 0.5], "cores": [Color.WHITE, cor, Color(cor, 0)]})
+			p.explosiveness = 0.2
+			await get_tree().create_timer(0.28).timeout
+		"corpo":  # o atacante avança até o alvo e golpeia
+			var orig := atac.position
+			var perto := orig + (alvo.position - atac.position) * 0.62
+			var tw := create_tween()
+			tw.tween_property(atac, "position", perto, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			tw.tween_interval(0.06)
+			tw.tween_property(atac, "position", orig, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			await get_tree().create_timer(0.16).timeout
+			EfeitosBatalha.luz(camada_fx, "corte", c_alvo, Color(cor.lightened(0.3), 0.95), 120, 320, 0.3, true, 0.0, 0.5).rotation = -0.6
+			EfeitosBatalha.luz(camada_fx, "corte", c_alvo, Color(cor, 0.9), 100, 280, 0.3, true, 0.0, 0.5).rotation = 0.5
+		"area":  # ondas no chão sob o alvo e o elemento subindo
+			for i in 3:
+				EfeitosBatalha.luz(camada_fx, "anel", base, Color(cor.lightened(0.2 * i), 0.9), 60, 520 - i * 80, 0.5 + i * 0.1, true, 0.0, 0.28)
+			EfeitosBatalha.luz(camada_fx, "brilho", base, Color(cor, 0.7), 100, 460, 0.6, true, 0.0, 0.35)
+			EfeitosBatalha.particulas(camada_fx, base, {"m": forma, "qtd": 34, "vida": 0.8, "dir": Vector2.UP, "abertura": 30.0,
+				"vel": [180, 420], "raio": 120.0, "escala": [0.35, 0.7], "grav": Vector2(0, 300), "cores": [cor.lightened(0.4), cor, Color(cor, 0)]})
+			await get_tree().create_timer(0.3).timeout
+		"chuva":  # vários golpes caem do céu sobre o alvo
+			for i in 5:
+				var x := c_alvo.x + randf_range(-110, 110)
+				EfeitosBatalha.projetil(camada_fx, Vector2(x - 120, -60), Vector2(x, c_alvo.y + randf_range(-40, 50)), el, 0.7)
+				await get_tree().create_timer(0.07).timeout
+			await get_tree().create_timer(0.2).timeout
+		"chao":  # o elemento irrompe do chão debaixo do alvo
+			EfeitosBatalha.luz(camada_fx, "brilho", base, Color(cor, 0.8), 80, 380, 0.4, true, 0.0, 0.3)
+			await get_tree().create_timer(0.12).timeout
+			EfeitosBatalha.luz(camada_fx, "raios", base, Color(cor.lightened(0.3), 0.9), 120, 520, 0.5, true, 0.0, 0.45)
+			EfeitosBatalha.particulas(camada_fx, base, {"m": forma, "qtd": 40, "vida": 0.7, "dir": Vector2.UP, "abertura": 14.0,
+				"vel": [420, 820], "raio": 70.0, "escala": [0.4, 0.9], "amort": [300, 500], "cores": [Color.WHITE, cor, Color(cor, 0)]})
+			EfeitosBatalha.particulas(camada_fx, base, {"m": "lasca", "qtd": 16, "vida": 0.8, "dir": Vector2.UP, "abertura": 50.0,
+				"vel": [200, 480], "grav": Vector2(0, 900), "escala": [0.2, 0.4], "cores": [cor.darkened(0.2), cor.darkened(0.5)]})
+			await get_tree().create_timer(0.12).timeout
+		"sequencia":  # golpes curtos e rápidos
+			await get_tree().create_timer(EfeitosBatalha.projetil(camada_fx, c_atac + Vector2(0, randf_range(-30, 30)), c_alvo + Vector2(randf_range(-30, 30), randf_range(-30, 30)), el, 0.65) * 0.7).timeout
+		"carga":  # energia acumulada solta num disparo enorme
+			EfeitosBatalha.luz(camada_fx, "brilho", c_atac, Color(cor, 0.9), 100, 420, 0.4, true)
+			await get_tree().create_timer(EfeitosBatalha.projetil(camada_fx, c_atac, c_alvo, el, 1.8)).timeout
+		_:
+			await get_tree().create_timer(EfeitosBatalha.projetil(camada_fx, c_atac, c_alvo, el, 1.4 if especial else 1.0)).timeout
+
+
+## Golpe de carga, turno 1: a criatura concentra energia (aura e brilho) e espera.
+func _animar_carregando(ev: Dictionary) -> void:
+	var quem: ArteCriatura = arte_jog if ev.jog else arte_ini
+	var cor := Tema.cor_elemento(String(ev.el))
+	_texto_flutuante(quem, "Concentrando…", cor.lightened(0.4), 24)
+	if Config.efeitos_completos():
+		EfeitosBatalha.aura(camada_fx, _base(quem), _centro(quem), String(ev.el), 0.8)
+	quem.modulate = Color(1.6, 1.6, 1.6)
+	create_tween().tween_property(quem, "modulate", Color.WHITE, 0.6)
+	await get_tree().create_timer(0.8).timeout
+
+
+## Dano de queimadura, veneno ou recuo: só um piscar, o número e a barra.
+func _animar_tique(ev: Dictionary, alvo: ArteCriatura) -> void:
+	var cor := Tema.cor_elemento(String(ev.get("el", "fogo")))
+	alvo.modulate = Color(1.0 + cor.r, 1.0 + cor.g, 1.0 + cor.b)
+	create_tween().tween_property(alvo, "modulate", Color.WHITE, 0.35)
+	var n := Tema.label(str(ev.valor), 26, cor.lightened(0.3), true)
+	n.add_theme_constant_override("outline_size", 5)
+	n.position = alvo.position + Vector2(alvo.size.x * 0.5, alvo.size.y * 0.25)
+	sobreposicao.add_child(n)
+	var tw := create_tween().set_parallel()
+	tw.tween_property(n, "position:y", n.position.y - 40, 0.7)
+	tw.tween_property(n, "modulate:a", 0.0, 0.4).set_delay(0.3)
+	tw.chain().tween_callback(n.queue_free)
+	var chave := "ini" if ev.ini else "jog"
+	_hp_vis[chave] = [ev.hp, ev.max]
+	var barra := hp_ini if ev.ini else hp_jog
+	create_tween().tween_property(barra, "value", float(ev.hp), 0.2)
+	create_tween().tween_property(_trilha(barra), "value", float(ev.hp), 0.4).set_delay(0.3)
+	if ev.hp <= 0:
+		alvo.caido = true
+		_desmaiar(alvo, ev.ini)
+	await get_tree().create_timer(0.5).timeout
+
+
+## Texto curto que salta sobre uma criatura ("CRÍTICO!", "Concentrando…").
+func _texto_flutuante(alvo: ArteCriatura, txt: String, cor: Color, tam: int) -> void:
+	var t := Tema.label(txt, tam, cor, true)
+	t.add_theme_constant_override("outline_size", 6)
+	t.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.size = Vector2(300, 40)
+	t.position = alvo.position + Vector2(alvo.size.x / 2 - 150, -6)
+	sobreposicao.add_child(t)
+	var tw := create_tween()
+	tw.tween_property(t, "position:y", t.position.y - 26, 0.7)
+	tw.parallel().tween_property(t, "modulate:a", 0.0, 0.3).set_delay(0.45)
+	tw.tween_callback(t.queue_free)
 
 
 ## "Super efetivo!" (dourado, salta) ou "Pouco efetivo…" (cinza, discreto) sobre o alvo.
@@ -1116,23 +1296,34 @@ func _atualizar() -> void:
 	for n in caixa_golpes.get_children():
 		n.queue_free()
 	for i in a.golpes.size():
-		var g: Dictionary = Dados.golpes[a.golpes[i]]
+		var gid: String = a.golpes[i]
+		var g: Dictionary = Dados.golpes[gid]
 		var m := Dados.multiplicador(g.elemento, ini.elementos)
-		var b := Tema.botao("%s\n%s · poder %d%s" % [g.nome, Dados.nome_elemento(g.elemento), g.poder, "  ▲ eficaz" if m > 1 else ("  ▼ fraco" if m < 1 else "")], func(): _agir(func(): batalha.jogador_golpe(i)))
+		var sub := "%s · %s · poder %d%s" % [Dados.nome_elemento(g.elemento), Dados.tipos_golpe.get(String(g.get("tipo", "projetil")), ""), g.poder,
+			"  ▲" if m > 1 else ("  ▼" if m < 1 else "")]
+		var titulo := String(g.nome)
+		var pronto := batalha.golpe_pronto(a, gid)
+		if a.buffs.has("carga"):
+			titulo = "Soltar %s!" % Dados.golpes[String(a.buffs.carga.golpe)].nome
+		elif not pronto:
+			sub = "recarregando…"
+		var b := Tema.botao("%s\n%s" % [titulo, sub], func(): _agir(func(): batalha.jogador_golpe(i)))
+		b.tooltip_text = "%s (%s)\n%s" % [g.nome, Dados.tipos_golpe.get(String(g.get("tipo", "projetil")), ""), g.get("texto", "")]
+		b.add_theme_font_size_override("font_size", 15)
 		b.custom_minimum_size = Vector2(240, 76)
 		var cor := Tema.cor_elemento(g.elemento)
 		b.add_theme_stylebox_override("normal", Tema.caixa(cor.darkened(0.55), 12, cor, 3))
 		b.add_theme_stylebox_override("hover", Tema.caixa(cor.darkened(0.4), 12, Tema.OURO, 3))
 		b.add_theme_stylebox_override("disabled", Tema.caixa(cor.darkened(0.72), 12, cor.darkened(0.35), 2))
 		b.add_theme_color_override("font_disabled_color", Color(0.8, 0.78, 0.9, 0.75))
-		b.icon = EfeitosBatalha.macia(EfeitosBatalha.FORMA.get(String(g.elemento), "faisca"))
+		b.icon = EfeitosBatalha.macia("tipo_" + String(g.get("tipo", "projetil")))
 		b.expand_icon = true
 		b.add_theme_constant_override("icon_max_width", 34)
 		for st in ["icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_focus_color"]:
 			b.add_theme_color_override(st, cor.lightened(0.35))
 		b.add_theme_color_override("icon_disabled_color", Color(cor, 0.45))
 		b.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-		b.disabled = not livre or not batalha.pode_agir()
+		b.disabled = not livre or not batalha.pode_agir() or (not pronto and not a.buffs.has("carga"))
 		caixa_golpes.add_child(b)
 
 	for n in caixa_troca.get_children():
@@ -1388,14 +1579,17 @@ func _els(els: Array) -> String:
 func _buffs(m: Mistico) -> String:
 	var nomes := {"buff_atk": "ATK ↑", "buff_def": "DEF ↑", "debuff_atk": "ATK ↓", "debuff_def": "DEF ↓", "fusao": "Fusão",
 		"critico": "Crítico", "queimadura": "Queimando", "veneno": "Veneno", "regen": "Maré", "escudo": "Escudo",
-		"primeiro": "Veloz", "esquiva": "Esquiva", "dreno": "Dreno", "congelado": "Congelado"}
+		"primeiro": "Veloz", "esquiva": "Esquiva", "dreno": "Dreno", "congelado": "Congelado", "atordoado": "Atordoado",
+		"cego": "Ofuscado", "carga": "Concentrando"}
 	var t: Array = []
 	for k in m.buffs:
+		if k == "apanhou" or String(k).begins_with("recarga_"):
+			continue
 		var extra := (" " + Dados.nome_elemento(m.buffs[k].elemento)) if k == "fusao" else ""
 		if k == "escudo":
 			extra = " %d" % int(m.buffs[k].valor)
-		if k == "congelado":
-			t.append("Congelado")
+		if k in ["congelado", "atordoado", "carga"]:
+			t.append(nomes[k])
 			continue
 		t.append("%s%s (%d)" % [nomes.get(k, k), extra, m.buffs[k].turnos])
 	return "   ".join(t)

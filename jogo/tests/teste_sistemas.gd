@@ -94,6 +94,30 @@ func _initialize() -> void:
 		_checar(j2.genero == j.genero and j2.tom_pele == j.tom_pele, "gênero e tom de pele preservados")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(caminho))
 
+	# golpes: aprender por nível, Cristal de Reaprendizado, Pergaminho, salvar e carregar
+	var jg := Jogador.novo("Teste", "fogo", rng)
+	var mg := Mistico.criar("brasalim", 25, rng)
+	jg.adicionar_mistico(mg)
+	_checar(Dados.golpes.size() >= 94, "catálogo tem 94+ golpes")
+	_checar("cometa_rubro" in mg.golpes_aprendidos() and not "coracao_magma" in mg.golpes_aprendidos(), "aprende por nível (24 sim, 28 não)")
+	_checar(not mg.golpe_novo("cometa_rubro"), "golpe de nível já passado não é grátis")
+	_checar(jg.equipar_golpe(mg, 1, "cometa_rubro") != "", "sem Cristal não troca golpe antigo")
+	jg.inventario.adicionar("cristal_reaprender")
+	_checar(jg.equipar_golpe(mg, 1, "cometa_rubro") == "", "Cristal troca o golpe")
+	_checar(mg.golpes[1] == "cometa_rubro" and jg.inventario.quantidade("cristal_reaprender") == 0, "golpe trocado e Cristal gasto")
+	_checar(mg.aceita_golpe("pedra_lancada") and not mg.aceita_golpe("jato_marinho"), "aceita elemento afim, recusa outros")
+	_checar(mg.ensinar("pedra_lancada") and mg.golpe_novo("pedra_lancada"), "Pergaminho ensina e o golpe é novo (grátis)")
+	_checar(jg.equipar_golpe(mg, 0, "pedra_lancada") == "", "golpe de Pergaminho equipa grátis")
+	_checar(jg.salvar(caminho), "salvou golpes")
+	var jg2 := Jogador.carregar(caminho)
+	if jg2:
+		var m2: Mistico = jg2.estabulo[jg2.estabulo.size() - 1]
+		_checar(m2.golpes == ["pedra_lancada", "cometa_rubro"], "golpes equipados preservados no save")
+		_checar("pedra_lancada" in m2.golpes_ensinados and m2.golpes_vistos_nivel == mg.golpes_vistos_nivel, "golpes ensinados preservados")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(caminho))
+	var antigo := Mistico.from_dict({"especie": "brasalim", "nivel": 5, "iv": {"hp": 1, "atk": 1, "def": 1}})
+	_checar(antigo.golpes == Dados.especies.brasalim.golpes and antigo.golpes_ensinados.is_empty(), "save antigo: golpes padrão")
+
 	print("TESTES: %s" % ("OK" if falhas == 0 else "%d FALHAS" % falhas))
 	quit(1 if falhas > 0 else 0)
 

@@ -10,6 +10,11 @@ const MULT := {"fogo": 2.0, "agua": 0.5}
 var cena: Control
 
 
+## Amostra de cada TIPO de golpe (um tipo por elemento; o fogo mostra dois).
+const GOLPE_TIPO := {"fogo": ["brasa_arremessada", "coracao_magma"], "agua": ["jato_marinho"], "floresta": ["chicote_raiz"],
+	"pedra": ["tremor_raso"], "vento": ["lamina_vento"], "neve": ["cristal_sedento"], "pantano": ["bolhas_acidas"]}
+
+
 func _initialize() -> void:
 	Jogador.caminho_save = "user://teste_save_teste_efeitos.json"  # nunca toca no save real
 	Config.caminho = "user://teste_config_efeitos.cfg"  # nunca toca na configuração real
@@ -60,34 +65,51 @@ func _initialize() -> void:
 		await _print(el + "_especial")
 		await _esperar_livre()
 		assert(is_equal_approx(cena.tela.scale.x, 1.0), "a câmera deveria voltar ao normal depois do especial")
-		# golpe supremo do elemento, usado pela carta de verdade; print no pico (câmera lenta do impacto)
-		ini.hp_max = 9999
-		ini.hp = 9999
-		cena._hp_vis.ini = [9999, 9999]
-		for m in time:
-			m.hp = m.hp_max
-		cena._hp_vis.jog = [time[0].hp, time[0].hp_max]
-		cena.arte_jog.caido = false
-		cena._dissolver(0.0, cena.arte_jog)
-		var bs: Batalha = cena.batalha
-		bs.estado = Batalha.Estado.AGUARDANDO_JOGADOR
-		bs.carta_usada_no_turno = false
-		bs.supremo_usado = false
-		bs.carta_atual = "supremo_" + el
-		bs.mana = bs.mana_max
-		cena._atualizar()
-		cena._usar_carta()
-		assert(bs.supremo_usado, "o golpe supremo de %s deveria ter sido usado" % el)
-		var limite := Time.get_ticks_msec() + 8000
-		while Engine.time_scale >= 1.0 and Time.get_ticks_msec() < limite:
-			await process_frame
-		assert(Engine.time_scale < 1.0, "o supremo de %s deveria ter câmera lenta no impacto" % el)
-		var pico := Time.get_ticks_msec() + 200  # logo depois do flash, no meio da câmera lenta
-		while Time.get_ticks_msec() < pico:
-			await process_frame
-		await _print_supremo(el)
-		await _esperar_livre()
-		assert(is_equal_approx(Engine.time_scale, 1.0), "a câmera lenta deveria acabar")
+		# amostras de TIPO de golpe neste elemento (print no instante do impacto)
+		for gid in GOLPE_TIPO.get(el, []):
+			var g: Dictionary = Dados.golpes[gid]
+			var n := 3 if g.has("acertos") else 1
+			for k in n:
+				cena._fila.append({"tipo": "dano", "ini": true, "valor": 22 if n > 1 else 48, "mult": 1.0, "hp": ini.hp, "max": ini.hp_max,
+					"el": el, "gtipo": String(g.tipo), "i": k, "n": n, "especial": int(g.poder) >= 80})
+			cena._tocar_fila()
+			var lim := Time.get_ticks_msec() + 6000
+			while cena.arte_ini.modulate.r < 2.5 and Time.get_ticks_msec() < lim:
+				await process_frame
+			for f in 3:
+				await process_frame
+			await _print_nome("golpe_%s_%s" % [g.tipo, el])
+			await _esperar_livre()
+		# os 3 golpes supremos do elemento, usados pela carta de verdade; print no pico (câmera lenta)
+		for sid in ["supremo_" + el, "supremo_%s_2" % el, "supremo_%s_3" % el]:
+			ini.hp_max = 9999
+			ini.hp = 9999
+			cena._hp_vis.ini = [9999, 9999]
+			for m in time:
+				m.hp = m.hp_max
+				m.buffs.clear()
+			cena._hp_vis.jog = [time[0].hp, time[0].hp_max]
+			cena.arte_jog.caido = false
+			cena._dissolver(0.0, cena.arte_jog)
+			var bs: Batalha = cena.batalha
+			bs.estado = Batalha.Estado.AGUARDANDO_JOGADOR
+			bs.carta_usada_no_turno = false
+			bs.supremo_usado = false
+			bs.carta_atual = sid
+			bs.mana = bs.mana_max
+			cena._atualizar()
+			cena._usar_carta()
+			assert(bs.supremo_usado, "o golpe supremo %s deveria ter sido usado" % sid)
+			var limite := Time.get_ticks_msec() + 9000
+			while Engine.time_scale >= 1.0 and Time.get_ticks_msec() < limite:
+				await process_frame
+			assert(Engine.time_scale < 1.0, "o supremo %s deveria ter câmera lenta no impacto" % sid)
+			var pico := Time.get_ticks_msec() + 140
+			while Time.get_ticks_msec() < pico:
+				await process_frame
+			await _print_nome(sid)
+			await _esperar_livre()
+			assert(is_equal_approx(Engine.time_scale, 1.0), "a câmera lenta deveria acabar")
 
 	# carta: Fusão Elemental voando até o centro
 	var b: Batalha = cena.batalha
@@ -189,11 +211,11 @@ func _print(nome: String) -> void:
 		img.save_png("res://prints/efeito_%s.png" % nome)
 
 
-func _print_supremo(el: String) -> void:
+func _print_nome(nome: String) -> void:
 	await process_frame
 	if DisplayServer.get_name() == "headless":
 		return
 	await RenderingServer.frame_post_draw
 	var img := root.get_texture().get_image()
 	if img:
-		img.save_png("res://prints/supremo_%s.png" % el)
+		img.save_png("res://prints/%s.png" % nome)

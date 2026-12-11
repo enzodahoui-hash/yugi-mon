@@ -352,8 +352,69 @@ def risco():
     salvar("risco", Image.merge("RGBA", (lum, lum, lum, a)))
 
 
+def icones_tipo():
+    """Ícones dos TIPOS de golpe (botões da batalha e ficha): silhuetas brancas de 64 px."""
+    T = 64 * SS
+    def novo():
+        return Image.new("L", (T, T), 0)
+    def fim(nome, a):
+        salvar("tipo_" + nome, finalizar(a, 64))
+    u = T / 64.0
+    # projétil: bola com cauda
+    a = novo(); d = ImageDraw.Draw(a)
+    d.polygon([(8 * u, 40 * u), (34 * u, 22 * u), (40 * u, 34 * u)], fill=150)
+    d.ellipse([34 * u, 14 * u, 58 * u, 38 * u], fill=255)
+    fim("projetil", a)
+    # raio contínuo: feixe em zigue-zague
+    a = novo(); d = ImageDraw.Draw(a)
+    d.line([(6 * u, 50 * u), (24 * u, 30 * u), (36 * u, 40 * u), (58 * u, 14 * u)], fill=255, width=int(9 * u), joint="curve")
+    d.ellipse([50 * u, 6 * u, 62 * u, 18 * u], fill=255)
+    fim("raio", a)
+    # corpo a corpo: três garras
+    a = novo(); d = ImageDraw.Draw(a)
+    for i in range(3):
+        x = 14 * u + i * 13 * u
+        d.polygon([(x, 56 * u), (x + 8 * u, 56 * u), (x + 20 * u, 8 * u), (x + 14 * u, 8 * u)], fill=255)
+    fim("corpo", a)
+    # área no chão: elipses concêntricas
+    a = novo(); d = ImageDraw.Draw(a)
+    for i, r in enumerate((28, 19, 10)):
+        d.ellipse([32 * u - r * u, 40 * u - r * 0.45 * u, 32 * u + r * u, 40 * u + r * 0.45 * u], outline=255, width=int(5 * u))
+    d.polygon([(32 * u, 8 * u), (26 * u, 24 * u), (38 * u, 24 * u)], fill=255)
+    fim("area", a)
+    # chuva do céu: três traços caindo
+    a = novo(); d = ImageDraw.Draw(a)
+    for x, y in ((14, 8), (30, 18), (46, 6)):
+        d.line([(x * u, y * u), ((x + 8) * u, (y + 30) * u)], fill=255, width=int(7 * u))
+        d.ellipse([(x + 4) * u, (y + 26) * u, (x + 14) * u, (y + 36) * u], fill=255)
+    fim("chuva", a)
+    # irrompe do chão: espinhos subindo
+    a = novo(); d = ImageDraw.Draw(a)
+    for x, h in ((10, 30), (24, 46), (40, 38), (54, 24)):
+        d.polygon([((x - 7) * u, 58 * u), ((x + 7) * u, 58 * u), (x * u, (58 - h) * u)], fill=255)
+    d.rectangle([2 * u, 56 * u, 62 * u, 62 * u], fill=200)
+    fim("chao", a)
+    # sequência: três setas
+    a = novo(); d = ImageDraw.Draw(a)
+    for i in range(3):
+        x = 6 * u + i * 17 * u
+        d.polygon([(x, 14 * u), (x + 10 * u, 14 * u), (x + 24 * u, 32 * u), (x + 10 * u, 50 * u), (x, 50 * u), (x + 14 * u, 32 * u)], fill=255 - i * 40)
+    fim("sequencia", a)
+    # carga: estrela de energia com anel
+    a = novo(); d = ImageDraw.Draw(a)
+    d.ellipse([6 * u, 6 * u, 58 * u, 58 * u], outline=180, width=int(4 * u))
+    pts = []
+    for i in range(16):
+        r = (24 if i % 2 == 0 else 9) * u
+        ang = math.pi * 2 * i / 16 - math.pi / 2
+        pts.append((32 * u + math.cos(ang) * r, 32 * u + math.sin(ang) * r))
+    d.polygon(pts, fill=255)
+    fim("carga", a)
+
+
 if __name__ == "__main__":
     print("Gerando texturas de efeito em jogo/arte/efeitos/")
     for f in (brilho, nucleo, anel, raios, chama, gota, folha, floco, cristal, bolha, espiral, corte,
               lasca, fumaca, faisca, lodo, petala, risco):
         f()
+    icones_tipo()

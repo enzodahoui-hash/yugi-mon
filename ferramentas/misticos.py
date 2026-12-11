@@ -232,6 +232,10 @@ def cmd_pixelart(_):
     return cmd_importar([]) if achar_godot() else 0
 
 
+def cmd_golpes(_):
+    return python_ferramenta("gerar_golpes.py", [])
+
+
 def cmd_docs(_):
     for f in ["gerar_doc_personagens.py", "gerar_doc_mapa.py", "gerar_doc_flow.py", "gerar_pagina_flow.py"]:
         print(cor("→ " + f, "info"))
@@ -243,7 +247,7 @@ def cmd_docs(_):
 COMANDOS = {
     "verificar": cmd_verificar, "jogar": cmd_jogar, "editor": cmd_editor, "importar": cmd_importar,
     "testes": cmd_testes, "prints": cmd_prints, "exportar": cmd_exportar, "mapas": cmd_mapas,
-    "pixelart": cmd_pixelart, "docs": cmd_docs,
+    "pixelart": cmd_pixelart, "docs": cmd_docs, "golpes": cmd_golpes,
 }
 
 

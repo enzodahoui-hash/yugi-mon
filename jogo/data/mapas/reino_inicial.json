@@ -351,7 +351,10 @@
   "reviver": 120,
   "selo_cobre": 15,
   "selo_prata": 45,
-  "selo_ouro": 120
+  "selo_ouro": 120,
+  "cristal_reaprender": {
+   "essencia": 8
+  }
  },
  "falas_portas": {
   "u": [

@@ -1,0 +1,222 @@
+"""Gera jogo/data/golpes.json: catálogo de golpes, o que cada espécie aprende e aceita.
+
+Rode:  python ferramentas/gerar_golpes.py   (ou: misticos golpes)
+
+Cada elemento tem 12 golpes em 12 "vagas" (3 básicos, 6 médios, 3 fortes). Cada vaga tem
+uma combinação própria de MECÂNICA e TIPO DE ANIMAÇÃO, então nenhum golpe repete outro
+do mesmo elemento. Os 12 golpes antigos mantêm id, nome e poder (saves continuam válidos).
+
+Tipos de animação: projetil, raio, corpo, area, chuva, chao, sequencia, carga.
+Mecânicas (lidas por scripts/core/batalha.gd):
+  rapido (sempre acerta e age primeiro no turno seguinte), acertos [min, max],
+  precisao (0–1), recuo (fração do dano), carga (1 turno concentrando),
+  recarga (turnos de espera), dreno (fração do dano), estado {id, chance, turnos, valor},
+  buff {alvo: si|inimigo, stat, valor, turnos}, critico (chance), desespero (mais forte com
+  pouco HP), contra (mais forte se apanhou neste turno), ignora_escudo.
+"""
+import io
+import json
+import os
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DADOS = os.path.join(RAIZ, "jogo", "data")
+
+ELEMENTOS = ["fogo", "agua", "floresta", "pedra", "vento", "neve", "pantano"]
+# estado típico de cada elemento (vaga M1)
+ESTADO = {
+    "fogo": {"id": "queimadura", "chance": 0.3, "turnos": 3, "valor": 0.06},
+    "agua": {"id": "cego", "chance": 0.3, "turnos": 2, "valor": 0.3},
+    "floresta": {"id": "veneno", "chance": 0.3, "turnos": 3, "valor": 0.06},
+    "pedra": {"id": "atordoado", "chance": 0.2, "turnos": 9, "valor": 1},
+    "vento": {"id": "cego", "chance": 0.3, "turnos": 2, "valor": 0.3},
+    "neve": {"id": "congelado", "chance": 0.2, "turnos": 9, "valor": 1},
+    "pantano": {"id": "veneno", "chance": 0.35, "turnos": 3, "valor": 0.06},
+}
+# elemento afim (pode aprender por Pergaminho)
+AFIM = {"fogo": "pedra", "agua": "neve", "floresta": "pantano", "pedra": "fogo",
+        "vento": "agua", "neve": "agua", "pantano": "floresta"}
+
+# vaga -> (faixa, tipo, poder, mecânicas, nível em que a forma inicial aprende)
+VAGAS = {
+    "B1": ("basico", "corpo", 35, {"rapido": True}, 1),
+    "B2": ("basico", "projetil", 42, {}, 3),
+    "B3": ("basico", "sequencia", 16, {"acertos": [2, 3]}, 6),
+    "M1": ("medio", "raio", 56, {"estado": None}, 1),
+    "M2": ("medio", "area", 62, {"buff": {"alvo": "inimigo", "stat": "debuff_def", "valor": 0.2, "turnos": 2}}, 9),
+    "M3": ("medio", "chao", 55, {"dreno": 0.4}, 12),
+    "M4": ("medio", "corpo", 54, {"buff": {"alvo": "si", "stat": "buff_atk", "valor": 0.25, "turnos": 2}}, 15),
+    "M5": ("medio", "chuva", 60, {"critico": 0.35}, 18),
+    "M6": ("medio", "projetil", 52, {}, 21),  # desespero ou contra, alternando por elemento
+    "F1": ("forte", "corpo", 100, {"recuo": 0.25}, 24),
+    "F2": ("forte", "carga", 110, {"carga": True}, 28),
+    "F3": ("forte", "raio", 92, {"recarga": 2, "ignora_escudo": True, "precisao": 0.85}, 32),
+}
+
+NOMES = {
+    "fogo": {"B1": ("faisca_ligeira", "Faísca Ligeira"), "B2": ("brasa_arremessada", "Brasa Arremessada"),
+             "B3": ("rajada_centelhas", "Rajada de Centelhas"), "M1": ("chama_viva", "Chama Viva"),
+             "M2": ("redemoinho_brasa", "Redemoinho de Brasa"), "M3": ("fornalha_sedenta", "Fornalha Sedenta"),
+             "M4": ("garra_incandescente", "Garra Incandescente"), "M5": ("chuva_cinzas", "Chuva de Cinzas"),
+             "M6": ("furia_fogueira", "Fúria da Fogueira"), "F1": ("cometa_rubro", "Cometa Rubro"),
+             "F2": ("coracao_magma", "Coração de Magma"), "F3": ("lanca_solar", "Lança Solar")},
+    "agua": {"B1": ("gota_veloz", "Gota Veloz"), "B2": ("bolha_saltitante", "Bolha Saltitante"),
+             "B3": ("respingos_serie", "Respingos em Série"), "M1": ("jato_marinho", "Jato Marinho"),
+             "M2": ("mare_rasteira", "Maré Rasteira"), "M3": ("fonte_sedenta", "Fonte Sedenta"),
+             "M4": ("escama_cortante", "Escama Cortante"), "M5": ("chuva_perolas", "Chuva de Pérolas"),
+             "M6": ("ressaca", "Ressaca"), "F1": ("martelo_onda", "Martelo de Onda"),
+             "F2": ("tromba_dagua", "Tromba d'Água"), "F3": ("abismo_pressurizado", "Abismo Pressurizado")},
+    "floresta": {"B1": ("folha_ligeira", "Folha Ligeira"), "B2": ("semente_bala", "Semente-Bala"),
+                 "B3": ("espinhos_leque", "Espinhos em Leque"), "M1": ("feixe_esporos", "Feixe de Esporos"),
+                 "M2": ("tapete_urtigas", "Tapete de Urtigas"), "M3": ("raiz_sugadora", "Raiz Sugadora"),
+                 "M4": ("chicote_raiz", "Chicote de Raiz"), "M5": ("chuva_petalas", "Chuva de Pétalas"),
+                 "M6": ("seiva_teimosa", "Seiva Teimosa"), "F1": ("tronco_desabado", "Tronco Desabado"),
+                 "F2": ("florescer_solar", "Florescer Solar"), "F3": ("lanca_cerne", "Lança de Cerne")},
+    "pedra": {"B1": ("seixo_rapido", "Seixo Rápido"), "B2": ("pedra_lancada", "Pedra Lançada"),
+              "B3": ("saraivada_cascalho", "Saraivada de Cascalho"), "M1": ("feixe_quartzo", "Feixe de Quartzo"),
+              "M2": ("tremor_raso", "Tremor Raso"), "M3": ("geodo_faminto", "Geodo Faminto"),
+              "M4": ("punho_granito", "Punho de Granito"), "M5": ("avalanche", "Avalanche"),
+              "M6": ("estilhaco_revidante", "Estilhaço Revidante"), "F1": ("ariete_rocha", "Aríete de Rocha"),
+              "F2": ("nucleo_montanha", "Núcleo da Montanha"), "F3": ("coluna_obsidiana", "Coluna de Obsidiana")},
+    "vento": {"B1": ("brisa_cortante", "Brisa Cortante"), "B2": ("bala_ar", "Bala de Ar"),
+              "B3": ("lufadas_gemeas", "Lufadas Gêmeas"), "M1": ("corrente_ofuscante", "Corrente Ofuscante"),
+              "M2": ("vortice_rasteiro", "Vórtice Rasteiro"), "M3": ("sopro_ladrao", "Sopro Ladrão"),
+              "M4": ("asa_afiada", "Asa Afiada"), "M5": ("lamina_vento", "Lâmina de Vento"),
+              "M6": ("rodamoinho_teimoso", "Rodamoinho Teimoso"), "F1": ("mergulho_celeste", "Mergulho Celeste"),
+              "F2": ("tufao_acumulado", "Tufão Acumulado"), "F3": ("corte_horizonte", "Corte do Horizonte")},
+    "neve": {"B1": ("floco_veloz", "Floco Veloz"), "B2": ("bola_neve", "Bola de Neve"),
+             "B3": ("granizo_duplo", "Granizo Duplo"), "M1": ("sopro_gelido", "Sopro Gélido"),
+             "M2": ("geada_rasteira", "Geada Rasteira"), "M3": ("cristal_sedento", "Cristal Sedento"),
+             "M4": ("presas_gelo", "Presas de Gelo"), "M5": ("nevasca_afiada", "Nevasca Afiada"),
+             "M6": ("gelo_revidante", "Gelo Revidante"), "F1": ("iceberg_desabado", "Iceberg Desabado"),
+             "F2": ("zero_absoluto", "Zero Absoluto"), "F3": ("lanca_boreal", "Lança Boreal")},
+    "pantano": {"B1": ("lodo_ligeiro", "Lodo Ligeiro"), "B2": ("bolota_lama", "Bolota de Lama"),
+                "B3": ("bolhas_acidas", "Bolhas Ácidas"), "M1": ("lama_toxica", "Lama Tóxica"),
+                "M2": ("atoleiro", "Atoleiro"), "M3": ("sanguessuga", "Sanguessuga"),
+                "M4": ("mandibula_brejo", "Mandíbula do Brejo"), "M5": ("chuva_acida", "Chuva Ácida"),
+                "M6": ("raiva_charco", "Raiva do Charco"), "F1": ("desabamento_mangue", "Desabamento do Mangue"),
+                "F2": ("miasma_concentrado", "Miasma Concentrado"), "F3": ("lanca_turfa", "Lança de Turfa")},
+}
+# poder dos golpes que já existiam (não muda)
+PODER_ANTIGO = {"chama_viva": 55, "redemoinho_brasa": 62, "jato_marinho": 55, "chicote_raiz": 55,
+                "avalanche": 58, "lamina_vento": 60, "sopro_gelido": 55, "lama_toxica": 55}
+
+NEUTROS = {
+    "investida": ("Investida", "basico", "corpo", 40, {}, 1),
+    "esmagar": ("Esmagar", "basico", "corpo", 40, {"estado": {"id": "atordoado", "chance": 0.1, "turnos": 9, "valor": 1}}, 1),
+    "rasante": ("Rasante", "basico", "projetil", 42, {"rapido": True}, 1),
+    "mordida": ("Mordida", "basico", "corpo", 42, {"critico": 0.25}, 1),
+    "golpe_duplo": ("Golpe Duplo", "medio", "sequencia", 28, {"acertos": [2, 2]}, 10),
+    "rugido_arcano": ("Rugido Arcano", "medio", "area", 50, {"buff": {"alvo": "inimigo", "stat": "debuff_atk", "valor": 0.2, "turnos": 2}}, 13),
+    "contragolpe": ("Contragolpe", "medio", "corpo", 55, {"contra": True}, 16),
+    "impeto_final": ("Ímpeto Final", "medio", "projetil", 50, {"desespero": True}, 20),
+    "colisao_total": ("Colisão Total", "forte", "corpo", 95, {"recuo": 0.3}, 26),
+    "explosao_arcana": ("Explosão Arcana", "forte", "carga", 105, {"carga": True}, 30),
+}
+
+NOME_ESTADO = {"queimadura": "queimar", "cego": "cegar", "veneno": "envenenar", "atordoado": "atordoar", "congelado": "congelar"}
+NOME_STAT = {"debuff_def": "DEF do alvo", "debuff_atk": "ATK do alvo", "buff_atk": "seu ATK", "buff_def": "sua DEF"}
+NOME_TIPO = {"projetil": "projétil", "raio": "raio contínuo", "corpo": "corpo a corpo", "area": "área no chão",
+             "chuva": "chuva do céu", "chao": "irrompe do chão", "sequencia": "sequência de golpes", "carga": "carga"}
+
+
+def texto(g):
+    p = []
+    if g.get("acertos"):
+        a = g["acertos"]
+        p.append("acerta %s vezes" % (a[0] if a[0] == a[1] else "%d a %d" % tuple(a)))
+    if g.get("rapido"):
+        p.append("rápido: nunca erra e você age primeiro no turno seguinte")
+    if g.get("estado"):
+        e = g["estado"]
+        p.append("%d%% de chance de %s" % (round(e["chance"] * 100), NOME_ESTADO[e["id"]]))
+    if g.get("buff"):
+        b = g["buff"]
+        sinal = "−" if b["stat"].startswith("debuff") else "+"
+        p.append("%s%d%% %s por %d turnos" % (sinal, round(b["valor"] * 100), NOME_STAT[b["stat"]], b["turnos"]))
+    if g.get("dreno"):
+        p.append("recupera %d%% do dano" % round(g["dreno"] * 100))
+    if g.get("critico"):
+        p.append("%d%% de crítico" % round(g["critico"] * 100))
+    if g.get("desespero"):
+        p.append("mais forte quanto menos HP você tiver")
+    if g.get("contra"):
+        p.append("+60% se você apanhou neste turno")
+    if g.get("recuo"):
+        p.append("recuo: você perde %d%% do dano" % round(g["recuo"] * 100))
+    if g.get("carga"):
+        p.append("concentra 1 turno e solta no seguinte")
+    if g.get("recarga"):
+        p.append("só a cada %d turnos" % g["recarga"])
+    if g.get("ignora_escudo"):
+        p.append("ignora escudo e DEF aumentada")
+    if g.get("precisao", 1.0) < 1.0:
+        p.append("precisão %d%%" % round(g["precisao"] * 100))
+    t = "; ".join(p) + "."
+    return (t[0].upper() + t[1:]) if p else "Golpe confiável."
+
+
+def main():
+    golpes = {}
+    vaga_de = {}
+    for i, el in enumerate(ELEMENTOS):
+        for vaga, (faixa, tipo, poder, mec, _nv) in VAGAS.items():
+            gid, nome = NOMES[el][vaga]
+            g = {"nome": nome, "elemento": el, "poder": PODER_ANTIGO.get(gid, poder), "faixa": faixa, "tipo": tipo}
+            m = json.loads(json.dumps(mec))
+            if "estado" in m:
+                m["estado"] = dict(ESTADO[el])
+            if vaga == "M6":
+                m["desespero" if i % 2 == 0 else "contra"] = True
+            g.update(m)
+            g["texto"] = texto(g)
+            golpes[gid] = g
+            vaga_de[gid] = (el, vaga)
+    for gid, (nome, faixa, tipo, poder, mec, _nv) in NEUTROS.items():
+        g = {"nome": nome, "elemento": "neutro", "poder": poder, "faixa": faixa, "tipo": tipo}
+        g.update(mec)
+        g["texto"] = texto(g)
+        golpes[gid] = g
+
+    esp = json.load(io.open(os.path.join(DADOS, "especies.json"), encoding="utf-8"))["especies"]
+    # estágio de evolução (0 = forma inicial): as formas evoluídas aprendem antes
+    estagio = {k: 0 for k in esp}
+    for _ in range(3):
+        for k, e in esp.items():
+            ev = e.get("evolucao")
+            if ev and ev.get("para") in estagio:
+                estagio[ev["para"]] = max(estagio[ev["para"]], estagio[k] + 1)
+    aprende, aceita = {}, {}
+    for k, e in esp.items():
+        els = e["elementos"]
+        adianta = 4 * estagio[k]
+        lista = {g: 1 for g in e["golpes"]}
+        for vaga, (_f, _t, _p, _m, nv) in VAGAS.items():
+            gid = NOMES[els[0]][vaga][0]
+            lista.setdefault(gid, max(1, nv - adianta))
+        if len(els) > 1:  # segundo elemento: alguns golpes, mais tarde
+            for vaga, extra in (("B2", 4), ("M1", 8), ("M3", 10), ("M5", 12), ("F1", 10)):
+                gid = NOMES[els[1]][vaga][0]
+                lista.setdefault(gid, max(1, VAGAS[vaga][4] + extra - adianta))
+        for gid in ("golpe_duplo", "contragolpe", "colisao_total"):
+            lista.setdefault(gid, max(1, NEUTROS[gid][5] - adianta))
+        aprende[k] = sorted([[nv, g] for g, nv in lista.items()], key=lambda x: (x[0], x[1]))
+        ac = list(dict.fromkeys(els + ["neutro", AFIM[els[0]]]))
+        aceita[k] = ac
+
+    saida = {
+        "_comentario": "GERADO por ferramentas/gerar_golpes.py — edite o gerador, não este arquivo.",
+        "tipos": NOME_TIPO,
+        "golpes": golpes,
+        "aprende": aprende,
+        "aceita": aceita,
+    }
+    io.open(os.path.join(DADOS, "golpes.json"), "w", encoding="utf-8", newline="\n").write(
+        json.dumps(saida, ensure_ascii=False, indent=1) + "\n")
+    faixas = {}
+    for g in golpes.values():
+        faixas[g["faixa"]] = faixas.get(g["faixa"], 0) + 1
+    print("ok: %d golpes %s, %d espécies" % (len(golpes), faixas, len(aprende)))
+
+
+if __name__ == "__main__":
+    main()

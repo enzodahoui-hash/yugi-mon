@@ -1,0 +1,2708 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_golpes.py — edite o gerador, não este arquivo.",
+ "tipos": {
+  "projetil": "projétil",
+  "raio": "raio contínuo",
+  "corpo": "corpo a corpo",
+  "area": "área no chão",
+  "chuva": "chuva do céu",
+  "chao": "irrompe do chão",
+  "sequencia": "sequência de golpes",
+  "carga": "carga"
+ },
+ "golpes": {
+  "faisca_ligeira": {
+   "nome": "Faísca Ligeira",
+   "elemento": "fogo",
+   "poder": 35,
+   "faixa": "basico",
+   "tipo": "corpo",
+   "rapido": true,
+   "texto": "Rápido: nunca erra e você age primeiro no turno seguinte."
+  },
+  "brasa_arremessada": {
+   "nome": "Brasa Arremessada",
+   "elemento": "fogo",
+   "poder": 42,
+   "faixa": "basico",
+   "tipo": "projetil",
+   "texto": "Golpe confiável."
+  },
+  "rajada_centelhas": {
+   "nome": "Rajada de Centelhas",
+   "elemento": "fogo",
+   "poder": 16,
+   "faixa": "basico",
+   "tipo": "sequencia",
+   "acertos": [
+    2,
+    3
+   ],
+   "texto": "Acerta 2 a 3 vezes."
+  },
+  "chama_viva": {
+   "nome": "Chama Viva",
+   "elemento": "fogo",
+   "poder": 55,
+   "faixa": "medio",
+   "tipo": "raio",
+   "estado": {
+    "id": "queimadura",
+    "chance": 0.3,
+    "turnos": 3,
+    "valor": 0.06
+   },
+   "texto": "30% de chance de queimar."
+  },
+  "redemoinho_brasa": {
+   "nome": "Redemoinho de Brasa",
+   "elemento": "fogo",
+   "poder": 62,
+   "faixa": "medio",
+   "tipo": "area",
+   "buff": {
+    "alvo": "inimigo",
+    "stat": "debuff_def",
+    "valor": 0.2,
+    "turnos": 2
+   },
+   "texto": "−20% DEF do alvo por 2 turnos."
+  },
+  "fornalha_sedenta": {
+   "nome": "Fornalha Sedenta",
+   "elemento": "fogo",
+   "poder": 55,
+   "faixa": "medio",
+   "tipo": "chao",
+   "dreno": 0.4,
+   "texto": "Recupera 40% do dano."
+  },
+  "garra_incandescente": {
+   "nome": "Garra Incandescente",
+   "elemento": "fogo",
+   "poder": 54,
+   "faixa": "medio",
+   "tipo": "corpo",
+   "buff": {
+    "alvo": "si",
+    "stat": "buff_atk",
+    "valor": 0.25,
+    "turnos": 2
+   },
+   "texto": "+25% seu ATK por 2 turnos."
+  },
+  "chuva_cinzas": {
+   "nome": "Chuva de Cinzas",
+   "elemento": "fogo",
+   "poder": 60,
+   "faixa": "medio",
+   "tipo": "chuva",
+   "critico": 0.35,
+   "texto": "35% de crítico."
+  },
+  "furia_fogueira": {
+   "nome": "Fúria da Fogueira",
+   "elemento": "fogo",
+   "poder": 52,
+   "faixa": "medio",
+   "tipo": "projetil",
+   "desespero": true,
+   "texto": "Mais forte quanto menos HP você tiver."
+  },
+  "cometa_rubro": {
+   "nome": "Cometa Rubro",
+   "elemento": "fogo",
+   "poder": 100,
+   "faixa": "forte",
+   "tipo": "corpo",
+   "recuo": 0.25,
+   "texto": "Recuo: você perde 25% do dano."
+  },
+  "coracao_magma": {
+   "nome": "Coração de Magma",
+   "elemento": "fogo",
+   "poder": 110,
+   "faixa": "forte",
+   "tipo": "carga",
+   "carga": true,
+   "texto": "Concentra 1 turno e solta no seguinte."
+  },
+  "lanca_solar": {
+   "nome": "Lança Solar",
+   "elemento": "fogo",
+   "poder": 92,
+   "faixa": "forte",
+   "tipo": "raio",
+   "recarga": 2,
+   "ignora_escudo": true,
+   "precisao": 0.85,
+   "texto": "Só a cada 2 turnos; ignora escudo e DEF aumentada; precisão 85%."
+  },
+  "gota_veloz": {
+   "nome": "Gota Veloz",
+   "elemento": "agua",
+   "poder": 35,
+   "faixa": "basico",
+   "tipo": "corpo",
+   "rapido": true,
+   "texto": "Rápido: nunca erra e você age primeiro no turno seguinte."
+  },
+  "bolha_saltitante": {
+   "nome": "Bolha Saltitante",
+   "elemento": "agua",
+   "poder": 42,
+   "faixa": "basico",
+   "tipo": "projetil",
+   "texto": "Golpe confiável."
+  },
+  "respingos_serie": {
+   "nome": "Respingos em Série",
+   "elemento": "agua",
+   "poder": 16,
+   "faixa": "basico",
+   "tipo": "sequencia",
+   "acertos": [
+    2,
+    3
+   ],
+   "texto": "Acerta 2 a 3 vezes."
+  },
+  "jato_marinho": {
+   "nome": "Jato Marinho",
+   "elemento": "agua",
+   "poder": 55,
+   "faixa": "medio",
+   "tipo": "raio",
+   "estado": {
+    "id": "cego",
+    "chance": 0.3,
+    "turnos": 2,
+    "valor": 0.3
+   },
+   "texto": "30% de chance de cegar."
+  },
+  "mare_rasteira": {
+   "nome": "Maré Rasteira",
+   "elemento": "agua",
+   "poder": 62,
+   "faixa": "medio",
+   "tipo": "area",
+   "buff": {
+    "alvo": "inimigo",
+    "stat": "debuff_def",
+    "valor": 0.2,
+    "turnos": 2
+   },
+   "texto": "−20% DEF do alvo por 2 turnos."
+  },
+  "fonte_sedenta": {
+   "nome": "Fonte Sedenta",
+   "elemento": "agua",
+   "poder": 55,
+   "faixa": "medio",
+   "tipo": "chao",
+   "dreno": 0.4,
+   "texto": "Recupera 40% do dano."
+  },
+  "escama_cortante": {
+   "nome": "Escama Cortante",
+   "elemento": "agua",
+   "poder": 54,
+   "faixa": "medio",
+   "tipo": "corpo",
+   "buff": {
+    "alvo": "si",
+    "stat": "buff_atk",
+    "valor": 0.25,
+    "turnos": 2
+   },
+   "texto": "+25% seu ATK por 2 turnos."
+  },
+  "chuva_perolas": {
+   "nome": "Chuva de Pérolas",
+   "elemento": "agua",
+   "poder": 60,
+   "faixa": "medio",
+   "tipo": "chuva",
+   "critico": 0.35,
+   "texto": "35% de crítico."
+  },
+  "ressaca": {
+   "nome": "Ressaca",
+   "elemento": "agua",
+   "poder": 52,
+   "faixa": "medio",
+   "tipo": "projetil",
+   "contra": true,
+   "texto": "+60% se você apanhou neste turno."
+  },
+  "martelo_onda": {
+   "nome": "Martelo de Onda",
+   "elemento": "agua",
+   "poder": 100,
+   "faixa": "forte",
+   "tipo": "corpo",
+   "recuo": 0.25,
+   "texto": "Recuo: você perde 25% do dano."
+  },
+  "tromba_dagua": {
+   "nome": "Tromba d'Água",
+   "elemento": "agua",
+   "poder": 110,
+   "faixa": "forte",
+   "tipo": "carga",
+   "carga": true,
+   "texto": "Concentra 1 turno e solta no seguinte."
+  },
+  "abismo_pressurizado": {
+   "nome": "Abismo Pressurizado",
+   "elemento": "agua",
+   "poder": 92,
+   "faixa": "forte",
+   "tipo": "raio",
+   "recarga": 2,
+   "ignora_escudo": true,
+   "precisao": 0.85,
+   "texto": "Só a cada 2 turnos; ignora escudo e DEF aumentada; precisão 85%."
+  },
+  "folha_ligeira": {
+   "nome": "Folha Ligeira",
+   "elemento": "floresta",
+   "poder": 35,
+   "faixa": "basico",
+   "tipo": "corpo",
+   "rapido": true,
+   "texto": "Rápido: nunca erra e você age primeiro no turno seguinte."
+  },
+  "semente_bala": {
+   "nome": "Semente-Bala",
+   "elemento": "floresta",
+   "poder": 42,
+   "faixa": "basico",
+   "tipo": "projetil",
+   "texto": "Golpe confiável."
+  },
+  "espinhos_leque": {
+   "nome": "Espinhos em Leque",
+   "elemento": "floresta",
+   "poder": 16,
+   "faixa": "basico",
+   "tipo": "sequencia",
+   "acertos": [
+    2,
+    3
+   ],
+   "texto": "Acerta 2 a 3 vezes."
+  },
+  "feixe_esporos": {
+   "nome": "Feixe de Esporos",
+   "elemento": "floresta",
+   "poder": 56,
+   "faixa": "medio",
+   "tipo": "raio",
+   "estado": {
+    "id": "veneno",
+    "chance": 0.3,
+    "turnos": 3,
+    "valor": 0.06
+   },
+   "texto": "30% de chance de envenenar."
+  },
+  "tapete_urtigas": {
+   "nome": "Tapete de Urtigas",
+   "elemento": "floresta",
+   "poder": 62,
+   "faixa": "medio",
+   "tipo": "area",
+   "buff": {
+    "alvo": "inimigo",
+    "stat": "debuff_def",
+    "valor": 0.2,
+    "turnos": 2
+   },
+   "texto": "−20% DEF do alvo por 2 turnos."
+  },
+  "raiz_sugadora": {
+   "nome": "Raiz Sugadora",
+   "elemento": "floresta",
+   "poder": 55,
+   "faixa": "medio",
+   "tipo": "chao",
+   "dreno": 0.4,
+   "texto": "Recupera 40% do dano."
+  },
+  "chicote_raiz": {
+   "nome": "Chicote de Raiz",
+   "elemento": "floresta",
+   "poder": 55,
+   "faixa": "medio",
+   "tipo": "corpo",
+   "buff": {
+    "alvo": "si",
+    "stat": "buff_atk",
+    "valor": 0.25,
+    "turnos": 2
+   },
+   "texto": "+25% seu ATK por 2 turnos."
+  },
+  "chuva_petalas": {
+   "nome": "Chuva de Pétalas",
+   "elemento": "floresta",
+   "poder": 60,
+   "faixa": "medio",
+   "tipo": "chuva",
+   "critico": 0.35,
+   "texto": "35% de crítico."
+  },
+  "seiva_teimosa": {
+   "nome": "Seiva Teimosa",
+   "elemento": "floresta",
+   "poder": 52,
+   "faixa": "medio",
+   "tipo": "projetil",
+   "desespero": true,
+   "texto": "Mais forte quanto menos HP você tiver."
+  },
+  "tronco_desabado": {
+   "nome": "Tronco Desabado",
+   "elemento": "floresta",
+   "poder": 100,
+   "faixa": "forte",
+   "tipo": "corpo",
+   "recuo": 0.25,
+   "texto": "Recuo: você perde 25% do dano."
+  },
+  "florescer_solar": {
+   "nome": "Florescer Solar",
+   "elemento": "floresta",
+   "poder": 110,
+   "faixa": "forte",
+   "tipo": "carga",
+   "carga": true,
+   "texto": "Concentra 1 turno e solta no seguinte."
+  },
+  "lanca_cerne": {
+   "nome": "Lança de Cerne",
+   "elemento": "floresta",
+   "poder": 92,
+   "faixa": "forte",
+   "tipo": "raio",
+   "recarga": 2,
+   "ignora_escudo": true,
+   "precisao": 0.85,
+   "texto": "Só a cada 2 turnos; ignora escudo e DEF aumentada; precisão 85%."
+  },
+  "seixo_rapido": {
+   "nome": "Seixo Rápido",
+   "elemento": "pedra",
+   "poder": 35,
+   "faixa": "basico",
+   "tipo": "corpo",
+   "rapido": true,
+   "texto": "Rápido: nunca erra e você age primeiro no turno seguinte."
+  },
+  "pedra_lancada": {
+   "nome": "Pedra Lançada",
+   "elemento": "pedra",
+   "poder": 42,
+   "faixa": "basico",
+   "tipo": "projetil",
+   "texto": "Golpe confiável."
+  },
+  "saraivada_cascalho": {
+   "nome": "Saraivada de Cascalho",
+   "elemento": "pedra",
+   "poder": 16,
+   "faixa": "basico",
+   "tipo": "sequencia",
+   "acertos": [
+    2,
+    3
+   ],
+   "texto": "Acerta 2 a 3 vezes."
+  },
+  "feixe_quartzo": {
+   "nome": "Feixe de Quartzo",
+   "elemento": "pedra",
+   "poder": 56,
+   "faixa": "medio",
+   "tipo": "raio",
+   "estado": {
+    "id": "atordoado",
+    "chance": 0.2,
+    "turnos": 9,
+    "valor": 1
+   },
+   "texto": "20% de chance de atordoar."
+  },
+  "tremor_raso": {
+   "nome": "Tremor Raso",
+   "elemento": "pedra",
+   "poder": 62,
+   "faixa": "medio",
+   "tipo": "area",
+   "buff": {
+    "alvo": "inimigo",
+    "stat": "debuff_def",
+    "valor": 0.2,
+    "turnos": 2
+   },
+   "texto": "−20% DEF do alvo por 2 turnos."
+  },
+  "geodo_faminto": {
+   "nome": "Geodo Faminto",
+   "elemento": "pedra",
+   "poder": 55,
+   "faixa": "medio",
+   "tipo": "chao",
+   "dreno": 0.4,
+   "texto": "Recupera 40% do dano."
+  },
+  "punho_granito": {
+   "nome": "Punho de Granito",
+   "elemento": "pedra",
+   "poder": 54,
+   "faixa": "medio",
+   "tipo": "corpo",
+   "buff": {
+    "alvo": "si",
+    "stat": "buff_atk",
+    "valor": 0.25,
+    "turnos": 2
+   },
+   "texto": "+25% seu ATK por 2 turnos."
+  },
+  "avalanche": {
+   "nome": "Avalanche",
+   "elemento": "pedra",
+   "poder": 58,
+   "faixa": "medio",
+   "tipo": "chuva",
+   "critico": 0.35,
+   "texto": "35% de crítico."
+  },
+  "estilhaco_revidante": {
+   "nome": "Estilhaço Revidante",
+   "elemento": "pedra",
+   "poder": 52,
+   "faixa": "medio",
+   "tipo": "projetil",
+   "contra": true,
+   "texto": "+60% se você apanhou neste turno."
+  },
+  "ariete_rocha": {
+   "nome": "Aríete de Rocha",
+   "elemento": "pedra",
+   "poder": 100,
+   "faixa": "forte",
+   "tipo": "corpo",
+   "recuo": 0.25,
+   "texto": "Recuo: você perde 25% do dano."
+  },
+  "nucleo_montanha": {
+   "nome": "Núcleo da Montanha",
+   "elemento": "pedra",
+   "poder": 110,
+   "faixa": "forte",
+   "tipo": "carga",
+   "carga": true,
+   "texto": "Concentra 1 turno e solta no seguinte."
+  },
+  "coluna_obsidiana": {
+   "nome": "Coluna de Obsidiana",
+   "elemento": "pedra",
+   "poder": 92,
+   "faixa": "forte",
+   "tipo": "raio",
+   "recarga": 2,
+   "ignora_escudo": true,
+   "precisao": 0.85,
+   "texto": "Só a cada 2 turnos; ignora escudo e DEF aumentada; precisão 85%."
+  },
+  "brisa_cortante": {
+   "nome": "Brisa Cortante",
+   "elemento": "vento",
+   "poder": 35,
+   "faixa": "basico",
+   "tipo": "corpo",
+   "rapido": true,
+   "texto": "Rápido: nunca erra e você age primeiro no turno seguinte."
+  },
+  "bala_ar": {
+   "nome": "Bala de Ar",
+   "elemento": "vento",
+   "poder": 42,
+   "faixa": "basico",
+   "tipo": "projetil",
+   "texto": "Golpe confiável."
+  },
+  "lufadas_gemeas": {
+   "nome": "Lufadas Gêmeas",
+   "elemento": "vento",
+   "poder": 16,
+   "faixa": "basico",
+   "tipo": "sequencia",
+   "acertos": [
+    2,
+    3
+   ],
+   "texto": "Acerta 2 a 3 vezes."
+  },
+  "corrente_ofuscante": {
+   "nome": "Corrente Ofuscante",
+   "elemento": "vento",
+   "poder": 56,
+   "faixa": "medio",
+   "tipo": "raio",
+   "estado": {
+    "id": "cego",
+    "chance": 0.3,
+    "turnos": 2,
+    "valor": 0.3
+   },
+   "texto": "30% de chance de cegar."
+  },
+  "vortice_rasteiro": {
+   "nome": "Vórtice Rasteiro",
+   "elemento": "vento",
+   "poder": 62,
+   "faixa": "medio",
+   "tipo": "area",
+   "buff": {
+    "alvo": "inimigo",
+    "stat": "debuff_def",
+    "valor": 0.2,
+    "turnos": 2
+   },
+   "texto": "−20% DEF do alvo por 2 turnos."
+  },
+  "sopro_ladrao": {
+   "nome": "Sopro Ladrão",
+   "elemento": "vento",
+   "poder": 55,
+   "faixa": "medio",
+   "tipo": "chao",
+   "dreno": 0.4,
+   "texto": "Recupera 40% do dano."
+  },
+  "asa_afiada": {
+   "nome": "Asa Afiada",
+   "elemento": "vento",
+   "poder": 54,
+   "faixa": "medio",
+   "tipo": "corpo",
+   "buff": {
+    "alvo": "si",
+    "stat": "buff_atk",
+    "valor": 0.25,
+    "turnos": 2
+   },
+   "texto": "+25% seu ATK por 2 turnos."
+  },
+  "lamina_vento": {
+   "nome": "Lâmina de Vento",
+   "elemento": "vento",
+   "poder": 60,
+   "faixa": "medio",
+   "tipo": "chuva",
+   "critico": 0.35,
+   "texto": "35% de crítico."
+  },
+  "rodamoinho_teimoso": {
+   "nome": "Rodamoinho Teimoso",
+   "elemento": "vento",
+   "poder": 52,
+   "faixa": "medio",
+   "tipo": "projetil",
+   "desespero": true,
+   "texto": "Mais forte quanto menos HP você tiver."
+  },
+  "mergulho_celeste": {
+   "nome": "Mergulho Celeste",
+   "elemento": "vento",
+   "poder": 100,
+   "faixa": "forte",
+   "tipo": "corpo",
+   "recuo": 0.25,
+   "texto": "Recuo: você perde 25% do dano."
+  },
+  "tufao_acumulado": {
+   "nome": "Tufão Acumulado",
+   "elemento": "vento",
+   "poder": 110,
+   "faixa": "forte",
+   "tipo": "carga",
+   "carga": true,
+   "texto": "Concentra 1 turno e solta no seguinte."
+  },
+  "corte_horizonte": {
+   "nome": "Corte do Horizonte",
+   "elemento": "vento",
+   "poder": 92,
+   "faixa": "forte",
+   "tipo": "raio",
+   "recarga": 2,
+   "ignora_escudo": true,
+   "precisao": 0.85,
+   "texto": "Só a cada 2 turnos; ignora escudo e DEF aumentada; precisão 85%."
+  },
+  "floco_veloz": {
+   "nome": "Floco Veloz",
+   "elemento": "neve",
+   "poder": 35,
+   "faixa": "basico",
+   "tipo": "corpo",
+   "rapido": true,
+   "texto": "Rápido: nunca erra e você age primeiro no turno seguinte."
+  },
+  "bola_neve": {
+   "nome": "Bola de Neve",
+   "elemento": "neve",
+   "poder": 42,
+   "faixa": "basico",
+   "tipo": "projetil",
+   "texto": "Golpe confiável."
+  },
+  "granizo_duplo": {
+   "nome": "Granizo Duplo",
+   "elemento": "neve",
+   "poder": 16,
+   "faixa": "basico",
+   "tipo": "sequencia",
+   "acertos": [
+    2,
+    3
+   ],
+   "texto": "Acerta 2 a 3 vezes."
+  },
+  "sopro_gelido": {
+   "nome": "Sopro Gélido",
+   "elemento": "neve",
+   "poder": 55,
+   "faixa": "medio",
+   "tipo": "raio",
+   "estado": {
+    "id": "congelado",
+    "chance": 0.2,
+    "turnos": 9,
+    "valor": 1
+   },
+   "texto": "20% de chance de congelar."
+  },
+  "geada_rasteira": {
+   "nome": "Geada Rasteira",
+   "elemento": "neve",
+   "poder": 62,
+   "faixa": "medio",
+   "tipo": "area",
+   "buff": {
+    "alvo": "inimigo",
+    "stat": "debuff_def",
+    "valor": 0.2,
+    "turnos": 2
+   },
+   "texto": "−20% DEF do alvo por 2 turnos."
+  },
+  "cristal_sedento": {
+   "nome": "Cristal Sedento",
+   "elemento": "neve",
+   "poder": 55,
+   "faixa": "medio",
+   "tipo": "chao",
+   "dreno": 0.4,
+   "texto": "Recupera 40% do dano."
+  },
+  "presas_gelo": {
+   "nome": "Presas de Gelo",
+   "elemento": "neve",
+   "poder": 54,
+   "faixa": "medio",
+   "tipo": "corpo",
+   "buff": {
+    "alvo": "si",
+    "stat": "buff_atk",
+    "valor": 0.25,
+    "turnos": 2
+   },
+   "texto": "+25% seu ATK por 2 turnos."
+  },
+  "nevasca_afiada": {
+   "nome": "Nevasca Afiada",
+   "elemento": "neve",
+   "poder": 60,
+   "faixa": "medio",
+   "tipo": "chuva",
+   "critico": 0.35,
+   "texto": "35% de crítico."
+  },
+  "gelo_revidante": {
+   "nome": "Gelo Revidante",
+   "elemento": "neve",
+   "poder": 52,
+   "faixa": "medio",
+   "tipo": "projetil",
+   "contra": true,
+   "texto": "+60% se você apanhou neste turno."
+  },
+  "iceberg_desabado": {
+   "nome": "Iceberg Desabado",
+   "elemento": "neve",
+   "poder": 100,
+   "faixa": "forte",
+   "tipo": "corpo",
+   "recuo": 0.25,
+   "texto": "Recuo: você perde 25% do dano."
+  },
+  "zero_absoluto": {
+   "nome": "Zero Absoluto",
+   "elemento": "neve",
+   "poder": 110,
+   "faixa": "forte",
+   "tipo": "carga",
+   "carga": true,
+   "texto": "Concentra 1 turno e solta no seguinte."
+  },
+  "lanca_boreal": {
+   "nome": "Lança Boreal",
+   "elemento": "neve",
+   "poder": 92,
+   "faixa": "forte",
+   "tipo": "raio",
+   "recarga": 2,
+   "ignora_escudo": true,
+   "precisao": 0.85,
+   "texto": "Só a cada 2 turnos; ignora escudo e DEF aumentada; precisão 85%."
+  },
+  "lodo_ligeiro": {
+   "nome": "Lodo Ligeiro",
+   "elemento": "pantano",
+   "poder": 35,
+   "faixa": "basico",
+   "tipo": "corpo",
+   "rapido": true,
+   "texto": "Rápido: nunca erra e você age primeiro no turno seguinte."
+  },
+  "bolota_lama": {
+   "nome": "Bolota de Lama",
+   "elemento": "pantano",
+   "poder": 42,
+   "faixa": "basico",
+   "tipo": "projetil",
+   "texto": "Golpe confiável."
+  },
+  "bolhas_acidas": {
+   "nome": "Bolhas Ácidas",
+   "elemento": "pantano",
+   "poder": 16,
+   "faixa": "basico",
+   "tipo": "sequencia",
+   "acertos": [
+    2,
+    3
+   ],
+   "texto": "Acerta 2 a 3 vezes."
+  },
+  "lama_toxica": {
+   "nome": "Lama Tóxica",
+   "elemento": "pantano",
+   "poder": 55,
+   "faixa": "medio",
+   "tipo": "raio",
+   "estado": {
+    "id": "veneno",
+    "chance": 0.35,
+    "turnos": 3,
+    "valor": 0.06
+   },
+   "texto": "35% de chance de envenenar."
+  },
+  "atoleiro": {
+   "nome": "Atoleiro",
+   "elemento": "pantano",
+   "poder": 62,
+   "faixa": "medio",
+   "tipo": "area",
+   "buff": {
+    "alvo": "inimigo",
+    "stat": "debuff_def",
+    "valor": 0.2,
+    "turnos": 2
+   },
+   "texto": "−20% DEF do alvo por 2 turnos."
+  },
+  "sanguessuga": {
+   "nome": "Sanguessuga",
+   "elemento": "pantano",
+   "poder": 55,
+   "faixa": "medio",
+   "tipo": "chao",
+   "dreno": 0.4,
+   "texto": "Recupera 40% do dano."
+  },
+  "mandibula_brejo": {
+   "nome": "Mandíbula do Brejo",
+   "elemento": "pantano",
+   "poder": 54,
+   "faixa": "medio",
+   "tipo": "corpo",
+   "buff": {
+    "alvo": "si",
+    "stat": "buff_atk",
+    "valor": 0.25,
+    "turnos": 2
+   },
+   "texto": "+25% seu ATK por 2 turnos."
+  },
+  "chuva_acida": {
+   "nome": "Chuva Ácida",
+   "elemento": "pantano",
+   "poder": 60,
+   "faixa": "medio",
+   "tipo": "chuva",
+   "critico": 0.35,
+   "texto": "35% de crítico."
+  },
+  "raiva_charco": {
+   "nome": "Raiva do Charco",
+   "elemento": "pantano",
+   "poder": 52,
+   "faixa": "medio",
+   "tipo": "projetil",
+   "desespero": true,
+   "texto": "Mais forte quanto menos HP você tiver."
+  },
+  "desabamento_mangue": {
+   "nome": "Desabamento do Mangue",
+   "elemento": "pantano",
+   "poder": 100,
+   "faixa": "forte",
+   "tipo": "corpo",
+   "recuo": 0.25,
+   "texto": "Recuo: você perde 25% do dano."
+  },
+  "miasma_concentrado": {
+   "nome": "Miasma Concentrado",
+   "elemento": "pantano",
+   "poder": 110,
+   "faixa": "forte",
+   "tipo": "carga",
+   "carga": true,
+   "texto": "Concentra 1 turno e solta no seguinte."
+  },
+  "lanca_turfa": {
+   "nome": "Lança de Turfa",
+   "elemento": "pantano",
+   "poder": 92,
+   "faixa": "forte",
+   "tipo": "raio",
+   "recarga": 2,
+   "ignora_escudo": true,
+   "precisao": 0.85,
+   "texto": "Só a cada 2 turnos; ignora escudo e DEF aumentada; precisão 85%."
+  },
+  "investida": {
+   "nome": "Investida",
+   "elemento": "neutro",
+   "poder": 40,
+   "faixa": "basico",
+   "tipo": "corpo",
+   "texto": "Golpe confiável."
+  },
+  "esmagar": {
+   "nome": "Esmagar",
+   "elemento": "neutro",
+   "poder": 40,
+   "faixa": "basico",
+   "tipo": "corpo",
+   "estado": {
+    "id": "atordoado",
+    "chance": 0.1,
+    "turnos": 9,
+    "valor": 1
+   },
+   "texto": "10% de chance de atordoar."
+  },
+  "rasante": {
+   "nome": "Rasante",
+   "elemento": "neutro",
+   "poder": 42,
+   "faixa": "basico",
+   "tipo": "projetil",
+   "rapido": true,
+   "texto": "Rápido: nunca erra e você age primeiro no turno seguinte."
+  },
+  "mordida": {
+   "nome": "Mordida",
+   "elemento": "neutro",
+   "poder": 42,
+   "faixa": "basico",
+   "tipo": "corpo",
+   "critico": 0.25,
+   "texto": "25% de crítico."
+  },
+  "golpe_duplo": {
+   "nome": "Golpe Duplo",
+   "elemento": "neutro",
+   "poder": 28,
+   "faixa": "medio",
+   "tipo": "sequencia",
+   "acertos": [
+    2,
+    2
+   ],
+   "texto": "Acerta 2 vezes."
+  },
+  "rugido_arcano": {
+   "nome": "Rugido Arcano",
+   "elemento": "neutro",
+   "poder": 50,
+   "faixa": "medio",
+   "tipo": "area",
+   "buff": {
+    "alvo": "inimigo",
+    "stat": "debuff_atk",
+    "valor": 0.2,
+    "turnos": 2
+   },
+   "texto": "−20% ATK do alvo por 2 turnos."
+  },
+  "contragolpe": {
+   "nome": "Contragolpe",
+   "elemento": "neutro",
+   "poder": 55,
+   "faixa": "medio",
+   "tipo": "corpo",
+   "contra": true,
+   "texto": "+60% se você apanhou neste turno."
+  },
+  "impeto_final": {
+   "nome": "Ímpeto Final",
+   "elemento": "neutro",
+   "poder": 50,
+   "faixa": "medio",
+   "tipo": "projetil",
+   "desespero": true,
+   "texto": "Mais forte quanto menos HP você tiver."
+  },
+  "colisao_total": {
+   "nome": "Colisão Total",
+   "elemento": "neutro",
+   "poder": 95,
+   "faixa": "forte",
+   "tipo": "corpo",
+   "recuo": 0.3,
+   "texto": "Recuo: você perde 30% do dano."
+  },
+  "explosao_arcana": {
+   "nome": "Explosão Arcana",
+   "elemento": "neutro",
+   "poder": 105,
+   "faixa": "forte",
+   "tipo": "carga",
+   "carga": true,
+   "texto": "Concentra 1 turno e solta no seguinte."
+  }
+ },
+ "aprende": {
+  "brasalim": [
+   [
+    1,
+    "chama_viva"
+   ],
+   [
+    1,
+    "faisca_ligeira"
+   ],
+   [
+    1,
+    "investida"
+   ],
+   [
+    3,
+    "brasa_arremessada"
+   ],
+   [
+    6,
+    "rajada_centelhas"
+   ],
+   [
+    9,
+    "redemoinho_brasa"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    12,
+    "fornalha_sedenta"
+   ],
+   [
+    15,
+    "garra_incandescente"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    18,
+    "chuva_cinzas"
+   ],
+   [
+    21,
+    "furia_fogueira"
+   ],
+   [
+    24,
+    "cometa_rubro"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    28,
+    "coracao_magma"
+   ],
+   [
+    32,
+    "lanca_solar"
+   ]
+  ],
+  "marevoa": [
+   [
+    1,
+    "gota_veloz"
+   ],
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "jato_marinho"
+   ],
+   [
+    3,
+    "bolha_saltitante"
+   ],
+   [
+    6,
+    "respingos_serie"
+   ],
+   [
+    9,
+    "mare_rasteira"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    12,
+    "fonte_sedenta"
+   ],
+   [
+    15,
+    "escama_cortante"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    18,
+    "chuva_perolas"
+   ],
+   [
+    21,
+    "ressaca"
+   ],
+   [
+    24,
+    "martelo_onda"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    28,
+    "tromba_dagua"
+   ],
+   [
+    32,
+    "abismo_pressurizado"
+   ]
+  ],
+  "ramagal": [
+   [
+    1,
+    "chicote_raiz"
+   ],
+   [
+    1,
+    "esmagar"
+   ],
+   [
+    1,
+    "feixe_esporos"
+   ],
+   [
+    1,
+    "folha_ligeira"
+   ],
+   [
+    3,
+    "semente_bala"
+   ],
+   [
+    6,
+    "espinhos_leque"
+   ],
+   [
+    9,
+    "tapete_urtigas"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    12,
+    "raiz_sugadora"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    18,
+    "chuva_petalas"
+   ],
+   [
+    21,
+    "seiva_teimosa"
+   ],
+   [
+    24,
+    "tronco_desabado"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    28,
+    "florescer_solar"
+   ],
+   [
+    32,
+    "lanca_cerne"
+   ]
+  ],
+  "granitor": [
+   [
+    1,
+    "avalanche"
+   ],
+   [
+    1,
+    "esmagar"
+   ],
+   [
+    1,
+    "feixe_quartzo"
+   ],
+   [
+    1,
+    "seixo_rapido"
+   ],
+   [
+    3,
+    "pedra_lancada"
+   ],
+   [
+    6,
+    "saraivada_cascalho"
+   ],
+   [
+    9,
+    "tremor_raso"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    12,
+    "geodo_faminto"
+   ],
+   [
+    15,
+    "punho_granito"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    21,
+    "estilhaco_revidante"
+   ],
+   [
+    24,
+    "ariete_rocha"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    28,
+    "nucleo_montanha"
+   ],
+   [
+    32,
+    "coluna_obsidiana"
+   ]
+  ],
+  "ventrilho": [
+   [
+    1,
+    "brisa_cortante"
+   ],
+   [
+    1,
+    "corrente_ofuscante"
+   ],
+   [
+    1,
+    "lamina_vento"
+   ],
+   [
+    1,
+    "rasante"
+   ],
+   [
+    3,
+    "bala_ar"
+   ],
+   [
+    6,
+    "lufadas_gemeas"
+   ],
+   [
+    9,
+    "vortice_rasteiro"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    12,
+    "sopro_ladrao"
+   ],
+   [
+    15,
+    "asa_afiada"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    21,
+    "rodamoinho_teimoso"
+   ],
+   [
+    24,
+    "mergulho_celeste"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    28,
+    "tufao_acumulado"
+   ],
+   [
+    32,
+    "corte_horizonte"
+   ]
+  ],
+  "gelino": [
+   [
+    1,
+    "floco_veloz"
+   ],
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "sopro_gelido"
+   ],
+   [
+    3,
+    "bola_neve"
+   ],
+   [
+    6,
+    "granizo_duplo"
+   ],
+   [
+    9,
+    "geada_rasteira"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    12,
+    "cristal_sedento"
+   ],
+   [
+    15,
+    "presas_gelo"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    18,
+    "nevasca_afiada"
+   ],
+   [
+    21,
+    "gelo_revidante"
+   ],
+   [
+    24,
+    "iceberg_desabado"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    28,
+    "zero_absoluto"
+   ],
+   [
+    32,
+    "lanca_boreal"
+   ]
+  ],
+  "lodrako": [
+   [
+    1,
+    "lama_toxica"
+   ],
+   [
+    1,
+    "lodo_ligeiro"
+   ],
+   [
+    1,
+    "mordida"
+   ],
+   [
+    3,
+    "bolota_lama"
+   ],
+   [
+    6,
+    "bolhas_acidas"
+   ],
+   [
+    9,
+    "atoleiro"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    12,
+    "sanguessuga"
+   ],
+   [
+    15,
+    "mandibula_brejo"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    18,
+    "chuva_acida"
+   ],
+   [
+    21,
+    "raiva_charco"
+   ],
+   [
+    24,
+    "desabamento_mangue"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    28,
+    "miasma_concentrado"
+   ],
+   [
+    32,
+    "lanca_turfa"
+   ]
+  ],
+  "fumarel": [
+   [
+    1,
+    "chama_viva"
+   ],
+   [
+    1,
+    "faisca_ligeira"
+   ],
+   [
+    1,
+    "redemoinho_brasa"
+   ],
+   [
+    3,
+    "brasa_arremessada"
+   ],
+   [
+    6,
+    "rajada_centelhas"
+   ],
+   [
+    7,
+    "bala_ar"
+   ],
+   [
+    9,
+    "corrente_ofuscante"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    12,
+    "fornalha_sedenta"
+   ],
+   [
+    15,
+    "garra_incandescente"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    18,
+    "chuva_cinzas"
+   ],
+   [
+    21,
+    "furia_fogueira"
+   ],
+   [
+    22,
+    "sopro_ladrao"
+   ],
+   [
+    24,
+    "cometa_rubro"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    28,
+    "coracao_magma"
+   ],
+   [
+    30,
+    "lamina_vento"
+   ],
+   [
+    32,
+    "lanca_solar"
+   ],
+   [
+    34,
+    "mergulho_celeste"
+   ]
+  ],
+  "brasarion": [
+   [
+    1,
+    "brasa_arremessada"
+   ],
+   [
+    1,
+    "chama_viva"
+   ],
+   [
+    1,
+    "faisca_ligeira"
+   ],
+   [
+    1,
+    "investida"
+   ],
+   [
+    2,
+    "rajada_centelhas"
+   ],
+   [
+    5,
+    "redemoinho_brasa"
+   ],
+   [
+    6,
+    "golpe_duplo"
+   ],
+   [
+    8,
+    "fornalha_sedenta"
+   ],
+   [
+    11,
+    "garra_incandescente"
+   ],
+   [
+    12,
+    "contragolpe"
+   ],
+   [
+    14,
+    "chuva_cinzas"
+   ],
+   [
+    17,
+    "furia_fogueira"
+   ],
+   [
+    20,
+    "cometa_rubro"
+   ],
+   [
+    22,
+    "colisao_total"
+   ],
+   [
+    24,
+    "coracao_magma"
+   ],
+   [
+    28,
+    "lanca_solar"
+   ]
+  ],
+  "brasoberano": [
+   [
+    1,
+    "avalanche"
+   ],
+   [
+    1,
+    "brasa_arremessada"
+   ],
+   [
+    1,
+    "chama_viva"
+   ],
+   [
+    1,
+    "faisca_ligeira"
+   ],
+   [
+    1,
+    "feixe_quartzo"
+   ],
+   [
+    1,
+    "pedra_lancada"
+   ],
+   [
+    1,
+    "rajada_centelhas"
+   ],
+   [
+    1,
+    "redemoinho_brasa"
+   ],
+   [
+    2,
+    "golpe_duplo"
+   ],
+   [
+    4,
+    "fornalha_sedenta"
+   ],
+   [
+    7,
+    "garra_incandescente"
+   ],
+   [
+    8,
+    "contragolpe"
+   ],
+   [
+    10,
+    "chuva_cinzas"
+   ],
+   [
+    13,
+    "furia_fogueira"
+   ],
+   [
+    14,
+    "geodo_faminto"
+   ],
+   [
+    16,
+    "cometa_rubro"
+   ],
+   [
+    18,
+    "colisao_total"
+   ],
+   [
+    20,
+    "coracao_magma"
+   ],
+   [
+    24,
+    "lanca_solar"
+   ],
+   [
+    26,
+    "ariete_rocha"
+   ]
+  ],
+  "ondaris": [
+   [
+    1,
+    "bolha_saltitante"
+   ],
+   [
+    1,
+    "gota_veloz"
+   ],
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "jato_marinho"
+   ],
+   [
+    2,
+    "respingos_serie"
+   ],
+   [
+    5,
+    "mare_rasteira"
+   ],
+   [
+    6,
+    "golpe_duplo"
+   ],
+   [
+    8,
+    "fonte_sedenta"
+   ],
+   [
+    11,
+    "escama_cortante"
+   ],
+   [
+    12,
+    "contragolpe"
+   ],
+   [
+    14,
+    "chuva_perolas"
+   ],
+   [
+    17,
+    "ressaca"
+   ],
+   [
+    20,
+    "martelo_onda"
+   ],
+   [
+    22,
+    "colisao_total"
+   ],
+   [
+    24,
+    "tromba_dagua"
+   ],
+   [
+    28,
+    "abismo_pressurizado"
+   ]
+  ],
+  "glaciomar": [
+   [
+    1,
+    "bola_neve"
+   ],
+   [
+    1,
+    "bolha_saltitante"
+   ],
+   [
+    1,
+    "gota_veloz"
+   ],
+   [
+    1,
+    "jato_marinho"
+   ],
+   [
+    1,
+    "mare_rasteira"
+   ],
+   [
+    1,
+    "respingos_serie"
+   ],
+   [
+    1,
+    "sopro_gelido"
+   ],
+   [
+    2,
+    "golpe_duplo"
+   ],
+   [
+    4,
+    "fonte_sedenta"
+   ],
+   [
+    7,
+    "escama_cortante"
+   ],
+   [
+    8,
+    "contragolpe"
+   ],
+   [
+    10,
+    "chuva_perolas"
+   ],
+   [
+    13,
+    "ressaca"
+   ],
+   [
+    14,
+    "cristal_sedento"
+   ],
+   [
+    16,
+    "martelo_onda"
+   ],
+   [
+    18,
+    "colisao_total"
+   ],
+   [
+    20,
+    "tromba_dagua"
+   ],
+   [
+    22,
+    "nevasca_afiada"
+   ],
+   [
+    24,
+    "abismo_pressurizado"
+   ],
+   [
+    26,
+    "iceberg_desabado"
+   ]
+  ],
+  "bosquerval": [
+   [
+    1,
+    "chicote_raiz"
+   ],
+   [
+    1,
+    "esmagar"
+   ],
+   [
+    1,
+    "feixe_esporos"
+   ],
+   [
+    1,
+    "folha_ligeira"
+   ],
+   [
+    1,
+    "semente_bala"
+   ],
+   [
+    2,
+    "espinhos_leque"
+   ],
+   [
+    5,
+    "tapete_urtigas"
+   ],
+   [
+    6,
+    "golpe_duplo"
+   ],
+   [
+    8,
+    "raiz_sugadora"
+   ],
+   [
+    12,
+    "contragolpe"
+   ],
+   [
+    14,
+    "chuva_petalas"
+   ],
+   [
+    17,
+    "seiva_teimosa"
+   ],
+   [
+    20,
+    "tronco_desabado"
+   ],
+   [
+    22,
+    "colisao_total"
+   ],
+   [
+    24,
+    "florescer_solar"
+   ],
+   [
+    28,
+    "lanca_cerne"
+   ]
+  ],
+  "silvanteon": [
+   [
+    1,
+    "bala_ar"
+   ],
+   [
+    1,
+    "chicote_raiz"
+   ],
+   [
+    1,
+    "corrente_ofuscante"
+   ],
+   [
+    1,
+    "espinhos_leque"
+   ],
+   [
+    1,
+    "feixe_esporos"
+   ],
+   [
+    1,
+    "folha_ligeira"
+   ],
+   [
+    1,
+    "lamina_vento"
+   ],
+   [
+    1,
+    "semente_bala"
+   ],
+   [
+    1,
+    "tapete_urtigas"
+   ],
+   [
+    2,
+    "golpe_duplo"
+   ],
+   [
+    4,
+    "raiz_sugadora"
+   ],
+   [
+    8,
+    "contragolpe"
+   ],
+   [
+    10,
+    "chuva_petalas"
+   ],
+   [
+    13,
+    "seiva_teimosa"
+   ],
+   [
+    14,
+    "sopro_ladrao"
+   ],
+   [
+    16,
+    "tronco_desabado"
+   ],
+   [
+    18,
+    "colisao_total"
+   ],
+   [
+    20,
+    "florescer_solar"
+   ],
+   [
+    24,
+    "lanca_cerne"
+   ],
+   [
+    26,
+    "mergulho_celeste"
+   ]
+  ],
+  "basaltor": [
+   [
+    1,
+    "avalanche"
+   ],
+   [
+    1,
+    "esmagar"
+   ],
+   [
+    1,
+    "feixe_quartzo"
+   ],
+   [
+    1,
+    "pedra_lancada"
+   ],
+   [
+    1,
+    "seixo_rapido"
+   ],
+   [
+    2,
+    "saraivada_cascalho"
+   ],
+   [
+    5,
+    "tremor_raso"
+   ],
+   [
+    6,
+    "golpe_duplo"
+   ],
+   [
+    8,
+    "geodo_faminto"
+   ],
+   [
+    11,
+    "punho_granito"
+   ],
+   [
+    12,
+    "contragolpe"
+   ],
+   [
+    17,
+    "estilhaco_revidante"
+   ],
+   [
+    20,
+    "ariete_rocha"
+   ],
+   [
+    22,
+    "colisao_total"
+   ],
+   [
+    24,
+    "nucleo_montanha"
+   ],
+   [
+    28,
+    "coluna_obsidiana"
+   ]
+  ],
+  "monturrak": [
+   [
+    1,
+    "avalanche"
+   ],
+   [
+    1,
+    "bolota_lama"
+   ],
+   [
+    1,
+    "feixe_quartzo"
+   ],
+   [
+    1,
+    "lama_toxica"
+   ],
+   [
+    1,
+    "pedra_lancada"
+   ],
+   [
+    1,
+    "saraivada_cascalho"
+   ],
+   [
+    1,
+    "seixo_rapido"
+   ],
+   [
+    1,
+    "tremor_raso"
+   ],
+   [
+    2,
+    "golpe_duplo"
+   ],
+   [
+    4,
+    "geodo_faminto"
+   ],
+   [
+    7,
+    "punho_granito"
+   ],
+   [
+    8,
+    "contragolpe"
+   ],
+   [
+    13,
+    "estilhaco_revidante"
+   ],
+   [
+    14,
+    "sanguessuga"
+   ],
+   [
+    16,
+    "ariete_rocha"
+   ],
+   [
+    18,
+    "colisao_total"
+   ],
+   [
+    20,
+    "nucleo_montanha"
+   ],
+   [
+    22,
+    "chuva_acida"
+   ],
+   [
+    24,
+    "coluna_obsidiana"
+   ],
+   [
+    26,
+    "desabamento_mangue"
+   ]
+  ],
+  "zefireon": [
+   [
+    1,
+    "bala_ar"
+   ],
+   [
+    1,
+    "brisa_cortante"
+   ],
+   [
+    1,
+    "corrente_ofuscante"
+   ],
+   [
+    1,
+    "lamina_vento"
+   ],
+   [
+    1,
+    "rasante"
+   ],
+   [
+    2,
+    "lufadas_gemeas"
+   ],
+   [
+    5,
+    "vortice_rasteiro"
+   ],
+   [
+    6,
+    "golpe_duplo"
+   ],
+   [
+    8,
+    "sopro_ladrao"
+   ],
+   [
+    11,
+    "asa_afiada"
+   ],
+   [
+    12,
+    "contragolpe"
+   ],
+   [
+    17,
+    "rodamoinho_teimoso"
+   ],
+   [
+    20,
+    "mergulho_celeste"
+   ],
+   [
+    22,
+    "colisao_total"
+   ],
+   [
+    24,
+    "tufao_acumulado"
+   ],
+   [
+    28,
+    "corte_horizonte"
+   ]
+  ],
+  "ciclonarca": [
+   [
+    1,
+    "bala_ar"
+   ],
+   [
+    1,
+    "bolha_saltitante"
+   ],
+   [
+    1,
+    "brisa_cortante"
+   ],
+   [
+    1,
+    "corrente_ofuscante"
+   ],
+   [
+    1,
+    "jato_marinho"
+   ],
+   [
+    1,
+    "lamina_vento"
+   ],
+   [
+    1,
+    "lufadas_gemeas"
+   ],
+   [
+    1,
+    "vortice_rasteiro"
+   ],
+   [
+    2,
+    "golpe_duplo"
+   ],
+   [
+    4,
+    "sopro_ladrao"
+   ],
+   [
+    7,
+    "asa_afiada"
+   ],
+   [
+    8,
+    "contragolpe"
+   ],
+   [
+    13,
+    "rodamoinho_teimoso"
+   ],
+   [
+    14,
+    "fonte_sedenta"
+   ],
+   [
+    16,
+    "mergulho_celeste"
+   ],
+   [
+    18,
+    "colisao_total"
+   ],
+   [
+    20,
+    "tufao_acumulado"
+   ],
+   [
+    22,
+    "chuva_perolas"
+   ],
+   [
+    24,
+    "corte_horizonte"
+   ],
+   [
+    26,
+    "martelo_onda"
+   ]
+  ],
+  "gelirao": [
+   [
+    1,
+    "bola_neve"
+   ],
+   [
+    1,
+    "floco_veloz"
+   ],
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "sopro_gelido"
+   ],
+   [
+    2,
+    "granizo_duplo"
+   ],
+   [
+    5,
+    "geada_rasteira"
+   ],
+   [
+    6,
+    "golpe_duplo"
+   ],
+   [
+    8,
+    "cristal_sedento"
+   ],
+   [
+    11,
+    "presas_gelo"
+   ],
+   [
+    12,
+    "contragolpe"
+   ],
+   [
+    14,
+    "nevasca_afiada"
+   ],
+   [
+    17,
+    "gelo_revidante"
+   ],
+   [
+    20,
+    "iceberg_desabado"
+   ],
+   [
+    22,
+    "colisao_total"
+   ],
+   [
+    24,
+    "zero_absoluto"
+   ],
+   [
+    28,
+    "lanca_boreal"
+   ]
+  ],
+  "nevascor": [
+   [
+    1,
+    "bala_ar"
+   ],
+   [
+    1,
+    "bola_neve"
+   ],
+   [
+    1,
+    "corrente_ofuscante"
+   ],
+   [
+    1,
+    "floco_veloz"
+   ],
+   [
+    1,
+    "geada_rasteira"
+   ],
+   [
+    1,
+    "granizo_duplo"
+   ],
+   [
+    1,
+    "lamina_vento"
+   ],
+   [
+    1,
+    "sopro_gelido"
+   ],
+   [
+    2,
+    "golpe_duplo"
+   ],
+   [
+    4,
+    "cristal_sedento"
+   ],
+   [
+    7,
+    "presas_gelo"
+   ],
+   [
+    8,
+    "contragolpe"
+   ],
+   [
+    10,
+    "nevasca_afiada"
+   ],
+   [
+    13,
+    "gelo_revidante"
+   ],
+   [
+    14,
+    "sopro_ladrao"
+   ],
+   [
+    16,
+    "iceberg_desabado"
+   ],
+   [
+    18,
+    "colisao_total"
+   ],
+   [
+    20,
+    "zero_absoluto"
+   ],
+   [
+    24,
+    "lanca_boreal"
+   ],
+   [
+    26,
+    "mergulho_celeste"
+   ]
+  ],
+  "lodrasco": [
+   [
+    1,
+    "bolota_lama"
+   ],
+   [
+    1,
+    "lama_toxica"
+   ],
+   [
+    1,
+    "lodo_ligeiro"
+   ],
+   [
+    1,
+    "mordida"
+   ],
+   [
+    2,
+    "bolhas_acidas"
+   ],
+   [
+    5,
+    "atoleiro"
+   ],
+   [
+    6,
+    "golpe_duplo"
+   ],
+   [
+    8,
+    "sanguessuga"
+   ],
+   [
+    11,
+    "mandibula_brejo"
+   ],
+   [
+    12,
+    "contragolpe"
+   ],
+   [
+    14,
+    "chuva_acida"
+   ],
+   [
+    17,
+    "raiva_charco"
+   ],
+   [
+    20,
+    "desabamento_mangue"
+   ],
+   [
+    22,
+    "colisao_total"
+   ],
+   [
+    24,
+    "miasma_concentrado"
+   ],
+   [
+    28,
+    "lanca_turfa"
+   ]
+  ],
+  "mangrakor": [
+   [
+    1,
+    "atoleiro"
+   ],
+   [
+    1,
+    "bolhas_acidas"
+   ],
+   [
+    1,
+    "bolota_lama"
+   ],
+   [
+    1,
+    "chicote_raiz"
+   ],
+   [
+    1,
+    "feixe_esporos"
+   ],
+   [
+    1,
+    "lama_toxica"
+   ],
+   [
+    1,
+    "lodo_ligeiro"
+   ],
+   [
+    1,
+    "semente_bala"
+   ],
+   [
+    2,
+    "golpe_duplo"
+   ],
+   [
+    4,
+    "sanguessuga"
+   ],
+   [
+    7,
+    "mandibula_brejo"
+   ],
+   [
+    8,
+    "contragolpe"
+   ],
+   [
+    10,
+    "chuva_acida"
+   ],
+   [
+    13,
+    "raiva_charco"
+   ],
+   [
+    14,
+    "raiz_sugadora"
+   ],
+   [
+    16,
+    "desabamento_mangue"
+   ],
+   [
+    18,
+    "colisao_total"
+   ],
+   [
+    20,
+    "miasma_concentrado"
+   ],
+   [
+    22,
+    "chuva_petalas"
+   ],
+   [
+    24,
+    "lanca_turfa"
+   ],
+   [
+    26,
+    "tronco_desabado"
+   ]
+  ]
+ },
+ "aceita": {
+  "brasalim": [
+   "fogo",
+   "neutro",
+   "pedra"
+  ],
+  "marevoa": [
+   "agua",
+   "neutro",
+   "neve"
+  ],
+  "ramagal": [
+   "floresta",
+   "neutro",
+   "pantano"
+  ],
+  "granitor": [
+   "pedra",
+   "neutro",
+   "fogo"
+  ],
+  "ventrilho": [
+   "vento",
+   "neutro",
+   "agua"
+  ],
+  "gelino": [
+   "neve",
+   "neutro",
+   "agua"
+  ],
+  "lodrako": [
+   "pantano",
+   "neutro",
+   "floresta"
+  ],
+  "fumarel": [
+   "fogo",
+   "vento",
+   "neutro",
+   "pedra"
+  ],
+  "brasarion": [
+   "fogo",
+   "neutro",
+   "pedra"
+  ],
+  "brasoberano": [
+   "fogo",
+   "pedra",
+   "neutro"
+  ],
+  "ondaris": [
+   "agua",
+   "neutro",
+   "neve"
+  ],
+  "glaciomar": [
+   "agua",
+   "neve",
+   "neutro"
+  ],
+  "bosquerval": [
+   "floresta",
+   "neutro",
+   "pantano"
+  ],
+  "silvanteon": [
+   "floresta",
+   "vento",
+   "neutro",
+   "pantano"
+  ],
+  "basaltor": [
+   "pedra",
+   "neutro",
+   "fogo"
+  ],
+  "monturrak": [
+   "pedra",
+   "pantano",
+   "neutro",
+   "fogo"
+  ],
+  "zefireon": [
+   "vento",
+   "neutro",
+   "agua"
+  ],
+  "ciclonarca": [
+   "vento",
+   "agua",
+   "neutro"
+  ],
+  "gelirao": [
+   "neve",
+   "neutro",
+   "agua"
+  ],
+  "nevascor": [
+   "neve",
+   "vento",
+   "neutro",
+   "agua"
+  ],
+  "lodrasco": [
+   "pantano",
+   "neutro",
+   "floresta"
+  ],
+  "mangrakor": [
+   "pantano",
+   "floresta",
+   "neutro"
+  ]
+ }
+}

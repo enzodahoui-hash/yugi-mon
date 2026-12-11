@@ -22,7 +22,7 @@
       "giver": "ozne",
       "texto": "Um mago precisa de um time. Tenha 3 Místicos e vença 5 batalhas.",
       "objetivo": {"tipo": "vencer", "quantidade": 5},
-      "recompensa": {"aco_negro": 150, "itens": {"selo_prata": 3, "po_arcano": 800}, "cartas": {"fusao": 1}, "xp_mago": 300},
+      "recompensa": {"aco_negro": 150, "itens": {"selo_prata": 3, "po_arcano": 800, "pergaminho_golpe_duplo": 1}, "cartas": {"fusao": 1}, "xp_mago": 300},
       "proxima": "m04_coleta"
     },
     "m04_coleta": {
@@ -38,7 +38,7 @@
       "giver": "ozne",
       "texto": "Chegue ao nível de mago 5. Dizem que o portão a leste reage à força dos magos…",
       "objetivo": {"tipo": "nivel_mago", "quantidade": 5},
-      "recompensa": {"aco_negro": 300, "essencia_arcana": 5, "xp_mago": 0},
+      "recompensa": {"aco_negro": 300, "essencia_arcana": 10, "itens": {"cristal_reaprender": 1}, "xp_mago": 0},
       "proxima": ""
     }
   },

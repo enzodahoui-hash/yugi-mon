@@ -11,8 +11,8 @@
   "drops": {
     "branca":   {"pocao": 0.010, "reviver": 0.003, "fragmento_minerio": 0.020},
     "verde":    {"pocao": 0.015, "reviver": 0.005, "fragmento_minerio": 0.030, "pedra_elemento": 0.002},
-    "azul":     {"pocao": 0.020, "reviver": 0.008, "fragmento_minerio": 0.040, "pedra_elemento": 0.005, "selo_prata": 0.004},
-    "vermelha": {"pocao": 0.025, "reviver": 0.012, "fragmento_minerio": 0.050, "pedra_elemento": 0.010, "selo_prata": 0.008, "pedra_universal": 0.0008, "carta_aleatoria": 0.004, "carta_suprema": 0.0006},
-    "amarela":  {"pocao": 0.030, "reviver": 0.015, "fragmento_minerio": 0.060, "pedra_elemento": 0.015, "selo_ouro": 0.004, "pedra_universal": 0.0020, "carta_aleatoria": 0.008, "carta_suprema": 0.0015}
+    "azul":     {"pocao": 0.020, "reviver": 0.008, "fragmento_minerio": 0.040, "pedra_elemento": 0.005, "selo_prata": 0.004, "cristal_reaprender": 0.003},
+    "vermelha": {"pocao": 0.025, "reviver": 0.012, "fragmento_minerio": 0.050, "pedra_elemento": 0.010, "selo_prata": 0.008, "pedra_universal": 0.0008, "carta_aleatoria": 0.004, "carta_suprema": 0.0006, "cristal_reaprender": 0.005},
+    "amarela":  {"pocao": 0.030, "reviver": 0.015, "fragmento_minerio": 0.060, "pedra_elemento": 0.015, "selo_ouro": 0.004, "pedra_universal": 0.0020, "carta_aleatoria": 0.008, "carta_suprema": 0.0015, "cristal_reaprender": 0.008}
   }
 }
