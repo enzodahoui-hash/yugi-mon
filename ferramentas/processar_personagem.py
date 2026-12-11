@@ -523,16 +523,36 @@ def cmd_mapa(img, id_, qw, qh, cores, altura=None, colunas=3, usar=(0, 1, 2)):
     salvar_com_pele(folha, os.path.join(PASTA_MAPA, f"{id_}.png"))
 
 
-def cmd_mapa_auto(img, id_, qw, qh, cores, altura=None, perfil="esquerda", quadros_perfil=None):
+def apagar_grade(im):
+    """Pinta de verde as linhas retas de grade (colunas/linhas quase inteiras sem verde)."""
+    im = im.convert("RGB")
+    w, h = im.size
+    px = im.load()
+    verde = lambda p: p[1] > 150 and p[1] - max(p[0], p[2]) > 80
+    for x in range(w):
+        if sum(1 for y in range(0, h, 4) if not verde(px[x, y])) > 0.97 * (h / 4):
+            for y in range(h):
+                px[x, y] = (0, 255, 0)
+    for y in range(h):
+        if sum(1 for x in range(0, w, 4) if not verde(px[x, y])) > 0.97 * (w / 4):
+            for x in range(w):
+                px[x, y] = (0, 255, 0)
+    return im
+
+
+def cmd_mapa_auto(img, id_, qw, qh, cores, altura=None, perfil="esquerda", quadros_perfil=None,
+                  linhas_folha=3, linha_perfil=1):
     """Sprites do mapa em qualquer arranjo: acha as figuras, agrupa em 3 linhas (frente,
     perfil, costas) e escolhe em cada linha o quadro parado e dois passos."""
-    im = remover_verde(limpar_aviso(Image.open(img)).convert("RGBA"))
+    im = remover_verde(apagar_grade(limpar_aviso(Image.open(img))).convert("RGBA"))
     caixas = figuras(im, area_min=0.004)
     caixas.sort(key=lambda c: (c[1] + c[3]) / 2)
     cys = [(c[1] + c[3]) / 2 for c in caixas]
-    saltos = sorted(range(1, len(cys)), key=lambda i: cys[i] - cys[i - 1])[-2:]
+    saltos = sorted(range(1, len(cys)), key=lambda i: cys[i] - cys[i - 1])[-(linhas_folha - 1):]
     cortes = [0] + sorted(saltos) + [len(caixas)]
-    linhas = [sorted(caixas[cortes[k]:cortes[k + 1]], key=lambda c: c[0]) for k in range(3)]
+    todas = [sorted(caixas[cortes[k]:cortes[k + 1]], key=lambda c: c[0]) for k in range(linhas_folha)]
+    # folhas de 4 linhas (frente, perfil, outro perfil, costas): usa frente, um perfil e costas
+    linhas = [todas[0], todas[linha_perfil], todas[-1]]
     print("figuras por linha:", [len(l) for l in linhas])
     cels = []
     for k, l in enumerate(linhas):
@@ -603,7 +623,8 @@ def main():
         qw, qh = (int(v) for v in opc.get("quadro", "32x48").split("x"))
         cmd_mapa_auto(img, id_, qw, qh, int(opc.get("cores", "24")),
                       float(opc["altura"]) if "altura" in opc else None, opc.get("perfil", "esquerda"),
-                      tuple(int(v) for v in opc["quadros-perfil"].split(",")) if "quadros-perfil" in opc else None)
+                      tuple(int(v) for v in opc["quadros-perfil"].split(",")) if "quadros-perfil" in opc else None,
+                      int(opc.get("linhas", "3")), int(opc.get("linha-perfil", "1")))
     elif modo == "retratos-auto":
         cmd_retratos_auto(img, id_, resto,
                           tuple(int(v) for v in opc["grade"].split("x")) if "grade" in opc else None)
