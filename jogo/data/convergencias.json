@@ -1,0 +1,2833 @@
+{
+ "_sobre": "Gerado por ferramentas/gerar_convergencias.py (edite o gerador, não este arquivo). Convergência: só com o medidor de sinergia cheio (100) e os 3 Místicos de pé; usa a vez de quem está agindo.",
+ "medidor": {
+  "por_acerto": 11,
+  "super_efetivo": 14,
+  "combo": 25,
+  "por_queda_aliada": 10
+ },
+ "rodadas_clima": 3,
+ "climas": {
+  "calor": {
+   "nome": "Calor",
+   "texto": "Golpes de Fogo +20%, de Neve −20%.",
+   "mais": "fogo",
+   "menos": "neve",
+   "valor": 0.2
+  },
+  "chuva": {
+   "nome": "Chuva",
+   "texto": "Golpes de Água +20%, de Fogo −20%.",
+   "mais": "agua",
+   "menos": "fogo",
+   "valor": 0.2
+  },
+  "floresta_viva": {
+   "nome": "Floresta viva",
+   "texto": "Místicos de Floresta curam 6% do HP por rodada.",
+   "cura_elemento": "floresta",
+   "valor": 0.06
+  },
+  "nevasca": {
+   "nome": "Nevasca",
+   "texto": "Golpes de Neve +10% e 12% de chance de congelar quem não é de Neve.",
+   "mais": "neve",
+   "valor": 0.1,
+   "congela": 0.12
+  },
+  "nevoa_toxica": {
+   "nome": "Névoa tóxica",
+   "texto": "Quem não é de Pântano perde 3% do HP por rodada.",
+   "dano_rodada": 0.03,
+   "imune": "pantano"
+  },
+  "ventania": {
+   "nome": "Ventania",
+   "texto": "Velocidade +15% para todos e golpes à distância +10%.",
+   "vel": 0.15,
+   "distancia": 0.1
+  },
+  "tempestade_areia": {
+   "nome": "Tempestade de areia",
+   "texto": "Golpes de Pedra +20%; quem não é de Pedra erra 10% dos golpes.",
+   "mais": "pedra",
+   "valor": 0.2,
+   "erro": 0.1,
+   "imune": "pedra"
+  }
+ },
+ "convergencias": [
+  {
+   "id": "conv_fogo_fogo_fogo",
+   "nome": "Sol Nascente",
+   "elementos": [
+    "fogo",
+    "fogo",
+    "fogo"
+   ],
+   "forma": "triplo",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo"
+   ],
+   "poder": 175,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.12,
+     "texto": "queima os inimigos"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": true,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_fogo_fogo",
+   "nome": "Inferno de espuma",
+   "elementos": [
+    "agua",
+    "fogo",
+    "fogo"
+   ],
+   "forma": "par",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo",
+    "agua"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.09,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "cura_time",
+     "valor": 0.08,
+     "texto": "cura o seu time"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, cura o seu time. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_floresta_fogo_fogo",
+   "nome": "Inferno de espinhos",
+   "elementos": [
+    "floresta",
+    "fogo",
+    "fogo"
+   ],
+   "forma": "par",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo",
+    "floresta"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.09,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.04,
+     "texto": "regeneração no seu time"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, regeneração no seu time. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_fogo_fogo_pedra",
+   "nome": "Inferno de rochas",
+   "elementos": [
+    "fogo",
+    "fogo",
+    "pedra"
+   ],
+   "forma": "par",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo",
+    "pedra"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.09,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.08,
+     "texto": "escudo no seu time"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, escudo no seu time. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_fogo_fogo_vento",
+   "nome": "Inferno de lâminas",
+   "elementos": [
+    "fogo",
+    "fogo",
+    "vento"
+   ],
+   "forma": "par",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo",
+    "vento"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.09,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, seu time age primeiro. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_fogo_fogo_neve",
+   "nome": "Inferno de cristais",
+   "elementos": [
+    "fogo",
+    "fogo",
+    "neve"
+   ],
+   "forma": "par",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo",
+    "neve"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.09,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "congelar",
+     "valor": 0.3,
+     "texto": "pode congelar os inimigos"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, pode congelar os inimigos. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_fogo_fogo_pantano",
+   "nome": "Inferno de lodo",
+   "elementos": [
+    "fogo",
+    "fogo",
+    "pantano"
+   ],
+   "forma": "par",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo",
+    "pantano"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.09,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.05,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, envenena os inimigos. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_agua_fogo",
+   "nome": "Maremoto de brasas",
+   "elementos": [
+    "agua",
+    "agua",
+    "fogo"
+   ],
+   "forma": "par",
+   "dominante": "agua",
+   "camadas": [
+    "fogo",
+    "agua"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.06,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "cura_time",
+     "valor": 0.12,
+     "texto": "cura o seu time"
+    }
+   ],
+   "clima": "chuva",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, cura o seu time. Deixa o clima Chuva por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_floresta_fogo",
+   "nome": "Aurora de maré e raiz",
+   "elementos": [
+    "agua",
+    "floresta",
+    "fogo"
+   ],
+   "forma": "trio",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo",
+    "agua",
+    "floresta"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.06,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "cura_time",
+     "valor": 0.08,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.04,
+     "texto": "regeneração no seu time"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, cura o seu time, regeneração no seu time. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_fogo_pedra",
+   "nome": "Aurora de maré e rocha",
+   "elementos": [
+    "agua",
+    "fogo",
+    "pedra"
+   ],
+   "forma": "trio",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo",
+    "agua",
+    "pedra"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.06,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "cura_time",
+     "valor": 0.08,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.08,
+     "texto": "escudo no seu time"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, cura o seu time, escudo no seu time. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_fogo_vento",
+   "nome": "Tempestade de Vapor",
+   "elementos": [
+    "agua",
+    "fogo",
+    "vento"
+   ],
+   "forma": "trio",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo",
+    "agua",
+    "vento"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.06,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "cura_time",
+     "valor": 0.08,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": true,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, cura o seu time, seu time age primeiro. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_fogo_neve",
+   "nome": "Aurora de maré e gelo",
+   "elementos": [
+    "agua",
+    "fogo",
+    "neve"
+   ],
+   "forma": "trio",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo",
+    "agua",
+    "neve"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.06,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "cura_time",
+     "valor": 0.08,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "congelar",
+     "valor": 0.3,
+     "texto": "pode congelar os inimigos"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, cura o seu time, pode congelar os inimigos. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_fogo_pantano",
+   "nome": "Aurora de maré e lodo",
+   "elementos": [
+    "agua",
+    "fogo",
+    "pantano"
+   ],
+   "forma": "trio",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo",
+    "agua",
+    "pantano"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.06,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "cura_time",
+     "valor": 0.08,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.05,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, cura o seu time, envenena os inimigos. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_floresta_floresta_fogo",
+   "nome": "Selva de brasas",
+   "elementos": [
+    "floresta",
+    "floresta",
+    "fogo"
+   ],
+   "forma": "par",
+   "dominante": "floresta",
+   "camadas": [
+    "fogo",
+    "floresta"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.06,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.06,
+     "texto": "regeneração no seu time"
+    }
+   ],
+   "clima": "floresta_viva",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, regeneração no seu time. Deixa o clima Floresta viva por 3 rodadas."
+  },
+  {
+   "id": "conv_floresta_fogo_pedra",
+   "nome": "Aurora de rocha e raiz",
+   "elementos": [
+    "floresta",
+    "fogo",
+    "pedra"
+   ],
+   "forma": "trio",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo",
+    "pedra",
+    "floresta"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.06,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.08,
+     "texto": "escudo no seu time"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.04,
+     "texto": "regeneração no seu time"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, escudo no seu time, regeneração no seu time. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_floresta_fogo_vento",
+   "nome": "Aurora de vento e raiz",
+   "elementos": [
+    "floresta",
+    "fogo",
+    "vento"
+   ],
+   "forma": "trio",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo",
+    "vento",
+    "floresta"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.06,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.04,
+     "texto": "regeneração no seu time"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, seu time age primeiro, regeneração no seu time. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_floresta_fogo_neve",
+   "nome": "Aurora de gelo e raiz",
+   "elementos": [
+    "floresta",
+    "fogo",
+    "neve"
+   ],
+   "forma": "trio",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo",
+    "neve",
+    "floresta"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.06,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "congelar",
+     "valor": 0.3,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.04,
+     "texto": "regeneração no seu time"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, pode congelar os inimigos, regeneração no seu time. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_floresta_fogo_pantano",
+   "nome": "Aurora de raiz e lodo",
+   "elementos": [
+    "floresta",
+    "fogo",
+    "pantano"
+   ],
+   "forma": "trio",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo",
+    "floresta",
+    "pantano"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.06,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.04,
+     "texto": "regeneração no seu time"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.05,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, regeneração no seu time, envenena os inimigos. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_fogo_pedra_pedra",
+   "nome": "Cordilheira de brasas",
+   "elementos": [
+    "fogo",
+    "pedra",
+    "pedra"
+   ],
+   "forma": "par",
+   "dominante": "pedra",
+   "camadas": [
+    "fogo",
+    "pedra"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.06,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.12,
+     "texto": "escudo no seu time"
+    }
+   ],
+   "clima": "tempestade_areia",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, escudo no seu time. Deixa o clima Tempestade de areia por 3 rodadas."
+  },
+  {
+   "id": "conv_fogo_pedra_vento",
+   "nome": "Erupção Celeste",
+   "elementos": [
+    "fogo",
+    "pedra",
+    "vento"
+   ],
+   "forma": "trio",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo",
+    "vento",
+    "pedra"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.06,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.08,
+     "texto": "escudo no seu time"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": true,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, seu time age primeiro, escudo no seu time. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_fogo_neve_pedra",
+   "nome": "Aurora de gelo e rocha",
+   "elementos": [
+    "fogo",
+    "neve",
+    "pedra"
+   ],
+   "forma": "trio",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo",
+    "neve",
+    "pedra"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.06,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "congelar",
+     "valor": 0.3,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.08,
+     "texto": "escudo no seu time"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, pode congelar os inimigos, escudo no seu time. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_fogo_pantano_pedra",
+   "nome": "Aurora de rocha e lodo",
+   "elementos": [
+    "fogo",
+    "pantano",
+    "pedra"
+   ],
+   "forma": "trio",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo",
+    "pedra",
+    "pantano"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.06,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.08,
+     "texto": "escudo no seu time"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.05,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, escudo no seu time, envenena os inimigos. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_fogo_vento_vento",
+   "nome": "Ciclone de brasas",
+   "elementos": [
+    "fogo",
+    "vento",
+    "vento"
+   ],
+   "forma": "par",
+   "dominante": "vento",
+   "camadas": [
+    "fogo",
+    "vento"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.06,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    }
+   ],
+   "clima": "ventania",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, seu time age primeiro. Deixa o clima Ventania por 3 rodadas."
+  },
+  {
+   "id": "conv_fogo_neve_vento",
+   "nome": "Aurora de gelo e vento",
+   "elementos": [
+    "fogo",
+    "neve",
+    "vento"
+   ],
+   "forma": "trio",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo",
+    "neve",
+    "vento"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.06,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "congelar",
+     "valor": 0.3,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, pode congelar os inimigos, seu time age primeiro. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_fogo_pantano_vento",
+   "nome": "Aurora de vento e lodo",
+   "elementos": [
+    "fogo",
+    "pantano",
+    "vento"
+   ],
+   "forma": "trio",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo",
+    "vento",
+    "pantano"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.06,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.05,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, seu time age primeiro, envenena os inimigos. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_fogo_neve_neve",
+   "nome": "Geleira de brasas",
+   "elementos": [
+    "fogo",
+    "neve",
+    "neve"
+   ],
+   "forma": "par",
+   "dominante": "neve",
+   "camadas": [
+    "fogo",
+    "neve"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.06,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "congelar",
+     "valor": 0.45,
+     "texto": "pode congelar os inimigos"
+    }
+   ],
+   "clima": "nevasca",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, pode congelar os inimigos. Deixa o clima Nevasca por 3 rodadas."
+  },
+  {
+   "id": "conv_fogo_neve_pantano",
+   "nome": "Aurora de gelo e lodo",
+   "elementos": [
+    "fogo",
+    "neve",
+    "pantano"
+   ],
+   "forma": "trio",
+   "dominante": "fogo",
+   "camadas": [
+    "fogo",
+    "neve",
+    "pantano"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.06,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "congelar",
+     "valor": 0.3,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.05,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "calor",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, pode congelar os inimigos, envenena os inimigos. Deixa o clima Calor por 3 rodadas."
+  },
+  {
+   "id": "conv_fogo_pantano_pantano",
+   "nome": "Lamaçal de brasas",
+   "elementos": [
+    "fogo",
+    "pantano",
+    "pantano"
+   ],
+   "forma": "par",
+   "dominante": "pantano",
+   "camadas": [
+    "fogo",
+    "pantano"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "queimadura",
+     "valor": 0.06,
+     "texto": "queima os inimigos"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.075,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "nevoa_toxica",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: queima os inimigos, envenena os inimigos. Deixa o clima Névoa tóxica por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_agua_agua",
+   "nome": "Dilúvio Primordial",
+   "elementos": [
+    "agua",
+    "agua",
+    "agua"
+   ],
+   "forma": "triplo",
+   "dominante": "agua",
+   "camadas": [
+    "agua"
+   ],
+   "poder": 175,
+   "efeitos": [
+    {
+     "tipo": "cura_time",
+     "valor": 0.16,
+     "texto": "cura o seu time"
+    }
+   ],
+   "clima": "chuva",
+   "assinatura": true,
+   "texto": "Os 3 Místicos juntam o poder: cura o seu time. Deixa o clima Chuva por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_agua_floresta",
+   "nome": "Maremoto de espinhos",
+   "elementos": [
+    "agua",
+    "agua",
+    "floresta"
+   ],
+   "forma": "par",
+   "dominante": "agua",
+   "camadas": [
+    "agua",
+    "floresta"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "cura_time",
+     "valor": 0.12,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.04,
+     "texto": "regeneração no seu time"
+    }
+   ],
+   "clima": "chuva",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: cura o seu time, regeneração no seu time. Deixa o clima Chuva por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_agua_pedra",
+   "nome": "Maremoto de rochas",
+   "elementos": [
+    "agua",
+    "agua",
+    "pedra"
+   ],
+   "forma": "par",
+   "dominante": "agua",
+   "camadas": [
+    "agua",
+    "pedra"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "cura_time",
+     "valor": 0.12,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.08,
+     "texto": "escudo no seu time"
+    }
+   ],
+   "clima": "chuva",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: cura o seu time, escudo no seu time. Deixa o clima Chuva por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_agua_vento",
+   "nome": "Maremoto de lâminas",
+   "elementos": [
+    "agua",
+    "agua",
+    "vento"
+   ],
+   "forma": "par",
+   "dominante": "agua",
+   "camadas": [
+    "agua",
+    "vento"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "cura_time",
+     "valor": 0.12,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    }
+   ],
+   "clima": "chuva",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: cura o seu time, seu time age primeiro. Deixa o clima Chuva por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_agua_neve",
+   "nome": "Maremoto de cristais",
+   "elementos": [
+    "agua",
+    "agua",
+    "neve"
+   ],
+   "forma": "par",
+   "dominante": "agua",
+   "camadas": [
+    "agua",
+    "neve"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "cura_time",
+     "valor": 0.12,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "congelar",
+     "valor": 0.3,
+     "texto": "pode congelar os inimigos"
+    }
+   ],
+   "clima": "chuva",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: cura o seu time, pode congelar os inimigos. Deixa o clima Chuva por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_agua_pantano",
+   "nome": "Maremoto de lodo",
+   "elementos": [
+    "agua",
+    "agua",
+    "pantano"
+   ],
+   "forma": "par",
+   "dominante": "agua",
+   "camadas": [
+    "agua",
+    "pantano"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "cura_time",
+     "valor": 0.12,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.05,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "chuva",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: cura o seu time, envenena os inimigos. Deixa o clima Chuva por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_floresta_floresta",
+   "nome": "Selva de espuma",
+   "elementos": [
+    "agua",
+    "floresta",
+    "floresta"
+   ],
+   "forma": "par",
+   "dominante": "floresta",
+   "camadas": [
+    "agua",
+    "floresta"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "cura_time",
+     "valor": 0.08,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.06,
+     "texto": "regeneração no seu time"
+    }
+   ],
+   "clima": "floresta_viva",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: cura o seu time, regeneração no seu time. Deixa o clima Floresta viva por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_floresta_pedra",
+   "nome": "Maré de rocha e raiz",
+   "elementos": [
+    "agua",
+    "floresta",
+    "pedra"
+   ],
+   "forma": "trio",
+   "dominante": "agua",
+   "camadas": [
+    "agua",
+    "pedra",
+    "floresta"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "cura_time",
+     "valor": 0.08,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.08,
+     "texto": "escudo no seu time"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.04,
+     "texto": "regeneração no seu time"
+    }
+   ],
+   "clima": "chuva",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: cura o seu time, escudo no seu time, regeneração no seu time. Deixa o clima Chuva por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_floresta_vento",
+   "nome": "Maré de vento e raiz",
+   "elementos": [
+    "agua",
+    "floresta",
+    "vento"
+   ],
+   "forma": "trio",
+   "dominante": "agua",
+   "camadas": [
+    "agua",
+    "vento",
+    "floresta"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "cura_time",
+     "valor": 0.08,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.04,
+     "texto": "regeneração no seu time"
+    }
+   ],
+   "clima": "chuva",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: cura o seu time, seu time age primeiro, regeneração no seu time. Deixa o clima Chuva por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_floresta_neve",
+   "nome": "Primavera Congelada",
+   "elementos": [
+    "agua",
+    "floresta",
+    "neve"
+   ],
+   "forma": "trio",
+   "dominante": "agua",
+   "camadas": [
+    "agua",
+    "neve",
+    "floresta"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "cura_time",
+     "valor": 0.08,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "congelar",
+     "valor": 0.3,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.04,
+     "texto": "regeneração no seu time"
+    }
+   ],
+   "clima": "chuva",
+   "assinatura": true,
+   "texto": "Os 3 Místicos juntam o poder: cura o seu time, pode congelar os inimigos, regeneração no seu time. Deixa o clima Chuva por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_floresta_pantano",
+   "nome": "Maré de raiz e lodo",
+   "elementos": [
+    "agua",
+    "floresta",
+    "pantano"
+   ],
+   "forma": "trio",
+   "dominante": "agua",
+   "camadas": [
+    "agua",
+    "floresta",
+    "pantano"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "cura_time",
+     "valor": 0.08,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.04,
+     "texto": "regeneração no seu time"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.05,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "chuva",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: cura o seu time, regeneração no seu time, envenena os inimigos. Deixa o clima Chuva por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_pedra_pedra",
+   "nome": "Cordilheira de espuma",
+   "elementos": [
+    "agua",
+    "pedra",
+    "pedra"
+   ],
+   "forma": "par",
+   "dominante": "pedra",
+   "camadas": [
+    "agua",
+    "pedra"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "cura_time",
+     "valor": 0.08,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.12,
+     "texto": "escudo no seu time"
+    }
+   ],
+   "clima": "tempestade_areia",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: cura o seu time, escudo no seu time. Deixa o clima Tempestade de areia por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_pedra_vento",
+   "nome": "Maré de vento e rocha",
+   "elementos": [
+    "agua",
+    "pedra",
+    "vento"
+   ],
+   "forma": "trio",
+   "dominante": "agua",
+   "camadas": [
+    "agua",
+    "vento",
+    "pedra"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "cura_time",
+     "valor": 0.08,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.08,
+     "texto": "escudo no seu time"
+    }
+   ],
+   "clima": "chuva",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: cura o seu time, seu time age primeiro, escudo no seu time. Deixa o clima Chuva por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_neve_pedra",
+   "nome": "Maré de gelo e rocha",
+   "elementos": [
+    "agua",
+    "neve",
+    "pedra"
+   ],
+   "forma": "trio",
+   "dominante": "agua",
+   "camadas": [
+    "agua",
+    "neve",
+    "pedra"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "cura_time",
+     "valor": 0.08,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "congelar",
+     "valor": 0.3,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.08,
+     "texto": "escudo no seu time"
+    }
+   ],
+   "clima": "chuva",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: cura o seu time, pode congelar os inimigos, escudo no seu time. Deixa o clima Chuva por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_pantano_pedra",
+   "nome": "Maré de rocha e lodo",
+   "elementos": [
+    "agua",
+    "pantano",
+    "pedra"
+   ],
+   "forma": "trio",
+   "dominante": "agua",
+   "camadas": [
+    "agua",
+    "pedra",
+    "pantano"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "cura_time",
+     "valor": 0.08,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.08,
+     "texto": "escudo no seu time"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.05,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "chuva",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: cura o seu time, escudo no seu time, envenena os inimigos. Deixa o clima Chuva por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_vento_vento",
+   "nome": "Ciclone de espuma",
+   "elementos": [
+    "agua",
+    "vento",
+    "vento"
+   ],
+   "forma": "par",
+   "dominante": "vento",
+   "camadas": [
+    "agua",
+    "vento"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "cura_time",
+     "valor": 0.08,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    }
+   ],
+   "clima": "ventania",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: cura o seu time, seu time age primeiro. Deixa o clima Ventania por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_neve_vento",
+   "nome": "Inverno Eterno",
+   "elementos": [
+    "agua",
+    "neve",
+    "vento"
+   ],
+   "forma": "trio",
+   "dominante": "agua",
+   "camadas": [
+    "agua",
+    "neve",
+    "vento"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "cura_time",
+     "valor": 0.08,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "congelar",
+     "valor": 0.3,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    }
+   ],
+   "clima": "chuva",
+   "assinatura": true,
+   "texto": "Os 3 Místicos juntam o poder: cura o seu time, pode congelar os inimigos, seu time age primeiro. Deixa o clima Chuva por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_pantano_vento",
+   "nome": "Maré de vento e lodo",
+   "elementos": [
+    "agua",
+    "pantano",
+    "vento"
+   ],
+   "forma": "trio",
+   "dominante": "agua",
+   "camadas": [
+    "agua",
+    "vento",
+    "pantano"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "cura_time",
+     "valor": 0.08,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.05,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "chuva",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: cura o seu time, seu time age primeiro, envenena os inimigos. Deixa o clima Chuva por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_neve_neve",
+   "nome": "Geleira de espuma",
+   "elementos": [
+    "agua",
+    "neve",
+    "neve"
+   ],
+   "forma": "par",
+   "dominante": "neve",
+   "camadas": [
+    "agua",
+    "neve"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "cura_time",
+     "valor": 0.08,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "congelar",
+     "valor": 0.45,
+     "texto": "pode congelar os inimigos"
+    }
+   ],
+   "clima": "nevasca",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: cura o seu time, pode congelar os inimigos. Deixa o clima Nevasca por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_neve_pantano",
+   "nome": "Maré de gelo e lodo",
+   "elementos": [
+    "agua",
+    "neve",
+    "pantano"
+   ],
+   "forma": "trio",
+   "dominante": "agua",
+   "camadas": [
+    "agua",
+    "neve",
+    "pantano"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "cura_time",
+     "valor": 0.08,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "congelar",
+     "valor": 0.3,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.05,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "chuva",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: cura o seu time, pode congelar os inimigos, envenena os inimigos. Deixa o clima Chuva por 3 rodadas."
+  },
+  {
+   "id": "conv_agua_pantano_pantano",
+   "nome": "Lamaçal de espuma",
+   "elementos": [
+    "agua",
+    "pantano",
+    "pantano"
+   ],
+   "forma": "par",
+   "dominante": "pantano",
+   "camadas": [
+    "agua",
+    "pantano"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "cura_time",
+     "valor": 0.08,
+     "texto": "cura o seu time"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.075,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "nevoa_toxica",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: cura o seu time, envenena os inimigos. Deixa o clima Névoa tóxica por 3 rodadas."
+  },
+  {
+   "id": "conv_floresta_floresta_floresta",
+   "nome": "Floresta Ancestral",
+   "elementos": [
+    "floresta",
+    "floresta",
+    "floresta"
+   ],
+   "forma": "triplo",
+   "dominante": "floresta",
+   "camadas": [
+    "floresta"
+   ],
+   "poder": 175,
+   "efeitos": [
+    {
+     "tipo": "regen_time",
+     "valor": 0.08,
+     "texto": "regeneração no seu time"
+    }
+   ],
+   "clima": "floresta_viva",
+   "assinatura": true,
+   "texto": "Os 3 Místicos juntam o poder: regeneração no seu time. Deixa o clima Floresta viva por 3 rodadas."
+  },
+  {
+   "id": "conv_floresta_floresta_pedra",
+   "nome": "Selva de rochas",
+   "elementos": [
+    "floresta",
+    "floresta",
+    "pedra"
+   ],
+   "forma": "par",
+   "dominante": "floresta",
+   "camadas": [
+    "pedra",
+    "floresta"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "escudo_time",
+     "valor": 0.08,
+     "texto": "escudo no seu time"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.06,
+     "texto": "regeneração no seu time"
+    }
+   ],
+   "clima": "floresta_viva",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: escudo no seu time, regeneração no seu time. Deixa o clima Floresta viva por 3 rodadas."
+  },
+  {
+   "id": "conv_floresta_floresta_vento",
+   "nome": "Selva de lâminas",
+   "elementos": [
+    "floresta",
+    "floresta",
+    "vento"
+   ],
+   "forma": "par",
+   "dominante": "floresta",
+   "camadas": [
+    "vento",
+    "floresta"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.06,
+     "texto": "regeneração no seu time"
+    }
+   ],
+   "clima": "floresta_viva",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: seu time age primeiro, regeneração no seu time. Deixa o clima Floresta viva por 3 rodadas."
+  },
+  {
+   "id": "conv_floresta_floresta_neve",
+   "nome": "Selva de cristais",
+   "elementos": [
+    "floresta",
+    "floresta",
+    "neve"
+   ],
+   "forma": "par",
+   "dominante": "floresta",
+   "camadas": [
+    "neve",
+    "floresta"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "congelar",
+     "valor": 0.3,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.06,
+     "texto": "regeneração no seu time"
+    }
+   ],
+   "clima": "floresta_viva",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: pode congelar os inimigos, regeneração no seu time. Deixa o clima Floresta viva por 3 rodadas."
+  },
+  {
+   "id": "conv_floresta_floresta_pantano",
+   "nome": "Selva de lodo",
+   "elementos": [
+    "floresta",
+    "floresta",
+    "pantano"
+   ],
+   "forma": "par",
+   "dominante": "floresta",
+   "camadas": [
+    "floresta",
+    "pantano"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "regen_time",
+     "valor": 0.06,
+     "texto": "regeneração no seu time"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.05,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "floresta_viva",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: regeneração no seu time, envenena os inimigos. Deixa o clima Floresta viva por 3 rodadas."
+  },
+  {
+   "id": "conv_floresta_pedra_pedra",
+   "nome": "Cordilheira de espinhos",
+   "elementos": [
+    "floresta",
+    "pedra",
+    "pedra"
+   ],
+   "forma": "par",
+   "dominante": "pedra",
+   "camadas": [
+    "pedra",
+    "floresta"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "escudo_time",
+     "valor": 0.12,
+     "texto": "escudo no seu time"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.04,
+     "texto": "regeneração no seu time"
+    }
+   ],
+   "clima": "tempestade_areia",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: escudo no seu time, regeneração no seu time. Deixa o clima Tempestade de areia por 3 rodadas."
+  },
+  {
+   "id": "conv_floresta_pedra_vento",
+   "nome": "Espiral de rocha e raiz",
+   "elementos": [
+    "floresta",
+    "pedra",
+    "vento"
+   ],
+   "forma": "trio",
+   "dominante": "vento",
+   "camadas": [
+    "vento",
+    "pedra",
+    "floresta"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.08,
+     "texto": "escudo no seu time"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.04,
+     "texto": "regeneração no seu time"
+    }
+   ],
+   "clima": "ventania",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: seu time age primeiro, escudo no seu time, regeneração no seu time. Deixa o clima Ventania por 3 rodadas."
+  },
+  {
+   "id": "conv_floresta_neve_pedra",
+   "nome": "Prisma de rocha e raiz",
+   "elementos": [
+    "floresta",
+    "neve",
+    "pedra"
+   ],
+   "forma": "trio",
+   "dominante": "neve",
+   "camadas": [
+    "neve",
+    "pedra",
+    "floresta"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "congelar",
+     "valor": 0.3,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.08,
+     "texto": "escudo no seu time"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.04,
+     "texto": "regeneração no seu time"
+    }
+   ],
+   "clima": "nevasca",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: pode congelar os inimigos, escudo no seu time, regeneração no seu time. Deixa o clima Nevasca por 3 rodadas."
+  },
+  {
+   "id": "conv_floresta_pantano_pedra",
+   "nome": "Despertar da Terra",
+   "elementos": [
+    "floresta",
+    "pantano",
+    "pedra"
+   ],
+   "forma": "trio",
+   "dominante": "pedra",
+   "camadas": [
+    "pedra",
+    "floresta",
+    "pantano"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "escudo_time",
+     "valor": 0.08,
+     "texto": "escudo no seu time"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.04,
+     "texto": "regeneração no seu time"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.05,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "tempestade_areia",
+   "assinatura": true,
+   "texto": "Os 3 Místicos juntam o poder: escudo no seu time, regeneração no seu time, envenena os inimigos. Deixa o clima Tempestade de areia por 3 rodadas."
+  },
+  {
+   "id": "conv_floresta_vento_vento",
+   "nome": "Ciclone de espinhos",
+   "elementos": [
+    "floresta",
+    "vento",
+    "vento"
+   ],
+   "forma": "par",
+   "dominante": "vento",
+   "camadas": [
+    "vento",
+    "floresta"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.04,
+     "texto": "regeneração no seu time"
+    }
+   ],
+   "clima": "ventania",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: seu time age primeiro, regeneração no seu time. Deixa o clima Ventania por 3 rodadas."
+  },
+  {
+   "id": "conv_floresta_neve_vento",
+   "nome": "Prisma de vento e raiz",
+   "elementos": [
+    "floresta",
+    "neve",
+    "vento"
+   ],
+   "forma": "trio",
+   "dominante": "neve",
+   "camadas": [
+    "neve",
+    "vento",
+    "floresta"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "congelar",
+     "valor": 0.3,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.04,
+     "texto": "regeneração no seu time"
+    }
+   ],
+   "clima": "nevasca",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: pode congelar os inimigos, seu time age primeiro, regeneração no seu time. Deixa o clima Nevasca por 3 rodadas."
+  },
+  {
+   "id": "conv_floresta_pantano_vento",
+   "nome": "Espiral de raiz e lodo",
+   "elementos": [
+    "floresta",
+    "pantano",
+    "vento"
+   ],
+   "forma": "trio",
+   "dominante": "vento",
+   "camadas": [
+    "vento",
+    "floresta",
+    "pantano"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.04,
+     "texto": "regeneração no seu time"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.05,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "ventania",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: seu time age primeiro, regeneração no seu time, envenena os inimigos. Deixa o clima Ventania por 3 rodadas."
+  },
+  {
+   "id": "conv_floresta_neve_neve",
+   "nome": "Geleira de espinhos",
+   "elementos": [
+    "floresta",
+    "neve",
+    "neve"
+   ],
+   "forma": "par",
+   "dominante": "neve",
+   "camadas": [
+    "neve",
+    "floresta"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "congelar",
+     "valor": 0.45,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.04,
+     "texto": "regeneração no seu time"
+    }
+   ],
+   "clima": "nevasca",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: pode congelar os inimigos, regeneração no seu time. Deixa o clima Nevasca por 3 rodadas."
+  },
+  {
+   "id": "conv_floresta_neve_pantano",
+   "nome": "Prisma de raiz e lodo",
+   "elementos": [
+    "floresta",
+    "neve",
+    "pantano"
+   ],
+   "forma": "trio",
+   "dominante": "neve",
+   "camadas": [
+    "neve",
+    "floresta",
+    "pantano"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "congelar",
+     "valor": 0.3,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "regen_time",
+     "valor": 0.04,
+     "texto": "regeneração no seu time"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.05,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "nevasca",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: pode congelar os inimigos, regeneração no seu time, envenena os inimigos. Deixa o clima Nevasca por 3 rodadas."
+  },
+  {
+   "id": "conv_floresta_pantano_pantano",
+   "nome": "Lamaçal de espinhos",
+   "elementos": [
+    "floresta",
+    "pantano",
+    "pantano"
+   ],
+   "forma": "par",
+   "dominante": "pantano",
+   "camadas": [
+    "floresta",
+    "pantano"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "regen_time",
+     "valor": 0.04,
+     "texto": "regeneração no seu time"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.075,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "nevoa_toxica",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: regeneração no seu time, envenena os inimigos. Deixa o clima Névoa tóxica por 3 rodadas."
+  },
+  {
+   "id": "conv_pedra_pedra_pedra",
+   "nome": "Coração da Montanha",
+   "elementos": [
+    "pedra",
+    "pedra",
+    "pedra"
+   ],
+   "forma": "triplo",
+   "dominante": "pedra",
+   "camadas": [
+    "pedra"
+   ],
+   "poder": 175,
+   "efeitos": [
+    {
+     "tipo": "escudo_time",
+     "valor": 0.16,
+     "texto": "escudo no seu time"
+    }
+   ],
+   "clima": "tempestade_areia",
+   "assinatura": true,
+   "texto": "Os 3 Místicos juntam o poder: escudo no seu time. Deixa o clima Tempestade de areia por 3 rodadas."
+  },
+  {
+   "id": "conv_pedra_pedra_vento",
+   "nome": "Cordilheira de lâminas",
+   "elementos": [
+    "pedra",
+    "pedra",
+    "vento"
+   ],
+   "forma": "par",
+   "dominante": "pedra",
+   "camadas": [
+    "vento",
+    "pedra"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.12,
+     "texto": "escudo no seu time"
+    }
+   ],
+   "clima": "tempestade_areia",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: seu time age primeiro, escudo no seu time. Deixa o clima Tempestade de areia por 3 rodadas."
+  },
+  {
+   "id": "conv_neve_pedra_pedra",
+   "nome": "Cordilheira de cristais",
+   "elementos": [
+    "neve",
+    "pedra",
+    "pedra"
+   ],
+   "forma": "par",
+   "dominante": "pedra",
+   "camadas": [
+    "neve",
+    "pedra"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "congelar",
+     "valor": 0.3,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.12,
+     "texto": "escudo no seu time"
+    }
+   ],
+   "clima": "tempestade_areia",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: pode congelar os inimigos, escudo no seu time. Deixa o clima Tempestade de areia por 3 rodadas."
+  },
+  {
+   "id": "conv_pantano_pedra_pedra",
+   "nome": "Cordilheira de lodo",
+   "elementos": [
+    "pantano",
+    "pedra",
+    "pedra"
+   ],
+   "forma": "par",
+   "dominante": "pedra",
+   "camadas": [
+    "pedra",
+    "pantano"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "escudo_time",
+     "valor": 0.12,
+     "texto": "escudo no seu time"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.05,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "tempestade_areia",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: escudo no seu time, envenena os inimigos. Deixa o clima Tempestade de areia por 3 rodadas."
+  },
+  {
+   "id": "conv_pedra_vento_vento",
+   "nome": "Ciclone de rochas",
+   "elementos": [
+    "pedra",
+    "vento",
+    "vento"
+   ],
+   "forma": "par",
+   "dominante": "vento",
+   "camadas": [
+    "vento",
+    "pedra"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.08,
+     "texto": "escudo no seu time"
+    }
+   ],
+   "clima": "ventania",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: seu time age primeiro, escudo no seu time. Deixa o clima Ventania por 3 rodadas."
+  },
+  {
+   "id": "conv_neve_pedra_vento",
+   "nome": "Prisma de vento e rocha",
+   "elementos": [
+    "neve",
+    "pedra",
+    "vento"
+   ],
+   "forma": "trio",
+   "dominante": "neve",
+   "camadas": [
+    "neve",
+    "vento",
+    "pedra"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "congelar",
+     "valor": 0.3,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.08,
+     "texto": "escudo no seu time"
+    }
+   ],
+   "clima": "nevasca",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: pode congelar os inimigos, seu time age primeiro, escudo no seu time. Deixa o clima Nevasca por 3 rodadas."
+  },
+  {
+   "id": "conv_pantano_pedra_vento",
+   "nome": "Espiral de rocha e lodo",
+   "elementos": [
+    "pantano",
+    "pedra",
+    "vento"
+   ],
+   "forma": "trio",
+   "dominante": "vento",
+   "camadas": [
+    "vento",
+    "pedra",
+    "pantano"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.08,
+     "texto": "escudo no seu time"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.05,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "ventania",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: seu time age primeiro, escudo no seu time, envenena os inimigos. Deixa o clima Ventania por 3 rodadas."
+  },
+  {
+   "id": "conv_neve_neve_pedra",
+   "nome": "Geleira de rochas",
+   "elementos": [
+    "neve",
+    "neve",
+    "pedra"
+   ],
+   "forma": "par",
+   "dominante": "neve",
+   "camadas": [
+    "neve",
+    "pedra"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "congelar",
+     "valor": 0.45,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.08,
+     "texto": "escudo no seu time"
+    }
+   ],
+   "clima": "nevasca",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: pode congelar os inimigos, escudo no seu time. Deixa o clima Nevasca por 3 rodadas."
+  },
+  {
+   "id": "conv_neve_pantano_pedra",
+   "nome": "Prisma de rocha e lodo",
+   "elementos": [
+    "neve",
+    "pantano",
+    "pedra"
+   ],
+   "forma": "trio",
+   "dominante": "neve",
+   "camadas": [
+    "neve",
+    "pedra",
+    "pantano"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "congelar",
+     "valor": 0.3,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "escudo_time",
+     "valor": 0.08,
+     "texto": "escudo no seu time"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.05,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "nevasca",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: pode congelar os inimigos, escudo no seu time, envenena os inimigos. Deixa o clima Nevasca por 3 rodadas."
+  },
+  {
+   "id": "conv_pantano_pantano_pedra",
+   "nome": "Lamaçal de rochas",
+   "elementos": [
+    "pantano",
+    "pantano",
+    "pedra"
+   ],
+   "forma": "par",
+   "dominante": "pantano",
+   "camadas": [
+    "pedra",
+    "pantano"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "escudo_time",
+     "valor": 0.08,
+     "texto": "escudo no seu time"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.075,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "nevoa_toxica",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: escudo no seu time, envenena os inimigos. Deixa o clima Névoa tóxica por 3 rodadas."
+  },
+  {
+   "id": "conv_vento_vento_vento",
+   "nome": "Olho do Furacão",
+   "elementos": [
+    "vento",
+    "vento",
+    "vento"
+   ],
+   "forma": "triplo",
+   "dominante": "vento",
+   "camadas": [
+    "vento"
+   ],
+   "poder": 175,
+   "efeitos": [
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    }
+   ],
+   "clima": "ventania",
+   "assinatura": true,
+   "texto": "Os 3 Místicos juntam o poder: seu time age primeiro. Deixa o clima Ventania por 3 rodadas."
+  },
+  {
+   "id": "conv_neve_vento_vento",
+   "nome": "Ciclone de cristais",
+   "elementos": [
+    "neve",
+    "vento",
+    "vento"
+   ],
+   "forma": "par",
+   "dominante": "vento",
+   "camadas": [
+    "neve",
+    "vento"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "congelar",
+     "valor": 0.3,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    }
+   ],
+   "clima": "ventania",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: pode congelar os inimigos, seu time age primeiro. Deixa o clima Ventania por 3 rodadas."
+  },
+  {
+   "id": "conv_pantano_vento_vento",
+   "nome": "Ciclone de lodo",
+   "elementos": [
+    "pantano",
+    "vento",
+    "vento"
+   ],
+   "forma": "par",
+   "dominante": "vento",
+   "camadas": [
+    "vento",
+    "pantano"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.05,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "ventania",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: seu time age primeiro, envenena os inimigos. Deixa o clima Ventania por 3 rodadas."
+  },
+  {
+   "id": "conv_neve_neve_vento",
+   "nome": "Geleira de lâminas",
+   "elementos": [
+    "neve",
+    "neve",
+    "vento"
+   ],
+   "forma": "par",
+   "dominante": "neve",
+   "camadas": [
+    "neve",
+    "vento"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "congelar",
+     "valor": 0.45,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    }
+   ],
+   "clima": "nevasca",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: pode congelar os inimigos, seu time age primeiro. Deixa o clima Nevasca por 3 rodadas."
+  },
+  {
+   "id": "conv_neve_pantano_vento",
+   "nome": "Prisma de vento e lodo",
+   "elementos": [
+    "neve",
+    "pantano",
+    "vento"
+   ],
+   "forma": "trio",
+   "dominante": "neve",
+   "camadas": [
+    "neve",
+    "vento",
+    "pantano"
+   ],
+   "poder": 140,
+   "efeitos": [
+    {
+     "tipo": "congelar",
+     "valor": 0.3,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.05,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "nevasca",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: pode congelar os inimigos, seu time age primeiro, envenena os inimigos. Deixa o clima Nevasca por 3 rodadas."
+  },
+  {
+   "id": "conv_pantano_pantano_vento",
+   "nome": "Lamaçal de lâminas",
+   "elementos": [
+    "pantano",
+    "pantano",
+    "vento"
+   ],
+   "forma": "par",
+   "dominante": "pantano",
+   "camadas": [
+    "vento",
+    "pantano"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "primeiro_time",
+     "valor": 1,
+     "texto": "seu time age primeiro"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.075,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "nevoa_toxica",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: seu time age primeiro, envenena os inimigos. Deixa o clima Névoa tóxica por 3 rodadas."
+  },
+  {
+   "id": "conv_neve_neve_neve",
+   "nome": "Inverno Absoluto",
+   "elementos": [
+    "neve",
+    "neve",
+    "neve"
+   ],
+   "forma": "triplo",
+   "dominante": "neve",
+   "camadas": [
+    "neve"
+   ],
+   "poder": 175,
+   "efeitos": [
+    {
+     "tipo": "congelar",
+     "valor": 0.6,
+     "texto": "pode congelar os inimigos"
+    }
+   ],
+   "clima": "nevasca",
+   "assinatura": true,
+   "texto": "Os 3 Místicos juntam o poder: pode congelar os inimigos. Deixa o clima Nevasca por 3 rodadas."
+  },
+  {
+   "id": "conv_neve_neve_pantano",
+   "nome": "Geleira de lodo",
+   "elementos": [
+    "neve",
+    "neve",
+    "pantano"
+   ],
+   "forma": "par",
+   "dominante": "neve",
+   "camadas": [
+    "neve",
+    "pantano"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "congelar",
+     "valor": 0.45,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.05,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "nevasca",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: pode congelar os inimigos, envenena os inimigos. Deixa o clima Nevasca por 3 rodadas."
+  },
+  {
+   "id": "conv_neve_pantano_pantano",
+   "nome": "Lamaçal de cristais",
+   "elementos": [
+    "neve",
+    "pantano",
+    "pantano"
+   ],
+   "forma": "par",
+   "dominante": "pantano",
+   "camadas": [
+    "neve",
+    "pantano"
+   ],
+   "poder": 150,
+   "efeitos": [
+    {
+     "tipo": "congelar",
+     "valor": 0.3,
+     "texto": "pode congelar os inimigos"
+    },
+    {
+     "tipo": "veneno",
+     "valor": 0.075,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "nevoa_toxica",
+   "assinatura": false,
+   "texto": "Os 3 Místicos juntam o poder: pode congelar os inimigos, envenena os inimigos. Deixa o clima Névoa tóxica por 3 rodadas."
+  },
+  {
+   "id": "conv_pantano_pantano_pantano",
+   "nome": "Brejo Abissal",
+   "elementos": [
+    "pantano",
+    "pantano",
+    "pantano"
+   ],
+   "forma": "triplo",
+   "dominante": "pantano",
+   "camadas": [
+    "pantano"
+   ],
+   "poder": 175,
+   "efeitos": [
+    {
+     "tipo": "veneno",
+     "valor": 0.1,
+     "texto": "envenena os inimigos"
+    }
+   ],
+   "clima": "nevoa_toxica",
+   "assinatura": true,
+   "texto": "Os 3 Místicos juntam o poder: envenena os inimigos. Deixa o clima Névoa tóxica por 3 rodadas."
+  }
+ ]
+}

@@ -20,7 +20,13 @@ var fundo_elemento := ""
 var batalha: BatalhaEstrategica
 var tocando := false
 var no_impacto := false
-var combo_na_tela := false  # a faixa "COMBO!" está aparecendo (prints)  # verdadeiro no instante do impacto de um golpe (prints)
+var combo_na_tela := false  # a faixa "COMBO!" está aparecendo (prints)
+var conv_no_pico := false  # pico da Convergência (prints)
+var camada_clima: Control
+var _clima_vis := ""  # clima mostrado (segue a fila de animações)
+var _clima_part: Array = []  # partículas do clima: [pos, vel, tam, fase]
+var _medidor_vis := {false: 0.0, true: 0.0}
+var _barras_medidor := {}  # verdadeiro no instante do impacto de um golpe (prints)
 
 var _arte := {}   # Mistico -> ArteCriatura
 var _barra := {}  # Mistico -> Control (barrinha sobre a criatura)
@@ -70,6 +76,12 @@ func _process(dt: float) -> void:
 	_t += dt
 	if camada_chao:
 		camada_chao.queue_redraw()
+	if batalha and _barras_medidor.size() == 2:
+		for lado in [false, true]:
+			var alvo := float(batalha.medidor[lado])
+			_medidor_vis[lado] = move_toward(_medidor_vis[lado], alvo, dt * 120.0)
+			(_barras_medidor[lado] as Control).queue_redraw()
+	_atualizar_clima(dt)
 	for m in _barra:
 		var a: Control = _arte[m]
 		var bar: Control = _barra[m]
@@ -105,6 +117,11 @@ func _montar() -> void:
 	camada_criaturas.size = Vector2(1280, 720)
 	camada_criaturas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(camada_criaturas)
+	camada_clima = Control.new()
+	camada_clima.size = Vector2(1280, 720)
+	camada_clima.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	camada_clima.draw.connect(_desenhar_clima)
+	add_child(camada_clima)
 	camada_fx = Control.new()
 	camada_fx.size = Vector2(1280, 720)
 	camada_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -196,9 +213,19 @@ func _montar_topo() -> void:
 		ls.tooltip_text = "\n".join(lista.map(func(sg): return "%s: %s" % [sg.nome, BatalhaEstrategica.texto_sinergia(sg)]))
 		ls.mouse_filter = Control.MOUSE_FILTER_PASS
 		faixa.add_child(ls)
+	# Medidor de Sinergia de cada lado (enche com acertos, super efetivos e combos)
+	for lado in [false, true]:
+		var bm := Control.new()
+		bm.size = Vector2(250, 22)
+		bm.position = Vector2(1006 if lado else 24, 84)
+		bm.mouse_filter = Control.MOUSE_FILTER_PASS
+		bm.tooltip_text = "Medidor de Sinergia: enche com acertos, golpes super efetivos e combos. Cheio e com os 3 de pé, libera a Convergência."
+		bm.draw.connect(_desenhar_medidor.bind(bm, lado))
+		faixa.add_child(bm)
+		_barras_medidor[lado] = bm
 	lbl_rodada = Tema.label("", 17, Color.WHITE, true)
-	lbl_rodada.position = Vector2(540, 54)
-	lbl_rodada.size = Vector2(200, 24)
+	lbl_rodada.position = Vector2(440, 54)
+	lbl_rodada.size = Vector2(400, 24)
 	lbl_rodada.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl_rodada.add_theme_constant_override("outline_size", 5)
 	faixa.add_child(lbl_rodada)
@@ -209,6 +236,24 @@ func _montar_topo() -> void:
 	faixa_ordem.alignment = BoxContainer.ALIGNMENT_CENTER
 	faixa_ordem.add_theme_constant_override("separation", 6)
 	faixa.add_child(faixa_ordem)
+
+
+func _desenhar_medidor(bm: Control, lado: bool) -> void:
+	var v: float = _medidor_vis[lado] / 100.0
+	var cheio := v >= 0.999
+	var w := bm.size.x - 30.0
+	var x0 := 0.0 if not lado else 30.0
+	bm.draw_rect(Rect2(Vector2(x0, 6), Vector2(w, 12)), Color(0, 0, 0, 0.7))
+	var cor := Tema.OURO if cheio else Color("#8f7bff")
+	if cheio:
+		cor = cor.lerp(Color.WHITE, 0.3 + 0.3 * sin(_t * 8.0))
+	var larg := w * v
+	bm.draw_rect(Rect2(Vector2(x0 + (w - larg if lado else 0.0), 7), Vector2(larg, 10)), cor)
+	bm.draw_rect(Rect2(Vector2(x0, 6), Vector2(w, 12)), Color(1, 1, 1, 0.35), false, 1.0)
+	var fonte := get_theme_default_font()
+	var px := w + 4.0 if not lado else 0.0
+	bm.draw_string_outline(fonte, Vector2(px, 17), "%d" % roundi(_medidor_vis[lado]), HORIZONTAL_ALIGNMENT_LEFT, 28, 13, 4, Color(0, 0, 0, 0.9))
+	bm.draw_string(fonte, Vector2(px, 17), "%d" % roundi(_medidor_vis[lado]), HORIZONTAL_ALIGNMENT_LEFT, 28, 13, Tema.OURO if cheio else Color.WHITE)
 
 
 func _botao_redondo(t: String, acao: Callable) -> Button:
@@ -455,6 +500,8 @@ func comecar_luta() -> void:
 	batalha.golpe_carregando.connect(func(_dj, el): _fila.append({"tipo": "carga", "m": batalha.atual, "el": el}))
 	batalha.moveu.connect(func(m, _de, _para): _fila.append({"tipo": "mover", "m": m}))
 	batalha.vez_mudou.connect(func(m): _fila.append({"tipo": "vez", "m": m}))
+	batalha.convergencia.connect(func(di, conv, quem): _fila.append({"tipo": "convergencia", "ini": di, "conv": conv, "quem": quem}))
+	batalha.clima_mudou.connect(func(id): _fila.append({"tipo": "clima", "id": id}))
 	batalha.combo.connect(func(nome, e1, e2): _fila.append({"tipo": "combo", "nome": nome, "el1": e1, "el2": e2, "alvo": batalha.ultimo_alvo}))
 	batalha.rodada_mudou.connect(func(n): _fila.append({"tipo": "rodada", "n": n}))
 	batalha.comecar()
@@ -505,7 +552,7 @@ func _tocar_fila() -> void:
 			"texto":
 				_adicionar_log(ev.texto, ev.cor)
 			"rodada":
-				lbl_rodada.text = "Rodada %d/%d" % [ev.n, batalha.max_rodadas]
+				_texto_rodada(ev.n)
 				_montar_ordem()
 				await get_tree().create_timer(0.35).timeout
 			"vez":
@@ -519,6 +566,10 @@ func _tocar_fila() -> void:
 				await _animar_carga(ev)
 			"combo":
 				await _animar_combo(ev)
+			"convergencia":
+				await _animar_convergencia(ev)
+			"clima":
+				await _animar_clima(ev.id)
 			"mover":
 				_colocar(ev.m, true)
 				await get_tree().create_timer(0.38).timeout
@@ -539,6 +590,14 @@ func _animar_dano(ev: Dictionary) -> void:
 	var el := String(g.get("elemento", alvo.elementos[0]))
 	var completo := Config.efeitos_completos()
 	var c_alvo := _centro(alvo)
+	if g.get("convergencia", false):
+		_piscar(a_alvo, Tema.cor_elemento(el))
+		_numero(alvo, ev.valor, Tema.OURO, 52)
+		_atualizar_hp(alvo, ev.hp, ev.max)
+		if ev.hp <= 0:
+			_desmaiar(alvo)
+		await get_tree().create_timer(0.22).timeout
+		return
 	if g.get("tique", false):
 		_piscar(a_alvo, Tema.cor_elemento(el))
 		_numero(alvo, ev.valor, Tema.cor_elemento(el).lightened(0.3), 26)
@@ -639,6 +698,265 @@ func _animar_combo(ev: Dictionary) -> void:
 		EfeitosBatalha.luz(camada_fx, "brilho", _centro(ev.alvo), Color(c1, 0.6), 120, 420, 0.6, true)
 		EfeitosBatalha.luz(camada_fx, "brilho", _centro(ev.alvo), Color(c2, 0.6), 80, 360, 0.6, true)
 	await get_tree().create_timer(0.55).timeout
+
+
+## Convergência: os 3 brilham, linhas de energia os ligam, a arena escurece e o golpe de equipe
+## cai sobre o outro lado com uma forma por tipo (triplo, par, trio) e uma camada por elemento.
+func _animar_convergencia(ev: Dictionary) -> void:
+	var conv: Dictionary = ev.conv
+	var quem: Array = ev.quem
+	var completo := Config.efeitos_completos()
+	var cor_dom := Tema.cor_elemento(String(conv.dominante))
+	var deles: Array = batalha.vivos(time_jogador if ev.ini else time_inimigo)
+	var centros: Array = quem.map(func(m): return _centro(m))
+	var meio := Vector2.ZERO
+	for c in centros:
+		meio += c
+	meio /= maxf(1.0, centros.size())
+	var alvo_c := Vector2.ZERO
+	for m in deles:
+		alvo_c += _centro(m)
+	alvo_c /= maxf(1.0, deles.size())
+	# 1) escurece a arena e mostra o nome
+	var veu := ColorRect.new()
+	veu.size = Vector2(1280, 720)
+	veu.color = Color(0.02, 0.0, 0.06, 0.0)
+	veu.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	camada_chao.add_child(veu)
+	create_tween().tween_property(veu, "color:a", 0.62, 0.3)
+	var cores_camadas: Array = conv.camadas.map(func(e): return Tema.cor_elemento(String(e)))
+	var faixa := Control.new()
+	faixa.size = Vector2(1280, 120)
+	faixa.position = Vector2(0, 120)
+	faixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	faixa.draw.connect(func():
+		for i in 80:
+			var t := i / 79.0
+			var k := t * (cores_camadas.size() - 1)
+			var c0: Color = cores_camadas[int(floor(k))]
+			var c1: Color = cores_camadas[mini(int(floor(k)) + 1, cores_camadas.size() - 1)]
+			var cor := c0.lerp(c1, k - floor(k))
+			cor.a = 0.8 * sin(t * PI)
+			faixa.draw_rect(Rect2(Vector2(t * 1280.0, 14), Vector2(17, 92)), cor))
+	camada_ui.add_child(faixa)
+	var t1 := Tema.label("CONVERGÊNCIA", 22, Tema.OURO, true)
+	t1.add_theme_constant_override("outline_size", 6)
+	t1.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t1.size = Vector2(1280, 30)
+	t1.position = Vector2(0, 16)
+	faixa.add_child(t1)
+	var t2 := Tema.label(String(conv.nome), 44, Color.WHITE, true)
+	t2.add_theme_constant_override("outline_size", 10)
+	t2.add_theme_color_override("font_outline_color", cor_dom.darkened(0.65))
+	t2.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t2.size = Vector2(1280, 60)
+	t2.position = Vector2(0, 42)
+	faixa.add_child(t2)
+	faixa.pivot_offset = Vector2(640, 60)
+	faixa.scale = Vector2(1.0, 0.05)
+	create_tween().tween_property(faixa, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK)
+	# 2) os 3 brilham e linhas de energia ligam os três
+	for i in quem.size():
+		var m: Mistico = quem[i]
+		var a: ArteCriatura = _arte[m]
+		var cm := Tema.cor_elemento(String(m.elementos[0]))
+		create_tween().tween_property(a, "modulate", Color(1.5 + cm.r, 1.5 + cm.g, 1.5 + cm.b), 0.3)
+		if completo:
+			EfeitosBatalha.aura(camada_fx, _pe(m), centros[i], String(m.elementos[0]), 1.1)
+	var linhas := Control.new()
+	linhas.size = Vector2(1280, 720)
+	linhas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var inicio := _t
+	linhas.draw.connect(func():
+		var f := clampf((_t - inicio) / 0.5, 0.0, 1.0)
+		for i in centros.size():
+			var a0: Vector2 = centros[i]
+			var a1: Vector2 = centros[(i + 1) % centros.size()]
+			var cor: Color = Tema.cor_elemento(String(quem[i].elementos[0]))
+			linhas.draw_line(a0, a0.lerp(a1, f), Color(cor, 0.35), 14.0, true)
+			linhas.draw_line(a0, a0.lerp(a1, f), Color(cor.lightened(0.6), 0.95), 4.0, true)
+			linhas.draw_line(a0, a0.lerp(meio, f), Color(Color.WHITE, 0.7), 2.0, true))
+	camada_fx.add_child(linhas)
+	var tw_l := create_tween().set_loops(40)
+	tw_l.tween_callback(linhas.queue_redraw).set_delay(0.03)
+	await get_tree().create_timer(0.75 if completo else 0.35).timeout
+	# 3) a energia se junta no meio dos três
+	if completo:
+		EfeitosBatalha.luz(camada_fx, "brilho", meio, Color(cor_dom.lightened(0.4), 0.9), 40, 260, 0.45, true)
+		EfeitosBatalha.luz(camada_fx, "anel", meio, Color(Color.WHITE, 0.8), 300, 30, 0.4, true, 4.0)
+		await get_tree().create_timer(0.4).timeout
+	tw_l.kill()
+	linhas.queue_free()
+	for m in quem:
+		create_tween().tween_property(_arte[m], "modulate", Color.WHITE, 0.4)
+	# 4) a forma do golpe pelo tipo da combinação
+	if completo:
+		match String(conv.forma):
+			"triplo":  # um só golpe gigante no centro do time inimigo
+				EfeitosBatalha.luz(camada_fx, "brilho", alvo_c, Color(cor_dom, 0.95), 60, 900, 0.7, true)
+				EfeitosBatalha.luz(camada_fx, "anel", alvo_c, Color(cor_dom.lightened(0.5), 1.0), 80, 1000, 0.7, true, 5.0)
+				EfeitosBatalha.impacto(camada_fx, alvo_c, String(conv.dominante), 2.6, meio)
+			"par":  # ondas que varrem o outro lado, da frente para trás
+				for k in 3:
+					var px := alvo_c + Vector2((k - 1) * 150.0 * (-1.0 if ev.ini else 1.0), 0)
+					EfeitosBatalha.impacto(camada_fx, px, String(conv.camadas[k % conv.camadas.size()]), 1.8, meio)
+					EfeitosBatalha.luz(camada_fx, "anel", px, Color(Tema.cor_elemento(String(conv.camadas[k % conv.camadas.size()])), 0.9), 60, 520, 0.5, true, 3.0)
+					await get_tree().create_timer(0.14).timeout
+			_:  # trio: três raios, um de cada Místico, que se cruzam no alvo
+				var dur := 0.0
+				for i in quem.size():
+					dur = maxf(dur, EfeitosBatalha.projetil(camada_fx, centros[i], alvo_c, String(quem[i].elementos[0]), 1.8))
+				await get_tree().create_timer(dur).timeout
+				EfeitosBatalha.impacto(camada_fx, alvo_c, String(conv.dominante), 2.2, meio)
+		# camadas: cada inimigo explode com as cores dos elementos da combinação
+		for i in deles.size():
+			var el := String(conv.camadas[i % conv.camadas.size()])
+			EfeitosBatalha.impacto(camada_fx, _centro(deles[i]), el, 1.3, alvo_c)
+	conv_no_pico = true
+	var flash := ColorRect.new()
+	flash.size = Vector2(1280, 720)
+	flash.color = Color(cor_dom.lightened(0.2), 0.5)
+	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	camada_fx.add_child(flash)
+	var twf := create_tween()
+	twf.tween_property(flash, "color:a", 0.0, 0.35)
+	twf.tween_callback(flash.queue_free)
+	_tremer(18.0)
+	await get_tree().create_timer(0.35).timeout
+	conv_no_pico = false
+	var twv := create_tween()
+	twv.tween_property(veu, "color:a", 0.0, 0.4)
+	twv.tween_callback(veu.queue_free)
+	var twb := create_tween()
+	twb.tween_interval(0.5)
+	twb.tween_property(faixa, "modulate:a", 0.0, 0.3)
+	twb.tween_callback(faixa.queue_free)
+
+
+func _texto_rodada(n := -1) -> void:
+	if n < 0:
+		n = batalha.rodada
+	var txt := "Rodada %d/%d" % [n, batalha.max_rodadas]
+	if _clima_vis != "":
+		txt += "  \u00b7  " + String(BatalhaEstrategica.clima_info(_clima_vis).nome)
+	lbl_rodada.text = txt
+
+
+## Mudança de clima: faixa com o nome e o efeito; o fundo e as partículas mudam.
+func _animar_clima(id: String) -> void:
+	_clima_vis = id
+	_clima_part.clear()
+	_texto_rodada()
+	var tint := Color(0.42, 0.4, 0.52)
+	match id:
+		"calor": tint = Color(0.62, 0.38, 0.3)
+		"chuva": tint = Color(0.3, 0.36, 0.5)
+		"floresta_viva": tint = Color(0.34, 0.5, 0.36)
+		"nevasca": tint = Color(0.5, 0.56, 0.66)
+		"nevoa_toxica": tint = Color(0.36, 0.42, 0.3)
+		"ventania": tint = Color(0.46, 0.5, 0.58)
+		"tempestade_areia": tint = Color(0.6, 0.5, 0.36)
+	create_tween().tween_property(fundo, "modulate", tint, 0.8)
+	if id == "":
+		return
+	var c := BatalhaEstrategica.clima_info(id)
+	var t := Tema.label("Clima: %s" % c.nome, 30, Color.WHITE, true)
+	t.add_theme_constant_override("outline_size", 8)
+	t.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.size = Vector2(1280, 40)
+	t.position = Vector2(0, 250)
+	camada_ui.add_child(t)
+	var t2 := Tema.label(String(c.texto), 17, Color("#ffe9a8"), true)
+	t2.add_theme_constant_override("outline_size", 5)
+	t2.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	t2.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t2.size = Vector2(1280, 26)
+	t2.position = Vector2(0, 292)
+	camada_ui.add_child(t2)
+	for n in [t, t2]:
+		var tw := create_tween()
+		tw.tween_interval(1.2)
+		tw.tween_property(n, "modulate:a", 0.0, 0.4)
+		tw.tween_callback(n.queue_free)
+	await get_tree().create_timer(0.7).timeout
+
+
+## Partículas do clima, desenhadas por cima das criaturas (chuva, neve, areia, névoa, folhas, brasas, vento).
+func _atualizar_clima(dt: float) -> void:
+	if camada_clima == null:
+		return
+	if _clima_vis == "":
+		if not _clima_part.is_empty():
+			_clima_part.clear()
+			camada_clima.queue_redraw()
+		return
+	var alvo_qtd: int = {"chuva": 140, "nevasca": 120, "tempestade_areia": 160, "nevoa_toxica": 26, "floresta_viva": 40, "calor": 60, "ventania": 50}.get(_clima_vis, 60)
+	if not Config.efeitos_completos():
+		alvo_qtd = int(alvo_qtd / 3)
+	while _clima_part.size() < alvo_qtd:
+		_clima_part.append(_nova_particula(true))
+	for i in _clima_part.size():
+		var p: Array = _clima_part[i]
+		p[0] += p[1] * dt
+		p[3] += dt
+		if p[0].y > 740 or p[0].y < -40 or p[0].x < -60 or p[0].x > 1340:
+			_clima_part[i] = _nova_particula(false)
+	camada_clima.queue_redraw()
+
+
+func _nova_particula(qualquer_lugar: bool) -> Array:
+	var pos := Vector2(randf_range(-40, 1320), randf_range(-30, 720) if qualquer_lugar else -20.0)
+	var vel := Vector2.ZERO
+	var tam := 1.0
+	match _clima_vis:
+		"chuva":
+			vel = Vector2(-120, 900) * randf_range(0.8, 1.2)
+		"nevasca":
+			vel = Vector2(randf_range(-160, -60), randf_range(80, 160))
+			tam = randf_range(1.5, 4.0)
+		"tempestade_areia":
+			pos = Vector2(1300 if not qualquer_lugar else randf_range(0, 1280), randf_range(60, 700))
+			vel = Vector2(randf_range(-700, -400), randf_range(-30, 30))
+			tam = randf_range(1.0, 2.5)
+		"nevoa_toxica":
+			pos = Vector2(randf_range(-100, 1280) if qualquer_lugar else -120.0, randf_range(250, 560))
+			vel = Vector2(randf_range(15, 40), 0)
+			tam = randf_range(80, 160)
+		"floresta_viva":
+			pos.y = randf_range(0, 720) if qualquer_lugar else -20.0
+			vel = Vector2(randf_range(-40, 40), randf_range(40, 90))
+			tam = randf_range(3, 6)
+		"calor":
+			pos = Vector2(randf_range(0, 1280), randf_range(200, 720) if qualquer_lugar else 740.0)
+			vel = Vector2(randf_range(-20, 20), randf_range(-120, -50))
+			tam = randf_range(1.5, 3.5)
+		"ventania":
+			pos = Vector2(-50 if not qualquer_lugar else randf_range(0, 1280), randf_range(80, 600))
+			vel = Vector2(randf_range(700, 1100), randf_range(-20, 20))
+			tam = randf_range(30, 90)
+	return [pos, vel, tam, randf() * 6.0]
+
+
+func _desenhar_clima() -> void:
+	for p in _clima_part:
+		var pos: Vector2 = p[0]
+		match _clima_vis:
+			"chuva":
+				camada_clima.draw_line(pos, pos + Vector2(-5, 26), Color(0.7, 0.8, 1.0, 0.45), 1.5)
+			"nevasca":
+				camada_clima.draw_circle(pos, p[2], Color(1, 1, 1, 0.8))
+			"tempestade_areia":
+				camada_clima.draw_line(pos, pos + Vector2(14, 0), Color(0.9, 0.75, 0.5, 0.55), p[2])
+			"nevoa_toxica":
+				camada_clima.draw_circle(pos, p[2], Color(0.55, 0.75, 0.35, 0.07))
+			"floresta_viva":
+				var cor := Color(0.55, 0.95, 0.45, 0.8) if int(p[3] * 2) % 2 == 0 else Color(0.9, 1.0, 0.6, 0.8)
+				camada_clima.draw_circle(pos + Vector2(sin(p[3] * 3.0) * 8.0, 0), p[2], cor)
+			"calor":
+				camada_clima.draw_circle(pos, p[2], Color(1.0, 0.6, 0.2, 0.75))
+			"ventania":
+				camada_clima.draw_line(pos, pos + Vector2(p[2], 0), Color(1, 1, 1, 0.3), 2.0)
 
 
 func _pe(m: Mistico) -> Vector2:
@@ -812,6 +1130,14 @@ func _atualizar_painel() -> void:
 			b.add_theme_stylebox_override("normal", Tema.caixa(cor.darkened(0.55), 12, cor, 2))
 		b.disabled = not pronto and not a.buffs.has("carga")
 		h.add_child(b)
+	if batalha.pode_convergir(false):
+		var conv := batalha.convergencia_de(false)
+		var bc := Tema.botao("CONVERGÊNCIA!\n%s" % conv.nome, func(): _agir(func(): batalha.jogador_convergencia()), true)
+		bc.custom_minimum_size = Vector2(250, 62)
+		bc.add_theme_font_size_override("font_size", 15)
+		bc.tooltip_text = String(conv.texto)
+		bc.add_theme_stylebox_override("normal", Tema.caixa(Color("#7a4a00"), 12, Tema.OURO, 3))
+		h.add_child(bc)
 	var bm := Tema.botao("Mover\n(gasta a vez)", func():
 		_modo_mover = true
 		_golpe_escolhido = -1

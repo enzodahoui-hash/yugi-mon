@@ -48,11 +48,13 @@ func _initialize() -> void:
 		_checar(b.jogador_mover(para) and b.casa[quem] == para and b.atual != quem, "mover troca a casa e passa a vez")
 
 	_testar_sinergias(rng, modo)
+	_testar_convergencia(rng, modo)
 
 	# 300 batalhas simuladas (mesma IA dos dois lados)
 	var ids: Array = Dados.especies.keys()
 	var res := {}
 	var rodadas := 0
+	var convs := 0
 	for i in 300:
 		var tj: Array[Mistico] = []
 		var ti: Array[Mistico] = []
@@ -70,8 +72,9 @@ func _initialize() -> void:
 		var fim: String = Batalha.Estado.keys()[bs.estado]
 		res[fim] = res.get(fim, 0) + 1
 		rodadas += bs.rodada
+		convs += bs.convergencias_feitas
 		_checar(bs.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA], "batalha %d terminou" % i)
-	print("Estratégica, 300 batalhas (IA x IA, times sorteados nv 15): %s · média de %.1f rodadas" % [res, rodadas / 300.0])
+	print("Estratégica, 300 batalhas (IA x IA, times sorteados nv 15): %s · média de %.1f rodadas · %.2f Convergências por batalha" % [res, rodadas / 300.0, convs / 300.0])
 
 	if DisplayServer.get_name() != "headless":
 		await _prints(rng, modo)
@@ -116,6 +119,24 @@ func _prints(rng: RandomNumberGenerator, modo: Dictionary) -> void:
 		while not tela.no_impacto and Time.get_ticks_msec() < lim:
 			await process_frame
 		await _print("golpe")
+	# Convergência (medidor cheio) e o clima que ela deixa
+	await _esperar_livre()
+	var g2 := 0
+	while not b.pode_agir() and g2 < 50:
+		await _esperar_livre()
+		g2 += 1
+		await process_frame
+	if b.pode_agir() and b.vivos(b.time).size() >= 3:
+		b.medidor[false] = 100
+		tela._agir(func(): b.jogador_convergencia())
+		var lim2 := Time.get_ticks_msec() + 8000
+		while not tela.conv_no_pico and Time.get_ticks_msec() < lim2:
+			await process_frame
+		await _print("convergencia")
+		await _esperar_livre()
+		for i in 30:
+			await process_frame
+		await _print("clima")
 	# joga até o fim no automático e mostra o resultado
 	var guarda := 0
 	while not b.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA] and guarda < 200:
@@ -130,6 +151,62 @@ func _prints(rng: RandomNumberGenerator, modo: Dictionary) -> void:
 	await _print("fim")
 	_checar(b.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA], "a batalha na tela chegou ao fim")
 	Engine.time_scale = 1.0
+
+
+func _testar_convergencia(rng: RandomNumberGenerator, modo: Dictionary) -> void:
+	var d := BatalhaEstrategica.dados_conv()
+	var nomes := {}
+	var assin := 0
+	for c in d.convergencias:
+		nomes[c.nome] = true
+		assin += 1 if c.assinatura else 0
+	_checar(d.convergencias.size() == 84 and nomes.size() == 84 and assin == 12, "84 Convergências com nomes diferentes e 12 assinaturas")
+	_checar(d.climas.size() == 7, "7 climas")
+	var t: Array[Mistico] = [Mistico.criar("brasalim", 15, rng), Mistico.criar("granitor", 15, rng), Mistico.criar("ventrilho", 15, rng)]
+	var e: Array[Mistico] = [Mistico.criar("gelino", 15, rng), Mistico.criar("ondaris", 15, rng), Mistico.criar("lodrako", 15, rng)]
+	var b := BatalhaEstrategica.new(t, e, modo, 5)
+	var conv := b.convergencia_de(false)
+	_checar(conv.get("nome", "") == "Erupção Celeste" and conv.clima == "calor", "fogo+pedra+vento = Erupção Celeste, deixa Calor: %s" % conv.get("nome", "?"))
+	b.comecar()
+	_checar(not b.pode_convergir(false), "medidor vazio não libera a Convergência")
+	# o medidor enche com acertos
+	var antes := int(b.medidor[false])
+	b._usar_golpe(t[0], e[1], _golpe_de("fogo"), true)
+	_checar(int(b.medidor[false]) > antes, "acerto enche o medidor (%d)" % b.medidor[false])
+	for m in e:
+		m.hp = m.hp_max
+	b.medidor[false] = 100
+	_checar(b.pode_convergir(false), "medidor cheio + 3 de pé libera a Convergência")
+	var gf := _golpe_de("fogo")
+	var sem_clima := b.dano_estimado(t[0], e[0], gf)
+	# força a vez do jogador para usar a Convergência
+	while not b.pode_agir() and not b.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA]:
+		b._proxima_vez()
+	var hps: Array = e.map(func(m): return m.hp)
+	b.medidor[false] = 100
+	_checar(b.jogador_convergencia(), "Convergência usada")
+	var todos := true
+	for i in e.size():
+		todos = todos and e[i].hp < hps[i]
+	_checar(todos, "a Convergência acerta os 3 inimigos")
+	_checar(int(b.medidor[false]) < 100 and b.clima == "calor", "medidor zera e o clima vira Calor")
+	_checar(b.dano_estimado(t[0], e[0], gf) > sem_clima, "no Calor o fogo bate mais forte")
+	t[1].hp = 0
+	b.medidor[false] = 100
+	_checar(not b.pode_convergir(false), "com um Místico caído não há Convergência")
+	t[1].hp = t[1].hp_max
+	# o clima passa depois de 3 rodadas
+	var r0 := b.rodada
+	var guarda := 0
+	while b.clima != "" and guarda < 200 and not b.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA]:
+		for m in t + e:
+			m.hp = m.hp_max
+		b.medidor[false] = 0
+		b.medidor[true] = 0
+		if b.pode_agir():
+			b.acao_automatica()
+		guarda += 1
+	_checar(b.clima == "" and b.rodada - r0 <= 4, "o clima dura 3 rodadas (passou na rodada %d, começou na %d)" % [b.rodada, r0])
 
 
 func _golpe_de(el: String) -> String:

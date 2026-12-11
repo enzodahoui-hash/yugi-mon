@@ -18,6 +18,8 @@ signal vez_mudou(m: Mistico)
 signal rodada_mudou(n: int)
 signal moveu(m: Mistico, de: Vector2i, para: Vector2i)
 signal combo(nome: String, el1: String, el2: String)
+signal convergencia(do_inimigo: bool, conv: Dictionary, quem: Array)
+signal clima_mudou(id: String)
 
 var modo: Dictionary = {}
 var inimigos: Array[Mistico] = []
@@ -41,6 +43,12 @@ var _bonus := {true: {}, false: {}}  # do_inimigo -> {efeito: valor, "dano_el": 
 var _atingidos := {}
 var _combo_ativo: Dictionary = {}
 var combos_feitos := 0
+## Medidor de Sinergia de cada lado (0 a 100): chave = é o lado inimigo?
+var medidor := {false: 0, true: 0}
+var convergencias_feitas := 0
+## Clima da arena ("" = nenhum) e quantas rodadas ainda dura
+var clima := ""
+var clima_rodadas := 0
 
 
 func _init(p_time: Array[Mistico], p_inimigos: Array[Mistico], p_modo: Dictionary = {}, semente := -1) -> void:
@@ -54,6 +62,164 @@ func _init(p_time: Array[Mistico], p_inimigos: Array[Mistico], p_modo: Dictionar
 	sinergias_inimigo = sinergias_de(inimigos)
 	_bonus[false] = _somar(sinergias_jogador)
 	_bonus[true] = _somar(sinergias_inimigo)
+	golpe_acertou.connect(_ao_acertar)
+	var cl := String(modo.get("clima_inicial", ""))
+	if cl != "":
+		mudar_clima(cl, 99)
+
+
+# ---------------------------------------------------------------- medidor, Convergência e clima
+
+static var _conv: Dictionary = {}
+
+
+static func dados_conv() -> Dictionary:
+	if _conv.is_empty():
+		_conv = JSON.parse_string(FileAccess.get_file_as_string("res://data/convergencias.json"))
+	return _conv
+
+
+static func clima_info(id: String) -> Dictionary:
+	return dados_conv().climas.get(id, {})
+
+
+func _ganhar_medidor(do_inimigo: bool, v: int) -> void:
+	medidor[do_inimigo] = clampi(int(medidor[do_inimigo]) + v, 0, 100)
+
+
+## Cada acerto enche o medidor de quem bateu; super efetivo e combo enchem mais; perder um
+## aliado dá um pouco ao lado que perdeu (chance de virar o jogo).
+func _ao_acertar(alvo_inimigo: bool, _dano: int, mult: float, hp: int, _hpm: int) -> void:
+	if ultimo_golpe.get("tique", false) or ultimo_golpe.get("convergencia", false):
+		return
+	var regras: Dictionary = dados_conv().medidor
+	var v := int(regras.por_acerto)
+	if mult > 1.0:
+		v += int(regras.super_efetivo)
+	if ultimo_golpe.has("_combo") and int(ultimo_golpe.get("_i", 0)) == 0:
+		v += int(regras.combo)
+	_ganhar_medidor(not alvo_inimigo, v)
+	if hp <= 0:
+		_ganhar_medidor(alvo_inimigo, int(regras.por_queda_aliada))
+
+
+## O lado pode usar a Convergência? Medidor cheio e os 3 Místicos de pé.
+func pode_convergir(do_inimigo: bool) -> bool:
+	var lado: Array[Mistico] = inimigos if do_inimigo else time
+	return int(medidor[do_inimigo]) >= 100 and lado.size() >= 3 and vivos(lado).size() >= 3
+
+
+## Qual Convergência o time faz (pelos elementos principais dos 3 primeiros de pé).
+func convergencia_de(do_inimigo: bool) -> Dictionary:
+	var els: Array = []
+	for m in vivos(inimigos if do_inimigo else time).slice(0, 3):
+		els.append(String(m.elementos[0]))
+	els.sort()
+	for c in dados_conv().convergencias:
+		if c.elementos == els:
+			return c
+	return {}
+
+
+func jogador_convergencia() -> bool:
+	if not pode_agir() or not pode_convergir(false):
+		return false
+	_convergir(false)
+	_proxima_vez()
+	return true
+
+
+func _convergir(do_inimigo: bool) -> void:
+	var conv := convergencia_de(do_inimigo)
+	var meus := vivos(inimigos if do_inimigo else time).slice(0, 3)
+	var deles := vivos(time if do_inimigo else inimigos)
+	medidor[do_inimigo] = 0
+	convergencias_feitas += 1
+	convergencia.emit(do_inimigo, conv, meus)
+	_emitir("CONVERGÊNCIA! %s: %s" % [nome_adversario if do_inimigo else nome_jogador, conv.nome], "ruim" if do_inimigo else "bom")
+	for alvo in deles:
+		var total := 0.0
+		for m in meus:
+			var g := {"nome": conv.nome, "poder": float(conv.poder) / 3.0, "elemento": String(m.elementos[0]), "tipo": "area"}
+			total += _calcular(m, alvo, g, false).dano * _mod_posicao(m, alvo, g)
+		var dano := maxi(1, roundi(total))
+		if guiada and not _eh_ini(alvo):
+			dano = clampi(dano, 0, alvo.hp - 1)
+		alvo.hp = maxi(0, alvo.hp - dano)
+		ultimo_atac = meus[0]
+		ultimo_alvo = alvo
+		ultimo_golpe = {"convergencia": true, "elemento": conv.dominante, "nome": conv.nome, "_i": 0, "_n": 1}
+		golpe_acertou.emit(_eh_ini(alvo), dano, 1.0, alvo.hp, alvo.hp_max)
+		_emitir("%s sofreu %d de dano." % [alvo.nome, dano], "ruim" if do_inimigo else "bom")
+	for ef in conv.efeitos:
+		var v := float(ef.valor)
+		match String(ef.tipo):
+			"queimadura", "veneno":
+				for a in vivos(time if do_inimigo else inimigos):
+					a.buffs[ef.tipo] = {"turnos": 3, "valor": v}
+			"congelar":
+				for a in vivos(time if do_inimigo else inimigos):
+					if rng.randf() < v:
+						a.buffs.congelado = {"turnos": 9, "valor": 1}
+						_emitir("%s congelou!" % a.nome, "ruim" if do_inimigo else "bom")
+			"cura_time":
+				for a in meus:
+					_curar(a, roundi(a.hp_max * v), "A Convergência cura %s" % a.nome)
+			"regen_time":
+				for a in meus:
+					a.buffs.regen = {"turnos": 3, "valor": v}
+			"escudo_time":
+				for a in meus:
+					a.buffs.escudo = {"turnos": 3, "valor": roundi(a.hp_max * v)}
+			"primeiro_time":
+				for a in meus:
+					a.buffs.primeiro = {"turnos": 2, "valor": 1}
+	mudar_clima(String(conv.clima), int(dados_conv().rodadas_clima))
+
+
+func mudar_clima(id: String, rodadas: int) -> void:
+	clima = id
+	clima_rodadas = rodadas + 1  # a rodada atual não conta
+	clima_mudou.emit(id)
+	if id != "":
+		var c := clima_info(id)
+		_emitir("O clima mudou: %s! %s" % [c.nome, c.texto], "sistema")
+
+
+## Multiplicador do clima sobre o dano de um golpe.
+func _mod_clima(atac: Mistico, g: Dictionary) -> float:
+	if clima == "":
+		return 1.0
+	var c := clima_info(clima)
+	var el := String(g.get("elemento", ""))
+	var f := 1.0
+	if c.has("mais") and el == c.mais:
+		f += float(c.valor)
+	if c.has("menos") and el == c.menos:
+		f -= float(c.valor)
+	if c.has("distancia") and not String(g.get("tipo", "")) in TIPOS_CORPO:
+		f += float(c.distancia)
+	return f
+
+
+func _efeitos_do_clima() -> void:
+	if clima == "":
+		return
+	var c := clima_info(clima)
+	for m in vivos(time + inimigos):
+		var imune := String(c.get("imune", "-")) in m.elementos
+		if c.has("dano_rodada") and not imune:
+			var d := maxi(1, roundi(m.hp_max * float(c.dano_rodada)))
+			m.hp = maxi(0, m.hp - d)
+			ultimo_golpe = {"tique": true, "elemento": "pantano"}
+			ultimo_alvo = m
+			golpe_acertou.emit(_eh_ini(m), d, 1.0, m.hp, m.hp_max)
+			_emitir("A névoa tóxica fere %s (%d)." % [m.nome, d], "bom" if _eh_ini(m) else "ruim")
+		if c.has("cura_elemento") and String(c.cura_elemento) in m.elementos and m.hp < m.hp_max:
+			_curar(m, maxi(1, roundi(m.hp_max * float(c.valor))), "A floresta viva cura %s" % m.nome)
+		if c.has("congela") and not "neve" in m.elementos and rng.randf() < float(c.congela):
+			m.buffs.congelado = {"turnos": 9, "valor": 1}
+			_emitir("A nevasca congelou %s!" % m.nome, "bom" if _eh_ini(m) else "ruim")
 
 
 # ---------------------------------------------------------------- sinergias
@@ -125,7 +291,8 @@ func bonus_de(m: Mistico) -> Dictionary:
 func vel_efetiva(m: Mistico) -> int:
 	var meu: Dictionary = _bonus[_eh_ini(m)]
 	var deles: Dictionary = _bonus[not _eh_ini(m)]
-	return roundi(m.vel * (1.0 + float(meu.get("vel", 0.0)) - float(deles.get("vel_inimigo", 0.0))))
+	var vc := float(clima_info(clima).get("vel", 0.0)) if clima != "" else 0.0
+	return roundi(m.vel * (1.0 + float(meu.get("vel", 0.0)) - float(deles.get("vel_inimigo", 0.0)) + vc))
 
 
 ## Formação inicial: um por coluna na linha do meio; depois preenche as outras linhas.
@@ -189,6 +356,7 @@ func _mod_posicao(atac: Mistico, alvo: Mistico, g: Dictionary) -> float:
 	var ba: Dictionary = _bonus[_eh_ini(atac)]
 	var bd: Dictionary = _bonus[_eh_ini(alvo)]
 	f *= 1.0 + float(ba.get("ataque", 0.0)) + float(ba.dano_el.get(String(g.get("elemento", "")), 0.0))
+	f *= _mod_clima(atac, g)
 	f /= 1.0 + float(bd.get("defesa", 0.0))
 	if not _combo_ativo.is_empty():
 		f *= 1.0 + float(tabela().get("bonus_combo", 0.25))
@@ -219,6 +387,11 @@ func combo_possivel(atac: Mistico, alvo: Mistico, gid: String) -> Dictionary:
 
 func _usar_golpe(atac: Mistico, alvo: Mistico, gid: String, do_jogador: bool) -> void:
 	var carregando: bool = bool(Dados.golpes[gid].get("carga", false)) and not atac.buffs.has("carga")
+	var c_cl := clima_info(clima) if clima != "" else {}
+	if not carregando and c_cl.has("erro") and not String(c_cl.get("imune", "-")) in atac.elementos and rng.randf() < float(c_cl.erro):
+		_emitir("%s não enxerga na tempestade de areia e erra!" % atac.nome, "bom" if _eh_ini(atac) else "ruim")
+		atac.buffs.erase("carga")
+		return
 	_combo_ativo = {} if carregando else combo_possivel(atac, alvo, gid)
 	if not _combo_ativo.is_empty():
 		combos_feitos += 1
@@ -259,6 +432,17 @@ func _nova_rodada() -> void:
 			return
 		for m in time + inimigos:
 			m.passar_turno_buffs()
+		if clima != "":
+			clima_rodadas -= 1
+			if clima_rodadas <= 0:
+				var antigo := clima_info(clima)
+				clima = ""
+				clima_mudou.emit("")
+				_emitir("O clima %s passou." % antigo.get("nome", ""), "sistema")
+			else:
+				_efeitos_do_clima()
+				if _verificar():
+					return
 	mana = mini(mana_max, mana + mana_por_turno)
 	carta_usada_no_turno = false
 	_atingidos.clear()
@@ -357,6 +541,9 @@ func acao_automatica() -> void:
 
 ## IA: escolhe golpe e alvo pelo dano esperado (prefere derrubar alguém), com um pouco de variação.
 func _acao_ia(m: Mistico, do_jogador: bool) -> void:
+	if pode_convergir(_eh_ini(m)) and not m.buffs.has("carga"):
+		_convergir(_eh_ini(m))
+		return
 	if m.buffs.has("carga"):
 		var gc := String(m.buffs.carga.golpe)
 		var alvos_c := alvos_validos(m, gc)
