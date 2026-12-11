@@ -1,0 +1,1099 @@
+{
+ "_comentario": "Proposta de novas espécies (gerada por ferramentas/gerar_pedidos_gemini.py). Falta definir hp/atk/def, golpes e onde aparecem ao entrar em data/especies.json.",
+ "especies": {
+  "tatuzim": {
+   "nome": "Tatuzim",
+   "elementos": [
+    "fogo"
+   ],
+   "raridade": "comum",
+   "inspiracao": "tatu-bola",
+   "descricao": "Tatu filhote com placas que brilham como brasa nas juntas.",
+   "estagio": 1,
+   "linha": [
+    "tatuzim",
+    "tatubrasa",
+    "fornatatu"
+   ],
+   "evolui_para": "tatubrasa"
+  },
+  "tatubrasa": {
+   "nome": "Tatubrasa",
+   "elementos": [
+    "fogo"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "tatu-bola",
+   "descricao": "Rola em bola incandescente pelas encostas vulcânicas.",
+   "estagio": 2,
+   "linha": [
+    "tatuzim",
+    "tatubrasa",
+    "fornatatu"
+   ],
+   "evolui_para": "fornatatu"
+  },
+  "fornatatu": {
+   "nome": "Fornatatu",
+   "elementos": [
+    "fogo",
+    "pedra"
+   ],
+   "raridade": "rara",
+   "inspiracao": "tatu-bola",
+   "descricao": "Carrega um pequeno vulcão nas costas; aquece vilas inteiras no inverno.",
+   "estagio": 3,
+   "linha": [
+    "tatuzim",
+    "tatubrasa",
+    "fornatatu"
+   ]
+  },
+  "guarafagulha": {
+   "nome": "Guarafagulha",
+   "elementos": [
+    "fogo"
+   ],
+   "raridade": "comum",
+   "inspiracao": "lobo-guará",
+   "descricao": "Filhote de pernas longas que solta fagulhas quando se assusta.",
+   "estagio": 1,
+   "linha": [
+    "guarafagulha",
+    "guarachama",
+    "guarabraseiro"
+   ],
+   "evolui_para": "guarachama"
+  },
+  "guarachama": {
+   "nome": "Guarachama",
+   "elementos": [
+    "fogo"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "lobo-guará",
+   "descricao": "Corre pelo cerrado deixando um rastro de brasas.",
+   "estagio": 2,
+   "linha": [
+    "guarafagulha",
+    "guarachama",
+    "guarabraseiro"
+   ],
+   "evolui_para": "guarabraseiro"
+  },
+  "guarabraseiro": {
+   "nome": "Guarabraseiro",
+   "elementos": [
+    "fogo",
+    "vento"
+   ],
+   "raridade": "rara",
+   "inspiracao": "lobo-guará",
+   "descricao": "Uiva ao entardecer e o vento quente atravessa o vale.",
+   "estagio": 3,
+   "linha": [
+    "guarafagulha",
+    "guarachama",
+    "guarabraseiro"
+   ]
+  },
+  "lumefogo": {
+   "nome": "Lumefogo",
+   "elementos": [
+    "fogo"
+   ],
+   "raridade": "rara",
+   "inspiracao": "vagalume",
+   "descricao": "Raro: ilumina trilhas e guia viajantes perdidos. Não evolui.",
+   "estagio": 1,
+   "linha": [
+    "lumefogo"
+   ]
+  },
+  "botinho": {
+   "nome": "Botinho",
+   "elementos": [
+    "agua"
+   ],
+   "raridade": "comum",
+   "inspiracao": "boto-cor-de-rosa",
+   "descricao": "Filhote de boto que brinca nas margens dos rios.",
+   "estagio": 1,
+   "linha": [
+    "botinho",
+    "botoral",
+    "botareu"
+   ],
+   "evolui_para": "botoral"
+  },
+  "botoral": {
+   "nome": "Botoral",
+   "elementos": [
+    "agua"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "boto-cor-de-rosa",
+   "descricao": "Dizem que encanta pescadores com cantos sob a lua.",
+   "estagio": 2,
+   "linha": [
+    "botinho",
+    "botoral",
+    "botareu"
+   ],
+   "evolui_para": "botareu"
+  },
+  "botareu": {
+   "nome": "Botaréu",
+   "elementos": [
+    "agua"
+   ],
+   "raridade": "rara",
+   "inspiracao": "boto-cor-de-rosa",
+   "descricao": "Guardião dos rios; ergue ondas com um giro da cauda.",
+   "estagio": 3,
+   "linha": [
+    "botinho",
+    "botoral",
+    "botareu"
+   ]
+  },
+  "patinguejo": {
+   "nome": "Patinguejo",
+   "elementos": [
+    "agua"
+   ],
+   "raridade": "comum",
+   "inspiracao": "caranguejo",
+   "descricao": "Caranguejinho que sopra bolhas para se defender.",
+   "estagio": 1,
+   "linha": [
+    "patinguejo",
+    "garrolho",
+    "carapacal"
+   ],
+   "evolui_para": "garrolho"
+  },
+  "garrolho": {
+   "nome": "Garrolho",
+   "elementos": [
+    "agua"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "caranguejo",
+   "descricao": "Dispara jatos de água pela garra gigante.",
+   "estagio": 2,
+   "linha": [
+    "patinguejo",
+    "garrolho",
+    "carapacal"
+   ],
+   "evolui_para": "carapacal"
+  },
+  "carapacal": {
+   "nome": "Carapaçal",
+   "elementos": [
+    "agua",
+    "pedra"
+   ],
+   "raridade": "rara",
+   "inspiracao": "caranguejo",
+   "descricao": "Sua carapaça é um recife vivo; resiste ao mar bravo.",
+   "estagio": 3,
+   "linha": [
+    "patinguejo",
+    "garrolho",
+    "carapacal"
+   ]
+  },
+  "medusar": {
+   "nome": "Medusar",
+   "elementos": [
+    "agua",
+    "vento"
+   ],
+   "raridade": "rara",
+   "inspiracao": "água-viva",
+   "descricao": "Rara: flutua no ar úmido antes das tempestades. Não evolui.",
+   "estagio": 1,
+   "linha": [
+    "medusar"
+   ]
+  },
+  "preguilho": {
+   "nome": "Preguilho",
+   "elementos": [
+    "floresta"
+   ],
+   "raridade": "comum",
+   "inspiracao": "bicho-preguiça",
+   "descricao": "Dorme o dia todo; onde cochila, brotam folhas.",
+   "estagio": 1,
+   "linha": [
+    "preguilho",
+    "preguical",
+    "musgareu"
+   ],
+   "evolui_para": "preguical"
+  },
+  "preguical": {
+   "nome": "Preguiçal",
+   "elementos": [
+    "floresta"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "bicho-preguiça",
+   "descricao": "O musgo das costas abriga pequenos insetos amigos.",
+   "estagio": 2,
+   "linha": [
+    "preguilho",
+    "preguical",
+    "musgareu"
+   ],
+   "evolui_para": "musgareu"
+  },
+  "musgareu": {
+   "nome": "Musgaréu",
+   "elementos": [
+    "floresta"
+   ],
+   "raridade": "rara",
+   "inspiracao": "bicho-preguiça",
+   "descricao": "Tão lento que a floresta cresce sobre ele.",
+   "estagio": 3,
+   "linha": [
+    "preguilho",
+    "preguical",
+    "musgareu"
+   ]
+  },
+  "bicolor": {
+   "nome": "Bicolor",
+   "elementos": [
+    "floresta"
+   ],
+   "raridade": "comum",
+   "inspiracao": "tucano",
+   "descricao": "Filhote de tucano com bico que cheira a fruta madura.",
+   "estagio": 1,
+   "linha": [
+    "bicolor",
+    "tucafruto",
+    "tucanopla"
+   ],
+   "evolui_para": "tucafruto"
+  },
+  "tucafruto": {
+   "nome": "Tucafruto",
+   "elementos": [
+    "floresta"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "tucano",
+   "descricao": "Planta sementes por onde voa.",
+   "estagio": 2,
+   "linha": [
+    "bicolor",
+    "tucafruto",
+    "tucanopla"
+   ],
+   "evolui_para": "tucanopla"
+  },
+  "tucanopla": {
+   "nome": "Tucanopla",
+   "elementos": [
+    "floresta",
+    "vento"
+   ],
+   "raridade": "rara",
+   "inspiracao": "tucano",
+   "descricao": "Bate as asas e espalha uma chuva de folhas e sementes.",
+   "estagio": 3,
+   "linha": [
+    "bicolor",
+    "tucafruto",
+    "tucanopla"
+   ]
+  },
+  "mantifolha": {
+   "nome": "Mantífolha",
+   "elementos": [
+    "floresta"
+   ],
+   "raridade": "rara",
+   "inspiracao": "louva-a-deus",
+   "descricao": "Rara: uma folha que se move. Corta como lâmina. Não evolui.",
+   "estagio": 1,
+   "linha": [
+    "mantifolha"
+   ]
+  },
+  "corujito": {
+   "nome": "Corujito",
+   "elementos": [
+    "neve"
+   ],
+   "raridade": "comum",
+   "inspiracao": "coruja-das-neves",
+   "descricao": "Bola de penas que pia e faz cair neve fininha.",
+   "estagio": 1,
+   "linha": [
+    "corujito",
+    "plumagelo",
+    "corujaurora"
+   ],
+   "evolui_para": "plumagelo"
+  },
+  "plumagelo": {
+   "nome": "Plumagelo",
+   "elementos": [
+    "neve"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "coruja-das-neves",
+   "descricao": "Vigia as noites de inverno sem fazer um ruído.",
+   "estagio": 2,
+   "linha": [
+    "corujito",
+    "plumagelo",
+    "corujaurora"
+   ],
+   "evolui_para": "corujaurora"
+  },
+  "corujaurora": {
+   "nome": "Corujaurora",
+   "elementos": [
+    "neve",
+    "vento"
+   ],
+   "raridade": "rara",
+   "inspiracao": "coruja-das-neves",
+   "descricao": "Quando abre as asas, o céu noturno ganha uma aurora.",
+   "estagio": 3,
+   "linha": [
+    "corujito",
+    "plumagelo",
+    "corujaurora"
+   ]
+  },
+  "lebrisco": {
+   "nome": "Lebrisco",
+   "elementos": [
+    "neve"
+   ],
+   "raridade": "comum",
+   "inspiracao": "lebre-ártica",
+   "descricao": "Salta tão leve que não deixa pegadas na neve.",
+   "estagio": 1,
+   "linha": [
+    "lebrisco",
+    "lebrigeada",
+    "lebrevasta"
+   ],
+   "evolui_para": "lebrigeada"
+  },
+  "lebrigeada": {
+   "nome": "Lebrigeada",
+   "elementos": [
+    "neve"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "lebre-ártica",
+   "descricao": "A geada se forma onde ela pisa.",
+   "estagio": 2,
+   "linha": [
+    "lebrisco",
+    "lebrigeada",
+    "lebrevasta"
+   ],
+   "evolui_para": "lebrevasta"
+  },
+  "lebrevasta": {
+   "nome": "Lebrevasta",
+   "elementos": [
+    "neve"
+   ],
+   "raridade": "rara",
+   "inspiracao": "lebre-ártica",
+   "descricao": "Um chute dela abre fendas em geleiras.",
+   "estagio": 3,
+   "linha": [
+    "lebrisco",
+    "lebrigeada",
+    "lebrevasta"
+   ]
+  },
+  "morselido": {
+   "nome": "Morsélido",
+   "elementos": [
+    "neve",
+    "agua"
+   ],
+   "raridade": "rara",
+   "inspiracao": "morsa",
+   "descricao": "Rara: dorme sobre icebergs e quebra o gelo com as presas. Não evolui.",
+   "estagio": 1,
+   "linha": [
+    "morselido"
+   ]
+  },
+  "cururinho": {
+   "nome": "Cururinho",
+   "elementos": [
+    "pantano"
+   ],
+   "raridade": "comum",
+   "inspiracao": "sapo-cururu",
+   "descricao": "Coaxa bolhas de lama quando está contente.",
+   "estagio": 1,
+   "linha": [
+    "cururinho",
+    "cururao",
+    "cururei"
+   ],
+   "evolui_para": "cururao"
+  },
+  "cururao": {
+   "nome": "Cururão",
+   "elementos": [
+    "pantano"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "sapo-cururu",
+   "descricao": "As manchas verdes brilham nas noites de chuva.",
+   "estagio": 2,
+   "linha": [
+    "cururinho",
+    "cururao",
+    "cururei"
+   ],
+   "evolui_para": "cururei"
+  },
+  "cururei": {
+   "nome": "Cururei",
+   "elementos": [
+    "pantano",
+    "agua"
+   ],
+   "raridade": "rara",
+   "inspiracao": "sapo-cururu",
+   "descricao": "O rei do brejo; ao coaxar, a chuva vem.",
+   "estagio": 3,
+   "linha": [
+    "cururinho",
+    "cururao",
+    "cururei"
+   ]
+  },
+  "sucurilo": {
+   "nome": "Sucurilo",
+   "elementos": [
+    "pantano"
+   ],
+   "raridade": "comum",
+   "inspiracao": "sucuri",
+   "descricao": "Filhote de sucuri que se enrola nos galhos do mangue.",
+   "estagio": 1,
+   "linha": [
+    "sucurilo",
+    "sucurana",
+    "sucuriao"
+   ],
+   "evolui_para": "sucurana"
+  },
+  "sucurana": {
+   "nome": "Sucurana",
+   "elementos": [
+    "pantano"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "sucuri",
+   "descricao": "Some na água escura e reaparece onde ninguém espera.",
+   "estagio": 2,
+   "linha": [
+    "sucurilo",
+    "sucurana",
+    "sucuriao"
+   ],
+   "evolui_para": "sucuriao"
+  },
+  "sucuriao": {
+   "nome": "Sucurião",
+   "elementos": [
+    "pantano"
+   ],
+   "raridade": "rara",
+   "inspiracao": "sucuri",
+   "descricao": "A lenda do pântano; seu abraço é inescapável.",
+   "estagio": 3,
+   "linha": [
+    "sucurilo",
+    "sucurana",
+    "sucuriao"
+   ]
+  },
+  "libelodo": {
+   "nome": "Libelodo",
+   "elementos": [
+    "pantano",
+    "vento"
+   ],
+   "raridade": "rara",
+   "inspiracao": "libélula",
+   "descricao": "Rara: voa sobre o brejo mais rápido que o olho vê. Não evolui.",
+   "estagio": 1,
+   "linha": [
+    "libelodo"
+   ]
+  },
+  "colibrisa": {
+   "nome": "Colibrisa",
+   "elementos": [
+    "vento"
+   ],
+   "raridade": "comum",
+   "inspiracao": "beija-flor",
+   "descricao": "Bate as asas tão rápido que assobia.",
+   "estagio": 1,
+   "linha": [
+    "colibrisa",
+    "beijavento",
+    "colibrelio"
+   ],
+   "evolui_para": "beijavento"
+  },
+  "beijavento": {
+   "nome": "Beijavento",
+   "elementos": [
+    "vento"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "beija-flor",
+   "descricao": "Deixa pequenos redemoinhos por onde passa.",
+   "estagio": 2,
+   "linha": [
+    "colibrisa",
+    "beijavento",
+    "colibrelio"
+   ],
+   "evolui_para": "colibrelio"
+  },
+  "colibrelio": {
+   "nome": "Colibrélio",
+   "elementos": [
+    "vento",
+    "fogo"
+   ],
+   "raridade": "rara",
+   "inspiracao": "beija-flor",
+   "descricao": "Dizem que carrega o primeiro raio de sol de cada manhã.",
+   "estagio": 3,
+   "linha": [
+    "colibrisa",
+    "beijavento",
+    "colibrelio"
+   ]
+  },
+  "morceguim": {
+   "nome": "Morceguim",
+   "elementos": [
+    "vento"
+   ],
+   "raridade": "comum",
+   "inspiracao": "morcego",
+   "descricao": "Dorme de cabeça para baixo e acorda com a brisa da noite.",
+   "estagio": 1,
+   "linha": [
+    "morceguim",
+    "morcegal",
+    "noctivento"
+   ],
+   "evolui_para": "morcegal"
+  },
+  "morcegal": {
+   "nome": "Morcegal",
+   "elementos": [
+    "vento"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "morcego",
+   "descricao": "Enxerga com o som; seus gritos cortam o ar.",
+   "estagio": 2,
+   "linha": [
+    "morceguim",
+    "morcegal",
+    "noctivento"
+   ],
+   "evolui_para": "noctivento"
+  },
+  "noctivento": {
+   "nome": "Noctivento",
+   "elementos": [
+    "vento",
+    "pantano"
+   ],
+   "raridade": "rara",
+   "inspiracao": "morcego",
+   "descricao": "Comanda os ventos da madrugada.",
+   "estagio": 3,
+   "linha": [
+    "morceguim",
+    "morcegal",
+    "noctivento"
+   ]
+  },
+  "planarisco": {
+   "nome": "Planarisco",
+   "elementos": [
+    "vento"
+   ],
+   "raridade": "rara",
+   "inspiracao": "esquilo-voador",
+   "descricao": "Raro: plana de montanha em montanha sem bater asas. Não evolui.",
+   "estagio": 1,
+   "linha": [
+    "planarisco"
+   ]
+  },
+  "jabutito": {
+   "nome": "Jabutito",
+   "elementos": [
+    "pedra"
+   ],
+   "raridade": "comum",
+   "inspiracao": "jabuti",
+   "descricao": "Carrega uma pedrinha da sorte no casco.",
+   "estagio": 1,
+   "linha": [
+    "jabutito",
+    "jabutanha",
+    "jabutita"
+   ],
+   "evolui_para": "jabutanha"
+  },
+  "jabutanha": {
+   "nome": "Jabutanha",
+   "elementos": [
+    "pedra"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "jabuti",
+   "descricao": "Seu casco é tão firme que serve de ponte.",
+   "estagio": 2,
+   "linha": [
+    "jabutito",
+    "jabutanha",
+    "jabutita"
+   ],
+   "evolui_para": "jabutita"
+  },
+  "jabutita": {
+   "nome": "Jabutitã",
+   "elementos": [
+    "pedra",
+    "floresta"
+   ],
+   "raridade": "rara",
+   "inspiracao": "jabuti",
+   "descricao": "Uma montanha que anda; vive mais que os reinos.",
+   "estagio": 3,
+   "linha": [
+    "jabutito",
+    "jabutanha",
+    "jabutita"
+   ]
+  },
+  "tamanduri": {
+   "nome": "Tamanduri",
+   "elementos": [
+    "pedra"
+   ],
+   "raridade": "comum",
+   "inspiracao": "tamanduá-bandeira",
+   "descricao": "Fareja minérios escondidos no chão.",
+   "estagio": 1,
+   "linha": [
+    "tamanduri",
+    "tamandureza",
+    "tamandurocha"
+   ],
+   "evolui_para": "tamandureza"
+  },
+  "tamandureza": {
+   "nome": "Tamandureza",
+   "elementos": [
+    "pedra"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "tamanduá-bandeira",
+   "descricao": "Cava túneis em rocha sólida com as garras.",
+   "estagio": 2,
+   "linha": [
+    "tamanduri",
+    "tamandureza",
+    "tamandurocha"
+   ],
+   "evolui_para": "tamandurocha"
+  },
+  "tamandurocha": {
+   "nome": "Tamandurocha",
+   "elementos": [
+    "pedra"
+   ],
+   "raridade": "rara",
+   "inspiracao": "tamanduá-bandeira",
+   "descricao": "Os mineiros o seguem: onde ele cava, há Aço Negro.",
+   "estagio": 3,
+   "linha": [
+    "tamanduri",
+    "tamandureza",
+    "tamandurocha"
+   ]
+  },
+  "escarabrilho": {
+   "nome": "Escarabrilho",
+   "elementos": [
+    "pedra",
+    "fogo"
+   ],
+   "raridade": "rara",
+   "inspiracao": "escaravelho",
+   "descricao": "Raro: guarda gemas no casco e brilha no escuro das minas. Não evolui.",
+   "estagio": 1,
+   "linha": [
+    "escarabrilho"
+   ]
+  },
+  "jaguaraz": {
+   "nome": "Jaguaraz",
+   "elementos": [
+    "fogo",
+    "floresta"
+   ],
+   "raridade": "lendaria",
+   "inspiracao": "onça-pintada",
+   "descricao": "Lendária: a onça das estrelas, protetora das matas.",
+   "estagio": 1,
+   "linha": [
+    "jaguaraz"
+   ],
+   "nivel_minimo_jogador": 50
+  },
+  "harpionte": {
+   "nome": "Harpionte",
+   "elementos": [
+    "vento",
+    "pedra"
+   ],
+   "raridade": "lendaria",
+   "inspiracao": "gavião-real (harpia)",
+   "descricao": "Lendária: senhora dos picos, seu grito racha montanhas.",
+   "estagio": 1,
+   "linha": [
+    "harpionte"
+   ],
+   "nivel_minimo_jogador": 50
+  },
+  "abissalena": {
+   "nome": "Abissalena",
+   "elementos": [
+    "agua",
+    "neve"
+   ],
+   "raridade": "lendaria",
+   "inspiracao": "baleia-jubarte",
+   "descricao": "Lendária: canta sob o gelo e acalma os mares.",
+   "estagio": 1,
+   "linha": [
+    "abissalena"
+   ],
+   "nivel_minimo_jogador": 50
+  },
+  "dracobrasa": {
+   "classe": "dragao",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "nome": "Dracobrasa",
+   "elementos": [
+    "fogo"
+   ],
+   "raridade": "rara",
+   "inspiracao": "dragão-de-komodo",
+   "descricao": "Jovem dragão de fogo; morde e queima ao mesmo tempo.",
+   "estagio": 2,
+   "linha": [
+    "dracolim",
+    "dracobrasa",
+    "komodrakar"
+   ],
+   "evolui_para": "komodrakar"
+  },
+  "komodrakar": {
+   "classe": "dragao",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "nome": "Komodrakar",
+   "elementos": [
+    "fogo",
+    "pedra"
+   ],
+   "raridade": "epica",
+   "inspiracao": "dragão-de-komodo",
+   "descricao": "Senhor dos vulcões; seu sopro derrete rocha.",
+   "estagio": 3,
+   "linha": [
+    "dracolim",
+    "dracobrasa",
+    "komodrakar"
+   ]
+  },
+  "dracomare": {
+   "classe": "dragao",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "nome": "Dracomaré",
+   "elementos": [
+    "agua"
+   ],
+   "raridade": "rara",
+   "inspiracao": "iguana-marinha",
+   "descricao": "Jovem dragão do mar; nada contra qualquer correnteza.",
+   "estagio": 2,
+   "linha": [
+    "dracolim",
+    "dracomare",
+    "iguanabisso"
+   ],
+   "evolui_para": "iguanabisso"
+  },
+  "iguanabisso": {
+   "classe": "dragao",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "nome": "Iguanabisso",
+   "elementos": [
+    "agua",
+    "neve"
+   ],
+   "raridade": "epica",
+   "inspiracao": "iguana-marinha",
+   "descricao": "Ergue maremotos com um bater de asas.",
+   "estagio": 3,
+   "linha": [
+    "dracolim",
+    "dracomare",
+    "iguanabisso"
+   ]
+  },
+  "dracofolha": {
+   "classe": "dragao",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "nome": "Dracofolha",
+   "elementos": [
+    "floresta"
+   ],
+   "raridade": "rara",
+   "inspiracao": "camaleão",
+   "descricao": "Jovem dragão que se camufla entre as folhas.",
+   "estagio": 2,
+   "linha": [
+    "dracolim",
+    "dracofolha",
+    "camalaurel"
+   ],
+   "evolui_para": "camalaurel"
+  },
+  "camalaurel": {
+   "classe": "dragao",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "nome": "Camaláurel",
+   "elementos": [
+    "floresta",
+    "vento"
+   ],
+   "raridade": "epica",
+   "inspiracao": "camaleão",
+   "descricao": "Muda de cor para se fundir à mata; ninguém o vê chegar.",
+   "estagio": 3,
+   "linha": [
+    "dracolim",
+    "dracofolha",
+    "camalaurel"
+   ]
+  },
+  "dracogeada": {
+   "classe": "dragao",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "nome": "Dracogeada",
+   "elementos": [
+    "neve"
+   ],
+   "raridade": "rara",
+   "inspiracao": "diabo-espinhoso (lagarto)",
+   "descricao": "Jovem dragão de gelo coberto de espinhos de cristal.",
+   "estagio": 2,
+   "linha": [
+    "dracolim",
+    "dracogeada",
+    "espinevasto"
+   ],
+   "evolui_para": "espinevasto"
+  },
+  "espinevasto": {
+   "classe": "dragao",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "nome": "Espinevasto",
+   "elementos": [
+    "neve",
+    "pedra"
+   ],
+   "raridade": "epica",
+   "inspiracao": "diabo-espinhoso (lagarto)",
+   "descricao": "Onde pousa, o chão congela por dias.",
+   "estagio": 3,
+   "linha": [
+    "dracolim",
+    "dracogeada",
+    "espinevasto"
+   ]
+  },
+  "dracolodo": {
+   "classe": "dragao",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "nome": "Dracolodo",
+   "elementos": [
+    "pantano"
+   ],
+   "raridade": "rara",
+   "inspiracao": "basilisco (lagarto)",
+   "descricao": "Jovem dragão que corre sobre a água do brejo.",
+   "estagio": 2,
+   "linha": [
+    "dracolim",
+    "dracolodo",
+    "basilodo"
+   ],
+   "evolui_para": "basilodo"
+  },
+  "basilodo": {
+   "classe": "dragao",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "nome": "Basilodo",
+   "elementos": [
+    "pantano",
+    "agua"
+   ],
+   "raridade": "epica",
+   "inspiracao": "basilisco (lagarto)",
+   "descricao": "Seu olhar paralisa; seu rastro vira pântano.",
+   "estagio": 3,
+   "linha": [
+    "dracolim",
+    "dracolodo",
+    "basilodo"
+   ]
+  },
+  "dracoplana": {
+   "classe": "dragao",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "nome": "Dracoplana",
+   "elementos": [
+    "vento"
+   ],
+   "raridade": "rara",
+   "inspiracao": "dragão-voador (lagarto Draco)",
+   "descricao": "Jovem dragão que plana de árvore em árvore.",
+   "estagio": 2,
+   "linha": [
+    "dracolim",
+    "dracoplana",
+    "dracovendaval"
+   ],
+   "evolui_para": "dracovendaval"
+  },
+  "dracovendaval": {
+   "classe": "dragao",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "nome": "Dracovendaval",
+   "elementos": [
+    "vento",
+    "fogo"
+   ],
+   "raridade": "epica",
+   "inspiracao": "dragão-voador (lagarto Draco)",
+   "descricao": "Atravessa os céus de reino a reino em uma só tarde.",
+   "estagio": 3,
+   "linha": [
+    "dracolim",
+    "dracoplana",
+    "dracovendaval"
+   ]
+  },
+  "dracorocha": {
+   "classe": "dragao",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "nome": "Dracorocha",
+   "elementos": [
+    "pedra"
+   ],
+   "raridade": "rara",
+   "inspiracao": "lagarto-de-gola",
+   "descricao": "Jovem dragão que abre a gola de pedra para assustar.",
+   "estagio": 2,
+   "linha": [
+    "dracolim",
+    "dracorocha",
+    "golamonte"
+   ],
+   "evolui_para": "golamonte"
+  },
+  "golamonte": {
+   "classe": "dragao",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "nome": "Golamonte",
+   "elementos": [
+    "pedra",
+    "pantano"
+   ],
+   "raridade": "epica",
+   "inspiracao": "lagarto-de-gola",
+   "descricao": "Quando abre a gola, a montanha inteira treme.",
+   "estagio": 3,
+   "linha": [
+    "dracolim",
+    "dracorocha",
+    "golamonte"
+   ]
+  },
+  "dracolim": {
+   "nome": "Dracolim",
+   "elementos": [],
+   "raridade": "rara",
+   "inspiracao": "lagartos (forma de filhote)",
+   "descricao": "Filhote raro de dragão que surge em qualquer reino. Evolui em 7 formas, conforme a pedra de elemento usada.",
+   "classe": "dragao",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "estagio": 1,
+   "evolui_para_por_pedra": {
+    "fogo": "dracobrasa",
+    "agua": "dracomare",
+    "floresta": "dracofolha",
+    "neve": "dracogeada",
+    "pantano": "dracolodo",
+    "vento": "dracoplana",
+    "pedra": "dracorocha"
+   },
+   "_regra": "Raro em qualquer reino. Evolui com a pedra do elemento escolhido (7 ramos). Dragões podem aprender golpes de QUALQUER elemento (vários estilos de ataque) e têm atributos altos; são raros, não lendários."
+  }
+ }
+}
