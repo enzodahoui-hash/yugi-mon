@@ -22,6 +22,7 @@ Cada lendária tem **um golpe só dela**, ligado à sua aparência e história. 
 | Brumorfo | **Olhos da Névoa** | pantano | 95 | Alvo erra 50% dos golpes por 2 turnos e fica envenenado (6% do HP por turno). |
 | Cronocasco | **Areia do Tempo** | pedra | 90 | O alvo perde a próxima ação e o Cronocasco volta ao HP que tinha no início do turno anterior. |
 | Constelobo | **Uivo das Estrelas** | neve | 110 | 3 a 5 acertos (o poder é dividido entre eles); +25% de chance de crítico por 3 turnos. |
+| Infinarco | **Ciclo Eterno** | neutro | 100 | O time volta ao HP e estados do turno anterior; 7 golpes pequenos, um de cada elemento (recarga 4). |
 | Boitarel | **Fogo-Fátuo Guardião** | fogo | 110 | Queimadura de 10% por turno que nenhuma cura remove (3 turnos); aliados de Floresta curam 15%. |
 
 ## Animação de cada golpe

@@ -226,6 +226,18 @@ Art style (follow strictly): original 2D creature for a fantasy creature-collect
 
 Salvar: `misticos sprite imagem.png boitarel`
 
+### Infinarco (Neutro/Pedra)
+
+Criatura imaginária. Lendária: o selo vivo que um dia prendeu os sete reinos num só; carrega um orbe de cada reino.
+
+```
+Creature design: Infinarco, a NEUTRAL and STONE type creature fully imaginative (not based on any real animal). Appearance: a colossal legendary celestial serpent coiled in a spiral ring, pearl-white and violet scales, seven glowing orbs embedded along its body (one per element), an ornate gold mask-like face plate with glowing eyes, long flowing whisker fins like ribbons, a soft starry gradient inside the coils, majestic floating pose.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+Salvar: `misticos sprite imagem.png infinarco`
+
 ## Lendário supremo
 
 Prêmio único por vencer Ozne (escolhido: Grimórix)

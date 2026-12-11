@@ -181,6 +181,28 @@
    },
    "texto": "Queimadura de 10% por turno que nenhuma cura remove (3 turnos); aliados de Floresta curam 15%.",
    "animacao": "A serpente de fogo azul circula o alvo e o envolve num anel de chamas azuis com folhas dentro."
+  },
+  "ciclo_eterno": {
+   "nome": "Ciclo Eterno",
+   "elemento": "neutro",
+   "poder": 100,
+   "exclusivo": true,
+   "dono": "infinarco",
+   "recarga": 4,
+   "efeito": {
+    "voltar_turno_time": true,
+    "golpes": [
+     "fogo",
+     "agua",
+     "floresta",
+     "neve",
+     "pantano",
+     "vento",
+     "pedra"
+    ]
+   },
+   "texto": "O anel se fecha sobre a arena: o time volta ao HP e estados do início do turno anterior e o alvo leva 7 pequenos golpes, um de cada elemento.",
+   "animacao": "O corpo da serpente forma um anel gigante na tela; os 7 orbes acendem em sequência e disparam."
   }
  }
 }

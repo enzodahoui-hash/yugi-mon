@@ -363,6 +363,21 @@
    ],
    "nivel_minimo_jogador": 50
   },
+  "infinarco": {
+   "nome": "Infinarco",
+   "elementos": [
+    "neutro",
+    "pedra"
+   ],
+   "raridade": "lendaria",
+   "inspiracao": null,
+   "descricao": "Lendária: o selo vivo que um dia prendeu os sete reinos num só; carrega um orbe de cada reino.",
+   "estagio": 1,
+   "linha": [
+    "infinarco"
+   ],
+   "nivel_minimo_jogador": 50
+  },
   "grimorix": {
    "nome": "Grimórix",
    "elementos": [

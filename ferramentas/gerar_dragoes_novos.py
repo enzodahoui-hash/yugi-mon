@@ -110,11 +110,16 @@ LENDARIAS_2 = [
      "a legendary giant serpent made of blue-white living fire, huge round glowing eyes, a crown of leaf-shaped flames, the body coiling "
      "through the air with small green leaves inside the flames, protective fierce look",
      "Lendária: guardiã das matas; queima só quem ateia fogo na floresta."),
+    ("infinarco", "Infinarco", ["neutro", "pedra"], "lendaria", None,
+     "a colossal legendary celestial serpent coiled in a spiral ring, pearl-white and violet scales, seven glowing orbs embedded along its body "
+     "(one per element), an ornate gold mask-like face plate with glowing eyes, long flowing whisker fins like ribbons, a soft starry gradient "
+     "inside the coils, majestic floating pose",
+     "Lendária: o selo vivo que um dia prendeu os sete reinos num só; carrega um orbe de cada reino."),
 ]
 
 
 # Lendário SUPREMO: único no jogo, prêmio por vencer Ozne na batalha final. Escolhido: Grimórix
-# (as outras opções eram Infinarco e Astrálio).
+# (opção não escolhida: Astrálio; o Infinarco virou lendária comum).
 # (id, nome, elementos, conceito, forma, golpe exclusivo)
 SUPREMO = [
     ("grimorix", "Grimórix", ["neutro", "vento"],
@@ -156,7 +161,7 @@ def montar():
     itens = []
     for id_, nome, els, rar, insp, forma, desc in LENDARIAS_2:
         itens.append({"id": id_, "titulo": f"{nome} ({'/'.join(NOMES_EL[e] for e in els)})",
-                      "nota": f"Inspirado em: {insp}. {desc}", "arquivo": f"{id_}.png",
+                      "nota": (f"Inspirado em: {insp}. " if insp else "Criatura imaginária. ") + desc, "arquivo": f"{id_}.png",
                       "comando": f"misticos sprite imagem.png {id_}",
                       "prompt": g.pedido_criatura(nome, els, forma, insp, 1, 1)})
         ficha[id_] = {"nome": nome, "elementos": els, "raridade": rar, "inspiracao": insp, "descricao": desc,
