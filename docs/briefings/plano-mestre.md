@@ -49,6 +49,9 @@ no mesmo acabamento pintado das criaturas e fundos.
 7. `teste_efeitos.gd` salva prints no PICO de cada efeito (normal e especial por elemento).
    Confira: se algum efeito parecer pequeno ou genérico, refaça antes de fechar a fase.
 
+## Fase B2 — Pedido do dono: mineração e cartas
+Veja [pedido-mineracao-e-cartas.md](pedido-mineracao-e-cartas.md). Fazer logo depois da Fase B.
+
 ## Fase C — Essência geracional
 Escreva primeiro `docs/briefings/essencia-geracional.md`: nota 0–10 de Místicos em cada pilar,
 com justificativa, e o que fazer para chegar a 10. Pilares: loop curto e recompensador; vontade

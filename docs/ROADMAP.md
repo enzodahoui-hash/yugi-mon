@@ -71,6 +71,7 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 ## Plano mestre ([briefing](briefings/plano-mestre.md)) — manda na ordem
 - ⬜ Fase A: confiança (salvamento automático, tela cinza, pequenos bugs, começo do jogo)
 - ⬜ Fase B: efeitos de batalha 2.0 e interface da batalha
+- ⬜ Fase B2: mineração (animação, veio azul) e cartas mais fortes com golpes supremos
 - ⬜ Fase C: essência geracional (Bestiário, magos NPC, marcos, dicas)
 - ⬜ Fase D: som
 - ⬜ Fase E: interface premium

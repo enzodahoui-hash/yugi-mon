@@ -20,7 +20,7 @@ LEGENDA = {
     ":": "piso de pedra", "g": "cascalho", "~": "água", "_": "ponte", "^": "penhasco",
     "T": "árvore", "P": "pinheiro", "Y": "árvore de outono", "r": "rocha", "f": "cerca",
     "s": "placa", "l": "poste de luz", "R": "pilar antigo", "Q": "pilar quebrado",
-    "b": "arbusto de coleta", "w": "pedra de mineração branca", "v": "pedra de mineração verde",
+    "b": "arbusto de coleta", "w": "pedra de mineração branca", "v": "pedra de mineração verde", "8": "pedra de mineração azul",
     "H": "casa do jogador", "D": "porta da casa do jogador", "C": "casa da vila", "d": "porta de casa da vila",
     "M": "Torre de Ozne", "m": "porta da torre", "F": "fonte", "X": "Portão Selado",
     "O": "Ozne", "N": "aldeão", "S": "início",
@@ -141,6 +141,9 @@ for (x, y) in [(80, 40), (84, 39), (90, 41), (82, 44), (88, 45), (93, 49), (80, 
     put(x, y, "w")
 for (x, y) in [(86, 50), (92, 53), (83, 59), (94, 40), (89, 60)]:
     put(x, y, "v")
+# veio azul: pedras azuis desde o começo, para o jogador sentir uma pedra melhor
+for (x, y) in [(85, 42), (91, 43)]:
+    put(x, y, "8")
 for _ in range(12):
     put(rng.randrange(79, 95), rng.randrange(39, 61), "r", so_em="g")
 
@@ -376,7 +379,7 @@ mapa = {
         "q": ["Um poço antigo. Lá no fundo, algo brilha por um instante."],
         "n": ["Você se senta um pouco e observa a cidade."],
         "x": ["Academia Arcana. No salão, alunos praticam feitiços com seus Místicos.", "(Em breve: aulas, quadro de missões e provas de classe.)"],
-        "2": ["Minas de Aço Negro. Um vento frio sai lá de dentro, com cheiro de metal.", "(Em breve: as galerias profundas, com pedras azuis, vermelhas e amarelas.)"],
+        "2": ["Minas de Aço Negro. Um vento frio sai lá de dentro, com cheiro de metal.", "(Em breve: as galerias profundas, com pedras vermelhas e amarelas.)"],
         "4": ["O templo está em silêncio. No altar, um cristal roxo pulsa fraco quando você se aproxima...", "Por um instante, você jura ouvir a voz de Ozne."]
     },
     "casas_trancadas": "A porta está trancada. Alguém lá dentro murmura: \"Volte mais tarde, aprendiz.\"",

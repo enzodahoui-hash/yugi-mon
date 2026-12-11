@@ -31,6 +31,7 @@
   "b": "arbusto de coleta",
   "w": "pedra de mineração branca",
   "v": "pedra de mineração verde",
+  "8": "pedra de mineração azul",
   "H": "casa do jogador",
   "D": "porta da casa do jogador",
   "C": "casa da vila",
@@ -384,7 +385,7 @@
   ],
   "2": [
    "Minas de Aço Negro. Um vento frio sai lá de dentro, com cheiro de metal.",
-   "(Em breve: as galerias profundas, com pedras azuis, vermelhas e amarelas.)"
+   "(Em breve: as galerias profundas, com pedras vermelhas e amarelas.)"
   ],
   "4": [
    "O templo está em silêncio. No altar, um cristal roxo pulsa fraco quando você se aproxima...",
@@ -435,8 +436,8 @@
   "PT.TTP.....\"==..PPPP.TPTTTTPP.=..GGGuuGGG..HHDH...==...=...ZZzzZZ......~~...^^gggggg11122111ggrg^.TT",
   "TT.PPP..b.\"\"==..TPPPPPTPPTPTT.=.....==.N.....=.hh.==hh.========........~~...^^ggwgggggggggggggvg^.TT",
   "TT.PTT....\".==PTTPPTPTTPPTPPP.=.....==N......S...l==l..=O=.............~~...^^gggggggggggrwggggg^.PT",
-  "PT..PT......==PPPPTPPT.PTPPPT.=CCCC.==......l::::::::::::l.............~~...^^ggggggrggggggggggg^.TT",
-  "PP..TP......==TPTP.TP.T.PP.PP.=CCdC.==......:::UU::::UU:::.IIII........~~...^^gggggggggggggggggg^TPT",
+  "PT..PT......==PPPPTPPT.PTPPPT.=CCCC.==......l::::::::::::l.............~~...^^ggggggr8gggggggggg^.TT",
+  "PP..TP......==TPTP.TP.T.PP.PP.=CCdC.==......:::UU::::UU:::.IIII........~~...^^ggggggggggggg8gggg^TPT",
   "PT.PPP......==P.PTTTP..T.TT...=..=..==.kl...::::::::::::::.IIiI.............^^sgggwggggggggggggg^PPT",
   "TT.PT.......==.TP.TT.TPTTP..s.=..=..==....s.::n::::::::n::...=.N.....s......ggggggggggggwgggggXX^PTT",
   "PP.PP===============N=======================::::::FF::::::==================ggggggggggggggggggXX^PTP",
