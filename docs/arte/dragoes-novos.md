@@ -225,3 +225,43 @@ Art style (follow strictly): original 2D creature for a fantasy creature-collect
 ```
 
 Salvar: `misticos sprite imagem.png boitarel`
+
+## Lendário supremo (escolha 1)
+
+Prêmio único por vencer Ozne. 3 ideias: gere as 3 e escolha a que ficar melhor
+
+### Opção 1: Grimórix (Neutro/Vento, Supremo)
+
+Criatura imaginária. A primeira criatura que Ozne criou, feita de magia de livro: cada página do grimório dele virou parte do corpo. Golpe exclusivo: Página Final: as 7 cartas giram e viram um feitiço com o elemento mais forte contra o alvo; nesse turno, o time não gasta mana com cartas.
+
+```
+Creature design: Grimórix, a NEUTRAL and WIND type creature fully imaginative (not based on any real animal). Appearance: a majestic supreme legendary creature like a winged lion made of living magic, deep violet fur with gold trim patterns like an ancient spellbook cover, a flowing mane of glowing gold runes, two huge wings made of fanned open book pages with glowing letters, seven small magic cards floating in a ring around its body (one per element color), a gold keyhole-shaped gem on the chest, wise piercing golden eyes, regal standing pose, the single most powerful creature in the game, aura ring behind it drawn as one simple circle.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+Salvar: `misticos sprite imagem.png grimorix`
+
+### Opção 2: Infinarco (Neutro/Pedra, Supremo)
+
+Criatura imaginária. O selo vivo que prendia os sete reinos num só. Ozne o guardou escondido; vencendo-o, o selo escolhe o jogador. Golpe exclusivo: Ciclo Eterno: o anel se fecha sobre a arena; volta o campo ao início do turno anterior (HP e estados do time) e causa dano dos 7 elementos.
+
+```
+Creature design: Infinarco, a NEUTRAL and STONE type creature fully imaginative (not based on any real animal). Appearance: a colossal supreme legendary celestial serpent coiled in a perfect ring biting the tip of its own tail, pearl-white and violet scales, seven glowing orbs embedded along its body (one per element: red, blue, green, white, olive, sky-blue, gray), an ornate gold mask-like face plate with glowing eyes, long flowing whisker fins like ribbons, a soft starry gradient inside the ring, majestic floating pose, the single most powerful creature in the game, aura ring behind it drawn as one simple circle.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+Salvar: `misticos sprite imagem.png infinarco`
+
+### Opção 3: Astrálio (Neutro/Neve, Supremo)
+
+Criatura imaginária. O guardião que Ozne criou para protegê-lo; quando o mestre cai, ele reconhece o novo mestre. Golpe exclusivo: Juramento Estelar: protege o time inteiro (nenhum aliado cai neste turno) e contra-ataca cada golpe recebido com uma lâmina de luz.
+
+```
+Creature design: Astrálio, a NEUTRAL and SNOW type creature fully imaginative (not based on any real animal). Appearance: a tall supreme legendary guardian creature, a noble knight-like beast standing upright, armor made of overlapping violet and gold magic cards, a long cape that is a starry night sky, a head like a crowned wolf with a glowing star on the forehead, one arm ending in a blade of pure white light, a floating round shield with the seven element symbols, glowing white eyes, heroic stance, the single most powerful creature in the game, aura ring behind it drawn as one simple circle.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+Salvar: `misticos sprite imagem.png astralio`

@@ -362,6 +362,60 @@
     "boitarel"
    ],
    "nivel_minimo_jogador": 50
+  },
+  "grimorix": {
+   "nome": "Grimórix",
+   "elementos": [
+    "neutro",
+    "vento"
+   ],
+   "raridade": "suprema",
+   "inspiracao": "imaginária",
+   "descricao": "A primeira criatura que Ozne criou, feita de magia de livro: cada página do grimório dele virou parte do corpo.",
+   "estagio": 1,
+   "linha": [
+    "grimorix"
+   ],
+   "opcao_supremo": 1,
+   "golpe_exclusivo": "Página Final: as 7 cartas giram e viram um feitiço com o elemento mais forte contra o alvo; nesse turno, o time não gasta mana com cartas.",
+   "sexo": "unico",
+   "_regra": "Lendário supremo: único no jogo (1 por save), só ganho ao vencer Ozne na batalha final; status ~10% acima das lendárias; não aparece na natureza, não pode ser trocado nem gerar filhotes. O dono escolhe UMA das 3 opções."
+  },
+  "infinarco": {
+   "nome": "Infinarco",
+   "elementos": [
+    "neutro",
+    "pedra"
+   ],
+   "raridade": "suprema",
+   "inspiracao": "imaginária",
+   "descricao": "O selo vivo que prendia os sete reinos num só. Ozne o guardou escondido; vencendo-o, o selo escolhe o jogador.",
+   "estagio": 1,
+   "linha": [
+    "infinarco"
+   ],
+   "opcao_supremo": 2,
+   "golpe_exclusivo": "Ciclo Eterno: o anel se fecha sobre a arena; volta o campo ao início do turno anterior (HP e estados do time) e causa dano dos 7 elementos.",
+   "sexo": "unico",
+   "_regra": "Lendário supremo: único no jogo (1 por save), só ganho ao vencer Ozne na batalha final; status ~10% acima das lendárias; não aparece na natureza, não pode ser trocado nem gerar filhotes. O dono escolhe UMA das 3 opções."
+  },
+  "astralio": {
+   "nome": "Astrálio",
+   "elementos": [
+    "neutro",
+    "neve"
+   ],
+   "raridade": "suprema",
+   "inspiracao": "imaginária",
+   "descricao": "O guardião que Ozne criou para protegê-lo; quando o mestre cai, ele reconhece o novo mestre.",
+   "estagio": 1,
+   "linha": [
+    "astralio"
+   ],
+   "opcao_supremo": 3,
+   "golpe_exclusivo": "Juramento Estelar: protege o time inteiro (nenhum aliado cai neste turno) e contra-ataca cada golpe recebido com uma lâmina de luz.",
+   "sexo": "unico",
+   "_regra": "Lendário supremo: único no jogo (1 por save), só ganho ao vencer Ozne na batalha final; status ~10% acima das lendárias; não aparece na natureza, não pode ser trocado nem gerar filhotes. O dono escolhe UMA das 3 opções."
   }
  }
 }

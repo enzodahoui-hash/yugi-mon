@@ -113,6 +113,31 @@ LENDARIAS_2 = [
 ]
 
 
+# Lendário SUPREMO: único no jogo, prêmio por vencer Ozne na batalha final. 3 opções para o dono escolher.
+# (id, nome, elementos, conceito, forma, golpe exclusivo)
+SUPREMO = [
+    ("grimorix", "Grimórix", ["neutro", "vento"],
+     "A primeira criatura que Ozne criou, feita de magia de livro: cada página do grimório dele virou parte do corpo.",
+     "a majestic supreme legendary creature like a winged lion made of living magic, deep violet fur with gold trim patterns like an ancient "
+     "spellbook cover, a flowing mane of glowing gold runes, two huge wings made of fanned open book pages with glowing letters, seven small "
+     "magic cards floating in a ring around its body (one per element color), a gold keyhole-shaped gem on the chest, wise piercing golden eyes, "
+     "regal standing pose",
+     "Página Final: as 7 cartas giram e viram um feitiço com o elemento mais forte contra o alvo; nesse turno, o time não gasta mana com cartas."),
+    ("infinarco", "Infinarco", ["neutro", "pedra"],
+     "O selo vivo que prendia os sete reinos num só. Ozne o guardou escondido; vencendo-o, o selo escolhe o jogador.",
+     "a colossal supreme legendary celestial serpent coiled in a perfect ring biting the tip of its own tail, pearl-white and violet scales, "
+     "seven glowing orbs embedded along its body (one per element: red, blue, green, white, olive, sky-blue, gray), an ornate gold mask-like "
+     "face plate with glowing eyes, long flowing whisker fins like ribbons, a soft starry gradient inside the ring, majestic floating pose",
+     "Ciclo Eterno: o anel se fecha sobre a arena; volta o campo ao início do turno anterior (HP e estados do time) e causa dano dos 7 elementos."),
+    ("astralio", "Astrálio", ["neutro", "neve"],
+     "O guardião que Ozne criou para protegê-lo; quando o mestre cai, ele reconhece o novo mestre.",
+     "a tall supreme legendary guardian creature, a noble knight-like beast standing upright, armor made of overlapping violet and gold magic "
+     "cards, a long cape that is a starry night sky, a head like a crowned wolf with a glowing star on the forehead, one arm ending in a blade "
+     "of pure white light, a floating round shield with the seven element symbols, glowing white eyes, heroic stance",
+     "Juramento Estelar: protege o time inteiro (nenhum aliado cai neste turno) e contra-ataca cada golpe recebido com uma lâmina de luz."),
+]
+
+
 def montar():
     secoes, ficha = [], {}
     itens = []
@@ -148,6 +173,22 @@ def montar():
         ficha[id_] = {"nome": nome, "elementos": els, "raridade": rar, "inspiracao": insp, "descricao": desc,
                       "estagio": 1, "linha": [id_], "nivel_minimo_jogador": 50}
     secoes.append(("lendarias2", "Lendárias novas", "3 criaturas (só depois do nível 50)", "#B8860B", itens))
+    itens = []
+    for k, (id_, nome, els, conceito, forma, golpe) in enumerate(SUPREMO, 1):
+        rot = "/".join(NOMES_EL[e] for e in els)
+        itens.append({"id": id_, "titulo": f"Opção {k}: {nome} ({rot}, Supremo)",
+                      "nota": f"Criatura imaginária. {conceito} Golpe exclusivo: {golpe}",
+                      "arquivo": f"{id_}.png", "comando": f"misticos sprite imagem.png {id_}",
+                      "prompt": g.pedido_criatura(nome, els, forma + ", the single most powerful creature in the game, "
+                                                  "aura ring behind it drawn as one simple circle", None, 1, 1)})
+        ficha[id_] = {"nome": nome, "elementos": els, "raridade": "suprema", "inspiracao": "imaginária",
+                      "descricao": conceito, "estagio": 1, "linha": [id_], "opcao_supremo": k,
+                      "golpe_exclusivo": golpe, "sexo": "unico",
+                      "_regra": ("Lendário supremo: único no jogo (1 por save), só ganho ao vencer Ozne na batalha final; "
+                                 "status ~10% acima das lendárias; não aparece na natureza, não pode ser trocado nem gerar filhotes. "
+                                 "O dono escolhe UMA das 3 opções.")}
+    secoes.append(("supremo", "Lendário supremo (escolha 1)",
+                   "Prêmio único por vencer Ozne. 3 ideias: gere as 3 e escolha a que ficar melhor", "#6A0DAD", itens))
     return secoes, ficha
 
 
