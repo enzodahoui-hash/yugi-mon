@@ -20,6 +20,7 @@ signal moveu(m: Mistico, de: Vector2i, para: Vector2i)
 signal combo(nome: String, el1: String, el2: String)
 signal convergencia(do_inimigo: bool, conv: Dictionary, quem: Array)
 signal clima_mudou(id: String)
+signal carta_usada(do_inimigo: bool, carta_id: String)
 
 var modo: Dictionary = {}
 var inimigos: Array[Mistico] = []
@@ -49,13 +50,27 @@ var convergencias_feitas := 0
 ## Clima da arena ("" = nenhum) e quantas rodadas ainda dura
 var clima := ""
 var clima_rodadas := 0
+## Baralho do mago adversário (a mesma regra do jogador: mana por rodada, 1 carta por rodada)
+var deck_ini: Array = []
+var carta_ini := ""
+var mana_ini := 0
+var carta_ini_usada := false
+var supremo_ini_usado := false
+var cartas_usadas := {false: 0, true: 0}
+## Escala do dano no modo (deixa a luta mais longa e estratégica)
+var escala_dano := 1.0
 
 
-func _init(p_time: Array[Mistico], p_inimigos: Array[Mistico], p_modo: Dictionary = {}, semente := -1) -> void:
-	super(p_time, p_inimigos[0], [], semente)
+func _init(p_time: Array[Mistico], p_inimigos: Array[Mistico], p_modo: Dictionary = {}, semente := -1, p_deck: Array = [], p_deck_ini: Array = []) -> void:
+	super(p_time, p_inimigos[0], p_deck if p_modo.get("cartas", true) else [], semente)
 	inimigos = p_inimigos
 	modo = p_modo
 	max_rodadas = int(modo.get("max_rodadas", 15))
+	escala_dano = float(modo.get("escala_dano", 1.0))
+	if modo.get("cartas", true):
+		deck_ini = p_deck_ini.duplicate()
+		_embaralhar(deck_ini)
+	mana_ini = mana
 	formacao_padrao(time)
 	formacao_padrao(inimigos)
 	sinergias_jogador = sinergias_de(time)
@@ -63,7 +78,7 @@ func _init(p_time: Array[Mistico], p_inimigos: Array[Mistico], p_modo: Dictionar
 	_bonus[false] = _somar(sinergias_jogador)
 	_bonus[true] = _somar(sinergias_inimigo)
 	golpe_acertou.connect(_ao_acertar)
-	var cl := String(modo.get("clima_inicial", ""))
+	var cl := String(modo.get("clima", modo.get("clima_inicial", "")))
 	if cl != "":
 		mudar_clima(cl, 99)
 
@@ -352,7 +367,7 @@ func alvos_validos(atac: Mistico, gid: String) -> Array[Mistico]:
 
 
 func _mod_posicao(atac: Mistico, alvo: Mistico, g: Dictionary) -> float:
-	var f := 1.0
+	var f := escala_dano
 	var ba: Dictionary = _bonus[_eh_ini(atac)]
 	var bd: Dictionary = _bonus[_eh_ini(alvo)]
 	f *= 1.0 + float(ba.get("ataque", 0.0)) + float(ba.dano_el.get(String(g.get("elemento", "")), 0.0))
@@ -445,6 +460,13 @@ func _nova_rodada() -> void:
 					return
 	mana = mini(mana_max, mana + mana_por_turno)
 	carta_usada_no_turno = false
+	if carta_atual == "":
+		_comprar()
+	if rodada > 1:
+		mana_ini = mini(mana_max, mana_ini + mana_por_turno)
+	carta_ini_usada = false
+	if carta_ini == "" and not deck_ini.is_empty():
+		carta_ini = deck_ini.pop_front()
 	_atingidos.clear()
 	ordem = vivos(time + inimigos)
 	var sorteio := {}
@@ -514,6 +536,109 @@ func jogador_golpe(indice: int) -> void:
 		jogador_golpe_em(indice, alvos[0])
 
 
+# ---------------------------------------------------------------- cartas
+
+## Cartas que precisam de um alvo inimigo (as outras agem no Místico da vez).
+const CARTAS_COM_ALVO := ["chama", "congelar", "veneno", "debuff_atk", "supremo", "reforco", "fusao"]
+
+
+func pode_usar_carta() -> bool:
+	if carta_atual == "" or String(carta().get("efeito", "")) == "prisao":
+		return false
+	return pode_agir() and super()
+
+
+func carta_precisa_alvo(cid: String = "") -> bool:
+	var c: Dictionary = Dados.cartas.get(cid if cid != "" else carta_atual, {})
+	return String(c.get("efeito", "")) in CARTAS_COM_ALVO
+
+
+## O jogador usa a carta da mão; o Místico da vez é quem a usa, `alvo` é o inimigo atingido.
+## A carta não gasta a vez (como na batalha clássica): depois ainda dá para golpear.
+func jogador_carta(alvo: Mistico = null) -> bool:
+	if not pode_usar_carta():
+		return false
+	if alvo == null or alvo.caido() or not _eh_ini(alvo):
+		var ops := vivos(inimigos)
+		if ops.is_empty():
+			return false
+		alvo = ops[0]
+	var cid := carta_atual
+	inimigo = alvo
+	usar_carta()
+	cartas_usadas[false] += 1
+	carta_usada.emit(false, cid)
+	return true
+
+
+## Política de cartas da IA (e do jogador automático): usa quando ajuda.
+func _quer_usar(c: Dictionary, m: Mistico) -> bool:
+	match String(c.get("efeito", "")):
+		"cura":
+			return m.hp < m.hp_max * 0.6
+		"mare":
+			return m.hp < m.hp_max * 0.8
+		"prisao", "":
+			return false
+	return true
+
+
+func _ia_carta(m: Mistico, do_jogador: bool) -> void:
+	if not modo.get("cartas", true):
+		return
+	var alvos := vivos(oponentes(m))
+	if alvos.is_empty():
+		return
+	var alvo: Mistico = alvos[0]
+	for a in alvos:
+		if a.hp < alvo.hp:
+			alvo = a
+	if do_jogador:
+		if pode_usar_carta() and _quer_usar(carta(), m):
+			jogador_carta(alvo)
+		return
+	if carta_ini == "" or carta_ini_usada:
+		return
+	var c: Dictionary = Dados.cartas.get(carta_ini, {})
+	if c.is_empty() or mana_ini < int(c.custo) or not _quer_usar(c, m):
+		return
+	if String(c.efeito) == "supremo" and supremo_ini_usado:
+		return
+	mana_ini -= int(c.custo)
+	carta_ini_usada = true
+	var cid := carta_ini
+	carta_ini = ""
+	cartas_usadas[true] += 1
+	carta_usada.emit(true, cid)
+	_emitir("%s usa a carta %s!" % [nome_adversario, c.nome], "ruim")
+	var forca := 1.5 if String(c.get("elemento", "")) in m.elementos and c.efeito != "supremo" else 1.0
+	match String(c.efeito):
+		"chama", "mare", "escudo", "vento", "congelar", "dreno", "veneno":
+			_efeito_elemental(String(c.efeito), c, forca, m, alvo)
+		"supremo":
+			supremo_ini_usado = true
+			_aplicar_golpe(m, alvo, {"nome": c.nome, "elemento": String(c.get("elemento", "")), "poder": int(c.poder), "supremo": true, "anim": String(c.get("anim", "varre")), "ignora_escudo": c.get("ignora_escudo", false)}, false)
+		"buff_atk", "buff_def":
+			m.buffs[c.efeito] = {"turnos": c.turnos, "valor": c.valor}
+		"debuff_atk":
+			alvo.buffs.debuff_atk = {"turnos": c.turnos, "valor": c.valor}
+		"cura":
+			_curar(m, roundi(m.hp_max * float(c.valor)), "Carta %s" % c.nome)
+		"reforco":
+			var outros := vivos(lado_de(m)).filter(func(x): return x != m)
+			if not outros.is_empty():
+				var r: Mistico = outros[rng.randi_range(0, outros.size() - 1)]
+				_aplicar_golpe(r, alvo, Dados.golpes[r.golpes[0]], false, float(c.valor))
+		"fusao":
+			var melhor := "fogo"
+			for e in Dados.elementos:
+				if e != "neutro" and Dados.multiplicador(e, alvo.elementos) > Dados.multiplicador(melhor, alvo.elementos):
+					melhor = e
+			m.buffs.fusao = {"turnos": c.turnos, "valor": 0, "elemento": melhor}
+	if not deck_ini.is_empty():
+		carta_ini = deck_ini.pop_front()
+
+
 ## Move o Místico da vez para outra casa do próprio lado (troca com quem estiver lá). Gasta a ação.
 func jogador_mover(para: Vector2i) -> bool:
 	if not pode_agir() or para.x < 0 or para.x > 2 or para.y < 0 or para.y > 2:
@@ -541,6 +666,9 @@ func acao_automatica() -> void:
 
 ## IA: escolhe golpe e alvo pelo dano esperado (prefere derrubar alguém), com um pouco de variação.
 func _acao_ia(m: Mistico, do_jogador: bool) -> void:
+	_ia_carta(m, do_jogador)
+	if _verificar():
+		return
 	if pode_convergir(_eh_ini(m)) and not m.buffs.has("carga"):
 		_convergir(_eh_ini(m))
 		return

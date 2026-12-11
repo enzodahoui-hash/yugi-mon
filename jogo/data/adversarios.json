@@ -1,0 +1,21 @@
+{
+ "_sobre": "Magos adversários da batalha estratégica (a mesma IA, com cartas). nivel_rel: níveis em relação à média do time do jogador. especies: vazio = sorteadas do mapa atual. modo: entrada de modos_batalha.json.",
+ "adversarios": {
+  "treinadora_vela": {
+   "nome": "Treinadora Vela",
+   "modo": "mago",
+   "nivel_rel": -1,
+   "especies": [],
+   "deck": [
+    "furia_arcana",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "brasa_viva",
+    "mare_serena",
+    "muralha_basalto",
+    "toque_glacial"
+   ]
+  }
+ }
+}

@@ -418,16 +418,17 @@ func pode_usar_carta() -> bool:
 
 
 ## Efeitos elementais (cartas de elemento e o extra dos golpes supremos). `f` multiplica a força.
-func _efeito_elemental(efeito: String, c: Dictionary, f: float) -> void:
-	var a := mistico_ativo()
+func _efeito_elemental(efeito: String, c: Dictionary, f: float, quem: Mistico = null, alvo: Mistico = null) -> void:
+	var a := quem if quem else mistico_ativo()
+	var ini := alvo if alvo else inimigo
 	var t := int(c.get("turnos", 3))
 	var v := float(c.get("valor", 0.0)) * f
 	match efeito:
 		"chama":
 			a.buffs.buff_atk = {"turnos": t, "valor": maxf(v, float(a.buffs.get("buff_atk", {}).get("valor", 0.0)))}
 			a.buffs.critico = {"turnos": t, "valor": minf(0.6, float(c.get("critico", 0.25)) * f)}
-			inimigo.buffs.queimadura = {"turnos": t, "valor": float(c.get("queima", 0.08)) * f}
-			_emitir("Carta %s: %s arde em chamas (ATK e crítico sobem) e %s começa a queimar!" % [c.nome, a.nome, inimigo.nome], "bom")
+			ini.buffs.queimadura = {"turnos": t, "valor": float(c.get("queima", 0.08)) * f}
+			_emitir("Carta %s: %s arde em chamas (ATK e crítico sobem) e %s começa a queimar!" % [c.nome, a.nome, ini.nome], "bom")
 		"mare":
 			a.buffs.regen = {"turnos": t, "valor": v}
 			_emitir("Carta %s: uma maré serena envolve %s." % [c.nome, a.nome], "bom")
@@ -440,18 +441,18 @@ func _efeito_elemental(efeito: String, c: Dictionary, f: float) -> void:
 			a.buffs.esquiva = {"turnos": t, "valor": minf(0.6, v)}
 			_emitir("Carta %s: %s fica leve como o vento (age primeiro e pode esquivar)." % [c.nome, a.nome], "bom")
 		"congelar":
-			inimigo.buffs.congelado = {"turnos": 9, "valor": 1}
-			_emitir("Carta %s: %s congelou e vai perder a próxima ação!" % [c.nome, inimigo.nome], "bom")
+			ini.buffs.congelado = {"turnos": 9, "valor": 1}
+			_emitir("Carta %s: %s congelou e vai perder a próxima ação!" % [c.nome, ini.nome], "bom")
 			if f > 1.0:
-				inimigo.buffs.debuff_atk = {"turnos": 2, "valor": 0.2}
-				_emitir("O frio também enfraquece %s." % inimigo.nome, "bom")
+				ini.buffs.debuff_atk = {"turnos": 2, "valor": 0.2}
+				_emitir("O frio também enfraquece %s." % ini.nome, "bom")
 		"dreno":
 			a.buffs.dreno = {"turnos": t, "valor": minf(0.8, v)}
-			_emitir("Carta %s: raízes ligam %s à vida do inimigo." % [c.nome, a.nome], "bom")
+			_emitir("Carta %s: raízes ligam %s à vida do ini." % [c.nome, a.nome], "bom")
 		"veneno":
-			inimigo.buffs.veneno = {"turnos": t, "valor": v}
-			inimigo.buffs.debuff_def = {"turnos": t, "valor": minf(0.5, float(c.get("defesa", 0.3)) * f)}
-			_emitir("Carta %s: %s foi envenenado e perdeu defesa!" % [c.nome, inimigo.nome], "bom")
+			ini.buffs.veneno = {"turnos": t, "valor": v}
+			ini.buffs.debuff_def = {"turnos": t, "valor": minf(0.5, float(c.get("defesa", 0.3)) * f)}
+			_emitir("Carta %s: %s foi envenenado e perdeu defesa!" % [c.nome, ini.nome], "bom")
 
 
 func usar_carta() -> void:

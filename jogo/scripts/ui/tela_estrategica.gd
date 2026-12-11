@@ -17,6 +17,10 @@ var time_inimigo: Array[Mistico] = []
 var modo: Dictionary = {}
 var nome_adversario := "Adversário"
 var fundo_elemento := ""
+var deck_inimigo: Array = []
+var btn_carta: Button
+var painel_carta: PanelContainer
+var _carta_mirando := false
 var batalha: BatalhaEstrategica
 var tocando := false
 var no_impacto := false
@@ -62,7 +66,7 @@ func _ready() -> void:
 	size = Vector2(1280, 720)
 	if time_inimigo.is_empty():
 		return
-	batalha = BatalhaEstrategica.new(time_jogador, time_inimigo, modo)
+	batalha = BatalhaEstrategica.new(time_jogador, time_inimigo, modo, -1, jogador.deck if jogador else [], deck_inimigo)
 	batalha.nome_adversario = nome_adversario
 	batalha.nome_jogador = jogador.nome if jogador else "Você"
 	_montar()
@@ -130,6 +134,10 @@ func _montar() -> void:
 	camada_ui.size = Vector2(1280, 720)
 	camada_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(camada_ui)
+	# as criaturas usam z_index pela linha (0 a 2); clima, efeitos e interface ficam sempre por cima
+	camada_clima.z_index = 3
+	camada_fx.z_index = 4
+	camada_ui.z_index = 5
 	_montar_topo()
 	# painel de ações (baixo, à esquerda)
 	painel = PanelContainer.new()
@@ -168,6 +176,12 @@ func _montar() -> void:
 	btn_vel.position = Vector2(1170, 610)
 	btn_vel.tooltip_text = "Velocidade das animações"
 	camada_ui.add_child(btn_vel)
+	# botão redondo das cartas (abre a carta da mão)
+	btn_carta = _botao_redondo("Carta", _alternar_carta)
+	btn_carta.position = Vector2(1062, 610)
+	btn_carta.add_theme_font_size_override("font_size", 17)
+	btn_carta.visible = modo.get("cartas", true)
+	camada_ui.add_child(btn_carta)
 
 
 func _montar_topo() -> void:
@@ -254,6 +268,63 @@ func _desenhar_medidor(bm: Control, lado: bool) -> void:
 	var px := w + 4.0 if not lado else 0.0
 	bm.draw_string_outline(fonte, Vector2(px, 17), "%d" % roundi(_medidor_vis[lado]), HORIZONTAL_ALIGNMENT_LEFT, 28, 13, 4, Color(0, 0, 0, 0.9))
 	bm.draw_string(fonte, Vector2(px, 17), "%d" % roundi(_medidor_vis[lado]), HORIZONTAL_ALIGNMENT_LEFT, 28, 13, Tema.OURO if cheio else Color.WHITE)
+
+
+func _alternar_carta() -> void:
+	if painel_carta and is_instance_valid(painel_carta):
+		painel_carta.queue_free()
+		painel_carta = null
+		return
+	if _formacao or batalha.carta_atual == "":
+		return
+	painel_carta = PanelContainer.new()
+	painel_carta.add_theme_stylebox_override("panel", Tema.caixa(Color(0.08, 0.06, 0.16, 0.96), 16, Tema.OURO, 2, 12))
+	painel_carta.position = Vector2(1030, 170)
+	camada_ui.add_child(painel_carta)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	painel_carta.add_child(v)
+	var cv := CartaVisual.new()
+	cv.carta_id = batalha.carta_atual
+	cv.custom_minimum_size = Vector2(190, 290)
+	v.add_child(cv)
+	var c := batalha.carta()
+	v.add_child(Tema.label("Mana %d/%d · custa %d" % [batalha.mana, batalha.mana_max, int(c.get("custo", 0))], 14, Tema.TEXTO_SUAVE))
+	var usar := Tema.botao("Usar" + (" (escolha o alvo)" if batalha.carta_precisa_alvo() else ""), func():
+		if batalha.carta_precisa_alvo():
+			_carta_mirando = true
+			_golpe_escolhido = -1
+			dica_lbl.text = "Clique no inimigo que vai receber a carta · botão direito cancela"
+		else:
+			_agir(func(): batalha.jogador_carta())
+		_alternar_carta(), true)
+	usar.disabled = not batalha.pode_usar_carta() or tocando
+	v.add_child(usar)
+	var desc := Tema.botao("Descartar (%d)" % batalha.descartes, func():
+		batalha.descartar_carta()
+		_alternar_carta()
+		_atualizar_painel(), false)
+	desc.disabled = batalha.descartes <= 0 or batalha.carta_usada_no_turno or not batalha.pode_agir() or tocando
+	v.add_child(desc)
+
+
+## Uma carta aparece grande do lado de quem a usou.
+func _animar_carta(ev: Dictionary) -> void:
+	var cv := CartaVisual.new()
+	cv.carta_id = String(ev.id)
+	cv.size = Vector2(150, 225)
+	cv.position = Vector2(1060 if ev.ini else 70, 150)
+	cv.pivot_offset = Vector2(75, 112)
+	cv.scale = Vector2(0.3, 0.3)
+	camada_ui.add_child(cv)
+	var tw := create_tween()
+	tw.tween_property(cv, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK)
+	tw.tween_interval(0.6)
+	tw.tween_property(cv, "modulate:a", 0.0, 0.25)
+	tw.tween_callback(cv.queue_free)
+	if Config.efeitos_completos():
+		EfeitosBatalha.luz(camada_fx, "brilho", cv.position + Vector2(75, 112), Color(Tema.OURO, 0.5), 60, 320, 0.5, true)
+	await get_tree().create_timer(0.7).timeout
 
 
 func _botao_redondo(t: String, acao: Callable) -> Button:
@@ -464,6 +535,12 @@ func _input(ev: InputEvent) -> void:
 			return
 		if not ev.pressed or tocando or not batalha.pode_agir():
 			return
+		if _carta_mirando:
+			var alvo_c := _criatura_sob(p, time_inimigo)
+			if alvo_c:
+				_carta_mirando = false
+				_agir(func(): batalha.jogador_carta(alvo_c))
+			return
 		if _modo_mover:
 			var c := _casa_sob(p, true)
 			if c.x >= 0:
@@ -477,6 +554,7 @@ func _input(ev: InputEvent) -> void:
 	elif ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_RIGHT and ev.pressed:
 		_golpe_escolhido = -1
 		_modo_mover = false
+		_carta_mirando = false
 		_atualizar_painel()
 	elif ev is InputEventMouseMotion and _arrastando:
 		var a: ArteCriatura = _arte[_arrastando]
@@ -502,6 +580,7 @@ func comecar_luta() -> void:
 	batalha.vez_mudou.connect(func(m): _fila.append({"tipo": "vez", "m": m}))
 	batalha.convergencia.connect(func(di, conv, quem): _fila.append({"tipo": "convergencia", "ini": di, "conv": conv, "quem": quem}))
 	batalha.clima_mudou.connect(func(id): _fila.append({"tipo": "clima", "id": id}))
+	batalha.carta_usada.connect(func(di, cid): _fila.append({"tipo": "carta", "ini": di, "id": cid}))
 	batalha.combo.connect(func(nome, e1, e2): _fila.append({"tipo": "combo", "nome": nome, "el1": e1, "el2": e2, "alvo": batalha.ultimo_alvo}))
 	batalha.rodada_mudou.connect(func(n): _fila.append({"tipo": "rodada", "n": n}))
 	batalha.comecar()
@@ -566,6 +645,8 @@ func _tocar_fila() -> void:
 				await _animar_carga(ev)
 			"combo":
 				await _animar_combo(ev)
+			"carta":
+				await _animar_carta(ev)
 			"convergencia":
 				await _animar_convergencia(ev)
 			"clima":
@@ -1103,6 +1184,9 @@ func _atualizar_painel() -> void:
 	if _formacao or batalha == null:
 		return
 	_limpar_painel()
+	if btn_carta:
+		btn_carta.text = "Carta\n%d/%d" % [batalha.mana, batalha.mana_max] if batalha.carta_atual != "" else "Sem\ncarta"
+		btn_carta.add_theme_color_override("font_color", Tema.OURO if batalha.pode_usar_carta() else Color(0.7, 0.7, 0.8))
 	if tocando or not batalha.pode_agir():
 		dica_lbl.text = ""
 		painel_v.add_child(Tema.label("…" if not batalha.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA] else "", 16, Tema.TEXTO_SUAVE))

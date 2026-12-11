@@ -78,7 +78,8 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
   - ✅ Parte 2: 28 sinergias de elementos (data/sinergias.json) mostradas na formação e no topo; ataque combinado no mesmo alvo vira combo (+25%, faixa com as duas cores)
   - ✅ Parte 3: Medidor de Sinergia (0–100) dos dois lados; 84 Convergências montadas por camadas (data/convergencias.json, gerado por ferramentas/gerar_convergencias.py) com 12 assinaturas; 7 climas por 3 rodadas com partículas e cor do fundo. Hoje sai ~0,34 Convergência por batalha (ritmo a rever na parte 5)
   - ✅ Parte 4: as 12 Convergências assinatura com animação própria (scripts/ui/assinaturas.gd): sol que nasce e desaba, onda gigante, troncos ancestrais, rochedos do céu, furacão, cristais de gelo, poço de lodo, nevasca com lanças, chão rachando, meteoros, raios no vapor e flores de gelo; prints em prints/assinatura_*.png
-  - ⬜ Parte 5: magos e professores com a mesma lógica + balanceamento · ⬜ Parte 6: os 6 modos
+  - ✅ Parte 5: cartas na batalha estratégica (botão redondo, alvo escolhido, não gasta a vez, 1 por rodada); magos adversários em data/adversarios.json com baralho e mana próprios, usando a mesma IA (golpes, combos, cartas, Convergência); modo mago com escala_dano 0,7. Duelo com a Treinadora Vela (300 batalhas, jogador automático): 54,7% → 56,3% de vitória, 4,2 → 5,2 rodadas, 0,45 → 0,84 Convergência por batalha. Professores entram na Fase C
+  - ⬜ Parte 6: os 6 modos
 - ⬜ Fase C: essência geracional (Bestiário, magos NPC, marcos, dicas)
 - ⬜ Fase D: som
 - ⬜ Fase E: interface premium

@@ -76,6 +76,8 @@ func _initialize() -> void:
 		_checar(bs.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA], "batalha %d terminou" % i)
 	print("Estratégica, 300 batalhas (IA x IA, times sorteados nv 15): %s · média de %.1f rodadas · %.2f Convergências por batalha" % [res, rodadas / 300.0, convs / 300.0])
 
+	_testar_cartas(rng, modo)
+	_simular_mago(modo)
 	if DisplayServer.get_name() != "headless":
 		await _prints(rng, modo)
 	print("ESTRATEGICA %s" % ("OK" if falhas == 0 else "%d FALHAS" % falhas))
@@ -94,6 +96,8 @@ func _prints(rng: RandomNumberGenerator, modo: Dictionary) -> void:
 	tela.time_inimigo = e
 	tela.modo = modo
 	tela.nome_adversario = "Treinadora Vela"
+	tela.deck_inimigo = Modos.adversario("treinadora_vela").deck
+	j.deck = Dados.config_cartas.deck_inicial_teste.duplicate()
 	root.add_child(tela)
 	for i in 20:
 		await process_frame
@@ -105,6 +109,12 @@ func _prints(rng: RandomNumberGenerator, modo: Dictionary) -> void:
 		await process_frame
 	await _esperar_livre()
 	await _print("arena")
+	if tela.batalha.carta_atual != "":
+		tela._alternar_carta()
+		for i in 10:
+			await process_frame
+		await _print("carta")
+		tela._alternar_carta()
 	# escolhe um golpe à distância e mostra os alvos com a efetividade
 	var b: BatalhaEstrategica = tela.batalha
 	if b.pode_agir():
@@ -259,6 +269,66 @@ func _testar_convergencia(rng: RandomNumberGenerator, modo: Dictionary) -> void:
 			b.acao_automatica()
 		guarda += 1
 	_checar(b.clima == "" and b.rodada - r0 <= 4, "o clima dura 3 rodadas (passou na rodada %d, começou na %d)" % [b.rodada, r0])
+
+
+func _testar_cartas(rng: RandomNumberGenerator, modo: Dictionary) -> void:
+	var t: Array[Mistico] = [Mistico.criar("brasalim", 15, rng), Mistico.criar("granitor", 15, rng), Mistico.criar("ventrilho", 15, rng)]
+	var e: Array[Mistico] = [Mistico.criar("gelino", 15, rng), Mistico.criar("ondaris", 15, rng), Mistico.criar("lodrako", 15, rng)]
+	var b := BatalhaEstrategica.new(t, e, modo, 9, ["toque_glacial", "furia_arcana"], ["maldicao"])
+	b.mana = 10
+	b.mana_ini = 10
+	b.comecar()
+	while not b.pode_agir():
+		b._proxima_vez()
+	_checar(b.carta_atual != "", "o jogador tem carta na mão")
+	var quem := b.atual
+	var cid := b.carta_atual
+	var alvo: Mistico = b.vivos(e)[0]
+	_checar(b.jogador_carta(alvo), "usar carta %s" % cid)
+	_checar(b.pode_agir() and b.atual == quem, "a carta não gasta a vez")
+	_checar(not b.pode_usar_carta(), "só 1 carta por rodada")
+	if cid == "toque_glacial":
+		_checar(alvo.buffs.has("congelado"), "Toque glacial congela o alvo escolhido")
+	else:
+		_checar(quem.buffs.has("buff_atk"), "Fúria arcana fortalece quem está na vez")
+	var b2 := BatalhaEstrategica.new(t, e, {"cartas": false, "max_rodadas": 15}, 9, ["furia_arcana"], ["maldicao"])
+	b2.comecar()
+	_checar(b2.carta_atual == "" and b2.carta_ini == "", "modo sem cartas não dá cartas")
+
+
+## Jogador automático (mesma IA + cartas do deck básico) contra o mago da Arena.
+func _simular_mago(modo: Dictionary) -> void:
+	var adv := Modos.adversario("treinadora_vela")
+	var deck_j: Array = Dados.config_cartas.deck_inicial_teste
+	var ids: Array = Dados.especies.keys()
+	var v := 0
+	var rod := 0
+	var convs := 0
+	var cartas := 0
+	for i in 300:
+		var r := RandomNumberGenerator.new()
+		r.seed = 900 + i
+		var nivel := r.randi_range(8, 25)
+		var a: Array[Mistico] = []
+		var b: Array[Mistico] = []
+		for k in 3:
+			a.append(Mistico.criar(ids[r.randi_range(0, ids.size() - 1)], nivel, r))
+			b.append(Mistico.criar(ids[r.randi_range(0, ids.size() - 1)], maxi(3, nivel + int(adv.nivel_rel)), r))
+			a[k].sortear_golpes(r)
+			b[k].sortear_golpes(r)
+		var bs := BatalhaEstrategica.new(a, b, Modos.modo(String(adv.modo)), i, deck_j, adv.deck)
+		bs.comecar()
+		var passos := 0
+		while bs.pode_agir() and passos < 600:
+			bs.acao_automatica()
+			passos += 1
+		if bs.estado == Batalha.Estado.VITORIA:
+			v += 1
+		rod += bs.rodada
+		convs += bs.convergencias_feitas
+		cartas += bs.cartas_usadas[false] + bs.cartas_usadas[true]
+	print("Duelo com a Treinadora Vela, 300 batalhas (jogador automático, nv 8-25): vitória %.1f%% · %.1f rodadas · %.2f Convergências · %.1f cartas por batalha" % [v / 3.0, rod / 300.0, convs / 300.0, cartas / 300.0])
+	_checar(v > 0 and v < 300, "nem sempre ganha, nem sempre perde")
 
 
 func _golpe_de(el: String) -> String:

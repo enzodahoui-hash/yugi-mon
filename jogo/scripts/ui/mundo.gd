@@ -1354,9 +1354,12 @@ func _desafio_arena() -> void:
 		return
 	await _dialogo(["{sorrindo}Vela: \"Bem-vindo à Arena! Aqui é %d contra %d, cada um na sua casa: frente, meio e trás.\"" % [time_vivo.size(), time_vivo.size()],
 		"{sorrindo}Vela: \"Corpo a corpo só alcança quem está na frente. Pense na formação!\""])
-	var modo: Dictionary = Modos.modo("mago")
-	var nivel := maxi(3, _nivel_medio_time())
-	var especies: Array = mapa.especies_selvagens if not mapa.especies_selvagens.is_empty() else Dados.especies.keys()
+	var adv := Modos.adversario("treinadora_vela")
+	var modo: Dictionary = Modos.modo(String(adv.get("modo", "mago")))
+	var nivel := maxi(3, _nivel_medio_time() + int(adv.get("nivel_rel", 0)))
+	var especies: Array = adv.get("especies", [])
+	if especies.is_empty():
+		especies = mapa.especies_selvagens if not mapa.especies_selvagens.is_empty() else Dados.especies.keys()
 	var inimigos: Array[Mistico] = []
 	for i in time_vivo.size():
 		var ini := Mistico.criar(String(especies[rng.randi_range(0, especies.size() - 1)]), nivel, rng)
@@ -1369,7 +1372,8 @@ func _desafio_arena() -> void:
 	cena.time_jogador = time_vivo
 	cena.time_inimigo = inimigos
 	cena.modo = modo
-	cena.nome_adversario = "Treinadora Vela"
+	cena.nome_adversario = String(adv.get("nome", "Adversário"))
+	cena.deck_inimigo = adv.get("deck", [])
 	camada_modal.add_child(cena)
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	var b: BatalhaEstrategica = await cena.terminou

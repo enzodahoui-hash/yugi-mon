@@ -14,3 +14,14 @@ static func todos() -> Dictionary:
 
 static func modo(id: String) -> Dictionary:
 	return todos().get(id, {})
+
+
+static var _adv: Dictionary = {}
+
+
+## Mago adversário (data/adversarios.json).
+static func adversario(id: String) -> Dictionary:
+	if _adv.is_empty():
+		var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/adversarios.json"))
+		_adv = d.adversarios if d is Dictionary else {}
+	return _adv.get(id, {})

@@ -1,5 +1,5 @@
 {
-  "_comentario": "Modos de batalha. 'tipo': classica (3 contra 1 com captura, a de hoje) ou estrategica (3x3 por lado). Lido por scripts/core/modos.gd.",
+  "_comentario": "Modos de batalha. 'tipo': classica (3 contra 1 com captura, a de hoje) ou estrategica (3x3 por lado). Lido por scripts/core/modos.gd. 'escala_dano': multiplica todo o dano da batalha estratégica (menor = lutas mais longas). 'clima': clima que já começa na arena.",
   "modos": {
     "selvagem": {
       "nome": "Encontro selvagem",
@@ -21,6 +21,7 @@
       "tamanho_jogador": 3,
       "tamanho_inimigo": 3,
       "max_rodadas": 15,
+      "escala_dano": 0.7,
       "cartas": true,
       "captura": false,
       "fugir": false,
