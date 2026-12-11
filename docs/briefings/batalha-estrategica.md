@@ -51,6 +51,22 @@ nada de IP de terceiros, testes e prints antes de dizer que terminou.
 - Convergência: os 3 Místicos brilham, linhas de energia ligam os três, câmera abre a arena, o golpe ocupa a tela, depois vem o clima novo.
 - Opção "Efeitos: reduzido" encurta tudo.
 
+## 6b. Referência visual do dono (princípios, sem copiar nada)
+O dono mostrou um jogo de luta por turnos em equipe como referência. Usar só estes princípios; personagens,
+nomes, símbolos, fundos e interface do jogo de referência **não** entram:
+- **Visão lateral em diagonal:** time do jogador à esquerda, inimigos à direita, cada lado em **formação 3x3**
+  (até 3 colunas × 3 linhas em diagonal, perspectiva de palco). Os Místicos ocupam boa parte da altura da tela.
+- **O atacante corre até o alvo**, golpeia no meio da arena e volta para a posição (com nuvens de poeira na saída e na volta).
+- **Barra pequena em cima de cada criatura:** vida verde, ícone do elemento e nível, sempre seguindo a criatura.
+- **Faixa "VS" no topo:** nome do jogador à esquerda (azul), adversário/fase à direita (vermelho), e **"Rodada 1/15"** logo abaixo.
+- **Chefe gigante ao fundo**, ocupando a arena inteira atrás dos lutadores, nas batalhas de chefe (Eclipse, lendárias).
+- **Botões grandes e redondos** no canto de baixo: velocidade (×1, ×2) e o botão das cartas.
+- **Efeito do golpe grande e brilhante** no ponto de impacto (anel de energia girando, faíscas), maior que as criaturas.
+- Fundo da arena escuro e com profundidade, para os efeitos brilharem.
+
+O mapa 3x3 de posições fica assim: a coluna da frente é a "frente", a do meio o "meio", a de trás o "trás"
+(regras do item 1). Na luta 3 contra 3, cada Místico ocupa uma casa; casas vazias aparecem como círculos rúnicos apagados.
+
 ## 7. Ordem de implementação
 1. Arena 3x3, ordem por velocidade, alvo, posições (sem cartas novas). Testes e prints.
 2. Sinergias e combos.
