@@ -153,7 +153,8 @@
    "estagio": 1,
    "linha": [
     "rubrinho",
-    "rubrossauro"
+    "rubrossauro",
+    "rubroclavo"
    ],
    "evolui_para": "rubrossauro"
   },
@@ -169,7 +170,25 @@
    "estagio": 2,
    "linha": [
     "rubrinho",
-    "rubrossauro"
+    "rubrossauro",
+    "rubroclavo"
+   ],
+   "evolui_para": "rubroclavo"
+  },
+  "rubroclavo": {
+   "nome": "Rubroclavo",
+   "elementos": [
+    "fogo",
+    "pedra"
+   ],
+   "raridade": "epica",
+   "inspiracao": "dinossauro",
+   "descricao": "Forma final: a clava de rocha em brasa da cauda derruba muralhas.",
+   "estagio": 3,
+   "linha": [
+    "rubrinho",
+    "rubrossauro",
+    "rubroclavo"
    ]
   },
   "botinho": {

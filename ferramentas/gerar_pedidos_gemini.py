@@ -81,6 +81,10 @@ LINHAS = [
          "a strong theropod dinosaur with rust-red skin, a dark charcoal back, cream wavy stripes on legs and tail, two short horns, "
          "short clawed arms, powerful legs, long tail, standing ready to charge",
          "Caçador dos desertos de cinza; sua mordida quebra rocha."),
+        ("rubroclavo", "Rubroclavo", ["fogo", "pedra"], "epica",
+         "a large armored theropod dinosaur with rust-red skin and cream wavy stripes, a thick charcoal rock shell on the back with small flames, "
+         "three pale horns on the snout and brow, a heavy rock club at the tail tip burning with fire, powerful clawed legs, fierce stance",
+         "Forma final: a clava de rocha em brasa da cauda derruba muralhas."),
     ]),
     ("agua", "boto-cor-de-rosa", [
         ("botinho", "Botinho", ["agua"], "comum",

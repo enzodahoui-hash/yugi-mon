@@ -13,7 +13,7 @@ Gerado por `ferramentas/gerar_pedidos_gemini.py`. Criaturas ORIGINAIS inspiradas
 7. No PC, na pasta do projeto, rode o comando indicado em cada pedido e depois: misticos importar.
 8. Para as criaturas entrarem no jogo, peça ao Claude do PC: "coloque as espécies de docs/arte/novas-especies.json em data/especies.json, com golpes, evolução e onde aparecem".
 
-## Fogo (11 criaturas (macho e fêmea))
+## Fogo (12 criaturas (macho e fêmea))
 
 ### Tatuzim (Fogo)
 
@@ -215,12 +215,12 @@ Female version of Asavulpe, a creature inspired by the real hoary fox. Use the A
 
 ### Rubrinho (Fogo)
 
-Inspirado em: dinossauro. Linha: Rubrinho → Rubrossauro. Nasce de ovos enterrados em areia quente de vulcão.
+Inspirado em: dinossauro. Linha: Rubrinho → Rubrossauro → Rubroclavo. Nasce de ovos enterrados em areia quente de vulcão.
 
 Arquivo: `rubrinho.png` → `misticos sprite imagem.png rubrinho`
 
 ```
-Creature design: Rubrinho, a FIRE type creature inspired by the real theropod dinosaur. Appearance: a chubby baby theropod dinosaur sitting in a cracked egg shell, rust-red skin with dark charcoal back, cream swirl patterns, two small horns, big brown eyes, a little ember gem on the forehead. This is stage 1 of 2 of an evolution line (the youngest, smallest, cutest form).
+Creature design: Rubrinho, a FIRE type creature inspired by the real theropod dinosaur. Appearance: a chubby baby theropod dinosaur sitting in a cracked egg shell, rust-red skin with dark charcoal back, cream swirl patterns, two small horns, big brown eyes, a little ember gem on the forehead. This is stage 1 of 3 of an evolution line (the youngest, smallest, cutest form).
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
@@ -237,12 +237,12 @@ Female version of Rubrinho, a creature inspired by the real theropod dinosaur. U
 
 ### Rubrossauro (Fogo/Pedra)
 
-Inspirado em: dinossauro. Linha: Rubrinho → Rubrossauro. Caçador dos desertos de cinza; sua mordida quebra rocha. **Anexe a imagem de Rubrinho** antes de enviar.
+Inspirado em: dinossauro. Linha: Rubrinho → Rubrossauro → Rubroclavo. Caçador dos desertos de cinza; sua mordida quebra rocha. **Anexe a imagem de Rubrinho** antes de enviar.
 
 Arquivo: `rubrossauro.png` → `misticos sprite imagem.png rubrossauro`
 
 ```
-Creature design: Rubrossauro, a FIRE and STONE type creature inspired by the real theropod dinosaur. Appearance: a strong theropod dinosaur with rust-red skin, a dark charcoal back, cream wavy stripes on legs and tail, two short horns, short clawed arms, powerful legs, long tail, standing ready to charge. This is stage 2 of 2 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+Creature design: Rubrossauro, a FIRE and STONE type creature inspired by the real theropod dinosaur. Appearance: a strong theropod dinosaur with rust-red skin, a dark charcoal back, cream wavy stripes on legs and tail, two short horns, short clawed arms, powerful legs, long tail, standing ready to charge. This is stage 2 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
@@ -255,6 +255,28 @@ Arquivo: `rubrossauro_femea.png` → `misticos sprite imagem.png rubrossauro_fem
 
 ```
 Female version of Rubrossauro, a creature inspired by the real theropod dinosaur. Use the ATTACHED male Rubrossauro for species, body shape, size, pose and design, and the ATTACHED female Rubrinho for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small golden ember-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
+```
+
+### Rubroclavo (Fogo/Pedra)
+
+Inspirado em: dinossauro. Linha: Rubrinho → Rubrossauro → Rubroclavo. Forma final: a clava de rocha em brasa da cauda derruba muralhas. **Anexe a imagem de Rubrossauro** antes de enviar.
+
+Arquivo: `rubroclavo.png` → `misticos sprite imagem.png rubroclavo`
+
+```
+Creature design: Rubroclavo, a FIRE and STONE type creature inspired by the real theropod dinosaur. Appearance: a large armored theropod dinosaur with rust-red skin and cream wavy stripes, a thick charcoal rock shell on the back with small flames, three pale horns on the snout and brow, a heavy rock club at the tail tip burning with fire, powerful clawed legs, fierce stance. This is stage 3 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Rubroclavo (Fogo/Pedra) · fêmea
+
+Versão fêmea. **Anexe o Rubroclavo macho e a Rubrossauro fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
+
+Arquivo: `rubroclavo_femea.png` → `misticos sprite imagem.png rubroclavo_femea`
+
+```
+Female version of Rubroclavo, a creature inspired by the real theropod dinosaur. Use the ATTACHED male Rubroclavo for species, body shape, size, pose and design, and the ATTACHED female Rubrossauro for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small golden ember-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
 ```
 
 ## Água (7 criaturas (macho e fêmea))
