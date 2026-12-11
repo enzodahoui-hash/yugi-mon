@@ -2,7 +2,7 @@
 
 > O repositório se chama yugi-mon, mas o jogo **não** usa esse nome.
 
-RPG 2D de mundo aberto feito em **Godot 4.5**. Você é um aprendiz de mago órfão que estuda nas
+RPG 2D de mundo aberto feito em **Godot 4.8**. Você é um aprendiz de mago órfão que estuda nas
 escolas de magia dos 7 reinos, minera Aço Negro, captura **Místicos** e monta um **deck de cartas
 de mago** para virar as batalhas. Tudo isso guiado por Ozne, o mentor misterioso que talvez não
 seja quem parece.
@@ -11,10 +11,10 @@ seja quem parece.
 projeto (visão, regras, como rodar, arquitetura, pipeline de arte e próximos passos).
 
 ## Rodar no Windows (cmd)
-1. Instale o Python 3.10+ (marque "Add to PATH") e baixe o [Godot 4.5](https://godotengine.org/download)
+1. Instale o Python 3.10+ (marque "Add to PATH") e baixe o [Godot 4.8](https://godotengine.org/download)
    (versão padrão, não a .NET).
 2. Descompacte o Godot numa pasta `godot` na raiz do projeto, ou aponte a variável `GODOT` para o
-   `Godot_v4.5.1-stable_win64_console.exe`.
+   `Godot_v4.8-stable_win64_console.exe`.
 3. Na raiz do projeto:
 ```
 python -m pip install -r ferramentas\requirements.txt

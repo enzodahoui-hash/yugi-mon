@@ -4,7 +4,7 @@ Leia isto antes de qualquer tarefa. O pacote completo do projeto (história, dec
 arquitetura, pipeline de arte e backlog) está em [docs/PACOTE_COMPLETO.md](docs/PACOTE_COMPLETO.md).
 
 ## O projeto
-- RPG 2D de mundo aberto em **Godot 4.5 (GDScript)**: aprendiz de mago órfão, escolas de
+- RPG 2D de mundo aberto em **Godot 4.8 (GDScript)**: aprendiz de mago órfão, escolas de
   magia, captura de criaturas (**Místicos**), batalha por turnos 3 contra 1 com **cartas de mago**,
   mineração de **Aço Negro**, 7 reinos elementais. Uso pessoal do dono do projeto.
 - **Idioma:** tudo em português do Brasil (código, comentários, textos, commits, respostas).

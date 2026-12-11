@@ -34,9 +34,9 @@ continuar o projeto no seu computador (cmd + Godot + Claude Code) sem perder nad
 
 ## 3. Como rodar no Windows (cmd)
 1. Instale **Python 3.10+** (marque "Add to PATH") e o **Git**.
-2. Baixe o **Godot 4.5** (versão padrão, não a .NET). Descompacte numa pasta `godot` dentro
+2. Baixe o **Godot 4.8** (versão padrão, não a .NET). Descompacte numa pasta `godot` dentro
    do projeto **ou** rode uma vez:
-   `setx GODOT "C:\caminho\Godot_v4.5.1-stable_win64_console.exe"` (feche e abra o cmd).
+   `setx GODOT "C:\caminho\Godot_v4.8-stable_win64_console.exe"` (feche e abra o cmd).
 3. Na raiz do projeto:
 ```
 python -m pip install -r ferramentas\requirements.txt
@@ -107,7 +107,7 @@ Meta: ~80 espécies base e ~200 com evoluções; lendárias só depois do nível
 ```
 misticos.bat              atalho do cmd (chama ferramentas/misticos.py)
 CLAUDE.md                 contexto para o Claude Code
-jogo/                     projeto Godot 4.5 (abra jogo/project.godot)
+jogo/                     projeto Godot 4.8 (abra jogo/project.godot)
   data/                   conteúdo em JSON (sem programar)
     mapas/                mapas em grade de caracteres (gerados por ferramentas/)
   scripts/core/           regras do jogo, sem tela

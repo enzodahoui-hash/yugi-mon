@@ -5,7 +5,7 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 ## Fase 0: fundação
 - ✅ Documento de design (docs/GDD.md)
 - ✅ Questionários 1 a 4 (Q1 respondido; Q2, Q3 e Q4 aguardando respostas)
-- ✅ Projeto Godot 4.5 criado, com dados em JSON e regras separadas das telas
+- ✅ Projeto Godot criado (hoje na versão 4.8), com dados em JSON e regras separadas das telas
 - ✅ Testes automáticos (regras de batalha, sistemas, tela)
 
 ## Fase 1: núcleo jogável (regras)

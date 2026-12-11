@@ -4,7 +4,7 @@ O jeito mais fácil de trabalhar é pelo comando `misticos`, na raiz do reposit�
 (veja o [README](../README.md) e o [pacote completo](../docs/PACOTE_COMPLETO.md)).
 
 ## Abrir direto no Godot
-1. Baixe o **Godot 4.5** em https://godotengine.org/download (versão padrão, não a ".NET").
+1. Baixe o **Godot 4.8** em https://godotengine.org/download (versão padrão, não a ".NET").
 2. Clique em **Importar** e escolha o `project.godot` desta pasta.
 3. Aperte **F5**: começa no menu (novo jogo ou continuar).
 

@@ -26,8 +26,8 @@ Ferramentas de arte (os argumentos vão direto para a ferramenta; use -h para ve
   itens ...              recortar_itens.py      (folha de ícones)
   moldura ...            preparar_moldura.py    (moldura da carta)
 
-Onde ele procura o Godot (4.5): variável GODOT, depois o PATH (godot, godot4,
-Godot_v4.5*), depois a pasta "godot" na raiz do projeto.
+Onde ele procura o Godot (4.8): variável GODOT, depois o PATH (godot, godot4,
+Godot_v4*), depois a pasta "godot" do projeto, a Área de Trabalho e Downloads.
 """
 import glob
 import os
@@ -69,8 +69,8 @@ def achar_godot():
     candidatos = []
     if os.environ.get("GODOT"):
         candidatos.append(os.environ["GODOT"])
-    nomes = ["godot", "godot4", "Godot", "godot.exe", "Godot_v4.5.1-stable_win64_console.exe",
-             "Godot_v4.5.1-stable_win64.exe", "Godot_v4.5-stable_win64_console.exe", "Godot_v4.5-stable_win64.exe"]
+    nomes = ["godot", "godot4", "Godot", "godot.exe", "Godot_v4.8-stable_win64_console.exe",
+             "Godot_v4.8-stable_win64.exe"]
     for n in nomes:
         p = shutil.which(n)
         if p:
@@ -85,8 +85,8 @@ def achar_godot():
         for nivel in fundo:
             base = os.path.join(pasta, nivel) if nivel else pasta
             # no Windows o "_console.exe" mostra a saída no cmd; preferimos ele
-            candidatos += sorted(glob.glob(os.path.join(base, "Godot_v4.5*console*.exe")))
-            candidatos += sorted(glob.glob(os.path.join(base, "Godot_v4.5*.exe")))
+            candidatos += sorted(glob.glob(os.path.join(base, "Godot_v4*console*.exe")))
+            candidatos += sorted(glob.glob(os.path.join(base, "Godot_v4*.exe")))
             if i == 0:
                 candidatos += sorted(glob.glob(os.path.join(base, "*.exe")))
                 candidatos += sorted(glob.glob(os.path.join(base, "Godot*"))) + sorted(glob.glob(os.path.join(base, "godot*")))
@@ -100,10 +100,10 @@ def godot_ou_sair():
     g = achar_godot()
     if not g:
         print(cor("Godot não encontrado.", "erro"))
-        print("Baixe o Godot 4.5 (versão padrão, não a .NET) em https://godotengine.org/download")
+        print("Baixe o Godot 4.8 (versão padrão, não a .NET) em https://godotengine.org/download")
         print("e faça UMA destas coisas:")
         print("  1) descompacte na pasta \"godot\" do projeto, na Área de Trabalho ou em Downloads, ou")
-        print("  2) defina a variável:  setx GODOT \"C:\\caminho\\Godot_v4.5.1-stable_win64_console.exe\"")
+        print("  2) defina a variável:  setx GODOT \"C:\\caminho\\Godot_v4.8-stable_win64_console.exe\"")
         sys.exit(1)
     return g
 
@@ -135,8 +135,8 @@ def cmd_verificar(_):
     if g:
         v = rodar([g, "--version"], capturar=True, tempo=60)
         versao = (v.stdout or "").strip().splitlines()[-1] if v.stdout else "?"
-        bom = versao.startswith("4.5")
-        print("Godot %s em %s %s" % (versao, g, cor("ok", "ok") if bom else cor("(o projeto usa 4.5)", "aviso")))
+        bom = versao.startswith("4.") and versao.split(".")[1].isdigit() and int(versao.split(".")[1]) >= 8
+        print("Godot %s em %s %s" % (versao, g, cor("ok", "ok") if bom else cor("(o projeto usa 4.8 ou mais novo)", "aviso")))
     else:
         ok = False
         print(cor("Godot não encontrado", "erro"), "(veja: misticos jogar)")

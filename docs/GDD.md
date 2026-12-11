@@ -296,7 +296,7 @@ O mago fica mais forte por dois caminhos:
 - O primeiro protótipo (prototipo/batalha.html) já tem as regras. O visual será migrado para este layout.
 
 ## 13. Decisões técnicas
-- **Motor: Godot 4.5** com GDScript.
+- **Motor: Godot 4.8** com GDScript.
   - É gratuito e próprio para 2D.
   - Exporta para PC (Windows, Linux e Mac), celular (Android e iOS) e navegador.
 - **Regras separadas do desenho:** a lógica do jogo (batalha, captura, economia) fica em scripts próprios, sem depender das telas. Isso facilita testar, balancear e, no futuro, levar as regras para um servidor no multiplayer.
