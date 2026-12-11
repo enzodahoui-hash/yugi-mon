@@ -70,5 +70,6 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 - ⬜ Fase C: essência geracional (Bestiário, magos NPC, marcos, dicas)
 - ⬜ Fase D: som
 - ⬜ Fase E: interface premium
+- ⬜ Fase F0: gráficos do mapa otimizados (nitidez, troca sem travar, água, névoa, chão, luz)
 - ⬜ Fase F: casa e cidades
 - ⬜ Fase G: organização e expansão
