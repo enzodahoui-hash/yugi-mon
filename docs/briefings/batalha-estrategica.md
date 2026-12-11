@@ -13,8 +13,11 @@ nada de IP de terceiros, testes e prints antes de dizer que terminou.
   - Trás: só pode ser atingida por golpes "à distância" enquanto houver alguém na frente; −10% de dano recebido.
   - Antes da luta, o jogador arrasta os 3 Místicos para as posições. Durante a luta, trocar de posição gasta a ação.
 - Os 3 Místicos do jogador ficam visíveis e animados o tempo todo; o desmaiado some com efeito.
-- **Selvagens:** continua 1 inimigo (maior, com mais vida), para manter a captura. Pode haver selvagens em bando (2 ou 3) nas áreas fortes.
-- **Magos, professores, rivais e Ordem do Eclipse:** 3 contra 3 de verdade, e eles também usam cartas.
+- **DECISÃO DO DONO: os dois sistemas convivem.**
+  - **Encontro com Místico selvagem (captura): continua EXATAMENTE como está hoje** (a batalha atual, 3 contra 1, com captura).
+    Não mexer nessa tela nem nas regras dela, além de correções de bug.
+  - **Todas as outras lutas usam a batalha estratégica nova:** magos, rivais (Darian), professores e provas das escolas,
+    Ordem do Eclipse, chefes e todos os modos de jogo abaixo. Nelas, 3 contra 3 de verdade, e os inimigos também usam cartas.
 
 ## 2. Turno
 - Ordem pela velocidade de todos os 6 (barra de ordem no topo, com retratos).
@@ -76,9 +79,20 @@ O dono vai criar vários modos em cima desta batalha. Então a batalha não pode
 - Começar só com os modos que já existem (selvagem e mago). Modos novos entram depois, só com dados e, quando
   preciso, um script pequeno de regra extra. Não criar botões de modos que ainda não existem.
 
+## 6d. Modos de jogo aprovados pelo dono
+Todos usam a batalha estratégica e são definidos em `data/modos_batalha.json`. Cada um ganha uma entrada no
+mundo (prédio, NPC ou placa) só quando estiver pronto e testado; antes disso, "Em breve".
+1. **Torre do Mago:** andares seguidos, sem cura entre as lutas, cada vez mais difíceis; recompensa a cada 5 andares e recorde salvo.
+2. **Desafio de elemento:** só Místicos de um elemento, contra o time de um reino inteiro; dá insígnia/troféu para a casa.
+3. **Caçada ao chefe:** um chefe gigante (ao fundo da arena) contra até 9 Místicos do jogador, revezando em equipes de 3.
+4. **Arena de clima:** cada luta começa com um clima sorteado que muda as forças dos elementos.
+5. **Duelo de magos:** os dois lados com a mesma mana e cartas sorteadas do mesmo baralho (puro raciocínio).
+6. **Treino com o companheiro:** 1 contra 1 com o buddy, para ele ganhar XP e aumentar a amizade.
+
 ## 7. Ordem de implementação
 1. Arena 3x3, ordem por velocidade, alvo, posições (sem cartas novas). Testes e prints.
 2. Sinergias e combos.
 3. Medidor, Convergências (as 84 por camadas) e clima.
 4. As 12 assinaturas com animação própria.
 5. Inimigos (magos/professores) usando a mesma lógica; simular 300 batalhas e ajustar o equilíbrio.
+6. Os 6 modos de jogo, um por vez, cada um com teste e print.
