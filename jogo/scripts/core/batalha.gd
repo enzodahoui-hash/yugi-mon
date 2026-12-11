@@ -34,6 +34,9 @@ var aprisionado := false
 var falhas_captura := 0
 var rng := RandomNumberGenerator.new()
 var _novo_turno_pendente := false
+## Batalha guiada (a primeira do jogo): o jogador sempre age primeiro, o inimigo nunca derruba
+## o Místico do jogador e a captura é garantida. Só vale para esta batalha; as regras normais não mudam.
+var guiada := false
 
 
 func _init(p_time: Array[Mistico], p_inimigo: Mistico, p_deck: Array, semente := -1) -> void:
@@ -76,7 +79,7 @@ func novo_turno() -> void:
 	inimigo.passar_turno_buffs()
 	if carta_atual == "":
 		_comprar()
-	jogador_primeiro = rng.randf() < 0.5
+	jogador_primeiro = true if guiada else rng.randf() < 0.5
 	_emitir("— Turno %d: %s —" % [turno, "você age primeiro" if jogador_primeiro else "o inimigo age primeiro"], "sistema")
 	_mudar_estado(Estado.AGUARDANDO_JOGADOR)
 	if not jogador_primeiro:
@@ -162,6 +165,8 @@ func _calcular(atac: Mistico, alvo: Mistico, g: Dictionary, variar := true) -> D
 func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: bool, escala := 1.0) -> void:
 	var r := _calcular(atac, alvo, g)
 	var dano := maxi(1, roundi(r.dano * escala))
+	if guiada and alvo != inimigo:
+		dano = clampi(dano, 0, alvo.hp - 1)
 	alvo.hp = maxi(0, alvo.hp - dano)
 	golpe_elemento.emit(r.elemento, alvo == inimigo)
 	golpe_acertou.emit(alvo == inimigo, dano, r.mult, alvo.hp, alvo.hp_max)
@@ -265,6 +270,8 @@ func _comprar() -> void:
 # ---------------------------------------------------------------- captura
 
 func chance_captura(selo_id: String) -> float:
+	if guiada:
+		return 1.0
 	var base: float = Dados.config_cartas.captura_base[inimigo.raridade]
 	return minf(0.95, base * Dados.config_cartas.selos[selo_id].multiplicador)
 

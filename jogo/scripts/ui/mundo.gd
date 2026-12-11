@@ -1169,6 +1169,10 @@ func _encontro() -> void:
 	var id := Campanha.sortear_especie(mapa.especies_em(pos), jogador.nivel, int(jogador.atributos.percepcao), rng)
 	var nivel := Campanha.nivel_encontro(maxi(3, _nivel_medio_time()), int(jogador.atributos.percepcao), rng)
 	var ini := Campanha.criar_selvagem(id, nivel, time_vivo.size(), rng)
+	# a primeira batalha do jogo é guiada: selvagem de nível baixo, sem o bônus "3 contra 1"
+	var guiada: bool = not jogador.mundo.get("batalha_guiada_feita", false) and int(jogador.diario.get("batalhas", 0)) == 0
+	if guiada:
+		ini = Mistico.criar(id, 3, rng)
 	bloqueado = true
 	minerando = Vector2i(-1, -1)
 	# transição: piscadas e fechamento em faixas
@@ -1187,12 +1191,15 @@ func _encontro() -> void:
 	cena.time_inicial = time_vivo
 	cena.inimigo_inicial = ini
 	cena.local = _zona_atual
+	cena.guiada = guiada
 	camada_modal.add_child(cena)
 	flash.queue_free()
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	var b: Batalha = await cena.terminou
 	cena.queue_free()
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if guiada:
+		jogador.mundo["batalha_guiada_feita"] = true
 	var res := Campanha.aplicar_resultado(jogador, b, _zona_atual)
 	for t in res.texto:
 		_toast(t, Tema.BOM)

@@ -17,6 +17,23 @@ func _initialize() -> void:
 		_checar(Dados.elementos[e].forte_contra.size() == 2, "%s vence 2" % e)
 		_checar(Dados.counters_de(e).size() == 2, "%s perde para 2" % e)
 
+	# batalha guiada: mesmo contra um selvagem muito forte, o jogador não perde e a captura é garantida
+	var rg := RandomNumberGenerator.new()
+	rg.seed = 3
+	var ids_g: Array = Dados.especies.keys()
+	var tg: Array[Mistico] = [Mistico.criar(ids_g[0], 3, rg)]
+	var forte := Mistico.criar(ids_g[1], 30, rg)
+	var bg := Batalha.new(tg, forte, ["furia_arcana"], 1)
+	bg.guiada = true
+	bg.comecar()
+	for k in 200:
+		if bg.estado != Batalha.Estado.AGUARDANDO_JOGADOR:
+			break
+		bg.jogador_golpe(0)
+	_checar(bg.estado == Batalha.Estado.CAPTURA, "batalha guiada termina em vitória")
+	_checar(tg[0].hp >= 1, "batalha guiada nunca derruba o Místico do jogador")
+	_checar(bg.chance_captura("cobre") == 1.0, "captura guiada é garantida")
+
 	var resultados := {}
 	var turnos_total := 0
 	var ids: Array = Dados.especies.keys()

@@ -57,6 +57,7 @@ func _initialize() -> void:
 	for i in 60: await process_frame
 	await _print("mundo_batalha")
 	var b: Batalha = bat.batalha
+	assert(b.guiada, "a primeira batalha deveria ser guiada")
 	var turnos := 0
 	while b.estado in [Batalha.Estado.AGUARDANDO_JOGADOR, Batalha.Estado.TROCA_OBRIGATORIA] and turnos < 60:
 		while bat._tocando:
@@ -71,6 +72,8 @@ func _initialize() -> void:
 		turnos += 1
 		for i in 10: await process_frame
 	print("batalha terminou em estado ", Batalha.Estado.keys()[b.estado], " após ", turnos, " turnos")
+	assert(b.estado == Batalha.Estado.CAPTURA, "a batalha guiada deveria terminar em vitória")
+	assert(is_equal_approx(b.chance_captura("cobre"), 1.0), "captura guiada deveria ser garantida")
 	if b.estado == Batalha.Estado.CAPTURA:
 		b.desistir_captura()
 	while bat._tocando:
@@ -79,6 +82,7 @@ func _initialize() -> void:
 	bat.terminou.emit(b)
 	for i in 30: await process_frame
 	assert(not cena.bloqueado, "mundo continuou bloqueado após a batalha")
+	assert(cena.jogador.mundo.get("batalha_guiada_feita", false), "batalha guiada não foi marcada")
 	print("aço antes de minerar: ", cena.jogador.inventario.aco_negro)
 
 	# mineração: procura a pedra mais próxima e minera 2 batidas

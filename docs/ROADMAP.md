@@ -44,7 +44,7 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 - ✅ Salvamento automático (fim de batalha, troca de mapa, fechar a janela e a cada 2 min explorando; aviso "salvando…"; grava tutorial_visto)
 - ✅ Sem tela cinza ao entrar num mapa (câmera calculada antes do primeiro desenho + fade de entrada)
 - ✅ Ajustes do relatório 3.5: picareta normalizada, um só "Fechar" na mochila, texto da mineração dentro do painel, diálogo sem cobrir o minimapa, inimigo enfraquecido escurecido e tombado
-- ⏳ Começo do jogo (batalha guiada e selvagem ajustado ao tamanho do time): aguardando decisão do dono
+- ✅ Primeira batalha guiada: dicas de carta, golpe e captura; o jogador age primeiro, não perde e a captura é garantida (só nesta batalha)
 
 ## Fase 4: conteúdo
 - 🔨 Criaturas reais: 7 linhas iniciais com 2 evoluções + Fumarel (faltam fichas do Q3 para as próximas)

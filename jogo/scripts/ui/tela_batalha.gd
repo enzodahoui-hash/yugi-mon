@@ -14,6 +14,9 @@ var jogador: Jogador
 var time_inicial: Array[Mistico] = []
 var inimigo_inicial: Mistico
 var local := "Bosque"
+var guiada := false  # primeira batalha do jogo, com dicas na tela
+var dica_guiada: PanelContainer
+var dica_guiada_lbl: Label
 var rng := RandomNumberGenerator.new()
 var batalha: Batalha
 var _fila: Array = []
@@ -511,6 +514,14 @@ func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
 	tela.show()
 	var deck: Array = jogador.deck if jogador else Dados.config_cartas.deck_inicial_teste
 	batalha = Batalha.new(t, ini, deck)
+	if guiada:
+		batalha.guiada = true
+		# a primeira carta é a Fúria Arcana, para ensinar a usar carta logo no 1º turno
+		var i := batalha.deck.find("furia_arcana")
+		if i > 0:
+			batalha.deck.remove_at(i)
+			batalha.deck.push_front("furia_arcana")
+		_montar_dica_guiada()
 	var tema := _tema_cenario()
 	_grad_ceu.set_color(0, tema.ceu0)
 	_grad_ceu.set_color(1, tema.ceu1)
@@ -898,6 +909,33 @@ func _atualizar() -> void:
 	aviso.text = "" if livre else "…"
 	if livre and batalha.pode_agir():
 		aviso.text = "Seu turno: use uma carta (opcional) e escolha um golpe ou troque."
+	_atualizar_dica_guiada(livre)
+
+
+func _montar_dica_guiada() -> void:
+	dica_guiada = PanelContainer.new()
+	dica_guiada.position = Vector2(450, 20)
+	dica_guiada.custom_minimum_size = Vector2(380, 0)
+	dica_guiada.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dica_guiada.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.FUNDO, 0.92), 12, Tema.OURO, 2, 12))
+	tela.add_child(dica_guiada)
+	var v := VBoxContainer.new()
+	dica_guiada.add_child(v)
+	v.add_child(Tema.label("Primeira batalha", 14, Tema.OURO, true))
+	dica_guiada_lbl = Tema.label("", 16)
+	dica_guiada_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
+	dica_guiada_lbl.custom_minimum_size = Vector2(356, 0)
+	v.add_child(dica_guiada_lbl)
+
+
+func _atualizar_dica_guiada(livre: bool) -> void:
+	if dica_guiada == null:
+		return
+	dica_guiada.visible = livre and batalha.pode_agir()
+	if batalha.turno <= 1 and not batalha.carta_usada_no_turno and batalha.pode_usar_carta():
+		dica_guiada_lbl.text = "1. Cartas: clique em \"Usar carta\". A Fúria Arcana gasta mana e deixa seu Místico mais forte por 3 turnos."
+	else:
+		dica_guiada_lbl.text = "2. Golpes: escolha um golpe. O elemento conta: ▲ eficaz causa mais dano, ▼ fraco causa menos. Derrote o selvagem para poder selá-lo."
 
 
 func _barra(b: ProgressBar, hp: int, mx: int, aplicar_valor: bool) -> void:
@@ -942,6 +980,11 @@ func _janela(titulo: String) -> VBoxContainer:
 
 func _mostrar_captura() -> void:
 	var v := _janela("%s está enfraquecido!" % batalha.inimigo.nome)
+	if batalha.guiada:
+		var d := Tema.label("3. Captura: escolha um selo para prender o Místico enfraquecido. Nesta primeira vez a captura é garantida.", 16, Tema.OURO)
+		d.autowrap_mode = TextServer.AUTOWRAP_WORD
+		d.custom_minimum_size = Vector2(440, 0)
+		v.add_child(d)
 	v.add_child(Tema.label("Escolha um selo. Tentativas restantes: %d" % (int(Dados.config_cartas.captura_max_tentativas) - batalha.falhas_captura), 16, Tema.TEXTO_SUAVE))
 	var tem_selo := false
 	for sid in Dados.config_cartas.selos:

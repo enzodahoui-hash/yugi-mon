@@ -23,7 +23,7 @@ var deck: Array = []
 var reinos_conquistados: Array = []
 var missoes: Dictionary = {}  # id -> {estado, progresso}
 ## Estado do mundo: posição, névoa revelada, pedras e arbustos (recarga em tempo real).
-var mundo := {"mapa": "reino_inicial", "x": -1, "y": -1, "revelado": "", "pedras": {}, "arbustos": {}, "tutorial_visto": false}
+var mundo := {"mapa": "reino_inicial", "x": -1, "y": -1, "revelado": "", "pedras": {}, "arbustos": {}, "tutorial_visto": false, "batalha_guiada_feita": false}
 ## Diário do Mago: registro de tudo que o jogador fez.
 var diario := {
 	"batalhas": 0, "vitorias": 0, "derrotas": 0, "capturas": 0, "fugas": 0,
