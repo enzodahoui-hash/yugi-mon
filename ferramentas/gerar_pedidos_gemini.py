@@ -428,8 +428,9 @@ LUTADORES = [
     ]),
     ("monge da floresta (golpes de palma e equilíbrio)", [
         ("galhito", "Galhito", ["floresta"], "incomum",
-         "a small sapling creature with a round wooden face, two leaf sprouts on the head, a tiny robe made of big leaves, fists wrapped in green vines, "
-         "balancing on one leg in a calm training pose",
+         "a small round ACORN-shaped creature: a glossy brown acorn body with its textured cap worn like a little hat, one short leaf sprout on top of the cap, "
+         "a cream belly, simple round eyes, tiny stubby arms with fists wrapped in green vines, a tiny leaf belt, balancing on one leg in a calm training pose. "
+         "NOT a tree-person: no bark face, no wooden humanoid body",
          "Medita no alto dos galhos e cai em pé de qualquer altura."),
         ("carvalhaco", "Carvalhaço", ["floresta", "pedra"], "epica",
          "a tall strong oak monk with bark skin, a leafy crown, a sleeveless robe of woven bark tied with a thick vine cord, vine-wrapped forearms, "

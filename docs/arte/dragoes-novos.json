@@ -1,0 +1,352 @@
+{
+ "_comentario": "Fichas da 2ª leva de dragões e das lendárias novas, para cadastrar em especies.json.",
+ "especies": {
+  "choquim": {
+   "nome": "Choquim",
+   "elementos": [
+    "agua"
+   ],
+   "raridade": "rara",
+   "inspiracao": "poraquê",
+   "descricao": "Dá choquinhos em quem tenta fazer carinho.",
+   "estagio": 1,
+   "linha": [
+    "choquim",
+    "poravolt",
+    "trovaque"
+   ],
+   "classe": "dragao",
+   "papel": "dragão-relâmpago que guarda eletricidade no corpo",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "evolui_para": "poravolt"
+  },
+  "poravolt": {
+   "nome": "Poravolt",
+   "elementos": [
+    "agua",
+    "vento"
+   ],
+   "raridade": "rara",
+   "inspiracao": "poraquê",
+   "descricao": "Nada contra a correnteza carregando a tempestade no corpo.",
+   "estagio": 2,
+   "linha": [
+    "choquim",
+    "poravolt",
+    "trovaque"
+   ],
+   "classe": "dragao",
+   "papel": "dragão-relâmpago que guarda eletricidade no corpo",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "evolui_para": "trovaque"
+  },
+  "trovaque": {
+   "nome": "Trovaquê",
+   "elementos": [
+    "agua",
+    "vento"
+   ],
+   "raridade": "epica",
+   "inspiracao": "poraquê",
+   "descricao": "Quando ruge, todos os relâmpagos do céu respondem.",
+   "estagio": 3,
+   "linha": [
+    "choquim",
+    "poravolt",
+    "trovaque"
+   ],
+   "classe": "dragao",
+   "papel": "dragão-relâmpago que guarda eletricidade no corpo",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "_regra": "Forma final de dragão: mesmo poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas."
+  },
+  "gemilho": {
+   "nome": "Gemilho",
+   "elementos": [
+    "pedra"
+   ],
+   "raridade": "rara",
+   "inspiracao": "geodo",
+   "descricao": "Nasce dentro de uma pedra oca; ninguém sabe quantos anos esperou.",
+   "estagio": 1,
+   "linha": [
+    "gemilho",
+    "geodraco"
+   ],
+   "classe": "dragao",
+   "papel": "dragão de cristal que brilha mais quanto mais forte fica",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "evolui_para": "geodraco"
+  },
+  "geodraco": {
+   "nome": "Geodraco",
+   "elementos": [
+    "pedra",
+    "neve"
+   ],
+   "raridade": "epica",
+   "inspiracao": "geodo",
+   "descricao": "Reflete a luz em raios que cortam como lâminas.",
+   "estagio": 2,
+   "linha": [
+    "gemilho",
+    "geodraco"
+   ],
+   "classe": "dragao",
+   "papel": "dragão de cristal que brilha mais quanto mais forte fica",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "_regra": "Forma final de dragão: mesmo poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas."
+  },
+  "lanternim": {
+   "nome": "Lanternim",
+   "elementos": [
+    "agua"
+   ],
+   "raridade": "rara",
+   "inspiracao": "peixe-diabo",
+   "descricao": "Usa a lanterna para brincar de esconde-esconde no escuro.",
+   "estagio": 1,
+   "linha": [
+    "lanternim",
+    "abissomante"
+   ],
+   "classe": "dragao",
+   "papel": "dragão das profundezas com uma lanterna que hipnotiza",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "evolui_para": "abissomante"
+  },
+  "abissomante": {
+   "nome": "Abissomante",
+   "elementos": [
+    "agua",
+    "pantano"
+   ],
+   "raridade": "epica",
+   "inspiracao": "peixe-diabo",
+   "descricao": "Quem olha para a luz dele esquece o caminho de volta.",
+   "estagio": 2,
+   "linha": [
+    "lanternim",
+    "abissomante"
+   ],
+   "classe": "dragao",
+   "papel": "dragão das profundezas com uma lanterna que hipnotiza",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "_regra": "Forma final de dragão: mesmo poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas."
+  },
+  "pipim": {
+   "nome": "Pipim",
+   "elementos": [
+    "vento"
+   ],
+   "raridade": "rara",
+   "inspiracao": "pipa",
+   "descricao": "Sobe ao céu sozinho em dia de vento e não quer mais descer.",
+   "estagio": 1,
+   "linha": [
+    "pipim",
+    "pipaventa",
+    "rabiolorde"
+   ],
+   "classe": "dragao",
+   "papel": "dragão-pipa que dança no vento com rabiola",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "evolui_para": "pipaventa"
+  },
+  "pipaventa": {
+   "nome": "Pipaventa",
+   "elementos": [
+    "vento"
+   ],
+   "raridade": "rara",
+   "inspiracao": "pipa",
+   "descricao": "Faz manobras no ar que nenhum pássaro consegue copiar.",
+   "estagio": 2,
+   "linha": [
+    "pipim",
+    "pipaventa",
+    "rabiolorde"
+   ],
+   "classe": "dragao",
+   "papel": "dragão-pipa que dança no vento com rabiola",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "evolui_para": "rabiolorde"
+  },
+  "rabiolorde": {
+   "nome": "Rabiolorde",
+   "elementos": [
+    "vento",
+    "fogo"
+   ],
+   "raridade": "epica",
+   "inspiracao": "pipa",
+   "descricao": "Senhor dos céus de festa: sua rabiola em chamas corta o vento.",
+   "estagio": 3,
+   "linha": [
+    "pipim",
+    "pipaventa",
+    "rabiolorde"
+   ],
+   "classe": "dragao",
+   "papel": "dragão-pipa que dança no vento com rabiola",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "_regra": "Forma final de dragão: mesmo poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas."
+  },
+  "ruinim": {
+   "nome": "Ruinim",
+   "elementos": [
+    "pedra"
+   ],
+   "raridade": "rara",
+   "inspiracao": "ruína antiga",
+   "descricao": "Uma pedra de templo esquecido que começou a andar.",
+   "estagio": 1,
+   "linha": [
+    "ruinim",
+    "templodraco"
+   ],
+   "classe": "dragao",
+   "papel": "dragão-templo, ruína antiga que acordou",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "evolui_para": "templodraco"
+  },
+  "templodraco": {
+   "nome": "Templodraco",
+   "elementos": [
+    "pedra",
+    "floresta"
+   ],
+   "raridade": "epica",
+   "inspiracao": "ruína antiga",
+   "descricao": "Carrega nas costas o último templo dos magos antigos.",
+   "estagio": 2,
+   "linha": [
+    "ruinim",
+    "templodraco"
+   ],
+   "classe": "dragao",
+   "papel": "dragão-templo, ruína antiga que acordou",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "_regra": "Forma final de dragão: mesmo poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas."
+  },
+  "umbralim": {
+   "nome": "Umbralim",
+   "elementos": [
+    "pantano"
+   ],
+   "raridade": "rara",
+   "inspiracao": "sombra",
+   "descricao": "Nasceu num ritual da Ordem do Eclipse, mas tem medo do escuro.",
+   "estagio": 1,
+   "linha": [
+    "umbralim",
+    "penumbral",
+    "eclipsar"
+   ],
+   "classe": "dragao",
+   "papel": "dragão sombrio criado pela Ordem do Eclipse",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "evolui_para": "penumbral"
+  },
+  "penumbral": {
+   "nome": "Penumbral",
+   "elementos": [
+    "pantano",
+    "vento"
+   ],
+   "raridade": "rara",
+   "inspiracao": "sombra",
+   "descricao": "Some na sombra de qualquer um e aparece atrás dele.",
+   "estagio": 2,
+   "linha": [
+    "umbralim",
+    "penumbral",
+    "eclipsar"
+   ],
+   "classe": "dragao",
+   "papel": "dragão sombrio criado pela Ordem do Eclipse",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "evolui_para": "eclipsar"
+  },
+  "eclipsar": {
+   "nome": "Eclipsar",
+   "elementos": [
+    "pantano",
+    "vento"
+   ],
+   "raridade": "epica",
+   "inspiracao": "sombra",
+   "descricao": "A arma viva da Ordem do Eclipse; se for capturado, pode escolher outro caminho.",
+   "estagio": 3,
+   "linha": [
+    "umbralim",
+    "penumbral",
+    "eclipsar"
+   ],
+   "classe": "dragao",
+   "papel": "dragão sombrio criado pela Ordem do Eclipse",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "_regra": "Forma final de dragão: mesmo poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas."
+  },
+  "cronocasco": {
+   "nome": "Cronocasco",
+   "elementos": [
+    "pedra",
+    "vento"
+   ],
+   "raridade": "lendaria",
+   "inspiracao": "jabuti-ampulheta",
+   "descricao": "Lendária: dizem que o tempo anda mais devagar perto dele.",
+   "estagio": 1,
+   "linha": [
+    "cronocasco"
+   ],
+   "nivel_minimo_jogador": 50
+  },
+  "constelobo": {
+   "nome": "Constelobo",
+   "elementos": [
+    "neve",
+    "vento"
+   ],
+   "raridade": "lendaria",
+   "inspiracao": "lobo-guará",
+   "descricao": "Lendária: só aparece nas noites mais limpas; cada uiva acende uma estrela.",
+   "estagio": 1,
+   "linha": [
+    "constelobo"
+   ],
+   "nivel_minimo_jogador": 50
+  },
+  "boitarel": {
+   "nome": "Boitarel",
+   "elementos": [
+    "fogo",
+    "floresta"
+   ],
+   "raridade": "lendaria",
+   "inspiracao": "boitatá (folclore)",
+   "descricao": "Lendária: guardiã das matas; queima só quem ateia fogo na floresta.",
+   "estagio": 1,
+   "linha": [
+    "boitarel"
+   ],
+   "nivel_minimo_jogador": 50
+  }
+ }
+}
