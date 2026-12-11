@@ -67,6 +67,15 @@ nomes, símbolos, fundos e interface do jogo de referência **não** entram:
 O mapa 3x3 de posições fica assim: a coluna da frente é a "frente", a do meio o "meio", a de trás o "trás"
 (regras do item 1). Na luta 3 contra 3, cada Místico ocupa uma casa; casas vazias aparecem como círculos rúnicos apagados.
 
+## 6c. Preparar para vários modos de jogo
+O dono vai criar vários modos em cima desta batalha. Então a batalha não pode ter regras fixas no código:
+- Tudo que muda entre modos vem de um **"modo de batalha"** em `data/modos_batalha.json`: tamanho dos times (1 a 9 por lado),
+  número máximo de rodadas, se pode usar cartas, se pode capturar, se pode fugir, clima inicial, regras extras
+  (ex.: "sem cura", "só um elemento"), recompensas e se o resultado conta para o Bestiário/estatísticas.
+- A tela de batalha recebe o modo e se adapta (formação, botões, faixa do topo).
+- Começar só com os modos que já existem (selvagem e mago). Modos novos entram depois, só com dados e, quando
+  preciso, um script pequeno de regra extra. Não criar botões de modos que ainda não existem.
+
 ## 7. Ordem de implementação
 1. Arena 3x3, ordem por velocidade, alvo, posições (sem cartas novas). Testes e prints.
 2. Sinergias e combos.
