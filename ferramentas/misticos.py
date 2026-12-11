@@ -15,7 +15,7 @@ Comandos do jogo (Godot)
 
 Geradores (mapas, pixel art e documentos)
   mapas                  regera o Reino de Ozne, a casa e as 7 capitais, e reimporta
-  pixelart               regera a pixel art original e o chão dos 7 reinos, e reimporta
+  pixelart               regera a pixel art original, o chão dos 7 reinos e as texturas de efeito, e reimporta
   docs                   regera os pedidos de arte (ChatGPT e Google Flow) e a página HTML
 
 Ferramentas de arte (os argumentos vão direto para a ferramenta; use -h para ver o uso)
@@ -225,7 +225,7 @@ def cmd_mapas(_):
 
 
 def cmd_pixelart(_):
-    for f in ["gerar_pixelart.py", "gerar_chao_reinos.py"]:
+    for f in ["gerar_pixelart.py", "gerar_chao_reinos.py", "gerar_efeitos.py"]:
         print(cor("→ " + f, "info"))
         if python_ferramenta(f, []) != 0:
             return 1

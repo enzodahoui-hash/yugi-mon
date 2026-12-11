@@ -37,6 +37,8 @@ var _novo_turno_pendente := false
 ## Batalha guiada (a primeira do jogo): o jogador sempre age primeiro, o inimigo nunca derruba
 ## o Místico do jogador e a captura é garantida. Só vale para esta batalha; as regras normais não mudam.
 var guiada := false
+## Último golpe aplicado (só para a tela escolher a animação; não muda regra nenhuma).
+var ultimo_golpe: Dictionary = {}
 
 
 func _init(p_time: Array[Mistico], p_inimigo: Mistico, p_deck: Array, semente := -1) -> void:
@@ -164,6 +166,7 @@ func _calcular(atac: Mistico, alvo: Mistico, g: Dictionary, variar := true) -> D
 
 func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: bool, escala := 1.0) -> void:
 	var r := _calcular(atac, alvo, g)
+	ultimo_golpe = g
 	var dano := maxi(1, roundi(r.dano * escala))
 	if guiada and alvo != inimigo:
 		dano = clampi(dano, 0, alvo.hp - 1)

@@ -30,6 +30,49 @@ const PADROES := {
 
 static var _texturas := {}
 static var _shader_dissolver: Shader
+## Texturas MACIAS (arte pintada, filtro linear) geradas por ferramentas/gerar_efeitos.py.
+static var _macias := {}
+static var _mat_add: CanvasItemMaterial
+
+
+static func macia(nome: String) -> Texture2D:
+	if not _macias.has(nome):
+		var cam := "res://arte/efeitos/%s.png" % nome
+		_macias[nome] = load(cam) if ResourceLoader.exists(cam) else null
+	var t: Texture2D = _macias[nome]
+	return t if t else textura(nome)
+
+
+## Material de mistura aditiva (núcleos brilhantes, raios, anéis de choque).
+static func aditivo() -> CanvasItemMaterial:
+	if _mat_add == null:
+		_mat_add = CanvasItemMaterial.new()
+		_mat_add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	return _mat_add
+
+
+## Sprite macio que cresce de `t0` a `t1` pixels e some com suavidade (easing, nada linear).
+static func luz(pai: Node, nome: String, pos: Vector2, cor: Color, t0: float, t1: float, dur: float,
+		add := true, giro := 0.0, achatado := 1.0) -> Sprite2D:
+	var sp := Sprite2D.new()
+	sp.texture = macia(nome)
+	sp.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	if add:
+		sp.material = aditivo()
+	sp.position = pos
+	sp.modulate = cor
+	var base := float(sp.texture.get_width())
+	sp.scale = Vector2(t0 / base, t0 / base * achatado)
+	if giro != 0.0:
+		sp.rotation = randf() * TAU
+	pai.add_child(sp)
+	var tw := sp.create_tween().set_parallel()
+	tw.tween_property(sp, "scale", Vector2(t1 / base, t1 / base * achatado), dur).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	tw.tween_property(sp, "modulate:a", 0.0, dur * 0.65).set_delay(dur * 0.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	if giro != 0.0:
+		tw.tween_property(sp, "rotation", sp.rotation + giro, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.chain().tween_callback(sp.queue_free)
+	return sp
 
 
 static func textura(nome: String) -> Texture2D:
@@ -80,8 +123,14 @@ static func rampa(cores: Array) -> Gradient:
 ## radial [min,max], tangencial [min,max], amort [min,max], alinhar, unico (padrão true), local.
 static func particulas(pai: Node, pos: Vector2, d: Dictionary) -> CPUParticles2D:
 	var p := CPUParticles2D.new()
-	p.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	p.texture = textura(d.get("tex", "ponto"))
+	if d.has("m"):  # textura macia, no acabamento pintado das criaturas
+		p.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		p.texture = macia(d.m)
+		if d.get("add", false):
+			p.material = aditivo()
+	else:
+		p.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		p.texture = textura(d.get("tex", "ponto"))
 	p.amount = maxi(1, int(d.get("qtd", 20)))
 	p.lifetime = d.get("vida", 0.6)
 	p.one_shot = d.get("unico", true)
@@ -95,7 +144,7 @@ static func particulas(pai: Node, pos: Vector2, d: Dictionary) -> CPUParticles2D
 	p.initial_velocity_min = vel[0]
 	p.initial_velocity_max = vel[1]
 	p.gravity = d.get("grav", Vector2.ZERO)
-	var esc: Array = d.get("escala", [PX, PX])
+	var esc: Array = d.get("escala", [0.4, 0.7] if d.has("m") else [PX, PX])
 	p.scale_amount_min = esc[0]
 	p.scale_amount_max = esc[1]
 	if d.has("raio"):
@@ -240,6 +289,31 @@ static func circulo_runico(pai: Node, centro: Vector2, raio: float, cor: Color, 
 	desenho(pai, _f2, dur)
 
 
+## Círculo rúnico fixo no chão, girando devagar sob a criatura (cor na meta "cor", muda na troca).
+static func circulo_chao(pai: Node, centro: Vector2, raio: float, cor: Color) -> Control:
+	var no: Control
+	var _f := func(c: Control, t: float):
+		var cr: Color = c.get_meta("cor")
+		var achat := 0.3
+		var giro := t * 0.25
+		var a := 0.32 + 0.08 * sin(t * 1.6)
+		_elipse_linha(c, centro, Vector2(raio, raio * achat), Color(cr, a), 3)
+		_elipse_linha(c, centro, Vector2(raio * 0.8, raio * 0.8 * achat), Color(cr.lightened(0.4), a * 0.8), 2)
+		for k in 12:
+			var ang := giro + TAU * k / 12.0
+			var pc := centro + Vector2(cos(ang), sin(ang) * achat) * raio * 0.9
+			var tg := Vector2(-sin(ang), cos(ang) * achat).normalized() * 5.0
+			c.draw_line(pc - tg, pc + tg + Vector2(0, -4 if k % 2 else 3), Color(cr.lightened(0.5), a), 2)
+		for k in 6:
+			var a1 := -giro * 1.4 + TAU * k / 6.0
+			var a2 := a1 + TAU * 2.0 / 6.0
+			c.draw_line(centro + Vector2(cos(a1), sin(a1) * achat) * raio * 0.8,
+				centro + Vector2(cos(a2), sin(a2) * achat) * raio * 0.8, Color(cr, a * 0.7), 1.5)
+	no = desenho(pai, _f, 0)
+	no.set_meta("cor", cor)
+	return no
+
+
 ## Desenho de um selo de captura (usado pelo nó do selo, que gira e balança).
 static func desenhar_selo(c: Control, centro: Vector2, raio: float, cor: Color, t: float) -> void:
 	c.draw_circle(centro, raio + 4, Color(0, 0, 0, 0.35))
@@ -294,107 +368,162 @@ static func cores(el: String) -> Array:
 	return [c.lightened(0.5), c, c.darkened(0.4)]
 
 
-## Rastro que viaja do atacante até o alvo. Retorna a duração do voo.
-static func projetil(pai: Node, de: Vector2, ate: Vector2, el: String) -> float:
-	var dur := 0.2
+## Textura macia que representa cada elemento (rastro e partículas da frente).
+const FORMA := {"fogo": "chama", "agua": "gota", "floresta": "folha", "neve": "cristal", "pantano": "lodo",
+	"vento": "corte", "pedra": "lasca"}
+
+
+## Golpe viajando do atacante ao alvo: cabeça de luz com easing, rastro do elemento e um
+## risco de luz ligando os dois. Retorna a duração do voo.
+static func projetil(pai: Node, de: Vector2, ate: Vector2, el: String, forca := 1.0) -> float:
+	var dur := 0.24
 	var cs := cores(el)
 	var dir := (ate - de).normalized()
-	var d := {"unico": false, "qtd": 36, "vida": 0.3, "vel": [10, 40], "abertura": 180.0, "raio": 8.0,
-		"cores": [cs[0], cs[1], cs[2], Color(cs[2], 0)]}
+	var cabeca := Node2D.new()
+	cabeca.position = de
+	pai.add_child(cabeca)
+	for camada in [[cs[2], 150.0 * forca], [cs[1], 100.0 * forca], [cs[0], 48.0 * forca]]:
+		var sp := Sprite2D.new()
+		sp.texture = macia("nucleo")
+		sp.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		sp.material = aditivo()
+		sp.modulate = camada[0]
+		sp.scale = Vector2.ONE * camada[1] / 128.0 * Vector2(1.5, 1.0)
+		sp.rotation = dir.angle()
+		cabeca.add_child(sp)
+	var forma: String = FORMA.get(el, "faisca")
+	var d := {"m": forma, "unico": false, "qtd": 40, "vida": 0.45, "vel": [20, 90], "dir": -dir, "abertura": 40.0,
+		"raio": 18.0 * forca, "escala": [0.3 * forca, 0.6 * forca], "encolher": true, "add": el == "vento",
+		"cores": [cs[0], cs[1], Color(cs[2], 0)]}
 	match el:
-		"fogo": d.merge({"tex": "brasa", "vel": [20, 60], "grav": Vector2(0, -80)}, true)
-		"agua": d.merge({"tex": "gota", "qtd": 60, "dir": -dir, "abertura": 12.0, "vel": [40, 90], "raio": 4.0, "alinhar": true}, true)
-		"floresta": d.merge({"tex": "folha", "giro": [-400, 400], "qtd": 24}, true)
-		"neve": d.merge({"tex": "cristal", "qtd": 30}, true)
-		"pantano": d.merge({"tex": "lama", "grav": Vector2(0, 200), "qtd": 24}, true)
-		"vento": d.merge({"tex": "linha", "dir": -dir, "abertura": 6.0, "vel": [60, 140], "alinhar": true, "escala": [2.0, 3.0]}, true)
-		"pedra": d.merge({"tex": "estilhaco", "giro": [-300, 300], "grav": Vector2(0, 150), "qtd": 20}, true)
-		_: d.merge({"tex": "faisca"}, true)
+		"fogo": d.merge({"grav": Vector2(0, -260)}, true)
+		"agua": d.merge({"alinhar": true, "vel": [80, 160], "grav": Vector2(0, 500)}, true)
+		"floresta": d.merge({"giro": [-400, 400]}, true)
+		"neve": d.merge({"giro": [-200, 200]}, true)
+		"pantano": d.merge({"grav": Vector2(0, 600)}, true)
+		"vento": d.merge({"alinhar": true, "vel": [60, 140], "escala": [0.25, 0.45]}, true)
+		"pedra": d.merge({"giro": [-400, 400], "grav": Vector2(0, 600)}, true)
 	var p := particulas(pai, de, d)
-	var tw := p.create_tween()
-	tw.tween_property(p, "position", ate, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	tw.tween_callback(parar.bind(p))
-	if el == "agua":  # jato: linha contínua de água
-		var _f3 := func(c: Control, pr: float):
-			var fim := de.lerp(ate, minf(1.0, pr * 1.6))
-			var ini := de.lerp(ate, maxf(0.0, pr * 1.6 - 0.6))
-			var a := 1.0 - maxf(0.0, pr - 0.6) / 0.4
-			c.draw_line(ini, fim, Color(cs[2], 0.8 * a), 14)
-			c.draw_line(ini, fim, Color(cs[1], a), 8)
-			c.draw_line(ini, fim, Color(cs[0], a), 3)
-		desenho(pai, _f3, dur * 1.6)
+	var tw := cabeca.create_tween().set_parallel()
+	tw.tween_property(cabeca, "position", ate, dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_property(p, "position", ate, dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.chain().tween_callback(func():
+		parar(p)
+		cabeca.queue_free())
+	# risco de luz ligando atacante e alvo
+	var r := Sprite2D.new()
+	r.texture = macia("risco")
+	r.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	r.material = aditivo()
+	r.modulate = Color(cs[0], 0.0)
+	r.position = (de + ate) / 2
+	r.rotation = dir.angle()
+	r.scale = Vector2(de.distance_to(ate) / 256.0, 1.6 * forca)
+	pai.add_child(r)
+	var tr := r.create_tween()
+	tr.tween_property(r, "modulate:a", 0.85, dur * 0.8).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tr.tween_property(r, "modulate:a", 0.0, 0.3).set_trans(Tween.TRANS_SINE)
+	tr.tween_callback(r.queue_free)
 	return dur
 
 
-## Explosão do golpe no alvo, com a cara de cada elemento. `forca` > 1 para super efetivo.
+## Explosão do golpe no alvo em 3 camadas: fundo macio, núcleo brilhante aditivo e partículas
+## grandes na frente, com formas próprias de cada elemento. `forca` > 1 para super efetivo
+## e golpe especial (o golpe forte ocupa de 1/3 a 1/2 da tela).
 static func impacto(pai: Node, centro: Vector2, el: String, forca := 1.0, de := Vector2.ZERO) -> void:
 	var cs := cores(el)
 	var q := forca
-	var nq := forca * 0.6  # quantidade: poucas e bem espalhadas leem melhor que um bolo
+	var nq := clampf(forca, 0.6, 2.0)
 	var vindo := (centro - de).normalized() if de != Vector2.ZERO else Vector2.RIGHT
+	var chao := centro + Vector2(0, 90)
+	# 1) fundo macio (dá volume e cor ao golpe)
+	luz(pai, "brilho", centro, Color(cs[2], 0.75), 140 * q, 560 * q, 0.7, false)
+	luz(pai, "fumaca", centro, Color(cs[2].darkened(0.2), 0.55), 180 * q, 460 * q, 0.9, false, 0.8)
+	# 2) núcleo brilhante (aditivo), raios e anel de choque
+	luz(pai, "nucleo", centro, Color(cs[1], 0.7), 70, 300 * q, 0.34)
+	luz(pai, "nucleo", centro, Color(cs[0], 0.75), 40, 140 * q, 0.22)
+	luz(pai, "raios", centro, Color(cs[1].lightened(0.3), 0.8), 160 * q, 500 * q, 0.42, true, 0.5)
+	luz(pai, "anel", centro, Color(cs[0], 0.7), 80, 480 * q, 0.45)
+	luz(pai, "anel", chao, Color(cs[1], 0.7), 80, 460 * q, 0.6, true, 0.0, 0.3)
+	# 3) partículas da frente, com a forma de cada elemento
 	match el:
 		"fogo":
-			clarao(pai, centro, cs[1], 70 * q)
-			particulas(pai, centro, {"tex": "brasa", "qtd": 46 * nq, "vida": 0.7, "vel": [200, 420], "grav": Vector2(0, -120),
-				"amort": [60, 120], "raio": 26.0, "cores": [cs[0], cs[1], cs[2], Color(0.2, 0.05, 0.05, 0)], "encolher": true})
-			particulas(pai, centro, {"tex": "fumaca", "qtd": 8, "vida": 0.9, "vel": [40, 90], "grav": Vector2(0, -120),
-				"escala": [3.0, 5.0], "raio": 30.0, "cores": [Color(1.0, 0.85, 0.6, 0.0), Color(0.75, 0.6, 0.5, 0.35), Color(0.5, 0.45, 0.45, 0)]})
-			anel(pai, centro, cs[0], 95 * q, 0.35, 0.8)
+			particulas(pai, centro, {"m": "chama", "qtd": 26 * nq, "vida": 0.85, "vel": [200, 460], "grav": Vector2(0, -320),
+				"amort": [120, 220], "raio": 50.0, "escala": [0.6 * q, 1.2 * q], "encolher": true,
+				"cores": [Color("#ffe066"), cs[1], cs[2], Color(0.3, 0.05, 0.02, 0)]})
+			particulas(pai, centro, {"m": "faisca", "qtd": 34 * nq, "vida": 0.7, "vel": [320, 700], "amort": [200, 360],
+				"grav": Vector2(0, -120), "escala": [0.15, 0.32], "add": true, "cores": [Color.WHITE, cs[0], Color(cs[1], 0)]})
+			particulas(pai, centro, {"m": "fumaca", "qtd": 7, "vida": 1.2, "vel": [40, 110], "grav": Vector2(0, -140),
+				"escala": [1.0 * q, 1.8 * q], "raio": 40.0, "giro": [-40, 40], "cores": [Color(0.35, 0.25, 0.25, 0.0), Color(0.3, 0.25, 0.25, 0.45), Color(0.2, 0.2, 0.2, 0)]})
 		"agua":
-			particulas(pai, centro, {"tex": "gota", "qtd": 40 * nq, "vida": 0.75, "dir": Vector2.UP, "abertura": 75.0,
-				"vel": [180, 380], "grav": Vector2(0, 900), "alinhar": true, "raio": 26.0, "cores": [cs[0], cs[1], Color(cs[2], 0)]})
-			particulas(pai, centro, {"tex": "bolha", "qtd": 10, "vida": 0.8, "vel": [30, 90], "grav": Vector2(0, -60),
-				"raio": 30.0, "escala": [2.0, 3.0], "cores": [cs[0], Color(cs[1], 0)]})
-			anel(pai, centro + Vector2(0, 50), cs[0], 110 * q, 0.5, 0.35, 5)
-			anel(pai, centro + Vector2(0, 50), cs[1], 70 * q, 0.4, 0.35, 4)
+			particulas(pai, centro, {"m": "gota", "qtd": 34 * nq, "vida": 0.85, "dir": Vector2.UP, "abertura": 75.0,
+				"vel": [300, 620], "grav": Vector2(0, 1300), "alinhar": true, "raio": 40.0, "escala": [0.35 * q, 0.75 * q],
+				"cores": [cs[0], cs[1], Color(cs[2], 0)]})
+			particulas(pai, centro, {"m": "bolha", "qtd": 14 * nq, "vida": 1.1, "vel": [40, 140], "grav": Vector2(0, -90),
+				"raio": 60.0, "escala": [0.25, 0.55], "cores": [cs[0], cs[1], Color(cs[1], 0)]})
+			luz(pai, "anel", chao, Color(cs[0], 0.9), 120, 700 * q, 0.75, true, 0.0, 0.28)
+			luz(pai, "espiral", centro, Color(cs[1], 0.8), 120, 380 * q, 0.6, true, 3.0)
 		"floresta":
-			particulas(pai, centro, {"tex": "folha", "qtd": 30 * nq, "vida": 1.0, "vel": [120, 260], "grav": Vector2(0, 140),
-				"amort": [140, 220], "giro": [-500, 500], "tangencial": [60, 140], "raio": 28.0, "cores": [cs[0], cs[1], Color(cs[2], 0)]})
-			particulas(pai, centro, {"tex": "espinho", "qtd": 18 * nq, "vida": 0.35, "vel": [380, 560], "alinhar": true,
-				"cores": [Color("#e8f0c0"), Color("#6a8a2a"), Color(cs[2], 0)]})
-			anel(pai, centro, cs[1], 80 * q, 0.3, 0.9, 4)
+			particulas(pai, centro, {"m": "folha", "qtd": 28 * nq, "vida": 1.2, "vel": [200, 460], "grav": Vector2(0, 160),
+				"amort": [200, 300], "giro": [-500, 500], "tangencial": [80, 180], "raio": 40.0, "escala": [0.45 * q, 0.85 * q],
+				"cores": [cs[0], cs[1], Color(cs[2], 0)]})
+			particulas(pai, centro, {"m": "petala", "qtd": 22 * nq, "vida": 1.3, "vel": [120, 320], "grav": Vector2(0, 90),
+				"amort": [150, 240], "giro": [-600, 600], "raio": 50.0, "escala": [0.4, 0.7], "cores": [Color("#fff0f6"), Color("#ffb3d1"), Color(1, 0.7, 0.8, 0)]})
+			luz(pai, "espiral", centro, Color(cs[0], 0.85), 140, 420 * q, 0.7, true, -4.0)
 		"neve":
-			particulas(pai, centro, {"tex": "cristal", "qtd": 30 * nq, "vida": 0.7, "vel": [160, 320], "amort": [200, 300],
-				"giro": [-200, 200], "raio": 24.0, "cores": [cs[0], cs[1], Color(cs[2], 0)]})
-			particulas(pai, centro, {"tex": "fumaca", "qtd": 16, "vida": 1.1, "vel": [30, 80], "amort": [20, 40],
-				"escala": [5.0, 9.0], "raio": 30.0, "cores": [Color(0.9, 0.97, 1, 0.55), Color(0.8, 0.9, 1, 0)]})
-			particulas(pai, centro + Vector2(0, -60), {"tex": "floco", "qtd": 14, "vida": 1.0, "vel": [10, 40],
-				"grav": Vector2(0, 90), "caixa": Vector2(80, 10), "escala": [2.0, 3.0], "cores": [cs[0], Color(cs[1], 0)]})
-			clarao(pai, centro, cs[1], 60 * q)
+			particulas(pai, centro, {"m": "cristal", "qtd": 26 * nq, "vida": 0.8, "vel": [300, 620], "amort": [300, 500],
+				"alinhar": true, "raio": 30.0, "escala": [0.5 * q, 1.0 * q], "cores": [Color.WHITE, cs[1], Color(cs[2], 0)]})
+			particulas(pai, centro, {"m": "floco", "qtd": 16 * nq, "vida": 1.4, "vel": [40, 140], "grav": Vector2(0, 70),
+				"giro": [-120, 120], "raio": 120.0, "escala": [0.25, 0.5], "add": true, "cores": [Color.WHITE, cs[1], Color(cs[1], 0)]})
+			particulas(pai, centro, {"m": "fumaca", "qtd": 10, "vida": 1.3, "vel": [40, 120], "amort": [30, 60],
+				"escala": [1.4 * q, 2.4 * q], "raio": 50.0, "cores": [Color(0.92, 0.98, 1, 0.6), Color(0.8, 0.9, 1, 0)]})
 		"pantano":
-			particulas(pai, centro, {"tex": "lama", "qtd": 26 * nq, "vida": 0.7, "dir": Vector2.UP, "abertura": 85.0,
-				"vel": [150, 300], "grav": Vector2(0, 800), "giro": [-200, 200], "raio": 26.0,
-				"cores": [cs[1], cs[2], Color(cs[2], 0)]})
-			particulas(pai, centro + Vector2(0, 30), {"tex": "bolha", "qtd": 16 * nq, "vida": 1.1, "vel": [10, 40],
-				"grav": Vector2(0, -120), "caixa": Vector2(60, 20), "escala": [2.0, 4.0], "cores": [cs[0], cs[1], Color(cs[1], 0)]})
-			anel(pai, centro + Vector2(0, 50), cs[2], 90 * q, 0.45, 0.35, 6)
+			particulas(pai, centro, {"m": "lodo", "qtd": 22 * nq, "vida": 0.9, "dir": Vector2.UP, "abertura": 85.0,
+				"vel": [260, 540], "grav": Vector2(0, 1200), "giro": [-200, 200], "raio": 40.0, "escala": [0.45 * q, 0.95 * q],
+				"cores": [cs[0], cs[1], cs[2], Color(cs[2], 0)]})
+			particulas(pai, chao, {"m": "bolha", "qtd": 18 * nq, "vida": 1.4, "vel": [20, 80], "grav": Vector2(0, -160),
+				"caixa": Vector2(120, 20), "escala": [0.3, 0.7], "cores": [cs[0], cs[1], Color(cs[1], 0)]})
+			particulas(pai, centro, {"m": "fumaca", "qtd": 9, "vida": 1.4, "vel": [30, 80], "grav": Vector2(0, -60),
+				"escala": [1.3 * q, 2.2 * q], "raio": 50.0, "cores": [Color(cs[1], 0.0), Color(cs[1].darkened(0.3), 0.5), Color(cs[2], 0)]})
 		"vento":
-			particulas(pai, centro, {"tex": "faisca", "qtd": 40 * nq, "vida": 0.8, "vel": [40, 80], "orbita": [1.4, 2.2],
-				"radial": [-60, -20], "raio": 70.0, "cores": [cs[0], cs[1], Color(cs[2], 0)]})
-			particulas(pai, centro, {"tex": "folha", "qtd": 10, "vida": 0.8, "vel": [40, 80], "orbita": [1.0, 1.6],
-				"giro": [-400, 400], "raio": 50.0, "escala": [2.0, 3.0], "cores": [Color("#b8e08a"), Color("#6a9a4a", 0)]})
-			var _f4 := func(c: Control, p: float):  # redemoinho
-				for k in 3:
-					var pts := PackedVector2Array()
-					for i in 30:
-						var u := i / 29.0
-						var a := u * TAU * 1.6 + p * 10.0 + k * TAU / 3.0
-						var r := (20 + u * 70) * (0.6 + p * 0.5)
-						pts.append(centro + Vector2(cos(a) * r, sin(a) * r * 0.55 - u * 60 + 30))
-					c.draw_polyline(pts, Color(cs[0], 0.7 * (1.0 - p)), 3)
-			desenho(pai, _f4, 0.6)
+			for k in 3:
+				var corte := luz(pai, "corte", centro + Vector2(randf_range(-40, 40), randf_range(-40, 40)), Color(cs[0], 0.95),
+					200 * q, 420 * q, 0.45, true)
+				corte.rotation = vindo.angle() + PI / 2 + randf_range(-0.6, 0.6)
+			luz(pai, "espiral", centro, Color(cs[0], 0.9), 160, 520 * q, 0.75, true, 6.0, 0.7)
+			particulas(pai, centro, {"m": "faisca", "qtd": 30 * nq, "vida": 0.9, "vel": [60, 140], "orbita": [1.2, 2.0],
+				"radial": [-80, -20], "raio": 140.0, "escala": [0.15, 0.3], "add": true, "cores": [Color.WHITE, cs[1], Color(cs[2], 0)]})
+			particulas(pai, centro, {"m": "folha", "qtd": 10, "vida": 1.0, "vel": [60, 120], "orbita": [1.0, 1.6],
+				"giro": [-500, 500], "raio": 100.0, "escala": [0.25, 0.4], "cores": [Color("#d8f0b0"), Color("#7aaa5a", 0)]})
 			linhas_velocidade(pai, centro, vindo, cs[0])
 		"pedra":
-			particulas(pai, centro, {"tex": "estilhaco", "qtd": 30 * nq, "vida": 0.8, "dir": Vector2.UP, "abertura": 100.0,
-				"vel": [200, 420], "grav": Vector2(0, 1000), "giro": [-500, 500], "raio": 26.0, "escala": [PX, PX * 1.5],
+			particulas(pai, centro, {"m": "lasca", "qtd": 22 * nq, "vida": 1.0, "dir": Vector2.UP, "abertura": 100.0,
+				"vel": [320, 640], "grav": Vector2(0, 1400), "giro": [-500, 500], "raio": 40.0, "escala": [0.4 * q, 1.0 * q],
 				"cores": [cs[0], cs[1], cs[2], Color(cs[2], 0)]})
-			particulas(pai, centro + Vector2(0, 50), {"tex": "fumaca", "qtd": 14, "vida": 0.9, "dir": Vector2.UP, "abertura": 80.0,
-				"vel": [40, 120], "amort": [60, 90], "escala": [4.0, 8.0], "caixa": Vector2(50, 6),
-				"cores": [Color(cs[0], 0.7), Color(cs[1], 0)]})
-			anel(pai, centro + Vector2(0, 50), cs[1], 100 * q, 0.35, 0.35, 7)
+			particulas(pai, chao, {"m": "fumaca", "qtd": 12, "vida": 1.2, "dir": Vector2.UP, "abertura": 80.0,
+				"vel": [60, 180], "amort": [80, 120], "escala": [1.4 * q, 2.6 * q], "caixa": Vector2(120, 10),
+				"cores": [Color(cs[0], 0.75), Color(cs[1], 0.4), Color(cs[1], 0)]})
 		_:
-			clarao(pai, centro, cs[1], 60 * q)
-			particulas(pai, centro, {"tex": "faisca", "qtd": 24 * nq, "vida": 0.5, "vel": [120, 260], "cores": [cs[0], Color(cs[1], 0)]})
+			particulas(pai, centro, {"m": "faisca", "qtd": 30 * nq, "vida": 0.7, "vel": [240, 520], "amort": [200, 320],
+				"escala": [0.2, 0.45], "add": true, "cores": [Color.WHITE, cs[0], Color(cs[1], 0)]})
+
+
+## Aura do golpe especial: brilho gigante na cor do elemento crescendo atrás da criatura,
+## partículas subindo e raios girando. `dur` é o tempo da carga.
+static func aura(pai: Node, base: Vector2, centro: Vector2, el: String, dur := 0.6) -> void:
+	var cs := cores(el)
+	for k in 2:  # brilho em duas ondas, a segunda maior (a aura "cresce")
+		var g := luz(pai, "brilho", centro, Color(cs[1], 0.95), 160, 560 + k * 200, dur + 0.6, true)
+		g.modulate.a = 0.0
+		g.create_tween().tween_property(g, "modulate:a", 0.95, 0.2).set_delay(k * 0.18)
+	luz(pai, "raios", centro, Color(cs[1].lightened(0.35), 0.85), 240, 720, dur + 0.6, true, 1.6)
+	luz(pai, "nucleo", centro, Color(cs[0], 0.6), 100, 360, dur + 0.4, true)
+	luz(pai, "anel", base, Color(cs[0], 0.9), 360, 80, dur, true, 0.0, 0.3)
+	particulas(pai, base, {"m": FORMA.get(el, "faisca"), "qtd": 60, "vida": 0.9, "explosao": 0.1, "dir": Vector2.UP,
+		"abertura": 12.0, "vel": [260, 480], "caixa": Vector2(120, 10), "escala": [0.35, 0.7],
+		"encolher": true, "cores": [cs[0], cs[1], cs[2], Color(cs[2], 0)]})
+	particulas(pai, centro, {"m": "faisca", "qtd": 30, "vida": dur, "explosao": 0.0, "vel": [10, 30], "radial": [-260, -160],
+		"raio": 240.0, "escala": [0.12, 0.25], "add": true, "cores": [Color(cs[0], 0), Color.WHITE, cs[0]]})
 
 
 ## Riscos horizontais rápidos (vento e golpes super efetivos).
@@ -422,9 +551,12 @@ static func efeito_carta(pai: Node, efeito: String, centro: Vector2, base: Vecto
 		"buff_atk", "buff_def", "cura":
 			var cs: Array = {"buff_atk": [Color("#fff0a0"), Color("#ff7a3a")], "buff_def": [Color("#e0f4ff"), Color("#4f9cff")],
 				"cura": [Color("#e6ffd8"), Color("#4fdc6a")]}[efeito]
-			var tex: String = {"buff_atk": "faisca", "buff_def": "cristal", "cura": "estrela"}[efeito]
-			particulas(pai, base, {"tex": tex, "qtd": 40, "vida": 1.0, "explosao": 0.2, "dir": Vector2.UP, "abertura": 10.0,
-				"vel": [120, 220], "caixa": Vector2(80, 8), "cores": [cs[0], cs[1], Color(cs[1], 0)]})
+			var tex: String = {"buff_atk": "chama", "buff_def": "cristal", "cura": "petala"}[efeito]
+			particulas(pai, base, {"m": tex, "qtd": 34, "vida": 1.0, "explosao": 0.2, "dir": Vector2.UP, "abertura": 10.0,
+				"vel": [140, 260], "caixa": Vector2(90, 8), "escala": [0.3, 0.55], "encolher": true, "cores": [cs[0], cs[1], Color(cs[1], 0)]})
+			particulas(pai, base, {"m": "faisca", "qtd": 24, "vida": 1.0, "explosao": 0.2, "dir": Vector2.UP, "abertura": 14.0,
+				"vel": [160, 300], "caixa": Vector2(100, 8), "escala": [0.12, 0.25], "add": true, "cores": [Color.WHITE, cs[1], Color(cs[1], 0)]})
+			luz(pai, "brilho", centro, Color(cs[1], 0.8), 120, 420, 0.8)
 			anel(pai, base, cs[1], 120, 0.6, 0.35, 5)
 			var _f6 := func(c: Control, p: float):  # aura subindo
 				for i in 4:
@@ -434,15 +566,16 @@ static func efeito_carta(pai: Node, efeito: String, centro: Vector2, base: Vecto
 					c.draw_rect(Rect2(base.x - w / 2, base.y - 40 - p * 160 - i * 30, w, 40), col)
 			desenho(pai, _f6, 0.8)
 		"debuff_atk":
-			particulas(pai, centro + Vector2(0, -110), {"tex": "fumaca", "qtd": 30, "vida": 0.9, "explosao": 0.3, "dir": Vector2.DOWN,
-				"abertura": 15.0, "vel": [80, 160], "grav": Vector2(0, 200), "caixa": Vector2(80, 10), "escala": [3.0, 5.0],
+			particulas(pai, centro + Vector2(0, -110), {"m": "fumaca", "qtd": 24, "vida": 1.0, "explosao": 0.3, "dir": Vector2.DOWN,
+				"abertura": 15.0, "vel": [80, 160], "grav": Vector2(0, 200), "caixa": Vector2(80, 10), "escala": [0.8, 1.4],
 				"cores": [Color("#d8a8ff"), Color("#7a3ac8"), Color(0.2, 0.05, 0.3, 0)]})
 			anel(pai, base, Color("#7a3ac8"), 110, 0.6, 0.35, 5)
 		"fusao":
-			particulas(pai, centro, {"tex": "faisca", "qtd": 30, "vida": 0.9, "vel": [20, 50], "orbita": [0.8, 1.2],
-				"radial": [-30, -10], "raio": 90.0, "cores": [cor_a.lightened(0.4), cor_a, Color(cor_a, 0)]})
-			particulas(pai, centro, {"tex": "faisca", "qtd": 30, "vida": 0.9, "vel": [20, 50], "orbita": [-1.2, -0.8],
-				"radial": [-30, -10], "raio": 90.0, "cores": [cor_b.lightened(0.4), cor_b, Color(cor_b, 0)]})
+			particulas(pai, centro, {"m": "faisca", "qtd": 30, "vida": 0.9, "vel": [20, 50], "orbita": [0.8, 1.2], "add": true,
+				"radial": [-30, -10], "raio": 110.0, "escala": [0.18, 0.35], "cores": [cor_a.lightened(0.4), cor_a, Color(cor_a, 0)]})
+			particulas(pai, centro, {"m": "faisca", "qtd": 30, "vida": 0.9, "vel": [20, 50], "orbita": [-1.2, -0.8], "add": true,
+				"radial": [-30, -10], "raio": 110.0, "escala": [0.18, 0.35], "cores": [cor_b.lightened(0.4), cor_b, Color(cor_b, 0)]})
+			luz(pai, "espiral", centro, Color(cor_a.lerp(cor_b, 0.5), 0.8), 120, 380, 0.9, true, 4.0)
 			var mistura := cor_a.lerp(cor_b, 0.5)
 			var _f7 := func():
 				if is_instance_valid(pai):
@@ -450,13 +583,13 @@ static func efeito_carta(pai: Node, efeito: String, centro: Vector2, base: Vecto
 					anel(pai, centro, mistura.lightened(0.3), 140, 0.45)
 			pai.get_tree().create_timer(0.55).timeout.connect(_f7)
 		"reforco":
-			particulas(pai, centro, {"tex": "estrela", "qtd": 24, "vida": 0.7, "vel": [140, 260], "amort": [150, 250],
+			particulas(pai, centro, {"m": "faisca", "qtd": 24, "vida": 0.7, "vel": [140, 260], "amort": [150, 250], "escala": [0.2, 0.4], "add": true,
 				"cores": [Color.WHITE, Tema.OURO, Color(Tema.OURO, 0)]})
 			anel(pai, centro, Tema.OURO, 120, 0.4)
 		"prisao":
 			circulo_runico(pai, base, 120, Color("#b07aff"), 1.1, false)
-			particulas(pai, base, {"tex": "faisca", "qtd": 30, "vida": 0.8, "dir": Vector2.UP, "abertura": 8.0,
-				"vel": [80, 160], "caixa": Vector2(110, 8), "cores": [Color("#f0e0ff"), Color("#9a5aff"), Color(0.4, 0.2, 0.8, 0)]})
+			particulas(pai, base, {"m": "faisca", "qtd": 30, "vida": 0.8, "dir": Vector2.UP, "abertura": 8.0,
+				"vel": [80, 160], "caixa": Vector2(110, 8), "escala": [0.15, 0.3], "add": true, "cores": [Color("#f0e0ff"), Color("#9a5aff"), Color(0.4, 0.2, 0.8, 0)]})
 		_:
 			clarao(pai, centro, Tema.OURO, 60)
 

@@ -59,7 +59,7 @@ func _initialize() -> void:
 	var b: Batalha = bat.batalha
 	assert(b.guiada, "a primeira batalha deveria ser guiada")
 	var turnos := 0
-	while b.estado in [Batalha.Estado.AGUARDANDO_JOGADOR, Batalha.Estado.TROCA_OBRIGATORIA] and turnos < 60:
+	while b.estado in [Batalha.Estado.AGUARDANDO_JOGADOR, Batalha.Estado.TROCA_OBRIGATORIA] and turnos < 300:
 		while bat._tocando:
 			await process_frame
 		if b.estado == Batalha.Estado.TROCA_OBRIGATORIA:
@@ -68,7 +68,16 @@ func _initialize() -> void:
 					b.jogador_trocar(i)
 					break
 		else:
-			b.jogador_golpe(0)
+			# melhor golpe contra este inimigo (o 1º pode ser fraco contra o elemento dele)
+			var melhor := 0
+			var nota := -1.0
+			for gi in b.mistico_ativo().golpes.size():
+				var g: Dictionary = Dados.golpes[b.mistico_ativo().golpes[gi]]
+				var v: float = float(g.poder) * Dados.multiplicador(g.elemento, b.inimigo.elementos)
+				if v > nota:
+					nota = v
+					melhor = gi
+			b.jogador_golpe(melhor)
 		turnos += 1
 		for i in 10: await process_frame
 	print("batalha terminou em estado ", Batalha.Estado.keys()[b.estado], " após ", turnos, " turnos")

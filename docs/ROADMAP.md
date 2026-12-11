@@ -69,8 +69,8 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 - ⬜ Etapa 5: pronto para expandir (COMO_EXPANDIR e misticos validar)
 
 ## Plano mestre ([briefing](briefings/plano-mestre.md)) — manda na ordem
-- ⬜ Fase A: confiança (salvamento automático, tela cinza, pequenos bugs, começo do jogo)
-- ⬜ Fase B: efeitos de batalha 2.0 e interface da batalha
+- ✅ Fase A: confiança (salvamento automático, tela cinza, pequenos bugs, começo do jogo)
+- ✅ Fase B: efeitos de batalha 2.0 (texturas macias em `ferramentas/gerar_efeitos.py`, golpe em 3 camadas, rastro de luz, pausa de impacto, tremor pelo dano, recuo, golpe especial com tela escura, zoom e aura; HP do inimigo com números, trilha branca de dano, ícone do elemento nos golpes, PM no time, registro colorido, círculo rúnico no chão, selos com ícone)
 - ⬜ Fase B2: mineração (animação, veio azul) e cartas mais fortes com golpes supremos
 - ⬜ Fase C: essência geracional (Bestiário, magos NPC, marcos, dicas)
 - ⬜ Fase D: som

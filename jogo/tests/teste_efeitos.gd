@@ -39,6 +39,9 @@ func _initialize() -> void:
 		await _esperar_livre()
 		for m in time:
 			m.hp = m.hp_max
+		cena.arte_jog.caido = false
+		cena.arte_jog.visible = true
+		cena._dissolver(0.0, cena.arte_jog)
 		await create_timer(0.6).timeout  # deixa o ambiente do elemento aparecer
 		var ini: Mistico = cena.batalha.inimigo
 		cena._fila.append({"tipo": "dano", "ini": true, "valor": 37, "mult": MULT.get(el, 1.0), "hp": ini.hp, "max": ini.hp_max, "el": el})
@@ -48,6 +51,15 @@ func _initialize() -> void:
 		assert(cena._amb != null, "fundo de %s deveria ter partículas de ambiente" % el)
 		await _print(el)
 		await _esperar_livre()
+		# golpe especial (escurece, aproxima o atacante, aura e golpe maior)
+		cena._fila.append({"tipo": "dano", "ini": true, "valor": 60, "mult": 1.0, "hp": ini.hp, "max": ini.hp_max, "el": el, "especial": true})
+		cena._tocar_fila()
+		await create_timer(0.55).timeout
+		await _print(el + "_carga")
+		await create_timer(0.62).timeout
+		await _print(el + "_especial")
+		await _esperar_livre()
+		assert(is_equal_approx(cena.tela.scale.x, 1.0), "a câmera deveria voltar ao normal depois do especial")
 
 	# carta: Fusão Elemental voando até o centro
 	var b: Batalha = cena.batalha
@@ -57,7 +69,7 @@ func _initialize() -> void:
 	b.mana = b.mana_max
 	cena._atualizar()
 	cena._usar_carta()
-	await create_timer(0.85).timeout
+	await create_timer(1.45).timeout
 	await _print("carta")
 	await _esperar_livre()
 	assert(b.mistico_ativo().buffs.has("fusao"), "a carta deveria ter sido usada pela regra normal")
@@ -77,6 +89,9 @@ func _initialize() -> void:
 	b.inimigo.hp = 0
 	b._verificar()
 	assert(b.estado == Batalha.Estado.CAPTURA)
+	cena._mostrar_captura()
+	await create_timer(0.3).timeout
+	await _print("escolha_selo")
 	cena._tentar("ouro")
 	await create_timer(1.1).timeout
 	await _print("captura")

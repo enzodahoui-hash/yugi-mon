@@ -15,6 +15,7 @@ var time_inicial: Array[Mistico] = []
 var inimigo_inicial: Mistico
 var local := "Bosque"
 var guiada := false  # primeira batalha do jogo, com dicas na tela
+var _circ := {}  # círculos rúnicos do chão ("ini" e "jog")
 var dica_guiada: PanelContainer
 var dica_guiada_lbl: Label
 var rng := RandomNumberGenerator.new()
@@ -228,7 +229,7 @@ func _montar_batalha() -> void:
 	sub_ini = Tema.label("", 15, Tema.TEXTO_SUAVE)
 	hi.add_child(sub_ini)
 	hp_ini = _barra_hp()
-	vi.add_child(hp_ini)
+	vi.add_child(_trilha(hp_ini))
 	var hi2 := HBoxContainer.new()
 	vi.add_child(hi2)
 	els_ini = Tema.label("", 14, Tema.TEXTO_SUAVE)
@@ -249,7 +250,7 @@ func _montar_batalha() -> void:
 	sub_jog = Tema.label("", 15, Tema.TEXTO_SUAVE)
 	hj.add_child(sub_jog)
 	hp_jog = _barra_hp()
-	vj.add_child(hp_jog)
+	vj.add_child(_trilha(hp_jog))
 	var hj2 := HBoxContainer.new()
 	vj.add_child(hj2)
 	hp_txt_jog = Tema.label("", 14, Tema.TEXTO_SUAVE)
@@ -261,15 +262,17 @@ func _montar_batalha() -> void:
 	vj.add_child(buffs_jog)
 
 	# registro (texto da ação atual)
-	var pl := _painel(Vector2(20, 150), Vector2(470, 0))
-	pl.add_theme_stylebox_override("panel", Tema.caixa(Color(0, 0, 0, 0.45), 12))
+	var pl := _painel(Vector2(20, 150), Vector2(420, 0))
+	pl.add_theme_stylebox_override("panel", Tema.caixa(Color(0, 0, 0, 0.32), 12))
 	log_lbl = RichTextLabel.new()
 	log_lbl.bbcode_enabled = true
 	log_lbl.fit_content = true
-	log_lbl.custom_minimum_size = Vector2(440, 0)
+	log_lbl.custom_minimum_size = Vector2(390, 0)
 	log_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD
 	log_lbl.scroll_active = false
-	log_lbl.add_theme_font_size_override("normal_font_size", 15)
+	log_lbl.add_theme_font_size_override("normal_font_size", 14)
+	log_lbl.add_theme_constant_override("outline_size", 4)
+	log_lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.6))
 	pl.add_child(log_lbl)
 
 	# barra inferior
@@ -338,7 +341,7 @@ func _montar_batalha() -> void:
 	vg.add_child(aviso)
 
 	caixa_troca = VBoxContainer.new()
-	caixa_troca.custom_minimum_size = Vector2(190, 0)
+	caixa_troca.custom_minimum_size = Vector2(220, 0)
 	h.add_child(caixa_troca)
 
 	camada_topo = _camada()
@@ -501,11 +504,24 @@ func _painel(pos: Vector2, tam: Vector2) -> PanelContainer:
 	return p
 
 
+## Barra de HP com trilha branca por trás: no dano, a barra cai na hora e a trilha desce
+## devagar, mostrando quanto foi perdido.
 func _barra_hp() -> ProgressBar:
+	var trilha := ProgressBar.new()
+	trilha.custom_minimum_size = Vector2(0, 14)
+	trilha.show_percentage = false
+	trilha.add_theme_stylebox_override("fill", Tema.caixa(Color(1, 1, 1, 0.85), 8, Color(0, 0, 0, 0), 0, 0))
 	var b := ProgressBar.new()
-	b.custom_minimum_size = Vector2(0, 14)
 	b.show_percentage = false
+	b.set_anchors_preset(Control.PRESET_FULL_RECT)
+	b.add_theme_stylebox_override("background", StyleBoxEmpty.new())
+	b.set_meta("trilha", trilha)
+	trilha.add_child(b)
 	return b
+
+
+func _trilha(b: ProgressBar) -> ProgressBar:
+	return b.get_meta("trilha")
 
 
 # =============================================================== batalha
@@ -527,7 +543,8 @@ func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
 	_grad_ceu.set_color(1, tema.ceu1)
 	batalha.evento.connect(func(txt, tipo): _fila.append({"tipo": "texto", "texto": txt, "cor": tipo}))
 	batalha.golpe_elemento.connect(func(el, _alvo_ini): _ultimo_el = el)
-	batalha.golpe_acertou.connect(func(alvo_ini, valor, mult, hp, hpm): _fila.append({"tipo": "dano", "ini": alvo_ini, "valor": valor, "mult": mult, "hp": hp, "max": hpm, "el": _ultimo_el}))
+	batalha.golpe_acertou.connect(func(alvo_ini, valor, mult, hp, hpm): _fila.append({"tipo": "dano", "ini": alvo_ini, "valor": valor, "mult": mult, "hp": hp, "max": hpm, "el": _ultimo_el,
+		"especial": int(batalha.ultimo_golpe.get("poder", 0)) >= PODER_ESPECIAL}))
 	batalha.troca.connect(func(i): _fila.append({"tipo": "troca", "i": i}))
 	_hp_vis.jog = [batalha.mistico_ativo().hp, batalha.mistico_ativo().hp_max]
 	_hp_vis.ini = [ini.hp, ini.hp_max]
@@ -566,6 +583,8 @@ func _tocar_fila() -> void:
 				arte_jog.especie_id = batalha.time[ev.i].especie_id
 				_hp_vis.jog = [batalha.time[ev.i].hp, batalha.time[ev.i].hp_max]
 				arte_jog.caido = false
+				if _circ.has("jog") and is_instance_valid(_circ.jog):
+					_circ.jog.set_meta("cor", Tema.cor_elemento(String(batalha.time[ev.i].elementos[0])))
 				await _entrada(arte_jog, batalha.time[ev.i].elementos[0]).finished
 			"carta":
 				await _animar_carta(ev)
@@ -573,6 +592,28 @@ func _tocar_fila() -> void:
 	_tocando = false
 	_atualizar()
 	_verificar_fim()
+
+
+## Golpes com este poder ou mais ganham a animação de golpe especial.
+const PODER_ESPECIAL := 58
+
+
+## Golpe especial: a tela escurece, a câmera aproxima o atacante e a aura cresce antes do golpe.
+func _carga_especial(atac: ArteCriatura, el: String) -> ColorRect:
+	var escuro := ColorRect.new()
+	escuro.color = Color(0.02, 0.0, 0.06, 0.0)
+	escuro.size = Vector2(1280, 720)
+	escuro.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	camada_amb.add_child(escuro)
+	var c := _centro(atac)
+	tela.pivot_offset = c
+	var tw := create_tween().set_parallel()
+	tw.tween_property(escuro, "color:a", 0.62, 0.22).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(tela, "scale", Vector2(1.1, 1.1), 0.4).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	EfeitosBatalha.aura(camada_amb, _base(atac), c, el, 0.55)
+	await get_tree().create_timer(0.7).timeout
+	create_tween().tween_property(tela, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	return escuro
 
 
 func _animar_dano(ev: Dictionary) -> void:
@@ -584,6 +625,10 @@ func _animar_dano(ev: Dictionary) -> void:
 	var fraco: bool = ev.mult < 1.0
 	var c_alvo := _centro(alvo)
 	var c_atac := _centro(atac)
+	var especial: bool = ev.get("especial", false) and completo and el != ""
+	var escuro: ColorRect = null
+	if especial:
+		escuro = await _carga_especial(atac, el)
 	# avanço do atacante
 	var orig_a := atac.position
 	var dir := (alvo.position - atac.position).normalized() * 40
@@ -593,22 +638,26 @@ func _animar_dano(ev: Dictionary) -> void:
 	await get_tree().create_timer(0.12).timeout
 	# golpe viajando até o alvo
 	if completo and el != "":
-		await get_tree().create_timer(EfeitosBatalha.projetil(camada_fx, c_atac, c_alvo, el)).timeout
-	# super efetivo: pausa de impacto com o alvo branco
-	if forte:
-		alvo.modulate = Color(3, 3, 3)
-		await get_tree().create_timer(0.08).timeout
+		await get_tree().create_timer(EfeitosBatalha.projetil(camada_fx, c_atac, c_alvo, el, 1.4 if especial else 1.0)).timeout
+	var forca := (1.5 if forte else (0.75 if fraco else 1.0)) * (1.5 if especial else 1.0)
 	if completo and el != "":
-		EfeitosBatalha.impacto(camada_fx, c_alvo, el, 1.5 if forte else (0.6 if fraco else 1.0), c_atac)
-		if forte:
-			_tremer_tela(12.0, 0.3)
-	# tremor e flash no alvo (com a cor do elemento)
+		EfeitosBatalha.impacto(camada_fx, c_alvo, el, forca, c_atac)
+	# pausa de impacto (60–100 ms) com o alvo estourado de luz
+	alvo.modulate = Color(3, 3, 3)
+	await get_tree().create_timer(0.1 if (forte or especial) else 0.06).timeout
+	# tremor de tela proporcional ao dano e recuo do alvo
+	var frac := clampf(float(ev.valor) / maxf(1.0, float(ev.max)), 0.0, 1.0)
+	if completo:
+		_tremer_tela(clampf(4.0 + frac * 40.0, 4.0, 22.0) * (1.4 if especial else 1.0), 0.22 + frac * 0.25)
 	var orig := alvo.position
-	var amp := 16.0 if forte else (6.0 if fraco else 10.0)
+	var recuo := (c_alvo - c_atac).normalized() * (18.0 + frac * 40.0) * (0.5 if fraco else 1.0)
 	var tw2 := create_tween()
-	for i in 4:
-		tw2.tween_property(alvo, "position", orig + Vector2(amp if i % 2 == 0 else -amp, 0), 0.04)
-	tw2.tween_property(alvo, "position", orig, 0.04)
+	tw2.tween_property(alvo, "position", orig + recuo, 0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw2.tween_property(alvo, "position", orig, 0.32).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	if escuro:
+		var te := create_tween()
+		te.tween_property(escuro, "color:a", 0.0, 0.5).set_delay(0.2)
+		te.tween_callback(escuro.queue_free)
 	var flash := Color(2, 2, 2)
 	if el != "":
 		var ce := Tema.cor_elemento(el)
@@ -617,14 +666,14 @@ func _animar_dano(ev: Dictionary) -> void:
 	create_tween().tween_property(alvo, "modulate", Color.WHITE, 0.3)
 	# número flutuante: dourado e grande no super efetivo, pequeno e cinza no pouco efetivo
 	var cor_n := Color("#ffd23d") if forte else (Color("#9a9aac") if fraco else Color.WHITE)
-	var n := Tema.label(str(ev.valor), 46 if forte else (22 if fraco else 30), cor_n, true)
-	n.add_theme_constant_override("outline_size", 8 if forte else 5)
+	var n := Tema.label(str(ev.valor), 64 if especial else (46 if forte else (22 if fraco else 30)), cor_n, true)
+	n.add_theme_constant_override("outline_size", 10 if especial else (8 if forte else 5))
 	n.add_theme_color_override("font_outline_color", Color("#5a2a00") if forte else Color(0, 0, 0, 0.8))
 	n.position = alvo.position + Vector2(alvo.size.x * 0.45, alvo.size.y * 0.15)
 	n.pivot_offset = Vector2(20, 24)
 	sobreposicao.add_child(n)
 	var tw3 := create_tween().set_parallel()
-	if forte:
+	if forte or especial:
 		n.scale = Vector2(0.4, 0.4)
 		tw3.tween_property(n, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK)
 	tw3.tween_property(n, "position:y", n.position.y - 60, 0.8)
@@ -636,7 +685,8 @@ func _animar_dano(ev: Dictionary) -> void:
 	var chave := "ini" if ev.ini else "jog"
 	_hp_vis[chave] = [ev.hp, ev.max]
 	var barra := hp_ini if ev.ini else hp_jog
-	create_tween().tween_property(barra, "value", float(ev.hp), 0.35)
+	create_tween().tween_property(barra, "value", float(ev.hp), 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	create_tween().tween_property(_trilha(barra), "value", float(ev.hp), 0.5).set_delay(0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	if ev.hp <= 0:
 		alvo.caido = true
 		_desmaiar(alvo, ev.ini)
@@ -737,6 +787,14 @@ func _preparar_ambiente() -> void:
 	if batalha and not batalha.inimigo.elementos.is_empty():
 		el = String(batalha.inimigo.elementos[0])
 	_amb = EfeitosBatalha.ambiente(camada_amb, el, Config.efeitos_completos())
+	# círculos rúnicos no chão de cada criatura, na cor do elemento dela
+	for k in ["ini", "jog"]:
+		if _circ.has(k) and is_instance_valid(_circ[k]):
+			_circ[k].queue_free()
+	if batalha:
+		var aj := arte_jog
+		_circ.ini = EfeitosBatalha.circulo_chao(camada_amb, _base(arte_ini), arte_ini.size.x * 0.46, Tema.cor_elemento(el))
+		_circ.jog = EfeitosBatalha.circulo_chao(camada_amb, _base(aj), aj.size.x * 0.46, Tema.cor_elemento(String(batalha.mistico_ativo().elementos[0])))
 
 
 # =============================================================== cartas
@@ -790,8 +848,12 @@ func _animar_carta(ev: Dictionary) -> void:
 	tw.tween_property(brilho, "modulate:a", 1.0, 0.3)
 	await tw.finished
 	voo.rotation = 0.0
-	await get_tree().create_timer(0.3).timeout
+	# carta é momento especial: tela escurece, câmera aproxima e a aura cresce antes do efeito
+	var escuro := await _carga_especial(alvo, el_a)
 	EfeitosBatalha.efeito_carta(camada_fx, ev.efeito, _centro(alvo), _base(alvo), cor_a, cor_b)
+	var te := create_tween()
+	te.tween_property(escuro, "color:a", 0.0, 0.5).set_delay(0.3)
+	te.tween_callback(escuro.queue_free)
 	var tw2 := create_tween().set_parallel()
 	tw2.tween_property(voo, "scale", Vector2(2.5, 2.5), 0.3)
 	tw2.tween_property(voo, "modulate:a", 0.0, 0.3)
@@ -801,6 +863,10 @@ func _animar_carta(ev: Dictionary) -> void:
 
 func _adicionar_log(texto: String, tipo: String) -> void:
 	var cor: String = {"info": "#efeaff", "bom": "#7dffa0", "ruim": "#ff9d8f", "sistema": "#f2c14e"}.get(tipo, "#efeaff")
+	if texto.begins_with("Carta "):
+		cor = "#d9b3ff"  # cartas em lilás
+	elif "super eficaz" in texto:
+		cor = "#ffd23d"  # bônus de elemento em dourado
 	_log_linhas.append("[color=%s]%s[/color]" % [cor, texto])
 	while _log_linhas.size() > 3:
 		_log_linhas.pop_front()
@@ -822,7 +888,7 @@ func _atualizar() -> void:
 	sub_jog.text = "Nv %d · PM %d" % [a.nivel, a.pm()]
 	nome_ini.text = ini.nome
 	sub_ini.text = "Nv %d · PM %d%s" % [ini.nivel, ini.pm(), "  · aprisionado" if batalha.aprisionado else ""]
-	els_ini.text = "%s   ·   %s" % [_els(ini.elementos), ini.raridade.capitalize()]
+	els_ini.text = "HP %d / %d   ·   %s   ·   %s" % [_hp_vis.ini[0], _hp_vis.ini[1], _els(ini.elementos), ini.raridade.capitalize()]
 	_barra(hp_jog, _hp_vis.jog[0], _hp_vis.jog[1], not _tocando)
 	_barra(hp_ini, _hp_vis.ini[0], _hp_vis.ini[1], not _tocando)
 	hp_txt_jog.text = "HP %d / %d   ·   %s" % [_hp_vis.jog[0], _hp_vis.jog[1], _els(a.elementos)]
@@ -883,10 +949,19 @@ func _atualizar() -> void:
 		var g: Dictionary = Dados.golpes[a.golpes[i]]
 		var m := Dados.multiplicador(g.elemento, ini.elementos)
 		var b := Tema.botao("%s\n%s · poder %d%s" % [g.nome, Dados.nome_elemento(g.elemento), g.poder, "  ▲ eficaz" if m > 1 else ("  ▼ fraco" if m < 1 else "")], func(): _agir(func(): batalha.jogador_golpe(i)))
-		b.custom_minimum_size = Vector2(250, 76)
+		b.custom_minimum_size = Vector2(240, 76)
 		var cor := Tema.cor_elemento(g.elemento)
 		b.add_theme_stylebox_override("normal", Tema.caixa(cor.darkened(0.55), 12, cor, 3))
 		b.add_theme_stylebox_override("hover", Tema.caixa(cor.darkened(0.4), 12, Tema.OURO, 3))
+		b.add_theme_stylebox_override("disabled", Tema.caixa(cor.darkened(0.72), 12, cor.darkened(0.35), 2))
+		b.add_theme_color_override("font_disabled_color", Color(0.8, 0.78, 0.9, 0.75))
+		b.icon = EfeitosBatalha.macia(EfeitosBatalha.FORMA.get(String(g.elemento), "faisca"))
+		b.expand_icon = true
+		b.add_theme_constant_override("icon_max_width", 34)
+		for st in ["icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_focus_color"]:
+			b.add_theme_color_override(st, cor.lightened(0.35))
+		b.add_theme_color_override("icon_disabled_color", Color(cor, 0.45))
+		b.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		b.disabled = not livre or not batalha.pode_agir()
 		caixa_golpes.add_child(b)
 
@@ -896,7 +971,7 @@ func _atualizar() -> void:
 	caixa_troca.add_child(Tema.label("ESCOLHA QUEM ENTRA" if obrig else "TROCAR", 13, Tema.OURO if obrig else Tema.TEXTO_SUAVE))
 	for i in batalha.time.size():
 		var m: Mistico = batalha.time[i]
-		var b := Tema.botao("%s  %s" % [m.nome_exibido(), "caído" if m.caido() else "%d/%d" % [m.hp, m.hp_max]], func(): _agir(func(): batalha.jogador_trocar(i)))
+		var b := Tema.botao("%s  %s" % [m.nome_exibido(), "caído" if m.caido() else "PM %d · %d/%d" % [m.pm(), m.hp, m.hp_max]], func(): _agir(func(): batalha.jogador_trocar(i)))
 		b.custom_minimum_size = Vector2(0, 30)
 		b.add_theme_font_size_override("font_size", 14)
 		for st in ["normal", "hover", "pressed", "disabled"]:
@@ -940,8 +1015,13 @@ func _atualizar_dica_guiada(livre: bool) -> void:
 
 func _barra(b: ProgressBar, hp: int, mx: int, aplicar_valor: bool) -> void:
 	b.max_value = mx
+	var tr := _trilha(b)
+	tr.max_value = mx
 	if aplicar_valor:
 		b.value = hp
+		tr.value = hp
+	elif tr.value < b.value:
+		tr.value = b.value  # cura: a trilha acompanha na hora
 	var pct := float(hp) / maxf(1.0, mx)
 	var cor := Color("#3ddc84") if pct > 0.5 else (Color("#ffc23d") if pct > 0.2 else Color("#ff4d4d"))
 	b.add_theme_stylebox_override("fill", Tema.caixa(cor, 8, Color(0, 0, 0, 0), 0, 0))
@@ -957,16 +1037,17 @@ func _verificar_fim() -> void:
 			_mostrar_fim()
 
 
-func _janela(titulo: String) -> VBoxContainer:
+## `ao_lado`: janela à esquerda e véu leve, deixando o Místico inimigo à vista (captura).
+func _janela(titulo: String, ao_lado := false) -> VBoxContainer:
 	for c in sobreposicao.get_children():
 		c.queue_free()
 	var veu := ColorRect.new()
-	veu.color = Color(0, 0, 0, 0.55)
+	veu.color = Color(0, 0, 0, 0.2 if ao_lado else 0.55)
 	veu.set_anchors_preset(Control.PRESET_FULL_RECT)
 	sobreposicao.add_child(veu)
 	sobreposicao.mouse_filter = Control.MOUSE_FILTER_STOP
 	var p := PanelContainer.new()
-	p.position = Vector2(390, 170)
+	p.position = Vector2(150, 150) if ao_lado else Vector2(390, 170)
 	p.size = Vector2(500, 300)
 	sobreposicao.add_child(p)
 	var v := VBoxContainer.new()
@@ -979,7 +1060,7 @@ func _janela(titulo: String) -> VBoxContainer:
 
 
 func _mostrar_captura() -> void:
-	var v := _janela("%s está enfraquecido!" % batalha.inimigo.nome)
+	var v := _janela("%s está enfraquecido!" % batalha.inimigo.nome, true)
 	if batalha.guiada:
 		var d := Tema.label("3. Captura: escolha um selo para prender o Místico enfraquecido. Nesta primeira vez a captura é garantida.", 16, Tema.OURO)
 		d.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -992,8 +1073,16 @@ func _mostrar_captura() -> void:
 		var qtd := jogador.inventario.quantidade("selo_" + sid) if jogador else 99
 		var b := Tema.botao("%s   ×%d   ·   %d%% de chance" % [s.nome, qtd, roundi(batalha.chance_captura(sid) * 100)], func(): _tentar(sid))
 		b.disabled = qtd <= 0
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tem_selo = tem_selo or qtd > 0
-		v.add_child(b)
+		var linha := HBoxContainer.new()
+		linha.add_theme_constant_override("separation", 10)
+		var cor_selo: Color = {"cobre": Color("#c87533"), "prata": Color("#d8dde6"), "ouro": Color("#f2c14e")}.get(sid, Tema.OURO)
+		var icone := EfeitosBatalha.desenho(linha, func(c: Control, t: float): EfeitosBatalha.desenhar_selo(c, Vector2(24, 24), 20, cor_selo, t), 0)
+		icone.custom_minimum_size = Vector2(48, 48)
+		icone.modulate.a = 0.45 if qtd <= 0 else 1.0
+		linha.add_child(b)
+		v.add_child(linha)
 	v.add_child(Tema.botao("Deixar ir", func(): batalha.desistir_captura(); _mostrar_fim()))
 	if not tem_selo:
 		v.add_child(Tema.label("Você não tem selos!", 15, Tema.RUIM))
