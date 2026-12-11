@@ -19,7 +19,8 @@ var nome_adversario := "Adversário"
 var fundo_elemento := ""
 var batalha: BatalhaEstrategica
 var tocando := false
-var no_impacto := false  # verdadeiro no instante do impacto de um golpe (prints)
+var no_impacto := false
+var combo_na_tela := false  # a faixa "COMBO!" está aparecendo (prints)  # verdadeiro no instante do impacto de um golpe (prints)
 
 var _arte := {}   # Mistico -> ArteCriatura
 var _barra := {}  # Mistico -> Control (barrinha sobre a criatura)
@@ -179,6 +180,22 @@ func _montar_topo() -> void:
 	vs.add_theme_constant_override("outline_size", 8)
 	vs.add_theme_color_override("font_outline_color", Color("#5a1a00"))
 	faixa.add_child(vs)
+	# sinergias ativas de cada lado, logo abaixo dos nomes
+	for lado in [false, true]:
+		var lista: Array = batalha.sinergias_inimigo if lado else batalha.sinergias_jogador
+		var nomes: Array = []
+		for sg in lista:
+			nomes.append(String(sg.nome))
+		var ls := Tema.label(("✦ " + " · ".join(nomes)) if not nomes.is_empty() else "", 14, Color("#ffe9a8"), true)
+		ls.add_theme_constant_override("outline_size", 4)
+		ls.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+		ls.position = Vector2(756 if lado else 24, 58)
+		ls.size = Vector2(500, 22)
+		if lado:
+			ls.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		ls.tooltip_text = "\n".join(lista.map(func(sg): return "%s: %s" % [sg.nome, BatalhaEstrategica.texto_sinergia(sg)]))
+		ls.mouse_filter = Control.MOUSE_FILTER_PASS
+		faixa.add_child(ls)
 	lbl_rodada = Tema.label("", 17, Color.WHITE, true)
 	lbl_rodada.position = Vector2(540, 54)
 	lbl_rodada.size = Vector2(200, 24)
@@ -322,9 +339,21 @@ func _elipse(c: Vector2, r: Vector2, cor: Color, larg: float) -> void:
 
 func _mostrar_formacao() -> void:
 	_formacao = true
+	painel.position.y = 540
+	dica_lbl.position.y = 500
 	lbl_rodada.text = "Formação"
 	_limpar_painel()
 	painel_v.add_child(Tema.label("Arraste seus Místicos para as casas. Frente: +10% corpo a corpo e é quem apanha primeiro. Trás: −10% de dano recebido.", 15, Tema.TEXTO_SUAVE))
+	var partes: Array = []
+	for sg in batalha.sinergias_jogador:
+		partes.append("[color=#ffd76a]%s[/color] (%s%s)" % [sg.nome, BatalhaEstrategica.texto_sinergia(sg), ("; combo " + String(sg.combo)) if sg.has("combo") else ""])
+	var rt := RichTextLabel.new()
+	rt.bbcode_enabled = true
+	rt.fit_content = true
+	rt.custom_minimum_size = Vector2(990, 0)
+	rt.add_theme_font_size_override("normal_font_size", 14)
+	rt.text = ("Sinergias do seu time: " + " · ".join(partes)) if not partes.is_empty() else "[color=#b8b0d8]Sem sinergia: misture Místicos de elementos que combinam (por exemplo Fogo + Vento) para ganhar bônus.[/color]"
+	painel_v.add_child(rt)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 12)
 	painel_v.add_child(h)
@@ -415,6 +444,9 @@ func comecar_luta() -> void:
 	if not _formacao:
 		return
 	_formacao = false
+	painel.position.y = 584
+	painel.size.y = 122
+	dica_lbl.position.y = 540
 	batalha.evento.connect(func(txt, tipo): _fila.append({"tipo": "texto", "texto": txt, "cor": tipo}))
 	batalha.golpe_elemento.connect(func(_el, _i): pass)
 	batalha.golpe_acertou.connect(func(_ai, valor, mult, hp, hpm): _fila.append({"tipo": "dano", "atac": batalha.ultimo_atac,
@@ -423,6 +455,7 @@ func comecar_luta() -> void:
 	batalha.golpe_carregando.connect(func(_dj, el): _fila.append({"tipo": "carga", "m": batalha.atual, "el": el}))
 	batalha.moveu.connect(func(m, _de, _para): _fila.append({"tipo": "mover", "m": m}))
 	batalha.vez_mudou.connect(func(m): _fila.append({"tipo": "vez", "m": m}))
+	batalha.combo.connect(func(nome, e1, e2): _fila.append({"tipo": "combo", "nome": nome, "el1": e1, "el2": e2, "alvo": batalha.ultimo_alvo}))
 	batalha.rodada_mudou.connect(func(n): _fila.append({"tipo": "rodada", "n": n}))
 	batalha.comecar()
 	_tocar_fila()
@@ -484,6 +517,8 @@ func _tocar_fila() -> void:
 				await _animar_cura(ev)
 			"carga":
 				await _animar_carga(ev)
+			"combo":
+				await _animar_combo(ev)
 			"mover":
 				_colocar(ev.m, true)
 				await get_tree().create_timer(0.38).timeout
@@ -533,6 +568,11 @@ func _animar_dano(ev: Dictionary) -> void:
 		await get_tree().create_timer(EfeitosBatalha.projetil(camada_fx, _centro(atac) if atac else c_alvo, c_alvo, el, 0.6) * 0.6).timeout
 	# impacto grande e brilhante: anel de energia girando, faíscas, maior que as criaturas
 	no_impacto = true
+	var el_combo := String(g.get("_combo_el", ""))
+	if el_combo != "" and completo:
+		# combo: o impacto mistura as duas cores (o elemento do aliado entra junto)
+		EfeitosBatalha.impacto(camada_fx, c_alvo, el_combo, 1.3, _centro(atac) if atac else Vector2.ZERO)
+		EfeitosBatalha.luz(camada_fx, "anel", c_alvo, Color(Tema.cor_elemento(el_combo).lightened(0.3), 0.9), 80, 460, 0.55, true, 4.0)
 	var forte: bool = float(ev.mult) > 1.0
 	var fraco: bool = float(ev.mult) < 1.0
 	if completo:
@@ -561,6 +601,44 @@ func _animar_dano(ev: Dictionary) -> void:
 		_poeira(_pe(atac))
 	var n := int(g.get("_n", 1))
 	await get_tree().create_timer(0.18 if n > 1 and int(g.get("_i", 0)) < n - 1 else 0.4).timeout
+
+
+## Faixa "COMBO!" com o nome e as duas cores, antes do golpe combinado.
+func _animar_combo(ev: Dictionary) -> void:
+	var c1 := Tema.cor_elemento(String(ev.el1))
+	var c2 := Tema.cor_elemento(String(ev.el2))
+	var faixa := Control.new()
+	faixa.size = Vector2(1280, 110)
+	faixa.position = Vector2(0, 150)
+	faixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	faixa.draw.connect(func():
+		for i in 64:
+			var t := i / 63.0
+			var cor := c1.lerp(c2, t)
+			cor.a = 0.75 * sin(t * PI)
+			faixa.draw_rect(Rect2(Vector2(t * 1280.0, 18), Vector2(21, 74)), cor))
+	camada_ui.add_child(faixa)
+	var titulo := Tema.label("COMBO!  %s" % String(ev.nome), 40, Color.WHITE, true)
+	titulo.add_theme_constant_override("outline_size", 10)
+	titulo.add_theme_color_override("font_outline_color", c1.darkened(0.6))
+	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	titulo.size = Vector2(1280, 60)
+	titulo.position = Vector2(0, 25)
+	faixa.add_child(titulo)
+	faixa.pivot_offset = Vector2(640, 55)
+	faixa.scale = Vector2(1.0, 0.1)
+	var tw := create_tween()
+	tw.tween_property(faixa, "scale", Vector2.ONE, 0.15).set_trans(Tween.TRANS_BACK)
+	tw.tween_callback(func(): combo_na_tela = true)
+	tw.tween_interval(0.6)
+	tw.tween_property(faixa, "modulate:a", 0.0, 0.25)
+	tw.tween_callback(func():
+		combo_na_tela = false
+		faixa.queue_free())
+	if Config.efeitos_completos() and ev.alvo and _arte.has(ev.alvo):
+		EfeitosBatalha.luz(camada_fx, "brilho", _centro(ev.alvo), Color(c1, 0.6), 120, 420, 0.6, true)
+		EfeitosBatalha.luz(camada_fx, "brilho", _centro(ev.alvo), Color(c2, 0.6), 80, 360, 0.6, true)
+	await get_tree().create_timer(0.55).timeout
 
 
 func _pe(m: Mistico) -> Vector2:
@@ -671,7 +749,7 @@ func _montar_ordem() -> void:
 		mini_arte.animar = false
 		mini_arte.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cx.add_child(mini_arte)
-		cx.tooltip_text = "%s · vel %d" % [m.nome, m.vel]
+		cx.tooltip_text = "%s · vel %d" % [m.nome, batalha.vel_efetiva(m)]
 		cx.set_meta("m", m)
 		faixa_ordem.add_child(cx)
 
@@ -708,7 +786,7 @@ func _atualizar_painel() -> void:
 	topo.add_theme_constant_override("separation", 12)
 	painel_v.add_child(topo)
 	topo.add_child(Tema.label("Vez de %s" % a.nome_exibido(), 20, Tema.OURO, true))
-	topo.add_child(Tema.label("%s · %s · HP %d/%d · vel %d" % [_els(a), ["frente", "meio", "trás"][batalha.casa[a].x], a.hp, a.hp_max, a.vel], 15, Tema.TEXTO_SUAVE))
+	topo.add_child(Tema.label("%s · %s · HP %d/%d · vel %d" % [_els(a), ["frente", "meio", "trás"][batalha.casa[a].x], a.hp, a.hp_max, batalha.vel_efetiva(a)], 15, Tema.TEXTO_SUAVE))
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 10)
 	painel_v.add_child(h)
@@ -758,7 +836,11 @@ func _mostrar_efetividade() -> void:
 		var cor := Color(0.7, 0.7, 0.8)
 		if m in alvos:
 			var mult := Dados.multiplicador(String(Dados.golpes[gid].elemento), m.elementos)
-			txt = "~%d  %s" % [batalha.dano_estimado(a, m, gid), "▲ eficaz" if mult > 1 else ("▼ fraco" if mult < 1 else "")]
+			var cb := batalha.combo_possivel(a, m, gid)
+			var est := batalha.dano_estimado(a, m, gid)
+			if not cb.is_empty():
+				est = roundi(est * 1.25)
+			txt = "~%d  %s%s" % [est, "▲ eficaz" if mult > 1 else ("▼ fraco" if mult < 1 else ""), ("  COMBO " + String(cb.nome)) if not cb.is_empty() else ""]
 			cor = Tema.OURO if mult > 1 else (Color("#a0a0b4") if mult < 1 else Color.WHITE)
 		var l := Tema.label(txt, 16, cor, true)
 		l.add_theme_constant_override("outline_size", 5)

@@ -1,0 +1,287 @@
+{
+ "_sobre": "Sinergias da batalha estratégica: cada par de elementos no time (dois Místicos diferentes) dá um bônus passivo ao time inteiro. 'combo' = nome do ataque combinado quando dois aliados acertam o mesmo alvo na mesma rodada com golpes desses dois elementos (+25%). Efeitos: dano_el (+% no dano de golpes do elemento), ataque (+% dano), defesa (−% dano recebido), critico (+chance), vel (+% velocidade), vel_inimigo (−% velocidade do inimigo), cura_turno (% do HP máximo por rodada). Cada tipo de bônus soma no máximo 30%.",
+ "bonus_combo": 0.25,
+ "limite": 0.3,
+ "sinergias": [
+  {
+   "elementos": [
+    "fogo",
+    "vento"
+   ],
+   "nome": "Brasa ao vento",
+   "efeito": "dano_el",
+   "elemento": "fogo",
+   "valor": 0.15,
+   "combo": "Tornado de brasas"
+  },
+  {
+   "elementos": [
+    "agua",
+    "floresta"
+   ],
+   "nome": "Chuva fértil",
+   "efeito": "cura_turno",
+   "valor": 0.03,
+   "combo": "Torrente verde"
+  },
+  {
+   "elementos": [
+    "pedra",
+    "neve"
+   ],
+   "nome": "Permafrost",
+   "efeito": "defesa",
+   "valor": 0.15,
+   "combo": "Geleira de rocha"
+  },
+  {
+   "elementos": [
+    "pantano",
+    "agua"
+   ],
+   "nome": "Lodaçal",
+   "efeito": "vel_inimigo",
+   "valor": 0.1,
+   "combo": "Maré de lama"
+  },
+  {
+   "elementos": [
+    "fogo",
+    "agua"
+   ],
+   "nome": "Névoa escaldante",
+   "efeito": "critico",
+   "valor": 0.08,
+   "combo": "Vapor fervente"
+  },
+  {
+   "elementos": [
+    "fogo",
+    "floresta"
+   ],
+   "nome": "Cinzas férteis",
+   "efeito": "ataque",
+   "valor": 0.08,
+   "combo": "Incêndio selvagem"
+  },
+  {
+   "elementos": [
+    "fogo",
+    "pedra"
+   ],
+   "nome": "Forja viva",
+   "efeito": "defesa",
+   "valor": 0.1,
+   "combo": "Chuva de magma"
+  },
+  {
+   "elementos": [
+    "fogo",
+    "neve"
+   ],
+   "nome": "Choque térmico",
+   "efeito": "dano_el",
+   "elemento": "neve",
+   "valor": 0.12,
+   "combo": "Estilhaço térmico"
+  },
+  {
+   "elementos": [
+    "fogo",
+    "pantano"
+   ],
+   "nome": "Gás inflamável",
+   "efeito": "dano_el",
+   "elemento": "pantano",
+   "valor": 0.12,
+   "combo": "Explosão do brejo"
+  },
+  {
+   "elementos": [
+    "agua",
+    "pedra"
+   ],
+   "nome": "Erosão",
+   "efeito": "dano_el",
+   "elemento": "agua",
+   "valor": 0.12,
+   "combo": "Desmoronamento"
+  },
+  {
+   "elementos": [
+    "agua",
+    "vento"
+   ],
+   "nome": "Tempestade",
+   "efeito": "vel",
+   "valor": 0.1,
+   "combo": "Tormenta"
+  },
+  {
+   "elementos": [
+    "agua",
+    "neve"
+   ],
+   "nome": "Maré gelada",
+   "efeito": "dano_el",
+   "elemento": "agua",
+   "valor": 0.1,
+   "combo": "Onda congelante"
+  },
+  {
+   "elementos": [
+    "floresta",
+    "pedra"
+   ],
+   "nome": "Raízes profundas",
+   "efeito": "defesa",
+   "valor": 0.1,
+   "combo": "Avalanche de raízes"
+  },
+  {
+   "elementos": [
+    "floresta",
+    "vento"
+   ],
+   "nome": "Pólen no ar",
+   "efeito": "cura_turno",
+   "valor": 0.02,
+   "combo": "Redemoinho de folhas"
+  },
+  {
+   "elementos": [
+    "floresta",
+    "neve"
+   ],
+   "nome": "Inverno perene",
+   "efeito": "vel_inimigo",
+   "valor": 0.08,
+   "combo": "Geada viva"
+  },
+  {
+   "elementos": [
+    "floresta",
+    "pantano"
+   ],
+   "nome": "Mangue",
+   "efeito": "cura_turno",
+   "valor": 0.03,
+   "combo": "Brejo vivo"
+  },
+  {
+   "elementos": [
+    "pedra",
+    "vento"
+   ],
+   "nome": "Tempestade de areia",
+   "efeito": "critico",
+   "valor": 0.08,
+   "combo": "Chuva de pedras"
+  },
+  {
+   "elementos": [
+    "pedra",
+    "pantano"
+   ],
+   "nome": "Areia movediça",
+   "efeito": "vel_inimigo",
+   "valor": 0.08,
+   "combo": "Afundar"
+  },
+  {
+   "elementos": [
+    "vento",
+    "neve"
+   ],
+   "nome": "Nevasca",
+   "efeito": "vel",
+   "valor": 0.08,
+   "combo": "Nevasca cortante"
+  },
+  {
+   "elementos": [
+    "vento",
+    "pantano"
+   ],
+   "nome": "Miasma",
+   "efeito": "dano_el",
+   "elemento": "pantano",
+   "valor": 0.12,
+   "combo": "Nuvem tóxica"
+  },
+  {
+   "elementos": [
+    "neve",
+    "pantano"
+   ],
+   "nome": "Brejo congelado",
+   "efeito": "ataque",
+   "valor": 0.08,
+   "combo": "Lodo gélido"
+  },
+  {
+   "elementos": [
+    "fogo",
+    "fogo"
+   ],
+   "nome": "Fogueira",
+   "efeito": "dano_el",
+   "elemento": "fogo",
+   "valor": 0.1
+  },
+  {
+   "elementos": [
+    "agua",
+    "agua"
+   ],
+   "nome": "Correnteza",
+   "efeito": "cura_turno",
+   "valor": 0.02
+  },
+  {
+   "elementos": [
+    "floresta",
+    "floresta"
+   ],
+   "nome": "Bosque antigo",
+   "efeito": "defesa",
+   "valor": 0.08
+  },
+  {
+   "elementos": [
+    "pedra",
+    "pedra"
+   ],
+   "nome": "Muralha",
+   "efeito": "defesa",
+   "valor": 0.12
+  },
+  {
+   "elementos": [
+    "vento",
+    "vento"
+   ],
+   "nome": "Rajada",
+   "efeito": "vel",
+   "valor": 0.12
+  },
+  {
+   "elementos": [
+    "neve",
+    "neve"
+   ],
+   "nome": "Frio intenso",
+   "efeito": "critico",
+   "valor": 0.06
+  },
+  {
+   "elementos": [
+    "pantano",
+    "pantano"
+   ],
+   "nome": "Pântano denso",
+   "efeito": "vel_inimigo",
+   "valor": 0.08
+  }
+ ]
+}

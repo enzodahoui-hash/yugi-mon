@@ -299,7 +299,7 @@ func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: boo
 		_emitir("%s usou %s, mas %s se esquivou como o vento!" % [atac.nome, g.nome, alvo.nome], "bom" if not _eh_ini(alvo) else "ruim")
 		return 0
 	var dano := maxi(1, roundi(r.dano * escala * _mod_posicao(atac, alvo, g)))
-	var chance_crit := float(g.get("critico", 0.0)) + (float(atac.buffs.critico.valor) if atac.buffs.has("critico") else 0.0)
+	var chance_crit := float(g.get("critico", 0.0)) + (float(atac.buffs.critico.valor) if atac.buffs.has("critico") else 0.0) + _bonus_critico(atac)
 	var critico := chance_crit > 0.0 and rng.randf() < chance_crit
 	if critico:
 		dano = roundi(dano * 1.5)
@@ -342,6 +342,11 @@ func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: boo
 ## Este Místico é do lado inimigo? (a batalha estratégica tem vários inimigos)
 func _eh_ini(m: Mistico) -> bool:
 	return m == inimigo
+
+
+## Chance extra de crítico (sinergias da batalha estratégica).
+func _bonus_critico(_atac: Mistico) -> float:
+	return 0.0
 
 
 ## Modificador de dano pela posição no campo (só a batalha estratégica usa).

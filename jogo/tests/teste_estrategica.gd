@@ -47,6 +47,8 @@ func _initialize() -> void:
 		var para := Vector2i(de.x, 0 if de.y != 0 else 2)
 		_checar(b.jogador_mover(para) and b.casa[quem] == para and b.atual != quem, "mover troca a casa e passa a vez")
 
+	_testar_sinergias(rng, modo)
+
 	# 300 batalhas simuladas (mesma IA dos dois lados)
 	var ids: Array = Dados.especies.keys()
 	var res := {}
@@ -130,8 +132,80 @@ func _prints(rng: RandomNumberGenerator, modo: Dictionary) -> void:
 	Engine.time_scale = 1.0
 
 
+func _golpe_de(el: String) -> String:
+	for gid in Dados.golpes:
+		var g: Dictionary = Dados.golpes[gid]
+		if g.get("elemento") == el and not g.get("carga", false) and int(g.get("recarga", 0)) == 0 and not g.has("precisao") and not g.get("supremo", false):
+			return gid
+	return ""
+
+
+func _testar_sinergias(rng: RandomNumberGenerator, modo: Dictionary) -> void:
+	var tab := BatalhaEstrategica.tabela()
+	_checar(tab.sinergias.size() == 28, "28 pares de sinergia")
+	var fogo := Mistico.criar("brasalim", 15, rng)
+	var vento := Mistico.criar("ventrilho", 15, rng)
+	var pedra := Mistico.criar("granitor", 15, rng)
+	var nomes: Array = BatalhaEstrategica.sinergias_de([fogo, vento, pedra]).map(func(x): return x.nome)
+	_checar("Brasa ao vento" in nomes and "Forja viva" in nomes and "Tempestade de areia" in nomes, "sinergias do time fogo+vento+pedra: %s" % [nomes])
+	_checar(BatalhaEstrategica.sinergias_de([fogo]).is_empty(), "um Místico sozinho não forma par")
+	# bônus: Brasa ao vento deixa o fogo mais forte; defesa do outro lado reduz o dano
+	var e1: Array[Mistico] = [Mistico.criar("gelino", 15, rng), Mistico.criar("gelino", 15, rng), Mistico.criar("gelino", 15, rng)]
+	var t1: Array[Mistico] = [fogo, vento, pedra]
+	var com := BatalhaEstrategica.new(t1, e1, modo, 1)
+	var t2: Array[Mistico] = [fogo]
+	var sem := BatalhaEstrategica.new(t2, e1, modo, 1)
+	var gf := _golpe_de("fogo")
+	_checar(com.dano_estimado(fogo, e1[0], gf) > sem.dano_estimado(fogo, e1[0], gf), "sinergia aumenta o dano de fogo")
+	_checar(com.vel_efetiva(vento) == vento.vel, "sem bônus de velocidade, vel efetiva = vel")
+	# combo: fogo acerta o alvo, depois o vento acerta o mesmo alvo na mesma rodada
+	com.comecar()
+	var gv := _golpe_de("vento")
+	com._usar_golpe(fogo, e1[1], gf, true)
+	var cb := com.combo_possivel(vento, e1[1], gv)
+	_checar(cb.get("nome", "") == "Tornado de brasas", "combo fogo + vento no mesmo alvo: %s" % [cb])
+	_checar(com.combo_possivel(vento, e1[2], gv).is_empty(), "sem combo em outro alvo")
+	e1[1].hp = e1[1].hp_max
+	var hp_antes := e1[1].hp
+	com._usar_golpe(vento, e1[1], gv, true)
+	_checar(com.combos_feitos == 1 and e1[1].hp < hp_antes, "o combo aconteceu e causou dano (%d combos, hp %d -> %d, %s)" % [com.combos_feitos, hp_antes, e1[1].hp, gv])
+	# peso das sinergias: os mesmos times, com e sem os bônus do lado do jogador (só informativo)
+	var ids: Array = Dados.especies.keys()
+	var v_com := 0
+	var v_sem := 0
+	for i in 200:
+		for sem_bonus in [false, true]:
+			var r2 := RandomNumberGenerator.new()
+			r2.seed = 500 + i
+			var a: Array[Mistico] = []
+			var b: Array[Mistico] = []
+			for k in 3:
+				a.append(Mistico.criar(ids[r2.randi_range(0, ids.size() - 1)], 15, r2))
+				b.append(Mistico.criar(ids[r2.randi_range(0, ids.size() - 1)], 15, r2))
+			var bs := BatalhaEstrategica.new(a, b, modo, i)
+			if sem_bonus:
+				bs._bonus[false] = {"dano_el": {}}
+			bs.comecar()
+			var passos := 0
+			while bs.pode_agir() and passos < 400:
+				bs.acao_automatica()
+				passos += 1
+			if bs.estado == Batalha.Estado.VITORIA:
+				if sem_bonus:
+					v_sem += 1
+				else:
+					v_com += 1
+	print("Sinergias: mesmos 200 duelos — vitórias com os bônus %.0f%%, sem os bônus %.0f%%" % [v_com / 2.0, v_sem / 2.0])
+
+
+var _combo_impresso := false
+
+
 func _esperar_livre() -> void:
 	for i in 900:
+		if tela.combo_na_tela and not _combo_impresso:
+			_combo_impresso = true
+			await _print("combo")
 		if not tela.tocando:
 			return
 		await process_frame
