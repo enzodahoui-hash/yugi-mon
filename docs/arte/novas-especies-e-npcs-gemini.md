@@ -1,16 +1,17 @@
-# Novas espécies e personagens: pedidos para o Gemini
+# Novas espécies e personagens: pedidos para o Google Flow e o Gemini
 
 Gerado por `ferramentas/gerar_pedidos_gemini.py`. Criaturas ORIGINAIS inspiradas na fauna real (principalmente brasileira), no mesmo estilo das 22 que já estão no jogo.
 
 ## Como usar
 
-1. Abra um chat novo no Gemini para cada linha evolutiva (as 3 formas no mesmo chat ficam mais parecidas entre si).
-2. Cole o pedido do 1º estágio. Para o 2º e o 3º estágio, ANEXE a imagem do estágio anterior antes de colar o pedido.
-3. Confira: fundo liso (branco nas criaturas, verde nos personagens), corpo inteiro, contorno escuro grosso, cores chapadas, nada de cenário.
-4. Se sair realista ou detalhado demais, peça: "refaça mais simples, com cel shading chapado, contorno grosso e fundo branco liso".
-5. Baixe a imagem original (não tire print) e salve com o nome do arquivo indicado.
-6. No PC, na pasta do projeto, rode o comando indicado em cada pedido e depois: misticos importar.
-7. Para as criaturas entrarem no jogo, peça ao Claude do PC: "coloque as espécies de docs/arte/novas-especies.json em data/especies.json, com golpes, evolução e onde aparecem".
+1. Serve para o Google Flow ou o Gemini. No Flow: crie um projeto novo para cada linha evolutiva, escolha gerar IMAGEM e o formato QUADRADO (1:1).
+2. Cole o pedido do 1º estágio e gere. Escolha a melhor das opções.
+3. Para o 2º e o 3º estágio: adicione a imagem do estágio anterior como referência (no Flow, o botão + de ingredientes/imagem; no Gemini, anexe) e só então cole o pedido.
+4. Confira: fundo liso (branco nas criaturas, verde nos personagens), corpo inteiro, contorno escuro grosso, cores chapadas, nada de cenário.
+5. Se sair realista ou detalhado demais, gere de novo acrescentando no fim: "simpler, flat cel shading, thick outline, plain white background".
+6. Baixe a imagem pelo botão de download (não tire print e não baixe com ela selecionada) e salve com o nome do arquivo indicado.
+7. No PC, na pasta do projeto, rode o comando indicado em cada pedido e depois: misticos importar.
+8. Para as criaturas entrarem no jogo, peça ao Claude do PC: "coloque as espécies de docs/arte/novas-especies.json em data/especies.json, com golpes, evolução e onde aparecem".
 
 ## Fogo (7 criaturas)
 

@@ -477,18 +477,19 @@ def montar():
 
 
 COMO_USAR = [
-    "Abra um chat novo no Gemini para cada linha evolutiva (as 3 formas no mesmo chat ficam mais parecidas entre si).",
-    "Cole o pedido do 1º estágio. Para o 2º e o 3º estágio, ANEXE a imagem do estágio anterior antes de colar o pedido.",
+    "Serve para o Google Flow ou o Gemini. No Flow: crie um projeto novo para cada linha evolutiva, escolha gerar IMAGEM e o formato QUADRADO (1:1).",
+    "Cole o pedido do 1º estágio e gere. Escolha a melhor das opções.",
+    "Para o 2º e o 3º estágio: adicione a imagem do estágio anterior como referência (no Flow, o botão + de ingredientes/imagem; no Gemini, anexe) e só então cole o pedido.",
     "Confira: fundo liso (branco nas criaturas, verde nos personagens), corpo inteiro, contorno escuro grosso, cores chapadas, nada de cenário.",
-    "Se sair realista ou detalhado demais, peça: \"refaça mais simples, com cel shading chapado, contorno grosso e fundo branco liso\".",
-    "Baixe a imagem original (não tire print) e salve com o nome do arquivo indicado.",
+    "Se sair realista ou detalhado demais, gere de novo acrescentando no fim: \"simpler, flat cel shading, thick outline, plain white background\".",
+    "Baixe a imagem pelo botão de download (não tire print e não baixe com ela selecionada) e salve com o nome do arquivo indicado.",
     "No PC, na pasta do projeto, rode o comando indicado em cada pedido e depois: misticos importar.",
     "Para as criaturas entrarem no jogo, peça ao Claude do PC: \"coloque as espécies de docs/arte/novas-especies.json em data/especies.json, com golpes, evolução e onde aparecem\".",
 ]
 
 
 def gerar_md(secoes):
-    out = ["# Novas espécies e personagens: pedidos para o Gemini", "",
+    out = ["# Novas espécies e personagens: pedidos para o Google Flow e o Gemini", "",
            "Gerado por `ferramentas/gerar_pedidos_gemini.py`. Criaturas ORIGINAIS inspiradas na fauna real "
            "(principalmente brasileira), no mesmo estilo das 22 que já estão no jogo.", "", "## Como usar", ""]
     out += [f"{i}. {t}" for i, t in enumerate(COMO_USAR, 1)] + [""]
@@ -523,8 +524,8 @@ def gerar_html(secoes):
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Novas espécies e personagens: pedidos para o Gemini</title>
-<meta name="claude:search" content="Lista de pedidos de arte para gerar no Gemini: novas criaturas inspiradas na fauna real, lendárias, uma classe de dragões e personagens do jogo. Cada pedido tem botão de copiar, caixa de feito e barra de progresso, separados em abas por elemento.">
+<title>Novas espécies e personagens: pedidos para o Flow e o Gemini</title>
+<meta name="claude:search" content="Lista de pedidos de arte para gerar no Google Flow ou no Gemini: novas criaturas inspiradas na fauna real, lendárias, uma classe de dragões e personagens do jogo. Cada pedido tem botão de copiar, caixa de feito e barra de progresso, separados em abas por elemento.">
 <style>
 :root{{--fundo:#16131f;--cartao:#221d30;--texto:#eee8ff;--suave:#b7add0;--ouro:#f2c14e}}
 *{{box-sizing:border-box}}
@@ -555,7 +556,7 @@ pre{{white-space:pre-wrap;background:#120f1a;border-radius:8px;padding:10px;font
 .copiar.feito{{background:#6fe39a}}
 .feito{{font-size:.85rem;color:var(--suave);white-space:nowrap}}
 </style></head><body>
-<header class="topo"><h1>Novas espécies e personagens para o Gemini</h1>
+<header class="topo"><h1>Novas espécies e personagens para o Flow e o Gemini</h1>
 <p>Criaturas originais inspiradas na fauna real e os personagens que faltam, no estilo do jogo. {total} pedidos.</p>
 <div class="barra"><div id="prog"></div></div><p id="prog-txt" class="sub"></p></header>
 <details open><summary>Como usar</summary><ol>{passos}</ol></details>
