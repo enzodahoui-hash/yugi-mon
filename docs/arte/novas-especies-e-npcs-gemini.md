@@ -13,7 +13,7 @@ Gerado por `ferramentas/gerar_pedidos_gemini.py`. Criaturas ORIGINAIS inspiradas
 7. No PC, na pasta do projeto, rode o comando indicado em cada pedido e depois: misticos importar.
 8. Para as criaturas entrarem no jogo, peça ao Claude do PC: "coloque as espécies de docs/arte/novas-especies.json em data/especies.json, com golpes, evolução e onde aparecem".
 
-## Fogo (7 criaturas (macho e fêmea))
+## Fogo (11 criaturas (macho e fêmea))
 
 ### Tatuzim (Fogo)
 
@@ -167,6 +167,94 @@ Arquivo: `lumefogo_femea.png` → `misticos sprite imagem.png lumefogo_femea`
 
 ```
 Female version of Lumefogo, a creature inspired by the real firefly. Use the ATTACHED male Lumefogo for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small golden ember-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
+```
+
+### Fagulpe (Fogo)
+
+Inspirado em: raposa-do-campo. Linha: Fagulpe → Asavulpe. Corre pelos campos secos deixando fagulhas no capim. Evolui para Asavulpe.
+
+Arquivo: `fagulpe.png` → `misticos sprite imagem.png fagulpe`
+
+```
+Creature design: Fagulpe, a FIRE type creature inspired by the real hoary fox. Appearance: a slender fox-like creature with rust-orange fur, a cream chest and muzzle, big pointed ears, two small backswept horns, a row of small pale spikes along the back, a long fluffy tail with a dark tip, a small glowing ember gem on the forehead. This is stage 1 of 2 of an evolution line (the youngest, smallest, cutest form).
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Fagulpe (Fogo) · fêmea
+
+Versão fêmea. **Anexe o Fagulpe macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
+
+Arquivo: `fagulpe_femea.png` → `misticos sprite imagem.png fagulpe_femea`
+
+```
+Female version of Fagulpe, a creature inspired by the real hoary fox. Use the ATTACHED male Fagulpe for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small golden ember-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
+```
+
+### Asavulpe (Fogo/Vento)
+
+Inspirado em: raposa-do-campo. Linha: Fagulpe → Asavulpe. Forma final (2 formas): voa sobre os campos em chamas sem se queimar. **Anexe a imagem de Fagulpe** antes de enviar.
+
+Arquivo: `asavulpe.png` → `misticos sprite imagem.png asavulpe`
+
+```
+Creature design: Asavulpe, a FIRE and WIND type creature inspired by the real hoary fox. Appearance: a bigger fox-like dragon with rust-orange fur, a thick cream neck ruff, a crown of pale horn spikes, big leathery rust wings with clawed tips, pale spikes along the back and tail, fluffy tail, ember gem on the forehead, calm proud pose. This is stage 2 of 2 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Asavulpe (Fogo/Vento) · fêmea
+
+Versão fêmea. **Anexe o Asavulpe macho e a Fagulpe fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
+
+Arquivo: `asavulpe_femea.png` → `misticos sprite imagem.png asavulpe_femea`
+
+```
+Female version of Asavulpe, a creature inspired by the real hoary fox. Use the ATTACHED male Asavulpe for species, body shape, size, pose and design, and the ATTACHED female Fagulpe for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small golden ember-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
+```
+
+### Rubrinho (Fogo)
+
+Inspirado em: dinossauro. Linha: Rubrinho → Rubrossauro. Nasce de ovos enterrados em areia quente de vulcão.
+
+Arquivo: `rubrinho.png` → `misticos sprite imagem.png rubrinho`
+
+```
+Creature design: Rubrinho, a FIRE type creature inspired by the real theropod dinosaur. Appearance: a chubby baby theropod dinosaur sitting in a cracked egg shell, rust-red skin with dark charcoal back, cream swirl patterns, two small horns, big brown eyes, a little ember gem on the forehead. This is stage 1 of 2 of an evolution line (the youngest, smallest, cutest form).
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Rubrinho (Fogo) · fêmea
+
+Versão fêmea. **Anexe o Rubrinho macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
+
+Arquivo: `rubrinho_femea.png` → `misticos sprite imagem.png rubrinho_femea`
+
+```
+Female version of Rubrinho, a creature inspired by the real theropod dinosaur. Use the ATTACHED male Rubrinho for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small golden ember-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
+```
+
+### Rubrossauro (Fogo/Pedra)
+
+Inspirado em: dinossauro. Linha: Rubrinho → Rubrossauro. Caçador dos desertos de cinza; sua mordida quebra rocha. **Anexe a imagem de Rubrinho** antes de enviar.
+
+Arquivo: `rubrossauro.png` → `misticos sprite imagem.png rubrossauro`
+
+```
+Creature design: Rubrossauro, a FIRE and STONE type creature inspired by the real theropod dinosaur. Appearance: a strong theropod dinosaur with rust-red skin, a dark charcoal back, cream wavy stripes on legs and tail, two short horns, short clawed arms, powerful legs, long tail, standing ready to charge. This is stage 2 of 2 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Rubrossauro (Fogo/Pedra) · fêmea
+
+Versão fêmea. **Anexe o Rubrossauro macho e a Rubrinho fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
+
+Arquivo: `rubrossauro_femea.png` → `misticos sprite imagem.png rubrossauro_femea`
+
+```
+Female version of Rubrossauro, a creature inspired by the real theropod dinosaur. Use the ATTACHED male Rubrossauro for species, body shape, size, pose and design, and the ATTACHED female Rubrinho for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small golden ember-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
 ```
 
 ## Água (7 criaturas (macho e fêmea))

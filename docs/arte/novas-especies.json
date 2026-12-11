@@ -112,6 +112,66 @@
    "classe": "inseto",
    "_regra": "Inseto sem evolução: status base acima de uma 1ª forma comum para compensar não evoluir, mas abaixo das formas finais fortes, dos dragões e das lendárias. Nunca está entre os mais fortes do jogo."
   },
+  "fagulpe": {
+   "nome": "Fagulpe",
+   "elementos": [
+    "fogo"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "raposa-do-campo",
+   "descricao": "Corre pelos campos secos deixando fagulhas no capim. Evolui para Asavulpe.",
+   "estagio": 1,
+   "linha": [
+    "fagulpe",
+    "asavulpe"
+   ],
+   "evolui_para": "asavulpe"
+  },
+  "asavulpe": {
+   "nome": "Asavulpe",
+   "elementos": [
+    "fogo",
+    "vento"
+   ],
+   "raridade": "rara",
+   "inspiracao": "raposa-do-campo",
+   "descricao": "Forma final (2 formas): voa sobre os campos em chamas sem se queimar.",
+   "estagio": 2,
+   "linha": [
+    "fagulpe",
+    "asavulpe"
+   ]
+  },
+  "rubrinho": {
+   "nome": "Rubrinho",
+   "elementos": [
+    "fogo"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "dinossauro",
+   "descricao": "Nasce de ovos enterrados em areia quente de vulcão.",
+   "estagio": 1,
+   "linha": [
+    "rubrinho",
+    "rubrossauro"
+   ],
+   "evolui_para": "rubrossauro"
+  },
+  "rubrossauro": {
+   "nome": "Rubrossauro",
+   "elementos": [
+    "fogo",
+    "pedra"
+   ],
+   "raridade": "rara",
+   "inspiracao": "dinossauro",
+   "descricao": "Caçador dos desertos de cinza; sua mordida quebra rocha.",
+   "estagio": 2,
+   "linha": [
+    "rubrinho",
+    "rubrossauro"
+   ]
+  },
   "botinho": {
    "nome": "Botinho",
    "elementos": [

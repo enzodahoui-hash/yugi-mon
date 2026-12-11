@@ -62,6 +62,26 @@ LINHAS = [
          "Raro: ilumina trilhas e guia viajantes perdidos. Não evolui."),
     ]),
     # ---------------------------------------------------------------- ÁGUA
+    ("fogo", "raposa-do-campo", [
+        ("fagulpe", "Fagulpe", ["fogo"], "incomum",
+         "a slender fox-like creature with rust-orange fur, a cream chest and muzzle, big pointed ears, two small backswept horns, "
+         "a row of small pale spikes along the back, a long fluffy tail with a dark tip, a small glowing ember gem on the forehead",
+         "Corre pelos campos secos deixando fagulhas no capim. Evolui para Asavulpe."),
+        ("asavulpe", "Asavulpe", ["fogo", "vento"], "rara",
+         "a bigger fox-like dragon with rust-orange fur, a thick cream neck ruff, a crown of pale horn spikes, big leathery rust wings "
+         "with clawed tips, pale spikes along the back and tail, fluffy tail, ember gem on the forehead, calm proud pose",
+         "Forma final (2 formas): voa sobre os campos em chamas sem se queimar."),
+    ]),
+    ("fogo", "dinossauro", [
+        ("rubrinho", "Rubrinho", ["fogo"], "incomum",
+         "a chubby baby theropod dinosaur sitting in a cracked egg shell, rust-red skin with dark charcoal back, cream swirl patterns, "
+         "two small horns, big brown eyes, a little ember gem on the forehead",
+         "Nasce de ovos enterrados em areia quente de vulcão."),
+        ("rubrossauro", "Rubrossauro", ["fogo", "pedra"], "rara",
+         "a strong theropod dinosaur with rust-red skin, a dark charcoal back, cream wavy stripes on legs and tail, two short horns, "
+         "short clawed arms, powerful legs, long tail, standing ready to charge",
+         "Caçador dos desertos de cinza; sua mordida quebra rocha."),
+    ]),
     ("agua", "boto-cor-de-rosa", [
         ("botinho", "Botinho", ["agua"], "comum",
          "a small cute pink river dolphin calf with a long thin snout, rounded forehead, tiny flippers used like little feet, light blue water ring around its tail, happy expression",
@@ -467,7 +487,7 @@ ANIMAL_EN = {"arraia-manta": "manta ray", "baleia-jubarte": "humpback whale", "b
              "lobo-guará": "maned wolf", "louva-a-deus": "praying mantis", "morcego": "bat", "moreia": "moray eel",
              "morsa": "walrus", "onça-pintada": "jaguar", "pangolim": "pangolin", "sapo-cururu": "cane toad",
              "sucuri": "anaconda", "tamanduá-bandeira": "giant anteater", "tatu-bola": "three-banded armadillo",
-             "teiú": "tegu lizard", "axolote": "axolotl", "touro": "bull",
+             "teiú": "tegu lizard", "axolote": "axolotl", "raposa-do-campo": "hoary fox", "dinossauro": "theropod dinosaur", "touro": "bull",
              "cervo-do-pantanal": "marsh deer", "mariposa": "moth", "tubarão-martelo": "hammerhead shark", "tucano": "toucan",
              "urubu-rei": "king vulture", "vagalume": "firefly", "água-viva": "jellyfish"}
 
