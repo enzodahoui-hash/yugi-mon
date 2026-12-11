@@ -43,7 +43,7 @@ WINDOWS = os.name == "nt"
 
 # ordem: rápidos primeiro
 TESTES = ["teste_sistemas", "teste_batalha", "teste_reinos", "teste_mundo", "teste_tela",
-          "teste_tela_criatura", "teste_menu"]
+          "teste_tela_criatura", "teste_menu", "teste_efeitos"]
 GALERIAS = ["galeria", "galeria_cartas", "galeria_evolucoes"]
 FERRAMENTAS = {
     "cenario": "processar_cenario.py", "personagem": "processar_personagem.py", "sprite": "preparar_sprite.py",

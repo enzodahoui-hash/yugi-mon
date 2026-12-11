@@ -1,0 +1,69 @@
+class_name TelaOpcoes
+extends Control
+## Tela de opções (menu principal e mundo). Salva em user://config.cfg pela classe Config.
+
+signal fechou
+
+var _btn_completo: Button
+var _btn_reduzido: Button
+var _descricao: Label
+
+
+func _ready() -> void:
+	Tema.aplicar(self)
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	var veu := ColorRect.new()
+	veu.color = Color(0, 0, 0, 0.6)
+	veu.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(veu)
+	var p := PanelContainer.new()
+	p.position = Vector2(340, 170)
+	p.size = Vector2(600, 330)
+	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 18, Tema.OURO, 2, 22))
+	add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 14)
+	p.add_child(v)
+	v.add_child(Tema.label("Opções", 30, Tema.OURO, true))
+	v.add_child(Tema.label("Efeitos de batalha", 18, Tema.TEXTO))
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 10)
+	v.add_child(h)
+	_btn_completo = Tema.botao("Completo", func(): _escolher("completo"))
+	_btn_reduzido = Tema.botao("Reduzido", func(): _escolher("reduzido"))
+	for b in [_btn_completo, _btn_reduzido]:
+		b.toggle_mode = true
+		b.custom_minimum_size = Vector2(200, 46)
+		h.add_child(b)
+	_descricao = Tema.label("", 15, Tema.TEXTO_SUAVE)
+	_descricao.autowrap_mode = TextServer.AUTOWRAP_WORD
+	_descricao.custom_minimum_size = Vector2(540, 60)
+	v.add_child(_descricao)
+	var fechar := Tema.botao("Fechar", fechar_tela, true)
+	fechar.custom_minimum_size = Vector2(160, 46)
+	v.add_child(fechar)
+	_atualizar()
+
+
+func _escolher(v: String) -> void:
+	Config.definir_efeitos(v)
+	_atualizar()
+
+
+func _atualizar() -> void:
+	var completo := Config.efeitos_completos()
+	_btn_completo.set_pressed_no_signal(completo)
+	_btn_reduzido.set_pressed_no_signal(not completo)
+	_descricao.text = "Partículas de cada elemento, tremor de tela, cartas voando e fundo animado." if completo \
+		else "Sem partículas nem tremor de tela: só brilhos e números. Mais leve e mais calmo para os olhos."
+
+
+func fechar_tela() -> void:
+	fechou.emit()
+	queue_free()
+
+
+func _unhandled_key_input(ev: InputEvent) -> void:
+	if ev is InputEventKey and ev.pressed and ev.physical_keycode == KEY_ESCAPE:
+		get_viewport().set_input_as_handled()
+		fechar_tela()

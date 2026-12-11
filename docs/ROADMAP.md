@@ -58,7 +58,7 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 - ⬜ Multiplayer (futuro, com servidor)
 
 ## Plano de aprimoramento completo ([briefing](briefings/aprimoramento-completo.md))
-- ⬜ Etapa 1: efeitos visuais nas batalhas
+- ✅ Etapa 1: efeitos visuais nas batalhas (golpe com partículas por elemento, super/pouco efetivo, carta voando, círculo rúnico, dissolução, selo com estrelas, fundo vivo, tela de Opções com efeitos completo/reduzido em `user://config.cfg`; teste `teste_efeitos`)
 - ⬜ Etapa 2: universo otimizado
 - ⬜ Etapa 3: prédios e cidades mais bonitos, vida no mundo
 - ⬜ Etapa 4: casa do jogador aprimorada e decoração

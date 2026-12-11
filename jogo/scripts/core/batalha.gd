@@ -11,6 +11,8 @@ signal evento(texto: String, tipo: String)  # tipo: "info", "bom", "ruim", "sist
 signal estado_mudou(novo: String)
 ## Para animações: alvo_inimigo = true quando o inimigo levou o golpe.
 signal golpe_acertou(alvo_inimigo: bool, valor: int, mult: float, hp_restante: int, hp_max: int)
+## Só para efeitos visuais: elemento que o golpe usou (já com a fusão), emitido logo antes de golpe_acertou.
+signal golpe_elemento(elemento: String, alvo_inimigo: bool)
 signal troca(indice: int)
 
 enum Estado { AGUARDANDO_JOGADOR, TROCA_OBRIGATORIA, CAPTURA, CAPTURADO, FUGIU, DERROTA }
@@ -161,6 +163,7 @@ func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: boo
 	var r := _calcular(atac, alvo, g)
 	var dano := maxi(1, roundi(r.dano * escala))
 	alvo.hp = maxi(0, alvo.hp - dano)
+	golpe_elemento.emit(r.elemento, alvo == inimigo)
 	golpe_acertou.emit(alvo == inimigo, dano, r.mult, alvo.hp, alvo.hp_max)
 	var txt := "%s usou %s e causou %d de dano." % [atac.nome, g.nome, dano]
 	if r.elemento != g.elemento:

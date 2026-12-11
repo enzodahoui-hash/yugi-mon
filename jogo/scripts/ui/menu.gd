@@ -146,6 +146,9 @@ func _montar_inicio() -> void:
 	var bn := Tema.botao("Novo jogo", _abrir_criacao, not tem_save)
 	bn.custom_minimum_size = Vector2(300, 54)
 	caixa.add_child(bn)
+	var bo := Tema.botao("Opções", abrir_opcoes)
+	bo.custom_minimum_size = Vector2(300, 46)
+	caixa.add_child(bo)
 	var bs := Tema.botao("Sair", func(): get_tree().quit())
 	bs.custom_minimum_size = Vector2(300, 46)
 	caixa.add_child(bs)
@@ -156,6 +159,10 @@ func _montar_inicio() -> void:
 	rodape.size = Vector2(340, 24)
 	rodape.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_tela_inicio.add_child(rodape)
+
+
+func abrir_opcoes() -> void:
+	add_child(TelaOpcoes.new())
 
 
 func _trocar_vitrine() -> void:

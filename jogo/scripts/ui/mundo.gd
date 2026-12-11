@@ -511,6 +511,7 @@ func _montar() -> void:
 	hb.add_child(Tema.botao("Diário [J]", abrir_diario))
 	hb.add_child(Tema.botao("Mochila [B]", abrir_mochila))
 	hb.add_child(Tema.botao("Salvar", salvar))
+	hb.add_child(Tema.botao("Opções", abrir_opcoes))
 
 	dica = Tema.label("", 16, Tema.OURO, true)
 	dica.position = Vector2(390, 622)
@@ -1195,6 +1196,18 @@ func _fechar_modal(cena: Control) -> void:
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bloqueado = false
 	_atualizar_hud()
+
+
+func abrir_opcoes() -> void:
+	if bloqueado:
+		return
+	var op := TelaOpcoes.new()
+	bloqueado = true
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
+	camada_modal.add_child(op)
+	op.fechou.connect(func():
+		camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bloqueado = false)
 
 
 func abrir_estabulo() -> void:

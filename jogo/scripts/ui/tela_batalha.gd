@@ -8,6 +8,7 @@ extends Control
 signal terminou(batalha: Batalha)
 
 const RITMO := 0.55
+const RAR_COR := {"comum": Color("#b8b2d6"), "incomum": Color("#6fd6a6"), "rara": Color("#5aa8ff"), "epica": Color("#c77dff")}
 
 var jogador: Jogador
 var time_inicial: Array[Mistico] = []
@@ -62,6 +63,12 @@ var log_lbl: RichTextLabel
 var aviso: Label
 var sobreposicao: Control
 var _log_linhas: Array = []
+# efeitos visuais (EfeitosBatalha): ambiente atrás das criaturas, golpes na frente, carta voando no topo
+var camada_amb: Control
+var camada_fx: Control
+var camada_topo: Control
+var _amb: CPUParticles2D
+var _ultimo_el := ""
 
 
 func _ready() -> void:
@@ -191,6 +198,7 @@ func _montar_batalha() -> void:
 	cenario.draw.connect(func(): _desenhar_cenario(cenario))
 	tela.add_child(cenario)
 	_cenario_cv = cenario
+	camada_amb = _camada()
 
 	arte_ini = ArteCriatura.new()
 	arte_ini.position = Vector2(770, 120)
@@ -201,6 +209,9 @@ func _montar_batalha() -> void:
 	arte_jog.position = Vector2(150, 200)
 	arte_jog.size = Vector2(330, 330)
 	tela.add_child(arte_jog)
+	for a in [arte_ini, arte_jog]:
+		a.material = EfeitosBatalha.material_dissolver()
+	camada_fx = _camada()
 
 	# painel do inimigo (topo direito)
 	var pi := _painel(Vector2(840, 18), Vector2(420, 96))
@@ -306,7 +317,7 @@ func _montar_batalha() -> void:
 	mana_orbes = HBoxContainer.new()
 	mana_orbes.add_theme_constant_override("separation", 3)
 	vb.add_child(mana_orbes)
-	btn_usar = Tema.botao("Usar carta", func(): _agir(func(): batalha.usar_carta()), true)
+	btn_usar = Tema.botao("Usar carta", _usar_carta, true)
 	vb.add_child(btn_usar)
 	btn_descartar = Tema.botao("Descartar", func(): _agir(func(): batalha.descartar_carta()))
 	vb.add_child(btn_descartar)
@@ -327,6 +338,7 @@ func _montar_batalha() -> void:
 	caixa_troca.custom_minimum_size = Vector2(190, 0)
 	h.add_child(caixa_troca)
 
+	camada_topo = _camada()
 	sobreposicao = Control.new()
 	sobreposicao.set_anchors_preset(Control.PRESET_FULL_RECT)
 	sobreposicao.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -374,7 +386,13 @@ func _desenhar_cenario(c: Control) -> void:
 	var tm := _tema_cenario()
 	var pintura := _fundo_pintado()
 	if pintura:
-		c.draw_texture_rect(pintura, Rect2(0, 0, 1280, 720), false)
+		if Config.efeitos_completos():
+			# fundo vivo: o quadro desliza devagar atrás das criaturas e plataformas (parallax leve)
+			var tp := Time.get_ticks_msec() / 1000.0
+			var off := Vector2(sin(tp * 0.13) * 10.0, sin(tp * 0.21) * 4.0)
+			c.draw_texture_rect(pintura, Rect2(off - Vector2(16, 9), Vector2(1312, 738)), false)
+		else:
+			c.draw_texture_rect(pintura, Rect2(0, 0, 1280, 720), false)
 		var base: Color = tm.plat
 		base.a = 0.55
 		_plataforma(c, Vector2(895, 352), Vector2(170, 36), base)
@@ -464,6 +482,14 @@ func _plataforma(c: Control, centro: Vector2, r: Vector2, cor: Color = Color("#8
 	c.draw_colored_polygon(pts2, cor.lightened(0.15))
 
 
+func _camada() -> Control:
+	var c := Control.new()
+	c.set_anchors_preset(Control.PRESET_FULL_RECT)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tela.add_child(c)
+	return c
+
+
 func _painel(pos: Vector2, tam: Vector2) -> PanelContainer:
 	var p := PanelContainer.new()
 	p.position = pos
@@ -489,11 +515,15 @@ func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
 	_grad_ceu.set_color(0, tema.ceu0)
 	_grad_ceu.set_color(1, tema.ceu1)
 	batalha.evento.connect(func(txt, tipo): _fila.append({"tipo": "texto", "texto": txt, "cor": tipo}))
-	batalha.golpe_acertou.connect(func(alvo_ini, valor, mult, hp, hpm): _fila.append({"tipo": "dano", "ini": alvo_ini, "valor": valor, "mult": mult, "hp": hp, "max": hpm}))
+	batalha.golpe_elemento.connect(func(el, _alvo_ini): _ultimo_el = el)
+	batalha.golpe_acertou.connect(func(alvo_ini, valor, mult, hp, hpm): _fila.append({"tipo": "dano", "ini": alvo_ini, "valor": valor, "mult": mult, "hp": hp, "max": hpm, "el": _ultimo_el}))
 	batalha.troca.connect(func(i): _fila.append({"tipo": "troca", "i": i}))
 	_hp_vis.jog = [batalha.mistico_ativo().hp, batalha.mistico_ativo().hp_max]
 	_hp_vis.ini = [ini.hp, ini.hp_max]
 	_atualizar()
+	_preparar_ambiente()
+	_entrada(arte_ini, ini.elementos[0])
+	_entrada(arte_jog, batalha.mistico_ativo().elementos[0])
 	batalha.comecar()
 	_tocar_fila()
 
@@ -524,11 +554,10 @@ func _tocar_fila() -> void:
 			"troca":
 				arte_jog.especie_id = batalha.time[ev.i].especie_id
 				_hp_vis.jog = [batalha.time[ev.i].hp, batalha.time[ev.i].hp_max]
-				arte_jog.scale = Vector2(0.2, 0.2)
-				arte_jog.pivot_offset = arte_jog.size / 2
-				var tw := create_tween()
-				tw.tween_property(arte_jog, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK)
-				await tw.finished
+				arte_jog.caido = false
+				await _entrada(arte_jog, batalha.time[ev.i].elementos[0]).finished
+			"carta":
+				await _animar_carta(ev)
 		_atualizar()
 	_tocando = false
 	_atualizar()
@@ -538,6 +567,12 @@ func _tocar_fila() -> void:
 func _animar_dano(ev: Dictionary) -> void:
 	var alvo: ArteCriatura = arte_ini if ev.ini else arte_jog
 	var atac: ArteCriatura = arte_jog if ev.ini else arte_ini
+	var el: String = ev.get("el", "")
+	var completo := Config.efeitos_completos()
+	var forte: bool = ev.mult > 1.0
+	var fraco: bool = ev.mult < 1.0
+	var c_alvo := _centro(alvo)
+	var c_atac := _centro(atac)
 	# avanço do atacante
 	var orig_a := atac.position
 	var dir := (alvo.position - atac.position).normalized() * 40
@@ -545,22 +580,47 @@ func _animar_dano(ev: Dictionary) -> void:
 	tw.tween_property(atac, "position", orig_a + dir, 0.12)
 	tw.tween_property(atac, "position", orig_a, 0.16)
 	await get_tree().create_timer(0.12).timeout
-	# tremor e flash no alvo
+	# golpe viajando até o alvo
+	if completo and el != "":
+		await get_tree().create_timer(EfeitosBatalha.projetil(camada_fx, c_atac, c_alvo, el)).timeout
+	# super efetivo: pausa de impacto com o alvo branco
+	if forte:
+		alvo.modulate = Color(3, 3, 3)
+		await get_tree().create_timer(0.08).timeout
+	if completo and el != "":
+		EfeitosBatalha.impacto(camada_fx, c_alvo, el, 1.5 if forte else (0.6 if fraco else 1.0), c_atac)
+		if forte:
+			_tremer_tela(12.0, 0.3)
+	# tremor e flash no alvo (com a cor do elemento)
 	var orig := alvo.position
+	var amp := 16.0 if forte else (6.0 if fraco else 10.0)
 	var tw2 := create_tween()
 	for i in 4:
-		tw2.tween_property(alvo, "position", orig + Vector2(10 if i % 2 == 0 else -10, 0), 0.04)
+		tw2.tween_property(alvo, "position", orig + Vector2(amp if i % 2 == 0 else -amp, 0), 0.04)
 	tw2.tween_property(alvo, "position", orig, 0.04)
-	alvo.modulate = Color(2, 2, 2)
+	var flash := Color(2, 2, 2)
+	if el != "":
+		var ce := Tema.cor_elemento(el)
+		flash = Color(1.4 + ce.r, 1.4 + ce.g, 1.4 + ce.b)
+	alvo.modulate = flash
 	create_tween().tween_property(alvo, "modulate", Color.WHITE, 0.3)
-	# número flutuante
-	var n := Tema.label(str(ev.valor), 34 if ev.mult > 1 else 26, Color("#ffe066") if ev.mult > 1 else (Color("#b0b0c0") if ev.mult < 1 else Color.WHITE), true)
+	# número flutuante: dourado e grande no super efetivo, pequeno e cinza no pouco efetivo
+	var cor_n := Color("#ffd23d") if forte else (Color("#9a9aac") if fraco else Color.WHITE)
+	var n := Tema.label(str(ev.valor), 46 if forte else (22 if fraco else 30), cor_n, true)
+	n.add_theme_constant_override("outline_size", 8 if forte else 5)
+	n.add_theme_color_override("font_outline_color", Color("#5a2a00") if forte else Color(0, 0, 0, 0.8))
 	n.position = alvo.position + Vector2(alvo.size.x * 0.45, alvo.size.y * 0.15)
+	n.pivot_offset = Vector2(20, 24)
 	sobreposicao.add_child(n)
 	var tw3 := create_tween().set_parallel()
+	if forte:
+		n.scale = Vector2(0.4, 0.4)
+		tw3.tween_property(n, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK)
 	tw3.tween_property(n, "position:y", n.position.y - 60, 0.8)
 	tw3.tween_property(n, "modulate:a", 0.0, 0.8).set_delay(0.3)
 	tw3.chain().tween_callback(n.queue_free)
+	if forte or fraco:
+		_texto_efetividade(alvo, forte)
 	# barra de HP animada
 	var chave := "ini" if ev.ini else "jog"
 	_hp_vis[chave] = [ev.hp, ev.max]
@@ -568,7 +628,154 @@ func _animar_dano(ev: Dictionary) -> void:
 	create_tween().tween_property(barra, "value", float(ev.hp), 0.35)
 	if ev.hp <= 0:
 		alvo.caido = true
+		_desmaiar(alvo, ev.ini)
 	await get_tree().create_timer(RITMO).timeout
+
+
+## "Super efetivo!" (dourado, salta) ou "Pouco efetivo…" (cinza, discreto) sobre o alvo.
+func _texto_efetividade(alvo: ArteCriatura, forte: bool) -> void:
+	var t := Tema.label("Super efetivo!" if forte else "Pouco efetivo…", 30 if forte else 18, Tema.OURO if forte else Color("#a0a0b4"), true)
+	t.add_theme_constant_override("outline_size", 8 if forte else 4)
+	t.add_theme_color_override("font_outline_color", Color("#3a1450") if forte else Color(0, 0, 0, 0.7))
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.size = Vector2(300, 44)
+	t.pivot_offset = t.size / 2
+	t.position = alvo.position + Vector2(alvo.size.x / 2 - 150, 12)
+	sobreposicao.add_child(t)
+	var tw := create_tween()
+	if forte:
+		t.scale = Vector2(0.3, 0.3)
+		tw.tween_property(t, "scale", Vector2(1.15, 1.15), 0.18).set_trans(Tween.TRANS_BACK)
+		tw.tween_property(t, "scale", Vector2.ONE, 0.1)
+	tw.tween_interval(0.6)
+	tw.tween_property(t, "modulate:a", 0.0, 0.3)
+	tw.tween_callback(t.queue_free)
+
+
+func _tremer_tela(forca: float, dur: float) -> void:
+	var tw := create_tween()
+	var passos := int(dur / 0.03)
+	for i in passos:
+		var f := forca * (1.0 - float(i) / passos)
+		tw.tween_property(tela, "position", Vector2(randf_range(-f, f), randf_range(-f, f)), 0.03)
+	tw.tween_property(tela, "position", Vector2.ZERO, 0.03)
+
+
+func _centro(a: Control) -> Vector2:
+	return a.position + a.size * Vector2(0.5, 0.55)
+
+
+func _base(a: Control) -> Vector2:
+	return a.position + a.size * Vector2(0.5, 0.92)
+
+
+func _dissolver(v: float, a: ArteCriatura) -> void:
+	var m := a.material as ShaderMaterial
+	if m:
+		m.set_shader_parameter("progresso", v)
+
+
+## Desmaio: a criatura se desfaz em blocos de pixel (o inimigo fica só meio desfeito, enfraquecido).
+func _desmaiar(a: ArteCriatura, inimigo: bool) -> void:
+	var m := batalha.inimigo if inimigo else batalha.mistico_ativo()
+	var cs := EfeitosBatalha.cores(String(m.elementos[0]))
+	(a.material as ShaderMaterial).set_shader_parameter("cor_borda", cs[0])
+	var tw := create_tween()
+	tw.tween_interval(0.25)
+	tw.tween_method(_dissolver.bind(a), 0.0, 0.45 if inimigo else 1.0, 0.9)
+	if Config.efeitos_completos():
+		EfeitosBatalha.poeira_dissolucao(camada_fx, Rect2(a.position + a.size * Vector2(0.25, 0.25), a.size * Vector2(0.5, 0.65)), cs[1])
+
+
+## Entrada da criatura: círculo rúnico no chão e a criatura surge da luz.
+func _entrada(a: ArteCriatura, el: String) -> Tween:
+	_dissolver(0.0, a)
+	a.visible = true
+	a.pivot_offset = Vector2(a.size.x / 2, a.size.y * 0.92)
+	a.scale = Vector2(0.2, 0.2)
+	a.modulate = Color(3, 3, 3, 0)
+	var cs := EfeitosBatalha.cores(el)
+	var base := _base(a)
+	EfeitosBatalha.circulo_runico(camada_amb, base, a.size.x * 0.42, cs[1], 1.0)
+	if Config.efeitos_completos():
+		EfeitosBatalha.particulas(camada_fx, base, {"tex": "faisca", "qtd": 30, "vida": 0.8, "explosao": 0.3,
+			"dir": Vector2.UP, "abertura": 10.0, "vel": [120, 260], "caixa": Vector2(a.size.x * 0.3, 6),
+			"cores": [cs[0], cs[1], Color(cs[2], 0)]})
+	var tw := create_tween()
+	tw.tween_interval(0.15)
+	tw.tween_property(a, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(a, "modulate", Color.WHITE, 0.45)
+	return tw
+
+
+func _preparar_ambiente() -> void:
+	if _amb and is_instance_valid(_amb):
+		_amb.queue_free()
+	_amb = null
+	var el := "floresta"
+	if batalha and not batalha.inimigo.elementos.is_empty():
+		el = String(batalha.inimigo.elementos[0])
+	_amb = EfeitosBatalha.ambiente(camada_amb, el, Config.efeitos_completos())
+
+
+# =============================================================== cartas
+
+## Usa a carta (regra em Batalha) e põe a animação dela antes dos textos que a carta gerou.
+func _usar_carta() -> void:
+	if _tocando or batalha == null or not batalha.pode_usar_carta():
+		return
+	var cid := batalha.carta_atual
+	var c := batalha.carta()
+	var antes := _fila.size()
+	batalha.usar_carta()
+	var fus := ""
+	if c.efeito == "fusao" and batalha.mistico_ativo().buffs.has("fusao"):
+		fus = String(batalha.mistico_ativo().buffs.fusao.elemento)
+	_fila.insert(antes, {"tipo": "carta", "id": cid, "efeito": c.efeito, "raridade": c.raridade, "fusao": fus})
+	_tocar_fila()
+
+
+## A carta voa até o centro, brilha na cor da raridade e solta o efeito na criatura.
+func _animar_carta(ev: Dictionary) -> void:
+	var rc: Color = RAR_COR.get(ev.raridade, Tema.OURO)
+	var no_inimigo: bool = ev.efeito in ["debuff_atk", "prisao"]
+	var alvo: ArteCriatura = arte_ini if no_inimigo else arte_jog
+	var el_a := String(batalha.mistico_ativo().elementos[0])
+	var cor_a := Tema.cor_elemento(el_a)
+	var cor_b := Tema.cor_elemento(ev.fusao) if ev.fusao != "" else cor_a
+	if not Config.efeitos_completos():
+		alvo.modulate = Color(1.0 + rc.r, 1.0 + rc.g, 1.0 + rc.b)
+		var t0 := create_tween()
+		t0.tween_property(alvo, "modulate", Color.WHITE, 0.35)
+		await t0.finished
+		return
+	var voo := Control.new()
+	voo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	voo.size = Vector2(80, 120)
+	voo.pivot_offset = voo.size / 2
+	voo.position = carta_vis.get_global_rect().position - tela.get_global_rect().position
+	camada_topo.add_child(voo)
+	var brilho := EfeitosBatalha.desenho(voo, func(c: Control, t: float): EfeitosBatalha.brilho_carta(c, Vector2(80, 120), rc, t), 0)
+	brilho.modulate.a = 0.0
+	var cv := CartaVisual.new()
+	cv.size = Vector2(80, 120)
+	cv.carta_id = ev.id
+	cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	voo.add_child(cv)
+	var tw := create_tween().set_parallel()
+	tw.tween_property(voo, "position", Vector2(600, 150), 0.4).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(voo, "scale", Vector2(2.0, 2.0), 0.4).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(voo, "rotation", TAU, 0.4).from(-0.3)
+	tw.tween_property(brilho, "modulate:a", 1.0, 0.3)
+	await tw.finished
+	voo.rotation = 0.0
+	await get_tree().create_timer(0.3).timeout
+	EfeitosBatalha.efeito_carta(camada_fx, ev.efeito, _centro(alvo), _base(alvo), cor_a, cor_b)
+	var tw2 := create_tween().set_parallel()
+	tw2.tween_property(voo, "scale", Vector2(2.5, 2.5), 0.3)
+	tw2.tween_property(voo, "modulate:a", 0.0, 0.3)
+	tw2.chain().tween_callback(voo.queue_free)
+	await get_tree().create_timer(0.6).timeout
 
 
 func _adicionar_log(texto: String, tipo: String) -> void:
@@ -617,7 +824,6 @@ func _atualizar() -> void:
 		mana_orbes.add_child(o)
 
 	var c := batalha.carta()
-	var rar_cor := {"comum": Color("#b8b2d6"), "incomum": Color("#6fd6a6"), "rara": Color("#5aa8ff"), "epica": Color("#c77dff")}
 	var cid: String = batalha.carta_atual
 	if cid != _carta_mostrada:
 		_carta_mostrada = cid
@@ -640,7 +846,7 @@ func _atualizar() -> void:
 		carta_custo.text = " %d " % c.custo
 		carta_rar.text = String(c.raridade).to_upper()
 		carta_texto.text = c.texto
-		var rc: Color = rar_cor.get(c.raridade, Tema.OURO)
+		var rc: Color = RAR_COR.get(c.raridade, Tema.OURO)
 		carta_painel.add_theme_stylebox_override("panel", Tema.caixa(Color("#2b1f55"), 14, rc, 3))
 		carta_rar.add_theme_color_override("font_color", rc)
 	var livre := not _tocando
@@ -746,15 +952,33 @@ func _tentar(sid: String) -> void:
 			return
 	for c in sobreposicao.get_children():
 		c.queue_free()
-	# animação do selo balançando
-	var selo := Panel.new()
-	selo.size = Vector2(70, 70)
-	selo.position = arte_ini.position + arte_ini.size / 2 - Vector2(35, 35)
-	selo.pivot_offset = Vector2(35, 35)
+	var completo := Config.efeitos_completos()
 	var cor: Color = {"cobre": Color("#c87533"), "prata": Color("#d8dde6"), "ouro": Color("#f2c14e")}[sid]
-	selo.add_theme_stylebox_override("panel", Tema.caixa(cor, 35, Color.WHITE, 3, 0))
-	sobreposicao.add_child(selo)
+	var centro := _centro(arte_ini)
+	# o selo voa do seu lado até o Místico enfraquecido, girando
+	var selo := EfeitosBatalha.desenho(sobreposicao, func(c: Control, t: float): EfeitosBatalha.desenhar_selo(c, Vector2(55, 55), 46, cor, t), 0)
+	selo.size = Vector2(110, 110)
+	selo.pivot_offset = Vector2(55, 55)
+	selo.position = _centro(arte_jog) - Vector2(55, 55)
+	var tw0 := create_tween().set_parallel()
+	tw0.tween_property(selo, "position", centro - Vector2(55, 55), 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw0.tween_property(selo, "rotation", TAU * 2, 0.35)
+	await tw0.finished
+	selo.rotation = 0.0
+	# a criatura é puxada para dentro do selo
+	EfeitosBatalha.clarao(sobreposicao, centro, cor.lightened(0.4), 80, 0.3)
+	arte_ini.pivot_offset = arte_ini.size * Vector2(0.5, 0.55)
+	var tw1 := create_tween().set_parallel()
+	tw1.tween_property(arte_ini, "scale", Vector2(0.05, 0.05), 0.25)
+	tw1.tween_property(arte_ini, "modulate", Color(3, 3, 3, 0.0), 0.25)
+	await tw1.finished
 	arte_ini.visible = false
+	arte_ini.scale = Vector2.ONE
+	arte_ini.modulate = Color.WHITE
+	var faiscas: CPUParticles2D = null
+	if completo:
+		faiscas = EfeitosBatalha.particulas(sobreposicao, centro, {"unico": false, "tex": "faisca", "qtd": 24, "vida": 0.6,
+			"vel": [20, 50], "orbita": [0.8, 1.4], "raio": 66.0, "cores": [Color.WHITE, cor, Color(cor, 0)]})
 	var r := batalha.tentar_captura(sid)
 	var tw := create_tween()
 	for i in 3:
@@ -763,13 +987,31 @@ func _tentar(sid: String) -> void:
 		tw.tween_property(selo, "rotation", 0.0, 0.1)
 		tw.tween_interval(0.25)
 	await tw.finished
-	selo.queue_free()
+	if faiscas:
+		EfeitosBatalha.parar(faiscas)
 	if r == "capturado":
+		if completo:
+			EfeitosBatalha.estouro_estrelas(sobreposicao, centro)
+		else:
+			EfeitosBatalha.clarao(sobreposicao, centro, Tema.OURO, 90, 0.3)
+		var tw2 := create_tween()
+		tw2.tween_property(selo, "scale", Vector2(1.3, 1.3), 0.12)
+		tw2.tween_property(selo, "scale", Vector2.ZERO, 0.3)
+		await get_tree().create_timer(0.9).timeout
 		_mostrar_fim()
 	else:
+		# o selo racha e a criatura escapa num clarão
+		if completo:
+			EfeitosBatalha.particulas(sobreposicao, centro, {"tex": "estilhaco", "qtd": 24, "vida": 0.7, "vel": [160, 320],
+				"grav": Vector2(0, 700), "giro": [-400, 400], "cores": [cor.lightened(0.4), cor, Color(cor, 0)]})
+		EfeitosBatalha.clarao(sobreposicao, centro, Color.WHITE, 80, 0.25)
+		selo.queue_free()
 		arte_ini.visible = r != "fugiu"
+		arte_ini.modulate = Color(3, 3, 3)
+		create_tween().tween_property(arte_ini, "modulate", Color.WHITE, 0.35)
 		_fila.clear()
 		_adicionar_log("%s escapou do selo!" % batalha.inimigo.nome if r == "escapou" else "%s fugiu!" % batalha.inimigo.nome, "ruim")
+		await get_tree().create_timer(0.4).timeout
 		if r == "fugiu":
 			_mostrar_fim()
 		else:
@@ -807,6 +1049,10 @@ func _sair() -> void:
 		sobreposicao.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		arte_ini.visible = true
 		arte_ini.caido = false
+		arte_ini.scale = Vector2.ONE
+		arte_ini.modulate = Color.WHITE
+		_dissolver(0.0, arte_ini)
+		_dissolver(0.0, arte_jog)
 		batalha = null
 		tela.hide()
 		tela_escolha.show()

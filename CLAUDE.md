@@ -45,8 +45,8 @@ O comando `/aprimorar` (ou `/aprimorar 2` para uma etapa específica) executa a 
 |---|---|
 | `jogo/data/*.json` | Conteúdo editável: espécies e golpes, elementos, cartas, itens, mineração, progressão, missões, reinos |
 | `jogo/data/mapas/*.json` | Mapas em grade de caracteres (legenda dentro de cada JSON). **Gerados** por `ferramentas/gerar_mapa*.py`: edite o gerador, não o JSON |
-| `jogo/scripts/core/` | Regras sem tela: `batalha`, `mistico`, `progressao`, `campanha`, `missoes`, `mineracao`, `jogador` (save), `inventario`, `mapa`, `dados` (autoload) |
-| `jogo/scripts/ui/` | Telas: `menu`, `mundo` (exploração, HUD, diálogos, viagem), `tela_batalha`, `tela_criatura`, `carta_visual`, `tema` (cores e componentes), `pele` (tom de pele) |
+| `jogo/scripts/core/` | Regras sem tela: `batalha`, `mistico`, `progressao`, `campanha`, `missoes`, `mineracao`, `jogador` (save), `inventario`, `mapa`, `dados` (autoload), `config` (opções em `user://config.cfg`, fora do save) |
+| `jogo/scripts/ui/` | Telas: `menu`, `mundo` (exploração, HUD, diálogos, viagem), `tela_batalha`, `efeitos_batalha` (partículas e efeitos por elemento), `tela_opcoes`, `tela_criatura`, `carta_visual`, `tema` (cores e componentes), `pele` (tom de pele) |
 | `jogo/arte/` | `criaturas/` 512 px, `personagens/` folhas e retratos, `mapa/` tiles e sprites 16 px, `batalha/` fundos, `reinos/` vistas 3D, `cartas/`, `itens/` |
 | `jogo/tests/` | Testes automáticos (cada um imprime `... OK` no fim) e galerias de prints |
 | `ferramentas/` | Python: geradores de mapa e pixel art, conversores de arte, documentos de pedidos de arte |
