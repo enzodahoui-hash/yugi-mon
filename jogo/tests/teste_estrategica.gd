@@ -1,0 +1,155 @@
+extends SceneTree
+## Batalha estratégica 3x3: regras (ordem por velocidade, alcance, posição), 300 batalhas
+## simuladas e, com janela, prints da tela (formação, arena, escolha de alvo, golpe, fim).
+
+var falhas := 0
+var tela: Control
+
+
+func _initialize() -> void:
+	Dados.garantir()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	var modo: Dictionary = _ler_modos().modos.mago
+	_checar(modo.tipo == "estrategica" and int(modo.max_rodadas) == 15, "modo mago vem de modos_batalha.json")
+
+	# ordem por velocidade e formação padrão
+	var t: Array[Mistico] = [Mistico.criar("granitor", 15, rng), Mistico.criar("ventrilho", 15, rng), Mistico.criar("brasalim", 15, rng)]
+	var e: Array[Mistico] = [Mistico.criar("lodrako", 15, rng), Mistico.criar("gelino", 15, rng), Mistico.criar("marevoa", 15, rng)]
+	var b := BatalhaEstrategica.new(t, e, modo, 3)
+	_checar(b.casa[t[0]] == Vector2i(0, 1) and b.casa[t[2]] == Vector2i(2, 1), "formação padrão: frente, meio, trás")
+	b.comecar()
+	var vels: Array = []
+	for m in b.ordem_rodada:
+		vels.append(m.vel)
+	var ordenado := vels.duplicate()
+	ordenado.sort()
+	ordenado.reverse()
+	_checar(vels == ordenado and b.ordem_rodada.size() == 6, "ordem da rodada pela velocidade dos 6")
+	# alcance: corpo a corpo só a coluna da frente; distância alcança todos
+	var corpo := "faisca_ligeira"
+	var longe := "brasa_arremessada"
+	_checar(b.alvos_validos(t[2], corpo) == [e[0]], "corpo a corpo só alcança a frente")
+	_checar(b.alvos_validos(t[2], longe).size() == 3, "à distância alcança os 3")
+	e[0].hp = 0
+	_checar(b.alvos_validos(t[2], corpo) == [e[1]], "com a frente vazia, o corpo a corpo alcança o meio")
+	e[0].hp = e[0].hp_max
+	# posição: trás recebe menos dano
+	var d_frente := b.dano_estimado(t[1], e[0], longe)
+	b.casa[e[0]] = Vector2i(2, 0)
+	var d_tras := b.dano_estimado(t[1], e[0], longe)
+	_checar(d_tras < d_frente, "trás recebe menos dano (%d < %d)" % [d_tras, d_frente])
+	b.casa[e[0]] = Vector2i(0, 1)
+	# mover gasta a ação
+	if b.pode_agir():
+		var quem := b.atual
+		var de: Vector2i = b.casa[quem]
+		var para := Vector2i(de.x, 0 if de.y != 0 else 2)
+		_checar(b.jogador_mover(para) and b.casa[quem] == para and b.atual != quem, "mover troca a casa e passa a vez")
+
+	# 300 batalhas simuladas (mesma IA dos dois lados)
+	var ids: Array = Dados.especies.keys()
+	var res := {}
+	var rodadas := 0
+	for i in 300:
+		var tj: Array[Mistico] = []
+		var ti: Array[Mistico] = []
+		for k in 3:
+			tj.append(Mistico.criar(ids[rng.randi_range(0, ids.size() - 1)], 15, rng))
+			ti.append(Mistico.criar(ids[rng.randi_range(0, ids.size() - 1)], 15, rng))
+			tj[k].sortear_golpes(rng)
+			ti[k].sortear_golpes(rng)
+		var bs := BatalhaEstrategica.new(tj, ti, modo, i)
+		bs.comecar()
+		var passos := 0
+		while bs.pode_agir() and passos < 400:
+			bs.acao_automatica()
+			passos += 1
+		var fim: String = Batalha.Estado.keys()[bs.estado]
+		res[fim] = res.get(fim, 0) + 1
+		rodadas += bs.rodada
+		_checar(bs.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA], "batalha %d terminou" % i)
+	print("Estratégica, 300 batalhas (IA x IA, times sorteados nv 15): %s · média de %.1f rodadas" % [res, rodadas / 300.0])
+
+	if DisplayServer.get_name() != "headless":
+		await _prints(rng, modo)
+	print("ESTRATEGICA %s" % ("OK" if falhas == 0 else "%d FALHAS" % falhas))
+	quit(1 if falhas > 0 else 0)
+
+
+func _prints(rng: RandomNumberGenerator, modo: Dictionary) -> void:
+	var j := Jogador.novo("Aprendiz", "fogo", rng)
+	var t: Array[Mistico] = [Mistico.criar("brasarion", 16, rng), Mistico.criar("granitor", 15, rng), Mistico.criar("ventrilho", 15, rng)]
+	for m in t:
+		j.adicionar_mistico(m)
+	var e: Array[Mistico] = [Mistico.criar("basaltor", 15, rng), Mistico.criar("gelino", 15, rng), Mistico.criar("ondaris", 15, rng)]
+	tela = TelaEstrategica.new()
+	tela.jogador = j
+	tela.time_jogador = t
+	tela.time_inimigo = e
+	tela.modo = modo
+	tela.nome_adversario = "Treinadora Vela"
+	root.add_child(tela)
+	for i in 20:
+		await process_frame
+	await _print("formacao")
+	# arrasta o 1º Místico para a frente de cima (troca de casa na formação)
+	tela.mover_na_formacao(t[2], Vector2i(0, 0))
+	tela.comecar_luta()
+	for i in 40:
+		await process_frame
+	await _esperar_livre()
+	await _print("arena")
+	# escolhe um golpe à distância e mostra os alvos com a efetividade
+	var b: BatalhaEstrategica = tela.batalha
+	if b.pode_agir():
+		tela.escolher_golpe(0)
+		for i in 10:
+			await process_frame
+		await _print("alvo")
+		var alvos := b.alvos_validos(b.atual, b.atual.golpes[0])
+		tela.clicar_alvo(alvos[0])
+		# print no meio do golpe
+		var lim := Time.get_ticks_msec() + 4000
+		while not tela.no_impacto and Time.get_ticks_msec() < lim:
+			await process_frame
+		await _print("golpe")
+	# joga até o fim no automático e mostra o resultado
+	var guarda := 0
+	while not b.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA] and guarda < 200:
+		await _esperar_livre()
+		if b.pode_agir():
+			tela.jogar_automatico()
+		guarda += 1
+		await process_frame
+	await _esperar_livre()
+	for i in 30:
+		await process_frame
+	await _print("fim")
+	_checar(b.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA], "a batalha na tela chegou ao fim")
+	Engine.time_scale = 1.0
+
+
+func _esperar_livre() -> void:
+	for i in 900:
+		if not tela.tocando:
+			return
+		await process_frame
+
+
+func _print(nome: String) -> void:
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var img := root.get_texture().get_image()
+	if img:
+		img.save_png("res://prints/estrategica_%s.png" % nome)
+
+
+func _ler_modos() -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string("res://data/modos_batalha.json"))
+
+
+func _checar(cond: bool, nome: String) -> void:
+	if not cond:
+		falhas += 1
+		print("FALHOU: ", nome)

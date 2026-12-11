@@ -14,6 +14,8 @@ var hp: int
 var atk: int
 var def: int
 var buffs: Dictionary = {}  # nome -> {turnos, valor, ...}
+## Velocidade (decide a ordem na batalha estratégica). Calculada, não vai no save.
+var vel := 50
 ## Golpes ensinados por Pergaminho (além dos que a espécie aprende por nível).
 var golpes_ensinados: Array = []
 ## Golpes aprendidos acima deste nível são "novos": equipar é grátis. Depois, só com Cristal.
@@ -50,6 +52,7 @@ static func criar(id: String, nv: int, rng: RandomNumberGenerator, iv_fixo = nul
 	m.hp_max = roundi((e.hp + m.iv.hp) * f * mult_hp)
 	m.atk = roundi((e.atk + m.iv.atk) * f * mult_atk)
 	m.def = roundi((e.def + m.iv.def) * f)
+	m.vel = roundi((float(e.get("vel", 50)) + (m.iv.atk + m.iv.def) * 0.25) * f)
 	m.hp = m.hp_max
 	m.uid = "%d-%d" % [Time.get_ticks_usec(), rng.randi()]
 	# peso e altura variam por indivíduo (tamanhos PP a GG)
@@ -67,6 +70,7 @@ func recalcular(manter_proporcao_hp := true) -> void:
 	hp_max = roundi((e.hp + iv.hp) * f)
 	atk = roundi((e.atk + iv.atk) * f)
 	def = roundi((e.def + iv.def) * f)
+	vel = roundi((float(e.get("vel", 50)) + (iv.atk + iv.def) * 0.25) * f)
 	hp = roundi(hp_max * prop) if manter_proporcao_hp else hp_max
 
 

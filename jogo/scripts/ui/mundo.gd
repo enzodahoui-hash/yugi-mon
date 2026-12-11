@@ -944,6 +944,8 @@ func interagir(c: Vector2i) -> void:
 			abrir_viagem()
 		"K":
 			abrir_loja()
+		"V":
+			_desafio_arena()
 		"j":
 			jogador.curar_time()
 			_dialogo(["Santuário de Cura. Uma luz verde e morna envolve seus Místicos.", "Seus Místicos recuperaram toda a energia!"])
@@ -1334,6 +1336,57 @@ func _encontro() -> void:
 		_toast("Você acordou em casa. Seus Místicos foram curados.", Tema.TEXTO_SUAVE)
 	for m in b.time:
 		m.buffs.clear()
+	bloqueado = false
+	_atualizar_hud()
+	_autosalvar()
+
+
+## Arena: duelo de treino 3 contra 3 na batalha estratégica, contra a treinadora da Arena.
+func _desafio_arena() -> void:
+	if bloqueado:
+		return
+	var time_vivo: Array[Mistico] = []
+	for m in jogador.time():
+		if not m.caido():
+			time_vivo.append(m)
+	if time_vivo.is_empty():
+		_dialogo(["{sorrindo}Vela: \"Seus Místicos estão exaustos. Descanse primeiro e volte para um duelo!\""])
+		return
+	await _dialogo(["{sorrindo}Vela: \"Bem-vindo à Arena! Aqui é %d contra %d, cada um na sua casa: frente, meio e trás.\"" % [time_vivo.size(), time_vivo.size()],
+		"{sorrindo}Vela: \"Corpo a corpo só alcança quem está na frente. Pense na formação!\""])
+	var modo: Dictionary = Modos.modo("mago")
+	var nivel := maxi(3, _nivel_medio_time())
+	var especies: Array = mapa.especies_selvagens if not mapa.especies_selvagens.is_empty() else Dados.especies.keys()
+	var inimigos: Array[Mistico] = []
+	for i in time_vivo.size():
+		var ini := Mistico.criar(String(especies[rng.randi_range(0, especies.size() - 1)]), nivel, rng)
+		ini.sortear_golpes(rng)
+		inimigos.append(ini)
+	bloqueado = true
+	minerando = Vector2i(-1, -1)
+	var cena := TelaEstrategica.new()
+	cena.jogador = jogador
+	cena.time_jogador = time_vivo
+	cena.time_inimigo = inimigos
+	cena.modo = modo
+	cena.nome_adversario = "Treinadora Vela"
+	camada_modal.add_child(cena)
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
+	var b: BatalhaEstrategica = await cena.terminou
+	cena.queue_free()
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for m in b.time:
+		m.buffs.clear()
+	if b.estado == Batalha.Estado.VITORIA:
+		var rec: Dictionary = modo.get("recompensas", {})
+		jogador.inventario.aco_negro += int(rec.get("aco_negro", 0))
+		for m in time_vivo:
+			Progressao.dar_xp(m, int(rec.get("xp_misticos", 0)))
+		jogador.dar_xp(int(rec.get("xp_mago", 0)))
+		_toast("Vitória na Arena! +%d Aço Negro" % int(rec.get("aco_negro", 0)), Tema.BOM)
+	else:
+		_toast("A Treinadora Vela venceu desta vez. Seus Místicos foram curados.", Tema.TEXTO_SUAVE)
+	jogador.curar_time()
 	bloqueado = false
 	_atualizar_hud()
 	_autosalvar()

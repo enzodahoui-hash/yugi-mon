@@ -42,7 +42,7 @@ FERR = os.path.join(RAIZ, "ferramentas")
 WINDOWS = os.name == "nt"
 
 # ordem: rápidos primeiro
-TESTES = ["teste_sistemas", "teste_batalha", "teste_reinos", "teste_mundo", "teste_tela",
+TESTES = ["teste_sistemas", "teste_batalha", "teste_estrategica", "teste_reinos", "teste_mundo", "teste_tela",
           "teste_tela_criatura", "teste_menu", "teste_efeitos"]
 GALERIAS = ["galeria", "galeria_cartas", "galeria_evolucoes"]
 FERRAMENTAS = {

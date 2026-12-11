@@ -73,6 +73,9 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 - ✅ Fase B: efeitos de batalha 2.0 (texturas macias em `ferramentas/gerar_efeitos.py`, golpe em 3 camadas, rastro de luz, pausa de impacto, tremor pelo dano, recuo, golpe especial com tela escura, zoom e aura; HP do inimigo com números, trilha branca de dano, ícone do elemento nos golpes, PM no time, registro colorido, círculo rúnico no chão, selos com ícone)
 - ✅ Fase B2: mineração (animação de minerar, pedra azul na 1ª capital, pedreira decorada) e cartas: 7 cartas de elemento (queimadura, maré, escudo, vento, congelar, dreno, veneno), combos (mesmo elemento ×1,5 e corrente arcana) e 7 golpes supremos (1 por batalha, animação de tela inteira). Supremos vêm de drops raríssimos de pedra; chefes, professores e baús quando existirem (Fase C).
 - 🟡 Golpes (pedido consolidado, Parte 1): 94 golpes em 4 faixas com 8 tipos de animação, mecânicas novas, 21 supremos, aprendizado por nível, Cristal de Reaprendizado e Pergaminhos ✅; falta: prints de todos os tipos por elemento e ficha "Golpes" com print
+- 🟡 Batalha estratégica 3 contra 3 (docs/briefings/batalha-estrategica.md), em 6 partes:
+  - ✅ Parte 1: arena com grade 3x3 por lado (frente/meio/trás), formação arrastando antes da luta, ordem pela velocidade dos 6 (barra de retratos), golpe + alvo com dano e efetividade sobre cada inimigo, corpo a corpo só alcança a frente, mover gasta a vez, faixa VS e "Rodada x/15", botão ×1/×2. Entrada: Arena de Ozne (duelo com a Treinadora Vela)
+  - ⬜ Parte 2: sinergias e combos · ⬜ Parte 3: medidor, Convergências e clima · ⬜ Parte 4: 12 assinaturas · ⬜ Parte 5: magos e professores com a mesma lógica + balanceamento · ⬜ Parte 6: os 6 modos
 - ⬜ Fase C: essência geracional (Bestiário, magos NPC, marcos, dicas)
 - ⬜ Fase D: som
 - ⬜ Fase E: interface premium

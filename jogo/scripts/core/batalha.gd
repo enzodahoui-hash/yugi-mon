@@ -19,7 +19,7 @@ signal golpe_carregando(do_jogador: bool, elemento: String)
 ## Cura (cartas, regeneração, dreno): a tela mostra o número verde e anima a barra.
 signal hp_mudou(alvo_inimigo: bool, valor: int, hp_restante: int, hp_max: int)
 
-enum Estado { AGUARDANDO_JOGADOR, TROCA_OBRIGATORIA, CAPTURA, CAPTURADO, FUGIU, DERROTA }
+enum Estado { AGUARDANDO_JOGADOR, TROCA_OBRIGATORIA, CAPTURA, CAPTURADO, FUGIU, DERROTA, VITORIA }
 
 var time: Array[Mistico] = []
 var ativo := 0
@@ -43,6 +43,10 @@ var _novo_turno_pendente := false
 var guiada := false
 ## Último golpe aplicado (só para a tela escolher a animação; não muda regra nenhuma).
 var ultimo_golpe: Dictionary = {}
+## Quem bateu e quem apanhou no último golpe (a tela estratégica usa para achar as criaturas).
+var ultimo_atac: Mistico
+var ultimo_alvo: Mistico
+var ultimo_curado: Mistico
 ## Golpe supremo: só 1 por batalha.
 var supremo_usado := false
 ## Corrente arcana: cartas em turnos seguidos ficam mais fortes (+10% por elo, até 3).
@@ -133,7 +137,7 @@ func _perde_acao(m: Mistico) -> bool:
 	for k in ["congelado", "atordoado"]:
 		if m.buffs.has(k):
 			m.buffs.erase(k)
-			_emitir("%s está %s e não consegue agir!" % [m.nome, "congelado" if k == "congelado" else "atordoado"], "bom" if m == inimigo else "ruim")
+			_emitir("%s está %s e não consegue agir!" % [m.nome, "congelado" if k == "congelado" else "atordoado"], "bom" if _eh_ini(m) else "ruim")
 			return true
 	return false
 
@@ -180,7 +184,8 @@ func _usar_golpe(atac: Mistico, alvo: Mistico, gid: String, do_jogador: bool) ->
 		if r > 0:
 			atac.hp -= r
 			ultimo_golpe = {"tique": true}
-			golpe_acertou.emit(atac == inimigo, r, 1.0, atac.hp, atac.hp_max)
+			ultimo_alvo = atac
+			golpe_acertou.emit(_eh_ini(atac), r, 1.0, atac.hp, atac.hp_max)
 			_emitir("%s sofreu %d de recuo." % [atac.nome, r], "ruim" if do_jogador else "bom")
 	if g.has("estado") and not alvo.caido():
 		var e: Dictionary = g.estado
@@ -285,13 +290,15 @@ func _calcular(atac: Mistico, alvo: Mistico, g: Dictionary, variar := true) -> D
 
 func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: bool, escala := 1.0, acerto := 0, de := 1) -> int:
 	var r := _calcular(atac, alvo, g)
+	ultimo_atac = atac
+	ultimo_alvo = alvo
 	ultimo_golpe = g.duplicate()
 	ultimo_golpe["_i"] = acerto
 	ultimo_golpe["_n"] = de
 	if alvo.buffs.has("esquiva") and not g.get("rapido", false) and rng.randf() < float(alvo.buffs.esquiva.valor):
-		_emitir("%s usou %s, mas %s se esquivou como o vento!" % [atac.nome, g.nome, alvo.nome], "bom" if alvo != inimigo else "ruim")
+		_emitir("%s usou %s, mas %s se esquivou como o vento!" % [atac.nome, g.nome, alvo.nome], "bom" if not _eh_ini(alvo) else "ruim")
 		return 0
-	var dano := maxi(1, roundi(r.dano * escala))
+	var dano := maxi(1, roundi(r.dano * escala * _mod_posicao(atac, alvo, g)))
 	var chance_crit := float(g.get("critico", 0.0)) + (float(atac.buffs.critico.valor) if atac.buffs.has("critico") else 0.0)
 	var critico := chance_crit > 0.0 and rng.randf() < chance_crit
 	if critico:
@@ -304,13 +311,13 @@ func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: boo
 		alvo.buffs.escudo.valor = int(alvo.buffs.escudo.valor) - absorvido
 		if int(alvo.buffs.escudo.valor) <= 0:
 			alvo.buffs.erase("escudo")
-	if guiada and alvo != inimigo:
+	if guiada and not _eh_ini(alvo):
 		dano = clampi(dano, 0, alvo.hp - 1)
 	alvo.hp = maxi(0, alvo.hp - dano)
 	if dano > 0:
 		alvo.buffs.apanhou = {"turnos": 1, "valor": 0}
-	golpe_elemento.emit(r.elemento, alvo == inimigo)
-	golpe_acertou.emit(alvo == inimigo, dano, r.mult, alvo.hp, alvo.hp_max)
+	golpe_elemento.emit(r.elemento, _eh_ini(alvo))
+	golpe_acertou.emit(_eh_ini(alvo), dano, r.mult, alvo.hp, alvo.hp_max)
 	var txt := "%s usou %s e causou %d de dano." % [atac.nome, g.nome, dano]
 	if acerto > 0:
 		txt = "  +%d de dano." % dano
@@ -332,13 +339,24 @@ func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: boo
 	return dano
 
 
+## Este Místico é do lado inimigo? (a batalha estratégica tem vários inimigos)
+func _eh_ini(m: Mistico) -> bool:
+	return m == inimigo
+
+
+## Modificador de dano pela posição no campo (só a batalha estratégica usa).
+func _mod_posicao(_atac: Mistico, _alvo: Mistico, _g: Dictionary) -> float:
+	return 1.0
+
+
 ## Cura um Místico e avisa a tela (número verde e barra subindo).
 func _curar(m: Mistico, v: int, motivo: String) -> void:
 	v = mini(v, m.hp_max - m.hp)
 	if v <= 0:
 		return
 	m.hp += v
-	hp_mudou.emit(m == inimigo, v, m.hp, m.hp_max)
+	ultimo_curado = m
+	hp_mudou.emit(_eh_ini(m), v, m.hp, m.hp_max)
 	_emitir("%s: +%d HP." % [motivo, v], "bom")
 
 
@@ -350,13 +368,14 @@ func _efeitos_de_turno() -> bool:
 		for k in ["queimadura", "veneno"]:
 			if m.buffs.has(k):
 				var d := maxi(1, roundi(m.hp_max * float(m.buffs[k].valor)))
-				if guiada and m != inimigo:
+				if guiada and not _eh_ini(m):
 					d = clampi(d, 0, m.hp - 1)
 				m.hp = maxi(0, m.hp - d)
 				ultimo_golpe = {"tique": true}
-				golpe_elemento.emit("fogo" if k == "queimadura" else "pantano", m == inimigo)
-				golpe_acertou.emit(m == inimigo, d, 1.0, m.hp, m.hp_max)
-				_emitir("%s %s e perdeu %d HP." % [m.nome, "queima" if k == "queimadura" else "sofre com o veneno", d], "bom" if m == inimigo else "ruim")
+				ultimo_alvo = m
+				golpe_elemento.emit("fogo" if k == "queimadura" else "pantano", _eh_ini(m))
+				golpe_acertou.emit(_eh_ini(m), d, 1.0, m.hp, m.hp_max)
+				_emitir("%s %s e perdeu %d HP." % [m.nome, "queima" if k == "queimadura" else "sofre com o veneno", d], "bom" if _eh_ini(m) else "ruim")
 		if m.buffs.has("regen"):
 			_curar(m, roundi(m.hp_max * float(m.buffs.regen.valor)), "A maré envolve %s" % m.nome)
 	return _verificar()

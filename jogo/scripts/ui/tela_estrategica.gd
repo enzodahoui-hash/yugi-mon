@@ -1,0 +1,818 @@
+class_name TelaEstrategica
+extends Control
+## Tela da batalha estratégica: arena lateral em diagonal, cada lado com uma grade 3x3
+## (frente, meio, trás). Antes da luta o jogador arrasta os Místicos para as casas; na luta,
+## cada um age na sua vez (ordem pela velocidade): golpe + alvo, ou mover de casa.
+## Regras em scripts/core/batalha_estrategica.gd.
+
+signal terminou(b: BatalhaEstrategica)
+
+const TAM := 236.0  # tamanho base da arte de cada criatura
+const AZUL := Color("#5aa8ff")
+const VERMELHO := Color("#ff6b6b")
+
+var jogador: Jogador
+var time_jogador: Array[Mistico] = []
+var time_inimigo: Array[Mistico] = []
+var modo: Dictionary = {}
+var nome_adversario := "Adversário"
+var fundo_elemento := ""
+var batalha: BatalhaEstrategica
+var tocando := false
+var no_impacto := false  # verdadeiro no instante do impacto de um golpe (prints)
+
+var _arte := {}   # Mistico -> ArteCriatura
+var _barra := {}  # Mistico -> Control (barrinha sobre a criatura)
+var _hp_vis := {}  # Mistico -> [hp, max]
+var _fila: Array = []
+var _formacao := true
+var _arrastando: Mistico
+var _golpe_escolhido := -1
+var _modo_mover := false
+var _velocidade := 1.0
+var _t := 0.0
+
+var fundo: TextureRect
+var camada_chao: Control
+var camada_criaturas: Control
+var camada_fx: Control
+var camada_ui: Control
+var lbl_rodada: Label
+var faixa_ordem: HBoxContainer
+var painel: PanelContainer
+var painel_v: VBoxContainer
+var log_lbl: RichTextLabel
+var dica_lbl: Label
+var btn_vel: Button
+var _log: Array = []
+var _rotulos_alvo: Array = []
+
+
+func _ready() -> void:
+	Dados.garantir()
+	Tema.aplicar(self)
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	size = Vector2(1280, 720)
+	if time_inimigo.is_empty():
+		return
+	batalha = BatalhaEstrategica.new(time_jogador, time_inimigo, modo)
+	batalha.nome_adversario = nome_adversario
+	batalha.nome_jogador = jogador.nome if jogador else "Você"
+	_montar()
+	for m in time_jogador + time_inimigo:
+		_hp_vis[m] = [m.hp, m.hp_max]
+		_criar_criatura(m)
+	_mostrar_formacao()
+
+
+func _process(dt: float) -> void:
+	_t += dt
+	if camada_chao:
+		camada_chao.queue_redraw()
+	for m in _barra:
+		var a: Control = _arte[m]
+		var bar: Control = _barra[m]
+		bar.position = a.position + Vector2(a.size.x * absf(a.scale.x) * 0.5 - bar.size.x / 2 + (0.0 if a.scale.x > 0 else -a.size.x * absf(a.scale.x)), -6)
+		bar.visible = a.visible and a.modulate.a > 0.3
+
+
+# ================================================================ montagem
+
+func _montar() -> void:
+	var el := fundo_elemento if fundo_elemento != "" else String(time_inimigo[0].elementos[0])
+	fundo = TextureRect.new()
+	var p := "res://arte/batalha/%s.png" % el
+	if not ResourceLoader.exists(p):
+		p = "res://arte/batalha/inicial.png"
+	fundo.texture = load(p)
+	fundo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	fundo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	fundo.size = Vector2(1280, 720)
+	fundo.modulate = Color(0.42, 0.4, 0.52)  # escuro e com profundidade, para os efeitos brilharem
+	add_child(fundo)
+	var veu := ColorRect.new()
+	veu.size = Vector2(1280, 720)
+	veu.color = Color(0.02, 0.0, 0.08, 0.28)
+	veu.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(veu)
+	camada_chao = Control.new()
+	camada_chao.size = Vector2(1280, 720)
+	camada_chao.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	camada_chao.draw.connect(_desenhar_chao)
+	add_child(camada_chao)
+	camada_criaturas = Control.new()
+	camada_criaturas.size = Vector2(1280, 720)
+	camada_criaturas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(camada_criaturas)
+	camada_fx = Control.new()
+	camada_fx.size = Vector2(1280, 720)
+	camada_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(camada_fx)
+	camada_ui = Control.new()
+	camada_ui.size = Vector2(1280, 720)
+	camada_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(camada_ui)
+	_montar_topo()
+	# painel de ações (baixo, à esquerda)
+	painel = PanelContainer.new()
+	painel.position = Vector2(16, 584)
+	painel.size = Vector2(1020, 122)
+	painel.add_theme_stylebox_override("panel", Tema.caixa(Color(0.08, 0.06, 0.16, 0.92), 16, Color(1, 1, 1, 0.12), 2, 12))
+	camada_ui.add_child(painel)
+	painel_v = VBoxContainer.new()
+	painel_v.add_theme_constant_override("separation", 6)
+	painel.add_child(painel_v)
+	# registro de eventos (canto esquerdo, abaixo da faixa do topo)
+	log_lbl = RichTextLabel.new()
+	log_lbl.bbcode_enabled = true
+	log_lbl.position = Vector2(16, 120)
+	log_lbl.size = Vector2(380, 110)
+	log_lbl.scroll_following = true
+	log_lbl.scroll_active = false
+	log_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	log_lbl.add_theme_font_size_override("normal_font_size", 13)
+	log_lbl.add_theme_constant_override("outline_size", 4)
+	log_lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	camada_ui.add_child(log_lbl)
+	dica_lbl = Tema.label("", 18, Tema.OURO, true)
+	dica_lbl.position = Vector2(0, 540)
+	dica_lbl.size = Vector2(1280, 30)
+	dica_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	dica_lbl.add_theme_constant_override("outline_size", 6)
+	dica_lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	camada_ui.add_child(dica_lbl)
+	# botão redondo de velocidade (canto de baixo, à direita)
+	btn_vel = _botao_redondo("×1", func():
+		_velocidade = 2.0 if _velocidade == 1.0 else 1.0
+		btn_vel.text = "×%d" % int(_velocidade)
+		if tocando:
+			Engine.time_scale = _velocidade)
+	btn_vel.position = Vector2(1170, 610)
+	btn_vel.tooltip_text = "Velocidade das animações"
+	camada_ui.add_child(btn_vel)
+
+
+func _montar_topo() -> void:
+	var faixa := Control.new()
+	faixa.size = Vector2(1280, 110)
+	faixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	camada_ui.add_child(faixa)
+	var fd := ColorRect.new()
+	fd.size = Vector2(1280, 56)
+	fd.color = Color(0.03, 0.02, 0.08, 0.75)
+	faixa.add_child(fd)
+	var esq := Tema.label(batalha.nome_jogador, 26, AZUL, true)
+	esq.position = Vector2(24, 10)
+	esq.size = Vector2(500, 36)
+	esq.add_theme_constant_override("outline_size", 6)
+	faixa.add_child(esq)
+	var dir := Tema.label(nome_adversario, 26, VERMELHO, true)
+	dir.position = Vector2(756, 10)
+	dir.size = Vector2(500, 36)
+	dir.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	dir.add_theme_constant_override("outline_size", 6)
+	faixa.add_child(dir)
+	var vs := Tema.label("VS", 38, Tema.OURO, true)
+	vs.position = Vector2(590, 2)
+	vs.size = Vector2(100, 50)
+	vs.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vs.add_theme_constant_override("outline_size", 8)
+	vs.add_theme_color_override("font_outline_color", Color("#5a1a00"))
+	faixa.add_child(vs)
+	lbl_rodada = Tema.label("", 17, Color.WHITE, true)
+	lbl_rodada.position = Vector2(540, 54)
+	lbl_rodada.size = Vector2(200, 24)
+	lbl_rodada.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl_rodada.add_theme_constant_override("outline_size", 5)
+	faixa.add_child(lbl_rodada)
+	# barra de ordem: retratos na ordem da rodada
+	faixa_ordem = HBoxContainer.new()
+	faixa_ordem.position = Vector2(440, 78)
+	faixa_ordem.size = Vector2(400, 40)
+	faixa_ordem.alignment = BoxContainer.ALIGNMENT_CENTER
+	faixa_ordem.add_theme_constant_override("separation", 6)
+	faixa.add_child(faixa_ordem)
+
+
+func _botao_redondo(t: String, acao: Callable) -> Button:
+	var b := Button.new()
+	b.text = t
+	b.custom_minimum_size = Vector2(86, 86)
+	b.size = Vector2(86, 86)
+	b.add_theme_font_size_override("font_size", 26)
+	for st in ["normal", "hover", "pressed", "focus"]:
+		var sb := Tema.caixa(Color("#2b1f55") if st != "hover" else Color("#3d2c78"), 43, Tema.OURO, 3, 6)
+		b.add_theme_stylebox_override(st, sb)
+	b.pressed.connect(acao)
+	return b
+
+
+# ================================================================ posições
+
+## Pé da criatura numa casa (lado esquerdo = jogador). Coluna 0 é a frente (perto do centro).
+func pos_casa(do_jogador: bool, c: Vector2i) -> Vector2:
+	var dx := 170.0 + c.x * 150.0 + (1 - c.y) * 72.0
+	var y := 312.0 + c.y * 100.0
+	return Vector2(640.0 - dx if do_jogador else 640.0 + dx, y)
+
+
+func escala_casa(c: Vector2i) -> float:
+	return 0.72 + c.y * 0.12
+
+
+func _criar_criatura(m: Mistico) -> void:
+	var a := ArteCriatura.new()
+	a.especie_id = m.especie_id
+	a.size = Vector2(TAM, TAM)
+	a.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	a.material = EfeitosBatalha.material_dissolver()
+	camada_criaturas.add_child(a)
+	_arte[m] = a
+	var bar := Control.new()
+	bar.size = Vector2(112, 22)
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.draw.connect(_desenhar_barra.bind(bar, m))
+	camada_ui.add_child(bar)
+	_barra[m] = bar
+	_colocar(m, false)
+
+
+## Põe a criatura na casa dela (animado ou não). Linhas de baixo ficam na frente (ordem por Y).
+func _colocar(m: Mistico, animar: bool, dur := 0.35) -> void:
+	var a: ArteCriatura = _arte[m]
+	var jog := not batalha._eh_ini(m)
+	var c: Vector2i = batalha.casa[m]
+	var s := escala_casa(c)
+	var pe := pos_casa(jog, c)
+	var alvo := pe - Vector2(TAM * s * 0.5, TAM * s * 0.92)
+	var esc := Vector2(s, s)
+	if jog:  # o time do jogador olha para a direita
+		esc.x = -s
+		alvo.x += TAM * s
+	a.z_index = c.y
+	if animar:
+		var tw := create_tween().set_parallel()
+		tw.tween_property(a, "position", alvo, dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+		tw.tween_property(a, "scale", esc, dur)
+	else:
+		a.position = alvo
+		a.scale = esc
+
+
+func _centro(m: Mistico) -> Vector2:
+	var c: Vector2i = batalha.casa[m]
+	return pos_casa(not batalha._eh_ini(m), c) - Vector2(0, TAM * escala_casa(c) * 0.42)
+
+
+func _desenhar_barra(bar: Control, m: Mistico) -> void:
+	var hv: Array = _hp_vis.get(m, [m.hp, m.hp_max])
+	var f := clampf(float(hv[0]) / maxf(1.0, float(hv[1])), 0.0, 1.0)
+	var cor_el := Tema.cor_elemento(String(m.elementos[0]))
+	bar.draw_rect(Rect2(Vector2(20, 7), Vector2(90, 10)), Color(0, 0, 0, 0.7))
+	var cor_hp := Color("#4fd67a") if f > 0.5 else (Color("#f2c14e") if f > 0.25 else Color("#ff6b5a"))
+	bar.draw_rect(Rect2(Vector2(21, 8), Vector2(88 * f, 8)), cor_hp)
+	bar.draw_circle(Vector2(10, 12), 10, Color(0, 0, 0, 0.7))
+	bar.draw_circle(Vector2(10, 12), 8, cor_el)
+	var fonte := get_theme_default_font()
+	bar.draw_string_outline(fonte, Vector2(24, 5), "Nv %d" % m.nivel, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.9))
+	bar.draw_string(fonte, Vector2(24, 5), "Nv %d" % m.nivel, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE)
+	if batalha.atual == m and not _formacao:
+		bar.draw_rect(Rect2(Vector2(19, 6), Vector2(92, 12)), Tema.OURO, false, 2.0)
+
+
+## Círculos rúnicos de cada casa: apagados se vazios; acesos se ocupados; dourados se são alvo.
+func _desenhar_chao() -> void:
+	var alvos: Array = []
+	if _golpe_escolhido >= 0 and batalha.pode_agir():
+		alvos = batalha.alvos_validos(batalha.atual, _gid_escolhido())
+	for jog in [true, false]:
+		var lado: Array[Mistico] = time_jogador if jog else time_inimigo
+		for x in 3:
+			for y in 3:
+				var c := Vector2i(x, y)
+				var p := pos_casa(jog, c)
+				var s := escala_casa(c)
+				var r := Vector2(62, 18) * s * 1.3
+				var quem := batalha.quem_esta(lado, c)
+				var cor := Color(1, 1, 1, 0.12)
+				if quem:
+					cor = Color(Tema.cor_elemento(String(quem.elementos[0])), 0.55)
+				if quem and quem in alvos:
+					cor = Color(Tema.OURO, 0.6 + 0.35 * sin(_t * 6.0))
+				if (_formacao or _modo_mover) and jog:
+					cor = Color(AZUL, 0.35 + 0.15 * sin(_t * 4.0)) if not quem else cor
+				if quem and quem == batalha.atual and not _formacao:
+					cor = Color(1, 1, 1, 0.75)
+				_elipse(p, r, cor, 3.0)
+				_elipse(p, r * 0.72, Color(cor, cor.a * 0.6), 2.0)
+				for i in 6:
+					var ang := _t * 0.4 * (1 if jog else -1) + TAU * i / 6.0
+					camada_chao.draw_circle(p + Vector2(cos(ang) * r.x * 0.86, sin(ang) * r.y * 0.86), 2.5 * s, Color(cor, cor.a * 0.9))
+
+
+func _elipse(c: Vector2, r: Vector2, cor: Color, larg: float) -> void:
+	var pts := PackedVector2Array()
+	for i in 41:
+		var a := TAU * i / 40.0
+		pts.append(c + Vector2(cos(a) * r.x, sin(a) * r.y))
+	camada_chao.draw_polyline(pts, cor, larg, true)
+
+
+# ================================================================ formação
+
+func _mostrar_formacao() -> void:
+	_formacao = true
+	lbl_rodada.text = "Formação"
+	_limpar_painel()
+	painel_v.add_child(Tema.label("Arraste seus Místicos para as casas. Frente: +10% corpo a corpo e é quem apanha primeiro. Trás: −10% de dano recebido.", 15, Tema.TEXTO_SUAVE))
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 12)
+	painel_v.add_child(h)
+	var b := Tema.botao("Lutar!", comecar_luta, true)
+	b.custom_minimum_size = Vector2(220, 52)
+	h.add_child(b)
+	var inv := Tema.botao("Formação padrão", func():
+		batalha.formacao_padrao(time_jogador)
+		for m in time_jogador:
+			_colocar(m, true), false)
+	inv.custom_minimum_size = Vector2(220, 52)
+	h.add_child(inv)
+	dica_lbl.text = "Prepare a formação"
+
+
+## Troca a casa de um Místico na formação (o que estiver lá vai para a casa antiga).
+func mover_na_formacao(m: Mistico, para: Vector2i) -> void:
+	var de: Vector2i = batalha.casa[m]
+	var outro := batalha.quem_esta(time_jogador, para)
+	batalha.casa[m] = para
+	if outro and outro != m:
+		batalha.casa[outro] = de
+		_colocar(outro, true)
+	_colocar(m, true)
+
+
+func _casa_sob(pos: Vector2, jog: bool) -> Vector2i:
+	var melhor := Vector2i(-1, -1)
+	var d := 80.0
+	for x in 3:
+		for y in 3:
+			var dd := pos.distance_to(pos_casa(jog, Vector2i(x, y)) - Vector2(0, 30))
+			if dd < d:
+				d = dd
+				melhor = Vector2i(x, y)
+	return melhor
+
+
+func _criatura_sob(pos: Vector2, lado: Array[Mistico]) -> Mistico:
+	for m in lado:
+		if m.caido():
+			continue
+		if pos.distance_to(_centro(m)) < 80.0:
+			return m
+	return null
+
+
+func _input(ev: InputEvent) -> void:
+	if batalha == null:
+		return
+	if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
+		var p: Vector2 = ev.position
+		if _formacao:
+			if ev.pressed:
+				_arrastando = _criatura_sob(p, time_jogador)
+			elif _arrastando:
+				var c := _casa_sob(p, true)
+				if c.x >= 0:
+					mover_na_formacao(_arrastando, c)
+				else:
+					_colocar(_arrastando, true)
+				_arrastando = null
+			return
+		if not ev.pressed or tocando or not batalha.pode_agir():
+			return
+		if _modo_mover:
+			var c := _casa_sob(p, true)
+			if c.x >= 0:
+				_modo_mover = false
+				_agir(func(): batalha.jogador_mover(c))
+			return
+		if _golpe_escolhido >= 0:
+			var alvo := _criatura_sob(p, time_inimigo)
+			if alvo:
+				clicar_alvo(alvo)
+	elif ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_RIGHT and ev.pressed:
+		_golpe_escolhido = -1
+		_modo_mover = false
+		_atualizar_painel()
+	elif ev is InputEventMouseMotion and _arrastando:
+		var a: ArteCriatura = _arte[_arrastando]
+		a.position = ev.position - Vector2(-TAM * absf(a.scale.x) * 0.5, TAM * absf(a.scale.y) * 0.55)
+
+
+# ================================================================ luta
+
+func comecar_luta() -> void:
+	if not _formacao:
+		return
+	_formacao = false
+	batalha.evento.connect(func(txt, tipo): _fila.append({"tipo": "texto", "texto": txt, "cor": tipo}))
+	batalha.golpe_elemento.connect(func(_el, _i): pass)
+	batalha.golpe_acertou.connect(func(_ai, valor, mult, hp, hpm): _fila.append({"tipo": "dano", "atac": batalha.ultimo_atac,
+		"alvo": batalha.ultimo_alvo, "valor": valor, "mult": mult, "hp": hp, "max": hpm, "g": batalha.ultimo_golpe.duplicate()}))
+	batalha.hp_mudou.connect(func(_ai, valor, hp, hpm): _fila.append({"tipo": "cura", "m": batalha.ultimo_curado, "valor": valor, "hp": hp, "max": hpm}))
+	batalha.golpe_carregando.connect(func(_dj, el): _fila.append({"tipo": "carga", "m": batalha.atual, "el": el}))
+	batalha.moveu.connect(func(m, _de, _para): _fila.append({"tipo": "mover", "m": m}))
+	batalha.vez_mudou.connect(func(m): _fila.append({"tipo": "vez", "m": m}))
+	batalha.rodada_mudou.connect(func(n): _fila.append({"tipo": "rodada", "n": n}))
+	batalha.comecar()
+	_tocar_fila()
+
+
+func _agir(acao: Callable) -> void:
+	if tocando:
+		return
+	_golpe_escolhido = -1
+	acao.call()
+	_tocar_fila()
+
+
+func jogar_automatico() -> void:
+	_agir(func(): batalha.acao_automatica())
+
+
+func escolher_golpe(i: int) -> void:
+	_golpe_escolhido = i
+	_modo_mover = false
+	_atualizar_painel()
+
+
+func clicar_alvo(alvo: Mistico) -> void:
+	if _golpe_escolhido < 0:
+		return
+	var i := _golpe_escolhido
+	_agir(func(): batalha.jogador_golpe_em(i, alvo))
+
+
+func _gid_escolhido() -> String:
+	var a := batalha.atual
+	if a.buffs.has("carga"):
+		return String(a.buffs.carga.golpe)
+	return String(a.golpes[clampi(_golpe_escolhido, 0, a.golpes.size() - 1)])
+
+
+func _tocar_fila() -> void:
+	if tocando:
+		return
+	tocando = true
+	Engine.time_scale = _velocidade
+	_atualizar_painel()
+	while not _fila.is_empty():
+		var ev: Dictionary = _fila.pop_front()
+		match ev.tipo:
+			"texto":
+				_adicionar_log(ev.texto, ev.cor)
+			"rodada":
+				lbl_rodada.text = "Rodada %d/%d" % [ev.n, batalha.max_rodadas]
+				_montar_ordem()
+				await get_tree().create_timer(0.35).timeout
+			"vez":
+				_destacar_ordem(ev.m)
+				await get_tree().create_timer(0.12).timeout
+			"dano":
+				await _animar_dano(ev)
+			"cura":
+				await _animar_cura(ev)
+			"carga":
+				await _animar_carga(ev)
+			"mover":
+				_colocar(ev.m, true)
+				await get_tree().create_timer(0.38).timeout
+	tocando = false
+	Engine.time_scale = 1.0
+	_atualizar_painel()
+	if batalha.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA]:
+		_mostrar_fim()
+
+
+# ================================================================ animações
+
+func _animar_dano(ev: Dictionary) -> void:
+	var alvo: Mistico = ev.alvo
+	var atac: Mistico = ev.atac
+	var g: Dictionary = ev.g
+	var a_alvo: ArteCriatura = _arte[alvo]
+	var el := String(g.get("elemento", alvo.elementos[0]))
+	var completo := Config.efeitos_completos()
+	var c_alvo := _centro(alvo)
+	if g.get("tique", false):
+		_piscar(a_alvo, Tema.cor_elemento(el))
+		_numero(alvo, ev.valor, Tema.cor_elemento(el).lightened(0.3), 26)
+		_atualizar_hp(alvo, ev.hp, ev.max)
+		await get_tree().create_timer(0.45).timeout
+		return
+	var seguinte := int(g.get("_i", 0)) > 0
+	var tipo := String(g.get("tipo", "projetil"))
+	var a_atac: ArteCriatura = _arte[atac] if atac and _arte.has(atac) else null
+	var volta := Vector2.ZERO
+	if a_atac and not seguinte:
+		volta = a_atac.position
+		if tipo in BatalhaEstrategica.TIPOS_CORPO or not completo:
+			# corre até o alvo (para no meio do caminho do alvo), golpeia e depois volta
+			var perto := a_atac.position + (c_alvo - _centro(atac)) * 0.78
+			_poeira(_pe(atac))
+			var tw := create_tween()
+			tw.tween_property(a_atac, "position", perto, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			await tw.finished
+		else:
+			var tw2 := create_tween()
+			tw2.tween_property(a_atac, "position", volta + (c_alvo - _centro(atac)).normalized() * 36.0, 0.12)
+			await tw2.finished
+			if completo:
+				await get_tree().create_timer(EfeitosBatalha.projetil(camada_fx, _centro(atac), c_alvo, el, 1.3 if int(g.get("poder", 0)) >= 80 else 1.0)).timeout
+	elif seguinte and completo:
+		await get_tree().create_timer(EfeitosBatalha.projetil(camada_fx, _centro(atac) if atac else c_alvo, c_alvo, el, 0.6) * 0.6).timeout
+	# impacto grande e brilhante: anel de energia girando, faíscas, maior que as criaturas
+	no_impacto = true
+	var forte: bool = float(ev.mult) > 1.0
+	var fraco: bool = float(ev.mult) < 1.0
+	if completo:
+		EfeitosBatalha.impacto(camada_fx, c_alvo, el, (1.4 if forte else (0.8 if fraco else 1.1)) * (0.7 if seguinte else 1.0), _centro(atac) if atac else Vector2.ZERO)
+		EfeitosBatalha.luz(camada_fx, "anel", c_alvo, Color(Tema.cor_elemento(el).lightened(0.3), 0.9), 60, 360, 0.45, true, 3.0)
+	a_alvo.modulate = Color(3, 3, 3)
+	await get_tree().create_timer(0.08).timeout
+	_piscar(a_alvo, Tema.cor_elemento(el))
+	_tremer(clampf(4.0 + float(ev.valor) / maxf(1.0, float(ev.max)) * 30.0, 4.0, 16.0))
+	var cor_n := Color("#ffd23d") if forte else (Color("#a0a0b4") if fraco else Color.WHITE)
+	if g.get("_critico", false):
+		cor_n = Color("#ff6b5a")
+	_numero(alvo, ev.valor, cor_n, 44 if forte else (24 if fraco else 32))
+	if forte or fraco:
+		_rotulo(alvo, "Super efetivo!" if forte else "Pouco efetivo…", Tema.OURO if forte else Color("#a0a0b4"))
+	_atualizar_hp(alvo, ev.hp, ev.max)
+	no_impacto = false
+	if ev.hp <= 0:
+		_desmaiar(alvo)
+	if a_atac and not seguinte:
+		await get_tree().create_timer(0.12).timeout
+		var tw3 := create_tween()
+		tw3.tween_property(a_atac, "position", volta, 0.26).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		_poeira(_pe(alvo) + Vector2(0, -4))
+		await tw3.finished
+		_poeira(_pe(atac))
+	var n := int(g.get("_n", 1))
+	await get_tree().create_timer(0.18 if n > 1 and int(g.get("_i", 0)) < n - 1 else 0.4).timeout
+
+
+func _pe(m: Mistico) -> Vector2:
+	return pos_casa(not batalha._eh_ini(m), batalha.casa[m])
+
+
+func _poeira(p: Vector2) -> void:
+	if not Config.efeitos_completos():
+		return
+	EfeitosBatalha.particulas(camada_fx, p, {"m": "fumaca", "qtd": 8, "vida": 0.6, "dir": Vector2.UP, "abertura": 70.0,
+		"vel": [30, 90], "raio": 26.0, "escala": [0.25, 0.5], "cores": [Color(0.8, 0.75, 0.7, 0.0), Color(0.75, 0.7, 0.65, 0.5), Color(0.6, 0.55, 0.5, 0)]})
+
+
+func _animar_cura(ev: Dictionary) -> void:
+	var m: Mistico = ev.m
+	if m == null or not _arte.has(m):
+		return
+	_numero(m, ev.valor, Color("#7dffa0"), 28, "+")
+	_atualizar_hp(m, ev.hp, ev.max)
+	if Config.efeitos_completos():
+		EfeitosBatalha.luz(camada_fx, "brilho", _centro(m), Color("#5fe08a", 0.5), 100, 260, 0.6, true)
+	await get_tree().create_timer(0.4).timeout
+
+
+func _animar_carga(ev: Dictionary) -> void:
+	var m: Mistico = ev.m
+	if m == null or not _arte.has(m):
+		return
+	_rotulo(m, "Concentrando…", Tema.cor_elemento(String(ev.el)).lightened(0.4))
+	if Config.efeitos_completos():
+		EfeitosBatalha.aura(camada_fx, _pe(m), _centro(m), String(ev.el), 0.7)
+	await get_tree().create_timer(0.75).timeout
+
+
+func _desmaiar(m: Mistico) -> void:
+	var a: ArteCriatura = _arte[m]
+	var cs := EfeitosBatalha.cores(String(m.elementos[0]))
+	(a.material as ShaderMaterial).set_shader_parameter("cor_borda", cs[0])
+	var tw := create_tween()
+	tw.tween_interval(0.2)
+	tw.tween_method(func(v): (a.material as ShaderMaterial).set_shader_parameter("progresso", v), 0.0, 1.0, 0.8)
+	tw.tween_callback(func(): a.visible = false)
+	if Config.efeitos_completos():
+		EfeitosBatalha.poeira_dissolucao(camada_fx, Rect2(_centro(m) - Vector2(60, 60), Vector2(120, 140)), cs[1])
+
+
+func _piscar(a: ArteCriatura, cor: Color) -> void:
+	a.modulate = Color(1.4 + cor.r, 1.4 + cor.g, 1.4 + cor.b)
+	create_tween().tween_property(a, "modulate", Color.WHITE, 0.3)
+
+
+func _numero(m: Mistico, valor: int, cor: Color, tam: int, prefixo := "") -> void:
+	var n := Tema.label(prefixo + str(valor), tam, cor, true)
+	n.add_theme_constant_override("outline_size", 6)
+	n.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	n.position = _centro(m) + Vector2(-20, -70)
+	camada_ui.add_child(n)
+	var tw := create_tween().set_parallel()
+	n.scale = Vector2(0.5, 0.5)
+	tw.tween_property(n, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK)
+	tw.tween_property(n, "position:y", n.position.y - 50, 0.8)
+	tw.tween_property(n, "modulate:a", 0.0, 0.35).set_delay(0.5)
+	tw.chain().tween_callback(n.queue_free)
+
+
+func _rotulo(m: Mistico, txt: String, cor: Color) -> void:
+	var t := Tema.label(txt, 20, cor, true)
+	t.add_theme_constant_override("outline_size", 6)
+	t.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.size = Vector2(240, 30)
+	t.position = _centro(m) + Vector2(-120, -120)
+	camada_ui.add_child(t)
+	var tw := create_tween()
+	tw.tween_property(t, "position:y", t.position.y - 20, 0.7)
+	tw.parallel().tween_property(t, "modulate:a", 0.0, 0.3).set_delay(0.5)
+	tw.tween_callback(t.queue_free)
+
+
+func _tremer(forca: float) -> void:
+	if not Config.efeitos_completos():
+		return
+	var tw := create_tween()
+	for i in 6:
+		var f := forca * (1.0 - i / 6.0)
+		tw.tween_property(self, "position", Vector2(randf_range(-f, f), randf_range(-f, f)), 0.03)
+	tw.tween_property(self, "position", Vector2.ZERO, 0.03)
+
+
+func _atualizar_hp(m: Mistico, hp: int, mx: int) -> void:
+	_hp_vis[m] = [hp, mx]
+	if _barra.has(m):
+		(_barra[m] as Control).queue_redraw()
+
+
+# ================================================================ painel e barra de ordem
+
+func _montar_ordem() -> void:
+	for c in faixa_ordem.get_children():
+		c.queue_free()
+	for m in batalha.ordem_rodada:
+		var cx := PanelContainer.new()
+		cx.custom_minimum_size = Vector2(40, 40)
+		cx.add_theme_stylebox_override("panel", Tema.caixa(Color(0.05, 0.04, 0.1, 0.9), 20, VERMELHO if batalha._eh_ini(m) else AZUL, 2, 0))
+		var mini_arte := ArteCriatura.new()
+		mini_arte.especie_id = m.especie_id
+		mini_arte.custom_minimum_size = Vector2(40, 40)
+		mini_arte.animar = false
+		mini_arte.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cx.add_child(mini_arte)
+		cx.tooltip_text = "%s · vel %d" % [m.nome, m.vel]
+		cx.set_meta("m", m)
+		faixa_ordem.add_child(cx)
+
+
+func _destacar_ordem(atual: Mistico) -> void:
+	for c in faixa_ordem.get_children():
+		var m: Mistico = c.get_meta("m")
+		c.modulate = Color(1, 1, 1, 0.35) if m.caido() else Color.WHITE
+		c.scale = Vector2(1.18, 1.18) if m == atual else Vector2.ONE
+		c.pivot_offset = Vector2(20, 20)
+	for m in _barra:
+		(_barra[m] as Control).queue_redraw()
+
+
+func _limpar_painel() -> void:
+	for c in painel_v.get_children():
+		c.queue_free()
+	for r in _rotulos_alvo:
+		if is_instance_valid(r):
+			r.queue_free()
+	_rotulos_alvo.clear()
+
+
+func _atualizar_painel() -> void:
+	if _formacao or batalha == null:
+		return
+	_limpar_painel()
+	if tocando or not batalha.pode_agir():
+		dica_lbl.text = ""
+		painel_v.add_child(Tema.label("…" if not batalha.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA] else "", 16, Tema.TEXTO_SUAVE))
+		return
+	var a := batalha.atual
+	var topo := HBoxContainer.new()
+	topo.add_theme_constant_override("separation", 12)
+	painel_v.add_child(topo)
+	topo.add_child(Tema.label("Vez de %s" % a.nome_exibido(), 20, Tema.OURO, true))
+	topo.add_child(Tema.label("%s · %s · HP %d/%d · vel %d" % [_els(a), ["frente", "meio", "trás"][batalha.casa[a].x], a.hp, a.hp_max, a.vel], 15, Tema.TEXTO_SUAVE))
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 10)
+	painel_v.add_child(h)
+	for i in a.golpes.size():
+		var gid: String = a.golpes[i]
+		var g: Dictionary = Dados.golpes[gid]
+		var pronto := batalha.golpe_pronto(a, gid)
+		var titulo := String(g.nome)
+		if a.buffs.has("carga"):
+			titulo = "Soltar %s!" % Dados.golpes[String(a.buffs.carga.golpe)].nome
+		var sub := "%s · %s · poder %d" % [Dados.nome_elemento(g.elemento), Dados.tipos_golpe.get(String(g.get("tipo", "projetil")), ""), int(g.poder)]
+		if not pronto and not a.buffs.has("carga"):
+			sub = "recarregando…"
+		var b := Tema.botao("%s\n%s" % [titulo, sub], escolher_golpe.bind(i), i == _golpe_escolhido)
+		b.custom_minimum_size = Vector2(330, 62)
+		b.add_theme_font_size_override("font_size", 15)
+		b.icon = EfeitosBatalha.macia("tipo_" + String(g.get("tipo", "projetil")))
+		b.expand_icon = true
+		b.add_theme_constant_override("icon_max_width", 30)
+		b.tooltip_text = String(g.get("texto", ""))
+		var cor := Tema.cor_elemento(String(g.elemento))
+		if i != _golpe_escolhido:
+			b.add_theme_stylebox_override("normal", Tema.caixa(cor.darkened(0.55), 12, cor, 2))
+		b.disabled = not pronto and not a.buffs.has("carga")
+		h.add_child(b)
+	var bm := Tema.botao("Mover\n(gasta a vez)", func():
+		_modo_mover = true
+		_golpe_escolhido = -1
+		dica_lbl.text = "Clique numa casa do seu lado (troca com quem estiver lá) · botão direito cancela", _modo_mover)
+	bm.custom_minimum_size = Vector2(160, 62)
+	bm.add_theme_font_size_override("font_size", 15)
+	h.add_child(bm)
+	if _golpe_escolhido >= 0:
+		dica_lbl.text = "Escolha o alvo (dourado) · botão direito cancela"
+		_mostrar_efetividade()
+	elif not _modo_mover:
+		dica_lbl.text = "Escolha um golpe de %s" % a.nome_exibido()
+
+
+## Sobre cada inimigo: dano estimado e efetividade do golpe escolhido (ou "fora de alcance").
+func _mostrar_efetividade() -> void:
+	var a := batalha.atual
+	var gid := _gid_escolhido()
+	var alvos := batalha.alvos_validos(a, gid)
+	for m in batalha.vivos(time_inimigo):
+		var txt := "fora de alcance"
+		var cor := Color(0.7, 0.7, 0.8)
+		if m in alvos:
+			var mult := Dados.multiplicador(String(Dados.golpes[gid].elemento), m.elementos)
+			txt = "~%d  %s" % [batalha.dano_estimado(a, m, gid), "▲ eficaz" if mult > 1 else ("▼ fraco" if mult < 1 else "")]
+			cor = Tema.OURO if mult > 1 else (Color("#a0a0b4") if mult < 1 else Color.WHITE)
+		var l := Tema.label(txt, 16, cor, true)
+		l.add_theme_constant_override("outline_size", 5)
+		l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.size = Vector2(200, 24)
+		l.position = _centro(m) + Vector2(-100, -TAM * escala_casa(batalha.casa[m]) * 0.62 - 30)
+		camada_ui.add_child(l)
+		_rotulos_alvo.append(l)
+
+
+func _els(m: Mistico) -> String:
+	var r: Array = []
+	for e in m.elementos:
+		r.append(Dados.nome_elemento(e))
+	return "/".join(r)
+
+
+func _adicionar_log(texto: String, tipo: String) -> void:
+	if texto.begins_with("—"):
+		return
+	var cor: String = {"info": "#efeaff", "bom": "#7dffa0", "ruim": "#ff9d8f", "sistema": "#f2c14e"}.get(tipo, "#efeaff")
+	_log.append("[color=%s]%s[/color]" % [cor, texto])
+	if _log.size() > 6:
+		_log.pop_front()
+	log_lbl.text = "\n".join(_log)
+
+
+func _mostrar_fim() -> void:
+	_limpar_painel()
+	dica_lbl.text = ""
+	var venceu := batalha.estado == Batalha.Estado.VITORIA
+	var t := Tema.label("VITÓRIA!" if venceu else "DERROTA", 64, Tema.OURO if venceu else VERMELHO, true)
+	t.add_theme_constant_override("outline_size", 12)
+	t.add_theme_color_override("font_outline_color", Color("#2a0f00"))
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.size = Vector2(1280, 90)
+	t.position = Vector2(0, 440)
+	var faixa := ColorRect.new()
+	faixa.color = Color(0.03, 0.02, 0.08, 0.7)
+	faixa.size = Vector2(1280, 100)
+	faixa.position = Vector2(0, 435)
+	camada_ui.add_child(faixa)
+	camada_ui.add_child(t)
+	t.pivot_offset = Vector2(640, 45)
+	t.scale = Vector2(0.4, 0.4)
+	create_tween().tween_property(t, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK)
+	var rec: Dictionary = modo.get("recompensas", {})
+	var txt := "Recompensas: %d Aço Negro · %d XP para cada Místico" % [int(rec.get("aco_negro", 0)), int(rec.get("xp_misticos", 0))] if venceu else "Seus Místicos precisam descansar. Tente outra formação!"
+	painel_v.add_child(Tema.label(txt, 17, Tema.OURO if venceu else Tema.TEXTO_SUAVE))
+	var b := Tema.botao("Continuar", func(): terminou.emit(batalha), true)
+	b.custom_minimum_size = Vector2(220, 50)
+	painel_v.add_child(b)
+
+
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0

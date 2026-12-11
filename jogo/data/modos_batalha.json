@@ -1,0 +1,37 @@
+{
+  "_comentario": "Modos de batalha. 'tipo': classica (3 contra 1 com captura, a de hoje) ou estrategica (3x3 por lado). Lido por scripts/core/modos.gd.",
+  "modos": {
+    "selvagem": {
+      "nome": "Encontro selvagem",
+      "tipo": "classica",
+      "tamanho_jogador": 3,
+      "tamanho_inimigo": 1,
+      "max_rodadas": 0,
+      "cartas": true,
+      "captura": true,
+      "fugir": true,
+      "clima": "",
+      "regras": [],
+      "recompensas": {},
+      "conta_estatisticas": true
+    },
+    "mago": {
+      "nome": "Duelo de magos",
+      "tipo": "estrategica",
+      "tamanho_jogador": 3,
+      "tamanho_inimigo": 3,
+      "max_rodadas": 15,
+      "cartas": true,
+      "captura": false,
+      "fugir": false,
+      "clima": "",
+      "regras": [],
+      "recompensas": {
+        "aco_negro": 40,
+        "xp_misticos": 60,
+        "xp_mago": 40
+      },
+      "conta_estatisticas": true
+    }
+  }
+}

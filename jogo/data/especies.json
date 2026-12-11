@@ -9,7 +9,7 @@
       "raridade": "comum",
       "hp": 92,
       "atk": 62,
-      "def": 46,
+      "def": 46, "vel": 66,
       "golpes": [
         "chama_viva",
         "investida"
@@ -31,7 +31,7 @@
       "raridade": "comum",
       "hp": 100,
       "atk": 54,
-      "def": 56,
+      "def": 56, "vel": 58,
       "golpes": [
         "jato_marinho",
         "investida"
@@ -53,7 +53,7 @@
       "raridade": "comum",
       "hp": 106,
       "atk": 51,
-      "def": 58,
+      "def": 58, "vel": 52,
       "golpes": [
         "chicote_raiz",
         "esmagar"
@@ -75,7 +75,7 @@
       "raridade": "incomum",
       "hp": 118,
       "atk": 56,
-      "def": 70,
+      "def": 70, "vel": 48,
       "golpes": [
         "avalanche",
         "esmagar"
@@ -97,7 +97,7 @@
       "raridade": "incomum",
       "hp": 82,
       "atk": 66,
-      "def": 42,
+      "def": 42, "vel": 82,
       "golpes": [
         "lamina_vento",
         "rasante"
@@ -119,7 +119,7 @@
       "raridade": "comum",
       "hp": 94,
       "atk": 57,
-      "def": 52,
+      "def": 52, "vel": 56,
       "golpes": [
         "sopro_gelido",
         "investida"
@@ -141,7 +141,7 @@
       "raridade": "comum",
       "hp": 104,
       "atk": 55,
-      "def": 55,
+      "def": 55, "vel": 48,
       "golpes": [
         "lama_toxica",
         "mordida"
@@ -164,7 +164,7 @@
       "raridade": "rara",
       "hp": 96,
       "atk": 64,
-      "def": 50,
+      "def": 50, "vel": 83,
       "golpes": [
         "redemoinho_brasa"
       ],
@@ -179,7 +179,7 @@
       "raridade": "incomum",
       "hp": 118,
       "atk": 82,
-      "def": 60,
+      "def": 60, "vel": 74,
       "golpes": [
         "chama_viva",
         "investida"
@@ -202,7 +202,7 @@
       "raridade": "rara",
       "hp": 150,
       "atk": 104,
-      "def": 82,
+      "def": 82, "vel": 71,
       "golpes": [
         "chama_viva",
         "avalanche"
@@ -218,7 +218,7 @@
       "raridade": "incomum",
       "hp": 128,
       "atk": 70,
-      "def": 72,
+      "def": 72, "vel": 66,
       "golpes": [
         "jato_marinho",
         "investida"
@@ -241,7 +241,7 @@
       "raridade": "rara",
       "hp": 160,
       "atk": 89,
-      "def": 90,
+      "def": 90, "vel": 71,
       "golpes": [
         "jato_marinho",
         "sopro_gelido"
@@ -257,7 +257,7 @@
       "raridade": "incomum",
       "hp": 136,
       "atk": 66,
-      "def": 74,
+      "def": 74, "vel": 60,
       "golpes": [
         "chicote_raiz",
         "esmagar"
@@ -280,7 +280,7 @@
       "raridade": "rara",
       "hp": 170,
       "atk": 84,
-      "def": 93,
+      "def": 93, "vel": 73,
       "golpes": [
         "chicote_raiz",
         "lamina_vento"
@@ -296,7 +296,7 @@
       "raridade": "incomum",
       "hp": 151,
       "atk": 73,
-      "def": 90,
+      "def": 90, "vel": 48,
       "golpes": [
         "avalanche",
         "esmagar"
@@ -319,7 +319,7 @@
       "raridade": "rara",
       "hp": 189,
       "atk": 92,
-      "def": 112,
+      "def": 112, "vel": 57,
       "golpes": [
         "avalanche",
         "lama_toxica"
@@ -335,7 +335,7 @@
       "raridade": "incomum",
       "hp": 105,
       "atk": 86,
-      "def": 54,
+      "def": 54, "vel": 82,
       "golpes": [
         "lamina_vento",
         "rasante"
@@ -358,7 +358,7 @@
       "raridade": "rara",
       "hp": 131,
       "atk": 109,
-      "def": 67,
+      "def": 67, "vel": 83,
       "golpes": [
         "lamina_vento",
         "jato_marinho"
@@ -374,7 +374,7 @@
       "raridade": "incomum",
       "hp": 120,
       "atk": 74,
-      "def": 67,
+      "def": 67, "vel": 64,
       "golpes": [
         "sopro_gelido",
         "investida"
@@ -397,7 +397,7 @@
       "raridade": "rara",
       "hp": 150,
       "atk": 94,
-      "def": 83,
+      "def": 83, "vel": 76,
       "golpes": [
         "sopro_gelido",
         "lamina_vento"
@@ -413,7 +413,7 @@
       "raridade": "incomum",
       "hp": 133,
       "atk": 72,
-      "def": 70,
+      "def": 70, "vel": 56,
       "golpes": [
         "lama_toxica",
         "mordida"
@@ -436,7 +436,7 @@
       "raridade": "rara",
       "hp": 166,
       "atk": 91,
-      "def": 88,
+      "def": 88, "vel": 63,
       "golpes": [
         "lama_toxica",
         "chicote_raiz"
