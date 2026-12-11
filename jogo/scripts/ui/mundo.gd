@@ -77,6 +77,7 @@ func _ready() -> void:
 	_atualizar_hud()
 	if not jogador.mundo.get("tutorial_visto", false):
 		jogador.mundo.tutorial_visto = true
+		_autosalvar()
 		await get_tree().process_frame
 		_dialogo_ozne_intro()
 
@@ -85,7 +86,8 @@ func _ready() -> void:
 
 func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 	_comp_vis = Vector2.INF
-	if mapa:
+	var na_troca := mapa != null
+	if na_troca:
 		_salvar_estado_mundo()
 	mapa = Mapa.carregar(id)
 	jogador.mundo.mapa = mapa.id
@@ -106,6 +108,9 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 	_revelar()
 	_checar_zona()
 	minimapa.get_parent().visible = mapa.exterior
+	_atualizar_camera()
+	if na_troca:
+		_autosalvar()
 
 
 func _carregar_estado_mundo() -> void:
@@ -163,6 +168,19 @@ func salvar() -> void:
 	_salvar_estado_mundo()
 	if jogador.salvar():
 		_toast("Jogo salvo.", Tema.BOM)
+
+
+# salvamento automático e silencioso (troca de mapa, fim de batalha, fechar a janela)
+func _autosalvar() -> void:
+	if mapa == null or jogador == null:
+		return
+	_salvar_estado_mundo()
+	jogador.salvar()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_autosalvar()
 
 
 func _k(c: Vector2i) -> String:
@@ -645,14 +663,7 @@ func _process(dt: float) -> void:
 		_processar_movimento(dt)
 		_processar_mineracao(dt)
 	pos_vis = pos_vis.move_toward(Vector2(pos), dt / PASSO)
-	var mundo_px := Vector2(mapa.largura, mapa.altura) * T
-	var alvo := pos_vis * T + Vector2(T, T) / 2 - size / 2
-	for eixo in 2:
-		if mundo_px[eixo] <= size[eixo]:
-			alvo[eixo] = (mundo_px[eixo] - size[eixo]) / 2.0
-		else:
-			alvo[eixo] = clampf(alvo[eixo], 0, mundo_px[eixo] - size[eixo])
-	camera = alvo.round()
+	_atualizar_camera()
 	# companheiro segue um pouco atrás e de lado, sem cobrir o mago
 	var lado := Vector2(0.8, 0.15) if direcao.y != 0 else Vector2(0, 0.1)
 	var atras := pos_vis - Vector2(direcao) * 0.6 + lado
@@ -665,6 +676,19 @@ func _process(dt: float) -> void:
 	mundo_cv.queue_redraw()
 	efeitos_cv.queue_redraw()
 	minimapa.queue_redraw()
+
+
+func _atualizar_camera() -> void:
+	# usa o tamanho de referência enquanto o Control ainda não tem tamanho (evita tela cinza no 1º quadro)
+	var tela := size if size.x > 0 and size.y > 0 else Vector2(1280, 720)
+	var mundo_px := Vector2(mapa.largura, mapa.altura) * T
+	var alvo := pos_vis * T + Vector2(T, T) / 2 - tela / 2
+	for eixo in 2:
+		if mundo_px[eixo] <= tela[eixo]:
+			alvo[eixo] = (mundo_px[eixo] - tela[eixo]) / 2.0
+		else:
+			alvo[eixo] = clampf(alvo[eixo], 0, mundo_px[eixo] - tela[eixo])
+	camera = alvo.round()
 
 
 func _processar_movimento(dt: float) -> void:
@@ -1167,6 +1191,7 @@ func _encontro() -> void:
 		m.buffs.clear()
 	bloqueado = false
 	_atualizar_hud()
+	_autosalvar()
 
 
 func _nivel_medio_time() -> int:

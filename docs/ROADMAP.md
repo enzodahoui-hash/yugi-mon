@@ -41,6 +41,8 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 - ✅ Névoa de guerra (a cidade começa revelada) e minimapa
 - ✅ Cidade de Ozne: guilda, biblioteca, torre, santuário (cura), arena, mercado (loja), praça, NPCs e Ozne
 - ✅ Casa do jogador (interior: cama salva e cura, baú abre o estábulo, mesa abre o diário)
+- ✅ Salvamento automático (fim de batalha, troca de mapa, fechar a janela; grava tutorial_visto)
+- ✅ Sem tela cinza ao entrar num mapa (câmera calculada antes do primeiro desenho)
 
 ## Fase 4: conteúdo
 - 🔨 Criaturas reais: 7 linhas iniciais com 2 evoluções + Fumarel (faltam fichas do Q3 para as próximas)
