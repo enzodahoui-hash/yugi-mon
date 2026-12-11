@@ -127,11 +127,10 @@ def montar():
                           "nota": f"Inspirado em: {insp}. Papel: {papel}. Linha: {cadeia}. {desc}{anexe}",
                           "arquivo": f"{id_}.png", "comando": f"misticos sprite imagem.png {id_}",
                           "prompt": g.pedido_criatura(nome, els + ["dragon"], forma, insp, k + 1, total)})
-            itens.append(g.item_femea(id_, f"{nome} ({rot})", nome, els, insp, k + 1,
-                                      formas[k - 1][1] if k else None))
             ficha[id_] = {"nome": nome, "elementos": els, "raridade": rar, "inspiracao": insp, "descricao": desc,
                           "estagio": k + 1, "linha": ids, "classe": "dragao", "papel": papel,
-                          "aparece_em": "todos os reinos", "golpes_de": "qualquer elemento"}
+                          "aparece_em": "todos os reinos", "golpes_de": "qualquer elemento",
+                          "sexo": "unico"}
             if k + 1 < total:
                 ficha[id_]["evolui_para"] = ids[k + 1]
             else:
@@ -139,7 +138,7 @@ def montar():
                                         "tenha a linha 2 ou 3 formas.")
     n = sum(len(f) for _, _, f in DRAGOES_2)
     secoes.append(("dragoes2", "Dragões (2ª leva)",
-                   f"{n} criaturas: 6 linhas (3 com 3 formas, 3 com 2), macho e fêmea", "#8E2DE2", itens))
+                   f"{n} criaturas: 6 linhas (3 com 3 formas, 3 com 2), versão única (sem macho/fêmea)", "#8E2DE2", itens))
     itens = []
     for id_, nome, els, rar, insp, forma, desc in LENDARIAS_2:
         itens.append({"id": id_, "titulo": f"{nome} ({'/'.join(NOMES_EL[e] for e in els)})",

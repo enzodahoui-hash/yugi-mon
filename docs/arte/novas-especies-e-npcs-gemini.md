@@ -1583,7 +1583,7 @@ Arquivo: `gelochute_femea.png` → `misticos sprite imagem.png gelochute_femea`
 Female version of Gelochute, an original imaginative creature. Use the ATTACHED male Gelochute for species, body shape, size, pose and design, and the ATTACHED female Pingelo for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small snowflake-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
 ```
 
-## Dragões (20 criaturas: 8 linhas (4 com 3 formas, 4 com 2), raras e em todos os reinos)
+## Dragões (20 criaturas: 8 linhas (4 com 3 formas, 4 com 2), raras, em todos os reinos, versão única (sem macho/fêmea))
 
 ### Capilume (Água/Dragão)
 
@@ -1595,16 +1595,6 @@ Arquivo: `capilume.png` → `misticos sprite imagem.png capilume`
 Creature design: Capilume, a WATER DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real capybara. Appearance: a small chubby baby dragon inspired by a capybara, round chestnut-brown body, blunt friendly snout, tiny water-lily leaf shaped wings, short stubby tail with a little fin, sleepy happy eyes. This is stage 1 of 3 of an evolution line (the youngest, smallest, cutest form).
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
-```
-
-### Capilume (Água/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Capilume macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `capilume_femea.png` → `misticos sprite imagem.png capilume_femea`
-
-```
-Female version of Capilume, a creature inspired by the real capybara. Use the ATTACHED male Capilume for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pearl-like round marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
 ```
 
 ### Capidraco (Água/Dragão)
@@ -1619,16 +1609,6 @@ Creature design: Capidraco, a WATER DRAGON-class (rare, powerful, can use attack
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Capidraco (Água/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Capidraco macho e a Capilume fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `capidraco_femea.png` → `misticos sprite imagem.png capidraco_femea`
-
-```
-Female version of Capidraco, a creature inspired by the real capybara. Use the ATTACHED male Capidraco for species, body shape, size, pose and design, and the ATTACHED female Capilume for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pearl-like round marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
 ### Capivarão (Água/Vento/Dragão)
 
 Inspirado em: capivara. Papel: dragão gentil e robusto que voa apesar do corpo grande. Linha: Capilume → Capidraco → Capivarão. Gigante gentil: voa ao redor do mundo resgatando quem se perde no mar. **Anexe a imagem do Capidraco** antes de enviar.
@@ -1639,16 +1619,6 @@ Arquivo: `capivarao.png` → `misticos sprite imagem.png capivarao`
 Creature design: Capivarão, a WATER and WIND DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real capybara. Appearance: a big strong gentle dragon inspired by a capybara, massive rounded chestnut body, broad leaf-green wings with water-drop patterns, a crown of lily flowers, small blunt horns, powerful arms, kind wise eyes. This is stage 3 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
-```
-
-### Capivarão (Água/Vento/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Capivarão macho e a Capidraco fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `capivarao_femea.png` → `misticos sprite imagem.png capivarao_femea`
-
-```
-Female version of Capivarão, a creature inspired by the real capybara. Use the ATTACHED male Capivarão for species, body shape, size, pose and design, and the ATTACHED female Capidraco for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pearl-like round marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
 ```
 
 ### Moreiel (Pântano/Dragão)
@@ -1663,16 +1633,6 @@ Creature design: Moreiel, a SWAMP DRAGON-class (rare, powerful, can use attacks 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Moreiel (Pântano/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Moreiel macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `moreiel_femea.png` → `misticos sprite imagem.png moreiel_femea`
-
-```
-Female version of Moreiel, a creature inspired by the real moray eel. Use the ATTACHED male Moreiel for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small water-lily bud on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
 ### Bimoréia (Pântano/Dragão)
 
 Inspirado em: moreia. Papel: dragão de várias cabeças que cresce uma cabeça por forma. Linha: Moreiel → Bimoréia → Trimoreal. As duas cabeças discutem o tempo todo, mas atacam juntas. **Anexe a imagem do Moreiel** antes de enviar.
@@ -1683,16 +1643,6 @@ Arquivo: `bimoreia.png` → `misticos sprite imagem.png bimoreia`
 Creature design: Bimoréia, a SWAMP DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real moray eel. Appearance: a medium two-headed dragon inspired by a moray eel, one body with two long eel necks and heads, yellow-green spotted skin, frilly back fins, small muddy wings. This is stage 2 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
-```
-
-### Bimoréia (Pântano/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Bimoréia macho e a Moreiel fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `bimoreia_femea.png` → `misticos sprite imagem.png bimoreia_femea`
-
-```
-Female version of Bimoréia, a creature inspired by the real moray eel. Use the ATTACHED male Bimoréia for species, body shape, size, pose and design, and the ATTACHED female Moreiel for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small water-lily bud on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
 ```
 
 ### Trimoreal (Pântano/Água/Dragão)
@@ -1707,16 +1657,6 @@ Creature design: Trimoreal, a SWAMP and WATER DRAGON-class (rare, powerful, can 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Trimoreal (Pântano/Água/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Trimoreal macho e a Bimoréia fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `trimoreal_femea.png` → `misticos sprite imagem.png trimoreal_femea`
-
-```
-Female version of Trimoreal, a creature inspired by the real moray eel. Use the ATTACHED male Trimoreal for species, body shape, size, pose and design, and the ATTACHED female Bimoréia for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small water-lily bud on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
 ### Arraibo (Vento/Dragão)
 
 Inspirado em: arraia-manta. Papel: dragão planador fantasmagórico que lança filhotes como projéteis. Linha: Arraibo → Arraivento → Mantaráu. Flutua como uma folha e some quando alguém olha direto para ele.
@@ -1727,16 +1667,6 @@ Arquivo: `arraibo.png` → `misticos sprite imagem.png arraibo`
 Creature design: Arraibo, a WIND DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real manta ray. Appearance: a small floating baby dragon inspired by a manta ray, flat diamond-shaped body, deep indigo back with a white belly, two small cephalic horns, a thin tail, translucent wing edges, big shy eyes. This is stage 1 of 3 of an evolution line (the youngest, smallest, cutest form).
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
-```
-
-### Arraibo (Vento/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Arraibo macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `arraibo_femea.png` → `misticos sprite imagem.png arraibo_femea`
-
-```
-Female version of Arraibo, a creature inspired by the real manta ray. Use the ATTACHED male Arraibo for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small curled feather tuft on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
 ```
 
 ### Arraivento (Vento/Dragão)
@@ -1751,16 +1681,6 @@ Creature design: Arraivento, a WIND DRAGON-class (rare, powerful, can use attack
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Arraivento (Vento/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Arraivento macho e a Arraibo fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `arraivento_femea.png` → `misticos sprite imagem.png arraivento_femea`
-
-```
-Female version of Arraivento, a creature inspired by the real manta ray. Use the ATTACHED male Arraivento for species, body shape, size, pose and design, and the ATTACHED female Arraibo for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small curled feather tuft on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
 ### Mantaráu (Vento/Pântano/Dragão)
 
 Inspirado em: arraia-manta. Papel: dragão planador fantasmagórico que lança filhotes como projéteis. Linha: Arraibo → Arraivento → Mantaráu. Lança os filhotes que carrega como flechas de vento; eles voltam sozinhos. **Anexe a imagem do Arraivento** antes de enviar.
@@ -1771,16 +1691,6 @@ Arquivo: `mantarau.png` → `misticos sprite imagem.png mantarau`
 Creature design: Mantaráu, a WIND and SWAMP DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real manta ray. Appearance: a large ghostly gliding dragon inspired by a manta ray, huge indigo wings fading into mist at the edges, a starry white spotted pattern, two baby manta dragons resting in grooves on its back ready to be launched, long tail, sharp elegant horns. This is stage 3 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
-```
-
-### Mantaráu (Vento/Pântano/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Mantaráu macho e a Arraivento fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `mantarau_femea.png` → `misticos sprite imagem.png mantarau_femea`
-
-```
-Female version of Mantaráu, a creature inspired by the real manta ray. Use the ATTACHED male Mantaráu for species, body shape, size, pose and design, and the ATTACHED female Arraivento for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small curled feather tuft on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
 ```
 
 ### Martelim (Pedra/Dragão)
@@ -1795,16 +1705,6 @@ Creature design: Martelim, a STONE DRAGON-class (rare, powerful, can use attacks
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Martelim (Pedra/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Martelim macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `martelim_femea.png` → `misticos sprite imagem.png martelim_femea`
-
-```
-Female version of Martelim, a creature inspired by the real hammerhead shark. Use the ATTACHED male Martelim for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pink crystal on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
 ### Martelaço (Pedra/Dragão)
 
 Inspirado em: tubarão-martelo. Papel: dragão terrestre veloz como um jato, nada pela terra. Linha: Martelim → Martelaço → Martelorroc. Atravessa montanhas por dentro, como se fossem água. **Anexe a imagem do Martelim** antes de enviar.
@@ -1815,16 +1715,6 @@ Arquivo: `martelaco.png` → `misticos sprite imagem.png martelaco`
 Creature design: Martelaço, a STONE DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real hammerhead shark. Appearance: a medium land-dragon inspired by a hammerhead shark, sand-ochre body with granite armor plates, a larger hammer head, fin-shaped arms with sharp edges, a tall dorsal fin, strong digging legs. This is stage 2 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
-```
-
-### Martelaço (Pedra/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Martelaço macho e a Martelim fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `martelaco_femea.png` → `misticos sprite imagem.png martelaco_femea`
-
-```
-Female version of Martelaço, a creature inspired by the real hammerhead shark. Use the ATTACHED male Martelaço for species, body shape, size, pose and design, and the ATTACHED female Martelim for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pink crystal on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
 ```
 
 ### Martelorroc (Pedra/Vento/Dragão)
@@ -1839,16 +1729,6 @@ Creature design: Martelorroc, a STONE and WIND DRAGON-class (rare, powerful, can
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Martelorroc (Pedra/Vento/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Martelorroc macho e a Martelaço fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `martelorroc_femea.png` → `misticos sprite imagem.png martelorroc_femea`
-
-```
-Female version of Martelorroc, a creature inspired by the real hammerhead shark. Use the ATTACHED male Martelorroc for species, body shape, size, pose and design, and the ATTACHED female Martelaço for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pink crystal on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
 ### Jacarubro (Fogo/Dragão)
 
 Inspirado em: jacaré-açu. Papel: dragão bruto de rocha, cheio de espinhos e muito resistente. Linha: Jacarubro → Jacarirrei. Dorme dentro de lava resfriada e acorda de mau humor.
@@ -1859,16 +1739,6 @@ Arquivo: `jacarubro.png` → `misticos sprite imagem.png jacarubro`
 Creature design: Jacarubro, a FIRE DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real black caiman. Appearance: a sturdy young dragon inspired by a black caiman, thick black armored scales with ember-orange cracks, a broad toothy snout, rows of rocky back spikes, short powerful legs, small stony wings. This is stage 1 of 2 of an evolution line (the youngest, smallest, cutest form).
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
-```
-
-### Jacarubro (Fogo/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Jacarubro macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `jacarubro_femea.png` → `misticos sprite imagem.png jacarubro_femea`
-
-```
-Female version of Jacarubro, a creature inspired by the real black caiman. Use the ATTACHED male Jacarubro for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small golden ember-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
 ```
 
 ### Jacarirrei (Fogo/Pedra/Dragão)
@@ -1883,16 +1753,6 @@ Creature design: Jacarirrei, a FIRE and STONE DRAGON-class (rare, powerful, can 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Jacarirrei (Fogo/Pedra/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Jacarirrei macho e a Jacarubro fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `jacarirrei_femea.png` → `misticos sprite imagem.png jacarirrei_femea`
-
-```
-Female version of Jacarirrei, a creature inspired by the real black caiman. Use the ATTACHED male Jacarirrei for species, body shape, size, pose and design, and the ATTACHED female Jacarubro for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small golden ember-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
 ### Pangolito (Pedra/Dragão)
 
 Inspirado em: pangolim. Papel: dragão blindado de metal, alto como uma torre. Linha: Pangolito → Pangolaço. Enrola-se como uma bola de metal e rola ladeira abaixo de propósito.
@@ -1903,16 +1763,6 @@ Arquivo: `pangolito.png` → `misticos sprite imagem.png pangolito`
 Creature design: Pangolito, a STONE DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real pangolin. Appearance: a small dragon inspired by a pangolin, overlapping polished bronze-copper scales, a long narrow snout, can curl into a ball, big digging claws, a tail covered in plates. This is stage 1 of 2 of an evolution line (the youngest, smallest, cutest form).
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
-```
-
-### Pangolito (Pedra/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Pangolito macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `pangolito_femea.png` → `misticos sprite imagem.png pangolito_femea`
-
-```
-Female version of Pangolito, a creature inspired by the real pangolin. Use the ATTACHED male Pangolito for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pink crystal on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
 ```
 
 ### Pangolaço (Pedra/Neve/Dragão)
@@ -1927,16 +1777,6 @@ Creature design: Pangolaço, a STONE and SNOW DRAGON-class (rare, powerful, can 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Pangolaço (Pedra/Neve/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Pangolaço macho e a Pangolito fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `pangolaco_femea.png` → `misticos sprite imagem.png pangolaco_femea`
-
-```
-Female version of Pangolaço, a creature inspired by the real pangolin. Use the ATTACHED male Pangolaço for species, body shape, size, pose and design, and the ATTACHED female Pangolito for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pink crystal on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
 ### Urubraso (Fogo/Dragão)
 
 Inspirado em: urubu-rei. Papel: dragão alado clássico de chamas coloridas. Linha: Urubraso → Urubrasal. Pousa nos vulcões e brinca com as fagulhas violetas.
@@ -1947,16 +1787,6 @@ Arquivo: `urubraso.png` → `misticos sprite imagem.png urubraso`
 Creature design: Urubraso, a FIRE DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real king vulture. Appearance: a young winged dragon inspired by a king vulture, white and black body, a bare head with bright orange and red patterns, a ring of dark feathers around the neck, small feathered wings, violet flame on the tail tip. This is stage 1 of 2 of an evolution line (the youngest, smallest, cutest form).
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
-```
-
-### Urubraso (Fogo/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Urubraso macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `urubraso_femea.png` → `misticos sprite imagem.png urubraso_femea`
-
-```
-Female version of Urubraso, a creature inspired by the real king vulture. Use the ATTACHED male Urubraso for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small golden ember-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
 ```
 
 ### Urubrasal (Fogo/Vento/Dragão)
@@ -1971,16 +1801,6 @@ Creature design: Urubrasal, a FIRE and WIND DRAGON-class (rare, powerful, can us
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Urubrasal (Fogo/Vento/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Urubrasal macho e a Urubraso fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `urubrasal_femea.png` → `misticos sprite imagem.png urubrasal_femea`
-
-```
-Female version of Urubrasal, a creature inspired by the real king vulture. Use the ATTACHED male Urubrasal for species, body shape, size, pose and design, and the ATTACHED female Urubraso for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small golden ember-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
 ### Teiuzim (Floresta/Dragão)
 
 Inspirado em: teiú. Papel: lagarto ancestral corredor, guardião antigo. Linha: Teiuzim → Teiúrax. Corre tão rápido entre as árvores que parece um borrão.
@@ -1993,16 +1813,6 @@ Creature design: Teiuzim, a FOREST DRAGON-class (rare, powerful, can use attacks
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Teiuzim (Floresta/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Teiuzim macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `teiuzim_femea.png` → `misticos sprite imagem.png teiuzim_femea`
-
-```
-Female version of Teiuzim, a creature inspired by the real tegu lizard. Use the ATTACHED male Teiuzim for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pink flower on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
 ### Teiúrax (Floresta/Vento/Dragão)
 
 Inspirado em: teiú. Papel: lagarto ancestral corredor, guardião antigo. Linha: Teiuzim → Teiúrax. Guardião antigo das matas: carrega viajantes em corridas pelo mundo. **Anexe a imagem do Teiuzim** antes de enviar.
@@ -2013,16 +1823,6 @@ Arquivo: `teiurax.png` → `misticos sprite imagem.png teiurax`
 Creature design: Teiúrax, a FOREST and WIND DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real tegu lizard. Appearance: a large ancient dragon inspired by a tegu lizard, black and white banded armored scales, a tall crown of long green feathers flowing back like a mane, strong running legs, a long whip tail, small ancient runes glowing on the shoulders. This is stage 2 of 2 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
-```
-
-### Teiúrax (Floresta/Vento/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Teiúrax macho e a Teiuzim fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `teiurax_femea.png` → `misticos sprite imagem.png teiurax_femea`
-
-```
-Female version of Teiúrax, a creature inspired by the real tegu lizard. Use the ATTACHED male Teiúrax for species, body shape, size, pose and design, and the ATTACHED female Teiuzim for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pink flower on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
 ```
 
 ## Personagens (14 moradores e NPCs)

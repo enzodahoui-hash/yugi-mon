@@ -19,6 +19,7 @@
    "papel": "dragão-relâmpago que guarda eletricidade no corpo",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "evolui_para": "poravolt"
   },
   "poravolt": {
@@ -40,6 +41,7 @@
    "papel": "dragão-relâmpago que guarda eletricidade no corpo",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "evolui_para": "trovaque"
   },
   "trovaque": {
@@ -61,6 +63,7 @@
    "papel": "dragão-relâmpago que guarda eletricidade no corpo",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "_regra": "Forma final de dragão: mesmo poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas."
   },
   "gemilho": {
@@ -80,6 +83,7 @@
    "papel": "dragão de cristal que brilha mais quanto mais forte fica",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "evolui_para": "geodraco"
   },
   "geodraco": {
@@ -100,6 +104,7 @@
    "papel": "dragão de cristal que brilha mais quanto mais forte fica",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "_regra": "Forma final de dragão: mesmo poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas."
   },
   "lanternim": {
@@ -119,6 +124,7 @@
    "papel": "dragão das profundezas com uma lanterna que hipnotiza",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "evolui_para": "abissomante"
   },
   "abissomante": {
@@ -139,6 +145,7 @@
    "papel": "dragão das profundezas com uma lanterna que hipnotiza",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "_regra": "Forma final de dragão: mesmo poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas."
   },
   "pipim": {
@@ -159,6 +166,7 @@
    "papel": "dragão-pipa que dança no vento com rabiola",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "evolui_para": "pipaventa"
   },
   "pipaventa": {
@@ -179,6 +187,7 @@
    "papel": "dragão-pipa que dança no vento com rabiola",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "evolui_para": "rabiolorde"
   },
   "rabiolorde": {
@@ -200,6 +209,7 @@
    "papel": "dragão-pipa que dança no vento com rabiola",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "_regra": "Forma final de dragão: mesmo poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas."
   },
   "ruinim": {
@@ -219,6 +229,7 @@
    "papel": "dragão-templo, ruína antiga que acordou",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "evolui_para": "templodraco"
   },
   "templodraco": {
@@ -239,6 +250,7 @@
    "papel": "dragão-templo, ruína antiga que acordou",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "_regra": "Forma final de dragão: mesmo poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas."
   },
   "umbralim": {
@@ -259,6 +271,7 @@
    "papel": "dragão sombrio criado pela Ordem do Eclipse",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "evolui_para": "penumbral"
   },
   "penumbral": {
@@ -280,6 +293,7 @@
    "papel": "dragão sombrio criado pela Ordem do Eclipse",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "evolui_para": "eclipsar"
   },
   "eclipsar": {
@@ -301,6 +315,7 @@
    "papel": "dragão sombrio criado pela Ordem do Eclipse",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "_regra": "Forma final de dragão: mesmo poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas."
   },
   "cronocasco": {

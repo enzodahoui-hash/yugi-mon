@@ -672,11 +672,10 @@ def montar():
                           "nota": f"Inspirado em: {animal}. Papel: {papel}. Linha: {cadeia}. {desc}{anexe}",
                           "arquivo": f"{id_}.png", "comando": f"misticos sprite imagem.png {id_}",
                           "prompt": pedido_criatura(nome, els + ["dragon"], forma, animal, k + 1, total)})
-            itens.append(item_femea(id_, f"{nome} ({'/'.join(nomes_el[e] for e in els)}/Dragão)", nome, els,
-                                    animal, k + 1, formas[k - 1][1] if k else None))
             ficha[id_] = {"nome": nome, "elementos": els, "raridade": rar, "inspiracao": animal,
                           "descricao": desc, "estagio": k + 1, "linha": ids, "classe": "dragao",
-                          "papel": papel, "aparece_em": "todos os reinos", "golpes_de": "qualquer elemento"}
+                          "papel": papel, "aparece_em": "todos os reinos", "golpes_de": "qualquer elemento",
+                          "sexo": "unico"}
             if k + 1 < total:
                 ficha[id_]["evolui_para"] = ids[k + 1]
             else:
@@ -684,7 +683,7 @@ def montar():
                                         "dragão, tenha a linha 2 ou 3 formas. Raro em qualquer reino; aprende golpes "
                                         "de qualquer elemento; não é lendário.")
     n = sum(len(f) for _, _, f in DRAGOES)
-    secoes.append(("dragoes", "Dragões", f"{n} criaturas: 8 linhas (4 com 3 formas, 4 com 2), raras e em todos os reinos", "#8E2DE2", itens))
+    secoes.append(("dragoes", "Dragões", f"{n} criaturas: 8 linhas (4 com 3 formas, 4 com 2), raras, em todos os reinos, versão única (sem macho/fêmea)", "#8E2DE2", itens))
     itens = []
     for id_, nome, retratos, desc in PERSONAGENS:
         itens.append({"id": id_ + "_mapa", "titulo": f"{nome}: sprites do mapa",

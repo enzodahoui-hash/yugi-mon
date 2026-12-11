@@ -4,7 +4,7 @@ Gerado por `ferramentas/gerar_dragoes_novos.py`.
 
 ## Dragões (2ª leva)
 
-15 criaturas: 6 linhas (3 com 3 formas, 3 com 2), macho e fêmea
+15 criaturas: 6 linhas (3 com 3 formas, 3 com 2), versão única (sem macho/fêmea)
 
 ### Choquim (Água/Dragão)
 
@@ -18,16 +18,6 @@ Art style (follow strictly): original 2D creature for a fantasy creature-collect
 
 Salvar: `misticos sprite imagem.png choquim`
 
-### Choquim (Água/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Choquim macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-```
-Female version of Choquim, a creature inspired by the real electric eel. Use the ATTACHED male Choquim for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pearl-like round marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
-Salvar: `misticos sprite imagem.png choquim_femea`
-
 ### Poravolt (Água/Vento/Dragão)
 
 Inspirado em: poraquê. Papel: dragão-relâmpago que guarda eletricidade no corpo. Linha: Choquim → Poravolt → Trovaquê. Nada contra a correnteza carregando a tempestade no corpo. **Anexe a imagem do Choquim** antes de enviar.
@@ -39,16 +29,6 @@ Art style (follow strictly): original 2D creature for a fantasy creature-collect
 ```
 
 Salvar: `misticos sprite imagem.png poravolt`
-
-### Poravolt (Água/Vento/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Poravolt macho e a Choquim fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-```
-Female version of Poravolt, a creature inspired by the real electric eel. Use the ATTACHED male Poravolt for species, body shape, size, pose and design, and the ATTACHED female Choquim for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pearl-like round marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
-Salvar: `misticos sprite imagem.png poravolt_femea`
 
 ### Trovaquê (Água/Vento/Dragão)
 
@@ -62,16 +42,6 @@ Art style (follow strictly): original 2D creature for a fantasy creature-collect
 
 Salvar: `misticos sprite imagem.png trovaque`
 
-### Trovaquê (Água/Vento/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Trovaquê macho e a Poravolt fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-```
-Female version of Trovaquê, a creature inspired by the real electric eel. Use the ATTACHED male Trovaquê for species, body shape, size, pose and design, and the ATTACHED female Poravolt for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pearl-like round marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
-Salvar: `misticos sprite imagem.png trovaque_femea`
-
 ### Gemilho (Pedra/Dragão)
 
 Inspirado em: geodo. Papel: dragão de cristal que brilha mais quanto mais forte fica. Linha: Gemilho → Geodraco. Nasce dentro de uma pedra oca; ninguém sabe quantos anos esperou.
@@ -83,16 +53,6 @@ Art style (follow strictly): original 2D creature for a fantasy creature-collect
 ```
 
 Salvar: `misticos sprite imagem.png gemilho`
-
-### Gemilho (Pedra/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Gemilho macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-```
-Female version of Gemilho, a creature inspired by the real crystal geode. Use the ATTACHED male Gemilho for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pink crystal on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
-Salvar: `misticos sprite imagem.png gemilho_femea`
 
 ### Geodraco (Pedra/Neve/Dragão)
 
@@ -106,16 +66,6 @@ Art style (follow strictly): original 2D creature for a fantasy creature-collect
 
 Salvar: `misticos sprite imagem.png geodraco`
 
-### Geodraco (Pedra/Neve/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Geodraco macho e a Gemilho fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-```
-Female version of Geodraco, a creature inspired by the real crystal geode. Use the ATTACHED male Geodraco for species, body shape, size, pose and design, and the ATTACHED female Gemilho for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pink crystal on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
-Salvar: `misticos sprite imagem.png geodraco_femea`
-
 ### Lanternim (Água/Dragão)
 
 Inspirado em: peixe-diabo. Papel: dragão das profundezas com uma lanterna que hipnotiza. Linha: Lanternim → Abissomante. Usa a lanterna para brincar de esconde-esconde no escuro.
@@ -127,16 +77,6 @@ Art style (follow strictly): original 2D creature for a fantasy creature-collect
 ```
 
 Salvar: `misticos sprite imagem.png lanternim`
-
-### Lanternim (Água/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Lanternim macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-```
-Female version of Lanternim, a creature inspired by the real anglerfish. Use the ATTACHED male Lanternim for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pearl-like round marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
-Salvar: `misticos sprite imagem.png lanternim_femea`
 
 ### Abissomante (Água/Pântano/Dragão)
 
@@ -150,16 +90,6 @@ Art style (follow strictly): original 2D creature for a fantasy creature-collect
 
 Salvar: `misticos sprite imagem.png abissomante`
 
-### Abissomante (Água/Pântano/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Abissomante macho e a Lanternim fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-```
-Female version of Abissomante, a creature inspired by the real anglerfish. Use the ATTACHED male Abissomante for species, body shape, size, pose and design, and the ATTACHED female Lanternim for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pearl-like round marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
-Salvar: `misticos sprite imagem.png abissomante_femea`
-
 ### Pipim (Vento/Dragão)
 
 Inspirado em: pipa. Papel: dragão-pipa que dança no vento com rabiola. Linha: Pipim → Pipaventa → Rabiolorde. Sobe ao céu sozinho em dia de vento e não quer mais descer.
@@ -171,16 +101,6 @@ Art style (follow strictly): original 2D creature for a fantasy creature-collect
 ```
 
 Salvar: `misticos sprite imagem.png pipim`
-
-### Pipim (Vento/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Pipim macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-```
-Female version of Pipim, a creature inspired by the real paper kite. Use the ATTACHED male Pipim for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small curled feather tuft on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
-Salvar: `misticos sprite imagem.png pipim_femea`
 
 ### Pipaventa (Vento/Dragão)
 
@@ -194,16 +114,6 @@ Art style (follow strictly): original 2D creature for a fantasy creature-collect
 
 Salvar: `misticos sprite imagem.png pipaventa`
 
-### Pipaventa (Vento/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Pipaventa macho e a Pipim fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-```
-Female version of Pipaventa, a creature inspired by the real paper kite. Use the ATTACHED male Pipaventa for species, body shape, size, pose and design, and the ATTACHED female Pipim for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small curled feather tuft on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
-Salvar: `misticos sprite imagem.png pipaventa_femea`
-
 ### Rabiolorde (Vento/Fogo/Dragão)
 
 Inspirado em: pipa. Papel: dragão-pipa que dança no vento com rabiola. Linha: Pipim → Pipaventa → Rabiolorde. Senhor dos céus de festa: sua rabiola em chamas corta o vento. **Anexe a imagem do Pipaventa** antes de enviar.
@@ -215,16 +125,6 @@ Art style (follow strictly): original 2D creature for a fantasy creature-collect
 ```
 
 Salvar: `misticos sprite imagem.png rabiolorde`
-
-### Rabiolorde (Vento/Fogo/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Rabiolorde macho e a Pipaventa fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-```
-Female version of Rabiolorde, a creature inspired by the real paper kite. Use the ATTACHED male Rabiolorde for species, body shape, size, pose and design, and the ATTACHED female Pipaventa for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small curled feather tuft on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
-Salvar: `misticos sprite imagem.png rabiolorde_femea`
 
 ### Ruinim (Pedra/Dragão)
 
@@ -238,16 +138,6 @@ Art style (follow strictly): original 2D creature for a fantasy creature-collect
 
 Salvar: `misticos sprite imagem.png ruinim`
 
-### Ruinim (Pedra/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Ruinim macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-```
-Female version of Ruinim, a creature inspired by the real ancient temple ruins. Use the ATTACHED male Ruinim for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pink crystal on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
-Salvar: `misticos sprite imagem.png ruinim_femea`
-
 ### Templodraco (Pedra/Floresta/Dragão)
 
 Inspirado em: ruína antiga. Papel: dragão-templo, ruína antiga que acordou. Linha: Ruinim → Templodraco. Carrega nas costas o último templo dos magos antigos. **Anexe a imagem do Ruinim** antes de enviar.
@@ -259,16 +149,6 @@ Art style (follow strictly): original 2D creature for a fantasy creature-collect
 ```
 
 Salvar: `misticos sprite imagem.png templodraco`
-
-### Templodraco (Pedra/Floresta/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Templodraco macho e a Ruinim fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-```
-Female version of Templodraco, a creature inspired by the real ancient temple ruins. Use the ATTACHED male Templodraco for species, body shape, size, pose and design, and the ATTACHED female Ruinim for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small pink crystal on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
-Salvar: `misticos sprite imagem.png templodraco_femea`
 
 ### Umbralim (Pântano/Dragão)
 
@@ -282,16 +162,6 @@ Art style (follow strictly): original 2D creature for a fantasy creature-collect
 
 Salvar: `misticos sprite imagem.png umbralim`
 
-### Umbralim (Pântano/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Umbralim macho** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-```
-Female version of Umbralim, a creature inspired by the real living shadow. Use the ATTACHED male Umbralim for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small water-lily bud on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
-Salvar: `misticos sprite imagem.png umbralim_femea`
-
 ### Penumbral (Pântano/Vento/Dragão)
 
 Inspirado em: sombra. Papel: dragão sombrio criado pela Ordem do Eclipse. Linha: Umbralim → Penumbral → Eclipsar. Some na sombra de qualquer um e aparece atrás dele. **Anexe a imagem do Umbralim** antes de enviar.
@@ -304,16 +174,6 @@ Art style (follow strictly): original 2D creature for a fantasy creature-collect
 
 Salvar: `misticos sprite imagem.png penumbral`
 
-### Penumbral (Pântano/Vento/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Penumbral macho e a Umbralim fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-```
-Female version of Penumbral, a creature inspired by the real living shadow. Use the ATTACHED male Penumbral for species, body shape, size, pose and design, and the ATTACHED female Umbralim for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small water-lily bud on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
-Salvar: `misticos sprite imagem.png penumbral_femea`
-
 ### Eclipsar (Pântano/Vento/Dragão)
 
 Inspirado em: sombra. Papel: dragão sombrio criado pela Ordem do Eclipse. Linha: Umbralim → Penumbral → Eclipsar. A arma viva da Ordem do Eclipse; se for capturado, pode escolher outro caminho. **Anexe a imagem do Penumbral** antes de enviar.
@@ -325,16 +185,6 @@ Art style (follow strictly): original 2D creature for a fantasy creature-collect
 ```
 
 Salvar: `misticos sprite imagem.png eclipsar`
-
-### Eclipsar (Pântano/Vento/Dragão) · fêmea
-
-Versão fêmea. **Anexe o Eclipsar macho e a Penumbral fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-```
-Female version of Eclipsar, a creature inspired by the real living shadow. Use the ATTACHED male Eclipsar for species, body shape, size, pose and design, and the ATTACHED female Penumbral for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small water-lily bud on the head, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
-Salvar: `misticos sprite imagem.png eclipsar_femea`
 
 ## Lendárias novas
 

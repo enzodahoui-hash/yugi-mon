@@ -1247,6 +1247,7 @@
    "papel": "dragão gentil e robusto que voa apesar do corpo grande",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "evolui_para": "capidraco"
   },
   "capidraco": {
@@ -1267,6 +1268,7 @@
    "papel": "dragão gentil e robusto que voa apesar do corpo grande",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "evolui_para": "capivarao"
   },
   "capivarao": {
@@ -1288,6 +1290,7 @@
    "papel": "dragão gentil e robusto que voa apesar do corpo grande",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "_regra": "Forma final de dragão: mesmo nível de poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas. Raro em qualquer reino; aprende golpes de qualquer elemento; não é lendário."
   },
   "moreiel": {
@@ -1308,6 +1311,7 @@
    "papel": "dragão de várias cabeças que cresce uma cabeça por forma",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "evolui_para": "bimoreia"
   },
   "bimoreia": {
@@ -1328,6 +1332,7 @@
    "papel": "dragão de várias cabeças que cresce uma cabeça por forma",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "evolui_para": "trimoreal"
   },
   "trimoreal": {
@@ -1349,6 +1354,7 @@
    "papel": "dragão de várias cabeças que cresce uma cabeça por forma",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "_regra": "Forma final de dragão: mesmo nível de poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas. Raro em qualquer reino; aprende golpes de qualquer elemento; não é lendário."
   },
   "arraibo": {
@@ -1369,6 +1375,7 @@
    "papel": "dragão planador fantasmagórico que lança filhotes como projéteis",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "evolui_para": "arraivento"
   },
   "arraivento": {
@@ -1389,6 +1396,7 @@
    "papel": "dragão planador fantasmagórico que lança filhotes como projéteis",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "evolui_para": "mantarau"
   },
   "mantarau": {
@@ -1410,6 +1418,7 @@
    "papel": "dragão planador fantasmagórico que lança filhotes como projéteis",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "_regra": "Forma final de dragão: mesmo nível de poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas. Raro em qualquer reino; aprende golpes de qualquer elemento; não é lendário."
   },
   "martelim": {
@@ -1430,6 +1439,7 @@
    "papel": "dragão terrestre veloz como um jato, nada pela terra",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "evolui_para": "martelaco"
   },
   "martelaco": {
@@ -1450,6 +1460,7 @@
    "papel": "dragão terrestre veloz como um jato, nada pela terra",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "evolui_para": "martelorroc"
   },
   "martelorroc": {
@@ -1471,6 +1482,7 @@
    "papel": "dragão terrestre veloz como um jato, nada pela terra",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "_regra": "Forma final de dragão: mesmo nível de poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas. Raro em qualquer reino; aprende golpes de qualquer elemento; não é lendário."
   },
   "jacarubro": {
@@ -1490,6 +1502,7 @@
    "papel": "dragão bruto de rocha, cheio de espinhos e muito resistente",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "evolui_para": "jacarirrei"
   },
   "jacarirrei": {
@@ -1510,6 +1523,7 @@
    "papel": "dragão bruto de rocha, cheio de espinhos e muito resistente",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "_regra": "Forma final de dragão: mesmo nível de poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas. Raro em qualquer reino; aprende golpes de qualquer elemento; não é lendário."
   },
   "pangolito": {
@@ -1529,6 +1543,7 @@
    "papel": "dragão blindado de metal, alto como uma torre",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "evolui_para": "pangolaco"
   },
   "pangolaco": {
@@ -1549,6 +1564,7 @@
    "papel": "dragão blindado de metal, alto como uma torre",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "_regra": "Forma final de dragão: mesmo nível de poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas. Raro em qualquer reino; aprende golpes de qualquer elemento; não é lendário."
   },
   "urubraso": {
@@ -1568,6 +1584,7 @@
    "papel": "dragão alado clássico de chamas coloridas",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "evolui_para": "urubrasal"
   },
   "urubrasal": {
@@ -1588,6 +1605,7 @@
    "papel": "dragão alado clássico de chamas coloridas",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "_regra": "Forma final de dragão: mesmo nível de poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas. Raro em qualquer reino; aprende golpes de qualquer elemento; não é lendário."
   },
   "teiuzim": {
@@ -1607,6 +1625,7 @@
    "papel": "lagarto ancestral corredor, guardião antigo",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "evolui_para": "teiurax"
   },
   "teiurax": {
@@ -1627,6 +1646,7 @@
    "papel": "lagarto ancestral corredor, guardião antigo",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "sexo": "unico",
    "_regra": "Forma final de dragão: mesmo nível de poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas. Raro em qualquer reino; aprende golpes de qualquer elemento; não é lendário."
   }
  }
