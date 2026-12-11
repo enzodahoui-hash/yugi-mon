@@ -754,6 +754,111 @@ def gerar_objetos():
 
 
 
+# ------------------------------------------------------------------ área de mineração
+AZUL = [(36, 70, 150), (60, 110, 210), (110, 170, 250), (200, 230, 255)]
+FERRO = [(70, 70, 84), (110, 110, 126), (160, 160, 178), (210, 210, 224)]
+
+
+def trilho(vertical=False):
+    """Trilho no chão (passa por cima): dormentes de madeira e dois trilhos de ferro."""
+    im = novo(16, 16)
+    for k in range(0, 16, 5):
+        ret(im, 1, k + 1, 14, k + 2, MADEIRA[1])
+        ret(im, 1, k + 1, 14, k + 1, MADEIRA[2])
+    for x in (3, 12):
+        ret(im, x, 0, x + 1, 15, FERRO[1])
+        ret(im, x, 0, x, 15, FERRO[3])
+    return im.rotate(90) if vertical else im
+
+
+def vagonete():
+    im = novo(16, 16)
+    # caçamba de madeira com aro de ferro, cheia de minério azul e cinza
+    ImageDraw.Draw(im).polygon([(1, 5), (14, 5), (13, 12), (2, 12)], fill=MADEIRA[2])
+    ret(im, 2, 7, 13, 7, MADEIRA[1]); ret(im, 2, 10, 13, 10, MADEIRA[1])
+    ret(im, 1, 5, 14, 5, FERRO[2]); ret(im, 2, 12, 13, 12, FERRO[1])
+    for (x, y, c) in [(3, 3, FERRO[2]), (5, 2, AZUL[2]), (7, 3, FERRO[1]), (9, 2, AZUL[1]), (11, 3, FERRO[2]), (6, 4, AZUL[3]), (10, 4, FERRO[3])]:
+        elipse(im, x - 1, y, x + 1, y + 2, c)
+    px(im, 5, 2, AZUL[3]); px(im, 9, 2, AZUL[3])
+    for x in (4, 11):
+        elipse(im, x - 2, 12, x + 1, 15, FERRO[0]); px(im, x - 1, 13, FERRO[2])
+    contornar(im)
+    return im
+
+
+def lanterna_mina():
+    """Poste de madeira com lanterna pendurada (acende à noite / brilha)."""
+    im = novo(16, 32)
+    ret(im, 6, 4, 8, 31, MADEIRA[1]); ret(im, 6, 4, 6, 31, MADEIRA[2])
+    ret(im, 6, 4, 13, 5, MADEIRA[1])
+    ret(im, 12, 6, 12, 8, FERRO[1])
+    ret(im, 10, 9, 14, 15, FERRO[0])
+    ret(im, 11, 10, 13, 14, (255, 214, 110)); px(im, 12, 11, (255, 250, 210))
+    ret(im, 10, 9, 14, 9, FERRO[2]); ret(im, 11, 16, 13, 16, FERRO[0])
+    ret(im, 4, 29, 10, 31, ROCHA[1])
+    contornar(im)
+    return im
+
+
+def caixote_minerio():
+    im = novo(16, 16)
+    ret(im, 1, 6, 14, 15, MADEIRA[2])
+    ret(im, 1, 6, 14, 7, MADEIRA[3]); ret(im, 1, 11, 14, 11, MADEIRA[1])
+    ret(im, 1, 6, 1, 15, MADEIRA[1]); ret(im, 14, 6, 14, 15, MADEIRA[1])
+    for (x, y, c) in [(4, 3, FERRO[2]), (7, 2, AZUL[2]), (10, 3, FERRO[1]), (12, 4, AZUL[1]), (6, 4, FERRO[3])]:
+        elipse(im, x - 2, y, x + 1, y + 3, c)
+    px(im, 7, 2, AZUL[3])
+    contornar(im)
+    return im
+
+
+def pilha_pedras():
+    im = novo(16, 16)
+    for (x0, y0, x1, y1, c) in [(0, 8, 8, 15, PEDRA[1]), (6, 9, 15, 15, PEDRA[0]), (3, 4, 11, 11, PEDRA[2]), (8, 6, 13, 11, PEDRA[1])]:
+        elipse(im, x0, y0, x1, y1, c)
+    px(im, 5, 5, PEDRA[3]); px(im, 6, 5, PEDRA[3]); px(im, 9, 7, PEDRA[3]); px(im, 2, 10, PEDRA[2])
+    contornar(im)
+    return im
+
+
+def veio_azul(seed):
+    """Cristais azuis pequenos saindo do chão, perto das pedras azuis (brilham)."""
+    r = random.Random(seed)
+    im = novo(16, 16)
+    for k in range(r.randint(2, 3)):
+        x = r.randint(2, 11)
+        h = r.randint(6, 11)
+        base = 15
+        ImageDraw.Draw(im).polygon([(x, base), (x + 1, base - h), (x + 3, base)], fill=AZUL[1])
+        ImageDraw.Draw(im).line([(x + 1, base - h + 1), (x + 1, base - 1)], fill=AZUL[2])
+        px(im, x + 1, base - h, AZUL[3])
+    contornar(im)
+    return im
+
+
+def placa_mina():
+    im = novo(16, 16)
+    ret(im, 7, 7, 8, 15, MADEIRA[1])
+    ret(im, 1, 2, 14, 8, MADEIRA[2]); ret(im, 1, 2, 14, 2, MADEIRA[3])
+    # picareta desenhada na placa
+    ImageDraw.Draw(im).line([(5, 7), (10, 3)], fill=MADEIRA[0])
+    ImageDraw.Draw(im).line([(7, 3), (9, 3), (11, 5)], fill=FERRO[3])
+    contornar(im)
+    return im
+
+
+def gerar_mina():
+    salvar(trilho(), "mina_trilho_v")
+    salvar(trilho(True), "mina_trilho_h")
+    salvar(vagonete(), "mina_vagonete")
+    salvar(lanterna_mina(), "mina_lanterna")
+    salvar(caixote_minerio(), "mina_caixote")
+    salvar(pilha_pedras(), "mina_pilha")
+    for i in range(3):
+        salvar(veio_azul(70 + i), "mina_cristal_%d" % i)
+    salvar(placa_mina(), "mina_placa")
+
+
 # ------------------------------------------------------------------ cidade (prédios grandes)
 def telhado_telhas(im, x0, y0, x1, y1, cor):
     """Telhado em telhas com fileiras e brilho (preenche o retângulo)."""
@@ -1041,7 +1146,7 @@ def gerar_cidade():
 def gerar_previa():
     """Folha de contato para conferir a arte (ampliada 4x)."""
     nomes = sorted(f for f in os.listdir(RAIZ) if f.endswith(".png") and f not in ("previa.png",))
-    ims = [Image.open(os.path.join(RAIZ, n)) for n in nomes]
+    ims = [Image.open(os.path.join(RAIZ, n)).convert("RGBA") for n in nomes]
     larg = 1100
     x = y = 8
     alt_linha = 0
@@ -1064,6 +1169,7 @@ def gerar_previa():
 if __name__ == "__main__":
     gerar_chao()
     gerar_objetos()
+    gerar_mina()
     gerar_cidade()
     gerar_previa()
     print("ok", len(os.listdir(RAIZ)), "arquivos em", os.path.normpath(RAIZ))

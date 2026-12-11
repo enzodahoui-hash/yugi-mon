@@ -67,7 +67,14 @@
   "4": "porta do templo",
   "5": "barco a remo",
   "6": "redes e boias",
-  "7": "âncora"
+  "7": "âncora",
+  "o": "trilho (vertical)",
+  "y": "trilho (horizontal)",
+  "W": "vagonete de minério",
+  "p": "lanterna da mina",
+  "B": "caixote de minério",
+  "A": "pilha de pedras",
+  "e": "cristais do veio azul"
  },
  "especies_selvagens": [
   "brasalim",
@@ -393,6 +400,32 @@
   ]
  },
  "casas_trancadas": "A porta está trancada. Alguém lá dentro murmura: \"Volte mais tarde, aprendiz.\"",
+ "sprites": {
+  "o": [
+   "mina_trilho_v"
+  ],
+  "y": [
+   "mina_trilho_h"
+  ],
+  "W": [
+   "mina_vagonete"
+  ],
+  "p": [
+   "mina_lanterna"
+  ],
+  "B": [
+   "mina_caixote"
+  ],
+  "A": [
+   "mina_pilha"
+  ],
+  "e": [
+   "mina_cristal_0",
+   "mina_cristal_1",
+   "mina_cristal_2"
+  ]
+ },
+ "no_chao": "goye",
  "grade": [
   "PPTPPTPPTPTTTPTTTPPTTTTPPPTTPTPPPTTTTPPPPTTPPTPTTPTPTTTPPPPTTTPTPTPPTPPTTTTTTTTPPPPTPTTTPPTTPPTTTTTT",
   "TTTTTTPPPPTPPPPPPTPPPPPTTTTTTTPTPPTPTPTTPPPPPTPTTPPTTTTTTTTPPTTTPTTPTPTTPPPTTPTTTTTTTTTTPPTTTTTTPTPT",
@@ -434,23 +467,23 @@
   "PT.TPP...\"\"\"==\"....PPTP.......=..GGGGGGGG.........==..MMM..ZZZZZZ......~~...^^^^^^^^^^^^^^^^^^^^^TTT",
   "PT.PP...\"\"\"\"==..PTTT.PTP..P.P.=Y.GGGGGGGG..HHHH...==..MmM..ZZZZZZ......~~...^^gggggg11111111gggg^.PT",
   "PT.TTP.....\"==..PPPP.TPTTTTPP.=..GGGuuGGG..HHDH...==...=...ZZzzZZ......~~...^^gggggg11122111ggrg^.TT",
-  "TT.PPP..b.\"\"==..TPPPPPTPPTPTT.=.....==.N.....=.hh.==hh.========........~~...^^ggwgggggggggggggvg^.TT",
-  "TT.PTT....\".==PTTPPTPTTPPTPPP.=.....==N......S...l==l..=O=.............~~...^^gggggggggggrwggggg^.PT",
-  "PT..PT......==PPPPTPPT.PTPPPT.=CCCC.==......l::::::::::::l.............~~...^^ggggggr8gggggggggg^.TT",
-  "PP..TP......==TPTP.TP.T.PP.PP.=CCdC.==......:::UU::::UU:::.IIII........~~...^^ggggggggggggg8gggg^TPT",
-  "PT.PPP......==P.PTTTP..T.TT...=..=..==.kl...::::::::::::::.IIiI.............^^sgggwggggggggggggg^PPT",
-  "TT.PT.......==.TP.TT.TPTTP..s.=..=..==....s.::n::::::::n::...=.N.....s......ggggggggggggwgggggXX^PTT",
-  "PP.PP===============N=======================::::::FF::::::==================ggggggggggggggggggXX^PTP",
-  "TT.T.=======================================::::::FF::::::==================gggggggggggggggggggg^PPT",
-  "PT..........==TT.PPPPTPT..\"\"\".Y...........q.::n:N::::::n::..l...............^^gggggggggggggggggg^PTP",
-  "PTPT........==PP..TPTP......................k::::::N:::::k.NN...............^^gggggggggggggggwgg^PTT",
+  "TT.PPP..b.\"\"==..TPPPPPTPPTPTT.=.....==.N.....=.hh.==hh.========........~~...^^ggwggpggBggoggpgvg^.TT",
+  "TT.PTT....\".==PTTPPTPTTPPTPPP.=.....==N......S...l==l..=O=.............~~...^^gggggggegggowggggg^.PT",
+  "PT..PT......==PPPPTPPT.PTPPPT.=CCCC.==......l::::::::::::l.............~~...^^ggggggr8gggoggeggg^.TT",
+  "PP..TP......==TPTP.TP.T.PP.PP.=CCdC.==......:::UU::::UU:::.IIII........~~...^^ggAgggegeggWg8gggg^TPT",
+  "PT.PPP......==P.PTTTP..T.TT...=..=..==.kl...::::::::::::::.IIiI.............^^sgggwggggggoeggBgg^PPT",
+  "TT.PT.......==.TP.TT.TPTTP..s.=..=..==....s.::n::::::::n::...=.N.....s......ggggggggggggwoggggXX^PTT",
+  "PP.PP===============N=======================::::::FF::::::==================gggggggggggggoggggXX^PTP",
+  "TT.T.=======================================::::::FF::::::==================gggpgggggggggogggggg^PPT",
+  "PT..........==TT.PPPPTPT..\"\"\".Y...........q.::n:N::::::n::..l...............^^gggggggggggoyyyyyg^PTP",
+  "PTPT........==PP..TPTP......................k::::::N:::::k.NN...............^^gggggggggggggggwgB^PTT",
   "PTTP........==.PPPP.P...\"\"..b....JJJJJJ.....:KKKK::::KKKK:.......T..........^^ggggggggvggggggggg^TPT",
   "PTPT........==TPPP.TP..\"\".\"...Y..JJJJJJ.....l::::::::::::l..................^^gggggggggggrgggggg^TTP",
-  "TTPT........==...................JJjjJJ...........==...........k....Y.......^^ggwggggggggggggggg^TTT",
+  "TTPT........==...................JJjjJJ...........==...........k....Y.......^^ggwggggggggggggggA^TTT",
   "TPTP,,.,.,..==.,,..,,,Y.,,,........=================......VVVVVVVVVV........^^ggggggggggggggvggg^TPP",
   "PPPP.,..,.,.==.,...,,,...\"\".......................==..N...VVVVVVVVVV........^^gggggggggggggggggg^PTT",
   "TTPP.Y..,...==..,,,.,...\"\"\"\",.....................==......VVVVVVVVVV........^^grgggggwgggggggggg^PPT",
-  "TTPP,..,,,..==.,..,,,.,\"\"\"\"\"\".ffffffff............==......VVVVaaVVVV........^^ggggggggggrggggggg^TTP",
+  "TTPP,..,,,..==.,..,,,.,\"\"\"\"\"\".ffffffff............==......VVVVaaVVVV........^^Agggggggggrggggggg^TTP",
   "PPTT.,.,..,,==.,,,.,..\"\"\"\"\"\"\".f,,,,,,f..IIII......==============.N..........^^gggrgggggggggwgggg^TPP",
   "PTPT,.,...,,==,,,,b..\"\"\"\"\"\"\"\".f,,,,,,...IIiI......==................Y.......^^gwggggrggrgggggggg^TTT",
   "PTTP.,.,,...==.,..,.\"\"\"\"\"\"\"\"\".f,,,,,,f....==========........................^^gggggvggggggggrgrg^TTT",

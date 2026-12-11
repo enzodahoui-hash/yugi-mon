@@ -25,6 +25,7 @@ func _initialize() -> void:
 	cena = load("res://scenes/mundo.tscn").instantiate()
 	cena.jogador = Jogador.novo("Teste", "fogo", rng)
 	cena.jogador.nivel = 12
+	cena.entrada_real = false  # ignora teclado e mouse reais durante o teste
 	root.add_child(cena)
 	for i in 20: await process_frame
 	for i in 60:

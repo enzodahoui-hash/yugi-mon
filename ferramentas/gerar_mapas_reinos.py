@@ -523,7 +523,7 @@ def main():
     for tema, cfg in REINOS.items():
         mapa = gerar(tema, cfg)
         caminho = os.path.join(SAIDA, "%s.json" % mapa["id"])
-        json.dump(mapa, open(caminho, "w"), ensure_ascii=False, indent=1)
+        json.dump(mapa, open(caminho, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("%s: %d casas, %d NPCs" % (mapa["id"], sum(l.count("d") for l in mapa["grade"]), len(mapa["npcs"])))
 
 

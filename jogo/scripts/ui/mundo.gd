@@ -24,6 +24,17 @@ var camera := Vector2.ZERO
 const AUTOSALVAR_A_CADA := 120.0  # segundos explorando
 var _tempo_autosave := 0.0
 var aviso_salvando: Label
+## Os testes com janela desligam o teclado e o mouse reais (o dono pode estar usando o PC).
+var entrada_real := true
+## Mineração: 3 golpes de picareta por batida; impacto solta faíscas, lascas e poeira.
+const GOLPES_POR_BATIDA := 3
+const COR_PEDRA := {"branca": Color("#e8e4f0"), "verde": Color("#6fd08a"), "azul": Color("#5ab4ff"),
+	"vermelha": Color("#ff6a5a"), "amarela": Color("#ffd65a")}
+var _fx_mina: Array = []        # partículas {p, v, vida, max, cor, tam, tipo}
+var _textos_mina: Array = []    # textos flutuando {p, txt, cor, vida, grande}
+var _fase_golpe_ant := 0.0
+var _tremor_pedra := 0.0
+var _tique := 0.0
 var revelado := PackedByteArray()
 var pedras := {}  # "x,y" -> PedraMineracao
 var minerando := Vector2i(-1, -1)
@@ -214,6 +225,8 @@ func _tipo_pedra(letra: String) -> String:
 		return "azul"
 	var etapa := Campanha.ordem_reinos(jogador.elemento_inicial).find(mapa.reino) + 1
 	var escada := ["verde", "azul", "azul", "vermelha", "vermelha", "amarela", "amarela"]
+	if etapa == 1 and letra == "9":
+		return "azul"  # a 1ª capital da campanha já tem verde E azul
 	var deslocamento: int = {"8": 0, "9": 1, "0": 2}[letra]
 	return escada[clampi(etapa - 1 + deslocamento - 1, 0, 6)] if etapa > 0 else "verde"
 
@@ -357,13 +370,13 @@ func _montar_objetos() -> void:
 			elif simples.has(t):
 				var lista: Array = simples[t]
 				var h2 := absi(hash(c * 31))
-				_add_sprite(lista[h2 % lista.size()], Rect2i(c, Vector2i.ONE), t, c, t == "e")
+				_add_sprite(lista[h2 % lista.size()], Rect2i(c, Vector2i.ONE), t, c, t == "e" or (mapa.exterior and t in mapa.no_chao))
 				if t == "l":
 					_luzes.append({"p": (Vector2(c) + Vector2(0.5, -0.6)) * T, "r": T * 1.6, "cor": Color(1, 0.85, 0.45, 0.22)})
 				if t == "c":
 					_luzes.append({"p": (Vector2(c) + Vector2(0.5, 0.2)) * T, "r": T * 1.8, "cor": Color(0.7, 0.6, 1.0, 0.25)})
 				var nome_obj: String = lista[h2 % lista.size()]
-				if nome_obj.begins_with("obj_"):
+				if nome_obj.begins_with("obj_") or nome_obj.begins_with("mina_"):
 					for chave in LUZ_OBJ:
 						if chave in nome_obj:
 							_luzes.append({"p": (Vector2(c) + Vector2(0.5, 0.1)) * T, "r": T * 1.7, "cor": LUZ_OBJ[chave]})
@@ -681,6 +694,9 @@ func _process(dt: float) -> void:
 		if _tempo_autosave >= AUTOSALVAR_A_CADA:
 			_autosalvar()
 	pos_vis = pos_vis.move_toward(Vector2(pos), dt / PASSO)
+	_tique = maxf(0.0, _tique - dt)
+	_tremor_pedra = maxf(0.0, _tremor_pedra - dt)
+	_avancar_fx_mina(dt)
 	_atualizar_camera()
 	# companheiro segue um pouco atrás e de lado, sem cobrir o mago
 	var lado := Vector2(0.8, 0.15) if direcao.y != 0 else Vector2(0, 0.1)
@@ -707,6 +723,8 @@ func _atualizar_camera() -> void:
 		else:
 			alvo[eixo] = clampf(alvo[eixo], 0, mundo_px[eixo] - tela[eixo])
 	camera = alvo.round()
+	if _tique > 0.0:
+		camera += Vector2(randf_range(-2, 2), randf_range(-1, 1)).round()
 
 
 func _processar_movimento(dt: float) -> void:
@@ -722,6 +740,8 @@ func _processar_movimento(dt: float) -> void:
 		d = Vector2i.LEFT
 	elif Input.is_action_pressed("ui_right") or Input.is_physical_key_pressed(KEY_D):
 		d = Vector2i.RIGHT
+	if not entrada_real:
+		d = Vector2i.ZERO
 	if d != Vector2i.ZERO:
 		caminho.clear()
 		_alvo_interacao = Vector2i(-1, -1)
@@ -792,7 +812,7 @@ func _revelar() -> void:
 
 
 func _unhandled_input(ev: InputEvent) -> void:
-	if bloqueado:
+	if bloqueado or not entrada_real:
 		return
 	if ev is InputEventKey and ev.pressed and not ev.echo:
 		match ev.physical_keycode:
@@ -807,6 +827,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 
 
 func _clique_mundo(ev: InputEvent) -> void:
+	if not entrada_real:
+		return
 	if bloqueado:
 		return
 	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
@@ -938,6 +960,10 @@ func _processar_mineracao(dt: float) -> void:
 	painel_mina.visible = true
 	var dur := PedraMineracao.duracao_batida(int(jogador.atributos.vigor))
 	_progresso_batida += dt / dur
+	var fase := fmod(_progresso_batida * GOLPES_POR_BATIDA, 1.0)
+	if _fase_golpe_ant < IMPACTO_GOLPE and fase >= IMPACTO_GOLPE:
+		_impacto_mina(minerando, p.tipo)
+	_fase_golpe_ant = fase
 	barra_mina.value = _progresso_batida
 	barra_mina_lbl.text = "Minerando %s… %d s   (%d/%d)   ·   ande para parar" % [p.dados().nome, ceili((1.0 - _progresso_batida) * dur), p.batidas_restantes, int(p.dados().batidas)]
 	if _progresso_batida >= 1.0:
@@ -949,9 +975,15 @@ func _processar_mineracao(dt: float) -> void:
 		jogador.inventario.aco_negro += int(r.aco)
 		jogador.diario.aco_total += int(r.aco)
 		jogador.diario.batidas_mineracao += 1
-		_toast("+%d Aço Negro" % int(r.aco), Color("#9fe3ff"))
+		var topo := Vector2(minerando) * T + Vector2(T / 2.0, -T * 0.4)
+		_textos_mina.append({"p": topo, "txt": "+%d Aço Negro" % int(r.aco), "cor": Color("#9fe3ff"), "vida": 1.4, "grande": false})
+		var k := 0
 		for it in r.itens:
 			jogador.inventario.adicionar(it, int(r.itens[it]))
+			k += 1
+			# drop raro: texto dourado maior e estouro de brilho
+			_textos_mina.append({"p": topo - Vector2(0, 26 * k), "txt": "★ %s" % _nome_item(it), "cor": Tema.OURO, "vida": 2.2, "grande": true})
+			_estouro_mina(Vector2(minerando) * T + Vector2(T, T) / 2, Tema.OURO, 26, "brilho")
 			_toast("Encontrou: %s" % _nome_item(it), Tema.OURO)
 		for id in Missoes.registrar(jogador, "minerar_batidas"):
 			_toast("Missão pronta: %s. Fale com Ozne!" % Missoes.def(id).titulo, Tema.BOM)
@@ -959,6 +991,90 @@ func _processar_mineracao(dt: float) -> void:
 			_toast("A pedra se esgotou.", Tema.TEXTO_SUAVE)
 			minerando = Vector2i(-1, -1)
 		_atualizar_hud()
+
+
+## Momento em que a picareta acerta a pedra (fração do golpe).
+const IMPACTO_GOLPE := 0.78
+
+
+func _impacto_mina(cel: Vector2i, tipo: String) -> void:
+	var cor: Color = COR_PEDRA.get(tipo, Color.WHITE)
+	var ponto := Vector2(cel) * T + Vector2(T / 2.0, T * 0.55) - Vector2(cel - pos) * T * 0.3
+	_estouro_mina(ponto, Color("#fff6c8"), 9, "faisca")
+	_estouro_mina(ponto, cor, 7, "lasca")
+	_estouro_mina(ponto + Vector2(0, T * 0.35), Color(0.85, 0.8, 0.72, 0.6), 4, "poeira")
+	_tremor_pedra = 0.16
+	_tique = 0.06
+
+
+func _estouro_mina(ponto: Vector2, cor: Color, n: int, tipo: String) -> void:
+	for i in n:
+		var ang := rng.randf_range(-PI * 0.95, -PI * 0.05)
+		var vel := rng.randf_range(80, 220)
+		var d := {"p": ponto, "v": Vector2(cos(ang), sin(ang)) * vel, "vida": 0.0, "cor": cor, "tipo": tipo,
+			"max": rng.randf_range(0.3, 0.55), "tam": rng.randf_range(3, 6)}
+		match tipo:
+			"lasca":
+				d.max = rng.randf_range(0.5, 0.8)
+				d.tam = rng.randf_range(4, 8)
+			"poeira":
+				d.v = Vector2(rng.randf_range(-60, 60), rng.randf_range(-30, -10))
+				d.max = rng.randf_range(0.5, 0.8)
+				d.tam = rng.randf_range(8, 14)
+			"brilho":
+				d.v *= 1.4
+				d.max = rng.randf_range(0.7, 1.1)
+		_fx_mina.append(d)
+
+
+func _avancar_fx_mina(dt: float) -> void:
+	for i in range(_fx_mina.size() - 1, -1, -1):
+		var f: Dictionary = _fx_mina[i]
+		f.vida += dt
+		if f.vida >= f.max:
+			_fx_mina.remove_at(i)
+			continue
+		if f.tipo != "poeira":
+			f.v.y += 700.0 * dt if f.tipo == "lasca" else 300.0 * dt
+		f.p += f.v * dt
+	for i in range(_textos_mina.size() - 1, -1, -1):
+		var t: Dictionary = _textos_mina[i]
+		t.vida -= dt
+		t.p.y -= 34.0 * dt
+		if t.vida <= 0.0:
+			_textos_mina.remove_at(i)
+
+
+func _desenhar_fx_mina(c: Control) -> void:
+	for f in _fx_mina:
+		var u: float = f.vida / f.max
+		var p: Vector2 = (f.p - camera).round()
+		var col: Color = f.cor
+		match f.tipo:
+			"faisca":
+				col.a = 1.0 - u
+				c.draw_rect(Rect2(p - Vector2(f.tam, 1.5), Vector2(f.tam * 2, 3)), col)
+				c.draw_rect(Rect2(p - Vector2(1.5, f.tam), Vector2(3, f.tam * 2)), col)
+			"lasca":
+				col.a = 1.0 - u * u
+				c.draw_rect(Rect2(p - Vector2(f.tam, f.tam) / 2, Vector2(f.tam, f.tam)), col.darkened(0.35))
+				c.draw_rect(Rect2(p - Vector2(f.tam, f.tam) / 2, Vector2(f.tam - 2, f.tam - 2)), col)
+			"poeira":
+				col.a = 0.5 * (1.0 - u)
+				c.draw_circle(p, f.tam * (0.6 + u), col)
+			"brilho":
+				col.a = 1.0 - u
+				c.draw_circle(p, f.tam * 1.6, Color(col, col.a * 0.3))
+				c.draw_rect(Rect2(p - Vector2(f.tam, 1.5), Vector2(f.tam * 2, 3)), col)
+				c.draw_rect(Rect2(p - Vector2(1.5, f.tam), Vector2(3, f.tam * 2)), col)
+	var fonte := ThemeDB.fallback_font
+	for t in _textos_mina:
+		var a := clampf(t.vida / 0.5, 0.0, 1.0)
+		var tam := 24 if t.grande else 19
+		var largura := fonte.get_string_size(t.txt, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x
+		var p: Vector2 = (t.p - camera - Vector2(largura / 2, 0)).round()
+		c.draw_string_outline(fonte, p, t.txt, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, 6, Color(0.1, 0.05, 0.15, a))
+		c.draw_string(fonte, p, t.txt, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, Color(t.cor, a))
 
 
 func _coletar(c: Vector2i) -> void:
@@ -1137,7 +1253,7 @@ func _esperar_avanco() -> void:
 
 
 func _input(ev: InputEvent) -> void:
-	if not bloqueado or camada_modal.get_child_count() == 0:
+	if not entrada_real or not bloqueado or camada_modal.get_child_count() == 0:
 		return
 	var avancar := false
 	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
@@ -1665,12 +1781,24 @@ func _desenhar_pedra(c: Control, cel: Vector2i) -> void:
 		_desenhar_sprite_cel(c, "rocha", cel, Color(0.6, 0.6, 0.68, 0.9))
 		return
 	var tremor := Vector2.ZERO
-	if cel == minerando and fmod(_progresso_batida * 10.0, 1.0) < 0.15:
-		tremor = Vector2(rng.randf_range(-2, 2), 0)
+	if cel == minerando and _tremor_pedra > 0.0:
+		tremor = Vector2(rng.randf_range(-3, 3), rng.randf_range(-1, 1)).round()
 	var tex := _textura(nome)
-	var tam := Vector2(tex.get_size()) * ESC
+	# a pedra perde tamanho e racha conforme as batidas acabam
+	var resta := 1.0
+	if p:
+		resta = clampf(float(p.batidas_restantes) / maxf(1.0, float(p.dados().batidas)), 0.0, 1.0)
+	var tam := (Vector2(tex.get_size()) * ESC * (0.8 + 0.2 * resta)).round()
 	var pp := Vector2(cel.x * T + (T - tam.x) / 2.0, (cel.y + 1) * T - tam.y) - camera + tremor
 	c.draw_texture_rect(tex, Rect2(pp, tam), false)
+	if resta < 0.75:
+		var h := absi(hash(cel))
+		var rachas := 1 + int((0.75 - resta) * 6.0)
+		for k in mini(rachas, 4):
+			var a := pp + tam * Vector2(0.3 + ((h >> (k * 3)) % 5) * 0.1, 0.25 + k * 0.12)
+			var b := a + Vector2(((h >> (k * 2)) % 3 - 1) * 6, 8)
+			c.draw_line(a, b, Color(0.12, 0.08, 0.16, 0.8), 2)
+			c.draw_line(b, b + Vector2(4, 6), Color(0.12, 0.08, 0.16, 0.8), 2)
 	# brilho periódico
 	if fmod(_t + absi(hash(cel)) % 100 * 0.03, 2.4) < 0.2:
 		var s := pp + Vector2(tam.x * 0.4, tam.y * 0.25)
@@ -1678,7 +1806,8 @@ func _desenhar_pedra(c: Control, cel: Vector2i) -> void:
 		c.draw_line(s - Vector2(0, 6), s + Vector2(0, 6), Color.WHITE, 2)
 
 
-func _desenhar_pessoa(c: Control, nome: String, cel_vis: Vector2, linha: int, quadro: int, sombra := true) -> void:
+func _desenhar_pessoa(c: Control, nome: String, cel_vis: Vector2, linha: int, quadro: int, sombra := true,
+		desloc := Vector2.ZERO, escala := Vector2.ONE) -> void:
 	var tex := _textura(nome)
 	if tex == null:
 		return
@@ -1690,8 +1819,8 @@ func _desenhar_pessoa(c: Control, nome: String, cel_vis: Vector2, linha: int, qu
 	# (16x24 nos sprites antigos, 24x36 nos personagens processados do ChatGPT)
 	var q := Vector2(tex.get_width() / 3.0, tex.get_height() / 4.0)
 	var esc := roundf(24.0 * ESC / q.y)  # sempre ~72 px de altura, com pixels inteiros
-	var tam := q * esc
-	var dest := Rect2(base + Vector2((T - tam.x) / 2.0, T - tam.y + 2), tam)
+	var tam := (q * esc * escala).round()
+	var dest := Rect2((base + desloc + Vector2((T - tam.x) / 2.0, T - tam.y + 2)).round(), tam)
 	c.draw_texture_rect_region(tex, dest, Rect2(Vector2(quadro, linha) * q, q))
 
 
@@ -1712,15 +1841,58 @@ func _desenhar_jogador(c: Control) -> void:
 	var chave := "%s#%d" % [spr, jogador.tom_pele]
 	if not _tex.has(chave):
 		_tex[chave] = Pele.textura(ARTE + spr + ".png", jogador.tom_pele)
-	_desenhar_pessoa(c, chave if _tex[chave] else "mago", pos_vis, linha, quadro)
-	if minerando != Vector2i(-1, -1):
-		# picareta balançando
-		var centro := pos_vis * T - camera + Vector2(T * 0.5, T * 0.2)
-		var a := -0.9 + absf(sin(_progresso_batida * PI * 6.0)) * 1.4
-		var dirv := Vector2(minerando - pos).normalized()
-		var ponta := centro + dirv * 22 + Vector2(cos(a), sin(a)) * 18
-		c.draw_line(centro, ponta, Color("#7a5232"), 4)
-		c.draw_line(ponta - Vector2(8, 4), ponta + Vector2(8, -4), Color("#9aa0b0"), 4)
+	if minerando == Vector2i(-1, -1):
+		_desenhar_pessoa(c, chave if _tex[chave] else "mago", pos_vis, linha, quadro)
+		return
+	# minerando: corpo inclina para trás ao erguer e para a frente ao bater (squash and stretch)
+	var dirv := Vector2(minerando - pos).normalized()
+	var fase := fmod(_progresso_batida * GOLPES_POR_BATIDA, 1.0)
+	var ergue := _curva_golpe(fase)  # 1 = picareta no alto, 0 = batendo
+	var incl := -dirv * ergue * 4.0 + dirv * (1.0 - ergue) * 3.0
+	var esc := Vector2(1.0 - 0.04 * ergue, 1.0 + 0.05 * ergue) if ergue > 0.3 else Vector2(1.06, 0.93)
+	var desenhar_picareta := func():
+		_desenhar_picareta(c, dirv, ergue, fase)
+	if direcao == Vector2i.UP:
+		desenhar_picareta.call()  # de costas: a picareta fica atrás do corpo
+	_desenhar_pessoa(c, chave if _tex[chave] else "mago", pos_vis, linha, 0, true, incl, esc)
+	if direcao != Vector2i.UP:
+		desenhar_picareta.call()
+
+
+## 0..IMPACTO: erguer devagar (com easing) e descer rápido; depois do impacto, voltar.
+func _curva_golpe(fase: float) -> float:
+	var subida := 0.6
+	if fase < subida:
+		return ease(fase / subida, 0.5)
+	if fase < IMPACTO_GOLPE:
+		return 1.0 - ease((fase - subida) / (IMPACTO_GOLPE - subida), 2.6)
+	return 0.25 * ((fase - IMPACTO_GOLPE) / (1.0 - IMPACTO_GOLPE))
+
+
+func _desenhar_picareta(c: Control, dirv: Vector2, ergue: float, fase: float) -> void:
+	var lado := 1.0 if dirv.x >= 0 else -1.0
+	if dirv.x == 0:
+		lado = 1.0
+	var maos := pos_vis * T - camera + Vector2(T * 0.5, T * 0.15) + dirv * 6
+	# ângulo do cabo: no alto aponta para trás e para cima; batendo aponta para a pedra
+	var a_bate := dirv.angle() + 0.35 * lado
+	var a_alto := a_bate - 2.3 * lado
+	var ang := lerp_angle(a_bate, a_alto, ergue)
+	var comp := 30.0
+	var cabeca := maos + Vector2.from_angle(ang) * comp
+	# rastro de movimento na descida
+	if fase > 0.6 and fase < IMPACTO_GOLPE + 0.06:
+		for k in range(1, 5):
+			var ak := lerp_angle(a_bate, a_alto, minf(1.0, ergue + k * 0.12))
+			var pk := maos + Vector2.from_angle(ak) * comp
+			c.draw_line(cabeca, pk, Color(1, 1, 1, 0.35 - k * 0.07), 10 - k * 2)
+	c.draw_line(maos, cabeca, Color("#3a2418"), 6)
+	c.draw_line(maos, cabeca, Color("#8a5a32"), 3)
+	var perp := Vector2.from_angle(ang + PI / 2)
+	var ponta_a := cabeca + perp * 11 + Vector2.from_angle(ang) * 3
+	var ponta_b := cabeca - perp * 11 + Vector2.from_angle(ang) * 3
+	c.draw_polyline(PackedVector2Array([ponta_a, cabeca + Vector2.from_angle(ang) * 6, ponta_b]), Color("#2a2a36"), 7)
+	c.draw_polyline(PackedVector2Array([ponta_a, cabeca + Vector2.from_angle(ang) * 6, ponta_b]), Color("#b8c0d0"), 3)
 
 
 func _balao(c: Control, p: Vector2, txt: String) -> void:
@@ -1741,6 +1913,23 @@ func _desenhar_efeitos() -> void:
 		var pulso := 1.0 + sin(_t * 2.0 + p.x * 0.01) * 0.05
 		for i in 4:
 			c.draw_circle(p, l.r * pulso * (1.0 - i * 0.22), Color(l.cor, l.cor.a * 0.45))
+	# brilho especial nas pedras melhores (azul em diante): o jogador sente que vale mais
+	for k in pedras:
+		var pd: PedraMineracao = pedras[k]
+		if pd.tipo in ["branca", "verde"] or pd.esgotada():
+			continue
+		var pk: PackedStringArray = String(k).split(",")
+		var pc := Vector2(int(pk[0]), int(pk[1])) * T + Vector2(T / 2.0, T * 0.4) - camera
+		if pc.x < -80 or pc.y < -80 or pc.x > size.x + 80 or pc.y > size.y + 80:
+			continue
+		var cor_p: Color = COR_PEDRA.get(pd.tipo, Color.WHITE)
+		var pulso_p := 0.75 + 0.25 * sin(_t * 2.4 + pc.x * 0.05)
+		for i in 3:
+			c.draw_circle(pc, (46.0 - i * 12.0) * pulso_p, Color(cor_p, 0.1 + i * 0.05))
+		var cint := pc + Vector2(sin(_t * 1.7 + pc.y) * 12, -10 + cos(_t * 2.1) * 6)
+		c.draw_rect(Rect2(cint - Vector2(5, 1), Vector2(10, 2)), Color(1, 1, 1, 0.8 * pulso_p))
+		c.draw_rect(Rect2(cint - Vector2(1, 5), Vector2(2, 10)), Color(1, 1, 1, 0.8 * pulso_p))
+	_desenhar_fx_mina(c)
 	if mapa.exterior:
 		# borboletas
 		for b in _borboletas:

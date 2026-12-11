@@ -31,6 +31,8 @@ LEGENDA = {
     "E": "Academia Arcana", "x": "porta da Academia", "1": "Entrada das Minas", "2": "boca da mina",
     "3": "Templo em ruínas", "4": "porta do templo",
     "5": "barco a remo", "6": "redes e boias", "7": "âncora",
+    "o": "trilho (vertical)", "y": "trilho (horizontal)", "W": "vagonete de minério", "p": "lanterna da mina",
+    "B": "caixote de minério", "A": "pilha de pedras", "e": "cristais do veio azul",
 }
 
 
@@ -270,6 +272,21 @@ area(59, 26, 60, 26, "=")
 area(52, 26, 58, 26, "=")
 # Entrada das Minas no paredão norte da pedreira (sprite 8x6 tiles)
 predio(84, 38, 8, 2, "1", [(87, 39), (88, 39)])
+# área de mineração: trilhos saindo da mina, vagonete, lanternas, caixotes de minério,
+# pilhas de pedras e o "veio azul" (cristais brilhando perto das pedras azuis)
+for y in range(40, 49):
+    put(89, y, "o", so_em="gr")
+for x in range(90, 95):
+    put(x, 48, "y", so_em="gr")
+put(89, 43, "W", so_em="go")
+for (x, y) in [(83, 40), (92, 40), (79, 47)]:
+    put(x, y, "p", so_em="g")
+for (x, y) in [(86, 40), (93, 44), (95, 49)]:
+    put(x, y, "B", so_em="g")
+for (x, y) in [(80, 43), (95, 52), (78, 56)]:
+    put(x, y, "A", so_em="g")
+for (x, y) in [(84, 43), (86, 43), (92, 42), (90, 44), (85, 41)]:
+    put(x, y, "e", so_em="g")
 # Templo em ruínas no meio das Ruínas Antigas (sprite 8x7 tiles)
 limpar(41, 4, 48, 11, ":")
 predio(41, 10, 8, 2, "3", [(44, 11), (45, 11)])
@@ -383,9 +400,13 @@ mapa = {
         "4": ["O templo está em silêncio. No altar, um cristal roxo pulsa fraco quando você se aproxima...", "Por um instante, você jura ouvir a voz de Ozne."]
     },
     "casas_trancadas": "A porta está trancada. Alguém lá dentro murmura: \"Volte mais tarde, aprendiz.\"",
+    # objetos da área de mineração (letra -> sprites); trilhos e cristais ficam no chão
+    "sprites": {"o": ["mina_trilho_v"], "y": ["mina_trilho_h"], "W": ["mina_vagonete"], "p": ["mina_lanterna"],
+                "B": ["mina_caixote"], "A": ["mina_pilha"], "e": ["mina_cristal_0", "mina_cristal_1", "mina_cristal_2"]},
+    "no_chao": "goye",
     "grade": grade,
 }
-json.dump(mapa, open(os.path.join(SAIDA, "reino_inicial.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(mapa, open(os.path.join(SAIDA, "reino_inicial.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 # ------------------------------------------------------------------ interior da casa
 CASA = [
@@ -416,5 +437,5 @@ casa_mapa = {
     "portas": {"6,8": {"mapa": "reino_inicial", "x": 45, "y": 40}},
     "grade": CASA,
 }
-json.dump(casa_mapa, open(os.path.join(SAIDA, "casa_jogador.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(casa_mapa, open(os.path.join(SAIDA, "casa_jogador.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("\n".join(grade))

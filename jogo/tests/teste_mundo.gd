@@ -14,6 +14,7 @@ func _initialize() -> void:
 	cena = load("res://scenes/mundo.tscn").instantiate()
 	cena.jogador = Jogador.novo("Teste", "fogo", rng)
 	cena.jogador.tom_pele = 4
+	cena.entrada_real = false  # ignora teclado e mouse reais durante o teste
 	root.add_child(cena)
 	for i in 30: await process_frame
 	await _print("mundo_ozne")
@@ -96,18 +97,33 @@ func _initialize() -> void:
 
 	# mineração: procura a pedra mais próxima e minera 2 batidas
 	var alvo := Vector2i(-1, -1)
-	for k in cena.pedras:
+	for k in cena.pedras:  # prefere uma pedra azul (pedreira), para mostrar o brilho especial
 		var p: PackedStringArray = String(k).split(",")
-		alvo = Vector2i(int(p[0]), int(p[1]))
-		break
+		if alvo == Vector2i(-1, -1) or cena.pedras[k].tipo == "azul":
+			alvo = Vector2i(int(p[0]), int(p[1]))
+	# o mago fica ao lado da pedra, virado para ela (como no jogo)
+	cena.pos = alvo + Vector2i.LEFT
+	cena.pos_vis = Vector2(cena.pos)
+	cena.direcao = Vector2i.RIGHT
+	cena._revelar()
 	cena.minerando = alvo
 	var aco0: int = cena.jogador.inventario.aco_negro
+	var lugar: Vector2i = cena.pos
 	for i in 2400:
 		await process_frame
+		_manter_minerando(lugar, alvo)
 		if cena.jogador.inventario.aco_negro >= aco0 + 2:
 			break
 	print("aço depois: ", cena.jogador.inventario.aco_negro)
 	assert(cena.jogador.inventario.aco_negro > aco0, "mineração não rendeu aço")
+	# print logo depois de uma picaretada (faíscas, lascas e poeira no ar)
+	for i in 600:
+		await process_frame
+		_manter_minerando(lugar, alvo)
+		var fase: float = fmod(cena._progresso_batida * cena.GOLPES_POR_BATIDA, 1.0)
+		if fase > cena.IMPACTO_GOLPE + 0.02 and fase < cena.IMPACTO_GOLPE + 0.06:
+			break
+	assert(not cena._fx_mina.is_empty(), "a picaretada deveria soltar faíscas e lascas")
 	await _print("mundo_minerando")
 	cena.minerando = Vector2i(-1, -1)
 
@@ -170,6 +186,7 @@ func _initialize() -> void:
 	await process_frame
 	var cena2: Control = load("res://scenes/mundo.tscn").instantiate()
 	cena2.jogador = recarregado
+	cena2.entrada_real = false
 	root.add_child(cena2)
 	assert(cena2.camera != Vector2.ZERO, "câmera ficou no canto do mapa ao entrar")
 	var na_tela: Vector2 = Vector2(cena2.pos) * cena2.T - cena2.camera
@@ -179,6 +196,17 @@ func _initialize() -> void:
 	cena = cena2
 	print("MUNDO OK")
 	quit()
+
+
+## Com janela, o jogo recebe o mouse e o teclado reais do PC: se algo tirar o mago do lugar,
+## ele volta para a pedra (o teste é da mineração, não do movimento).
+func _manter_minerando(lugar: Vector2i, alvo: Vector2i) -> void:
+	cena.caminho.clear()
+	if cena.minerando != alvo or cena.pos != lugar:
+		cena.pos = lugar
+		cena.pos_vis = Vector2(lugar)
+		cena.direcao = Vector2i.RIGHT
+		cena.minerando = alvo
 
 
 func _print(nome: String) -> void:

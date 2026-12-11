@@ -123,7 +123,7 @@ func especies_em(c: Vector2i) -> Array:
 ## Chão que fica embaixo de um objeto (para desenhar o tile certo).
 func chao_de(c: Vector2i) -> String:
 	var t := tile(c)
-	if t in CHAO:
+	if t in CHAO and not (exterior and t in "Wje"):  # W, j, e só são piso no interior
 		return t
 	if not exterior:
 		return "."
