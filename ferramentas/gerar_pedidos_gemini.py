@@ -491,6 +491,7 @@ def gerar_html(secoes):
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Novas espécies e personagens: pedidos para o Gemini</title>
+<meta name="claude:search" content="Lista de pedidos de arte para gerar no Gemini: novas criaturas inspiradas na fauna real, lendárias, uma classe de dragões e personagens do jogo. Cada pedido tem botão de copiar, caixa de feito e barra de progresso, separados em abas por elemento.">
 <style>
 :root{{--fundo:#16131f;--cartao:#221d30;--texto:#eee8ff;--suave:#b7add0;--ouro:#f2c14e}}
 *{{box-sizing:border-box}}
