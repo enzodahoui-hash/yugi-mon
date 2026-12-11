@@ -1,0 +1,1864 @@
+{
+ "_comentario": "Expansão de golpes: ver golpes-expansao.md. Formato igual ao de jogo/data/golpes.json.",
+ "estados_novos": {
+  "encharcado": {
+   "nome": "Encharcado",
+   "texto": "Recebe +25% de dano de Neve e de golpes de choque; −10% de velocidade.",
+   "visual": "gotas pingando"
+  },
+  "enraizado": {
+   "nome": "Enraizado",
+   "texto": "Não pode ser trocado e perde a esquiva; −20% de velocidade.",
+   "visual": "raízes nos pés"
+  },
+  "sangramento": {
+   "nome": "Sangramento",
+   "texto": "Perde 5% do HP por turno; dobra se usar golpe corpo a corpo.",
+   "visual": "marcas vermelhas"
+  },
+  "paralisia": {
+   "nome": "Paralisia",
+   "texto": "25% de chance de perder a ação no turno.",
+   "visual": "faíscas amarelas"
+  },
+  "sono": {
+   "nome": "Sono",
+   "texto": "Perde as ações até levar dano ou passar 2 turnos.",
+   "visual": "Zzz flutuando"
+  },
+  "confusao": {
+   "nome": "Confusão",
+   "texto": "30% de chance de acertar a si mesmo com metade do poder.",
+   "visual": "estrelinhas girando"
+  },
+  "medo": {
+   "nome": "Medo",
+   "texto": "ATK −25% e não usa golpes de carga.",
+   "visual": "gota de suor e tremor"
+  },
+  "marcado": {
+   "nome": "Marcado",
+   "texto": "Recebe +25% de dano de todos os golpes.",
+   "visual": "alvo vermelho no chão"
+  },
+  "maldicao": {
+   "nome": "Maldição",
+   "texto": "Curas viram dano pela metade do valor.",
+   "visual": "névoa roxa"
+  },
+  "lama": {
+   "nome": "Enlameado",
+   "texto": "Precisão −25%.",
+   "visual": "manchas de lama"
+  },
+  "provocado": {
+   "nome": "Provocado",
+   "texto": "Só pode atacar quem o provocou.",
+   "visual": "veia de raiva"
+  },
+  "reflexo": {
+   "nome": "Reflexo",
+   "texto": "Devolve 30% do dano recebido ao atacante.",
+   "visual": "brilho espelhado"
+  },
+  "furia": {
+   "nome": "Fúria",
+   "texto": "ATK +40%, DEF −25%.",
+   "visual": "aura vermelha"
+  },
+  "foco": {
+   "nome": "Foco",
+   "texto": "O próximo golpe é crítico garantido.",
+   "visual": "olhos brilhando"
+  },
+  "barreira": {
+   "nome": "Barreira elemental",
+   "texto": "Anula o próximo golpe de um elemento escolhido.",
+   "visual": "escudo da cor do elemento"
+  },
+  "petrificado": {
+   "nome": "Petrificado",
+   "texto": "DEF +60%, mas perde 1 ação.",
+   "visual": "corpo cinza de pedra"
+  },
+  "carga_eletrica": {
+   "nome": "Carga",
+   "texto": "O próximo golpe de Água ou Vento causa +50%.",
+   "visual": "faíscas em volta"
+  },
+  "invisivel": {
+   "nome": "Névoa",
+   "texto": "50% de esquiva por 1 turno.",
+   "visual": "corpo meio transparente"
+  }
+ },
+ "golpes": {
+  "cinza_cegante": {
+   "nome": "Cinza Cegante",
+   "elemento": "fogo",
+   "poder": 40,
+   "faixa": "basico",
+   "tipo": "area",
+   "texto": "Nuvem de cinza: 40% de deixar o alvo enlameado.",
+   "estado": {
+    "id": "lama",
+    "chance": 0.4,
+    "turnos": 2,
+    "valor": 0.0
+   }
+  },
+  "brasa_teimosa": {
+   "nome": "Brasa Teimosa",
+   "elemento": "fogo",
+   "poder": 58,
+   "faixa": "medio",
+   "tipo": "projetil",
+   "texto": "Queima por mais tempo: 40% de queimadura por 4 turnos.",
+   "estado": {
+    "id": "queimadura",
+    "chance": 0.4,
+    "turnos": 4,
+    "valor": 0.06
+   }
+  },
+  "furia_vulcanica": {
+   "nome": "Fúria Vulcânica",
+   "elemento": "fogo",
+   "poder": 30,
+   "faixa": "medio",
+   "tipo": "buff",
+   "texto": "O usuário entra em Fúria por 3 turnos.",
+   "buff_proprio": {
+    "id": "furia",
+    "chance": 1.0,
+    "turnos": 3,
+    "valor": 0.0
+   }
+  },
+  "chao_de_lava": {
+   "nome": "Chão de Lava",
+   "elemento": "fogo",
+   "poder": 62,
+   "faixa": "medio",
+   "tipo": "chao",
+   "texto": "Lava sobe do chão; quem estiver Enraizado leva o dobro."
+  },
+  "erupcao_tardia": {
+   "nome": "Erupção Tardia",
+   "elemento": "fogo",
+   "poder": 110,
+   "faixa": "forte",
+   "tipo": "carga",
+   "texto": "Carrega 1 turno e explode; ignora escudo.",
+   "carga": true,
+   "ignora_escudo": true
+  },
+  "sol_poente": {
+   "nome": "Sol Poente",
+   "elemento": "fogo",
+   "poder": 90,
+   "faixa": "forte",
+   "tipo": "raio",
+   "texto": "Mais forte quanto menos HP o alvo tiver (até +50%).",
+   "executor": 0.5
+  },
+  "nevoa_salgada": {
+   "nome": "Névoa Salgada",
+   "elemento": "agua",
+   "poder": 0,
+   "faixa": "medio",
+   "tipo": "buff",
+   "texto": "O usuário fica em Névoa (50% de esquiva) por 1 turno.",
+   "buff_proprio": {
+    "id": "invisivel",
+    "chance": 1.0,
+    "turnos": 1,
+    "valor": 0.0
+   }
+  },
+  "onda_encharcante": {
+   "nome": "Onda Encharcante",
+   "elemento": "agua",
+   "poder": 55,
+   "faixa": "medio",
+   "tipo": "area",
+   "texto": "Deixa o alvo Encharcado por 3 turnos.",
+   "estado": {
+    "id": "encharcado",
+    "chance": 1.0,
+    "turnos": 3,
+    "valor": 0.0
+   }
+  },
+  "redemoinho_preso": {
+   "nome": "Redemoinho",
+   "elemento": "agua",
+   "poder": 45,
+   "faixa": "medio",
+   "tipo": "area",
+   "texto": "Prende o alvo: Enraizado por 2 turnos.",
+   "estado": {
+    "id": "enraizado",
+    "chance": 0.7,
+    "turnos": 2,
+    "valor": 0.0
+   }
+  },
+  "gota_espelho": {
+   "nome": "Gota Espelho",
+   "elemento": "agua",
+   "poder": 0,
+   "faixa": "medio",
+   "tipo": "buff",
+   "texto": "Reflexo por 2 turnos.",
+   "buff_proprio": {
+    "id": "reflexo",
+    "chance": 1.0,
+    "turnos": 2,
+    "valor": 0.3
+   }
+  },
+  "pressao_abissal": {
+   "nome": "Pressão Abissal",
+   "elemento": "agua",
+   "poder": 95,
+   "faixa": "forte",
+   "tipo": "corpo",
+   "texto": "Esmaga: −20% de DEF no alvo por 3 turnos.",
+   "estado": {
+    "id": "debuff_def",
+    "chance": 1.0,
+    "turnos": 3,
+    "valor": 0.2
+   }
+  },
+  "chuva_de_mare": {
+   "nome": "Chuva de Maré",
+   "elemento": "agua",
+   "poder": 70,
+   "faixa": "forte",
+   "tipo": "chuva",
+   "texto": "Cura 25% do dano causado ao time inteiro.",
+   "dreno_time": 0.25
+  },
+  "polen_sonolento": {
+   "nome": "Pólen Sonolento",
+   "elemento": "floresta",
+   "poder": 0,
+   "faixa": "medio",
+   "tipo": "area",
+   "texto": "60% de fazer o alvo dormir.",
+   "estado": {
+    "id": "sono",
+    "chance": 0.6,
+    "turnos": 2,
+    "valor": 0.0
+   }
+  },
+  "raizes_presas": {
+   "nome": "Raízes Presas",
+   "elemento": "floresta",
+   "poder": 40,
+   "faixa": "basico",
+   "tipo": "chao",
+   "texto": "Enraiza o alvo por 3 turnos.",
+   "estado": {
+    "id": "enraizado",
+    "chance": 1.0,
+    "turnos": 3,
+    "valor": 0.0
+   }
+  },
+  "espinho_marcador": {
+   "nome": "Espinho Marcador",
+   "elemento": "floresta",
+   "poder": 35,
+   "faixa": "basico",
+   "tipo": "projetil",
+   "texto": "Marca o alvo por 2 turnos.",
+   "estado": {
+    "id": "marcado",
+    "chance": 1.0,
+    "turnos": 2,
+    "valor": 0.0
+   }
+  },
+  "casca_grossa": {
+   "nome": "Casca Grossa",
+   "elemento": "floresta",
+   "poder": 0,
+   "faixa": "medio",
+   "tipo": "buff",
+   "texto": "DEF +40% por 3 turnos e cura 10%.",
+   "buff": {
+    "def": 0.4,
+    "turnos": 3
+   },
+   "cura": 0.1
+  },
+  "seiva_curativa": {
+   "nome": "Seiva Curativa",
+   "elemento": "floresta",
+   "poder": 0,
+   "faixa": "medio",
+   "tipo": "buff",
+   "texto": "Cura 30% de um aliado.",
+   "cura_aliado": 0.3
+  },
+  "arvore_desaba": {
+   "nome": "Árvore Desaba",
+   "elemento": "floresta",
+   "poder": 105,
+   "faixa": "forte",
+   "tipo": "chuva",
+   "texto": "Uma árvore inteira cai; 30% de atordoar.",
+   "estado": {
+    "id": "atordoado",
+    "chance": 0.3,
+    "turnos": 1,
+    "valor": 0.0
+   }
+  },
+  "sopro_gelido": {
+   "nome": "Sopro Gélido",
+   "elemento": "neve",
+   "poder": 48,
+   "faixa": "medio",
+   "tipo": "raio",
+   "texto": "Velocidade do alvo −30% por 3 turnos.",
+   "vel_alvo": -0.3
+  },
+  "pingentes": {
+   "nome": "Chuva de Pingentes",
+   "elemento": "neve",
+   "poder": 18,
+   "faixa": "medio",
+   "tipo": "sequencia",
+   "texto": "3 a 5 acertos; cada um pode causar sangramento (10%).",
+   "acertos": [
+    3,
+    5
+   ],
+   "estado": {
+    "id": "sangramento",
+    "chance": 0.1,
+    "turnos": 3,
+    "valor": 0.05
+   }
+  },
+  "espelho_gelo": {
+   "nome": "Espelho de Gelo",
+   "elemento": "neve",
+   "poder": 0,
+   "faixa": "medio",
+   "tipo": "buff",
+   "texto": "Barreira contra o próximo golpe de Fogo ou Água.",
+   "buff_proprio": {
+    "id": "barreira",
+    "chance": 1.0,
+    "turnos": 3,
+    "valor": 0.0
+   }
+  },
+  "nevasca_cega": {
+   "nome": "Nevasca Cega",
+   "elemento": "neve",
+   "poder": 55,
+   "faixa": "medio",
+   "tipo": "area",
+   "texto": "40% de cegar.",
+   "estado": {
+    "id": "cego",
+    "chance": 0.4,
+    "turnos": 2,
+    "valor": 0.0
+   }
+  },
+  "zero_absoluto": {
+   "nome": "Zero Absoluto",
+   "elemento": "neve",
+   "poder": 100,
+   "faixa": "forte",
+   "tipo": "raio",
+   "texto": "Congela com 35% de chance; o usuário perde 1 turno depois.",
+   "estado": {
+    "id": "congelado",
+    "chance": 0.35,
+    "turnos": 1,
+    "valor": 0.0
+   },
+   "recarga": 1
+  },
+  "avalanche_branca": {
+   "nome": "Avalanche Branca",
+   "elemento": "neve",
+   "poder": 85,
+   "faixa": "forte",
+   "tipo": "chuva",
+   "texto": "Mais forte se o alvo estiver Encharcado (+50%)."
+  },
+  "lama_grudenta": {
+   "nome": "Lama Grudenta",
+   "elemento": "pantano",
+   "poder": 42,
+   "faixa": "basico",
+   "tipo": "projetil",
+   "texto": "Enlameia o alvo por 3 turnos.",
+   "estado": {
+    "id": "lama",
+    "chance": 1.0,
+    "turnos": 3,
+    "valor": 0.0
+   }
+  },
+  "gas_do_brejo": {
+   "nome": "Gás do Brejo",
+   "elemento": "pantano",
+   "poder": 30,
+   "faixa": "medio",
+   "tipo": "area",
+   "texto": "50% de confusão.",
+   "estado": {
+    "id": "confusao",
+    "chance": 0.5,
+    "turnos": 2,
+    "valor": 0.0
+   }
+  },
+  "miasma": {
+   "nome": "Miasma",
+   "elemento": "pantano",
+   "poder": 50,
+   "faixa": "medio",
+   "tipo": "area",
+   "texto": "Veneno forte (8%) e Maldição por 2 turnos.",
+   "estado": {
+    "id": "veneno",
+    "chance": 0.6,
+    "turnos": 3,
+    "valor": 0.08
+   },
+   "estado2": {
+    "id": "maldicao",
+    "chance": 0.5,
+    "turnos": 2,
+    "valor": 0.0
+   }
+  },
+  "boca_do_atoleiro": {
+   "nome": "Boca do Atoleiro",
+   "elemento": "pantano",
+   "poder": 75,
+   "faixa": "forte",
+   "tipo": "chao",
+   "texto": "Engole o alvo: Enraizado e −20% de velocidade.",
+   "estado": {
+    "id": "enraizado",
+    "chance": 1.0,
+    "turnos": 2,
+    "valor": 0.0
+   }
+  },
+  "sanguessuga": {
+   "nome": "Sanguessuga",
+   "elemento": "pantano",
+   "poder": 55,
+   "faixa": "medio",
+   "tipo": "corpo",
+   "texto": "Drena 50% do dano causado.",
+   "dreno": 0.5
+  },
+  "lodo_eterno": {
+   "nome": "Lodo Eterno",
+   "elemento": "pantano",
+   "poder": 95,
+   "faixa": "forte",
+   "tipo": "raio",
+   "texto": "Dobra o dano se o alvo estiver envenenado."
+  },
+  "rajada_ensurdecedora": {
+   "nome": "Rajada Ensurdecedora",
+   "elemento": "vento",
+   "poder": 45,
+   "faixa": "medio",
+   "tipo": "area",
+   "texto": "40% de medo.",
+   "estado": {
+    "id": "medo",
+    "chance": 0.4,
+    "turnos": 2,
+    "valor": 0.0
+   }
+  },
+  "vento_cortante": {
+   "nome": "Vento Cortante",
+   "elemento": "vento",
+   "poder": 50,
+   "faixa": "medio",
+   "tipo": "projetil",
+   "texto": "30% de sangramento; alta chance de crítico.",
+   "estado": {
+    "id": "sangramento",
+    "chance": 0.3,
+    "turnos": 3,
+    "valor": 0.05
+   },
+   "critico": 0.25
+  },
+  "ciclone_puxa": {
+   "nome": "Ciclone Puxador",
+   "elemento": "vento",
+   "poder": 40,
+   "faixa": "basico",
+   "tipo": "area",
+   "texto": "Tira escudos e buffs de DEF do alvo.",
+   "remove_buffs": true
+  },
+  "estatica": {
+   "nome": "Estática",
+   "elemento": "vento",
+   "poder": 35,
+   "faixa": "basico",
+   "tipo": "corpo",
+   "texto": "30% de paralisia e o usuário ganha Carga.",
+   "estado": {
+    "id": "paralisia",
+    "chance": 0.3,
+    "turnos": 3,
+    "valor": 0.0
+   },
+   "buff_proprio": {
+    "id": "carga_eletrica",
+    "chance": 1.0,
+    "turnos": 2,
+    "valor": 0.0
+   }
+  },
+  "raio_da_tempestade": {
+   "nome": "Raio da Tempestade",
+   "elemento": "vento",
+   "poder": 100,
+   "faixa": "forte",
+   "tipo": "chuva",
+   "texto": "Dano +50% em alvo Encharcado; 20% de paralisia.",
+   "estado": {
+    "id": "paralisia",
+    "chance": 0.2,
+    "turnos": 2,
+    "valor": 0.0
+   }
+  },
+  "olho_do_furacao": {
+   "nome": "Olho do Furacão",
+   "elemento": "vento",
+   "poder": 0,
+   "faixa": "medio",
+   "tipo": "buff",
+   "texto": "Age primeiro por 3 turnos e ganha Foco.",
+   "buff_proprio": {
+    "id": "foco",
+    "chance": 1.0,
+    "turnos": 1,
+    "valor": 0.0
+   },
+   "rapido": true
+  },
+  "pele_de_pedra": {
+   "nome": "Pele de Pedra",
+   "elemento": "pedra",
+   "poder": 0,
+   "faixa": "medio",
+   "tipo": "buff",
+   "texto": "Petrifica a si mesmo: DEF +60%, perde 1 ação.",
+   "buff_proprio": {
+    "id": "petrificado",
+    "chance": 1.0,
+    "turnos": 1,
+    "valor": 0.0
+   }
+  },
+  "estilhaco": {
+   "nome": "Estilhaço",
+   "elemento": "pedra",
+   "poder": 22,
+   "faixa": "medio",
+   "tipo": "sequencia",
+   "texto": "2 a 4 acertos, 20% de sangramento.",
+   "acertos": [
+    2,
+    4
+   ],
+   "estado": {
+    "id": "sangramento",
+    "chance": 0.2,
+    "turnos": 3,
+    "valor": 0.05
+   }
+  },
+  "provocacao_rochosa": {
+   "nome": "Provocação Rochosa",
+   "elemento": "pedra",
+   "poder": 20,
+   "faixa": "basico",
+   "tipo": "corpo",
+   "texto": "Provoca o alvo por 2 turnos.",
+   "estado": {
+    "id": "provocado",
+    "chance": 1.0,
+    "turnos": 2,
+    "valor": 0.0
+   }
+  },
+  "terremoto": {
+   "nome": "Terremoto",
+   "elemento": "pedra",
+   "poder": 90,
+   "faixa": "forte",
+   "tipo": "chao",
+   "texto": "Atinge todos os inimigos em campo; não acerta quem voa."
+  },
+  "meteoro_pequeno": {
+   "nome": "Meteorinho",
+   "elemento": "pedra",
+   "poder": 75,
+   "faixa": "forte",
+   "tipo": "chuva",
+   "texto": "Cai do céu: 30% de atordoar."
+  },
+  "cristal_espelho": {
+   "nome": "Cristal Espelho",
+   "elemento": "pedra",
+   "poder": 0,
+   "faixa": "medio",
+   "tipo": "buff",
+   "texto": "Reflexo de 40% por 2 turnos.",
+   "buff_proprio": {
+    "id": "reflexo",
+    "chance": 1.0,
+    "turnos": 2,
+    "valor": 0.4
+   }
+  },
+  "olhar_firme": {
+   "nome": "Olhar Firme",
+   "elemento": "neutro",
+   "poder": 0,
+   "faixa": "basico",
+   "tipo": "buff",
+   "texto": "Ganha Foco: próximo golpe é crítico.",
+   "buff_proprio": {
+    "id": "foco",
+    "chance": 1.0,
+    "turnos": 1,
+    "valor": 0.0
+   }
+  },
+  "grito_de_guerra": {
+   "nome": "Grito de Guerra",
+   "elemento": "neutro",
+   "poder": 0,
+   "faixa": "medio",
+   "tipo": "buff",
+   "texto": "Time inteiro ATK +15% por 3 turnos."
+  },
+  "troca_rapida": {
+   "nome": "Troca Rápida",
+   "elemento": "neutro",
+   "poder": 30,
+   "faixa": "basico",
+   "tipo": "corpo",
+   "texto": "Ataca e troca de lugar com um aliado no mesmo turno.",
+   "rapido": true
+  },
+  "proteger": {
+   "nome": "Proteger",
+   "elemento": "neutro",
+   "poder": 0,
+   "faixa": "medio",
+   "tipo": "buff",
+   "texto": "Anula todo dano neste turno; falha se usado 2 vezes seguidas."
+  },
+  "sopro_igneo": {
+   "nome": "Sopro Ígneo",
+   "elemento": "fogo",
+   "poder": 70,
+   "faixa": "forte",
+   "tipo": "raio",
+   "texto": "Sopro de dragão: 30% de queimadura.",
+   "estado": {
+    "id": "queimadura",
+    "chance": 0.3,
+    "turnos": 3,
+    "valor": 0.06
+   },
+   "classe": "dragao"
+  },
+  "sopro_abissal": {
+   "nome": "Sopro Abissal",
+   "elemento": "agua",
+   "poder": 70,
+   "faixa": "forte",
+   "tipo": "raio",
+   "texto": "Sopro de dragão: deixa Encharcado.",
+   "estado": {
+    "id": "encharcado",
+    "chance": 1.0,
+    "turnos": 3,
+    "valor": 0.0
+   },
+   "classe": "dragao"
+  },
+  "sopro_verdejante": {
+   "nome": "Sopro Verdejante",
+   "elemento": "floresta",
+   "poder": 70,
+   "faixa": "forte",
+   "tipo": "raio",
+   "texto": "Sopro de dragão: drena 30%.",
+   "dreno": 0.3,
+   "classe": "dragao"
+  },
+  "sopro_glacial": {
+   "nome": "Sopro Glacial",
+   "elemento": "neve",
+   "poder": 70,
+   "faixa": "forte",
+   "tipo": "raio",
+   "texto": "Sopro de dragão: 20% de congelar.",
+   "estado": {
+    "id": "congelado",
+    "chance": 0.2,
+    "turnos": 1,
+    "valor": 0.0
+   },
+   "classe": "dragao"
+  },
+  "sopro_pantanoso": {
+   "nome": "Sopro Pantanoso",
+   "elemento": "pantano",
+   "poder": 70,
+   "faixa": "forte",
+   "tipo": "raio",
+   "texto": "Sopro de dragão: veneno.",
+   "estado": {
+    "id": "veneno",
+    "chance": 0.4,
+    "turnos": 3,
+    "valor": 0.06
+   },
+   "classe": "dragao"
+  },
+  "sopro_tempestade": {
+   "nome": "Sopro de Tempestade",
+   "elemento": "vento",
+   "poder": 70,
+   "faixa": "forte",
+   "tipo": "raio",
+   "texto": "Sopro de dragão: 25% de paralisia.",
+   "estado": {
+    "id": "paralisia",
+    "chance": 0.25,
+    "turnos": 2,
+    "valor": 0.0
+   },
+   "classe": "dragao"
+  },
+  "sopro_rochoso": {
+   "nome": "Sopro Rochoso",
+   "elemento": "pedra",
+   "poder": 70,
+   "faixa": "forte",
+   "tipo": "raio",
+   "texto": "Sopro de dragão: −15% DEF.",
+   "estado": {
+    "id": "debuff_def",
+    "chance": 1.0,
+    "turnos": 2,
+    "valor": 0.15
+   },
+   "classe": "dragao"
+  },
+  "rugido_ancestral": {
+   "nome": "Rugido Ancestral",
+   "elemento": "neutro",
+   "poder": 0,
+   "faixa": "medio",
+   "tipo": "area",
+   "texto": "Todos os inimigos com Medo por 2 turnos.",
+   "estado": {
+    "id": "medo",
+    "chance": 0.8,
+    "turnos": 2,
+    "valor": 0.0
+   },
+   "classe": "dragao"
+  },
+  "danca_draconica": {
+   "nome": "Dança Dracônica",
+   "elemento": "neutro",
+   "poder": 0,
+   "faixa": "medio",
+   "tipo": "buff",
+   "texto": "ATK e velocidade +25% por 3 turnos.",
+   "classe": "dragao"
+  },
+  "escamas_reluzentes": {
+   "nome": "Escamas Reluzentes",
+   "elemento": "neutro",
+   "poder": 0,
+   "faixa": "medio",
+   "tipo": "buff",
+   "texto": "Barreira elemental contra o último elemento que o atingiu.",
+   "classe": "dragao"
+  },
+  "cauda_martelo": {
+   "nome": "Cauda Martelo",
+   "elemento": "neutro",
+   "poder": 80,
+   "faixa": "forte",
+   "tipo": "corpo",
+   "texto": "Golpe de cauda: 30% de atordoar.",
+   "estado": {
+    "id": "atordoado",
+    "chance": 0.3,
+    "turnos": 1,
+    "valor": 0.0
+   },
+   "classe": "dragao"
+  },
+  "mergulho_celeste": {
+   "nome": "Mergulho Celeste",
+   "elemento": "vento",
+   "poder": 115,
+   "faixa": "forte",
+   "tipo": "carga",
+   "texto": "Sobe no turno 1 (não pode ser atingido) e mergulha no turno 2.",
+   "carga": true,
+   "classe": "dragao"
+  },
+  "jab_rapido": {
+   "nome": "Jab Rápido",
+   "elemento": "neutro",
+   "poder": 30,
+   "faixa": "basico",
+   "tipo": "corpo",
+   "texto": "Nunca erra; age primeiro.",
+   "rapido": true,
+   "classe": "lutador"
+  },
+  "gancho": {
+   "nome": "Gancho",
+   "elemento": "neutro",
+   "poder": 60,
+   "faixa": "medio",
+   "tipo": "corpo",
+   "texto": "30% de atordoar.",
+   "estado": {
+    "id": "atordoado",
+    "chance": 0.3,
+    "turnos": 1,
+    "valor": 0.0
+   },
+   "classe": "lutador"
+  },
+  "chute_giratorio": {
+   "nome": "Chute Giratório",
+   "elemento": "neutro",
+   "poder": 65,
+   "faixa": "medio",
+   "tipo": "corpo",
+   "texto": "Alta chance de crítico.",
+   "critico": 0.3,
+   "classe": "lutador"
+  },
+  "agarrao": {
+   "nome": "Agarrão",
+   "elemento": "neutro",
+   "poder": 55,
+   "faixa": "medio",
+   "tipo": "corpo",
+   "texto": "Enraiza o alvo (não foge, sem esquiva) por 2 turnos.",
+   "estado": {
+    "id": "enraizado",
+    "chance": 1.0,
+    "turnos": 2,
+    "valor": 0.0
+   },
+   "classe": "lutador"
+  },
+  "contra_ataque": {
+   "nome": "Contra-ataque",
+   "elemento": "neutro",
+   "poder": 0,
+   "faixa": "medio",
+   "tipo": "buff",
+   "texto": "Se for atingido por corpo a corpo neste turno, devolve o dobro.",
+   "contra": 2.0,
+   "classe": "lutador"
+  },
+  "concentracao": {
+   "nome": "Concentração",
+   "elemento": "neutro",
+   "poder": 0,
+   "faixa": "basico",
+   "tipo": "buff",
+   "texto": "Foco e ATK +20% por 2 turnos.",
+   "buff_proprio": {
+    "id": "foco",
+    "chance": 1.0,
+    "turnos": 1,
+    "valor": 0.0
+   },
+   "classe": "lutador"
+  },
+  "rajada_de_punhos": {
+   "nome": "Rajada de Punhos",
+   "elemento": "neutro",
+   "poder": 15,
+   "faixa": "medio",
+   "tipo": "sequencia",
+   "texto": "4 a 6 socos.",
+   "acertos": [
+    4,
+    6
+   ],
+   "classe": "lutador"
+  },
+  "golpe_final": {
+   "nome": "Golpe Final",
+   "elemento": "neutro",
+   "poder": 120,
+   "faixa": "forte",
+   "tipo": "corpo",
+   "texto": "Só pode ser usado se o alvo estiver abaixo de 30% do HP.",
+   "executor": 1.0,
+   "classe": "lutador"
+  },
+  "enxame": {
+   "nome": "Enxame",
+   "elemento": "neutro",
+   "poder": 12,
+   "faixa": "medio",
+   "tipo": "sequencia",
+   "texto": "5 a 8 acertos pequenos.",
+   "acertos": [
+    5,
+    8
+   ],
+   "classe": "inseto"
+  },
+  "ferrao_paralisante": {
+   "nome": "Ferrão Paralisante",
+   "elemento": "neutro",
+   "poder": 45,
+   "faixa": "medio",
+   "tipo": "corpo",
+   "texto": "50% de paralisia.",
+   "estado": {
+    "id": "paralisia",
+    "chance": 0.5,
+    "turnos": 2,
+    "valor": 0.0
+   },
+   "classe": "inseto"
+  },
+  "muda_de_casca": {
+   "nome": "Muda de Casca",
+   "elemento": "neutro",
+   "poder": 0,
+   "faixa": "medio",
+   "tipo": "buff",
+   "texto": "Remove todos os estados ruins e cura 20%.",
+   "cura": 0.2,
+   "limpa": true,
+   "classe": "inseto"
+  },
+  "voo_zumbido": {
+   "nome": "Voo Zumbido",
+   "elemento": "vento",
+   "poder": 50,
+   "faixa": "medio",
+   "tipo": "corpo",
+   "texto": "Age primeiro e 30% de confusão.",
+   "rapido": true,
+   "estado": {
+    "id": "confusao",
+    "chance": 0.3,
+    "turnos": 2,
+    "valor": 0.0
+   },
+   "classe": "inseto"
+  },
+  "assin_brasoberano": {
+   "nome": "Coroa de Brasas",
+   "elemento": "fogo",
+   "poder": 100,
+   "faixa": "assinatura",
+   "tipo": "raio",
+   "texto": "Queima 3 turnos e o time ganha +15% ATK.",
+   "animacao": "coroa de fogo sobre o usuário e raio em leque",
+   "exclusivo": true,
+   "dono": "brasoberano",
+   "recarga": 2
+  },
+  "assin_glaciomar": {
+   "nome": "Maré Congelante",
+   "elemento": "agua",
+   "poder": 100,
+   "faixa": "assinatura",
+   "tipo": "area",
+   "texto": "Encharca e 30% de congelar.",
+   "animacao": "onda que congela no ar e despenca",
+   "exclusivo": true,
+   "dono": "glaciomar",
+   "recarga": 2
+  },
+  "assin_silvanteon": {
+   "nome": "Bosque Sagrado",
+   "elemento": "floresta",
+   "poder": 95,
+   "faixa": "assinatura",
+   "tipo": "chao",
+   "texto": "Cura o time 15% e enraíza o alvo.",
+   "animacao": "árvores brotam em volta da arena",
+   "exclusivo": true,
+   "dono": "silvanteon",
+   "recarga": 2
+  },
+  "assin_monturrak": {
+   "nome": "Montanha Viva",
+   "elemento": "pedra",
+   "poder": 105,
+   "faixa": "assinatura",
+   "tipo": "chao",
+   "texto": "Petrifica a si mesmo depois do golpe (DEF +60%).",
+   "animacao": "uma montanha sobe embaixo do alvo",
+   "exclusivo": true,
+   "dono": "monturrak",
+   "recarga": 2
+  },
+  "assin_ciclonarca": {
+   "nome": "Ciclone Rei",
+   "elemento": "vento",
+   "poder": 100,
+   "faixa": "assinatura",
+   "tipo": "area",
+   "texto": "Tira escudos e buffs; 30% de confusão.",
+   "animacao": "tornado gigante atravessa a tela",
+   "exclusivo": true,
+   "dono": "ciclonarca",
+   "recarga": 2
+  },
+  "assin_nevascor": {
+   "nome": "Inverno Eterno",
+   "elemento": "neve",
+   "poder": 100,
+   "faixa": "assinatura",
+   "tipo": "chuva",
+   "texto": "Muda o clima para Nevasca por 3 rodadas.",
+   "animacao": "a arena vira tempestade de neve",
+   "exclusivo": true,
+   "dono": "nevascor",
+   "recarga": 2
+  },
+  "assin_mangrakor": {
+   "nome": "Manguezal Faminto",
+   "elemento": "pantano",
+   "poder": 100,
+   "faixa": "assinatura",
+   "tipo": "chao",
+   "texto": "Veneno e enraizado; drena 30%.",
+   "animacao": "raízes de mangue saem da lama",
+   "exclusivo": true,
+   "dono": "mangrakor",
+   "recarga": 2
+  },
+  "assin_fornatatu": {
+   "nome": "Bola de Magma",
+   "elemento": "fogo",
+   "poder": 95,
+   "faixa": "assinatura",
+   "tipo": "carga",
+   "texto": "Enrola-se e rola: cada vez que usar seguido, +25% de dano.",
+   "animacao": "tatu vira bola incandescente e quica",
+   "exclusivo": true,
+   "dono": "fornatatu",
+   "recarga": 2
+  },
+  "assin_guarabraseiro": {
+   "nome": "Uivo do Cerrado",
+   "elemento": "fogo",
+   "poder": 95,
+   "faixa": "assinatura",
+   "tipo": "area",
+   "texto": "Queima e Medo em todos os inimigos.",
+   "animacao": "uivo que incendeia o capim da arena",
+   "exclusivo": true,
+   "dono": "guarabraseiro",
+   "recarga": 2
+  },
+  "assin_lumefogo": {
+   "nome": "Lanterna da Noite",
+   "elemento": "fogo",
+   "poder": 85,
+   "faixa": "assinatura",
+   "tipo": "raio",
+   "texto": "Cega 2 turnos e o usuário ganha Foco.",
+   "animacao": "luz forte que pisca 3 vezes",
+   "exclusivo": true,
+   "dono": "lumefogo",
+   "recarga": 2
+  },
+  "assin_asavulpe": {
+   "nome": "Rabo de Cometa",
+   "elemento": "fogo",
+   "poder": 95,
+   "faixa": "assinatura",
+   "tipo": "carga",
+   "texto": "Atravessa a arena: age primeiro e ignora esquiva.",
+   "animacao": "rastro de fogo como cometa",
+   "exclusivo": true,
+   "dono": "asavulpe",
+   "recarga": 2
+  },
+  "assin_rubroclavo": {
+   "nome": "Clava Vulcânica",
+   "elemento": "fogo",
+   "poder": 110,
+   "faixa": "assinatura",
+   "tipo": "corpo",
+   "texto": "Atordoa 40% e quebra escudo.",
+   "animacao": "a cauda em brasa desce como martelo",
+   "exclusivo": true,
+   "dono": "rubroclavo",
+   "recarga": 2
+  },
+  "assin_botareu": {
+   "nome": "Canto do Boto",
+   "elemento": "agua",
+   "poder": 85,
+   "faixa": "assinatura",
+   "tipo": "area",
+   "texto": "Confusão em todos os inimigos e cura o time 10%.",
+   "animacao": "ondas rosas de som",
+   "exclusivo": true,
+   "dono": "botareu",
+   "recarga": 2
+  },
+  "assin_carapacal": {
+   "nome": "Pinça Esmagadora",
+   "elemento": "agua",
+   "poder": 100,
+   "faixa": "assinatura",
+   "tipo": "corpo",
+   "texto": "Enraíza e −25% DEF.",
+   "animacao": "pinça gigante fecha no alvo",
+   "exclusivo": true,
+   "dono": "carapacal",
+   "recarga": 2
+  },
+  "assin_medusar": {
+   "nome": "Véu Urticante",
+   "elemento": "agua",
+   "poder": 80,
+   "faixa": "assinatura",
+   "tipo": "area",
+   "texto": "Paralisia 40% e veneno.",
+   "animacao": "tentáculos de luz caem sobre o alvo",
+   "exclusivo": true,
+   "dono": "medusar",
+   "recarga": 2
+  },
+  "assin_musgareu": {
+   "nome": "Sono da Floresta",
+   "elemento": "floresta",
+   "poder": 70,
+   "faixa": "assinatura",
+   "tipo": "area",
+   "texto": "Faz dormir todos os inimigos (50%) e cura 20%.",
+   "animacao": "musgo e flores cobrem a arena",
+   "exclusivo": true,
+   "dono": "musgareu",
+   "recarga": 2
+  },
+  "assin_tucanopla": {
+   "nome": "Bico Tropical",
+   "elemento": "floresta",
+   "poder": 100,
+   "faixa": "assinatura",
+   "tipo": "corpo",
+   "texto": "Crítico alto e Marca o alvo.",
+   "animacao": "bico colorido brilhando em mergulho",
+   "exclusivo": true,
+   "dono": "tucanopla",
+   "recarga": 2
+  },
+  "assin_mantifolha": {
+   "nome": "Lâminas de Folha",
+   "elemento": "floresta",
+   "poder": 22,
+   "faixa": "assinatura",
+   "tipo": "sequencia",
+   "texto": "4 a 6 cortes, sangramento.",
+   "animacao": "folhas afiadas em X",
+   "exclusivo": true,
+   "dono": "mantifolha",
+   "recarga": 2
+  },
+  "assin_corujaurora": {
+   "nome": "Asas da Aurora",
+   "elemento": "neve",
+   "poder": 95,
+   "faixa": "assinatura",
+   "tipo": "chuva",
+   "texto": "Cura o time 15% e cega os inimigos.",
+   "animacao": "aurora colorida desce do céu",
+   "exclusivo": true,
+   "dono": "corujaurora",
+   "recarga": 2
+  },
+  "assin_lebrevasta": {
+   "nome": "Salto Nevado",
+   "elemento": "neve",
+   "poder": 90,
+   "faixa": "assinatura",
+   "tipo": "corpo",
+   "texto": "Age primeiro e 30% de congelar.",
+   "animacao": "salto altíssimo e queda com nuvem de neve",
+   "exclusivo": true,
+   "dono": "lebrevasta",
+   "recarga": 2
+  },
+  "assin_morsaglacio": {
+   "nome": "Presas de Iceberg",
+   "elemento": "neve",
+   "poder": 105,
+   "faixa": "assinatura",
+   "tipo": "corpo",
+   "texto": "Sangramento e −20% velocidade.",
+   "animacao": "presas de gelo enormes",
+   "exclusivo": true,
+   "dono": "morsaglacio",
+   "recarga": 2
+  },
+  "assin_cururei": {
+   "nome": "Coaxo Real",
+   "elemento": "pantano",
+   "poder": 90,
+   "faixa": "assinatura",
+   "tipo": "area",
+   "texto": "Medo e veneno em todos.",
+   "animacao": "ondas de som verdes e gotas de veneno",
+   "exclusivo": true,
+   "dono": "cururei",
+   "recarga": 2
+  },
+  "assin_sucuriao": {
+   "nome": "Abraço Constritor",
+   "elemento": "pantano",
+   "poder": 100,
+   "faixa": "assinatura",
+   "tipo": "corpo",
+   "texto": "Enraíza 3 turnos e dano extra a cada turno preso.",
+   "animacao": "cobra enrola o alvo",
+   "exclusivo": true,
+   "dono": "sucuriao",
+   "recarga": 2
+  },
+  "assin_libelodo": {
+   "nome": "Voo Rasante",
+   "elemento": "pantano",
+   "poder": 80,
+   "faixa": "assinatura",
+   "tipo": "corpo",
+   "texto": "Age primeiro, sempre acerta.",
+   "animacao": "rastro azul em zigue-zague",
+   "exclusivo": true,
+   "dono": "libelodo",
+   "recarga": 2
+  },
+  "assin_colibrelio": {
+   "nome": "Mil Batidas",
+   "elemento": "vento",
+   "poder": 12,
+   "faixa": "assinatura",
+   "tipo": "sequencia",
+   "texto": "6 a 10 bicadas, cada uma pode queimar.",
+   "animacao": "o beija-flor vira borrão de fogo",
+   "exclusivo": true,
+   "dono": "colibrelio",
+   "recarga": 2
+  },
+  "assin_noctivento": {
+   "nome": "Eco da Noite",
+   "elemento": "vento",
+   "poder": 85,
+   "faixa": "assinatura",
+   "tipo": "area",
+   "texto": "Cega e Confunde.",
+   "animacao": "anéis de som roxos",
+   "exclusivo": true,
+   "dono": "noctivento",
+   "recarga": 2
+  },
+  "assin_vendarisco": {
+   "nome": "Vendaval Planado",
+   "elemento": "vento",
+   "poder": 95,
+   "faixa": "assinatura",
+   "tipo": "carga",
+   "texto": "Sobe no vento e mergulha; ignora barreira.",
+   "animacao": "esquilo some e desce em espiral",
+   "exclusivo": true,
+   "dono": "vendarisco",
+   "recarga": 2
+  },
+  "assin_jabutita": {
+   "nome": "Casco Montanha",
+   "elemento": "pedra",
+   "poder": 0,
+   "faixa": "assinatura",
+   "tipo": "buff",
+   "texto": "DEF +80% por 3 turnos e Reflexo 30%.",
+   "animacao": "casco cresce e vira montanha",
+   "exclusivo": true,
+   "dono": "jabutita",
+   "recarga": 2
+  },
+  "assin_tamandurocha": {
+   "nome": "Língua de Rocha",
+   "elemento": "pedra",
+   "poder": 90,
+   "faixa": "assinatura",
+   "tipo": "projetil",
+   "texto": "Puxa o alvo: Marca e −20% DEF.",
+   "animacao": "língua comprida de pedra",
+   "exclusivo": true,
+   "dono": "tamandurocha",
+   "recarga": 2
+  },
+  "assin_escarabrilho": {
+   "nome": "Rolo de Sol",
+   "elemento": "pedra",
+   "poder": 85,
+   "faixa": "assinatura",
+   "tipo": "carga",
+   "texto": "Rola uma bola de fogo e pedra: queimadura e atordoar 20%.",
+   "animacao": "bola dourada rolando",
+   "exclusivo": true,
+   "dono": "escarabrilho",
+   "recarga": 2
+  },
+  "assin_vulcassoco": {
+   "nome": "Soco Vulcão",
+   "elemento": "fogo",
+   "poder": 110,
+   "faixa": "assinatura",
+   "tipo": "corpo",
+   "texto": "Queima e quebra escudo.",
+   "animacao": "punho de magma explode em coluna",
+   "exclusivo": true,
+   "dono": "vulcassoco",
+   "recarga": 2
+  },
+  "assin_titamurro": {
+   "nome": "Queda de Montanha",
+   "elemento": "pedra",
+   "poder": 110,
+   "faixa": "assinatura",
+   "tipo": "corpo",
+   "texto": "Agarra e derruba: atordoa 40%.",
+   "animacao": "titã ergue o alvo e bate no chão",
+   "exclusivo": true,
+   "dono": "titamurro",
+   "recarga": 2
+  },
+  "assin_maregolpe": {
+   "nome": "Chute Maremoto",
+   "elemento": "agua",
+   "poder": 100,
+   "faixa": "assinatura",
+   "tipo": "corpo",
+   "texto": "Encharca e age primeiro.",
+   "animacao": "chute giratório levanta onda",
+   "exclusivo": true,
+   "dono": "maregolpe",
+   "recarga": 2
+  },
+  "assin_carvalhaco": {
+   "nome": "Palma da Floresta",
+   "elemento": "floresta",
+   "poder": 95,
+   "faixa": "assinatura",
+   "tipo": "corpo",
+   "texto": "Empurra: o alvo perde a próxima ação 30% e o usuário cura 15%.",
+   "animacao": "palma aberta solta folhas em leque",
+   "exclusivo": true,
+   "dono": "carvalhaco",
+   "recarga": 2
+  },
+  "assin_gelochute": {
+   "nome": "Lâmina de Inverno",
+   "elemento": "neve",
+   "poder": 100,
+   "faixa": "assinatura",
+   "tipo": "corpo",
+   "texto": "Sangramento e congelar 20%.",
+   "animacao": "chute voador com rastro de gelo",
+   "exclusivo": true,
+   "dono": "gelochute",
+   "recarga": 2
+  },
+  "assin_capivarao": {
+   "nome": "Resgate das Águas",
+   "elemento": "agua",
+   "poder": 90,
+   "faixa": "assinatura",
+   "tipo": "area",
+   "texto": "Cura o time 25% e Encharca os inimigos.",
+   "animacao": "onda calma carrega os aliados",
+   "exclusivo": true,
+   "dono": "capivarao",
+   "recarga": 2
+  },
+  "assin_trimoreal": {
+   "nome": "Mordida Tripla",
+   "elemento": "pantano",
+   "poder": 35,
+   "faixa": "assinatura",
+   "tipo": "sequencia",
+   "texto": "Exatamente 3 mordidas, cada uma de um elemento (pântano, água, veneno).",
+   "animacao": "três cabeças mordem em sequência",
+   "exclusivo": true,
+   "dono": "trimoreal",
+   "recarga": 2
+  },
+  "assin_mantarau": {
+   "nome": "Lança-Filhotes",
+   "elemento": "vento",
+   "poder": 30,
+   "faixa": "assinatura",
+   "tipo": "sequencia",
+   "texto": "2 filhotes voam como flechas e voltam: 2 acertos e Marca.",
+   "animacao": "filhotes de arraia disparados",
+   "exclusivo": true,
+   "dono": "mantarau",
+   "recarga": 2
+  },
+  "assin_martelorroc": {
+   "nome": "Jato Sônico",
+   "elemento": "pedra",
+   "poder": 115,
+   "faixa": "assinatura",
+   "tipo": "carga",
+   "texto": "Age primeiro; o estrondo dá Medo.",
+   "animacao": "o dragão some e o estrondo chega depois",
+   "exclusivo": true,
+   "dono": "martelorroc",
+   "recarga": 2
+  },
+  "assin_jacarirrei": {
+   "nome": "Rolo da Morte",
+   "elemento": "fogo",
+   "poder": 110,
+   "faixa": "assinatura",
+   "tipo": "corpo",
+   "texto": "Enraíza e queima.",
+   "animacao": "jacaré gira com o alvo na boca",
+   "exclusivo": true,
+   "dono": "jacarirrei",
+   "recarga": 2
+  },
+  "assin_pangolaco": {
+   "nome": "Torre Blindada",
+   "elemento": "pedra",
+   "poder": 0,
+   "faixa": "assinatura",
+   "tipo": "buff",
+   "texto": "Escudo de 40% do HP e Reflexo 30%.",
+   "animacao": "escamas se fecham como torre",
+   "exclusivo": true,
+   "dono": "pangolaco",
+   "recarga": 2
+  },
+  "assin_urubrasal": {
+   "nome": "Chama Violeta",
+   "elemento": "fogo",
+   "poder": 110,
+   "faixa": "assinatura",
+   "tipo": "raio",
+   "texto": "Queimadura que dobra de dano no 3º turno.",
+   "animacao": "fogo violeta em espiral",
+   "exclusivo": true,
+   "dono": "urubrasal",
+   "recarga": 2
+  },
+  "assin_teiurax": {
+   "nome": "Corrida Ancestral",
+   "elemento": "floresta",
+   "poder": 100,
+   "faixa": "assinatura",
+   "tipo": "carga",
+   "texto": "Age primeiro e todos os aliados ganham velocidade.",
+   "animacao": "corrida tão rápida que vira borrão verde",
+   "exclusivo": true,
+   "dono": "teiurax",
+   "recarga": 2
+  },
+  "assin_trovaque": {
+   "nome": "Tempestade Viva",
+   "elemento": "agua",
+   "poder": 110,
+   "faixa": "assinatura",
+   "tipo": "chuva",
+   "texto": "Paralisia 30% em todos e +50% em alvo Encharcado.",
+   "animacao": "raios caem por toda a arena",
+   "exclusivo": true,
+   "dono": "trovaque",
+   "recarga": 2
+  },
+  "assin_geodraco": {
+   "nome": "Prisma Cortante",
+   "elemento": "pedra",
+   "poder": 100,
+   "faixa": "assinatura",
+   "tipo": "raio",
+   "texto": "Sangramento e Reflexo para o usuário.",
+   "animacao": "luz quebra em 7 raios de cristal",
+   "exclusivo": true,
+   "dono": "geodraco",
+   "recarga": 2
+  },
+  "assin_abissomante": {
+   "nome": "Luz Hipnótica",
+   "elemento": "agua",
+   "poder": 90,
+   "faixa": "assinatura",
+   "tipo": "raio",
+   "texto": "Sono 50% e Marca.",
+   "animacao": "a lanterna gira e a tela escurece",
+   "exclusivo": true,
+   "dono": "abissomante",
+   "recarga": 2
+  },
+  "assin_rabiolorde": {
+   "nome": "Rabiola de Fogo",
+   "elemento": "vento",
+   "poder": 95,
+   "faixa": "assinatura",
+   "tipo": "sequencia",
+   "texto": "3 cortes da rabiola, cada um pode queimar.",
+   "animacao": "rabiola em chamas chicoteia",
+   "exclusivo": true,
+   "dono": "rabiolorde",
+   "recarga": 2
+  },
+  "assin_templodraco": {
+   "nome": "Ruína Desperta",
+   "elemento": "pedra",
+   "poder": 105,
+   "faixa": "assinatura",
+   "tipo": "chuva",
+   "texto": "Pilares caem; o time ganha Barreira.",
+   "animacao": "colunas do templo despencam",
+   "exclusivo": true,
+   "dono": "templodraco",
+   "recarga": 2
+  },
+  "assin_eclipsar": {
+   "nome": "Eclipse Total",
+   "elemento": "pantano",
+   "poder": 110,
+   "faixa": "assinatura",
+   "tipo": "area",
+   "texto": "Cega todos e aplica Maldição.",
+   "animacao": "o sol negro cobre a arena",
+   "exclusivo": true,
+   "dono": "eclipsar",
+   "recarga": 2
+  }
+ },
+ "assinaturas": {
+  "brasoberano": "assin_brasoberano",
+  "glaciomar": "assin_glaciomar",
+  "silvanteon": "assin_silvanteon",
+  "monturrak": "assin_monturrak",
+  "ciclonarca": "assin_ciclonarca",
+  "nevascor": "assin_nevascor",
+  "mangrakor": "assin_mangrakor",
+  "fornatatu": "assin_fornatatu",
+  "guarabraseiro": "assin_guarabraseiro",
+  "lumefogo": "assin_lumefogo",
+  "asavulpe": "assin_asavulpe",
+  "rubroclavo": "assin_rubroclavo",
+  "botareu": "assin_botareu",
+  "carapacal": "assin_carapacal",
+  "medusar": "assin_medusar",
+  "musgareu": "assin_musgareu",
+  "tucanopla": "assin_tucanopla",
+  "mantifolha": "assin_mantifolha",
+  "corujaurora": "assin_corujaurora",
+  "lebrevasta": "assin_lebrevasta",
+  "morsaglacio": "assin_morsaglacio",
+  "cururei": "assin_cururei",
+  "sucuriao": "assin_sucuriao",
+  "libelodo": "assin_libelodo",
+  "colibrelio": "assin_colibrelio",
+  "noctivento": "assin_noctivento",
+  "vendarisco": "assin_vendarisco",
+  "jabutita": "assin_jabutita",
+  "tamandurocha": "assin_tamandurocha",
+  "escarabrilho": "assin_escarabrilho",
+  "vulcassoco": "assin_vulcassoco",
+  "titamurro": "assin_titamurro",
+  "maregolpe": "assin_maregolpe",
+  "carvalhaco": "assin_carvalhaco",
+  "gelochute": "assin_gelochute",
+  "capivarao": "assin_capivarao",
+  "trimoreal": "assin_trimoreal",
+  "mantarau": "assin_mantarau",
+  "martelorroc": "assin_martelorroc",
+  "jacarirrei": "assin_jacarirrei",
+  "pangolaco": "assin_pangolaco",
+  "urubrasal": "assin_urubrasal",
+  "teiurax": "assin_teiurax",
+  "trovaque": "assin_trovaque",
+  "geodraco": "assin_geodraco",
+  "abissomante": "assin_abissomante",
+  "rabiolorde": "assin_rabiolorde",
+  "templodraco": "assin_templodraco",
+  "eclipsar": "assin_eclipsar"
+ },
+ "combos_especie": [
+  {
+   "especies": [
+    "brasoberano",
+    "fornatatu"
+   ],
+   "nome": "Fornalha Rolante",
+   "elemento": "fogo",
+   "poder": 140,
+   "texto": "Queima todos e quebra escudos.",
+   "animacao": "o tatu vira bola de fogo e é chutado pela raposa"
+  },
+  {
+   "especies": [
+    "guarabraseiro",
+    "asavulpe"
+   ],
+   "nome": "Matilha de Fogo",
+   "elemento": "fogo",
+   "poder": 140,
+   "texto": "Medo e queimadura em todos.",
+   "animacao": "lobo e raposa correm em círculo de fogo"
+  },
+  {
+   "especies": [
+    "botareu",
+    "capivarao"
+   ],
+   "nome": "Rio Encantado",
+   "elemento": "agua",
+   "poder": 130,
+   "texto": "Cura 30% o time e encharca os inimigos.",
+   "animacao": "rio rosa e verde atravessa a arena"
+  },
+  {
+   "especies": [
+    "carapacal",
+    "morsaglacio"
+   ],
+   "nome": "Iceberg Blindado",
+   "elemento": "neve",
+   "poder": 140,
+   "texto": "Escudo no time e congela 30%.",
+   "animacao": "pinça ergue um iceberg e a morsa o empurra"
+  },
+  {
+   "especies": [
+    "musgareu",
+    "jabutita"
+   ],
+   "nome": "Ilha Viva",
+   "elemento": "floresta",
+   "poder": 130,
+   "texto": "Time ganha DEF +40% e regenera 10% por 3 turnos.",
+   "animacao": "as costas dos dois viram uma ilha florida"
+  },
+  {
+   "especies": [
+    "tucanopla",
+    "colibrelio"
+   ],
+   "nome": "Revoada Tropical",
+   "elemento": "vento",
+   "poder": 140,
+   "texto": "8 a 12 bicadas coloridas.",
+   "animacao": "bando de aves cruza a tela"
+  },
+  {
+   "especies": [
+    "corujaurora",
+    "constelobo"
+   ],
+   "nome": "Noite Polar",
+   "elemento": "neve",
+   "poder": 160,
+   "texto": "Cega todos e o time ganha Foco.",
+   "animacao": "céu estrelado com aurora"
+  },
+  {
+   "especies": [
+    "sucuriao",
+    "cururei"
+   ],
+   "nome": "Predador do Brejo",
+   "elemento": "pantano",
+   "poder": 140,
+   "texto": "Enraíza e envenena forte.",
+   "animacao": "sapo prende com a língua e a cobra enrola"
+  },
+  {
+   "especies": [
+    "noctivento",
+    "eclipsar"
+   ],
+   "nome": "Asas da Meia-Noite",
+   "elemento": "pantano",
+   "poder": 150,
+   "texto": "Maldição e confusão em todos.",
+   "animacao": "morcegos e sombra cobrem tudo"
+  },
+  {
+   "especies": [
+    "tamandurocha",
+    "escarabrilho"
+   ],
+   "nome": "Formigueiro Dourado",
+   "elemento": "pedra",
+   "poder": 130,
+   "texto": "Marca e sangramento.",
+   "animacao": "chão abre e cospe pedras douradas"
+  },
+  {
+   "especies": [
+    "lebrevasta",
+    "vendarisco"
+   ],
+   "nome": "Corrida do Vento Branco",
+   "elemento": "neve",
+   "poder": 130,
+   "texto": "Os dois agem primeiro por 2 turnos.",
+   "animacao": "dois borrões branco e azul em zigue-zague"
+  },
+  {
+   "especies": [
+    "vulcassoco",
+    "titamurro"
+   ],
+   "nome": "Dupla Pancada",
+   "elemento": "pedra",
+   "poder": 160,
+   "texto": "Atordoa 50% e quebra escudo.",
+   "animacao": "um segura o alvo, o outro soca"
+  },
+  {
+   "especies": [
+    "maregolpe",
+    "gelochute"
+   ],
+   "nome": "Chute Glacial Duplo",
+   "elemento": "neve",
+   "poder": 150,
+   "texto": "Congela 40%.",
+   "animacao": "dois chutes giratórios em X de água e gelo"
+  },
+  {
+   "especies": [
+    "carvalhaco",
+    "silvanteon"
+   ],
+   "nome": "Bosque Marcial",
+   "elemento": "floresta",
+   "poder": 140,
+   "texto": "Cura o time 20% e enraíza.",
+   "animacao": "o monge e o cervo fazem as árvores lutarem"
+  },
+  {
+   "especies": [
+    "trovaque",
+    "medusar"
+   ],
+   "nome": "Tempestade Elétrica do Mar",
+   "elemento": "agua",
+   "poder": 150,
+   "texto": "Paralisia em todos e dano dobrado em Encharcados.",
+   "animacao": "água-viva acende e o dragão solta os raios"
+  },
+  {
+   "especies": [
+    "rabiolorde",
+    "ciclonarca"
+   ],
+   "nome": "Festa no Céu",
+   "elemento": "vento",
+   "poder": 150,
+   "texto": "Tira buffs e queima.",
+   "animacao": "pipas de fogo no meio do tornado"
+  },
+  {
+   "especies": [
+    "templodraco",
+    "cronocasco"
+   ],
+   "nome": "Era Antiga",
+   "elemento": "pedra",
+   "poder": 170,
+   "texto": "O inimigo perde a ação e o time cura 20%.",
+   "animacao": "templo e ampulheta brilham juntos"
+  },
+  {
+   "especies": [
+    "heptarion",
+    "*dragao"
+   ],
+   "nome": "Revoada Dracônica",
+   "elemento": "neutro",
+   "poder": 180,
+   "texto": "Golpe com o elemento mais forte contra o alvo.",
+   "animacao": "o dragão lendário lidera uma revoada"
+  }
+ ],
+ "combos_classe": [
+  {
+   "quando": "2 dragões em campo",
+   "nome": "Sopro Duplo",
+   "texto": "Os dois sopram juntos: poder 140 no melhor elemento de cada um."
+  },
+  {
+   "quando": "dragão + lutador",
+   "nome": "Montaria de Guerra",
+   "texto": "O lutador salta das costas do dragão: poder 150 e atordoa 30%."
+  },
+  {
+   "quando": "2 lutadores em campo",
+   "nome": "Combo de Arena",
+   "texto": "Cada golpe de lutador soma +15% ao próximo, até +60%."
+  },
+  {
+   "quando": "2 insetos em campo",
+   "nome": "Enxame Duplo",
+   "texto": "10 a 14 acertos pequenos."
+  },
+  {
+   "quando": "macho e fêmea da mesma espécie",
+   "nome": "Laço de Família",
+   "texto": "O próximo golpe de qualquer um dos dois tem +25% e cura 10%."
+  },
+  {
+   "quando": "mesma linha, formas diferentes",
+   "nome": "Mestre e Aprendiz",
+   "texto": "A forma menor ganha +30% de ATK enquanto a maior estiver em campo."
+  }
+ ]
+}
