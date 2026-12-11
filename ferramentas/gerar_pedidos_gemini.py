@@ -361,8 +361,23 @@ PERSONAGENS = [
 ]
 
 
+EL_EN = {"fogo": "FIRE", "agua": "WATER", "floresta": "FOREST", "neve": "SNOW", "pantano": "SWAMP",
+         "vento": "WIND", "pedra": "STONE", "neutro": "NEUTRAL"}
+ANIMAL_EN = {"arraia-manta": "manta ray", "baleia-jubarte": "humpback whale", "beija-flor": "hummingbird",
+             "bicho-preguiça": "sloth", "boto-cor-de-rosa": "pink river dolphin", "capivara": "capybara",
+             "caranguejo": "crab", "coruja-das-neves": "snowy owl", "escaravelho": "scarab beetle",
+             "esquilo-voador": "flying squirrel", "gavião-real (harpia)": "harpy eagle", "jabuti": "red-footed tortoise",
+             "jacaré-açu": "black caiman", "lebre-ártica": "arctic hare", "libélula": "dragonfly",
+             "lobo-guará": "maned wolf", "louva-a-deus": "praying mantis", "morcego": "bat", "moreia": "moray eel",
+             "morsa": "walrus", "onça-pintada": "jaguar", "pangolim": "pangolin", "sapo-cururu": "cane toad",
+             "sucuri": "anaconda", "tamanduá-bandeira": "giant anteater", "tatu-bola": "three-banded armadillo",
+             "teiú": "tegu lizard", "tubarão-martelo": "hammerhead shark", "tucano": "toucan",
+             "urubu-rei": "king vulture", "vagalume": "firefly", "água-viva": "jellyfish"}
+
+
 def pedido_criatura(nome, elementos, forma, animal, estagio, total):
-    els = " and ".join(e.upper() for e in elementos if e != "dragon")
+    animal = ANIMAL_EN.get(animal, animal)
+    els = " and ".join(EL_EN.get(e, e.upper()) for e in elementos if e != "dragon")
     if "dragon" in elementos:
         els = (els + " " if els else "") + "DRAGON-class (rare, powerful, can use attacks of many elements)"
     evo = ""
