@@ -63,3 +63,12 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 - ⬜ Etapa 3: prédios e cidades mais bonitos, vida no mundo
 - ⬜ Etapa 4: casa do jogador aprimorada e decoração
 - ⬜ Etapa 5: pronto para expandir (COMO_EXPANDIR e misticos validar)
+
+## Plano mestre ([briefing](briefings/plano-mestre.md)) — manda na ordem
+- ⬜ Fase A: confiança (salvamento automático, tela cinza, pequenos bugs, começo do jogo)
+- ⬜ Fase B: efeitos de batalha 2.0 e interface da batalha
+- ⬜ Fase C: essência geracional (Bestiário, magos NPC, marcos, dicas)
+- ⬜ Fase D: som
+- ⬜ Fase E: interface premium
+- ⬜ Fase F: casa e cidades
+- ⬜ Fase G: organização e expansão

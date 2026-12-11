@@ -38,6 +38,7 @@ Python: `python -m pip install -r ferramentas/requirements.txt` (só Pillow).
 
 ## Plano de trabalho atual
 O plano de aprimoramento em etapas está em [docs/briefings/aprimoramento-completo.md](docs/briefings/aprimoramento-completo.md).
+A ORDEM manda no [plano mestre](docs/briefings/plano-mestre.md) (fases A a G).
 O comando `/aprimorar` (ou `/aprimorar 2` para uma etapa específica) executa a próxima etapa.
 
 ## Mapa do código
