@@ -551,12 +551,12 @@ Female version of Corujaurora, a creature inspired by the real snowy owl. Use th
 
 ### Lebrisco (Neve)
 
-Inspirado em: lebre-ártica. Linha: Lebrisco → Lebrigeada → Lebrevasta. Salta tão leve que não deixa pegadas na neve.
+Inspirado em: lebre-ártica. Linha: Lebrisco → Lebrevasta. Desliza na neve sobre um esqui de gelo que ela mesma forma.
 
 Arquivo: `lebrisco.png` → `misticos sprite imagem.png lebrisco`
 
 ```
-Creature design: Lebrisco, a SNOW type creature inspired by the real arctic hare. Appearance: a tiny white arctic hare kit with long ears tipped in pale blue, huge fluffy feet like snowshoes, a frosty cheek blush, bouncy pose. This is stage 1 of 3 of an evolution line (the youngest, smallest, cutest form).
+Creature design: Lebrisco, a SNOW type creature inspired by the real arctic hare. Appearance: a white arctic hare with long ears, a thick scarf of frost and ice around the neck, ice-blue crystal patterns on the legs, small ice ski under one front paw, alert pose. This is stage 1 of 2 of an evolution line (the youngest, smallest, cutest form).
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
@@ -571,58 +571,36 @@ Arquivo: `lebrisco_femea.png` → `misticos sprite imagem.png lebrisco_femea`
 Female version of Lebrisco, a creature inspired by the real arctic hare. Use the ATTACHED male Lebrisco for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small snowflake-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
 ```
 
-### Lebrigeada (Neve)
-
-Inspirado em: lebre-ártica. Linha: Lebrisco → Lebrigeada → Lebrevasta. A geada se forma onde ela pisa. **Anexe a imagem de Lebrisco** antes de enviar.
-
-Arquivo: `lebrigeada.png` → `misticos sprite imagem.png lebrigeada`
-
-```
-Creature design: Lebrigeada, a SNOW type creature inspired by the real arctic hare. Appearance: a medium white hare with long ears, ice-blue markings like frost on the legs, oversized snowshoe feet, a scarf-like ring of snow around the neck, ready to sprint. This is stage 2 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
-
-Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
-```
-
-### Lebrigeada (Neve) · fêmea
-
-Versão fêmea. **Anexe o Lebrigeada macho e a Lebrisco fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
-
-Arquivo: `lebrigeada_femea.png` → `misticos sprite imagem.png lebrigeada_femea`
-
-```
-Female version of Lebrigeada, a creature inspired by the real arctic hare. Use the ATTACHED male Lebrigeada for species, body shape, size, pose and design, and the ATTACHED female Lebrisco for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small snowflake-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
-```
-
 ### Lebrevasta (Neve)
 
-Inspirado em: lebre-ártica. Linha: Lebrisco → Lebrigeada → Lebrevasta. Um chute dela abre fendas em geleiras. **Anexe a imagem de Lebrigeada** antes de enviar.
+Inspirado em: lebre-ártica. Linha: Lebrisco → Lebrevasta. Um chute dela abre fendas em geleiras. Forma final: mesmo poder das linhas de 3 formas. **Anexe a imagem de Lebrisco** antes de enviar.
 
 Arquivo: `lebrevasta.png` → `misticos sprite imagem.png lebrevasta`
 
 ```
-Creature design: Lebrevasta, a SNOW type creature inspired by the real arctic hare. Appearance: a large powerful snow hare with thick white fur, long ears with icicle tips, huge armored ice boots on the feet, crystal markings on the chest, determined face. This is stage 3 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+Creature design: Lebrevasta, a SNOW type creature inspired by the real arctic hare. Appearance: a large powerful snow hare with thick white fur, long ears with icicle tips, huge armored ice boots on the feet, crystal markings on the chest, determined face. This is stage 2 of 2 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
 ### Lebrevasta (Neve) · fêmea
 
-Versão fêmea. **Anexe o Lebrevasta macho e a Lebrigeada fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
+Versão fêmea. **Anexe o Lebrevasta macho e a Lebrisco fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
 
 Arquivo: `lebrevasta_femea.png` → `misticos sprite imagem.png lebrevasta_femea`
 
 ```
-Female version of Lebrevasta, a creature inspired by the real arctic hare. Use the ATTACHED male Lebrevasta for species, body shape, size, pose and design, and the ATTACHED female Lebrigeada for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small snowflake-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
+Female version of Lebrevasta, a creature inspired by the real arctic hare. Use the ATTACHED male Lebrevasta for species, body shape, size, pose and design, and the ATTACHED female Lebrisco for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small snowflake-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
 ```
 
 ### Morsélido (Neve/Água)
 
-Inspirado em: morsa. Linha: sem evolução. Rara: dorme sobre icebergs e quebra o gelo com as presas. Não evolui.
+Inspirado em: morsa. Linha: Morsélido → Morságlacio. Dorme sobre icebergs e quebra o gelo com as presas.
 
 Arquivo: `morselido.png` → `misticos sprite imagem.png morselido`
 
 ```
-Creature design: Morsélido, a SNOW and WATER type creature inspired by the real walrus. Appearance: a big round walrus creature with pale gray-blue skin, two long ice tusks, bushy white whiskers, flippers with frost bracelets, sitting proudly.
+Creature design: Morsélido, a SNOW and WATER type creature inspired by the real walrus. Appearance: a big round walrus creature with pale gray-blue skin, two long ice tusks, bushy white whiskers, flippers with frost bracelets, sitting proudly. This is stage 1 of 2 of an evolution line (the youngest, smallest, cutest form).
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
@@ -635,6 +613,28 @@ Arquivo: `morselido_femea.png` → `misticos sprite imagem.png morselido_femea`
 
 ```
 Female version of Morsélido, a creature inspired by the real walrus. Use the ATTACHED male Morsélido for species, body shape, size, pose and design. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small snowflake-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
+```
+
+### Morságlacio (Neve/Água)
+
+Inspirado em: morsa. Linha: Morsélido → Morságlacio. Forma final: um mergulho dele congela a superfície do mar. Mesmo poder das linhas de 3 formas. **Anexe a imagem de Morsélido** antes de enviar.
+
+Arquivo: `morsaglacio.png` → `misticos sprite imagem.png morsaglacio`
+
+```
+Creature design: Morságlacio, a SNOW and WATER type creature inspired by the real walrus. Appearance: a huge muscular walrus with gray-blue skin covered in snowflake patterns, enormous glowing ice tusks, frosty whiskers with ice crystals, big ice bracelets on the flippers, stern face. This is stage 2 of 2 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Morságlacio (Neve/Água) · fêmea
+
+Versão fêmea. **Anexe o Morságlacio macho e a Morsélido fêmea** em "+ ingredientes" antes de enviar. Faça primeiro as formas do macho.
+
+Arquivo: `morsaglacio_femea.png` → `misticos sprite imagem.png morsaglacio_femea`
+
+```
+Female version of Morságlacio, a creature inspired by the real walrus. Use the ATTACHED male Morságlacio for species, body shape, size, pose and design, and the ATTACHED female Morsélido for her markings. Keep her clearly the same creature as the male, with only 2-3 small differences: slightly lighter and warmer colors, a small snowflake-shaped marking on the forehead, and slightly longer eyelashes. Same 3/4 view turned to the LEFT, full body, plain flat pure WHITE background, no text, no shadow. Clean cel shading, thick uniform dark outline, same art style as the male. Must stay an ORIGINAL design.
 ```
 
 ## Pântano (7 criaturas (macho e fêmea))

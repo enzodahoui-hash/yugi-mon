@@ -382,27 +382,10 @@
    ],
    "raridade": "comum",
    "inspiracao": "lebre-ártica",
-   "descricao": "Salta tão leve que não deixa pegadas na neve.",
+   "descricao": "Desliza na neve sobre um esqui de gelo que ela mesma forma.",
    "estagio": 1,
    "linha": [
     "lebrisco",
-    "lebrigeada",
-    "lebrevasta"
-   ],
-   "evolui_para": "lebrigeada"
-  },
-  "lebrigeada": {
-   "nome": "Lebrigeada",
-   "elementos": [
-    "neve"
-   ],
-   "raridade": "incomum",
-   "inspiracao": "lebre-ártica",
-   "descricao": "A geada se forma onde ela pisa.",
-   "estagio": 2,
-   "linha": [
-    "lebrisco",
-    "lebrigeada",
     "lebrevasta"
    ],
    "evolui_para": "lebrevasta"
@@ -414,11 +397,10 @@
    ],
    "raridade": "rara",
    "inspiracao": "lebre-ártica",
-   "descricao": "Um chute dela abre fendas em geleiras.",
-   "estagio": 3,
+   "descricao": "Um chute dela abre fendas em geleiras. Forma final: mesmo poder das linhas de 3 formas.",
+   "estagio": 2,
    "linha": [
     "lebrisco",
-    "lebrigeada",
     "lebrevasta"
    ]
   },
@@ -430,10 +412,27 @@
    ],
    "raridade": "rara",
    "inspiracao": "morsa",
-   "descricao": "Rara: dorme sobre icebergs e quebra o gelo com as presas. Não evolui.",
+   "descricao": "Dorme sobre icebergs e quebra o gelo com as presas.",
    "estagio": 1,
    "linha": [
-    "morselido"
+    "morselido",
+    "morsaglacio"
+   ],
+   "evolui_para": "morsaglacio"
+  },
+  "morsaglacio": {
+   "nome": "Morságlacio",
+   "elementos": [
+    "neve",
+    "agua"
+   ],
+   "raridade": "rara",
+   "inspiracao": "morsa",
+   "descricao": "Forma final: um mergulho dele congela a superfície do mar. Mesmo poder das linhas de 3 formas.",
+   "estagio": 2,
+   "linha": [
+    "morselido",
+    "morsaglacio"
    ]
   },
   "cururinho": {

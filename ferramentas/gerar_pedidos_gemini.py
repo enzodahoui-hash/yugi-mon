@@ -131,19 +131,19 @@ LINHAS = [
     ]),
     ("neve", "lebre-ártica", [
         ("lebrisco", "Lebrisco", ["neve"], "comum",
-         "a tiny white arctic hare kit with long ears tipped in pale blue, huge fluffy feet like snowshoes, a frosty cheek blush, bouncy pose",
-         "Salta tão leve que não deixa pegadas na neve."),
-        ("lebrigeada", "Lebrigeada", ["neve"], "incomum",
-         "a medium white hare with long ears, ice-blue markings like frost on the legs, oversized snowshoe feet, a scarf-like ring of snow around the neck, ready to sprint",
-         "A geada se forma onde ela pisa."),
+         "a white arctic hare with long ears, a thick scarf of frost and ice around the neck, ice-blue crystal patterns on the legs, small ice ski under one front paw, alert pose",
+         "Desliza na neve sobre um esqui de gelo que ela mesma forma."),
         ("lebrevasta", "Lebrevasta", ["neve"], "rara",
          "a large powerful snow hare with thick white fur, long ears with icicle tips, huge armored ice boots on the feet, crystal markings on the chest, determined face",
-         "Um chute dela abre fendas em geleiras."),
+         "Um chute dela abre fendas em geleiras. Forma final: mesmo poder das linhas de 3 formas."),
     ]),
     ("neve", "morsa", [
         ("morselido", "Morsélido", ["neve", "agua"], "rara",
          "a big round walrus creature with pale gray-blue skin, two long ice tusks, bushy white whiskers, flippers with frost bracelets, sitting proudly",
-         "Rara: dorme sobre icebergs e quebra o gelo com as presas. Não evolui."),
+         "Dorme sobre icebergs e quebra o gelo com as presas."),
+        ("morsaglacio", "Morságlacio", ["neve", "agua"], "rara",
+         "a huge muscular walrus with gray-blue skin covered in snowflake patterns, enormous glowing ice tusks, frosty whiskers with ice crystals, big ice bracelets on the flippers, stern face",
+         "Forma final: um mergulho dele congela a superfície do mar. Mesmo poder das linhas de 3 formas."),
     ]),
     # ---------------------------------------------------------------- PÂNTANO
     ("pantano", "sapo-cururu", [
