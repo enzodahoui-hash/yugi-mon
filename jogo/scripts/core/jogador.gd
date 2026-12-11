@@ -49,6 +49,29 @@ static func novo(p_nome: String, elemento: String, rng: RandomNumberGenerator) -
 	return j
 
 
+## Põe uma carta na coleção e no deck.
+func ganhar_carta(id: String) -> void:
+	inventario.cartas[id] = int(inventario.cartas.get(id, 0)) + 1
+	deck.append(id)
+
+
+## Abre um envelope: o comum dá uma carta de elemento; o supremo, um golpe supremo que o
+## jogador ainda não tem (se já tem todos, vira uma carta de elemento). Retorna o id da carta.
+func abrir_envelope(suprema: bool) -> String:
+	var opcoes: Array = []
+	if suprema:
+		for id in Dados.cartas:
+			if Dados.cartas[id].get("efeito", "") == "supremo" and not inventario.cartas.has(id):
+				opcoes.append(id)
+	if opcoes.is_empty():
+		for id in Dados.cartas:
+			if Dados.cartas[id].has("elemento") and Dados.cartas[id].get("efeito", "") != "supremo":
+				opcoes.append(id)
+	var id: String = opcoes.pick_random()
+	ganhar_carta(id)
+	return id
+
+
 func adicionar_mistico(m: Mistico, local := "") -> void:
 	m.capturado_em = {"data": Time.get_datetime_string_from_system(false, true), "local": local}
 	estabulo.append(m)

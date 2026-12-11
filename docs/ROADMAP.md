@@ -71,7 +71,7 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 ## Plano mestre ([briefing](briefings/plano-mestre.md)) — manda na ordem
 - ✅ Fase A: confiança (salvamento automático, tela cinza, pequenos bugs, começo do jogo)
 - ✅ Fase B: efeitos de batalha 2.0 (texturas macias em `ferramentas/gerar_efeitos.py`, golpe em 3 camadas, rastro de luz, pausa de impacto, tremor pelo dano, recuo, golpe especial com tela escura, zoom e aura; HP do inimigo com números, trilha branca de dano, ícone do elemento nos golpes, PM no time, registro colorido, círculo rúnico no chão, selos com ícone)
-- ⬜ Fase B2: mineração (animação, veio azul) e cartas mais fortes com golpes supremos
+- ✅ Fase B2: mineração (animação de minerar, pedra azul na 1ª capital, pedreira decorada) e cartas: 7 cartas de elemento (queimadura, maré, escudo, vento, congelar, dreno, veneno), combos (mesmo elemento ×1,5 e corrente arcana) e 7 golpes supremos (1 por batalha, animação de tela inteira). Supremos vêm de drops raríssimos de pedra; chefes, professores e baús quando existirem (Fase C).
 - ⬜ Fase C: essência geracional (Bestiário, magos NPC, marcos, dicas)
 - ⬜ Fase D: som
 - ⬜ Fase E: interface premium

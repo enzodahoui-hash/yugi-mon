@@ -8,7 +8,10 @@ extends Control
 signal terminou(batalha: Batalha)
 
 const RITMO := 0.55
-const RAR_COR := {"comum": Color("#b8b2d6"), "incomum": Color("#6fd6a6"), "rara": Color("#5aa8ff"), "epica": Color("#c77dff")}
+const RAR_COR := {"comum": Color("#b8b2d6"), "incomum": Color("#6fd6a6"), "rara": Color("#5aa8ff"), "epica": Color("#c77dff"), "suprema": Color("#ffd23d")}
+## Visual (de efeitos_batalha) usado por cada efeito novo de carta de elemento.
+const VISUAL_CARTA := {"chama": "buff_atk", "mare": "cura", "escudo": "buff_def", "vento": "buff_atk",
+	"congelar": "debuff_atk", "dreno": "cura", "veneno": "debuff_atk", "supremo": "fusao"}
 
 var jogador: Jogador
 var time_inicial: Array[Mistico] = []
@@ -544,7 +547,8 @@ func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
 	batalha.evento.connect(func(txt, tipo): _fila.append({"tipo": "texto", "texto": txt, "cor": tipo}))
 	batalha.golpe_elemento.connect(func(el, _alvo_ini): _ultimo_el = el)
 	batalha.golpe_acertou.connect(func(alvo_ini, valor, mult, hp, hpm): _fila.append({"tipo": "dano", "ini": alvo_ini, "valor": valor, "mult": mult, "hp": hp, "max": hpm, "el": _ultimo_el,
-		"especial": int(batalha.ultimo_golpe.get("poder", 0)) >= PODER_ESPECIAL}))
+		"especial": int(batalha.ultimo_golpe.get("poder", 0)) >= PODER_ESPECIAL, "supremo": batalha.ultimo_golpe.get("supremo", false)}))
+	batalha.hp_mudou.connect(func(alvo_ini, valor, hp, hpm): _fila.append({"tipo": "hp", "ini": alvo_ini, "valor": valor, "hp": hp, "max": hpm}))
 	batalha.troca.connect(func(i): _fila.append({"tipo": "troca", "i": i}))
 	_hp_vis.jog = [batalha.mistico_ativo().hp, batalha.mistico_ativo().hp_max]
 	_hp_vis.ini = [ini.hp, ini.hp_max]
@@ -588,10 +592,112 @@ func _tocar_fila() -> void:
 				await _entrada(arte_jog, batalha.time[ev.i].elementos[0]).finished
 			"carta":
 				await _animar_carta(ev)
+			"hp":
+				await _animar_cura(ev)
 		_atualizar()
 	_tocando = false
 	_atualizar()
 	_verificar_fim()
+
+
+## Cura (carta, maré, dreno): número verde subindo e a barra enchendo.
+func _animar_cura(ev: Dictionary) -> void:
+	var alvo: ArteCriatura = arte_ini if ev.ini else arte_jog
+	var chave := "ini" if ev.ini else "jog"
+	_hp_vis[chave] = [ev.hp, ev.max]
+	var barra := hp_ini if ev.ini else hp_jog
+	create_tween().tween_property(barra, "value", float(ev.hp), 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_trilha(barra).value = maxf(_trilha(barra).value, float(ev.hp))
+	var n := Tema.label("+%d" % ev.valor, 34, Color("#7dffa0"), true)
+	n.add_theme_constant_override("outline_size", 6)
+	n.add_theme_color_override("font_outline_color", Color("#0f3a24"))
+	n.position = alvo.position + Vector2(alvo.size.x * 0.4, alvo.size.y * 0.2)
+	sobreposicao.add_child(n)
+	var tw := create_tween().set_parallel()
+	tw.tween_property(n, "position:y", n.position.y - 50, 0.9)
+	tw.tween_property(n, "modulate:a", 0.0, 0.5).set_delay(0.5)
+	tw.chain().tween_callback(n.queue_free)
+	if Config.efeitos_completos():
+		EfeitosBatalha.luz(camada_fx, "brilho", _centro(alvo), Color("#5fe08a", 0.5), 120, 320, 0.6, true)
+	await get_tree().create_timer(0.45).timeout
+
+
+## Golpe supremo, parte 1: a tela escurece quase toda, a câmera vai no atacante, uma aura
+## gigante sobe e o céu da arena ganha raios girando. Retorna o véu escuro (some no fim).
+func _carga_suprema(atac: ArteCriatura, alvo: ArteCriatura, el: String, completo: bool) -> ColorRect:
+	var escuro := ColorRect.new()
+	escuro.color = Color(0.01, 0.0, 0.04, 0.0)
+	escuro.size = Vector2(1280, 720)
+	escuro.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	camada_amb.add_child(escuro)
+	var cor := Tema.cor_elemento(el)
+	var c := _centro(atac)
+	var tw := create_tween().set_parallel()
+	tw.tween_property(escuro, "color:a", 0.86 if completo else 0.6, 0.3)
+	if not completo:
+		EfeitosBatalha.luz(camada_fx, "brilho", c, Color(cor, 0.8), 100, 420, 0.6, true)
+		await get_tree().create_timer(0.45).timeout
+		return escuro
+	tela.pivot_offset = c
+	tw.tween_property(tela, "scale", Vector2(1.22, 1.22), 0.55).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	# aura gigante em duas ondas e raios enormes atrás do atacante
+	EfeitosBatalha.aura(camada_amb, _base(atac), c, el, 1.1)
+	EfeitosBatalha.luz(camada_amb, "raios", c, Color(cor.lightened(0.3), 0.9), 200, 1500, 1.6, true, 1.2)
+	EfeitosBatalha.luz(camada_amb, "brilho", c, Color(cor, 0.9), 120, 900, 1.4, true)
+	for i in 3:
+		get_tree().create_timer(0.2 + i * 0.25).timeout.connect(func():
+			EfeitosBatalha.luz(camada_amb, "anel", _base(atac), Color(cor.lightened(0.4), 0.9), 60, 900, 0.7, true, 0.0, 0.32))
+	EfeitosBatalha.particulas(camada_amb, _base(atac), {"m": "brilho", "qtd": 70, "vida": 1.3, "dir": Vector2.UP, "abertura": 40.0,
+		"vel": [260, 620], "raio": 90.0, "escala": [0.15, 0.4], "add": true, "cores": [Color.WHITE, cor, Color(cor, 0)]})
+	await get_tree().create_timer(1.0).timeout
+	# a câmera corre do atacante para o alvo enquanto o golpe atravessa a tela
+	tela.pivot_offset = Vector2(640, 360)
+	create_tween().tween_property(tela, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	var ca := _centro(alvo)
+	var dur := EfeitosBatalha.projetil(camada_fx, c, ca, el, 3.0)
+	EfeitosBatalha.luz(camada_fx, "risco", (c + ca) / 2, Color(cor.lightened(0.5), 0.9), 400, 1600, 0.5, true, 0.0, 0.12).rotation = (ca - c).angle()
+	await get_tree().create_timer(dur).timeout
+	return escuro
+
+
+## Golpe supremo, parte 2: o impacto ocupa a tela inteira, câmera lenta de 0,3 s e flash branco.
+func _impacto_supremo(centro: Vector2, el: String, completo: bool) -> void:
+	var cor := Tema.cor_elemento(el)
+	var flash := ColorRect.new()
+	flash.color = Color(1, 1, 1, 0.9 if completo else 0.5)
+	flash.size = Vector2(1280, 720)
+	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	camada_topo.add_child(flash)
+	# o flash some em tempo real (não fica preso na câmera lenta)
+	create_tween().set_ignore_time_scale(true).tween_property(flash, "color:a", 0.0, 0.22 if completo else 0.18).set_delay(0.04)
+	get_tree().create_timer(0.7).timeout.connect(flash.queue_free)
+	if not completo:
+		EfeitosBatalha.impacto(camada_fx, centro, el, 2.0)
+		await get_tree().create_timer(0.12).timeout
+		return
+	# camadas que cobrem a tela: ondas de choque, raios, núcleo e partículas grandes
+	EfeitosBatalha.impacto(camada_fx, centro, el, 3.0)
+	EfeitosBatalha.luz(camada_fx, "brilho", centro, Color(cor, 0.8), 300, 2600, 1.3, true)
+	EfeitosBatalha.luz(camada_fx, "raios", centro, Color(cor.lightened(0.4), 0.95), 300, 2400, 1.0, true, 1.5)
+	EfeitosBatalha.luz(camada_fx, "nucleo", centro, Color(1, 1, 1, 0.95), 200, 1100, 0.6, true)
+	for i in 4:
+		get_tree().create_timer(i * 0.12, true, false, true).timeout.connect(func():
+			EfeitosBatalha.luz(camada_fx, "anel", centro, Color(cor.lightened(0.2 * i), 0.9), 100, 2400 - i * 300, 0.8, true))
+	var forma: String = EfeitosBatalha.FORMA.get(el, "brilho")
+	EfeitosBatalha.particulas(camada_fx, centro, {"m": forma, "qtd": 90, "vida": 1.4, "vel": [500, 1300], "amort": [300, 500],
+		"raio": 60.0, "escala": [0.8, 1.8], "giro": [-300, 300], "cores": [Color.WHITE, cor, Color(cor.darkened(0.3), 0)]})
+	EfeitosBatalha.particulas(camada_fx, centro, {"m": "faisca", "qtd": 80, "vida": 1.0, "vel": [700, 1600], "amort": [300, 600],
+		"escala": [0.3, 0.6], "add": true, "cores": [Color.WHITE, cor.lightened(0.4), Color(cor, 0)]})
+	# o cenário vibra junto
+	var fundo_orig := camada_amb.position
+	var tf := create_tween()
+	for i in 10:
+		tf.tween_property(camada_amb, "position", fundo_orig + Vector2(randf_range(-14, 14), randf_range(-10, 10)), 0.04)
+	tf.tween_property(camada_amb, "position", fundo_orig, 0.04)
+	# câmera lenta de 0,3 s (tempo real) no instante do impacto
+	Engine.time_scale = 0.25
+	await get_tree().create_timer(0.3, true, false, true).timeout
+	Engine.time_scale = 1.0
 
 
 ## Golpes com este poder ou mais ganham a animação de golpe especial.
@@ -625,9 +731,12 @@ func _animar_dano(ev: Dictionary) -> void:
 	var fraco: bool = ev.mult < 1.0
 	var c_alvo := _centro(alvo)
 	var c_atac := _centro(atac)
-	var especial: bool = ev.get("especial", false) and completo and el != ""
+	var supremo: bool = ev.get("supremo", false) and el != ""
+	var especial: bool = (ev.get("especial", false) or supremo) and completo and el != ""
 	var escuro: ColorRect = null
-	if especial:
+	if supremo:
+		escuro = await _carga_suprema(atac, alvo, el, completo)
+	elif especial:
 		escuro = await _carga_especial(atac, el)
 	# avanço do atacante
 	var orig_a := atac.position
@@ -637,17 +746,22 @@ func _animar_dano(ev: Dictionary) -> void:
 	tw.tween_property(atac, "position", orig_a, 0.16)
 	await get_tree().create_timer(0.12).timeout
 	# golpe viajando até o alvo
-	if completo and el != "":
+	if completo and el != "" and not supremo:
 		await get_tree().create_timer(EfeitosBatalha.projetil(camada_fx, c_atac, c_alvo, el, 1.4 if especial else 1.0)).timeout
-	var forca := (1.5 if forte else (0.75 if fraco else 1.0)) * (1.5 if especial else 1.0)
+	var forca := (1.5 if forte else (0.75 if fraco else 1.0)) * (1.5 if especial else 1.0) * (1.8 if supremo else 1.0)
 	if completo and el != "":
 		EfeitosBatalha.impacto(camada_fx, c_alvo, el, forca, c_atac)
 	# pausa de impacto (60–100 ms) com o alvo estourado de luz
 	alvo.modulate = Color(3, 3, 3)
-	await get_tree().create_timer(0.1 if (forte or especial) else 0.06).timeout
+	if supremo:
+		await _impacto_supremo(c_alvo, el, completo)
+	else:
+		await get_tree().create_timer(0.1 if (forte or especial) else 0.06).timeout
 	# tremor de tela proporcional ao dano e recuo do alvo
 	var frac := clampf(float(ev.valor) / maxf(1.0, float(ev.max)), 0.0, 1.0)
-	if completo:
+	if supremo:
+		_tremer_tela(34.0 if completo else 14.0, 0.7 if completo else 0.35)
+	elif completo:
 		_tremer_tela(clampf(4.0 + frac * 40.0, 4.0, 22.0) * (1.4 if especial else 1.0), 0.22 + frac * 0.25)
 	var orig := alvo.position
 	var recuo := (c_alvo - c_atac).normalized() * (18.0 + frac * 40.0) * (0.5 if fraco else 1.0)
@@ -666,18 +780,25 @@ func _animar_dano(ev: Dictionary) -> void:
 	create_tween().tween_property(alvo, "modulate", Color.WHITE, 0.3)
 	# número flutuante: dourado e grande no super efetivo, pequeno e cinza no pouco efetivo
 	var cor_n := Color("#ffd23d") if forte else (Color("#9a9aac") if fraco else Color.WHITE)
-	var n := Tema.label(str(ev.valor), 64 if especial else (46 if forte else (22 if fraco else 30)), cor_n, true)
-	n.add_theme_constant_override("outline_size", 10 if especial else (8 if forte else 5))
+	if supremo:
+		cor_n = Color("#fff3b0")
+	var n := Tema.label(str(ev.valor), 124 if supremo else (64 if especial else (46 if forte else (22 if fraco else 30))), cor_n, true)
+	n.add_theme_constant_override("outline_size", 18 if supremo else (10 if especial else (8 if forte else 5)))
 	n.add_theme_color_override("font_outline_color", Color("#5a2a00") if forte else Color(0, 0, 0, 0.8))
 	n.position = alvo.position + Vector2(alvo.size.x * 0.45, alvo.size.y * 0.15)
 	n.pivot_offset = Vector2(20, 24)
+	if supremo:
+		n.add_theme_color_override("font_outline_color", Color("#5a1a00"))
+		n.position = alvo.position + Vector2(alvo.size.x * 0.5 - 90, alvo.size.y * 0.05)
+		n.pivot_offset = Vector2(90, 70)
 	sobreposicao.add_child(n)
 	var tw3 := create_tween().set_parallel()
+	var vida_n := 1.6 if supremo else 0.8
 	if forte or especial:
-		n.scale = Vector2(0.4, 0.4)
-		tw3.tween_property(n, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_BACK)
-	tw3.tween_property(n, "position:y", n.position.y - 60, 0.8)
-	tw3.tween_property(n, "modulate:a", 0.0, 0.8).set_delay(0.3)
+		n.scale = Vector2(0.4, 0.4) if not supremo else Vector2(2.4, 2.4)
+		tw3.tween_property(n, "scale", Vector2.ONE, 0.25 if not supremo else 0.3).set_trans(Tween.TRANS_BACK)
+	tw3.tween_property(n, "position:y", n.position.y - 60, vida_n)
+	tw3.tween_property(n, "modulate:a", 0.0, 0.8).set_delay(vida_n - 0.5)
 	tw3.chain().tween_callback(n.queue_free)
 	if forte or fraco:
 		_texto_efetividade(alvo, forte)
@@ -817,11 +938,15 @@ func _usar_carta() -> void:
 ## A carta voa até o centro, brilha na cor da raridade e solta o efeito na criatura.
 func _animar_carta(ev: Dictionary) -> void:
 	var rc: Color = RAR_COR.get(ev.raridade, Tema.OURO)
-	var no_inimigo: bool = ev.efeito in ["debuff_atk", "prisao"]
+	var no_inimigo: bool = ev.efeito in ["debuff_atk", "prisao", "congelar", "veneno", "supremo"]
 	var alvo: ArteCriatura = arte_ini if no_inimigo else arte_jog
 	var el_a := String(batalha.mistico_ativo().elementos[0])
-	var cor_a := Tema.cor_elemento(el_a)
+	var el_c := String(Dados.cartas.get(ev.id, {}).get("elemento", ""))
+	var cor_a := Tema.cor_elemento(el_c if el_c != "" else el_a)
 	var cor_b := Tema.cor_elemento(ev.fusao) if ev.fusao != "" else cor_a
+	if ev.efeito == "supremo":
+		await _carta_suprema(ev, rc, cor_a)
+		return
 	if not Config.efeitos_completos():
 		alvo.modulate = Color(1.0 + rc.r, 1.0 + rc.g, 1.0 + rc.b)
 		var t0 := create_tween()
@@ -849,8 +974,8 @@ func _animar_carta(ev: Dictionary) -> void:
 	await tw.finished
 	voo.rotation = 0.0
 	# carta é momento especial: tela escurece, câmera aproxima e a aura cresce antes do efeito
-	var escuro := await _carga_especial(alvo, el_a)
-	EfeitosBatalha.efeito_carta(camada_fx, ev.efeito, _centro(alvo), _base(alvo), cor_a, cor_b)
+	var escuro := await _carga_especial(alvo, el_c if el_c != "" else el_a)
+	EfeitosBatalha.efeito_carta(camada_fx, VISUAL_CARTA.get(ev.efeito, ev.efeito), _centro(alvo), _base(alvo), cor_a, cor_b)
 	var te := create_tween()
 	te.tween_property(escuro, "color:a", 0.0, 0.5).set_delay(0.3)
 	te.tween_callback(escuro.queue_free)
@@ -859,6 +984,51 @@ func _animar_carta(ev: Dictionary) -> void:
 	tw2.tween_property(voo, "modulate:a", 0.0, 0.3)
 	tw2.chain().tween_callback(voo.queue_free)
 	await get_tree().create_timer(0.6).timeout
+
+
+## Golpe supremo: a carta sobe ao centro, gira, cresce e se desfaz em luz (o golpe vem em seguida).
+func _carta_suprema(ev: Dictionary, rc: Color, cor: Color) -> void:
+	var voo := Control.new()
+	voo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	voo.size = Vector2(80, 120)
+	voo.pivot_offset = voo.size / 2
+	voo.position = carta_vis.get_global_rect().position - tela.get_global_rect().position
+	camada_topo.add_child(voo)
+	var cv := CartaVisual.new()
+	cv.size = Vector2(80, 120)
+	cv.carta_id = ev.id
+	cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	voo.add_child(cv)
+	var nome := Tema.label(String(Dados.cartas[ev.id].nome), 44, rc, true)
+	nome.add_theme_constant_override("outline_size", 12)
+	nome.add_theme_color_override("font_outline_color", Color("#2a0f00"))
+	nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	nome.size = Vector2(1280, 60)
+	nome.position = Vector2(0, 560)
+	nome.modulate.a = 0.0
+	camada_topo.add_child(nome)
+	var completo := Config.efeitos_completos()
+	var tw := create_tween().set_parallel()
+	tw.tween_property(voo, "position", Vector2(600, 250), 0.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(voo, "scale", Vector2(2.8, 2.8), 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(voo, "rotation", TAU * 2, 0.45).from(0.0)
+	tw.tween_property(nome, "modulate:a", 1.0, 0.3)
+	await tw.finished
+	voo.rotation = 0.0
+	if completo:
+		await get_tree().create_timer(0.35).timeout
+		# a carta se desfaz em luz
+		var c := voo.position + voo.size / 2
+		EfeitosBatalha.luz(camada_topo, "brilho", c, Color(rc, 0.9), 200, 900, 0.7, true)
+		EfeitosBatalha.luz(camada_topo, "raios", c, Color(cor.lightened(0.4), 0.9), 200, 1000, 0.8, true, 2.0)
+		EfeitosBatalha.particulas(camada_topo, c, {"m": "brilho", "qtd": 80, "vida": 1.1, "vel": [120, 520], "raio": 110.0,
+			"grav": Vector2(0, -200), "escala": [0.12, 0.35], "add": true, "cores": [Color.WHITE, rc, Color(cor, 0)]})
+	var tw2 := create_tween().set_parallel()
+	tw2.tween_property(voo, "scale", Vector2(3.6, 3.6), 0.35)
+	tw2.tween_property(voo, "modulate", Color(4, 4, 4, 0), 0.35)
+	tw2.tween_property(nome, "modulate:a", 0.0, 0.5).set_delay(0.6)
+	tw2.chain().tween_callback(func(): voo.queue_free(); nome.queue_free())
+	await get_tree().create_timer(0.3).timeout
 
 
 func _adicionar_log(texto: String, tipo: String) -> void:
@@ -1216,11 +1386,18 @@ func _els(els: Array) -> String:
 
 
 func _buffs(m: Mistico) -> String:
-	var nomes := {"buff_atk": "ATK ↑", "buff_def": "DEF ↑", "debuff_atk": "ATK ↓", "fusao": "Fusão"}
+	var nomes := {"buff_atk": "ATK ↑", "buff_def": "DEF ↑", "debuff_atk": "ATK ↓", "debuff_def": "DEF ↓", "fusao": "Fusão",
+		"critico": "Crítico", "queimadura": "Queimando", "veneno": "Veneno", "regen": "Maré", "escudo": "Escudo",
+		"primeiro": "Veloz", "esquiva": "Esquiva", "dreno": "Dreno", "congelado": "Congelado"}
 	var t: Array = []
 	for k in m.buffs:
 		var extra := (" " + Dados.nome_elemento(m.buffs[k].elemento)) if k == "fusao" else ""
-		t.append("%s%s (%d)" % [nomes[k], extra, m.buffs[k].turnos])
+		if k == "escudo":
+			extra = " %d" % int(m.buffs[k].valor)
+		if k == "congelado":
+			t.append("Congelado")
+			continue
+		t.append("%s%s (%d)" % [nomes.get(k, k), extra, m.buffs[k].turnos])
 	return "   ".join(t)
 
 

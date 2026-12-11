@@ -14,6 +14,8 @@ signal golpe_acertou(alvo_inimigo: bool, valor: int, mult: float, hp_restante: i
 ## Só para efeitos visuais: elemento que o golpe usou (já com a fusão), emitido logo antes de golpe_acertou.
 signal golpe_elemento(elemento: String, alvo_inimigo: bool)
 signal troca(indice: int)
+## Cura (cartas, regeneração, dreno): a tela mostra o número verde e anima a barra.
+signal hp_mudou(alvo_inimigo: bool, valor: int, hp_restante: int, hp_max: int)
 
 enum Estado { AGUARDANDO_JOGADOR, TROCA_OBRIGATORIA, CAPTURA, CAPTURADO, FUGIU, DERROTA }
 
@@ -39,6 +41,11 @@ var _novo_turno_pendente := false
 var guiada := false
 ## Último golpe aplicado (só para a tela escolher a animação; não muda regra nenhuma).
 var ultimo_golpe: Dictionary = {}
+## Golpe supremo: só 1 por batalha.
+var supremo_usado := false
+## Corrente arcana: cartas em turnos seguidos ficam mais fortes (+10% por elo, até 3).
+var corrente := 0
+var _turno_ultima_carta := -10
 
 
 func _init(p_time: Array[Mistico], p_inimigo: Mistico, p_deck: Array, semente := -1) -> void:
@@ -77,11 +84,15 @@ func novo_turno() -> void:
 	turno += 1
 	mana = mini(mana_max, mana + mana_por_turno)
 	carta_usada_no_turno = false
+	if _efeitos_de_turno():
+		return
 	mistico_ativo().passar_turno_buffs()
 	inimigo.passar_turno_buffs()
 	if carta_atual == "":
 		_comprar()
 	jogador_primeiro = true if guiada else rng.randf() < 0.5
+	if mistico_ativo().buffs.has("primeiro"):
+		jogador_primeiro = true
 	_emitir("— Turno %d: %s —" % [turno, "você age primeiro" if jogador_primeiro else "o inimigo age primeiro"], "sistema")
 	_mudar_estado(Estado.AGUARDANDO_JOGADOR)
 	if not jogador_primeiro:
@@ -134,6 +145,10 @@ func _fim_acao_jogador() -> void:
 
 
 func _acao_inimigo() -> void:
+	if inimigo.buffs.has("congelado"):
+		inimigo.buffs.erase("congelado")
+		_emitir("%s está congelado e não consegue agir!" % inimigo.nome, "bom")
+		return
 	var alvo := mistico_ativo()
 	var melhor: Dictionary = {}
 	var melhor_dano := -1.0
@@ -167,13 +182,30 @@ func _calcular(atac: Mistico, alvo: Mistico, g: Dictionary, variar := true) -> D
 func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: bool, escala := 1.0) -> void:
 	var r := _calcular(atac, alvo, g)
 	ultimo_golpe = g
+	if alvo.buffs.has("esquiva") and rng.randf() < float(alvo.buffs.esquiva.valor):
+		_emitir("%s usou %s, mas %s se esquivou como o vento!" % [atac.nome, g.nome, alvo.nome], "bom" if alvo != inimigo else "ruim")
+		return
 	var dano := maxi(1, roundi(r.dano * escala))
+	var critico := atac.buffs.has("critico") and rng.randf() < float(atac.buffs.critico.valor)
+	if critico:
+		dano = roundi(dano * 1.5)
+	var absorvido := 0
+	if alvo.buffs.has("escudo"):
+		absorvido = mini(dano, int(alvo.buffs.escudo.valor))
+		dano -= absorvido
+		alvo.buffs.escudo.valor = int(alvo.buffs.escudo.valor) - absorvido
+		if int(alvo.buffs.escudo.valor) <= 0:
+			alvo.buffs.erase("escudo")
 	if guiada and alvo != inimigo:
 		dano = clampi(dano, 0, alvo.hp - 1)
 	alvo.hp = maxi(0, alvo.hp - dano)
 	golpe_elemento.emit(r.elemento, alvo == inimigo)
 	golpe_acertou.emit(alvo == inimigo, dano, r.mult, alvo.hp, alvo.hp_max)
 	var txt := "%s usou %s e causou %d de dano." % [atac.nome, g.nome, dano]
+	if critico:
+		txt += " Crítico!"
+	if absorvido > 0:
+		txt += " (o escudo absorveu %d)" % absorvido
 	if r.elemento != g.elemento:
 		txt = "%s usou %s (fundido com %s) e causou %d de dano." % [atac.nome, g.nome, Dados.nome_elemento(r.elemento), dano]
 	if r.mult > 1.0:
@@ -181,6 +213,38 @@ func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: boo
 	elif r.mult < 1.0:
 		txt += " Não é muito eficaz…"
 	_emitir(txt, "info" if do_jogador else "ruim")
+	if atac.buffs.has("dreno") and dano > 0 and not atac.caido():
+		_curar(atac, roundi(dano * float(atac.buffs.dreno.valor)), "%s drenou a vida do golpe" % atac.nome)
+
+
+## Cura um Místico e avisa a tela (número verde e barra subindo).
+func _curar(m: Mistico, v: int, motivo: String) -> void:
+	v = mini(v, m.hp_max - m.hp)
+	if v <= 0:
+		return
+	m.hp += v
+	hp_mudou.emit(m == inimigo, v, m.hp, m.hp_max)
+	_emitir("%s: +%d HP." % [motivo, v], "bom")
+
+
+## Queimadura, veneno e maré agem no começo de cada turno. True se a batalha saiu do fluxo.
+func _efeitos_de_turno() -> bool:
+	for m: Mistico in [inimigo, mistico_ativo()]:
+		if m.caido():
+			continue
+		for k in ["queimadura", "veneno"]:
+			if m.buffs.has(k):
+				var d := maxi(1, roundi(m.hp_max * float(m.buffs[k].valor)))
+				if guiada and m != inimigo:
+					d = clampi(d, 0, m.hp - 1)
+				m.hp = maxi(0, m.hp - d)
+				ultimo_golpe = {}
+				golpe_elemento.emit("fogo" if k == "queimadura" else "pantano", m == inimigo)
+				golpe_acertou.emit(m == inimigo, d, 1.0, m.hp, m.hp_max)
+				_emitir("%s %s e perdeu %d HP." % [m.nome, "queima" if k == "queimadura" else "sofre com o veneno", d], "bom" if m == inimigo else "ruim")
+		if m.buffs.has("regen"):
+			_curar(m, roundi(m.hp_max * float(m.buffs.regen.valor)), "A maré envolve %s" % m.nome)
+	return _verificar()
 
 
 ## Retorna true se a batalha saiu do fluxo normal (vitória, derrota ou troca obrigatória).
@@ -209,7 +273,46 @@ func _verificar() -> bool:
 # ---------------------------------------------------------------- cartas
 
 func pode_usar_carta() -> bool:
+	if carta_atual != "" and carta().get("efeito", "") == "supremo" and supremo_usado:
+		return false
 	return estado == Estado.AGUARDANDO_JOGADOR and carta_atual != "" and not carta_usada_no_turno and mana >= int(carta().custo)
+
+
+## Efeitos elementais (cartas de elemento e o extra dos golpes supremos). `f` multiplica a força.
+func _efeito_elemental(efeito: String, c: Dictionary, f: float) -> void:
+	var a := mistico_ativo()
+	var t := int(c.get("turnos", 3))
+	var v := float(c.get("valor", 0.0)) * f
+	match efeito:
+		"chama":
+			a.buffs.buff_atk = {"turnos": t, "valor": maxf(v, float(a.buffs.get("buff_atk", {}).get("valor", 0.0)))}
+			a.buffs.critico = {"turnos": t, "valor": minf(0.6, float(c.get("critico", 0.25)) * f)}
+			inimigo.buffs.queimadura = {"turnos": t, "valor": float(c.get("queima", 0.08)) * f}
+			_emitir("Carta %s: %s arde em chamas (ATK e crítico sobem) e %s começa a queimar!" % [c.nome, a.nome, inimigo.nome], "bom")
+		"mare":
+			a.buffs.regen = {"turnos": t, "valor": v}
+			_emitir("Carta %s: uma maré serena envolve %s." % [c.nome, a.nome], "bom")
+			_curar(a, roundi(a.hp_max * v), "A maré envolve %s" % a.nome)
+		"escudo":
+			a.buffs.escudo = {"turnos": t, "valor": roundi(a.hp_max * v)}
+			_emitir("Carta %s: %s ergue um escudo que absorve %d de dano." % [c.nome, a.nome, roundi(a.hp_max * v)], "bom")
+		"vento":
+			a.buffs.primeiro = {"turnos": t, "valor": 1}
+			a.buffs.esquiva = {"turnos": t, "valor": minf(0.6, v)}
+			_emitir("Carta %s: %s fica leve como o vento (age primeiro e pode esquivar)." % [c.nome, a.nome], "bom")
+		"congelar":
+			inimigo.buffs.congelado = {"turnos": 9, "valor": 1}
+			_emitir("Carta %s: %s congelou e vai perder a próxima ação!" % [c.nome, inimigo.nome], "bom")
+			if f > 1.0:
+				inimigo.buffs.debuff_atk = {"turnos": 2, "valor": 0.2}
+				_emitir("O frio também enfraquece %s." % inimigo.nome, "bom")
+		"dreno":
+			a.buffs.dreno = {"turnos": t, "valor": minf(0.8, v)}
+			_emitir("Carta %s: raízes ligam %s à vida do inimigo." % [c.nome, a.nome], "bom")
+		"veneno":
+			inimigo.buffs.veneno = {"turnos": t, "valor": v}
+			inimigo.buffs.debuff_def = {"turnos": t, "valor": minf(0.5, float(c.get("defesa", 0.3)) * f)}
+			_emitir("Carta %s: %s foi envenenado e perdeu defesa!" % [c.nome, inimigo.nome], "bom")
 
 
 func usar_carta() -> void:
@@ -219,7 +322,25 @@ func usar_carta() -> void:
 	mana -= int(c.custo)
 	carta_usada_no_turno = true
 	var a := mistico_ativo()
+	# combos: corrente arcana (cartas em turnos seguidos) e carta do mesmo elemento da criatura
+	corrente = mini(corrente + 1, 3) if _turno_ultima_carta == turno - 1 else 0
+	_turno_ultima_carta = turno
+	var forca := 1.0 + 0.1 * corrente
+	if corrente > 0:
+		_emitir("Corrente arcana ×%d: a carta fica %d%% mais forte." % [corrente + 1, corrente * 10], "sistema")
+	var el_carta := String(c.get("elemento", ""))
+	if el_carta != "" and el_carta in a.elementos and c.efeito != "supremo":
+		forca *= 1.5
+		_emitir("Combo de elemento! %s e a carta vibram juntos." % a.nome, "sistema")
 	match c.efeito:
+		"chama", "mare", "escudo", "vento", "congelar", "dreno", "veneno":
+			_efeito_elemental(c.efeito, c, forca)
+		"supremo":
+			supremo_usado = true
+			_emitir("GOLPE SUPREMO: %s!" % c.nome, "sistema")
+			_aplicar_golpe(a, inimigo, {"nome": c.nome, "elemento": el_carta, "poder": int(c.poder), "supremo": true}, true)
+			if not inimigo.caido() and String(c.get("extra", "")) != "":
+				_efeito_elemental(String(c.extra), c, 1.0)
 		"buff_atk", "buff_def":
 			a.buffs[c.efeito] = {"turnos": c.turnos, "valor": c.valor}
 			_emitir("Carta %s: %s ficou mais %s!" % [c.nome, a.nome, "forte" if c.efeito == "buff_atk" else "resistente"], "bom")

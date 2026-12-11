@@ -34,6 +34,22 @@ func _initialize() -> void:
 	_checar(tg[0].hp >= 1, "batalha guiada nunca derruba o Místico do jogador")
 	_checar(bg.chance_captura("cobre") == 1.0, "captura guiada é garantida")
 
+	_testar_cartas_novas()
+	var basico: Array = Dados.config_cartas.deck_inicial_teste
+	var forte_deck: Array = basico.duplicate()
+	forte_deck.append_array(["brasa_viva", "mare_serena", "muralha_basalto", "passo_do_vento", "toque_glacial", "raiz_sedenta", "nevoa_toxica", "supremo_fogo", "supremo_neve"])
+	_simular(basico, "deck básico")
+	_simular(forte_deck, "deck com cartas fortes")
+	print("TESTES: %s" % ("OK" if falhas == 0 else "%d FALHAS" % falhas))
+	quit(1 if falhas > 0 else 0)
+
+
+func _checar(cond: bool, nome: String) -> void:
+	if not cond:
+		falhas += 1
+		print("FALHOU: ", nome)
+
+func _simular(deck_sim: Array, rotulo: String) -> void:
 	var resultados := {}
 	var turnos_total := 0
 	var ids: Array = Dados.especies.keys()
@@ -47,7 +63,7 @@ func _initialize() -> void:
 		for k in 3:
 			time.append(Mistico.criar(escolhidos[k], 12, rng))
 		var ini := Mistico.criar(ids[rng.randi_range(0, ids.size() - 1)], 12, rng, null, Dados.config_cartas.selvagem.mult_hp, Dados.config_cartas.selvagem.mult_atk)
-		var b := Batalha.new(time, ini, Dados.config_cartas.deck_inicial_teste, i)
+		var b := Batalha.new(time, ini, deck_sim, i)
 		b.comecar()
 		var passos := 0
 		while passos < 500:
@@ -78,13 +94,66 @@ func _initialize() -> void:
 		var fim: String = Batalha.Estado.keys()[b.estado]
 		resultados[fim] = resultados.get(fim, 0) + 1
 		turnos_total += b.turno
-	print("Resultados em %d batalhas: %s" % [n, resultados])
+	var vit := int(resultados.get("CAPTURADO", 0)) + int(resultados.get("FUGIU", 0)) + int(resultados.get("CAPTURA", 0))
+	print("[%s] Resultados em %d batalhas: %s  ·  vitórias %.1f%%" % [rotulo, n, resultados, 100.0 * vit / n])
 	print("Média de turnos por batalha: %.1f" % (turnos_total / float(n)))
-	print("TESTES: %s" % ("OK" if falhas == 0 else "%d FALHAS" % falhas))
-	quit(1 if falhas > 0 else 0)
 
 
-func _checar(cond: bool, nome: String) -> void:
-	if not cond:
-		falhas += 1
-		print("FALHOU: ", nome)
+## Regras das cartas de elemento e do golpe supremo.
+func _testar_cartas_novas() -> void:
+	var rg := RandomNumberGenerator.new()
+	rg.seed = 7
+	var ids: Array = Dados.especies.keys()
+	var novo := func(deck: Array) -> Batalha:
+		var t: Array[Mistico] = [Mistico.criar(ids[0], 15, rg), Mistico.criar(ids[1], 15, rg)]
+		var b := Batalha.new(t, Mistico.criar(ids[2], 15, rg), deck, 5)
+		b.mana = 10
+		b.comecar()
+		b.mana = 10
+		b.carta_atual = deck[0]
+		return b
+	# supremo: dano enorme e só 1 vez por batalha
+	var b: Batalha = novo.call(["supremo_fogo", "supremo_neve"])
+	var hp0 := b.inimigo.hp
+	b.usar_carta()
+	_checar(b.supremo_usado and b.inimigo.hp < hp0, "golpe supremo causa dano")
+	b.carta_atual = "supremo_neve"
+	b.carta_usada_no_turno = false
+	b.mana = 10
+	_checar(not b.pode_usar_carta(), "segundo supremo na mesma batalha é bloqueado")
+	# congelar: o inimigo perde a próxima ação
+	b = novo.call(["toque_glacial"])
+	b.jogador_primeiro = true
+	b.usar_carta()
+	_checar(b.inimigo.buffs.has("congelado"), "Toque Glacial congela")
+	var hp_j := b.mistico_ativo().hp
+	b._acao_inimigo()
+	_checar(b.mistico_ativo().hp == hp_j and not b.inimigo.buffs.has("congelado"), "inimigo congelado perde a ação")
+	# escudo absorve dano
+	b = novo.call(["muralha_basalto"])
+	b.usar_carta()
+	var esc: int = b.mistico_ativo().buffs.escudo.valor
+	_checar(esc > 0, "Muralha cria escudo")
+	b._acao_inimigo()
+	_checar(not b.mistico_ativo().buffs.has("escudo") or int(b.mistico_ativo().buffs.escudo.valor) < esc, "escudo absorve dano")
+	# veneno tira HP no começo do turno e reduz DEF
+	b = novo.call(["nevoa_toxica"])
+	var def0 := b.inimigo.def_efetiva()
+	b.usar_carta()
+	_checar(b.inimigo.def_efetiva() < def0, "Névoa reduz DEF")
+	var hp1 := b.inimigo.hp
+	b._efeitos_de_turno()
+	_checar(b.inimigo.hp < hp1, "veneno tira HP por turno")
+	# vento: age primeiro
+	b = novo.call(["passo_do_vento"])
+	b.usar_carta()
+	b.novo_turno()
+	_checar(b.jogador_primeiro, "Passo do Vento faz agir primeiro")
+	# corrente arcana: cartas em turnos seguidos
+	b = novo.call(["furia_arcana", "escudo_runas"])
+	b.usar_carta()
+	b.turno += 1
+	b.carta_usada_no_turno = false
+	b.carta_atual = "escudo_runas"
+	b.usar_carta()
+	_checar(b.corrente == 1, "corrente arcana sobe com cartas em turnos seguidos")

@@ -979,12 +979,16 @@ func _processar_mineracao(dt: float) -> void:
 		_textos_mina.append({"p": topo, "txt": "+%d Aço Negro" % int(r.aco), "cor": Color("#9fe3ff"), "vida": 1.4, "grande": false})
 		var k := 0
 		for it in r.itens:
-			jogador.inventario.adicionar(it, int(r.itens[it]))
+			var nome := _nome_item(it)
+			if it in ["carta_aleatoria", "carta_suprema"]:  # envelope abre na hora: a carta vai para o deck
+				nome = "Carta " + String(Dados.cartas[jogador.abrir_envelope(it == "carta_suprema")].nome)
+			else:
+				jogador.inventario.adicionar(it, int(r.itens[it]))
 			k += 1
 			# drop raro: texto dourado maior e estouro de brilho
-			_textos_mina.append({"p": topo - Vector2(0, 26 * k), "txt": "★ %s" % _nome_item(it), "cor": Tema.OURO, "vida": 2.2, "grande": true})
+			_textos_mina.append({"p": topo - Vector2(0, 26 * k), "txt": "★ %s" % nome, "cor": Tema.OURO, "vida": 2.2, "grande": true})
 			_estouro_mina(Vector2(minerando) * T + Vector2(T, T) / 2, Tema.OURO, 26, "brilho")
-			_toast("Encontrou: %s" % _nome_item(it), Tema.OURO)
+			_toast("Encontrou: %s" % nome, Tema.OURO)
 		for id in Missoes.registrar(jogador, "minerar_batidas"):
 			_toast("Missão pronta: %s. Fale com Ozne!" % Missoes.def(id).titulo, Tema.BOM)
 		if p.esgotada():

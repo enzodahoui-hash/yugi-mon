@@ -79,8 +79,8 @@ static func entregar(j: Jogador, id: String) -> String:
 		j.inventario.adicionar(it, int(r.itens[it]))
 		partes.append("%d× %s" % [r.itens[it], Dados.itens[it].nome])
 	for c in r.get("cartas", {}):
-		j.inventario.cartas[c] = j.inventario.cartas.get(c, 0) + int(r.cartas[c])
-		j.deck.append(c)
+		for _i in int(r.cartas[c]):
+			j.ganhar_carta(c)
 		partes.append("carta %s" % Dados.cartas[c].nome)
 	if int(r.get("xp_mago", 0)) > 0:
 		j.dar_xp(int(r.xp_mago))

@@ -58,6 +58,164 @@
       "raridade": "epica",
       "efeito": "prisao",
       "texto": "Se o inimigo for derrotado nesta batalha, a captura é garantida."
+    },
+    "brasa_viva": {
+      "nome": "Brasa Viva",
+      "custo": 3,
+      "raridade": "rara",
+      "elemento": "fogo",
+      "efeito": "chama",
+      "valor": 0.25,
+      "critico": 0.25,
+      "queima": 0.08,
+      "turnos": 3,
+      "texto": "ATK +25% e 25% de crítico por 3 turnos; o inimigo queima (8% do HP por turno). Combo: ×1,5 se o seu Místico for de Fogo."
+    },
+    "mare_serena": {
+      "nome": "Maré Serena",
+      "custo": 3,
+      "raridade": "rara",
+      "elemento": "agua",
+      "efeito": "mare",
+      "valor": 0.1,
+      "turnos": 4,
+      "texto": "Cura 10% do HP agora e mais 10% a cada turno, por 4 turnos. Combo: ×1,5 se o seu Místico for de Água."
+    },
+    "muralha_basalto": {
+      "nome": "Muralha de Basalto",
+      "custo": 3,
+      "raridade": "rara",
+      "elemento": "pedra",
+      "efeito": "escudo",
+      "valor": 0.4,
+      "turnos": 3,
+      "texto": "Escudo que absorve dano igual a 40% do HP máximo (até 3 turnos). Combo: ×1,5 se o seu Místico for de Pedra."
+    },
+    "passo_do_vento": {
+      "nome": "Passo do Vento",
+      "custo": 3,
+      "raridade": "rara",
+      "elemento": "vento",
+      "efeito": "vento",
+      "valor": 0.3,
+      "turnos": 3,
+      "texto": "Por 3 turnos, seu Místico age primeiro e tem 30% de chance de esquivar. Combo: ×1,5 se o seu Místico for de Vento."
+    },
+    "toque_glacial": {
+      "nome": "Toque Glacial",
+      "custo": 4,
+      "raridade": "rara",
+      "elemento": "neve",
+      "efeito": "congelar",
+      "turnos": 1,
+      "texto": "O inimigo congela e perde a próxima ação. Combo (Místico de Neve): também perde 20% de ATK por 2 turnos."
+    },
+    "raiz_sedenta": {
+      "nome": "Raiz Sedenta",
+      "custo": 3,
+      "raridade": "rara",
+      "elemento": "floresta",
+      "efeito": "dreno",
+      "valor": 0.35,
+      "turnos": 3,
+      "texto": "Por 3 turnos, seus golpes devolvem 35% do dano como HP. Combo: ×1,5 se o seu Místico for de Floresta."
+    },
+    "nevoa_toxica": {
+      "nome": "Névoa Tóxica",
+      "custo": 3,
+      "raridade": "rara",
+      "elemento": "pantano",
+      "efeito": "veneno",
+      "valor": 0.08,
+      "defesa": 0.3,
+      "turnos": 3,
+      "texto": "O inimigo é envenenado (8% do HP por turno) e perde 30% de DEF por 3 turnos. Combo: ×1,5 se o seu Místico for de Pântano."
+    },
+    "supremo_fogo": {
+      "nome": "Coroa de Brasas Eternas",
+      "elemento": "fogo",
+      "extra": "chama",
+      "valor": 0.25,
+      "critico": 0.25,
+      "queima": 0.08,
+      "turnos": 3,
+      "texto": "Dano enorme de Fogo (poder 150) e o inimigo queima por 3 turnos. Golpe supremo: só 1 por batalha.",
+      "custo": 8,
+      "raridade": "suprema",
+      "efeito": "supremo",
+      "poder": 150
+    },
+    "supremo_agua": {
+      "nome": "Dilúvio Primordial",
+      "elemento": "agua",
+      "extra": "mare",
+      "valor": 0.12,
+      "turnos": 4,
+      "texto": "Dano enorme de Água (poder 150) e uma maré cura 12% do HP por turno. Golpe supremo: só 1 por batalha.",
+      "custo": 8,
+      "raridade": "suprema",
+      "efeito": "supremo",
+      "poder": 150
+    },
+    "supremo_pedra": {
+      "nome": "Queda da Montanha",
+      "elemento": "pedra",
+      "extra": "escudo",
+      "valor": 0.4,
+      "turnos": 3,
+      "texto": "Dano enorme de Pedra (poder 150) e um escudo de 40% do HP máximo. Golpe supremo: só 1 por batalha.",
+      "custo": 8,
+      "raridade": "suprema",
+      "efeito": "supremo",
+      "poder": 150
+    },
+    "supremo_vento": {
+      "nome": "Olho do Ciclone",
+      "elemento": "vento",
+      "extra": "vento",
+      "valor": 0.35,
+      "turnos": 3,
+      "texto": "Dano enorme de Vento (poder 150); depois, age primeiro e esquiva 35%. Golpe supremo: só 1 por batalha.",
+      "custo": 8,
+      "raridade": "suprema",
+      "efeito": "supremo",
+      "poder": 150
+    },
+    "supremo_neve": {
+      "nome": "Inverno Absoluto",
+      "elemento": "neve",
+      "extra": "congelar",
+      "turnos": 1,
+      "texto": "Dano enorme de Neve (poder 150) e o inimigo congela por 1 ação. Golpe supremo: só 1 por batalha.",
+      "custo": 8,
+      "raridade": "suprema",
+      "efeito": "supremo",
+      "poder": 150
+    },
+    "supremo_floresta": {
+      "nome": "Coração da Mata Antiga",
+      "elemento": "floresta",
+      "extra": "dreno",
+      "valor": 0.5,
+      "turnos": 3,
+      "texto": "Dano enorme de Floresta (poder 150); seus golpes drenam 50% por 3 turnos. Golpe supremo: só 1 por batalha.",
+      "custo": 8,
+      "raridade": "suprema",
+      "efeito": "supremo",
+      "poder": 150
+    },
+    "supremo_pantano": {
+      "nome": "Abraço do Lodo Ancestral",
+      "elemento": "pantano",
+      "extra": "veneno",
+      "valor": 0.08,
+      "defesa": 0.3,
+      "turnos": 3,
+      "texto": "Dano enorme de Pântano (poder 150), veneno e DEF −30% no inimigo. Golpe supremo: só 1 por batalha.",
+      "custo": 8,
+      "raridade": "suprema",
+      "efeito": "supremo",
+      "poder": 150
     }
   },
   "deck_inicial_teste": [
@@ -109,5 +267,6 @@
     "mult_hp": 2.8,
     "mult_atk": 1.4,
     "nivel_teste": 12
-  }
+  },
+  "_obter": "Cartas de elemento (raras) saem do Envelope de Carta (pedras vermelha e amarela) e de missões; golpes supremos só de chefes, professores, baús escondidos e drops raríssimos de pedra. Nunca da loja."
 }

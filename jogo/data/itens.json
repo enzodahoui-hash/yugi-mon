@@ -73,6 +73,12 @@
       "uso": "abrir",
       "texto": "Contém uma carta de mago aleatória."
     },
+    "carta_suprema": {
+      "nome": "Envelope Supremo",
+      "raridade": "lendaria",
+      "uso": "abrir",
+      "texto": "Contém um golpe supremo que você ainda não tem."
+    },
     "erva_cura": {
       "nome": "Erva de Cura",
       "raridade": "comum",

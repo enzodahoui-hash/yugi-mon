@@ -60,6 +60,34 @@ func _initialize() -> void:
 		await _print(el + "_especial")
 		await _esperar_livre()
 		assert(is_equal_approx(cena.tela.scale.x, 1.0), "a câmera deveria voltar ao normal depois do especial")
+		# golpe supremo do elemento, usado pela carta de verdade; print no pico (câmera lenta do impacto)
+		ini.hp_max = 9999
+		ini.hp = 9999
+		cena._hp_vis.ini = [9999, 9999]
+		for m in time:
+			m.hp = m.hp_max
+		cena._hp_vis.jog = [time[0].hp, time[0].hp_max]
+		cena.arte_jog.caido = false
+		cena._dissolver(0.0, cena.arte_jog)
+		var bs: Batalha = cena.batalha
+		bs.estado = Batalha.Estado.AGUARDANDO_JOGADOR
+		bs.carta_usada_no_turno = false
+		bs.supremo_usado = false
+		bs.carta_atual = "supremo_" + el
+		bs.mana = bs.mana_max
+		cena._atualizar()
+		cena._usar_carta()
+		assert(bs.supremo_usado, "o golpe supremo de %s deveria ter sido usado" % el)
+		var limite := Time.get_ticks_msec() + 8000
+		while Engine.time_scale >= 1.0 and Time.get_ticks_msec() < limite:
+			await process_frame
+		assert(Engine.time_scale < 1.0, "o supremo de %s deveria ter câmera lenta no impacto" % el)
+		var pico := Time.get_ticks_msec() + 200  # logo depois do flash, no meio da câmera lenta
+		while Time.get_ticks_msec() < pico:
+			await process_frame
+		await _print_supremo(el)
+		await _esperar_livre()
+		assert(is_equal_approx(Engine.time_scale, 1.0), "a câmera lenta deveria acabar")
 
 	# carta: Fusão Elemental voando até o centro
 	var b: Batalha = cena.batalha
@@ -159,3 +187,13 @@ func _print(nome: String) -> void:
 	var img := root.get_texture().get_image()
 	if img:
 		img.save_png("res://prints/efeito_%s.png" % nome)
+
+
+func _print_supremo(el: String) -> void:
+	await process_frame
+	if DisplayServer.get_name() == "headless":
+		return
+	await RenderingServer.frame_post_draw
+	var img := root.get_texture().get_image()
+	if img:
+		img.save_png("res://prints/supremo_%s.png" % el)

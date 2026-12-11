@@ -126,6 +126,8 @@ func def_efetiva() -> float:
 	var v := float(def)
 	if buffs.has("buff_def"):
 		v *= 1.0 + buffs.buff_def.valor
+	if buffs.has("debuff_def"):
+		v *= 1.0 - buffs.debuff_def.valor
 	return v
 
 

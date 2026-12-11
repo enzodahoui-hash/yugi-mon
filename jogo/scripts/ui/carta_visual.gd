@@ -14,7 +14,7 @@ const R_TEXTO := Rect2(56, 404, 288, 132)
 
 const COR_RARIDADE := {
 	"comum": Color("#b9b4c9"), "incomum": Color("#6fe39a"), "rara": Color("#5aa8ff"),
-	"epica": Color("#c77dff"), "lendaria": Color("#f2c14e"),
+	"epica": Color("#c77dff"), "lendaria": Color("#f2c14e"), "suprema": Color("#ffd23d"),
 }
 const ARTE_EFEITO := {
 	"buff_atk": {"cor": Color("#ff7a3d"), "cor2": Color("#5a1a10")},
@@ -141,6 +141,10 @@ func _draw() -> void:
 
 ## Ilustração gerada por código enquanto a carta não tem arte própria.
 func _desenhar_ilustracao(r: Rect2, efeito: String, mod: Color) -> void:
+	var el := String(Dados.cartas.get(carta_id, {}).get("elemento", ""))
+	if el != "":
+		_desenhar_elemental(r, el, efeito == "supremo", mod)
+		return
 	var a: Dictionary = ARTE_EFEITO.get(efeito, {"cor": Color("#9b8cff"), "cor2": Color("#1e1838")})
 	var cor: Color = a.cor * mod
 	var cor2: Color = a.cor2 * mod
@@ -198,6 +202,36 @@ func _desenhar_ilustracao(r: Rect2, efeito: String, mod: Color) -> void:
 			_poligono(ctr, s, [Vector2(-10, -12), Vector2(10, -12), Vector2(10, 14), Vector2(-10, 14)], claro, contorno)
 		_:
 			draw_circle(ctr, 50 * s, claro)
+
+
+## Cartas de elemento: fundo na cor do elemento, símbolo macio do elemento no centro; os
+## golpes supremos ganham raios dourados girando e uma coroa de luz.
+func _desenhar_elemental(r: Rect2, el: String, supremo: bool, mod: Color) -> void:
+	var cor: Color = Tema.cor_elemento(el) * mod
+	var fundo := cor.darkened(0.75)
+	draw_rect(r, fundo)
+	var ctr := r.get_center()
+	var s := r.size.x / 300.0
+	for i in 6:
+		draw_circle(ctr, (140 - i * 20) * s, Color(cor, 0.05 + i * 0.035))
+	var n := 16 if supremo else 10
+	for i in n:
+		var ang := _t * (0.5 if supremo else 0.25) + TAU * i / float(n)
+		draw_line(ctr, ctr + Vector2.from_angle(ang) * 160 * s, Color(Color("#ffd23d") if supremo else cor, 0.16 if supremo else 0.10), (8 if supremo else 6) * s)
+	draw_arc(ctr, 104 * s, 0, TAU, 64, Color(cor.lightened(0.3), 0.6), 3 * s)
+	if supremo:
+		draw_arc(ctr, 118 * s, 0, TAU, 64, Color(Color("#ffd23d") * mod, 0.8), 4 * s)
+		for i in 8:
+			var p := ctr + Vector2.from_angle(_t * 0.6 + TAU * i / 8.0) * 118 * s
+			draw_circle(p, 7 * s, Color("#fff3b0") * mod)
+	var tex := EfeitosBatalha.macia(String(EfeitosBatalha.FORMA.get(el, "brilho")))
+	var brilho := EfeitosBatalha.macia("brilho")
+	var tam := (250.0 if supremo else 215.0) * s
+	draw_texture_rect(brilho, Rect2(ctr - Vector2(tam, tam) * 0.6, Vector2(tam, tam) * 1.2), false, Color(cor.lightened(0.3), 0.45))
+	if tex:  # símbolo desenhado duas vezes para ficar vivo sobre o fundo escuro
+		var rr := Rect2(ctr - Vector2(tam, tam) / 2, Vector2(tam, tam))
+		draw_texture_rect(tex, rr, false, cor.lightened(0.15))
+		draw_texture_rect(tex, rr.grow(-tam * 0.12), false, Color(cor.lightened(0.55), 0.9))
 
 
 func _poligono(ctr: Vector2, s: float, pts: Array, cor: Color, contorno: Color) -> void:
