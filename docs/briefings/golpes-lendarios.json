@@ -1,0 +1,186 @@
+{
+ "_comentario": "Golpes exclusivos das lendárias. Ver golpes-lendarios.md.",
+ "golpes": {
+  "garra_constelada": {
+   "nome": "Garra Constelada",
+   "elemento": "fogo",
+   "poder": 110,
+   "exclusivo": true,
+   "dono": "jaguaraz",
+   "recarga": 3,
+   "efeito": {
+    "queima": 0.08,
+    "turnos": 3
+   },
+   "texto": "Causa queimadura (8% do HP máximo por turno, 3 turnos).",
+   "animacao": "As rosetas do pelo acendem como estrelas e formam uma garra gigante dourada: 5 arranhões rápidos em X."
+  },
+  "grito_racha_montanhas": {
+   "nome": "Grito que Racha Montanhas",
+   "elemento": "vento",
+   "poder": 110,
+   "exclusivo": true,
+   "dono": "harpionte",
+   "recarga": 3,
+   "efeito": {
+    "debuff_def": 0.3,
+    "turnos": 3
+   },
+   "texto": "Defesa do alvo −30% por 3 turnos.",
+   "animacao": "Anéis de onda sonora saem do bico; o chão da arena racha e pedaços de rocha sobem."
+  },
+  "canto_sob_o_gelo": {
+   "nome": "Canto Sob o Gelo",
+   "elemento": "agua",
+   "poder": 100,
+   "exclusivo": true,
+   "dono": "abissalena",
+   "recarga": 3,
+   "efeito": {
+    "cura_time": 0.2,
+    "congelar_chance": 0.5
+   },
+   "texto": "Cura 20% do HP de todo o time; 50% de chance de o alvo perder a próxima ação (congelado).",
+   "animacao": "Notas de luz azul saem do corpo da baleia; a arena escurece como fundo do mar e cristais de gelo sobem."
+  },
+  "sete_reinos": {
+   "nome": "Sete Reinos",
+   "elemento": "neutro",
+   "poder": 130,
+   "exclusivo": true,
+   "dono": "heptarion",
+   "recarga": 3,
+   "efeito": {
+    "melhor_elemento": true
+   },
+   "texto": "O golpe assume, na hora, o elemento mais forte contra o alvo (melhor multiplicador entre os 7).",
+   "animacao": "Sete raios em sequência, um de cada cor de reino, que se juntam num feixe branco no fim. Tela treme."
+  },
+  "punho_invicto": {
+   "nome": "Punho Invicto",
+   "elemento": "pedra",
+   "poder": 130,
+   "exclusivo": true,
+   "dono": "invictor",
+   "recarga": 3,
+   "efeito": {
+    "golpes": [
+     "fogo",
+     "pedra",
+     "neve",
+     "vento"
+    ],
+    "ignora_escudo": true
+   },
+   "texto": "4 acertos de 1/4 do poder, cada um com seu elemento (fogo, pedra, neve, vento); ignora escudo.",
+   "animacao": "Quatro socos seguidos: manopla de magma, de granito, punho de gelo e punho de tempestade; o último com tremor forte."
+  },
+  "mare_da_lua_cheia": {
+   "nome": "Maré da Lua Cheia",
+   "elemento": "agua",
+   "poder": 80,
+   "exclusivo": true,
+   "dono": "axolunia",
+   "recarga": 3,
+   "efeito": {
+    "cura_turno_time": 0.12,
+    "turnos": 4,
+    "reviver_um": 0.3
+   },
+   "texto": "Cura 12% por turno a todo o time por 4 turnos e revive 1 aliado caído com 30% do HP (1 vez por batalha).",
+   "animacao": "Uma lua cheia surge atrás da arena; gotas de luz prateada caem sobre o time."
+  },
+  "estouro_de_trovao": {
+   "nome": "Estouro de Trovão",
+   "elemento": "vento",
+   "poder": 120,
+   "exclusivo": true,
+   "dono": "tempestauro",
+   "recarga": 3,
+   "efeito": {
+    "prioridade": true,
+    "atordoar_chance": 0.3
+   },
+   "texto": "Age primeiro no turno; 30% de chance de o alvo perder a próxima ação.",
+   "animacao": "O touro investe atravessando a tela; raios caem atrás dele e o impacto deixa marcas de casco em brasa."
+  },
+  "floresta_desperta": {
+   "nome": "Floresta Desperta",
+   "elemento": "floresta",
+   "poder": 100,
+   "exclusivo": true,
+   "dono": "cervarvore",
+   "recarga": 3,
+   "efeito": {
+    "dreno": 0.5,
+    "escudo": 0.2,
+    "turnos": 3
+   },
+   "texto": "Metade do dano vira cura para a Cervárvore; ganha escudo de casca de 20% do HP por 3 turnos.",
+   "animacao": "Raízes rompem o chão e prendem o alvo; os chifres florescem e soltam frutos de luz."
+  },
+  "olhos_da_nevoa": {
+   "nome": "Olhos da Névoa",
+   "elemento": "pantano",
+   "poder": 95,
+   "exclusivo": true,
+   "dono": "brumorfo",
+   "recarga": 3,
+   "efeito": {
+    "cegar": 0.5,
+    "turnos": 2,
+    "veneno": 0.06
+   },
+   "texto": "Alvo erra 50% dos golpes por 2 turnos e fica envenenado (6% do HP por turno).",
+   "animacao": "A arena se enche de névoa; os olhos das asas se abrem e brilham como lanternas."
+  },
+  "areia_do_tempo": {
+   "nome": "Areia do Tempo",
+   "elemento": "pedra",
+   "poder": 90,
+   "exclusivo": true,
+   "dono": "cronocasco",
+   "recarga": 3,
+   "efeito": {
+    "pular_acao_alvo": true,
+    "desfazer_dano": true
+   },
+   "texto": "O alvo perde a próxima ação e o Cronocasco volta ao HP que tinha no início do turno anterior.",
+   "animacao": "A ampulheta vira; areia dourada gira em espiral pela tela, as engrenagens rodam ao contrário e a cor da tela fica sépia por 1 s."
+  },
+  "uivo_das_estrelas": {
+   "nome": "Uivo das Estrelas",
+   "elemento": "neve",
+   "poder": 110,
+   "exclusivo": true,
+   "dono": "constelobo",
+   "recarga": 3,
+   "efeito": {
+    "acertos": [
+     3,
+     5
+    ],
+    "critico": 0.25,
+    "turnos": 3
+   },
+   "texto": "3 a 5 acertos (o poder é dividido entre eles); +25% de chance de crítico por 3 turnos.",
+   "animacao": "O lobo uiva para cima; o fundo vira céu noturno e de 3 a 5 estrelas cadentes caem no alvo."
+  },
+  "fogo_fatuo_guardiao": {
+   "nome": "Fogo-Fátuo Guardião",
+   "elemento": "fogo",
+   "poder": 110,
+   "exclusivo": true,
+   "dono": "boitarel",
+   "recarga": 3,
+   "efeito": {
+    "queima": 0.1,
+    "turnos": 3,
+    "queima_incuravel": true,
+    "cura_aliados_floresta": 0.15
+   },
+   "texto": "Queimadura de 10% por turno que nenhuma cura remove (3 turnos); aliados de Floresta curam 15%.",
+   "animacao": "A serpente de fogo azul circula o alvo e o envolve num anel de chamas azuis com folhas dentro."
+  }
+ }
+}
