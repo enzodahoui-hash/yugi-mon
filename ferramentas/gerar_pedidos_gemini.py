@@ -375,6 +375,9 @@ ANIMAL_EN = {"arraia-manta": "manta ray", "baleia-jubarte": "humpback whale", "b
              "urubu-rei": "king vulture", "vagalume": "firefly", "água-viva": "jellyfish"}
 
 
+INSETOS = {"vagalume", "louva-a-deus", "libélula", "escaravelho"}
+
+
 def pedido_criatura(nome, elementos, forma, animal, estagio, total):
     animal = ANIMAL_EN.get(animal, animal)
     els = " and ".join(EL_EN.get(e, e.upper()) for e in elementos if e != "dragon")
@@ -479,6 +482,11 @@ def montar():
                               "descricao": desc, "estagio": i, "linha": [s[0] for s in estagios]}
                 if i < total:
                     ficha[id_]["evolui_para"] = estagios[i][0]
+                if total == 1 and animal in INSETOS:
+                    ficha[id_]["classe"] = "inseto"
+                    ficha[id_]["_regra"] = ("Inseto sem evolução: status base acima de uma 1ª forma comum para "
+                                            "compensar não evoluir, mas abaixo das formas finais fortes, dos dragões "
+                                            "e das lendárias. Nunca está entre os mais fortes do jogo.")
         secoes.append((el, nomes_el[el], f"{len(itens) // 2} criaturas (macho e fêmea)", cores[el], itens))
     itens = []
     for id_, nome, els, rar, animal, forma, desc in LENDARIAS:

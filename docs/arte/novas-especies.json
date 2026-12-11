@@ -108,7 +108,9 @@
    "estagio": 1,
    "linha": [
     "lumefogo"
-   ]
+   ],
+   "classe": "inseto",
+   "_regra": "Inseto sem evolução: status base acima de uma 1ª forma comum para compensar não evoluir, mas abaixo das formas finais fortes, dos dragões e das lendárias. Nunca está entre os mais fortes do jogo."
   },
   "botinho": {
    "nome": "Botinho",
@@ -325,7 +327,9 @@
    "estagio": 1,
    "linha": [
     "mantifolha"
-   ]
+   ],
+   "classe": "inseto",
+   "_regra": "Inseto sem evolução: status base acima de uma 1ª forma comum para compensar não evoluir, mas abaixo das formas finais fortes, dos dragões e das lendárias. Nunca está entre os mais fortes do jogo."
   },
   "corujito": {
    "nome": "Corujito",
@@ -542,7 +546,9 @@
    "estagio": 1,
    "linha": [
     "libelodo"
-   ]
+   ],
+   "classe": "inseto",
+   "_regra": "Inseto sem evolução: status base acima de uma 1ª forma comum para compensar não evoluir, mas abaixo das formas finais fortes, dos dragões e das lendárias. Nunca está entre os mais fortes do jogo."
   },
   "colibrisa": {
    "nome": "Colibrisa",
@@ -760,7 +766,9 @@
    "estagio": 1,
    "linha": [
     "escarabrilho"
-   ]
+   ],
+   "classe": "inseto",
+   "_regra": "Inseto sem evolução: status base acima de uma 1ª forma comum para compensar não evoluir, mas abaixo das formas finais fortes, dos dragões e das lendárias. Nunca está entre os mais fortes do jogo."
   },
   "jaguaraz": {
    "nome": "Jaguaraz",
