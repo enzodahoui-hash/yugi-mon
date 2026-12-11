@@ -652,184 +652,244 @@ Creature design: Abissalena, a AGUA and NEVE type creature inspired by the real 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-## Dragões (15 criaturas: filhote + 7 ramos (classe rara, em todos os reinos))
+## Dragões (20 criaturas: 8 linhas (4 com 3 formas, 4 com 2), raras e em todos os reinos)
 
-### Dracolim (filhote de dragão)
+### Capilume (Água/Dragão)
 
-Inspirado em: lagartos (forma de filhote). Filhote raro de dragão que surge em qualquer reino. Evolui em 7 formas, conforme a pedra de elemento usada.
+Inspirado em: capivara. Papel: dragão gentil e robusto que voa apesar do corpo grande. Linha: Capilume → Capidraco → Capivarão. Filhote calmo; outros Místicos gostam de dormir encostados nele.
 
-Arquivo: `dracolim.png` → `misticos sprite imagem.png dracolim`
+Arquivo: `capilume.png` → `misticos sprite imagem.png capilume`
 
 ```
-Creature design: Dracolim, a DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real lizards. Appearance: a small baby dragon with a round body, soft pearl-white scales with a faint rainbow sheen on the belly plates, two stubby horns, tiny wings too small to fly, a short tail with a small diamond tip, seven tiny colored gems along its back (red, blue, green, light-blue, olive, sky-blue, brown), big curious eyes. This is stage 1 of 3 of an evolution line (the youngest, smallest, cutest form).
+Creature design: Capilume, a AGUA DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real capivara. Appearance: a small chubby baby dragon inspired by a capybara, round chestnut-brown body, blunt friendly snout, tiny water-lily leaf shaped wings, short stubby tail with a little fin, sleepy happy eyes. This is stage 1 of 3 of an evolution line (the youngest, smallest, cutest form).
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Dracobrasa (Fogo/Dragão)
+### Capidraco (Água/Dragão)
 
-Inspirado em: dragão-de-komodo. Ramo de Fogo: Dracolim → Dracobrasa → Komodrakar. Jovem dragão de fogo; morde e queima ao mesmo tempo. **Anexe a imagem do Dracolim** antes de enviar.
+Inspirado em: capivara. Papel: dragão gentil e robusto que voa apesar do corpo grande. Linha: Capilume → Capidraco → Capivarão. Plana sobre lagos levando filhotes de outras espécies nas costas. **Anexe a imagem do Capilume** antes de enviar.
 
-Arquivo: `dracobrasa.png` → `misticos sprite imagem.png dracobrasa`
+Arquivo: `capidraco.png` → `misticos sprite imagem.png capidraco`
 
 ```
-Creature design: Dracobrasa, a FOGO DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real dragão-de-komodo. Appearance: a young heavy-set fire dragon inspired by a komodo dragon, thick red-orange scales, a powerful long neck, flames leaking from the mouth corners, small horned crest, short wings. This is stage 2 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+Creature design: Capidraco, a AGUA DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real capivara. Appearance: a medium dragon inspired by a capybara, sturdy chestnut body with a cream belly, a small water-lily flower on the head, leaf-green wings now able to glide, a fin tail, gentle smile. This is stage 2 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Komodrakar (Fogo/Pedra/Dragão)
+### Capivarão (Água/Vento/Dragão)
 
-Inspirado em: dragão-de-komodo. Forma final do ramo de Fogo. Senhor dos vulcões; seu sopro derrete rocha. **Anexe a imagem do Dracobrasa** antes de enviar.
+Inspirado em: capivara. Papel: dragão gentil e robusto que voa apesar do corpo grande. Linha: Capilume → Capidraco → Capivarão. Gigante gentil: voa ao redor do mundo resgatando quem se perde no mar. **Anexe a imagem do Capidraco** antes de enviar.
 
-Arquivo: `komodrakar.png` → `misticos sprite imagem.png komodrakar`
+Arquivo: `capivarao.png` → `misticos sprite imagem.png capivarao`
 
 ```
-Creature design: Komodrakar, a FOGO and PEDRA DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real dragão-de-komodo. Appearance: a large mighty fire dragon inspired by a komodo dragon, massive muscular body with ember-red and charcoal armored scales, a molten glowing chest, wide strong wings, curved horns, a heavy tail with rock spikes. This is stage 3 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+Creature design: Capivarão, a AGUA and VENTO DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real capivara. Appearance: a big strong gentle dragon inspired by a capybara, massive rounded chestnut body, broad leaf-green wings with water-drop patterns, a crown of lily flowers, small blunt horns, powerful arms, kind wise eyes. This is stage 3 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Dracomaré (Água/Dragão)
+### Moreiel (Pântano/Dragão)
 
-Inspirado em: iguana-marinha. Ramo de Água: Dracolim → Dracomaré → Iguanabisso. Jovem dragão do mar; nada contra qualquer correnteza. **Anexe a imagem do Dracolim** antes de enviar.
+Inspirado em: moreia. Papel: dragão de várias cabeças que cresce uma cabeça por forma. Linha: Moreiel → Bimoréia → Trimoreal. Esconde-se em tocas de lama e morde tudo que se mexe.
 
-Arquivo: `dracomare.png` → `misticos sprite imagem.png dracomare`
+Arquivo: `moreiel.png` → `misticos sprite imagem.png moreiel`
 
 ```
-Creature design: Dracomaré, a AGUA DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real iguana-marinha. Appearance: a young sea dragon inspired by a marine iguana, blue-black scales with teal spines along the back, webbed claws, fin-like small wings, salt-white markings on the head, playful. This is stage 2 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+Creature design: Moreiel, a PANTANO DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real moreia. Appearance: a small serpent-like baby dragon inspired by a moray eel, one head with a wide toothy grin, yellow-green skin with dark leopard spots, a frilly fin along the back, short stubby legs. This is stage 1 of 3 of an evolution line (the youngest, smallest, cutest form).
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Iguanabisso (Água/Neve/Dragão)
+### Bimoréia (Pântano/Dragão)
 
-Inspirado em: iguana-marinha. Forma final do ramo de Água. Ergue maremotos com um bater de asas. **Anexe a imagem do Dracomaré** antes de enviar.
+Inspirado em: moreia. Papel: dragão de várias cabeças que cresce uma cabeça por forma. Linha: Moreiel → Bimoréia → Trimoreal. As duas cabeças discutem o tempo todo, mas atacam juntas. **Anexe a imagem do Moreiel** antes de enviar.
 
-Arquivo: `iguanabisso.png` → `misticos sprite imagem.png iguanabisso`
+Arquivo: `bimoreia.png` → `misticos sprite imagem.png bimoreia`
 
 ```
-Creature design: Iguanabisso, a AGUA and NEVE DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real iguana-marinha. Appearance: a large elegant sea dragon inspired by a marine iguana, deep blue scales with glowing teal spines, long fin wings like sails, a crest like crashing waves, pearl-white belly, calm powerful gaze. This is stage 3 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+Creature design: Bimoréia, a PANTANO DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real moreia. Appearance: a medium two-headed dragon inspired by a moray eel, one body with two long eel necks and heads, yellow-green spotted skin, frilly back fins, small muddy wings. This is stage 2 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Dracofolha (Floresta/Dragão)
+### Trimoreal (Pântano/Água/Dragão)
 
-Inspirado em: camaleão. Ramo de Floresta: Dracolim → Dracofolha → Camaláurel. Jovem dragão que se camufla entre as folhas. **Anexe a imagem do Dracolim** antes de enviar.
+Inspirado em: moreia. Papel: dragão de várias cabeças que cresce uma cabeça por forma. Linha: Moreiel → Bimoréia → Trimoreal. Três cabeças, três vontades: domina os pântanos mais profundos. **Anexe a imagem do Bimoréia** antes de enviar.
 
-Arquivo: `dracofolha.png` → `misticos sprite imagem.png dracofolha`
+Arquivo: `trimoreal.png` → `misticos sprite imagem.png trimoreal`
 
 ```
-Creature design: Dracofolha, a FLORESTA DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real camaleão. Appearance: a young forest dragon inspired by a chameleon, leaf-green scales that shift to yellow on the belly, a curled tail, swiveling round eyes, a small leaf crest, gripping feet. This is stage 2 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+Creature design: Trimoreal, a PANTANO and AGUA DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real moreia. Appearance: a large three-headed dragon inspired by a moray eel, a central main head and two eel heads at the ends of long arms, yellow-green skin with dark spots, wide ribbon-like fin wings, glowing green eyes. This is stage 3 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Camaláurel (Floresta/Vento/Dragão)
+### Arraibo (Vento/Dragão)
 
-Inspirado em: camaleão. Forma final do ramo de Floresta. Muda de cor para se fundir à mata; ninguém o vê chegar. **Anexe a imagem do Dracofolha** antes de enviar.
+Inspirado em: arraia-manta. Papel: dragão planador fantasmagórico que lança filhotes como projéteis. Linha: Arraibo → Arraivento → Mantaráu. Flutua como uma folha e some quando alguém olha direto para ele.
 
-Arquivo: `camalaurel.png` → `misticos sprite imagem.png camalaurel`
+Arquivo: `arraibo.png` → `misticos sprite imagem.png arraibo`
 
 ```
-Creature design: Camaláurel, a FLORESTA and VENTO DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real camaleão. Appearance: a large graceful forest dragon inspired by a chameleon, emerald scales with flowing color stripes, a crown of leaves and flowers, broad leaf-membrane wings, a long curled vine-like tail, wise swiveling eyes. This is stage 3 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+Creature design: Arraibo, a VENTO DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real arraia-manta. Appearance: a small floating baby dragon inspired by a manta ray, flat diamond-shaped body, deep indigo back with a white belly, two small cephalic horns, a thin tail, translucent wing edges, big shy eyes. This is stage 1 of 3 of an evolution line (the youngest, smallest, cutest form).
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Dracogeada (Neve/Dragão)
+### Arraivento (Vento/Dragão)
 
-Inspirado em: diabo-espinhoso (lagarto). Ramo de Neve: Dracolim → Dracogeada → Espinevasto. Jovem dragão de gelo coberto de espinhos de cristal. **Anexe a imagem do Dracolim** antes de enviar.
+Inspirado em: arraia-manta. Papel: dragão planador fantasmagórico que lança filhotes como projéteis. Linha: Arraibo → Arraivento → Mantaráu. Cuida de um Arraibo nas costas e o protege como um irmão. **Anexe a imagem do Arraibo** antes de enviar.
 
-Arquivo: `dracogeada.png` → `misticos sprite imagem.png dracogeada`
+Arquivo: `arraivento.png` → `misticos sprite imagem.png arraivento`
 
 ```
-Creature design: Dracogeada, a NEVE DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real diabo-espinhoso (lagarto). Appearance: a young ice dragon inspired by a thorny devil lizard, pale blue body covered with small ice-crystal spikes, a little horned head, short crystal wings, frosty breath puff. This is stage 2 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+Creature design: Arraivento, a VENTO DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real arraia-manta. Appearance: a medium gliding dragon inspired by a manta ray, wide indigo wings with tiny white star spots, translucent misty wing tips, a long whip tail, small horns, calm floating pose. This is stage 2 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Espinevasto (Neve/Pedra/Dragão)
+### Mantaráu (Vento/Pântano/Dragão)
 
-Inspirado em: diabo-espinhoso (lagarto). Forma final do ramo de Neve. Onde pousa, o chão congela por dias. **Anexe a imagem do Dracogeada** antes de enviar.
+Inspirado em: arraia-manta. Papel: dragão planador fantasmagórico que lança filhotes como projéteis. Linha: Arraibo → Arraivento → Mantaráu. Lança os filhotes que carrega como flechas de vento; eles voltam sozinhos. **Anexe a imagem do Arraivento** antes de enviar.
 
-Arquivo: `espinevasto.png` → `misticos sprite imagem.png espinevasto`
+Arquivo: `mantarau.png` → `misticos sprite imagem.png mantarau`
 
 ```
-Creature design: Espinevasto, a NEVE and PEDRA DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real diabo-espinhoso (lagarto). Appearance: a large fearsome ice dragon inspired by a thorny devil lizard, body covered with big translucent ice spikes, frost-white and glacier-blue scales, jagged crystal wings, a crown of icicles. This is stage 3 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+Creature design: Mantaráu, a VENTO and PANTANO DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real arraia-manta. Appearance: a large ghostly gliding dragon inspired by a manta ray, huge indigo wings fading into mist at the edges, a starry white spotted pattern, two baby manta dragons resting in grooves on its back ready to be launched, long tail, sharp elegant horns. This is stage 3 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Dracolodo (Pântano/Dragão)
+### Martelim (Pedra/Dragão)
 
-Inspirado em: basilisco (lagarto). Ramo de Pântano: Dracolim → Dracolodo → Basilodo. Jovem dragão que corre sobre a água do brejo. **Anexe a imagem do Dracolim** antes de enviar.
+Inspirado em: tubarão-martelo. Papel: dragão terrestre veloz como um jato, nada pela terra. Linha: Martelim → Martelaço → Martelorroc. Cava túneis tão rápido que deixa trilhas de areia no ar.
 
-Arquivo: `dracolodo.png` → `misticos sprite imagem.png dracolodo`
+Arquivo: `martelim.png` → `misticos sprite imagem.png martelim`
 
 ```
-Creature design: Dracolodo, a PANTANO DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real basilisco (lagarto). Appearance: a young swamp dragon inspired by a basilisk lizard, olive-green scales, a tall sail crest on the head and back, long toes for running on water, mud drip on the tail. This is stage 2 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+Creature design: Martelim, a PEDRA DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real tubarão-martelo. Appearance: a small baby land-dragon inspired by a hammerhead shark, a wide hammer-shaped head with eyes on the sides, sand-ochre body with granite-gray plates, a dorsal fin, stubby legs with digging claws. This is stage 1 of 3 of an evolution line (the youngest, smallest, cutest form).
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Basilodo (Pântano/Água/Dragão)
+### Martelaço (Pedra/Dragão)
 
-Inspirado em: basilisco (lagarto). Forma final do ramo de Pântano. Seu olhar paralisa; seu rastro vira pântano. **Anexe a imagem do Dracolodo** antes de enviar.
+Inspirado em: tubarão-martelo. Papel: dragão terrestre veloz como um jato, nada pela terra. Linha: Martelim → Martelaço → Martelorroc. Atravessa montanhas por dentro, como se fossem água. **Anexe a imagem do Martelim** antes de enviar.
 
-Arquivo: `basilodo.png` → `misticos sprite imagem.png basilodo`
+Arquivo: `martelaco.png` → `misticos sprite imagem.png martelaco`
 
 ```
-Creature design: Basilodo, a PANTANO and AGUA DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real basilisco (lagarto). Appearance: a large swamp dragon inspired by a basilisk lizard, dark olive and teal scales, a huge sail crest along the back like a fin, glowing toxic-green eyes, long webbed toes, mossy wings. This is stage 3 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+Creature design: Martelaço, a PEDRA DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real tubarão-martelo. Appearance: a medium land-dragon inspired by a hammerhead shark, sand-ochre body with granite armor plates, a larger hammer head, fin-shaped arms with sharp edges, a tall dorsal fin, strong digging legs. This is stage 2 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Dracoplana (Vento/Dragão)
+### Martelorroc (Pedra/Vento/Dragão)
 
-Inspirado em: dragão-voador (lagarto Draco). Ramo de Vento: Dracolim → Dracoplana → Dracovendaval. Jovem dragão que plana de árvore em árvore. **Anexe a imagem do Dracolim** antes de enviar.
+Inspirado em: tubarão-martelo. Papel: dragão terrestre veloz como um jato, nada pela terra. Linha: Martelim → Martelaço → Martelorroc. Corre mais rápido que o som; o estrondo chega depois dele. **Anexe a imagem do Martelaço** antes de enviar.
 
-Arquivo: `dracoplana.png` → `misticos sprite imagem.png dracoplana`
+Arquivo: `martelorroc.png` → `misticos sprite imagem.png martelorroc`
 
 ```
-Creature design: Dracoplana, a VENTO DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real dragão-voador (lagarto Draco). Appearance: a young wind dragon inspired by a Draco flying lizard, slim sky-blue body, wide rib-supported gliding wings with yellow and orange stripes, a throat flap, light agile pose. This is stage 2 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+Creature design: Martelorroc, a PEDRA and VENTO DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real tubarão-martelo. Appearance: a large fierce land-dragon inspired by a hammerhead shark, aerodynamic sand-ochre and granite body, a huge hammer head, blade-like fin wings on the arms for jet speed, a sharp tall dorsal fin, dust trailing behind. This is stage 3 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Dracovendaval (Vento/Fogo/Dragão)
+### Jacarubro (Fogo/Dragão)
 
-Inspirado em: dragão-voador (lagarto Draco). Forma final do ramo de Vento. Atravessa os céus de reino a reino em uma só tarde. **Anexe a imagem do Dracoplana** antes de enviar.
+Inspirado em: jacaré-açu. Papel: dragão bruto de rocha, cheio de espinhos e muito resistente. Linha: Jacarubro → Jacarirrei. Dorme dentro de lava resfriada e acorda de mau humor.
 
-Arquivo: `dracovendaval.png` → `misticos sprite imagem.png dracovendaval`
+Arquivo: `jacarubro.png` → `misticos sprite imagem.png jacarubro`
 
 ```
-Creature design: Dracovendaval, a VENTO and FOGO DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real dragão-voador (lagarto Draco). Appearance: a large swift wind dragon inspired by a Draco flying lizard, sleek blue-white body, enormous striped gliding wings like kites, a long throat fan, trailing wind ribbons from the tail. This is stage 3 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+Creature design: Jacarubro, a FOGO DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real jacaré-açu. Appearance: a sturdy young dragon inspired by a black caiman, thick black armored scales with ember-orange cracks, a broad toothy snout, rows of rocky back spikes, short powerful legs, small stony wings. This is stage 1 of 2 of an evolution line (the youngest, smallest, cutest form).
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Dracorocha (Pedra/Dragão)
+### Jacarirrei (Fogo/Pedra/Dragão)
 
-Inspirado em: lagarto-de-gola. Ramo de Pedra: Dracolim → Dracorocha → Golamonte. Jovem dragão que abre a gola de pedra para assustar. **Anexe a imagem do Dracolim** antes de enviar.
+Inspirado em: jacaré-açu. Papel: dragão bruto de rocha, cheio de espinhos e muito resistente. Linha: Jacarubro → Jacarirrei. Rei dos rios de lava: suas escamas param qualquer golpe. **Anexe a imagem do Jacarubro** antes de enviar.
 
-Arquivo: `dracorocha.png` → `misticos sprite imagem.png dracorocha`
+Arquivo: `jacarirrei.png` → `misticos sprite imagem.png jacarirrei`
 
 ```
-Creature design: Dracorocha, a PEDRA DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real lagarto-de-gola. Appearance: a young rock dragon inspired by a frilled lizard, sandy-brown stone scales, a big frill around the neck made of flat rock plates, stubby horns, sturdy stance. This is stage 2 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+Creature design: Jacarirrei, a FOGO and PEDRA DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real jacaré-açu. Appearance: a large brutal dragon inspired by a black caiman, massive black armor with glowing ember cracks, a crown of volcanic rock spikes, heavy clawed arms, thick spiked tail like a club, short strong rocky wings. This is stage 2 of 2 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Golamonte (Pedra/Pântano/Dragão)
+### Pangolito (Pedra/Dragão)
 
-Inspirado em: lagarto-de-gola. Forma final do ramo de Pedra. Quando abre a gola, a montanha inteira treme. **Anexe a imagem do Dracorocha** antes de enviar.
+Inspirado em: pangolim. Papel: dragão blindado de metal, alto como uma torre. Linha: Pangolito → Pangolaço. Enrola-se como uma bola de metal e rola ladeira abaixo de propósito.
 
-Arquivo: `golamonte.png` → `misticos sprite imagem.png golamonte`
+Arquivo: `pangolito.png` → `misticos sprite imagem.png pangolito`
 
 ```
-Creature design: Golamonte, a PEDRA and PANTANO DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real lagarto-de-gola. Appearance: a massive rock dragon inspired by a frilled lizard, granite-gray armored body with glowing amber cracks, an enormous frill of stone plates like a crown of cliffs, short heavy wings, a tail like a boulder club. This is stage 3 of 3 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+Creature design: Pangolito, a PEDRA DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real pangolim. Appearance: a small dragon inspired by a pangolin, overlapping polished bronze-copper scales, a long narrow snout, can curl into a ball, big digging claws, a tail covered in plates. This is stage 1 of 2 of an evolution line (the youngest, smallest, cutest form).
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Pangolaço (Pedra/Neve/Dragão)
+
+Inspirado em: pangolim. Papel: dragão blindado de metal, alto como uma torre. Linha: Pangolito → Pangolaço. Sua blindagem é tão fria e dura que rachaduras se fecham sozinhas. **Anexe a imagem do Pangolito** antes de enviar.
+
+Arquivo: `pangolaco.png` → `misticos sprite imagem.png pangolaco`
+
+```
+Creature design: Pangolaço, a PEDRA and NEVE DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real pangolim. Appearance: a tall armored dragon standing upright like a tower, inspired by a pangolin, overlapping bronze-copper metallic scales with frosty silver edges, long powerful arms with huge claws, a tall plated crest, a thick plated tail. This is stage 2 of 2 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Urubraso (Fogo/Dragão)
+
+Inspirado em: urubu-rei. Papel: dragão alado clássico de chamas coloridas. Linha: Urubraso → Urubrasal. Pousa nos vulcões e brinca com as fagulhas violetas.
+
+Arquivo: `urubraso.png` → `misticos sprite imagem.png urubraso`
+
+```
+Creature design: Urubraso, a FOGO DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real urubu-rei. Appearance: a young winged dragon inspired by a king vulture, white and black body, a bare head with bright orange and red patterns, a ring of dark feathers around the neck, small feathered wings, violet flame on the tail tip. This is stage 1 of 2 of an evolution line (the youngest, smallest, cutest form).
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Urubrasal (Fogo/Vento/Dragão)
+
+Inspirado em: urubu-rei. Papel: dragão alado clássico de chamas coloridas. Linha: Urubraso → Urubrasal. Suas chamas violetas são mais quentes que qualquer fogo comum. **Anexe a imagem do Urubraso** antes de enviar.
+
+Arquivo: `urubrasal.png` → `misticos sprite imagem.png urubrasal`
+
+```
+Creature design: Urubrasal, a FOGO and VENTO DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real urubu-rei. Appearance: a large majestic winged dragon inspired by a king vulture, white and black scaled body, a fierce head with bright orange and red patterns, a mane of black feathers on the neck, huge wings edged with violet flames, violet fire breath. This is stage 2 of 2 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Teiuzim (Floresta/Dragão)
+
+Inspirado em: teiú. Papel: lagarto ancestral corredor, guardião antigo. Linha: Teiuzim → Teiúrax. Corre tão rápido entre as árvores que parece um borrão.
+
+Arquivo: `teiuzim.png` → `misticos sprite imagem.png teiuzim`
+
+```
+Creature design: Teiuzim, a FLORESTA DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real teiú. Appearance: a young agile dragon inspired by a tegu lizard, black and white banded scales, a small green feathered crest on the head, a long thin tail, standing on two legs ready to sprint. This is stage 1 of 2 of an evolution line (the youngest, smallest, cutest form).
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+### Teiúrax (Floresta/Vento/Dragão)
+
+Inspirado em: teiú. Papel: lagarto ancestral corredor, guardião antigo. Linha: Teiuzim → Teiúrax. Guardião antigo das matas: carrega viajantes em corridas pelo mundo. **Anexe a imagem do Teiuzim** antes de enviar.
+
+Arquivo: `teiurax.png` → `misticos sprite imagem.png teiurax`
+
+```
+Creature design: Teiúrax, a FLORESTA and VENTO DRAGON-class (rare, powerful, can use attacks of many elements) type creature inspired by the real teiú. Appearance: a large ancient dragon inspired by a tegu lizard, black and white banded armored scales, a tall crown of long green feathers flowing back like a mane, strong running legs, a long whip tail, small ancient runes glowing on the shoulders. This is stage 2 of 2 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```

@@ -245,48 +245,87 @@ LENDARIAS = [
 ]
 
 # Classe DRAGÃO: raros e poderosos, aparecem em TODOS os reinos e podem usar golpes de qualquer
-# elemento (vários estilos de ataque). Um filhote único que evolui em 7 ramos, conforme a pedra
-# de elemento usada; cada ramo tem uma forma final. Inspirados em lagartos reais.
-DRAGAO_FILHOTE = ("dracolim", "Dracolim", ["neutro"], "rara", "lagartos (forma de filhote)",
-    "a small baby dragon with a round body, soft pearl-white scales with a faint rainbow sheen on the belly plates, two stubby horns, tiny wings too small to fly, a short tail with a small diamond tip, seven tiny colored gems along its back (red, blue, green, light-blue, olive, sky-blue, brown), big curious eyes",
-    "Filhote raro de dragão que surge em qualquer reino. Evolui em 7 formas, conforme a pedra de elemento usada.")
+# elemento (vários estilos de ataque). 8 linhas originais, cada uma com um "papel" diferente
+# (referências do dono só para o papel, nunca para o visual) e inspiradas em animais reais.
+# 4 linhas têm 3 formas e 4 têm 2 formas: a forma final de TODAS tem o mesmo nível de poder.
 DRAGOES = [
-    # (elemento, lagarto real, jovem (id, nome, forma, desc), adulto (id, nome, elementos, forma, desc))
-    ("fogo", "dragão-de-komodo",
-     ("dracobrasa", "Dracobrasa", "a young heavy-set fire dragon inspired by a komodo dragon, thick red-orange scales, a powerful long neck, flames leaking from the mouth corners, small horned crest, short wings",
-      "Jovem dragão de fogo; morde e queima ao mesmo tempo."),
-     ("komodrakar", "Komodrakar", ["fogo", "pedra"], "a large mighty fire dragon inspired by a komodo dragon, massive muscular body with ember-red and charcoal armored scales, a molten glowing chest, wide strong wings, curved horns, a heavy tail with rock spikes",
-      "Senhor dos vulcões; seu sopro derrete rocha.")),
-    ("agua", "iguana-marinha",
-     ("dracomare", "Dracomaré", "a young sea dragon inspired by a marine iguana, blue-black scales with teal spines along the back, webbed claws, fin-like small wings, salt-white markings on the head, playful",
-      "Jovem dragão do mar; nada contra qualquer correnteza."),
-     ("iguanabisso", "Iguanabisso", ["agua", "neve"], "a large elegant sea dragon inspired by a marine iguana, deep blue scales with glowing teal spines, long fin wings like sails, a crest like crashing waves, pearl-white belly, calm powerful gaze",
-      "Ergue maremotos com um bater de asas.")),
-    ("floresta", "camaleão",
-     ("dracofolha", "Dracofolha", "a young forest dragon inspired by a chameleon, leaf-green scales that shift to yellow on the belly, a curled tail, swiveling round eyes, a small leaf crest, gripping feet",
-      "Jovem dragão que se camufla entre as folhas."),
-     ("camalaurel", "Camaláurel", ["floresta", "vento"], "a large graceful forest dragon inspired by a chameleon, emerald scales with flowing color stripes, a crown of leaves and flowers, broad leaf-membrane wings, a long curled vine-like tail, wise swiveling eyes",
-      "Muda de cor para se fundir à mata; ninguém o vê chegar.")),
-    ("neve", "diabo-espinhoso (lagarto)",
-     ("dracogeada", "Dracogeada", "a young ice dragon inspired by a thorny devil lizard, pale blue body covered with small ice-crystal spikes, a little horned head, short crystal wings, frosty breath puff",
-      "Jovem dragão de gelo coberto de espinhos de cristal."),
-     ("espinevasto", "Espinevasto", ["neve", "pedra"], "a large fearsome ice dragon inspired by a thorny devil lizard, body covered with big translucent ice spikes, frost-white and glacier-blue scales, jagged crystal wings, a crown of icicles",
-      "Onde pousa, o chão congela por dias.")),
-    ("pantano", "basilisco (lagarto)",
-     ("dracolodo", "Dracolodo", "a young swamp dragon inspired by a basilisk lizard, olive-green scales, a tall sail crest on the head and back, long toes for running on water, mud drip on the tail",
-      "Jovem dragão que corre sobre a água do brejo."),
-     ("basilodo", "Basilodo", ["pantano", "agua"], "a large swamp dragon inspired by a basilisk lizard, dark olive and teal scales, a huge sail crest along the back like a fin, glowing toxic-green eyes, long webbed toes, mossy wings",
-      "Seu olhar paralisa; seu rastro vira pântano.")),
-    ("vento", "dragão-voador (lagarto Draco)",
-     ("dracoplana", "Dracoplana", "a young wind dragon inspired by a Draco flying lizard, slim sky-blue body, wide rib-supported gliding wings with yellow and orange stripes, a throat flap, light agile pose",
-      "Jovem dragão que plana de árvore em árvore."),
-     ("dracovendaval", "Dracovendaval", ["vento", "fogo"], "a large swift wind dragon inspired by a Draco flying lizard, sleek blue-white body, enormous striped gliding wings like kites, a long throat fan, trailing wind ribbons from the tail",
-      "Atravessa os céus de reino a reino em uma só tarde.")),
-    ("pedra", "lagarto-de-gola",
-     ("dracorocha", "Dracorocha", "a young rock dragon inspired by a frilled lizard, sandy-brown stone scales, a big frill around the neck made of flat rock plates, stubby horns, sturdy stance",
-      "Jovem dragão que abre a gola de pedra para assustar."),
-     ("golamonte", "Golamonte", ["pedra", "pantano"], "a massive rock dragon inspired by a frilled lizard, granite-gray armored body with glowing amber cracks, an enormous frill of stone plates like a crown of cliffs, short heavy wings, a tail like a boulder club",
-      "Quando abre a gola, a montanha inteira treme.")),
+    # (papel, animal real, [(id, nome, elementos, raridade, forma, descricao), ...])
+    ("dragão gentil e robusto que voa apesar do corpo grande", "capivara", [
+        ("capilume", "Capilume", ["agua"], "rara",
+         "a small chubby baby dragon inspired by a capybara, round chestnut-brown body, blunt friendly snout, tiny water-lily leaf shaped wings, short stubby tail with a little fin, sleepy happy eyes",
+         "Filhote calmo; outros Místicos gostam de dormir encostados nele."),
+        ("capidraco", "Capidraco", ["agua"], "rara",
+         "a medium dragon inspired by a capybara, sturdy chestnut body with a cream belly, a small water-lily flower on the head, leaf-green wings now able to glide, a fin tail, gentle smile",
+         "Plana sobre lagos levando filhotes de outras espécies nas costas."),
+        ("capivarao", "Capivarão", ["agua", "vento"], "epica",
+         "a big strong gentle dragon inspired by a capybara, massive rounded chestnut body, broad leaf-green wings with water-drop patterns, a crown of lily flowers, small blunt horns, powerful arms, kind wise eyes",
+         "Gigante gentil: voa ao redor do mundo resgatando quem se perde no mar."),
+    ]),
+    ("dragão de várias cabeças que cresce uma cabeça por forma", "moreia", [
+        ("moreiel", "Moreiel", ["pantano"], "rara",
+         "a small serpent-like baby dragon inspired by a moray eel, one head with a wide toothy grin, yellow-green skin with dark leopard spots, a frilly fin along the back, short stubby legs",
+         "Esconde-se em tocas de lama e morde tudo que se mexe."),
+        ("bimoreia", "Bimoréia", ["pantano"], "rara",
+         "a medium two-headed dragon inspired by a moray eel, one body with two long eel necks and heads, yellow-green spotted skin, frilly back fins, small muddy wings",
+         "As duas cabeças discutem o tempo todo, mas atacam juntas."),
+        ("trimoreal", "Trimoreal", ["pantano", "agua"], "epica",
+         "a large three-headed dragon inspired by a moray eel, a central main head and two eel heads at the ends of long arms, yellow-green skin with dark spots, wide ribbon-like fin wings, glowing green eyes",
+         "Três cabeças, três vontades: domina os pântanos mais profundos."),
+    ]),
+    ("dragão planador fantasmagórico que lança filhotes como projéteis", "arraia-manta", [
+        ("arraibo", "Arraibo", ["vento"], "rara",
+         "a small floating baby dragon inspired by a manta ray, flat diamond-shaped body, deep indigo back with a white belly, two small cephalic horns, a thin tail, translucent wing edges, big shy eyes",
+         "Flutua como uma folha e some quando alguém olha direto para ele."),
+        ("arraivento", "Arraivento", ["vento"], "rara",
+         "a medium gliding dragon inspired by a manta ray, wide indigo wings with tiny white star spots, translucent misty wing tips, a long whip tail, small horns, calm floating pose",
+         "Cuida de um Arraibo nas costas e o protege como um irmão."),
+        ("mantarau", "Mantaráu", ["vento", "pantano"], "epica",
+         "a large ghostly gliding dragon inspired by a manta ray, huge indigo wings fading into mist at the edges, a starry white spotted pattern, two baby manta dragons resting in grooves on its back ready to be launched, long tail, sharp elegant horns",
+         "Lança os filhotes que carrega como flechas de vento; eles voltam sozinhos."),
+    ]),
+    ("dragão terrestre veloz como um jato, nada pela terra", "tubarão-martelo", [
+        ("martelim", "Martelim", ["pedra"], "rara",
+         "a small baby land-dragon inspired by a hammerhead shark, a wide hammer-shaped head with eyes on the sides, sand-ochre body with granite-gray plates, a dorsal fin, stubby legs with digging claws",
+         "Cava túneis tão rápido que deixa trilhas de areia no ar."),
+        ("martelaco", "Martelaço", ["pedra"], "rara",
+         "a medium land-dragon inspired by a hammerhead shark, sand-ochre body with granite armor plates, a larger hammer head, fin-shaped arms with sharp edges, a tall dorsal fin, strong digging legs",
+         "Atravessa montanhas por dentro, como se fossem água."),
+        ("martelorroc", "Martelorroc", ["pedra", "vento"], "epica",
+         "a large fierce land-dragon inspired by a hammerhead shark, aerodynamic sand-ochre and granite body, a huge hammer head, blade-like fin wings on the arms for jet speed, a sharp tall dorsal fin, dust trailing behind",
+         "Corre mais rápido que o som; o estrondo chega depois dele."),
+    ]),
+    ("dragão bruto de rocha, cheio de espinhos e muito resistente", "jacaré-açu", [
+        ("jacarubro", "Jacarubro", ["fogo"], "rara",
+         "a sturdy young dragon inspired by a black caiman, thick black armored scales with ember-orange cracks, a broad toothy snout, rows of rocky back spikes, short powerful legs, small stony wings",
+         "Dorme dentro de lava resfriada e acorda de mau humor."),
+        ("jacarirrei", "Jacarirrei", ["fogo", "pedra"], "epica",
+         "a large brutal dragon inspired by a black caiman, massive black armor with glowing ember cracks, a crown of volcanic rock spikes, heavy clawed arms, thick spiked tail like a club, short strong rocky wings",
+         "Rei dos rios de lava: suas escamas param qualquer golpe."),
+    ]),
+    ("dragão blindado de metal, alto como uma torre", "pangolim", [
+        ("pangolito", "Pangolito", ["pedra"], "rara",
+         "a small dragon inspired by a pangolin, overlapping polished bronze-copper scales, a long narrow snout, can curl into a ball, big digging claws, a tail covered in plates",
+         "Enrola-se como uma bola de metal e rola ladeira abaixo de propósito."),
+        ("pangolaco", "Pangolaço", ["pedra", "neve"], "epica",
+         "a tall armored dragon standing upright like a tower, inspired by a pangolin, overlapping bronze-copper metallic scales with frosty silver edges, long powerful arms with huge claws, a tall plated crest, a thick plated tail",
+         "Sua blindagem é tão fria e dura que rachaduras se fecham sozinhas."),
+    ]),
+    ("dragão alado clássico de chamas coloridas", "urubu-rei", [
+        ("urubraso", "Urubraso", ["fogo"], "rara",
+         "a young winged dragon inspired by a king vulture, white and black body, a bare head with bright orange and red patterns, a ring of dark feathers around the neck, small feathered wings, violet flame on the tail tip",
+         "Pousa nos vulcões e brinca com as fagulhas violetas."),
+        ("urubrasal", "Urubrasal", ["fogo", "vento"], "epica",
+         "a large majestic winged dragon inspired by a king vulture, white and black scaled body, a fierce head with bright orange and red patterns, a mane of black feathers on the neck, huge wings edged with violet flames, violet fire breath",
+         "Suas chamas violetas são mais quentes que qualquer fogo comum."),
+    ]),
+    ("lagarto ancestral corredor, guardião antigo", "teiú", [
+        ("teiuzim", "Teiuzim", ["floresta"], "rara",
+         "a young agile dragon inspired by a tegu lizard, black and white banded scales, a small green feathered crest on the head, a long thin tail, standing on two legs ready to sprint",
+         "Corre tão rápido entre as árvores que parece um borrão."),
+        ("teiurax", "Teiúrax", ["floresta", "vento"], "epica",
+         "a large ancient dragon inspired by a tegu lizard, black and white banded armored scales, a tall crown of long green feathers flowing back like a mane, strong running legs, a long whip tail, small ancient runes glowing on the shoulders",
+         "Guardião antigo das matas: carrega viajantes em corridas pelo mundo."),
+    ]),
 ]
 
 # Personagens que ainda faltam (sprites do mapa; alguns com retratos).
@@ -400,33 +439,27 @@ def montar():
                       "descricao": desc, "estagio": 1, "linha": [id_], "nivel_minimo_jogador": 50}
     secoes.append(("lendarias", "Lendárias", "3 criaturas (só depois do nível 50)", "#B8860B", itens))
     itens = []
-    fid, fnome, fels, frar, fanimal, fforma, fdesc = DRAGAO_FILHOTE
-    itens.append({"id": fid, "titulo": f"{fnome} (filhote de dragão)", "nota": f"Inspirado em: {fanimal}. {fdesc}",
-                  "arquivo": f"{fid}.png", "comando": f"misticos sprite imagem.png {fid}",
-                  "prompt": pedido_criatura(fnome, ["dragon"], fforma, "lizards", 1, 3)})
-    ramos = {}
-    for el, lagarto, (jid, jnome, jforma, jdesc), (aid, anome, aels, aforma, adesc) in DRAGOES:
-        itens.append({"id": jid, "titulo": f"{jnome} ({nomes_el[el]}/Dragão)",
-                      "nota": f"Inspirado em: {lagarto}. Ramo de {nomes_el[el]}: Dracolim → {jnome} → {anome}. {jdesc} **Anexe a imagem do Dracolim** antes de enviar.",
-                      "arquivo": f"{jid}.png", "comando": f"misticos sprite imagem.png {jid}",
-                      "prompt": pedido_criatura(jnome, [el, "dragon"], jforma, lagarto, 2, 3)})
-        itens.append({"id": aid, "titulo": f"{anome} ({'/'.join(nomes_el[x] for x in aels)}/Dragão)",
-                      "nota": f"Inspirado em: {lagarto}. Forma final do ramo de {nomes_el[el]}. {adesc} **Anexe a imagem do {jnome}** antes de enviar.",
-                      "arquivo": f"{aid}.png", "comando": f"misticos sprite imagem.png {aid}",
-                      "prompt": pedido_criatura(anome, aels + ["dragon"], aforma, lagarto, 3, 3)})
-        ramos[el] = jid
-        base = {"classe": "dragao", "aparece_em": "todos os reinos", "golpes_de": "qualquer elemento"}
-        ficha[jid] = dict(base, nome=jnome, elementos=[el], raridade="rara", inspiracao=lagarto, descricao=jdesc,
-                          estagio=2, linha=["dracolim", jid, aid], evolui_para=aid)
-        ficha[aid] = dict(base, nome=anome, elementos=aels, raridade="epica", inspiracao=lagarto, descricao=adesc,
-                          estagio=3, linha=["dracolim", jid, aid])
-    ficha[fid] = {"nome": fnome, "elementos": [], "raridade": "rara", "inspiracao": fanimal, "descricao": fdesc,
-                  "classe": "dragao", "aparece_em": "todos os reinos", "golpes_de": "qualquer elemento",
-                  "estagio": 1, "evolui_para_por_pedra": ramos,
-                  "_regra": "Raro em qualquer reino. Evolui com a pedra do elemento escolhido (7 ramos). "
-                            "Dragões podem aprender golpes de QUALQUER elemento (vários estilos de ataque) "
-                            "e têm atributos altos; são raros, não lendários."}
-    secoes.append(("dragoes", "Dragões", "15 criaturas: filhote + 7 ramos (classe rara, em todos os reinos)", "#8E2DE2", itens))
+    for papel, animal, formas in DRAGOES:
+        ids = [f[0] for f in formas]
+        total = len(formas)
+        cadeia = " → ".join(f[1] for f in formas)
+        for k, (id_, nome, els, rar, forma, desc) in enumerate(formas):
+            anexe = f" **Anexe a imagem do {formas[k - 1][1]}** antes de enviar." if k else ""
+            itens.append({"id": id_, "titulo": f"{nome} ({'/'.join(nomes_el[e] for e in els)}/Dragão)",
+                          "nota": f"Inspirado em: {animal}. Papel: {papel}. Linha: {cadeia}. {desc}{anexe}",
+                          "arquivo": f"{id_}.png", "comando": f"misticos sprite imagem.png {id_}",
+                          "prompt": pedido_criatura(nome, els + ["dragon"], forma, animal, k + 1, total)})
+            ficha[id_] = {"nome": nome, "elementos": els, "raridade": rar, "inspiracao": animal,
+                          "descricao": desc, "estagio": k + 1, "linha": ids, "classe": "dragao",
+                          "papel": papel, "aparece_em": "todos os reinos", "golpes_de": "qualquer elemento"}
+            if k + 1 < total:
+                ficha[id_]["evolui_para"] = ids[k + 1]
+            else:
+                ficha[id_]["_regra"] = ("Forma final de dragão: mesmo nível de poder das outras formas finais de "
+                                        "dragão, tenha a linha 2 ou 3 formas. Raro em qualquer reino; aprende golpes "
+                                        "de qualquer elemento; não é lendário.")
+    n = sum(len(f) for _, _, f in DRAGOES)
+    secoes.append(("dragoes", "Dragões", f"{n} criaturas: 8 linhas (4 com 3 formas, 4 com 2), raras e em todos os reinos", "#8E2DE2", itens))
     itens = []
     for id_, nome, retratos, desc in PERSONAGENS:
         itens.append({"id": id_ + "_mapa", "titulo": f"{nome}: sprites do mapa",

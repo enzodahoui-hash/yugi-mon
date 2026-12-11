@@ -808,292 +808,405 @@
    ],
    "nivel_minimo_jogador": 50
   },
-  "dracobrasa": {
-   "classe": "dragao",
-   "aparece_em": "todos os reinos",
-   "golpes_de": "qualquer elemento",
-   "nome": "Dracobrasa",
-   "elementos": [
-    "fogo"
-   ],
-   "raridade": "rara",
-   "inspiracao": "dragão-de-komodo",
-   "descricao": "Jovem dragão de fogo; morde e queima ao mesmo tempo.",
-   "estagio": 2,
-   "linha": [
-    "dracolim",
-    "dracobrasa",
-    "komodrakar"
-   ],
-   "evolui_para": "komodrakar"
-  },
-  "komodrakar": {
-   "classe": "dragao",
-   "aparece_em": "todos os reinos",
-   "golpes_de": "qualquer elemento",
-   "nome": "Komodrakar",
-   "elementos": [
-    "fogo",
-    "pedra"
-   ],
-   "raridade": "epica",
-   "inspiracao": "dragão-de-komodo",
-   "descricao": "Senhor dos vulcões; seu sopro derrete rocha.",
-   "estagio": 3,
-   "linha": [
-    "dracolim",
-    "dracobrasa",
-    "komodrakar"
-   ]
-  },
-  "dracomare": {
-   "classe": "dragao",
-   "aparece_em": "todos os reinos",
-   "golpes_de": "qualquer elemento",
-   "nome": "Dracomaré",
+  "capilume": {
+   "nome": "Capilume",
    "elementos": [
     "agua"
    ],
    "raridade": "rara",
-   "inspiracao": "iguana-marinha",
-   "descricao": "Jovem dragão do mar; nada contra qualquer correnteza.",
-   "estagio": 2,
+   "inspiracao": "capivara",
+   "descricao": "Filhote calmo; outros Místicos gostam de dormir encostados nele.",
+   "estagio": 1,
    "linha": [
-    "dracolim",
-    "dracomare",
-    "iguanabisso"
+    "capilume",
+    "capidraco",
+    "capivarao"
    ],
-   "evolui_para": "iguanabisso"
-  },
-  "iguanabisso": {
    "classe": "dragao",
+   "papel": "dragão gentil e robusto que voa apesar do corpo grande",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
-   "nome": "Iguanabisso",
-   "elementos": [
-    "agua",
-    "neve"
-   ],
-   "raridade": "epica",
-   "inspiracao": "iguana-marinha",
-   "descricao": "Ergue maremotos com um bater de asas.",
-   "estagio": 3,
-   "linha": [
-    "dracolim",
-    "dracomare",
-    "iguanabisso"
-   ]
+   "evolui_para": "capidraco"
   },
-  "dracofolha": {
-   "classe": "dragao",
-   "aparece_em": "todos os reinos",
-   "golpes_de": "qualquer elemento",
-   "nome": "Dracofolha",
+  "capidraco": {
+   "nome": "Capidraco",
    "elementos": [
-    "floresta"
+    "agua"
    ],
    "raridade": "rara",
-   "inspiracao": "camaleão",
-   "descricao": "Jovem dragão que se camufla entre as folhas.",
+   "inspiracao": "capivara",
+   "descricao": "Plana sobre lagos levando filhotes de outras espécies nas costas.",
    "estagio": 2,
    "linha": [
-    "dracolim",
-    "dracofolha",
-    "camalaurel"
+    "capilume",
+    "capidraco",
+    "capivarao"
    ],
-   "evolui_para": "camalaurel"
-  },
-  "camalaurel": {
    "classe": "dragao",
+   "papel": "dragão gentil e robusto que voa apesar do corpo grande",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
-   "nome": "Camaláurel",
+   "evolui_para": "capivarao"
+  },
+  "capivarao": {
+   "nome": "Capivarão",
    "elementos": [
-    "floresta",
+    "agua",
     "vento"
    ],
    "raridade": "epica",
-   "inspiracao": "camaleão",
-   "descricao": "Muda de cor para se fundir à mata; ninguém o vê chegar.",
+   "inspiracao": "capivara",
+   "descricao": "Gigante gentil: voa ao redor do mundo resgatando quem se perde no mar.",
    "estagio": 3,
    "linha": [
-    "dracolim",
-    "dracofolha",
-    "camalaurel"
-   ]
-  },
-  "dracogeada": {
+    "capilume",
+    "capidraco",
+    "capivarao"
+   ],
    "classe": "dragao",
+   "papel": "dragão gentil e robusto que voa apesar do corpo grande",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
-   "nome": "Dracogeada",
-   "elementos": [
-    "neve"
-   ],
-   "raridade": "rara",
-   "inspiracao": "diabo-espinhoso (lagarto)",
-   "descricao": "Jovem dragão de gelo coberto de espinhos de cristal.",
-   "estagio": 2,
-   "linha": [
-    "dracolim",
-    "dracogeada",
-    "espinevasto"
-   ],
-   "evolui_para": "espinevasto"
+   "_regra": "Forma final de dragão: mesmo nível de poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas. Raro em qualquer reino; aprende golpes de qualquer elemento; não é lendário."
   },
-  "espinevasto": {
-   "classe": "dragao",
-   "aparece_em": "todos os reinos",
-   "golpes_de": "qualquer elemento",
-   "nome": "Espinevasto",
-   "elementos": [
-    "neve",
-    "pedra"
-   ],
-   "raridade": "epica",
-   "inspiracao": "diabo-espinhoso (lagarto)",
-   "descricao": "Onde pousa, o chão congela por dias.",
-   "estagio": 3,
-   "linha": [
-    "dracolim",
-    "dracogeada",
-    "espinevasto"
-   ]
-  },
-  "dracolodo": {
-   "classe": "dragao",
-   "aparece_em": "todos os reinos",
-   "golpes_de": "qualquer elemento",
-   "nome": "Dracolodo",
+  "moreiel": {
+   "nome": "Moreiel",
    "elementos": [
     "pantano"
    ],
    "raridade": "rara",
-   "inspiracao": "basilisco (lagarto)",
-   "descricao": "Jovem dragão que corre sobre a água do brejo.",
-   "estagio": 2,
+   "inspiracao": "moreia",
+   "descricao": "Esconde-se em tocas de lama e morde tudo que se mexe.",
+   "estagio": 1,
    "linha": [
-    "dracolim",
-    "dracolodo",
-    "basilodo"
+    "moreiel",
+    "bimoreia",
+    "trimoreal"
    ],
-   "evolui_para": "basilodo"
-  },
-  "basilodo": {
    "classe": "dragao",
+   "papel": "dragão de várias cabeças que cresce uma cabeça por forma",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
-   "nome": "Basilodo",
+   "evolui_para": "bimoreia"
+  },
+  "bimoreia": {
+   "nome": "Bimoréia",
+   "elementos": [
+    "pantano"
+   ],
+   "raridade": "rara",
+   "inspiracao": "moreia",
+   "descricao": "As duas cabeças discutem o tempo todo, mas atacam juntas.",
+   "estagio": 2,
+   "linha": [
+    "moreiel",
+    "bimoreia",
+    "trimoreal"
+   ],
+   "classe": "dragao",
+   "papel": "dragão de várias cabeças que cresce uma cabeça por forma",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "evolui_para": "trimoreal"
+  },
+  "trimoreal": {
+   "nome": "Trimoreal",
    "elementos": [
     "pantano",
     "agua"
    ],
    "raridade": "epica",
-   "inspiracao": "basilisco (lagarto)",
-   "descricao": "Seu olhar paralisa; seu rastro vira pântano.",
+   "inspiracao": "moreia",
+   "descricao": "Três cabeças, três vontades: domina os pântanos mais profundos.",
    "estagio": 3,
    "linha": [
-    "dracolim",
-    "dracolodo",
-    "basilodo"
-   ]
-  },
-  "dracoplana": {
+    "moreiel",
+    "bimoreia",
+    "trimoreal"
+   ],
    "classe": "dragao",
+   "papel": "dragão de várias cabeças que cresce uma cabeça por forma",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
-   "nome": "Dracoplana",
+   "_regra": "Forma final de dragão: mesmo nível de poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas. Raro em qualquer reino; aprende golpes de qualquer elemento; não é lendário."
+  },
+  "arraibo": {
+   "nome": "Arraibo",
    "elementos": [
     "vento"
    ],
    "raridade": "rara",
-   "inspiracao": "dragão-voador (lagarto Draco)",
-   "descricao": "Jovem dragão que plana de árvore em árvore.",
+   "inspiracao": "arraia-manta",
+   "descricao": "Flutua como uma folha e some quando alguém olha direto para ele.",
+   "estagio": 1,
+   "linha": [
+    "arraibo",
+    "arraivento",
+    "mantarau"
+   ],
+   "classe": "dragao",
+   "papel": "dragão planador fantasmagórico que lança filhotes como projéteis",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "evolui_para": "arraivento"
+  },
+  "arraivento": {
+   "nome": "Arraivento",
+   "elementos": [
+    "vento"
+   ],
+   "raridade": "rara",
+   "inspiracao": "arraia-manta",
+   "descricao": "Cuida de um Arraibo nas costas e o protege como um irmão.",
    "estagio": 2,
    "linha": [
-    "dracolim",
-    "dracoplana",
-    "dracovendaval"
+    "arraibo",
+    "arraivento",
+    "mantarau"
    ],
-   "evolui_para": "dracovendaval"
-  },
-  "dracovendaval": {
    "classe": "dragao",
+   "papel": "dragão planador fantasmagórico que lança filhotes como projéteis",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
-   "nome": "Dracovendaval",
+   "evolui_para": "mantarau"
+  },
+  "mantarau": {
+   "nome": "Mantaráu",
    "elementos": [
     "vento",
-    "fogo"
+    "pantano"
    ],
    "raridade": "epica",
-   "inspiracao": "dragão-voador (lagarto Draco)",
-   "descricao": "Atravessa os céus de reino a reino em uma só tarde.",
+   "inspiracao": "arraia-manta",
+   "descricao": "Lança os filhotes que carrega como flechas de vento; eles voltam sozinhos.",
    "estagio": 3,
    "linha": [
-    "dracolim",
-    "dracoplana",
-    "dracovendaval"
-   ]
-  },
-  "dracorocha": {
+    "arraibo",
+    "arraivento",
+    "mantarau"
+   ],
    "classe": "dragao",
+   "papel": "dragão planador fantasmagórico que lança filhotes como projéteis",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
-   "nome": "Dracorocha",
+   "_regra": "Forma final de dragão: mesmo nível de poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas. Raro em qualquer reino; aprende golpes de qualquer elemento; não é lendário."
+  },
+  "martelim": {
+   "nome": "Martelim",
    "elementos": [
     "pedra"
    ],
    "raridade": "rara",
-   "inspiracao": "lagarto-de-gola",
-   "descricao": "Jovem dragão que abre a gola de pedra para assustar.",
+   "inspiracao": "tubarão-martelo",
+   "descricao": "Cava túneis tão rápido que deixa trilhas de areia no ar.",
+   "estagio": 1,
+   "linha": [
+    "martelim",
+    "martelaco",
+    "martelorroc"
+   ],
+   "classe": "dragao",
+   "papel": "dragão terrestre veloz como um jato, nada pela terra",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "evolui_para": "martelaco"
+  },
+  "martelaco": {
+   "nome": "Martelaço",
+   "elementos": [
+    "pedra"
+   ],
+   "raridade": "rara",
+   "inspiracao": "tubarão-martelo",
+   "descricao": "Atravessa montanhas por dentro, como se fossem água.",
    "estagio": 2,
    "linha": [
-    "dracolim",
-    "dracorocha",
-    "golamonte"
+    "martelim",
+    "martelaco",
+    "martelorroc"
    ],
-   "evolui_para": "golamonte"
-  },
-  "golamonte": {
    "classe": "dragao",
+   "papel": "dragão terrestre veloz como um jato, nada pela terra",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
-   "nome": "Golamonte",
+   "evolui_para": "martelorroc"
+  },
+  "martelorroc": {
+   "nome": "Martelorroc",
    "elementos": [
     "pedra",
-    "pantano"
+    "vento"
    ],
    "raridade": "epica",
-   "inspiracao": "lagarto-de-gola",
-   "descricao": "Quando abre a gola, a montanha inteira treme.",
+   "inspiracao": "tubarão-martelo",
+   "descricao": "Corre mais rápido que o som; o estrondo chega depois dele.",
    "estagio": 3,
    "linha": [
-    "dracolim",
-    "dracorocha",
-    "golamonte"
-   ]
-  },
-  "dracolim": {
-   "nome": "Dracolim",
-   "elementos": [],
-   "raridade": "rara",
-   "inspiracao": "lagartos (forma de filhote)",
-   "descricao": "Filhote raro de dragão que surge em qualquer reino. Evolui em 7 formas, conforme a pedra de elemento usada.",
+    "martelim",
+    "martelaco",
+    "martelorroc"
+   ],
    "classe": "dragao",
+   "papel": "dragão terrestre veloz como um jato, nada pela terra",
    "aparece_em": "todos os reinos",
    "golpes_de": "qualquer elemento",
+   "_regra": "Forma final de dragão: mesmo nível de poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas. Raro em qualquer reino; aprende golpes de qualquer elemento; não é lendário."
+  },
+  "jacarubro": {
+   "nome": "Jacarubro",
+   "elementos": [
+    "fogo"
+   ],
+   "raridade": "rara",
+   "inspiracao": "jacaré-açu",
+   "descricao": "Dorme dentro de lava resfriada e acorda de mau humor.",
    "estagio": 1,
-   "evolui_para_por_pedra": {
-    "fogo": "dracobrasa",
-    "agua": "dracomare",
-    "floresta": "dracofolha",
-    "neve": "dracogeada",
-    "pantano": "dracolodo",
-    "vento": "dracoplana",
-    "pedra": "dracorocha"
-   },
-   "_regra": "Raro em qualquer reino. Evolui com a pedra do elemento escolhido (7 ramos). Dragões podem aprender golpes de QUALQUER elemento (vários estilos de ataque) e têm atributos altos; são raros, não lendários."
+   "linha": [
+    "jacarubro",
+    "jacarirrei"
+   ],
+   "classe": "dragao",
+   "papel": "dragão bruto de rocha, cheio de espinhos e muito resistente",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "evolui_para": "jacarirrei"
+  },
+  "jacarirrei": {
+   "nome": "Jacarirrei",
+   "elementos": [
+    "fogo",
+    "pedra"
+   ],
+   "raridade": "epica",
+   "inspiracao": "jacaré-açu",
+   "descricao": "Rei dos rios de lava: suas escamas param qualquer golpe.",
+   "estagio": 2,
+   "linha": [
+    "jacarubro",
+    "jacarirrei"
+   ],
+   "classe": "dragao",
+   "papel": "dragão bruto de rocha, cheio de espinhos e muito resistente",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "_regra": "Forma final de dragão: mesmo nível de poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas. Raro em qualquer reino; aprende golpes de qualquer elemento; não é lendário."
+  },
+  "pangolito": {
+   "nome": "Pangolito",
+   "elementos": [
+    "pedra"
+   ],
+   "raridade": "rara",
+   "inspiracao": "pangolim",
+   "descricao": "Enrola-se como uma bola de metal e rola ladeira abaixo de propósito.",
+   "estagio": 1,
+   "linha": [
+    "pangolito",
+    "pangolaco"
+   ],
+   "classe": "dragao",
+   "papel": "dragão blindado de metal, alto como uma torre",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "evolui_para": "pangolaco"
+  },
+  "pangolaco": {
+   "nome": "Pangolaço",
+   "elementos": [
+    "pedra",
+    "neve"
+   ],
+   "raridade": "epica",
+   "inspiracao": "pangolim",
+   "descricao": "Sua blindagem é tão fria e dura que rachaduras se fecham sozinhas.",
+   "estagio": 2,
+   "linha": [
+    "pangolito",
+    "pangolaco"
+   ],
+   "classe": "dragao",
+   "papel": "dragão blindado de metal, alto como uma torre",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "_regra": "Forma final de dragão: mesmo nível de poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas. Raro em qualquer reino; aprende golpes de qualquer elemento; não é lendário."
+  },
+  "urubraso": {
+   "nome": "Urubraso",
+   "elementos": [
+    "fogo"
+   ],
+   "raridade": "rara",
+   "inspiracao": "urubu-rei",
+   "descricao": "Pousa nos vulcões e brinca com as fagulhas violetas.",
+   "estagio": 1,
+   "linha": [
+    "urubraso",
+    "urubrasal"
+   ],
+   "classe": "dragao",
+   "papel": "dragão alado clássico de chamas coloridas",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "evolui_para": "urubrasal"
+  },
+  "urubrasal": {
+   "nome": "Urubrasal",
+   "elementos": [
+    "fogo",
+    "vento"
+   ],
+   "raridade": "epica",
+   "inspiracao": "urubu-rei",
+   "descricao": "Suas chamas violetas são mais quentes que qualquer fogo comum.",
+   "estagio": 2,
+   "linha": [
+    "urubraso",
+    "urubrasal"
+   ],
+   "classe": "dragao",
+   "papel": "dragão alado clássico de chamas coloridas",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "_regra": "Forma final de dragão: mesmo nível de poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas. Raro em qualquer reino; aprende golpes de qualquer elemento; não é lendário."
+  },
+  "teiuzim": {
+   "nome": "Teiuzim",
+   "elementos": [
+    "floresta"
+   ],
+   "raridade": "rara",
+   "inspiracao": "teiú",
+   "descricao": "Corre tão rápido entre as árvores que parece um borrão.",
+   "estagio": 1,
+   "linha": [
+    "teiuzim",
+    "teiurax"
+   ],
+   "classe": "dragao",
+   "papel": "lagarto ancestral corredor, guardião antigo",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "evolui_para": "teiurax"
+  },
+  "teiurax": {
+   "nome": "Teiúrax",
+   "elementos": [
+    "floresta",
+    "vento"
+   ],
+   "raridade": "epica",
+   "inspiracao": "teiú",
+   "descricao": "Guardião antigo das matas: carrega viajantes em corridas pelo mundo.",
+   "estagio": 2,
+   "linha": [
+    "teiuzim",
+    "teiurax"
+   ],
+   "classe": "dragao",
+   "papel": "lagarto ancestral corredor, guardião antigo",
+   "aparece_em": "todos os reinos",
+   "golpes_de": "qualquer elemento",
+   "_regra": "Forma final de dragão: mesmo nível de poder das outras formas finais de dragão, tenha a linha 2 ou 3 formas. Raro em qualquer reino; aprende golpes de qualquer elemento; não é lendário."
   }
  }
 }
