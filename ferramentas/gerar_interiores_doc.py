@@ -216,7 +216,7 @@ def montar():
     for id_, lista in ESCOLA_MOVEIS:
         itens.append(item(f"int_{id_}", f"Móveis da escola ({id_[-1]}/3)",
                           "Folha comum a todas as escolas (a cor de madeira e metal fica neutra para servir a todos os reinos).",
-                          f"obj_int_{id_}_*.png", f"misticos objetos imagem.png int_{id_} <9 nomes>",
+                          f"obj_int_{id_}_*.png", f"misticos cenario moveis imagem.png {id_} <9 nomes>",
                           FOLHA.format(lista=lista) + "\n\n" + ESTILO))
     secoes.append(("comuns", "Móveis comuns", "3 folhas de 9 móveis usadas em todas as escolas", "#8B6B3E", itens))
 
@@ -230,25 +230,25 @@ def montar():
         for sid, snome, w, h, parede, desc in SALAS_ESCOLA:
             itens.append(item(f"int_{el}_{sid}", f"{nome}: {snome}",
                               f"Casca {w}x{h} tiles. Professor da escola: {prof}.{anexo}",
-                              f"int_{el}_{sid}.png", f"misticos sala imagem.png int_{el}_{sid} {w} {h}",
+                              f"int_{el}_{sid}.png", f"misticos cenario sala imagem.png int_{el}_{sid} {w} {h}",
                               casca(desc, w, h, parede, tema)))
         aid, anome, w, h, parede, desc = ARENA
         itens.append(item(f"int_{el}_{aid}", f"{anome} do reino ({el})",
                           f"Casca {w}x{h} tiles. Onde acontece a Liga do Reino.{anexo}",
-                          f"int_{el}_{aid}.png", f"misticos sala imagem.png int_{el}_{aid} {w} {h}",
+                          f"int_{el}_{aid}.png", f"misticos cenario sala imagem.png int_{el}_{aid} {w} {h}",
                           casca(desc, w, h, parede, tema)))
         itens.append(item(f"int_{el}_moveis", f"{nome}: móveis do tema",
                           "Folha 3x3 com fundo verde, só com peças deste elemento.",
-                          f"obj_int_{el}_*.png", f"misticos objetos imagem.png int_{el} <9 nomes>",
+                          f"obj_int_{el}_*.png", f"misticos cenario moveis imagem.png {el} <9 nomes>",
                           FOLHA.format(lista=ESCOLA_TEMA[el]) + f" Theme colors: {materiais}.\n\n" + ESTILO))
         secoes.append((el, nome, f"{prof} · saguão, sala, pátio de duelos, ginásio e móveis do tema", cores[el], itens))
 
     itens = []
     for id_, nome, w, h, parede, desc, moveis in OUTROS:
         itens.append(item(f"int_{id_}", f"{nome}: sala", f"Casca {w}x{h} tiles.",
-                          f"int_{id_}.png", f"misticos sala imagem.png int_{id_} {w} {h}", casca(desc, w, h, parede)))
+                          f"int_{id_}.png", f"misticos cenario sala imagem.png int_{id_} {w} {h}", casca(desc, w, h, parede)))
         itens.append(item(f"int_{id_}_moveis", f"{nome}: móveis", "Folha 3x3 com fundo verde.",
-                          f"obj_int_{id_}_*.png", f"misticos objetos imagem.png int_{id_} <9 nomes>",
+                          f"obj_int_{id_}_*.png", f"misticos cenario moveis imagem.png {id_} <9 nomes>",
                           FOLHA.format(lista=moveis) + "\n\n" + ESTILO))
     secoes.append(("outros", "Outros prédios", f"{len(OUTROS)} interiores: raids, lojas, museu, mina, masmorra e a torre final",
                    "#6A4C93", itens))

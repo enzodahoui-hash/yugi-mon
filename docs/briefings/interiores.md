@@ -19,15 +19,13 @@ Arte: os pedidos para o Google Flow estão em `docs/arte/interiores-flow.md` (p�
 Um interior é um mapa como os outros (`exterior: false`), com 3 camadas:
 
 1. **Casca**: uma imagem pintada da sala vazia (chão, paredes, janelas, peças presas na parede), vinda do Flow
-   e convertida para pixel art no tamanho exato da grade: `misticos sala <img> <id> <largura> <altura>` →
-   `jogo/arte/interiores/<id>.png` com `largura*16 x altura*16` pixels, paleta reduzida, filtro nearest.
-   **Criar esse comando** em `ferramentas/processar_cenario.py` (igual ao `predio`, mas sem tirar fundo:
-   redimensiona cobrindo, corta o excesso pelo centro e reduz a paleta).
+   e convertida para pixel art no tamanho exato da grade: `misticos cenario sala <img> <id> <largura> <altura>` →
+   `jogo/arte/interiores/<id>.png` com `largura*16 x altura*16` pixels, paleta reduzida (comando já pronto).
 2. **Grade de colisão** no JSON do mapa: as linhas da parede do fundo (3 ou 4, informadas em cada pedido),
    as bordas laterais e as peças fixas ficam bloqueadas; a porta de saída fica no meio da borda de baixo.
    Gerar os JSON por um script (`ferramentas/gerar_interiores.py`), nunca à mão.
-3. **Móveis**: sprites separados (folhas 3x3 de fundo verde convertidas por `misticos objetos <img> int_<grupo>
-   <9 nomes>` → `obj_int_<grupo>_<nome>.png`), ordenados por Y como as árvores e casas do mundo: o jogador
+3. **Móveis**: sprites separados (folhas 3x3 de fundo verde convertidas por `misticos cenario moveis <img> <grupo>
+   <9 nomes>` → `obj_int_<grupo>_<nome>.png`, todos da folha na mesma escala; comando já pronto), ordenados por Y como as árvores e casas do mundo: o jogador
    passa atrás da estante e na frente da mesa. Cada móvel pode ser **interativo** (abre uma tela, uma
    conversa ou uma aula).
 
@@ -101,6 +99,13 @@ Liga com a etapa H6. Salão 40x22 em cada capital:
 | Mina profunda | Interior da pedreira em andares: quanto mais fundo, pedras melhores (azul, vermelha, amarela) e mais escuro (lanterna ilumina em volta do jogador) |
 | Covil da Ordem do Eclipse | Masmorra de campanha com salas, soldados e a Comandante Vesper |
 | Torre de Ozne | A batalha final (H8), na plataforma do topo da torre |
+
+## 3.6 Artes que já chegaram
+
+- Móveis comuns das escolas (27, em `jogo/arte/mapa/obj_int_escola_{1,2,3}_*.png`):
+  - escola_1: carteira, cadeira, mesa_professor, estante, estante_baixa, quadro, globo, planta, banco
+  - escola_2: mesa_alquimia, caldeirao, prateleira_pocoes, barris, varal_ervas, cristal, beliche, armario, tapete
+  - escola_3: quadro_missoes, trofeus, esfera_armilar, livros, atril, poste_lampiao, boneco_treino, varinhas, mural
 
 ## 4. Ordem de trabalho (Fase I)
 

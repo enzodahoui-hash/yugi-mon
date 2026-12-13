@@ -8,6 +8,10 @@ Uso:
       -> jogo/arte/mapa/casa_<reino>_0..2.png  (64x64 cada)
   processar_cenario.py objetos <imagem> <reino> [nome1 nome2 ...]
       -> jogo/arte/mapa/obj_<reino>_<n>.png  (16x16, ou 16x32 se o objeto for alto)
+  processar_cenario.py moveis  <imagem> <grupo> <9 nomes> [--tile=100]
+      -> jogo/arte/mapa/obj_int_<grupo>_<nome>.png  (todos na mesma escala: --tile px da imagem = 16 px)
+  processar_cenario.py sala    <imagem> <id> <largura_tiles> <altura_tiles> [--cores=48]
+      -> jogo/arte/interiores/<id>.png  (casca da sala vazia, largura*16 x altura*16)
   processar_cenario.py batalha <imagem> <reino>
       -> jogo/arte/batalha/<reino>.png  (pintura 1280x720, usada atrás das criaturas)
   processar_cenario.py arte    <imagem> <id>
@@ -139,6 +143,47 @@ def cmd_objetos(img, reino, nomes, cores=20):
         pp.salvar(encaixar(f, qw, qh, cores), os.path.join(MAPA, f"obj_{reino}_{nome}.png"))
 
 
+def _figuras_3x3(im):
+    """Folha 3x3: uma figura por casa da grade, na ordem de leitura."""
+    caixas = sorted(pp.figuras(im, area_min=0.004), key=lambda c: -(c[2] - c[0]) * (c[3] - c[1]))
+    celula = {}
+    for c in caixas:
+        k = (min(2, (c[1] + c[3]) * 3 // (2 * im.height)), min(2, (c[0] + c[2]) * 3 // (2 * im.width)))
+        celula.setdefault(k, c)
+    return [pp.maior_pedaco(pp.recortar(im.crop(celula[k]))) for k in sorted(celula)]
+
+
+def cmd_moveis(img, grupo, nomes, px_tile=100, cores=24):
+    """Móveis de interior: todos da folha na MESMA escala (px_tile pixels da imagem = 1 tile de 16 px),
+    para a cadeira ter 1 tile e a estante 2x3 tiles, como na folha."""
+    im = abrir_recortado(img)
+    figs = _figuras_3x3(im) if len(nomes) == 9 else _figuras_ordenadas(im, 0.004)
+    esc = TILE / px_tile
+    for i, f in enumerate(figs):
+        f = pp.recortar(f)
+        qw, qh = round(f.width * esc) + 2, round(f.height * esc) + 2
+        nome = nomes[i] if i < len(nomes) else str(i)
+        caminho = os.path.join(MAPA, f"obj_int_{grupo}_{nome}.png")
+        pp.salvar(pp.pixelizar(f, qw, qh, esc, cores), caminho)
+        print(f"  {nome}: {qw}x{qh} px ({qw / TILE:.1f} x {qh / TILE:.1f} tiles)")
+
+
+def cmd_sala(img, id_, w, h, cores=48):
+    """Casca de interior (sala vazia pintada): cobre a proporção w:h, reduz para w*16 x h*16 e
+    diminui a paleta. Salva em jogo/arte/interiores/<id>.png."""
+    im = desfazer_selecao(Image.open(img)).convert("RGBA")
+    im = pp.limpar_aviso(im).convert("RGB")
+    W, H = w * TILE, h * TILE
+    esc = max(W / im.width, H / im.height)
+    im = im.resize((max(W, round(im.width * esc)), max(H, round(im.height * esc))), Image.BOX)
+    x, y = (im.width - W) // 2, (im.height - H) // 2
+    im = im.crop((x, y, x + W, y + H)).quantize(colors=cores, method=Image.Quantize.MEDIANCUT).convert("RGB")
+    destino = os.path.join(RAIZ, "jogo", "arte", "interiores")
+    os.makedirs(destino, exist_ok=True)
+    im.save(os.path.join(destino, id_ + ".png"))
+    print("ok", os.path.join(destino, id_ + ".png"), im.size)
+
+
 def cobrir(im, w=1280, h=720):
     """Redimensiona cobrindo w x h e corta o excesso pelo centro."""
     im = im.convert("RGB")
@@ -187,6 +232,10 @@ def main():
         cmd_casas(img, id_, inicio=int(op.get("inicio", 0)))
     elif modo == "objetos":
         cmd_objetos(img, id_, a[3:])
+    elif modo == "moveis":
+        cmd_moveis(img, id_, a[3:], int(op.get("tile", 100)), int(op.get("cores", 24)))
+    elif modo == "sala":
+        cmd_sala(img, id_, int(a[3]), int(a[4]), int(op.get("cores", 48)))
     elif modo == "batalha":
         cmd_tela(img, "batalha", id_)
     elif modo == "arte":
