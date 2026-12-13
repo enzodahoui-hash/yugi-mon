@@ -111,8 +111,10 @@ Liga com a etapa H6. Salão 40x22 em cada capital:
   cesto_cristais, cadeira_vermelha, candelabro (convertidos com `--tile=165`, porque essa folha veio desenhada maior).
 - Móveis do tema Água (`obj_int_agua_*`, `--tile=165`): fonte, aquario, vaso_coral, poltrona_concha, lampada_cristal,
   jarro, estante_barco, ancora, barril_chuva.
-- Cascas prontas em `jogo/arte/interiores/`: `int_fogo_saguao`, `int_fogo_sala`, `int_fogo_patio`, `int_fogo_arena`,
-  `int_agua_saguao`, `int_agua_sala`, `int_agua_patio`. Nelas a parede do fundo ocupa ~4 tiles (saguão, pátio, arena) e
+- Móveis do tema Floresta (`obj_int_floresta_*`, `--tile=165`): abajur_cogumelo, tronco_assento, vaso_flores, casa_passaro,
+  estatua_coruja, muda_vaso, arco_cipo, cesta_frutas, pedra_musgo.
+- Cascas prontas em `jogo/arte/interiores/`: Fogo (saguao, sala, patio, arena), Água (saguao, sala, patio) e
+  Floresta (saguao, sala, patio, arena). Nelas a parede do fundo ocupa ~4 tiles (saguão, pátio, arena) e
   ~3 tiles (sala); escadas, lareira, estátua, trono e canais de água são parte da casca e precisam de colisão no JSON.
 - Prévia montada (sala do Fogo com carteiras, mesa do professor e braseiros; saguão do Fogo):
   `docs/briefings/interiores-previa.png`.

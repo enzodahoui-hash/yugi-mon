@@ -171,8 +171,7 @@ def cmd_moveis(img, grupo, nomes, px_tile=100, cores=24):
 def cmd_sala(img, id_, w, h, cores=48):
     """Casca de interior (sala vazia pintada): cobre a proporção w:h, reduz para w*16 x h*16 e
     diminui a paleta. Salva em jogo/arte/interiores/<id>.png."""
-    im = desfazer_selecao(Image.open(img)).convert("RGBA")
-    im = pp.limpar_aviso(im).convert("RGB")
+    im = cobrir_aviso(Image.open(img).convert("RGB"))
     W, H = w * TILE, h * TILE
     # o Flow costuma deixar uma moldura escura lisa em volta da sala: corta até onde a sala começa
     px = im.load()
@@ -201,8 +200,8 @@ def cobrir(im, w=1280, h=720):
     return im.crop((x, y, x + w, y + h))
 
 
-def cmd_tela(img, pasta, id_):
-    im = Image.open(img).convert("RGB")
+def cobrir_aviso(im):
+    """Cobre o aviso do Flow (pílula cinza-escura no canto de baixo à direita) com o reflexo da pintura acima."""
     # aviso "Encontrando segmentos" do Flow no canto de baixo: pílula cinza-escura.
     # Acha o retângulo dela e repete ali a pintura que está logo acima.
     px = im.load()
@@ -221,6 +220,11 @@ def cmd_tela(img, pasta, id_):
             for y in range(y0, h):
                 px[x, y] = px[x, max(0, 2 * y0 - y - 1)]
         print("aviso do Flow coberto")
+    return im
+
+
+def cmd_tela(img, pasta, id_):
+    im = cobrir_aviso(Image.open(img).convert("RGB"))
     destino = os.path.join(RAIZ, "jogo", "arte", pasta)
     os.makedirs(destino, exist_ok=True)
     cobrir(im).save(os.path.join(destino, id_ + ".png"))
