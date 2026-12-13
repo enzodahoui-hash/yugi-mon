@@ -104,11 +104,16 @@ func _initialize() -> void:
 				_checar(Dados.especies.has(id), "%s: %s existe" % [tema, id])
 
 	# placeholder: espécies sem arte continuam desenháveis
-	for id in ["galhito", "rubrossauro", "lumefogo", "colibrelio"]:
+	var sem_arte := 0
+	for id in Dados.especies:
+		if not ArteCriatura.falta_arte(id):
+			continue
+		sem_arte += 1
 		var a := ArteCriatura.new()
 		a.especie_id = id
-		_checar(a.sem_arte and ArteCriatura.falta_arte(id), "%s usa placeholder" % id)
+		_checar(a.sem_arte, "%s usa placeholder" % id)
 		a.free()
+	print("Espécies ainda sem arte (placeholder): %d" % sem_arte)
 	var a2 := ArteCriatura.new()
 	a2.especie_id = "tatuzim"
 	_checar(not a2.sem_arte, "tatuzim tem arte")
@@ -134,7 +139,7 @@ func _initialize() -> void:
 	_checar(tela.ids_filtrados().size() == 14, "13 lendárias + supremo (%d)" % tela.ids_filtrados().size())
 	await _print("bestiario_lendarias")
 	tela.mudar_filtro("fogo")
-	tela.mostrar("rubrossauro")
+	tela.mostrar("lumefogo")
 	await _print("bestiario_sem_arte")
 	tela.mudar_filtro("lutador")
 	tela.mostrar("invictor")
