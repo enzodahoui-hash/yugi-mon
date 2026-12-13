@@ -41,6 +41,8 @@ O plano de aprimoramento em etapas está em [docs/briefings/aprimoramento-comple
 A ORDEM manda no [plano mestre](docs/briefings/plano-mestre.md) (fases A a G).
 O comando `/aprimorar` (ou `/aprimorar 2` para uma etapa específica) executa a próxima etapa.
 Criaturas, golpes, lendárias, raids e aprendizes: pacote completo em [docs/briefings/PROMPT_COMPLETO_CRIATURAS.md](docs/briefings/PROMPT_COMPLETO_CRIATURAS.md) (Fase H).
+Interiores (escolas, ginásios, santuário das fendas, lojas, prédios especiais): [docs/briefings/interiores.md](docs/briefings/interiores.md) (Fase I).
+Criaturas vivas na batalha e arena 2.5D: [docs/briefings/animacao-batalha.md](docs/briefings/animacao-batalha.md) (Fase J).
 
 ## Mapa do código
 | Onde | O quê |

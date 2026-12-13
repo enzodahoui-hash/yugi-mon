@@ -1,0 +1,139 @@
+# Interiores: escolas, ginásios, raids, lojas e prédios especiais (Fase I)
+
+Pedido do dono: "trabalhar o interior da escola e o que falta, deixar os interiores aparentes e irados, e
+interiores de outras estruturas também: ginásios de batalha, raids, interior de ginásios e algo assim".
+
+Arte: os pedidos para o Google Flow estão em `docs/arte/interiores-flow.md` (página com botão de copiar em
+`docs/arte/interiores-flow.html`), gerados por `ferramentas/gerar_interiores_doc.py`.
+
+## 1. Como está hoje
+
+- Só existe um interior: a casa do jogador (`data/mapas/casa_jogador.json`, 14x9 tiles, cama, baú, mesa).
+- Os prédios das 7 capitais e da cidade de Ozne são fachadas; a Arena de Ozne abre o duelo com a Treinadora
+  Vela direto, sem sala.
+- As escolas estão no alto de cada capital, mas não têm porta que leve a lugar nenhum. O ROADMAP marca
+  "⬜ Interior das escolas, aulas e prova de cada reino".
+
+## 2. Como montar um interior (motor)
+
+Um interior é um mapa como os outros (`exterior: false`), com 3 camadas:
+
+1. **Casca**: uma imagem pintada da sala vazia (chão, paredes, janelas, peças presas na parede), vinda do Flow
+   e convertida para pixel art no tamanho exato da grade: `misticos sala <img> <id> <largura> <altura>` →
+   `jogo/arte/interiores/<id>.png` com `largura*16 x altura*16` pixels, paleta reduzida, filtro nearest.
+   **Criar esse comando** em `ferramentas/processar_cenario.py` (igual ao `predio`, mas sem tirar fundo:
+   redimensiona cobrindo, corta o excesso pelo centro e reduz a paleta).
+2. **Grade de colisão** no JSON do mapa: as linhas da parede do fundo (3 ou 4, informadas em cada pedido),
+   as bordas laterais e as peças fixas ficam bloqueadas; a porta de saída fica no meio da borda de baixo.
+   Gerar os JSON por um script (`ferramentas/gerar_interiores.py`), nunca à mão.
+3. **Móveis**: sprites separados (folhas 3x3 de fundo verde convertidas por `misticos objetos <img> int_<grupo>
+   <9 nomes>` → `obj_int_<grupo>_<nome>.png`), ordenados por Y como as árvores e casas do mundo: o jogador
+   passa atrás da estante e na frente da mesa. Cada móvel pode ser **interativo** (abre uma tela, uma
+   conversa ou uma aula).
+
+Tamanhos: **26x15** cabe numa tela (1248x720 em escala 3, sem rolar) e serve para salas comuns;
+**40x22** rola a câmera e serve para salões (saguão, pátio de duelos, ginásio, museu, santuário).
+
+Vida dentro das salas: luz das janelas e tochas como sprites de brilho que pulsam devagar, poeira e
+partículas do elemento no ar (fagulha no Fogo, bolha na Água, folha na Floresta, floco na Neve, vaga-lume no
+Pântano, pena no Vento, pó dourado na Pedra), alunos andando entre pontos fixos, professor com respiração.
+
+Enquanto a arte do Flow não chega: casca provisória feita por código (chão xadrez na cor do reino + parede
+com faixa) e móveis provisórios com a silhueta e a cor do tema, para o jogo já funcionar.
+
+## 3. As estruturas
+
+### 3.1 Escola de cada reino (7 escolas, a mais importante)
+
+Plantas iguais nos 7 reinos, tema diferente (materiais, cores, peças e partículas do elemento).
+Professor de cada escola: Brann (Fogo), Maré (Água), Silvo (Floresta), Hela (Neve), Lodo (Pântano),
+Brisa (Vento), Dorn (Pedra); a Diretora Ilvara aparece no saguão da Academia Arcana do reino inicial.
+
+| Sala | Tamanho | Para que serve |
+|---|---|---|
+| Saguão | 40x22 | Entrada; estátua da criatura guardiã do elemento; **quadro de missões da escola** (3 por reino, renovam) |
+| Sala de aula | 26x15 | **Aulas**: 3 por reino, curtas, cada uma ensina uma mecânica com um desafio (ex.: Fogo ensina queimadura; Água, cura em turnos). Ao passar: XP de mago e uma carta do elemento |
+| Biblioteca | 26x15 (mesma casca da sala) | Livros com a história do reino e do mundo (leitura curta); **Pergaminhos de golpe** do elemento à venda por Aço Negro |
+| Laboratório | 26x15 (mesma casca) | **Alquimia**: transforma ingredientes dos arbustos em poções, reviver e frutas de captura (receitas simples, 2–3 ingredientes) |
+| Pátio de duelos | 40x22 | **Duelos com alunos** (Darian, Lina, Tobi e alunos do reino), ranking da escola, batalha estratégica 3x3 |
+| Gabinete do professor | 26x15 (mesma casca) | **Prova do reino**: duelo de chefe com o professor; ao vencer, Insígnia do reino (abre o próximo reino na campanha) e a carta suprema do elemento |
+| Dormitório | 26x15 (mesma casca) | Cama que cura e salva, como a da casa |
+
+### 3.2 Ginásio de batalha de cada reino (Liga do Reino)
+
+- Salão do ginásio 40x22 com arena no meio, arquibancada e o trono do campeão.
+- **Liga do Reino**: 5 duelos seguidos sem curar entre eles, contra magos NPC que simulam jogadores
+  (time e deck montados como um jogador do mesmo nível faria; usar `data/adversarios.json`). O último é o
+  **Campeão do Reino**. Recompensas: Aço Negro, moeda rara, título no Diário e uma estrela no ranking.
+- Usa os modos de batalha (`data/modos_batalha.json`): cada ginásio tem uma regra da casa (ex.: Fogo
+  começa com clima de calor; Vento, todos agem 1 vez a mais na 1ª rodada).
+- Disponível depois da prova da escola do mesmo reino. Revanche semanal com times mais fortes.
+
+### 3.3 Santuário das Fendas (raids)
+
+Liga com a etapa H6. Salão 40x22 em cada capital:
+- **Mapa rúnico** no chão mostra as fendas ativas dos 7 reinos (estrelas e tempo restante); interagir abre a
+  lista e leva até a fenda.
+- **Sala dos aprendizes**: treinar e emprestar Místicos aos aprendizes (H5).
+- **Portal**: entra direto numa raid aberta usando um Pergaminho de Fenda.
+- **Mural das lendárias**: cada lendária derrotada ganha uma silhueta acesa no mural.
+
+### 3.4 Lojas (uma de cada na cidade de Ozne; nas capitais, as que fizerem sentido para o reino)
+
+| Loja | Vende / faz |
+|---|---|
+| Mercado | Selos de captura, poções, reviver |
+| Ferreiro | Picaretas melhores, troca de minério por Aço Negro |
+| Alquimista | Frutas de captura (Jabuticaba Rúnica, Pitanga Dourada, Cajá Gêmeo), poções; também faz as receitas do laboratório |
+| Casa das Cartas | Envelopes de cartas, **mesa de montar deck** e álbum de cartas |
+| Loja de Móveis | Móveis e decoração da casa (Etapa 4 do plano: baratos e muito caros com bônus) |
+| Joalheria das Pedras | Pedras de evolução por elemento e a pedra universal |
+
+### 3.5 Prédios especiais
+
+| Prédio | Para que serve |
+|---|---|
+| Santuário de Cura | Cura todo o time de graça, salva o jogo |
+| Creche dos Místicos | Deixar macho e fêmea da mesma espécie para gerar ovo (liga com H2); chocar ovos andando |
+| Museu das Lendas | Mostra o progresso: um pedestal ganha estátua a cada lendária capturada, vitrine dos Cintilantes, troféus da Liga, marcos do Bestiário (liga com a Fase C) |
+| Observatório | Previsão: qual reino terá fendas, clima e a "noite cintilante" da semana (chance maior de Cintilante) |
+| Taverna da Guilda | Missões diárias, rumores (dicas de onde achar espécies raras), mesa de cartas para duelos rápidos |
+| Mina profunda | Interior da pedreira em andares: quanto mais fundo, pedras melhores (azul, vermelha, amarela) e mais escuro (lanterna ilumina em volta do jogador) |
+| Covil da Ordem do Eclipse | Masmorra de campanha com salas, soldados e a Comandante Vesper |
+| Torre de Ozne | A batalha final (H8), na plataforma do topo da torre |
+
+## 4. Ordem de trabalho (Fase I)
+
+Fazer uma etapa por vez e parar no fim de cada uma para o dono ver.
+
+1. **I1 Motor e Escola do Fogo**: comando `misticos sala`, `ferramentas/gerar_interiores.py`, porta da escola no
+   mapa do reino, as 7 salas da escola do Fogo (cascas provisórias se a arte não chegou), professor Brann,
+   alunos, 3 aulas, prova do reino e Insígnia. Testes e prints de cada sala.
+2. **I2 As outras 6 escolas**: mesma planta, tema de cada reino, professores e aulas de cada elemento.
+3. **I3 Ginásios e Liga do Reino** (7 ginásios, magos NPC por reino).
+4. **I4 Santuário das Fendas** (depois da H5 e H6).
+5. **I5 Lojas**: mercado, ferreiro, alquimista, casa das cartas, loja de móveis, joalheria.
+6. **I6 Especiais**: santuário de cura, creche, museu, observatório, taverna.
+7. **I7 Mina profunda**.
+8. **I8 Covil do Eclipse e Torre de Ozne** (junto com a campanha e a H8).
+
+## 5. Regras
+
+- Tudo em português; nada de propriedade intelectual de terceiros (nada de "ginásio com insígnias" copiado de
+  outro jogo: aqui são Insígnias do Reino ganhas na prova da escola, e a Liga é dos magos do reino).
+- Não mudar regras de combate nem balanceamento além do pedido; recompensas novas com valores pequenos e
+  anotados no ROADMAP.
+- Save: campos novos sempre com valor padrão (`insignias: []`, `aulas_feitas: {}`, `liga: {}`, `museu: {}`).
+- Nada de botão falso: prédio sem interior pronto mostra "Em breve" na porta.
+- Pixel art nítida em 1280x720; móveis ordenados por Y; colisão conferida andando por todas as salas no teste.
+- No fim de cada etapa: `misticos testes`, `misticos prints`, conferir as prints, atualizar o ROADMAP, commit e push.
+
+## 6. Prompt para colar no Claude do PC
+
+```
+Leia docs/briefings/interiores.md e execute a Fase I, começando pela I1 (motor de interiores e Escola do Fogo
+completa). As artes chegam aos poucos em jogo/arte/interiores/ e jogo/arte/mapa/obj_int_*; o que ainda não
+tiver arte usa casca e móveis provisórios feitos por código. Siga as regras do CLAUDE.md. Ao fim de cada etapa:
+misticos testes, misticos prints, confira as prints de cada sala, atualize docs/ROADMAP.md, commit e push, e me
+diga o que fez e o que falta antes de seguir para a próxima.
+```
