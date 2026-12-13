@@ -19,6 +19,10 @@ var _estagio := 0
 var _semente := 0
 var caido := false
 var _sprite: Texture2D = null  # arte final (res://arte/criaturas/<id>.png), se existir
+## Espécie cadastrada que ainda não tem arte: mostra a silhueta da forma anterior (ou a arte
+## procedural) com um "?" até o desenho chegar.
+var sem_arte := false
+var _silhueta := false
 
 
 func _ready() -> void:
@@ -45,6 +49,14 @@ func _preparar() -> void:
 	_estagio = 0
 	var caminho := "res://arte/criaturas/%s.png" % especie_id
 	_sprite = load(caminho) if ResourceLoader.exists(caminho) else null
+	sem_arte = _sprite == null
+	_silhueta = false
+	if sem_arte:
+		var anterior := _forma_anterior(especie_id)
+		var c2 := "res://arte/criaturas/%s.png" % anterior
+		if anterior != "" and ResourceLoader.exists(c2):
+			_sprite = load(c2)
+			_silhueta = true
 	var base := Progressao.especie_base(especie_id)
 	var atual := base
 	while atual != especie_id and Dados.especies[atual].has("evolucao"):
@@ -53,12 +65,44 @@ func _preparar() -> void:
 	queue_redraw()
 
 
+## A espécie ainda não tem arte própria (usa o placeholder)?
+static func falta_arte(id: String) -> bool:
+	return not ResourceLoader.exists("res://arte/criaturas/%s.png" % id)
+
+
+static func _forma_anterior(id: String) -> String:
+	for k in Dados.especies:
+		var ev = Dados.especies[k].get("evolucao")
+		if ev is Dictionary and ev.para == id:
+			return k
+	return ""
+
+
 func _draw() -> void:
 	if _els.is_empty():
 		return
 	if _sprite:
 		_desenhar_sprite()
+		if sem_arte:
+			_interrogacao()
 		return
+	_desenhar_procedural()
+	if sem_arte:
+		_interrogacao()
+
+
+## Placeholder: "?" grande no meio da criatura.
+func _interrogacao() -> void:
+	var fonte := ThemeDB.fallback_font
+	var tam := int(minf(size.x, size.y) * 0.42)
+	var txt := "?"
+	var w := fonte.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x
+	var pos := Vector2((size.x - w) / 2, size.y * 0.62)
+	draw_string_outline(fonte, pos, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, maxi(4, int(tam / 10)), Color(0, 0, 0, 0.85))
+	draw_string(fonte, pos, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, tam, Color("#ffd86b"))
+
+
+func _desenhar_procedural() -> void:
 	var s := minf(size.x, size.y) / 200.0 * escala_estagio()
 	var bob := sin(_t * 2.2) * 4.0 if not caido else 0.0
 	var respira := 1.0 + sin(_t * 2.2 + 0.6) * 0.02
@@ -269,6 +313,8 @@ func _desenhar_sprite() -> void:
 	_elipse(Vector2(size.x / 2, size.y * 0.92), Vector2(w * 0.32, w * 0.06), Color(0, 0, 0, 0.3))
 	var pos := Vector2((size.x - w) / 2, size.y * 0.94 - h + bob)
 	var mod := Color.WHITE if not caido else Color(0.45, 0.45, 0.5, 0.85)
+	if _silhueta:
+		mod = Color(0.1, 0.08, 0.16, 0.92)
 	if costas:
 		draw_set_transform(Vector2(size.x, 0), 0.0, Vector2(-1, 1))
 		pos.x = size.x - pos.x - w

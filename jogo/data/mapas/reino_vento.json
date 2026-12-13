@@ -79,12 +79,22 @@
   ";": "objeto: sinos"
  },
  "especies_selvagens": [
+  "beijavento",
   "ciclonarca",
+  "colibrelio",
+  "colibrisa",
   "fumarel",
   "granitor",
+  "harpionte",
   "marevoa",
+  "morcegal",
+  "morceguim",
+  "noctivento",
+  "planarisco",
   "ramagal",
   "silvanteon",
+  "tempestauro",
+  "vendarisco",
   "ventrilho",
   "zefireon"
  ],
@@ -130,7 +140,9 @@
    "especies": [
     "ventrilho",
     "zefireon",
-    "granitor"
+    "granitor",
+    "colibrisa",
+    "beijavento"
    ]
   },
   {
@@ -144,7 +156,9 @@
    "especies": [
     "ventrilho",
     "ramagal",
-    "fumarel"
+    "fumarel",
+    "morceguim",
+    "morcegal"
    ]
   },
   {
@@ -158,7 +172,8 @@
    "especies": [
     "ventrilho",
     "zefireon",
-    "marevoa"
+    "marevoa",
+    "planarisco"
    ]
   },
   {
@@ -172,7 +187,12 @@
    "especies": [
     "zefireon",
     "ciclonarca",
-    "silvanteon"
+    "silvanteon",
+    "colibrelio",
+    "noctivento",
+    "vendarisco",
+    "harpionte",
+    "tempestauro"
    ]
   }
  ],

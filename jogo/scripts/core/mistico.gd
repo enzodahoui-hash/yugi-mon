@@ -74,6 +74,14 @@ func recalcular(manter_proporcao_hp := true) -> void:
 	hp = roundi(hp_max * prop) if manter_proporcao_hp else hp_max
 
 
+## Elemento que manda nas Convergências: o primeiro que não é neutro (Heptárion, só neutro, fica "neutro").
+func elemento_principal() -> String:
+	for el in elementos:
+		if String(el) != "neutro":
+			return String(el)
+	return "neutro"
+
+
 func nome_exibido() -> String:
 	return apelido if apelido != "" else nome
 

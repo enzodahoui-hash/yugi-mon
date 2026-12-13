@@ -208,6 +208,44 @@ class Grade:
         return self.dentro(x, y) and self.g[y][x] in chao
 
 
+def zonas_com_fase_h(tema, zonas):
+    """Acrescenta às 4 zonas do reino as espécies da Fase H do mesmo elemento.
+
+    Fauna e insetos: cada linha numa das 3 primeiras zonas (forma final na 4ª, a mais funda).
+    Lendárias vão para a 4ª zona (o peso delas é zero até o jogador chegar ao nível 50).
+    Dragões não entram aqui: aparecem em qualquer reino por sorteio (Campanha.sortear_encontro).
+    Lutadores ficam nas arenas e escolas; o supremo nunca aparece na natureza.
+    """
+    esp = json.load(open(os.path.join(SAIDA, "..", "especies.json"), encoding="utf-8"))["especies"]
+    novas = [[n, list(l)] for n, l in zonas]
+    ja = {e for _, l in zonas for e in l}
+    destino = {}  # primeira forma da linha -> zona
+    linha_i = 0
+    for eid, e in esp.items():
+        if eid in ja or "descricao" not in e or e.get("classe") in ("dragao", "lutador") \
+                or e["raridade"] == "suprema" or e.get("na_natureza") is False:
+            continue
+        els = [x for x in e["elementos"] if x != "neutro"] or ["neutro"]
+        if els[0] != tema and not (els[0] == "neutro" and tema == "pedra"):
+            continue
+        if e["raridade"] == "lendaria":
+            novas[3][1].append(eid)
+            continue
+        base = eid
+        for k, o in esp.items():  # sobe até a primeira forma da linha
+            if o.get("evolucao", {}).get("para") == base:
+                base = k
+        for k, o in esp.items():
+            if o.get("evolucao", {}).get("para") == base:
+                base = k
+        if base not in destino:
+            destino[base] = linha_i % 3
+            linha_i += 1
+        final = "evolucao" not in e and base != eid
+        novas[3 if final else destino[base]][1].append(eid)
+    return [(n, l) for n, l in novas]
+
+
 def predio(G, x, y, w, h, c, portas):
     G.area(x, y, x + w - 1, y + h - 1, c)
     for (px_, py_) in portas:
@@ -453,7 +491,7 @@ def gerar(tema, cfg):
         G.put(*p, "s")
 
     # ---------------------------------------------------- zonas (cidade segura + 4 áreas selvagens)
-    zn = cfg["zonas"]
+    zn = zonas_com_fase_h(tema, cfg["zonas"])
     zonas = [
         {"nome": cfg["cidade"], "ret": [21, 2, 50, 27], "especies": []},
         {"nome": cfg["cidade"], "ret": [4, 27, 67, 45], "especies": []},

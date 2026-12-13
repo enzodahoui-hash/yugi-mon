@@ -187,12 +187,19 @@ def main():
                 estagio[ev["para"]] = max(estagio[ev["para"]], estagio[k] + 1)
     aprende, aceita = {}, {}
     for k, e in esp.items():
-        els = e["elementos"]
+        # o neutro não tem as 12 vagas: os golpes vêm dos elementos de verdade da espécie
+        els = [x for x in e["elementos"] if x != "neutro"]
         adianta = 4 * estagio[k]
         lista = {g: 1 for g in e["golpes"]}
-        for vaga, (_f, _t, _p, _m, nv) in VAGAS.items():
-            gid = NOMES[els[0]][vaga][0]
-            lista.setdefault(gid, max(1, nv - adianta))
+        if els:
+            for vaga, (_f, _t, _p, _m, nv) in VAGAS.items():
+                gid = NOMES[els[0]][vaga][0]
+                lista.setdefault(gid, max(1, nv - adianta))
+        else:  # só neutro (Heptárion): o golpe da casa de cada um dos 7 elementos, um a cada 4 níveis
+            for i, el in enumerate(ELEMENTOS):
+                lista.setdefault(NOMES[el]["M1"][0], 4 + 4 * i)
+            for gid in ("rugido_arcano", "impeto_final", "explosao_arcana"):
+                lista.setdefault(gid, NEUTROS[gid][5])
         if len(els) > 1:  # segundo elemento: alguns golpes, mais tarde
             for vaga, extra in (("B2", 4), ("M1", 8), ("M3", 10), ("M5", 12), ("F1", 10)):
                 gid = NOMES[els[1]][vaga][0]
@@ -200,7 +207,11 @@ def main():
         for gid in ("golpe_duplo", "contragolpe", "colisao_total"):
             lista.setdefault(gid, max(1, NEUTROS[gid][5] - adianta))
         aprende[k] = sorted([[nv, g] for g, nv in lista.items()], key=lambda x: (x[0], x[1]))
-        ac = list(dict.fromkeys(els + ["neutro", AFIM[els[0]]]))
+        if e.get("classe") == "dragao" or not els:
+            # dragões (e o Heptárion) aprendem golpes de qualquer elemento por Pergaminho
+            ac = list(dict.fromkeys(els + ["neutro"] + ELEMENTOS))
+        else:
+            ac = list(dict.fromkeys(els + ["neutro", AFIM[els[0]]]))
         aceita[k] = ac
 
     saida = {

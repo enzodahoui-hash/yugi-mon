@@ -549,6 +549,7 @@ func _montar() -> void:
 	add_child(hb)
 	hb.add_child(Tema.botao("Estábulo [I]", abrir_estabulo))
 	hb.add_child(Tema.botao("Diário [J]", abrir_diario))
+	hb.add_child(Tema.botao("Bestiário [K]", abrir_bestiario))
 	hb.add_child(Tema.botao("Mochila [B]", abrir_mochila))
 	hb.add_child(Tema.botao("Salvar", salvar))
 	hb.add_child(Tema.botao("Opções", abrir_opcoes))
@@ -822,6 +823,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				abrir_estabulo()
 			KEY_J:
 				abrir_diario()
+			KEY_K:
+				abrir_bestiario()
 			KEY_B:
 				abrir_mochila()
 
@@ -1288,7 +1291,7 @@ func _encontro() -> void:
 	if time_vivo.is_empty():
 		_toast("Seus Místicos estão sem energia. Vá ao Santuário de Cura!", Tema.RUIM)
 		return
-	var id := Campanha.sortear_especie(mapa.especies_em(pos), jogador.nivel, int(jogador.atributos.percepcao), rng)
+	var id := Campanha.sortear_encontro(mapa.especies_em(pos), jogador.nivel, int(jogador.atributos.percepcao), rng)
 	var nivel := Campanha.nivel_encontro(maxi(3, _nivel_medio_time()), int(jogador.atributos.percepcao), rng)
 	var ini := Campanha.criar_selvagem(id, nivel, time_vivo.size(), rng)
 	# a primeira batalha do jogo é guiada: selvagem de nível baixo, sem o bônus "3 contra 1"
@@ -1359,7 +1362,8 @@ func _desafio_arena() -> void:
 	var nivel := maxi(3, _nivel_medio_time() + int(adv.get("nivel_rel", 0)))
 	var especies: Array = adv.get("especies", [])
 	if especies.is_empty():
-		especies = mapa.especies_selvagens if not mapa.especies_selvagens.is_empty() else Dados.especies.keys()
+		especies = (mapa.especies_selvagens if not mapa.especies_selvagens.is_empty() else Dados.especies.keys()).duplicate()
+		especies.append_array(Campanha.lutadores_arena())  # lutadores treinam nas arenas
 	var inimigos: Array[Mistico] = []
 	for i in time_vivo.size():
 		var ini := Mistico.criar(String(especies[rng.randi_range(0, especies.size() - 1)]), nivel, rng)
@@ -1457,6 +1461,14 @@ func abrir_diario() -> void:
 		"Missões concluídas: %d" % d.missoes_concluidas,
 		"Estábulo: %d Místicos" % jogador.estabulo.size(),
 	])
+	_abrir_modal(cena)
+
+
+func abrir_bestiario() -> void:
+	if bloqueado:
+		return
+	var cena := TelaBestiario.new()
+	cena.jogador = jogador
 	_abrir_modal(cena)
 
 

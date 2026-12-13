@@ -32,6 +32,8 @@
     "chance_max": 0.18,
     "variacao_nivel": 3,
     "lendaria_nivel_min_jogador": 50,
-    "lendaria_chance_base": 0.0005
+    "lendaria_chance_base": 0.0005,
+    "_chance_dragao": "Chance de um encontro em qualquer área virar um dragão (raros, aparecem em todos os reinos).",
+    "chance_dragao": 0.03
   }
 }

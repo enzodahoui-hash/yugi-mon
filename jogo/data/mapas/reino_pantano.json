@@ -80,13 +80,21 @@
   ";": "objeto: vitoria_regia"
  },
  "especies_selvagens": [
+  "brumorfo",
+  "cururao",
+  "cururei",
+  "cururinho",
   "gelino",
+  "libelodo",
   "lodrako",
   "lodrasco",
   "mangrakor",
   "marevoa",
   "monturrak",
   "ramagal",
+  "sucurana",
+  "sucuriao",
+  "sucurilo",
   "ventrilho"
  ],
  "zonas": [
@@ -131,7 +139,9 @@
    "especies": [
     "lodrako",
     "ramagal",
-    "marevoa"
+    "marevoa",
+    "cururinho",
+    "cururao"
    ]
   },
   {
@@ -145,7 +155,9 @@
    "especies": [
     "lodrako",
     "lodrasco",
-    "ventrilho"
+    "ventrilho",
+    "sucurilo",
+    "sucurana"
    ]
   },
   {
@@ -159,7 +171,8 @@
    "especies": [
     "lodrako",
     "lodrasco",
-    "gelino"
+    "gelino",
+    "libelodo"
    ]
   },
   {
@@ -173,7 +186,10 @@
    "especies": [
     "lodrasco",
     "mangrakor",
-    "monturrak"
+    "monturrak",
+    "cururei",
+    "sucuriao",
+    "brumorfo"
    ]
   }
  ],

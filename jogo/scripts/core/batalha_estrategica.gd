@@ -121,14 +121,15 @@ func _ao_acertar(alvo_inimigo: bool, _dano: int, mult: float, hp: int, _hpm: int
 ## O lado pode usar a Convergência? Medidor cheio e os 3 Místicos de pé.
 func pode_convergir(do_inimigo: bool) -> bool:
 	var lado: Array[Mistico] = inimigos if do_inimigo else time
-	return int(medidor[do_inimigo]) >= 100 and lado.size() >= 3 and vivos(lado).size() >= 3
+	return int(medidor[do_inimigo]) >= 100 and lado.size() >= 3 and vivos(lado).size() >= 3 \
+		and not convergencia_de(do_inimigo).is_empty()
 
 
 ## Qual Convergência o time faz (pelos elementos principais dos 3 primeiros de pé).
 func convergencia_de(do_inimigo: bool) -> Dictionary:
 	var els: Array = []
 	for m in vivos(inimigos if do_inimigo else time).slice(0, 3):
-		els.append(String(m.elementos[0]))
+		els.append(m.elemento_principal())
 	els.sort()
 	for c in dados_conv().convergencias:
 		if c.elementos == els:
@@ -155,7 +156,7 @@ func _convergir(do_inimigo: bool) -> void:
 	for alvo in deles:
 		var total := 0.0
 		for m in meus:
-			var g := {"nome": conv.nome, "poder": float(conv.poder) / 3.0, "elemento": String(m.elementos[0]), "tipo": "area"}
+			var g := {"nome": conv.nome, "poder": float(conv.poder) / 3.0, "elemento": m.elemento_principal(), "tipo": "area"}
 			total += _calcular(m, alvo, g, false).dano * _mod_posicao(m, alvo, g)
 		var dano := maxi(1, roundi(total))
 		if guiada and not _eh_ini(alvo):

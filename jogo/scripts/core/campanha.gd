@@ -37,18 +37,57 @@ static func nivel_encontro(nivel_jogador: int, percepcao: int, rng: RandomNumber
 
 ## Sorteia a espécie de um encontro. Peso por raridade; lendárias só com jogador nível 50+.
 static func sortear_especie(especies_area: Array, nivel_jogador: int, percepcao: int, rng: RandomNumberGenerator) -> String:
-	var pesos := {"comum": 60.0, "incomum": 28.0, "rara": 9.0 + percepcao * 0.1, "epica": 2.5 + percepcao * 0.05, "lendaria": 0.0}
+	var pesos := {"comum": 60.0, "incomum": 28.0, "rara": 9.0 + percepcao * 0.1, "epica": 2.5 + percepcao * 0.05, "lendaria": 0.0, "suprema": 0.0}
 	if nivel_jogador >= int(Dados.progressao.encontros.lendaria_nivel_min_jogador):
 		pesos.lendaria = 0.5
 	var total := 0.0
 	for id in especies_area:
-		total += pesos.get(Dados.especies[id].raridade, 1.0)
+		total += _peso(id, pesos, nivel_jogador)
+	if total <= 0.0:
+		return especies_area[0]
 	var r := rng.randf() * total
 	for id in especies_area:
-		r -= pesos.get(Dados.especies[id].raridade, 1.0)
+		r -= _peso(id, pesos, nivel_jogador)
 		if r <= 0.0:
 			return id
 	return especies_area[-1]
+
+
+static func _peso(id: String, pesos: Dictionary, nivel_jogador: int) -> float:
+	var e: Dictionary = Dados.especies[id]
+	if nivel_jogador < int(e.get("nivel_minimo_jogador", 0)) or e.get("na_natureza", true) == false:
+		return 0.0
+	return float(pesos.get(e.raridade, 1.0))
+
+
+## Dragões que podem aparecer em qualquer reino: as primeiras formas (as lendárias só no nível 50+).
+static func dragoes_selvagens() -> Array:
+	var r: Array = []
+	for id in Dados.especies:
+		var e: Dictionary = Dados.especies[id]
+		if String(e.get("classe", "")) == "dragao" and Progressao.especie_base(id) == id:
+			r.append(id)
+	return r
+
+
+## Lutadores que treinam nas arenas e escolas: os que não são lendários e não estão na forma final.
+static func lutadores_arena() -> Array:
+	var r: Array = []
+	for id in Dados.especies:
+		var e: Dictionary = Dados.especies[id]
+		if String(e.get("classe", "")) == "lutador" and e.raridade != "lendaria" and e.has("evolucao"):
+			r.append(id)
+	return r
+
+
+## Sorteia o encontro de uma área: às vezes (raro) um dragão de qualquer reino, senão uma espécie da área.
+static func sortear_encontro(especies_area: Array, nivel_jogador: int, percepcao: int, rng: RandomNumberGenerator) -> String:
+	var chance := float(Dados.progressao.encontros.get("chance_dragao", 0.0))
+	if chance > 0.0 and rng.randf() < chance:
+		var dragoes := dragoes_selvagens()
+		if not dragoes.is_empty():
+			return sortear_especie(dragoes, nivel_jogador, percepcao, rng)
+	return sortear_especie(especies_area, nivel_jogador, percepcao, rng)
 
 
 ## Cria um selvagem com força ajustada ao tamanho do time (balanceado para 3 contra 1).

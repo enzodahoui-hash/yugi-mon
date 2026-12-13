@@ -77,12 +77,26 @@
   ";": "objeto: rocha_vulcanica"
  },
  "especies_selvagens": [
+  "asavulpe",
+  "boitarel",
   "brasalim",
   "brasarion",
   "brasoberano",
+  "fagulpe",
+  "fornatatu",
   "fumarel",
   "granitor",
+  "guarabraseiro",
+  "guarachama",
+  "guarafagulha",
+  "jaguaraz",
+  "lumefogo",
   "ramagal",
+  "rubrinho",
+  "rubroclavo",
+  "rubrossauro",
+  "tatubrasa",
+  "tatuzim",
   "ventrilho"
  ],
  "zonas": [
@@ -127,7 +141,10 @@
    "especies": [
     "brasalim",
     "fumarel",
-    "granitor"
+    "granitor",
+    "tatuzim",
+    "tatubrasa",
+    "fagulpe"
    ]
   },
   {
@@ -141,7 +158,11 @@
    "especies": [
     "brasalim",
     "ramagal",
-    "ventrilho"
+    "ventrilho",
+    "guarafagulha",
+    "guarachama",
+    "rubrinho",
+    "rubrossauro"
    ]
   },
   {
@@ -155,7 +176,8 @@
    "especies": [
     "brasalim",
     "brasarion",
-    "fumarel"
+    "fumarel",
+    "lumefogo"
    ]
   },
   {
@@ -169,7 +191,13 @@
    "especies": [
     "brasarion",
     "granitor",
-    "brasoberano"
+    "brasoberano",
+    "fornatatu",
+    "guarabraseiro",
+    "asavulpe",
+    "rubroclavo",
+    "jaguaraz",
+    "boitarel"
    ]
   }
  ],

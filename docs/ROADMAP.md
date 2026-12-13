@@ -29,7 +29,7 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 - ✅ Tela de detalhes da criatura (GDD 12.2): arco de nível, PM, IV, Fortalecer, Evoluir, companheiro, estatísticas
 - 🔨 Estábulo e coleção (tela da criatura pronta; faltam filtros por elemento, PM e IV)
 - ⬜ Montagem de deck e álbum de cartas
-- ⬜ Bestiário
+- 🔨 Bestiário (tela com todas as espécies pronta na H1; faltam marcos e dicas da Fase C)
 - 🔨 Diário do Mago (estatísticas básicas na mesa da casa)
 - ✅ Menu principal, novo jogo, escolha da criatura inicial
 
@@ -80,6 +80,15 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
   - ✅ Parte 4: as 12 Convergências assinatura com animação própria (scripts/ui/assinaturas.gd): sol que nasce e desaba, onda gigante, troncos ancestrais, rochedos do céu, furacão, cristais de gelo, poço de lodo, nevasca com lanças, chão rachando, meteoros, raios no vapor e flores de gelo; prints em prints/assinatura_*.png
   - ✅ Parte 5: cartas na batalha estratégica (botão redondo, alvo escolhido, não gasta a vez, 1 por rodada); magos adversários em data/adversarios.json com baralho e mana próprios, usando a mesma IA (golpes, combos, cartas, Convergência); modo mago com escala_dano 0,7. Duelo com a Treinadora Vela (300 batalhas, jogador automático): 54,7% → 56,3% de vitória, 4,2 → 5,2 rodadas, 0,45 → 0,84 Convergência por batalha. Professores entram na Fase C
   - ⬜ Parte 6: os 6 modos
+- 🟡 Fase H: criaturas, golpes, lendárias, raids e aprendizes ([prompt completo](briefings/PROMPT_COMPLETO_CRIATURAS.md))
+  - ✅ H1 Cadastro: as 116 espécies das fichas (`docs/arte/novas-especies.json` e `dragoes-novos.json`) em `data/especies.json` por `ferramentas/cadastrar_especies.py` (138 no total): evolução (linhas de 3 formas no nv 16/32, de 2 formas no nv 24), classe (36 dragões, 13 lutadores, 4 insetos), sexo (`so_macho`/`unico`), descrição e status pelas regras do dono (final de 2 formas = final de 3 formas; insetos acima de uma 1ª forma e longe dos fortes; dragões finais iguais entre si; Invictor com o maior ATK; Heptárion a mais forte; Grimórix ~10% acima das lendárias, único, sem troca nem filhote). `aprende` gerado pelo `gerar_golpes.py` com os golpes que já existem (dragões e Heptárion aceitam Pergaminho de qualquer elemento). Fauna, insetos e lendárias nas zonas do reino do seu elemento (lendárias só no nível 50+); dragões raros em qualquer área (3% dos encontros); lutadores no time da Arena; o supremo nunca na natureza. Placeholder com "?" (silhueta da forma anterior) para os 6 sem arte: galhito, rubrossauro, pingelo, gelochute, colibrelio (macho) e lumefogo. Bestiário novo (tecla K): todas as espécies, filtro por elemento e classe, ficha com status e linha evolutiva. Convergência usa o 1º elemento não neutro. Teste `teste_especies`; prints `prints/bestiario_*.png` e `galeria.png`. 300 batalhas antes → depois do cadastro: Vela 56,3% → 54,7%; IA x IA 46,3% → 49,7%; selvagem (deck básico / cartas fortes / golpes variados) 76,3/80,7/80,3% → 80,0/85,0/76,0%
+  - ⬜ H2 Sexo e Cintilantes
+  - ⬜ H3 Golpes (expansão, estados, classe, assinaturas, lendárias e supremo)
+  - ⬜ H4 Combos de espécie e de classe
+  - ⬜ H5 Aprendizes (níveis 30/38/45)
+  - ⬜ H6 Raids com desvio por deslize
+  - ⬜ H7 Captura com arremesso e frutas
+  - ⬜ H8 Batalha final com Ozne e o Grimórix
 - ⬜ Fase C: essência geracional (Bestiário, magos NPC, marcos, dicas)
 - ⬜ Fase D: som
 - ⬜ Fase E: interface premium

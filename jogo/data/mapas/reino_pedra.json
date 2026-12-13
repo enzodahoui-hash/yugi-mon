@@ -84,10 +84,19 @@
   "basaltor",
   "brasalim",
   "brasoberano",
+  "cronocasco",
+  "escarabrilho",
   "gelino",
   "granitor",
+  "infinarco",
+  "jabutanha",
+  "jabutita",
+  "jabutito",
   "monturrak",
   "ramagal",
+  "tamandureza",
+  "tamanduri",
+  "tamandurocha",
   "ventrilho"
  ],
  "zonas": [
@@ -132,7 +141,9 @@
    "especies": [
     "granitor",
     "basaltor",
-    "brasalim"
+    "brasalim",
+    "jabutito",
+    "jabutanha"
    ]
   },
   {
@@ -146,7 +157,9 @@
    "especies": [
     "granitor",
     "ventrilho",
-    "ramagal"
+    "ramagal",
+    "tamanduri",
+    "tamandureza"
    ]
   },
   {
@@ -160,7 +173,8 @@
    "especies": [
     "granitor",
     "basaltor",
-    "gelino"
+    "gelino",
+    "escarabrilho"
    ]
   },
   {
@@ -174,7 +188,11 @@
    "especies": [
     "basaltor",
     "monturrak",
-    "brasoberano"
+    "brasoberano",
+    "jabutita",
+    "tamandurocha",
+    "cronocasco",
+    "infinarco"
    ]
   }
  ],

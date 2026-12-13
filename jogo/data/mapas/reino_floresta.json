@@ -81,13 +81,21 @@
   ";": "objeto: tronco"
  },
  "especies_selvagens": [
+  "bicolor",
   "bosquerval",
+  "cervarvore",
   "gelino",
   "lodrako",
   "mangrakor",
+  "mantifolha",
   "marevoa",
+  "musgareu",
+  "preguical",
+  "preguilho",
   "ramagal",
   "silvanteon",
+  "tucafruto",
+  "tucanopla",
   "ventrilho"
  ],
  "zonas": [
@@ -132,7 +140,9 @@
    "especies": [
     "ramagal",
     "bosquerval",
-    "lodrako"
+    "lodrako",
+    "preguilho",
+    "preguical"
    ]
   },
   {
@@ -146,7 +156,9 @@
    "especies": [
     "ramagal",
     "ventrilho",
-    "gelino"
+    "gelino",
+    "bicolor",
+    "tucafruto"
    ]
   },
   {
@@ -160,7 +172,8 @@
    "especies": [
     "ramagal",
     "bosquerval",
-    "marevoa"
+    "marevoa",
+    "mantifolha"
    ]
   },
   {
@@ -174,7 +187,10 @@
    "especies": [
     "lodrako",
     "mangrakor",
-    "silvanteon"
+    "silvanteon",
+    "musgareu",
+    "tucanopla",
+    "cervarvore"
    ]
   }
  ],

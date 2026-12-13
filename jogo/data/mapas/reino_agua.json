@@ -79,13 +79,22 @@
   ";": "objeto: redes"
  },
  "especies_selvagens": [
+  "abissalena",
+  "axolunia",
+  "botareu",
+  "botinho",
+  "botoral",
+  "carapacal",
   "ciclonarca",
+  "garrolho",
   "gelino",
   "glaciomar",
   "granitor",
   "lodrako",
   "marevoa",
+  "medusar",
   "ondaris",
+  "patinguejo",
   "ventrilho"
  ],
  "zonas": [
@@ -130,7 +139,9 @@
    "especies": [
     "marevoa",
     "ventrilho",
-    "lodrako"
+    "lodrako",
+    "botinho",
+    "botoral"
    ]
   },
   {
@@ -144,7 +155,9 @@
    "especies": [
     "marevoa",
     "ondaris",
-    "gelino"
+    "gelino",
+    "patinguejo",
+    "garrolho"
    ]
   },
   {
@@ -158,7 +171,8 @@
    "especies": [
     "marevoa",
     "granitor",
-    "ventrilho"
+    "ventrilho",
+    "medusar"
    ]
   },
   {
@@ -172,7 +186,11 @@
    "especies": [
     "ondaris",
     "glaciomar",
-    "ciclonarca"
+    "ciclonarca",
+    "botareu",
+    "carapacal",
+    "abissalena",
+    "axolunia"
    ]
   }
  ],

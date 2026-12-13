@@ -1,5 +1,5 @@
 {
-  "_comentario": "Criaturas. As 7 iniciais (uma por reino) têm 2 evoluções (nível 16 e 32, pedra do elemento + fragmentos). Espécies sem 'evolucao' não evoluem.",
+  "_comentario": "Criaturas. As 7 iniciais têm 2 evoluções (nível 16 e 32, pedra do elemento + fragmentos); linhas de 2 formas evoluem no nível 24. Espécies sem 'evolucao' não evoluem. As da Fase H vêm de ferramentas/cadastrar_especies.py (fichas em docs/arte). classe: dragao, lutador ou inseto; sexo: so_macho ou unico (sem o campo, sorteado).",
   "especies": {
     "brasalim": {
       "nome": "Brasalim",
@@ -9,7 +9,8 @@
       "raridade": "comum",
       "hp": 92,
       "atk": 62,
-      "def": 46, "vel": 66,
+      "def": 46,
+      "vel": 66,
       "golpes": [
         "chama_viva",
         "investida"
@@ -31,7 +32,8 @@
       "raridade": "comum",
       "hp": 100,
       "atk": 54,
-      "def": 56, "vel": 58,
+      "def": 56,
+      "vel": 58,
       "golpes": [
         "jato_marinho",
         "investida"
@@ -53,7 +55,8 @@
       "raridade": "comum",
       "hp": 106,
       "atk": 51,
-      "def": 58, "vel": 52,
+      "def": 58,
+      "vel": 52,
       "golpes": [
         "chicote_raiz",
         "esmagar"
@@ -75,7 +78,8 @@
       "raridade": "incomum",
       "hp": 118,
       "atk": 56,
-      "def": 70, "vel": 48,
+      "def": 70,
+      "vel": 48,
       "golpes": [
         "avalanche",
         "esmagar"
@@ -97,7 +101,8 @@
       "raridade": "incomum",
       "hp": 82,
       "atk": 66,
-      "def": 42, "vel": 82,
+      "def": 42,
+      "vel": 82,
       "golpes": [
         "lamina_vento",
         "rasante"
@@ -119,7 +124,8 @@
       "raridade": "comum",
       "hp": 94,
       "atk": 57,
-      "def": 52, "vel": 56,
+      "def": 52,
+      "vel": 56,
       "golpes": [
         "sopro_gelido",
         "investida"
@@ -141,7 +147,8 @@
       "raridade": "comum",
       "hp": 104,
       "atk": 55,
-      "def": 55, "vel": 48,
+      "def": 55,
+      "vel": 48,
       "golpes": [
         "lama_toxica",
         "mordida"
@@ -164,7 +171,8 @@
       "raridade": "rara",
       "hp": 96,
       "atk": 64,
-      "def": 50, "vel": 83,
+      "def": 50,
+      "vel": 83,
       "golpes": [
         "redemoinho_brasa"
       ],
@@ -179,7 +187,8 @@
       "raridade": "incomum",
       "hp": 118,
       "atk": 82,
-      "def": 60, "vel": 74,
+      "def": 60,
+      "vel": 74,
       "golpes": [
         "chama_viva",
         "investida"
@@ -202,7 +211,8 @@
       "raridade": "rara",
       "hp": 150,
       "atk": 104,
-      "def": 82, "vel": 71,
+      "def": 82,
+      "vel": 71,
       "golpes": [
         "chama_viva",
         "avalanche"
@@ -218,7 +228,8 @@
       "raridade": "incomum",
       "hp": 128,
       "atk": 70,
-      "def": 72, "vel": 66,
+      "def": 72,
+      "vel": 66,
       "golpes": [
         "jato_marinho",
         "investida"
@@ -241,7 +252,8 @@
       "raridade": "rara",
       "hp": 160,
       "atk": 89,
-      "def": 90, "vel": 71,
+      "def": 90,
+      "vel": 71,
       "golpes": [
         "jato_marinho",
         "sopro_gelido"
@@ -257,7 +269,8 @@
       "raridade": "incomum",
       "hp": 136,
       "atk": 66,
-      "def": 74, "vel": 60,
+      "def": 74,
+      "vel": 60,
       "golpes": [
         "chicote_raiz",
         "esmagar"
@@ -280,7 +293,8 @@
       "raridade": "rara",
       "hp": 170,
       "atk": 84,
-      "def": 93, "vel": 73,
+      "def": 93,
+      "vel": 73,
       "golpes": [
         "chicote_raiz",
         "lamina_vento"
@@ -296,7 +310,8 @@
       "raridade": "incomum",
       "hp": 151,
       "atk": 73,
-      "def": 90, "vel": 48,
+      "def": 90,
+      "vel": 48,
       "golpes": [
         "avalanche",
         "esmagar"
@@ -319,7 +334,8 @@
       "raridade": "rara",
       "hp": 189,
       "atk": 92,
-      "def": 112, "vel": 57,
+      "def": 112,
+      "vel": 57,
       "golpes": [
         "avalanche",
         "lama_toxica"
@@ -335,7 +351,8 @@
       "raridade": "incomum",
       "hp": 105,
       "atk": 86,
-      "def": 54, "vel": 82,
+      "def": 54,
+      "vel": 82,
       "golpes": [
         "lamina_vento",
         "rasante"
@@ -358,7 +375,8 @@
       "raridade": "rara",
       "hp": 131,
       "atk": 109,
-      "def": 67, "vel": 83,
+      "def": 67,
+      "vel": 83,
       "golpes": [
         "lamina_vento",
         "jato_marinho"
@@ -374,7 +392,8 @@
       "raridade": "incomum",
       "hp": 120,
       "atk": 74,
-      "def": 67, "vel": 64,
+      "def": 67,
+      "vel": 64,
       "golpes": [
         "sopro_gelido",
         "investida"
@@ -397,7 +416,8 @@
       "raridade": "rara",
       "hp": 150,
       "atk": 94,
-      "def": 83, "vel": 76,
+      "def": 83,
+      "vel": 76,
       "golpes": [
         "sopro_gelido",
         "lamina_vento"
@@ -413,7 +433,8 @@
       "raridade": "incomum",
       "hp": 133,
       "atk": 72,
-      "def": 70, "vel": 56,
+      "def": 70,
+      "vel": 56,
       "golpes": [
         "lama_toxica",
         "mordida"
@@ -436,13 +457,2722 @@
       "raridade": "rara",
       "hp": 166,
       "atk": 91,
-      "def": 88, "vel": 63,
+      "def": 88,
+      "vel": 63,
       "golpes": [
         "lama_toxica",
         "chicote_raiz"
       ],
       "peso_kg": 400,
       "altura_m": 3.42
+    },
+    "tatuzim": {
+      "nome": "Tatuzim",
+      "elementos": [
+        "fogo"
+      ],
+      "raridade": "comum",
+      "hp": 94,
+      "atk": 61,
+      "def": 48,
+      "vel": 65,
+      "golpes": [
+        "chama_viva",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "tatubrasa",
+        "nivel": 16,
+        "pedra": "fogo",
+        "fragmentos": 25
+      },
+      "peso_kg": 8.0,
+      "altura_m": 0.5,
+      "descricao": "Tatu filhote com placas que brilham como brasa nas juntas.",
+      "inspiracao": "tatu-bola"
+    },
+    "tatubrasa": {
+      "nome": "Tatubrasa",
+      "elementos": [
+        "fogo"
+      ],
+      "raridade": "incomum",
+      "hp": 119,
+      "atk": 77,
+      "def": 58,
+      "vel": 82,
+      "golpes": [
+        "chama_viva",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "fornatatu",
+        "nivel": 32,
+        "pedra": "fogo",
+        "fragmentos": 75
+      },
+      "peso_kg": 31.3,
+      "altura_m": 1.02,
+      "descricao": "Rola em bola incandescente pelas encostas vulcânicas.",
+      "inspiracao": "tatu-bola"
+    },
+    "fornatatu": {
+      "nome": "Fornatatu",
+      "elementos": [
+        "fogo",
+        "pedra"
+      ],
+      "raridade": "rara",
+      "hp": 146,
+      "atk": 96,
+      "def": 77,
+      "vel": 96,
+      "golpes": [
+        "chama_viva",
+        "investida"
+      ],
+      "peso_kg": 96.4,
+      "altura_m": 1.76,
+      "descricao": "Carrega um pequeno vulcão nas costas; aquece vilas inteiras no inverno.",
+      "inspiracao": "tatu-bola"
+    },
+    "guarafagulha": {
+      "nome": "Guarafagulha",
+      "elementos": [
+        "fogo"
+      ],
+      "raridade": "comum",
+      "hp": 92,
+      "atk": 61,
+      "def": 47,
+      "vel": 68,
+      "golpes": [
+        "chama_viva",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "guarachama",
+        "nivel": 16,
+        "pedra": "fogo",
+        "fragmentos": 25
+      },
+      "peso_kg": 7.7,
+      "altura_m": 0.49,
+      "descricao": "Filhote de pernas longas que solta fagulhas quando se assusta.",
+      "inspiracao": "lobo-guará"
+    },
+    "guarachama": {
+      "nome": "Guarachama",
+      "elementos": [
+        "fogo"
+      ],
+      "raridade": "incomum",
+      "hp": 118,
+      "atk": 78,
+      "def": 58,
+      "vel": 82,
+      "golpes": [
+        "chama_viva",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "guarabraseiro",
+        "nivel": 32,
+        "pedra": "fogo",
+        "fragmentos": 75
+      },
+      "peso_kg": 29.2,
+      "altura_m": 0.99,
+      "descricao": "Corre pelo cerrado deixando um rastro de brasas.",
+      "inspiracao": "lobo-guará"
+    },
+    "guarabraseiro": {
+      "nome": "Guarabraseiro",
+      "elementos": [
+        "fogo",
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 140,
+      "atk": 95,
+      "def": 69,
+      "vel": 111,
+      "golpes": [
+        "chama_viva",
+        "investida"
+      ],
+      "peso_kg": 90.4,
+      "altura_m": 1.7,
+      "descricao": "Uiva ao entardecer e o vento quente atravessa o vale.",
+      "inspiracao": "lobo-guará"
+    },
+    "lumefogo": {
+      "nome": "Lumefogo",
+      "elementos": [
+        "fogo"
+      ],
+      "raridade": "rara",
+      "hp": 103,
+      "atk": 74,
+      "def": 54,
+      "vel": 87,
+      "golpes": [
+        "chama_viva",
+        "investida"
+      ],
+      "peso_kg": 0.4,
+      "altura_m": 0.12,
+      "classe": "inseto",
+      "descricao": "Raro: ilumina trilhas e guia viajantes perdidos. Não evolui.",
+      "inspiracao": "vagalume"
+    },
+    "fagulpe": {
+      "nome": "Fagulpe",
+      "elementos": [
+        "fogo"
+      ],
+      "raridade": "incomum",
+      "hp": 97,
+      "atk": 67,
+      "def": 51,
+      "vel": 70,
+      "golpes": [
+        "chama_viva",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "asavulpe",
+        "nivel": 24,
+        "pedra": "fogo",
+        "fragmentos": 50
+      },
+      "peso_kg": 8.4,
+      "altura_m": 0.51,
+      "descricao": "Corre pelos campos secos deixando fagulhas no capim. Evolui para Asavulpe.",
+      "inspiracao": "raposa-do-campo"
+    },
+    "asavulpe": {
+      "nome": "Asavulpe",
+      "elementos": [
+        "fogo",
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 140,
+      "atk": 95,
+      "def": 70,
+      "vel": 110,
+      "golpes": [
+        "chama_viva",
+        "investida"
+      ],
+      "peso_kg": 86.6,
+      "altura_m": 1.67,
+      "descricao": "Forma final (2 formas): voa sobre os campos em chamas sem se queimar.",
+      "inspiracao": "raposa-do-campo"
+    },
+    "rubrinho": {
+      "nome": "Rubrinho",
+      "elementos": [
+        "fogo"
+      ],
+      "raridade": "incomum",
+      "hp": 94,
+      "atk": 63,
+      "def": 44,
+      "vel": 67,
+      "golpes": [
+        "chama_viva",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "rubrossauro",
+        "nivel": 16,
+        "pedra": "fogo",
+        "fragmentos": 25
+      },
+      "peso_kg": 7.9,
+      "altura_m": 0.5,
+      "descricao": "Nasce de ovos enterrados em areia quente de vulcão.",
+      "inspiracao": "dinossauro"
+    },
+    "rubrossauro": {
+      "nome": "Rubrossauro",
+      "elementos": [
+        "fogo",
+        "pedra"
+      ],
+      "raridade": "rara",
+      "hp": 122,
+      "atk": 75,
+      "def": 63,
+      "vel": 76,
+      "golpes": [
+        "chama_viva",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "rubroclavo",
+        "nivel": 32,
+        "pedra": "fogo",
+        "fragmentos": 75
+      },
+      "peso_kg": 31.2,
+      "altura_m": 1.02,
+      "descricao": "Caçador dos desertos de cinza; sua mordida quebra rocha.",
+      "inspiracao": "dinossauro"
+    },
+    "rubroclavo": {
+      "nome": "Rubroclavo",
+      "elementos": [
+        "fogo",
+        "pedra"
+      ],
+      "raridade": "epica",
+      "hp": 149,
+      "atk": 93,
+      "def": 76,
+      "vel": 97,
+      "golpes": [
+        "chama_viva",
+        "investida"
+      ],
+      "peso_kg": 93.8,
+      "altura_m": 1.74,
+      "descricao": "Forma final: a clava de rocha em brasa da cauda derruba muralhas.",
+      "inspiracao": "dinossauro"
+    },
+    "botinho": {
+      "nome": "Botinho",
+      "elementos": [
+        "agua"
+      ],
+      "raridade": "comum",
+      "hp": 100,
+      "atk": 54,
+      "def": 57,
+      "vel": 57,
+      "golpes": [
+        "jato_marinho",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "botoral",
+        "nivel": 16,
+        "pedra": "agua",
+        "fragmentos": 25
+      },
+      "peso_kg": 7.5,
+      "altura_m": 0.48,
+      "descricao": "Filhote de boto que brinca nas margens dos rios.",
+      "inspiracao": "boto-cor-de-rosa"
+    },
+    "botoral": {
+      "nome": "Botoral",
+      "elementos": [
+        "agua"
+      ],
+      "raridade": "incomum",
+      "hp": 124,
+      "atk": 69,
+      "def": 70,
+      "vel": 73,
+      "golpes": [
+        "jato_marinho",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "botareu",
+        "nivel": 32,
+        "pedra": "agua",
+        "fragmentos": 75
+      },
+      "peso_kg": 29.0,
+      "altura_m": 0.98,
+      "descricao": "Dizem que encanta pescadores com cantos sob a lua.",
+      "inspiracao": "boto-cor-de-rosa"
+    },
+    "botareu": {
+      "nome": "Botaréu",
+      "elementos": [
+        "agua"
+      ],
+      "raridade": "rara",
+      "hp": 152,
+      "atk": 82,
+      "def": 88,
+      "vel": 93,
+      "golpes": [
+        "jato_marinho",
+        "investida"
+      ],
+      "peso_kg": 84.7,
+      "altura_m": 1.65,
+      "descricao": "Guardião dos rios; ergue ondas com um giro da cauda.",
+      "inspiracao": "boto-cor-de-rosa"
+    },
+    "patinguejo": {
+      "nome": "Patinguejo",
+      "elementos": [
+        "agua"
+      ],
+      "raridade": "comum",
+      "hp": 98,
+      "atk": 55,
+      "def": 58,
+      "vel": 57,
+      "golpes": [
+        "jato_marinho",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "garrolho",
+        "nivel": 16,
+        "pedra": "agua",
+        "fragmentos": 25
+      },
+      "peso_kg": 8.0,
+      "altura_m": 0.5,
+      "descricao": "Caranguejinho que sopra bolhas para se defender.",
+      "inspiracao": "caranguejo"
+    },
+    "garrolho": {
+      "nome": "Garrolho",
+      "elementos": [
+        "agua"
+      ],
+      "raridade": "incomum",
+      "hp": 125,
+      "atk": 67,
+      "def": 69,
+      "vel": 75,
+      "golpes": [
+        "jato_marinho",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "carapacal",
+        "nivel": 32,
+        "pedra": "agua",
+        "fragmentos": 75
+      },
+      "peso_kg": 29.2,
+      "altura_m": 0.99,
+      "descricao": "Dispara jatos de água pela garra gigante.",
+      "inspiracao": "caranguejo"
+    },
+    "carapacal": {
+      "nome": "Carapaçal",
+      "elementos": [
+        "agua",
+        "pedra"
+      ],
+      "raridade": "rara",
+      "hp": 158,
+      "atk": 83,
+      "def": 87,
+      "vel": 87,
+      "golpes": [
+        "jato_marinho",
+        "investida"
+      ],
+      "peso_kg": 90.5,
+      "altura_m": 1.71,
+      "descricao": "Sua carapaça é um recife vivo; resiste ao mar bravo.",
+      "inspiracao": "caranguejo"
+    },
+    "medusar": {
+      "nome": "Medusar",
+      "elementos": [
+        "agua",
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 115,
+      "atk": 68,
+      "def": 61,
+      "vel": 74,
+      "golpes": [
+        "jato_marinho",
+        "investida"
+      ],
+      "peso_kg": 7.6,
+      "altura_m": 0.49,
+      "descricao": "Rara: flutua no ar úmido antes das tempestades. Não evolui.",
+      "inspiracao": "água-viva"
+    },
+    "preguilho": {
+      "nome": "Preguilho",
+      "elementos": [
+        "floresta"
+      ],
+      "raridade": "comum",
+      "hp": 105,
+      "atk": 52,
+      "def": 58,
+      "vel": 53,
+      "golpes": [
+        "feixe_esporos",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "preguical",
+        "nivel": 16,
+        "pedra": "floresta",
+        "fragmentos": 25
+      },
+      "peso_kg": 8.0,
+      "altura_m": 0.5,
+      "descricao": "Dorme o dia todo; onde cochila, brotam folhas.",
+      "inspiracao": "bicho-preguiça"
+    },
+    "preguical": {
+      "nome": "Preguiçal",
+      "elementos": [
+        "floresta"
+      ],
+      "raridade": "incomum",
+      "hp": 131,
+      "atk": 67,
+      "def": 74,
+      "vel": 64,
+      "golpes": [
+        "feixe_esporos",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "musgareu",
+        "nivel": 32,
+        "pedra": "floresta",
+        "fragmentos": 75
+      },
+      "peso_kg": 32.4,
+      "altura_m": 1.04,
+      "descricao": "O musgo das costas abriga pequenos insetos amigos.",
+      "inspiracao": "bicho-preguiça"
+    },
+    "musgareu": {
+      "nome": "Musgaréu",
+      "elementos": [
+        "floresta"
+      ],
+      "raridade": "rara",
+      "hp": 168,
+      "atk": 81,
+      "def": 87,
+      "vel": 79,
+      "golpes": [
+        "feixe_esporos",
+        "investida"
+      ],
+      "peso_kg": 84.3,
+      "altura_m": 1.65,
+      "descricao": "Tão lento que a floresta cresce sobre ele.",
+      "inspiracao": "bicho-preguiça"
+    },
+    "bicolor": {
+      "nome": "Bicolor",
+      "elementos": [
+        "floresta"
+      ],
+      "raridade": "comum",
+      "hp": 108,
+      "atk": 48,
+      "def": 59,
+      "vel": 53,
+      "golpes": [
+        "feixe_esporos",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "tucafruto",
+        "nivel": 16,
+        "pedra": "floresta",
+        "fragmentos": 25
+      },
+      "peso_kg": 7.9,
+      "altura_m": 0.5,
+      "descricao": "Filhote de tucano com bico que cheira a fruta madura.",
+      "inspiracao": "tucano"
+    },
+    "tucafruto": {
+      "nome": "Tucafruto",
+      "elementos": [
+        "floresta"
+      ],
+      "raridade": "incomum",
+      "hp": 131,
+      "atk": 63,
+      "def": 75,
+      "vel": 67,
+      "golpes": [
+        "feixe_esporos",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "tucanopla",
+        "nivel": 32,
+        "pedra": "floresta",
+        "fragmentos": 75
+      },
+      "peso_kg": 27.6,
+      "altura_m": 0.96,
+      "descricao": "Planta sementes por onde voa.",
+      "inspiracao": "tucano"
+    },
+    "tucanopla": {
+      "nome": "Tucanopla",
+      "elementos": [
+        "floresta",
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 157,
+      "atk": 81,
+      "def": 85,
+      "vel": 92,
+      "golpes": [
+        "feixe_esporos",
+        "investida"
+      ],
+      "peso_kg": 95.7,
+      "altura_m": 1.75,
+      "descricao": "Bate as asas e espalha uma chuva de folhas e sementes.",
+      "inspiracao": "tucano"
+    },
+    "mantifolha": {
+      "nome": "Mantífolha",
+      "elementos": [
+        "floresta"
+      ],
+      "raridade": "rara",
+      "hp": 117,
+      "atk": 59,
+      "def": 72,
+      "vel": 70,
+      "golpes": [
+        "feixe_esporos",
+        "investida"
+      ],
+      "peso_kg": 0.4,
+      "altura_m": 0.13,
+      "classe": "inseto",
+      "descricao": "Rara: uma folha que se move. Corta como lâmina. Não evolui.",
+      "inspiracao": "louva-a-deus"
+    },
+    "corujito": {
+      "nome": "Corujito",
+      "elementos": [
+        "neve"
+      ],
+      "raridade": "comum",
+      "hp": 100,
+      "atk": 58,
+      "def": 54,
+      "vel": 56,
+      "golpes": [
+        "sopro_gelido",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "plumagelo",
+        "nivel": 16,
+        "pedra": "neve",
+        "fragmentos": 25
+      },
+      "peso_kg": 7.7,
+      "altura_m": 0.49,
+      "descricao": "Bola de penas que pia e faz cair neve fininha.",
+      "inspiracao": "coruja-das-neves"
+    },
+    "plumagelo": {
+      "nome": "Plumagelo",
+      "elementos": [
+        "neve"
+      ],
+      "raridade": "incomum",
+      "hp": 122,
+      "atk": 75,
+      "def": 68,
+      "vel": 71,
+      "golpes": [
+        "sopro_gelido",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "corujaurora",
+        "nivel": 32,
+        "pedra": "neve",
+        "fragmentos": 75
+      },
+      "peso_kg": 29.2,
+      "altura_m": 0.99,
+      "descricao": "Vigia as noites de inverno sem fazer um ruído.",
+      "inspiracao": "coruja-das-neves"
+    },
+    "corujaurora": {
+      "nome": "Corujaurora",
+      "elementos": [
+        "neve",
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 143,
+      "atk": 94,
+      "def": 82,
+      "vel": 96,
+      "golpes": [
+        "sopro_gelido",
+        "investida"
+      ],
+      "peso_kg": 82.9,
+      "altura_m": 1.63,
+      "descricao": "Quando abre as asas, o céu noturno ganha uma aurora.",
+      "inspiracao": "coruja-das-neves"
+    },
+    "lebrisco": {
+      "nome": "Lebrisco",
+      "elementos": [
+        "neve"
+      ],
+      "raridade": "comum",
+      "hp": 105,
+      "atk": 62,
+      "def": 59,
+      "vel": 59,
+      "golpes": [
+        "sopro_gelido",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "lebrevasta",
+        "nivel": 24,
+        "pedra": "neve",
+        "fragmentos": 50
+      },
+      "peso_kg": 8.3,
+      "altura_m": 0.51,
+      "descricao": "Desliza na neve sobre um esqui de gelo que ela mesma forma.",
+      "inspiracao": "lebre-ártica"
+    },
+    "lebrevasta": {
+      "nome": "Lebrevasta",
+      "elementos": [
+        "neve"
+      ],
+      "raridade": "rara",
+      "hp": 149,
+      "atk": 92,
+      "def": 82,
+      "vel": 92,
+      "golpes": [
+        "sopro_gelido",
+        "investida"
+      ],
+      "peso_kg": 90.4,
+      "altura_m": 1.7,
+      "descricao": "Um chute dela abre fendas em geleiras. Forma final: mesmo poder das linhas de 3 formas.",
+      "inspiracao": "lebre-ártica"
+    },
+    "morselido": {
+      "nome": "Morsélido",
+      "elementos": [
+        "neve",
+        "agua"
+      ],
+      "raridade": "rara",
+      "hp": 106,
+      "atk": 61,
+      "def": 56,
+      "vel": 62,
+      "golpes": [
+        "sopro_gelido",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "morsaglacio",
+        "nivel": 24,
+        "pedra": "neve",
+        "fragmentos": 50
+      },
+      "peso_kg": 7.4,
+      "altura_m": 0.48,
+      "descricao": "Dorme sobre icebergs e quebra o gelo com as presas.",
+      "inspiracao": "morsa"
+    },
+    "morsaglacio": {
+      "nome": "Morságlacio",
+      "elementos": [
+        "neve",
+        "agua"
+      ],
+      "raridade": "rara",
+      "hp": 149,
+      "atk": 91,
+      "def": 86,
+      "vel": 89,
+      "golpes": [
+        "sopro_gelido",
+        "investida"
+      ],
+      "peso_kg": 88.7,
+      "altura_m": 1.69,
+      "descricao": "Forma final: um mergulho dele congela a superfície do mar. Mesmo poder das linhas de 3 formas.",
+      "inspiracao": "morsa"
+    },
+    "cururinho": {
+      "nome": "Cururinho",
+      "elementos": [
+        "pantano"
+      ],
+      "raridade": "comum",
+      "hp": 106,
+      "atk": 56,
+      "def": 58,
+      "vel": 48,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "cururao",
+        "nivel": 16,
+        "pedra": "pantano",
+        "fragmentos": 25
+      },
+      "peso_kg": 8.2,
+      "altura_m": 0.51,
+      "descricao": "Coaxa bolhas de lama quando está contente.",
+      "inspiracao": "sapo-cururu"
+    },
+    "cururao": {
+      "nome": "Cururão",
+      "elementos": [
+        "pantano"
+      ],
+      "raridade": "incomum",
+      "hp": 136,
+      "atk": 69,
+      "def": 69,
+      "vel": 62,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "cururei",
+        "nivel": 32,
+        "pedra": "pantano",
+        "fragmentos": 75
+      },
+      "peso_kg": 30.4,
+      "altura_m": 1.01,
+      "descricao": "As manchas verdes brilham nas noites de chuva.",
+      "inspiracao": "sapo-cururu"
+    },
+    "cururei": {
+      "nome": "Cururei",
+      "elementos": [
+        "pantano",
+        "agua"
+      ],
+      "raridade": "rara",
+      "hp": 158,
+      "atk": 90,
+      "def": 89,
+      "vel": 78,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "peso_kg": 88.0,
+      "altura_m": 1.68,
+      "descricao": "O rei do brejo; ao coaxar, a chuva vem.",
+      "inspiracao": "sapo-cururu"
+    },
+    "sucurilo": {
+      "nome": "Sucurilo",
+      "elementos": [
+        "pantano"
+      ],
+      "raridade": "comum",
+      "hp": 105,
+      "atk": 58,
+      "def": 54,
+      "vel": 51,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "sucurana",
+        "nivel": 16,
+        "pedra": "pantano",
+        "fragmentos": 25
+      },
+      "peso_kg": 8.0,
+      "altura_m": 0.5,
+      "descricao": "Filhote de sucuri que se enrola nos galhos do mangue.",
+      "inspiracao": "sucuri"
+    },
+    "sucurana": {
+      "nome": "Sucurana",
+      "elementos": [
+        "pantano"
+      ],
+      "raridade": "incomum",
+      "hp": 134,
+      "atk": 70,
+      "def": 71,
+      "vel": 61,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "sucuriao",
+        "nivel": 32,
+        "pedra": "pantano",
+        "fragmentos": 75
+      },
+      "peso_kg": 28.2,
+      "altura_m": 0.97,
+      "descricao": "Some na água escura e reaparece onde ninguém espera.",
+      "inspiracao": "sucuri"
+    },
+    "sucuriao": {
+      "nome": "Sucurião",
+      "elementos": [
+        "pantano"
+      ],
+      "raridade": "rara",
+      "hp": 162,
+      "atk": 89,
+      "def": 89,
+      "vel": 75,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "peso_kg": 96.0,
+      "altura_m": 1.76,
+      "descricao": "A lenda do pântano; seu abraço é inescapável.",
+      "inspiracao": "sucuri"
+    },
+    "libelodo": {
+      "nome": "Libelodo",
+      "elementos": [
+        "pantano",
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 114,
+      "atk": 67,
+      "def": 64,
+      "vel": 73,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "peso_kg": 0.4,
+      "altura_m": 0.13,
+      "classe": "inseto",
+      "descricao": "Rara: voa sobre o brejo mais rápido que o olho vê. Não evolui.",
+      "inspiracao": "libélula"
+    },
+    "colibrisa": {
+      "nome": "Colibrisa",
+      "elementos": [
+        "vento"
+      ],
+      "raridade": "comum",
+      "hp": 81,
+      "atk": 66,
+      "def": 41,
+      "vel": 80,
+      "golpes": [
+        "corrente_ofuscante",
+        "rasante"
+      ],
+      "evolucao": {
+        "para": "beijavento",
+        "nivel": 16,
+        "pedra": "vento",
+        "fragmentos": 25
+      },
+      "peso_kg": 7.7,
+      "altura_m": 0.49,
+      "descricao": "Bate as asas tão rápido que assobia.",
+      "inspiracao": "beija-flor"
+    },
+    "beijavento": {
+      "nome": "Beijavento",
+      "elementos": [
+        "vento"
+      ],
+      "raridade": "incomum",
+      "hp": 100,
+      "atk": 83,
+      "def": 53,
+      "vel": 100,
+      "golpes": [
+        "corrente_ofuscante",
+        "rasante"
+      ],
+      "evolucao": {
+        "para": "colibrelio",
+        "nivel": 32,
+        "pedra": "vento",
+        "fragmentos": 75
+      },
+      "peso_kg": 31.5,
+      "altura_m": 1.02,
+      "descricao": "Deixa pequenos redemoinhos por onde passa.",
+      "inspiracao": "beija-flor"
+    },
+    "colibrelio": {
+      "nome": "Colibrélio",
+      "elementos": [
+        "vento",
+        "fogo"
+      ],
+      "raridade": "rara",
+      "hp": 129,
+      "atk": 100,
+      "def": 64,
+      "vel": 122,
+      "golpes": [
+        "corrente_ofuscante",
+        "rasante"
+      ],
+      "peso_kg": 85.7,
+      "altura_m": 1.66,
+      "descricao": "Dizem que carrega o primeiro raio de sol de cada manhã.",
+      "inspiracao": "beija-flor"
+    },
+    "morceguim": {
+      "nome": "Morceguim",
+      "elementos": [
+        "vento"
+      ],
+      "raridade": "comum",
+      "hp": 80,
+      "atk": 66,
+      "def": 40,
+      "vel": 82,
+      "golpes": [
+        "corrente_ofuscante",
+        "rasante"
+      ],
+      "evolucao": {
+        "para": "morcegal",
+        "nivel": 16,
+        "pedra": "vento",
+        "fragmentos": 25
+      },
+      "peso_kg": 7.5,
+      "altura_m": 0.48,
+      "sexo": "so_macho",
+      "descricao": "Dorme de cabeça para baixo e acorda com a brisa da noite.",
+      "inspiracao": "morcego"
+    },
+    "morcegal": {
+      "nome": "Morcegal",
+      "elementos": [
+        "vento"
+      ],
+      "raridade": "incomum",
+      "hp": 101,
+      "atk": 81,
+      "def": 53,
+      "vel": 101,
+      "golpes": [
+        "corrente_ofuscante",
+        "rasante"
+      ],
+      "evolucao": {
+        "para": "noctivento",
+        "nivel": 32,
+        "pedra": "vento",
+        "fragmentos": 75
+      },
+      "peso_kg": 28.8,
+      "altura_m": 0.98,
+      "sexo": "so_macho",
+      "descricao": "Enxerga com o som; seus gritos cortam o ar.",
+      "inspiracao": "morcego"
+    },
+    "noctivento": {
+      "nome": "Noctivento",
+      "elementos": [
+        "vento",
+        "pantano"
+      ],
+      "raridade": "rara",
+      "hp": 137,
+      "atk": 97,
+      "def": 71,
+      "vel": 110,
+      "golpes": [
+        "corrente_ofuscante",
+        "rasante"
+      ],
+      "peso_kg": 94.4,
+      "altura_m": 1.74,
+      "sexo": "so_macho",
+      "descricao": "Comanda os ventos da madrugada.",
+      "inspiracao": "morcego"
+    },
+    "planarisco": {
+      "nome": "Planarisco",
+      "elementos": [
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 83,
+      "atk": 68,
+      "def": 45,
+      "vel": 89,
+      "golpes": [
+        "corrente_ofuscante",
+        "rasante"
+      ],
+      "evolucao": {
+        "para": "vendarisco",
+        "nivel": 24,
+        "pedra": "vento",
+        "fragmentos": 50
+      },
+      "peso_kg": 7.6,
+      "altura_m": 0.49,
+      "descricao": "Raro: plana de montanha em montanha sem bater asas. Evolui para Vendarisco.",
+      "inspiracao": "esquilo-voador"
+    },
+    "vendarisco": {
+      "nome": "Vendarisco",
+      "elementos": [
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 125,
+      "atk": 98,
+      "def": 63,
+      "vel": 129,
+      "golpes": [
+        "corrente_ofuscante",
+        "rasante"
+      ],
+      "peso_kg": 96.4,
+      "altura_m": 1.76,
+      "descricao": "Forma final (2 formas): planando, vira um vendaval vivo. Mesmo poder final de uma linha de 3 formas.",
+      "inspiracao": "esquilo-voador"
+    },
+    "jabutito": {
+      "nome": "Jabutito",
+      "elementos": [
+        "pedra"
+      ],
+      "raridade": "comum",
+      "hp": 110,
+      "atk": 52,
+      "def": 63,
+      "vel": 43,
+      "golpes": [
+        "feixe_quartzo",
+        "esmagar"
+      ],
+      "evolucao": {
+        "para": "jabutanha",
+        "nivel": 16,
+        "pedra": "pedra",
+        "fragmentos": 25
+      },
+      "peso_kg": 8.5,
+      "altura_m": 0.52,
+      "descricao": "Carrega uma pedrinha da sorte no casco.",
+      "inspiracao": "jabuti"
+    },
+    "jabutanha": {
+      "nome": "Jabutanha",
+      "elementos": [
+        "pedra"
+      ],
+      "raridade": "incomum",
+      "hp": 138,
+      "atk": 63,
+      "def": 79,
+      "vel": 56,
+      "golpes": [
+        "feixe_quartzo",
+        "esmagar"
+      ],
+      "evolucao": {
+        "para": "jabutita",
+        "nivel": 32,
+        "pedra": "pedra",
+        "fragmentos": 75
+      },
+      "peso_kg": 30.7,
+      "altura_m": 1.01,
+      "descricao": "Seu casco é tão firme que serve de ponte.",
+      "inspiracao": "jabuti"
+    },
+    "jabutita": {
+      "nome": "Jabutitã",
+      "elementos": [
+        "pedra",
+        "floresta"
+      ],
+      "raridade": "rara",
+      "hp": 168,
+      "atk": 80,
+      "def": 96,
+      "vel": 71,
+      "golpes": [
+        "feixe_quartzo",
+        "esmagar"
+      ],
+      "peso_kg": 90.2,
+      "altura_m": 1.7,
+      "descricao": "Uma montanha que anda; vive mais que os reinos.",
+      "inspiracao": "jabuti"
+    },
+    "tamanduri": {
+      "nome": "Tamanduri",
+      "elementos": [
+        "pedra"
+      ],
+      "raridade": "comum",
+      "hp": 111,
+      "atk": 48,
+      "def": 65,
+      "vel": 44,
+      "golpes": [
+        "feixe_quartzo",
+        "esmagar"
+      ],
+      "evolucao": {
+        "para": "tamandureza",
+        "nivel": 16,
+        "pedra": "pedra",
+        "fragmentos": 25
+      },
+      "peso_kg": 7.5,
+      "altura_m": 0.48,
+      "descricao": "Fareja minérios escondidos no chão.",
+      "inspiracao": "tamanduá-bandeira"
+    },
+    "tamandureza": {
+      "nome": "Tamandureza",
+      "elementos": [
+        "pedra"
+      ],
+      "raridade": "incomum",
+      "hp": 139,
+      "atk": 66,
+      "def": 76,
+      "vel": 55,
+      "golpes": [
+        "feixe_quartzo",
+        "esmagar"
+      ],
+      "evolucao": {
+        "para": "tamandurocha",
+        "nivel": 32,
+        "pedra": "pedra",
+        "fragmentos": 75
+      },
+      "peso_kg": 27.7,
+      "altura_m": 0.96,
+      "descricao": "Cava túneis em rocha sólida com as garras.",
+      "inspiracao": "tamanduá-bandeira"
+    },
+    "tamandurocha": {
+      "nome": "Tamandurocha",
+      "elementos": [
+        "pedra"
+      ],
+      "raridade": "rara",
+      "hp": 169,
+      "atk": 79,
+      "def": 100,
+      "vel": 67,
+      "golpes": [
+        "feixe_quartzo",
+        "esmagar"
+      ],
+      "peso_kg": 88.6,
+      "altura_m": 1.69,
+      "descricao": "Os mineiros o seguem: onde ele cava, há Aço Negro.",
+      "inspiracao": "tamanduá-bandeira"
+    },
+    "escarabrilho": {
+      "nome": "Escarabrilho",
+      "elementos": [
+        "pedra",
+        "fogo"
+      ],
+      "raridade": "rara",
+      "hp": 119,
+      "atk": 64,
+      "def": 71,
+      "vel": 64,
+      "golpes": [
+        "feixe_quartzo",
+        "esmagar"
+      ],
+      "peso_kg": 0.4,
+      "altura_m": 0.12,
+      "classe": "inseto",
+      "descricao": "Raro: guarda gemas no casco e brilha no escuro das minas. Não evolui.",
+      "inspiracao": "escaravelho"
+    },
+    "jaguaraz": {
+      "nome": "Jaguaraz",
+      "elementos": [
+        "fogo",
+        "floresta"
+      ],
+      "raridade": "lendaria",
+      "hp": 188,
+      "atk": 121,
+      "def": 97,
+      "vel": 124,
+      "golpes": [
+        "chama_viva",
+        "investida"
+      ],
+      "peso_kg": 220.1,
+      "altura_m": 2.35,
+      "descricao": "Lendária: a onça das estrelas, protetora das matas.",
+      "inspiracao": "onça-pintada",
+      "nivel_minimo_jogador": 50
+    },
+    "harpionte": {
+      "nome": "Harpionte",
+      "elementos": [
+        "vento",
+        "pedra"
+      ],
+      "raridade": "lendaria",
+      "hp": 172,
+      "atk": 124,
+      "def": 93,
+      "vel": 141,
+      "golpes": [
+        "corrente_ofuscante",
+        "rasante"
+      ],
+      "peso_kg": 218.3,
+      "altura_m": 2.34,
+      "descricao": "Lendária: senhora dos picos, seu grito racha montanhas.",
+      "inspiracao": "gavião-real (harpia)",
+      "nivel_minimo_jogador": 50
+    },
+    "abissalena": {
+      "nome": "Abissalena",
+      "elementos": [
+        "agua",
+        "neve"
+      ],
+      "raridade": "lendaria",
+      "hp": 191,
+      "atk": 113,
+      "def": 112,
+      "vel": 114,
+      "golpes": [
+        "jato_marinho",
+        "investida"
+      ],
+      "peso_kg": 210.4,
+      "altura_m": 2.3,
+      "descricao": "Lendária: canta sob o gelo e acalma os mares.",
+      "inspiracao": "baleia-jubarte",
+      "nivel_minimo_jogador": 50
+    },
+    "heptarion": {
+      "nome": "Heptárion",
+      "elementos": [
+        "neutro"
+      ],
+      "raridade": "lendaria",
+      "hp": 153,
+      "atk": 149,
+      "def": 129,
+      "vel": 129,
+      "golpes": [
+        "investida",
+        "mordida"
+      ],
+      "peso_kg": 466.7,
+      "altura_m": 3.0,
+      "classe": "dragao",
+      "descricao": "Lendária suprema: o primeiro dragão, de quando os sete reinos eram um só. Usa golpes dos 7 elementos.",
+      "nivel_minimo_jogador": 50
+    },
+    "invictor": {
+      "nome": "Invictor",
+      "elementos": [
+        "pedra",
+        "fogo"
+      ],
+      "raridade": "lendaria",
+      "hp": 178,
+      "atk": 160,
+      "def": 101,
+      "vel": 106,
+      "golpes": [
+        "seixo_rapido",
+        "esmagar"
+      ],
+      "peso_kg": 298.4,
+      "altura_m": 2.64,
+      "classe": "lutador",
+      "descricao": "Lendária lutadora: o campeão invicto das arenas antigas; ninguém o derrubou em mil anos.",
+      "nivel_minimo_jogador": 50
+    },
+    "axolunia": {
+      "nome": "Axolúnia",
+      "elementos": [
+        "agua",
+        "neve"
+      ],
+      "raridade": "lendaria",
+      "hp": 197,
+      "atk": 107,
+      "def": 113,
+      "vel": 113,
+      "golpes": [
+        "jato_marinho",
+        "investida"
+      ],
+      "peso_kg": 238.7,
+      "altura_m": 2.45,
+      "descricao": "Lendária: surge nas noites de lua cheia e regenera tudo que toca.",
+      "inspiracao": "axolote",
+      "nivel_minimo_jogador": 50
+    },
+    "tempestauro": {
+      "nome": "Tempestauro",
+      "elementos": [
+        "vento",
+        "fogo"
+      ],
+      "raridade": "lendaria",
+      "hp": 167,
+      "atk": 131,
+      "def": 82,
+      "vel": 150,
+      "golpes": [
+        "corrente_ofuscante",
+        "rasante"
+      ],
+      "peso_kg": 239.2,
+      "altura_m": 2.45,
+      "descricao": "Lendária: cada passo é um trovão; quando corre, chove no reino inteiro.",
+      "inspiracao": "touro",
+      "nivel_minimo_jogador": 50
+    },
+    "cervarvore": {
+      "nome": "Cervárvore",
+      "elementos": [
+        "floresta",
+        "pedra"
+      ],
+      "raridade": "lendaria",
+      "hp": 212,
+      "atk": 100,
+      "def": 120,
+      "vel": 98,
+      "golpes": [
+        "feixe_esporos",
+        "investida"
+      ],
+      "peso_kg": 223.2,
+      "altura_m": 2.37,
+      "descricao": "Lendária: as florestas nascem onde ela dorme.",
+      "inspiracao": "cervo-do-pantanal",
+      "nivel_minimo_jogador": 50
+    },
+    "brumorfo": {
+      "nome": "Brumorfo",
+      "elementos": [
+        "pantano",
+        "vento"
+      ],
+      "raridade": "lendaria",
+      "hp": 200,
+      "atk": 118,
+      "def": 102,
+      "vel": 110,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "peso_kg": 237.8,
+      "altura_m": 2.45,
+      "descricao": "Lendária: guia os perdidos na névoa dos pântanos, ou os perde para sempre.",
+      "inspiracao": "mariposa",
+      "nivel_minimo_jogador": 50
+    },
+    "socalim": {
+      "nome": "Socalim",
+      "elementos": [
+        "fogo"
+      ],
+      "raridade": "incomum",
+      "hp": 87,
+      "atk": 76,
+      "def": 35,
+      "vel": 70,
+      "golpes": [
+        "faisca_ligeira",
+        "esmagar"
+      ],
+      "evolucao": {
+        "para": "socabrasa",
+        "nivel": 16,
+        "pedra": "fogo",
+        "fragmentos": 25
+      },
+      "peso_kg": 10.5,
+      "altura_m": 0.55,
+      "classe": "lutador",
+      "descricao": "Treina socando pedras de vulcão até virarem cascalho."
+    },
+    "socabrasa": {
+      "nome": "Socabrasa",
+      "elementos": [
+        "fogo"
+      ],
+      "raridade": "rara",
+      "hp": 109,
+      "atk": 95,
+      "def": 45,
+      "vel": 87,
+      "golpes": [
+        "faisca_ligeira",
+        "esmagar"
+      ],
+      "evolucao": {
+        "para": "vulcassoco",
+        "nivel": 32,
+        "pedra": "fogo",
+        "fragmentos": 75
+      },
+      "peso_kg": 38.3,
+      "altura_m": 1.09,
+      "classe": "lutador",
+      "descricao": "Cada soco solta uma rajada de faíscas."
+    },
+    "vulcassoco": {
+      "nome": "Vulcassoco",
+      "elementos": [
+        "fogo",
+        "pedra"
+      ],
+      "raridade": "epica",
+      "hp": 141,
+      "atk": 109,
+      "def": 58,
+      "vel": 107,
+      "golpes": [
+        "faisca_ligeira",
+        "esmagar"
+      ],
+      "peso_kg": 112.8,
+      "altura_m": 1.84,
+      "classe": "lutador",
+      "descricao": "Seus golpes abrem crateras no chão da arena."
+    },
+    "pedrunho": {
+      "nome": "Pedrunho",
+      "elementos": [
+        "pedra"
+      ],
+      "raridade": "incomum",
+      "hp": 102,
+      "atk": 65,
+      "def": 52,
+      "vel": 49,
+      "golpes": [
+        "seixo_rapido",
+        "esmagar"
+      ],
+      "evolucao": {
+        "para": "rochamurro",
+        "nivel": 16,
+        "pedra": "pedra",
+        "fragmentos": 25
+      },
+      "peso_kg": 11.2,
+      "altura_m": 0.57,
+      "classe": "lutador",
+      "descricao": "Desafia qualquer um para uma queda de braço."
+    },
+    "rochamurro": {
+      "nome": "Rochamurro",
+      "elementos": [
+        "pedra"
+      ],
+      "raridade": "rara",
+      "hp": 129,
+      "atk": 83,
+      "def": 63,
+      "vel": 61,
+      "golpes": [
+        "seixo_rapido",
+        "esmagar"
+      ],
+      "evolucao": {
+        "para": "titamurro",
+        "nivel": 32,
+        "pedra": "pedra",
+        "fragmentos": 75
+      },
+      "peso_kg": 39.2,
+      "altura_m": 1.1,
+      "classe": "lutador",
+      "descricao": "Ergue rochas do tamanho de casas só para treinar."
+    },
+    "titamurro": {
+      "nome": "Titamurro",
+      "elementos": [
+        "pedra",
+        "neve"
+      ],
+      "raridade": "epica",
+      "hp": 160,
+      "atk": 97,
+      "def": 76,
+      "vel": 82,
+      "golpes": [
+        "seixo_rapido",
+        "esmagar"
+      ],
+      "peso_kg": 118.9,
+      "altura_m": 1.88,
+      "classe": "lutador",
+      "descricao": "Agarra o oponente e não solta: a pedra do seu braço congela tudo."
+    },
+    "gingota": {
+      "nome": "Gingota",
+      "elementos": [
+        "agua"
+      ],
+      "raridade": "incomum",
+      "hp": 102,
+      "atk": 67,
+      "def": 46,
+      "vel": 70,
+      "golpes": [
+        "gota_veloz",
+        "esmagar"
+      ],
+      "evolucao": {
+        "para": "maregolpe",
+        "nivel": 24,
+        "pedra": "agua",
+        "fragmentos": 50
+      },
+      "peso_kg": 10.0,
+      "altura_m": 0.54,
+      "classe": "lutador",
+      "descricao": "Gira o tempo todo como se dançasse uma luta."
+    },
+    "maregolpe": {
+      "nome": "Marégolpe",
+      "elementos": [
+        "agua",
+        "vento"
+      ],
+      "raridade": "epica",
+      "hp": 136,
+      "atk": 108,
+      "def": 61,
+      "vel": 110,
+      "golpes": [
+        "gota_veloz",
+        "esmagar"
+      ],
+      "peso_kg": 119.1,
+      "altura_m": 1.89,
+      "classe": "lutador",
+      "descricao": "Seus chutes giratórios viram redemoinhos de água."
+    },
+    "galhito": {
+      "nome": "Galhito",
+      "elementos": [
+        "floresta"
+      ],
+      "raridade": "incomum",
+      "hp": 109,
+      "atk": 65,
+      "def": 49,
+      "vel": 62,
+      "golpes": [
+        "folha_ligeira",
+        "esmagar"
+      ],
+      "evolucao": {
+        "para": "carvalhaco",
+        "nivel": 24,
+        "pedra": "floresta",
+        "fragmentos": 50
+      },
+      "peso_kg": 10.7,
+      "altura_m": 0.56,
+      "classe": "lutador",
+      "descricao": "Medita no alto dos galhos e cai em pé de qualquer altura."
+    },
+    "carvalhaco": {
+      "nome": "Carvalhaço",
+      "elementos": [
+        "floresta",
+        "pedra"
+      ],
+      "raridade": "epica",
+      "hp": 161,
+      "atk": 95,
+      "def": 73,
+      "vel": 86,
+      "golpes": [
+        "folha_ligeira",
+        "esmagar"
+      ],
+      "peso_kg": 110.8,
+      "altura_m": 1.82,
+      "classe": "lutador",
+      "descricao": "Um golpe de palma dele derruba árvores sem quebrar uma folha."
+    },
+    "pingelo": {
+      "nome": "Pingelo",
+      "elementos": [
+        "neve"
+      ],
+      "raridade": "incomum",
+      "hp": 97,
+      "atk": 75,
+      "def": 44,
+      "vel": 69,
+      "golpes": [
+        "floco_veloz",
+        "esmagar"
+      ],
+      "evolucao": {
+        "para": "gelochute",
+        "nivel": 24,
+        "pedra": "neve",
+        "fragmentos": 50
+      },
+      "peso_kg": 9.8,
+      "altura_m": 0.54,
+      "classe": "lutador",
+      "descricao": "Ataca tão rápido que o adversário só sente o frio depois."
+    },
+    "gelochute": {
+      "nome": "Gelochute",
+      "elementos": [
+        "neve",
+        "vento"
+      ],
+      "raridade": "epica",
+      "hp": 138,
+      "atk": 110,
+      "def": 61,
+      "vel": 106,
+      "golpes": [
+        "floco_veloz",
+        "esmagar"
+      ],
+      "peso_kg": 110.3,
+      "altura_m": 1.82,
+      "classe": "lutador",
+      "descricao": "Corta o vento com as canelas de gelo; nunca erra um chute."
+    },
+    "capilume": {
+      "nome": "Capilume",
+      "elementos": [
+        "agua"
+      ],
+      "raridade": "rara",
+      "hp": 115,
+      "atk": 65,
+      "def": 59,
+      "vel": 61,
+      "golpes": [
+        "jato_marinho",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "capidraco",
+        "nivel": 16,
+        "pedra": "agua",
+        "fragmentos": 25
+      },
+      "peso_kg": 18.9,
+      "altura_m": 0.67,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Filhote calmo; outros Místicos gostam de dormir encostados nele.",
+      "inspiracao": "capivara"
+    },
+    "capidraco": {
+      "nome": "Capidraco",
+      "elementos": [
+        "agua"
+      ],
+      "raridade": "rara",
+      "hp": 142,
+      "atk": 78,
+      "def": 75,
+      "vel": 80,
+      "golpes": [
+        "jato_marinho",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "capivarao",
+        "nivel": 32,
+        "pedra": "agua",
+        "fragmentos": 75
+      },
+      "peso_kg": 63.3,
+      "altura_m": 1.27,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Plana sobre lagos levando filhotes de outras espécies nas costas.",
+      "inspiracao": "capivara"
+    },
+    "capivarao": {
+      "nome": "Capivarão",
+      "elementos": [
+        "agua",
+        "vento"
+      ],
+      "raridade": "epica",
+      "hp": 168,
+      "atk": 103,
+      "def": 90,
+      "vel": 104,
+      "golpes": [
+        "jato_marinho",
+        "mordida"
+      ],
+      "peso_kg": 183.6,
+      "altura_m": 2.13,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Gigante gentil: voa ao redor do mundo resgatando quem se perde no mar.",
+      "inspiracao": "capivara"
+    },
+    "moreiel": {
+      "nome": "Moreiel",
+      "elementos": [
+        "pantano"
+      ],
+      "raridade": "rara",
+      "hp": 122,
+      "atk": 65,
+      "def": 62,
+      "vel": 51,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "bimoreia",
+        "nivel": 16,
+        "pedra": "pantano",
+        "fragmentos": 25
+      },
+      "peso_kg": 17.1,
+      "altura_m": 0.64,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Esconde-se em tocas de lama e morde tudo que se mexe.",
+      "inspiracao": "moreia"
+    },
+    "bimoreia": {
+      "nome": "Bimoréia",
+      "elementos": [
+        "pantano"
+      ],
+      "raridade": "rara",
+      "hp": 151,
+      "atk": 83,
+      "def": 74,
+      "vel": 67,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "trimoreal",
+        "nivel": 32,
+        "pedra": "pantano",
+        "fragmentos": 75
+      },
+      "peso_kg": 70.8,
+      "altura_m": 1.35,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "As duas cabeças discutem o tempo todo, mas atacam juntas.",
+      "inspiracao": "moreia"
+    },
+    "trimoreal": {
+      "nome": "Trimoreal",
+      "elementos": [
+        "pantano",
+        "agua"
+      ],
+      "raridade": "epica",
+      "hp": 187,
+      "atk": 96,
+      "def": 96,
+      "vel": 86,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "peso_kg": 208.0,
+      "altura_m": 2.27,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Três cabeças, três vontades: domina os pântanos mais profundos.",
+      "inspiracao": "moreia"
+    },
+    "arraibo": {
+      "nome": "Arraibo",
+      "elementos": [
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 94,
+      "atk": 75,
+      "def": 46,
+      "vel": 85,
+      "golpes": [
+        "corrente_ofuscante",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "arraivento",
+        "nivel": 16,
+        "pedra": "vento",
+        "fragmentos": 25
+      },
+      "peso_kg": 18.8,
+      "altura_m": 0.67,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Flutua como uma folha e some quando alguém olha direto para ele.",
+      "inspiracao": "arraia-manta"
+    },
+    "arraivento": {
+      "nome": "Arraivento",
+      "elementos": [
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 113,
+      "atk": 96,
+      "def": 57,
+      "vel": 109,
+      "golpes": [
+        "corrente_ofuscante",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "mantarau",
+        "nivel": 32,
+        "pedra": "vento",
+        "fragmentos": 75
+      },
+      "peso_kg": 64.7,
+      "altura_m": 1.29,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Cuida de um Arraibo nas costas e o protege como um irmão.",
+      "inspiracao": "arraia-manta"
+    },
+    "mantarau": {
+      "nome": "Mantaráu",
+      "elementos": [
+        "vento",
+        "pantano"
+      ],
+      "raridade": "epica",
+      "hp": 154,
+      "atk": 114,
+      "def": 75,
+      "vel": 122,
+      "golpes": [
+        "corrente_ofuscante",
+        "mordida"
+      ],
+      "peso_kg": 193.3,
+      "altura_m": 2.18,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Lança os filhotes que carrega como flechas de vento; eles voltam sozinhos.",
+      "inspiracao": "arraia-manta"
+    },
+    "martelim": {
+      "nome": "Martelim",
+      "elementos": [
+        "pedra"
+      ],
+      "raridade": "rara",
+      "hp": 125,
+      "atk": 57,
+      "def": 72,
+      "vel": 46,
+      "golpes": [
+        "feixe_quartzo",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "martelaco",
+        "nivel": 16,
+        "pedra": "pedra",
+        "fragmentos": 25
+      },
+      "peso_kg": 17.1,
+      "altura_m": 0.64,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Cava túneis tão rápido que deixa trilhas de areia no ar.",
+      "inspiracao": "tubarão-martelo"
+    },
+    "martelaco": {
+      "nome": "Martelaço",
+      "elementos": [
+        "pedra"
+      ],
+      "raridade": "rara",
+      "hp": 152,
+      "atk": 78,
+      "def": 86,
+      "vel": 59,
+      "golpes": [
+        "feixe_quartzo",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "martelorroc",
+        "nivel": 32,
+        "pedra": "pedra",
+        "fragmentos": 75
+      },
+      "peso_kg": 66.9,
+      "altura_m": 1.31,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Atravessa montanhas por dentro, como se fossem água.",
+      "inspiracao": "tubarão-martelo"
+    },
+    "martelorroc": {
+      "nome": "Martelorroc",
+      "elementos": [
+        "pedra",
+        "vento"
+      ],
+      "raridade": "epica",
+      "hp": 176,
+      "atk": 97,
+      "def": 105,
+      "vel": 87,
+      "golpes": [
+        "feixe_quartzo",
+        "mordida"
+      ],
+      "peso_kg": 189.4,
+      "altura_m": 2.16,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Corre mais rápido que o som; o estrondo chega depois dele.",
+      "inspiracao": "tubarão-martelo"
+    },
+    "jacarubro": {
+      "nome": "Jacarubro",
+      "elementos": [
+        "fogo"
+      ],
+      "raridade": "rara",
+      "hp": 111,
+      "atk": 75,
+      "def": 53,
+      "vel": 71,
+      "golpes": [
+        "chama_viva",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "jacarirrei",
+        "nivel": 24,
+        "pedra": "fogo",
+        "fragmentos": 50
+      },
+      "peso_kg": 16.9,
+      "altura_m": 0.64,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Dorme dentro de lava resfriada e acorda de mau humor.",
+      "inspiracao": "jacaré-açu"
+    },
+    "jacarirrei": {
+      "nome": "Jacarirrei",
+      "elementos": [
+        "fogo",
+        "pedra"
+      ],
+      "raridade": "epica",
+      "hp": 172,
+      "atk": 109,
+      "def": 84,
+      "vel": 100,
+      "golpes": [
+        "chama_viva",
+        "mordida"
+      ],
+      "peso_kg": 189.8,
+      "altura_m": 2.16,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Rei dos rios de lava: suas escamas param qualquer golpe.",
+      "inspiracao": "jacaré-açu"
+    },
+    "pangolito": {
+      "nome": "Pangolito",
+      "elementos": [
+        "pedra"
+      ],
+      "raridade": "rara",
+      "hp": 126,
+      "atk": 65,
+      "def": 71,
+      "vel": 48,
+      "golpes": [
+        "feixe_quartzo",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "pangolaco",
+        "nivel": 24,
+        "pedra": "pedra",
+        "fragmentos": 50
+      },
+      "peso_kg": 17.4,
+      "altura_m": 0.65,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Enrola-se como uma bola de metal e rola ladeira abaixo de propósito.",
+      "inspiracao": "pangolim"
+    },
+    "pangolaco": {
+      "nome": "Pangolaço",
+      "elementos": [
+        "pedra",
+        "neve"
+      ],
+      "raridade": "epica",
+      "hp": 180,
+      "atk": 95,
+      "def": 109,
+      "vel": 81,
+      "golpes": [
+        "feixe_quartzo",
+        "mordida"
+      ],
+      "peso_kg": 204.0,
+      "altura_m": 2.24,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Sua blindagem é tão fria e dura que rachaduras se fecham sozinhas.",
+      "inspiracao": "pangolim"
+    },
+    "urubraso": {
+      "nome": "Urubraso",
+      "elementos": [
+        "fogo"
+      ],
+      "raridade": "rara",
+      "hp": 111,
+      "atk": 75,
+      "def": 52,
+      "vel": 72,
+      "golpes": [
+        "chama_viva",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "urubrasal",
+        "nivel": 24,
+        "pedra": "fogo",
+        "fragmentos": 50
+      },
+      "peso_kg": 16.6,
+      "altura_m": 0.63,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Pousa nos vulcões e brinca com as fagulhas violetas.",
+      "inspiracao": "urubu-rei"
+    },
+    "urubrasal": {
+      "nome": "Urubrasal",
+      "elementos": [
+        "fogo",
+        "vento"
+      ],
+      "raridade": "epica",
+      "hp": 153,
+      "atk": 117,
+      "def": 76,
+      "vel": 119,
+      "golpes": [
+        "chama_viva",
+        "mordida"
+      ],
+      "peso_kg": 188.6,
+      "altura_m": 2.16,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Suas chamas violetas são mais quentes que qualquer fogo comum.",
+      "inspiracao": "urubu-rei"
+    },
+    "teiuzim": {
+      "nome": "Teiuzim",
+      "elementos": [
+        "floresta"
+      ],
+      "raridade": "rara",
+      "hp": 127,
+      "atk": 59,
+      "def": 66,
+      "vel": 58,
+      "golpes": [
+        "feixe_esporos",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "teiurax",
+        "nivel": 24,
+        "pedra": "floresta",
+        "fragmentos": 50
+      },
+      "peso_kg": 16.4,
+      "altura_m": 0.63,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Corre tão rápido entre as árvores que parece um borrão.",
+      "inspiracao": "teiú"
+    },
+    "teiurax": {
+      "nome": "Teiúrax",
+      "elementos": [
+        "floresta",
+        "vento"
+      ],
+      "raridade": "epica",
+      "hp": 178,
+      "atk": 95,
+      "def": 91,
+      "vel": 101,
+      "golpes": [
+        "feixe_esporos",
+        "mordida"
+      ],
+      "peso_kg": 209.2,
+      "altura_m": 2.27,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Guardião antigo das matas: carrega viajantes em corridas pelo mundo.",
+      "inspiracao": "teiú"
+    },
+    "choquim": {
+      "nome": "Choquim",
+      "elementos": [
+        "agua"
+      ],
+      "raridade": "rara",
+      "hp": 113,
+      "atk": 64,
+      "def": 62,
+      "vel": 61,
+      "golpes": [
+        "jato_marinho",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "poravolt",
+        "nivel": 16,
+        "pedra": "agua",
+        "fragmentos": 25
+      },
+      "peso_kg": 18.6,
+      "altura_m": 0.67,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Dá choquinhos em quem tenta fazer carinho.",
+      "inspiracao": "poraquê"
+    },
+    "poravolt": {
+      "nome": "Poravolt",
+      "elementos": [
+        "agua",
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 136,
+      "atk": 80,
+      "def": 72,
+      "vel": 87,
+      "golpes": [
+        "jato_marinho",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "trovaque",
+        "nivel": 32,
+        "pedra": "agua",
+        "fragmentos": 75
+      },
+      "peso_kg": 62.4,
+      "altura_m": 1.26,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Nada contra a correnteza carregando a tempestade no corpo.",
+      "inspiracao": "poraquê"
+    },
+    "trovaque": {
+      "nome": "Trovaquê",
+      "elementos": [
+        "agua",
+        "vento"
+      ],
+      "raridade": "epica",
+      "hp": 165,
+      "atk": 106,
+      "def": 89,
+      "vel": 105,
+      "golpes": [
+        "jato_marinho",
+        "mordida"
+      ],
+      "peso_kg": 189.8,
+      "altura_m": 2.16,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Quando ruge, todos os relâmpagos do céu respondem.",
+      "inspiracao": "poraquê"
+    },
+    "gemilho": {
+      "nome": "Gemilho",
+      "elementos": [
+        "pedra"
+      ],
+      "raridade": "rara",
+      "hp": 131,
+      "atk": 61,
+      "def": 71,
+      "vel": 47,
+      "golpes": [
+        "feixe_quartzo",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "geodraco",
+        "nivel": 24,
+        "pedra": "pedra",
+        "fragmentos": 50
+      },
+      "peso_kg": 18.9,
+      "altura_m": 0.67,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Nasce dentro de uma pedra oca; ninguém sabe quantos anos esperou.",
+      "inspiracao": "geodo"
+    },
+    "geodraco": {
+      "nome": "Geodraco",
+      "elementos": [
+        "pedra",
+        "neve"
+      ],
+      "raridade": "epica",
+      "hp": 191,
+      "atk": 94,
+      "def": 102,
+      "vel": 78,
+      "golpes": [
+        "feixe_quartzo",
+        "mordida"
+      ],
+      "peso_kg": 189.0,
+      "altura_m": 2.16,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Reflete a luz em raios que cortam como lâminas.",
+      "inspiracao": "geodo"
+    },
+    "lanternim": {
+      "nome": "Lanternim",
+      "elementos": [
+        "agua"
+      ],
+      "raridade": "rara",
+      "hp": 118,
+      "atk": 66,
+      "def": 64,
+      "vel": 62,
+      "golpes": [
+        "jato_marinho",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "abissomante",
+        "nivel": 24,
+        "pedra": "agua",
+        "fragmentos": 50
+      },
+      "peso_kg": 16.5,
+      "altura_m": 0.63,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Usa a lanterna para brincar de esconde-esconde no escuro.",
+      "inspiracao": "peixe-diabo"
+    },
+    "abissomante": {
+      "nome": "Abissomante",
+      "elementos": [
+        "agua",
+        "pantano"
+      ],
+      "raridade": "epica",
+      "hp": 175,
+      "atk": 99,
+      "def": 98,
+      "vel": 93,
+      "golpes": [
+        "jato_marinho",
+        "mordida"
+      ],
+      "peso_kg": 206.0,
+      "altura_m": 2.25,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Quem olha para a luz dele esquece o caminho de volta.",
+      "inspiracao": "peixe-diabo"
+    },
+    "pipim": {
+      "nome": "Pipim",
+      "elementos": [
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 94,
+      "atk": 73,
+      "def": 44,
+      "vel": 89,
+      "golpes": [
+        "corrente_ofuscante",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "pipaventa",
+        "nivel": 16,
+        "pedra": "vento",
+        "fragmentos": 25
+      },
+      "peso_kg": 17.7,
+      "altura_m": 0.65,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Sobe ao céu sozinho em dia de vento e não quer mais descer.",
+      "inspiracao": "pipa"
+    },
+    "pipaventa": {
+      "nome": "Pipaventa",
+      "elementos": [
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 116,
+      "atk": 91,
+      "def": 58,
+      "vel": 110,
+      "golpes": [
+        "corrente_ofuscante",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "rabiolorde",
+        "nivel": 32,
+        "pedra": "vento",
+        "fragmentos": 75
+      },
+      "peso_kg": 61.8,
+      "altura_m": 1.26,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Faz manobras no ar que nenhum pássaro consegue copiar.",
+      "inspiracao": "pipa"
+    },
+    "rabiolorde": {
+      "nome": "Rabiolorde",
+      "elementos": [
+        "vento",
+        "fogo"
+      ],
+      "raridade": "epica",
+      "hp": 150,
+      "atk": 117,
+      "def": 71,
+      "vel": 127,
+      "golpes": [
+        "corrente_ofuscante",
+        "mordida"
+      ],
+      "peso_kg": 189.8,
+      "altura_m": 2.16,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Senhor dos céus de festa: sua rabiola em chamas corta o vento.",
+      "inspiracao": "pipa"
+    },
+    "ruinim": {
+      "nome": "Ruinim",
+      "elementos": [
+        "pedra"
+      ],
+      "raridade": "rara",
+      "hp": 128,
+      "atk": 61,
+      "def": 73,
+      "vel": 48,
+      "golpes": [
+        "feixe_quartzo",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "templodraco",
+        "nivel": 24,
+        "pedra": "pedra",
+        "fragmentos": 50
+      },
+      "peso_kg": 18.0,
+      "altura_m": 0.66,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Uma pedra de templo esquecido que começou a andar.",
+      "inspiracao": "ruína antiga"
+    },
+    "templodraco": {
+      "nome": "Templodraco",
+      "elementos": [
+        "pedra",
+        "floresta"
+      ],
+      "raridade": "epica",
+      "hp": 191,
+      "atk": 92,
+      "def": 105,
+      "vel": 77,
+      "golpes": [
+        "feixe_quartzo",
+        "mordida"
+      ],
+      "peso_kg": 204.0,
+      "altura_m": 2.24,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Carrega nas costas o último templo dos magos antigos.",
+      "inspiracao": "ruína antiga"
+    },
+    "umbralim": {
+      "nome": "Umbralim",
+      "elementos": [
+        "pantano"
+      ],
+      "raridade": "rara",
+      "hp": 120,
+      "atk": 65,
+      "def": 63,
+      "vel": 52,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "penumbral",
+        "nivel": 16,
+        "pedra": "pantano",
+        "fragmentos": 25
+      },
+      "peso_kg": 16.9,
+      "altura_m": 0.64,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Nasceu num ritual da Ordem do Eclipse, mas tem medo do escuro.",
+      "inspiracao": "sombra"
+    },
+    "penumbral": {
+      "nome": "Penumbral",
+      "elementos": [
+        "pantano",
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 142,
+      "atk": 83,
+      "def": 72,
+      "vel": 78,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "eclipsar",
+        "nivel": 32,
+        "pedra": "pantano",
+        "fragmentos": 75
+      },
+      "peso_kg": 61.3,
+      "altura_m": 1.25,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "Some na sombra de qualquer um e aparece atrás dele.",
+      "inspiracao": "sombra"
+    },
+    "eclipsar": {
+      "nome": "Eclipsar",
+      "elementos": [
+        "pantano",
+        "vento"
+      ],
+      "raridade": "epica",
+      "hp": 173,
+      "atk": 103,
+      "def": 93,
+      "vel": 96,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "peso_kg": 187.8,
+      "altura_m": 2.15,
+      "classe": "dragao",
+      "sexo": "unico",
+      "descricao": "A arma viva da Ordem do Eclipse; se for capturado, pode escolher outro caminho.",
+      "inspiracao": "sombra"
+    },
+    "cronocasco": {
+      "nome": "Cronocasco",
+      "elementos": [
+        "pedra",
+        "vento"
+      ],
+      "raridade": "lendaria",
+      "hp": 203,
+      "atk": 113,
+      "def": 112,
+      "vel": 102,
+      "golpes": [
+        "feixe_quartzo",
+        "esmagar"
+      ],
+      "peso_kg": 231.3,
+      "altura_m": 2.41,
+      "descricao": "Lendária: dizem que o tempo anda mais devagar perto dele.",
+      "inspiracao": "jabuti-ampulheta",
+      "nivel_minimo_jogador": 50
+    },
+    "constelobo": {
+      "nome": "Constelobo",
+      "elementos": [
+        "neve",
+        "vento"
+      ],
+      "raridade": "lendaria",
+      "hp": 190,
+      "atk": 117,
+      "def": 100,
+      "vel": 123,
+      "golpes": [
+        "sopro_gelido",
+        "investida"
+      ],
+      "peso_kg": 225.5,
+      "altura_m": 2.38,
+      "descricao": "Lendária: só aparece nas noites mais limpas; cada uiva acende uma estrela.",
+      "inspiracao": "lobo-guará",
+      "nivel_minimo_jogador": 50
+    },
+    "boitarel": {
+      "nome": "Boitarel",
+      "elementos": [
+        "fogo",
+        "floresta"
+      ],
+      "raridade": "lendaria",
+      "hp": 191,
+      "atk": 119,
+      "def": 96,
+      "vel": 124,
+      "golpes": [
+        "chama_viva",
+        "investida"
+      ],
+      "peso_kg": 227.3,
+      "altura_m": 2.39,
+      "descricao": "Lendária: guardiã das matas; queima só quem ateia fogo na floresta.",
+      "inspiracao": "boitatá (folclore)",
+      "nivel_minimo_jogador": 50
+    },
+    "infinarco": {
+      "nome": "Infinarco",
+      "elementos": [
+        "neutro",
+        "pedra"
+      ],
+      "raridade": "lendaria",
+      "hp": 163,
+      "atk": 119,
+      "def": 129,
+      "vel": 119,
+      "golpes": [
+        "feixe_quartzo",
+        "esmagar"
+      ],
+      "peso_kg": 207.4,
+      "altura_m": 2.28,
+      "descricao": "Lendária: o selo vivo que um dia prendeu os sete reinos num só; carrega um orbe de cada reino.",
+      "nivel_minimo_jogador": 50
+    },
+    "grimorix": {
+      "nome": "Grimórix",
+      "elementos": [
+        "neutro",
+        "vento"
+      ],
+      "raridade": "suprema",
+      "hp": 162,
+      "atk": 146,
+      "def": 127,
+      "vel": 150,
+      "golpes": [
+        "corrente_ofuscante",
+        "rasante"
+      ],
+      "peso_kg": 225.9,
+      "altura_m": 2.38,
+      "sexo": "unico",
+      "descricao": "A primeira criatura que Ozne criou, feita de magia de livro: cada página do grimório dele virou parte do corpo.",
+      "unico_por_save": true,
+      "na_natureza": false,
+      "troca": false,
+      "filhote": false
     }
   },
   "golpes": {
