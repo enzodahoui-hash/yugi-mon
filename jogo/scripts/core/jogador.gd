@@ -28,6 +28,8 @@ var aprendizes: Array = []
 var aprendizes_candidatos: Array = []
 ## uid -> hora (unix) em que o Místico devolvido pode ser emprestado de novo.
 var emprestimo_espera: Dictionary = {}
+## Raids (H6): fendas abertas por mapa, hora da próxima fenda, dia do pergaminho grátis e contadores.
+var raid := {"fendas": {}, "proxima": {}, "gratis_dia": "", "feitas": 0, "vencidas": 0, "perfeitos": 0}
 ## Estado do mundo: posição, névoa revelada, pedras e arbustos (recarga em tempo real).
 var mundo := {"mapa": "reino_inicial", "x": -1, "y": -1, "revelado": "", "pedras": {}, "arbustos": {}, "tutorial_visto": false, "batalha_guiada_feita": false}
 ## Diário do Mago: registro de tudo que o jogador fez.
@@ -192,7 +194,7 @@ func to_dict() -> Dictionary:
 		"atributos": atributos, "pontos_livres": pontos_livres, "inventario": inventario.to_dict(),
 		"estabulo": est, "time_ids": time_ids, "companheiro_uid": companheiro_uid, "deck": deck,
 		"reinos_conquistados": reinos_conquistados, "missoes": missoes, "diario": diario, "mundo": mundo,
-		"aprendizes": aprendizes, "aprendizes_candidatos": aprendizes_candidatos, "emprestimo_espera": emprestimo_espera,
+		"aprendizes": aprendizes, "aprendizes_candidatos": aprendizes_candidatos, "emprestimo_espera": emprestimo_espera, "raid": raid,
 	}
 
 
@@ -226,6 +228,8 @@ static func from_dict(d: Dictionary) -> Jogador:
 		n.posto = int(n.posto)
 		j.aprendizes.append(n)
 	j.aprendizes_candidatos = d.get("aprendizes_candidatos", [])
+	for k in d.get("raid", {}):
+		j.raid[k] = d.raid[k]
 	for uid in d.get("emprestimo_espera", {}):
 		j.emprestimo_espera[uid] = int(d.emprestimo_espera[uid])
 	return j

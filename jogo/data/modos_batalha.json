@@ -33,6 +33,21 @@
         "xp_mago": 40
       },
       "conta_estatisticas": true
+    },
+    "raid": {
+      "nome": "Raid",
+      "tipo": "estrategica",
+      "tamanho_jogador": 6,
+      "tamanho_inimigo": 1,
+      "max_rodadas": 30,
+      "escala_dano": 0.7,
+      "cartas": true,
+      "captura": false,
+      "fugir": false,
+      "clima": "",
+      "regras": ["chefe_gigante", "desvio"],
+      "recompensas": {},
+      "conta_estatisticas": true
     }
   }
 }

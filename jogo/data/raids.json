@@ -1,0 +1,40 @@
+{
+  "_sobre": "Raids lendárias (Fase H6, docs/briefings/raids-aprendizes-captura.md §2). Lido por scripts/core/raids.gd e scripts/core/batalha_raid.gd. Fendas: até 'max_por_reino' por mapa de reino, duram 'duracao_s' (tempo real); uma nova aparece 'intervalo_s' depois da última. Estrelas: nível mínimo do mago, tipo do chefe (final, dragao, lendaria), níveis acima da média do grupo, vida (× a vida normal, para 9 lutadores; escala com o tamanho do grupo pelo expoente), ataque, ações por rodada e fases. Escudo: fração da vida máxima que aparece em cada limiar. Desvio: janela do perfeito (total, em segundos) e da margem de cada lado; 'janela_maior' é a opção de acessibilidade.",
+  "nivel_min": 30,
+  "max_por_reino": 2,
+  "duracao_s": 3600,
+  "intervalo_s": 1200,
+  "limite_rodadas": 30,
+  "especial_a_cada": 3,
+  "time_jogador": 6,
+  "pergaminho": "pergaminho_fenda",
+  "pergaminhos_gratis_por_dia": 1,
+  "chefe_exclui": ["heptarion", "grimorix"],
+  "grupo_referencia": 9,
+  "expoente_grupo": 0.85,
+  "escudo": {"limiares": [1.0, 0.6, 0.3], "fracao": 0.12},
+  "estrelas": {
+    "1": {"nivel_min": 30, "chefe": "final",    "nivel_rel": 0, "mult_hp": 14.0, "mult_atk": 1.05, "acoes": 2, "fases": 1, "poder_especial": 70},
+    "2": {"nivel_min": 30, "chefe": "final",    "nivel_rel": 2, "mult_hp": 17.0, "mult_atk": 1.15, "acoes": 2, "fases": 1, "poder_especial": 80},
+    "3": {"nivel_min": 35, "chefe": "dragao",   "nivel_rel": 3, "mult_hp": 21.0, "mult_atk": 1.2,  "acoes": 3, "fases": 1, "poder_especial": 90},
+    "4": {"nivel_min": 30, "chefe": "lendaria", "nivel_rel": 4, "mult_hp": 25.0, "mult_atk": 1.2,  "acoes": 3, "fases": 1, "poder_especial": 100},
+    "5": {"nivel_min": 50, "chefe": "lendaria", "nivel_rel": 5, "mult_hp": 19.0, "mult_atk": 1.25, "acoes": 3, "fases": 2, "poder_especial": 110}
+  },
+  "peso_estrelas": {"1": 30, "2": 30, "3": 20, "4": 14, "5": 6},
+  "desvio": {
+    "janela_perfeito": 0.25,
+    "margem": 0.25,
+    "janela_maior": 0.5,
+    "reducao_perfeito": 0.85,
+    "reducao_parcial": 0.40,
+    "perfeitos_para_foco": 3,
+    "tempo_anel": 1.4
+  },
+  "recompensas": {
+    "po_arcano_por_estrela": 300,
+    "aco_por_estrela": 60,
+    "fragmentos_por_estrela": 4,
+    "chance_envelope": 0.5,
+    "chance_envelope_supremo_por_estrela": 0.04
+  }
+}

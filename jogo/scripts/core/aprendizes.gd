@@ -258,8 +258,8 @@ static func mistico_de_batalha(j: Jogador, a: Dictionary, m: Mistico) -> Mistico
 ## Configuração do aprendiz na batalha (lida por BatalhaEstrategica.adicionar_reforco).
 static func info_batalha(a: Dictionary) -> Dictionary:
 	var p := posto(a)
-	return {"nome": nome(a), "elemento": elemento(a), "posto": String(p.nome), "deck": deck(a),
-		"carta_a_cada": int(p.carta_a_cada), "escolhe_melhor": bool(p.escolhe_melhor)}
+	return {"id": String(a.id), "nome": nome(a), "elemento": elemento(a), "posto": String(p.nome), "deck": deck(a),
+		"carta_a_cada": int(p.carta_a_cada), "escolhe_melhor": bool(p.escolhe_melhor), "supremo_raid": bool(p.supremo_raid)}
 
 
 ## Registra uma batalha em que o aprendiz foi junto. Retorna os postos que ele ganhou.
@@ -282,6 +282,17 @@ static func favorito(a: Dictionary) -> String:
 		if int(a.usos[uid]) > n:
 			n = int(a.usos[uid])
 			r = String(uid)
+	return r
+
+
+## Os Místicos do aprendiz para a raid, já como cópias de batalha: o 1º entra, os outros ficam de reserva.
+static func misticos_de_raid(j: Jogador, a: Dictionary) -> Array[Mistico]:
+	var r: Array[Mistico] = []
+	var lista: Array = a.emprestados.map(func(uid): return j.buscar(uid)).filter(func(m): return m != null)
+	var el := elemento(a)
+	lista.sort_custom(func(x, y): return float(x.pm()) * (1.1 if el in x.elementos else 1.0) > float(y.pm()) * (1.1 if el in y.elementos else 1.0))
+	for m in lista:
+		r.append(mistico_de_batalha(j, a, m))
 	return r
 
 

@@ -1,0 +1,218 @@
+class_name Raids
+extends RefCounted
+## Raids (Fase H6, docs/briefings/raids-aprendizes-captura.md §2): fendas que aparecem no mapa de cada
+## reino por 1 hora (até 2 por reino), Pergaminho de Fenda para entrar (1 grátis por dia), chefe gigante
+## por estrelas e recompensas. A batalha está em batalha_raid.gd. Números em data/raids.json.
+## No save: Jogador.raid = {fendas: {mapa: [fenda]}, proxima: {mapa: hora}, gratis_dia, feitas, vencidas, perfeitos}.
+## Uma fenda: {x, y, estrelas, chefe, elemento, expira}.
+
+static var _dados: Dictionary = {}
+
+
+static func dados() -> Dictionary:
+	if _dados.is_empty():
+		var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/raids.json"))
+		_dados = d if d is Dictionary else {}
+	return _dados
+
+
+static func estrela(n: int) -> Dictionary:
+	return dados().estrelas.get(str(n), {})
+
+
+static func agora() -> int:
+	return int(Time.get_unix_time_from_system())
+
+
+static func hoje() -> String:
+	return Time.get_date_string_from_system()
+
+
+# ---------------------------------------------------------------- fendas no mapa
+
+## Fendas abertas no mapa (sem as que já expiraram na hora `t`).
+static func fendas_de(j: Jogador, mapa_id: String, t := -1) -> Array:
+	if t < 0:
+		t = agora()
+	return (j.raid.fendas.get(mapa_id, []) as Array).filter(func(f): return int(f.expira) > t)
+
+
+static func fenda_em(j: Jogador, mapa_id: String, c: Vector2i, t := -1) -> Dictionary:
+	for f in fendas_de(j, mapa_id, t):
+		if int(f.x) == c.x and int(f.y) == c.y:
+			return f
+	return {}
+
+
+## Tira as expiradas e, se for a hora, abre uma fenda nova na grama alta do reino.
+## Retorna true se alguma fenda apareceu ou sumiu.
+static func atualizar_fendas(j: Jogador, mapa: Mapa, rng: RandomNumberGenerator, t := -1) -> bool:
+	if t < 0:
+		t = agora()
+	if mapa.reino == "" or not mapa.exterior:
+		return false
+	var antes: Array = j.raid.fendas.get(mapa.id, [])
+	var abertas := fendas_de(j, mapa.id, t)
+	var mudou := abertas.size() != antes.size()
+	if j.nivel >= int(dados().nivel_min) and abertas.size() < int(dados().max_por_reino) and t >= int(j.raid.proxima.get(mapa.id, 0)):
+		var f := nova_fenda(j, mapa, abertas, rng, t)
+		if not f.is_empty():
+			abertas.append(f)
+			j.raid.proxima[mapa.id] = t + int(dados().intervalo_s)
+			mudou = true
+	j.raid.fendas[mapa.id] = abertas
+	return mudou
+
+
+static func nova_fenda(j: Jogador, mapa: Mapa, abertas: Array, rng: RandomNumberGenerator, t: int) -> Dictionary:
+	var livres: Array[Vector2i] = mapa.encontrar("\"")  # grama alta: onde os Místicos vivem
+	livres = livres.filter(func(c: Vector2i) -> bool:
+		for f in abertas:
+			if Vector2i(int(f.x), int(f.y)).distance_to(c) < 8.0:
+				return false
+		return true)
+	if livres.is_empty():
+		return {}
+	var c: Vector2i = livres[rng.randi_range(0, livres.size() - 1)]
+	var est := sortear_estrelas(j.nivel, rng)
+	return {"x": c.x, "y": c.y, "estrelas": est, "elemento": mapa.reino,
+		"chefe": escolher_chefe(est, mapa.reino, rng), "expira": t + int(dados().duracao_s)}
+
+
+static func remover_fenda(j: Jogador, mapa_id: String, f: Dictionary) -> void:
+	var lista: Array = j.raid.fendas.get(mapa_id, [])
+	for i in lista.size():
+		if int(lista[i].x) == int(f.x) and int(lista[i].y) == int(f.y):
+			lista.remove_at(i)
+			return
+
+
+## Estrelas da fenda: só as que o nível do mago permite, pelo peso de cada uma.
+static func sortear_estrelas(nivel: int, rng: RandomNumberGenerator) -> int:
+	var total := 0.0
+	var ops: Array = []
+	for k in dados().peso_estrelas:
+		if nivel >= int(estrela(int(k)).nivel_min):
+			ops.append(int(k))
+			total += float(dados().peso_estrelas[k])
+	if ops.is_empty():
+		return 1
+	var r := rng.randf() * total
+	for n in ops:
+		r -= float(dados().peso_estrelas[str(n)])
+		if r <= 0.0:
+			return n
+	return ops[-1]
+
+
+## Espécies que podem ser chefe: forma final comum (1–2★), dragão final (3★) ou lendária (4–5★).
+static func candidatos_chefe(tipo: String) -> Array:
+	var r: Array = []
+	for id in Dados.especies:
+		if id in dados().chefe_exclui:
+			continue
+		var e: Dictionary = Dados.especies[id]
+		var cl := String(e.get("classe", ""))
+		var final: bool = not e.has("evolucao") and Dados.estagio(id) > 0
+		match tipo:
+			"final":
+				if final and cl == "" and not e.raridade in ["lendaria", "suprema"]:
+					r.append(id)
+			"dragao":
+				if final and cl == "dragao" and not e.raridade in ["lendaria", "suprema"]:
+					r.append(id)
+			"lendaria":
+				if e.raridade == "lendaria":
+					r.append(id)
+	return r
+
+
+## Escolhe o chefe, de preferência do elemento do reino.
+static func escolher_chefe(estrelas: int, elemento: String, rng: RandomNumberGenerator) -> String:
+	var todos := candidatos_chefe(String(estrela(estrelas).chefe))
+	var do_reino := todos.filter(func(id): return elemento in Dados.especies[id].elementos)
+	var lista := do_reino if not do_reino.is_empty() else todos
+	return String(lista[rng.randi_range(0, lista.size() - 1)])
+
+
+# ---------------------------------------------------------------- pergaminho
+
+## Pergaminhos que dá para usar agora: os da mochila + o grátis do dia, se ainda não usou.
+static func pergaminhos(j: Jogador, dia := "") -> int:
+	if dia == "":
+		dia = hoje()
+	return j.inventario.quantidade(String(dados().pergaminho)) + (1 if gratis_disponivel(j, dia) else 0)
+
+
+static func gratis_disponivel(j: Jogador, dia := "") -> bool:
+	return String(j.raid.get("gratis_dia", "")) != (dia if dia != "" else hoje())
+
+
+## Gasta 1 pergaminho (o grátis do dia primeiro). Retorna false se não tem.
+static func gastar_pergaminho(j: Jogador, dia := "") -> bool:
+	if dia == "":
+		dia = hoje()
+	if gratis_disponivel(j, dia):
+		j.raid.gratis_dia = dia
+		return true
+	return j.inventario.remover(String(dados().pergaminho))
+
+
+# ---------------------------------------------------------------- o chefe
+
+## Cria o chefe gigante. A vida escala com o tamanho do grupo (9 = referência).
+static func criar_chefe(f: Dictionary, nivel_grupo: int, lutadores: int, rng: RandomNumberGenerator) -> Mistico:
+	var e := estrela(int(f.estrelas))
+	var escala := pow(float(lutadores) / float(dados().grupo_referencia), float(dados().expoente_grupo))
+	var nv := clampi(nivel_grupo + int(e.nivel_rel), 1, int(Dados.progressao.mistico.nivel_max))
+	var m := Mistico.criar(String(f.chefe), nv, rng, null, float(e.mult_hp) * escala, float(e.mult_atk))
+	m.sortear_golpes(rng)
+	m.ajustar_sexo()
+	return m
+
+
+## Configuração da batalha para BatalhaRaid.
+static func info(f: Dictionary) -> Dictionary:
+	var e := estrela(int(f.estrelas))
+	return {"estrelas": int(f.estrelas), "acoes": int(e.acoes), "fases": int(e.fases), "poder_especial": int(e.poder_especial)}
+
+
+# ---------------------------------------------------------------- resultado
+
+## Aplica o fim da raid: recompensas na vitória e registro dos aprendizes. Retorna textos.
+static func aplicar_resultado(j: Jogador, f: Dictionary, b: BatalhaRaid, aprendizes: Array, rng: RandomNumberGenerator) -> Array:
+	var txt: Array = []
+	var venceu := b.estado == Batalha.Estado.VITORIA
+	j.raid.feitas = int(j.raid.get("feitas", 0)) + 1
+	j.raid.perfeitos = int(j.raid.get("perfeitos", 0)) + b.desvios_perfeitos
+	var est := int(f.estrelas)
+	if venceu:
+		j.raid.vencidas = int(j.raid.get("vencidas", 0)) + 1
+		var r: Dictionary = dados().recompensas
+		var po := int(r.po_arcano_por_estrela) * est
+		var aco := int(r.aco_por_estrela) * est
+		var frag := int(r.fragmentos_por_estrela) * est
+		j.inventario.adicionar("po_arcano", po)
+		j.inventario.aco_negro += aco
+		j.diario.aco_total += aco
+		j.inventario.adicionar(Progressao.chave_fragmento(String(f.chefe)), frag)
+		txt.append("Raid vencida! +%d Pó Arcano, +%d Aço Negro, +%d fragmentos de %s" % [po, aco, frag, Dados.especies[f.chefe].nome])
+		if rng.randf() < float(r.chance_envelope_supremo_por_estrela) * est:
+			var c := j.abrir_envelope(true)
+			txt.append("Carta rara: %s!" % Dados.cartas[c].nome)
+		elif rng.randf() < float(r.chance_envelope):
+			var c := j.abrir_envelope(false)
+			txt.append("Carta: %s" % Dados.cartas[c].nome)
+		var xp := 40 * est
+		for m in b.proprios():
+			Progressao.dar_xp(m, xp)
+		if j.dar_xp(30 * est) > 0:
+			txt.append("Você subiu para o nível de mago %d!" % j.nivel)
+		txt.append("Captura com arremesso: em breve (Fase H7).")
+	else:
+		txt.append("A fenda se fechou. O pergaminho foi perdido.")
+	for a in aprendizes:
+		var uid := String(b.usado_por.get(String(a.id), ""))
+		for p in Aprendizes.registrar_batalha(a, venceu, uid, true):
+			txt.append("%s agora é %s!" % [Aprendizes.nome(a), p])
+	return txt

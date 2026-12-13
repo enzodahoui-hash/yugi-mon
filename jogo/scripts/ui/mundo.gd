@@ -43,6 +43,7 @@ var bloqueado := false
 ## A Diretora já apresentou a vaga de aprendiz nesta sessão (se o jogador fechar sem escolher,
 ## a escolha continua no estábulo e ela volta a falar na próxima vez que o jogo abrir).
 var _vaga_apresentada := false
+var _tempo_fendas := 0.0  # a cada 30 s confere se uma fenda de raid abriu ou fechou
 var _zona_atual := ""
 
 # arte
@@ -127,6 +128,7 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 	_montar_minimapa()
 	_revelar()
 	_checar_zona()
+	_atualizar_fendas()
 	minimapa.get_parent().visible = mapa.exterior
 	_atualizar_camera()
 	if na_troca:
@@ -697,6 +699,10 @@ func _process(dt: float) -> void:
 		_processar_movimento(dt)
 		_processar_mineracao(dt)
 		_tempo_autosave += dt
+		_tempo_fendas += dt
+		if _tempo_fendas >= 30.0:
+			_tempo_fendas = 0.0
+			_atualizar_fendas()
 		if _tempo_autosave >= AUTOSALVAR_A_CADA:
 			_autosalvar()
 	pos_vis = pos_vis.move_toward(Vector2(pos), dt / PASSO)
@@ -861,6 +867,9 @@ func _interage(c: Vector2i) -> bool:
 
 
 func _texto_dica(f: Vector2i) -> String:
+	var fd := _fenda_perto(f)
+	if not fd.is_empty():
+		return "[E] Fenda de raid %s" % "★".repeat(int(fd.estrelas))
 	var t := mapa.tile(f) if mapa.dentro(f) else ""
 	if not mapa.exterior:
 		match t:
@@ -913,6 +922,10 @@ func _atualizar_dica() -> void:
 # ================================================================ interações
 
 func interagir(c: Vector2i) -> void:
+	var fd := _fenda_perto(c)
+	if not fd.is_empty():
+		abrir_fenda(fd)
+		return
 	var t := mapa.tile(c)
 	if not mapa.exterior:
 		match t:
@@ -1485,6 +1498,126 @@ func abrir_aprendizes(escolha := false) -> void:
 	cena.modo_escolha = escolha
 	cena.escolheu.connect(func(_id): _autosalvar())
 	_abrir_modal(cena)
+
+
+# ================================================================ raids (H6)
+
+## Fecha as fendas vencidas e abre uma nova quando é a hora (só nos mapas dos reinos, nível 30+).
+func _atualizar_fendas() -> void:
+	var antes := Raids.fendas_de(jogador, mapa.id).size()
+	if Raids.atualizar_fendas(jogador, mapa, rng) and Raids.fendas_de(jogador, mapa.id).size() > antes:
+		var nova: Dictionary = Raids.fendas_de(jogador, mapa.id)[-1]
+		_toast("Uma fenda de raid %s se abriu neste reino!" % "★".repeat(int(nova.estrelas)), Tema.OURO)
+
+
+## Fenda na célula olhada ou na que o mago pisa.
+func _fenda_perto(c: Vector2i) -> Dictionary:
+	var f := Raids.fenda_em(jogador, mapa.id, c)
+	return f if not f.is_empty() else Raids.fenda_em(jogador, mapa.id, pos)
+
+
+## Portal violeta rachado no chão, com lascas flutuando e as estrelas em cima.
+func _desenhar_fendas(c: Control) -> void:
+	var fonte := get_theme_default_font()
+	for f in Raids.fendas_de(jogador, mapa.id):
+		var p := Vector2(int(f.x), int(f.y)) * T + Vector2(T / 2.0, T * 0.62) - camera
+		if p.x < -120 or p.y < -120 or p.x > size.x + 120 or p.y > size.y + 120:
+			continue
+		var pulso := 0.85 + 0.15 * sin(_t * 3.0 + p.x * 0.01)
+		for i in 4:
+			var r := Vector2(58, 24) * pulso * (1.0 - i * 0.2)
+			var pts := PackedVector2Array()
+			for k in 24:
+				pts.append(p + Vector2(cos(TAU * k / 24.0) * r.x, sin(TAU * k / 24.0) * r.y))
+			c.draw_colored_polygon(pts, Color(0.55 + i * 0.1, 0.25 + i * 0.12, 1.0, 0.18 + i * 0.16))
+		for k in 5:  # rachaduras de luz
+			var ang := TAU * k / 5.0 + 0.4
+			c.draw_line(p, p + Vector2(cos(ang) * 40, sin(ang) * 14), Color(1, 0.9, 1, 0.8), 2.0)
+		for k in 4:  # lascas de rocha flutuando
+			var a := _t * 0.9 + k * 1.57
+			var q := p + Vector2(cos(a) * 46, -26 - k * 7 + sin(_t * 2.0 + k) * 6)
+			c.draw_rect(Rect2(q - Vector2(4, 4), Vector2(8, 8)), Color(0.35, 0.25, 0.5, 0.95))
+			c.draw_rect(Rect2(q - Vector2(4, 4), Vector2(8, 3)), Color(0.8, 0.6, 1.0, 0.9))
+		var est := "★".repeat(int(f.estrelas))
+		var w := fonte.get_string_size(est, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
+		c.draw_string_outline(fonte, p + Vector2(-w / 2, -62), est, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, 5, Color(0, 0, 0, 0.9))
+		c.draw_string(fonte, p + Vector2(-w / 2, -62), est, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Tema.OURO)
+
+
+signal _fenda_escolhida(r: Array)
+
+
+## Entrada da fenda: escolhe os 6 Místicos, gasta o pergaminho e começa a raid.
+func abrir_fenda(f: Dictionary) -> void:
+	if bloqueado:
+		return
+	bloqueado = true
+	minerando = Vector2i(-1, -1)
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
+	var tela := TelaEntradaRaid.new()
+	tela.jogador = jogador
+	tela.fenda = f
+	camada_modal.add_child(tela)
+	tela.entrar.connect(func(uids): _fenda_escolhida.emit([uids]))
+	tela.cancelar.connect(func(): _fenda_escolhida.emit([]))
+	var r: Array = await _fenda_escolhida
+	tela.queue_free()
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bloqueado = false
+	if r.is_empty() or not Raids.gastar_pergaminho(jogador):
+		return
+	await _raid(f, r[0])
+
+
+func _raid(f: Dictionary, uids: Array) -> void:
+	Raids.remover_fenda(jogador, mapa.id, f)
+	var time_raid: Array[Mistico] = []
+	for uid in uids:
+		var m := jogador.buscar(uid)
+		if m:
+			time_raid.append(m)
+	var aprendizes: Array = []
+	var reforcos: Array = []
+	for a in jogador.aprendizes:
+		var ms := Aprendizes.misticos_de_raid(jogador, a)
+		if ms.is_empty():
+			continue
+		aprendizes.append(a)
+		reforcos.append([ms[0], Aprendizes.info_batalha(a), ms.slice(1)])
+	var nivel := _nivel_medio(time_raid)
+	var chefe := Raids.criar_chefe(f, nivel, time_raid.size() + reforcos.size(), rng)
+	bloqueado = true
+	minerando = Vector2i(-1, -1)
+	var cena := TelaEstrategica.new()
+	cena.jogador = jogador
+	cena.time_jogador = time_raid
+	cena.raid_chefe = chefe
+	cena.raid_info = Raids.info(f)
+	cena.reforcos_raid = reforcos
+	cena.modo = Modos.modo("raid")
+	cena.nome_adversario = chefe.nome
+	camada_modal.add_child(cena)
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
+	var b: BatalhaRaid = await cena.terminou
+	cena.queue_free()
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for m in time_raid:
+		m.buffs.clear()
+	for t in Raids.aplicar_resultado(jogador, f, b, aprendizes, rng):
+		_toast(t, Tema.OURO if b.estado == Batalha.Estado.VITORIA else Tema.TEXTO_SUAVE)
+	jogador.curar_time()
+	bloqueado = false
+	_atualizar_hud()
+	_autosalvar()
+
+
+static func _nivel_medio(lista: Array) -> int:
+	if lista.is_empty():
+		return 30
+	var s := 0
+	for m in lista:
+		s += m.nivel
+	return int(s / lista.size())
 
 
 func _nivel_medio_time() -> int:
@@ -2128,6 +2261,7 @@ func _desenhar_efeitos() -> void:
 					var sp := Vector2(cel) * T - camera + Vector2(h % 30 + 8, h % 26 + 10)
 					c.draw_line(sp - Vector2(5, 0), sp + Vector2(5, 0), Color(1, 1, 1, 0.8), 2)
 					c.draw_line(sp - Vector2(0, 4), sp + Vector2(0, 4), Color(1, 1, 1, 0.8), 2)
+		_desenhar_fendas(c)
 		# névoa de guerra com borda suave
 		for y in range(y0, y1 + 1):
 			for x in range(x0, x1 + 1):

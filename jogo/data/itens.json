@@ -102,6 +102,12 @@
       "raridade": "épica",
       "uso": "atributo",
       "texto": "+1 de Fortuna ao usar."
+    },
+    "pergaminho_fenda": {
+      "nome": "Pergaminho de Fenda",
+      "raridade": "rara",
+      "uso": "raid",
+      "texto": "Abre uma fenda de raid. Todo dia você ganha 1 grátis."
     }
   }
 }

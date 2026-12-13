@@ -7,6 +7,7 @@ signal fechou
 var _btn_completo: Button
 var _btn_reduzido: Button
 var _descricao: Label
+var _btn_janela: Button
 
 
 func _ready() -> void:
@@ -17,8 +18,8 @@ func _ready() -> void:
 	veu.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(veu)
 	var p := PanelContainer.new()
-	p.position = Vector2(340, 170)
-	p.size = Vector2(600, 330)
+	p.position = Vector2(340, 130)
+	p.size = Vector2(600, 420)
 	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 18, Tema.OURO, 2, 22))
 	add_child(p)
 	var v := VBoxContainer.new()
@@ -39,6 +40,13 @@ func _ready() -> void:
 	_descricao.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_descricao.custom_minimum_size = Vector2(540, 60)
 	v.add_child(_descricao)
+	v.add_child(Tema.label("Desvio nas raids", 18, Tema.TEXTO))
+	_btn_janela = Tema.botao("", func():
+		Config.definir_janela_maior(not Config.janela_maior())
+		_atualizar())
+	_btn_janela.toggle_mode = true
+	_btn_janela.custom_minimum_size = Vector2(540, 46)
+	v.add_child(_btn_janela)
 	var fechar := Tema.botao("Fechar", fechar_tela, true)
 	fechar.custom_minimum_size = Vector2(160, 46)
 	v.add_child(fechar)
@@ -54,6 +62,8 @@ func _atualizar() -> void:
 	var completo := Config.efeitos_completos()
 	_btn_completo.set_pressed_no_signal(completo)
 	_btn_reduzido.set_pressed_no_signal(not completo)
+	_btn_janela.set_pressed_no_signal(Config.janela_maior())
+	_btn_janela.text = "Janela maior para o desvio perfeito (0,5 s): " + ("ligada" if Config.janela_maior() else "desligada")
 	_descricao.text = "Partículas de cada elemento, tremor de tela, cartas voando e fundo animado." if completo \
 		else "Sem partículas nem tremor de tela: só brilhos e números. Mais leve e mais calmo para os olhos."
 

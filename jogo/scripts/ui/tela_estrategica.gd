@@ -21,6 +21,17 @@ var deck_inimigo: Array = []
 ## Aprendiz de reforço (H5): o Místico dele (cópia de batalha) e Aprendizes.info_batalha().
 var reforco: Mistico
 var reforco_info: Dictionary = {}
+## Raid (H6): o chefe, Raids.info() e os aprendizes [[Místico, info, reserva], ...].
+var raid_chefe: Mistico
+var raid_info: Dictionary = {}
+var reforcos_raid: Array = []
+## Resolve os desvios sozinho com este resultado (prints e testes); vazio = o jogador desliza.
+var auto_desvio := ""
+const ESC_CHEFE := 2.0  # o chefe gigante: ~2,4x um Místico na linha do meio
+var barra_chefe: Control
+var _escudo_vis := [0, 0]
+var _fase_vis := 1
+var desvio_na_tela := false  # o aviso de desvio está aberto (prints)
 var btn_carta: Button
 var painel_carta: PanelContainer
 var _carta_mirando := false
@@ -67,9 +78,17 @@ func _ready() -> void:
 	Tema.aplicar(self)
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	size = Vector2(1280, 720)
+	if raid_chefe:
+		time_inimigo = [raid_chefe] as Array[Mistico]
+		nome_adversario = "%s gigante" % raid_chefe.nome
 	if time_inimigo.is_empty():
 		return
-	batalha = BatalhaEstrategica.new(time_jogador, time_inimigo, modo, -1, jogador.deck if jogador else [], deck_inimigo)
+	if raid_chefe:
+		batalha = BatalhaRaid.new(time_jogador, raid_chefe, modo, raid_info, -1, jogador.deck if jogador else [])
+		for r in reforcos_raid:
+			batalha.adicionar_reforco(r[0], r[1], r[2])
+	else:
+		batalha = BatalhaEstrategica.new(time_jogador, time_inimigo, modo, -1, jogador.deck if jogador else [], deck_inimigo)
 	batalha.nome_adversario = nome_adversario
 	batalha.nome_jogador = jogador.nome if jogador else "Você"
 	if reforco:
@@ -78,7 +97,45 @@ func _ready() -> void:
 	for m in time_jogador + time_inimigo:
 		_hp_vis[m] = [m.hp, m.hp_max]
 		_criar_criatura(m)
+	if raid_chefe:
+		_montar_barra_chefe()
 	_mostrar_formacao()
+
+
+func eh_chefe(m: Mistico) -> bool:
+	return raid_chefe != null and m == raid_chefe
+
+
+## Escala da arte: a da casa, e o chefe da raid bem maior.
+func _escala(m: Mistico) -> float:
+	return escala_casa(batalha.casa[m]) * (ESC_CHEFE if eh_chefe(m) else 1.0)
+
+
+## Barra grande do chefe no alto: estrelas, nome, fase, vida e escudo.
+func _montar_barra_chefe() -> void:
+	barra_chefe = Control.new()
+	barra_chefe.position = Vector2(700, 104)
+	barra_chefe.size = Vector2(540, 56)
+	barra_chefe.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	barra_chefe.draw.connect(func():
+		var b := barra_chefe
+		var f := get_theme_default_font()
+		var hv: Array = _hp_vis.get(raid_chefe, [raid_chefe.hp, raid_chefe.hp_max])
+		var fr := clampf(float(hv[0]) / maxf(1.0, float(hv[1])), 0.0, 1.0)
+		var t := "%s  %s%s" % ["★".repeat(int(raid_info.get("estrelas", 1))), raid_chefe.nome, ("  ·  Fase %d/%d" % [_fase_vis, int(raid_info.fases)]) if int(raid_info.get("fases", 1)) > 1 else ""]
+		b.draw_string_outline(f, Vector2(0, 16), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, 5, Color(0, 0, 0, 0.9))
+		b.draw_string(f, Vector2(0, 16), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Tema.OURO)
+		b.draw_rect(Rect2(0, 24, 540, 16), Color(0, 0, 0, 0.75))
+		b.draw_rect(Rect2(2, 26, 536 * fr, 12), Color("#ff5a5a"))
+		var txt := "%d / %d" % [int(hv[0]), int(hv[1])]
+		if int(_escudo_vis[0]) > 0:
+			var fe := clampf(float(_escudo_vis[0]) / maxf(1.0, float(_escudo_vis[1])), 0.0, 1.0)
+			b.draw_rect(Rect2(2, 42, 536 * fe, 8), Color("#7fd0ff"))
+			txt += "   ·   escudo %d" % int(_escudo_vis[0])
+		b.draw_string_outline(f, Vector2(8, 37), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.9))
+		b.draw_string(f, Vector2(8, 37), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE))
+	camada_ui.add_child(barra_chefe)
+	_escudo_vis = [0, 0]
 
 
 func _process(dt: float) -> void:
@@ -95,7 +152,7 @@ func _process(dt: float) -> void:
 		var a: Control = _arte[m]
 		var bar: Control = _barra[m]
 		bar.position = a.position + Vector2(a.size.x * absf(a.scale.x) * 0.5 - bar.size.x / 2 + (0.0 if a.scale.x > 0 else -a.size.x * absf(a.scale.x)), -6)
-		bar.visible = a.visible and a.modulate.a > 0.3
+		bar.visible = a.visible and a.modulate.a > 0.3 and not eh_chefe(m)
 		bar.queue_redraw()  # estados mudam a qualquer momento (bolinhas de estado)
 
 
@@ -381,8 +438,8 @@ func _colocar(m: Mistico, animar: bool, dur := 0.35) -> void:
 	var a: ArteCriatura = _arte[m]
 	var jog := not batalha._eh_ini(m)
 	var c: Vector2i = batalha.casa[m]
-	var s := escala_casa(c)
-	var pe := pos_casa(jog, c)
+	var s := _escala(m)
+	var pe := pos_casa(jog, c) + (Vector2(150, 70) if eh_chefe(m) else Vector2.ZERO)
 	var alvo := pe - Vector2(TAM * s * 0.5, TAM * s * 0.92)
 	var esc := Vector2(s, s)
 	if jog:  # o time do jogador olha para a direita
@@ -400,6 +457,8 @@ func _colocar(m: Mistico, animar: bool, dur := 0.35) -> void:
 
 func _centro(m: Mistico) -> Vector2:
 	var c: Vector2i = batalha.casa[m]
+	if eh_chefe(m):
+		return pos_casa(false, c) + Vector2(150, 70) - Vector2(0, TAM * _escala(m) * 0.42)
 	return pos_casa(not batalha._eh_ini(m), c) - Vector2(0, TAM * escala_casa(c) * 0.42)
 
 
@@ -418,7 +477,7 @@ func _desenhar_barra(bar: Control, m: Mistico) -> void:
 	if batalha.atual == m and not _formacao:
 		bar.draw_rect(Rect2(Vector2(19, 6), Vector2(92, 12)), Tema.OURO, false, 2.0)
 	if batalha.eh_reforco(m):  # o Místico do aprendiz leva o nome dele em dourado
-		var quem := String(reforco_info.get("nome", "Aprendiz"))
+		var quem := String(batalha.info_de(m).get("nome", "Aprendiz"))
 		bar.draw_string_outline(fonte, Vector2(64, 5), quem, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.9))
 		bar.draw_string(fonte, Vector2(64, 5), quem, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Tema.OURO)
 	IconesEstado.desenhar(bar, Vector2(14, 22), m, fonte)
@@ -475,13 +534,16 @@ func _mostrar_formacao() -> void:
 		painel_v.add_child(Tema.label("Reforço: %s (%s) luta com %s, nível %d. Ele age sozinho e usa as próprias cartas." % [
 			reforco_info.get("nome", "Aprendiz"), reforco_info.get("posto", ""), reforco.nome_exibido(), reforco.nivel], 15, Tema.OURO))
 	var partes: Array = []
-	for sg in batalha.sinergias_jogador:
+	var max_sg := 5  # com 7 a 9 Místicos (raid) a lista inteira empurraria os botões para fora da tela
+	for sg in batalha.sinergias_jogador.slice(0, max_sg):
 		partes.append("[color=#ffd76a]%s[/color] (%s%s)" % [sg.nome, BatalhaEstrategica.texto_sinergia(sg), ("; combo " + String(sg.combo)) if sg.has("combo") else ""])
 	var rt := RichTextLabel.new()
 	rt.bbcode_enabled = true
 	rt.fit_content = true
 	rt.custom_minimum_size = Vector2(990, 0)
 	rt.add_theme_font_size_override("normal_font_size", 14)
+	if batalha.sinergias_jogador.size() > max_sg:
+		partes.append("[color=#b8b0d8]e mais %d[/color]" % (batalha.sinergias_jogador.size() - max_sg))
 	rt.text = ("Sinergias do seu time: " + " · ".join(partes)) if not partes.is_empty() else "[color=#b8b0d8]Sem sinergia: misture Místicos de elementos que combinam (por exemplo Fogo + Vento) para ganhar bônus.[/color]"
 	painel_v.add_child(rt)
 	var h := HBoxContainer.new()
@@ -526,7 +588,7 @@ func _criatura_sob(pos: Vector2, lado: Array[Mistico]) -> Mistico:
 	for m in lado:
 		if m.caido():
 			continue
-		if pos.distance_to(_centro(m)) < 80.0:
+		if pos.distance_to(_centro(m)) < (200.0 if eh_chefe(m) else 80.0):
 			return m
 	return null
 
@@ -599,6 +661,13 @@ func comecar_luta() -> void:
 	batalha.carta_usada.connect(func(di, cid): _fila.append({"tipo": "carta", "ini": di, "id": cid}))
 	batalha.combo.connect(func(nome, e1, e2): _fila.append({"tipo": "combo", "nome": nome, "el1": e1, "el2": e2, "alvo": batalha.ultimo_alvo}))
 	batalha.rodada_mudou.connect(func(n): _fila.append({"tipo": "rodada", "n": n}))
+	batalha.reforco_entrou.connect(func(novo, antigo): _fila.append({"tipo": "entrou", "m": novo, "antigo": antigo}))
+	if batalha is BatalhaRaid:
+		var br: BatalhaRaid = batalha
+		br.especial_preparado.connect(func(nome, dir, alvo): _fila.append({"tipo": "desvio", "nome": nome, "dir": dir, "alvo": alvo}))
+		br.escudo_mudou.connect(func(v, mx): _fila.append({"tipo": "escudo", "v": v, "max": mx}))
+		br.fase_mudou.connect(func(f): _fila.append({"tipo": "fase", "f": f}))
+		_escudo_vis = [br.escudo_chefe, br.escudo_max]
 	batalha.comecar()
 	_tocar_fila()
 
@@ -678,6 +747,27 @@ func _tocar_fila() -> void:
 			"mover":
 				_colocar(ev.m, true)
 				await get_tree().create_timer(0.38).timeout
+			"entrou":
+				if not _arte.has(ev.m):
+					_hp_vis[ev.m] = [ev.m.hp, ev.m.hp_max]
+					_criar_criatura(ev.m)
+					_rotulo(ev.m, "Entrou!", Tema.OURO)
+					_montar_ordem()
+					await get_tree().create_timer(0.4).timeout
+			"escudo":
+				_escudo_vis = [ev.v, ev.max]
+				if barra_chefe:
+					barra_chefe.queue_redraw()
+			"fase":
+				_fase_vis = int(ev.f)
+				_hp_vis[raid_chefe] = [raid_chefe.hp_max, raid_chefe.hp_max]
+				_arte[raid_chefe].visible = true
+				(_arte[raid_chefe].material as ShaderMaterial).set_shader_parameter("progresso", 0.0)
+				_rotulo(raid_chefe, "FASE %d!" % _fase_vis, VERMELHO)
+				_tremer(14.0)
+				await get_tree().create_timer(0.9).timeout
+			"desvio":
+				await _desvio(ev)
 	tocando = false
 	Engine.time_scale = 1.0
 	_atualizar_painel()
@@ -686,6 +776,37 @@ func _tocar_fila() -> void:
 
 
 # ================================================================ animações
+
+## Golpe especial do chefe: abre o aviso de desvio, espera o deslize e resolve na batalha.
+func _desvio(ev: Dictionary) -> void:
+	var vel := Engine.time_scale
+	Engine.time_scale = 1.0
+	var p := PromptDesvio.new()
+	p.centro = _centro(ev.alvo) if ev.alvo and _arte.has(ev.alvo) else Vector2(400, 330)
+	p.direcao = ev.dir
+	p.nome_golpe = String(ev.nome)
+	p.janela_maior = Config.janela_maior()
+	p.auto = auto_desvio
+	camada_ui.add_child(p)
+	desvio_na_tela = true
+	var res: String = await p.resolvido
+	p.queue_free()
+	desvio_na_tela = false
+	var txt: String = {"perfeito": "Perfeito!", "parcial": "Desvio!"}.get(res, "Acertou em cheio!")
+	var l := Tema.label(txt, 64 if res == "perfeito" else 44, Tema.OURO if res == "perfeito" else (Tema.BOM if res == "parcial" else VERMELHO), true)
+	l.add_theme_constant_override("outline_size", 12)
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.size = Vector2(1280, 90)
+	l.position = Vector2(0, 200)
+	camada_ui.add_child(l)
+	create_tween().tween_property(l, "modulate:a", 0.0, 0.9).set_delay(0.6)
+	get_tree().create_timer(1.6).timeout.connect(l.queue_free)
+	(batalha as BatalhaRaid).resolver_desvio(res)
+	if res == "perfeito":  # câmera lenta curta
+		Engine.time_scale = 0.3
+		await get_tree().create_timer(0.45 * 0.3).timeout
+	Engine.time_scale = vel
 
 func _animar_dano(ev: Dictionary) -> void:
 	var alvo: Mistico = ev.alvo
@@ -1220,7 +1341,7 @@ func _montar_ordem() -> void:
 		mini_arte.animar = false
 		mini_arte.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cx.add_child(mini_arte)
-		cx.tooltip_text = "%s%s · vel %d%s" % [m.nome, m.marcas(), batalha.vel_efetiva(m), (" · de %s" % reforco_info.get("nome", "")) if batalha.eh_reforco(m) else ""]
+		cx.tooltip_text = "%s%s · vel %d%s" % [m.nome, m.marcas(), batalha.vel_efetiva(m), (" · de %s" % batalha.info_de(m).get("nome", "")) if batalha.eh_reforco(m) else ""]
 		cx.set_meta("m", m)
 		faixa_ordem.add_child(cx)
 
@@ -1391,6 +1512,14 @@ func _mostrar_fim() -> void:
 	t.scale = Vector2(0.4, 0.4)
 	create_tween().tween_property(t, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK)
 	var rec: Dictionary = modo.get("recompensas", {})
+	if batalha is BatalhaRaid:
+		var br: BatalhaRaid = batalha
+		var t2 := "Desvios perfeitos: %d · Rodadas: %d/%d" % [br.desvios_perfeitos, br.rodada, br.max_rodadas]
+		painel_v.add_child(Tema.label(("Raid vencida! " if venceu else "A fenda se fechou. ") + t2, 17, Tema.OURO if venceu else Tema.TEXTO_SUAVE))
+		var bc := Tema.botao("Continuar", func(): terminou.emit(batalha), true)
+		bc.custom_minimum_size = Vector2(220, 50)
+		painel_v.add_child(bc)
+		return
 	var txt := "Recompensas: %d Aço Negro · %d XP para cada Místico" % [int(rec.get("aco_negro", 0)), int(rec.get("xp_misticos", 0))] if venceu else "Seus Místicos precisam descansar. Tente outra formação!"
 	painel_v.add_child(Tema.label(txt, 17, Tema.OURO if venceu else Tema.TEXTO_SUAVE))
 	var b := Tema.botao("Continuar", func(): terminou.emit(batalha), true)

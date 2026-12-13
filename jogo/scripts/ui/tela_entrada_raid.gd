@@ -1,0 +1,158 @@
+class_name TelaEntradaRaid
+extends Control
+## Entrada de uma fenda de raid (H6): mostra o chefe e as estrelas, o Pergaminho de Fenda (1 grátis por dia),
+## deixa escolher os 6 Místicos e mostra os aprendizes que vão junto com os Místicos emprestados.
+
+signal entrar(uids: Array)
+signal cancelar
+
+var jogador: Jogador
+var fenda: Dictionary = {}
+var escolhidos: Array = []  # uids
+var _grade: GridContainer
+var _btn_entrar: Button
+var _contador: Label
+
+
+func _ready() -> void:
+	Dados.garantir()
+	Tema.aplicar(self)
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	size = Vector2(1280, 720)
+	var fundo := ColorRect.new()
+	fundo.color = Color(Tema.FUNDO, 0.97)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(fundo)
+	_preescolher()
+	_montar()
+
+
+func _maximo() -> int:
+	return int(Raids.dados().time_jogador)
+
+
+## Pode lutar: é seu, não está com um aprendiz e está de pé.
+func disponiveis() -> Array:
+	return jogador.estabulo.filter(func(m): return Aprendizes.com_quem(jogador, m.uid) == "" and not m.caido())
+
+
+## Começa com o time e completa com os de maior poder.
+func _preescolher() -> void:
+	escolhidos.clear()
+	var ds := disponiveis()
+	for m in jogador.time():
+		if m in ds and escolhidos.size() < _maximo():
+			escolhidos.append(m.uid)
+	ds.sort_custom(func(a, b): return a.pm() > b.pm())
+	for m in ds:
+		if escolhidos.size() >= _maximo():
+			break
+		if not m.uid in escolhidos:
+			escolhidos.append(m.uid)
+
+
+func _montar() -> void:
+	var est := int(fenda.estrelas)
+	var esq := VBoxContainer.new()
+	esq.position = Vector2(40, 24)
+	esq.custom_minimum_size = Vector2(380, 660)
+	esq.add_theme_constant_override("separation", 8)
+	add_child(esq)
+	esq.add_child(Tema.label("Fenda de raid", 30, Tema.OURO, true))
+	esq.add_child(Tema.label("★".repeat(est) + "☆".repeat(5 - est), 30, Tema.OURO))
+	var arte := ArteCriatura.new()
+	var m := Mistico.criar(String(fenda.chefe), 30, RandomNumberGenerator.new())
+	m.ajustar_sexo()
+	arte.de_mistico(m)
+	arte.custom_minimum_size = Vector2(300, 260)
+	arte.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	esq.add_child(arte)
+	esq.add_child(Tema.label("%s gigante" % Dados.especies[fenda.chefe].nome, 24, Tema.TEXTO, true))
+	var info := Raids.estrela(est)
+	var desc := Tema.label("Age %d vezes por rodada, ergue escudos em 100%%, 60%% e 30%% da vida e a cada %d rodadas solta um golpe especial: deslize para desviar!%s Limite de %d rodadas." % [
+		int(info.acoes), int(Raids.dados().especial_a_cada), " Tem 2 fases." if int(info.fases) > 1 else "", int(Raids.dados().limite_rodadas)], 14, Tema.TEXTO_SUAVE)
+	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	desc.custom_minimum_size = Vector2(380, 0)
+	esq.add_child(desc)
+	var falta := int(fenda.expira) - Raids.agora()
+	esq.add_child(Tema.label("A fenda fecha em %s." % Aprendizes.texto_tempo(maxi(0, falta)), 14, Tema.TEXTO_SUAVE))
+	var pg := Raids.pergaminhos(jogador)
+	esq.add_child(Tema.label("Pergaminhos de Fenda: %d%s" % [pg, " (inclui o grátis de hoje)" if Raids.gratis_disponivel(jogador) else ""], 16, Tema.OURO if pg > 0 else Tema.RUIM, true))
+
+	var dir := VBoxContainer.new()
+	dir.position = Vector2(450, 24)
+	dir.custom_minimum_size = Vector2(800, 660)
+	dir.add_theme_constant_override("separation", 8)
+	add_child(dir)
+	_contador = Tema.label("", 20, Tema.OURO, true)
+	dir.add_child(_contador)
+	var sc := ScrollContainer.new()
+	sc.custom_minimum_size = Vector2(800, 330)
+	dir.add_child(sc)
+	_grade = GridContainer.new()
+	_grade.columns = 3
+	_grade.add_theme_constant_override("h_separation", 8)
+	_grade.add_theme_constant_override("v_separation", 6)
+	sc.add_child(_grade)
+	dir.add_child(Tema.label("Aprendizes que vão junto", 18, Tema.OURO, true))
+	if jogador.aprendizes.is_empty():
+		dir.add_child(Tema.label("Nenhum ainda. Com aprendizes a raid fica bem mais fácil.", 14, Tema.TEXTO_SUAVE))
+	for a in jogador.aprendizes:
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 8)
+		dir.add_child(h)
+		h.add_child(TelaAprendizes.retrato(String(a.id), 40))
+		var nomes: Array = a.emprestados.map(func(uid): return jogador.buscar(uid)).filter(func(x): return x != null).map(func(x): return x.nome_exibido())
+		h.add_child(Tema.label("%s (%s): %s" % [Aprendizes.nome(a), Aprendizes.posto(a).nome, ", ".join(nomes) if not nomes.is_empty() else "sem Místicos emprestados (fica de fora)"], 14,
+			Tema.TEXTO if not nomes.is_empty() else Tema.TEXTO_SUAVE))
+	var esp := Control.new()
+	esp.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	dir.add_child(esp)
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 12)
+	dir.add_child(hb)
+	_btn_entrar = Tema.botao("Entrar na fenda (gasta 1 pergaminho)", func(): entrar.emit(escolhidos.duplicate()), true)
+	_btn_entrar.custom_minimum_size = Vector2(420, 54)
+	hb.add_child(_btn_entrar)
+	var c := Tema.botao("Agora não", func(): cancelar.emit())
+	c.custom_minimum_size = Vector2(200, 54)
+	hb.add_child(c)
+	_atualizar()
+
+
+func _atualizar() -> void:
+	for c in _grade.get_children():
+		c.queue_free()
+	var ds := disponiveis()
+	ds.sort_custom(func(a, b): return (a.uid in escolhidos) and not (b.uid in escolhidos) or ((a.uid in escolhidos) == (b.uid in escolhidos) and a.pm() > b.pm()))
+	for m in ds:
+		var sel: bool = m.uid in escolhidos
+		var b := Button.new()
+		b.toggle_mode = true
+		b.button_pressed = sel
+		b.custom_minimum_size = Vector2(258, 58)
+		b.text = "%s%s\nNv %d · PM %d" % [m.nome_exibido(), m.marcas(), m.nivel, m.pm()]
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.add_theme_font_size_override("font_size", 13)
+		b.add_theme_stylebox_override("pressed", Tema.caixa(Tema.PAINEL_2, 12, Tema.OURO, 3))
+		b.toggled.connect(func(on): alternar(m.uid, on))
+		var mini := ArteCriatura.new()
+		mini.de_mistico(m)
+		mini.animar = false
+		mini.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		mini.size = Vector2(50, 50)
+		mini.position = Vector2(200, 4)
+		b.add_child(mini)
+		_grade.add_child(b)
+	_contador.text = "Seu time na raid: %d/%d Místicos" % [escolhidos.size(), _maximo()]
+	_btn_entrar.disabled = escolhidos.is_empty() or Raids.pergaminhos(jogador) <= 0
+	if Raids.pergaminhos(jogador) <= 0:
+		_btn_entrar.text = "Sem Pergaminho de Fenda (amanhã tem 1 grátis)"
+
+
+func alternar(uid: String, on: bool) -> void:
+	if on and not uid in escolhidos and escolhidos.size() < _maximo():
+		escolhidos.append(uid)
+	elif not on:
+		escolhidos.erase(uid)
+	_atualizar.call_deferred()

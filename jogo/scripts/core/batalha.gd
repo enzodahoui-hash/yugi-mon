@@ -21,7 +21,7 @@ signal hp_mudou(alvo_inimigo: bool, valor: int, hp_restante: int, hp_max: int)
 ## Golpe de apoio (sem dano) ou proteção: a tela mostra a aura em quem usou.
 signal golpe_suporte(atac: Mistico, g: Dictionary)
 
-enum Estado { AGUARDANDO_JOGADOR, TROCA_OBRIGATORIA, CAPTURA, CAPTURADO, FUGIU, DERROTA, VITORIA }
+enum Estado { AGUARDANDO_JOGADOR, TROCA_OBRIGATORIA, CAPTURA, CAPTURADO, FUGIU, DERROTA, VITORIA, AGUARDANDO_DESVIO }
 
 var time: Array[Mistico] = []
 var ativo := 0
@@ -727,6 +727,9 @@ func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: boo
 		alvo.buffs.escudo.valor = int(alvo.buffs.escudo.valor) - absorvido
 		if int(alvo.buffs.escudo.valor) <= 0:
 			alvo.buffs.erase("escudo")
+	var extra := _absorver(alvo, dano)
+	dano -= extra
+	absorvido += extra
 	if guiada and not _eh_ini(alvo):
 		dano = clampi(dano, 0, alvo.hp - 1)
 	alvo.hp = maxi(0, alvo.hp - dano)
@@ -768,6 +771,11 @@ func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: boo
 			ultimo_golpe = ug
 			_emitir("%s devolveu %d de dano a %s!" % [alvo.nome, volta, atac.nome], "bom" if not _eh_ini(alvo) else "ruim")
 	return dano
+
+
+## Escudo extra que absorve dano antes da vida (o escudo do chefe da raid). Retorna quanto absorveu.
+func _absorver(_alvo: Mistico, _dano: int) -> int:
+	return 0
 
 
 ## Bônus de dano da expansão: estados do alvo (encharcado, marcado, bonus_se), carga elétrica,

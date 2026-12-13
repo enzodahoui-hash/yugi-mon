@@ -70,9 +70,16 @@ var passivas: Array = []
 ## Aprendiz de reforço (H5): o Místico dele fica do lado do jogador, mas a IA joga por ele,
 ## com as cartas do aprendiz e sem gastar a mana, o medidor nem as cartas do jogador.
 var reforcos: Array[Mistico] = []
-var reforco_info: Dictionary = {}
+var reforco_info: Dictionary = {}  # o último aprendiz posto (a Arena só leva um)
 var cartas_reforco := 0
-var _reforco_ultima_carta := -99  # a 1ª carta sai já na 1ª vez dele
+var _info_reforco := {}  # Mistico -> info do aprendiz dele
+var _ultima_carta := {}  # id do aprendiz -> rodada da última carta (a 1ª sai já na 1ª vez dele)
+## Reservas dos aprendizes (raids): Místico em campo -> os próximos que entram quando ele cair.
+var _reservas := {}
+var _supremo_aprendiz := {}  # id do aprendiz -> já usou o Supremo nesta raid
+## id do aprendiz -> uid do Místico que ele mais usou nesta batalha (para o favorito).
+var usado_por := {}
+signal reforco_entrou(novo: Mistico, antigo: Mistico)
 
 
 func _init(p_time: Array[Mistico], p_inimigos: Array[Mistico], p_modo: Dictionary = {}, semente := -1, p_deck: Array = [], p_deck_ini: Array = []) -> void:
@@ -98,9 +105,13 @@ func _init(p_time: Array[Mistico], p_inimigos: Array[Mistico], p_modo: Dictionar
 
 
 ## Põe o Místico do aprendiz no time (antes da formação). info: Aprendizes.info_batalha().
-func adicionar_reforco(m: Mistico, info: Dictionary) -> void:
+## `reserva`: os outros Místicos do mesmo aprendiz, que entram (na mesma casa) quando este cair.
+func adicionar_reforco(m: Mistico, info: Dictionary, reserva: Array = []) -> void:
 	reforcos.append(m)
 	reforco_info = info
+	_info_reforco[m] = info
+	_reservas[m] = reserva.duplicate()
+	usado_por[String(info.get("id", ""))] = m.uid
 	time.append(m)
 	formacao_padrao(time)
 	sinergias_jogador = sinergias_de(time)
@@ -109,6 +120,28 @@ func adicionar_reforco(m: Mistico, info: Dictionary) -> void:
 
 func eh_reforco(m: Mistico) -> bool:
 	return m in reforcos
+
+
+func info_de(m: Mistico) -> Dictionary:
+	return _info_reforco.get(m, {})
+
+
+## Aprendiz com o Místico caído e reserva: o próximo entra na mesma casa.
+func _trocar_reforcos_caidos() -> void:
+	for m in reforcos.duplicate():
+		if not m.caido() or (_reservas.get(m, []) as Array).is_empty():
+			continue
+		var novo: Mistico = _reservas[m].pop_front()
+		var info: Dictionary = _info_reforco[m]
+		reforcos.append(novo)
+		_info_reforco[novo] = info
+		_reservas[novo] = _reservas[m]
+		_reservas.erase(m)
+		time.append(novo)
+		casa[novo] = casa[m]
+		usado_por[String(info.get("id", ""))] = novo.uid
+		_emitir("%s chama %s para a luta!" % [String(info.get("nome", "Aprendiz")), novo.nome], "bom")
+		reforco_entrou.emit(novo, m)
 
 
 ## Os Místicos do próprio jogador (sem o reforço).
@@ -541,15 +574,22 @@ func _nova_rodada() -> void:
 		var va := vel_efetiva(a) + (1000 if a.buffs.has("primeiro") else 0)
 		var vb := vel_efetiva(b) + (1000 if b.buffs.has("primeiro") else 0)
 		return va > vb if va != vb else sorteio[a] > sorteio[b])
+	_ajustar_ordem()
 	ordem_rodada = ordem.duplicate()
 	rodada_mudou.emit(rodada)
 	_emitir("— Rodada %d —" % rodada, "sistema")
 	_proxima_vez()
 
 
+## Gancho para a raid (o chefe age várias vezes na rodada).
+func _ajustar_ordem() -> void:
+	pass
+
+
 ## Passa a vez para o próximo vivo. A IA age sozinha; o jogador recebe AGUARDANDO_JOGADOR.
 func _proxima_vez() -> void:
 	while true:
+		_trocar_reforcos_caidos()
 		if _verificar():
 			return
 		if ordem.is_empty():
@@ -571,6 +611,8 @@ func _proxima_vez() -> void:
 			continue
 		if _eh_ini(m):
 			_acao_ia(m, false)
+			if estado == Estado.AGUARDANDO_DESVIO:  # raid: o chefe prepara o golpe especial
+				return
 			continue
 		ativo = time.find(m)
 		_mudar_estado(Estado.AGUARDANDO_JOGADOR)
@@ -722,9 +764,11 @@ func _efeito_carta_ia(c: Dictionary, m: Mistico, alvo: Mistico, do_jogador: bool
 ## Carta do aprendiz de reforço: 1 a cada `carta_a_cada` rodadas, do deck dele. Iniciante e Aprendiz
 ## pegam qualquer carta; de Adepto em diante escolhe uma que ajuda agora, de preferência do elemento.
 func _carta_reforco(m: Mistico) -> void:
-	if not modo.get("cartas", true) or reforco_info.is_empty():
+	var info := info_de(m)
+	if not modo.get("cartas", true) or info.is_empty():
 		return
-	if rodada - _reforco_ultima_carta < maxi(1, int(reforco_info.get("carta_a_cada", 3))):
+	var aid := String(info.get("id", info.get("nome", "")))
+	if rodada - int(_ultima_carta.get(aid, -99)) < maxi(1, int(info.get("carta_a_cada", 3))):
 		return
 	var alvos := vivos(inimigos)
 	if alvos.is_empty():
@@ -733,11 +777,22 @@ func _carta_reforco(m: Mistico) -> void:
 	for a in alvos:
 		if a.hp < alvo.hp:
 			alvo = a
-	var deck_r: Array = reforco_info.get("deck", []).filter(func(id): return Dados.cartas.has(id) and String(Dados.cartas[id].get("efeito", "")) not in ["prisao", "supremo"])
+	# posto Mago: 1 Golpe Supremo de carta por raid, do elemento dele
+	if modo.get("raid", false) and info.get("supremo_raid", false) and not _supremo_aprendiz.has(aid):
+		var sid := "supremo_" + String(info.get("elemento", ""))
+		if Dados.cartas.has(sid):
+			_supremo_aprendiz[aid] = true
+			_ultima_carta[aid] = rodada
+			cartas_reforco += 1
+			carta_usada.emit(false, sid)
+			_emitir("%s (aprendiz) usa o Golpe Supremo %s!" % [String(info.get("nome", "Aprendiz")), Dados.cartas[sid].nome], "bom")
+			_efeito_carta_ia(Dados.cartas[sid], m, alvo, true)
+			return
+	var deck_r: Array = info.get("deck", []).filter(func(id): return Dados.cartas.has(id) and String(Dados.cartas[id].get("efeito", "")) not in ["prisao", "supremo"])
 	if deck_r.is_empty():
 		return
 	var cid := ""
-	if reforco_info.get("escolhe_melhor", false):
+	if info.get("escolhe_melhor", false):
 		for id in deck_r:
 			var c: Dictionary = Dados.cartas[id]
 			if not _quer_usar(c, m):
@@ -748,11 +803,11 @@ func _carta_reforco(m: Mistico) -> void:
 		cid = deck_r[rng.randi_range(0, deck_r.size() - 1)]
 	if cid == "":
 		return
-	_reforco_ultima_carta = rodada
+	_ultima_carta[aid] = rodada
 	cartas_reforco += 1
 	var carta_r: Dictionary = Dados.cartas[cid]
 	carta_usada.emit(false, cid)
-	_emitir("%s (aprendiz) usa a carta %s!" % [String(reforco_info.get("nome", "Aprendiz")), carta_r.nome], "bom")
+	_emitir("%s (aprendiz) usa a carta %s!" % [String(info.get("nome", "Aprendiz")), carta_r.nome], "bom")
 	_efeito_carta_ia(carta_r, m, alvo, true)
 
 
