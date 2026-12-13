@@ -79,7 +79,7 @@ LINHAS = [
          "Nasce de ovos enterrados em areia quente de vulcão."),
         ("rubrossauro", "Rubrossauro", ["fogo", "pedra"], "rara",
          "a strong theropod dinosaur with rust-red skin, a dark charcoal back, cream wavy stripes on legs and tail, two short horns, "
-         "short clawed arms, powerful legs, long tail, standing ready to charge",
+         "short clawed arms, powerful legs, long tail, the first small dark rock plates starting along the spine with tiny ember tips, standing ready to charge",
          "Caçador dos desertos de cinza; sua mordida quebra rocha."),
         ("rubroclavo", "Rubroclavo", ["fogo", "pedra"], "epica",
          "a large armored theropod dinosaur with rust-red skin and cream wavy stripes, a thick charcoal rock shell on the back with small flames, "
@@ -206,7 +206,7 @@ LINHAS = [
          "a medium hummingbird with emerald and sky-blue feathers, long sharp beak, wings trailing two small wind swirls, forked tail, agile pose",
          "Deixa pequenos redemoinhos por onde passa."),
         ("colibrelio", "Colibrélio", ["vento", "fogo"], "rara",
-         "a large radiant hummingbird with sunset-colored feathers (gold, orange, violet), long glowing beak like a needle of light, a long double tail streamer, wings with a sun-like sheen",
+         "a large radiant hummingbird keeping the emerald-green back and sky-blue chest of the previous stage, now with golden sunrise tips on the wing and tail feathers, a small flame-shaped crest, a long beak with a glowing golden tip, a long double tail streamer",
          "Dizem que carrega o primeiro raio de sol de cada manhã."),
     ]),
     ("vento", "morcego", [
