@@ -1,0 +1,151 @@
+class_name AnimGolpes
+extends RefCounted
+## Animações próprias da expansão de golpes (H3), em cima dos efeitos de EfeitosBatalha:
+## um motivo para cada golpe de lendária (e a Página Final do Grimórix), a faixa com o nome das
+## assinaturas e lendárias e a aura dos golpes de apoio. As telas chamam só com efeitos completos.
+
+const COR_REINO := {"fogo": "#ff6a2e", "agua": "#3fa6ff", "floresta": "#58c94a", "pedra": "#b08a5a",
+	"vento": "#bfe8ff", "neve": "#e8f6ff", "pantano": "#9a5cc8"}
+
+
+## Faixa com o nome do golpe no meio da tela (assinaturas e lendárias).
+static func faixa_nome(pai: Node, nome: String, cor: Color, lendario := false) -> void:
+	var l := Tema.label(nome, 40 if lendario else 30, cor.lightened(0.45), true)
+	l.add_theme_constant_override("outline_size", 10)
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.size = Vector2(1280, 60)
+	l.position = Vector2(-80, 62)  # no alto, entre os painéis, sem cobrir o número do dano
+	l.modulate.a = 0.0
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pai.add_child(l)
+	var tw := l.create_tween()
+	tw.set_parallel()
+	tw.tween_property(l, "position:x", 0.0, 0.25).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_property(l, "modulate:a", 1.0, 0.2)
+	tw.chain().tween_interval(0.9)
+	tw.chain().tween_property(l, "modulate:a", 0.0, 0.3)
+	tw.chain().tween_callback(l.queue_free)
+
+
+## Golpe de apoio: aura subindo e anel no chão de quem usou.
+static func apoio(pai: Node, centro: Vector2, base: Vector2, el: String) -> void:
+	var cor := Tema.cor_elemento(el if el != "neutro" else "vento")
+	EfeitosBatalha.aura(pai, base, centro, el if el != "neutro" else "vento", 0.7)
+	EfeitosBatalha.anel(pai, base, Color(cor, 0.9), 110.0, 0.6, 0.32, 5.0)
+	EfeitosBatalha.particulas(pai, base, {"m": "brilho", "qtd": 24, "vida": 0.9, "dir": Vector2.UP, "abertura": 25.0,
+		"vel": [120, 260], "raio": 50.0, "escala": [0.12, 0.3], "add": true, "cores": [Color.WHITE, cor, Color(cor, 0)]})
+
+
+## Motivo de cada golpe de lendária. Devolve quanto tempo esperar antes do impacto.
+static func motivo(pai: Node, gid: String, c_atac: Vector2, c_alvo: Vector2, base_alvo: Vector2, el: String) -> float:
+	var cor := Tema.cor_elemento(el if el != "neutro" else "vento")
+	match gid:
+		"garra_constelada":  # garra dourada: 5 arranhões rápidos em X
+			for i in 5:
+				var ang := (PI / 4.0) * (1 if i % 2 == 0 else -1)
+				var d := Vector2(cos(ang), sin(ang)) * 90.0
+				var p0 := c_alvo + Vector2(-30 + i * 15, -20)
+				pai.get_tree().create_timer(i * 0.09).timeout.connect(func():
+					var _f := func(c: Control, t: float):
+						var col := Color("#ffd84d")
+						col.a = 1.0 - t
+						c.draw_line(p0 - d, p0 - d + d * 2.0 * minf(1.0, t * 3.0), col, 7.0 * (1.0 - t * 0.5))
+					EfeitosBatalha.desenho(pai, _f, 0.35))
+			EfeitosBatalha.particulas(pai, c_atac, {"m": "brilho", "qtd": 18, "vida": 0.6, "raio": 60.0, "vel": [20, 80],
+				"escala": [0.1, 0.25], "add": true, "cores": [Color("#fff6b0"), Color("#ffd84d"), Color(1, 0.8, 0.2, 0)]})
+			return 0.55
+		"grito_racha_montanhas":  # anéis de som saindo do bico e rachaduras no chão
+			for i in 4:
+				pai.get_tree().create_timer(i * 0.12).timeout.connect(func():
+					EfeitosBatalha.anel(pai, c_atac, Color(cor.lightened(0.4), 0.85), 260.0, 0.45, 0.8, 6.0))
+			EfeitosBatalha.particulas(pai, base_alvo, {"m": "lasca", "qtd": 26, "vida": 1.0, "dir": Vector2.UP, "abertura": 50.0,
+				"vel": [300, 700], "grav": Vector2(0, 1300), "escala": [0.3, 0.6], "cores": [Color("#b08a5a"), Color("#5a4630")]})
+			return 0.5
+		"canto_sob_o_gelo":  # notas de luz azul e cristais subindo
+			EfeitosBatalha.particulas(pai, c_atac, {"m": "brilho", "qtd": 30, "vida": 1.1, "dir": Vector2.UP, "abertura": 70.0,
+				"vel": [80, 220], "raio": 70.0, "escala": [0.15, 0.35], "add": true, "cores": [Color("#e8fbff"), Color("#5fc0ff"), Color(0.3, 0.6, 1, 0)]})
+			EfeitosBatalha.particulas(pai, base_alvo, {"tex": "cristal", "qtd": 16, "vida": 0.9, "dir": Vector2.UP, "abertura": 20.0,
+				"vel": [200, 420], "caixa": Vector2(160, 10), "cores": [Color("#e8fbff"), Color("#8fe3ff")]})
+			return 0.6
+		"sete_reinos", "pagina_final":  # sete raios, um de cada reino, que viram um feixe branco
+			var i := 0
+			for e in COR_REINO:
+				var ce := Color(String(COR_REINO[e]))
+				var origem := c_atac + Vector2(0, -40).rotated(i * TAU / 7.0)
+				pai.get_tree().create_timer(i * 0.07).timeout.connect(func():
+					var _f := func(c: Control, t: float):
+						var col := ce
+						col.a = 1.0 - t
+						c.draw_line(origem, origem.lerp(c_alvo, minf(1.0, t * 2.5)), col, 9.0)
+					EfeitosBatalha.desenho(pai, _f, 0.45))
+				i += 1
+			pai.get_tree().create_timer(0.55).timeout.connect(func():
+				EfeitosBatalha.luz(pai, "risco", c_atac.lerp(c_alvo, 0.5), Color(1, 1, 1, 0.95), 600, 1100, 0.5, true))
+			return 0.75
+		"punho_invicto":  # quatro punhos de elementos diferentes
+			var ordem := ["fogo", "pedra", "neve", "vento"]
+			for k in 4:
+				var ek: String = ordem[k]
+				pai.get_tree().create_timer(k * 0.12).timeout.connect(func():
+					EfeitosBatalha.clarao(pai, c_alvo + Vector2(randf_range(-30, 30), randf_range(-30, 30)), Tema.cor_elemento(ek), 70.0, 0.25))
+			return 0.5
+		"mare_da_lua_cheia":  # lua cheia atrás da arena e gotas de luz prateada
+			EfeitosBatalha.luz(pai, "brilho", Vector2(640, 120), Color("#f2f4ff"), 120, 320, 1.4, true)
+			EfeitosBatalha.particulas(pai, Vector2(640, -20), {"m": "brilho", "qtd": 40, "vida": 1.2, "dir": Vector2.DOWN, "abertura": 20.0,
+				"vel": [260, 480], "caixa": Vector2(560, 10), "escala": [0.08, 0.2], "add": true, "cores": [Color.WHITE, Color("#cfd8ff"), Color(0.8, 0.85, 1, 0)]})
+			return 0.6
+		"estouro_de_trovao":  # o touro atravessa a tela com raios atrás
+			var faixa := EfeitosBatalha.luz(pai, "risco", Vector2(-100, c_alvo.y), Color("#fff27a"), 900, 1300, 0.5, true, 0.0, 0.3)
+			faixa.create_tween().tween_property(faixa, "position:x", 1400.0, 0.4)
+			for k in 3:
+				EfeitosBatalha.luz(pai, "risco", Vector2(300 + k * 300, 200), Color("#fff6b0"), 400, 600, 0.3, true).rotation = PI / 2
+			return 0.45
+		"floresta_desperta":  # raízes prendem o alvo e frutos de luz
+			for k in 5:
+				EfeitosBatalha.luz(pai, "risco", base_alvo + Vector2(-60 + k * 30, -40), Color("#58c94a"), 60, 200, 0.6, false).rotation = PI / 2 + randf_range(-0.4, 0.4)
+			EfeitosBatalha.particulas(pai, c_atac, {"m": "brilho", "qtd": 14, "vida": 0.9, "raio": 60.0, "vel": [30, 90],
+				"escala": [0.15, 0.3], "add": true, "cores": [Color("#fff6b0"), Color("#ffb347"), Color(1, 0.6, 0.2, 0)]})
+			return 0.55
+		"olhos_da_nevoa":  # névoa e olhos que se abrem como lanternas
+			EfeitosBatalha.particulas(pai, Vector2(640, 420), {"m": "fumaca", "qtd": 30, "vida": 1.4, "caixa": Vector2(620, 120),
+				"vel": [10, 40], "escala": [1.0, 2.0], "cores": [Color(0.8, 0.75, 0.9, 0.0), Color(0.8, 0.75, 0.9, 0.45), Color(0.8, 0.75, 0.9, 0)]})
+			for k in 2:
+				EfeitosBatalha.luz(pai, "brilho", c_atac + Vector2(-26 + k * 52, -20), Color("#ffe14d"), 10, 90, 0.8, true)
+			return 0.6
+		"areia_do_tempo":  # ampulheta: areia dourada em espiral e tela sépia
+			var sepia := ColorRect.new()
+			sepia.color = Color(0.45, 0.32, 0.12, 0.0)
+			sepia.size = Vector2(1280, 720)
+			sepia.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			pai.add_child(sepia)
+			var tw := sepia.create_tween()
+			tw.tween_property(sepia, "color:a", 0.35, 0.2)
+			tw.tween_interval(0.6)
+			tw.tween_property(sepia, "color:a", 0.0, 0.3)
+			tw.tween_callback(sepia.queue_free)
+			EfeitosBatalha.particulas(pai, c_alvo, {"m": "brilho", "qtd": 50, "vida": 1.0, "raio": 120.0, "vel": [10, 30],
+				"tangencial": [200, 300], "radial": [-120, -80], "escala": [0.08, 0.18], "add": true, "cores": [Color("#ffe7a0"), Color("#d9a54a"), Color(0.8, 0.6, 0.2, 0)]})
+			return 0.7
+		"uivo_das_estrelas":  # céu noturno e estrelas cadentes
+			for k in 4:
+				var de := Vector2(c_alvo.x - 300 + k * 60, -30)
+				pai.get_tree().create_timer(k * 0.1).timeout.connect(func():
+					EfeitosBatalha.projetil(pai, de, c_alvo, "neve", 1.2))
+			return 0.55
+		"fogo_fatuo_guardiao":  # anel de chamas azuis em volta do alvo
+			var azul := Color("#5fb8ff")
+			EfeitosBatalha.particulas(pai, c_alvo, {"m": "brilho", "qtd": 40, "vida": 0.9, "raio": 90.0, "vel": [5, 20],
+				"tangencial": [260, 340], "escala": [0.15, 0.3], "add": true, "cores": [Color.WHITE, azul, Color(azul, 0)]})
+			EfeitosBatalha.anel(pai, base_alvo, azul, 120.0, 0.7, 0.35, 8.0)
+			return 0.55
+		"ciclo_eterno":  # sete pequenos golpes em roda
+			var j := 0
+			for e in COR_REINO:
+				var ce2 := Color(String(COR_REINO[e]))
+				var p := c_alvo + Vector2(70, 0).rotated(j * TAU / 7.0)
+				pai.get_tree().create_timer(j * 0.06).timeout.connect(func(): EfeitosBatalha.clarao(pai, p, ce2, 40.0, 0.3))
+				j += 1
+			return 0.55
+	EfeitosBatalha.clarao(pai, c_alvo, cor, 80.0, 0.3)
+	return 0.3

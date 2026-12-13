@@ -60,7 +60,11 @@ func _simular(deck_sim: Array, rotulo: String, variados := false) -> void:
 	for i in n:
 		var time: Array[Mistico] = []
 		var escolhidos := ids.duplicate()
-		escolhidos.shuffle()
+		for x in range(escolhidos.size() - 1, 0, -1):  # embaralha com o rng da simulação (resultado repetível)
+			var y := rng.randi_range(0, x)
+			var tmp = escolhidos[x]
+			escolhidos[x] = escolhidos[y]
+			escolhidos[y] = tmp
 		for k in 3:
 			time.append(Mistico.criar(escolhidos[k], 20 if variados else 12, rng))
 			if variados:
@@ -83,7 +87,7 @@ func _simular(deck_sim: Array, rotulo: String, variados := false) -> void:
 					var a := b.mistico_ativo()
 					var melhor := -1
 					for gi in a.golpes.size():
-						if not b.golpe_pronto(a, a.golpes[gi]):
+						if not b.golpe_usavel(a, a.golpes[gi], ini):
 							continue
 						if melhor < 0 or Dados.multiplicador(Dados.golpes[a.golpes[gi]].elemento, ini.elementos) > Dados.multiplicador(Dados.golpes[a.golpes[melhor]].elemento, ini.elementos):
 							melhor = gi

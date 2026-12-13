@@ -11,6 +11,8 @@ static var golpes: Dictionary = {}
 static var aprende: Dictionary = {}
 static var aceita: Dictionary = {}
 static var tipos_golpe: Dictionary = {}
+## Estados de batalha (nome, texto, cor, ícone, se é ruim) — golpes.json → estados.
+static var estados: Dictionary = {}
 static var cartas: Dictionary = {}
 static var config_cartas: Dictionary = {}
 static var mineracao: Dictionary = {}
@@ -51,14 +53,32 @@ static func carregar() -> void:
 		aprende = gj.get("aprende", {})
 		aceita = gj.get("aceita", {})
 		tipos_golpe = gj.get("tipos", {})
+		estados = gj.get("estados", {})
 	# um Pergaminho para cada golpe (ensina o golpe a quem aceita o elemento)
 	for gid in golpes:
 		var g: Dictionary = golpes[gid]
+		if g.get("exclusivo", false):  # assinaturas e golpes de lendária não viram Pergaminho
+			continue
 		itens["pergaminho_" + gid] = {"nome": "Pergaminho: %s" % g.nome,
 			"raridade": "epica" if g.get("faixa", "") == "forte" else "rara", "uso": "ensinar", "golpe": gid,
 			"texto": "Ensina %s (%s, poder %d) a um Místico que aceite %s." % [g.nome, nome_elemento(g.elemento), int(g.poder), nome_elemento(g.elemento)]}
 	progressao = _ler_json("res://data/progressao.json")
 	reinos = _ler_json("res://data/reinos.json")
+
+
+## Nome de um estado ou efeito de batalha para os textos.
+static func nome_estado(id: String) -> String:
+	garantir()
+	if estados.has(id):
+		return String(estados[id].nome)
+	return {"escudo": "um escudo", "critico": "chance de crítico", "revide": "postura de contra-ataque",
+		"protegido": "proteção total", "embalo": "embalo"}.get(id, id)
+
+
+## Estado negativo? (a Muda de Casca e o Ciclo Eterno tiram)
+static func estado_ruim(id: String) -> bool:
+	garantir()
+	return bool(estados.get(id, {}).get("ruim", false))
 
 
 static func _ler_json(caminho: String) -> Dictionary:

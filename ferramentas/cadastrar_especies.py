@@ -99,6 +99,17 @@ def status(eid, f, perfis):
     return st
 
 
+def _exclusivos_lendarios():
+    """Golpe exclusivo de cada lendária (docs/briefings/golpes-lendarios.json) e a Página Final do Grimórix."""
+    arq = os.path.join(RAIZ, "docs", "briefings", "golpes-lendarios.json")
+    r = {g["dono"]: gid for gid, g in json.load(io.open(arq, encoding="utf-8"))["golpes"].items()}
+    r["grimorix"] = "pagina_final"
+    return r
+
+
+EXCLUSIVO_LENDARIO = _exclusivos_lendarios()
+
+
 def golpes_iniciais(f):
     els = [e for e in f["elementos"] if e != "neutro"]
     classe = f.get("classe", "")
@@ -137,6 +148,8 @@ def main():
         e = {"nome": f["nome"], "elementos": f["elementos"], "raridade": f["raridade"]}
         e.update(st)
         e["golpes"] = golpes_iniciais(f)
+        if eid in EXCLUSIVO_LENDARIO:  # a lendária já vem com o golpe só dela (H3)
+            e["golpes"] = [e["golpes"][0], EXCLUSIVO_LENDARIO[eid]]
         if f.get("evolui_para"):
             prox = f["evolui_para"]
             formas = len(f["linha"])

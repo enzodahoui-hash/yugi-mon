@@ -308,7 +308,10 @@ func vel_efetiva(m: Mistico) -> int:
 	var meu: Dictionary = _bonus[_eh_ini(m)]
 	var deles: Dictionary = _bonus[not _eh_ini(m)]
 	var vc := float(clima_info(clima).get("vel", 0.0)) if clima != "" else 0.0
-	return roundi(m.vel * (1.0 + float(meu.get("vel", 0.0)) - float(deles.get("vel_inimigo", 0.0)) + vc))
+	# estados: Dança Dracônica/Corrida (+), Lento, Encharcado (−10%), Enraizado (−20%)
+	var ve := float(m.buffs.get("buff_vel", {}).get("valor", 0.0)) - float(m.buffs.get("lento", {}).get("valor", 0.0))
+	ve -= (0.1 if m.buffs.has("encharcado") else 0.0) + (0.2 if m.buffs.has("enraizado") else 0.0)
+	return roundi(m.vel * maxf(0.2, 1.0 + float(meu.get("vel", 0.0)) - float(deles.get("vel_inimigo", 0.0)) + vc + ve))
 
 
 ## Formação inicial: um por coluna na linha do meio; depois preenche as outras linhas.
@@ -354,6 +357,19 @@ func eh_corpo(gid: String) -> bool:
 
 ## Alvos que o golpe alcança: corpo a corpo só a coluna ocupada mais à frente.
 func alvos_validos(atac: Mistico, gid: String) -> Array[Mistico]:
+	var r := _alvos_alcance(atac, gid)
+	var g: Dictionary = Dados.golpes.get(gid, {})
+	if g.has("so_alvo_fraco"):  # Golpe Final: só em quem está abaixo do limite de HP
+		r = r.filter(func(m: Mistico) -> bool: return float(m.hp) <= float(m.hp_max) * float(g.so_alvo_fraco))
+	if atac.buffs.has("provocado"):  # Provocado: só ataca quem o provocou (se alcançar)
+		var por = atac.buffs.provocado.get("por")
+		if por is Mistico and por in r:
+			var so: Array[Mistico] = [por]
+			return so
+	return r
+
+
+func _alvos_alcance(atac: Mistico, gid: String) -> Array[Mistico]:
 	var ops := vivos(oponentes(atac))
 	if not eh_corpo(gid) or ops.is_empty():
 		return ops
@@ -443,6 +459,7 @@ func _nova_rodada() -> void:
 		return
 	rodada += 1
 	turno = rodada
+	_fotografar(time + inimigos)
 	if rodada > 1:
 		if _efeitos_de_turno():
 			return
@@ -518,8 +535,10 @@ func jogador_golpe_em(indice: int, alvo: Mistico) -> bool:
 	var gid: String = a.golpes[indice]
 	if a.buffs.has("carga"):
 		gid = String(a.buffs.carga.golpe)
-	elif not golpe_pronto(a, gid):
-		return false
+	elif not golpe_usavel(a, gid):
+		if not sem_golpe_usavel(a):
+			return false
+		gid = GOLPE_IMPROVISO
 	if not alvo in alvos_validos(a, gid):
 		return false
 	_usar_golpe(a, alvo, gid, true)
@@ -601,11 +620,11 @@ func _ia_carta(m: Mistico, do_jogador: bool) -> void:
 	if carta_ini == "" or carta_ini_usada:
 		return
 	var c: Dictionary = Dados.cartas.get(carta_ini, {})
-	if c.is_empty() or mana_ini < int(c.custo) or not _quer_usar(c, m):
+	if c.is_empty() or mana_ini < custo_carta(c, true) or not _quer_usar(c, m):
 		return
 	if String(c.efeito) == "supremo" and supremo_ini_usado:
 		return
-	mana_ini -= int(c.custo)
+	mana_ini -= custo_carta(c, true)
 	carta_ini_usada = true
 	var cid := carta_ini
 	carta_ini = ""
@@ -647,6 +666,9 @@ func jogador_mover(para: Vector2i) -> bool:
 	var de: Vector2i = casa[atual]
 	if de == para:
 		return false
+	if atual.buffs.has("enraizado"):
+		_emitir("%s está enraizado e não pode sair do lugar!" % atual.nome, "ruim")
+		return false
 	var outro := quem_esta(time, para)
 	casa[atual] = para
 	moveu.emit(atual, de, para)
@@ -681,16 +703,22 @@ func _acao_ia(m: Mistico, do_jogador: bool) -> void:
 		return
 	var opcoes: Array = []
 	for gid in m.golpes:
-		if not golpe_pronto(m, gid):
+		if not golpe_usavel(m, gid):
 			continue
 		var g: Dictionary = Dados.golpes[gid]
 		for alvo in alvos_validos(m, gid):
 			var d := float(dano_estimado(m, alvo, gid)) * float(g.get("precisao", 1.0)) * (0.6 if g.get("carga", false) else 1.0)
-			if d >= alvo.hp:
+			if d >= alvo.hp and int(g.poder) > 0:
 				d *= 1.5
+			d = valor_ia(m, alvo, gid, d)
+			if d < 0.0:
+				continue
 			if not combo_possivel(m, alvo, gid).is_empty():
 				d *= 1.25
 			opcoes.append({"g": gid, "a": alvo, "v": d})
+	if opcoes.is_empty() and sem_golpe_usavel(m):
+		for alvo in alvos_validos(m, GOLPE_IMPROVISO):
+			opcoes.append({"g": GOLPE_IMPROVISO, "a": alvo, "v": 1.0})
 	if opcoes.is_empty():
 		_emitir("%s não alcança ninguém e espera." % m.nome, "info")
 		return
@@ -699,6 +727,37 @@ func _acao_ia(m: Mistico, do_jogador: bool) -> void:
 	if opcoes.size() > 1 and rng.randf() < 0.2:
 		escolha = opcoes[1]
 	_usar_golpe(m, escolha.a, escolha.g, do_jogador)
+
+
+## Expansão de golpes: time, oponentes, clima e troca de lugar na grade.
+func _aliados(m: Mistico, com_caidos := false) -> Array[Mistico]:
+	return lado_de(m).duplicate() if com_caidos else vivos(lado_de(m))
+
+
+func _oponentes_em_campo(m: Mistico) -> Array[Mistico]:
+	return vivos(oponentes(m))
+
+
+func _golpe_clima(id: String, rodadas: int) -> void:
+	mudar_clima(id, rodadas)
+
+
+## Troca Rápida: depois do golpe, troca de casa com o aliado de pé mais atrás.
+func _troca_rapida(atac: Mistico) -> void:
+	if atac.caido():
+		return
+	var outro: Mistico = null
+	for a in vivos(lado_de(atac)):
+		if a != atac and (outro == null or casa[a].x > casa[outro].x):
+			outro = a
+	if outro == null:
+		return
+	var de: Vector2i = casa[atac]
+	casa[atac] = casa[outro]
+	casa[outro] = de
+	moveu.emit(atac, de, casa[atac])
+	moveu.emit(outro, casa[atac], de)
+	_emitir("%s trocou de lugar com %s." % [atac.nome, outro.nome], "info")
 
 
 func _melhor_alvo(m: Mistico, gid: String, alvos: Array[Mistico]) -> Mistico:
@@ -716,15 +775,7 @@ func _efeitos_de_turno() -> bool:
 	for m in time + inimigos:
 		if m.caido():
 			continue
-		for k in ["queimadura", "veneno"]:
-			if m.buffs.has(k):
-				var d := maxi(1, roundi(m.hp_max * float(m.buffs[k].valor)))
-				m.hp = maxi(0, m.hp - d)
-				ultimo_golpe = {"tique": true}
-				ultimo_alvo = m
-				golpe_elemento.emit("fogo" if k == "queimadura" else "pantano", _eh_ini(m))
-				golpe_acertou.emit(_eh_ini(m), d, 1.0, m.hp, m.hp_max)
-				_emitir("%s %s e perdeu %d HP." % [m.nome, "queima" if k == "queimadura" else "sofre com o veneno", d], "bom" if _eh_ini(m) else "ruim")
+		_tique_estados(m)
 		var cura := float(_bonus[_eh_ini(m)].get("cura_turno", 0.0))
 		if cura > 0.0 and not m.caido() and m.hp < m.hp_max:
 			_curar(m, maxi(1, roundi(m.hp_max * cura)), "Sinergia: %s" % m.nome)

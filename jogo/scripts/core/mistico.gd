@@ -135,7 +135,7 @@ func sortear_golpes(rng: RandomNumberGenerator) -> void:
 	var sabe := golpes_aprendidos()
 	var proprios: Array = []
 	for gid in sabe:
-		if String(Dados.golpes[gid].elemento) in elementos:
+		if String(Dados.golpes[gid].elemento) in elementos and int(Dados.golpes[gid].poder) > 0:
 			proprios.append(gid)
 	if proprios.is_empty():
 		return
@@ -158,8 +158,13 @@ func golpes_bloqueados() -> Array:
 func aceita_golpe(gid: String) -> bool:
 	if not Dados.golpes.has(gid):
 		return false
+	var g: Dictionary = Dados.golpes[gid]
+	if g.get("exclusivo", false):  # assinaturas e golpes de lendária: só a espécie dona
+		return String(g.get("dono", "")) == especie_id
+	if g.has("classe") and String(Dados.especies[especie_id].get("classe", "")) != String(g.classe):
+		return false
 	var ac: Array = Dados.aceita.get(especie_id, elementos + ["neutro"])
-	return String(Dados.golpes[gid].elemento) in ac
+	return String(g.elemento) in ac
 
 
 func ensinar(gid: String) -> bool:
@@ -299,6 +304,10 @@ func atk_efetivo() -> float:
 		v *= 1.0 + buffs.buff_atk.valor
 	if buffs.has("debuff_atk"):
 		v *= 1.0 - buffs.debuff_atk.valor
+	if buffs.has("furia"):
+		v *= 1.4
+	if buffs.has("medo"):
+		v *= 0.75
 	return v
 
 
@@ -308,6 +317,10 @@ func def_efetiva() -> float:
 		v *= 1.0 + buffs.buff_def.valor
 	if buffs.has("debuff_def"):
 		v *= 1.0 - buffs.debuff_def.valor
+	if buffs.has("furia"):
+		v *= 0.75
+	if buffs.has("petrificado"):
+		v *= 1.0 + float(buffs.petrificado.valor)
 	return v
 
 

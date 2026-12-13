@@ -18,6 +18,8 @@ import io
 import json
 import os
 
+import golpes_expansao
+
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DADOS = os.path.join(RAIZ, "jogo", "data")
 
@@ -214,9 +216,21 @@ def main():
             ac = list(dict.fromkeys(els + ["neutro", AFIM[els[0]]]))
         aceita[k] = ac
 
+    # Fase H (H3): golpes gerais, de classe, assinaturas e das lendárias (só acrescenta)
+    novos, estados, colisoes, brief = golpes_expansao.carregar(golpes)
+    for gid, g in novos.items():
+        golpes[gid] = g
+    import cadastrar_especies as cad  # golpes iniciais de antes da H3 (as lendárias trocaram o neutro pelo exclusivo)
+    fichas = {}
+    for arq in cad.FICHAS:
+        fichas.update(json.load(io.open(arq, encoding="utf-8"))["especies"])
+    iniciais = {k: cad.golpes_iniciais(f) for k, f in fichas.items()}
+    golpes_expansao.distribuir(esp, estagio, aprende, novos, brief, iniciais)
+
     saida = {
         "_comentario": "GERADO por ferramentas/gerar_golpes.py — edite o gerador, não este arquivo.",
         "tipos": NOME_TIPO,
+        "estados": estados,
         "golpes": golpes,
         "aprende": aprende,
         "aceita": aceita,
@@ -227,6 +241,8 @@ def main():
     for g in golpes.values():
         faixas[g["faixa"]] = faixas.get(g["faixa"], 0) + 1
     print("ok: %d golpes %s, %d espécies" % (len(golpes), faixas, len(aprende)))
+    if colisoes:
+        print("ids da expansão que já existiam (mantidos como estavam): " + ", ".join(colisoes))
 
 
 if __name__ == "__main__":

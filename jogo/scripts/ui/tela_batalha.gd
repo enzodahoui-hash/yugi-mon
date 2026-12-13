@@ -52,8 +52,8 @@ var hp_jog: ProgressBar
 var hp_ini: ProgressBar
 var hp_txt_jog: Label
 var marcadores: HBoxContainer
-var buffs_jog: Label
-var buffs_ini: Label
+var buffs_jog: RichTextLabel
+var buffs_ini: RichTextLabel
 var mana_orbes: HBoxContainer
 var carta_painel: PanelContainer
 var carta_nome: Label
@@ -244,8 +244,8 @@ func _montar_batalha() -> void:
 	els_ini = Tema.label("", 14, Tema.TEXTO_SUAVE)
 	els_ini.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hi2.add_child(els_ini)
-	buffs_ini = Tema.label("", 14, Tema.OURO)
-	hi2.add_child(buffs_ini)
+	buffs_ini = _rotulo_estados()
+	vi.add_child(buffs_ini)
 
 	# painel do jogador (topo esquerdo)
 	var pj := _painel(Vector2(20, 18), Vector2(420, 118))
@@ -271,7 +271,7 @@ func _montar_batalha() -> void:
 	hj2.add_child(hp_txt_jog)
 	marcadores = HBoxContainer.new()
 	hj2.add_child(marcadores)
-	buffs_jog = Tema.label("", 14, Tema.OURO)
+	buffs_jog = _rotulo_estados()
 	vj.add_child(buffs_jog)
 
 	# registro (texto da ação atual)
@@ -557,11 +557,15 @@ func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
 	batalha.evento.connect(func(txt, tipo): _fila.append({"tipo": "texto", "texto": txt, "cor": tipo}))
 	batalha.golpe_elemento.connect(func(el, _alvo_ini): _ultimo_el = el)
 	batalha.golpe_acertou.connect(func(alvo_ini, valor, mult, hp, hpm): _fila.append({"tipo": "dano", "ini": alvo_ini, "valor": valor, "mult": mult, "hp": hp, "max": hpm, "el": _ultimo_el,
-		"especial": int(batalha.ultimo_golpe.get("poder", 0)) >= PODER_ESPECIAL, "supremo": batalha.ultimo_golpe.get("supremo", false),
+		"especial": int(batalha.ultimo_golpe.get("poder", 0)) >= PODER_ESPECIAL or batalha.ultimo_golpe.get("assinatura", false),
+		"supremo": batalha.ultimo_golpe.get("supremo", false), "gid": String(batalha.ultimo_golpe.get("_id", "")),
+		"nome": String(batalha.ultimo_golpe.get("nome", "")), "lendario": batalha.ultimo_golpe.get("lendario", false),
+		"assin": batalha.ultimo_golpe.get("assinatura", false),
 		"gtipo": String(batalha.ultimo_golpe.get("tipo", "projetil")), "i": int(batalha.ultimo_golpe.get("_i", 0)),
 		"n": int(batalha.ultimo_golpe.get("_n", 1)), "tique": batalha.ultimo_golpe.get("tique", false),
 		"anim": String(batalha.ultimo_golpe.get("anim", "varre")), "critico": batalha.ultimo_golpe.get("_critico", false)}))
 	batalha.golpe_carregando.connect(func(do_jog, el): _fila.append({"tipo": "carregando", "jog": do_jog, "el": el}))
+	batalha.golpe_suporte.connect(func(m, g): _fila.append({"tipo": "apoio", "jog": m != batalha.inimigo, "el": String(g.elemento), "nome": String(g.nome)}))
 	batalha.hp_mudou.connect(func(alvo_ini, valor, hp, hpm): _fila.append({"tipo": "hp", "ini": alvo_ini, "valor": valor, "hp": hp, "max": hpm}))
 	batalha.troca.connect(func(i): _fila.append({"tipo": "troca", "i": i}))
 	_hp_vis.jog = [batalha.mistico_ativo().hp, batalha.mistico_ativo().hp_max]
@@ -615,6 +619,8 @@ func _tocar_fila() -> void:
 				await _animar_cura(ev)
 			"carregando":
 				await _animar_carregando(ev)
+			"apoio":
+				await _animar_apoio(ev)
 		_atualizar()
 	_tocando = false
 	_atualizar()
@@ -808,7 +814,12 @@ func _animar_dano(ev: Dictionary) -> void:
 	var escuro: ColorRect = null
 	if supremo:
 		escuro = await _carga_suprema(atac, alvo, el, completo, String(ev.get("anim", "varre")))
+		if ev.get("lendario", false) and completo:  # golpe de lendária: nome e o motivo próprio
+			AnimGolpes.faixa_nome(camada_topo, String(ev.nome), Tema.cor_elemento(el), true)
+			await get_tree().create_timer(AnimGolpes.motivo(camada_fx, String(ev.gid), _centro(atac), c_alvo, _base(alvo), el)).timeout
 	elif especial:
+		if ev.get("assin", false):
+			AnimGolpes.faixa_nome(camada_topo, String(ev.nome), Tema.cor_elemento(el))
 		escuro = await _carga_especial(atac, el)
 	# avanço do atacante (o corpo a corpo vai até o alvo)
 	if not seguinte and not (tipo == "corpo" and completo and not supremo):
@@ -959,6 +970,15 @@ func _entrega_golpe(tipo: String, atac: ArteCriatura, alvo: ArteCriatura, el: St
 
 
 ## Golpe de carga, turno 1: a criatura concentra energia (aura e brilho) e espera.
+## Golpe de apoio (sem dano): nome do golpe e aura em quem usou.
+func _animar_apoio(ev: Dictionary) -> void:
+	var quem: ArteCriatura = arte_jog if ev.jog else arte_ini
+	_texto_flutuante(quem, String(ev.nome), Tema.cor_elemento(String(ev.el) if ev.el != "neutro" else "vento").lightened(0.4), 24)
+	if Config.efeitos_completos():
+		AnimGolpes.apoio(camada_fx, _centro(quem), _base(quem), String(ev.el))
+	await get_tree().create_timer(0.7).timeout
+
+
 func _animar_carregando(ev: Dictionary) -> void:
 	var quem: ArteCriatura = arte_jog if ev.jog else arte_ini
 	var cor := Tema.cor_elemento(String(ev.el))
@@ -1268,8 +1288,8 @@ func _atualizar() -> void:
 		o.custom_minimum_size = Vector2(16, 16)
 		o.add_theme_stylebox_override("panel", Tema.caixa(Color("#555") if m.caido() else Tema.cor_elemento(m.elementos[0]), 8, Color.WHITE, 1, 0))
 		marcadores.add_child(o)
-	buffs_jog.text = _buffs(a)
-	buffs_ini.text = _buffs(ini)
+	buffs_jog.text = IconesEstado.bbcode(a)
+	buffs_ini.text = IconesEstado.bbcode(ini)
 
 	for c in mana_orbes.get_children():
 		c.queue_free()
@@ -1321,11 +1341,14 @@ func _atualizar() -> void:
 		var sub := "%s · %s · poder %d%s" % [Dados.nome_elemento(g.elemento), Dados.tipos_golpe.get(String(g.get("tipo", "projetil")), ""), g.poder,
 			"  ▲" if m > 1 else ("  ▼" if m < 1 else "")]
 		var titulo := String(g.nome)
-		var pronto := batalha.golpe_pronto(a, gid)
+		var improviso := batalha.sem_golpe_usavel(a, ini)
+		var pronto := batalha.golpe_usavel(a, gid, ini) or improviso
 		if a.buffs.has("carga"):
 			titulo = "Soltar %s!" % Dados.golpes[String(a.buffs.carga.golpe)].nome
+		elif improviso:
+			sub = "sem golpe livre: sai uma Investida"
 		elif not pronto:
-			sub = "recarregando…"
+			sub = _motivo_bloqueio(a, gid, ini)
 		var b := Tema.botao("%s\n%s" % [titulo, sub], func(): _agir(func(): batalha.jogador_golpe(i)))
 		b.tooltip_text = "%s (%s)\n%s" % [g.nome, Dados.tipos_golpe.get(String(g.get("tipo", "projetil")), ""), g.get("texto", "")]
 		b.add_theme_font_size_override("font_size", 15)
@@ -1595,23 +1618,31 @@ func _els(els: Array) -> String:
 	return " / ".join(n)
 
 
-func _buffs(m: Mistico) -> String:
-	var nomes := {"buff_atk": "ATK ↑", "buff_def": "DEF ↑", "debuff_atk": "ATK ↓", "debuff_def": "DEF ↓", "fusao": "Fusão",
-		"critico": "Crítico", "queimadura": "Queimando", "veneno": "Veneno", "regen": "Maré", "escudo": "Escudo",
-		"primeiro": "Veloz", "esquiva": "Esquiva", "dreno": "Dreno", "congelado": "Congelado", "atordoado": "Atordoado",
-		"cego": "Ofuscado", "carga": "Concentrando"}
-	var t: Array = []
-	for k in m.buffs:
-		if k == "apanhou" or String(k).begins_with("recarga_"):
-			continue
-		var extra := (" " + Dados.nome_elemento(m.buffs[k].elemento)) if k == "fusao" else ""
-		if k == "escudo":
-			extra = " %d" % int(m.buffs[k].valor)
-		if k in ["congelado", "atordoado", "carga"]:
-			t.append(nomes[k])
-			continue
-		t.append("%s%s (%d)" % [nomes.get(k, k), extra, m.buffs[k].turnos])
-	return "   ".join(t)
+## Por que o golpe não pode ser usado agora (texto do botão).
+func _motivo_bloqueio(a: Mistico, gid: String, alvo: Mistico) -> String:
+	var falta := batalha.recarga_restante(a, gid)
+	if falta > 0:
+		return "recarga: %d turno%s" % [falta, "s" if falta > 1 else ""]
+	if a.buffs.has("medo") and Dados.golpes[gid].get("carga", false):
+		return "com medo: não concentra"
+	if alvo and Dados.golpes[gid].has("so_alvo_fraco"):
+		return "alvo forte demais"
+	return "indisponível"
+
+
+## Linha de estados com ícone e cor (painel da criatura).
+func _rotulo_estados() -> RichTextLabel:
+	var r := RichTextLabel.new()
+	r.bbcode_enabled = true
+	r.fit_content = true
+	r.scroll_active = false
+	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	r.custom_minimum_size = Vector2(380, 0)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.add_theme_font_size_override("normal_font_size", 14)
+	r.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	r.add_theme_constant_override("outline_size", 4)
+	return r
 
 
 func _process(_dt: float) -> void:

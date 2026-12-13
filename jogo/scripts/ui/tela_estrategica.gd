@@ -91,6 +91,7 @@ func _process(dt: float) -> void:
 		var bar: Control = _barra[m]
 		bar.position = a.position + Vector2(a.size.x * absf(a.scale.x) * 0.5 - bar.size.x / 2 + (0.0 if a.scale.x > 0 else -a.size.x * absf(a.scale.x)), -6)
 		bar.visible = a.visible and a.modulate.a > 0.3
+		bar.queue_redraw()  # estados mudam a qualquer momento (bolinhas de estado)
 
 
 # ================================================================ montagem
@@ -362,7 +363,7 @@ func _criar_criatura(m: Mistico) -> void:
 	camada_criaturas.add_child(a)
 	_arte[m] = a
 	var bar := Control.new()
-	bar.size = Vector2(112, 22)
+	bar.size = Vector2(112, 42)
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bar.draw.connect(_desenhar_barra.bind(bar, m))
 	camada_ui.add_child(bar)
@@ -411,6 +412,7 @@ func _desenhar_barra(bar: Control, m: Mistico) -> void:
 	bar.draw_string(fonte, Vector2(24, 5), "Nv %d" % m.nivel, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE)
 	if batalha.atual == m and not _formacao:
 		bar.draw_rect(Rect2(Vector2(19, 6), Vector2(92, 12)), Tema.OURO, false, 2.0)
+	IconesEstado.desenhar(bar, Vector2(14, 22), m, fonte)
 
 
 ## Círculos rúnicos de cada casa: apagados se vazios; acesos se ocupados; dourados se são alvo.
@@ -576,6 +578,7 @@ func comecar_luta() -> void:
 		"alvo": batalha.ultimo_alvo, "valor": valor, "mult": mult, "hp": hp, "max": hpm, "g": batalha.ultimo_golpe.duplicate()}))
 	batalha.hp_mudou.connect(func(_ai, valor, hp, hpm): _fila.append({"tipo": "cura", "m": batalha.ultimo_curado, "valor": valor, "hp": hp, "max": hpm}))
 	batalha.golpe_carregando.connect(func(_dj, el): _fila.append({"tipo": "carga", "m": batalha.atual, "el": el}))
+	batalha.golpe_suporte.connect(func(m, g): _fila.append({"tipo": "apoio", "m": m, "el": String(g.elemento), "nome": String(g.nome)}))
 	batalha.moveu.connect(func(m, _de, _para): _fila.append({"tipo": "mover", "m": m}))
 	batalha.vez_mudou.connect(func(m): _fila.append({"tipo": "vez", "m": m}))
 	batalha.convergencia.connect(func(di, conv, quem): _fila.append({"tipo": "convergencia", "ini": di, "conv": conv, "quem": quem}))
@@ -643,6 +646,12 @@ func _tocar_fila() -> void:
 				await _animar_cura(ev)
 			"carga":
 				await _animar_carga(ev)
+			"apoio":
+				if ev.m and _arte.has(ev.m):
+					_rotulo(ev.m, String(ev.nome), Tema.cor_elemento(String(ev.el) if ev.el != "neutro" else "vento").lightened(0.4))
+					if Config.efeitos_completos():
+						AnimGolpes.apoio(camada_fx, _centro(ev.m), _pe(ev.m), String(ev.el))
+					await get_tree().create_timer(0.6).timeout
 			"combo":
 				await _animar_combo(ev)
 			"carta":
@@ -688,6 +697,25 @@ func _animar_dano(ev: Dictionary) -> void:
 	var seguinte := int(g.get("_i", 0)) > 0
 	var tipo := String(g.get("tipo", "projetil"))
 	var a_atac: ArteCriatura = _arte[atac] if atac and _arte.has(atac) else null
+	if not seguinte and completo and atac and (g.get("lendario", false) or g.get("assinatura", false)):
+		# assinatura e golpe de lendária: nome na tela; a lendária ainda escurece a arena e faz o motivo dela
+		AnimGolpes.faixa_nome(camada_ui, String(g.get("nome", "")), Tema.cor_elemento(el), g.get("lendario", false))
+		if g.get("lendario", false):
+			var veu := ColorRect.new()
+			veu.color = Color(0.01, 0.0, 0.04, 0.0)
+			veu.size = Vector2(1280, 720)
+			veu.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			camada_fx.add_child(veu)
+			camada_fx.move_child(veu, 0)
+			var tv := create_tween()
+			tv.tween_property(veu, "color:a", 0.6, 0.25)
+			EfeitosBatalha.aura(camada_fx, _pe(atac), _centro(atac), el, 0.8)
+			await get_tree().create_timer(0.4).timeout
+			await get_tree().create_timer(AnimGolpes.motivo(camada_fx, String(g.get("_id", "")), _centro(atac), c_alvo, _pe(alvo), el)).timeout
+			var tv2 := create_tween()
+			tv2.tween_interval(0.5)
+			tv2.tween_property(veu, "color:a", 0.0, 0.3)
+			tv2.tween_callback(veu.queue_free)
 	var volta := Vector2.ZERO
 	if a_atac and not seguinte:
 		volta = a_atac.position
@@ -1203,13 +1231,17 @@ func _atualizar_painel() -> void:
 	for i in a.golpes.size():
 		var gid: String = a.golpes[i]
 		var g: Dictionary = Dados.golpes[gid]
-		var pronto := batalha.golpe_pronto(a, gid)
+		var improviso := batalha.sem_golpe_usavel(a)
+		var pronto := batalha.golpe_usavel(a, gid) or improviso
 		var titulo := String(g.nome)
 		if a.buffs.has("carga"):
 			titulo = "Soltar %s!" % Dados.golpes[String(a.buffs.carga.golpe)].nome
 		var sub := "%s · %s · poder %d" % [Dados.nome_elemento(g.elemento), Dados.tipos_golpe.get(String(g.get("tipo", "projetil")), ""), int(g.poder)]
-		if not pronto and not a.buffs.has("carga"):
-			sub = "recarregando…"
+		if improviso and not a.buffs.has("carga"):
+			sub = "sem golpe livre: sai uma Investida"
+		elif not pronto and not a.buffs.has("carga"):
+			var falta := batalha.recarga_restante(a, gid)
+			sub = ("recarga: %d turno%s" % [falta, "s" if falta > 1 else ""]) if falta > 0 else "com medo: não concentra"
 		var b := Tema.botao("%s\n%s" % [titulo, sub], escolher_golpe.bind(i), i == _golpe_escolhido)
 		b.custom_minimum_size = Vector2(330, 62)
 		b.add_theme_font_size_override("font_size", 15)

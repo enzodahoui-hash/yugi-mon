@@ -50,7 +50,8 @@ func _initialize() -> void:
 		var aceita: Array = Dados.aceita.get(id, [])
 		for par in aprende:
 			var g: Dictionary = Dados.golpes[par[1]]
-			_checar(g.elemento in aceita or g.elemento in e.elementos, "%s: %s combina com o elemento" % [id, par[1]])
+			# golpes de classe (Sopros, Voo Zumbido…) e exclusivos seguem a classe/espécie, não o elemento
+			_checar(g.elemento in aceita or g.elemento in e.elementos or g.has("classe") or g.get("exclusivo", false), "%s: %s combina com o elemento" % [id, par[1]])
 		if String(e.get("classe", "")) == "dragao":
 			_checar(aceita.size() == 8, "%s: dragão aceita todos os elementos" % id)
 
