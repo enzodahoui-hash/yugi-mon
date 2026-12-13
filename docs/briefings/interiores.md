@@ -118,7 +118,7 @@ Liga com a etapa H6. Salão 40x22 em cada capital:
 - Móveis do tema Pântano (`obj_int_pantano_*`, `--tile=165`): pedra_nenufar, caldeirao_verde, estatua_sapo, cadeira_raiz,
   jarro_enguias, lanterna_corda, banco_barco, cesta_cogumelos, planta_carnivora.
 - Cascas prontas em `jogo/arte/interiores/`: Fogo (saguao, sala, patio, arena), Água (saguao, sala, patio),
-  Floresta (saguao, sala, patio, arena), Neve (saguao, patio, arena) e Pântano (saguao, patio, arena). Nelas a parede do fundo ocupa ~4 tiles (saguão, pátio, arena) e
+  Floresta (saguao, sala, patio, arena), Neve (saguao, patio, arena) e Pântano (saguao, patio, arena) e Vento (saguao, sala, patio, arena). Nelas a parede do fundo ocupa ~4 tiles (saguão, pátio, arena) e
   ~3 tiles (sala); escadas, lareira, estátua, trono e canais de água são parte da casca e precisam de colisão no JSON.
 - Prévia montada (sala do Fogo com carteiras, mesa do professor e braseiros; saguão do Fogo):
   `docs/briefings/interiores-previa.png`.
