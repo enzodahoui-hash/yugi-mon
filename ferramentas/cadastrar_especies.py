@@ -150,6 +150,8 @@ def main():
             e["classe"] = f["classe"]
         if f.get("sexo"):
             e["sexo"] = f["sexo"]  # so_macho ou unico; sem o campo, o sexo é sorteado (H2)
+        if f["raridade"] in ("lendaria", "suprema"):
+            e["sexo"] = "unico"  # decisão do dono: dragões, lendárias e o supremo têm versão única
         e["descricao"] = f["descricao"]
         if f.get("inspiracao") and f["inspiracao"] != "imaginária":
             e["inspiracao"] = f["inspiracao"]

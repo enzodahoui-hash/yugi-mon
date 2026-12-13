@@ -23,6 +23,14 @@ var _sprite: Texture2D = null  # arte final (res://arte/criaturas/<id>.png), se 
 ## procedural) com um "?" até o desenho chegar.
 var sem_arte := false
 var _silhueta := false
+## Indivíduo (H2): fêmea usa arte/criaturas/<id>_femea.png quando existir; Cintilante gira a cor
+## do corpo (shaders/cintilante.gdshader) e ganha estrelinhas douradas.
+var femea := false
+var cintilante := false
+var cor_giro := 0.0
+var _estrelas: Control = null
+var _brilho_t := -1.0  # estrelinhas girando na entrada (1 s)
+static var _shader_cintilante: Shader = null
 
 
 func _ready() -> void:
@@ -33,6 +41,98 @@ func _process(dt: float) -> void:
 	if animar:
 		_t += dt
 		queue_redraw()
+	if _brilho_t >= 0.0:
+		_brilho_t += dt
+		if _brilho_t > 1.0:
+			_brilho_t = -1.0
+	if _estrelas and (animar or _brilho_t >= 0.0):
+		_estrelas.queue_redraw()
+
+
+## Mostra um indivíduo: espécie, arte fêmea e cor de Cintilante.
+func de_mistico(m: Mistico) -> void:
+	femea = m.sexo == "femea"
+	cintilante = m.cintilante
+	cor_giro = m.cor_giro if m.cintilante else 0.0
+	if especie_id == m.especie_id:
+		_preparar()
+	else:
+		especie_id = m.especie_id
+
+
+## Só a espécie (Bestiário, linha evolutiva): sem fêmea nem Cintilante.
+func de_especie(id: String) -> void:
+	femea = false
+	cintilante = false
+	cor_giro = 0.0
+	especie_id = id
+	_preparar()
+
+
+## Estrelinhas douradas girando em volta por 1 s (entrada de um Cintilante na batalha).
+func brilhar() -> void:
+	_brilho_t = 0.0
+
+
+## Aplica o giro de cor no material: o da batalha (dissolver) já tem o parâmetro "giro";
+## fora da batalha, um material só do Cintilante.
+func _aplicar_giro() -> void:
+	var sm := material as ShaderMaterial
+	if sm and sm.shader and sm.shader != _shader_cintilante:
+		sm.set_shader_parameter("giro", cor_giro)
+		return
+	if cor_giro > 0.0:
+		if _shader_cintilante == null:
+			_shader_cintilante = load("res://shaders/cintilante.gdshader")
+		if sm == null:
+			sm = ShaderMaterial.new()
+			sm.shader = _shader_cintilante
+			material = sm
+		sm.set_shader_parameter("giro", cor_giro)
+	elif sm and sm.shader == _shader_cintilante:
+		material = null
+
+
+func _atualizar_estrelas() -> void:
+	if cintilante and _estrelas == null:
+		_estrelas = Control.new()
+		_estrelas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_estrelas.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_estrelas.draw.connect(_desenhar_estrelas)
+		add_child(_estrelas)
+	if _estrelas:
+		_estrelas.visible = cintilante
+		_estrelas.queue_redraw()
+
+
+func _desenhar_estrelas() -> void:
+	if not cintilante or caido:
+		return
+	var c := size / 2
+	var r := minf(size.x, size.y) * 0.42
+	var ouro := Color("#ffd86b")
+	# brilho contínuo: 4 estrelinhas que piscam
+	for i in 4:
+		var a := _semente % 100 * 0.1 + i * 1.7
+		var p := c + Vector2(cos(a), sin(a) * 0.8) * r * (0.75 + 0.2 * sin(i * 2.3))
+		var piscar := 0.5 + 0.5 * sin(_t * 3.0 + i * 1.9)
+		_estrela(_estrelas, p, (4.0 + 5.0 * piscar) * r / 100.0, Color(ouro, 0.35 + 0.65 * piscar))
+	# entrada: 10 estrelas girando e se abrindo
+	if _brilho_t >= 0.0:
+		var k := _brilho_t
+		for i in 10:
+			var a := TAU * i / 10.0 + k * TAU * 0.8
+			var p := c + Vector2(cos(a), sin(a) * 0.85) * r * (0.55 + 0.45 * k)
+			_estrela(_estrelas, p, 9.0 * r / 100.0 * (1.0 - k * 0.5), Color(ouro, 1.0 - k * 0.7))
+
+
+static func _estrela(no: CanvasItem, p: Vector2, t: float, cor: Color) -> void:
+	var pts := PackedVector2Array()
+	for i in 8:
+		var raio := t if i % 2 == 0 else t * 0.32
+		var a := i * TAU / 8.0 - PI / 2
+		pts.append(p + Vector2(cos(a), sin(a)) * raio)
+	no.draw_colored_polygon(pts, cor)
 
 
 func _preparar() -> void:
@@ -49,6 +149,9 @@ func _preparar() -> void:
 	_estagio = 0
 	var caminho := "res://arte/criaturas/%s.png" % especie_id
 	_sprite = load(caminho) if ResourceLoader.exists(caminho) else null
+	var cam_f := "res://arte/criaturas/%s_femea.png" % especie_id
+	if femea and ResourceLoader.exists(cam_f):
+		_sprite = load(cam_f)
 	sem_arte = _sprite == null
 	_silhueta = false
 	if sem_arte:
@@ -57,6 +160,8 @@ func _preparar() -> void:
 		if anterior != "" and ResourceLoader.exists(c2):
 			_sprite = load(c2)
 			_silhueta = true
+	_aplicar_giro()
+	_atualizar_estrelas()
 	var base := Progressao.especie_base(especie_id)
 	var atual := base
 	while atual != especie_id and Dados.especies[atual].has("evolucao"):
@@ -81,6 +186,8 @@ static func _forma_anterior(id: String) -> String:
 func _draw() -> void:
 	if _els.is_empty():
 		return
+	if cor_giro > 0.0:
+		_aplicar_giro()  # o material da batalha pode ter sido posto depois
 	if _sprite:
 		_desenhar_sprite()
 		if sem_arte:

@@ -29,6 +29,7 @@ var diario := {
 	"batalhas": 0, "vitorias": 0, "derrotas": 0, "capturas": 0, "fugas": 0,
 	"batidas_mineracao": 0, "aco_total": 0, "missoes_concluidas": 0, "tempo_jogo_s": 0.0,
 	"especies_vistas": {}, "especies_capturadas": {},
+	"cintilantes_vistos": {}, "cintilantes_capturados": {},  # por espécie
 }
 
 
@@ -38,6 +39,7 @@ static func novo(p_nome: String, elemento: String, rng: RandomNumberGenerator) -
 	j.nome = p_nome
 	j.elemento_inicial = elemento
 	var inicial := Mistico.criar(Dados.reinos.reinos[elemento].inicial, 5, rng)
+	inicial.sortear_sexo(rng)
 	j.adicionar_mistico(inicial, "Escolha inicial")
 	j.time_ids = [inicial.uid]
 	j.companheiro_uid = inicial.uid
@@ -94,6 +96,8 @@ func adicionar_mistico(m: Mistico, local := "") -> void:
 	var base := Progressao.especie_base(m.especie_id)
 	inventario.adicionar(Progressao.chave_fragmento(m.especie_id), 3)  # capturar dá fragmentos da espécie
 	diario.especies_capturadas[base] = diario.especies_capturadas.get(base, 0) + 1
+	if m.cintilante:
+		diario.cintilantes_capturados[m.especie_id] = int(diario.cintilantes_capturados.get(m.especie_id, 0)) + 1
 
 
 ## Místicos do time (até 3), na ordem escolhida.

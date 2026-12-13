@@ -44,6 +44,8 @@ var arte_jog: ArteCriatura
 var arte_ini: ArteCriatura
 var nome_jog: Label
 var nome_ini: Label
+var estrela_jog: Label
+var estrela_ini: Label
 var sub_jog: Label
 var sub_ini: Label
 var hp_jog: ProgressBar
@@ -227,8 +229,12 @@ func _montar_batalha() -> void:
 	var hi := HBoxContainer.new()
 	vi.add_child(hi)
 	nome_ini = Tema.label("", 22, Tema.TEXTO, true)
-	nome_ini.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hi.add_child(nome_ini)
+	estrela_ini = Tema.label(" ★", 22, Tema.OURO, true)  # Cintilante
+	hi.add_child(estrela_ini)
+	var esp_i := Control.new()
+	esp_i.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hi.add_child(esp_i)
 	sub_ini = Tema.label("", 15, Tema.TEXTO_SUAVE)
 	hi.add_child(sub_ini)
 	hp_ini = _barra_hp()
@@ -248,8 +254,12 @@ func _montar_batalha() -> void:
 	var hj := HBoxContainer.new()
 	vj.add_child(hj)
 	nome_jog = Tema.label("", 22, Tema.TEXTO, true)
-	nome_jog.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hj.add_child(nome_jog)
+	estrela_jog = Tema.label(" ★", 22, Tema.OURO, true)  # Cintilante
+	hj.add_child(estrela_jog)
+	var esp_j := Control.new()
+	esp_j.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hj.add_child(esp_j)
 	sub_jog = Tema.label("", 15, Tema.TEXTO_SUAVE)
 	hj.add_child(sub_jog)
 	hp_jog = _barra_hp()
@@ -560,7 +570,11 @@ func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
 	_preparar_ambiente()
 	_entrada(arte_ini, ini.elementos[0])
 	_entrada(arte_jog, batalha.mistico_ativo().elementos[0])
+	if ini.cintilante:
+		arte_ini.brilhar()
 	batalha.comecar()
+	if ini.cintilante:  # depois de "Um ... selvagem apareceu!"
+		_fila.insert(mini(1, _fila.size()), {"tipo": "texto", "texto": "Um Místico Cintilante apareceu!", "cor": "sistema"})
 	_tocar_fila()
 
 
@@ -588,7 +602,8 @@ func _tocar_fila() -> void:
 			"dano":
 				await _animar_dano(ev)
 			"troca":
-				arte_jog.especie_id = batalha.time[ev.i].especie_id
+				arte_jog.de_mistico(batalha.time[ev.i])
+				arte_jog.set_meta("m", batalha.time[ev.i])
 				_hp_vis.jog = [batalha.time[ev.i].hp, batalha.time[ev.i].hp_max]
 				arte_jog.caido = false
 				if _circ.has("jog") and is_instance_valid(_circ.jog):
@@ -1228,15 +1243,19 @@ func _atualizar() -> void:
 		return
 	var a := batalha.mistico_ativo()
 	var ini := batalha.inimigo
-	if arte_jog.especie_id != a.especie_id and not _tocando:
-		arte_jog.especie_id = a.especie_id
-	if arte_ini.especie_id != ini.especie_id:
-		arte_ini.especie_id = ini.especie_id
+	if arte_jog.get_meta("m", null) != a and not _tocando:
+		arte_jog.de_mistico(a)
+		arte_jog.set_meta("m", a)
+	if arte_ini.get_meta("m", null) != ini:
+		arte_ini.de_mistico(ini)
+		arte_ini.set_meta("m", ini)
 	arte_jog.caido = _hp_vis.jog[0] <= 0
 	arte_ini.caido = _hp_vis.ini[0] <= 0
-	nome_jog.text = a.nome_exibido()
+	nome_jog.text = a.nome_exibido() + a.marcas(false)
+	estrela_jog.visible = a.cintilante
 	sub_jog.text = "Nv %d · PM %d" % [a.nivel, a.pm()]
-	nome_ini.text = ini.nome
+	nome_ini.text = ini.nome + ini.marcas(false)
+	estrela_ini.visible = ini.cintilante
 	sub_ini.text = "Nv %d · PM %d%s" % [ini.nivel, ini.pm(), "  · aprisionado" if batalha.aprisionado else ""]
 	els_ini.text = "HP %d / %d   ·   %s   ·   %s" % [_hp_vis.ini[0], _hp_vis.ini[1], _els(ini.elementos), ini.raridade.capitalize()]
 	_barra(hp_jog, _hp_vis.jog[0], _hp_vis.jog[1], not _tocando)
@@ -1332,7 +1351,7 @@ func _atualizar() -> void:
 	caixa_troca.add_child(Tema.label("ESCOLHA QUEM ENTRA" if obrig else "TROCAR", 13, Tema.OURO if obrig else Tema.TEXTO_SUAVE))
 	for i in batalha.time.size():
 		var m: Mistico = batalha.time[i]
-		var b := Tema.botao("%s  %s" % [m.nome_exibido(), "caído" if m.caido() else "PM %d · %d/%d" % [m.pm(), m.hp, m.hp_max]], func(): _agir(func(): batalha.jogador_trocar(i)))
+		var b := Tema.botao("%s%s  %s" % [m.nome_exibido(), m.marcas(), "caído" if m.caido() else "PM %d · %d/%d" % [m.pm(), m.hp, m.hp_max]], func(): _agir(func(): batalha.jogador_trocar(i)))
 		b.custom_minimum_size = Vector2(0, 30)
 		b.add_theme_font_size_override("font_size", 14)
 		for st in ["normal", "hover", "pressed", "disabled"]:
@@ -1533,7 +1552,7 @@ func _mostrar_fim() -> void:
 		Batalha.Estado.CAPTURADO:
 			txt = "%s entrou para o seu estábulo." % batalha.inimigo.nome
 			var a := ArteCriatura.new()
-			a.especie_id = batalha.inimigo.especie_id
+			a.de_mistico(batalha.inimigo)
 			a.custom_minimum_size = Vector2(160, 140)
 			v.add_child(a)
 		Batalha.Estado.FUGIU:

@@ -37,7 +37,8 @@ func _initialize() -> void:
 		var e: Dictionary = Dados.especies[id]
 		_checar(e.elementos == f.elementos and e.raridade == f.raridade, "%s: elementos e raridade da ficha" % id)
 		_checar(String(e.get("classe", "")) == String(f.get("classe", "")), "%s: classe" % id)
-		_checar(String(e.get("sexo", "")) == String(f.get("sexo", "")), "%s: sexo" % id)
+		var sexo_esperado := "unico" if f.raridade in ["lendaria", "suprema"] else String(f.get("sexo", ""))
+		_checar(String(e.get("sexo", "")) == sexo_esperado, "%s: sexo" % id)
 		if f.has("evolui_para"):
 			_checar(e.has("evolucao") and e.evolucao.para == f.evolui_para and Dados.especies.has(f.evolui_para), "%s: evolui para %s" % [id, f.evolui_para])
 		else:

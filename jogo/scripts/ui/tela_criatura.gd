@@ -18,6 +18,7 @@ var pm_lbl: Label
 var estrela: Button
 var contador_lbl: Label
 var nome_lbl: Label
+var estrela_cint: Label
 var tipos_box: HBoxContainer
 var hp_barra: ProgressBar
 var hp_lbl: Label
@@ -164,6 +165,10 @@ func _montar() -> void:
 	esq.add_child(topo)
 	nome_lbl = Tema.label("", 30, ESCURO)
 	topo.add_child(nome_lbl)
+	estrela_cint = Tema.label("★", 30, Color("#d99a12"))  # Cintilante (dourada)
+	estrela_cint.tooltip_text = "Místico Cintilante"
+	estrela_cint.mouse_filter = Control.MOUSE_FILTER_PASS
+	topo.add_child(estrela_cint)
 	tipos_box = HBoxContainer.new()
 	tipos_box.alignment = BoxContainer.ALIGNMENT_CENTER
 	tipos_box.add_theme_constant_override("separation", 6)
@@ -255,13 +260,14 @@ func _atualizar() -> void:
 	var m := _atual()
 	_cor = Color(Dados.elementos[m.elementos[0]].cor)
 	_cor2 = Color(Dados.elementos[m.elementos[-1]].cor)
-	arte.especie_id = m.especie_id
+	arte.de_mistico(m)
 	pm_lbl.text = "PM %d" % m.pm()
 	estrela.text = "★" if m.favorito else "☆"
 	estrela.add_theme_color_override("font_color", Tema.OURO if m.favorito else Color.WHITE)
 	contador_lbl.text = "Estábulo  %d / %d" % [indice + 1, jogador.estabulo.size()]
 
-	nome_lbl.text = m.nome_exibido()
+	nome_lbl.text = m.nome_exibido() + m.marcas(false)
+	estrela_cint.visible = m.cintilante
 	for c in tipos_box.get_children():
 		c.queue_free()
 	for e in m.elementos:

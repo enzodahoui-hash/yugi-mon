@@ -31,6 +31,12 @@ var peso_kg := 0.0
 var altura_m := 0.0
 var estatisticas := {"batalhas": 0, "vitorias": 0, "derrotas": 0}
 var capturado_em := {"data": "", "local": ""}
+## Sexo: "macho" ou "femea" (sorteado 50% ao capturar ou nascer); "unico" para dragões, lendárias
+## e o supremo (versão única). Não muda status. No save, o padrão é "macho".
+var sexo := "macho"
+## Místico Cintilante: só visual (outra cor no corpo e estrelinhas). cor_giro é o giro do tom (0,12 a 0,88).
+var cintilante := false
+var cor_giro := 0.0
 
 
 static func criar(id: String, nv: int, rng: RandomNumberGenerator, iv_fixo = null, mult_hp := 1.0, mult_atk := 1.0) -> Mistico:
@@ -59,6 +65,7 @@ static func criar(id: String, nv: int, rng: RandomNumberGenerator, iv_fixo = nul
 	var t := rng.randf_range(0.8, 1.25)
 	m.peso_kg = snappedf(float(e.get("peso_kg", 20)) * t * t, 0.01)
 	m.altura_m = snappedf(float(e.get("altura_m", 1.0)) * t, 0.01)
+	m.ajustar_sexo()  # sem sorteio aqui (não mexe no rng das simulações): quem cria um indivíduo de verdade chama sortear_individuo/sortear_sexo
 	return m
 
 
@@ -93,6 +100,7 @@ func to_dict() -> Dictionary:
 		"golpes": golpes, "estatisticas": estatisticas, "capturado_em": capturado_em,
 		"golpes_ensinados": golpes_ensinados, "golpes_vistos_nivel": golpes_vistos_nivel,
 		"ensinados_novos": ensinados_novos,
+		"sexo": sexo, "cintilante": cintilante, "cor_giro": cor_giro,
 	}
 
 
@@ -199,7 +207,76 @@ static func from_dict(d: Dictionary) -> Mistico:
 	m.recalcular(false)
 	m.hp = clampi(int(d.get("hp", m.hp_max)), 0, m.hp_max)
 	m.golpes_vistos_nivel = int(d.get("golpes_vistos_nivel", m.nivel))
+	m.sexo = String(d.get("sexo", "macho"))
+	m.cintilante = bool(d.get("cintilante", false))
+	m.cor_giro = float(d.get("cor_giro", 0.0)) if m.cintilante else 0.0
+	m.ajustar_sexo()
 	return m
+
+
+## Regra de sexo da espécie: "so_macho", "unico" ou "" (sorteado).
+static func regra_sexo(id: String) -> String:
+	return String(Dados.especies[id].get("sexo", ""))
+
+
+## Mantém o sexo coerente com a espécie (versão única, só macho).
+func ajustar_sexo() -> void:
+	match Mistico.regra_sexo(especie_id):
+		"unico":
+			sexo = "unico"
+		"so_macho":
+			sexo = "macho"
+		_:
+			if not sexo in ["macho", "femea"]:
+				sexo = "macho"
+
+
+## Sorteia o sexo pela regra da espécie (50% macho, 50% fêmea).
+func sortear_sexo(rng: RandomNumberGenerator) -> void:
+	sexo = "femea" if rng.randf() < 0.5 else "macho"
+	ajustar_sexo()
+
+
+## Chance de um encontro vir Cintilante: 1 em 400, até 1 em 200 com Percepção (progressao.json).
+static func chance_cintilante(percepcao: int) -> float:
+	var c: Dictionary = Dados.progressao.get("cintilante", {})
+	return minf(float(c.get("chance_max", 0.005)), float(c.get("chance_base", 0.0025)) + percepcao * float(c.get("por_ponto_percepcao", 0.00005)))
+
+
+## Torna este Místico Cintilante, com um giro de cor só dele.
+func virar_cintilante(rng: RandomNumberGenerator) -> void:
+	var c: Dictionary = Dados.progressao.get("cintilante", {})
+	cintilante = true
+	cor_giro = snappedf(rng.randf_range(float(c.get("giro_min", 0.12)), float(c.get("giro_max", 0.88))), 0.001)
+
+
+## Encontro na natureza: sorteia o sexo e a chance de Cintilante.
+func sortear_individuo(rng: RandomNumberGenerator, percepcao := 0, pode_cintilar := true) -> void:
+	sortear_sexo(rng)
+	if pode_cintilar and rng.randf() < Mistico.chance_cintilante(percepcao):
+		virar_cintilante(rng)
+
+
+## Filhote do estábulo (quando existir): 1 em 100 se um dos pais for Cintilante; senão a regra normal.
+static func chance_cintilante_filhote(pai: Mistico, mae: Mistico) -> float:
+	var c: Dictionary = Dados.progressao.get("cintilante", {})
+	if (pai and pai.cintilante) or (mae and mae.cintilante):
+		return float(c.get("filhote_com_pai_cintilante", 0.01))
+	return float(c.get("chance_base", 0.0025))
+
+
+## Marcas que vão ao lado do nome: ♂/♀ (nada para versão única) e ★ dourada dos Cintilantes.
+## com_estrela = false: só o sexo (a tela põe a ★ num rótulo dourado à parte).
+func marcas(com_estrela := true) -> String:
+	var r := ""
+	match sexo:
+		"macho":
+			r += " ♂"
+		"femea":
+			r += " ♀"
+	if cintilante and com_estrela:
+		r += " ★"
+	return r
 
 
 ## IV geral em porcentagem (0–100).

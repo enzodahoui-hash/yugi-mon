@@ -102,6 +102,7 @@ static func evoluir(m: Mistico, inv: Inventario) -> bool:
 	m.nome = e.nome
 	m.elementos = e.elementos.duplicate()
 	m.raridade = e.raridade
+	m.ajustar_sexo()  # sexo, cintilante e cor_giro passam para a nova forma
 	# mantém os golpes que o jogador escolheu se a nova forma também os aceita
 	var novos: Array = []
 	for gid in m.golpes:

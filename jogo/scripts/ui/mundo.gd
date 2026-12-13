@@ -648,7 +648,7 @@ func _atualizar_companheiro() -> void:
 	var c := jogador.buscar(jogador.companheiro_uid)
 	companheiro.visible = c != null
 	if c:
-		companheiro.especie_id = c.especie_id
+		companheiro.de_mistico(c)
 
 
 func _toast(texto: String, cor := Tema.TEXTO) -> void:
@@ -1291,13 +1291,15 @@ func _encontro() -> void:
 	if time_vivo.is_empty():
 		_toast("Seus Místicos estão sem energia. Vá ao Santuário de Cura!", Tema.RUIM)
 		return
-	var id := Campanha.sortear_encontro(mapa.especies_em(pos), jogador.nivel, int(jogador.atributos.percepcao), rng)
+	var area_lut := Campanha.area_de_lutadores(mapa.id, String(mapa.zona_em(pos).get("nome", "")))
+	var id := Campanha.sortear_encontro(mapa.especies_em(pos), jogador.nivel, int(jogador.atributos.percepcao), rng, area_lut)
 	var nivel := Campanha.nivel_encontro(maxi(3, _nivel_medio_time()), int(jogador.atributos.percepcao), rng)
 	var ini := Campanha.criar_selvagem(id, nivel, time_vivo.size(), rng)
 	# a primeira batalha do jogo é guiada: selvagem de nível baixo, sem o bônus "3 contra 1"
 	var guiada: bool = not jogador.mundo.get("batalha_guiada_feita", false) and int(jogador.diario.get("batalhas", 0)) == 0
 	if guiada:
 		ini = Mistico.criar(id, 3, rng)
+	ini.sortear_individuo(rng, int(jogador.atributos.percepcao))
 	bloqueado = true
 	minerando = Vector2i(-1, -1)
 	# transição: piscadas e fechamento em faixas
@@ -1367,6 +1369,7 @@ func _desafio_arena() -> void:
 	var inimigos: Array[Mistico] = []
 	for i in time_vivo.size():
 		var ini := Mistico.criar(String(especies[rng.randi_range(0, especies.size() - 1)]), nivel, rng)
+		ini.sortear_sexo(rng)
 		ini.sortear_golpes(rng)
 		inimigos.append(ini)
 	bloqueado = true
@@ -1457,11 +1460,19 @@ func abrir_diario() -> void:
 		"Batalhas: %d   ·   Vitórias: %d   ·   Derrotas: %d" % [d.batalhas, d.vitorias, d.derrotas],
 		"Capturas: %d   ·   Fugas: %d" % [d.capturas, d.fugas],
 		"Espécies vistas: %d   ·   Espécies capturadas: %d" % [d.especies_vistas.size(), d.especies_capturadas.size()],
+		"Cintilantes vistos: %d   ·   Cintilantes capturados: %d" % [_soma(d.get("cintilantes_vistos", {})), _soma(d.get("cintilantes_capturados", {}))],
 		"Batidas de mineração: %d   ·   Aço Negro obtido: %d" % [d.batidas_mineracao, d.aco_total],
 		"Missões concluídas: %d" % d.missoes_concluidas,
 		"Estábulo: %d Místicos" % jogador.estabulo.size(),
 	])
 	_abrir_modal(cena)
+
+
+static func _soma(contagem: Dictionary) -> int:
+	var t := 0
+	for k in contagem:
+		t += int(contagem[k])
+	return t
 
 
 func abrir_bestiario() -> void:

@@ -34,6 +34,19 @@
     "lendaria_nivel_min_jogador": 50,
     "lendaria_chance_base": 0.0005,
     "_chance_dragao": "Chance de um encontro em qualquer área virar um dragão (raros, aparecem em todos os reinos).",
-    "chance_dragao": 0.03
+    "chance_dragao": 0.03,
+    "_lutadores": "PROVISÓRIO até as escolas existirem: lutadores aparecem na natureza (1 em 40 encontros) nas áreas de pedra e terra — todo o reino de pedra e as zonas cujo nome tem uma destas palavras. Depois, mover para as escolas (docs/ROADMAP.md).",
+    "chance_lutador": 0.025,
+    "lutador_mapas": ["reino_pedra"],
+    "lutador_zonas_com": ["Pedreira", "Encosta", "Desfiladeiro", "Planalto", "Penhasco", "Ruínas", "Dunas"]
+  },
+  "cintilante": {
+    "_sobre": "Místicos Cintilantes (docs/briefings/cintilantes.md): só visual. Chance por encontro 1/400, melhora com a Percepção até 1/200. Giro de cor sorteado entre giro_min e giro_max da roda de cores.",
+    "chance_base": 0.0025,
+    "por_ponto_percepcao": 0.00005,
+    "chance_max": 0.005,
+    "giro_min": 0.12,
+    "giro_max": 0.88,
+    "filhote_com_pai_cintilante": 0.01
   }
 }

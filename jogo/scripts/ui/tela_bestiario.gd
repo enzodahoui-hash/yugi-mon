@@ -26,12 +26,11 @@ const NOME_RARIDADE := {"comum": "Comum", "incomum": "Incomum", "rara": "Rara", 
 
 func _ready() -> void:
 	Dados.garantir()
-	set_anchors_preset(Control.PRESET_FULL_RECT)
-	size = Vector2(1280, 720)  # resolução de referência (também quando aberta fora de um modal)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)  # ocupa a tela toda, no modal ou sozinha
 	theme = Tema.obter()
 	var fundo := ColorRect.new()  # primeiro filho ColorRect: o Esc do mundo fecha esta tela
 	fundo.color = Color(Tema.FUNDO, 0.97)
-	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fundo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(fundo)
 	_ordem = ordem_bestiario()
 
@@ -131,11 +130,29 @@ func mudar_filtro(f: String) -> void:
 		selecionado = ids[0]
 	var vistas := 0
 	var capt := 0
+	var cv := 0
+	var cc := 0
 	if jogador:
 		vistas = jogador.diario.especies_vistas.size()
 		capt = jogador.diario.especies_capturadas.size()
-	_contagem.text = "%d espécies  ·  %d nesta lista  ·  vistas %d  ·  capturadas %d" % [_ordem.size(), ids.size(), vistas, capt]
+		cv = _cintilantes("cintilantes_vistos", "")
+		cc = _cintilantes("cintilantes_capturados", "")
+	_contagem.text = "%d espécies  ·  %d nesta lista  ·  vistas %d  ·  capturadas %d  ·  ★ %d/%d" % [_ordem.size(), ids.size(), vistas, capt, cc, cv]
+	_contagem.tooltip_text = "★ Cintilantes capturados / vistos"
 	mostrar(selecionado)
+
+
+## Cintilantes do diário: total (id vazio) ou de uma espécie.
+func _cintilantes(chave: String, id: String) -> int:
+	if jogador == null:
+		return 0
+	var d: Dictionary = jogador.diario.get(chave, {})
+	if id != "":
+		return int(d.get(id, 0))
+	var t := 0
+	for k in d:
+		t += int(d[k])
+	return t
 
 
 func _cartao(id: String) -> Control:
@@ -238,6 +255,8 @@ func mostrar(id: String) -> void:
 		_detalhe.add_child(_barra(par[0], int(e.get(par[1], 50))))
 
 	_detalhe.add_child(Tema.label(_texto_linha(id), 14, Tema.TEXTO_SUAVE))
+	if jogador:
+		_detalhe.add_child(Tema.label("★ Cintilantes: vistos %d  ·  capturados %d" % [_cintilantes("cintilantes_vistos", id), _cintilantes("cintilantes_capturados", id)], 13, Tema.OURO))
 	var extra: Array = []
 	if e.has("nivel_minimo_jogador"):
 		extra.append("Na natureza só a partir do nível %d do mago" % int(e.nivel_minimo_jogador))

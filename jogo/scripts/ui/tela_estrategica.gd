@@ -355,7 +355,7 @@ func escala_casa(c: Vector2i) -> float:
 
 func _criar_criatura(m: Mistico) -> void:
 	var a := ArteCriatura.new()
-	a.especie_id = m.especie_id
+	a.de_mistico(m)
 	a.size = Vector2(TAM, TAM)
 	a.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	a.material = EfeitosBatalha.material_dissolver()
@@ -1151,12 +1151,12 @@ func _montar_ordem() -> void:
 		cx.custom_minimum_size = Vector2(40, 40)
 		cx.add_theme_stylebox_override("panel", Tema.caixa(Color(0.05, 0.04, 0.1, 0.9), 20, VERMELHO if batalha._eh_ini(m) else AZUL, 2, 0))
 		var mini_arte := ArteCriatura.new()
-		mini_arte.especie_id = m.especie_id
+		mini_arte.de_mistico(m)
 		mini_arte.custom_minimum_size = Vector2(40, 40)
 		mini_arte.animar = false
 		mini_arte.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cx.add_child(mini_arte)
-		cx.tooltip_text = "%s · vel %d" % [m.nome, batalha.vel_efetiva(m)]
+		cx.tooltip_text = "%s%s · vel %d" % [m.nome, m.marcas(), batalha.vel_efetiva(m)]
 		cx.set_meta("m", m)
 		faixa_ordem.add_child(cx)
 
@@ -1195,7 +1195,7 @@ func _atualizar_painel() -> void:
 	var topo := HBoxContainer.new()
 	topo.add_theme_constant_override("separation", 12)
 	painel_v.add_child(topo)
-	topo.add_child(Tema.label("Vez de %s" % a.nome_exibido(), 20, Tema.OURO, true))
+	topo.add_child(Tema.label("Vez de %s%s" % [a.nome_exibido(), a.marcas()], 20, Tema.OURO, true))
 	topo.add_child(Tema.label("%s · %s · HP %d/%d · vel %d" % [_els(a), ["frente", "meio", "trás"][batalha.casa[a].x], a.hp, a.hp_max, batalha.vel_efetiva(a)], 15, Tema.TEXTO_SUAVE))
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 10)

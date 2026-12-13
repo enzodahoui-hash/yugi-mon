@@ -81,13 +81,31 @@ static func lutadores_arena() -> Array:
 
 
 ## Sorteia o encontro de uma área: às vezes (raro) um dragão de qualquer reino, senão uma espécie da área.
-static func sortear_encontro(especies_area: Array, nivel_jogador: int, percepcao: int, rng: RandomNumberGenerator) -> String:
+## Em área de pedra ou terra (area_de_lutadores), 1 em 40 encontros é um lutador (provisório até as escolas).
+static func sortear_encontro(especies_area: Array, nivel_jogador: int, percepcao: int, rng: RandomNumberGenerator, area_lutadores := false) -> String:
 	var chance := float(Dados.progressao.encontros.get("chance_dragao", 0.0))
 	if chance > 0.0 and rng.randf() < chance:
 		var dragoes := dragoes_selvagens()
 		if not dragoes.is_empty():
 			return sortear_especie(dragoes, nivel_jogador, percepcao, rng)
+	if area_lutadores:
+		var cl := float(Dados.progressao.encontros.get("chance_lutador", 0.0))
+		if cl > 0.0 and rng.randf() < cl:
+			var lut := lutadores_arena()
+			if not lut.is_empty():
+				return sortear_especie(lut, nivel_jogador, percepcao, rng)
 	return sortear_especie(especies_area, nivel_jogador, percepcao, rng)
+
+
+## A área é de pedra ou terra? (todo o mapa listado em lutador_mapas ou zona com palavra de lutador_zonas_com)
+static func area_de_lutadores(mapa_id: String, nome_zona: String) -> bool:
+	var enc: Dictionary = Dados.progressao.encontros
+	if mapa_id in enc.get("lutador_mapas", []):
+		return true
+	for palavra in enc.get("lutador_zonas_com", []):
+		if nome_zona.contains(String(palavra)):
+			return true
+	return false
 
 
 ## Cria um selvagem com força ajustada ao tamanho do time (balanceado para 3 contra 1).
@@ -109,6 +127,8 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 	j.diario.batalhas += 1
 	var base := Progressao.especie_base(ini.especie_id)
 	j.diario.especies_vistas[base] = j.diario.especies_vistas.get(base, 0) + 1
+	if ini.cintilante:
+		j.diario.cintilantes_vistos[ini.especie_id] = int(j.diario.cintilantes_vistos.get(ini.especie_id, 0)) + 1
 	for m in b.time:
 		m.estatisticas.batalhas += 1
 	if venceu:

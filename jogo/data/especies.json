@@ -1744,6 +1744,7 @@
       ],
       "peso_kg": 220.1,
       "altura_m": 2.35,
+      "sexo": "unico",
       "descricao": "Lendária: a onça das estrelas, protetora das matas.",
       "inspiracao": "onça-pintada",
       "nivel_minimo_jogador": 50
@@ -1765,6 +1766,7 @@
       ],
       "peso_kg": 218.3,
       "altura_m": 2.34,
+      "sexo": "unico",
       "descricao": "Lendária: senhora dos picos, seu grito racha montanhas.",
       "inspiracao": "gavião-real (harpia)",
       "nivel_minimo_jogador": 50
@@ -1786,6 +1788,7 @@
       ],
       "peso_kg": 210.4,
       "altura_m": 2.3,
+      "sexo": "unico",
       "descricao": "Lendária: canta sob o gelo e acalma os mares.",
       "inspiracao": "baleia-jubarte",
       "nivel_minimo_jogador": 50
@@ -1807,6 +1810,7 @@
       "peso_kg": 466.7,
       "altura_m": 3.0,
       "classe": "dragao",
+      "sexo": "unico",
       "descricao": "Lendária suprema: o primeiro dragão, de quando os sete reinos eram um só. Usa golpes dos 7 elementos.",
       "nivel_minimo_jogador": 50
     },
@@ -1828,6 +1832,7 @@
       "peso_kg": 298.4,
       "altura_m": 2.64,
       "classe": "lutador",
+      "sexo": "unico",
       "descricao": "Lendária lutadora: o campeão invicto das arenas antigas; ninguém o derrubou em mil anos.",
       "nivel_minimo_jogador": 50
     },
@@ -1848,6 +1853,7 @@
       ],
       "peso_kg": 238.7,
       "altura_m": 2.45,
+      "sexo": "unico",
       "descricao": "Lendária: surge nas noites de lua cheia e regenera tudo que toca.",
       "inspiracao": "axolote",
       "nivel_minimo_jogador": 50
@@ -1869,6 +1875,7 @@
       ],
       "peso_kg": 239.2,
       "altura_m": 2.45,
+      "sexo": "unico",
       "descricao": "Lendária: cada passo é um trovão; quando corre, chove no reino inteiro.",
       "inspiracao": "touro",
       "nivel_minimo_jogador": 50
@@ -1890,6 +1897,7 @@
       ],
       "peso_kg": 223.2,
       "altura_m": 2.37,
+      "sexo": "unico",
       "descricao": "Lendária: as florestas nascem onde ela dorme.",
       "inspiracao": "cervo-do-pantanal",
       "nivel_minimo_jogador": 50
@@ -1911,6 +1919,7 @@
       ],
       "peso_kg": 237.8,
       "altura_m": 2.45,
+      "sexo": "unico",
       "descricao": "Lendária: guia os perdidos na névoa dos pântanos, ou os perde para sempre.",
       "inspiracao": "mariposa",
       "nivel_minimo_jogador": 50
@@ -3084,6 +3093,7 @@
       ],
       "peso_kg": 231.3,
       "altura_m": 2.41,
+      "sexo": "unico",
       "descricao": "Lendária: dizem que o tempo anda mais devagar perto dele.",
       "inspiracao": "jabuti-ampulheta",
       "nivel_minimo_jogador": 50
@@ -3105,6 +3115,7 @@
       ],
       "peso_kg": 225.5,
       "altura_m": 2.38,
+      "sexo": "unico",
       "descricao": "Lendária: só aparece nas noites mais limpas; cada uiva acende uma estrela.",
       "inspiracao": "lobo-guará",
       "nivel_minimo_jogador": 50
@@ -3126,6 +3137,7 @@
       ],
       "peso_kg": 227.3,
       "altura_m": 2.39,
+      "sexo": "unico",
       "descricao": "Lendária: guardiã das matas; queima só quem ateia fogo na floresta.",
       "inspiracao": "boitatá (folclore)",
       "nivel_minimo_jogador": 50
@@ -3147,6 +3159,7 @@
       ],
       "peso_kg": 207.4,
       "altura_m": 2.28,
+      "sexo": "unico",
       "descricao": "Lendária: o selo vivo que um dia prendeu os sete reinos num só; carrega um orbe de cada reino.",
       "nivel_minimo_jogador": 50
     },
