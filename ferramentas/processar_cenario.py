@@ -174,6 +174,14 @@ def cmd_sala(img, id_, w, h, cores=48):
     im = desfazer_selecao(Image.open(img)).convert("RGBA")
     im = pp.limpar_aviso(im).convert("RGB")
     W, H = w * TILE, h * TILE
+    # o Flow costuma deixar uma moldura escura lisa em volta da sala: corta até onde a sala começa
+    px = im.load()
+    fundo = px[3, 3]
+    longe = lambda q: sum(abs(q[i] - fundo[i]) for i in range(3)) > 45
+    cols = [x for x in range(im.width) if sum(longe(px[x, y]) for y in range(0, im.height, 4)) > im.height * 0.08 / 4]
+    lins = [y for y in range(im.height) if sum(longe(px[x, y]) for x in range(0, im.width, 4)) > im.width * 0.08 / 4]
+    if cols and lins and (cols[-1] - cols[0]) > im.width * 0.6 and (lins[-1] - lins[0]) > im.height * 0.6:
+        im = im.crop((cols[0], lins[0], cols[-1] + 1, lins[-1] + 1))
     esc = max(W / im.width, H / im.height)
     im = im.resize((max(W, round(im.width * esc)), max(H, round(im.height * esc))), Image.BOX)
     x, y = (im.width - W) // 2, (im.height - H) // 2

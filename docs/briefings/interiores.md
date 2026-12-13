@@ -107,6 +107,14 @@ Liga com a etapa H6. Salão 40x22 em cada capital:
   - escola_2: mesa_alquimia, caldeirao, prateleira_pocoes, barris, varal_ervas, cristal, beliche, armario, tapete
   - escola_3: quadro_missoes, trofeus, esfera_armilar, livros, atril, poste_lampiao, boneco_treino, varinhas, mural
 
+- Móveis do tema Fogo (`obj_int_fogo_*`): braseiro, estatua_dragao, fonte_lava, bigorna, estandarte, lanterna,
+  cesto_cristais, cadeira_vermelha, candelabro (convertidos com `--tile=165`, porque essa folha veio desenhada maior).
+- Cascas prontas em `jogo/arte/interiores/`: `int_fogo_saguao`, `int_fogo_sala`, `int_fogo_patio`, `int_fogo_arena`,
+  `int_agua_saguao`, `int_agua_sala`, `int_agua_patio`. Nelas a parede do fundo ocupa ~4 tiles (saguão, pátio, arena) e
+  ~3 tiles (sala); escadas, lareira, estátua, trono e canais de água são parte da casca e precisam de colisão no JSON.
+- Prévia montada (sala do Fogo com carteiras, mesa do professor e braseiros; saguão do Fogo):
+  `docs/briefings/interiores-previa.png`.
+
 ## 4. Ordem de trabalho (Fase I)
 
 Fazer uma etapa por vez e parar no fim de cada uma para o dono ver.
