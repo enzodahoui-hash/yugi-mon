@@ -1,0 +1,36 @@
+{
+  "_sobre": "Aprendizes do mago (Fase H5, docs/briefings/raids-aprendizes-captura.md §1). Lido por scripts/core/aprendizes.gd. niveis_vaga: nível do mago que abre cada vaga (máximo = tamanho da lista). Cada vaga oferece 'candidatos_por_vaga' alunos da Academia para escolher. limite_nivel 0 = igual ao nível do mago. bonus_elemento: ATK e DEF a mais do Místico emprestado quando ele é do elemento do aprendiz. espera_reemprestar_s: tempo real (segundos) até um Místico devolvido poder ser emprestado de novo.",
+  "niveis_vaga": [30, 38, 45],
+  "candidatos_por_vaga": 3,
+  "max_misticos": 3,
+  "espera_reemprestar_s": 86400,
+  "bonus_elemento": 0.1,
+  "deck_base": ["furia_arcana", "escudo_runas", "bencao", "maldicao"],
+  "postos": [
+    {"id": "iniciante", "nome": "Iniciante", "batalhas": 0, "raids": 0, "carta_a_cada": 3, "limite_nivel": 30, "escolhe_melhor": false, "carta_propria": false, "supremo_raid": false,
+     "texto": "Usa 1 carta a cada 3 rodadas. Os Místicos emprestados lutam até o nível 30."},
+    {"id": "aprendiz", "nome": "Aprendiz", "batalhas": 20, "raids": 0, "carta_a_cada": 2, "limite_nivel": 40, "escolhe_melhor": false, "carta_propria": false, "supremo_raid": false,
+     "texto": "Usa 1 carta a cada 2 rodadas. Limite de nível 40."},
+    {"id": "adepto", "nome": "Adepto", "batalhas": 60, "raids": 3, "carta_a_cada": 2, "limite_nivel": 50, "escolhe_melhor": true, "carta_propria": true, "supremo_raid": false,
+     "texto": "Escolhe a carta certa na hora certa. Limite de nível 50. Ganha a carta do próprio elemento."},
+    {"id": "mago", "nome": "Mago", "batalhas": 150, "raids": 10, "carta_a_cada": 2, "limite_nivel": 0, "escolhe_melhor": true, "carta_propria": true, "supremo_raid": true,
+     "texto": "Os Místicos emprestados lutam no seu nível. Pode usar um Golpe Supremo de carta 1 vez por raid (raids em breve)."}
+  ],
+  "diretora": "Diretora Ilvara",
+  "candidatos": {
+    "iris":    {"nome": "Íris",    "genero": "menina", "elemento": "fogo",     "personalidade": "Corajosa e impulsiva",   "fala": "Eu não tenho medo de nada! Bom… quase nada."},
+    "teo":     {"nome": "Teo",     "genero": "menino", "elemento": "fogo",     "personalidade": "Brincalhão e leal",      "fala": "Se for para aprender, que seja com quem esquenta a arena!"},
+    "nara":    {"nome": "Nara",    "genero": "menina", "elemento": "agua",     "personalidade": "Calma e atenta",         "fala": "Observo antes de agir. A maré sempre volta."},
+    "davi":    {"nome": "Davi",    "genero": "menino", "elemento": "agua",     "personalidade": "Curioso e falante",      "fala": "Quantos reinos você já visitou? Me conta tudo!"},
+    "ayla":    {"nome": "Ayla",    "genero": "menina", "elemento": "floresta", "personalidade": "Gentil e paciente",      "fala": "Toda semente precisa de tempo. Eu também."},
+    "bento":   {"nome": "Bento",   "genero": "menino", "elemento": "floresta", "personalidade": "Tranquilo e teimoso",    "fala": "Raiz funda não cai com qualquer vento."},
+    "joca":    {"nome": "Joca",    "genero": "menino", "elemento": "pedra",    "personalidade": "Forte e desconfiado",    "fala": "Promete que não vai me deixar no banco?"},
+    "maite":   {"nome": "Maitê",   "genero": "menina", "elemento": "pedra",    "personalidade": "Firme e organizada",     "fala": "Treino todo dia antes do sol nascer."},
+    "pia":     {"nome": "Piá",     "genero": "menino", "elemento": "vento",    "personalidade": "Agitado e rápido",       "fala": "Já cheguei! Quer dizer… já posso começar?"},
+    "luana":   {"nome": "Luana",   "genero": "menina", "elemento": "vento",    "personalidade": "Sonhadora e esperta",    "fala": "Um dia quero voar acima das nuvens de Aerólia."},
+    "ines":    {"nome": "Inês",    "genero": "menina", "elemento": "neve",     "personalidade": "Séria e precisa",        "fala": "Um erro de cálculo e o gelo racha. Eu não erro."},
+    "otto":    {"nome": "Otto",    "genero": "menino", "elemento": "neve",     "personalidade": "Tímido e dedicado",      "fala": "E-eu estudei todas as cartas da biblioteca…"},
+    "moa":     {"nome": "Moa",     "genero": "menino", "elemento": "pantano",  "personalidade": "Misterioso e engraçado", "fala": "O lodo ensina mais do que os livros. Sério."},
+    "vitoria": {"nome": "Vitória", "genero": "menina", "elemento": "pantano",  "personalidade": "Sarcástica e brilhante", "fala": "Com esse nome, perder não combina comigo."}
+  }
+}

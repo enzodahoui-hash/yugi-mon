@@ -67,6 +67,12 @@ var _cansado := {}
 var duplas_feitas := 0
 ## Combinações de classe passivas ativas no começo (textos para a tela e o registro).
 var passivas: Array = []
+## Aprendiz de reforço (H5): o Místico dele fica do lado do jogador, mas a IA joga por ele,
+## com as cartas do aprendiz e sem gastar a mana, o medidor nem as cartas do jogador.
+var reforcos: Array[Mistico] = []
+var reforco_info: Dictionary = {}
+var cartas_reforco := 0
+var _reforco_ultima_carta := -99  # a 1ª carta sai já na 1ª vez dele
 
 
 func _init(p_time: Array[Mistico], p_inimigos: Array[Mistico], p_modo: Dictionary = {}, semente := -1, p_deck: Array = [], p_deck_ini: Array = []) -> void:
@@ -89,6 +95,29 @@ func _init(p_time: Array[Mistico], p_inimigos: Array[Mistico], p_modo: Dictionar
 	var cl := String(modo.get("clima", modo.get("clima_inicial", "")))
 	if cl != "":
 		mudar_clima(cl, 99)
+
+
+## Põe o Místico do aprendiz no time (antes da formação). info: Aprendizes.info_batalha().
+func adicionar_reforco(m: Mistico, info: Dictionary) -> void:
+	reforcos.append(m)
+	reforco_info = info
+	time.append(m)
+	formacao_padrao(time)
+	sinergias_jogador = sinergias_de(time)
+	_bonus[false] = _somar(sinergias_jogador)
+
+
+func eh_reforco(m: Mistico) -> bool:
+	return m in reforcos
+
+
+## Os Místicos do próprio jogador (sem o reforço).
+func proprios() -> Array[Mistico]:
+	var r: Array[Mistico] = []
+	for m in time:
+		if not m in reforcos:
+			r.append(m)
+	return r
 
 
 # ---------------------------------------------------------------- medidor, Convergência e clima
@@ -537,6 +566,9 @@ func _proxima_vez() -> void:
 			continue
 		if _perde_acao(m):
 			continue
+		if m in reforcos:
+			_acao_ia(m, true)
+			continue
 		if _eh_ini(m):
 			_acao_ia(m, false)
 			continue
@@ -653,13 +685,21 @@ func _ia_carta(m: Mistico, do_jogador: bool) -> void:
 	cartas_usadas[true] += 1
 	carta_usada.emit(true, cid)
 	_emitir("%s usa a carta %s!" % [nome_adversario, c.nome], "ruim")
+	_efeito_carta_ia(c, m, alvo, false)
+	if not deck_ini.is_empty():
+		carta_ini = deck_ini.pop_front()
+
+
+## Efeito de uma carta usada pela IA (adversário ou aprendiz de reforço), sem passar pela mão do jogador.
+func _efeito_carta_ia(c: Dictionary, m: Mistico, alvo: Mistico, do_jogador: bool) -> void:
 	var forca := 1.5 if String(c.get("elemento", "")) in m.elementos and c.efeito != "supremo" else 1.0
 	match String(c.efeito):
 		"chama", "mare", "escudo", "vento", "congelar", "dreno", "veneno":
 			_efeito_elemental(String(c.efeito), c, forca, m, alvo)
 		"supremo":
-			supremo_ini_usado = true
-			_aplicar_golpe(m, alvo, {"nome": c.nome, "elemento": String(c.get("elemento", "")), "poder": int(c.poder), "supremo": true, "anim": String(c.get("anim", "varre")), "ignora_escudo": c.get("ignora_escudo", false)}, false)
+			if not do_jogador:
+				supremo_ini_usado = true
+			_aplicar_golpe(m, alvo, {"nome": c.nome, "elemento": String(c.get("elemento", "")), "poder": int(c.poder), "supremo": true, "anim": String(c.get("anim", "varre")), "ignora_escudo": c.get("ignora_escudo", false)}, do_jogador)
 		"buff_atk", "buff_def":
 			m.buffs[c.efeito] = {"turnos": c.turnos, "valor": c.valor}
 		"debuff_atk":
@@ -670,15 +710,50 @@ func _ia_carta(m: Mistico, do_jogador: bool) -> void:
 			var outros := vivos(lado_de(m)).filter(func(x): return x != m)
 			if not outros.is_empty():
 				var r: Mistico = outros[rng.randi_range(0, outros.size() - 1)]
-				_aplicar_golpe(r, alvo, Dados.golpes[r.golpes[0]], false, float(c.valor))
+				_aplicar_golpe(r, alvo, Dados.golpes[r.golpes[0]], do_jogador, float(c.valor))
 		"fusao":
 			var melhor := "fogo"
 			for e in Dados.elementos:
 				if e != "neutro" and Dados.multiplicador(e, alvo.elementos) > Dados.multiplicador(melhor, alvo.elementos):
 					melhor = e
 			m.buffs.fusao = {"turnos": c.turnos, "valor": 0, "elemento": melhor}
-	if not deck_ini.is_empty():
-		carta_ini = deck_ini.pop_front()
+
+
+## Carta do aprendiz de reforço: 1 a cada `carta_a_cada` rodadas, do deck dele. Iniciante e Aprendiz
+## pegam qualquer carta; de Adepto em diante escolhe uma que ajuda agora, de preferência do elemento.
+func _carta_reforco(m: Mistico) -> void:
+	if not modo.get("cartas", true) or reforco_info.is_empty():
+		return
+	if rodada - _reforco_ultima_carta < maxi(1, int(reforco_info.get("carta_a_cada", 3))):
+		return
+	var alvos := vivos(inimigos)
+	if alvos.is_empty():
+		return
+	var alvo: Mistico = alvos[0]
+	for a in alvos:
+		if a.hp < alvo.hp:
+			alvo = a
+	var deck_r: Array = reforco_info.get("deck", []).filter(func(id): return Dados.cartas.has(id) and String(Dados.cartas[id].get("efeito", "")) not in ["prisao", "supremo"])
+	if deck_r.is_empty():
+		return
+	var cid := ""
+	if reforco_info.get("escolhe_melhor", false):
+		for id in deck_r:
+			var c: Dictionary = Dados.cartas[id]
+			if not _quer_usar(c, m):
+				continue
+			if cid == "" or (String(c.get("elemento", "")) in m.elementos and not String(Dados.cartas[cid].get("elemento", "")) in m.elementos):
+				cid = id
+	else:
+		cid = deck_r[rng.randi_range(0, deck_r.size() - 1)]
+	if cid == "":
+		return
+	_reforco_ultima_carta = rodada
+	cartas_reforco += 1
+	var carta_r: Dictionary = Dados.cartas[cid]
+	carta_usada.emit(false, cid)
+	_emitir("%s (aprendiz) usa a carta %s!" % [String(reforco_info.get("nome", "Aprendiz")), carta_r.nome], "bom")
+	_efeito_carta_ia(carta_r, m, alvo, true)
 
 
 ## Move o Místico da vez para outra casa do próprio lado (troca com quem estiver lá). Gasta a ação.
@@ -711,10 +786,14 @@ func acao_automatica() -> void:
 
 ## IA: escolhe golpe e alvo pelo dano esperado (prefere derrubar alguém), com um pouco de variação.
 func _acao_ia(m: Mistico, do_jogador: bool) -> void:
-	_ia_carta(m, do_jogador)
+	var ref := m in reforcos
+	if ref:
+		_carta_reforco(m)
+	else:
+		_ia_carta(m, do_jogador)
 	if _verificar():
 		return
-	if pode_convergir(_eh_ini(m)) and not m.buffs.has("carga"):
+	if not ref and pode_convergir(_eh_ini(m)) and not m.buffs.has("carga"):
 		_convergir(_eh_ini(m))
 		return
 	if m.buffs.has("carga"):
@@ -745,7 +824,7 @@ func _acao_ia(m: Mistico, do_jogador: bool) -> void:
 		_emitir("%s não alcança ninguém e espera." % m.nome, "info")
 		return
 	opcoes.sort_custom(func(x, y): return x.v > y.v)
-	var dp := _ia_dupla(m, float(opcoes[0].v))
+	var dp := {} if ref else _ia_dupla(m, float(opcoes[0].v))
 	if not dp.is_empty():
 		_fazer_dupla(m, dp.parceiro, String(dp.golpe), do_jogador)
 		return
@@ -777,10 +856,10 @@ static func par_combina(d: Dictionary, a: Mistico, b: Mistico) -> bool:
 ## Golpes em dupla que `m` pode fazer agora com um aliado de pé: [{golpe, parceiro, nome}].
 func duplas_de(m: Mistico) -> Array:
 	var r: Array = []
-	if m == null or m.caido():
+	if m == null or m.caido() or m in reforcos:
 		return r
 	for p in vivos(lado_de(m)):
-		if p == m:
+		if p == m or p in reforcos:
 			continue
 		for d in Dados.duplas:
 			if Dados.golpes.has(d.golpe) and par_combina(d, m, p):
@@ -956,7 +1035,7 @@ func _verificar() -> bool:
 		_emitir("Vitória! O time de %s caiu." % nome_adversario, "bom")
 		_mudar_estado(Estado.VITORIA)
 		return true
-	if vivos(time).is_empty():
+	if vivos(proprios()).is_empty():
 		_emitir("Todos os seus Místicos caíram.", "ruim")
 		_mudar_estado(Estado.DERROTA)
 		return true

@@ -18,6 +18,9 @@ var modo: Dictionary = {}
 var nome_adversario := "Adversário"
 var fundo_elemento := ""
 var deck_inimigo: Array = []
+## Aprendiz de reforço (H5): o Místico dele (cópia de batalha) e Aprendizes.info_batalha().
+var reforco: Mistico
+var reforco_info: Dictionary = {}
 var btn_carta: Button
 var painel_carta: PanelContainer
 var _carta_mirando := false
@@ -69,6 +72,8 @@ func _ready() -> void:
 	batalha = BatalhaEstrategica.new(time_jogador, time_inimigo, modo, -1, jogador.deck if jogador else [], deck_inimigo)
 	batalha.nome_adversario = nome_adversario
 	batalha.nome_jogador = jogador.nome if jogador else "Você"
+	if reforco:
+		batalha.adicionar_reforco(reforco, reforco_info)
 	_montar()
 	for m in time_jogador + time_inimigo:
 		_hp_vis[m] = [m.hp, m.hp_max]
@@ -412,6 +417,10 @@ func _desenhar_barra(bar: Control, m: Mistico) -> void:
 	bar.draw_string(fonte, Vector2(24, 5), "Nv %d" % m.nivel, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE)
 	if batalha.atual == m and not _formacao:
 		bar.draw_rect(Rect2(Vector2(19, 6), Vector2(92, 12)), Tema.OURO, false, 2.0)
+	if batalha.eh_reforco(m):  # o Místico do aprendiz leva o nome dele em dourado
+		var quem := String(reforco_info.get("nome", "Aprendiz"))
+		bar.draw_string_outline(fonte, Vector2(64, 5), quem, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.9))
+		bar.draw_string(fonte, Vector2(64, 5), quem, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Tema.OURO)
 	IconesEstado.desenhar(bar, Vector2(14, 22), m, fonte)
 
 
@@ -457,11 +466,14 @@ func _elipse(c: Vector2, r: Vector2, cor: Color, larg: float) -> void:
 
 func _mostrar_formacao() -> void:
 	_formacao = true
-	painel.position.y = 540
-	dica_lbl.position.y = 500
+	painel.position.y = 540 if reforco == null else 512  # a linha do reforço precisa de espaço
+	dica_lbl.position.y = painel.position.y - 40
 	lbl_rodada.text = "Formação"
 	_limpar_painel()
 	painel_v.add_child(Tema.label("Arraste seus Místicos para as casas. Frente: +10% corpo a corpo e é quem apanha primeiro. Trás: −10% de dano recebido.", 15, Tema.TEXTO_SUAVE))
+	if reforco:
+		painel_v.add_child(Tema.label("Reforço: %s (%s) luta com %s, nível %d. Ele age sozinho e usa as próprias cartas." % [
+			reforco_info.get("nome", "Aprendiz"), reforco_info.get("posto", ""), reforco.nome_exibido(), reforco.nivel], 15, Tema.OURO))
 	var partes: Array = []
 	for sg in batalha.sinergias_jogador:
 		partes.append("[color=#ffd76a]%s[/color] (%s%s)" % [sg.nome, BatalhaEstrategica.texto_sinergia(sg), ("; combo " + String(sg.combo)) if sg.has("combo") else ""])
@@ -1201,14 +1213,14 @@ func _montar_ordem() -> void:
 	for m in batalha.ordem_rodada:
 		var cx := PanelContainer.new()
 		cx.custom_minimum_size = Vector2(40, 40)
-		cx.add_theme_stylebox_override("panel", Tema.caixa(Color(0.05, 0.04, 0.1, 0.9), 20, VERMELHO if batalha._eh_ini(m) else AZUL, 2, 0))
+		cx.add_theme_stylebox_override("panel", Tema.caixa(Color(0.05, 0.04, 0.1, 0.9), 20, VERMELHO if batalha._eh_ini(m) else (Tema.OURO if batalha.eh_reforco(m) else AZUL), 2, 0))
 		var mini_arte := ArteCriatura.new()
 		mini_arte.de_mistico(m)
 		mini_arte.custom_minimum_size = Vector2(40, 40)
 		mini_arte.animar = false
 		mini_arte.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		cx.add_child(mini_arte)
-		cx.tooltip_text = "%s%s · vel %d" % [m.nome, m.marcas(), batalha.vel_efetiva(m)]
+		cx.tooltip_text = "%s%s · vel %d%s" % [m.nome, m.marcas(), batalha.vel_efetiva(m), (" · de %s" % reforco_info.get("nome", "")) if batalha.eh_reforco(m) else ""]
 		cx.set_meta("m", m)
 		faixa_ordem.add_child(cx)
 

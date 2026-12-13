@@ -31,6 +31,8 @@ var btn_fortalecer: Button
 var btn_evoluir: Button
 var evol_lbl: Label
 var btn_companheiro: Button
+var btn_aprendizes: Button
+var _tela_aprendizes: Control
 var stats_lbl: Label
 var msg_lbl: Label
 
@@ -219,6 +221,9 @@ func _montar() -> void:
 		_atualizar())
 	btn_companheiro.custom_minimum_size = Vector2(0, 40)
 	dir.add_child(btn_companheiro)
+	btn_aprendizes = Tema.botao("", abrir_aprendizes)
+	btn_aprendizes.custom_minimum_size = Vector2(0, 40)
+	dir.add_child(btn_aprendizes)
 	stats_lbl = Tema.label("", 13, SUAVE)
 	dir.add_child(stats_lbl)
 	msg_lbl = Tema.label("", 18, Tema.BOM, true)
@@ -251,6 +256,23 @@ func _seta(t: String, passo: int) -> Button:
 
 
 # ================================================================ atualização
+
+## Tela dos aprendizes por cima do estábulo (H5).
+func abrir_aprendizes() -> void:
+	if _tela_aprendizes:
+		return
+	var t := TelaAprendizes.new()
+	t.jogador = jogador
+	t.modo_escolha = Aprendizes.vaga_pendente(jogador)
+	add_child(t)
+	_tela_aprendizes = t
+	var voltar := Tema.botao("Voltar ao estábulo", func():
+		t.queue_free()
+		_tela_aprendizes = null
+		_atualizar(), true)
+	voltar.position = Vector2(1060, 610)
+	t.add_child(voltar)
+
 
 func _atual() -> Mistico:
 	return jogador.estabulo[indice]
@@ -355,6 +377,9 @@ func _atualizar() -> void:
 		evol_lbl.text = "Pronto para evoluir!" if ev.pode else "Falta: " + ", ".join(ev.faltando)
 	btn_companheiro.text = "✦ É o seu companheiro" if jogador.companheiro_uid == m.uid else "Tornar companheiro"
 	btn_companheiro.disabled = jogador.companheiro_uid == m.uid
+	var com := Aprendizes.com_quem(jogador, m.uid)
+	btn_aprendizes.text = ("Aprendizes ▸  (treinando com %s)" % Aprendizes.nome(Aprendizes.buscar(jogador, com))) if com != "" \
+		else ("Aprendizes ▸" if not jogador.aprendizes.is_empty() or Aprendizes.vaga_pendente(jogador) else "Aprendizes ▸  (a partir do nível %d)" % int(Aprendizes.dados().niveis_vaga[0]))
 	var st2: Dictionary = m.estatisticas
 	stats_lbl.text = "Batalhas %d  ·  Vitórias %d  ·  Derrotas %d\nCapturado em %s  ·  %s" % [st2.batalhas, st2.vitorias, st2.derrotas, m.capturado_em.local, m.capturado_em.data.substr(0, 10)]
 	queue_redraw()

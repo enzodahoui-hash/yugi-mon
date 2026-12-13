@@ -22,6 +22,12 @@ var companheiro_uid := ""
 var deck: Array = []
 var reinos_conquistados: Array = []
 var missoes: Dictionary = {}  # id -> {estado, progresso}
+## Aprendizes (H5): [{id, posto, batalhas, vitorias, raids, emprestados: [uid], usos: {uid: n}}].
+var aprendizes: Array = []
+## Candidatos da vaga aberta (ids), guardados até a escolha.
+var aprendizes_candidatos: Array = []
+## uid -> hora (unix) em que o Místico devolvido pode ser emprestado de novo.
+var emprestimo_espera: Dictionary = {}
 ## Estado do mundo: posição, névoa revelada, pedras e arbustos (recarga em tempo real).
 var mundo := {"mapa": "reino_inicial", "x": -1, "y": -1, "revelado": "", "pedras": {}, "arbustos": {}, "tutorial_visto": false, "batalha_guiada_feita": false}
 ## Diário do Mago: registro de tudo que o jogador fez.
@@ -112,7 +118,7 @@ func time() -> Array[Mistico]:
 
 ## Coloca automaticamente no time os melhores Místicos até completar 3.
 func completar_time() -> void:
-	var resto := estabulo.filter(func(m): return not m.uid in time_ids)
+	var resto := estabulo.filter(func(m): return not m.uid in time_ids and Aprendizes.com_quem(self, m.uid) == "")
 	resto.sort_custom(func(a, b): return a.pm() > b.pm())
 	for m in resto:
 		if time_ids.size() >= 3:
@@ -186,6 +192,7 @@ func to_dict() -> Dictionary:
 		"atributos": atributos, "pontos_livres": pontos_livres, "inventario": inventario.to_dict(),
 		"estabulo": est, "time_ids": time_ids, "companheiro_uid": companheiro_uid, "deck": deck,
 		"reinos_conquistados": reinos_conquistados, "missoes": missoes, "diario": diario, "mundo": mundo,
+		"aprendizes": aprendizes, "aprendizes_candidatos": aprendizes_candidatos, "emprestimo_espera": emprestimo_espera,
 	}
 
 
@@ -212,6 +219,15 @@ static func from_dict(d: Dictionary) -> Jogador:
 		j.diario[k] = d.diario[k]
 	for k in d.get("mundo", {}):
 		j.mundo[k] = d.mundo[k]
+	for a in d.get("aprendizes", []):
+		var n := Aprendizes.novo(String(a.get("id", "")))
+		for k in a:
+			n[k] = a[k]
+		n.posto = int(n.posto)
+		j.aprendizes.append(n)
+	j.aprendizes_candidatos = d.get("aprendizes_candidatos", [])
+	for uid in d.get("emprestimo_espera", {}):
+		j.emprestimo_espera[uid] = int(d.emprestimo_espera[uid])
 	return j
 
 

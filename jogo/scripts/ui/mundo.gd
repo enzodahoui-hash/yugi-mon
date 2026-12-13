@@ -40,6 +40,9 @@ var pedras := {}  # "x,y" -> PedraMineracao
 var minerando := Vector2i(-1, -1)
 var _progresso_batida := 0.0
 var bloqueado := false
+## A Diretora já apresentou a vaga de aprendiz nesta sessão (se o jogador fechar sem escolher,
+## a escolha continua no estábulo e ela volta a falar na próxima vez que o jogo abrir).
+var _vaga_apresentada := false
 var _zona_atual := ""
 
 # arte
@@ -688,6 +691,8 @@ func _process(dt: float) -> void:
 	_t += dt
 	for k in pedras:
 		pedras[k].avancar(dt)
+	if not bloqueado and not _vaga_apresentada and Aprendizes.vaga_pendente(jogador):
+		apresentar_aprendiz()
 	if not bloqueado:
 		_processar_movimento(dt)
 		_processar_mineracao(dt)
@@ -1372,12 +1377,18 @@ func _desafio_arena() -> void:
 		ini.sortear_sexo(rng)
 		ini.sortear_golpes(rng)
 		inimigos.append(ini)
+	var aprendiz := await _escolher_reforco()
+	var original: Mistico = null
 	bloqueado = true
 	minerando = Vector2i(-1, -1)
 	var cena := TelaEstrategica.new()
 	cena.jogador = jogador
-	cena.time_jogador = time_vivo
+	cena.time_jogador = time_vivo.duplicate()  # o reforço entra nesta cópia, não no seu time
 	cena.time_inimigo = inimigos
+	if not aprendiz.is_empty():
+		original = Aprendizes.escolher_mistico(jogador, aprendiz)
+		cena.reforco = Aprendizes.mistico_de_batalha(jogador, aprendiz, original)
+		cena.reforco_info = Aprendizes.info_batalha(aprendiz)
 	cena.modo = modo
 	cena.nome_adversario = String(adv.get("nome", "Adversário"))
 	cena.deck_inimigo = adv.get("deck", [])
@@ -1394,13 +1405,86 @@ func _desafio_arena() -> void:
 		for m in time_vivo:
 			Progressao.dar_xp(m, int(rec.get("xp_misticos", 0)))
 		jogador.dar_xp(int(rec.get("xp_mago", 0)))
+		if original:
+			Progressao.dar_xp(original, int(rec.get("xp_misticos", 0)))
 		_toast("Vitória na Arena! +%d Aço Negro" % int(rec.get("aco_negro", 0)), Tema.BOM)
 	else:
 		_toast("A Treinadora Vela venceu desta vez. Seus Místicos foram curados.", Tema.TEXTO_SUAVE)
+	if not aprendiz.is_empty():
+		for p in Aprendizes.registrar_batalha(aprendiz, b.estado == Batalha.Estado.VITORIA, original.uid if original else ""):
+			_toast("%s agora é %s!" % [Aprendizes.nome(aprendiz), p], Tema.OURO)
 	jogador.curar_time()
 	bloqueado = false
 	_atualizar_hud()
 	_autosalvar()
+
+
+signal _reforco_escolhido(a: Dictionary)
+
+
+## Antes de um duelo de magos: escolhe 1 aprendiz (com Místico emprestado) para ir de reforço, ou nenhum.
+func _escolher_reforco() -> Dictionary:
+	var lista := Aprendizes.disponiveis(jogador)
+	if lista.is_empty():
+		return {}
+	bloqueado = true
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.97), 16, Tema.OURO, 2, 18))
+	p.position = Vector2(340, 190)
+	p.custom_minimum_size = Vector2(600, 0)
+	camada_modal.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	p.add_child(v)
+	v.add_child(Tema.label("Levar um aprendiz de reforço?", 22, Tema.OURO, true))
+	v.add_child(Tema.label("Ele luta ao seu lado com 1 Místico emprestado, sozinho e com as próprias cartas.", 14, Tema.TEXTO_SUAVE))
+	for a in lista:
+		var m := Aprendizes.escolher_mistico(jogador, a)
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 10)
+		v.add_child(h)
+		h.add_child(TelaAprendizes.retrato(String(a.id), 48))
+		var b := Tema.botao("%s (%s) com %s, Nv %d" % [Aprendizes.nome(a), Aprendizes.posto(a).nome, m.nome_exibido(),
+			mini(m.nivel, Aprendizes.limite_nivel(a, jogador.nivel))], func(): _reforco_escolhido.emit(a), true)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(b)
+	v.add_child(Tema.botao("Lutar sem reforço", func(): _reforco_escolhido.emit({})))
+	var escolha: Dictionary = await _reforco_escolhido
+	p.queue_free()
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bloqueado = false
+	return escolha
+
+
+## A Diretora Ilvara apresenta os candidatos quando o nível abre uma vaga (30, 38 e 45).
+func apresentar_aprendiz() -> void:
+	_vaga_apresentada = true
+	var vaga := jogador.aprendizes.size() + 1
+	var linhas: Array
+	if vaga == 1:
+		linhas = [
+			"{aprovacao}Diretora Ilvara: \"%s! Você chegou ao nível de Mago Formado. A Academia inteira comenta.\"" % jogador.nome,
+			"Diretora Ilvara: \"Todo mago formado assume um aprendiz. Separei três alunos que pediram para treinar com você.\"",
+			"Diretora Ilvara: \"Empreste a eles alguns Místicos: cada um luta melhor com o próprio elemento. Nos duelos, um deles pode ir ao seu lado.\"",
+		]
+	else:
+		linhas = [
+			"{aprovacao}Diretora Ilvara: \"Nível %d! Você já pode orientar mais um aprendiz.\"" % jogador.nivel,
+			"Diretora Ilvara: \"Escolha com cuidado: um bom time de aprendizes faz diferença nas raids que estão por vir.\"",
+		]
+	await _dialogo(linhas)
+	abrir_aprendizes(true)
+
+
+func abrir_aprendizes(escolha := false) -> void:
+	if bloqueado:
+		return
+	var cena := TelaAprendizes.new()
+	cena.jogador = jogador
+	cena.modo_escolha = escolha
+	cena.escolheu.connect(func(_id): _autosalvar())
+	_abrir_modal(cena)
 
 
 func _nivel_medio_time() -> int:
