@@ -123,6 +123,13 @@ Liga com a etapa H6. Salão 40x22 em cada capital:
   Floresta (saguao, sala, patio, arena), Neve (saguao, patio, arena) e Pântano (saguao, patio, arena) Vento (saguao, sala, patio, arena)
   e Pedra (saguao, sala, patio, arena). Faltam: ginásio da Água, salas de aula da Neve e do Pântano, móveis do Vento. Nelas a parede do fundo ocupa ~4 tiles (saguão, pátio, arena) e
   ~3 tiles (sala); escadas, lareira, estátua, trono e canais de água são parte da casca e precisam de colisão no JSON.
+- Outros prédios: cascas `int_fendas` (40x22), `int_mercado` e `int_ferreiro` (26x15), e os móveis
+  `obj_int_fendas_*` (pedestal_selo, boneco_treino, bau_dourado, atril_runas, braseiro_cristal, banco, estandarte_estrela,
+  suporte_selos, mesa_mapa), `obj_int_mercado_*` (balcao_balanca, prateleira_selos, barril_pocoes, caixa_frutas, vitrine,
+  placa_suspensa, saco_sementes, cofre, cesta_penas) e `obj_int_ferreiro_*` (bigorna, barril_agua, suporte_picaretas,
+  pedra_amolar, caixa_aco_negro, bancada, carrinho_forja, armadura, bau_lingotes).
+- As cascas reduzem as cores pelo método octree (`misticos cenario sala`), que preserva cristais e runas pequenos;
+  `--cores=0` mantém todas as cores.
 - Prévia montada (sala do Fogo com carteiras, mesa do professor e braseiros; saguão do Fogo):
   `docs/briefings/interiores-previa.png`.
 

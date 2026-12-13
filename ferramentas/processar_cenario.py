@@ -184,7 +184,10 @@ def cmd_sala(img, id_, w, h, cores=48):
     esc = max(W / im.width, H / im.height)
     im = im.resize((max(W, round(im.width * esc)), max(H, round(im.height * esc))), Image.BOX)
     x, y = (im.width - W) // 2, (im.height - H) // 2
-    im = im.crop((x, y, x + W, y + H)).quantize(colors=cores, method=Image.Quantize.MEDIANCUT).convert("RGB")
+    im = im.crop((x, y, x + W, y + H))
+    # cores=0 mantém as cores; o octree guarda melhor pontos pequenos e saturados (cristais, runas) que o mediancut
+    if cores > 0:
+        im = im.quantize(colors=cores, method=Image.Quantize.FASTOCTREE).convert("RGB")
     destino = os.path.join(RAIZ, "jogo", "arte", "interiores")
     os.makedirs(destino, exist_ok=True)
     im.save(os.path.join(destino, id_ + ".png"))
