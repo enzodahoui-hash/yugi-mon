@@ -43,6 +43,7 @@ O comando `/aprimorar` (ou `/aprimorar 2` para uma etapa específica) executa a 
 Criaturas, golpes, lendárias, raids e aprendizes: pacote completo em [docs/briefings/PROMPT_COMPLETO_CRIATURAS.md](docs/briefings/PROMPT_COMPLETO_CRIATURAS.md) (Fase H).
 Interiores (escolas, ginásios, santuário das fendas, lojas, prédios especiais): [docs/briefings/interiores.md](docs/briefings/interiores.md) (Fase I).
 Criaturas vivas na batalha e arena 2.5D: [docs/briefings/animacao-batalha.md](docs/briefings/animacao-batalha.md) (Fase J).
+Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), depois a Fase I.
 
 ## Mapa do código
 | Onde | O quê |

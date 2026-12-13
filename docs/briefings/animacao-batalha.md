@@ -3,7 +3,7 @@
 Pedido do dono: "quero animações nos bonecos, consegue deixar eles em batalha meio que no modo 3D ou seria
 uma mudança muito brusca?"
 
-## Decisão
+## Decisão (aprovada: 2.5D)
 
 **Não trocar para 3D de verdade agora.** As 138 criaturas são desenhos 2D de frente (3/4); num cenário 3D com
 câmera girando elas viram cartões chapados, e seria preciso reescrever as duas telas de batalha
@@ -68,7 +68,7 @@ trocar o shader pela animação desenhada só nelas. Não fazer agora: a arte de
 
 ## Ordem
 
-Esta é a **Fase J**, depois da Fase H (pode vir antes da Fase I se o dono preferir):
+Esta é a **Fase J**. **Aprovada pelo dono (modo 2.5D) e vem logo depois da Fase H, antes da Fase I:**
 1. J1 shader de criatura viva, sombra e `anim` nas 138 espécies (padrão por classe e espécie);
 2. J2 ações com peso (entrada, golpes, dano, desmaio, vitória, evolução);
 3. J3 arena 2.5D (perspectiva, paralaxe, câmera de cinema, luz do elemento) e a opção em Opções.
