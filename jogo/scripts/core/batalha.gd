@@ -64,6 +64,9 @@ var _reviveu := {}
 var _foto_anterior := {}
 var _foto_atual := {}
 var _mana_gratis := {false: -1, true: -1}
+## Golpe em dupla (H4): força extra pelas formas dos dois e quem participa.
+var _mult_dupla := 1.0
+var _dupla_atual: Array = []
 
 
 func _init(p_time: Array[Mistico], p_inimigo: Mistico, p_deck: Array, semente := -1) -> void:
@@ -359,8 +362,9 @@ func _buffs_no_alvo(t: Mistico, g: Dictionary) -> void:
 func _efeitos_proprios(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: bool, total: int) -> void:
 	if atac.caido():
 		return
-	if String(g.get("classe", "")) == "lutador":  # cada golpe de lutador seguido soma +10% ao próximo
-		atac.buffs.embalo = {"turnos": 3, "valor": minf(0.5, float(atac.buffs.get("embalo", {}).get("valor", 0.0)) + 0.1)}
+	if String(g.get("classe", "")) == "lutador":  # cada golpe de lutador seguido soma ao próximo
+		var passo := _passo_embalo(atac)
+		atac.buffs.embalo = {"turnos": 3, "valor": minf(passo.y, float(atac.buffs.get("embalo", {}).get("valor", 0.0)) + passo.x)}
 	else:
 		atac.buffs.erase("embalo")
 	if total > 0 and atac.buffs.has("carga_eletrica") and String(g.elemento) in ["agua", "vento"]:
@@ -386,6 +390,17 @@ func _efeitos_proprios(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: 
 			_:
 				atac.buffs[ef.id] = {"turnos": t, "valor": float(ef.valor)}
 		_emitir("%s ganhou %s." % [atac.nome, Dados.nome_estado(String(ef.id))], "info" if do_jogador else "ruim")
+	for chave in ["efeito_time", "efeito_dupla"]:  # golpes em dupla: efeito no time ou nos dois da dupla
+		if not g.has(chave):
+			continue
+		var ef: Dictionary = g[chave]
+		var quem: Array = _aliados(atac) if chave == "efeito_time" else _dupla_atual.filter(func(x): return not x.caido())
+		for a in quem:
+			if String(ef.id) == "escudo":
+				a.buffs.escudo = {"turnos": int(ef.turnos) + 1, "valor": roundi(a.hp_max * float(ef.valor))}
+			else:
+				a.buffs[ef.id] = {"turnos": int(ef.turnos) + 1, "valor": float(ef.valor)}
+		_emitir("%s: %s para %s." % [g.nome, Dados.nome_estado(String(ef.id)), "o time" if chave == "efeito_time" else "a dupla"], "info" if do_jogador else "ruim")
 	if float(g.get("cura", 0.0)) > 0.0:
 		_curar(atac, roundi(atac.hp_max * float(g.cura)), "%s se recupera" % atac.nome)
 	if float(g.get("cura_time", 0.0)) > 0.0:
@@ -450,6 +465,11 @@ func _efeitos_proprios(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: 
 		_golpe_clima(String(g.clima.id), int(g.clima.rodadas))
 	if g.get("troca", false):
 		_troca_rapida(atac)
+
+
+## Embalo do lutador: (quanto soma por golpe, teto). A estratégica melhora com 2 lutadores (Combo de Arena).
+func _passo_embalo(_atac: Mistico) -> Vector2:
+	return Vector2(0.1, 0.5)
 
 
 ## Quem é do time de `m` (na batalha selvagem: o time inteiro do jogador, ou só o selvagem).
@@ -771,6 +791,8 @@ func _mod_expansao(atac: Mistico, alvo: Mistico, g: Dictionary, el: String) -> f
 		f *= 1.0 + float(g.executor) * (1.0 - float(alvo.hp) / maxf(1.0, float(alvo.hp_max)))
 	if String(g.get("classe", "")) == "lutador" and atac.buffs.has("embalo"):
 		f *= 1.0 + float(atac.buffs.embalo.valor)
+	if g.get("dupla", false):
+		f *= _mult_dupla
 	if float(g.get("cresce_seguido", 0.0)) > 0.0:
 		f *= 1.0 + float(g.cresce_seguido) * int(_usos.get(atac, {}).get(String(g.get("_id", "")), 0))
 	return f

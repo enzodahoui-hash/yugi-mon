@@ -226,11 +226,15 @@ def main():
         fichas.update(json.load(io.open(arq, encoding="utf-8"))["especies"])
     iniciais = {k: cad.golpes_iniciais(f) for k, f in fichas.items()}
     golpes_expansao.distribuir(esp, estagio, aprende, novos, brief, iniciais)
+    # H4: golpes em dupla (espécie e classe) — só entram pelo botão de dupla da batalha estratégica
+    g_duplas, duplas = golpes_expansao.duplas(brief)
+    golpes.update(g_duplas)
 
     saida = {
         "_comentario": "GERADO por ferramentas/gerar_golpes.py — edite o gerador, não este arquivo.",
         "tipos": NOME_TIPO,
         "estados": estados,
+        "duplas": duplas,
         "golpes": golpes,
         "aprende": aprende,
         "aceita": aceita,

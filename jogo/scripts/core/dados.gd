@@ -13,6 +13,11 @@ static var aceita: Dictionary = {}
 static var tipos_golpe: Dictionary = {}
 ## Estados de batalha (nome, texto, cor, ícone, se é ruim) — golpes.json → estados.
 static var estados: Dictionary = {}
+## Golpes em dupla (H4): [{golpe, especies:[a,b]} | {golpe, especie, classe} | {golpe, classes:[a,b]}].
+static var duplas: Array = []
+## Linha evolutiva de cada espécie (da 1ª forma à final) e a posição dela na linha (0 = 1ª forma).
+static var _linha: Dictionary = {}
+static var _estagio: Dictionary = {}
 static var cartas: Dictionary = {}
 static var config_cartas: Dictionary = {}
 static var mineracao: Dictionary = {}
@@ -54,6 +59,7 @@ static func carregar() -> void:
 		aceita = gj.get("aceita", {})
 		tipos_golpe = gj.get("tipos", {})
 		estados = gj.get("estados", {})
+		duplas = gj.get("duplas", [])
 	# um Pergaminho para cada golpe (ensina o golpe a quem aceita o elemento)
 	for gid in golpes:
 		var g: Dictionary = golpes[gid]
@@ -62,8 +68,42 @@ static func carregar() -> void:
 		itens["pergaminho_" + gid] = {"nome": "Pergaminho: %s" % g.nome,
 			"raridade": "epica" if g.get("faixa", "") == "forte" else "rara", "uso": "ensinar", "golpe": gid,
 			"texto": "Ensina %s (%s, poder %d) a um Místico que aceite %s." % [g.nome, nome_elemento(g.elemento), int(g.poder), nome_elemento(g.elemento)]}
+	_montar_linhas()
 	progressao = _ler_json("res://data/progressao.json")
 	reinos = _ler_json("res://data/reinos.json")
+
+
+static func _montar_linhas() -> void:
+	_linha = {}
+	_estagio = {}
+	var vem_de := {}
+	for id in especies:
+		var ev = especies[id].get("evolucao")
+		if ev is Dictionary and especies.has(String(ev.get("para", ""))):
+			vem_de[String(ev.para)] = id
+	for id in especies:
+		var raiz: String = id
+		while vem_de.has(raiz):
+			raiz = vem_de[raiz]
+		var linha: Array = [raiz]
+		var atual := raiz
+		while especies[atual].get("evolucao") is Dictionary and especies.has(String(especies[atual].evolucao.get("para", ""))):
+			atual = String(especies[atual].evolucao.para)
+			linha.append(atual)
+		_linha[id] = linha
+		_estagio[id] = linha.find(id)
+
+
+## Todas as formas da linha evolutiva da espécie (da 1ª à final).
+static func linha_de(id: String) -> Array:
+	garantir()
+	return _linha.get(id, [id])
+
+
+## Posição da espécie na linha: 0 = 1ª forma, 1 = 2ª, 2 = 3ª.
+static func estagio(id: String) -> int:
+	garantir()
+	return int(_estagio.get(id, 0))
 
 
 ## Nome de um estado ou efeito de batalha para os textos.
@@ -72,7 +112,7 @@ static func nome_estado(id: String) -> String:
 	if estados.has(id):
 		return String(estados[id].nome)
 	return {"escudo": "um escudo", "critico": "chance de crítico", "revide": "postura de contra-ataque",
-		"protegido": "proteção total", "embalo": "embalo"}.get(id, id)
+		"protegido": "proteção total", "embalo": "embalo", "primeiro": "a vez de agir primeiro"}.get(id, id)
 
 
 ## Estado negativo? (a Muda de Casca e o Ciclo Eterno tiram)

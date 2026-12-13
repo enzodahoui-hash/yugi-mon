@@ -180,6 +180,153 @@
    "ruim": false
   }
  },
+ "duplas": [
+  {
+   "golpe": "dupla_fornalha_rolante",
+   "especies": [
+    "brasoberano",
+    "fornatatu"
+   ]
+  },
+  {
+   "golpe": "dupla_matilha_de_fogo",
+   "especies": [
+    "guarabraseiro",
+    "asavulpe"
+   ]
+  },
+  {
+   "golpe": "dupla_rio_encantado",
+   "especies": [
+    "botareu",
+    "capivarao"
+   ]
+  },
+  {
+   "golpe": "dupla_iceberg_blindado",
+   "especies": [
+    "carapacal",
+    "morsaglacio"
+   ]
+  },
+  {
+   "golpe": "dupla_ilha_viva",
+   "especies": [
+    "musgareu",
+    "jabutita"
+   ]
+  },
+  {
+   "golpe": "dupla_revoada_tropical",
+   "especies": [
+    "tucanopla",
+    "colibrelio"
+   ]
+  },
+  {
+   "golpe": "dupla_noite_polar",
+   "especies": [
+    "corujaurora",
+    "constelobo"
+   ]
+  },
+  {
+   "golpe": "dupla_predador_do_brejo",
+   "especies": [
+    "sucuriao",
+    "cururei"
+   ]
+  },
+  {
+   "golpe": "dupla_asas_da_meia_noite",
+   "especies": [
+    "noctivento",
+    "eclipsar"
+   ]
+  },
+  {
+   "golpe": "dupla_formigueiro_dourado",
+   "especies": [
+    "tamandurocha",
+    "escarabrilho"
+   ]
+  },
+  {
+   "golpe": "dupla_corrida_do_vento_branco",
+   "especies": [
+    "lebrevasta",
+    "vendarisco"
+   ]
+  },
+  {
+   "golpe": "dupla_dupla_pancada",
+   "especies": [
+    "vulcassoco",
+    "titamurro"
+   ]
+  },
+  {
+   "golpe": "dupla_chute_glacial_duplo",
+   "especies": [
+    "maregolpe",
+    "gelochute"
+   ]
+  },
+  {
+   "golpe": "dupla_bosque_marcial",
+   "especies": [
+    "carvalhaco",
+    "silvanteon"
+   ]
+  },
+  {
+   "golpe": "dupla_tempestade_eletrica_do_mar",
+   "especies": [
+    "trovaque",
+    "medusar"
+   ]
+  },
+  {
+   "golpe": "dupla_festa_no_ceu",
+   "especies": [
+    "rabiolorde",
+    "ciclonarca"
+   ]
+  },
+  {
+   "golpe": "dupla_era_antiga",
+   "especies": [
+    "templodraco",
+    "cronocasco"
+   ]
+  },
+  {
+   "golpe": "dupla_revoada_draconica",
+   "especie": "heptarion",
+   "classe": "dragao"
+  },
+  {
+   "golpe": "dupla_sopro_duplo",
+   "classes": [
+    "dragao",
+    "dragao"
+   ]
+  },
+  {
+   "golpe": "dupla_montaria_de_guerra",
+   "classes": [
+    "dragao",
+    "lutador"
+   ]
+  },
+  {
+   "golpe": "dupla_enxame_duplo",
+   "classes": [
+    "inseto",
+    "inseto"
+   ]
+  }
+ ],
  "golpes": {
   "faisca_ligeira": {
    "nome": "Faísca Ligeira",
@@ -3669,6 +3816,429 @@
    "mana_gratis": true,
    "texto": "As 7 cartas giram e viram um feitiço no elemento mais forte contra o alvo; nesse turno, as cartas do time não gastam mana.",
    "animacao": "As sete cartas giram em volta do Grimórix e se fundem num feitiço da cor do elemento mais forte."
+  },
+  "dupla_fornalha_rolante": {
+   "nome": "Fornalha Rolante",
+   "elemento": "fogo",
+   "poder": 140,
+   "faixa": "dupla",
+   "tipo": "carga",
+   "exclusivo": true,
+   "dupla": true,
+   "texto": "Queima todos e quebra escudos.",
+   "animacao": "o tatu vira bola de fogo e é chutado pela raposa",
+   "area": true,
+   "estados": [
+    {
+     "id": "queimadura",
+     "chance": 1.0,
+     "turnos": 3,
+     "valor": 0.06
+    }
+   ],
+   "quebra_escudo": true
+  },
+  "dupla_matilha_de_fogo": {
+   "nome": "Matilha de Fogo",
+   "elemento": "fogo",
+   "poder": 140,
+   "faixa": "dupla",
+   "tipo": "area",
+   "exclusivo": true,
+   "dupla": true,
+   "texto": "Medo e queimadura em todos.",
+   "animacao": "lobo e raposa correm em círculo de fogo",
+   "area": true,
+   "estados": [
+    {
+     "id": "medo",
+     "chance": 1.0,
+     "turnos": 2,
+     "valor": 0.0
+    },
+    {
+     "id": "queimadura",
+     "chance": 1.0,
+     "turnos": 3,
+     "valor": 0.06
+    }
+   ]
+  },
+  "dupla_rio_encantado": {
+   "nome": "Rio Encantado",
+   "elemento": "agua",
+   "poder": 130,
+   "faixa": "dupla",
+   "tipo": "area",
+   "exclusivo": true,
+   "dupla": true,
+   "texto": "Cura 30% o time e encharca os inimigos.",
+   "animacao": "rio rosa e verde atravessa a arena",
+   "area": true,
+   "cura_time": 0.3,
+   "estados": [
+    {
+     "id": "encharcado",
+     "chance": 1.0,
+     "turnos": 3,
+     "valor": 0.0
+    }
+   ]
+  },
+  "dupla_iceberg_blindado": {
+   "nome": "Iceberg Blindado",
+   "elemento": "neve",
+   "poder": 140,
+   "faixa": "dupla",
+   "tipo": "chuva",
+   "exclusivo": true,
+   "dupla": true,
+   "texto": "Escudo no time e congela 30%.",
+   "animacao": "pinça ergue um iceberg e a morsa o empurra",
+   "estados": [
+    {
+     "id": "congelado",
+     "chance": 0.3,
+     "turnos": 9,
+     "valor": 1
+    }
+   ],
+   "efeito_time": {
+    "id": "escudo",
+    "turnos": 3,
+    "valor": 0.2
+   }
+  },
+  "dupla_ilha_viva": {
+   "nome": "Ilha Viva",
+   "elemento": "floresta",
+   "poder": 130,
+   "faixa": "dupla",
+   "tipo": "chao",
+   "exclusivo": true,
+   "dupla": true,
+   "texto": "Time ganha DEF +40% e regenera 10% por 3 turnos.",
+   "animacao": "as costas dos dois viram uma ilha florida",
+   "buff_time": {
+    "stat": "buff_def",
+    "valor": 0.4,
+    "turnos": 3
+   },
+   "cura_turno_time": {
+    "valor": 0.1,
+    "turnos": 3
+   }
+  },
+  "dupla_revoada_tropical": {
+   "nome": "Revoada Tropical",
+   "elemento": "vento",
+   "poder": 140,
+   "faixa": "dupla",
+   "tipo": "sequencia",
+   "exclusivo": true,
+   "dupla": true,
+   "texto": "8 a 12 bicadas coloridas.",
+   "animacao": "bando de aves cruza a tela",
+   "acertos": [
+    8,
+    12
+   ],
+   "divide_poder": true
+  },
+  "dupla_noite_polar": {
+   "nome": "Noite Polar",
+   "elemento": "neve",
+   "poder": 160,
+   "faixa": "dupla",
+   "tipo": "chuva",
+   "exclusivo": true,
+   "dupla": true,
+   "texto": "Cega todos e o time ganha Foco.",
+   "animacao": "céu estrelado com aurora",
+   "area": true,
+   "estados": [
+    {
+     "id": "cego",
+     "chance": 1.0,
+     "turnos": 2,
+     "valor": 0.3
+    }
+   ],
+   "efeito_time": {
+    "id": "foco",
+    "turnos": 2,
+    "valor": 0.0
+   }
+  },
+  "dupla_predador_do_brejo": {
+   "nome": "Predador do Brejo",
+   "elemento": "pantano",
+   "poder": 140,
+   "faixa": "dupla",
+   "tipo": "corpo",
+   "exclusivo": true,
+   "dupla": true,
+   "texto": "Enraíza e envenena forte.",
+   "animacao": "sapo prende com a língua e a cobra enrola",
+   "estados": [
+    {
+     "id": "enraizado",
+     "chance": 1.0,
+     "turnos": 2,
+     "valor": 0.0
+    },
+    {
+     "id": "veneno",
+     "chance": 1.0,
+     "turnos": 3,
+     "valor": 0.1
+    }
+   ]
+  },
+  "dupla_asas_da_meia_noite": {
+   "nome": "Asas da Meia-Noite",
+   "elemento": "pantano",
+   "poder": 150,
+   "faixa": "dupla",
+   "tipo": "area",
+   "exclusivo": true,
+   "dupla": true,
+   "texto": "Maldição e confusão em todos.",
+   "animacao": "morcegos e sombra cobrem tudo",
+   "area": true,
+   "estados": [
+    {
+     "id": "maldicao",
+     "chance": 1.0,
+     "turnos": 2,
+     "valor": 0.0
+    },
+    {
+     "id": "confusao",
+     "chance": 1.0,
+     "turnos": 2,
+     "valor": 0.0
+    }
+   ]
+  },
+  "dupla_formigueiro_dourado": {
+   "nome": "Formigueiro Dourado",
+   "elemento": "pedra",
+   "poder": 130,
+   "faixa": "dupla",
+   "tipo": "chao",
+   "exclusivo": true,
+   "dupla": true,
+   "texto": "Marca e sangramento.",
+   "animacao": "chão abre e cospe pedras douradas",
+   "estados": [
+    {
+     "id": "marcado",
+     "chance": 1.0,
+     "turnos": 2,
+     "valor": 0.0
+    },
+    {
+     "id": "sangramento",
+     "chance": 1.0,
+     "turnos": 3,
+     "valor": 0.05
+    }
+   ]
+  },
+  "dupla_corrida_do_vento_branco": {
+   "nome": "Corrida do Vento Branco",
+   "elemento": "neve",
+   "poder": 130,
+   "faixa": "dupla",
+   "tipo": "corpo",
+   "exclusivo": true,
+   "dupla": true,
+   "texto": "Os dois agem primeiro por 2 turnos.",
+   "animacao": "dois borrões branco e azul em zigue-zague",
+   "efeito_dupla": {
+    "id": "primeiro",
+    "turnos": 2,
+    "valor": 1
+   }
+  },
+  "dupla_dupla_pancada": {
+   "nome": "Dupla Pancada",
+   "elemento": "pedra",
+   "poder": 160,
+   "faixa": "dupla",
+   "tipo": "corpo",
+   "exclusivo": true,
+   "dupla": true,
+   "texto": "Atordoa 50% e quebra escudo.",
+   "animacao": "um segura o alvo, o outro soca",
+   "estados": [
+    {
+     "id": "atordoado",
+     "chance": 0.5,
+     "turnos": 9,
+     "valor": 1
+    }
+   ],
+   "quebra_escudo": true
+  },
+  "dupla_chute_glacial_duplo": {
+   "nome": "Chute Glacial Duplo",
+   "elemento": "neve",
+   "poder": 150,
+   "faixa": "dupla",
+   "tipo": "corpo",
+   "exclusivo": true,
+   "dupla": true,
+   "texto": "Congela 40%.",
+   "animacao": "dois chutes giratórios em X de água e gelo",
+   "estados": [
+    {
+     "id": "congelado",
+     "chance": 0.4,
+     "turnos": 9,
+     "valor": 1
+    }
+   ]
+  },
+  "dupla_bosque_marcial": {
+   "nome": "Bosque Marcial",
+   "elemento": "floresta",
+   "poder": 140,
+   "faixa": "dupla",
+   "tipo": "chao",
+   "exclusivo": true,
+   "dupla": true,
+   "texto": "Cura o time 20% e enraíza.",
+   "animacao": "o monge e o cervo fazem as árvores lutarem",
+   "cura_time": 0.2,
+   "estados": [
+    {
+     "id": "enraizado",
+     "chance": 1.0,
+     "turnos": 2,
+     "valor": 0.0
+    }
+   ]
+  },
+  "dupla_tempestade_eletrica_do_mar": {
+   "nome": "Tempestade Elétrica do Mar",
+   "elemento": "agua",
+   "poder": 150,
+   "faixa": "dupla",
+   "tipo": "chuva",
+   "exclusivo": true,
+   "dupla": true,
+   "texto": "Paralisia em todos e dano dobrado em Encharcados.",
+   "animacao": "água-viva acende e o dragão solta os raios",
+   "area": true,
+   "estados": [
+    {
+     "id": "paralisia",
+     "chance": 1.0,
+     "turnos": 2,
+     "valor": 0.0
+    }
+   ],
+   "bonus_se": {
+    "encharcado": 2.0
+   },
+   "choque": true
+  },
+  "dupla_festa_no_ceu": {
+   "nome": "Festa no Céu",
+   "elemento": "vento",
+   "poder": 150,
+   "faixa": "dupla",
+   "tipo": "area",
+   "exclusivo": true,
+   "dupla": true,
+   "texto": "Tira buffs e queima.",
+   "animacao": "pipas de fogo no meio do tornado",
+   "remove_buffs": true,
+   "estados": [
+    {
+     "id": "queimadura",
+     "chance": 1.0,
+     "turnos": 3,
+     "valor": 0.06
+    }
+   ]
+  },
+  "dupla_era_antiga": {
+   "nome": "Era Antiga",
+   "elemento": "pedra",
+   "poder": 170,
+   "faixa": "dupla",
+   "tipo": "chuva",
+   "exclusivo": true,
+   "dupla": true,
+   "texto": "O inimigo perde a ação e o time cura 20%.",
+   "animacao": "templo e ampulheta brilham juntos",
+   "estados": [
+    {
+     "id": "atordoado",
+     "chance": 1.0,
+     "turnos": 9,
+     "valor": 1
+    }
+   ],
+   "cura_time": 0.2
+  },
+  "dupla_revoada_draconica": {
+   "nome": "Revoada Dracônica",
+   "elemento": "neutro",
+   "poder": 180,
+   "faixa": "dupla",
+   "tipo": "raio",
+   "exclusivo": true,
+   "dupla": true,
+   "texto": "Golpe com o elemento mais forte contra o alvo.",
+   "animacao": "o dragão lendário lidera uma revoada",
+   "melhor_elemento": true
+  },
+  "dupla_sopro_duplo": {
+   "nome": "Sopro Duplo",
+   "elemento": "neutro",
+   "poder": 70,
+   "tipo": "raio",
+   "melhor_elemento": true,
+   "texto": "Os dois dragões sopram juntos, cada um no melhor elemento contra o alvo (70 + 70).",
+   "faixa": "dupla",
+   "exclusivo": true,
+   "dupla": true
+  },
+  "dupla_montaria_de_guerra": {
+   "nome": "Montaria de Guerra",
+   "elemento": "neutro",
+   "poder": 150,
+   "tipo": "carga",
+   "estados": [
+    {
+     "id": "atordoado",
+     "chance": 0.3,
+     "turnos": 9,
+     "valor": 1
+    }
+   ],
+   "texto": "O lutador salta das costas do dragão: poder 150 e 30% de atordoar.",
+   "faixa": "dupla",
+   "exclusivo": true,
+   "dupla": true
+  },
+  "dupla_enxame_duplo": {
+   "nome": "Enxame Duplo",
+   "elemento": "neutro",
+   "poder": 12,
+   "tipo": "sequencia",
+   "acertos": [
+    10,
+    14
+   ],
+   "texto": "Os dois insetos atacam juntos: 10 a 14 acertos pequenos.",
+   "faixa": "dupla",
+   "exclusivo": true,
+   "dupla": true
   }
  },
  "aprende": {

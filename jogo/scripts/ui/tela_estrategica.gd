@@ -578,6 +578,7 @@ func comecar_luta() -> void:
 		"alvo": batalha.ultimo_alvo, "valor": valor, "mult": mult, "hp": hp, "max": hpm, "g": batalha.ultimo_golpe.duplicate()}))
 	batalha.hp_mudou.connect(func(_ai, valor, hp, hpm): _fila.append({"tipo": "cura", "m": batalha.ultimo_curado, "valor": valor, "hp": hp, "max": hpm}))
 	batalha.golpe_carregando.connect(func(_dj, el): _fila.append({"tipo": "carga", "m": batalha.atual, "el": el}))
+	batalha.dupla.connect(func(nome, quem, _di): _fila.append({"tipo": "dupla", "nome": nome, "quem": quem}))
 	batalha.golpe_suporte.connect(func(m, g): _fila.append({"tipo": "apoio", "m": m, "el": String(g.elemento), "nome": String(g.nome)}))
 	batalha.moveu.connect(func(m, _de, _para): _fila.append({"tipo": "mover", "m": m}))
 	batalha.vez_mudou.connect(func(m): _fila.append({"tipo": "vez", "m": m}))
@@ -654,6 +655,8 @@ func _tocar_fila() -> void:
 					await get_tree().create_timer(0.6).timeout
 			"combo":
 				await _animar_combo(ev)
+			"dupla":
+				await _animar_dupla(ev)
 			"carta":
 				await _animar_carta(ev)
 			"convergencia":
@@ -786,7 +789,7 @@ func _animar_combo(ev: Dictionary) -> void:
 			cor.a = 0.75 * sin(t * PI)
 			faixa.draw_rect(Rect2(Vector2(t * 1280.0, 18), Vector2(21, 74)), cor))
 	camada_ui.add_child(faixa)
-	var titulo := Tema.label("COMBO!  %s" % String(ev.nome), 40, Color.WHITE, true)
+	var titulo := Tema.label(String(ev.get("titulo", "COMBO!")) + "  " + String(ev.nome), 40, Color.WHITE, true)
 	titulo.add_theme_constant_override("outline_size", 10)
 	titulo.add_theme_color_override("font_outline_color", c1.darkened(0.6))
 	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -807,6 +810,27 @@ func _animar_combo(ev: Dictionary) -> void:
 		EfeitosBatalha.luz(camada_fx, "brilho", _centro(ev.alvo), Color(c1, 0.6), 120, 420, 0.6, true)
 		EfeitosBatalha.luz(camada_fx, "brilho", _centro(ev.alvo), Color(c2, 0.6), 80, 360, 0.6, true)
 	await get_tree().create_timer(0.55).timeout
+
+
+## Golpe em dupla: os dois brilham, uma linha de energia os liga e a faixa mostra o nome.
+func _animar_dupla(ev: Dictionary) -> void:
+	var quem: Array = ev.quem
+	var a: Mistico = quem[0]
+	var b: Mistico = quem[1]
+	if Config.efeitos_completos() and _arte.has(a) and _arte.has(b):
+		for m in quem:
+			EfeitosBatalha.aura(camada_fx, _pe(m), _centro(m), String(m.elementos[0]), 0.7)
+		var ca := _centro(a)
+		var cb := _centro(b)
+		var c1 := Tema.cor_elemento(String(a.elementos[0]))
+		var c2 := Tema.cor_elemento(String(b.elementos[0]))
+		var _f := func(c: Control, t: float):
+			var col := c1.lerp(c2, t)
+			col.a = 1.0 - t
+			c.draw_line(ca, cb, col, 10.0 * (1.0 - t * 0.5))
+			c.draw_line(ca, cb, Color(1, 1, 1, (1.0 - t) * 0.8), 3.0)
+		EfeitosBatalha.desenho(camada_fx, _f, 0.8)
+	await _animar_combo({"titulo": "EM DUPLA!", "nome": ev.nome, "el1": String(a.elementos[0]), "el2": String(b.elementos[0]), "alvo": null})
 
 
 ## Convergência: os 3 brilham, linhas de energia os ligam, a arena escurece e o golpe de equipe
@@ -1228,6 +1252,11 @@ func _atualizar_painel() -> void:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 10)
 	painel_v.add_child(h)
+	# dupla (a de maior poder) e Convergência dividem a linha com os golpes: os botões encolhem
+	var duplas_a := batalha.duplas_de(a)
+	duplas_a.sort_custom(func(x, y): return int(Dados.golpes[x.golpe].poder) > int(Dados.golpes[y.golpe].poder))
+	var extras := (1 if not duplas_a.is_empty() else 0) + (1 if batalha.pode_convergir(false) else 0)
+	var larg_golpe: int = [330, 250, 200][extras]
 	for i in a.golpes.size():
 		var gid: String = a.golpes[i]
 		var g: Dictionary = Dados.golpes[gid]
@@ -1243,7 +1272,7 @@ func _atualizar_painel() -> void:
 			var falta := batalha.recarga_restante(a, gid)
 			sub = ("recarga: %d turno%s" % [falta, "s" if falta > 1 else ""]) if falta > 0 else "com medo: não concentra"
 		var b := Tema.botao("%s\n%s" % [titulo, sub], escolher_golpe.bind(i), i == _golpe_escolhido)
-		b.custom_minimum_size = Vector2(330, 62)
+		b.custom_minimum_size = Vector2(larg_golpe, 62)
 		b.add_theme_font_size_override("font_size", 15)
 		b.icon = EfeitosBatalha.macia("tipo_" + String(g.get("tipo", "projetil")))
 		b.expand_icon = true
@@ -1254,10 +1283,21 @@ func _atualizar_painel() -> void:
 			b.add_theme_stylebox_override("normal", Tema.caixa(cor.darkened(0.55), 12, cor, 2))
 		b.disabled = not pronto and not a.buffs.has("carga")
 		h.add_child(b)
+	for d in duplas_a.slice(0, 1):  # golpe em dupla (H4): gasta a ação dos dois e metade do medidor
+		var gd: Dictionary = Dados.golpes[d.golpe]
+		var bd := Tema.botao("Dupla: %s\ncom %s · medidor %d" % [d.nome, d.parceiro.nome_exibido(), BatalhaEstrategica.CUSTO_DUPLA],
+			func(): _agir(func(): batalha.jogador_dupla(String(d.golpe), d.parceiro)), true)
+		bd.custom_minimum_size = Vector2(250 if extras < 2 else 200, 62)
+		bd.add_theme_font_size_override("font_size", 14)
+		bd.tooltip_text = "%s (poder %d)\n%s\nUsa a ação dos dois nesta rodada." % [gd.nome, int(gd.poder), gd.get("texto", "")]
+		var cd := Tema.cor_elemento(String(gd.elemento) if gd.elemento != "neutro" else "vento")
+		bd.add_theme_stylebox_override("normal", Tema.caixa(cd.darkened(0.5), 12, Tema.OURO, 2))
+		bd.disabled = not batalha.pode_dupla(false)
+		h.add_child(bd)
 	if batalha.pode_convergir(false):
 		var conv := batalha.convergencia_de(false)
 		var bc := Tema.botao("CONVERGÊNCIA!\n%s" % conv.nome, func(): _agir(func(): batalha.jogador_convergencia()), true)
-		bc.custom_minimum_size = Vector2(250, 62)
+		bc.custom_minimum_size = Vector2(250 if extras < 2 else 200, 62)
 		bc.add_theme_font_size_override("font_size", 15)
 		bc.tooltip_text = String(conv.texto)
 		bc.add_theme_stylebox_override("normal", Tema.caixa(Color("#7a4a00"), 12, Tema.OURO, 3))
@@ -1266,7 +1306,7 @@ func _atualizar_painel() -> void:
 		_modo_mover = true
 		_golpe_escolhido = -1
 		dica_lbl.text = "Clique numa casa do seu lado (troca com quem estiver lá) · botão direito cancela", _modo_mover)
-	bm.custom_minimum_size = Vector2(160, 62)
+	bm.custom_minimum_size = Vector2(160 if extras < 2 else 120, 62)
 	bm.add_theme_font_size_override("font_size", 15)
 	h.add_child(bm)
 	if _golpe_escolhido >= 0:

@@ -10,10 +10,10 @@ const EXTRAS := {
 	"critico": ["Crítico", "#ffd84d", "✶"], "regen": ["Maré", "#5fe08a", "✚"], "escudo": ["Escudo", "#9fd8ff", "⬢"],
 	"primeiro": ["Veloz", "#c9f7ff", "»"], "esquiva": ["Esquiva", "#c9f7ff", "≈"], "dreno": ["Dreno", "#7ad36b", "♥"],
 	"carga": ["Concentrando", "#ffe28a", "…"], "protegido": ["Protegido", "#ffffff", "⬡"], "revide": ["Revide", "#ff8a5c", "↺"],
-	"embalo": ["Embalo", "#ffb24a", "»"],
+	"embalo": ["Embalo", "#ffb24a", "»"], "laco": ["Laço de Família", "#ff9ad5", "♥"],
 }
 ## Estes não mostram turnos (acabam por evento, não por tempo).
-const SEM_TURNOS := ["congelado", "atordoado", "carga", "foco", "barreira", "protegido"]
+const SEM_TURNOS := ["congelado", "atordoado", "carga", "foco", "barreira", "protegido", "laco"]
 
 
 ## [{id, nome, cor, icone, turnos, ruim}] na ordem dos buffs.

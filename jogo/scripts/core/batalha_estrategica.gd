@@ -21,6 +21,8 @@ signal combo(nome: String, el1: String, el2: String)
 signal convergencia(do_inimigo: bool, conv: Dictionary, quem: Array)
 signal clima_mudou(id: String)
 signal carta_usada(do_inimigo: bool, carta_id: String)
+## Golpe em dupla (H4): nome, os dois Místicos e o lado.
+signal dupla(nome: String, quem: Array, do_inimigo: bool)
 
 var modo: Dictionary = {}
 var inimigos: Array[Mistico] = []
@@ -59,6 +61,12 @@ var supremo_ini_usado := false
 var cartas_usadas := {false: 0, true: 0}
 ## Escala do dano no modo (deixa a luta mais longa e estratégica)
 var escala_dano := 1.0
+## Golpes em dupla: custo no medidor, quem já gastou a ação numa dupla e quantas saíram.
+const CUSTO_DUPLA := 50
+var _cansado := {}
+var duplas_feitas := 0
+## Combinações de classe passivas ativas no começo (textos para a tela e o registro).
+var passivas: Array = []
 
 
 func _init(p_time: Array[Mistico], p_inimigos: Array[Mistico], p_modo: Dictionary = {}, semente := -1, p_deck: Array = [], p_deck_ini: Array = []) -> void:
@@ -105,8 +113,8 @@ func _ganhar_medidor(do_inimigo: bool, v: int) -> void:
 ## Cada acerto enche o medidor de quem bateu; super efetivo e combo enchem mais; perder um
 ## aliado dá um pouco ao lado que perdeu (chance de virar o jogo).
 func _ao_acertar(alvo_inimigo: bool, _dano: int, mult: float, hp: int, _hpm: int) -> void:
-	if ultimo_golpe.get("tique", false) or ultimo_golpe.get("convergencia", false):
-		return
+	if ultimo_golpe.get("tique", false) or ultimo_golpe.get("convergencia", false) or ultimo_golpe.get("dupla", false):
+		return  # a dupla gasta o medidor: os acertos dela não o enchem de volta
 	var regras: Dictionary = dados_conv().medidor
 	var v := int(regras.por_acerto)
 	if mult > 1.0:
@@ -396,6 +404,10 @@ func _mod_posicao(atac: Mistico, alvo: Mistico, g: Dictionary) -> float:
 		ultimo_golpe["_combo_el"] = _combo_ativo.el1
 	if casa.has(atac) and casa[atac].x == FRENTE and String(g.get("tipo", "")) in TIPOS_CORPO:
 		f *= 1.1
+	if _tem_mestre(atac):  # Mestre e Aprendiz: a forma menor +30% com a maior em campo
+		f *= 1.3
+	if atac.buffs.has("laco"):  # Laço de Família: o próximo golpe +25%
+		f *= 1.0 + float(atac.buffs.laco.valor)
 	if casa.has(alvo) and casa[alvo].x == TRAS:
 		f *= 0.9
 	return f
@@ -431,6 +443,9 @@ func _usar_golpe(atac: Mistico, alvo: Mistico, gid: String, do_jogador: bool) ->
 		_emitir("Combo! %s (+%d%%)" % [_combo_ativo.nome, roundi(float(tabela().get("bonus_combo", 0.25)) * 100)], "bom" if do_jogador else "ruim")
 	super(atac, alvo, gid, do_jogador)
 	_combo_ativo = {}
+	if not carregando and atac.buffs.has("laco") and not atac.caido():
+		atac.buffs.erase("laco")
+		_curar(atac, roundi(atac.hp_max * 0.1), "Laço de Família: %s" % atac.nome)
 	if not carregando:
 		if not _atingidos.has(alvo):
 			_atingidos[alvo] = []
@@ -450,6 +465,9 @@ func dano_estimado(atac: Mistico, alvo: Mistico, gid: String) -> int:
 
 func comecar() -> void:
 	_emitir("%s desafia você! (%d contra %d)" % [nome_adversario, time.size(), inimigos.size()], "sistema")
+	_preparar_passivas()
+	for p in passivas:
+		_emitir(p, "sistema")
 	_nova_rodada()
 
 
@@ -513,6 +531,10 @@ func _proxima_vez() -> void:
 			continue
 		atual = m
 		vez_mudou.emit(m)
+		if _cansado.has(m):
+			_cansado.erase(m)
+			_emitir("%s recupera o fôlego depois do golpe em dupla." % m.nome, "info")
+			continue
 		if _perde_acao(m):
 			continue
 		if _eh_ini(m):
@@ -723,10 +745,153 @@ func _acao_ia(m: Mistico, do_jogador: bool) -> void:
 		_emitir("%s não alcança ninguém e espera." % m.nome, "info")
 		return
 	opcoes.sort_custom(func(x, y): return x.v > y.v)
+	var dp := _ia_dupla(m, float(opcoes[0].v))
+	if not dp.is_empty():
+		_fazer_dupla(m, dp.parceiro, String(dp.golpe), do_jogador)
+		return
 	var escolha: Dictionary = opcoes[0]
 	if opcoes.size() > 1 and rng.randf() < 0.2:
 		escolha = opcoes[1]
 	_usar_golpe(m, escolha.a, escolha.g, do_jogador)
+
+
+# ---------------------------------------------------------------- golpes em dupla e combinações de classe (H4)
+
+static func _classe(m: Mistico) -> String:
+	return String(Dados.especies[m.especie_id].get("classe", ""))
+
+
+## As duas espécies (ou classes) desta entrada de dupla estão neste par?
+static func par_combina(d: Dictionary, a: Mistico, b: Mistico) -> bool:
+	if d.has("especies"):
+		var la := Dados.linha_de(String(d.especies[0]))
+		var lb := Dados.linha_de(String(d.especies[1]))
+		return (a.especie_id in la and b.especie_id in lb) or (a.especie_id in lb and b.especie_id in la)
+	if d.has("especie"):
+		var le := Dados.linha_de(String(d.especie))
+		return (a.especie_id in le and _classe(b) == String(d.classe)) or (b.especie_id in le and _classe(a) == String(d.classe))
+	var cs: Array = d.get("classes", [])
+	return cs.size() == 2 and ((_classe(a) == cs[0] and _classe(b) == cs[1]) or (_classe(a) == cs[1] and _classe(b) == cs[0]))
+
+
+## Golpes em dupla que `m` pode fazer agora com um aliado de pé: [{golpe, parceiro, nome}].
+func duplas_de(m: Mistico) -> Array:
+	var r: Array = []
+	if m == null or m.caido():
+		return r
+	for p in vivos(lado_de(m)):
+		if p == m:
+			continue
+		for d in Dados.duplas:
+			if Dados.golpes.has(d.golpe) and par_combina(d, m, p):
+				r.append({"golpe": String(d.golpe), "parceiro": p, "nome": String(Dados.golpes[d.golpe].nome)})
+	return r
+
+
+func pode_dupla(do_inimigo: bool) -> bool:
+	return int(medidor[do_inimigo]) >= CUSTO_DUPLA
+
+
+func jogador_dupla(gid: String, parceiro: Mistico) -> bool:
+	if not pode_agir() or not pode_dupla(false):
+		return false
+	if not duplas_de(atual).any(func(d): return d.golpe == gid and d.parceiro == parceiro):
+		return false
+	_fazer_dupla(atual, parceiro, gid, true)
+	_proxima_vez()
+	return true
+
+
+## Golpe em dupla: gasta o medidor e a ação dos dois; cada forma acima da 1ª soma +10% ao poder.
+func _fazer_dupla(m: Mistico, p: Mistico, gid: String, do_jogador: bool) -> void:
+	var g: Dictionary = Dados.golpes[gid]
+	var lado := _eh_ini(m)
+	medidor[lado] = int(medidor[lado]) - CUSTO_DUPLA
+	if p in ordem:
+		ordem.erase(p)
+	else:
+		_cansado[p] = true
+	duplas_feitas += 1
+	dupla.emit(String(g.nome), [m, p], lado)
+	_emitir("GOLPE EM DUPLA! %s e %s: %s" % [m.nome, p.nome, g.nome], "ruim" if lado else "bom")
+	var atac := m
+	if gid == "dupla_montaria_de_guerra" and _classe(p) == "lutador":
+		atac = p  # o lutador salta das costas do dragão
+	_mult_dupla = 1.0 + 0.1 * (Dados.estagio(m.especie_id) + Dados.estagio(p.especie_id))
+	_dupla_atual = [m, p]
+	var quem: Array = [m, p] if gid == "dupla_sopro_duplo" else [atac]
+	for q in quem:
+		var alvos := alvos_validos(q, gid)
+		if alvos.is_empty():
+			alvos = vivos(oponentes(q))
+		if alvos.is_empty():
+			break
+		_usar_golpe(q, _melhor_alvo(q, gid, alvos), gid, do_jogador)
+	_mult_dupla = 1.0
+	_dupla_atual = []
+
+
+## IA: usa a dupla quando ela rende mais que os dois golpes separados e o medidor não vai para a Convergência.
+func _ia_dupla(m: Mistico, melhor_sozinho: float) -> Dictionary:
+	if not pode_dupla(_eh_ini(m)) or int(medidor[_eh_ini(m)]) >= 100:
+		return {}
+	var melhor := {}
+	var valor := melhor_sozinho * 2.2
+	for d in duplas_de(m):
+		var g: Dictionary = Dados.golpes[d.golpe]
+		var alvos := vivos(oponentes(m))
+		if alvos.is_empty():
+			return {}
+		_mult_dupla = 1.0 + 0.1 * (Dados.estagio(m.especie_id) + Dados.estagio(d.parceiro.especie_id))
+		var v := 0.0
+		for a in (alvos if g.get("area", false) else [alvos[0]]):
+			v += float(_calcular(m, a, g, false).dano) * _mod_posicao(m, a, g)
+		_mult_dupla = 1.0
+		if g.has("acertos"):
+			v *= (float(g.acertos[0]) + float(g.acertos[1])) / 2.0
+		if d.golpe == "dupla_sopro_duplo":
+			v *= 2.0
+		if v > valor:
+			valor = v
+			melhor = d
+	return melhor
+
+
+## Combinações de classe passivas: Laço de Família (macho e fêmea da mesma espécie), Mestre e
+## Aprendiz (mesma linha, formas diferentes) e Combo de Arena (2 lutadores).
+func _preparar_passivas() -> void:
+	for lado in [time, inimigos]:
+		var dono := nome_adversario if lado == inimigos else nome_jogador
+		for i in lado.size():
+			for j in range(i + 1, lado.size()):
+				var a: Mistico = lado[i]
+				var b: Mistico = lado[j]
+				if a.especie_id == b.especie_id and ((a.sexo == "macho" and b.sexo == "femea") or (a.sexo == "femea" and b.sexo == "macho")):
+					for x in [a, b]:
+						x.buffs.laco = {"turnos": 99, "valor": 0.25}
+					passivas.append("Laço de Família (%s): %s e %s — o próximo golpe de cada um +25%% e cura 10%%." % [dono, a.nome, b.nome])
+				elif a.especie_id != b.especie_id and b.especie_id in Dados.linha_de(a.especie_id) \
+						and not passivas.any(func(t): return String(t).begins_with("Mestre e Aprendiz (%s)" % dono)):
+					passivas.append("Mestre e Aprendiz (%s): a forma menor fica +30%% mais forte com a maior em campo." % dono)
+		if lado.filter(func(x): return _classe(x) == "lutador").size() >= 2:
+			passivas.append("Combo de Arena (%s): cada golpe de lutador soma +15%% ao próximo, até +60%%." % dono)
+
+
+## Mestre e Aprendiz: há em campo, do mesmo lado, uma forma MAIOR da mesma linha?
+func _tem_mestre(m: Mistico) -> bool:
+	if not lado_de(m).has(m):
+		return false
+	var linha := Dados.linha_de(m.especie_id)
+	for a in vivos(lado_de(m)):
+		if a != m and a.especie_id in linha and Dados.estagio(a.especie_id) > Dados.estagio(m.especie_id):
+			return true
+	return false
+
+
+func _passo_embalo(atac: Mistico) -> Vector2:
+	if vivos(lado_de(atac)).filter(func(x): return _classe(x) == "lutador").size() >= 2:
+		return Vector2(0.15, 0.6)  # Combo de Arena
+	return Vector2(0.1, 0.5)
 
 
 ## Expansão de golpes: time, oponentes, clima e troca de lugar na grade.
