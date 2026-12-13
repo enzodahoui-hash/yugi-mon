@@ -145,12 +145,19 @@ def cmd_objetos(img, reino, nomes, cores=20):
 
 def _figuras_3x3(im):
     """Folha 3x3: uma figura por casa da grade, na ordem de leitura."""
-    caixas = sorted(pp.figuras(im, area_min=0.004), key=lambda c: -(c[2] - c[0]) * (c[3] - c[1]))
+    # Junta todas as figuras da mesma casa: um móvel pode ter partes soltas
+    # (cristal flutuando sobre o pedestal, lenha ao lado da tela da lareira).
     celula = {}
-    for c in caixas:
+    for c in pp.figuras(im, area_min=0.0015):
         k = (min(2, (c[1] + c[3]) * 3 // (2 * im.height)), min(2, (c[0] + c[2]) * 3 // (2 * im.width)))
-        celula.setdefault(k, c)
-    return [pp.maior_pedaco(pp.recortar(im.crop(celula[k]))) for k in sorted(celula)]
+        celula.setdefault(k, []).append(c)
+    figs = []
+    for k in sorted(celula):
+        cs = celula[k]
+        caixa = (min(c[0] for c in cs), min(c[1] for c in cs), max(c[2] for c in cs), max(c[3] for c in cs))
+        f = pp.recortar(im.crop(caixa))
+        figs.append(pp.maior_pedaco(f) if len(cs) == 1 else f)
+    return figs
 
 
 def cmd_moveis(img, grupo, nomes, px_tile=100, cores=24):

@@ -136,6 +136,12 @@ Liga com a etapa H6. Salão 40x22 em cada capital:
   - cura (26x15): leito, armario_remedios, vaso_penas, pia_bencao, almofada_meditacao, fonte_cristal, canteiro_ervas, mesa_curandeiro, estante_bandagens
   - creche (26x15): chocadeira, ninho, bola, cocho, caminha, regua_altura, estante_frascos, cadeira_balanco, bau_brinquedos
   - museu (40x22): pedestal, vitrine_fossil, quadro_dragao, trofeu, cordao, redoma_miniatura, atril_livro, banco, ovo_lendario
+  - observatorio (26x15): telescopio, esfera_armilar, mesa_astrolabio, mesa_cartas_celestes, bola_cristal, banqueta, relogio_lunar, estante_mapas, bussola_cristal
+  - taverna (26x15): mesa_redonda, banquinho, balcao, barril_torneira, mesa_jogo, quadro_missoes, alaude, lampiao_pendente, caixote_suprimentos
+  - mina (40x22, `--tile=115`): minerio_branco, minerio_verde, minerio_azul, minerio_vermelho, minerio_amarelo, vagonete, poste_lanterna, arco_galeria, entulho
+  - eclipse (40x22, `--tile=115`): altar, cristal_sombrio, jaula, mesa_planos, suporte_cajados, estandarte_eclipse, caixa_selos, poste_correntes, trono_sombrio
+  - torre_ozne (40x22, `--tile=115`): grimorio_flutuante, coluna_quebrada, suporte_cetro, estrela_cristal, trono_ozne, ampulheta, pedestal_livro_selado, braseiro_violeta, anel_runas
+- Folhas de móveis: o conversor junta todas as partes de uma casa da grade (um cristal flutuando sobre o pedestal sai inteiro).
 - As cascas reduzem as cores pelo método octree (`misticos cenario sala`), que preserva cristais e runas pequenos;
   `--cores=0` mantém todas as cores.
 - Prévia montada (sala do Fogo com carteiras, mesa do professor e braseiros; saguão do Fogo):
