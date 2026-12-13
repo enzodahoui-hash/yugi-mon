@@ -128,6 +128,14 @@ Liga com a etapa H6. Salão 40x22 em cada capital:
   suporte_selos, mesa_mapa), `obj_int_mercado_*` (balcao_balanca, prateleira_selos, barril_pocoes, caixa_frutas, vitrine,
   placa_suspensa, saco_sementes, cofre, cesta_penas) e `obj_int_ferreiro_*` (bigorna, barril_agua, suporte_picaretas,
   pedra_amolar, caixa_aco_negro, bancada, carrinho_forja, armadura, bau_lingotes).
+- Mais prédios (cascas `int_<id>` e móveis `obj_int_<id>_*`, 9 por folha, `--tile=165`):
+  - alquimista (26x15): alambique, caldeirao, cesta_frutas, estante_pocoes, mesa_ervas, jarro_olho, comoda_gavetas, suporte_frascos, tapete_runas
+  - cartas (26x15): balcao_caixa, vitrine_cartas, mesa_jogo, bau_envelopes, album_atril, poltrona, embaralhador, trofeu_carta, abajur
+  - moveis (26x15, loja com 4 cantos de parede de mostruário): cama_dossel, poltrona, candelabro, estante_livros, aquario, estante_trofeus, rolos_tapete, relogio, tela_lareira
+  - joalheria (26x15): vitrine_gemas, balanca, pedestal_cristal, bancada_lupa, cofre, arvore_cristal, almofada_gema, expositor_aneis, bau_pedras
+  - cura (26x15): leito, armario_remedios, vaso_penas, pia_bencao, almofada_meditacao, fonte_cristal, canteiro_ervas, mesa_curandeiro, estante_bandagens
+  - creche (26x15): chocadeira, ninho, bola, cocho, caminha, regua_altura, estante_frascos, cadeira_balanco, bau_brinquedos
+  - museu (40x22): pedestal, vitrine_fossil, quadro_dragao, trofeu, cordao, redoma_miniatura, atril_livro, banco, ovo_lendario
 - As cascas reduzem as cores pelo método octree (`misticos cenario sala`), que preserva cristais e runas pequenos;
   `--cores=0` mantém todas as cores.
 - Prévia montada (sala do Fogo com carteiras, mesa do professor e braseiros; saguão do Fogo):
