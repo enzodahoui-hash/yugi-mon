@@ -38,6 +38,18 @@ var chegada := Vector2i(-1, -1)
 var sobre_agua := ""
 ## letras de prédios/tapetes desenhados rente ao chão (o jogador anda por cima)
 var no_chao := "g"
+## Interiores (Fase I, gerados por ferramentas/gerar_interiores.py): imagem da sala vazia
+## (arte/interiores/<casca>.png; sem a arte, uma casca provisória feita por código na cor do tema),
+## quantas linhas de parede no fundo, móveis [{s, x, y, w, luz?}], ações "x,y" -> {tipo, dica, ...},
+## partículas do elemento no ar, alunos que passeiam [{sprite, pontos}] e se a sala é escura (mina).
+var casca := ""
+var parede := 4
+var cor_tema := ""
+var moveis: Array = []
+var acoes: Dictionary = {}
+var particulas := ""
+var passeios: Array = []
+var escuro := false
 
 
 static func carregar(p_id: String) -> Mapa:
@@ -71,6 +83,18 @@ static func carregar(p_id: String) -> Mapa:
 	var ch: Array = d.get("chegada", [])
 	if ch.size() == 2:
 		m.chegada = Vector2i(int(ch[0]), int(ch[1]))
+	m.casca = String(d.get("casca", ""))
+	m.parede = int(d.get("parede", 4))
+	m.cor_tema = String(d.get("cor_tema", ""))
+	m.moveis = d.get("moveis", [])
+	m.acoes = d.get("acoes", {})
+	m.particulas = String(d.get("particulas", ""))
+	m.passeios = d.get("passeios", [])
+	m.escuro = bool(d.get("escuro", false))
+	# portas para os interiores (data/interiores.json): somam-se às do mapa sem editar o mapa gerado
+	var ent: Dictionary = Interiores.entradas(m.id)
+	for k in ent:
+		m.portas[k] = ent[k]
 	return m
 
 

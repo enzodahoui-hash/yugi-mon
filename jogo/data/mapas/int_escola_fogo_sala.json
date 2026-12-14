@@ -1,0 +1,160 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_escola_fogo_sala",
+ "nome": "Sala de aula",
+ "largura": 26,
+ "altura": 15,
+ "exterior": false,
+ "tema": "fogo",
+ "casca": "int_fogo_sala",
+ "parede": 3,
+ "cor_tema": "#e0603a",
+ "particulas": "fagulha",
+ "escuro": false,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "12,6": {
+   "nome": "Prof. Brann",
+   "sprite": "prof_brann",
+   "falas": [],
+   "acao": {
+    "tipo": "aulas",
+    "tema": "fogo",
+    "dica": "[E] Assistir às aulas de Prof. Brann"
+   }
+  }
+ },
+ "portas": {
+  "12,14": {
+   "mapa": "int_escola_fogo_saguao",
+   "x": 8,
+   "y": 6
+  },
+  "13,14": {
+   "mapa": "int_escola_fogo_saguao",
+   "x": 8,
+   "y": 6
+  }
+ },
+ "acoes": {},
+ "moveis": [
+  {
+   "s": "obj_int_escola_1_mesa_professor",
+   "x": 9,
+   "y": 7,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_1_carteira",
+   "x": 4,
+   "y": 10,
+   "w": 2
+  },
+  {
+   "s": "obj_int_escola_1_carteira",
+   "x": 7,
+   "y": 10,
+   "w": 2
+  },
+  {
+   "s": "obj_int_escola_1_carteira",
+   "x": 16,
+   "y": 10,
+   "w": 2
+  },
+  {
+   "s": "obj_int_escola_1_carteira",
+   "x": 19,
+   "y": 10,
+   "w": 2
+  },
+  {
+   "s": "obj_int_escola_1_carteira",
+   "x": 4,
+   "y": 12,
+   "w": 2
+  },
+  {
+   "s": "obj_int_escola_1_carteira",
+   "x": 7,
+   "y": 12,
+   "w": 2
+  },
+  {
+   "s": "obj_int_escola_1_carteira",
+   "x": 16,
+   "y": 12,
+   "w": 2
+  },
+  {
+   "s": "obj_int_escola_1_carteira",
+   "x": 19,
+   "y": 12,
+   "w": 2
+  },
+  {
+   "s": "obj_int_fogo_braseiro",
+   "x": 2,
+   "y": 6,
+   "w": 1,
+   "luz": "#ffb060"
+  },
+  {
+   "s": "obj_int_fogo_braseiro",
+   "x": 23,
+   "y": 6,
+   "w": 1,
+   "luz": "#ffb060"
+  },
+  {
+   "s": "obj_int_escola_1_estante",
+   "x": 2,
+   "y": 9,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_1_globo",
+   "x": 23,
+   "y": 10,
+   "w": 2
+  },
+  {
+   "s": "obj_int_escola_1_planta",
+   "x": 23,
+   "y": 12,
+   "w": 1
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "#........................#",
+  "#.m.........N..........m.#",
+  "#........mmm.............#",
+  "#........................#",
+  "#.mmm....................#",
+  "#...mm.mm.......mm.mm..mm#",
+  "#........................#",
+  "#...mm.mm.......mm.mm..m.#",
+  "#........................#",
+  "############EE############"
+ ]
+}

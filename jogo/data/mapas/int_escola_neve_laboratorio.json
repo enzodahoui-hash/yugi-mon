@@ -1,0 +1,139 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_escola_neve_laboratorio",
+ "nome": "Laboratório",
+ "largura": 26,
+ "altura": 15,
+ "exterior": false,
+ "tema": "neve",
+ "casca": "int_agua_sala",
+ "parede": 3,
+ "cor_tema": "#a8d8f0",
+ "particulas": "floco",
+ "escuro": false,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "15,8": {
+   "nome": "Assistente",
+   "sprite": "aluno_1",
+   "falas": [
+    "{feliz}Assistente: \"Ervas dos arbustos viram poções aqui. Use o caldeirão!\""
+   ],
+   "acao": {
+    "tipo": "alquimia",
+    "dica": "[E] Fazer uma receita (alquimia)"
+   }
+  }
+ },
+ "portas": {
+  "12,14": {
+   "mapa": "int_escola_neve_saguao",
+   "x": 2,
+   "y": 12
+  },
+  "13,14": {
+   "mapa": "int_escola_neve_saguao",
+   "x": 2,
+   "y": 12
+  }
+ },
+ "acoes": {
+  "6,7": {
+   "tipo": "alquimia",
+   "dica": "[E] Fazer uma receita (alquimia)"
+  },
+  "7,7": {
+   "tipo": "alquimia",
+   "dica": "[E] Fazer uma receita (alquimia)"
+  },
+  "8,7": {
+   "tipo": "alquimia",
+   "dica": "[E] Fazer uma receita (alquimia)"
+  },
+  "12,7": {
+   "tipo": "alquimia",
+   "dica": "[E] Fazer uma receita (alquimia)"
+  },
+  "13,7": {
+   "tipo": "alquimia",
+   "dica": "[E] Fazer uma receita (alquimia)"
+  }
+ },
+ "moveis": [
+  {
+   "s": "obj_int_escola_2_mesa_alquimia",
+   "x": 6,
+   "y": 7,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_2_caldeirao",
+   "x": 12,
+   "y": 7,
+   "w": 2
+  },
+  {
+   "s": "obj_int_escola_2_prateleira_pocoes",
+   "x": 2,
+   "y": 5,
+   "w": 2
+  },
+  {
+   "s": "obj_int_escola_2_prateleira_pocoes",
+   "x": 22,
+   "y": 5,
+   "w": 2
+  },
+  {
+   "s": "obj_int_escola_2_varal_ervas",
+   "x": 17,
+   "y": 5,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_2_barris",
+   "x": 22,
+   "y": 9,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_2_cristal",
+   "x": 2,
+   "y": 10,
+   "w": 1,
+   "luz": "#c8a8ff"
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "#.mm.............mmm..mm.#",
+  "#........................#",
+  "#.....mmm...mm...........#",
+  "#..............N.........#",
+  "#.....................mmm#",
+  "#.m......................#",
+  "#........................#",
+  "#........................#",
+  "#........................#",
+  "############EE############"
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_escola_agua_saguao",
+ "nome": "Academia das Marés",
+ "largura": 40,
+ "altura": 22,
+ "exterior": false,
+ "tema": "agua",
+ "casca": "int_agua_saguao",
+ "parede": 4,
+ "cor_tema": "#4aa8e0",
+ "particulas": "bolha",
+ "escuro": false,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "17,16": {
+   "nome": "Aluna",
+   "sprite": "aluna_1",
+   "falas": [
+    "{feliz}Aluna: \"Bem-vindo à Academia das Marés! As aulas são na sala lá em cima, à esquerda.\"",
+    "{feliz}Aluna: \"Depois das 3 aulas, Profa. Maré aplica a prova do reino no gabinete.\""
+   ]
+  }
+ },
+ "portas": {
+  "8,5": {
+   "mapa": "int_escola_agua_sala",
+   "x": 12,
+   "y": 13,
+   "rotulo": "Sala de aula"
+  },
+  "31,5": {
+   "mapa": "int_escola_agua_biblioteca",
+   "x": 12,
+   "y": 13,
+   "rotulo": "Biblioteca"
+  },
+  "1,12": {
+   "mapa": "int_escola_agua_laboratorio",
+   "x": 12,
+   "y": 13,
+   "rotulo": "Laboratório"
+  },
+  "1,17": {
+   "mapa": "int_escola_agua_dormitorio",
+   "x": 12,
+   "y": 13,
+   "rotulo": "Dormitório"
+  },
+  "38,12": {
+   "mapa": "int_escola_agua_gabinete",
+   "x": 12,
+   "y": 13,
+   "rotulo": "Gabinete"
+  },
+  "38,17": {
+   "mapa": "int_escola_agua_patio",
+   "x": 19,
+   "y": 19,
+   "rotulo": "Pátio de duelos"
+  },
+  "19,21": {
+   "mapa": "reino_agua",
+   "x": 35,
+   "y": 14
+  },
+  "20,21": {
+   "mapa": "reino_agua",
+   "x": 35,
+   "y": 14
+  }
+ },
+ "acoes": {
+  "13,9": {
+   "tipo": "quadro",
+   "tema": "agua",
+   "dica": "[E] Ver o quadro da escola"
+  },
+  "14,9": {
+   "tipo": "quadro",
+   "tema": "agua",
+   "dica": "[E] Ver o quadro da escola"
+  },
+  "15,9": {
+   "tipo": "quadro",
+   "tema": "agua",
+   "dica": "[E] Ver o quadro da escola"
+  }
+ },
+ "moveis": [
+  {
+   "s": "obj_int_escola_3_quadro_missoes",
+   "x": 13,
+   "y": 9,
+   "w": 3
+  },
+  {
+   "s": "obj_int_agua_lampada_cristal",
+   "x": 4,
+   "y": 10,
+   "w": 1,
+   "luz": "#9fe0ff"
+  },
+  {
+   "s": "obj_int_agua_lampada_cristal",
+   "x": 35,
+   "y": 10,
+   "w": 1,
+   "luz": "#9fe0ff"
+  },
+  {
+   "s": "obj_int_agua_fonte",
+   "x": 10,
+   "y": 18,
+   "w": 2,
+   "luz": "#9fe0ff"
+  },
+  {
+   "s": "obj_int_agua_fonte",
+   "x": 29,
+   "y": 18,
+   "w": 2,
+   "luz": "#9fe0ff"
+  },
+  {
+   "s": "obj_int_escola_1_banco",
+   "x": 24,
+   "y": 9,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_1_planta",
+   "x": 4,
+   "y": 14,
+   "w": 1
+  },
+  {
+   "s": "obj_int_escola_1_planta",
+   "x": 35,
+   "y": 14,
+   "w": 1
+  }
+ ],
+ "passeios": [
+  {
+   "sprite": "aluno_1",
+   "pontos": [
+    [
+     12,
+     13
+    ],
+    [
+     27,
+     13
+    ],
+    [
+     27,
+     17
+    ],
+    [
+     12,
+     17
+    ]
+   ]
+  }
+ ],
+ "grade": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########E######################E########",
+  "#######..........................#######",
+  "#######..........................#######",
+  "#######..........................#######",
+  "##...........mmm........mmm...........##",
+  "##..m..............................m..##",
+  "##....................................##",
+  "#E....................................E#",
+  "##....................................##",
+  "##..m..............................m..##",
+  "###############..........###############",
+  "###############..N.......###############",
+  "#E....................................E#",
+  "##........mm.................mm.......##",
+  "##....................................##",
+  "###################..###################",
+  "###################EE###################"
+ ]
+}

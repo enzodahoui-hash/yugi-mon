@@ -1,0 +1,1207 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "escolas": {
+  "fogo": {
+   "nome": "Escola da Chama Eterna",
+   "reino": "Reino de Brasária",
+   "professor": "Prof. Brann",
+   "sprite": "prof_brann",
+   "aulas": [
+    {
+     "titulo": "Queimadura",
+     "falas": [
+      "Golpes de Fogo podem QUEIMAR: quem queima perde um pouco de HP no fim de cada rodada.",
+      "Queime primeiro quem tem mais HP: o dano vai somando sozinho."
+     ],
+     "clima": "",
+     "especies": [
+      "brasalim",
+      "fagulpe",
+      "guarafagulha",
+      "rubrinho",
+      "socalim",
+      "tatuzim"
+     ],
+     "n": 2,
+     "nivel_rel": -3
+    },
+    {
+     "titulo": "Golpe carregado",
+     "falas": [
+      "Alguns golpes CONCENTRAM energia num turno e soltam no outro, muito mais fortes.",
+      "Enquanto concentra, o Místico fica exposto: proteja-o com a formação."
+     ],
+     "clima": "",
+     "especies": [
+      "brasalim",
+      "fagulpe",
+      "guarafagulha",
+      "rubrinho",
+      "socalim",
+      "tatuzim"
+     ],
+     "n": 2,
+     "nivel_rel": -2
+    },
+    {
+     "titulo": "Calor",
+     "falas": [
+      "No CALOR, golpes de Fogo ficam 20% mais fortes e os de Neve, 20% mais fracos.",
+      "Hoje a sala está quente de propósito. Aproveite!"
+     ],
+     "clima": "calor",
+     "especies": [
+      "brasalim",
+      "fagulpe",
+      "guarafagulha",
+      "rubrinho",
+      "socalim",
+      "tatuzim"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    }
+   ],
+   "prova": {
+    "especies": [
+     "asavulpe",
+     "brasoberano",
+     "fornatatu",
+     "guarabraseiro",
+     "jacarirrei",
+     "rubroclavo",
+     "urubrasal",
+     "vulcassoco"
+    ],
+    "n": 3,
+    "nivel_rel": 2,
+    "clima": "calor"
+   },
+   "alunos": {
+    "darian": {
+     "nome": "Darian",
+     "especies": [
+      "brasalim",
+      "fagulpe",
+      "guarafagulha",
+      "rubrinho",
+      "socalim",
+      "tatuzim"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    },
+    "lina": {
+     "nome": "Lina",
+     "especies": [
+      "brasalim",
+      "fagulpe",
+      "guarafagulha",
+      "rubrinho",
+      "socalim",
+      "tatuzim"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    },
+    "tobi": {
+     "nome": "Tobi",
+     "especies": [
+      "brasalim",
+      "fagulpe",
+      "guarafagulha",
+      "rubrinho",
+      "socalim",
+      "tatuzim"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    }
+   },
+   "ranking": [
+    {
+     "nome": "Darian",
+     "pontos": 6
+    },
+    {
+     "nome": "Lina",
+     "pontos": 4
+    },
+    {
+     "nome": "Tobi",
+     "pontos": 2
+    }
+   ],
+   "livros": [
+    "O Reino do Fogo nasceu de um vulcão que nunca dormiu. Os primeiros magos aprenderam a ouvir o calor da terra.",
+    "Dizem que a Chama Eterna, no coração da escola, foi acesa pelo primeiro Místico de Fogo… e nunca apagou."
+   ],
+   "casca_provisoria": {}
+  },
+  "agua": {
+   "nome": "Academia das Marés",
+   "reino": "Reino de Maréolis",
+   "professor": "Profa. Maré",
+   "sprite": "profa_mare",
+   "aulas": [
+    {
+     "titulo": "Cura em turnos",
+     "falas": [
+      "A Água ensina paciência: REGENERAÇÃO cura um pouco a cada rodada.",
+      "Quem dura mais, vence. Não tenha pressa."
+     ],
+     "clima": "",
+     "especies": [
+      "botinho",
+      "gingota",
+      "marevoa",
+      "patinguejo"
+     ],
+     "n": 2,
+     "nivel_rel": -3
+    },
+    {
+     "titulo": "Encharcado",
+     "falas": [
+      "Quem fica ENCHARCADO leva mais dano de choque e congela mais fácil.",
+      "Molhe primeiro, ataque depois: é assim que se faz uma combinação."
+     ],
+     "clima": "",
+     "especies": [
+      "botinho",
+      "gingota",
+      "marevoa",
+      "patinguejo"
+     ],
+     "n": 2,
+     "nivel_rel": -2
+    },
+    {
+     "titulo": "Chuva",
+     "falas": [
+      "Na CHUVA, golpes de Água ganham força e o Fogo perde.",
+      "Sinta a maré mudar a seu favor."
+     ],
+     "clima": "chuva",
+     "especies": [
+      "botinho",
+      "gingota",
+      "marevoa",
+      "patinguejo"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    }
+   ],
+   "prova": {
+    "especies": [
+     "abissomante",
+     "botareu",
+     "capivarao",
+     "carapacal",
+     "glaciomar",
+     "maregolpe",
+     "trovaque"
+    ],
+    "n": 3,
+    "nivel_rel": 2,
+    "clima": "chuva"
+   },
+   "alunos": {
+    "darian": {
+     "nome": "Darian",
+     "especies": [
+      "botinho",
+      "gingota",
+      "marevoa",
+      "patinguejo"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    },
+    "lina": {
+     "nome": "Lina",
+     "especies": [
+      "botinho",
+      "gingota",
+      "marevoa",
+      "patinguejo"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    },
+    "tobi": {
+     "nome": "Tobi",
+     "especies": [
+      "botinho",
+      "gingota",
+      "marevoa",
+      "patinguejo"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    }
+   },
+   "ranking": [
+    {
+     "nome": "Darian",
+     "pontos": 6
+    },
+    {
+     "nome": "Lina",
+     "pontos": 4
+    },
+    {
+     "nome": "Tobi",
+     "pontos": 2
+    }
+   ],
+   "livros": [
+    "As marés do Reino da Água obedecem a uma lua que só aparece para quem tem paciência.",
+    "Os botos guardiões levam os náufragos de volta à praia. Ninguém sabe quem os ensinou."
+   ],
+   "casca_provisoria": {
+    "arena": "int_neve_arena"
+   }
+  },
+  "floresta": {
+   "nome": "Colégio do Carvalho Ancestral",
+   "reino": "Reino de Silvânia",
+   "professor": "Prof. Silvo",
+   "sprite": "prof_silvo",
+   "aulas": [
+    {
+     "titulo": "Enraizado",
+     "falas": [
+      "ENRAIZADO não foge nem se esquiva: fica preso no lugar.",
+      "Raízes primeiro, golpe forte depois."
+     ],
+     "clima": "",
+     "especies": [
+      "bicolor",
+      "galhito",
+      "preguilho",
+      "ramagal"
+     ],
+     "n": 2,
+     "nivel_rel": -3
+    },
+    {
+     "titulo": "Dreno",
+     "falas": [
+      "Golpes de DRENO roubam vida: parte do dano volta como cura.",
+      "Uma floresta nunca para de crescer."
+     ],
+     "clima": "",
+     "especies": [
+      "bicolor",
+      "galhito",
+      "preguilho",
+      "ramagal"
+     ],
+     "n": 2,
+     "nivel_rel": -2
+    },
+    {
+     "titulo": "Floresta viva",
+     "falas": [
+      "Com a FLORESTA VIVA no campo, Místicos de Floresta se curam aos poucos.",
+      "A sala floresceu para você."
+     ],
+     "clima": "floresta_viva",
+     "especies": [
+      "bicolor",
+      "galhito",
+      "preguilho",
+      "ramagal"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    }
+   ],
+   "prova": {
+    "especies": [
+     "carvalhaco",
+     "musgareu",
+     "silvanteon",
+     "teiurax",
+     "tucanopla"
+    ],
+    "n": 3,
+    "nivel_rel": 2,
+    "clima": "floresta_viva"
+   },
+   "alunos": {
+    "darian": {
+     "nome": "Darian",
+     "especies": [
+      "bicolor",
+      "galhito",
+      "preguilho",
+      "ramagal"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    },
+    "lina": {
+     "nome": "Lina",
+     "especies": [
+      "bicolor",
+      "galhito",
+      "preguilho",
+      "ramagal"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    },
+    "tobi": {
+     "nome": "Tobi",
+     "especies": [
+      "bicolor",
+      "galhito",
+      "preguilho",
+      "ramagal"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    }
+   },
+   "ranking": [
+    {
+     "nome": "Darian",
+     "pontos": 6
+    },
+    {
+     "nome": "Lina",
+     "pontos": 4
+    },
+    {
+     "nome": "Tobi",
+     "pontos": 2
+    }
+   ],
+   "livros": [
+    "Cada árvore antiga do Reino da Floresta guarda o nome de um mago que cuidou dela.",
+    "Quando a floresta fica em silêncio, é porque um Místico raro está passando."
+   ],
+   "casca_provisoria": {}
+  },
+  "neve": {
+   "nome": "Instituto da Aurora Gelada",
+   "reino": "Reino de Nevália",
+   "professor": "Profa. Hela",
+   "sprite": "profa_hela",
+   "aulas": [
+    {
+     "titulo": "Congelado",
+     "falas": [
+      "CONGELADO perde a vez até o gelo quebrar.",
+      "Um bom congelamento vira a batalha."
+     ],
+     "clima": "",
+     "especies": [
+      "corujito",
+      "gelino",
+      "lebrisco",
+      "pingelo"
+     ],
+     "n": 2,
+     "nivel_rel": -3
+    },
+    {
+     "titulo": "Lentidão",
+     "falas": [
+      "Quem fica LENTO age depois de todos.",
+      "Na neve, a pressa é inimiga."
+     ],
+     "clima": "",
+     "especies": [
+      "corujito",
+      "gelino",
+      "lebrisco",
+      "pingelo"
+     ],
+     "n": 2,
+     "nivel_rel": -2
+    },
+    {
+     "titulo": "Nevasca",
+     "falas": [
+      "Na NEVASCA, a Neve fica mais forte e todos sentem o frio.",
+      "Respire fundo… e não pare de se mexer."
+     ],
+     "clima": "nevasca",
+     "especies": [
+      "corujito",
+      "gelino",
+      "lebrisco",
+      "pingelo"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    }
+   ],
+   "prova": {
+    "especies": [
+     "corujaurora",
+     "gelochute",
+     "lebrevasta",
+     "morsaglacio",
+     "nevascor"
+    ],
+    "n": 3,
+    "nivel_rel": 2,
+    "clima": "nevasca"
+   },
+   "alunos": {
+    "darian": {
+     "nome": "Darian",
+     "especies": [
+      "corujito",
+      "gelino",
+      "lebrisco",
+      "pingelo"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    },
+    "lina": {
+     "nome": "Lina",
+     "especies": [
+      "corujito",
+      "gelino",
+      "lebrisco",
+      "pingelo"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    },
+    "tobi": {
+     "nome": "Tobi",
+     "especies": [
+      "corujito",
+      "gelino",
+      "lebrisco",
+      "pingelo"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    }
+   },
+   "ranking": [
+    {
+     "nome": "Darian",
+     "pontos": 6
+    },
+    {
+     "nome": "Lina",
+     "pontos": 4
+    },
+    {
+     "nome": "Tobi",
+     "pontos": 2
+    }
+   ],
+   "livros": [
+    "No Reino da Neve, o gelo conta histórias: quem sabe ouvir escuta o passado estalando.",
+    "A aurora que pinta o céu do norte é o rastro de uma lendária que nunca foi vista de perto."
+   ],
+   "casca_provisoria": {
+    "sala": "int_agua_sala"
+   }
+  },
+  "pantano": {
+   "nome": "Escola das Brumas",
+   "reino": "Reino de Brumávia",
+   "professor": "Prof. Lodo",
+   "sprite": "prof_lodo",
+   "aulas": [
+    {
+     "titulo": "Veneno",
+     "falas": [
+      "O VENENO tira HP a cada rodada e fica pior com o tempo.",
+      "O pântano vence devagar."
+     ],
+     "clima": "",
+     "especies": [
+      "cururinho",
+      "lodrako",
+      "sucurilo"
+     ],
+     "n": 2,
+     "nivel_rel": -3
+    },
+    {
+     "titulo": "Lama",
+     "falas": [
+      "A LAMA deixa o alvo mais lento e erra mais.",
+      "Atole primeiro, ataque depois."
+     ],
+     "clima": "",
+     "especies": [
+      "cururinho",
+      "lodrako",
+      "sucurilo"
+     ],
+     "n": 2,
+     "nivel_rel": -2
+    },
+    {
+     "titulo": "Névoa tóxica",
+     "falas": [
+      "Na NÉVOA TÓXICA, quem não é do Pântano sofre um pouco a cada rodada.",
+      "Aqui o ar é nosso aliado."
+     ],
+     "clima": "nevoa_toxica",
+     "especies": [
+      "cururinho",
+      "lodrako",
+      "sucurilo"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    }
+   ],
+   "prova": {
+    "especies": [
+     "cururei",
+     "eclipsar",
+     "mangrakor",
+     "sucuriao",
+     "trimoreal"
+    ],
+    "n": 3,
+    "nivel_rel": 2,
+    "clima": "nevoa_toxica"
+   },
+   "alunos": {
+    "darian": {
+     "nome": "Darian",
+     "especies": [
+      "cururinho",
+      "lodrako",
+      "sucurilo"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    },
+    "lina": {
+     "nome": "Lina",
+     "especies": [
+      "cururinho",
+      "lodrako",
+      "sucurilo"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    },
+    "tobi": {
+     "nome": "Tobi",
+     "especies": [
+      "cururinho",
+      "lodrako",
+      "sucurilo"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    }
+   },
+   "ranking": [
+    {
+     "nome": "Darian",
+     "pontos": 6
+    },
+    {
+     "nome": "Lina",
+     "pontos": 4
+    },
+    {
+     "nome": "Tobi",
+     "pontos": 2
+    }
+   ],
+   "livros": [
+    "O Pântano não é sujo: é paciente. Tudo que cai nele vira vida nova.",
+    "Os vaga-lumes do brejo guiam os perdidos… ou os levam para longe. Depende de quem pergunta."
+   ],
+   "casca_provisoria": {
+    "sala": "int_floresta_sala"
+   }
+  },
+  "vento": {
+   "nome": "Academia dos Ventos Altos",
+   "reino": "Reino de Aerília",
+   "professor": "Profa. Brisa",
+   "sprite": "profa_brisa",
+   "aulas": [
+    {
+     "titulo": "Esquiva",
+     "falas": [
+      "O Vento ensina a ESQUIVAR: alguns golpes deixam você difícil de acertar.",
+      "Quem não é acertado não perde."
+     ],
+     "clima": "",
+     "especies": [
+      "colibrisa",
+      "morceguim",
+      "ventrilho"
+     ],
+     "n": 2,
+     "nivel_rel": -3
+    },
+    {
+     "titulo": "Velocidade",
+     "falas": [
+      "Velocidade decide quem age primeiro na rodada.",
+      "Seja o primeiro a golpear."
+     ],
+     "clima": "",
+     "especies": [
+      "colibrisa",
+      "morceguim",
+      "ventrilho"
+     ],
+     "n": 2,
+     "nivel_rel": -2
+    },
+    {
+     "titulo": "Ventania",
+     "falas": [
+      "Na VENTANIA, golpes de Vento ganham força.",
+      "Abra as asas!"
+     ],
+     "clima": "ventania",
+     "especies": [
+      "colibrisa",
+      "morceguim",
+      "ventrilho"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    }
+   ],
+   "prova": {
+    "especies": [
+     "ciclonarca",
+     "colibrelio",
+     "mantarau",
+     "noctivento",
+     "rabiolorde",
+     "vendarisco"
+    ],
+    "n": 3,
+    "nivel_rel": 2,
+    "clima": "ventania"
+   },
+   "alunos": {
+    "darian": {
+     "nome": "Darian",
+     "especies": [
+      "colibrisa",
+      "morceguim",
+      "ventrilho"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    },
+    "lina": {
+     "nome": "Lina",
+     "especies": [
+      "colibrisa",
+      "morceguim",
+      "ventrilho"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    },
+    "tobi": {
+     "nome": "Tobi",
+     "especies": [
+      "colibrisa",
+      "morceguim",
+      "ventrilho"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    }
+   },
+   "ranking": [
+    {
+     "nome": "Darian",
+     "pontos": 6
+    },
+    {
+     "nome": "Lina",
+     "pontos": 4
+    },
+    {
+     "nome": "Tobi",
+     "pontos": 2
+    }
+   ],
+   "livros": [
+    "O Reino do Vento não tem muros: as cidades flutuam presas a pedras por correntes de luz.",
+    "Os magos do Vento dizem que todo segredo acaba sendo levado por uma brisa."
+   ],
+   "casca_provisoria": {}
+  },
+  "pedra": {
+   "nome": "Forja das Runas",
+   "reino": "Reino de Durmont",
+   "professor": "Prof. Dorn",
+   "sprite": "prof_dorn",
+   "aulas": [
+    {
+     "titulo": "Escudo",
+     "falas": [
+      "A Pedra ensina a DEFENDER: escudos e barreiras seguram o próximo golpe.",
+      "Uma muralha bem colocada vale mais que três ataques."
+     ],
+     "clima": "",
+     "especies": [
+      "granitor",
+      "jabutito",
+      "pedrunho",
+      "tamanduri"
+     ],
+     "n": 2,
+     "nivel_rel": -3
+    },
+    {
+     "titulo": "Petrificado",
+     "falas": [
+      "PETRIFICADO fica duro como rocha: não age, mas também aguenta mais.",
+      "Paciência de montanha."
+     ],
+     "clima": "",
+     "especies": [
+      "granitor",
+      "jabutito",
+      "pedrunho",
+      "tamanduri"
+     ],
+     "n": 2,
+     "nivel_rel": -2
+    },
+    {
+     "titulo": "Tempestade de areia",
+     "falas": [
+      "Na TEMPESTADE DE AREIA, quem não é de Pedra pode errar o golpe.",
+      "A areia esconde, a pedra resiste."
+     ],
+     "clima": "tempestade_areia",
+     "especies": [
+      "granitor",
+      "jabutito",
+      "pedrunho",
+      "tamanduri"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    }
+   ],
+   "prova": {
+    "especies": [
+     "geodraco",
+     "jabutita",
+     "martelorroc",
+     "monturrak",
+     "pangolaco",
+     "tamandurocha",
+     "templodraco",
+     "titamurro"
+    ],
+    "n": 3,
+    "nivel_rel": 2,
+    "clima": "tempestade_areia"
+   },
+   "alunos": {
+    "darian": {
+     "nome": "Darian",
+     "especies": [
+      "granitor",
+      "jabutito",
+      "pedrunho",
+      "tamanduri"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    },
+    "lina": {
+     "nome": "Lina",
+     "especies": [
+      "granitor",
+      "jabutito",
+      "pedrunho",
+      "tamanduri"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    },
+    "tobi": {
+     "nome": "Tobi",
+     "especies": [
+      "granitor",
+      "jabutito",
+      "pedrunho",
+      "tamanduri"
+     ],
+     "n": 3,
+     "nivel_rel": -1
+    }
+   },
+   "ranking": [
+    {
+     "nome": "Darian",
+     "pontos": 6
+    },
+    {
+     "nome": "Lina",
+     "pontos": 4
+    },
+    {
+     "nome": "Tobi",
+     "pontos": 2
+    }
+   ],
+   "livros": [
+    "O Reino da Pedra cresceu dentro da montanha. As ruas são túneis e os túneis, galerias de cristal.",
+    "Os golens antigos dormem nas paredes. Alguns acordam quando um aprendiz bate com força demais."
+   ],
+   "casca_provisoria": {}
+  }
+ },
+ "ligas": {},
+ "lojas": {
+  "pergaminhos_fogo": {
+   "nome": "Pergaminhos da Biblioteca",
+   "itens": {
+    "pergaminho_brasa_teimosa": 250,
+    "pergaminho_chama_viva": 250,
+    "pergaminho_chao_de_lava": 250,
+    "pergaminho_chuva_cinzas": 250,
+    "pergaminho_fornalha_sedenta": 250,
+    "pergaminho_furia_fogueira": 250,
+    "pergaminho_furia_vulcanica": 250,
+    "pergaminho_garra_incandescente": 250,
+    "pergaminho_cometa_rubro": {
+     "essencia": 4
+    },
+    "pergaminho_coracao_magma": {
+     "essencia": 4
+    },
+    "pergaminho_erupcao_tardia": {
+     "essencia": 4
+    },
+    "pergaminho_lanca_solar": {
+     "essencia": 4
+    }
+   }
+  },
+  "pergaminhos_agua": {
+   "nome": "Pergaminhos da Biblioteca",
+   "itens": {
+    "pergaminho_chuva_perolas": 250,
+    "pergaminho_escama_cortante": 250,
+    "pergaminho_fonte_sedenta": 250,
+    "pergaminho_gota_espelho": 250,
+    "pergaminho_jato_marinho": 250,
+    "pergaminho_mare_rasteira": 250,
+    "pergaminho_nevoa_salgada": 250,
+    "pergaminho_onda_encharcante": 250,
+    "pergaminho_abismo_pressurizado": {
+     "essencia": 4
+    },
+    "pergaminho_chuva_de_mare": {
+     "essencia": 4
+    },
+    "pergaminho_martelo_onda": {
+     "essencia": 4
+    },
+    "pergaminho_pressao_abissal": {
+     "essencia": 4
+    }
+   }
+  },
+  "pergaminhos_floresta": {
+   "nome": "Pergaminhos da Biblioteca",
+   "itens": {
+    "pergaminho_casca_grossa": 250,
+    "pergaminho_chicote_raiz": 250,
+    "pergaminho_chuva_petalas": 250,
+    "pergaminho_feixe_esporos": 250,
+    "pergaminho_polen_sonolento": 250,
+    "pergaminho_raiz_sugadora": 250,
+    "pergaminho_seiva_curativa": 250,
+    "pergaminho_seiva_teimosa": 250,
+    "pergaminho_arvore_desaba": {
+     "essencia": 4
+    },
+    "pergaminho_florescer_solar": {
+     "essencia": 4
+    },
+    "pergaminho_lanca_cerne": {
+     "essencia": 4
+    },
+    "pergaminho_sopro_verdejante": {
+     "essencia": 4
+    }
+   }
+  },
+  "pergaminhos_neve": {
+   "nome": "Pergaminhos da Biblioteca",
+   "itens": {
+    "pergaminho_cristal_sedento": 250,
+    "pergaminho_espelho_gelo": 250,
+    "pergaminho_geada_rasteira": 250,
+    "pergaminho_gelo_revidante": 250,
+    "pergaminho_nevasca_afiada": 250,
+    "pergaminho_nevasca_cega": 250,
+    "pergaminho_pingentes": 250,
+    "pergaminho_presas_gelo": 250,
+    "pergaminho_avalanche_branca": {
+     "essencia": 4
+    },
+    "pergaminho_iceberg_desabado": {
+     "essencia": 4
+    },
+    "pergaminho_lanca_boreal": {
+     "essencia": 4
+    },
+    "pergaminho_sopro_glacial": {
+     "essencia": 4
+    }
+   }
+  },
+  "pergaminhos_pantano": {
+   "nome": "Pergaminhos da Biblioteca",
+   "itens": {
+    "pergaminho_atoleiro": 250,
+    "pergaminho_chuva_acida": 250,
+    "pergaminho_gas_do_brejo": 250,
+    "pergaminho_lama_toxica": 250,
+    "pergaminho_mandibula_brejo": 250,
+    "pergaminho_miasma": 250,
+    "pergaminho_raiva_charco": 250,
+    "pergaminho_sanguessuga": 250,
+    "pergaminho_boca_do_atoleiro": {
+     "essencia": 4
+    },
+    "pergaminho_desabamento_mangue": {
+     "essencia": 4
+    },
+    "pergaminho_lanca_turfa": {
+     "essencia": 4
+    },
+    "pergaminho_lodo_eterno": {
+     "essencia": 4
+    }
+   }
+  },
+  "pergaminhos_vento": {
+   "nome": "Pergaminhos da Biblioteca",
+   "itens": {
+    "pergaminho_asa_afiada": 250,
+    "pergaminho_corrente_ofuscante": 250,
+    "pergaminho_lamina_vento": 250,
+    "pergaminho_olho_do_furacao": 250,
+    "pergaminho_rajada_ensurdecedora": 250,
+    "pergaminho_rodamoinho_teimoso": 250,
+    "pergaminho_sopro_ladrao": 250,
+    "pergaminho_vento_cortante": 250,
+    "pergaminho_corte_horizonte": {
+     "essencia": 4
+    },
+    "pergaminho_mergulho_celeste": {
+     "essencia": 4
+    },
+    "pergaminho_raio_da_tempestade": {
+     "essencia": 4
+    },
+    "pergaminho_sopro_tempestade": {
+     "essencia": 4
+    }
+   }
+  },
+  "pergaminhos_pedra": {
+   "nome": "Pergaminhos da Biblioteca",
+   "itens": {
+    "pergaminho_avalanche": 250,
+    "pergaminho_cristal_espelho": 250,
+    "pergaminho_estilhaco": 250,
+    "pergaminho_estilhaco_revidante": 250,
+    "pergaminho_feixe_quartzo": 250,
+    "pergaminho_geodo_faminto": 250,
+    "pergaminho_pele_de_pedra": 250,
+    "pergaminho_punho_granito": 250,
+    "pergaminho_ariete_rocha": {
+     "essencia": 4
+    },
+    "pergaminho_coluna_obsidiana": {
+     "essencia": 4
+    },
+    "pergaminho_meteoro_pequeno": {
+     "essencia": 4
+    },
+    "pergaminho_nucleo_montanha": {
+     "essencia": 4
+    }
+   }
+  }
+ },
+ "receitas": [
+  {
+   "resultado": "pocao",
+   "qtd": 2,
+   "ingredientes": {
+    "erva_cura": 3
+   }
+  },
+  {
+   "resultado": "super_pocao",
+   "qtd": 1,
+   "ingredientes": {
+    "erva_cura": 4,
+    "flor_visao": 1
+   }
+  },
+  {
+   "resultado": "reviver",
+   "qtd": 1,
+   "ingredientes": {
+    "erva_cura": 4,
+    "trevo_dourado": 1
+   }
+  },
+  {
+   "resultado": "jabuticaba_runica",
+   "qtd": 1,
+   "ingredientes": {
+    "flor_visao": 2,
+    "trevo_dourado": 1
+   }
+  },
+  {
+   "resultado": "po_arcano",
+   "qtd": 50,
+   "ingredientes": {
+    "fragmento_minerio": 2
+   }
+  }
+ ],
+ "entradas": {
+  "reino_fogo": {
+   "35,13": {
+    "mapa": "int_escola_fogo_saguao",
+    "x": 19,
+    "y": 19,
+    "nome": "Escola da Chama Eterna"
+   },
+   "36,13": {
+    "mapa": "int_escola_fogo_saguao",
+    "x": 20,
+    "y": 19,
+    "nome": "Escola da Chama Eterna"
+   }
+  },
+  "reino_agua": {
+   "35,13": {
+    "mapa": "int_escola_agua_saguao",
+    "x": 19,
+    "y": 19,
+    "nome": "Academia das Marés"
+   },
+   "36,13": {
+    "mapa": "int_escola_agua_saguao",
+    "x": 20,
+    "y": 19,
+    "nome": "Academia das Marés"
+   }
+  },
+  "reino_floresta": {
+   "35,13": {
+    "mapa": "int_escola_floresta_saguao",
+    "x": 19,
+    "y": 19,
+    "nome": "Colégio do Carvalho Ancestral"
+   },
+   "36,13": {
+    "mapa": "int_escola_floresta_saguao",
+    "x": 20,
+    "y": 19,
+    "nome": "Colégio do Carvalho Ancestral"
+   }
+  },
+  "reino_neve": {
+   "35,13": {
+    "mapa": "int_escola_neve_saguao",
+    "x": 19,
+    "y": 19,
+    "nome": "Instituto da Aurora Gelada"
+   },
+   "36,13": {
+    "mapa": "int_escola_neve_saguao",
+    "x": 20,
+    "y": 19,
+    "nome": "Instituto da Aurora Gelada"
+   }
+  },
+  "reino_pantano": {
+   "35,13": {
+    "mapa": "int_escola_pantano_saguao",
+    "x": 19,
+    "y": 19,
+    "nome": "Escola das Brumas"
+   },
+   "36,13": {
+    "mapa": "int_escola_pantano_saguao",
+    "x": 20,
+    "y": 19,
+    "nome": "Escola das Brumas"
+   }
+  },
+  "reino_vento": {
+   "35,13": {
+    "mapa": "int_escola_vento_saguao",
+    "x": 19,
+    "y": 19,
+    "nome": "Academia dos Ventos Altos"
+   },
+   "36,13": {
+    "mapa": "int_escola_vento_saguao",
+    "x": 20,
+    "y": 19,
+    "nome": "Academia dos Ventos Altos"
+   }
+  },
+  "reino_pedra": {
+   "35,13": {
+    "mapa": "int_escola_pedra_saguao",
+    "x": 19,
+    "y": 19,
+    "nome": "Forja das Runas"
+   },
+   "36,13": {
+    "mapa": "int_escola_pedra_saguao",
+    "x": 20,
+    "y": 19,
+    "nome": "Forja das Runas"
+   }
+  }
+ },
+ "recompensas": {
+  "aula": {
+   "xp_mago": 30,
+   "xp_mago_repetir": 10
+  },
+  "prova": {
+   "aco_negro": 150,
+   "xp_mago": 120,
+   "aco_negro_revanche": 40
+  },
+  "aluno": {
+   "aco_negro": 20,
+   "xp_misticos": 30
+  }
+ }
+}

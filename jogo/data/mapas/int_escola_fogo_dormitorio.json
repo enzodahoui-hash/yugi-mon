@@ -1,0 +1,162 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_escola_fogo_dormitorio",
+ "nome": "Dormitório",
+ "largura": 26,
+ "altura": 15,
+ "exterior": false,
+ "tema": "fogo",
+ "casca": "int_fogo_sala",
+ "parede": 3,
+ "cor_tema": "#e0603a",
+ "particulas": "fagulha",
+ "escuro": false,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {},
+ "portas": {
+  "12,14": {
+   "mapa": "int_escola_fogo_saguao",
+   "x": 2,
+   "y": 17
+  },
+  "13,14": {
+   "mapa": "int_escola_fogo_saguao",
+   "x": 2,
+   "y": 17
+  }
+ },
+ "acoes": {
+  "3,6": {
+   "tipo": "cama",
+   "dica": "[E] Descansar (cura e salva)"
+  },
+  "4,6": {
+   "tipo": "cama",
+   "dica": "[E] Descansar (cura e salva)"
+  },
+  "5,6": {
+   "tipo": "cama",
+   "dica": "[E] Descansar (cura e salva)"
+  },
+  "7,6": {
+   "tipo": "cama",
+   "dica": "[E] Descansar (cura e salva)"
+  },
+  "8,6": {
+   "tipo": "cama",
+   "dica": "[E] Descansar (cura e salva)"
+  },
+  "9,6": {
+   "tipo": "cama",
+   "dica": "[E] Descansar (cura e salva)"
+  },
+  "16,6": {
+   "tipo": "cama",
+   "dica": "[E] Descansar (cura e salva)"
+  },
+  "17,6": {
+   "tipo": "cama",
+   "dica": "[E] Descansar (cura e salva)"
+  },
+  "18,6": {
+   "tipo": "cama",
+   "dica": "[E] Descansar (cura e salva)"
+  },
+  "20,6": {
+   "tipo": "cama",
+   "dica": "[E] Descansar (cura e salva)"
+  },
+  "21,6": {
+   "tipo": "cama",
+   "dica": "[E] Descansar (cura e salva)"
+  },
+  "22,6": {
+   "tipo": "cama",
+   "dica": "[E] Descansar (cura e salva)"
+  }
+ },
+ "moveis": [
+  {
+   "s": "obj_int_escola_2_beliche",
+   "x": 3,
+   "y": 6,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_2_beliche",
+   "x": 7,
+   "y": 6,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_2_beliche",
+   "x": 16,
+   "y": 6,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_2_beliche",
+   "x": 20,
+   "y": 6,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_2_armario",
+   "x": 12,
+   "y": 5,
+   "w": 2
+  },
+  {
+   "s": "obj_int_escola_2_tapete",
+   "x": 11,
+   "y": 10,
+   "w": 3,
+   "chao": true
+  },
+  {
+   "s": "obj_int_fogo_braseiro",
+   "x": 2,
+   "y": 11,
+   "w": 1,
+   "luz": "#ffb060"
+  },
+  {
+   "s": "obj_int_fogo_candelabro",
+   "x": 23,
+   "y": 11,
+   "w": 1
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "#...........mm...........#",
+  "#..mmm.mmm......mmm.mmm..#",
+  "#........................#",
+  "#........................#",
+  "#........................#",
+  "#........................#",
+  "#.m....................m.#",
+  "#........................#",
+  "#........................#",
+  "############EE############"
+ ]
+}

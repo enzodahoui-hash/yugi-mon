@@ -31,6 +31,13 @@ var emprestimo_espera: Dictionary = {}
 ## Raids (H6): fendas abertas por mapa, hora da próxima fenda, dia do pergaminho grátis e contadores.
 var raid := {"fendas": {}, "proxima": {}, "gratis_dia": "", "feitas": 0, "vencidas": 0, "perfeitos": 0}
 ## Estado do mundo: posição, névoa revelada, pedras e arbustos (recarga em tempo real).
+## Fase I (interiores): Insígnias do Reino (temas), aulas feitas por reino, vitórias contra alunos
+## no pátio, a Liga do Reino (por tema: {vencida, melhor, semana}) e o museu. Ausentes = vazios.
+var insignias: Array = []
+var aulas_feitas: Dictionary = {}
+var duelos_escola: Dictionary = {}
+var liga: Dictionary = {}
+var museu: Dictionary = {}
 var mundo := {"mapa": "reino_inicial", "x": -1, "y": -1, "revelado": "", "pedras": {}, "arbustos": {}, "tutorial_visto": false, "batalha_guiada_feita": false}
 ## Diário do Mago: registro de tudo que o jogador fez.
 var diario := {
@@ -195,6 +202,7 @@ func to_dict() -> Dictionary:
 		"estabulo": est, "time_ids": time_ids, "companheiro_uid": companheiro_uid, "deck": deck,
 		"reinos_conquistados": reinos_conquistados, "missoes": missoes, "diario": diario, "mundo": mundo,
 		"aprendizes": aprendizes, "aprendizes_candidatos": aprendizes_candidatos, "emprestimo_espera": emprestimo_espera, "raid": raid,
+		"insignias": insignias, "aulas_feitas": aulas_feitas, "duelos_escola": duelos_escola, "liga": liga, "museu": museu,
 	}
 
 
@@ -230,6 +238,11 @@ static func from_dict(d: Dictionary) -> Jogador:
 	j.aprendizes_candidatos = d.get("aprendizes_candidatos", [])
 	for k in d.get("raid", {}):
 		j.raid[k] = d.raid[k]
+	j.insignias = (d.get("insignias", []) as Array).duplicate()
+	j.aulas_feitas = (d.get("aulas_feitas", {}) as Dictionary).duplicate(true)
+	j.duelos_escola = (d.get("duelos_escola", {}) as Dictionary).duplicate()
+	j.liga = (d.get("liga", {}) as Dictionary).duplicate(true)
+	j.museu = (d.get("museu", {}) as Dictionary).duplicate(true)
 	for uid in d.get("emprestimo_espera", {}):
 		j.emprestimo_espera[uid] = int(d.emprestimo_espera[uid])
 	return j

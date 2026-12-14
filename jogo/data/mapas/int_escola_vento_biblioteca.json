@@ -1,0 +1,168 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_escola_vento_biblioteca",
+ "nome": "Biblioteca",
+ "largura": 26,
+ "altura": 15,
+ "exterior": false,
+ "tema": "vento",
+ "casca": "int_vento_sala",
+ "parede": 3,
+ "cor_tema": "#9fd3c7",
+ "particulas": "pena",
+ "escuro": false,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "7,9": {
+   "nome": "Bibliotecária",
+   "sprite": "idosa",
+   "falas": [],
+   "acao": {
+    "tipo": "loja",
+    "loja": "pergaminhos_vento",
+    "dica": "[E] Pergaminhos de golpe"
+   }
+  }
+ },
+ "portas": {
+  "12,14": {
+   "mapa": "int_escola_vento_saguao",
+   "x": 31,
+   "y": 6
+  },
+  "13,14": {
+   "mapa": "int_escola_vento_saguao",
+   "x": 31,
+   "y": 6
+  }
+ },
+ "acoes": {
+  "12,8": {
+   "tipo": "livros",
+   "tema": "vento",
+   "dica": "[E] Ler sobre o reino"
+  },
+  "13,8": {
+   "tipo": "livros",
+   "tema": "vento",
+   "dica": "[E] Ler sobre o reino"
+  },
+  "14,8": {
+   "tipo": "livros",
+   "tema": "vento",
+   "dica": "[E] Ler sobre o reino"
+  },
+  "15,8": {
+   "tipo": "livros",
+   "tema": "vento",
+   "dica": "[E] Ler sobre o reino"
+  },
+  "16,8": {
+   "tipo": "livros",
+   "tema": "vento",
+   "dica": "[E] Ler sobre o reino"
+  }
+ },
+ "moveis": [
+  {
+   "s": "obj_int_escola_1_estante",
+   "x": 2,
+   "y": 5,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_1_estante",
+   "x": 5,
+   "y": 5,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_1_estante",
+   "x": 8,
+   "y": 5,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_1_estante",
+   "x": 16,
+   "y": 5,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_1_estante",
+   "x": 19,
+   "y": 5,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_1_estante",
+   "x": 22,
+   "y": 5,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_3_atril",
+   "x": 12,
+   "y": 8,
+   "w": 2
+  },
+  {
+   "s": "obj_int_escola_3_livros",
+   "x": 14,
+   "y": 8,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_1_banco",
+   "x": 17,
+   "y": 10,
+   "w": 3
+  },
+  {
+   "s": "obj_int_neve_braseiro_azul",
+   "x": 2,
+   "y": 11,
+   "w": 1,
+   "luz": "#e8fff4"
+  },
+  {
+   "s": "obj_int_neve_braseiro_azul",
+   "x": 23,
+   "y": 11,
+   "w": 1,
+   "luz": "#e8fff4"
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "#.mmmmmmmmm.....mmmmmmmmm#",
+  "#........................#",
+  "#........................#",
+  "#...........mmmmm........#",
+  "#......N.................#",
+  "#................mmm.....#",
+  "#.m....................m.#",
+  "#........................#",
+  "#........................#",
+  "############EE############"
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_escola_fogo_gabinete",
+ "nome": "Gabinete de Prof. Brann",
+ "largura": 26,
+ "altura": 15,
+ "exterior": false,
+ "tema": "fogo",
+ "casca": "int_fogo_sala",
+ "parede": 3,
+ "cor_tema": "#e0603a",
+ "particulas": "fagulha",
+ "escuro": false,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "13,7": {
+   "nome": "Prof. Brann",
+   "sprite": "prof_brann",
+   "falas": [],
+   "acao": {
+    "tipo": "prova",
+    "tema": "fogo",
+    "dica": "[E] Prova do reino com Prof. Brann"
+   }
+  }
+ },
+ "portas": {
+  "12,14": {
+   "mapa": "int_escola_fogo_saguao",
+   "x": 37,
+   "y": 12
+  },
+  "13,14": {
+   "mapa": "int_escola_fogo_saguao",
+   "x": 37,
+   "y": 12
+  }
+ },
+ "acoes": {},
+ "moveis": [
+  {
+   "s": "obj_int_escola_1_mesa_professor",
+   "x": 11,
+   "y": 8,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_1_estante",
+   "x": 3,
+   "y": 5,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_1_estante",
+   "x": 21,
+   "y": 5,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_3_trofeus",
+   "x": 17,
+   "y": 5,
+   "w": 2
+  },
+  {
+   "s": "obj_int_escola_3_esfera_armilar",
+   "x": 7,
+   "y": 7,
+   "w": 2
+  },
+  {
+   "s": "obj_int_escola_2_tapete",
+   "x": 11,
+   "y": 11,
+   "w": 3,
+   "chao": true
+  },
+  {
+   "s": "obj_int_fogo_estandarte",
+   "x": 2,
+   "y": 10,
+   "w": 1
+  },
+  {
+   "s": "obj_int_fogo_braseiro",
+   "x": 23,
+   "y": 10,
+   "w": 1,
+   "luz": "#ffb060"
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "#..mmm...........mm..mmm.#",
+  "#........................#",
+  "#......mm....N...........#",
+  "#..........mmm...........#",
+  "#........................#",
+  "#.m....................m.#",
+  "#........................#",
+  "#........................#",
+  "#........................#",
+  "############EE############"
+ ]
+}

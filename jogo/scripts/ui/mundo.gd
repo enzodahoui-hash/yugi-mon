@@ -48,7 +48,7 @@ var _zona_atual := ""
 
 # arte
 var _tex := {}  # nome -> Texture2D
-var _chao: Array[ImageTexture] = []
+var _chao: Array[Texture2D] = []
 var _objetos: Array = []  # [{y, tex, rect, cel, tipo}]
 var _luzes: Array = []  # [{p: Vector2 (mundo), r: float, cor: Color}]
 var _borboletas: Array = []
@@ -78,7 +78,11 @@ var minimapa: TextureRect
 var veu: ColorRect
 
 
+var _acoes: AcoesInterior
+
+
 func _ready() -> void:
+	_acoes = AcoesInterior.new(self)
 	rng.randomize()
 	Dados.garantir()
 	Tema.aplicar(self)
@@ -246,6 +250,13 @@ func _textura(nome: String) -> Texture2D:
 
 
 func _montar_chao() -> void:
+	if not mapa.exterior and mapa.casca != "":  # Fase I: a sala inteira é uma imagem (ou a casca provisória)
+		var tex := Interiores.textura_casca(mapa)
+		_chao.clear()
+		_chao.append(tex)
+		_chao.append(tex)
+		_mini_chao = Image.create(mapa.largura, mapa.altura, false, Image.FORMAT_RGBA8)
+		return
 	var info = JSON.parse_string(FileAccess.get_file_as_string(ARTE + "chao.json"))
 	var arq := ARTE + "chao.png"
 	if mapa.tema != "" and ResourceLoader.exists(ARTE + "chao_%s.png" % mapa.tema):
@@ -386,6 +397,16 @@ func _montar_objetos() -> void:
 						if chave in nome_obj:
 							_luzes.append({"p": (Vector2(c) + Vector2(0.5, 0.1)) * T, "r": T * 1.7, "cor": LUZ_OBJ[chave]})
 							break
+	# Fase I: móveis das salas (sprite alinhado pela base; sem a arte, um provisório na cor do tema)
+	for mv in mapa.moveis:
+		var nome_mv := String(mv.s)
+		var larg := int(mv.get("w", 1))
+		if _textura(nome_mv) == null:
+			_tex[nome_mv] = Interiores.movel_provisorio(larg, mapa.cor_tema)
+		var cel_mv := Vector2i(int(mv.x), int(mv.y))
+		_add_sprite(nome_mv, Rect2i(cel_mv, Vector2i(larg, 1)), "m", cel_mv, bool(mv.get("chao", false)))
+		if mv.has("luz"):
+			_luzes.append({"p": (Vector2(cel_mv) + Vector2(larg / 2.0, -0.4)) * T, "r": T * 2.0, "cor": Color(String(mv.luz), 0.22)})
 	# borboletas e vaga-lumes
 	_borboletas.clear()
 	if mapa.exterior:
@@ -872,6 +893,15 @@ func _texto_dica(f: Vector2i) -> String:
 		return "[E] Fenda de raid %s" % "★".repeat(int(fd.estrelas))
 	var t := mapa.tile(f) if mapa.dentro(f) else ""
 	if not mapa.exterior:
+		var ac: Dictionary = AcoesInterior.acao_em(mapa, f)
+		if not ac.is_empty():
+			return String(ac.get("dica", "[E] Examinar"))
+		if t == "N":
+			return "[E] Conversar com %s" % mapa.npcs.get(_k(f), {}).get("nome", "alguém")
+		if mapa.escuro and PEDRA_LETRA.has(t):
+			var pm: PedraMineracao = pedras.get(_k(f))
+			if pm:
+				return ("[E] Minerar %s (%d batidas)" % [pm.dados().nome, pm.batidas_restantes]) if not pm.esgotada() else "Pedra esgotada: renasce em %ds" % int(pm.recarga_restante)
 		match t:
 			"L":
 				return "[E] Descansar na cama (cura e salva)"
@@ -912,8 +942,9 @@ func _texto_dica(f: Vector2i) -> String:
 
 func _atualizar_dica() -> void:
 	var txt := _texto_dica(pos + direcao)
-	if not mapa.porta_em(pos + direcao).is_empty():
-		txt = "Entrar"
+	var porta_f := mapa.porta_em(pos + direcao)
+	if not porta_f.is_empty():
+		txt = "Entrar: %s" % String(porta_f.get("nome", porta_f.get("rotulo", ""))) if porta_f.has("nome") or porta_f.has("rotulo") else "Entrar"
 	if minerando != Vector2i(-1, -1):
 		txt = ""
 	dica.text = txt
@@ -928,6 +959,21 @@ func interagir(c: Vector2i) -> void:
 		return
 	var t := mapa.tile(c)
 	if not mapa.exterior:
+		var ac: Dictionary = AcoesInterior.acao_em(mapa, c)
+		if not ac.is_empty():
+			_acoes.executar(ac, c)
+			return
+		if t == "N":
+			_dialogo(mapa.npcs.get(_k(c), {}).get("falas", ["..."]))
+			return
+		if mapa.escuro and PEDRA_LETRA.has(t) and pedras.has(_k(c)):  # mina profunda
+			var pm: PedraMineracao = pedras[_k(c)]
+			if pm.esgotada():
+				_toast("Esta pedra está esgotada. Renasce em %d s." % int(pm.recarga_restante), Tema.TEXTO_SUAVE)
+			else:
+				minerando = c
+				_progresso_batida = 0.0
+			return
 		match t:
 			"L":
 				jogador.curar_time()
@@ -1792,7 +1838,7 @@ func abrir_mochila() -> void:
 	_abrir_modal(raiz)
 
 
-func abrir_loja() -> void:
+func abrir_loja(titulo := "Mercado da Praça") -> void:
 	if bloqueado:
 		return
 	var raiz := Control.new()
@@ -1809,12 +1855,16 @@ func abrir_loja() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	p.add_child(v)
-	v.add_child(Tema.label("Mercado da Praça", 30, Tema.OURO, true))
+	v.add_child(Tema.label(titulo, 30, Tema.OURO, true))
 	var saldo := Tema.label("", 18, Color("#9fe3ff"))
 	v.add_child(saldo)
 	var lista := VBoxContainer.new()
 	lista.add_theme_constant_override("separation", 8)
-	v.add_child(lista)
+	var rolagem := ScrollContainer.new()  # lojas dos interiores têm muitos itens
+	rolagem.custom_minimum_size = Vector2(660, mini(400, 52 * mapa.loja.size()))
+	rolagem.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	rolagem.add_child(lista)
+	v.add_child(rolagem)
 	var hs := HBoxContainer.new()
 	v.add_child(hs)
 	hs.add_child(Tema.icone_item("aco_negro", 30))
@@ -2030,6 +2080,7 @@ func _desenhar_mundo() -> void:
 	for o in _objetos:
 		if o.chao:
 			c.draw_texture_rect(o.tex, Rect2(o.rect.position - camera, o.rect.size), false)
+	_desenhar_portas_nomeadas(c)
 	# lista de desenho ordenada por profundidade
 	var lista: Array = []
 	for o in _objetos:
@@ -2043,6 +2094,9 @@ func _desenhar_mundo() -> void:
 		lista.append({"y": (cel.y + 1) * T - 1.0, "tipo": "N", "cel": cel})
 	for oz in mapa.encontrar("O"):
 		lista.append({"y": (oz.y + 1) * T - 1.0, "tipo": "O", "cel": oz})
+	for i in mapa.passeios.size():  # alunos andando entre pontos fixos (só enfeite: não bloqueiam)
+		var pv := _pos_passeio(mapa.passeios[i], i)
+		lista.append({"y": (pv.y + 1) * T - 1.0, "tipo": "passeio", "p": pv, "i": i})
 	for k in pedras:
 		var p2: PackedStringArray = String(k).split(",")
 		var cel2 := Vector2i(int(p2[0]), int(p2[1]))
@@ -2062,6 +2116,11 @@ func _desenhar_mundo() -> void:
 				var topo := Vector2(o.cel) * T - camera + Vector2(T / 2.0, -T * 0.55 + sin(_t * 3) * 3)
 				if _missao_pronta():
 					_balao(c, topo, "!")
+			"passeio":
+				var ps: Dictionary = mapa.passeios[o.i]
+				var vel := _pos_passeio(ps, o.i) - _pos_passeio(ps, o.i, -0.05)
+				var lin := 0 if vel.y > 0.001 else (3 if vel.y < -0.001 else (2 if vel.x > 0 else 1))
+				_desenhar_pessoa(c, String(ps.sprite), o.p, lin, int(_t * 6.0) % 3, false)
 			"pedra":
 				_desenhar_pedra(c, o.cel)
 			"arbusto":
@@ -2085,6 +2144,72 @@ func _desenhar_mundo() -> void:
 	if not caminho.is_empty():
 		var fim: Vector2i = caminho[-1]
 		c.draw_arc(Vector2(fim) * T + Vector2(T, T) / 2 - camera, 12 + sin(_t * 6) * 2, 0, TAU, 24, Color(1, 1, 1, 0.75), 3)
+
+
+## Posição de um aluno que passeia: anda em volta dos pontos, devagar, sem parar.
+func _pos_passeio(ps: Dictionary, i: int, dt := 0.0) -> Vector2:
+	var pts: Array = ps.pontos
+	if pts.size() < 2:
+		return Vector2(pts[0][0], pts[0][1]) if pts.size() == 1 else Vector2.ZERO
+	var compr := 0.0
+	var trechos: Array = []
+	for k in pts.size():
+		var a := Vector2(pts[k][0], pts[k][1])
+		var b := Vector2(pts[(k + 1) % pts.size()][0], pts[(k + 1) % pts.size()][1])
+		trechos.append([a, b, a.distance_to(b)])
+		compr += a.distance_to(b)
+	var d := fmod((_t + dt) * 1.6 + i * 7.0, compr)
+	for tr in trechos:
+		if d <= tr[2]:
+			return (tr[0] as Vector2).lerp(tr[1], d / maxf(0.001, tr[2]))
+		d -= tr[2]
+	return Vector2(pts[0][0], pts[0][1])
+
+
+## Portas com nome: no mundo, uma plaquinha sobre a porta (prédios sem fachada própria ainda);
+## dentro, a porta para outra sala desenhada na parede com o nome em cima.
+func _desenhar_portas_nomeadas(c: Control) -> void:
+	var fonte := get_theme_default_font()
+	for k in mapa.portas:
+		var pt: Dictionary = mapa.portas[k]
+		var rot := String(pt.get("rotulo", pt.get("nome", "")))
+		if rot == "":
+			continue
+		var pk: PackedStringArray = String(k).split(",")
+		var cel := Vector2i(int(pk[0]), int(pk[1]))
+		var p := Vector2(cel) * T - camera
+		if p.x < -200 or p.y < -200 or p.x > size.x + 200 or p.y > size.y + 200:
+			continue
+		if not mapa.exterior and pt.has("rotulo"):
+			# vão da porta na parede: moldura, fundo escuro e um brilho no chão
+			var lateral := cel.x <= 1 or cel.x >= mapa.largura - 2
+			var r := Rect2(p + Vector2(4, -T * 0.9), Vector2(T - 8, T * 1.9)) if not lateral else Rect2(p + Vector2(8, -T * 0.6), Vector2(T - 16, T * 1.6))
+			c.draw_rect(r.grow(5), Color(0.25, 0.18, 0.1))
+			c.draw_rect(r, Color(0.05, 0.03, 0.08))
+			c.draw_rect(Rect2(r.position + Vector2(0, r.size.y - 6), Vector2(r.size.x, 6)), Color(1, 0.85, 0.5, 0.25 + 0.1 * sin(_t * 2.0)))
+		if mapa.exterior and not pt.has("nome"):
+			continue
+		if mapa.exterior and String(k) != _primeira_porta_com_nome(String(pt.get("nome", ""))):
+			continue
+		var tam := fonte.get_string_size(rot, HORIZONTAL_ALIGNMENT_LEFT, -1, 13)
+		var centro := p + Vector2(T / 2.0 + (T / 2.0 if mapa.exterior and _porta_dupla(cel) else 0.0), -T * (1.25 if mapa.exterior else 1.2))
+		var caixa := Rect2(centro - Vector2(tam.x / 2 + 8, 12), Vector2(tam.x + 16, 22))
+		c.draw_rect(caixa, Color(0.12, 0.08, 0.2, 0.88))
+		c.draw_rect(caixa, Color(Tema.OURO, 0.85), false, 2.0)
+		c.draw_string(fonte, caixa.position + Vector2(8, 16), rot, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE)
+
+
+func _primeira_porta_com_nome(nome: String) -> String:
+	var melhor := ""
+	for k in mapa.portas:
+		if String(mapa.portas[k].get("nome", "")) == nome and (melhor == "" or String(k) < melhor):
+			melhor = String(k)
+	return melhor
+
+
+func _porta_dupla(cel: Vector2i) -> bool:
+	var vizinha := mapa.porta_em(cel + Vector2i.RIGHT)
+	return not vizinha.is_empty() and vizinha.get("nome", "") == mapa.porta_em(cel).get("nome", "-")
 
 
 func _olhar_npc(cel: Vector2i) -> int:
@@ -2234,6 +2359,57 @@ func _balao(c: Control, p: Vector2, txt: String) -> void:
 
 
 ## Luz, partículas, névoa de guerra e vinheta (por cima do mundo, filtro suave).
+## Fase I: partículas do elemento no ar da sala (fagulha, bolha, folha, floco, vaga-lume, pena, pó dourado)
+## e, na mina profunda, a escuridão com a luz da lanterna em volta do jogador.
+const COR_PARTICULA := {"fagulha": Color("#ffb050"), "bolha": Color("#bfeaff"), "folha": Color("#8fd86a"), "floco": Color("#f4fbff"),
+	"vagalume": Color("#e8ff7a"), "pena": Color("#f6fff8"), "po": Color("#ffd870")}
+
+
+func _desenhar_ar_da_sala(c: Control) -> void:
+	var tipo := mapa.particulas
+	if tipo != "" and COR_PARTICULA.has(tipo):
+		var cor: Color = COR_PARTICULA[tipo]
+		var area := Vector2(mapa.largura, mapa.altura) * T
+		for i in 34:
+			var h := absi(hash(Vector2i(i, 7)))
+			var vel := 14.0 + h % 20
+			var x0 := float(h % 1000) / 1000.0 * area.x
+			var y0 := float((h >> 10) % 1000) / 1000.0 * area.y
+			var p := Vector2(x0, y0)
+			match tipo:
+				"fagulha", "bolha", "vagalume", "po":
+					p.y = fposmod(y0 - _t * vel, area.y)
+					p.x += sin(_t * 1.3 + i) * 10.0
+				_:
+					p.y = fposmod(y0 + _t * vel, area.y)
+					p.x += sin(_t * 0.8 + i) * 22.0
+			p -= camera
+			if p.x < -10 or p.y < -10 or p.x > size.x + 10 or p.y > size.y + 10:
+				continue
+			var a := 0.35 + 0.35 * sin(_t * 3.0 + i * 1.7)
+			if tipo == "vagalume":
+				c.draw_circle(p, 7.0, Color(cor, 0.12 * a))
+			c.draw_rect(Rect2(p, Vector2(3, 3) if tipo != "folha" and tipo != "pena" else Vector2(5, 3)), Color(cor, a))
+	if mapa.escuro:
+		var centro := pos_vis * T + Vector2(T, T) / 2 - camera
+		var raio := T * 3.4
+		var passos := 18
+		for i in passos:
+			var k := float(i) / passos
+			var r := raio * (1.0 + k * 1.6)
+			c.draw_arc(centro, r, 0, TAU, 48, Color(0, 0, 0.02, 0.05 + k * 0.05), raio * 0.18)
+		var img_r := Rect2(Vector2.ZERO, size)
+		var buraco := raio * 3.4
+		c.draw_rect(Rect2(img_r.position, Vector2(size.x, maxf(0.0, centro.y - buraco))), Color(0, 0, 0.02, 0.92))
+		c.draw_rect(Rect2(Vector2(0, centro.y + buraco), Vector2(size.x, size.y)), Color(0, 0, 0.02, 0.92))
+		c.draw_rect(Rect2(Vector2(0, centro.y - buraco), Vector2(maxf(0.0, centro.x - buraco), buraco * 2)), Color(0, 0, 0.02, 0.92))
+		c.draw_rect(Rect2(Vector2(centro.x + buraco, centro.y - buraco), Vector2(size.x, buraco * 2)), Color(0, 0, 0.02, 0.92))
+		for i in 12:
+			var k2 := float(i) / 12.0
+			c.draw_arc(centro, raio + k2 * (buraco - raio), 0, TAU, 64, Color(0, 0, 0.02, 0.08 + k2 * 0.07), (buraco - raio) / 12.0 + 1.0)
+		c.draw_circle(centro, raio * 0.9, Color(1, 0.85, 0.5, 0.05))
+
+
 func _desenhar_efeitos() -> void:
 	var c := efeitos_cv
 	# luzes quentes (postes, janelas, cristais)
@@ -2299,6 +2475,7 @@ func _desenhar_efeitos() -> void:
 		c.draw_rect(Rect2(Vector2.ZERO, size), Color(1.0, 0.92, 0.75, 0.05))
 	else:
 		c.draw_rect(Rect2(Vector2.ZERO, size), Color(0.15, 0.08, 0.25, 0.12))
+		_desenhar_ar_da_sala(c)
 	# vinheta
 	var bordas := [[Rect2(0, 0, size.x, 60), true], [Rect2(0, size.y - 60, size.x, 60), false]]
 	for i in 6:

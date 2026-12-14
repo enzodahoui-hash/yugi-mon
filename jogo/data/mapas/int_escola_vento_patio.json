@@ -1,0 +1,153 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_escola_vento_patio",
+ "nome": "Pátio de duelos",
+ "largura": 40,
+ "altura": 22,
+ "exterior": false,
+ "tema": "vento",
+ "casca": "int_vento_patio",
+ "parede": 4,
+ "cor_tema": "#9fd3c7",
+ "particulas": "pena",
+ "escuro": false,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "11,12": {
+   "nome": "Darian",
+   "sprite": "darian",
+   "falas": [],
+   "acao": {
+    "tipo": "duelo_aluno",
+    "tema": "vento",
+    "aluno": "darian",
+    "dica": "[E] Duelar com Darian"
+   }
+  },
+  "20,12": {
+   "nome": "Lina",
+   "sprite": "lina",
+   "falas": [],
+   "acao": {
+    "tipo": "duelo_aluno",
+    "tema": "vento",
+    "aluno": "lina",
+    "dica": "[E] Duelar com Lina"
+   }
+  },
+  "29,12": {
+   "nome": "Tobi",
+   "sprite": "tobi",
+   "falas": [],
+   "acao": {
+    "tipo": "duelo_aluno",
+    "tema": "vento",
+    "aluno": "tobi",
+    "dica": "[E] Duelar com Tobi"
+   }
+  }
+ },
+ "portas": {
+  "19,21": {
+   "mapa": "int_escola_vento_saguao",
+   "x": 37,
+   "y": 17
+  },
+  "20,21": {
+   "mapa": "int_escola_vento_saguao",
+   "x": 37,
+   "y": 17
+  }
+ },
+ "acoes": {
+  "31,9": {
+   "tipo": "ranking",
+   "tema": "vento",
+   "dica": "[E] Ranking da escola"
+  },
+  "32,9": {
+   "tipo": "ranking",
+   "tema": "vento",
+   "dica": "[E] Ranking da escola"
+  }
+ },
+ "moveis": [
+  {
+   "s": "obj_int_escola_3_mural",
+   "x": 31,
+   "y": 9,
+   "w": 2
+  },
+  {
+   "s": "obj_int_escola_3_boneco_treino",
+   "x": 5,
+   "y": 10,
+   "w": 2
+  },
+  {
+   "s": "obj_int_escola_3_boneco_treino",
+   "x": 5,
+   "y": 15,
+   "w": 2
+  },
+  {
+   "s": "obj_int_escola_3_varinhas",
+   "x": 34,
+   "y": 15,
+   "w": 3
+  },
+  {
+   "s": "obj_int_neve_braseiro_azul",
+   "x": 3,
+   "y": 18,
+   "w": 1,
+   "luz": "#e8fff4"
+  },
+  {
+   "s": "obj_int_neve_braseiro_azul",
+   "x": 36,
+   "y": 18,
+   "w": 1,
+   "luz": "#e8fff4"
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "##.............##########.............##",
+  "##.............##########.............##",
+  "##....................................##",
+  "##.............................mm.....##",
+  "##...mm...............................##",
+  "##....................................##",
+  "##.........N........N........N........##",
+  "##....................................##",
+  "##....................................##",
+  "##...mm...........................mmm.##",
+  "##....................................##",
+  "##....................................##",
+  "##.m................................m.##",
+  "##....................................##",
+  "###################..###################",
+  "###################EE###################"
+ ]
+}
