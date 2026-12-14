@@ -157,7 +157,8 @@ LENDARIA_INSETO = ("teiarca", "Teiarca", ["pantano", "vento"],
     "six glowing amber gem eyes, two small fangs, shining silver-gold silk threads drawn as a few simple lines hanging from her legs, "
     "majestic and dangerous pose, raised front legs",
     "Lendária: tece os fios que ligam os sete reinos; dizem que sente cada passo dado no mundo pela vibração da teia.",
-    "Teia dos Sete Reinos: prende todos os inimigos por 3 turnos (não trocam nem fogem, VEL −50%) e causa dano de Pântano e Vento.")
+    "Teia Peçonhenta dos Sete Reinos: lança uma teia gigante sobre todos os inimigos: ficam presos por 3 turnos (não trocam nem fogem, "
+    "VEL −50%) e envenenados por 4 turnos (perdem 8% do HP máximo a cada rodada).")
 
 
 def montar():

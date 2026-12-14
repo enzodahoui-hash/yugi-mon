@@ -437,7 +437,7 @@
    "classe": "inseto",
    "sexo": "unico",
    "nivel_minimo_jogador": 50,
-   "golpe_exclusivo": "Teia dos Sete Reinos: prende todos os inimigos por 3 turnos (não trocam nem fogem, VEL −50%) e causa dano de Pântano e Vento."
+   "golpe_exclusivo": "Teia Peçonhenta dos Sete Reinos: lança uma teia gigante sobre todos os inimigos: ficam presos por 3 turnos (não trocam nem fogem, VEL −50%) e envenenados por 4 turnos (perdem 8% do HP máximo a cada rodada)."
   }
  }
 }

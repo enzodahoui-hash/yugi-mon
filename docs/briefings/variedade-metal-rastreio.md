@@ -64,3 +64,31 @@ Desbloqueia no **nível 30** do mago (aviso e entrega pela Diretora Ilvara). Fer
 L1 → L2 → L4 → L3 (L3 depende das artes do Metal).
 Rodar a simulação de encontros antes e depois (quantas espécies diferentes em 100 encontros por reino) e anotar.
 Relatório no fim deste arquivo.
+
+## L5. Lendárias novas (arte pronta em 14/12)
+
+Fichas em `docs/arte/metal-novos.json`; artes em `jogo/arte/criaturas/`. Todas lendárias (soma base ~530), só nível 50+,
+sexo único, com golpe exclusivo no mesmo formato dos outros golpes lendários (`exclusivo`, `dono`, `lendario`, `recarga`).
+| Lendária | Elementos | Classe | Golpe exclusivo |
+|---|---|---|---|
+| Forjarca | Metal/Fogo | autômato | Martelo Primordial |
+| Espelhion | Metal/Vento | autômato | Reflexo Absoluto |
+| Grilhorn | Metal/Pântano | autômato | Prisão de Ferro |
+| **Teiarca** | Pântano/Vento | **inseto** (a única lendária inseto) | Teia Peçonhenta dos Sete Reinos |
+
+Golpe da Teiarca, pronto para `golpes.json` (o dono pediu: teia + veneno por rodada):
+```json
+"teia_peconhenta": {
+  "nome": "Teia Peçonhenta dos Sete Reinos", "elemento": "pantano", "poder": 85, "faixa": "lendario", "tipo": "distancia",
+  "exclusivo": true, "dono": "teiarca", "recarga": 3, "anim": "varre", "lendario": true, "area": true,
+  "texto": "Atinge todos os inimigos: presos na teia por 3 turnos (não trocam nem fogem, velocidade −50%) e envenenados por 4 turnos (8% do HP máximo por rodada).",
+  "animacao": "Os seis olhos acendem; a Teiarca ergue as patas e tece no ar uma teia dourada gigante que cai sobre todo o lado inimigo; os fios ficam roxos e pingam veneno.",
+  "estados": [
+    {"id": "enraizado", "chance": 1.0, "turnos": 3},
+    {"id": "lento", "chance": 1.0, "turnos": 3, "valor": 0.5},
+    {"id": "veneno", "chance": 1.0, "turnos": 4, "valor": 0.08}
+  ]
+}
+```
+Se "enraizado" não bastar para "não foge", criar o estado `teia` (ícone 🕸, "Preso na teia: não troca, não foge, −50% de velocidade").
+

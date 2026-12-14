@@ -8,7 +8,7 @@ Gerado por `ferramentas/gerar_metal_novos.py`.
 
 ### Teiarca (Pântano/Vento, Lendária de Inseto)
 
-Inspirada em: aranha. Lendária: tece os fios que ligam os sete reinos; dizem que sente cada passo dado no mundo pela vibração da teia. Golpe exclusivo: Teia dos Sete Reinos: prende todos os inimigos por 3 turnos (não trocam nem fogem, VEL −50%) e causa dano de Pântano e Vento.
+Inspirada em: aranha. Lendária: tece os fios que ligam os sete reinos; dizem que sente cada passo dado no mundo pela vibração da teia. Golpe exclusivo: Teia Peçonhenta dos Sete Reinos: lança uma teia gigante sobre todos os inimigos: ficam presos por 3 turnos (não trocam nem fogem, VEL −50%) e envenenados por 4 turnos (perdem 8% do HP máximo a cada rodada).
 
 ```
 Creature design: Teiarca, a SWAMP and WIND type creature inspired by the real spider. Appearance: a colossal legendary spider queen, a sleek armored body of glossy black-violet chitin with glowing gold rune patterns, a big abdomen with a glowing web-shaped emblem, eight long elegant legs with sharp crystal-violet tips, a crown of curved horns on the head, six glowing amber gem eyes, two small fangs, shining silver-gold silk threads drawn as a few simple lines hanging from her legs, majestic and dangerous pose, raised front legs, awe-inspiring and powerful, INSECT-class legendary.
