@@ -201,6 +201,12 @@ static func aplicar_resultado(j: Jogador, f: Dictionary, b: BatalhaRaid, aprendi
 	var est := int(f.estrelas)
 	if venceu:
 		j.raid.vencidas = int(j.raid.get("vencidas", 0)) + 1
+		# mural das lendárias no Santuário das Fendas (I4): lendárias vencidas em raid (ausente = vazio)
+		if String(Dados.especies.get(String(f.chefe), {}).get("raridade", "")) == "lendaria":
+			var lv: Array = j.raid.get("lendarias_vencidas", []).duplicate()
+			if not String(f.chefe) in lv:
+				lv.append(String(f.chefe))
+			j.raid["lendarias_vencidas"] = lv
 		var r: Dictionary = dados().recompensas
 		var po := int(r.po_arcano_por_estrela) * est
 		var aco := int(r.aco_por_estrela) * est

@@ -1,0 +1,112 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_moveis_vento",
+ "nome": "Loja de Móveis",
+ "largura": 26,
+ "altura": 15,
+ "exterior": false,
+ "tema": "vento",
+ "casca": "int_moveis",
+ "parede": 3,
+ "cor_tema": "#9fd3c7",
+ "particulas": "pena",
+ "escuro": false,
+ "escuridao": 0.0,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "12,7": {
+   "nome": "Lojista",
+   "sprite": "lojista",
+   "falas": [],
+   "acao": {
+    "tipo": "loja",
+    "loja": "loja_moveis",
+    "dica": "[E] Móveis e decoração"
+   }
+  }
+ },
+ "portas": {
+  "12,14": {
+   "mapa": "reino_vento",
+   "x": 25,
+   "y": 31
+  },
+  "13,14": {
+   "mapa": "reino_vento",
+   "x": 25,
+   "y": 31
+  }
+ },
+ "acoes": {},
+ "moveis": [
+  {
+   "s": "obj_int_moveis_rolos_tapete",
+   "x": 10,
+   "y": 8,
+   "w": 2
+  },
+  {
+   "s": "obj_int_moveis_cama_dossel",
+   "x": 4,
+   "y": 6,
+   "w": 2
+  },
+  {
+   "s": "obj_int_moveis_estante_livros",
+   "x": 19,
+   "y": 6,
+   "w": 2
+  },
+  {
+   "s": "obj_int_moveis_aquario",
+   "x": 4,
+   "y": 10,
+   "w": 2
+  },
+  {
+   "s": "obj_int_moveis_relogio",
+   "x": 21,
+   "y": 10,
+   "w": 1
+  },
+  {
+   "s": "obj_int_moveis_candelabro",
+   "x": 16,
+   "y": 10,
+   "w": 1,
+   "luz": "#ffd890"
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "#........................#",
+  "#...mm.............mm....#",
+  "#...........N............#",
+  "#.........mm.............#",
+  "#........................#",
+  "#...mm..........m....m...#",
+  "#........................#",
+  "#........................#",
+  "#........................#",
+  "############EE############"
+ ]
+}

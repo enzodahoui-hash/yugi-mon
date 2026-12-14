@@ -11,6 +11,7 @@
  "cor_tema": "#4aa8e0",
  "particulas": "bolha",
  "escuro": false,
+ "escuridao": 0.0,
  "legenda": {
   "#": "parede/borda",
   ".": "chão",

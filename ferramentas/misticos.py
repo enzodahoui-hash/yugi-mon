@@ -224,6 +224,12 @@ def cmd_mapas(_):
     return cmd_importar([]) if achar_godot() else 0
 
 
+def cmd_sala(_):
+    """Regera os interiores (salas das escolas, ginásios, lojas, especiais, mina e covil)."""
+    print(cor("→ gerar_interiores.py", "info"))
+    return python_ferramenta("gerar_interiores.py", [])
+
+
 def cmd_pixelart(_):
     for f in ["gerar_pixelart.py", "gerar_chao_reinos.py", "gerar_efeitos.py"]:
         print(cor("→ " + f, "info"))
@@ -246,7 +252,7 @@ def cmd_docs(_):
 
 COMANDOS = {
     "verificar": cmd_verificar, "jogar": cmd_jogar, "editor": cmd_editor, "importar": cmd_importar,
-    "testes": cmd_testes, "prints": cmd_prints, "exportar": cmd_exportar, "mapas": cmd_mapas,
+    "testes": cmd_testes, "prints": cmd_prints, "exportar": cmd_exportar, "mapas": cmd_mapas, "sala": cmd_sala,
     "pixelart": cmd_pixelart, "docs": cmd_docs, "golpes": cmd_golpes,
 }
 

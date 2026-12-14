@@ -1,0 +1,153 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_ginasio_floresta",
+ "nome": "Ginásio do Reino",
+ "largura": 40,
+ "altura": 22,
+ "exterior": false,
+ "tema": "floresta",
+ "casca": "int_floresta_arena",
+ "parede": 4,
+ "cor_tema": "#5fb35a",
+ "particulas": "folha",
+ "escuro": false,
+ "escuridao": 0.0,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "19,9": {
+   "nome": "Mestre da Liga",
+   "sprite": "guarda",
+   "falas": [],
+   "acao": {
+    "tipo": "liga",
+    "tema": "floresta",
+    "dica": "[E] Liga do Reino"
+   }
+  },
+  "8,10": {
+   "nome": "Flora Ipê",
+   "sprite": "aluno_1",
+   "falas": [
+    "{determinado}Flora Ipê: \"Sou o 1º duelo da Liga. Fale com o Mestre da Liga para começar.\""
+   ]
+  },
+  "31,10": {
+   "nome": "Caio Raiz",
+   "sprite": "aluna_1",
+   "falas": [
+    "{determinado}Caio Raiz: \"Sou o 2º duelo da Liga. Fale com o Mestre da Liga para começar.\""
+   ]
+  },
+  "8,16": {
+   "nome": "Jade Musgo",
+   "sprite": "explorador",
+   "falas": [
+    "{determinado}Jade Musgo: \"Sou o 3º duelo da Liga. Fale com o Mestre da Liga para começar.\""
+   ]
+  },
+  "31,16": {
+   "nome": "Vítor Cipó",
+   "sprite": "lina",
+   "falas": [
+    "{determinado}Vítor Cipó: \"Sou o 4º duelo da Liga. Fale com o Mestre da Liga para começar.\""
+   ]
+  }
+ },
+ "portas": {
+  "19,21": {
+   "mapa": "reino_floresta",
+   "x": 30,
+   "y": 31
+  },
+  "20,21": {
+   "mapa": "reino_floresta",
+   "x": 30,
+   "y": 31
+  }
+ },
+ "acoes": {
+  "26,9": {
+   "tipo": "liga_trofeus",
+   "tema": "floresta",
+   "dica": "[E] Ver os campeões"
+  },
+  "27,9": {
+   "tipo": "liga_trofeus",
+   "tema": "floresta",
+   "dica": "[E] Ver os campeões"
+  }
+ },
+ "moveis": [
+  {
+   "s": "obj_int_escola_3_trofeus",
+   "x": 26,
+   "y": 9,
+   "w": 2
+  },
+  {
+   "s": "obj_int_floresta_abajur_cogumelo",
+   "x": 3,
+   "y": 7,
+   "w": 1,
+   "luz": "#c8ff9a"
+  },
+  {
+   "s": "obj_int_floresta_vaso_flores",
+   "x": 36,
+   "y": 7,
+   "w": 1
+  },
+  {
+   "s": "obj_int_floresta_abajur_cogumelo",
+   "x": 3,
+   "y": 18,
+   "w": 1,
+   "luz": "#c8ff9a"
+  },
+  {
+   "s": "obj_int_floresta_vaso_flores",
+   "x": 36,
+   "y": 18,
+   "w": 1
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "##.............##########.............##",
+  "##.m...........##########...........m.##",
+  "##....................................##",
+  "##.................N......mm..........##",
+  "##......N......................N......##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "##......N......................N......##",
+  "##....................................##",
+  "##.m................................m.##",
+  "##....................................##",
+  "###################..###################",
+  "###################EE###################"
+ ]
+}

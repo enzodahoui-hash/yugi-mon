@@ -1,0 +1,131 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_alquimista_pantano",
+ "nome": "Alquimista",
+ "largura": 26,
+ "altura": 15,
+ "exterior": false,
+ "tema": "pantano",
+ "casca": "int_alquimista",
+ "parede": 3,
+ "cor_tema": "#7f9a4a",
+ "particulas": "vagalume",
+ "escuro": false,
+ "escuridao": 0.0,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "12,6": {
+   "nome": "Alquimista",
+   "sprite": "alquimista",
+   "falas": [],
+   "acao": {
+    "tipo": "loja",
+    "loja": "loja_alquimista",
+    "dica": "[E] Comprar frutas e poções"
+   }
+  }
+ },
+ "portas": {
+  "12,14": {
+   "mapa": "reino_pantano",
+   "x": 25,
+   "y": 31
+  },
+  "13,14": {
+   "mapa": "reino_pantano",
+   "x": 25,
+   "y": 31
+  }
+ },
+ "acoes": {
+  "10,7": {
+   "tipo": "alquimia",
+   "dica": "[E] Fazer uma receita"
+  },
+  "11,7": {
+   "tipo": "alquimia",
+   "dica": "[E] Fazer uma receita"
+  },
+  "6,9": {
+   "tipo": "alquimia",
+   "dica": "[E] Fazer uma receita"
+  }
+ },
+ "moveis": [
+  {
+   "s": "obj_int_alquimista_mesa_ervas",
+   "x": 10,
+   "y": 7,
+   "w": 2
+  },
+  {
+   "s": "obj_int_alquimista_alambique",
+   "x": 3,
+   "y": 6,
+   "w": 2
+  },
+  {
+   "s": "obj_int_alquimista_caldeirao",
+   "x": 6,
+   "y": 9,
+   "w": 1
+  },
+  {
+   "s": "obj_int_alquimista_estante_pocoes",
+   "x": 20,
+   "y": 5,
+   "w": 2
+  },
+  {
+   "s": "obj_int_alquimista_cesta_frutas",
+   "x": 18,
+   "y": 9,
+   "w": 1
+  },
+  {
+   "s": "obj_int_alquimista_suporte_frascos",
+   "x": 22,
+   "y": 9,
+   "w": 2
+  },
+  {
+   "s": "obj_int_alquimista_tapete_runas",
+   "x": 11,
+   "y": 10,
+   "w": 2,
+   "chao": true
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "#...................mm...#",
+  "#..mm.......N............#",
+  "#.........mm.............#",
+  "#........................#",
+  "#.....m...........m...mm.#",
+  "#........................#",
+  "#........................#",
+  "#........................#",
+  "#........................#",
+  "############EE############"
+ ]
+}

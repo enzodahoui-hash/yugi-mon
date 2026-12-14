@@ -1,0 +1,153 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_ginasio_neve",
+ "nome": "Ginásio do Reino",
+ "largura": 40,
+ "altura": 22,
+ "exterior": false,
+ "tema": "neve",
+ "casca": "int_neve_arena",
+ "parede": 4,
+ "cor_tema": "#a8d8f0",
+ "particulas": "floco",
+ "escuro": false,
+ "escuridao": 0.0,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "19,9": {
+   "nome": "Mestre da Liga",
+   "sprite": "guarda",
+   "falas": [],
+   "acao": {
+    "tipo": "liga",
+    "tema": "neve",
+    "dica": "[E] Liga do Reino"
+   }
+  },
+  "8,10": {
+   "nome": "Lia Geada",
+   "sprite": "aluno_1",
+   "falas": [
+    "{determinado}Lia Geada: \"Sou o 1º duelo da Liga. Fale com o Mestre da Liga para começar.\""
+   ]
+  },
+  "31,10": {
+   "nome": "Otto Sincelo",
+   "sprite": "aluna_1",
+   "falas": [
+    "{determinado}Otto Sincelo: \"Sou o 2º duelo da Liga. Fale com o Mestre da Liga para começar.\""
+   ]
+  },
+  "8,16": {
+   "nome": "Neve Alva",
+   "sprite": "explorador",
+   "falas": [
+    "{determinado}Neve Alva: \"Sou o 3º duelo da Liga. Fale com o Mestre da Liga para começar.\""
+   ]
+  },
+  "31,16": {
+   "nome": "Igor Glacial",
+   "sprite": "lina",
+   "falas": [
+    "{determinado}Igor Glacial: \"Sou o 4º duelo da Liga. Fale com o Mestre da Liga para começar.\""
+   ]
+  }
+ },
+ "portas": {
+  "19,21": {
+   "mapa": "reino_neve",
+   "x": 30,
+   "y": 31
+  },
+  "20,21": {
+   "mapa": "reino_neve",
+   "x": 30,
+   "y": 31
+  }
+ },
+ "acoes": {
+  "26,9": {
+   "tipo": "liga_trofeus",
+   "tema": "neve",
+   "dica": "[E] Ver os campeões"
+  },
+  "27,9": {
+   "tipo": "liga_trofeus",
+   "tema": "neve",
+   "dica": "[E] Ver os campeões"
+  }
+ },
+ "moveis": [
+  {
+   "s": "obj_int_escola_3_trofeus",
+   "x": 26,
+   "y": 9,
+   "w": 2
+  },
+  {
+   "s": "obj_int_neve_braseiro_azul",
+   "x": 3,
+   "y": 7,
+   "w": 1,
+   "luz": "#bfe8ff"
+  },
+  {
+   "s": "obj_int_neve_lampada_cristal",
+   "x": 36,
+   "y": 7,
+   "w": 1
+  },
+  {
+   "s": "obj_int_neve_braseiro_azul",
+   "x": 3,
+   "y": 18,
+   "w": 1,
+   "luz": "#bfe8ff"
+  },
+  {
+   "s": "obj_int_neve_lampada_cristal",
+   "x": 36,
+   "y": 18,
+   "w": 1
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "##.............##########.............##",
+  "##.m...........##########...........m.##",
+  "##....................................##",
+  "##.................N......mm..........##",
+  "##......N......................N......##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "##......N......................N......##",
+  "##....................................##",
+  "##.m................................m.##",
+  "##....................................##",
+  "###################..###################",
+  "###################EE###################"
+ ]
+}

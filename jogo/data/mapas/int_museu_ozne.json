@@ -1,0 +1,230 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_museu_ozne",
+ "nome": "Museu das Lendas",
+ "largura": 40,
+ "altura": 22,
+ "exterior": false,
+ "tema": "arcano",
+ "casca": "int_museu",
+ "parede": 4,
+ "cor_tema": "#8a6ad0",
+ "particulas": "",
+ "escuro": false,
+ "escuridao": 0.0,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "22,12": {
+   "nome": "Curador",
+   "sprite": "idosa",
+   "falas": [
+    "{sorrindo}Curador: \"Cada lendária que você captura ganha uma estátua num pedestal.\""
+   ]
+  }
+ },
+ "portas": {
+  "19,21": {
+   "mapa": "reino_inicial",
+   "x": 42,
+   "y": 59
+  },
+  "20,21": {
+   "mapa": "reino_inicial",
+   "x": 42,
+   "y": 59
+  }
+ },
+ "acoes": {
+  "6,8": {
+   "tipo": "museu",
+   "parte": "lendarias",
+   "dica": "[E] Pedestais das lendárias"
+  },
+  "10,8": {
+   "tipo": "museu",
+   "parte": "lendarias",
+   "dica": "[E] Pedestais das lendárias"
+  },
+  "14,8": {
+   "tipo": "museu",
+   "parte": "lendarias",
+   "dica": "[E] Pedestais das lendárias"
+  },
+  "25,8": {
+   "tipo": "museu",
+   "parte": "lendarias",
+   "dica": "[E] Pedestais das lendárias"
+  },
+  "29,8": {
+   "tipo": "museu",
+   "parte": "lendarias",
+   "dica": "[E] Pedestais das lendárias"
+  },
+  "33,8": {
+   "tipo": "museu",
+   "parte": "lendarias",
+   "dica": "[E] Pedestais das lendárias"
+  },
+  "19,9": {
+   "tipo": "museu",
+   "parte": "lendarias",
+   "dica": "[E] Pedestais das lendárias"
+  },
+  "20,9": {
+   "tipo": "museu",
+   "parte": "lendarias",
+   "dica": "[E] Pedestais das lendárias"
+  },
+  "5,14": {
+   "tipo": "museu",
+   "parte": "cintilantes",
+   "dica": "[E] Vitrine dos Cintilantes"
+  },
+  "6,14": {
+   "tipo": "museu",
+   "parte": "cintilantes",
+   "dica": "[E] Vitrine dos Cintilantes"
+  },
+  "33,14": {
+   "tipo": "museu",
+   "parte": "trofeus",
+   "dica": "[E] Troféus da Liga"
+  },
+  "19,15": {
+   "tipo": "museu",
+   "parte": "bestiario",
+   "dica": "[E] Marcos do Bestiário"
+  },
+  "20,15": {
+   "tipo": "museu",
+   "parte": "bestiario",
+   "dica": "[E] Marcos do Bestiário"
+  }
+ },
+ "moveis": [
+  {
+   "s": "obj_int_museu_pedestal",
+   "x": 6,
+   "y": 8,
+   "w": 1
+  },
+  {
+   "s": "obj_int_museu_pedestal",
+   "x": 10,
+   "y": 8,
+   "w": 1
+  },
+  {
+   "s": "obj_int_museu_pedestal",
+   "x": 14,
+   "y": 8,
+   "w": 1
+  },
+  {
+   "s": "obj_int_museu_pedestal",
+   "x": 25,
+   "y": 8,
+   "w": 1
+  },
+  {
+   "s": "obj_int_museu_pedestal",
+   "x": 29,
+   "y": 8,
+   "w": 1
+  },
+  {
+   "s": "obj_int_museu_pedestal",
+   "x": 33,
+   "y": 8,
+   "w": 1
+  },
+  {
+   "s": "obj_int_museu_ovo_lendario",
+   "x": 19,
+   "y": 9,
+   "w": 2,
+   "luz": "#ffe08a"
+  },
+  {
+   "s": "obj_int_museu_vitrine_fossil",
+   "x": 5,
+   "y": 14,
+   "w": 2
+  },
+  {
+   "s": "obj_int_museu_trofeu",
+   "x": 33,
+   "y": 14,
+   "w": 1
+  },
+  {
+   "s": "obj_int_museu_atril_livro",
+   "x": 19,
+   "y": 15,
+   "w": 2
+  },
+  {
+   "s": "obj_int_museu_quadro_dragao",
+   "x": 12,
+   "y": 14,
+   "w": 1
+  },
+  {
+   "s": "obj_int_museu_redoma_miniatura",
+   "x": 27,
+   "y": 14,
+   "w": 1
+  },
+  {
+   "s": "obj_int_museu_banco",
+   "x": 9,
+   "y": 18,
+   "w": 2
+  },
+  {
+   "s": "obj_int_museu_banco",
+   "x": 28,
+   "y": 18,
+   "w": 2
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "##....................................##",
+  "##....................................##",
+  "##....m...m...m..........m...m...m....##",
+  "##.................mm.................##",
+  "##....................................##",
+  "##....................................##",
+  "##....................N...............##",
+  "##....................................##",
+  "##...mm.....m..............m.....m....##",
+  "##.................mm.................##",
+  "##....................................##",
+  "##....................................##",
+  "##.......mm.................mm........##",
+  "##....................................##",
+  "###################..###################",
+  "###################EE###################"
+ ]
+}

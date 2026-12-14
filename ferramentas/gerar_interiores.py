@@ -55,6 +55,8 @@ class Sala:
         self.g = [["." for _ in range(w)] for _ in range(h)]
         self.npcs, self.portas, self.acoes, self.moveis, self.passeios = {}, {}, {}, [], []
         self.escuro = False
+        self.escuridao = 0.0
+        self.particulas_override = None
         self._mascara()
 
     def bloq(self, x0, y0, x1, y1, c="#"):
@@ -146,7 +148,8 @@ class Sala:
             "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
             "id": self.id, "nome": self.nome, "largura": self.w, "altura": self.h, "exterior": False,
             "tema": self.tema, "casca": self.casca, "parede": self.parede, "cor_tema": COR.get(self.tema, COR["arcano"]),
-            "particulas": PARTICULA.get(self.tema, ""), "escuro": self.escuro,
+            "particulas": self.particulas_override if self.particulas_override is not None else PARTICULA.get(self.tema, ""),
+            "escuro": self.escuro, "escuridao": self.escuridao,
             "legenda": {"#": "parede/borda", ".": "chão", "m": "móvel", "N": "pessoa", "E": "porta",
                         "w": "pedra branca", "v": "pedra verde", "8": "pedra azul", "9": "pedra vermelha", "0": "pedra amarela"},
             "especies_selvagens": [], "zonas": [], "placas": {},
@@ -441,8 +444,9 @@ def main():
     try:
         import gerar_interiores_extra as extra   # I3 a I8: ginásios, fendas, lojas, especiais, mina e covil
         extra.montar(todas, entradas, dados)
-    except ImportError:
-        pass
+    except ImportError as e:
+        if "gerar_interiores_extra" not in str(e):
+            raise
     escrever(todas)
     with io.open(os.path.join(JOGO, "data", "interiores.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(dados, f, ensure_ascii=False, indent=1)

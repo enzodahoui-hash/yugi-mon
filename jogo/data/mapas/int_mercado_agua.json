@@ -1,0 +1,117 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_mercado_agua",
+ "nome": "Mercado",
+ "largura": 26,
+ "altura": 15,
+ "exterior": false,
+ "tema": "agua",
+ "casca": "int_mercado",
+ "parede": 3,
+ "cor_tema": "#4aa8e0",
+ "particulas": "bolha",
+ "escuro": false,
+ "escuridao": 0.0,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "12,6": {
+   "nome": "Lojista",
+   "sprite": "lojista",
+   "falas": [],
+   "acao": {
+    "tipo": "loja",
+    "loja": "loja_mercado",
+    "dica": "[E] Comprar no Mercado"
+   }
+  }
+ },
+ "portas": {
+  "12,14": {
+   "mapa": "reino_agua",
+   "x": 19,
+   "y": 31
+  },
+  "13,14": {
+   "mapa": "reino_agua",
+   "x": 19,
+   "y": 31
+  }
+ },
+ "acoes": {},
+ "moveis": [
+  {
+   "s": "obj_int_mercado_balcao_balanca",
+   "x": 10,
+   "y": 7,
+   "w": 2
+  },
+  {
+   "s": "obj_int_mercado_prateleira_selos",
+   "x": 2,
+   "y": 5,
+   "w": 2
+  },
+  {
+   "s": "obj_int_mercado_prateleira_selos",
+   "x": 21,
+   "y": 5,
+   "w": 2
+  },
+  {
+   "s": "obj_int_mercado_barril_pocoes",
+   "x": 3,
+   "y": 10,
+   "w": 1
+  },
+  {
+   "s": "obj_int_mercado_caixa_frutas",
+   "x": 20,
+   "y": 10,
+   "w": 2
+  },
+  {
+   "s": "obj_int_mercado_saco_sementes",
+   "x": 6,
+   "y": 10,
+   "w": 1
+  },
+  {
+   "s": "obj_int_mercado_cesta_penas",
+   "x": 17,
+   "y": 10,
+   "w": 1
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "#.mm.................mm..#",
+  "#...........N............#",
+  "#.........mm.............#",
+  "#........................#",
+  "#........................#",
+  "#..m..m..........m..mm...#",
+  "#........................#",
+  "#........................#",
+  "#........................#",
+  "############EE############"
+ ]
+}

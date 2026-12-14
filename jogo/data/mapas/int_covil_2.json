@@ -1,0 +1,165 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_covil_2",
+ "nome": "Salão do Eclipse",
+ "largura": 40,
+ "altura": 22,
+ "exterior": false,
+ "tema": "eclipse",
+ "casca": "int_eclipse",
+ "parede": 4,
+ "cor_tema": "#6a3a9a",
+ "particulas": "",
+ "escuro": true,
+ "escuridao": 0.45,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "12,9": {
+   "nome": "Soldado do Eclipse",
+   "sprite": "eclipse_soldado",
+   "falas": [],
+   "acao": {
+    "tipo": "covil",
+    "id": "s0",
+    "sala": 2,
+    "dica": "[E] Enfrentar"
+   }
+  },
+  "27,9": {
+   "nome": "Soldado do Eclipse",
+   "sprite": "eclipse_soldado",
+   "falas": [],
+   "acao": {
+    "tipo": "covil",
+    "id": "s1",
+    "sala": 2,
+    "dica": "[E] Enfrentar"
+   }
+  },
+  "19,15": {
+   "nome": "Elite do Eclipse",
+   "sprite": "eclipse_elite",
+   "falas": [],
+   "acao": {
+    "tipo": "covil",
+    "id": "s2",
+    "sala": 2,
+    "dica": "[E] Enfrentar"
+   }
+  }
+ },
+ "portas": {
+  "19,5": {
+   "mapa": "int_covil_3",
+   "x": 19,
+   "y": 19,
+   "rotulo": "Avançar",
+   "requer": "covil_2"
+  },
+  "19,21": {
+   "mapa": "int_covil_1",
+   "x": 19,
+   "y": 6
+  },
+  "20,21": {
+   "mapa": "int_covil_1",
+   "x": 19,
+   "y": 6
+  }
+ },
+ "acoes": {
+  "5,15": {
+   "tipo": "falar",
+   "dica": "[E] Ler os planos",
+   "falas": [
+    "Mapas dos 7 reinos, com as fendas marcadas em roxo. Alguém está prevendo onde elas se abrem…"
+   ]
+  },
+  "6,15": {
+   "tipo": "falar",
+   "dica": "[E] Ler os planos",
+   "falas": [
+    "Mapas dos 7 reinos, com as fendas marcadas em roxo. Alguém está prevendo onde elas se abrem…"
+   ]
+  }
+ },
+ "moveis": [
+  {
+   "s": "obj_int_eclipse_estandarte_eclipse",
+   "x": 4,
+   "y": 7,
+   "w": 1
+  },
+  {
+   "s": "obj_int_eclipse_estandarte_eclipse",
+   "x": 35,
+   "y": 7,
+   "w": 1
+  },
+  {
+   "s": "obj_int_eclipse_cristal_sombrio",
+   "x": 8,
+   "y": 12,
+   "w": 1,
+   "luz": "#b070ff"
+  },
+  {
+   "s": "obj_int_eclipse_cristal_sombrio",
+   "x": 31,
+   "y": 12,
+   "w": 1,
+   "luz": "#b070ff"
+  },
+  {
+   "s": "obj_int_eclipse_mesa_planos",
+   "x": 5,
+   "y": 15,
+   "w": 2
+  },
+  {
+   "s": "obj_int_eclipse_jaula",
+   "x": 33,
+   "y": 15,
+   "w": 2
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "###################E####################",
+  "##....................................##",
+  "##..m..............................m..##",
+  "##....................................##",
+  "##..........N..............N..........##",
+  "##....................................##",
+  "##....................................##",
+  "##......m......................m......##",
+  "##....................................##",
+  "##....................................##",
+  "##...mm............N.............mm...##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "###################..###################",
+  "###################EE###################"
+ ]
+}

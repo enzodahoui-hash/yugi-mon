@@ -1,0 +1,153 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_ginasio_pantano",
+ "nome": "Ginásio do Reino",
+ "largura": 40,
+ "altura": 22,
+ "exterior": false,
+ "tema": "pantano",
+ "casca": "int_pantano_arena",
+ "parede": 4,
+ "cor_tema": "#7f9a4a",
+ "particulas": "vagalume",
+ "escuro": false,
+ "escuridao": 0.0,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "19,9": {
+   "nome": "Mestre da Liga",
+   "sprite": "guarda",
+   "falas": [],
+   "acao": {
+    "tipo": "liga",
+    "tema": "pantano",
+    "dica": "[E] Liga do Reino"
+   }
+  },
+  "8,10": {
+   "nome": "Mara Brejo",
+   "sprite": "aluno_1",
+   "falas": [
+    "{determinado}Mara Brejo: \"Sou o 1º duelo da Liga. Fale com o Mestre da Liga para começar.\""
+   ]
+  },
+  "31,10": {
+   "nome": "Zeca Lodo",
+   "sprite": "aluna_1",
+   "falas": [
+    "{determinado}Zeca Lodo: \"Sou o 2º duelo da Liga. Fale com o Mestre da Liga para começar.\""
+   ]
+  },
+  "8,16": {
+   "nome": "Íris Turfa",
+   "sprite": "explorador",
+   "falas": [
+    "{determinado}Íris Turfa: \"Sou o 3º duelo da Liga. Fale com o Mestre da Liga para começar.\""
+   ]
+  },
+  "31,16": {
+   "nome": "Nilo Charco",
+   "sprite": "lina",
+   "falas": [
+    "{determinado}Nilo Charco: \"Sou o 4º duelo da Liga. Fale com o Mestre da Liga para começar.\""
+   ]
+  }
+ },
+ "portas": {
+  "19,21": {
+   "mapa": "reino_pantano",
+   "x": 30,
+   "y": 31
+  },
+  "20,21": {
+   "mapa": "reino_pantano",
+   "x": 30,
+   "y": 31
+  }
+ },
+ "acoes": {
+  "26,9": {
+   "tipo": "liga_trofeus",
+   "tema": "pantano",
+   "dica": "[E] Ver os campeões"
+  },
+  "27,9": {
+   "tipo": "liga_trofeus",
+   "tema": "pantano",
+   "dica": "[E] Ver os campeões"
+  }
+ },
+ "moveis": [
+  {
+   "s": "obj_int_escola_3_trofeus",
+   "x": 26,
+   "y": 9,
+   "w": 2
+  },
+  {
+   "s": "obj_int_pantano_lanterna_corda",
+   "x": 3,
+   "y": 7,
+   "w": 1,
+   "luz": "#d8ff8a"
+  },
+  {
+   "s": "obj_int_pantano_planta_carnivora",
+   "x": 36,
+   "y": 7,
+   "w": 1
+  },
+  {
+   "s": "obj_int_pantano_lanterna_corda",
+   "x": 3,
+   "y": 18,
+   "w": 1,
+   "luz": "#d8ff8a"
+  },
+  {
+   "s": "obj_int_pantano_planta_carnivora",
+   "x": 36,
+   "y": 18,
+   "w": 1
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "##.............##########.............##",
+  "##.m...........##########...........m.##",
+  "##....................................##",
+  "##.................N......mm..........##",
+  "##......N......................N......##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "##......N......................N......##",
+  "##....................................##",
+  "##.m................................m.##",
+  "##....................................##",
+  "###################..###################",
+  "###################EE###################"
+ ]
+}

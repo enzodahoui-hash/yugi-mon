@@ -1,0 +1,177 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_fendas_agua",
+ "nome": "Santuário das Fendas",
+ "largura": 40,
+ "altura": 22,
+ "exterior": false,
+ "tema": "agua",
+ "casca": "int_fendas",
+ "parede": 4,
+ "cor_tema": "#4aa8e0",
+ "particulas": "po",
+ "escuro": false,
+ "escuridao": 0.0,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "9,15": {
+   "nome": "Diretora Ilvara",
+   "sprite": "diretora_ilvara",
+   "falas": [],
+   "acao": {
+    "tipo": "aprendizes",
+    "dica": "[E] Sala dos aprendizes"
+   }
+  }
+ },
+ "portas": {
+  "19,21": {
+   "mapa": "reino_agua",
+   "x": 41,
+   "y": 31
+  },
+  "20,21": {
+   "mapa": "reino_agua",
+   "x": 41,
+   "y": 31
+  }
+ },
+ "acoes": {
+  "18,11": {
+   "tipo": "mapa_fendas",
+   "dica": "[E] Mapa rúnico das fendas"
+  },
+  "19,11": {
+   "tipo": "mapa_fendas",
+   "dica": "[E] Mapa rúnico das fendas"
+  },
+  "33,8": {
+   "tipo": "portal",
+   "dica": "[E] Portal (usa um Pergaminho de Fenda)"
+  },
+  "4,7": {
+   "tipo": "mural",
+   "dica": "[E] Mural das lendárias"
+  },
+  "7,7": {
+   "tipo": "mural",
+   "dica": "[E] Mural das lendárias"
+  }
+ },
+ "moveis": [
+  {
+   "s": "obj_int_fendas_mesa_mapa",
+   "x": 18,
+   "y": 11,
+   "w": 2
+  },
+  {
+   "s": "obj_int_fendas_pedestal_selo",
+   "x": 33,
+   "y": 8,
+   "w": 1,
+   "luz": "#c8a0ff"
+  },
+  {
+   "s": "obj_int_fendas_estandarte_estrela",
+   "x": 4,
+   "y": 7,
+   "w": 1
+  },
+  {
+   "s": "obj_int_fendas_estandarte_estrela",
+   "x": 7,
+   "y": 7,
+   "w": 1
+  },
+  {
+   "s": "obj_int_fendas_boneco_treino",
+   "x": 4,
+   "y": 15,
+   "w": 1
+  },
+  {
+   "s": "obj_int_fendas_boneco_treino",
+   "x": 4,
+   "y": 18,
+   "w": 1
+  },
+  {
+   "s": "obj_int_fendas_braseiro_cristal",
+   "x": 14,
+   "y": 7,
+   "w": 1,
+   "luz": "#c8a0ff"
+  },
+  {
+   "s": "obj_int_fendas_braseiro_cristal",
+   "x": 25,
+   "y": 7,
+   "w": 1,
+   "luz": "#c8a0ff"
+  },
+  {
+   "s": "obj_int_fendas_suporte_selos",
+   "x": 30,
+   "y": 15,
+   "w": 2
+  },
+  {
+   "s": "obj_int_fendas_bau_dourado",
+   "x": 35,
+   "y": 15,
+   "w": 2
+  },
+  {
+   "s": "obj_int_fendas_banco",
+   "x": 24,
+   "y": 17,
+   "w": 2
+  },
+  {
+   "s": "obj_int_fendas_atril_runas",
+   "x": 13,
+   "y": 15,
+   "w": 2
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "##....................................##",
+  "##..m..m......m..........m............##",
+  "##...............................m....##",
+  "##....................................##",
+  "##....................................##",
+  "##................mm..................##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "##..m....N...mm...............mm...mm.##",
+  "##....................................##",
+  "##......................mm............##",
+  "##..m.................................##",
+  "##....................................##",
+  "###################..###################",
+  "###################EE###################"
+ ]
+}

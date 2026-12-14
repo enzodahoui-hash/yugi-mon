@@ -1,0 +1,113 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_joalheria_pedra",
+ "nome": "Joalheria das Pedras",
+ "largura": 26,
+ "altura": 15,
+ "exterior": false,
+ "tema": "pedra",
+ "casca": "int_joalheria",
+ "parede": 3,
+ "cor_tema": "#c09a60",
+ "particulas": "po",
+ "escuro": false,
+ "escuridao": 0.0,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "12,6": {
+   "nome": "Joalheira",
+   "sprite": "idosa",
+   "falas": [],
+   "acao": {
+    "tipo": "loja",
+    "loja": "loja_joalheria",
+    "dica": "[E] Pedras de evolução"
+   }
+  }
+ },
+ "portas": {
+  "12,14": {
+   "mapa": "reino_pedra",
+   "x": 25,
+   "y": 31
+  },
+  "13,14": {
+   "mapa": "reino_pedra",
+   "x": 25,
+   "y": 31
+  }
+ },
+ "acoes": {},
+ "moveis": [
+  {
+   "s": "obj_int_joalheria_vitrine_gemas",
+   "x": 10,
+   "y": 7,
+   "w": 2
+  },
+  {
+   "s": "obj_int_joalheria_arvore_cristal",
+   "x": 3,
+   "y": 6,
+   "w": 1,
+   "luz": "#bfe8ff"
+  },
+  {
+   "s": "obj_int_joalheria_pedestal_cristal",
+   "x": 21,
+   "y": 6,
+   "w": 1,
+   "luz": "#ffe08a"
+  },
+  {
+   "s": "obj_int_joalheria_bancada_lupa",
+   "x": 4,
+   "y": 10,
+   "w": 2
+  },
+  {
+   "s": "obj_int_joalheria_cofre",
+   "x": 21,
+   "y": 10,
+   "w": 1
+  },
+  {
+   "s": "obj_int_joalheria_expositor_aneis",
+   "x": 17,
+   "y": 10,
+   "w": 2
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "#........................#",
+  "#..m........N........m...#",
+  "#.........mm.............#",
+  "#........................#",
+  "#........................#",
+  "#...mm...........mm..m...#",
+  "#........................#",
+  "#........................#",
+  "#........................#",
+  "############EE############"
+ ]
+}

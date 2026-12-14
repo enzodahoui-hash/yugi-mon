@@ -52,11 +52,44 @@ func executar(ac: Dictionary, c: Vector2i) -> void:
 			abrir_loja(String(ac.loja))
 		"alquimia":
 			_alquimia()
+		"liga":
+			await _liga(String(ac.tema))
+		"liga_trofeus":
+			_liga_trofeus(String(ac.tema))
+		"mapa_fendas":
+			await _mapa_fendas(false)
+		"portal":
+			await _mapa_fendas(true)
+		"mural":
+			_mural()
+		"aprendizes":
+			m.abrir_aprendizes()
+		"ferreiro":
+			await _ferreiro()
+		"ver_cartas":
+			m.abrir_mochila()
+		"creche":
+			m._dialogo(["{sorrindo}Cuidadora: \"Aqui os Místicos brincam, comem e dormem quentinhos.\"",
+				"{sorrindo}Cuidadora: \"Deixar um casal para chocar ovos? Ainda estamos arrumando as chocadeiras.\"",
+				"(Creche e ovos: em breve.)"])
+		"museu":
+			_museu(String(ac.get("parte", "lendarias")))
+		"observatorio":
+			_observatorio()
+		"rumores":
+			_rumores()
+		"missoes":
+			_missoes()
+		"duelo_rapido":
+			await _duelo_rapido()
+		"covil":
+			await _covil(ac)
+		"covil_chefe":
+			await _covil_chefe()
+		"torre":
+			m._porta_torre()
 		_:
-			if m.has_method("_acao_extra"):  # I3 a I8 (ginásio, fendas, especiais, mina, covil, torre)
-				await m._acao_extra(ac, c)
-			else:
-				m._dialogo(["(Em breve.)"])
+			m._dialogo(["(Em breve.)"])
 
 
 # ---------------------------------------------------------------- menu genérico
@@ -305,3 +338,316 @@ func _alquimia() -> void:
 		if Escola.fazer(j, rs[i]):
 			m._toast("Você fez: %s" % m._nome_item(String(rs[i].resultado)), Tema.BOM)
 			m._autosalvar()
+
+
+# ---------------------------------------------------------------- portas com condição
+
+static func porta_liberada(j: Jogador, porta: Dictionary) -> bool:
+	if j.nivel < int(porta.get("nivel_min", 0)):
+		return false
+	var req := String(porta.get("requer", ""))
+	if req.begins_with("covil_"):
+		return covil_sala_limpa(j, req.trim_prefix("covil_"))
+	return true
+
+
+static func falas_porta_trancada(j: Jogador, porta: Dictionary) -> Array:
+	if j.nivel < int(porta.get("nivel_min", 0)):
+		return ["%s: a entrada só se abre para magos de nível %d." % [String(porta.get("nome", "A porta")), int(porta.nivel_min)],
+			"(Você está no nível %d.)" % j.nivel]
+	return ["Soldados do Eclipse guardam a passagem. Vença todos desta sala para avançar."]
+
+
+# ---------------------------------------------------------------- I3 Liga do Reino
+
+## Semana do ano (para a revanche semanal).
+static func semana() -> int:
+	return int(Time.get_unix_time_from_system() / 604800.0)
+
+
+func _liga(tema: String) -> void:
+	var j: Jogador = m.jogador
+	var lg := Interiores.liga(tema)
+	var st: Dictionary = j.liga.get(tema, {})
+	if not Escola.tem_insignia(j, tema):
+		m._dialogo(["{serio}Mestre da Liga: \"A %s é para quem tem a Insígnia do Reino. Passe na prova da escola primeiro.\"" % lg.nome])
+		return
+	var revanche := bool(st.get("vencida", false))
+	if revanche and int(st.get("semana", -1)) == semana():
+		m._dialogo(["{sorrindo}Mestre da Liga: \"Você já venceu a Liga nesta semana. Na próxima, os magos voltam mais fortes.\""])
+		return
+	var txt := "5 duelos seguidos, sem curar entre eles. Regra da casa: o clima do reino em todos os duelos. O último é contra %s." % lg.magos[4]
+	if revanche:
+		txt = "Revanche semanal: os magos voltam %d níveis mais fortes. " % int(Interiores.dados().liga_recompensa.revanche_niveis) + txt
+	var i := await menu(String(lg.nome), txt, [{"texto": "Começar a Liga", "sub": "melhor campanha: %d de 5" % int(st.get("melhor", 0))}], "")
+	if i < 0:
+		return
+	var extra := int(Interiores.dados().liga_recompensa.revanche_niveis) if revanche else 0
+	var vencidos := 0
+	for k in 5:
+		var nome := String(lg.magos[k])
+		await m._dialogo(["{determinado}%s: \"Duelo %d de 5. Prepare-se!\"" % [nome, k + 1]])
+		var ok := await duelo({"nome": nome, "especies": lg.finais if k == 4 else lg.especies, "n": int(lg.n),
+			"nivel_rel": int(lg.niveis[k]) + extra, "clima": String(lg.clima), "deck": lg.deck, "curar": false, "xp_misticos": 30})
+		if not ok:
+			break
+		vencidos += 1
+	j.curar_time()
+	st["melhor"] = maxi(int(st.get("melhor", 0)), vencidos)
+	var rec: Dictionary = Interiores.dados().liga_recompensa
+	if vencidos == 5:
+		var aco := int(rec.revanche_aco if revanche else rec.aco_negro)
+		var ess := int(rec.revanche_essencia if revanche else rec.essencia)
+		j.inventario.aco_negro += aco
+		j.inventario.essencia_arcana += ess
+		var linhas: Array = ["+%d Aço Negro, +%d Essência Arcana" % [aco, ess]]
+		if not revanche:
+			j.dar_xp(int(rec.xp_mago))
+			linhas.append("+%d XP de mago · título: Campeão(ã) da %s" % [int(rec.xp_mago), lg.nome])
+		st["vencida"] = true
+		st["vezes"] = int(st.get("vezes", 0)) + 1
+		st["semana"] = semana()
+		j.liga[tema] = st
+		await m._dialogo(["{feliz}Mestre da Liga: \"Temos um novo nome no trono da %s!\"" % lg.nome, "\n".join(linhas)])
+	else:
+		j.liga[tema] = st
+		await m._dialogo(["{serio}Mestre da Liga: \"Você venceu %d de 5. Seu time foi curado: tente de novo quando quiser.\"" % vencidos])
+	m._autosalvar()
+
+
+func _liga_trofeus(tema: String) -> void:
+	var lg := Interiores.liga(tema)
+	var st: Dictionary = m.jogador.liga.get(tema, {})
+	var linhas: Array = ["Campeões da %s" % lg.nome, "%s — campeão(ã) atual da casa" % lg.magos[4]]
+	if st.get("vencida", false):
+		linhas.append("%s — %d vitória(s) na Liga ★" % [m.jogador.nome, int(st.get("vezes", 1))])
+	else:
+		linhas.append("Seu nome ainda não está aqui. Melhor campanha: %d de 5." % int(st.get("melhor", 0)))
+	m._dialogo(["\n".join(linhas)])
+
+
+# ---------------------------------------------------------------- I4 Santuário das Fendas
+
+## Fendas abertas nos 7 reinos: [{f, mapa, reino}]
+func fendas_abertas() -> Array:
+	var r: Array = []
+	for tema in ["fogo", "agua", "floresta", "neve", "pantano", "vento", "pedra"]:
+		for f in Raids.fendas_de(m.jogador, "reino_" + tema):
+			r.append({"f": f, "mapa": "reino_" + tema, "reino": String(Dados.reinos.reinos[tema].nome)})
+	return r
+
+
+func _mapa_fendas(portal: bool) -> void:
+	var j: Jogador = m.jogador
+	var abertas := fendas_abertas()
+	var t := Raids.agora()
+	var ops: Array = []
+	for a in abertas:
+		var f: Dictionary = a.f
+		var resta := maxi(0, int(f.expira) - t)
+		ops.append({"texto": "%s  %s — %s" % ["★".repeat(int(f.estrelas)), Dados.especies.get(String(f.chefe), {}).get("nome", "?"), a.reino],
+			"sub": "fecha em %d min · %s" % [resta / 60, "entrar pelo portal" if portal else "ir até a fenda"]})
+	var txt := ("O portal leva direto a uma raid aberta e gasta um Pergaminho de Fenda (você tem %d)." % Raids.pergaminhos(j)) if portal else "O mapa rúnico mostra as fendas abertas nos 7 reinos."
+	if abertas.is_empty():
+		txt += "\nNenhuma fenda aberta agora. Elas surgem na grama alta dos reinos a partir do nível %d." % int(Raids.dados().get("nivel_min", 30))
+	var i := await menu("Portal das Fendas" if portal else "Mapa rúnico", txt, ops)
+	if i < 0:
+		return
+	var esc: Dictionary = abertas[i]
+	if portal:
+		if Raids.pergaminhos(j) <= 0:
+			m._dialogo(["O portal não reage: você não tem Pergaminho de Fenda. (Todo dia você ganha 1 grátis.)"])
+			return
+		m.abrir_fenda(esc.f, String(esc.mapa))
+	else:
+		# vai até a fenda: viagem rápida para o lado dela
+		m.bloqueado = false
+		m._entrar_mapa(String(esc.mapa), Vector2i(int(esc.f.x), int(esc.f.y) + 1))
+		m._toast("Você chegou perto da fenda.", Tema.BOM)
+
+
+func _mural() -> void:
+	var j: Jogador = m.jogador
+	var linhas: Array = ["Mural das lendárias — uma silhueta acende para cada lendária que você venceu ou capturou."]
+	var acesas := 0
+	var total := 0
+	for id in Dados.especies:
+		var e: Dictionary = Dados.especies[id]
+		if String(e.get("raridade", "")) != "lendaria":
+			continue
+		total += 1
+		var acesa: bool = j.diario.especies_capturadas.has(id) or id in (j.raid.get("lendarias_vencidas", []) as Array)
+		if acesa:
+			acesas += 1
+			linhas.append("✦ %s" % e.nome)
+	linhas.insert(1, "Acesas: %d de %d" % [acesas, total])
+	if acesas == 0:
+		linhas.append("(Todas as silhuetas ainda estão apagadas.)")
+	m._dialogo(["\n".join(linhas)])
+
+
+# ---------------------------------------------------------------- I5 ferreiro
+
+func _ferreiro() -> void:
+	var j: Jogador = m.jogador
+	var cfg: Dictionary = Interiores.dados().ferreiro
+	var frag := int(cfg.fragmentos_por_troca)
+	var aco := int(cfg.aco_por_troca)
+	var i := await menu("Ferraria", "Troca de minério por Aço Negro. Picaretas melhores: em breve.",
+		[{"texto": "Trocar %d fragmentos de minério por %d Aço Negro" % [frag, aco], "sub": "você tem %d fragmentos" % j.inventario.quantidade("fragmento_minerio"),
+		"desabilitado": j.inventario.quantidade("fragmento_minerio") < frag}], "")
+	if i == 0 and j.inventario.remover("fragmento_minerio", frag):
+		j.inventario.aco_negro += aco
+		m._toast("+%d Aço Negro" % aco, Tema.BOM)
+		m._autosalvar()
+
+
+# ---------------------------------------------------------------- I6 especiais
+
+func _museu(parte: String) -> void:
+	var j: Jogador = m.jogador
+	var linhas: Array = []
+	match parte:
+		"lendarias":
+			linhas.append("Pedestais das lendárias")
+			for id in Dados.especies:
+				if String(Dados.especies[id].get("raridade", "")) == "lendaria":
+					linhas.append(("🗿 %s" if j.diario.especies_capturadas.has(id) else "· pedestal vazio (%s?)") % (Dados.especies[id].nome if j.diario.especies_capturadas.has(id) else "???"))
+		"cintilantes":
+			linhas.append("Vitrine dos Cintilantes")
+			var cc: Dictionary = j.diario.get("cintilantes_capturados", {})
+			for id in cc:
+				linhas.append("✨ %s ×%d" % [Dados.especies.get(id, {}).get("nome", id), int(cc[id])])
+			if cc.is_empty():
+				linhas.append("(Vazia. Capture um Cintilante para ele brilhar aqui.)")
+		"trofeus":
+			linhas.append("Troféus da Liga do Reino")
+			for tema in j.liga:
+				if j.liga[tema].get("vencida", false):
+					linhas.append("🏆 %s (%d×)" % [Interiores.liga(tema).get("nome", tema), int(j.liga[tema].get("vezes", 1))])
+			if linhas.size() == 1:
+				linhas.append("(Nenhum troféu ainda. Vença a Liga de um reino.)")
+		_:
+			linhas.append("Marcos do Bestiário")
+			var vistas: int = j.diario.especies_vistas.size()
+			var capt: int = j.diario.especies_capturadas.size()
+			linhas.append("Espécies vistas: %d · capturadas: %d de %d" % [vistas, capt, Dados.especies.size()])
+			for marco in [10, 25, 50, 100]:
+				linhas.append(("✔ %d espécies capturadas" if capt >= marco else "· %d espécies capturadas") % marco)
+	m._dialogo(["\n".join(linhas)])
+
+
+func _observatorio() -> void:
+	var j: Jogador = m.jogador
+	var linhas: Array = ["Previsão do Observatório"]
+	var abertas := fendas_abertas()
+	linhas.append("Fendas abertas agora: %d" % abertas.size())
+	var proximas: Array = []
+	for tema in ["fogo", "agua", "floresta", "neve", "pantano", "vento", "pedra"]:
+		var hora := int(j.raid.get("proxima", {}).get("reino_" + tema, 0))
+		if hora > 0:
+			proximas.append([hora, String(Dados.reinos.reinos[tema].nome)])
+	proximas.sort_custom(func(a, b): return a[0] < b[0])
+	if j.nivel < int(Raids.dados().get("nivel_min", 30)):
+		linhas.append("As estrelas dizem que as fendas só vão se abrir para você a partir do nível %d." % int(Raids.dados().get("nivel_min", 30)))
+	elif not proximas.is_empty():
+		linhas.append("A próxima fenda deve surgir em %s." % proximas[0][1])
+	linhas.append("Clima: cada reino tem o seu (calor, chuva, floresta viva, nevasca, névoa tóxica, ventania e tempestade de areia) nas provas e na Liga.")
+	linhas.append("Noite cintilante da semana: em breve.")
+	m._dialogo(["\n".join(linhas)])
+
+
+func _rumores() -> void:
+	var raras: Array = []
+	for tema in ["fogo", "agua", "floresta", "neve", "pantano", "vento", "pedra"]:
+		var mp := Mapa.carregar("reino_" + tema)
+		if mp == null:
+			continue
+		for id in mp.especies_selvagens:
+			if Dados.especies.has(id) and String(Dados.especies[id].get("raridade", "")) in ["rara", "epica"]:
+				raras.append([id, String(Dados.reinos.reinos[tema].nome)])
+	if raras.is_empty():
+		m._dialogo(["{sorrindo}Taberneira: \"Hoje ninguém contou nada de interessante.\""])
+		return
+	var r: Array = raras[m.rng.randi_range(0, raras.size() - 1)]
+	m._dialogo(["{sorrindo}Taberneira: \"Um viajante jurou ter visto um %s na grama alta de %s.\"" % [Dados.especies[r[0]].nome, r[1]],
+		"{sorrindo}Taberneira: \"Se for verdade, leve selos bons.\""])
+
+
+func _missoes() -> void:
+	var linhas: Array = ["Quadro de missões"]
+	for id in Missoes.ativas(m.jogador):
+		linhas.append("• %s" % String(Missoes.def(String(id)).get("titulo", Missoes.def(String(id)).get("nome", id))))
+	if linhas.size() == 1:
+		linhas.append("(Nenhuma missão ativa. Converse com o povo das cidades.)")
+	linhas.append("")
+	linhas.append("Missões diárias que renovam: em breve.")
+	m._dialogo(["\n".join(linhas)])
+
+
+func _duelo_rapido() -> void:
+	var i := await menu("Duelo rápido", "Um duelo amistoso na mesa de cartas, com Místicos do seu nível. Vale um pouco de Aço Negro.", [{"texto": "Duelar"}], "")
+	if i < 0:
+		return
+	var todas: Array = Dados.especies.keys().filter(func(id): return String(Dados.especies[id].get("raridade", "")) in ["comum", "incomum"])
+	todas.sort()
+	var ok := await duelo({"nome": "Jogador de cartas", "especies": todas, "n": 3, "nivel_rel": -1})
+	if ok:
+		m.jogador.inventario.aco_negro += 25
+		m._toast("Vitória na mesa! +25 Aço Negro", Tema.BOM)
+
+
+# ---------------------------------------------------------------- I8 covil do Eclipse
+
+static func covil_vencidos(j: Jogador) -> Array:
+	return j.mundo.get("covil_vencidos", [])
+
+
+static func covil_sala_limpa(j: Jogador, sala: String) -> bool:
+	for id in Interiores.dados().get("covil", {}).get("salas", {}).get(sala, []):
+		if not id in covil_vencidos(j):
+			return false
+	return true
+
+
+func _covil(ac: Dictionary) -> void:
+	var j: Jogador = m.jogador
+	var id := String(ac.id)
+	if id in covil_vencidos(j):
+		m._dialogo(["O soldado está caído, sem forças para lutar de novo."])
+		return
+	var cv: Dictionary = Interiores.dados().covil
+	await m._dialogo(["{rindo}Soldado do Eclipse: \"Um aprendiz no covil? A Comandante vai adorar isso.\""])
+	var k := (["e0", "e1", "s0", "s1", "s2"] as Array).find(id)
+	var ok := await duelo({"nome": "Soldado do Eclipse", "especies": cv.soldados, "n": 3, "nivel_rel": int(cv.nivel_rel[maxi(0, k)]), "xp_misticos": 50})
+	if ok:
+		var l: Array = covil_vencidos(j).duplicate()
+		l.append(id)
+		j.mundo["covil_vencidos"] = l
+		j.inventario.aco_negro += 30
+		m._toast("Soldado vencido! +30 Aço Negro" + (" · a passagem se abriu" if covil_sala_limpa(j, str(int(ac.sala))) else ""), Tema.BOM)
+		m._autosalvar()
+
+
+func _covil_chefe() -> void:
+	var j: Jogador = m.jogador
+	var cv: Dictionary = Interiores.dados().covil
+	var ja := bool(j.mundo.get("vesper_vencida", false))
+	await m._dialogo(["{furioso}Comandante Vesper: \"%s\"" % ("De novo você? Desta vez não saio daqui de mãos vazias." if ja else "Então você é a cria favorita de Ozne. Vamos ver se merece."),])
+	var ch: Dictionary = cv.chefe
+	var ok := await duelo({"nome": String(ch.nome), "especies": ch.especies, "n": int(ch.n), "nivel_rel": int(ch.nivel_rel), "xp_misticos": 120})
+	if not ok:
+		m._dialogo(["{rindo}Comandante Vesper: \"Volte quando for um mago de verdade.\""])
+		return
+	if ja:
+		j.inventario.aco_negro += 100
+		m._dialogo(["{ferido}Comandante Vesper: \"Hunf… pegue isso e suma.\"", "+100 Aço Negro"])
+	else:
+		var rec: Dictionary = cv.recompensa
+		j.mundo["vesper_vencida"] = true
+		j.inventario.aco_negro += int(rec.aco_negro)
+		j.inventario.essencia_arcana += int(rec.essencia)
+		j.dar_xp(int(rec.xp_mago))
+		m._dialogo(["{ferido}Comandante Vesper: \"Impossível… A Ordem não termina aqui. Ozne sabe de tudo, sabia?\"",
+			"+%d Aço Negro, +%d Essência Arcana, +%d XP de mago" % [int(rec.aco_negro), int(rec.essencia), int(rec.xp_mago)]])
+	m._autosalvar()

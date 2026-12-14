@@ -1,0 +1,137 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_cartas_ozne",
+ "nome": "Casa das Cartas",
+ "largura": 26,
+ "altura": 15,
+ "exterior": false,
+ "tema": "arcano",
+ "casca": "int_cartas",
+ "parede": 3,
+ "cor_tema": "#8a6ad0",
+ "particulas": "",
+ "escuro": false,
+ "escuridao": 0.0,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "12,6": {
+   "nome": "Lojista",
+   "sprite": "lojista",
+   "falas": [],
+   "acao": {
+    "tipo": "loja",
+    "loja": "loja_cartas",
+    "dica": "[E] Comprar envelopes"
+   }
+  }
+ },
+ "portas": {
+  "12,14": {
+   "mapa": "reino_inicial",
+   "x": 33,
+   "y": 44
+  },
+  "13,14": {
+   "mapa": "reino_inicial",
+   "x": 33,
+   "y": 44
+  }
+ },
+ "acoes": {
+  "5,10": {
+   "tipo": "ver_cartas",
+   "dica": "[E] Mesa de cartas (ver seu deck)"
+  },
+  "6,10": {
+   "tipo": "ver_cartas",
+   "dica": "[E] Mesa de cartas (ver seu deck)"
+  },
+  "18,9": {
+   "tipo": "ver_cartas",
+   "dica": "[E] Álbum de cartas"
+  }
+ },
+ "moveis": [
+  {
+   "s": "obj_int_cartas_balcao_caixa",
+   "x": 10,
+   "y": 7,
+   "w": 2
+  },
+  {
+   "s": "obj_int_cartas_mesa_jogo",
+   "x": 5,
+   "y": 10,
+   "w": 2
+  },
+  {
+   "s": "obj_int_cartas_album_atril",
+   "x": 18,
+   "y": 9,
+   "w": 1
+  },
+  {
+   "s": "obj_int_cartas_vitrine_cartas",
+   "x": 2,
+   "y": 5,
+   "w": 2
+  },
+  {
+   "s": "obj_int_cartas_vitrine_cartas",
+   "x": 21,
+   "y": 5,
+   "w": 2
+  },
+  {
+   "s": "obj_int_cartas_bau_envelopes",
+   "x": 21,
+   "y": 10,
+   "w": 2
+  },
+  {
+   "s": "obj_int_cartas_poltrona",
+   "x": 2,
+   "y": 11,
+   "w": 1
+  },
+  {
+   "s": "obj_int_cartas_abajur",
+   "x": 15,
+   "y": 6,
+   "w": 1,
+   "luz": "#ffd890"
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "#.mm.................mm..#",
+  "#...........N..m.........#",
+  "#.........mm.............#",
+  "#........................#",
+  "#.................m......#",
+  "#....mm..............mm..#",
+  "#.m......................#",
+  "#........................#",
+  "#........................#",
+  "############EE############"
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_covil_1",
+ "nome": "Entrada do Covil",
+ "largura": 40,
+ "altura": 22,
+ "exterior": false,
+ "tema": "eclipse",
+ "casca": "int_eclipse",
+ "parede": 4,
+ "cor_tema": "#6a3a9a",
+ "particulas": "",
+ "escuro": true,
+ "escuridao": 0.45,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "15,11": {
+   "nome": "Soldado do Eclipse",
+   "sprite": "eclipse_soldado",
+   "falas": [],
+   "acao": {
+    "tipo": "covil",
+    "id": "e0",
+    "sala": 1,
+    "dica": "[E] Enfrentar o soldado"
+   }
+  },
+  "24,11": {
+   "nome": "Soldado do Eclipse",
+   "sprite": "eclipse_soldado",
+   "falas": [],
+   "acao": {
+    "tipo": "covil",
+    "id": "e1",
+    "sala": 1,
+    "dica": "[E] Enfrentar o soldado"
+   }
+  }
+ },
+ "portas": {
+  "19,5": {
+   "mapa": "int_covil_2",
+   "x": 19,
+   "y": 19,
+   "rotulo": "Avançar",
+   "requer": "covil_1"
+  },
+  "19,21": {
+   "mapa": "reino_inicial",
+   "x": 44,
+   "y": 12
+  },
+  "20,21": {
+   "mapa": "reino_inicial",
+   "x": 44,
+   "y": 12
+  }
+ },
+ "acoes": {},
+ "moveis": [
+  {
+   "s": "obj_int_eclipse_estandarte_eclipse",
+   "x": 4,
+   "y": 7,
+   "w": 1
+  },
+  {
+   "s": "obj_int_eclipse_estandarte_eclipse",
+   "x": 35,
+   "y": 7,
+   "w": 1
+  },
+  {
+   "s": "obj_int_eclipse_cristal_sombrio",
+   "x": 8,
+   "y": 12,
+   "w": 1,
+   "luz": "#b070ff"
+  },
+  {
+   "s": "obj_int_eclipse_cristal_sombrio",
+   "x": 31,
+   "y": 12,
+   "w": 1,
+   "luz": "#b070ff"
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "###################E####################",
+  "##....................................##",
+  "##..m..............................m..##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "##.............N........N.............##",
+  "##......m......................m......##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "###################..###################",
+  "###################EE###################"
+ ]
+}

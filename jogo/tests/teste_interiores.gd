@@ -221,3 +221,68 @@ func _print(nome: String) -> void:
 		await process_frame
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png("res://prints/%s.png" % nome)
+
+
+# ---------------------------------------------------------------- I3 a I8
+
+func _extra() -> void:
+	# portas das capitais e da Cidade de Ozne
+	for tema in ["fogo", "agua", "floresta", "neve", "pantano", "vento", "pedra"]:
+		var m := Mapa.carregar("reino_" + tema)
+		_checar(String(m.porta_em(Vector2i(30, 30)).get("mapa", "")) == "int_ginasio_" + tema, "%s: ginásio na casa x=30" % tema)
+		_checar(String(m.porta_em(Vector2i(41, 30)).get("mapa", "")) == "int_fendas_" + tema, "%s: santuário das fendas na x=41" % tema)
+		_checar(String(m.porta_em(Vector2i(46, 30)).get("mapa", "")) == "int_cura_" + tema, "%s: santuário de cura na x=46" % tema)
+		var lg := Interiores.liga(tema)
+		_checar((lg.magos as Array).size() == 5 and (lg.niveis as Array).size() == 5, "%s: Liga com 5 magos" % tema)
+		for c in lg.deck:
+			_checar(Dados.cartas.has(String(c)), "%s: carta do deck da Liga existe (%s)" % [tema, c])
+		_checar((lg.especies as Array).size() >= 3, "%s: espécies da Liga" % tema)
+	var oz := Mapa.carregar("reino_inicial")
+	for par in [[Vector2i(61, 44), "int_mercado_ozne"], [Vector2i(42, 58), "int_museu_ozne"], [Vector2i(33, 43), "int_cartas_ozne"],
+			[Vector2i(36, 39), "int_taverna_ozne"], [Vector2i(87, 39), "int_mina_ozne_1"], [Vector2i(44, 11), "int_covil_1"], [Vector2i(55, 38), "int_torre"]]:
+		_checar(String(oz.porta_em(par[0]).get("mapa", "")) == par[1], "Ozne: %s leva a %s" % [par[0], par[1]])
+	_checar(oz.porta_em(Vector2i(45, 39)).get("mapa", "") == "casa_jogador", "a porta de casa continua a mesma")
+	_checar(String(Mapa.carregar("reino_pedra").porta_em(Vector2i(58, 50)).get("mapa", "")) == "int_mina_pedra_1", "Pedra: mina profunda")
+	# portas com condição
+	var j := Jogador.novo("Teste", "fogo", rng)
+	j.nivel = 9
+	var tav := oz.porta_em(Vector2i(36, 39))
+	_checar(not AcoesInterior.porta_liberada(j, tav), "Taverna da Guilda fechada antes do nível 10")
+	j.nivel = 10
+	_checar(AcoesInterior.porta_liberada(j, tav), "e aberta no 10")
+	_checar(not AcoesInterior.porta_liberada(j, oz.porta_em(Vector2i(55, 38))), "a torre pede o nível 50")
+	var c1 := Mapa.carregar("int_covil_1")
+	var avancar := c1.porta_em(Vector2i(19, 5))
+	j.nivel = 30
+	_checar(not AcoesInterior.porta_liberada(j, avancar), "covil: passagem trancada com soldados de pé")
+	j.mundo["covil_vencidos"] = ["e0", "e1"]
+	_checar(AcoesInterior.porta_liberada(j, avancar), "covil: vencidos os 2 soldados, a passagem abre")
+	_checar(not AcoesInterior.porta_liberada(j, Mapa.carregar("int_covil_2").porta_em(Vector2i(19, 5))), "a 2ª sala ainda está trancada")
+	# mina: pedras em cada andar, mais fundo = mais escuro e pedras melhores
+	var esc_ant := 0.0
+	for a in [1, 2, 3]:
+		var mm := Mapa.carregar("int_mina_ozne_%d" % a)
+		var n := 0
+		for letra in ["w", "v", "8", "9", "0"]:
+			n += mm.encontrar(letra).size()
+		_checar(n >= 10 and mm.escuro, "mina %dº andar: pedras e escuro" % a)
+		_checar(mm.escuridao > esc_ant, "mina %dº andar mais escura que o de cima" % a)
+		esc_ant = mm.escuridao
+	_checar(Mapa.carregar("int_mina_ozne_3").encontrar("0").size() > 0 and Mapa.carregar("int_mina_ozne_1").encontrar("0").is_empty(), "pedra amarela só no fundo")
+	# Liga: semana e o save
+	j.liga["fogo"] = {"vencida": true, "semana": AcoesInterior.semana(), "melhor": 5}
+	var j2: Jogador = Jogador.from_dict(JSON.parse_string(JSON.stringify(j.to_dict())))
+	_checar(j2.liga.fogo.vencida and int(j2.liga.fogo.melhor) == 5, "a Liga volta do save")
+	_checar(Interiores.loja("loja_moveis").get("itens", {}).is_empty(), "loja de móveis diz em breve (sem itens falsos)")
+
+
+func _salas_print() -> Array:
+	return [["int_ginasio_fogo", Vector2i(19, 12), "interior_ginasio"], ["int_fendas_fogo", Vector2i(19, 14), "interior_fendas"],
+		["int_mercado_ozne", Vector2i(12, 9), "interior_mercado"], ["int_ferreiro_fogo", Vector2i(12, 10), "interior_ferreiro"],
+		["int_alquimista_agua", Vector2i(12, 10), "interior_alquimista"], ["int_cartas_ozne", Vector2i(12, 10), "interior_cartas"],
+		["int_moveis_vento", Vector2i(12, 10), "interior_moveis"], ["int_joalheria_pedra", Vector2i(12, 10), "interior_joalheria"],
+		["int_cura_fogo", Vector2i(12, 9), "interior_cura"], ["int_creche_floresta", Vector2i(12, 10), "interior_creche"],
+		["int_museu_ozne", Vector2i(19, 12), "interior_museu"], ["int_observatorio_neve", Vector2i(12, 10), "interior_observatorio"],
+		["int_taverna_ozne", Vector2i(12, 9), "interior_taverna"], ["int_mina_ozne_1", Vector2i(19, 11), "interior_mina_1"],
+		["int_mina_ozne_3", Vector2i(19, 11), "interior_mina_3"], ["int_covil_3", Vector2i(19, 14), "interior_covil"],
+		["int_torre", Vector2i(19, 14), "interior_torre"]]

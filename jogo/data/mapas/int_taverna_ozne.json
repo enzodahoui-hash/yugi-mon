@@ -1,0 +1,143 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_taverna_ozne",
+ "nome": "Taverna da Guilda",
+ "largura": 26,
+ "altura": 15,
+ "exterior": false,
+ "tema": "arcano",
+ "casca": "int_taverna",
+ "parede": 3,
+ "cor_tema": "#8a6ad0",
+ "particulas": "",
+ "escuro": false,
+ "escuridao": 0.0,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "12,5": {
+   "nome": "Taberneira",
+   "sprite": "lojista",
+   "falas": [],
+   "acao": {
+    "tipo": "rumores",
+    "dica": "[E] Ouvir rumores"
+   }
+  },
+  "18,11": {
+   "nome": "Jogador de cartas",
+   "sprite": "explorador",
+   "falas": [],
+   "acao": {
+    "tipo": "duelo_rapido",
+    "dica": "[E] Duelo rápido"
+   }
+  }
+ },
+ "portas": {
+  "12,14": {
+   "mapa": "reino_inicial",
+   "x": 36,
+   "y": 40
+  },
+  "13,14": {
+   "mapa": "reino_inicial",
+   "x": 36,
+   "y": 40
+  }
+ },
+ "acoes": {
+  "2,5": {
+   "tipo": "missoes",
+   "dica": "[E] Quadro de missões"
+  },
+  "3,5": {
+   "tipo": "missoes",
+   "dica": "[E] Quadro de missões"
+  },
+  "18,9": {
+   "tipo": "duelo_rapido",
+   "dica": "[E] Duelo rápido na mesa de cartas"
+  },
+  "19,9": {
+   "tipo": "duelo_rapido",
+   "dica": "[E] Duelo rápido na mesa de cartas"
+  }
+ },
+ "moveis": [
+  {
+   "s": "obj_int_taverna_balcao",
+   "x": 10,
+   "y": 6,
+   "w": 2
+  },
+  {
+   "s": "obj_int_taverna_quadro_missoes",
+   "x": 2,
+   "y": 5,
+   "w": 2
+  },
+  {
+   "s": "obj_int_taverna_mesa_jogo",
+   "x": 18,
+   "y": 9,
+   "w": 2
+  },
+  {
+   "s": "obj_int_taverna_mesa_redonda",
+   "x": 5,
+   "y": 10,
+   "w": 2
+  },
+  {
+   "s": "obj_int_taverna_barril_torneira",
+   "x": 21,
+   "y": 5,
+   "w": 2
+  },
+  {
+   "s": "obj_int_taverna_lampiao_pendente",
+   "x": 8,
+   "y": 9,
+   "w": 1,
+   "luz": "#ffc070"
+  },
+  {
+   "s": "obj_int_taverna_caixote_suprimentos",
+   "x": 22,
+   "y": 11,
+   "w": 2
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "#.mm........N........mm..#",
+  "#.........mm.............#",
+  "#........................#",
+  "#........................#",
+  "#.......m.........mm.....#",
+  "#....mm..................#",
+  "#.................N...mm.#",
+  "#........................#",
+  "#........................#",
+  "############EE############"
+ ]
+}

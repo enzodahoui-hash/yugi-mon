@@ -1,0 +1,133 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_torre",
+ "nome": "Torre de Ozne",
+ "largura": 40,
+ "altura": 22,
+ "exterior": false,
+ "tema": "arcano",
+ "casca": "int_torre_ozne",
+ "parede": 4,
+ "cor_tema": "#8a6ad0",
+ "particulas": "",
+ "escuro": false,
+ "escuridao": 0.0,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "20,10": {
+   "nome": "Ozne",
+   "sprite": "ozne",
+   "falas": [],
+   "acao": {
+    "tipo": "torre",
+    "dica": "[E] Falar com Ozne"
+   }
+  }
+ },
+ "portas": {
+  "19,21": {
+   "mapa": "reino_inicial",
+   "x": 55,
+   "y": 39
+  },
+  "20,21": {
+   "mapa": "reino_inicial",
+   "x": 55,
+   "y": 39
+  }
+ },
+ "acoes": {},
+ "moveis": [
+  {
+   "s": "obj_int_torre_ozne_trono_ozne",
+   "x": 19,
+   "y": 8,
+   "w": 1
+  },
+  {
+   "s": "obj_int_torre_ozne_grimorio_flutuante",
+   "x": 14,
+   "y": 10,
+   "w": 1,
+   "luz": "#c8a0ff"
+  },
+  {
+   "s": "obj_int_torre_ozne_braseiro_violeta",
+   "x": 8,
+   "y": 8,
+   "w": 1,
+   "luz": "#b070ff"
+  },
+  {
+   "s": "obj_int_torre_ozne_braseiro_violeta",
+   "x": 31,
+   "y": 8,
+   "w": 1,
+   "luz": "#b070ff"
+  },
+  {
+   "s": "obj_int_torre_ozne_coluna_quebrada",
+   "x": 5,
+   "y": 14,
+   "w": 1
+  },
+  {
+   "s": "obj_int_torre_ozne_coluna_quebrada",
+   "x": 34,
+   "y": 14,
+   "w": 1
+  },
+  {
+   "s": "obj_int_torre_ozne_ampulheta",
+   "x": 26,
+   "y": 10,
+   "w": 1
+  },
+  {
+   "s": "obj_int_torre_ozne_anel_runas",
+   "x": 18,
+   "y": 14,
+   "w": 2,
+   "chao": true
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "##....................................##",
+  "##....................................##",
+  "##......m..........m...........m......##",
+  "##....................................##",
+  "##............m.....N.....m...........##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "##...m............................m...##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "##....................................##",
+  "###################..###################",
+  "###################EE###################"
+ ]
+}

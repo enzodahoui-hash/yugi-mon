@@ -1,0 +1,121 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_ferreiro_pedra",
+ "nome": "Ferraria",
+ "largura": 26,
+ "altura": 15,
+ "exterior": false,
+ "tema": "pedra",
+ "casca": "int_ferreiro",
+ "parede": 3,
+ "cor_tema": "#c09a60",
+ "particulas": "po",
+ "escuro": false,
+ "escuridao": 0.0,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "12,6": {
+   "nome": "Ferreira",
+   "sprite": "ferreira",
+   "falas": [],
+   "acao": {
+    "tipo": "ferreiro",
+    "dica": "[E] Falar com a Ferreira"
+   }
+  }
+ },
+ "portas": {
+  "12,14": {
+   "mapa": "reino_pedra",
+   "x": 19,
+   "y": 31
+  },
+  "13,14": {
+   "mapa": "reino_pedra",
+   "x": 19,
+   "y": 31
+  }
+ },
+ "acoes": {
+  "21,10": {
+   "tipo": "ferreiro",
+   "dica": "[E] Trocar minério por Aço Negro"
+  }
+ },
+ "moveis": [
+  {
+   "s": "obj_int_ferreiro_bancada",
+   "x": 10,
+   "y": 7,
+   "w": 2
+  },
+  {
+   "s": "obj_int_ferreiro_bigorna",
+   "x": 5,
+   "y": 8,
+   "w": 2
+  },
+  {
+   "s": "obj_int_ferreiro_barril_agua",
+   "x": 2,
+   "y": 6,
+   "w": 1
+  },
+  {
+   "s": "obj_int_ferreiro_suporte_picaretas",
+   "x": 20,
+   "y": 5,
+   "w": 2
+  },
+  {
+   "s": "obj_int_ferreiro_pedra_amolar",
+   "x": 17,
+   "y": 9,
+   "w": 2
+  },
+  {
+   "s": "obj_int_ferreiro_caixa_aco_negro",
+   "x": 21,
+   "y": 10,
+   "w": 1
+  },
+  {
+   "s": "obj_int_ferreiro_armadura",
+   "x": 2,
+   "y": 10,
+   "w": 1
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "#...................mm...#",
+  "#.m.........N............#",
+  "#.........mm.............#",
+  "#....mm..................#",
+  "#................mm......#",
+  "#.m..................m...#",
+  "#........................#",
+  "#........................#",
+  "#........................#",
+  "############EE############"
+ ]
+}

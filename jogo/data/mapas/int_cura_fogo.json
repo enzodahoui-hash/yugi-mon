@@ -1,0 +1,134 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_cura_fogo",
+ "nome": "Santuário de Cura",
+ "largura": 26,
+ "altura": 15,
+ "exterior": false,
+ "tema": "fogo",
+ "casca": "int_cura",
+ "parede": 3,
+ "cor_tema": "#e0603a",
+ "particulas": "fagulha",
+ "escuro": false,
+ "escuridao": 0.0,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "12,6": {
+   "nome": "Curandeira",
+   "sprite": "curandeira",
+   "falas": [],
+   "acao": {
+    "tipo": "cama",
+    "dica": "[E] Curar o time (de graça) e salvar"
+   }
+  }
+ },
+ "portas": {
+  "12,14": {
+   "mapa": "reino_fogo",
+   "x": 46,
+   "y": 31
+  },
+  "13,14": {
+   "mapa": "reino_fogo",
+   "x": 46,
+   "y": 31
+  }
+ },
+ "acoes": {
+  "3,9": {
+   "tipo": "cama",
+   "dica": "[E] Descansar (cura e salva)"
+  },
+  "4,9": {
+   "tipo": "cama",
+   "dica": "[E] Descansar (cura e salva)"
+  },
+  "6,9": {
+   "tipo": "cama",
+   "dica": "[E] Descansar (cura e salva)"
+  },
+  "7,9": {
+   "tipo": "cama",
+   "dica": "[E] Descansar (cura e salva)"
+  }
+ },
+ "moveis": [
+  {
+   "s": "obj_int_cura_mesa_curandeiro",
+   "x": 10,
+   "y": 7,
+   "w": 2
+  },
+  {
+   "s": "obj_int_cura_leito",
+   "x": 3,
+   "y": 9,
+   "w": 2
+  },
+  {
+   "s": "obj_int_cura_leito",
+   "x": 6,
+   "y": 9,
+   "w": 2
+  },
+  {
+   "s": "obj_int_cura_fonte_cristal",
+   "x": 19,
+   "y": 6,
+   "w": 2,
+   "luz": "#bfeaff"
+  },
+  {
+   "s": "obj_int_cura_armario_remedios",
+   "x": 2,
+   "y": 5,
+   "w": 2
+  },
+  {
+   "s": "obj_int_cura_canteiro_ervas",
+   "x": 18,
+   "y": 10,
+   "w": 2
+  },
+  {
+   "s": "obj_int_cura_almofada_meditacao",
+   "x": 22,
+   "y": 10,
+   "w": 2
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "#.mm.....................#",
+  "#...........N......mm....#",
+  "#.........mm.............#",
+  "#........................#",
+  "#..mm.mm.................#",
+  "#.................mm..mm.#",
+  "#........................#",
+  "#........................#",
+  "#........................#",
+  "############EE############"
+ ]
+}

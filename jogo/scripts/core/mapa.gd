@@ -50,6 +50,7 @@ var acoes: Dictionary = {}
 var particulas := ""
 var passeios: Array = []
 var escuro := false
+var escuridao := 0.6  # 0..1: quanto a escuridão fora da lanterna cobre (mais fundo = mais escuro)
 
 
 static func carregar(p_id: String) -> Mapa:
@@ -91,6 +92,7 @@ static func carregar(p_id: String) -> Mapa:
 	m.particulas = String(d.get("particulas", ""))
 	m.passeios = d.get("passeios", [])
 	m.escuro = bool(d.get("escuro", false))
+	m.escuridao = float(d.get("escuridao", 0.6)) if float(d.get("escuridao", 0.0)) > 0.0 else 0.6
 	# portas para os interiores (data/interiores.json): somam-se às do mapa sem editar o mapa gerado
 	var ent: Dictionary = Interiores.entradas(m.id)
 	for k in ent:

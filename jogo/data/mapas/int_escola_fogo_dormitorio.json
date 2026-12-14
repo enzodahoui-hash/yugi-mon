@@ -11,6 +11,7 @@
  "cor_tema": "#e0603a",
  "particulas": "fagulha",
  "escuro": false,
+ "escuridao": 0.0,
  "legenda": {
   "#": "parede/borda",
   ".": "chão",

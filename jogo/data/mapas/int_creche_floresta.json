@@ -1,0 +1,117 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_creche_floresta",
+ "nome": "Creche dos Místicos",
+ "largura": 26,
+ "altura": 15,
+ "exterior": false,
+ "tema": "floresta",
+ "casca": "int_creche",
+ "parede": 3,
+ "cor_tema": "#5fb35a",
+ "particulas": "folha",
+ "escuro": false,
+ "escuridao": 0.0,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "12,7": {
+   "nome": "Cuidadora",
+   "sprite": "agricultor",
+   "falas": [],
+   "acao": {
+    "tipo": "creche",
+    "dica": "[E] Deixar Místicos na creche"
+   }
+  }
+ },
+ "portas": {
+  "12,14": {
+   "mapa": "reino_floresta",
+   "x": 25,
+   "y": 31
+  },
+  "13,14": {
+   "mapa": "reino_floresta",
+   "x": 25,
+   "y": 31
+  }
+ },
+ "acoes": {},
+ "moveis": [
+  {
+   "s": "obj_int_creche_chocadeira",
+   "x": 4,
+   "y": 6,
+   "w": 2,
+   "luz": "#ffd8a0"
+  },
+  {
+   "s": "obj_int_creche_ninho",
+   "x": 8,
+   "y": 6,
+   "w": 2
+  },
+  {
+   "s": "obj_int_creche_caminha",
+   "x": 18,
+   "y": 6,
+   "w": 2
+  },
+  {
+   "s": "obj_int_creche_cocho",
+   "x": 21,
+   "y": 9,
+   "w": 2
+  },
+  {
+   "s": "obj_int_creche_bola",
+   "x": 6,
+   "y": 11,
+   "w": 1
+  },
+  {
+   "s": "obj_int_creche_bau_brinquedos",
+   "x": 2,
+   "y": 10,
+   "w": 2
+  },
+  {
+   "s": "obj_int_creche_cadeira_balanco",
+   "x": 17,
+   "y": 11,
+   "w": 2
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "#........................#",
+  "#...mm..mm........mm.....#",
+  "#...........N............#",
+  "#........................#",
+  "#....................mm..#",
+  "#.mm.....................#",
+  "#.....m..........mm......#",
+  "#........................#",
+  "#........................#",
+  "############EE############"
+ ]
+}

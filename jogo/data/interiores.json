@@ -871,7 +871,355 @@
    "casca_provisoria": {}
   }
  },
- "ligas": {},
+ "ligas": {
+  "fogo": {
+   "nome": "Liga de Reino de Brasária",
+   "magos": [
+    "Iara Cinza",
+    "Bento Fornalha",
+    "Rubi Chama",
+    "Teo Brasido",
+    "Campeã Solara"
+   ],
+   "clima": "calor",
+   "deck": [
+    "brasa_viva",
+    "furia_arcana",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "mare_serena",
+    "muralha_basalto",
+    "toque_glacial"
+   ],
+   "especies": [
+    "brasalim",
+    "fagulpe",
+    "guarafagulha",
+    "rubrinho",
+    "socalim",
+    "tatuzim",
+    "asavulpe",
+    "brasoberano",
+    "fornatatu",
+    "guarabraseiro",
+    "jacarirrei",
+    "rubroclavo",
+    "urubrasal",
+    "vulcassoco"
+   ],
+   "finais": [
+    "asavulpe",
+    "brasoberano",
+    "fornatatu",
+    "guarabraseiro",
+    "jacarirrei",
+    "rubroclavo",
+    "urubrasal",
+    "vulcassoco"
+   ],
+   "niveis": [
+    -1,
+    0,
+    0,
+    1,
+    3
+   ],
+   "n": 3
+  },
+  "agua": {
+   "nome": "Liga de Reino de Maréolis",
+   "magos": [
+    "Nina Correnteza",
+    "Davi Maré",
+    "Coral Ondina",
+    "Breno Abissal",
+    "Campeão Tritan"
+   ],
+   "clima": "chuva",
+   "deck": [
+    "mare_serena",
+    "furia_arcana",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "brasa_viva",
+    "muralha_basalto",
+    "toque_glacial"
+   ],
+   "especies": [
+    "botinho",
+    "gingota",
+    "marevoa",
+    "patinguejo",
+    "abissomante",
+    "botareu",
+    "capivarao",
+    "carapacal",
+    "glaciomar",
+    "maregolpe",
+    "trovaque"
+   ],
+   "finais": [
+    "abissomante",
+    "botareu",
+    "capivarao",
+    "carapacal",
+    "glaciomar",
+    "maregolpe",
+    "trovaque"
+   ],
+   "niveis": [
+    -1,
+    0,
+    0,
+    1,
+    3
+   ],
+   "n": 3
+  },
+  "floresta": {
+   "nome": "Liga de Reino de Silvânia",
+   "magos": [
+    "Flora Ipê",
+    "Caio Raiz",
+    "Jade Musgo",
+    "Vítor Cipó",
+    "Campeã Aroeira"
+   ],
+   "clima": "floresta_viva",
+   "deck": [
+    "raiz_sedenta",
+    "furia_arcana",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "brasa_viva",
+    "mare_serena",
+    "muralha_basalto"
+   ],
+   "especies": [
+    "bicolor",
+    "galhito",
+    "preguilho",
+    "ramagal",
+    "carvalhaco",
+    "musgareu",
+    "silvanteon",
+    "teiurax",
+    "tucanopla"
+   ],
+   "finais": [
+    "carvalhaco",
+    "musgareu",
+    "silvanteon",
+    "teiurax",
+    "tucanopla"
+   ],
+   "niveis": [
+    -1,
+    0,
+    0,
+    1,
+    3
+   ],
+   "n": 3
+  },
+  "neve": {
+   "nome": "Liga de Reino de Nevália",
+   "magos": [
+    "Lia Geada",
+    "Otto Sincelo",
+    "Neve Alva",
+    "Igor Glacial",
+    "Campeão Boreal"
+   ],
+   "clima": "nevasca",
+   "deck": [
+    "toque_glacial",
+    "furia_arcana",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "brasa_viva",
+    "mare_serena",
+    "muralha_basalto"
+   ],
+   "especies": [
+    "corujito",
+    "gelino",
+    "lebrisco",
+    "pingelo",
+    "corujaurora",
+    "gelochute",
+    "lebrevasta",
+    "morsaglacio",
+    "nevascor"
+   ],
+   "finais": [
+    "corujaurora",
+    "gelochute",
+    "lebrevasta",
+    "morsaglacio",
+    "nevascor"
+   ],
+   "niveis": [
+    -1,
+    0,
+    0,
+    1,
+    3
+   ],
+   "n": 3
+  },
+  "pantano": {
+   "nome": "Liga de Reino de Brumávia",
+   "magos": [
+    "Mara Brejo",
+    "Zeca Lodo",
+    "Íris Turfa",
+    "Nilo Charco",
+    "Campeã Mangue"
+   ],
+   "clima": "nevoa_toxica",
+   "deck": [
+    "nevoa_toxica",
+    "furia_arcana",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "brasa_viva",
+    "mare_serena",
+    "muralha_basalto"
+   ],
+   "especies": [
+    "cururinho",
+    "lodrako",
+    "sucurilo",
+    "cururei",
+    "eclipsar",
+    "mangrakor",
+    "sucuriao",
+    "trimoreal"
+   ],
+   "finais": [
+    "cururei",
+    "eclipsar",
+    "mangrakor",
+    "sucuriao",
+    "trimoreal"
+   ],
+   "niveis": [
+    -1,
+    0,
+    0,
+    1,
+    3
+   ],
+   "n": 3
+  },
+  "vento": {
+   "nome": "Liga de Reino de Aerília",
+   "magos": [
+    "Ana Brisa",
+    "Leo Rajada",
+    "Céu Alado",
+    "Rui Tufão",
+    "Campeão Zéfiro"
+   ],
+   "clima": "ventania",
+   "deck": [
+    "passo_do_vento",
+    "furia_arcana",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "brasa_viva",
+    "mare_serena",
+    "muralha_basalto"
+   ],
+   "especies": [
+    "colibrisa",
+    "morceguim",
+    "ventrilho",
+    "ciclonarca",
+    "colibrelio",
+    "mantarau",
+    "noctivento",
+    "rabiolorde",
+    "vendarisco"
+   ],
+   "finais": [
+    "ciclonarca",
+    "colibrelio",
+    "mantarau",
+    "noctivento",
+    "rabiolorde",
+    "vendarisco"
+   ],
+   "niveis": [
+    -1,
+    0,
+    0,
+    1,
+    3
+   ],
+   "n": 3
+  },
+  "pedra": {
+   "nome": "Liga de Reino de Durmont",
+   "magos": [
+    "Tina Cascalho",
+    "Beto Granito",
+    "Opala Rocha",
+    "Davi Basalto",
+    "Campeã Ônix"
+   ],
+   "clima": "tempestade_areia",
+   "deck": [
+    "muralha_basalto",
+    "furia_arcana",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "brasa_viva",
+    "mare_serena",
+    "toque_glacial"
+   ],
+   "especies": [
+    "granitor",
+    "jabutito",
+    "pedrunho",
+    "tamanduri",
+    "geodraco",
+    "jabutita",
+    "martelorroc",
+    "monturrak",
+    "pangolaco",
+    "tamandurocha",
+    "templodraco",
+    "titamurro"
+   ],
+   "finais": [
+    "geodraco",
+    "jabutita",
+    "martelorroc",
+    "monturrak",
+    "pangolaco",
+    "tamandurocha",
+    "templodraco",
+    "titamurro"
+   ],
+   "niveis": [
+    -1,
+    0,
+    0,
+    1,
+    3
+   ],
+   "n": 3
+  }
+ },
  "lojas": {
   "pergaminhos_fogo": {
    "nome": "Pergaminhos da Biblioteca",
@@ -1047,6 +1395,56 @@
      "essencia": 4
     }
    }
+  },
+  "loja_mercado": {
+   "nome": "Mercado",
+   "itens": {
+    "selo_cobre": 20,
+    "selo_prata": 60,
+    "selo_ouro": 150,
+    "pocao": 30,
+    "super_pocao": 80,
+    "reviver": 120
+   }
+  },
+  "loja_alquimista": {
+   "nome": "Alquimista",
+   "itens": {
+    "jabuticaba_runica": 90,
+    "caja_gemeo": 140,
+    "pitanga_dourada": {
+     "essencia": 2
+    },
+    "pocao": 30,
+    "super_pocao": 80,
+    "erva_cura": 15
+   }
+  },
+  "loja_cartas": {
+   "nome": "Casa das Cartas",
+   "itens": {
+    "carta_aleatoria": 120,
+    "carta_suprema": {
+     "essencia": 5
+    }
+   }
+  },
+  "loja_joalheria": {
+   "nome": "Joalheria das Pedras",
+   "itens": {
+    "pedra_elemento": 400,
+    "pedra_universal": {
+     "essencia": 6
+    }
+   }
+  },
+  "loja_moveis": {
+   "nome": "Loja de Móveis",
+   "itens": {},
+   "vazia": [
+    "{sorrindo}Lojista: \"Os móveis chegam com a reforma da sua casa. Volte em breve!\"",
+    "(Móveis e decoração da casa: em breve.)"
+   ]
   }
  },
  "receitas": [
@@ -1102,6 +1500,36 @@
     "x": 20,
     "y": 19,
     "nome": "Escola da Chama Eterna"
+   },
+   "30,30": {
+    "mapa": "int_ginasio_fogo",
+    "x": 19,
+    "y": 19,
+    "nome": "Ginásio do Reino"
+   },
+   "41,30": {
+    "mapa": "int_fendas_fogo",
+    "x": 19,
+    "y": 19,
+    "nome": "Santuário das Fendas"
+   },
+   "19,30": {
+    "mapa": "int_mercado_fogo",
+    "x": 12,
+    "y": 13,
+    "nome": "Mercado"
+   },
+   "25,30": {
+    "mapa": "int_ferreiro_fogo",
+    "x": 12,
+    "y": 13,
+    "nome": "Ferraria"
+   },
+   "46,30": {
+    "mapa": "int_cura_fogo",
+    "x": 12,
+    "y": 13,
+    "nome": "Santuário de Cura"
    }
   },
   "reino_agua": {
@@ -1116,6 +1544,36 @@
     "x": 20,
     "y": 19,
     "nome": "Academia das Marés"
+   },
+   "30,30": {
+    "mapa": "int_ginasio_agua",
+    "x": 19,
+    "y": 19,
+    "nome": "Ginásio do Reino"
+   },
+   "41,30": {
+    "mapa": "int_fendas_agua",
+    "x": 19,
+    "y": 19,
+    "nome": "Santuário das Fendas"
+   },
+   "19,30": {
+    "mapa": "int_mercado_agua",
+    "x": 12,
+    "y": 13,
+    "nome": "Mercado"
+   },
+   "25,30": {
+    "mapa": "int_alquimista_agua",
+    "x": 12,
+    "y": 13,
+    "nome": "Alquimista"
+   },
+   "46,30": {
+    "mapa": "int_cura_agua",
+    "x": 12,
+    "y": 13,
+    "nome": "Santuário de Cura"
    }
   },
   "reino_floresta": {
@@ -1130,6 +1588,36 @@
     "x": 20,
     "y": 19,
     "nome": "Colégio do Carvalho Ancestral"
+   },
+   "30,30": {
+    "mapa": "int_ginasio_floresta",
+    "x": 19,
+    "y": 19,
+    "nome": "Ginásio do Reino"
+   },
+   "41,30": {
+    "mapa": "int_fendas_floresta",
+    "x": 19,
+    "y": 19,
+    "nome": "Santuário das Fendas"
+   },
+   "19,30": {
+    "mapa": "int_alquimista_floresta",
+    "x": 12,
+    "y": 13,
+    "nome": "Alquimista"
+   },
+   "25,30": {
+    "mapa": "int_creche_floresta",
+    "x": 12,
+    "y": 13,
+    "nome": "Creche dos Místicos"
+   },
+   "46,30": {
+    "mapa": "int_cura_floresta",
+    "x": 12,
+    "y": 13,
+    "nome": "Santuário de Cura"
    }
   },
   "reino_neve": {
@@ -1144,6 +1632,36 @@
     "x": 20,
     "y": 19,
     "nome": "Instituto da Aurora Gelada"
+   },
+   "30,30": {
+    "mapa": "int_ginasio_neve",
+    "x": 19,
+    "y": 19,
+    "nome": "Ginásio do Reino"
+   },
+   "41,30": {
+    "mapa": "int_fendas_neve",
+    "x": 19,
+    "y": 19,
+    "nome": "Santuário das Fendas"
+   },
+   "19,30": {
+    "mapa": "int_mercado_neve",
+    "x": 12,
+    "y": 13,
+    "nome": "Mercado"
+   },
+   "25,30": {
+    "mapa": "int_observatorio_neve",
+    "x": 12,
+    "y": 13,
+    "nome": "Observatório"
+   },
+   "46,30": {
+    "mapa": "int_cura_neve",
+    "x": 12,
+    "y": 13,
+    "nome": "Santuário de Cura"
    }
   },
   "reino_pantano": {
@@ -1158,6 +1676,36 @@
     "x": 20,
     "y": 19,
     "nome": "Escola das Brumas"
+   },
+   "30,30": {
+    "mapa": "int_ginasio_pantano",
+    "x": 19,
+    "y": 19,
+    "nome": "Ginásio do Reino"
+   },
+   "41,30": {
+    "mapa": "int_fendas_pantano",
+    "x": 19,
+    "y": 19,
+    "nome": "Santuário das Fendas"
+   },
+   "19,30": {
+    "mapa": "int_taverna_pantano",
+    "x": 12,
+    "y": 13,
+    "nome": "Taverna da Guilda"
+   },
+   "25,30": {
+    "mapa": "int_alquimista_pantano",
+    "x": 12,
+    "y": 13,
+    "nome": "Alquimista"
+   },
+   "46,30": {
+    "mapa": "int_cura_pantano",
+    "x": 12,
+    "y": 13,
+    "nome": "Santuário de Cura"
    }
   },
   "reino_vento": {
@@ -1172,6 +1720,36 @@
     "x": 20,
     "y": 19,
     "nome": "Academia dos Ventos Altos"
+   },
+   "30,30": {
+    "mapa": "int_ginasio_vento",
+    "x": 19,
+    "y": 19,
+    "nome": "Ginásio do Reino"
+   },
+   "41,30": {
+    "mapa": "int_fendas_vento",
+    "x": 19,
+    "y": 19,
+    "nome": "Santuário das Fendas"
+   },
+   "19,30": {
+    "mapa": "int_observatorio_vento",
+    "x": 12,
+    "y": 13,
+    "nome": "Observatório"
+   },
+   "25,30": {
+    "mapa": "int_moveis_vento",
+    "x": 12,
+    "y": 13,
+    "nome": "Loja de Móveis"
+   },
+   "46,30": {
+    "mapa": "int_cura_vento",
+    "x": 12,
+    "y": 13,
+    "nome": "Santuário de Cura"
    }
   },
   "reino_pedra": {
@@ -1186,6 +1764,116 @@
     "x": 20,
     "y": 19,
     "nome": "Forja das Runas"
+   },
+   "30,30": {
+    "mapa": "int_ginasio_pedra",
+    "x": 19,
+    "y": 19,
+    "nome": "Ginásio do Reino"
+   },
+   "41,30": {
+    "mapa": "int_fendas_pedra",
+    "x": 19,
+    "y": 19,
+    "nome": "Santuário das Fendas"
+   },
+   "19,30": {
+    "mapa": "int_ferreiro_pedra",
+    "x": 12,
+    "y": 13,
+    "nome": "Ferraria"
+   },
+   "25,30": {
+    "mapa": "int_joalheria_pedra",
+    "x": 12,
+    "y": 13,
+    "nome": "Joalheria das Pedras"
+   },
+   "46,30": {
+    "mapa": "int_cura_pedra",
+    "x": 12,
+    "y": 13,
+    "nome": "Santuário de Cura"
+   },
+   "58,50": {
+    "mapa": "int_mina_pedra_1",
+    "x": 19,
+    "y": 19,
+    "nome": "Mina profunda"
+   },
+   "59,50": {
+    "mapa": "int_mina_pedra_1",
+    "x": 20,
+    "y": 19,
+    "nome": "Mina profunda"
+   }
+  },
+  "reino_inicial": {
+   "61,44": {
+    "mapa": "int_mercado_ozne",
+    "x": 12,
+    "y": 13,
+    "nome": "Mercado"
+   },
+   "33,43": {
+    "mapa": "int_cartas_ozne",
+    "x": 12,
+    "y": 13,
+    "nome": "Casa das Cartas"
+   },
+   "42,58": {
+    "mapa": "int_museu_ozne",
+    "x": 19,
+    "y": 19,
+    "nome": "Museu das Lendas"
+   },
+   "36,39": {
+    "mapa": "int_taverna_ozne",
+    "x": 12,
+    "y": 13,
+    "nome": "Taverna da Guilda",
+    "nivel_min": 10
+   },
+   "37,39": {
+    "mapa": "int_taverna_ozne",
+    "x": 13,
+    "y": 13,
+    "nome": "Taverna da Guilda",
+    "nivel_min": 10
+   },
+   "87,39": {
+    "mapa": "int_mina_ozne_1",
+    "x": 19,
+    "y": 19,
+    "nome": "Mina profunda"
+   },
+   "88,39": {
+    "mapa": "int_mina_ozne_1",
+    "x": 20,
+    "y": 19,
+    "nome": "Mina profunda"
+   },
+   "44,11": {
+    "mapa": "int_covil_1",
+    "x": 19,
+    "y": 19,
+    "nome": "Covil do Eclipse",
+    "nivel_min": 25
+   },
+   "45,11": {
+    "mapa": "int_covil_1",
+    "x": 20,
+    "y": 19,
+    "nome": "Covil do Eclipse",
+    "nivel_min": 25
+   },
+   "55,38": {
+    "mapa": "int_torre",
+    "x": 19,
+    "y": 19,
+    "nome": "Torre de Ozne",
+    "nivel_min": 50,
+    "trancada": "torre"
    }
   }
  },
@@ -1203,5 +1891,72 @@
    "aco_negro": 20,
    "xp_misticos": 30
   }
+ },
+ "covil": {
+  "salas": {
+   "1": [
+    "e0",
+    "e1"
+   ],
+   "2": [
+    "s0",
+    "s1",
+    "s2"
+   ]
+  },
+  "nivel_rel": [
+   0,
+   1,
+   1,
+   2,
+   3
+  ],
+  "chefe": {
+   "nome": "Comandante Vesper",
+   "nivel_rel": 4,
+   "n": 3,
+   "especies": [
+    "cururei",
+    "eclipsar",
+    "mangrakor",
+    "sucuriao",
+    "trimoreal",
+    "ciclonarca",
+    "colibrelio",
+    "mantarau",
+    "noctivento",
+    "rabiolorde",
+    "vendarisco"
+   ]
+  },
+  "soldados": [
+   "cururinho",
+   "lodrako",
+   "sucurilo",
+   "colibrisa",
+   "morceguim",
+   "ventrilho",
+   "granitor",
+   "jabutito",
+   "pedrunho",
+   "tamanduri"
+  ],
+  "recompensa": {
+   "aco_negro": 400,
+   "essencia": 2,
+   "xp_mago": 250
+  }
+ },
+ "ferreiro": {
+  "fragmentos_por_troca": 5,
+  "aco_por_troca": 60
+ },
+ "liga_recompensa": {
+  "aco_negro": 300,
+  "essencia": 3,
+  "xp_mago": 200,
+  "revanche_aco": 150,
+  "revanche_essencia": 1,
+  "revanche_niveis": 3
  }
 }

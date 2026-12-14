@@ -1,0 +1,120 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_observatorio_vento",
+ "nome": "Observatório",
+ "largura": 26,
+ "altura": 15,
+ "exterior": false,
+ "tema": "vento",
+ "casca": "int_observatorio",
+ "parede": 3,
+ "cor_tema": "#9fd3c7",
+ "particulas": "pena",
+ "escuro": false,
+ "escuridao": 0.0,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "15,8": {
+   "nome": "Astrônoma",
+   "sprite": "idosa",
+   "falas": [],
+   "acao": {
+    "tipo": "observatorio",
+    "dica": "[E] Previsão da semana"
+   }
+  }
+ },
+ "portas": {
+  "12,14": {
+   "mapa": "reino_vento",
+   "x": 19,
+   "y": 31
+  },
+  "13,14": {
+   "mapa": "reino_vento",
+   "x": 19,
+   "y": 31
+  }
+ },
+ "acoes": {
+  "11,7": {
+   "tipo": "observatorio",
+   "dica": "[E] Olhar pelo telescópio (previsão)"
+  },
+  "12,7": {
+   "tipo": "observatorio",
+   "dica": "[E] Olhar pelo telescópio (previsão)"
+  }
+ },
+ "moveis": [
+  {
+   "s": "obj_int_observatorio_telescopio",
+   "x": 11,
+   "y": 7,
+   "w": 2
+  },
+  {
+   "s": "obj_int_observatorio_esfera_armilar",
+   "x": 3,
+   "y": 6,
+   "w": 1
+  },
+  {
+   "s": "obj_int_observatorio_mesa_cartas_celestes",
+   "x": 19,
+   "y": 6,
+   "w": 2
+  },
+  {
+   "s": "obj_int_observatorio_bola_cristal",
+   "x": 4,
+   "y": 10,
+   "w": 1,
+   "luz": "#c8a8ff"
+  },
+  {
+   "s": "obj_int_observatorio_estante_mapas",
+   "x": 21,
+   "y": 9,
+   "w": 1
+  },
+  {
+   "s": "obj_int_observatorio_relogio_lunar",
+   "x": 17,
+   "y": 11,
+   "w": 1
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "#........................#",
+  "#..m...............mm....#",
+  "#..........mm............#",
+  "#..............N.........#",
+  "#....................m...#",
+  "#...m....................#",
+  "#................m.......#",
+  "#........................#",
+  "#........................#",
+  "############EE############"
+ ]
+}

@@ -79,6 +79,7 @@ var veu: ColorRect
 
 
 var _acoes: AcoesInterior
+var _tex_lanterna: GradientTexture2D
 
 
 func _ready() -> void:
@@ -814,6 +815,15 @@ func _tentar_passo(c: Vector2i) -> void:
 
 
 func _atravessar(porta: Dictionary) -> void:
+	# portas dos interiores com condição: nível mínimo de mago, a torre (H8) e salas do covil trancadas
+	if not AcoesInterior.porta_liberada(jogador, porta):
+		pos -= direcao  # volta para a frente da porta
+		pos_vis = Vector2(pos)
+		if String(porta.get("trancada", "")) == "torre":
+			_porta_torre()
+		else:
+			_dialogo(AcoesInterior.falas_porta_trancada(jogador, porta))
+		return
 	bloqueado = true
 	var tw := create_tween()
 	tw.tween_property(veu, "color:a", 1.0, 0.25)
@@ -1603,7 +1613,7 @@ signal _fenda_escolhida(r: Array)
 
 
 ## Entrada da fenda: escolhe os 6 Místicos, gasta o pergaminho e começa a raid.
-func abrir_fenda(f: Dictionary) -> void:
+func abrir_fenda(f: Dictionary, mapa_da_fenda := "") -> void:
 	if bloqueado:
 		return
 	bloqueado = true
@@ -1621,11 +1631,11 @@ func abrir_fenda(f: Dictionary) -> void:
 	bloqueado = false
 	if r.is_empty() or not Raids.gastar_pergaminho(jogador):
 		return
-	await _raid(f, r[0])
+	await _raid(f, r[0], mapa_da_fenda)
 
 
-func _raid(f: Dictionary, uids: Array) -> void:
-	Raids.remover_fenda(jogador, mapa.id, f)
+func _raid(f: Dictionary, uids: Array, mapa_da_fenda := "") -> void:
+	Raids.remover_fenda(jogador, mapa_da_fenda if mapa_da_fenda != "" else mapa.id, f)
 	var time_raid: Array[Mistico] = []
 	for uid in uids:
 		var m := jogador.buscar(uid)
@@ -2391,23 +2401,29 @@ func _desenhar_ar_da_sala(c: Control) -> void:
 				c.draw_circle(p, 7.0, Color(cor, 0.12 * a))
 			c.draw_rect(Rect2(p, Vector2(3, 3) if tipo != "folha" and tipo != "pena" else Vector2(5, 3)), Color(cor, a))
 	if mapa.escuro:
+		# lanterna: um círculo de luz em volta do jogador; o resto fica escuro (mais fundo = mais escuro)
 		var centro := pos_vis * T + Vector2(T, T) / 2 - camera
-		var raio := T * 3.4
-		var passos := 18
-		for i in passos:
-			var k := float(i) / passos
-			var r := raio * (1.0 + k * 1.6)
-			c.draw_arc(centro, r, 0, TAU, 48, Color(0, 0, 0.02, 0.05 + k * 0.05), raio * 0.18)
-		var img_r := Rect2(Vector2.ZERO, size)
-		var buraco := raio * 3.4
-		c.draw_rect(Rect2(img_r.position, Vector2(size.x, maxf(0.0, centro.y - buraco))), Color(0, 0, 0.02, 0.92))
-		c.draw_rect(Rect2(Vector2(0, centro.y + buraco), Vector2(size.x, size.y)), Color(0, 0, 0.02, 0.92))
-		c.draw_rect(Rect2(Vector2(0, centro.y - buraco), Vector2(maxf(0.0, centro.x - buraco), buraco * 2)), Color(0, 0, 0.02, 0.92))
-		c.draw_rect(Rect2(Vector2(centro.x + buraco, centro.y - buraco), Vector2(size.x, buraco * 2)), Color(0, 0, 0.02, 0.92))
-		for i in 12:
-			var k2 := float(i) / 12.0
-			c.draw_arc(centro, raio + k2 * (buraco - raio), 0, TAU, 64, Color(0, 0, 0.02, 0.08 + k2 * 0.07), (buraco - raio) / 12.0 + 1.0)
-		c.draw_circle(centro, raio * 0.9, Color(1, 0.85, 0.5, 0.05))
+		var raio := T * 5.0
+		var esc_a := clampf(mapa.escuridao, 0.2, 0.97)
+		if _tex_lanterna == null:
+			var g := Gradient.new()
+			g.offsets = PackedFloat32Array([0.0, 0.35, 0.75, 1.0])
+			g.colors = PackedColorArray([Color(0, 0, 0.02, 0), Color(0, 0, 0.02, 0.05), Color(0, 0, 0.02, 0.7), Color(0, 0, 0.02, 1)])
+			_tex_lanterna = GradientTexture2D.new()
+			_tex_lanterna.gradient = g
+			_tex_lanterna.fill = GradientTexture2D.FILL_RADIAL
+			_tex_lanterna.fill_from = Vector2(0.5, 0.5)
+			_tex_lanterna.fill_to = Vector2(1.0, 0.5)
+			_tex_lanterna.width = 256
+			_tex_lanterna.height = 256
+		var negro := Color(0, 0, 0.02, esc_a)
+		var r := Rect2(centro - Vector2(raio, raio), Vector2(raio, raio) * 2)
+		c.draw_texture_rect(_tex_lanterna, r, false, Color(1, 1, 1, esc_a))
+		c.draw_rect(Rect2(0, 0, size.x, maxf(0.0, r.position.y)), negro)
+		c.draw_rect(Rect2(0, r.end.y, size.x, maxf(0.0, size.y - r.end.y)), negro)
+		c.draw_rect(Rect2(0, r.position.y, maxf(0.0, r.position.x), r.size.y), negro)
+		c.draw_rect(Rect2(r.end.x, r.position.y, maxf(0.0, size.x - r.end.x), r.size.y), negro)
+		c.draw_circle(centro, raio * 0.3, Color(1, 0.85, 0.5, 0.05))
 
 
 func _desenhar_efeitos() -> void:
