@@ -28,6 +28,8 @@ var reforcos_raid: Array = []
 ## Batalha final (H8): o Grimórix que Ozne guarda para a última fase; e o fundo da torre.
 var final_supremo: Mistico
 var fundo_caminho := ""
+## J2: as criaturas caem do alto ao abrir a tela (os testes de print podem desligar).
+var entrada_animada := true
 ## Resolve os desvios sozinho com este resultado (prints e testes); vazio = o jogador desliza.
 var auto_desvio := ""
 const ESC_CHEFE := 2.0  # o chefe gigante: ~2,4x um Místico na linha do meio
@@ -99,9 +101,13 @@ func _ready() -> void:
 	if reforco:
 		batalha.adicionar_reforco(reforco, reforco_info)
 	_montar()
+	var k := 0
 	for m in time_jogador + time_inimigo:
 		_hp_vis[m] = [m.hp, m.hp_max]
 		_criar_criatura(m)
+		if entrada_animada:
+			AnimAcao.entrada(_arte[m], k * 0.07)  # J2: caem do alto, uma depois da outra
+		k += 1
 	if raid_chefe:
 		_montar_barra_chefe()
 	_mostrar_formacao()
@@ -766,6 +772,8 @@ func _tocar_fila() -> void:
 				if not _arte.has(ev.m):
 					_hp_vis[ev.m] = [ev.m.hp, ev.m.hp_max]
 					_criar_criatura(ev.m)
+					AnimAcao.entrada(_arte[ev.m])
+					_poeira(_pe(ev.m))
 					_rotulo(ev.m, "Entrou!", Tema.OURO)
 					_montar_ordem()
 					await get_tree().create_timer(0.4).timeout
@@ -870,13 +878,20 @@ func _animar_dano(ev: Dictionary) -> void:
 	var volta := Vector2.ZERO
 	if a_atac and not seguinte:
 		volta = a_atac.position
-		if tipo in BatalhaEstrategica.TIPOS_CORPO or not completo:
+		var corpo: bool = tipo in BatalhaEstrategica.TIPOS_CORPO or not completo
+		# J2: antecipação (encolhe para trás; gesto da classe) e disparo
+		await get_tree().create_timer(AnimAcao.antecipar(a_atac, atac, corpo)).timeout
+		AnimAcao.disparar(a_atac, corpo)
+		if completo and String(atac.raridade) in ["lendaria", "suprema"] and not g.get("lendario", false):
+			_veu_lendario()  # lendária escurece um pouco o cenário ao atacar
+		if corpo:
 			# corre até o alvo (para no meio do caminho do alvo), golpeia e depois volta
 			var perto := a_atac.position + (c_alvo - _centro(atac)) * 0.78
 			_poeira(_pe(atac))
 			var tw := create_tween()
 			tw.tween_property(a_atac, "position", perto, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 			await tw.finished
+			AnimAcao.bater(a_atac)
 		else:
 			var tw2 := create_tween()
 			tw2.tween_property(a_atac, "position", volta + (c_alvo - _centro(atac)).normalized() * 36.0, 0.12)
@@ -898,7 +913,8 @@ func _animar_dano(ev: Dictionary) -> void:
 		EfeitosBatalha.impacto(camada_fx, c_alvo, el, (1.4 if forte else (0.8 if fraco else 1.1)) * (0.7 if seguinte else 1.0), _centro(atac) if atac else Vector2.ZERO)
 		EfeitosBatalha.luz(camada_fx, "anel", c_alvo, Color(Tema.cor_elemento(el).lightened(0.3), 0.9), 60, 360, 0.45, true, 3.0)
 	a_alvo.modulate = Color(3, 3, 3)
-	await get_tree().create_timer(0.08).timeout
+	AnimAcao.levar_dano(a_alvo, g.get("_critico", false), forte)
+	await get_tree().create_timer(0.18 if g.get("_critico", false) else 0.08).timeout  # crítico congela 0,1 s
 	_piscar(a_alvo, Tema.cor_elemento(el))
 	_tremer(clampf(4.0 + float(ev.valor) / maxf(1.0, float(ev.max)) * 30.0, 4.0, 16.0))
 	var cor_n := Color("#ffd23d") if forte else (Color("#a0a0b4") if fraco else Color.WHITE)
@@ -914,6 +930,7 @@ func _animar_dano(ev: Dictionary) -> void:
 	if a_atac and not seguinte:
 		await get_tree().create_timer(0.12).timeout
 		var tw3 := create_tween()
+		AnimAcao.voltar(a_atac)
 		tw3.tween_property(a_atac, "position", volta, 0.26).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		_poeira(_pe(alvo) + Vector2(0, -4))
 		await tw3.finished
@@ -1284,9 +1301,10 @@ func _desmaiar(m: Mistico) -> void:
 	var a: ArteCriatura = _arte[m]
 	var cs := EfeitosBatalha.cores(String(m.elementos[0]))
 	(a.material as ShaderMaterial).set_shader_parameter("cor_borda", cs[0])
+	AnimAcao.desmaiar(a)  # J2: tomba de lado, perde a cor e afunda
 	var tw := create_tween()
-	tw.tween_interval(0.2)
-	tw.tween_method(func(v): (a.material as ShaderMaterial).set_shader_parameter("progresso", v), 0.0, 1.0, 0.8)
+	tw.tween_interval(0.3)
+	tw.tween_method(func(v): (a.material as ShaderMaterial).set_shader_parameter("progresso", v), 0.0, 1.0, 0.7)
 	tw.tween_callback(func(): a.visible = false)
 	if Config.efeitos_completos():
 		EfeitosBatalha.poeira_dissolucao(camada_fx, Rect2(_centro(m) - Vector2(60, 60), Vector2(120, 140)), cs[1])
@@ -1511,6 +1529,12 @@ func _mostrar_fim() -> void:
 	_limpar_painel()
 	dica_lbl.text = ""
 	var venceu := batalha.estado == Batalha.Estado.VITORIA
+	if venceu:  # J2: pulos de comemoração
+		var k := 0
+		for m in batalha.vivos(batalha.time):
+			if _arte.has(m):
+				AnimAcao.vitoria(_arte[m], k * 0.12)
+				k += 1
 	var t := Tema.label("VITÓRIA!" if venceu else "DERROTA", 64, Tema.OURO if venceu else VERMELHO, true)
 	t.add_theme_constant_override("outline_size", 12)
 	t.add_theme_color_override("font_outline_color", Color("#2a0f00"))
@@ -1551,3 +1575,19 @@ func _mostrar_fim() -> void:
 
 func _exit_tree() -> void:
 	Engine.time_scale = 1.0
+
+
+## Lendária atacando: o cenário escurece um pouco (rápido, sem esperar).
+func _veu_lendario() -> void:
+	var veu := ColorRect.new()
+	veu.color = Color(0.01, 0.0, 0.04, 0.0)
+	veu.size = Vector2(1280, 720)
+	veu.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	camada_fx.add_child(veu)
+	camada_fx.move_child(veu, 0)
+	var tv := create_tween()
+	tv.tween_property(veu, "color:a", 0.35, 0.15)
+	tv.tween_interval(0.5)
+	tv.tween_property(veu, "color:a", 0.0, 0.3)
+	tv.tween_callback(veu.queue_free)
+

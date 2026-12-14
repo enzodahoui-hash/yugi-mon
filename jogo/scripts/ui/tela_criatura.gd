@@ -575,18 +575,14 @@ func _evoluir() -> void:
 	if not Progressao.evoluir(_atual(), jogador.inventario):
 		return
 	msg_lbl.text = "%s evoluiu para %s!" % [antes, _atual().nome]
-	# animação: a forma antiga pisca em branco e dá lugar à nova
+	# J2: a forma antiga gira, vira silhueta de luz e cresce; no pico a nova aparece
 	arte.especie_id = id_antes
-	arte.pivot_offset = arte.size / 2
+	var tempos: Array = AnimAcao.evoluir(arte)
 	var tw := create_tween()
-	for i in 4:
-		tw.tween_property(arte, "modulate", Color(4, 4, 4), 0.12 - i * 0.02)
-		tw.tween_property(arte, "modulate", Color.WHITE, 0.12 - i * 0.02)
+	tw.tween_interval(float(tempos[0]) - 0.25)
 	tw.tween_property(brilho, "color:a", 1.0, 0.25)
 	tw.tween_callback(_atualizar)
 	tw.tween_property(brilho, "color:a", 0.0, 0.6)
-	tw.parallel().tween_property(arte, "scale", Vector2(1.12, 1.12), 0.3).set_trans(Tween.TRANS_BACK)
-	tw.tween_property(arte, "scale", Vector2.ONE, 0.25)
 	_atualizar_sem_arte()
 
 

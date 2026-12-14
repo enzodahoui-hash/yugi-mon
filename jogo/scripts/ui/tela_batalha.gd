@@ -821,6 +821,12 @@ func _animar_dano(ev: Dictionary) -> void:
 		if ev.get("assin", false):
 			AnimGolpes.faixa_nome(camada_topo, String(ev.nome), Tema.cor_elemento(el))
 		escuro = await _carga_especial(atac, el)
+	# J2: antecipação (encolhe para trás; gesto da classe) e disparo
+	var corpo_a_corpo: bool = tipo == "corpo" and completo and el != "" and not supremo
+	if not seguinte and not supremo:
+		var m_atac: Mistico = batalha.mistico_ativo() if ev.ini else batalha.inimigo
+		await get_tree().create_timer(AnimAcao.antecipar(atac, m_atac, corpo_a_corpo)).timeout
+		AnimAcao.disparar(atac, corpo_a_corpo)
 	# avanço do atacante (o corpo a corpo vai até o alvo)
 	if not seguinte and not (tipo == "corpo" and completo and not supremo):
 		var orig_a := atac.position
@@ -835,12 +841,16 @@ func _animar_dano(ev: Dictionary) -> void:
 	var forca := (1.5 if forte else (0.75 if fraco else 1.0)) * (1.5 if especial else 1.0) * (1.5 if supremo else 1.0) * (0.7 if seguinte or tipo == "sequencia" else 1.0)
 	if completo and el != "":
 		EfeitosBatalha.impacto(camada_fx, c_alvo, el, forca, c_atac)
-	# pausa de impacto (60–100 ms) com o alvo estourado de luz
+	# pausa de impacto (60–100 ms) com o alvo estourado de luz; crítico congela 0,1 s a mais
 	alvo.modulate = Color(3, 3, 3)
+	var critico: bool = ev.get("critico", false)
+	AnimAcao.levar_dano(alvo, critico, forte)
+	if not seguinte and not supremo:
+		AnimAcao.voltar(atac)
 	if supremo:
 		await _impacto_supremo(c_alvo, el, completo, String(ev.get("anim", "varre")))
 	else:
-		await get_tree().create_timer(0.1 if (forte or especial) else 0.06).timeout
+		await get_tree().create_timer((0.1 if (forte or especial) else 0.06) + (0.1 if critico else 0.0)).timeout
 	# tremor de tela proporcional ao dano e recuo do alvo
 	var frac := clampf(float(ev.valor) / maxf(1.0, float(ev.max)), 0.0, 1.0)
 	if supremo:
@@ -933,6 +943,7 @@ func _entrega_golpe(tipo: String, atac: ArteCriatura, alvo: ArteCriatura, el: St
 			var perto := orig + (alvo.position - atac.position) * 0.62
 			var tw := create_tween()
 			tw.tween_property(atac, "position", perto, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+			tw.tween_callback(AnimAcao.bater.bind(atac))
 			tw.tween_interval(0.06)
 			tw.tween_property(atac, "position", orig, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			await get_tree().create_timer(0.16).timeout
@@ -1089,6 +1100,7 @@ func _desmaiar(a: ArteCriatura, inimigo: bool) -> void:
 		tw.tween_property(a, "rotation", 0.22, 0.6).set_delay(0.25).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 		tw.tween_property(a, "scale", Vector2(1.04, 0.9), 0.6).set_delay(0.25).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 		return
+	AnimAcao.desmaiar(a)  # J2: tomba de lado e perde a cor antes de se desfazer
 	tw.tween_method(_dissolver.bind(a), 0.0, 1.0, 0.9)
 	if Config.efeitos_completos():
 		EfeitosBatalha.poeira_dissolucao(camada_fx, Rect2(a.position + a.size * Vector2(0.25, 0.25), a.size * Vector2(0.5, 0.65)), cs[1])
@@ -1097,6 +1109,7 @@ func _desmaiar(a: ArteCriatura, inimigo: bool) -> void:
 ## Entrada da criatura: círculo rúnico no chão e a criatura surge da luz.
 func _entrada(a: ArteCriatura, el: String) -> Tween:
 	_dissolver(0.0, a)
+	AnimAcao.zerar(a)
 	a.visible = true
 	a.pivot_offset = Vector2(a.size.x / 2, a.size.y * 0.92)
 	a.scale = Vector2(0.2, 0.2)
@@ -1112,6 +1125,10 @@ func _entrada(a: ArteCriatura, el: String) -> Tween:
 	tw.tween_interval(0.15)
 	tw.tween_property(a, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.parallel().tween_property(a, "modulate", Color.WHITE, 0.45)
+	if Config.efeitos_completos():  # J2: poeira quando pousa
+		tw.tween_callback(func(): EfeitosBatalha.particulas(camada_fx, base, {"m": "fumaca", "qtd": 14, "vida": 0.6, "dir": Vector2.UP,
+			"abertura": 80.0, "vel": [40, 120], "caixa": Vector2(a.size.x * 0.3, 4), "escala": [0.3, 0.6],
+			"cores": [Color(0.85, 0.78, 0.65, 0.5), Color(0.85, 0.78, 0.65, 0)]}))
 	return tw
 
 
@@ -1612,6 +1629,7 @@ func _mostrar_fim() -> void:
 			v.add_child(a)
 		Batalha.Estado.FUGIU:
 			txt = "Você venceu, mas %s foi embora." % batalha.inimigo.nome
+			AnimAcao.vitoria(arte_jog)  # J2: pulos de comemoração
 		Batalha.Estado.DERROTA:
 			txt = "Seus Místicos caíram. Você volta para casa para se recuperar, sem perder itens."
 	var l := Tema.label(txt, 17)

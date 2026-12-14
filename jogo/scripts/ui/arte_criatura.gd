@@ -41,6 +41,21 @@ var cor_brilho := Color(1, 0.8, 0.3)
 var _brilho_vis := 0.0
 ## Deslocamento atual do voo (px, para cima); a batalha usa para a sombra e as barrinhas.
 var altura_voo := 0.0
+## Pose das ações (J2, ui/anim_acao.gd), no espaço da arte com o pivô no pé: x < 0 é para a frente
+## (a arte olha para a esquerda; o espelhamento da batalha vem depois). Não briga com os tweens de
+## position/scale das telas.
+var pose_desloc := Vector2.ZERO:
+	set(v):
+		pose_desloc = v
+		queue_redraw()
+var pose_esmaga := Vector2.ONE:
+	set(v):
+		pose_esmaga = v
+		queue_redraw()
+var pose_giro := 0.0:
+	set(v):
+		pose_giro = v
+		queue_redraw()
 
 
 ## Buffs que acendem o contorno do elemento (os estados ruins e as recargas não acendem).
@@ -485,6 +500,7 @@ func _desenhar_sprite() -> void:
 		mod = Color(0.1, 0.08, 0.16, 0.92)
 	# pé na origem; x' = x + inclina * y (y negativo para cima: o topo se move mais)
 	var eixo_x := Vector2(-1, 0) if costas else Vector2(1, 0)
-	draw_set_transform_matrix(Transform2D(eixo_x, Vector2(inclina, 1.0), base - Vector2(0, altura_voo)))
+	var t_base := Transform2D(eixo_x, Vector2(inclina, 1.0), base - Vector2(0, altura_voo))
+	draw_set_transform_matrix(t_base * Transform2D(pose_giro, pose_esmaga, 0.0, pose_desloc))
 	draw_texture_rect(_sprite, Rect2(Vector2(-w / 2, -h), Vector2(w, h)), false, mod)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
