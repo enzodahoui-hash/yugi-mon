@@ -221,3 +221,73 @@ Converta com `misticos personagem mapa-auto <imagem> morador_<reino> --linhas=4`
   à tabela E acima (1 = primeiro da lista).
 
 (espaço para os próximos detalhes que o dono mandar)
+
+### 14/12: Mansão Arcana especial, decoração livre e o Místico companheiro
+Pedido do dono: a mansão tem que ser **especial e muito grande**, caber **muitos baús e itens**, e a casa toda
+tem que ser **personalizável de verdade**. Além disso, um **Místico companheiro** vive na casa.
+Artes: página `docs/arte/mansao-flow.html` (gerada por `ferramentas/gerar_mansao_doc.py`).
+
+**M5. A Mansão Arcana (nível 5) é um lugar à parte**
+- Por fora: sprite próprio bem maior que os outros níveis (~14x11 tiles), com torre, estufa, escadaria e jardim
+  com fonte. Reserve esse terreno no gerador do mapa.
+- Por dentro: **7 cômodos** ligados por portas, cada um é um interior próprio (mesmo esquema das salas das
+  escolas): Grande Salão (34x20, a entrada, com a escadaria), Quarto principal (22x14), Biblioteca da torre
+  (20x18), Galeria dos Lendários (30x14), Cofre dos Baús (24x16), Jardim de inverno / estufa (26x16) e Sala do
+  Companheiro (18x12). O Salão liga a todos; um mapinha da mansão no canto mostra onde o jogador está.
+- **Baús:** na mansão cabem até **12 baús** (o Cofre aceita 8, os outros cômodos 1 cada). Entra o **Baú
+  Lendário** (+500 itens, 20.000 Aço ou recompensa de raid 5★). Capacidade total possível ≈ 3.000 itens.
+- **Galeria dos Lendários:** pedestais onde o jogador expõe Místicos lendários, cintilantes e troféus.
+  Mostra a arte da criatura em cima do pedestal, com o nome e a data da captura.
+- **Estufa:** canteiros de frutas de captura maiores que a horta do nível 3 (a colheita sai a cada 24 h reais).
+- A mansão vem com alguns móveis já colocados, mas **todos** podem ser tirados, trocados de lugar ou vendidos.
+
+**M6. Modo Decorar completo (vale para todos os níveis da casa)**
+- Botão "Decorar" dentro de casa. Abre a grade do chão; o jogador pega um móvel, arrasta e solta. Teclas: R gira
+  (quando o móvel tiver mais de uma vista; senão só espelha), Del guarda no inventário de móveis.
+- **Nada é fixo:** os móveis que vêm com a casa também entram no inventário de móveis quando tirados.
+  Só as paredes, as portas e a escada não saem.
+- Regras: móvel não fica em cima de porta nem bloqueia o caminho até ela (testar com o caminho do `Mapa`);
+  objetos de parede (quadros, prateleiras) só na faixa da parede de trás; tapetes ficam por baixo dos outros.
+- **Inventário de móveis** separado da mochila, com filtro por categoria e contador.
+- **Loja de Móveis** (hoje "Em breve") na Cidade de Ozne e um **Catálogo Arcano** dentro da mansão (compra sem
+  sair de casa). 10 categorias e 90 móveis (página da mansão); preço de 30 a 40.000 Aço. Vender devolve 50%.
+- **Móveis com bônus** (categoria "Arcano de luxo", os caros). Sugestões para o dono aprovar, todas pequenas e
+  só valendo com o móvel colocado em casa:
+  Fonte de Mana (cura o time inteiro ao entrar em casa), Relógio Astral (mostra a hora das raids e a próxima
+  recarga dos totens), Árvore de Cristal (1 fragmento de evolução por dia), Bigorna Encantada (melhorar
+  equipamento em casa), Altar Elemental (+10% de XP para Místicos do elemento escolhido do dia), Telescópio
+  Dourado (mostra no Mapa de Rastreio 1 espécie rara do dia), Ovo de Dragão (enfeite raro de raid, sem bônus).
+- **Conjuntos:** 5 móveis do mesmo conjunto na mesma casa dão um título ao jogador ("Colecionador Arcano") e
+  entram no Registro. Só cosmético.
+- Save: `casa.moveis = [{id, comodo, x, y, giro}]` e `casa.inventario_moveis = {id: qtd}`, ambos com padrão vazio.
+  Quem já tem casa recebe os móveis atuais como colocados.
+
+**M7. O Místico companheiro**
+- O jogador escolhe **1 Místico** do time ou do estábulo para morar em casa como companheiro. Pode trocar quando
+  quiser (a amizade de cada Místico fica guardada nele, não se perde ao trocar).
+- **Missão de abertura** "Um lar para alguém" (dada pela Diretora Ilvara ou por Ozne, depois de comprar a
+  Casinha, nível 10): escolher o companheiro, comprar a caminha e o comedouro na Loja de Móveis, e dar a primeira
+  fruta. Recompensa: Coleira Estelar (acessório só visual) e 200 Aço.
+- **Amizade de 0 a 10** (Desconhecido → Conhecido → Amigo → Parceiro → Inseparável). Sobe com: batalhas
+  vencidas juntos, capturas em que ele lutou, passos andados no time, fruta dada (1 por dia), carinho em casa
+  (1 por dia), dias seguidos voltando para casa. Não cai com derrota.
+- **Diário do companheiro** (tela própria): retrato, nível de amizade, dias juntos, batalhas, vitórias, golpe
+  mais usado, maior dano, capturas ajudadas, reinos visitados juntos e marcos com data ("primeira vitória",
+  "evoluiu em Brasarion", "venceu a raid de ..."). Entra também no Registro geral do jogo.
+- **Vida em casa (o principal):** o companheiro aparece **andando pela casa** com a arte da criatura em tamanho
+  pequeno (~40 px, com sombra, balanço e pulinho ao andar, espelhando conforme a direção). Rotina simples por
+  estados, trocando a cada 6-15 s: passear até um móvel, dormir na caminha (Zz), comer no comedouro, brincar com
+  a bola, olhar pela janela, seguir o jogador quando ele chega perto, e tarefas da casa conforme o elemento:
+  Fogo acende a lareira, Água rega a horta, Floresta cuida das plantas, Pedra arruma os baús, Vento espana as
+  estantes voando, Neve gela as frutas da cozinha, Pântano cuida da estufa, Metal conserta o relógio.
+  É só animação e balão de fala/ícone; o jogador não precisa fazer nada.
+- **Benefícios pequenos por amizade** (sugestão para o dono aprovar): 3 → traz 1 fruta da horta por dia;
+  5 → deixa 1 item comum na porta por dia; 7 → +5% de XP para ele mesmo; 10 → título "Inseparável" e o
+  companheiro aparece do lado do jogador no mapa (seguindo atrás, só visual).
+- Móveis do companheiro: caminha, comedouro, bola e novelo, poleiro (voadores), aquário (água), toca de pedra
+  com fogo (fogo), ninho de gelo (neve), arranhador e caixa de brinquedos. Ele prefere os do seu elemento.
+- Save: `companheiro = {uid: "", amizade: {}, diario: {}}`, com padrão vazio. A amizade fica por `uid` do Místico.
+- Testes: escolher/trocar companheiro mantendo a amizade; subir amizade com batalha e fruta (1 por dia);
+  rotina em casa sem travar e sem atravessar móveis; prints da casa com o companheiro em 3 estados.
+
+**Ordem:** M3 → M4 → M6 (Decorar) → M7 (companheiro) → M5 (mansão, quando as artes chegarem) → M1 → M2.
