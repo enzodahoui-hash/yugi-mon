@@ -420,6 +420,24 @@
    "sexo": "unico",
    "nivel_minimo_jogador": 50,
    "golpe_exclusivo": "Prisão de Ferro: prende o alvo (não pode trocar nem fugir) por 3 turnos e causa dano de Metal a cada turno."
+  },
+  "teiarca": {
+   "nome": "Teiarca",
+   "elementos": [
+    "pantano",
+    "vento"
+   ],
+   "raridade": "lendaria",
+   "inspiracao": "aranha",
+   "descricao": "Lendária: tece os fios que ligam os sete reinos; dizem que sente cada passo dado no mundo pela vibração da teia.",
+   "estagio": 1,
+   "linha": [
+    "teiarca"
+   ],
+   "classe": "inseto",
+   "sexo": "unico",
+   "nivel_minimo_jogador": 50,
+   "golpe_exclusivo": "Teia dos Sete Reinos: prende todos os inimigos por 3 turnos (não trocam nem fogem, VEL −50%) e causa dano de Pântano e Vento."
   }
  }
 }

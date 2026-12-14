@@ -13,6 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gerar_pedidos_gemini as g  # noqa: E402
 
 g.EL_EN["metal"] = "METAL"
+g.ANIMAL_EN.setdefault("aranha", "spider")
 NOMES_EL = {"neutro": "Neutro", "fogo": "Fogo", "agua": "Água", "floresta": "Floresta", "neve": "Neve",
             "pantano": "Pântano", "vento": "Vento", "pedra": "Pedra", "metal": "Metal"}
 
@@ -149,6 +150,16 @@ LENDARIAS = [
 ]
 
 
+# Lendária de Inseto (só nível 50+): a única lendária da classe inseto.
+LENDARIA_INSETO = ("teiarca", "Teiarca", ["pantano", "vento"],
+    "a colossal legendary spider queen, a sleek armored body of glossy black-violet chitin with glowing gold rune patterns, a big "
+    "abdomen with a glowing web-shaped emblem, eight long elegant legs with sharp crystal-violet tips, a crown of curved horns on the head, "
+    "six glowing amber gem eyes, two small fangs, shining silver-gold silk threads drawn as a few simple lines hanging from her legs, "
+    "majestic and dangerous pose, raised front legs",
+    "Lendária: tece os fios que ligam os sete reinos; dizem que sente cada passo dado no mundo pela vibração da teia.",
+    "Teia dos Sete Reinos: prende todos os inimigos por 3 turnos (não trocam nem fogem, VEL −50%) e causa dano de Pântano e Vento.")
+
+
 def montar():
     itens, ficha = [], {}
     for insp, papel, formas in LINHAS:
@@ -175,7 +186,16 @@ def montar():
         ficha[id_] = {"nome": nome, "elementos": els, "raridade": "lendaria", "inspiracao": "imaginária", "descricao": desc,
                       "estagio": 1, "linha": [id_], "classe": "automato", "sexo": "unico", "nivel_minimo_jogador": 50,
                       "golpe_exclusivo": golpe}
-    secoes = [("metal_lend", "Lendárias de Metal", "3 lendárias (só depois do nível 50), cada uma com golpe exclusivo",
+    id_, nome, els, forma, desc, golpe = LENDARIA_INSETO
+    ins = [{"id": id_, "titulo": f"{nome} ({'/'.join(NOMES_EL[e] for e in els)}, Lendária de Inseto)",
+            "nota": f"Inspirada em: aranha. {desc} Golpe exclusivo: {golpe}", "arquivo": f"{id_}.png",
+            "comando": f"misticos sprite imagem.png {id_}",
+            "prompt": g.pedido_criatura(nome, els, forma + ", awe-inspiring and powerful, INSECT-class legendary", "aranha", 1, 1)}]
+    ficha[id_] = {"nome": nome, "elementos": els, "raridade": "lendaria", "inspiracao": "aranha", "descricao": desc,
+                  "estagio": 1, "linha": [id_], "classe": "inseto", "sexo": "unico", "nivel_minimo_jogador": 50,
+                  "golpe_exclusivo": golpe}
+    secoes = [("inseto_lend", "Lendária de Inseto", "1 lendária (só depois do nível 50)", "#556B2F", ins),
+              ("metal_lend", "Lendárias de Metal", "3 lendárias (só depois do nível 50), cada uma com golpe exclusivo",
                "#B8860B", lend),
               ("metal", "Tipo Metal: autômatos", f"{len(itens)} criaturas: 10 linhas com 1 evolução cada, versão única (sem macho/fêmea)",
                "#7D8597", itens)]
@@ -185,8 +205,8 @@ def montar():
 def main():
     secoes, ficha = montar()
     html = g.gerar_html(secoes)
-    html = html.replace("Novas espécies e personagens: pedidos para o Flow e o Gemini", "Tipo Metal: pedidos para o Flow")
-    html = html.replace("Novas espécies e personagens para o Flow e o Gemini", "Tipo Metal: autômatos para o Flow")
+    html = html.replace("Novas espécies e personagens: pedidos para o Flow e o Gemini", "Tipo Metal e lendárias: pedidos para o Flow")
+    html = html.replace("Novas espécies e personagens para o Flow e o Gemini", "Tipo Metal, lendárias de Metal e de Inseto")
     open(os.path.join(g.SAIDA, "metal-novos.html"), "w", encoding="utf-8").write(html)
     out = ["# Tipo Metal: autômatos", "", "Gerado por `ferramentas/gerar_metal_novos.py`.", ""]
     for _, titulo, sub, _, itens in secoes:

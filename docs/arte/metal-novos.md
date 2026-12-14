@@ -2,6 +2,22 @@
 
 Gerado por `ferramentas/gerar_metal_novos.py`.
 
+## Lendária de Inseto
+
+1 lendária (só depois do nível 50)
+
+### Teiarca (Pântano/Vento, Lendária de Inseto)
+
+Inspirada em: aranha. Lendária: tece os fios que ligam os sete reinos; dizem que sente cada passo dado no mundo pela vibração da teia. Golpe exclusivo: Teia dos Sete Reinos: prende todos os inimigos por 3 turnos (não trocam nem fogem, VEL −50%) e causa dano de Pântano e Vento.
+
+```
+Creature design: Teiarca, a SWAMP and WIND type creature inspired by the real spider. Appearance: a colossal legendary spider queen, a sleek armored body of glossy black-violet chitin with glowing gold rune patterns, a big abdomen with a glowing web-shaped emblem, eight long elegant legs with sharp crystal-violet tips, a crown of curved horns on the head, six glowing amber gem eyes, two small fangs, shining silver-gold silk threads drawn as a few simple lines hanging from her legs, majestic and dangerous pose, raised front legs, awe-inspiring and powerful, INSECT-class legendary.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+Salvar: `misticos sprite imagem.png teiarca`
+
 ## Lendárias de Metal
 
 3 lendárias (só depois do nível 50), cada uma com golpe exclusivo
