@@ -12,6 +12,9 @@ static var _janela_maior := false
 ## Captura dos Místicos comuns: "classica" (escolher o selo) ou "arremesso" (a tela da H7).
 ## Lendárias na natureza (nível 50+) e raids sempre usam o arremesso.
 static var _captura := "classica"
+## Animações (Fase J): "completas" ou "reduzidas" (sem balanço, paralaxe e câmera de cinema;
+## a respiração e as ações continuam). Para PCs fracos, celular e quem enjoa com movimento.
+static var _animacoes := "completas"
 
 
 static func _garantir() -> void:
@@ -23,6 +26,8 @@ static func _garantir() -> void:
 		var v := String(cf.get_value("video", "efeitos", "completo"))
 		_efeitos = v if v in ["completo", "reduzido"] else "completo"
 		_janela_maior = bool(cf.get_value("acessibilidade", "janela_desvio_maior", false))
+		var an := String(cf.get_value("acessibilidade", "animacoes", "completas"))
+		_animacoes = an if an in ["completas", "reduzidas"] else "completas"
 		var cp := String(cf.get_value("jogo", "captura", "classica"))
 		_captura = cp if cp in ["classica", "arremesso"] else "classica"
 
@@ -59,6 +64,20 @@ static func definir_janela_maior(v: bool) -> void:
 	cf.save(caminho)
 
 
+static func animacoes_completas() -> bool:
+	_garantir()
+	return _animacoes == "completas"
+
+
+static func definir_animacoes(v: String) -> void:
+	_garantir()
+	_animacoes = v if v in ["completas", "reduzidas"] else "completas"
+	var cf := ConfigFile.new()
+	cf.load(caminho)
+	cf.set_value("acessibilidade", "animacoes", _animacoes)
+	cf.save(caminho)
+
+
 static func captura_arremesso() -> bool:
 	_garantir()
 	return _captura == "arremesso"
@@ -79,3 +98,4 @@ static func recarregar() -> void:
 	_efeitos = "completo"
 	_janela_maior = false
 	_captura = "classica"
+	_animacoes = "completas"

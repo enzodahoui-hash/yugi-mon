@@ -153,6 +153,9 @@ func _process(dt: float) -> void:
 			_medidor_vis[lado] = move_toward(_medidor_vis[lado], alvo, dt * 120.0)
 			(_barras_medidor[lado] as Control).queue_redraw()
 	_atualizar_clima(dt)
+	if batalha:  # J1: contorno do elemento com buff, golpe carregando ou Medidor cheio
+		for m in _arte:
+			(_arte[m] as ArteCriatura).brilho = 1.0 if ArteCriatura.deve_brilhar(m, int(batalha.medidor[batalha._eh_ini(m)]) >= 100) else 0.0
 	for m in _barra:
 		var a: Control = _arte[m]
 		var bar: Control = _barra[m]

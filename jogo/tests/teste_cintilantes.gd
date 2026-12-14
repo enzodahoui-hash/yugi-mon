@@ -93,7 +93,8 @@ func _initialize() -> void:
 	a.de_mistico(s)
 	root.add_child(a)
 	_checar(a.femea and a.cintilante and a.material is ShaderMaterial, "arte Cintilante com material")
-	_checar(String((a.material as ShaderMaterial).shader.resource_path).ends_with("cintilante.gdshader"), "shader cintilante")
+	# J1: o giro do Cintilante vem dentro do material de criatura viva
+	_checar(String((a.material as ShaderMaterial).shader.resource_path).ends_with("criatura_viva.gdshader") and is_equal_approx(float((a.material as ShaderMaterial).get_shader_parameter("giro")), s.cor_giro), "shader de criatura viva com o giro do Cintilante")
 	a.queue_free()
 	var mb := EfeitosBatalha.material_dissolver()
 	_checar(mb.shader.get_shader_uniform_list().any(func(u): return u.name == "giro"), "dissolver também gira a cor")

@@ -1680,6 +1680,9 @@ func _rotulo_estados() -> RichTextLabel:
 func _process(_dt: float) -> void:
 	if _cenario_cv and is_instance_valid(_cenario_cv) and _cenario_cv.is_visible_in_tree():
 		_cenario_cv.queue_redraw()
+	if batalha and arte_jog and arte_ini:  # J1: contorno do elemento com buff ou golpe carregando
+		arte_jog.brilho = 1.0 if ArteCriatura.deve_brilhar(batalha.mistico_ativo()) else 0.0
+		arte_ini.brilho = 1.0 if ArteCriatura.deve_brilhar(batalha.inimigo) else 0.0
 
 
 ## Carta grande ao passar o mouse sobre a carta pequena.

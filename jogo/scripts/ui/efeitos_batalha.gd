@@ -613,7 +613,7 @@ static func poeira_dissolucao(pai: Node, area: Rect2, cor: Color) -> void:
 
 static func material_dissolver() -> ShaderMaterial:
 	if _shader_dissolver == null:
-		_shader_dissolver = load("res://shaders/dissolver.gdshader")
+		_shader_dissolver = load("res://shaders/criatura_viva.gdshader")  # J1: dissolver + giro + brilho
 	var m := ShaderMaterial.new()
 	m.shader = _shader_dissolver
 	m.set_shader_parameter("progresso", 0.0)

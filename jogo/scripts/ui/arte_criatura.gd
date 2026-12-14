@@ -30,10 +30,37 @@ var cintilante := false
 var cor_giro := 0.0
 var _estrelas: Control = null
 var _brilho_t := -1.0  # estrelinhas girando na entrada (1 s)
-static var _shader_cintilante: Shader = null
+static var _shader_viva: Shader = null
+## Fase J1 (docs/briefings/animacao-batalha.md): estilo de animação da espécie ("anim" em especies.json:
+## anda, voa, nada, pesado, inquieto), fase sorteada para não respirarem juntas e o contorno do
+## elemento (brilho 0 a 1, posto pela batalha quando há buff, golpe carregando ou Medidor cheio).
+var estilo := "anda"
+var _fase := 0.0
+var brilho := 0.0
+var cor_brilho := Color(1, 0.8, 0.3)
+var _brilho_vis := 0.0
+## Deslocamento atual do voo (px, para cima); a batalha usa para a sombra e as barrinhas.
+var altura_voo := 0.0
+
+
+## Buffs que acendem o contorno do elemento (os estados ruins e as recargas não acendem).
+const BUFFS_BRILHO := ["barreira", "buff_atk", "carga", "critico", "dreno", "embalo", "escudo", "esquiva", "foco",
+	"fusao", "regen", "reflexo", "furia", "invisivel", "protegido"]
+
+
+static func deve_brilhar(m: Mistico, medidor_cheio := false) -> bool:
+	if m == null or m.caido():
+		return false
+	if medidor_cheio:
+		return true
+	for k in m.buffs:
+		if k in BUFFS_BRILHO:
+			return true
+	return false
 
 
 func _ready() -> void:
+	_fase = randf() * TAU
 	_preparar()
 
 
@@ -41,6 +68,12 @@ func _process(dt: float) -> void:
 	if animar:
 		_t += dt
 		queue_redraw()
+	if absf(_brilho_vis - brilho) > 0.001:
+		_brilho_vis = move_toward(_brilho_vis, brilho, dt * 3.0)
+		var sm := material as ShaderMaterial
+		if sm:
+			sm.set_shader_parameter("brilho", _brilho_vis)
+			sm.set_shader_parameter("cor_brilho", cor_brilho)
 	if _brilho_t >= 0.0:
 		_brilho_t += dt
 		if _brilho_t > 1.0:
@@ -74,23 +107,17 @@ func brilhar() -> void:
 	_brilho_t = 0.0
 
 
-## Aplica o giro de cor no material: o da batalha (dissolver) já tem o parâmetro "giro";
-## fora da batalha, um material só do Cintilante.
+## Toda criatura usa o material de criatura viva (giro do Cintilante, contorno do elemento e o
+## desmaio da batalha); a batalha pode trocar por outro, que só recebe o giro.
 func _aplicar_giro() -> void:
 	var sm := material as ShaderMaterial
-	if sm and sm.shader and sm.shader != _shader_cintilante:
-		sm.set_shader_parameter("giro", cor_giro)
-		return
-	if cor_giro > 0.0:
-		if _shader_cintilante == null:
-			_shader_cintilante = load("res://shaders/cintilante.gdshader")
-		if sm == null:
-			sm = ShaderMaterial.new()
-			sm.shader = _shader_cintilante
-			material = sm
-		sm.set_shader_parameter("giro", cor_giro)
-	elif sm and sm.shader == _shader_cintilante:
-		material = null
+	if sm == null:
+		if _shader_viva == null:
+			_shader_viva = load("res://shaders/criatura_viva.gdshader")
+		sm = ShaderMaterial.new()
+		sm.shader = _shader_viva
+		material = sm
+	sm.set_shader_parameter("giro", cor_giro)
 
 
 func _atualizar_estrelas() -> void:
@@ -141,6 +168,8 @@ func _preparar() -> void:
 		return
 	var e: Dictionary = Dados.especies[especie_id]
 	_els = e.elementos
+	estilo = String(e.get("anim", "anda"))
+	cor_brilho = Color(Dados.elementos[_els[0]].cor).lightened(0.25)
 	_semente = hash(especie_id)
 	_cor = Color(Dados.elementos[_els[0]].cor)
 	# variação de tom por espécie para não ficarem iguais
@@ -411,19 +440,51 @@ func tem_sprite() -> bool:
 
 
 func _desenhar_sprite() -> void:
-	## Desenha a arte final com respiração, sombra e espelhamento (vista de costas = virado para o inimigo).
-	var bob := sin(_t * 2.2) * 4.0 if not caido else 0.0
-	var respira := 1.0 + sin(_t * 2.2 + 0.6) * 0.015
+	## Arte final viva (J1): o pé fica parado e o corpo respira esticando a partir da base; a parte de
+	## cima balança mais que a de baixo (inclinação), como pelo e folhas ao vento. Por estilo:
+	## voa sobe e desce e a sombra encolhe; nada ondula de lado; pesado respira lento e fundo;
+	## inquieto treme de leve. Caído fica parado. Animações reduzidas: sem balanço.
 	var lado := minf(size.x, size.y) * (0.62 + escala_estagio() * 0.36)
-	var w := lado * respira
-	var h := lado * (2.0 - respira)
-	_elipse(Vector2(size.x / 2, size.y * 0.92), Vector2(w * 0.32, w * 0.06), Color(0, 0, 0, 0.3))
-	var pos := Vector2((size.x - w) / 2, size.y * 0.94 - h + bob)
+	var t := _t + _fase
+	var vivo := not caido and animar
+	var completas := Config.animacoes_completas()
+	var resp_amp := 0.015
+	var resp_vel := 2.4
+	var balanco := 0.02
+	var bal_vel := 1.3
+	var dx := 0.0
+	altura_voo = 0.0
+	match estilo:
+		"voa":
+			resp_amp = 0.01
+			balanco = 0.015
+			altura_voo = (7.0 + 3.0 * sin(t * 0.7)) * (0.5 + 0.5 * sin(t * 2.0)) if vivo else 0.0
+		"nada":
+			bal_vel = 1.9
+			balanco = 0.035
+			dx = sin(t * 1.1) * 3.0
+		"pesado":
+			resp_amp = 0.025
+			resp_vel = 1.7
+			balanco = 0.01
+		"inquieto":
+			resp_vel = 3.6
+			dx = (sin(t * 23.0) * 0.6 + sin(t * 37.0) * 0.4) * (1.0 if fmod(t, 2.3) < 0.5 else 0.25)
+	var respira := 1.0 + (sin(t * resp_vel) * resp_amp if vivo else 0.0)
+	var inclina := (sin(t * bal_vel) * balanco if vivo and completas else 0.0)
+	if not completas:
+		dx = 0.0
+	var w := lado * (2.0 - respira) * 0.5 + lado * 0.5  # quase não alarga: o volume vai para a altura
+	var h := lado * respira
+	var base := Vector2(size.x / 2 + dx, size.y * 0.94)
+	# sombra de contato: encolhe e clareia quando a criatura sobe
+	var k_sombra := 1.0 - clampf(altura_voo / 30.0, 0.0, 0.45)
+	_elipse(Vector2(size.x / 2, size.y * 0.92), Vector2(lado * 0.32 * k_sombra, lado * 0.06 * k_sombra), Color(0, 0, 0, 0.3 * k_sombra))
 	var mod := Color.WHITE if not caido else Color(0.45, 0.45, 0.5, 0.85)
 	if _silhueta:
 		mod = Color(0.1, 0.08, 0.16, 0.92)
-	if costas:
-		draw_set_transform(Vector2(size.x, 0), 0.0, Vector2(-1, 1))
-		pos.x = size.x - pos.x - w
-	draw_texture_rect(_sprite, Rect2(pos, Vector2(w, h)), false, mod)
+	# pé na origem; x' = x + inclina * y (y negativo para cima: o topo se move mais)
+	var eixo_x := Vector2(-1, 0) if costas else Vector2(1, 0)
+	draw_set_transform_matrix(Transform2D(eixo_x, Vector2(inclina, 1.0), base - Vector2(0, altura_voo)))
+	draw_texture_rect(_sprite, Rect2(Vector2(-w / 2, -h), Vector2(w, h)), false, mod)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

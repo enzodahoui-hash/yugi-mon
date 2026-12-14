@@ -22,7 +22,8 @@
         "fragmentos": 25
       },
       "peso_kg": 8,
-      "altura_m": 0.5
+      "altura_m": 0.5,
+      "anim": "anda"
     },
     "marevoa": {
       "nome": "Marévoa",
@@ -45,7 +46,8 @@
         "nivel": 16,
         "pedra": "agua",
         "fragmentos": 25
-      }
+      },
+      "anim": "nada"
     },
     "ramagal": {
       "nome": "Ramagal",
@@ -68,7 +70,8 @@
         "nivel": 16,
         "pedra": "floresta",
         "fragmentos": 25
-      }
+      },
+      "anim": "anda"
     },
     "granitor": {
       "nome": "Granitor",
@@ -91,7 +94,8 @@
         "nivel": 16,
         "pedra": "pedra",
         "fragmentos": 25
-      }
+      },
+      "anim": "anda"
     },
     "ventrilho": {
       "nome": "Ventrilho",
@@ -114,7 +118,8 @@
         "nivel": 16,
         "pedra": "vento",
         "fragmentos": 25
-      }
+      },
+      "anim": "voa"
     },
     "gelino": {
       "nome": "Gelino",
@@ -137,7 +142,8 @@
         "nivel": 16,
         "pedra": "neve",
         "fragmentos": 25
-      }
+      },
+      "anim": "anda"
     },
     "lodrako": {
       "nome": "Lodrako",
@@ -160,7 +166,8 @@
         "nivel": 16,
         "pedra": "pantano",
         "fragmentos": 25
-      }
+      },
+      "anim": "anda"
     },
     "fumarel": {
       "nome": "Fumarel",
@@ -177,7 +184,8 @@
         "redemoinho_brasa"
       ],
       "peso_kg": 20,
-      "altura_m": 0.9
+      "altura_m": 0.9,
+      "anim": "voa"
     },
     "brasarion": {
       "nome": "Brasarion",
@@ -200,7 +208,8 @@
         "fragmentos": 75
       },
       "peso_kg": 34,
-      "altura_m": 1.1
+      "altura_m": 1.1,
+      "anim": "anda"
     },
     "brasoberano": {
       "nome": "Brasoberano",
@@ -218,7 +227,8 @@
         "avalanche"
       ],
       "peso_kg": 210,
-      "altura_m": 2.3
+      "altura_m": 2.3,
+      "anim": "pesado"
     },
     "ondaris": {
       "nome": "Ondaris",
@@ -241,7 +251,8 @@
         "fragmentos": 75
       },
       "peso_kg": 80,
-      "altura_m": 1.71
+      "altura_m": 1.71,
+      "anim": "nada"
     },
     "glaciomar": {
       "nome": "Glaciomar",
@@ -259,7 +270,8 @@
         "sopro_gelido"
       ],
       "peso_kg": 400,
-      "altura_m": 3.42
+      "altura_m": 3.42,
+      "anim": "pesado"
     },
     "bosquerval": {
       "nome": "Bosquerval",
@@ -282,7 +294,8 @@
         "fragmentos": 75
       },
       "peso_kg": 80,
-      "altura_m": 1.71
+      "altura_m": 1.71,
+      "anim": "anda"
     },
     "silvanteon": {
       "nome": "Silvanteon",
@@ -300,7 +313,8 @@
         "lamina_vento"
       ],
       "peso_kg": 400,
-      "altura_m": 3.42
+      "altura_m": 3.42,
+      "anim": "anda"
     },
     "basaltor": {
       "nome": "Basaltor",
@@ -323,7 +337,8 @@
         "fragmentos": 75
       },
       "peso_kg": 80,
-      "altura_m": 1.71
+      "altura_m": 1.71,
+      "anim": "pesado"
     },
     "monturrak": {
       "nome": "Monturrak",
@@ -341,7 +356,8 @@
         "lama_toxica"
       ],
       "peso_kg": 400,
-      "altura_m": 3.42
+      "altura_m": 3.42,
+      "anim": "pesado"
     },
     "zefireon": {
       "nome": "Zefireon",
@@ -364,7 +380,8 @@
         "fragmentos": 75
       },
       "peso_kg": 80,
-      "altura_m": 1.71
+      "altura_m": 1.71,
+      "anim": "voa"
     },
     "ciclonarca": {
       "nome": "Ciclonarca",
@@ -382,7 +399,8 @@
         "jato_marinho"
       ],
       "peso_kg": 400,
-      "altura_m": 3.42
+      "altura_m": 3.42,
+      "anim": "voa"
     },
     "gelirao": {
       "nome": "Gelirão",
@@ -405,7 +423,8 @@
         "fragmentos": 75
       },
       "peso_kg": 80,
-      "altura_m": 1.71
+      "altura_m": 1.71,
+      "anim": "pesado"
     },
     "nevascor": {
       "nome": "Nevascor",
@@ -423,7 +442,8 @@
         "lamina_vento"
       ],
       "peso_kg": 400,
-      "altura_m": 3.42
+      "altura_m": 3.42,
+      "anim": "pesado"
     },
     "lodrasco": {
       "nome": "Lodrasco",
@@ -446,7 +466,8 @@
         "fragmentos": 75
       },
       "peso_kg": 80,
-      "altura_m": 1.71
+      "altura_m": 1.71,
+      "anim": "anda"
     },
     "mangrakor": {
       "nome": "Mangrakor",
@@ -464,7 +485,8 @@
         "chicote_raiz"
       ],
       "peso_kg": 400,
-      "altura_m": 3.42
+      "altura_m": 3.42,
+      "anim": "pesado"
     },
     "tatuzim": {
       "nome": "Tatuzim",
@@ -489,7 +511,8 @@
       "peso_kg": 8.0,
       "altura_m": 0.5,
       "descricao": "Tatu filhote com placas que brilham como brasa nas juntas.",
-      "inspiracao": "tatu-bola"
+      "inspiracao": "tatu-bola",
+      "anim": "anda"
     },
     "tatubrasa": {
       "nome": "Tatubrasa",
@@ -514,7 +537,8 @@
       "peso_kg": 31.3,
       "altura_m": 1.02,
       "descricao": "Rola em bola incandescente pelas encostas vulcânicas.",
-      "inspiracao": "tatu-bola"
+      "inspiracao": "tatu-bola",
+      "anim": "anda"
     },
     "fornatatu": {
       "nome": "Fornatatu",
@@ -534,7 +558,8 @@
       "peso_kg": 96.4,
       "altura_m": 1.76,
       "descricao": "Carrega um pequeno vulcão nas costas; aquece vilas inteiras no inverno.",
-      "inspiracao": "tatu-bola"
+      "inspiracao": "tatu-bola",
+      "anim": "pesado"
     },
     "guarafagulha": {
       "nome": "Guarafagulha",
@@ -559,7 +584,8 @@
       "peso_kg": 7.7,
       "altura_m": 0.49,
       "descricao": "Filhote de pernas longas que solta fagulhas quando se assusta.",
-      "inspiracao": "lobo-guará"
+      "inspiracao": "lobo-guará",
+      "anim": "anda"
     },
     "guarachama": {
       "nome": "Guarachama",
@@ -584,7 +610,8 @@
       "peso_kg": 29.2,
       "altura_m": 0.99,
       "descricao": "Corre pelo cerrado deixando um rastro de brasas.",
-      "inspiracao": "lobo-guará"
+      "inspiracao": "lobo-guará",
+      "anim": "anda"
     },
     "guarabraseiro": {
       "nome": "Guarabraseiro",
@@ -604,7 +631,8 @@
       "peso_kg": 90.4,
       "altura_m": 1.7,
       "descricao": "Uiva ao entardecer e o vento quente atravessa o vale.",
-      "inspiracao": "lobo-guará"
+      "inspiracao": "lobo-guará",
+      "anim": "anda"
     },
     "lumefogo": {
       "nome": "Lumefogo",
@@ -624,7 +652,8 @@
       "altura_m": 0.12,
       "classe": "inseto",
       "descricao": "Raro: ilumina trilhas e guia viajantes perdidos. Não evolui.",
-      "inspiracao": "vagalume"
+      "inspiracao": "vagalume",
+      "anim": "voa"
     },
     "fagulpe": {
       "nome": "Fagulpe",
@@ -649,7 +678,8 @@
       "peso_kg": 8.4,
       "altura_m": 0.51,
       "descricao": "Corre pelos campos secos deixando fagulhas no capim. Evolui para Asavulpe.",
-      "inspiracao": "raposa-do-campo"
+      "inspiracao": "raposa-do-campo",
+      "anim": "anda"
     },
     "asavulpe": {
       "nome": "Asavulpe",
@@ -669,7 +699,8 @@
       "peso_kg": 86.6,
       "altura_m": 1.67,
       "descricao": "Forma final (2 formas): voa sobre os campos em chamas sem se queimar.",
-      "inspiracao": "raposa-do-campo"
+      "inspiracao": "raposa-do-campo",
+      "anim": "voa"
     },
     "rubrinho": {
       "nome": "Rubrinho",
@@ -694,7 +725,8 @@
       "peso_kg": 7.9,
       "altura_m": 0.5,
       "descricao": "Nasce de ovos enterrados em areia quente de vulcão.",
-      "inspiracao": "dinossauro"
+      "inspiracao": "dinossauro",
+      "anim": "anda"
     },
     "rubrossauro": {
       "nome": "Rubrossauro",
@@ -720,7 +752,8 @@
       "peso_kg": 31.2,
       "altura_m": 1.02,
       "descricao": "Caçador dos desertos de cinza; sua mordida quebra rocha.",
-      "inspiracao": "dinossauro"
+      "inspiracao": "dinossauro",
+      "anim": "anda"
     },
     "rubroclavo": {
       "nome": "Rubroclavo",
@@ -740,7 +773,8 @@
       "peso_kg": 93.8,
       "altura_m": 1.74,
       "descricao": "Forma final: a clava de rocha em brasa da cauda derruba muralhas.",
-      "inspiracao": "dinossauro"
+      "inspiracao": "dinossauro",
+      "anim": "pesado"
     },
     "botinho": {
       "nome": "Botinho",
@@ -765,7 +799,8 @@
       "peso_kg": 7.5,
       "altura_m": 0.48,
       "descricao": "Filhote de boto que brinca nas margens dos rios.",
-      "inspiracao": "boto-cor-de-rosa"
+      "inspiracao": "boto-cor-de-rosa",
+      "anim": "nada"
     },
     "botoral": {
       "nome": "Botoral",
@@ -790,7 +825,8 @@
       "peso_kg": 29.0,
       "altura_m": 0.98,
       "descricao": "Dizem que encanta pescadores com cantos sob a lua.",
-      "inspiracao": "boto-cor-de-rosa"
+      "inspiracao": "boto-cor-de-rosa",
+      "anim": "nada"
     },
     "botareu": {
       "nome": "Botaréu",
@@ -809,7 +845,8 @@
       "peso_kg": 84.7,
       "altura_m": 1.65,
       "descricao": "Guardião dos rios; ergue ondas com um giro da cauda.",
-      "inspiracao": "boto-cor-de-rosa"
+      "inspiracao": "boto-cor-de-rosa",
+      "anim": "nada"
     },
     "patinguejo": {
       "nome": "Patinguejo",
@@ -834,7 +871,8 @@
       "peso_kg": 8.0,
       "altura_m": 0.5,
       "descricao": "Caranguejinho que sopra bolhas para se defender.",
-      "inspiracao": "caranguejo"
+      "inspiracao": "caranguejo",
+      "anim": "anda"
     },
     "garrolho": {
       "nome": "Garrolho",
@@ -859,7 +897,8 @@
       "peso_kg": 29.2,
       "altura_m": 0.99,
       "descricao": "Dispara jatos de água pela garra gigante.",
-      "inspiracao": "caranguejo"
+      "inspiracao": "caranguejo",
+      "anim": "anda"
     },
     "carapacal": {
       "nome": "Carapaçal",
@@ -879,7 +918,8 @@
       "peso_kg": 90.5,
       "altura_m": 1.71,
       "descricao": "Sua carapaça é um recife vivo; resiste ao mar bravo.",
-      "inspiracao": "caranguejo"
+      "inspiracao": "caranguejo",
+      "anim": "pesado"
     },
     "medusar": {
       "nome": "Medusar",
@@ -899,7 +939,8 @@
       "peso_kg": 7.6,
       "altura_m": 0.49,
       "descricao": "Rara: flutua no ar úmido antes das tempestades. Não evolui.",
-      "inspiracao": "água-viva"
+      "inspiracao": "água-viva",
+      "anim": "voa"
     },
     "preguilho": {
       "nome": "Preguilho",
@@ -924,7 +965,8 @@
       "peso_kg": 8.0,
       "altura_m": 0.5,
       "descricao": "Dorme o dia todo; onde cochila, brotam folhas.",
-      "inspiracao": "bicho-preguiça"
+      "inspiracao": "bicho-preguiça",
+      "anim": "anda"
     },
     "preguical": {
       "nome": "Preguiçal",
@@ -949,7 +991,8 @@
       "peso_kg": 32.4,
       "altura_m": 1.04,
       "descricao": "O musgo das costas abriga pequenos insetos amigos.",
-      "inspiracao": "bicho-preguiça"
+      "inspiracao": "bicho-preguiça",
+      "anim": "anda"
     },
     "musgareu": {
       "nome": "Musgaréu",
@@ -968,7 +1011,8 @@
       "peso_kg": 84.3,
       "altura_m": 1.65,
       "descricao": "Tão lento que a floresta cresce sobre ele.",
-      "inspiracao": "bicho-preguiça"
+      "inspiracao": "bicho-preguiça",
+      "anim": "pesado"
     },
     "bicolor": {
       "nome": "Bicolor",
@@ -993,7 +1037,8 @@
       "peso_kg": 7.9,
       "altura_m": 0.5,
       "descricao": "Filhote de tucano com bico que cheira a fruta madura.",
-      "inspiracao": "tucano"
+      "inspiracao": "tucano",
+      "anim": "voa"
     },
     "tucafruto": {
       "nome": "Tucafruto",
@@ -1018,7 +1063,8 @@
       "peso_kg": 27.6,
       "altura_m": 0.96,
       "descricao": "Planta sementes por onde voa.",
-      "inspiracao": "tucano"
+      "inspiracao": "tucano",
+      "anim": "voa"
     },
     "tucanopla": {
       "nome": "Tucanopla",
@@ -1038,7 +1084,8 @@
       "peso_kg": 95.7,
       "altura_m": 1.75,
       "descricao": "Bate as asas e espalha uma chuva de folhas e sementes.",
-      "inspiracao": "tucano"
+      "inspiracao": "tucano",
+      "anim": "voa"
     },
     "mantifolha": {
       "nome": "Mantífolha",
@@ -1058,7 +1105,8 @@
       "altura_m": 0.13,
       "classe": "inseto",
       "descricao": "Rara: uma folha que se move. Corta como lâmina. Não evolui.",
-      "inspiracao": "louva-a-deus"
+      "inspiracao": "louva-a-deus",
+      "anim": "inquieto"
     },
     "corujito": {
       "nome": "Corujito",
@@ -1083,7 +1131,8 @@
       "peso_kg": 7.7,
       "altura_m": 0.49,
       "descricao": "Bola de penas que pia e faz cair neve fininha.",
-      "inspiracao": "coruja-das-neves"
+      "inspiracao": "coruja-das-neves",
+      "anim": "voa"
     },
     "plumagelo": {
       "nome": "Plumagelo",
@@ -1108,7 +1157,8 @@
       "peso_kg": 29.2,
       "altura_m": 0.99,
       "descricao": "Vigia as noites de inverno sem fazer um ruído.",
-      "inspiracao": "coruja-das-neves"
+      "inspiracao": "coruja-das-neves",
+      "anim": "voa"
     },
     "corujaurora": {
       "nome": "Corujaurora",
@@ -1128,7 +1178,8 @@
       "peso_kg": 82.9,
       "altura_m": 1.63,
       "descricao": "Quando abre as asas, o céu noturno ganha uma aurora.",
-      "inspiracao": "coruja-das-neves"
+      "inspiracao": "coruja-das-neves",
+      "anim": "voa"
     },
     "lebrisco": {
       "nome": "Lebrisco",
@@ -1153,7 +1204,8 @@
       "peso_kg": 8.3,
       "altura_m": 0.51,
       "descricao": "Desliza na neve sobre um esqui de gelo que ela mesma forma.",
-      "inspiracao": "lebre-ártica"
+      "inspiracao": "lebre-ártica",
+      "anim": "inquieto"
     },
     "lebrevasta": {
       "nome": "Lebrevasta",
@@ -1172,7 +1224,8 @@
       "peso_kg": 90.4,
       "altura_m": 1.7,
       "descricao": "Um chute dela abre fendas em geleiras. Forma final: mesmo poder das linhas de 3 formas.",
-      "inspiracao": "lebre-ártica"
+      "inspiracao": "lebre-ártica",
+      "anim": "pesado"
     },
     "morselido": {
       "nome": "Morsélido",
@@ -1198,7 +1251,8 @@
       "peso_kg": 7.4,
       "altura_m": 0.48,
       "descricao": "Dorme sobre icebergs e quebra o gelo com as presas.",
-      "inspiracao": "morsa"
+      "inspiracao": "morsa",
+      "anim": "anda"
     },
     "morsaglacio": {
       "nome": "Morságlacio",
@@ -1218,7 +1272,8 @@
       "peso_kg": 88.7,
       "altura_m": 1.69,
       "descricao": "Forma final: um mergulho dele congela a superfície do mar. Mesmo poder das linhas de 3 formas.",
-      "inspiracao": "morsa"
+      "inspiracao": "morsa",
+      "anim": "pesado"
     },
     "cururinho": {
       "nome": "Cururinho",
@@ -1243,7 +1298,8 @@
       "peso_kg": 8.2,
       "altura_m": 0.51,
       "descricao": "Coaxa bolhas de lama quando está contente.",
-      "inspiracao": "sapo-cururu"
+      "inspiracao": "sapo-cururu",
+      "anim": "anda"
     },
     "cururao": {
       "nome": "Cururão",
@@ -1268,7 +1324,8 @@
       "peso_kg": 30.4,
       "altura_m": 1.01,
       "descricao": "As manchas verdes brilham nas noites de chuva.",
-      "inspiracao": "sapo-cururu"
+      "inspiracao": "sapo-cururu",
+      "anim": "anda"
     },
     "cururei": {
       "nome": "Cururei",
@@ -1288,7 +1345,8 @@
       "peso_kg": 88.0,
       "altura_m": 1.68,
       "descricao": "O rei do brejo; ao coaxar, a chuva vem.",
-      "inspiracao": "sapo-cururu"
+      "inspiracao": "sapo-cururu",
+      "anim": "pesado"
     },
     "sucurilo": {
       "nome": "Sucurilo",
@@ -1313,7 +1371,8 @@
       "peso_kg": 8.0,
       "altura_m": 0.5,
       "descricao": "Filhote de sucuri que se enrola nos galhos do mangue.",
-      "inspiracao": "sucuri"
+      "inspiracao": "sucuri",
+      "anim": "nada"
     },
     "sucurana": {
       "nome": "Sucurana",
@@ -1338,7 +1397,8 @@
       "peso_kg": 28.2,
       "altura_m": 0.97,
       "descricao": "Some na água escura e reaparece onde ninguém espera.",
-      "inspiracao": "sucuri"
+      "inspiracao": "sucuri",
+      "anim": "nada"
     },
     "sucuriao": {
       "nome": "Sucurião",
@@ -1357,7 +1417,8 @@
       "peso_kg": 96.0,
       "altura_m": 1.76,
       "descricao": "A lenda do pântano; seu abraço é inescapável.",
-      "inspiracao": "sucuri"
+      "inspiracao": "sucuri",
+      "anim": "nada"
     },
     "libelodo": {
       "nome": "Libelodo",
@@ -1378,7 +1439,8 @@
       "altura_m": 0.13,
       "classe": "inseto",
       "descricao": "Rara: voa sobre o brejo mais rápido que o olho vê. Não evolui.",
-      "inspiracao": "libélula"
+      "inspiracao": "libélula",
+      "anim": "voa"
     },
     "colibrisa": {
       "nome": "Colibrisa",
@@ -1403,7 +1465,8 @@
       "peso_kg": 7.7,
       "altura_m": 0.49,
       "descricao": "Bate as asas tão rápido que assobia.",
-      "inspiracao": "beija-flor"
+      "inspiracao": "beija-flor",
+      "anim": "voa"
     },
     "beijavento": {
       "nome": "Beijavento",
@@ -1428,7 +1491,8 @@
       "peso_kg": 31.5,
       "altura_m": 1.02,
       "descricao": "Deixa pequenos redemoinhos por onde passa.",
-      "inspiracao": "beija-flor"
+      "inspiracao": "beija-flor",
+      "anim": "voa"
     },
     "colibrelio": {
       "nome": "Colibrélio",
@@ -1448,7 +1512,8 @@
       "peso_kg": 85.7,
       "altura_m": 1.66,
       "descricao": "Dizem que carrega o primeiro raio de sol de cada manhã.",
-      "inspiracao": "beija-flor"
+      "inspiracao": "beija-flor",
+      "anim": "voa"
     },
     "morceguim": {
       "nome": "Morceguim",
@@ -1474,7 +1539,8 @@
       "altura_m": 0.48,
       "sexo": "so_macho",
       "descricao": "Dorme de cabeça para baixo e acorda com a brisa da noite.",
-      "inspiracao": "morcego"
+      "inspiracao": "morcego",
+      "anim": "voa"
     },
     "morcegal": {
       "nome": "Morcegal",
@@ -1500,7 +1566,8 @@
       "altura_m": 0.98,
       "sexo": "so_macho",
       "descricao": "Enxerga com o som; seus gritos cortam o ar.",
-      "inspiracao": "morcego"
+      "inspiracao": "morcego",
+      "anim": "voa"
     },
     "noctivento": {
       "nome": "Noctivento",
@@ -1521,7 +1588,8 @@
       "altura_m": 1.74,
       "sexo": "so_macho",
       "descricao": "Comanda os ventos da madrugada.",
-      "inspiracao": "morcego"
+      "inspiracao": "morcego",
+      "anim": "voa"
     },
     "planarisco": {
       "nome": "Planarisco",
@@ -1546,7 +1614,8 @@
       "peso_kg": 7.6,
       "altura_m": 0.49,
       "descricao": "Raro: plana de montanha em montanha sem bater asas. Evolui para Vendarisco.",
-      "inspiracao": "esquilo-voador"
+      "inspiracao": "esquilo-voador",
+      "anim": "voa"
     },
     "vendarisco": {
       "nome": "Vendarisco",
@@ -1565,7 +1634,8 @@
       "peso_kg": 96.4,
       "altura_m": 1.76,
       "descricao": "Forma final (2 formas): planando, vira um vendaval vivo. Mesmo poder final de uma linha de 3 formas.",
-      "inspiracao": "esquilo-voador"
+      "inspiracao": "esquilo-voador",
+      "anim": "voa"
     },
     "jabutito": {
       "nome": "Jabutito",
@@ -1590,7 +1660,8 @@
       "peso_kg": 8.5,
       "altura_m": 0.52,
       "descricao": "Carrega uma pedrinha da sorte no casco.",
-      "inspiracao": "jabuti"
+      "inspiracao": "jabuti",
+      "anim": "anda"
     },
     "jabutanha": {
       "nome": "Jabutanha",
@@ -1615,7 +1686,8 @@
       "peso_kg": 30.7,
       "altura_m": 1.01,
       "descricao": "Seu casco é tão firme que serve de ponte.",
-      "inspiracao": "jabuti"
+      "inspiracao": "jabuti",
+      "anim": "pesado"
     },
     "jabutita": {
       "nome": "Jabutitã",
@@ -1635,7 +1707,8 @@
       "peso_kg": 90.2,
       "altura_m": 1.7,
       "descricao": "Uma montanha que anda; vive mais que os reinos.",
-      "inspiracao": "jabuti"
+      "inspiracao": "jabuti",
+      "anim": "pesado"
     },
     "tamanduri": {
       "nome": "Tamanduri",
@@ -1660,7 +1733,8 @@
       "peso_kg": 7.5,
       "altura_m": 0.48,
       "descricao": "Fareja minérios escondidos no chão.",
-      "inspiracao": "tamanduá-bandeira"
+      "inspiracao": "tamanduá-bandeira",
+      "anim": "anda"
     },
     "tamandureza": {
       "nome": "Tamandureza",
@@ -1685,7 +1759,8 @@
       "peso_kg": 27.7,
       "altura_m": 0.96,
       "descricao": "Cava túneis em rocha sólida com as garras.",
-      "inspiracao": "tamanduá-bandeira"
+      "inspiracao": "tamanduá-bandeira",
+      "anim": "anda"
     },
     "tamandurocha": {
       "nome": "Tamandurocha",
@@ -1704,7 +1779,8 @@
       "peso_kg": 88.6,
       "altura_m": 1.69,
       "descricao": "Os mineiros o seguem: onde ele cava, há Aço Negro.",
-      "inspiracao": "tamanduá-bandeira"
+      "inspiracao": "tamanduá-bandeira",
+      "anim": "pesado"
     },
     "escarabrilho": {
       "nome": "Escarabrilho",
@@ -1725,7 +1801,8 @@
       "altura_m": 0.12,
       "classe": "inseto",
       "descricao": "Raro: guarda gemas no casco e brilha no escuro das minas. Não evolui.",
-      "inspiracao": "escaravelho"
+      "inspiracao": "escaravelho",
+      "anim": "inquieto"
     },
     "jaguaraz": {
       "nome": "Jaguaraz",
@@ -1747,7 +1824,8 @@
       "sexo": "unico",
       "descricao": "Lendária: a onça das estrelas, protetora das matas.",
       "inspiracao": "onça-pintada",
-      "nivel_minimo_jogador": 50
+      "nivel_minimo_jogador": 50,
+      "anim": "anda"
     },
     "harpionte": {
       "nome": "Harpionte",
@@ -1769,7 +1847,8 @@
       "sexo": "unico",
       "descricao": "Lendária: senhora dos picos, seu grito racha montanhas.",
       "inspiracao": "gavião-real (harpia)",
-      "nivel_minimo_jogador": 50
+      "nivel_minimo_jogador": 50,
+      "anim": "voa"
     },
     "abissalena": {
       "nome": "Abissalena",
@@ -1791,7 +1870,8 @@
       "sexo": "unico",
       "descricao": "Lendária: canta sob o gelo e acalma os mares.",
       "inspiracao": "baleia-jubarte",
-      "nivel_minimo_jogador": 50
+      "nivel_minimo_jogador": 50,
+      "anim": "nada"
     },
     "heptarion": {
       "nome": "Heptárion",
@@ -1812,7 +1892,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Lendária suprema: o primeiro dragão, de quando os sete reinos eram um só. Usa golpes dos 7 elementos.",
-      "nivel_minimo_jogador": 50
+      "nivel_minimo_jogador": 50,
+      "anim": "voa"
     },
     "invictor": {
       "nome": "Invictor",
@@ -1834,7 +1915,8 @@
       "classe": "lutador",
       "sexo": "unico",
       "descricao": "Lendária lutadora: o campeão invicto das arenas antigas; ninguém o derrubou em mil anos.",
-      "nivel_minimo_jogador": 50
+      "nivel_minimo_jogador": 50,
+      "anim": "inquieto"
     },
     "axolunia": {
       "nome": "Axolúnia",
@@ -1856,7 +1938,8 @@
       "sexo": "unico",
       "descricao": "Lendária: surge nas noites de lua cheia e regenera tudo que toca.",
       "inspiracao": "axolote",
-      "nivel_minimo_jogador": 50
+      "nivel_minimo_jogador": 50,
+      "anim": "nada"
     },
     "tempestauro": {
       "nome": "Tempestauro",
@@ -1878,7 +1961,8 @@
       "sexo": "unico",
       "descricao": "Lendária: cada passo é um trovão; quando corre, chove no reino inteiro.",
       "inspiracao": "touro",
-      "nivel_minimo_jogador": 50
+      "nivel_minimo_jogador": 50,
+      "anim": "pesado"
     },
     "cervarvore": {
       "nome": "Cervárvore",
@@ -1900,7 +1984,8 @@
       "sexo": "unico",
       "descricao": "Lendária: as florestas nascem onde ela dorme.",
       "inspiracao": "cervo-do-pantanal",
-      "nivel_minimo_jogador": 50
+      "nivel_minimo_jogador": 50,
+      "anim": "pesado"
     },
     "brumorfo": {
       "nome": "Brumorfo",
@@ -1922,7 +2007,8 @@
       "sexo": "unico",
       "descricao": "Lendária: guia os perdidos na névoa dos pântanos, ou os perde para sempre.",
       "inspiracao": "mariposa",
-      "nivel_minimo_jogador": 50
+      "nivel_minimo_jogador": 50,
+      "anim": "voa"
     },
     "socalim": {
       "nome": "Socalim",
@@ -1947,7 +2033,8 @@
       "peso_kg": 10.5,
       "altura_m": 0.55,
       "classe": "lutador",
-      "descricao": "Treina socando pedras de vulcão até virarem cascalho."
+      "descricao": "Treina socando pedras de vulcão até virarem cascalho.",
+      "anim": "inquieto"
     },
     "socabrasa": {
       "nome": "Socabrasa",
@@ -1972,7 +2059,8 @@
       "peso_kg": 38.3,
       "altura_m": 1.09,
       "classe": "lutador",
-      "descricao": "Cada soco solta uma rajada de faíscas."
+      "descricao": "Cada soco solta uma rajada de faíscas.",
+      "anim": "inquieto"
     },
     "vulcassoco": {
       "nome": "Vulcassoco",
@@ -1992,7 +2080,8 @@
       "peso_kg": 112.8,
       "altura_m": 1.84,
       "classe": "lutador",
-      "descricao": "Seus golpes abrem crateras no chão da arena."
+      "descricao": "Seus golpes abrem crateras no chão da arena.",
+      "anim": "inquieto"
     },
     "pedrunho": {
       "nome": "Pedrunho",
@@ -2017,7 +2106,8 @@
       "peso_kg": 11.2,
       "altura_m": 0.57,
       "classe": "lutador",
-      "descricao": "Desafia qualquer um para uma queda de braço."
+      "descricao": "Desafia qualquer um para uma queda de braço.",
+      "anim": "inquieto"
     },
     "rochamurro": {
       "nome": "Rochamurro",
@@ -2042,7 +2132,8 @@
       "peso_kg": 39.2,
       "altura_m": 1.1,
       "classe": "lutador",
-      "descricao": "Ergue rochas do tamanho de casas só para treinar."
+      "descricao": "Ergue rochas do tamanho de casas só para treinar.",
+      "anim": "inquieto"
     },
     "titamurro": {
       "nome": "Titamurro",
@@ -2062,7 +2153,8 @@
       "peso_kg": 118.9,
       "altura_m": 1.88,
       "classe": "lutador",
-      "descricao": "Agarra o oponente e não solta: a pedra do seu braço congela tudo."
+      "descricao": "Agarra o oponente e não solta: a pedra do seu braço congela tudo.",
+      "anim": "inquieto"
     },
     "gingota": {
       "nome": "Gingota",
@@ -2087,7 +2179,8 @@
       "peso_kg": 10.0,
       "altura_m": 0.54,
       "classe": "lutador",
-      "descricao": "Gira o tempo todo como se dançasse uma luta."
+      "descricao": "Gira o tempo todo como se dançasse uma luta.",
+      "anim": "inquieto"
     },
     "maregolpe": {
       "nome": "Marégolpe",
@@ -2107,7 +2200,8 @@
       "peso_kg": 119.1,
       "altura_m": 1.89,
       "classe": "lutador",
-      "descricao": "Seus chutes giratórios viram redemoinhos de água."
+      "descricao": "Seus chutes giratórios viram redemoinhos de água.",
+      "anim": "inquieto"
     },
     "galhito": {
       "nome": "Galhito",
@@ -2132,7 +2226,8 @@
       "peso_kg": 10.7,
       "altura_m": 0.56,
       "classe": "lutador",
-      "descricao": "Medita no alto dos galhos e cai em pé de qualquer altura."
+      "descricao": "Medita no alto dos galhos e cai em pé de qualquer altura.",
+      "anim": "inquieto"
     },
     "carvalhaco": {
       "nome": "Carvalhaço",
@@ -2152,7 +2247,8 @@
       "peso_kg": 110.8,
       "altura_m": 1.82,
       "classe": "lutador",
-      "descricao": "Um golpe de palma dele derruba árvores sem quebrar uma folha."
+      "descricao": "Um golpe de palma dele derruba árvores sem quebrar uma folha.",
+      "anim": "inquieto"
     },
     "pingelo": {
       "nome": "Pingelo",
@@ -2177,7 +2273,8 @@
       "peso_kg": 9.8,
       "altura_m": 0.54,
       "classe": "lutador",
-      "descricao": "Ataca tão rápido que o adversário só sente o frio depois."
+      "descricao": "Ataca tão rápido que o adversário só sente o frio depois.",
+      "anim": "inquieto"
     },
     "gelochute": {
       "nome": "Gelochute",
@@ -2197,7 +2294,8 @@
       "peso_kg": 110.3,
       "altura_m": 1.82,
       "classe": "lutador",
-      "descricao": "Corta o vento com as canelas de gelo; nunca erra um chute."
+      "descricao": "Corta o vento com as canelas de gelo; nunca erra um chute.",
+      "anim": "inquieto"
     },
     "capilume": {
       "nome": "Capilume",
@@ -2224,7 +2322,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Filhote calmo; outros Místicos gostam de dormir encostados nele.",
-      "inspiracao": "capivara"
+      "inspiracao": "capivara",
+      "anim": "anda"
     },
     "capidraco": {
       "nome": "Capidraco",
@@ -2251,7 +2350,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Plana sobre lagos levando filhotes de outras espécies nas costas.",
-      "inspiracao": "capivara"
+      "inspiracao": "capivara",
+      "anim": "voa"
     },
     "capivarao": {
       "nome": "Capivarão",
@@ -2273,7 +2373,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Gigante gentil: voa ao redor do mundo resgatando quem se perde no mar.",
-      "inspiracao": "capivara"
+      "inspiracao": "capivara",
+      "anim": "voa"
     },
     "moreiel": {
       "nome": "Moreiel",
@@ -2300,7 +2401,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Esconde-se em tocas de lama e morde tudo que se mexe.",
-      "inspiracao": "moreia"
+      "inspiracao": "moreia",
+      "anim": "nada"
     },
     "bimoreia": {
       "nome": "Bimoréia",
@@ -2327,7 +2429,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "As duas cabeças discutem o tempo todo, mas atacam juntas.",
-      "inspiracao": "moreia"
+      "inspiracao": "moreia",
+      "anim": "nada"
     },
     "trimoreal": {
       "nome": "Trimoreal",
@@ -2349,7 +2452,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Três cabeças, três vontades: domina os pântanos mais profundos.",
-      "inspiracao": "moreia"
+      "inspiracao": "moreia",
+      "anim": "nada"
     },
     "arraibo": {
       "nome": "Arraibo",
@@ -2376,7 +2480,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Flutua como uma folha e some quando alguém olha direto para ele.",
-      "inspiracao": "arraia-manta"
+      "inspiracao": "arraia-manta",
+      "anim": "voa"
     },
     "arraivento": {
       "nome": "Arraivento",
@@ -2403,7 +2508,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Cuida de um Arraibo nas costas e o protege como um irmão.",
-      "inspiracao": "arraia-manta"
+      "inspiracao": "arraia-manta",
+      "anim": "voa"
     },
     "mantarau": {
       "nome": "Mantaráu",
@@ -2425,7 +2531,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Lança os filhotes que carrega como flechas de vento; eles voltam sozinhos.",
-      "inspiracao": "arraia-manta"
+      "inspiracao": "arraia-manta",
+      "anim": "voa"
     },
     "martelim": {
       "nome": "Martelim",
@@ -2452,7 +2559,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Cava túneis tão rápido que deixa trilhas de areia no ar.",
-      "inspiracao": "tubarão-martelo"
+      "inspiracao": "tubarão-martelo",
+      "anim": "anda"
     },
     "martelaco": {
       "nome": "Martelaço",
@@ -2479,7 +2587,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Atravessa montanhas por dentro, como se fossem água.",
-      "inspiracao": "tubarão-martelo"
+      "inspiracao": "tubarão-martelo",
+      "anim": "anda"
     },
     "martelorroc": {
       "nome": "Martelorroc",
@@ -2501,7 +2610,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Corre mais rápido que o som; o estrondo chega depois dele.",
-      "inspiracao": "tubarão-martelo"
+      "inspiracao": "tubarão-martelo",
+      "anim": "pesado"
     },
     "jacarubro": {
       "nome": "Jacarubro",
@@ -2528,7 +2638,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Dorme dentro de lava resfriada e acorda de mau humor.",
-      "inspiracao": "jacaré-açu"
+      "inspiracao": "jacaré-açu",
+      "anim": "anda"
     },
     "jacarirrei": {
       "nome": "Jacarirrei",
@@ -2550,7 +2661,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Rei dos rios de lava: suas escamas param qualquer golpe.",
-      "inspiracao": "jacaré-açu"
+      "inspiracao": "jacaré-açu",
+      "anim": "pesado"
     },
     "pangolito": {
       "nome": "Pangolito",
@@ -2577,7 +2689,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Enrola-se como uma bola de metal e rola ladeira abaixo de propósito.",
-      "inspiracao": "pangolim"
+      "inspiracao": "pangolim",
+      "anim": "anda"
     },
     "pangolaco": {
       "nome": "Pangolaço",
@@ -2599,7 +2712,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Sua blindagem é tão fria e dura que rachaduras se fecham sozinhas.",
-      "inspiracao": "pangolim"
+      "inspiracao": "pangolim",
+      "anim": "pesado"
     },
     "urubraso": {
       "nome": "Urubraso",
@@ -2626,7 +2740,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Pousa nos vulcões e brinca com as fagulhas violetas.",
-      "inspiracao": "urubu-rei"
+      "inspiracao": "urubu-rei",
+      "anim": "voa"
     },
     "urubrasal": {
       "nome": "Urubrasal",
@@ -2648,7 +2763,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Suas chamas violetas são mais quentes que qualquer fogo comum.",
-      "inspiracao": "urubu-rei"
+      "inspiracao": "urubu-rei",
+      "anim": "voa"
     },
     "teiuzim": {
       "nome": "Teiuzim",
@@ -2675,7 +2791,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Corre tão rápido entre as árvores que parece um borrão.",
-      "inspiracao": "teiú"
+      "inspiracao": "teiú",
+      "anim": "anda"
     },
     "teiurax": {
       "nome": "Teiúrax",
@@ -2697,7 +2814,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Guardião antigo das matas: carrega viajantes em corridas pelo mundo.",
-      "inspiracao": "teiú"
+      "inspiracao": "teiú",
+      "anim": "anda"
     },
     "choquim": {
       "nome": "Choquim",
@@ -2724,7 +2842,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Dá choquinhos em quem tenta fazer carinho.",
-      "inspiracao": "poraquê"
+      "inspiracao": "poraquê",
+      "anim": "nada"
     },
     "poravolt": {
       "nome": "Poravolt",
@@ -2752,7 +2871,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Nada contra a correnteza carregando a tempestade no corpo.",
-      "inspiracao": "poraquê"
+      "inspiracao": "poraquê",
+      "anim": "nada"
     },
     "trovaque": {
       "nome": "Trovaquê",
@@ -2774,7 +2894,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Quando ruge, todos os relâmpagos do céu respondem.",
-      "inspiracao": "poraquê"
+      "inspiracao": "poraquê",
+      "anim": "voa"
     },
     "gemilho": {
       "nome": "Gemilho",
@@ -2801,7 +2922,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Nasce dentro de uma pedra oca; ninguém sabe quantos anos esperou.",
-      "inspiracao": "geodo"
+      "inspiracao": "geodo",
+      "anim": "anda"
     },
     "geodraco": {
       "nome": "Geodraco",
@@ -2823,7 +2945,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Reflete a luz em raios que cortam como lâminas.",
-      "inspiracao": "geodo"
+      "inspiracao": "geodo",
+      "anim": "pesado"
     },
     "lanternim": {
       "nome": "Lanternim",
@@ -2850,7 +2973,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Usa a lanterna para brincar de esconde-esconde no escuro.",
-      "inspiracao": "peixe-diabo"
+      "inspiracao": "peixe-diabo",
+      "anim": "nada"
     },
     "abissomante": {
       "nome": "Abissomante",
@@ -2872,7 +2996,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Quem olha para a luz dele esquece o caminho de volta.",
-      "inspiracao": "peixe-diabo"
+      "inspiracao": "peixe-diabo",
+      "anim": "nada"
     },
     "pipim": {
       "nome": "Pipim",
@@ -2899,7 +3024,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Sobe ao céu sozinho em dia de vento e não quer mais descer.",
-      "inspiracao": "pipa"
+      "inspiracao": "pipa",
+      "anim": "voa"
     },
     "pipaventa": {
       "nome": "Pipaventa",
@@ -2926,7 +3052,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Faz manobras no ar que nenhum pássaro consegue copiar.",
-      "inspiracao": "pipa"
+      "inspiracao": "pipa",
+      "anim": "voa"
     },
     "rabiolorde": {
       "nome": "Rabiolorde",
@@ -2948,7 +3075,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Senhor dos céus de festa: sua rabiola em chamas corta o vento.",
-      "inspiracao": "pipa"
+      "inspiracao": "pipa",
+      "anim": "voa"
     },
     "ruinim": {
       "nome": "Ruinim",
@@ -2975,7 +3103,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Uma pedra de templo esquecido que começou a andar.",
-      "inspiracao": "ruína antiga"
+      "inspiracao": "ruína antiga",
+      "anim": "anda"
     },
     "templodraco": {
       "nome": "Templodraco",
@@ -2997,7 +3126,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Carrega nas costas o último templo dos magos antigos.",
-      "inspiracao": "ruína antiga"
+      "inspiracao": "ruína antiga",
+      "anim": "pesado"
     },
     "umbralim": {
       "nome": "Umbralim",
@@ -3024,7 +3154,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Nasceu num ritual da Ordem do Eclipse, mas tem medo do escuro.",
-      "inspiracao": "sombra"
+      "inspiracao": "sombra",
+      "anim": "anda"
     },
     "penumbral": {
       "nome": "Penumbral",
@@ -3052,7 +3183,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "Some na sombra de qualquer um e aparece atrás dele.",
-      "inspiracao": "sombra"
+      "inspiracao": "sombra",
+      "anim": "voa"
     },
     "eclipsar": {
       "nome": "Eclipsar",
@@ -3074,7 +3206,8 @@
       "classe": "dragao",
       "sexo": "unico",
       "descricao": "A arma viva da Ordem do Eclipse; se for capturado, pode escolher outro caminho.",
-      "inspiracao": "sombra"
+      "inspiracao": "sombra",
+      "anim": "voa"
     },
     "cronocasco": {
       "nome": "Cronocasco",
@@ -3096,7 +3229,8 @@
       "sexo": "unico",
       "descricao": "Lendária: dizem que o tempo anda mais devagar perto dele.",
       "inspiracao": "jabuti-ampulheta",
-      "nivel_minimo_jogador": 50
+      "nivel_minimo_jogador": 50,
+      "anim": "pesado"
     },
     "constelobo": {
       "nome": "Constelobo",
@@ -3118,7 +3252,8 @@
       "sexo": "unico",
       "descricao": "Lendária: só aparece nas noites mais limpas; cada uiva acende uma estrela.",
       "inspiracao": "lobo-guará",
-      "nivel_minimo_jogador": 50
+      "nivel_minimo_jogador": 50,
+      "anim": "anda"
     },
     "boitarel": {
       "nome": "Boitarel",
@@ -3140,7 +3275,8 @@
       "sexo": "unico",
       "descricao": "Lendária: guardiã das matas; queima só quem ateia fogo na floresta.",
       "inspiracao": "boitatá (folclore)",
-      "nivel_minimo_jogador": 50
+      "nivel_minimo_jogador": 50,
+      "anim": "voa"
     },
     "infinarco": {
       "nome": "Infinarco",
@@ -3161,7 +3297,8 @@
       "altura_m": 2.28,
       "sexo": "unico",
       "descricao": "Lendária: o selo vivo que um dia prendeu os sete reinos num só; carrega um orbe de cada reino.",
-      "nivel_minimo_jogador": 50
+      "nivel_minimo_jogador": 50,
+      "anim": "voa"
     },
     "grimorix": {
       "nome": "Grimórix",
@@ -3185,7 +3322,8 @@
       "unico_por_save": true,
       "na_natureza": false,
       "troca": false,
-      "filhote": false
+      "filhote": false,
+      "anim": "voa"
     }
   },
   "golpes": {
