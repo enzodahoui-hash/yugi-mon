@@ -1,0 +1,67 @@
+# Fase L: mais variedade, tipo Metal e Mapa de Rastreio
+
+Pedido do dono (14/12). Vem depois da Fase K ([exploracao-e-colecao.md](exploracao-e-colecao.md)).
+Nomes e visuais originais. Ferramentas de conferência: `ferramentas/gerar_tabela_habitats.py` (quem aparece onde)
+e `ferramentas/gerar_tabela_especies.py` (força de cada espécie): regerar as duas páginas no fim.
+
+---
+
+## L1. Classes especiais em todos os reinos
+
+Hoje: dragão em 3% dos encontros de qualquer zona; lutador só nas zonas de pedra e terra (2,5%); insetos só nas
+listas de algumas zonas. Passa a ser:
+| Classe | Onde | Chance por encontro |
+|---|---|---|
+| Dragão (1ª forma) | toda zona de todos os reinos | 3% (como hoje) |
+| Lutador (formas não finais) | toda zona de todos os reinos | 2,5% (tirar a limitação `lutador_mapas`/`lutador_zonas_com`) |
+| Inseto (não evoluem) | toda zona de todos os reinos | 3% (novo `chance_inseto` em `progressao.json`) |
+| Autômato (tipo Metal, L3) | toda zona de todos os reinos | 3% (novo `chance_automato`) |
+Dentro de cada sorteio especial, preferir a espécie do elemento do reino (peso ×3), sem proibir as outras.
+
+## L2. Mais espécies por zona
+
+Hoje cada reino tem 15 a 21 espécies em 4 zonas (o Reino de Ozne, só 8). Meta:
+- **8 a 12 espécies por zona** e **25+ por reino**; o Reino de Ozne com pelo menos 15 (mistura dos 7 elementos, só
+  comuns e incomuns, por ser o começo).
+- Usar todas as linhas que já têm arte e ainda não aparecem: cada 1ª forma deve aparecer em pelo menos 2 zonas do
+  reino do seu elemento e em 1 zona de outro reino que combine (ex.: água no pântano, pedra no fogo).
+- Formas do meio podem aparecer raras (peso da raridade) em zonas mais altas; formas finais raras não aparecem
+  na natureza abaixo do nível 30 (`nivel_minimo_jogador`).
+- Editar no gerador dos mapas (`ferramentas/gerar_mapa*.py`), nunca no JSON.
+
+## L3. Tipo Metal (8º elemento)
+
+Fichas prontas em `docs/arte/metal-novos.json` (10 linhas, 1 evolução cada, sexo único, classe `automato`).
+As artes chegam pelo dono (pedidos em `docs/arte/metal-novos.md`); enquanto não chegarem, **não** cadastrar a
+espécie (sem arte, sem espécie).
+- **Tabela de tipos (proposta, o dono aprova):** Metal é forte contra **Neve** e **Pedra**; **Fogo** e **Água**
+  são fortes contra Metal (o fogo derrete, a água enferruja). Metal resiste a Vento e Floresta (×0,5 do golpe deles).
+  Ajustar `elementos.json` (cor do Metal: `#9aa4b5`) e tudo que lista os 7 elementos fixos no código
+  (`tema.gd`, `acoes_interior.gd` etc.) sem dar escola nem reino ao Metal.
+- Golpes: 6 golpes de Metal (2 fracos, 2 médios, 1 forte, 1 de apoio que sobe DEF), nomes originais
+  (ex.: Engrenagem Giratória, Rebite, Martelo de Vapor, Laser de Runa, Blindagem, Sobrecarga).
+- Carta nova: "Óleo Arcano" (cura e +DEF para Metal).
+- Atributos base: 1ª forma soma ~280; forma final rara ~410; épicas (Armadurão, Arcatron) ~425. DEF alta, VEL baixa.
+- Onde aparecem: cada autômato com elemento aparece no reino desse elemento; os de Metal puro (Latinho, Elmito) e o
+  Orbitom aparecem no Reino de Ozne (Ruínas Antigas) e na Mina profunda. Mais a regra de L1 (3% em toda zona).
+- Evolução por nível (20 a 28) e pedra: nova **Pedra de Engrenagem**.
+
+## L4. Mapa de Rastreio (nível 30)
+
+Desbloqueia no **nível 30** do mago (aviso e entrega pela Diretora Ilvara). Ferramenta para completar missões:
+- Botão no menu: **Rastreio**. Abre um mapa-múndi com os 8 reinos e as zonas.
+- Lista de espécies **já vistas** no Bestiário (as nunca vistas aparecem como "???"), com busca e filtros por
+  elemento, raridade, classe e "pedidas por missão" (destaca as espécies que alguma missão ativa pede).
+- Ao escolher uma espécie: as zonas onde ela aparece **acendem** no mapa com a chance de cada uma
+  (usar a mesma conta de `campanha.gd`), a melhor zona primeiro. Classes especiais (L1) dizem "qualquer zona, X%".
+- Botão **Ir para lá**: usa a viagem que já existe até o reino e coloca o mago na entrada da zona, com uma seta
+  no HUD apontando para ela. Custa 1 **Bússola de Rastreio** (item novo: missões, loja, totens raros) ou é grátis
+  se o reino já foi visitado nas últimas 24 h (decidir e anotar no ROADMAP).
+- **Isca de espécie** (opcional, se der tempo): depois de chegar, por 10 min a espécie rastreada tem peso ×5 nos
+  encontros daquela zona. Lendárias e cintilantes não são afetadas.
+- Teste novo `teste_rastreio` (desbloqueio no 30, zonas certas para 3 espécies, viagem até a zona).
+
+## Ordem sugerida
+L1 → L2 → L4 → L3 (L3 depende das artes do Metal).
+Rodar a simulação de encontros antes e depois (quantas espécies diferentes em 100 encontros por reino) e anotar.
+Relatório no fim deste arquivo.

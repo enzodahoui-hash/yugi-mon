@@ -1,0 +1,371 @@
+{
+ "_comentario": "Fichas das 10 linhas do tipo Metal, para cadastrar em especies.json (Fase L).",
+ "especies": {
+  "latinho": {
+   "nome": "Latinho",
+   "elementos": [
+    "metal"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "cachorro",
+   "descricao": "Late com som de chaleira e abana o rabo de mola.",
+   "estagio": 1,
+   "linha": [
+    "latinho",
+    "mastiferio"
+   ],
+   "classe": "automato",
+   "papel": "robô cachorro leal, o melhor amigo de um mago-inventor",
+   "sexo": "unico",
+   "evolui_para": "mastiferio"
+  },
+  "mastiferio": {
+   "nome": "Mastifério",
+   "elementos": [
+    "metal"
+   ],
+   "raridade": "rara",
+   "inspiracao": "cachorro",
+   "descricao": "Guarda a oficina do dono sem dormir; nunca abandona quem o consertou.",
+   "estagio": 2,
+   "linha": [
+    "latinho",
+    "mastiferio"
+   ],
+   "classe": "automato",
+   "papel": "robô cachorro leal, o melhor amigo de um mago-inventor",
+   "sexo": "unico"
+  },
+  "zumbolt": {
+   "nome": "Zumbolt",
+   "elementos": [
+    "metal",
+    "floresta"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "besouro",
+   "descricao": "Zumbe como um relógio; poliniza flores de metal da oficina.",
+   "estagio": 1,
+   "linha": [
+    "zumbolt",
+    "besouraco"
+   ],
+   "classe": "automato",
+   "papel": "robô inseto que voa zumbindo e trabalha na floresta",
+   "sexo": "unico",
+   "evolui_para": "besouraco"
+  },
+  "besouraco": {
+   "nome": "Besouraço",
+   "elementos": [
+    "metal",
+    "floresta"
+   ],
+   "raridade": "rara",
+   "inspiracao": "besouro",
+   "descricao": "Empurra árvores caídas para fora da trilha; a lenda diz que nasceu de um machado mágico.",
+   "estagio": 2,
+   "linha": [
+    "zumbolt",
+    "besouraco"
+   ],
+   "classe": "automato",
+   "papel": "robô inseto que voa zumbindo e trabalha na floresta",
+   "sexo": "unico"
+  },
+  "elmito": {
+   "nome": "Elmito",
+   "elementos": [
+    "metal"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "armadura de cavaleiro",
+   "descricao": "Um elmo que se cansou de ficar parado na parede do castelo.",
+   "estagio": 1,
+   "linha": [
+    "elmito",
+    "armadurao"
+   ],
+   "classe": "automato",
+   "papel": "armadura vazia que ganhou vida, o metal mais puro",
+   "sexo": "unico",
+   "evolui_para": "armadurao"
+  },
+  "armadurao": {
+   "nome": "Armadurão",
+   "elementos": [
+    "metal"
+   ],
+   "raridade": "epica",
+   "inspiracao": "armadura de cavaleiro",
+   "descricao": "Guarda os portões das escolas; só se curva diante de um mago de coração justo.",
+   "estagio": 2,
+   "linha": [
+    "elmito",
+    "armadurao"
+   ],
+   "classe": "automato",
+   "papel": "armadura vazia que ganhou vida, o metal mais puro",
+   "sexo": "unico"
+  },
+  "caldeirim": {
+   "nome": "Caldeirim",
+   "elementos": [
+    "metal",
+    "fogo"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "locomotiva e touro",
+   "descricao": "Solta vapor quando fica feliz; o forno da barriga nunca apaga.",
+   "estagio": 1,
+   "linha": [
+    "caldeirim",
+    "locomotouro"
+   ],
+   "classe": "automato",
+   "papel": "robô a vapor que esquenta como uma fornalha",
+   "sexo": "unico",
+   "evolui_para": "locomotouro"
+  },
+  "locomotouro": {
+   "nome": "Locomotouro",
+   "elementos": [
+    "metal",
+    "fogo"
+   ],
+   "raridade": "rara",
+   "inspiracao": "locomotiva e touro",
+   "descricao": "Quando corre, parece um trem desgovernado cuspindo fogo.",
+   "estagio": 2,
+   "linha": [
+    "caldeirim",
+    "locomotouro"
+   ],
+   "classe": "automato",
+   "papel": "robô a vapor que esquenta como uma fornalha",
+   "sexo": "unico"
+  },
+  "escafim": {
+   "nome": "Escafim",
+   "elementos": [
+    "metal",
+    "agua"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "escafandro e baleia",
+   "descricao": "Explora naufrágios atrás de engrenagens perdidas.",
+   "estagio": 1,
+   "linha": [
+    "escafim",
+    "escafandrao"
+   ],
+   "classe": "automato",
+   "papel": "robô mergulhador das profundezas",
+   "sexo": "unico",
+   "evolui_para": "escafandrao"
+  },
+  "escafandrao": {
+   "nome": "Escafandrão",
+   "elementos": [
+    "metal",
+    "agua"
+   ],
+   "raridade": "rara",
+   "inspiracao": "escafandro e baleia",
+   "descricao": "Leva magos pelo fundo do mar dentro da barriga de metal.",
+   "estagio": 2,
+   "linha": [
+    "escafim",
+    "escafandrao"
+   ],
+   "classe": "automato",
+   "papel": "robô mergulhador das profundezas",
+   "sexo": "unico"
+  },
+  "helicim": {
+   "nome": "Helicim",
+   "elementos": [
+    "metal",
+    "vento"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "hélice e condor",
+   "descricao": "Voa girando a hélice da cabeça; às vezes fica tonto.",
+   "estagio": 1,
+   "linha": [
+    "helicim",
+    "girocondor"
+   ],
+   "classe": "automato",
+   "papel": "robô voador movido a hélices",
+   "sexo": "unico",
+   "evolui_para": "girocondor"
+  },
+  "girocondor": {
+   "nome": "Girocondor",
+   "elementos": [
+    "metal",
+    "vento"
+   ],
+   "raridade": "rara",
+   "inspiracao": "hélice e condor",
+   "descricao": "Patrulha os céus de Aerília; o vento das hélices derruba pipas a quilômetros.",
+   "estagio": 2,
+   "linha": [
+    "helicim",
+    "girocondor"
+   ],
+   "classe": "automato",
+   "papel": "robô voador movido a hélices",
+   "sexo": "unico"
+  },
+  "patinox": {
+   "nome": "Patinox",
+   "elementos": [
+    "metal",
+    "neve"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "pinguim e trenó",
+   "descricao": "Patina no gelo melhor que qualquer pinguim de verdade.",
+   "estagio": 1,
+   "linha": [
+    "patinox",
+    "glaciatanque"
+   ],
+   "classe": "automato",
+   "papel": "robô do gelo que desliza e abre caminho na neve",
+   "sexo": "unico",
+   "evolui_para": "glaciatanque"
+  },
+  "glaciatanque": {
+   "nome": "Glaciatanque",
+   "elementos": [
+    "metal",
+    "neve"
+   ],
+   "raridade": "rara",
+   "inspiracao": "pinguim e trenó",
+   "descricao": "Abre as estradas de Nevália depois das nevascas.",
+   "estagio": 2,
+   "linha": [
+    "patinox",
+    "glaciatanque"
+   ],
+   "classe": "automato",
+   "papel": "robô do gelo que desliza e abre caminho na neve",
+   "sexo": "unico"
+  },
+  "ferrugim": {
+   "nome": "Ferrugim",
+   "elementos": [
+    "metal",
+    "pantano"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "caracol",
+   "descricao": "Ninguém sabe se é ferrugem ou lodo; ele gosta dos dois.",
+   "estagio": 1,
+   "linha": [
+    "ferrugim",
+    "caracolosso"
+   ],
+   "classe": "automato",
+   "papel": "robô enferrujado do pântano, lento e resistente",
+   "sexo": "unico",
+   "evolui_para": "caracolosso"
+  },
+  "caracolosso": {
+   "nome": "Caracolosso",
+   "elementos": [
+    "metal",
+    "pantano"
+   ],
+   "raridade": "rara",
+   "inspiracao": "caracol",
+   "descricao": "Carrega uma oficina inteira nas costas e anda 1 metro por hora.",
+   "estagio": 2,
+   "linha": [
+    "ferrugim",
+    "caracolosso"
+   ],
+   "classe": "automato",
+   "papel": "robô enferrujado do pântano, lento e resistente",
+   "sexo": "unico"
+  },
+  "brocalim": {
+   "nome": "Brocalim",
+   "elementos": [
+    "metal",
+    "pedra"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "toupeira e broca",
+   "descricao": "Cava túneis tão rápido que os mineiros o seguem para achar Aço Negro.",
+   "estagio": 1,
+   "linha": [
+    "brocalim",
+    "escavatoupa"
+   ],
+   "classe": "automato",
+   "papel": "robô escavador das minas",
+   "sexo": "unico",
+   "evolui_para": "escavatoupa"
+  },
+  "escavatoupa": {
+   "nome": "Escavatoupa",
+   "elementos": [
+    "metal",
+    "pedra"
+   ],
+   "raridade": "rara",
+   "inspiracao": "toupeira e broca",
+   "descricao": "Abre minas inteiras numa noite; adora cristais brilhantes.",
+   "estagio": 2,
+   "linha": [
+    "brocalim",
+    "escavatoupa"
+   ],
+   "classe": "automato",
+   "papel": "robô escavador das minas",
+   "sexo": "unico"
+  },
+  "orbitom": {
+   "nome": "Orbitom",
+   "elementos": [
+    "metal",
+    "neutro"
+   ],
+   "raridade": "rara",
+   "inspiracao": "núcleo de runa",
+   "descricao": "Ozne construiu os primeiros para vigiar a biblioteca; alguns fugiram.",
+   "estagio": 1,
+   "linha": [
+    "orbitom",
+    "arcatron"
+   ],
+   "classe": "automato",
+   "papel": "autômato antigo do laboratório de Ozne",
+   "sexo": "unico",
+   "evolui_para": "arcatron"
+  },
+  "arcatron": {
+   "nome": "Arcatron",
+   "elementos": [
+    "metal",
+    "neutro"
+   ],
+   "raridade": "epica",
+   "inspiracao": "núcleo de runa",
+   "descricao": "Guarda os segredos do laboratório de Ozne; dizem que se lembra de quem o criou.",
+   "estagio": 2,
+   "linha": [
+    "orbitom",
+    "arcatron"
+   ],
+   "classe": "automato",
+   "papel": "autômato antigo do laboratório de Ozne",
+   "sexo": "unico"
+  }
+ }
+}
