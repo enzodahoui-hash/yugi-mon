@@ -14,7 +14,7 @@ para quem só quer colecionar, progresso mesmo com o jogo fechado e uma tela de 
   o disco **gira** (animação curta: o disco gira, solta brilho e os ícones dos itens saltam para fora).
 - **Muitos**: 8 a 12 por capital/reino, mais nas trilhas e perto das escolas. Ninguém deve andar 20 s sem
   achar um. Coloque pelos geradores de mapa (letra nova na grade, ex.: `T`), não editando os JSON.
-- **Recarga**: 5 minutos de tempo real por totem (igual aos arbustos: `jogador.mundo.totens[chave] = hora`).
+- **Recarga**: 3 minutos de tempo real por totem (igual aos arbustos: `jogador.mundo.totens[chave] = hora`).
   Totem usado fica com o disco apagado (roxo escuro); pronto, fica azul brilhante.
 - **Drop** (3 a 6 itens por giro, tabela em `data/totens.json` para dar para ajustar):
   | Item | Chance por item | Quantidade |
