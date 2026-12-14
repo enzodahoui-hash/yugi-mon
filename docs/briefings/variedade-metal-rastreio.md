@@ -92,3 +92,27 @@ Golpe da Teiarca, pronto para `golpes.json` (o dono pediu: teia + veneno por rod
 ```
 Se "enraizado" não bastar para "não foge", criar o estado `teia` (ícone 🕸, "Preso na teia: não troca, não foge, −50% de velocidade").
 
+## L6. Forma evoluída é mais rara e mais difícil de capturar (pedido do dono, 14/12)
+"Pegar uma 2ª evolução tem que ser mais difícil que pegar a primeira; a 3ª, se existir, ainda mais."
+
+Hoje a dificuldade vem só da raridade (`cartas.json → captura_base`: comum 0,55, incomum 0,42, rara 0,30,
+épica 0,18). Na maioria das linhas normais isso já acompanha o estágio, mas há furos: dragões do estágio 1 e 2
+são todos "rara", lutadores do estágio 2 são "rara" ou "épica", e 5 formas do estágio 2 são "rara" como as do 3.
+
+Regra nova, **por estágio da linha** (independente da raridade, que continua valendo):
+
+| Estágio | Chance de captura | Peso no sorteio do encontro | Nível mínimo do jogador para aparecer na natureza |
+|---|---|---|---|
+| 1ª forma (ou espécie sem evolução) | × 1,0 | × 1,0 | — |
+| 2ª forma | × 0,70 | × 0,45 | 15 |
+| 3ª forma | × 0,45 | × 0,15 | 30 |
+
+- O estágio é calculado pela cadeia `evolucao.para` (quem evolui para quem); guarde em cache em `Dados`.
+- Valores em `data/captura.json` (`mult_estagio`) e `data/progressao.json → encontros` (`peso_estagio`,
+  `nivel_min_estagio`), para o dono ajustar.
+- Lendárias, raids, a Vela do Laço (K4) e o Selo de Aprisionamento não mudam (a Vela usa a mesma chance do
+  encontro normal, já com o multiplicador do estágio).
+- A forma evoluída selvagem continua dando mais XP e o bônus de "primeira captura da espécie" (K6).
+- Teste: 1.000 sorteios numa zona com as 3 formas de uma linha → a 1ª aparece bem mais que a 2ª, que aparece
+  bem mais que a 3ª; chance de captura com o mesmo selo cai nos três estágios. Mostre os números ao dono.
+
