@@ -203,4 +203,21 @@ Converta com `misticos personagem mapa-auto <imagem> morador_<reino> --linhas=4`
   **casas dos níveis seguintes** na tela de ampliar (sombra da próxima casa com o requisito).
 - As galerias de teste (prints) continuam mostrando tudo revelado, com uma opção só para o teste.
 
+### 14/12: artes que já chegaram (convertidas e no repositório)
+- **Casas novas dos 7 reinos:** `arte/mapa/casa_<reino>_6..11` (Fogo: `casa_fogo_3..8`), 64x64 como as antigas.
+  O gerador `gerar_mapas_reinos.py` já pega todas as `casa_<reino>_*`, e os mapas foram regerados: cada capital
+  sorteia entre 9 a 12 desenhos em vez de 3 a 6. O traçado ainda é o mesmo (M1 continua por fazer).
+- **Casa do jogador por fora:** `arte/mapa/casa_jogador_1..5.png` (64x80, 80x80, 128x96, 96x112, 112x144, com a
+  mesma escala: a porta tem o mesmo tamanho em todas). O nível 3 ainda tem uma etiqueta do Flow
+  ("Wooden house with garden") desenhada em cima; o dono vai baixar de novo sem a seleção.
+- **Casa por dentro:** `arte/interiores/int_casa_1` (12x9 tiles), `int_casa_2` (17x12), `int_casa_3` (23x14),
+  `int_casa_5` (29x16). **Falta a do nível 4** (sobrado). Os tamanhos seguem a proporção da arte (o mapa de cada
+  nível deve usar esses tamanhos).
+- **Baús:** ícones `arte/itens/bau_madeira|bau_reforcado|bau_arcano.png` (128 px) e objetos do mapa
+  `arte/mapa/obj_int_casa_bau_*.png` (24x24).
+- **Moradores:** `arte/mapa/morador_<reino>_1..6.png`, 42 folhas no formato dos NPCs (96x192: 3 colunas x 4 linhas,
+  baixo, esquerda, direita, cima). As folhas trazem só uma pose por direção, então as 3 colunas são iguais: o
+  NPC anda sem balançar as pernas. Para dar vida, use um leve sobe e desce no passo. Ordem de cada reino, igual
+  à tabela E acima (1 = primeiro da lista).
+
 (espaço para os próximos detalhes que o dono mandar)

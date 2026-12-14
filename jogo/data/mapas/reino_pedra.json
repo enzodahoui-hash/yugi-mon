@@ -14,10 +14,16 @@
  "casas": [
   "casa_pedra_0",
   "casa_pedra_1",
+  "casa_pedra_10",
+  "casa_pedra_11",
   "casa_pedra_2",
   "casa_pedra_3",
   "casa_pedra_4",
-  "casa_pedra_5"
+  "casa_pedra_5",
+  "casa_pedra_6",
+  "casa_pedra_7",
+  "casa_pedra_8",
+  "casa_pedra_9"
  ],
  "sprites": {
   "T": [

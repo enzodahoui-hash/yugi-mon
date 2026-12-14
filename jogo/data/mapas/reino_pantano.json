@@ -14,10 +14,16 @@
  "casas": [
   "casa_pantano_0",
   "casa_pantano_1",
+  "casa_pantano_10",
+  "casa_pantano_11",
   "casa_pantano_2",
   "casa_pantano_3",
   "casa_pantano_4",
-  "casa_pantano_5"
+  "casa_pantano_5",
+  "casa_pantano_6",
+  "casa_pantano_7",
+  "casa_pantano_8",
+  "casa_pantano_9"
  ],
  "sprites": {
   "T": [

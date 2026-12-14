@@ -14,10 +14,16 @@
  "casas": [
   "casa_neve_0",
   "casa_neve_1",
+  "casa_neve_10",
+  "casa_neve_11",
   "casa_neve_2",
   "casa_neve_3",
   "casa_neve_4",
-  "casa_neve_5"
+  "casa_neve_5",
+  "casa_neve_6",
+  "casa_neve_7",
+  "casa_neve_8",
+  "casa_neve_9"
  ],
  "sprites": {
   "T": [

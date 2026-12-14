@@ -14,10 +14,16 @@
  "casas": [
   "casa_floresta_0",
   "casa_floresta_1",
+  "casa_floresta_10",
+  "casa_floresta_11",
   "casa_floresta_2",
   "casa_floresta_3",
   "casa_floresta_4",
-  "casa_floresta_5"
+  "casa_floresta_5",
+  "casa_floresta_6",
+  "casa_floresta_7",
+  "casa_floresta_8",
+  "casa_floresta_9"
  ],
  "sprites": {
   "T": [
