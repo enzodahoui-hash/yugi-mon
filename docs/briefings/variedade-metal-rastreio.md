@@ -32,8 +32,7 @@ Hoje cada reino tem 15 a 21 espécies em 4 zonas (o Reino de Ozne, só 8). Meta:
 ## L3. Tipo Metal (8º elemento)
 
 Fichas prontas em `docs/arte/metal-novos.json` (10 linhas, 1 evolução cada, sexo único, classe `automato`).
-As artes chegam pelo dono (pedidos em `docs/arte/metal-novos.md`); enquanto não chegarem, **não** cadastrar a
-espécie (sem arte, sem espécie).
+**As 20 artes já chegaram** (14/12) em `jogo/arte/criaturas/<id>.png`: pode cadastrar as 20 espécies. No desenho final, algumas 1ªs formas viraram robozinhos com um companheiro (o Orbitom é um robô com a esfera de runas flutuando ao lado; o Ferrugim leva um caracol nas costas; o Escafim, um mini-submarino; o Caldeirim é um robozinho com fornalha na barriga): ajustar a `descricao` das fichas a isso.
 - **Tabela de tipos (proposta, o dono aprova):** Metal é forte contra **Neve** e **Pedra**; **Fogo** e **Água**
   são fortes contra Metal (o fogo derrete, a água enferruja). Metal resiste a Vento e Floresta (×0,5 do golpe deles).
   Ajustar `elementos.json` (cor do Metal: `#9aa4b5`) e tudo que lista os 7 elementos fixos no código
