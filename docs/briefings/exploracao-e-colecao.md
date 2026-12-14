@@ -100,8 +100,21 @@ baixo, com a mochila ao lado.
   descartar.
 - Tudo com os ícones de `arte/itens/`. Visual do Tema (cards arredondados), legível em 1280x720.
 
+## K9. Mago até o nível 80
+
+Decisão do dono: o personagem vai até o **nível 80** (hoje `mago.nivel_max` é 60). A curva continua
+`100 × nível^1,5` (de 49 para 50 são 34.300 XP; de 79 para 80, 70.217; total até o 80 ≈ 2,25 milhões).
+- `data/progressao.json`: `mago.nivel_max` = 80.
+- Novas classes depois do Arquimago (50): **Grão-Mago** no 65 (deck 22) e **Lenda Arcana** no 80 (deck 25),
+  com título e moldura no perfil.
+- Cada nível depois do 50 continua dando 1 ponto de atributo. Recompensa simbólica a cada 5 níveis
+  (Selos de Ouro, Chá do Estudo, Vela do Laço, Essência Arcana).
+- Os Místicos continuam com nível máximo 50 (não mudar sem o dono pedir). Encontros, raids e a revanche de Ozne
+  que usam o nível do mago devem ser limitados a 50 para não passar do teto das criaturas.
+- Rodar a simulação de progressão: quanto tempo de jogo até o 50 e até o 80 com o XP da K6, e anotar no ROADMAP.
+
 ## Ordem sugerida
-K2 → K1 → K3 → K6 → K5 → K4 → K8 → K7. Testes novos: `teste_totens`, `teste_expedicao` e prints da coleção.
+K2 → K1 → K3 → K6 → K9 → K5 → K4 → K8 → K7. Testes novos: `teste_totens`, `teste_expedicao` e prints da coleção.
 Ao terminar, relatório no fim deste arquivo.
 
 ---
