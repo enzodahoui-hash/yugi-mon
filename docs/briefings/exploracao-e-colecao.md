@@ -26,7 +26,7 @@ para quem só quer colecionar, progresso mesmo com o jogo fechado e uma tela de 
   | Essência de Retorno | média | 1 |
   | Frutas (Jabuticaba, Pitanga, Cajá) | baixa | 1 |
   | Envelope de Carta | rara | 1 |
-- Totem dá **XP de mago** pequeno (10) por giro, e um bônus no **1º giro do dia** (+50).
+- Totem dá **25 de XP de mago** por giro, e um bônus no **1º giro do dia** (+50).
 - Contador no Diário: "Totens girados".
 
 ## K2. Itens abundantes
@@ -71,7 +71,7 @@ Hoje o mago só ganha XP em batalha, missão e escola. Passa a ganhar também:
 | 1ª captura de uma espécie | +500 |
 | Evoluir um Místico | 500 (1ª evolução da espécie: +1000) |
 | Capturar cintilante | +500 |
-| Girar totem | 10 (1º do dia +50) |
+| Girar totem | 25 (1º do dia +50) |
 Valores em `data/progressao.json`, num bloco `xp_colecao`. Rodar a simulação de progressão
 antes e depois e anotar no ROADMAP em quanto tempo se chega ao nível 30 e 50.
 
