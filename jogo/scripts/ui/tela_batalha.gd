@@ -1701,6 +1701,8 @@ func _process(_dt: float) -> void:
 	if batalha and arte_jog and arte_ini:  # J1: contorno do elemento com buff ou golpe carregando
 		arte_jog.brilho = 1.0 if ArteCriatura.deve_brilhar(batalha.mistico_ativo()) else 0.0
 		arte_ini.brilho = 1.0 if ArteCriatura.deve_brilhar(batalha.inimigo) else 0.0
+		arte_jog.elevar = move_toward(arte_jog.elevar, 110.0 if Batalha.no_ar(batalha.mistico_ativo()) else 0.0, get_process_delta_time() * 420.0)
+		arte_ini.elevar = move_toward(arte_ini.elevar, 110.0 if Batalha.no_ar(batalha.inimigo) else 0.0, get_process_delta_time() * 420.0)
 
 
 ## Carta grande ao passar o mouse sobre a carta pequena.

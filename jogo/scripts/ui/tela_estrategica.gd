@@ -63,6 +63,13 @@ var _velocidade := 1.0
 var _t := 0.0
 
 var fundo: TextureRect
+## J3: câmera (palco), paralaxe e marcas que acompanham as criaturas.
+var palco: Control
+var camada_marcas: Control
+var camada_frente: Control
+var _cam_tw: Tween
+const FUNDO_TAM := Vector2(1400, 788)
+const FUNDO_POS := Vector2(-60, -34)
 var camada_chao: Control
 var camada_criaturas: Control
 var camada_fx: Control
@@ -159,9 +166,12 @@ func _process(dt: float) -> void:
 			_medidor_vis[lado] = move_toward(_medidor_vis[lado], alvo, dt * 120.0)
 			(_barras_medidor[lado] as Control).queue_redraw()
 	_atualizar_clima(dt)
+	_paralaxe()
 	if batalha:  # J1: contorno do elemento com buff, golpe carregando ou Medidor cheio
 		for m in _arte:
-			(_arte[m] as ArteCriatura).brilho = 1.0 if ArteCriatura.deve_brilhar(m, int(batalha.medidor[batalha._eh_ini(m)]) >= 100) else 0.0
+			var am := _arte[m] as ArteCriatura
+			am.brilho = 1.0 if ArteCriatura.deve_brilhar(m, int(batalha.medidor[batalha._eh_ini(m)]) >= 100) else 0.0
+			am.elevar = move_toward(am.elevar, 90.0 if Batalha.no_ar(m) else 0.0, dt * 360.0)
 	for m in _barra:
 		var a: Control = _arte[m]
 		var bar: Control = _barra[m]
@@ -181,32 +191,52 @@ func _montar() -> void:
 	fundo.texture = load(p)
 	fundo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	fundo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	fundo.size = Vector2(1280, 720)
+	# J3: o fundo é maior que a tela para a paralaxe não mostrar a borda
+	fundo.size = FUNDO_TAM
+	fundo.position = FUNDO_POS
+	fundo.pivot_offset = FUNDO_TAM / 2
 	fundo.modulate = Color(0.42, 0.4, 0.52)  # escuro e com profundidade, para os efeitos brilharem
-	add_child(fundo)
+	# J3: o palco é o que a câmera move; painel, topo e faixas ficam fora dele, parados
+	palco = Control.new()
+	palco.size = Vector2(1280, 720)
+	palco.pivot_offset = Vector2(640, 360)
+	palco.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(palco)
+	palco.add_child(fundo)
 	var veu := ColorRect.new()
-	veu.size = Vector2(1280, 720)
+	veu.size = FUNDO_TAM
+	veu.position = FUNDO_POS
 	veu.color = Color(0.02, 0.0, 0.08, 0.28)
 	veu.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(veu)
+	palco.add_child(veu)
 	camada_chao = Control.new()
 	camada_chao.size = Vector2(1280, 720)
 	camada_chao.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	camada_chao.draw.connect(_desenhar_chao)
-	add_child(camada_chao)
+	palco.add_child(camada_chao)
 	camada_criaturas = Control.new()
 	camada_criaturas.size = Vector2(1280, 720)
 	camada_criaturas.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(camada_criaturas)
+	palco.add_child(camada_criaturas)
 	camada_clima = Control.new()
 	camada_clima.size = Vector2(1280, 720)
 	camada_clima.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	camada_clima.draw.connect(_desenhar_clima)
-	add_child(camada_clima)
+	palco.add_child(camada_clima)
 	camada_fx = Control.new()
 	camada_fx.size = Vector2(1280, 720)
 	camada_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(camada_fx)
+	palco.add_child(camada_fx)
+	camada_marcas = Control.new()  # barras, números e rótulos que seguem as criaturas
+	camada_marcas.size = Vector2(1280, 720)
+	camada_marcas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	palco.add_child(camada_marcas)
+	camada_frente = Control.new()  # J3: névoa da frente, a camada de paralaxe mais rápida
+	camada_frente.size = FUNDO_TAM
+	camada_frente.position = FUNDO_POS
+	camada_frente.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	camada_frente.draw.connect(_desenhar_frente)
+	palco.add_child(camada_frente)
 	camada_ui = Control.new()
 	camada_ui.size = Vector2(1280, 720)
 	camada_ui.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -426,13 +456,23 @@ func _botao_redondo(t: String, acao: Callable) -> Button:
 
 ## Pé da criatura numa casa (lado esquerdo = jogador). Coluna 0 é a frente (perto do centro).
 func pos_casa(do_jogador: bool, c: Vector2i) -> Vector2:
-	var dx := 170.0 + c.x * 150.0 + (1 - c.y) * 72.0
-	var y := 312.0 + c.y * 100.0
+	return _pos_f(do_jogador, float(c.x), float(c.y))
+
+
+## J3: chão em perspectiva (trapézio). Linha de trás (y = 0) mais alta, menor e mais junta;
+## a da frente (y = 2) maior e mais aberta. Aceita frações para desenhar a grade do chão.
+func _pos_f(do_jogador: bool, fx: float, fy: float) -> Vector2:
+	var dx := (150.0 + fx * 168.0) * _esc_f(fy)
+	var y := 318.0 + fy * 96.0
 	return Vector2(640.0 - dx if do_jogador else 640.0 + dx, y)
 
 
+func _esc_f(fy: float) -> float:
+	return 0.82 + fy * 0.09
+
+
 func escala_casa(c: Vector2i) -> float:
-	return 0.72 + c.y * 0.12
+	return _esc_f(float(c.y))
 
 
 func _criar_criatura(m: Mistico) -> void:
@@ -447,7 +487,7 @@ func _criar_criatura(m: Mistico) -> void:
 	bar.size = Vector2(112, 42)
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bar.draw.connect(_desenhar_barra.bind(bar, m))
-	camada_ui.add_child(bar)
+	camada_marcas.add_child(bar)
 	_barra[m] = bar
 	_colocar(m, false)
 
@@ -507,6 +547,21 @@ func _desenhar_chao() -> void:
 	var alvos: Array = []
 	if _golpe_escolhido >= 0 and batalha.pode_agir():
 		alvos = batalha.alvos_validos(batalha.atual, _gid_escolhido())
+	# J3: grade do chão em trapézio (as linhas fogem para o fundo) e a luz de quem age
+	for jog in [true, false]:
+		var cor_g := Color(1, 1, 1, 0.07)
+		for k in 4:
+			var fy := k - 0.5
+			camada_chao.draw_line(_pos_f(jog, -0.5, fy), _pos_f(jog, 2.5, fy), cor_g, 1.5, true)
+			var fx := k - 0.5
+			camada_chao.draw_line(_pos_f(jog, fx, -0.5), _pos_f(jog, fx, 2.5), cor_g, 1.5, true)
+	if batalha.atual and batalha.casa.has(batalha.atual) and not _formacao and batalha.atual.hp > 0:
+		var pa := pos_casa(not batalha._eh_ini(batalha.atual), batalha.casa[batalha.atual])
+		var ce := Tema.cor_elemento(String(batalha.atual.elementos[0]))
+		var sa := escala_casa(batalha.casa[batalha.atual])
+		for i in 5:
+			var k := 1.0 - i / 5.0
+			_elipse_cheia(pa, Vector2(110, 34) * sa * (0.5 + k * 0.7), Color(ce, 0.05 + 0.03 * sin(_t * 3.0)))
 	for jog in [true, false]:
 		var lado: Array[Mistico] = time_jogador if jog else time_inimigo
 		for x in 3:
@@ -530,6 +585,14 @@ func _desenhar_chao() -> void:
 				for i in 6:
 					var ang := _t * 0.4 * (1 if jog else -1) + TAU * i / 6.0
 					camada_chao.draw_circle(p + Vector2(cos(ang) * r.x * 0.86, sin(ang) * r.y * 0.86), 2.5 * s, Color(cor, cor.a * 0.9))
+
+
+func _elipse_cheia(c: Vector2, r: Vector2, cor: Color) -> void:
+	var pts := PackedVector2Array()
+	for i in 32:
+		var ang := TAU * i / 32.0
+		pts.append(c + Vector2(cos(ang) * r.x, sin(ang) * r.y))
+	camada_chao.draw_colored_polygon(pts, cor)
 
 
 func _elipse(c: Vector2, r: Vector2, cor: Color, larg: float) -> void:
@@ -878,6 +941,11 @@ func _animar_dano(ev: Dictionary) -> void:
 	var volta := Vector2.ZERO
 	if a_atac and not seguinte:
 		volta = a_atac.position
+		# J3: a câmera chega perto; assinatura e golpe de lendária pedem mais zoom e um leve giro
+		if g.get("lendario", false) or g.get("assinatura", false):
+			_camera(_centro(atac).lerp(c_alvo, 0.35), 1.13, 0.025 * (1.0 if batalha._eh_ini(atac) else -1.0), 0.3)
+		else:
+			_camera(_centro(atac).lerp(c_alvo, 0.5), 1.045, 0.0, 0.3)
 		var corpo: bool = tipo in BatalhaEstrategica.TIPOS_CORPO or not completo
 		# J2: antecipação (encolhe para trás; gesto da classe) e disparo
 		await get_tree().create_timer(AnimAcao.antecipar(a_atac, atac, corpo)).timeout
@@ -913,6 +981,8 @@ func _animar_dano(ev: Dictionary) -> void:
 		EfeitosBatalha.impacto(camada_fx, c_alvo, el, (1.4 if forte else (0.8 if fraco else 1.1)) * (0.7 if seguinte else 1.0), _centro(atac) if atac else Vector2.ZERO)
 		EfeitosBatalha.luz(camada_fx, "anel", c_alvo, Color(Tema.cor_elemento(el).lightened(0.3), 0.9), 60, 360, 0.45, true, 3.0)
 	a_alvo.modulate = Color(3, 3, 3)
+	if completo and el != "":  # J3: a luz do elemento acende o chão sob o alvo
+		EfeitosBatalha.luz(camada_chao, "brilho", _pe(alvo), Color(Tema.cor_elemento(el), 0.55), 90, 300, 0.5, true, 0.0, 0.35)
 	AnimAcao.levar_dano(a_alvo, g.get("_critico", false), forte)
 	await get_tree().create_timer(0.18 if g.get("_critico", false) else 0.08).timeout  # crítico congela 0,1 s
 	_piscar(a_alvo, Tema.cor_elemento(el))
@@ -930,6 +1000,7 @@ func _animar_dano(ev: Dictionary) -> void:
 	if a_atac and not seguinte:
 		await get_tree().create_timer(0.12).timeout
 		var tw3 := create_tween()
+		_camera_volta()
 		AnimAcao.voltar(a_atac)
 		tw3.tween_property(a_atac, "position", volta, 0.26).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		_poeira(_pe(alvo) + Vector2(0, -4))
@@ -1076,6 +1147,7 @@ func _animar_convergencia(ev: Dictionary) -> void:
 			linhas.draw_line(a0, a0.lerp(a1, f), Color(cor.lightened(0.6), 0.95), 4.0, true)
 			linhas.draw_line(a0, a0.lerp(meio, f), Color(Color.WHITE, 0.7), 2.0, true))
 	camada_fx.add_child(linhas)
+	_camera(meio, 1.12, -0.03 if ev.ini else 0.03, 0.4)  # J3: a câmera entra na Convergência
 	var tw_l := create_tween().set_loops(40)
 	tw_l.tween_callback(linhas.queue_redraw).set_delay(0.03)
 	await get_tree().create_timer(0.75 if completo else 0.35).timeout
@@ -1127,6 +1199,7 @@ func _animar_convergencia(ev: Dictionary) -> void:
 	var twf := create_tween()
 	twf.tween_property(flash, "color:a", 0.0, 0.35)
 	twf.tween_callback(flash.queue_free)
+	_camera_volta()
 	_tremer(18.0)
 	await get_tree().create_timer(0.35).timeout
 	conv_no_pico = false
@@ -1320,7 +1393,7 @@ func _numero(m: Mistico, valor: int, cor: Color, tam: int, prefixo := "") -> voi
 	n.add_theme_constant_override("outline_size", 6)
 	n.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	n.position = _centro(m) + Vector2(-20, -70)
-	camada_ui.add_child(n)
+	camada_marcas.add_child(n)
 	var tw := create_tween().set_parallel()
 	n.scale = Vector2(0.5, 0.5)
 	tw.tween_property(n, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK)
@@ -1336,7 +1409,7 @@ func _rotulo(m: Mistico, txt: String, cor: Color) -> void:
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.size = Vector2(240, 30)
 	t.position = _centro(m) + Vector2(-120, -120)
-	camada_ui.add_child(t)
+	camada_marcas.add_child(t)
 	var tw := create_tween()
 	tw.tween_property(t, "position:y", t.position.y - 20, 0.7)
 	tw.parallel().tween_property(t, "modulate:a", 0.0, 0.3).set_delay(0.5)
@@ -1590,4 +1663,62 @@ func _veu_lendario() -> void:
 	tv.tween_interval(0.5)
 	tv.tween_property(veu, "color:a", 0.0, 0.3)
 	tv.tween_callback(veu.queue_free)
+
+
+# ================================================================ J3: câmera e paralaxe
+
+## Câmera de cinema: aproxima (zoom), gira de leve e puxa o foco para o meio, sem nunca mostrar a
+## borda do palco. Desligada com animações reduzidas ou efeitos simples.
+func _camera(foco: Vector2, zoom: float, giro := 0.0, dur := 0.35) -> void:
+	if palco == null or not Config.animacoes_completas() or not Config.efeitos_completos():
+		return
+	if _cam_tw and _cam_tw.is_valid():
+		_cam_tw.kill()
+	var c := Vector2(640, 360)
+	var pos := -(foco - c) * zoom * 0.5
+	var folga := Vector2(maxf(0.0, (zoom - 1.0) * 640.0 - absf(giro) * 400.0), maxf(0.0, (zoom - 1.0) * 360.0 - absf(giro) * 660.0))
+	pos = pos.clamp(-folga, folga)
+	_cam_tw = create_tween().set_parallel()
+	_cam_tw.tween_property(palco, "scale", Vector2(zoom, zoom), dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_cam_tw.tween_property(palco, "position", pos, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_cam_tw.tween_property(palco, "rotation", giro, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
+func _camera_volta(dur := 0.4) -> void:
+	if palco == null:
+		return
+	if _cam_tw and _cam_tw.is_valid():
+		_cam_tw.kill()
+	if palco.scale == Vector2.ONE and palco.position == Vector2.ZERO and palco.rotation == 0.0:
+		return
+	_cam_tw = create_tween().set_parallel()
+	_cam_tw.tween_property(palco, "scale", Vector2.ONE, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	_cam_tw.tween_property(palco, "position", Vector2.ZERO, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	_cam_tw.tween_property(palco, "rotation", 0.0, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+
+
+## Paralaxe: o fundo anda menos que o palco (e respira devagar); a névoa da frente anda mais.
+func _paralaxe() -> void:
+	if fundo == null or palco == null:
+		return
+	if not Config.animacoes_completas():
+		fundo.position = FUNDO_POS
+		fundo.scale = Vector2.ONE
+		camada_frente.position = FUNDO_POS
+		return
+	var z := palco.scale.x
+	var deriva := Vector2(sin(_t * 0.11) * 8.0, sin(_t * 0.07) * 4.0)
+	fundo.scale = Vector2.ONE * (1.0 - (z - 1.0) * 0.55)
+	fundo.position = FUNDO_POS - palco.position * 0.45 / z + deriva
+	camada_frente.position = FUNDO_POS + palco.position * 0.3 / z - deriva * 1.6
+
+
+## Névoa escura na frente, em faixas, embaixo e nos cantos: dá profundidade quando a câmera anda.
+func _desenhar_frente() -> void:
+	var f := camada_frente
+	for i in 7:
+		var x := 120.0 + i * 200.0 + sin(_t * 0.2 + i) * 30.0
+		f.draw_circle(Vector2(x, 790.0), 170.0, Color(0.02, 0.0, 0.06, 0.16))
+	f.draw_circle(Vector2(0, 790), 260.0, Color(0.02, 0.0, 0.06, 0.18))
+	f.draw_circle(Vector2(1400, 790), 260.0, Color(0.02, 0.0, 0.06, 0.18))
 

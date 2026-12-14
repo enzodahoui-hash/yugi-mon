@@ -38,6 +38,7 @@ func _initialize() -> void:
 	_estados()
 	_mecanicas()
 	_lendarias()
+	_voo()
 	if DisplayServer.get_name() != "headless":
 		await _prints()
 	print("GOLPES EXPANSAO %s" % ("OK" if falhas == 0 else "%d FALHAS" % falhas))
@@ -323,6 +324,33 @@ func _mecanicas() -> void:
 
 
 # ---------------------------------------------------------------- lendárias
+
+## Fase J: quem voa vem do campo "anim" (não mais do elemento Vento).
+func _voo() -> void:
+	# Terremoto: não acerta quem voa (Ventrilho), acerta quem é de Vento mas anda (Silvanteon)
+	var b := _batalha("jabutita", "ventrilho", 30)
+	var hp := b.inimigo.hp
+	b._usar_golpe(b.mistico_ativo(), b.inimigo, "terremoto", true)
+	_checar(b.inimigo.hp == hp, "Terremoto não acerta quem voa")
+	_checar(String(Dados.especies.silvanteon.get("anim")) != "voa" and "vento" in Dados.especies.silvanteon.elementos, "Silvanteon é de Vento e anda")
+	var b2 := _batalha("jabutita", "silvanteon", 30)
+	hp = b2.inimigo.hp
+	b2._usar_golpe(b2.mistico_ativo(), b2.inimigo, "terremoto", true)
+	_checar(b2.inimigo.hp < hp, "Terremoto acerta quem é de Vento mas não voa")
+	# Mergulho Celeste: sobe (nada o acerta, nem o Terremoto) e mergulha no turno seguinte
+	var g: Dictionary = Dados.golpes.mergulho_celeste
+	_checar(g.get("carga", false) and int(g.poder) == 115 and not g.has("recuo") and not g.has("classe"), "Mergulho Celeste do briefing (carga, 115, sem recuo, sem classe)")
+	var b3 := _batalha("ventrilho", "socalim", 30)
+	var v := b3.mistico_ativo()
+	b3._usar_golpe(v, b3.inimigo, "mergulho_celeste", true)
+	_checar(Batalha.no_ar(v), "Mergulho: sobe e fica no ar")
+	hp = v.hp
+	b3._usar_golpe(b3.inimigo, v, "investida", false)
+	_checar(v.hp == hp, "no ar: o golpe não alcança")
+	var hp_i := b3.inimigo.hp
+	b3._usar_golpe(v, b3.inimigo, "mergulho_celeste", true)
+	_checar(not Batalha.no_ar(v) and b3.inimigo.hp < hp_i, "mergulha no turno seguinte e acerta")
+
 
 func _lendarias() -> void:
 	# Sete Reinos: assume o elemento mais forte

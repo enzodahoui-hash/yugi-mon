@@ -198,9 +198,12 @@ func _usar_golpe(atac: Mistico, alvo: Mistico, gid: String, do_jogador: bool) ->
 	var g: Dictionary = Dados.golpes[gid].duplicate()
 	g["_id"] = gid
 	if g.get("carga", false) and not atac.buffs.has("carga"):
-		atac.buffs.carga = {"turnos": 3, "valor": 0, "golpe": gid}
+		atac.buffs.carga = {"turnos": 3, "valor": 0, "golpe": gid, "no_ar": bool(g.get("no_ar", false))}
 		golpe_carregando.emit(do_jogador, String(g.elemento))
-		_emitir("%s concentra energia para %s…" % [atac.nome, g.nome], "info" if do_jogador else "ruim")
+		if g.get("no_ar", false):  # Mergulho Celeste: sobe e fica fora de alcance até mergulhar
+			_emitir("%s sobe alto no céu para %s…" % [atac.nome, g.nome], "info" if do_jogador else "ruim")
+		else:
+			_emitir("%s concentra energia para %s…" % [atac.nome, g.nome], "info" if do_jogador else "ruim")
 		return
 	atac.buffs.erase("carga")
 	if int(g.get("recarga", 0)) > 0:
@@ -255,9 +258,19 @@ func _usar_golpe(atac: Mistico, alvo: Mistico, gid: String, do_jogador: bool) ->
 	_usos[atac][gid] = int(_usos[atac].get(gid, 0)) + 1
 
 
+## Quem voa (campo "anim" das espécies, Fase J): o Terremoto não acerta.
+static func voa(m: Mistico) -> bool:
+	return String(Dados.especies.get(m.especie_id, {}).get("anim", "anda")) == "voa"
+
+
+## No meio do Mergulho Celeste (subiu e ainda não mergulhou): nenhum golpe o alcança.
+static func no_ar(m: Mistico) -> bool:
+	return m.buffs.has("carga") and bool(m.buffs.carga.get("no_ar", false))
+
+
 ## Um golpe com dano em um alvo (vários acertos, elementos por acerto, dreno, recuo, estados).
 func _golpe_em(atac: Mistico, t: Mistico, g: Dictionary, do_jogador: bool) -> int:
-	if g.get("nao_acerta_voadores", false) and "vento" in t.elementos:
+	if g.get("nao_acerta_voadores", false) and (voa(t) or no_ar(t)):
 		_emitir("%s está no ar: %s não o alcança." % [t.nome, g.nome], "info")
 		return 0
 	if g.get("quebra_escudo", false) and (t.buffs.has("escudo") or t.buffs.has("barreira")):
@@ -697,6 +710,9 @@ func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: boo
 	var lado_bom := "bom" if not _eh_ini(alvo) else "ruim"
 	if alvo.buffs.has("protegido"):
 		_emitir("%s usou %s, mas %s se protegeu!" % [atac.nome, g.nome, alvo.nome], lado_bom)
+		return 0
+	if no_ar(alvo):
+		_emitir("%s está no alto: %s não o alcança." % [alvo.nome, g.nome], lado_bom)
 		return 0
 	if alvo.buffs.has("barreira") and not g.get("ignora_barreira", false):
 		var bels: Array = alvo.buffs.barreira.get("elementos", [])

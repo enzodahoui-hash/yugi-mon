@@ -24,6 +24,7 @@ func _initialize() -> void:
 	if OS.get_environment("ANIM_PREFIXO") != "antes":
 		_j1()
 		await _j2()
+		await _j3()
 	if DisplayServer.get_name() != "headless" and has_method("_prints"):
 		await call("_prints")
 	print("ANIMACAO %s" % ("OK" if falhas == 0 else "%d FALHAS" % falhas))
@@ -95,6 +96,76 @@ func _j2() -> void:
 	a.queue_free()
 
 
+## J3: chão em perspectiva, câmera só com animações completas, batalha inteira com as reduzidas.
+func _j3() -> void:
+	var tela := _tela_estrategica()
+	root.add_child(tela)
+	await process_frame
+	var tras := tela.pos_casa(true, Vector2i(1, 0))
+	var frente := tela.pos_casa(true, Vector2i(1, 2))
+	_checar(tela.escala_casa(Vector2i(0, 0)) == 0.82 and is_equal_approx(tela.escala_casa(Vector2i(0, 1)), 0.91) and is_equal_approx(tela.escala_casa(Vector2i(0, 2)), 1.0), "linhas 0,82 / 0,91 / 1,0")
+	_checar(tras.y < frente.y and absf(tras.x - 640.0) < absf(frente.x - 640.0), "linha de trás mais alta e mais junta (trapézio)")
+	tela._camera(Vector2(300, 300), 1.13, 0.025, 0.01)
+	await _esperar()
+	_checar(tela.palco.scale.x > 1.1 and absf(tela.palco.rotation) > 0.01, "câmera aproxima e gira (%s, %s)" % [tela.palco.scale, tela.palco.rotation])
+	var folga := (tela.palco.scale.x - 1.0) * 640.0
+	_checar(absf(tela.palco.position.x) <= folga, "câmera não mostra a borda")
+	tela._camera_volta(0.01)
+	await _esperar()
+	_checar(tela.palco.scale == Vector2.ONE and tela.palco.position == Vector2.ZERO, "câmera volta")
+	Config.definir_animacoes("reduzidas")
+	tela._camera(Vector2(300, 300), 1.13, 0.025, 0.01)
+	await _esperar()
+	_checar(tela.palco.scale == Vector2.ONE, "animações reduzidas: sem câmera")
+	tela._process(0.5)
+	_checar(tela.fundo.position == TelaEstrategica.FUNDO_POS, "animações reduzidas: sem paralaxe")
+	tela.queue_free()
+	# uma batalha inteira com as animações reduzidas, em velocidade alta
+	var t2 := _tela_estrategica()
+	root.add_child(t2)
+	await process_frame
+	t2.comecar_luta()
+	Engine.time_scale = 20.0
+	var b := t2.batalha
+	for i in 200000:
+		if b.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA] and not t2.tocando:
+			break
+		if not t2.tocando and b.pode_agir():
+			t2.jogar_automatico()
+		await process_frame
+	Engine.time_scale = 1.0
+	_checar(b.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA], "batalha termina com animações reduzidas")
+	t2.queue_free()
+	Config.definir_animacoes("completas")
+
+
+## Alguns quadros e um pouco de tempo: com janela o 1º quadro pode passar de 0,1 s e o timer
+## venceria antes de o tween dar o primeiro passo.
+func _esperar() -> void:
+	for i in 4:
+		await process_frame
+	await create_timer(0.1).timeout
+
+
+func _tela_estrategica() -> TelaEstrategica:
+	var t: Array[Mistico] = []
+	for id in ["ventrilho", "silvanteon", "jabutita"]:
+		var m := Mistico.criar(id, 30, rng)
+		m.sortear_golpes(rng)
+		t.append(m)
+	var ini: Array[Mistico] = []
+	for id in ["botareu", "socalim", "nevascor"]:
+		var m := Mistico.criar(id, 30, rng)
+		m.sortear_golpes(rng)
+		ini.append(m)
+	var tela := TelaEstrategica.new()
+	tela.time_jogador = t
+	tela.time_inimigo = ini
+	tela.modo = Modos.modo("mago")
+	tela.nome_adversario = "Treinadora Vela"
+	return tela
+
+
 func _prints() -> void:
 	var pre := OS.get_environment("ANIM_PREFIXO")
 	if pre == "":
@@ -159,6 +230,16 @@ func _prints() -> void:
 		AnimAcao.vitoria(tela._arte[t[0]])
 		await create_timer(0.1).timeout
 		await _print("anim_j2_acoes")
+		# J3: câmera de supremo sobre o atacante
+		tela._camera(tela._centro(t[2]).lerp(tela._centro(ini[0]), 0.35), 1.13, -0.025, 0.05)
+		await create_timer(0.2).timeout
+		await _print("anim_j3_camera")
+		tela._camera_volta(0.01)
+		tela.visible = false  # as Opções não abrem por cima da batalha no jogo
+		var op := TelaOpcoes.new()
+		root.add_child(op)
+		await _print("anim_j3_opcoes")
+		op.queue_free()
 	tela.queue_free()
 
 

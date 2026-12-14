@@ -44,6 +44,8 @@ var altura_voo := 0.0
 ## Pose das ações (J2, ui/anim_acao.gd), no espaço da arte com o pivô no pé: x < 0 é para a frente
 ## (a arte olha para a esquerda; o espelhamento da batalha vem depois). Não briga com os tweens de
 ## position/scale das telas.
+## Subida extra (px): no meio do Mergulho Celeste a criatura fica no alto, fora de alcance.
+var elevar := 0.0
 var pose_desloc := Vector2.ZERO:
 	set(v):
 		pose_desloc = v
@@ -485,6 +487,7 @@ func _desenhar_sprite() -> void:
 		"inquieto":
 			resp_vel = 3.6
 			dx = (sin(t * 23.0) * 0.6 + sin(t * 37.0) * 0.4) * (1.0 if fmod(t, 2.3) < 0.5 else 0.25)
+	altura_voo += elevar
 	var respira := 1.0 + (sin(t * resp_vel) * resp_amp if vivo else 0.0)
 	var inclina := (sin(t * bal_vel) * balanco if vivo and completas else 0.0)
 	if not completas:

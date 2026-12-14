@@ -937,11 +937,12 @@
   "mergulho_celeste": {
    "nome": "Mergulho Celeste",
    "elemento": "vento",
-   "poder": 100,
+   "poder": 115,
    "faixa": "forte",
-   "tipo": "corpo",
-   "recuo": 0.25,
-   "texto": "Recuo: você perde 25% do dano."
+   "tipo": "carga",
+   "texto": "Sobe no turno 1 (não pode ser atingido) e mergulha no turno 2.",
+   "carga": true,
+   "no_ar": true
   },
   "tufao_acumulado": {
    "nome": "Tufão Acumulado",

@@ -2,8 +2,9 @@
 
 Lê os dados prontos dos briefings (docs/briefings/golpes-expansao.json e golpes-lendarios.json)
 e os converte para as mecânicas que scripts/core/batalha.gd entende. Só ACRESCENTA: um id que já
-existe no catálogo antigo (sopro_gelido, zero_absoluto, sanguessuga, mergulho_celeste) fica como
-estava, para não mudar golpes nem saves.
+existe no catálogo antigo (sopro_gelido, zero_absoluto, sanguessuga) fica como estava, para não mudar
+golpes nem saves. Exceção: SUBSTITUI (o Mergulho Celeste antigo era a aproximação da H3; com o campo
+"anim" da Fase J ele vira o golpe do briefing, com o mesmo id, então o save não muda).
 
 Mecânicas novas (além das antigas, ver gerar_golpes.py):
   estados [{id, chance, turnos, valor}] (vários estados num golpe), estado_por_acerto,
@@ -73,6 +74,9 @@ EXTRA = {
     "estatica": {"choque": True},
     "olho_do_furacao": {"rapido": False, "buffs": [{"alvo": "si", "stat": "primeiro", "valor": 1, "turnos": 3}]},
     "terremoto": {"area": True, "nao_acerta_voadores": True},
+    # sobe no turno da carga (fica no ar: nada o acerta) e mergulha no seguinte; continua com quem já
+    # aprendia o Mergulho antigo (não só dragões), por isso sem "classe"
+    "mergulho_celeste": {"no_ar": True, "classe": False},
     "meteoro_pequeno": {"estados": [ATORDOA(0.3)]},
     "boca_do_atoleiro": {"estados": [E("enraizado", 1.0, 2), E("lento", 1.0, 2, 0.2)]},
     "grito_de_guerra": {"buff_time": {"stat": "buff_atk", "valor": 0.15, "turnos": 3}},
@@ -224,13 +228,17 @@ def _normalizar(gid, g):
     return r
 
 
+## Ids do catálogo antigo que o briefing substitui (mesmo id).
+SUBSTITUI = {"mergulho_celeste"}
+
+
 def carregar(catalogo_antigo):
     """Devolve (golpes novos, estados, colisões, dados do briefing)."""
     brief = json.load(io.open(os.path.join(BRIEF, "golpes-expansao.json"), encoding="utf-8"))
     lend = json.load(io.open(os.path.join(BRIEF, "golpes-lendarios.json"), encoding="utf-8"))["golpes"]
     novos, colisoes = {}, []
     for gid, g in brief["golpes"].items():
-        if gid in catalogo_antigo:
+        if gid in catalogo_antigo and gid not in SUBSTITUI:
             colisoes.append(gid)
             continue
         novos[gid] = _normalizar(gid, g)
