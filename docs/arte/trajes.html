@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trajes do protagonista: pedidos</title>
+<meta name="claude:search" content="Lista de pedidos de arte para gerar no Google Flow ou no Gemini: novas criaturas inspiradas na fauna real, lendárias, uma classe de dragões e personagens do jogo. Cada pedido tem botão de copiar, caixa de feito e barra de progresso, separados em abas por elemento.">
+<style>
+:root{--fundo:#16131f;--cartao:#221d30;--texto:#eee8ff;--suave:#b7add0;--ouro:#f2c14e}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fundo);color:var(--texto);line-height:1.5}
+header.topo{padding:24px 20px 8px;max-width:1100px;margin:auto}
+h1{margin:0 0 4px;font-size:1.6rem}
+.topo p{margin:0;color:var(--suave)}
+.barra{height:8px;background:#2f2842;border-radius:8px;margin:14px 0 4px;overflow:hidden}
+.barra div{height:100%;width:0;background:var(--ouro);transition:width .3s}
+details{max-width:1100px;margin:8px auto;padding:0 20px}
+details summary{cursor:pointer;color:var(--ouro);font-weight:600}
+nav{position:sticky;top:0;background:var(--fundo);display:flex;gap:6px;flex-wrap:wrap;padding:10px 20px;max-width:1100px;margin:auto;z-index:2}
+.aba{border:1px solid var(--c);background:transparent;color:var(--texto);padding:6px 12px;border-radius:999px;cursor:pointer;font-size:.9rem}
+.aba.ativa{background:var(--c)}
+.cont{opacity:.8;font-size:.8rem}
+main{max-width:1100px;margin:auto;padding:0 20px 60px}
+.painel{display:none} .painel.ativo{display:block}
+.sub{color:var(--suave)}
+.card{background:var(--cartao);border-left:4px solid var(--c);border-radius:10px;padding:14px 16px;margin:12px 0}
+.card.ok{opacity:.55}
+.card header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card h3{margin:0;font-size:1.05rem}
+.nota{margin:6px 0;color:var(--suave)}
+.arq{margin:6px 0;font-size:.85rem;color:var(--suave)}
+code{background:#2f2842;padding:1px 5px;border-radius:4px;color:var(--texto)}
+pre{white-space:pre-wrap;background:#120f1a;border-radius:8px;padding:10px;font-size:.82rem;max-height:180px;overflow:auto;margin:8px 0}
+.copiar{background:var(--ouro);color:#1a1405;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+.copiar.feito{background:#6fe39a}
+.feito{font-size:.85rem;color:var(--suave);white-space:nowrap}
+</style></head><body>
+<header class="topo"><h1>Trajes do protagonista: básicos e loja</h1>
+<p>Criaturas originais inspiradas na fauna real e os personagens que faltam, no estilo do jogo. 52 pedidos.</p>
+<div class="barra"><div id="prog"></div></div><p id="prog-txt" class="sub"></p></header>
+<details open><summary>Como usar</summary><ol><li>Use o ChatGPT (ou o Gemini) e ANEXE a folha de referência do protagonista adolescente do mesmo gênero, para manter o rosto e o cabelo.</li><li>Cada traje tem 2 pedidos: menino e menina. Formato quadrado 1024x1024, fundo verde #00FF00.</li><li>A folha é a do mapa (3x3 quadros: frente, perfil para a esquerda e costas). O jogo aplica o tom de pele escolhido por cima.</li><li>Mande as imagens aqui no chat: eu converto com o mesmo comando dos sprites do protagonista.</li><li>Se sair errado, use as respostas de correção do guia de personagens (docs/arte/personagens-chatgpt.md).</li></ol></details>
+<nav><button class="aba ativa" data-alvo="basicos" style="--c:#8FA3B8">Básicos (menu de criação, grátis) <span class="cont" data-sec="basicos">0/10</span></button><button class="aba" data-alvo="mago" style="--c:#7B4FD1">Trajes de mago (loja) <span class="cont" data-sec="mago">0/12</span></button><button class="aba" data-alvo="armaduras" style="--c:#9AA4B0">Armaduras (loja) <span class="cont" data-sec="armaduras">0/12</span></button><button class="aba" data-alvo="bichos" style="--c:#E89A3A">Fantasias de bicho (loja) <span class="cont" data-sec="bichos">0/18</span></button></nav>
+<main><section class="painel ativo" id="basicos" style="--c:#8FA3B8"><p class="sub">5 trajes, 10 pedidos</p><article class="card" data-id="traje_aprendiz_menino" data-sec="basicos"><header><h3>Uniforme de Aprendiz (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: grátis, no menu de criação.</p><p class="arq">Arquivo <code>traje_aprendiz_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_aprendiz_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: o uniforme padrão da Academia (o mesmo de hoje), com o cachecol vinho #9E2B3A. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, azul-marinho #23305E, branco #F4F1E8, dourado #E8B84A, azul #3E5BB8, vinho #9E2B3A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_aprendiz_menina" data-sec="basicos"><header><h3>Uniforme de Aprendiz (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: grátis, no menu de criação.</p><p class="arq">Arquivo <code>traje_aprendiz_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_aprendiz_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: o uniforme padrão da Academia (o mesmo de hoje), com o cachecol vinho #9E2B3A. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, azul-marinho #23305E, branco #F4F1E8, dourado #E8B84A, azul #3E5BB8, vinho #9E2B3A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_viajante_menino" data-sec="basicos"><header><h3>Roupa de Viajante (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: grátis, no menu de criação.</p><p class="arq">Arquivo <code>traje_viajante_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_viajante_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: túnica de linho bege, colete de couro marrom, calça escura, botas de cano curto, bolsa a tiracolo e o cachecol vinho. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, bege #D9C39A, couro #7A4E2E, calça #3A3A4A, vinho #9E2B3A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_viajante_menina" data-sec="basicos"><header><h3>Roupa de Viajante (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: grátis, no menu de criação.</p><p class="arq">Arquivo <code>traje_viajante_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_viajante_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: túnica de linho bege, colete de couro marrom, calça escura, botas de cano curto, bolsa a tiracolo e o cachecol vinho. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, bege #D9C39A, couro #7A4E2E, calça #3A3A4A, vinho #9E2B3A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_capuz_menino" data-sec="basicos"><header><h3>Capuz de Estudante (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: grátis, no menu de criação.</p><p class="arq">Arquivo <code>traje_capuz_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_capuz_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: capa curta com capuz verde-musgo, camisa branca, calça marrom, botinhas, um livro preso no cinto. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, verde-musgo #4E6B3A, branco #F4F1E8, marrom #6B4A32.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_capuz_menina" data-sec="basicos"><header><h3>Capuz de Estudante (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: grátis, no menu de criação.</p><p class="arq">Arquivo <code>traje_capuz_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_capuz_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: capa curta com capuz verde-musgo, camisa branca, calça marrom, botinhas, um livro preso no cinto. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, verde-musgo #4E6B3A, branco #F4F1E8, marrom #6B4A32.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_explorador_menino" data-sec="basicos"><header><h3>Explorador (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: grátis, no menu de criação.</p><p class="arq">Arquivo <code>traje_explorador_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_explorador_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: camisa de manga dobrada cor areia, bermuda cargo com bolsos, chapéu de abas largas, mochila pequena, botas de trilha. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, areia #CDB07A, oliva #6E7A3A, marrom #6B4A32, chapéu #A0784A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_explorador_menina" data-sec="basicos"><header><h3>Explorador (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: grátis, no menu de criação.</p><p class="arq">Arquivo <code>traje_explorador_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_explorador_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: camisa de manga dobrada cor areia, bermuda cargo com bolsos, chapéu de abas largas, mochila pequena, botas de trilha. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, areia #CDB07A, oliva #6E7A3A, marrom #6B4A32, chapéu #A0784A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_campones_menino" data-sec="basicos"><header><h3>Roupa do Vilarejo (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: grátis, no menu de criação.</p><p class="arq">Arquivo <code>traje_campones_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_campones_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: camisa simples azul-clara, suspensórios, calça marrom com remendo no joelho, lenço vermelho no pescoço. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, azul-claro #8FB3D9, marrom #7A5A3A, vermelho #B8323A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_campones_menina" data-sec="basicos"><header><h3>Roupa do Vilarejo (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: grátis, no menu de criação.</p><p class="arq">Arquivo <code>traje_campones_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_campones_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: camisa simples azul-clara, suspensórios, calça marrom com remendo no joelho, lenço vermelho no pescoço. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, azul-claro #8FB3D9, marrom #7A5A3A, vermelho #B8323A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article></section><section class="painel" id="mago" style="--c:#7B4FD1"><p class="sub">6 trajes, 12 pedidos</p><article class="card" data-id="traje_manto_estelar_menino" data-sec="mago"><header><h3>Manto Estelar (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 3.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_manto_estelar_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_manto_estelar_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: manto azul-noite longo coberto de pequenas estrelas douradas, chapéu pontudo com uma lua crescente, capa até o chão. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, azul-noite #1B2550, dourado #E8B84A, branco #F4F1E8.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_manto_estelar_menina" data-sec="mago"><header><h3>Manto Estelar (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 3.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_manto_estelar_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_manto_estelar_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: manto azul-noite longo coberto de pequenas estrelas douradas, chapéu pontudo com uma lua crescente, capa até o chão. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, azul-noite #1B2550, dourado #E8B84A, branco #F4F1E8.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_manto_runas_menino" data-sec="mago"><header><h3>Manto das Runas Vivas (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 12.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_manto_runas_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_manto_runas_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: manto preto com runas que brilham em azul-ciano nas mangas e na barra, ombreiras de prata, capuz pontudo. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, preto #1E1E2A, ciano #3FD6E8, prata #C8CCD8.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_manto_runas_menina" data-sec="mago"><header><h3>Manto das Runas Vivas (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 12.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_manto_runas_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_manto_runas_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: manto preto com runas que brilham em azul-ciano nas mangas e na barra, ombreiras de prata, capuz pontudo. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, preto #1E1E2A, ciano #3FD6E8, prata #C8CCD8.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_arquimago_menino" data-sec="mago"><header><h3>Traje do Arquimago (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 25.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_arquimago_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_arquimago_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: robe branco e dourado em camadas, gola alta, faixa larga com um grande cristal no peito, chapéu enorme com aba dobrada. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, branco #F4F1E8, dourado #E8B84A, cristal #7FB3FF.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_arquimago_menina" data-sec="mago"><header><h3>Traje do Arquimago (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 25.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_arquimago_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_arquimago_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: robe branco e dourado em camadas, gola alta, faixa larga com um grande cristal no peito, chapéu enorme com aba dobrada. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, branco #F4F1E8, dourado #E8B84A, cristal #7FB3FF.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_sete_elementos_menino" data-sec="mago"><header><h3>Robe dos Sete Elementos (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 60.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_sete_elementos_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_sete_elementos_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: robe dividido em faixas com as cores dos 7 elementos, sete pequenos cristais flutuando ao redor dos ombros desenhados como losangos simples, capa de arco-íris suave. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, vermelho #E0533A, azul #3A8FE0, verde #4CAF50, marrom #A0522D, céu #9FD3F0, branco-gelo #DDEFFF, oliva #6B8E23.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_sete_elementos_menina" data-sec="mago"><header><h3>Robe dos Sete Elementos (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 60.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_sete_elementos_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_sete_elementos_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: robe dividido em faixas com as cores dos 7 elementos, sete pequenos cristais flutuando ao redor dos ombros desenhados como losangos simples, capa de arco-íris suave. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, vermelho #E0533A, azul #3A8FE0, verde #4CAF50, marrom #A0522D, céu #9FD3F0, branco-gelo #DDEFFF, oliva #6B8E23.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_eclipse_menino" data-sec="mago"><header><h3>Manto do Eclipse (recompensa de raid) (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: só como recompensa de raid.</p><p class="arq">Arquivo <code>traje_eclipse_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_eclipse_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: manto preto e roxo com um sol negro bordado nas costas, ombreiras pontudas, máscara de meia-lua prateada, capa rasgada nas pontas. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, preto #14121C, roxo #5B2C83, prata #C8CCD8.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_eclipse_menina" data-sec="mago"><header><h3>Manto do Eclipse (recompensa de raid) (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: só como recompensa de raid.</p><p class="arq">Arquivo <code>traje_eclipse_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_eclipse_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: manto preto e roxo com um sol negro bordado nas costas, ombreiras pontudas, máscara de meia-lua prateada, capa rasgada nas pontas. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, preto #14121C, roxo #5B2C83, prata #C8CCD8.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_druida_menino" data-sec="mago"><header><h3>Traje do Druida (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 8.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_druida_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_druida_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: manto de folhas e casca de árvore, chifres de galho no capuz, faixa de flores, pés descalços com tornozeleiras de cipó. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, verde #3E7A3A, casca #6B4A32, flores #E58FB0.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_druida_menina" data-sec="mago"><header><h3>Traje do Druida (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 8.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_druida_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_druida_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: manto de folhas e casca de árvore, chifres de galho no capuz, faixa de flores, pés descalços com tornozeleiras de cipó. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, verde #3E7A3A, casca #6B4A32, flores #E58FB0.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article></section><section class="painel" id="armaduras" style="--c:#9AA4B0"><p class="sub">6 trajes, 12 pedidos</p><article class="card" data-id="traje_couro_patrulha_menino" data-sec="armaduras"><header><h3>Armadura de Couro do Patrulheiro (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 2.500 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_couro_patrulha_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_couro_patrulha_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: peitoral de couro com rebites, ombreira de um lado só, braçadeiras, capa curta verde, cinto com bolsinhas. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, couro #7A4E2E, verde #3E6B3A, rebites #C8CCD8.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_couro_patrulha_menina" data-sec="armaduras"><header><h3>Armadura de Couro do Patrulheiro (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 2.500 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_couro_patrulha_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_couro_patrulha_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: peitoral de couro com rebites, ombreira de um lado só, braçadeiras, capa curta verde, cinto com bolsinhas. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, couro #7A4E2E, verde #3E6B3A, rebites #C8CCD8.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_cota_malha_menino" data-sec="armaduras"><header><h3>Cota de Malha (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 6.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_cota_malha_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_cota_malha_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: cota de malha prateada sobre túnica azul, cinturão largo, elmo aberto redondo, botas de ferro. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, prata #B8BEC8, azul #3E5BB8, couro #6B4A32.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_cota_malha_menina" data-sec="armaduras"><header><h3>Cota de Malha (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 6.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_cota_malha_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_cota_malha_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: cota de malha prateada sobre túnica azul, cinturão largo, elmo aberto redondo, botas de ferro. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, prata #B8BEC8, azul #3E5BB8, couro #6B4A32.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_aco_negro_menino" data-sec="armaduras"><header><h3>Armadura de Aço Negro (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 20.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_aco_negro_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_aco_negro_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: armadura completa preta-azulada feita do minério do jogo, placas com bordas douradas, elmo com crista, capa vermelha. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, aço negro #22283A, dourado #E8B84A, vermelho #B8323A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_aco_negro_menina" data-sec="armaduras"><header><h3>Armadura de Aço Negro (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 20.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_aco_negro_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_aco_negro_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: armadura completa preta-azulada feita do minério do jogo, placas com bordas douradas, elmo com crista, capa vermelha. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, aço negro #22283A, dourado #E8B84A, vermelho #B8323A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_dragao_menino" data-sec="armaduras"><header><h3>Armadura do Dragão (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 45.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_dragao_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_dragao_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: armadura vermelha com escamas, elmo em forma de cabeça de dragão, ombreiras como asas dobradas, cauda de placas atrás. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, vermelho #B8323A, ouro #E8B84A, escuro #3A1E22.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_dragao_menina" data-sec="armaduras"><header><h3>Armadura do Dragão (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 45.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_dragao_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_dragao_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: armadura vermelha com escamas, elmo em forma de cabeça de dragão, ombreiras como asas dobradas, cauda de placas atrás. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, vermelho #B8323A, ouro #E8B84A, escuro #3A1E22.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_automato_menino" data-sec="armaduras"><header><h3>Armadura do Autômato (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 30.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_automato_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_automato_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: armadura de latão com engrenagens à mostra, um núcleo de runa azul no peito, óculos de proteção no elmo, mochila com chaminé pequena. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, latão #C89B4A, cobre #B8743A, azul #3FA9E8.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_automato_menina" data-sec="armaduras"><header><h3>Armadura do Autômato (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 30.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_automato_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_automato_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: armadura de latão com engrenagens à mostra, um núcleo de runa azul no peito, óculos de proteção no elmo, mochila com chaminé pequena. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, latão #C89B4A, cobre #B8743A, azul #3FA9E8.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_celeste_menino" data-sec="armaduras"><header><h3>Armadura Celeste (lendária) (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 80.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_celeste_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_celeste_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: armadura branca e azul-clara com asas de luz nas costas desenhadas como 2 formas simples, auréola fina dourada, capa branca longa. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, branco #F4F1E8, azul-claro #9FD3F0, dourado #E8B84A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_celeste_menina" data-sec="armaduras"><header><h3>Armadura Celeste (lendária) (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 80.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_celeste_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_celeste_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: armadura branca e azul-clara com asas de luz nas costas desenhadas como 2 formas simples, auréola fina dourada, capa branca longa. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, branco #F4F1E8, azul-claro #9FD3F0, dourado #E8B84A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article></section><section class="painel" id="bichos" style="--c:#E89A3A"><p class="sub">9 trajes, 18 pedidos</p><article class="card" data-id="traje_fantasia_capivara_menino" data-sec="bichos"><header><h3>Fantasia de Capivara (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 800 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_fantasia_capivara_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_fantasia_capivara_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: macacão de pelúcia de capivara marrom com capuz de cabeça de capivara (orelhinhas e focinho), barriga clara, uma laranja de pelúcia em cima do capuz. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, marrom #8A6A4A, bege #D9C39A, laranja #F08A2A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_fantasia_capivara_menina" data-sec="bichos"><header><h3>Fantasia de Capivara (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 800 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_fantasia_capivara_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_fantasia_capivara_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: macacão de pelúcia de capivara marrom com capuz de cabeça de capivara (orelhinhas e focinho), barriga clara, uma laranja de pelúcia em cima do capuz. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, marrom #8A6A4A, bege #D9C39A, laranja #F08A2A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_fantasia_onca_menino" data-sec="bichos"><header><h3>Fantasia de Onça (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 1.500 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_fantasia_onca_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_fantasia_onca_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: macacão de pelúcia amarelo com pintas pretas, capuz com orelhas redondas, rabo comprido. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, amarelo #E8B84A, pintas #2B1D1A, branco #F4F1E8.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_fantasia_onca_menina" data-sec="bichos"><header><h3>Fantasia de Onça (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 1.500 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_fantasia_onca_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_fantasia_onca_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: macacão de pelúcia amarelo com pintas pretas, capuz com orelhas redondas, rabo comprido. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, amarelo #E8B84A, pintas #2B1D1A, branco #F4F1E8.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_fantasia_tucano_menino" data-sec="bichos"><header><h3>Fantasia de Tucano (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 1.200 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_fantasia_tucano_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_fantasia_tucano_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: macacão preto de pelúcia com peito branco, capuz com um bico enorme laranja e amarelo, asinhas nas mangas. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, preto #22222A, branco #F4F1E8, laranja #F08A2A, amarelo #F2D03A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_fantasia_tucano_menina" data-sec="bichos"><header><h3>Fantasia de Tucano (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 1.200 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_fantasia_tucano_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_fantasia_tucano_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: macacão preto de pelúcia com peito branco, capuz com um bico enorme laranja e amarelo, asinhas nas mangas. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, preto #22222A, branco #F4F1E8, laranja #F08A2A, amarelo #F2D03A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_fantasia_pinguim_menino" data-sec="bichos"><header><h3>Fantasia de Pinguim (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 1.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_fantasia_pinguim_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_fantasia_pinguim_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: macacão de pinguim preto e branco, capuz com bico amarelo, pés de pato amarelos, gravata-borboleta. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, preto #22222A, branco #F4F1E8, amarelo #F2D03A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_fantasia_pinguim_menina" data-sec="bichos"><header><h3>Fantasia de Pinguim (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 1.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_fantasia_pinguim_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_fantasia_pinguim_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: macacão de pinguim preto e branco, capuz com bico amarelo, pés de pato amarelos, gravata-borboleta. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, preto #22222A, branco #F4F1E8, amarelo #F2D03A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_fantasia_sapo_menino" data-sec="bichos"><header><h3>Fantasia de Sapo (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 900 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_fantasia_sapo_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_fantasia_sapo_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: macacão verde de sapo com olhos grandes no capuz, barriga amarela, luvas de dedos redondos. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, verde #5FAF4A, amarelo #E8D07A, olhos #F4F1E8.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_fantasia_sapo_menina" data-sec="bichos"><header><h3>Fantasia de Sapo (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 900 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_fantasia_sapo_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_fantasia_sapo_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: macacão verde de sapo com olhos grandes no capuz, barriga amarela, luvas de dedos redondos. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, verde #5FAF4A, amarelo #E8D07A, olhos #F4F1E8.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_fantasia_preguica_menino" data-sec="bichos"><header><h3>Fantasia de Preguiça (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 1.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_fantasia_preguica_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_fantasia_preguica_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: macacão cinza-bege de preguiça com máscara de olhos no capuz, garras compridas de pano nas luvas, cara sonolenta no capuz. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, bege #B8A88A, marrom #6B4A32, creme #E8DCC0.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_fantasia_preguica_menina" data-sec="bichos"><header><h3>Fantasia de Preguiça (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 1.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_fantasia_preguica_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_fantasia_preguica_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: macacão cinza-bege de preguiça com máscara de olhos no capuz, garras compridas de pano nas luvas, cara sonolenta no capuz. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, bege #B8A88A, marrom #6B4A32, creme #E8DCC0.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_fantasia_tubarao_menino" data-sec="bichos"><header><h3>Fantasia de Tubarão (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 2.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_fantasia_tubarao_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_fantasia_tubarao_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: macacão azul-acinzentado de tubarão, o capuz é a boca aberta com dentes de pano e o rosto aparece no meio, barbatana nas costas. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, azul #6A8AA8, branco #F4F1E8, vermelho #C04A4A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_fantasia_tubarao_menina" data-sec="bichos"><header><h3>Fantasia de Tubarão (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 2.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_fantasia_tubarao_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_fantasia_tubarao_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: macacão azul-acinzentado de tubarão, o capuz é a boca aberta com dentes de pano e o rosto aparece no meio, barbatana nas costas. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, azul #6A8AA8, branco #F4F1E8, vermelho #C04A4A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_fantasia_brasalim_menino" data-sec="bichos"><header><h3>Fantasia de Brasalim (o inicial de Fogo) (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 3.500 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_fantasia_brasalim_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_fantasia_brasalim_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: macacão de raposinha laranja com peito creme, capuz com orelhas e uma chama de pano na ponta do rabo. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, laranja #F08A2A, creme #F4E2C0, chama #FFC23A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_fantasia_brasalim_menina" data-sec="bichos"><header><h3>Fantasia de Brasalim (o inicial de Fogo) (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 3.500 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_fantasia_brasalim_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_fantasia_brasalim_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: macacão de raposinha laranja com peito creme, capuz com orelhas e uma chama de pano na ponta do rabo. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, laranja #F08A2A, creme #F4E2C0, chama #FFC23A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_fantasia_dragao_menino" data-sec="bichos"><header><h3>Fantasia de Dragãozinho (menino)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 5.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_fantasia_dragao_menino.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_fantasia_dragao_menino</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menino.
+APARÊNCIA: menino de 15 anos, cabelo castanho-escuro #4A2E22 curto e bagunçado com UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: macacão de dragão roxo com asinhas nas costas, chifres macios no capuz e rabo de pontas. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, roxo #6A4AB8, lilás #B89AE8, amarelo #F2D03A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article><article class="card" data-id="traje_fantasia_dragao_menina" data-sec="bichos"><header><h3>Fantasia de Dragãozinho (menina)</h3><label class="feito"><input type="checkbox"> Feito</label></header><p class="nota">Preço: 5.000 Aço Negro na loja Ateliê Arcano.</p><p class="arq">Arquivo <code>traje_fantasia_dragao_menina.png</code> · comando <code>misticos personagem mapa-auto imagem.png traje_fantasia_dragao_menina</code></p><pre>SPRITES DE ANDAR NO MAPA do personagem da folha de referência anexada, com uma ROUPA NOVA.
+PERSONAGEM: protagonista menina.
+APARÊNCIA: menina de 15 anos, cabelo castanho-escuro #4A2E22 na altura dos ombros com uma TRANÇA FINA do lado esquerdo e UM TUFO ESPETADO no topo da cabeça, olhos âmbar #E09A2A, pele #F2C9A0. VESTE: macacão de dragão roxo com asinhas nas costas, chifres macios no capuz e rabo de pontas. Mesmo rosto e cabelo da folha anexada; só a roupa muda.
+PALETA (use só estas cores, mais tons de sombra delas): pele #F2C9A0, cabelo #4A2E22, olhos #E09A2A, roxo #6A4AB8, lilás #B89AE8, amarelo #F2D03A.
+LAYOUT EXATO (imagem quadrada 1024x1024, grade 3x3 de quadros iguais de 341x341):
+            COLUNA 1      COLUNA 2           COLUNA 3
+ LINHA 1 │ frente parado│ frente passo pé E│ frente passo pé D │
+ LINHA 2 │ perfil ← par.│ perfil ← passo   │ perfil ← passo    │
+ LINHA 3 │ costas parado│ costas passo pé E│ costas passo pé D │
+(O desenho acima só mostra as posições: NÃO desenhe linhas, caixas, grade visível nem legendas na imagem.)
+- Versão CHIBI: cabeça grande, corpo pequeno, 2,5 cabeças de altura no total.
+- Uma figura por quadro, centralizada na horizontal, com 245 px de altura e a sola
+  dos pés a 30 px da borda de baixo do quadro (mesma linha em todos os quadros).
+- Linha 2: perfil olhando e andando para a ESQUERDA.
+- Passo: uma perna à frente e o braço do lado oposto à frente, movimento curto.
+  Parado: pés juntos, braços ao lado do corpo.
+- As 9 figuras com o mesmo tamanho, a mesma roupa e as mesmas cores.
+ESTILO (obrigatório, vale para a imagem inteira):
+- Ilustração 2D de jogo, estilo anime limpo, cel shading chapado.
+- Contorno escuro grosso e uniforme (cerca de 6 px numa imagem de 1024 px), na cor
+  marrom-escuro #2B1D1A ou azul-escuro #1C1F3A, nunca preto puro.
+- Cada cor tem no máximo 2 tons de sombra e 1 brilho, com bordas duras. Sem degradê,
+  sem textura, sem pinceladas, sem brilho difuso, sem 3D, sem aparência de foto.
+- Luz vindo do alto à esquerda, igual em todas as figuras.
+- Câmera na altura do peito, vista reta (ortográfica): sem perspectiva, sem ângulo
+  de cima ou de baixo, sem encurtamento.
+- Olhos de anime simples: íris de 1 cor, pupila escura e 1 ponto de brilho branco.
+- Mãos simples com 4 dedos e o polegar, sem detalhe de unhas.
+- Use EXATAMENTE as cores hex da paleta; não invente cores novas para roupas e cabelo.
+FUNDO: verde chapado puro #00FF00 na imagem inteira, sem chão, sem sombra no chão,
+sem cenário, sem moldura. Nenhuma parte do personagem pode ser verde #00FF00.
+PROIBIDO (se aparecer, a imagem não serve):
+texto, letras, números, nomes, setas, legendas, assinatura ou marca d&#x27;água;
+mais de um personagem diferente na imagem; armas, objetos, bichos ou acessórios que
+não estejam na descrição; partículas, fumaça, magia solta, raios ou brilhos no ar;
+pose dinâmica, pulo, corrida ou ação; cabelo ou roupa mudando entre as vistas;
+partes cortadas pela borda (chapéu, mãos e pés sempre inteiros); dedos a mais;
+realismo, rugas detalhadas, poros ou textura de tecido.</pre><button class="copiar">Copiar pedido</button></article></section></main>
+<script>
+const CH='pedidos-trajes-feitos';
+let feitos={};try{feitos=JSON.parse(localStorage.getItem(CH)||'{}')}catch(e){}
+function salvar(){try{localStorage.setItem(CH,JSON.stringify(feitos))}catch(e){}}
+function atualizar(){const cs=[...document.querySelectorAll('.card')];let n=0;const por={};
+cs.forEach(c=>{const ok=!!feitos[c.dataset.id];c.classList.toggle('ok',ok);c.querySelector('input').checked=ok;
+por[c.dataset.sec]=por[c.dataset.sec]||[0,0];por[c.dataset.sec][1]++;if(ok){n++;por[c.dataset.sec][0]++}});
+document.querySelectorAll('.cont').forEach(s=>{const p=por[s.dataset.sec]||[0,0];s.textContent=p[0]+'/'+p[1]});
+document.getElementById('prog').style.width=(100*n/cs.length)+'%';
+document.getElementById('prog-txt').textContent=n+' de '+cs.length+' pedidos feitos'}
+document.querySelectorAll('.aba').forEach(b=>b.onclick=()=>{document.querySelectorAll('.aba').forEach(x=>x.classList.remove('ativa'));
+document.querySelectorAll('.painel').forEach(x=>x.classList.remove('ativo'));b.classList.add('ativa');
+document.getElementById(b.dataset.alvo).classList.add('ativo');window.scrollTo({top:0})});
+document.querySelectorAll('.card').forEach(c=>{c.querySelector('input').onchange=e=>{feitos[c.dataset.id]=e.target.checked;salvar();atualizar()};
+const b=c.querySelector('.copiar');b.onclick=async()=>{const t=c.querySelector('pre').textContent;
+try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+b.textContent='Copiado!';b.classList.add('feito');setTimeout(()=>{b.textContent='Copiar pedido';b.classList.remove('feito')},1500)}});
+atualizar();
+</script></body></html>

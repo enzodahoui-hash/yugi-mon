@@ -116,3 +116,23 @@ Regra nova, **por estágio da linha** (independente da raridade, que continua va
 - Teste: 1.000 sorteios numa zona com as 3 formas de uma linha → a 1ª aparece bem mais que a 2ª, que aparece
   bem mais que a 3ª; chance de captura com o mesmo selo cai nos três estágios. Mostre os números ao dono.
 
+
+## L7. Tipo Elétrico (9º elemento) e o trio dos felinos (pedido do dono, 14/12)
+Artes: `docs/arte/especies-lote2.html` e fichas prontas em `docs/arte/especies-lote2.json`
+(gerados por `ferramentas/gerar_especies_lote2.py`).
+- **Tabela:** Elétrico causa ×2 em **Água, Pântano e Floresta**; recebe ×2 de **Fogo e Neve** (regra do dono).
+  Sugestão para o dono aprovar: Pedra resiste a Elétrico (×0,5) e Metal conduz (Elétrico causa ×1 em Metal).
+- **9 linhas:** Faiscuí → Poraquel → Voltaguaçu (enguia, inicial-forte que vira guerreiro de pé);
+  Faisquim → Faiscão → Trovascão (cachorro-vinagre); Pirilume → Fulgurela (vaga-lume); Cuandeco → Cuandoltar
+  (ouriço); Tevim → Trovetevi (bem-te-vi); Saguim → Saguitrão (sagui); Raiolim → Arraiovolt (raia);
+  Calanfaísca (calango, sem evolução); Grilovolt (grilo, classe inseto).
+  Aparecem em todos os reinos com peso baixo, e mais em Aerília (Vento) e nas tempestades.
+- **Trio dos Felinos Errantes** (mesma família, um tipo cada, nível 40+): Tigrovolt (tigre, Elétrico),
+  Solionte (leão, Fogo) e Névoanter (pantera negra, Pântano). Não ficam num lugar: a cada dia real aparecem em
+  um reino diferente, mostrados no Mapa de Rastreio como "rastro" (não a posição exata). Cada um tem golpe
+  exclusivo (no JSON). Contam como lendários para a captura e a Vela do Laço.
+- **18 linhas comuns novas** para os elementos com pouca variedade (Floresta 3, Pedra 3, Pântano 4, Água 3,
+  Vento 2, Neve 3), várias de 3 formas que terminam num guerreiro de pé. Com elas, cada elemento passa a ter
+  pelo menos 7 linhas comuns.
+- Cadastro: copiar as fichas do JSON para `especies.json` quando as artes chegarem (sem arte, a espécie não entra
+  na natureza). Golpes do Elétrico: criar 6 a 8 golpes novos seguindo `golpes-expansao.md`.

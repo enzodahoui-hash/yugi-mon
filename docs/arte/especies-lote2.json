@@ -1,0 +1,1011 @@
+{
+ "_comentario": "Fichas do lote 2 (Elétrico, felinos, linhas comuns) para cadastrar em especies.json.",
+ "especies": {
+  "faiscui": {
+   "nome": "Faiscuí",
+   "elementos": [
+    "eletrico"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "enguia-elétrica (poraquê)",
+   "descricao": "Dá choquinhos quando fica feliz.",
+   "estagio": 1,
+   "linha": [
+    "faiscui",
+    "poraquel",
+    "voltaguacu"
+   ],
+   "evolui_para": "poraquel"
+  },
+  "poraquel": {
+   "nome": "Poraquel",
+   "elementos": [
+    "eletrico",
+    "agua"
+   ],
+   "raridade": "rara",
+   "inspiracao": "enguia-elétrica (poraquê)",
+   "descricao": "Mora em rios escuros e acende a água à noite.",
+   "estagio": 2,
+   "linha": [
+    "faiscui",
+    "poraquel",
+    "voltaguacu"
+   ],
+   "evolui_para": "voltaguacu"
+  },
+  "voltaguacu": {
+   "nome": "Voltaguaçu",
+   "elementos": [
+    "eletrico",
+    "agua"
+   ],
+   "raridade": "epica",
+   "inspiracao": "enguia-elétrica (poraquê)",
+   "descricao": "Um golpe dele ilumina o rio inteiro; os pescadores rezam para não encontrá-lo.",
+   "estagio": 3,
+   "linha": [
+    "faiscui",
+    "poraquel",
+    "voltaguacu"
+   ]
+  },
+  "faisquim": {
+   "nome": "Faisquim",
+   "elementos": [
+    "eletrico"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "cachorro-vinagre",
+   "descricao": "Corre em círculos até soltar faíscas.",
+   "estagio": 1,
+   "linha": [
+    "faisquim",
+    "faiscao",
+    "trovascao"
+   ],
+   "evolui_para": "faiscao"
+  },
+  "faiscao": {
+   "nome": "Faiscão",
+   "elementos": [
+    "eletrico"
+   ],
+   "raridade": "rara",
+   "inspiracao": "cachorro-vinagre",
+   "descricao": "Caça em matilha; os relâmpagos mostram o caminho.",
+   "estagio": 2,
+   "linha": [
+    "faisquim",
+    "faiscao",
+    "trovascao"
+   ],
+   "evolui_para": "trovascao"
+  },
+  "trovascao": {
+   "nome": "Trovascão",
+   "elementos": [
+    "eletrico",
+    "pedra"
+   ],
+   "raridade": "epica",
+   "inspiracao": "cachorro-vinagre",
+   "descricao": "Guarda as montanhas durante as tempestades; diz-se que nunca foi derrubado por um raio.",
+   "estagio": 3,
+   "linha": [
+    "faisquim",
+    "faiscao",
+    "trovascao"
+   ]
+  },
+  "pirilume": {
+   "nome": "Pirilume",
+   "elementos": [
+    "eletrico"
+   ],
+   "raridade": "comum",
+   "inspiracao": "vaga-lume",
+   "descricao": "Ilumina trilhas à noite; dezenas deles parecem um céu estrelado.",
+   "estagio": 1,
+   "linha": [
+    "pirilume",
+    "fulgurela"
+   ],
+   "evolui_para": "fulgurela"
+  },
+  "fulgurela": {
+   "nome": "Fulgurela",
+   "elementos": [
+    "eletrico",
+    "vento"
+   ],
+   "raridade": "rara",
+   "inspiracao": "vaga-lume",
+   "descricao": "Dança nas tempestades; o brilho dela atrai raios.",
+   "estagio": 2,
+   "linha": [
+    "pirilume",
+    "fulgurela"
+   ]
+  },
+  "cuandeco": {
+   "nome": "Cuandeco",
+   "elementos": [
+    "eletrico"
+   ],
+   "raridade": "comum",
+   "inspiracao": "ouriço-cacheiro (cuandu)",
+   "descricao": "Os espinhos ficam arrepiados de estática.",
+   "estagio": 1,
+   "linha": [
+    "cuandeco",
+    "cuandoltar"
+   ],
+   "evolui_para": "cuandoltar"
+  },
+  "cuandoltar": {
+   "nome": "Cuandoltar",
+   "elementos": [
+    "eletrico"
+   ],
+   "raridade": "rara",
+   "inspiracao": "ouriço-cacheiro (cuandu)",
+   "descricao": "Quem encosta leva um choque que arrepia até a alma.",
+   "estagio": 2,
+   "linha": [
+    "cuandeco",
+    "cuandoltar"
+   ]
+  },
+  "tevim": {
+   "nome": "Tevim",
+   "elementos": [
+    "eletrico",
+    "vento"
+   ],
+   "raridade": "comum",
+   "inspiracao": "bem-te-vi",
+   "descricao": "Grita tão alto que o trovão responde.",
+   "estagio": 1,
+   "linha": [
+    "tevim",
+    "trovetevi"
+   ],
+   "evolui_para": "trovetevi"
+  },
+  "trovetevi": {
+   "nome": "Trovetevi",
+   "elementos": [
+    "eletrico",
+    "vento"
+   ],
+   "raridade": "rara",
+   "inspiracao": "bem-te-vi",
+   "descricao": "Anuncia as tempestades sobre os campos.",
+   "estagio": 2,
+   "linha": [
+    "tevim",
+    "trovetevi"
+   ]
+  },
+  "saguim": {
+   "nome": "Saguim",
+   "elementos": [
+    "eletrico"
+   ],
+   "raridade": "comum",
+   "inspiracao": "sagui",
+   "descricao": "Rouba frutas e deixa um choquinho de troco.",
+   "estagio": 1,
+   "linha": [
+    "saguim",
+    "saguitrao"
+   ],
+   "evolui_para": "saguitrao"
+  },
+  "saguitrao": {
+   "nome": "Saguitrão",
+   "elementos": [
+    "eletrico",
+    "floresta"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "sagui",
+   "descricao": "Salta de galho em galho em zigue-zague, rápido como um raio.",
+   "estagio": 2,
+   "linha": [
+    "saguim",
+    "saguitrao"
+   ]
+  },
+  "raiolim": {
+   "nome": "Raiolim",
+   "elementos": [
+    "eletrico",
+    "agua"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "raia de água doce",
+   "descricao": "Fica escondida na areia e assusta quem pisa nela.",
+   "estagio": 1,
+   "linha": [
+    "raiolim",
+    "arraiovolt"
+   ],
+   "evolui_para": "arraiovolt"
+  },
+  "arraiovolt": {
+   "nome": "Arraiovolt",
+   "elementos": [
+    "eletrico",
+    "agua"
+   ],
+   "raridade": "rara",
+   "inspiracao": "raia de água doce",
+   "descricao": "Suas manchas acendem uma por uma antes da descarga.",
+   "estagio": 2,
+   "linha": [
+    "raiolim",
+    "arraiovolt"
+   ]
+  },
+  "calanfaisca": {
+   "nome": "Calanfaísca",
+   "elementos": [
+    "eletrico"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "calango",
+   "descricao": "Sem evolução, mas é dos mais rápidos do jogo; some num estalo.",
+   "estagio": 1,
+   "linha": [
+    "calanfaisca"
+   ]
+  },
+  "grilovolt": {
+   "nome": "Grilovolt",
+   "elementos": [
+    "eletrico"
+   ],
+   "raridade": "rara",
+   "inspiracao": "grilo",
+   "descricao": "Classe inseto: sem evolução, mas com poder base maior. O cricrilar dele derruba pássaros do céu.",
+   "estagio": 1,
+   "linha": [
+    "grilovolt"
+   ],
+   "classe": "inseto"
+  },
+  "tigrovolt": {
+   "nome": "Tigrovolt",
+   "elementos": [
+    "eletrico"
+   ],
+   "raridade": "lendaria",
+   "inspiracao": "tiger",
+   "descricao": "Errante: aparece nos reinos quando cai uma tempestade. Ruge e o céu responde com um raio.",
+   "estagio": 1,
+   "linha": [
+    "tigrovolt"
+   ],
+   "sexo": "unico",
+   "nivel_minimo_jogador": 40,
+   "errante": true,
+   "familia": "felinos",
+   "golpe_exclusivo": "Garra do Relâmpago: ataque Elétrico rápido que sempre age primeiro e pode paralisar (30%)."
+  },
+  "solionte": {
+   "nome": "Solionte",
+   "elementos": [
+    "fogo"
+   ],
+   "raridade": "lendaria",
+   "inspiracao": "lion",
+   "descricao": "Errante: aparece ao meio-dia nos reinos quentes. Dizem que a juba nunca apaga.",
+   "estagio": 1,
+   "linha": [
+    "solionte"
+   ],
+   "sexo": "unico",
+   "nivel_minimo_jogador": 40,
+   "errante": true,
+   "familia": "felinos",
+   "golpe_exclusivo": "Rugido Solar: ataque de Fogo em todos os inimigos que baixa a defesa deles por 2 turnos."
+  },
+  "nevoanter": {
+   "nome": "Névoanter",
+   "elementos": [
+    "pantano"
+   ],
+   "raridade": "lendaria",
+   "inspiracao": "black panther",
+   "descricao": "Errante: aparece à noite nos pântanos e nas florestas. Ninguém a ouve chegar.",
+   "estagio": 1,
+   "linha": [
+    "nevoanter"
+   ],
+   "sexo": "unico",
+   "nivel_minimo_jogador": 40,
+   "errante": true,
+   "familia": "felinos",
+   "golpe_exclusivo": "Bote da Névoa: some na névoa por 1 turno (não pode ser atingida) e volta com um golpe de Pântano que envenena."
+  },
+  "micofolha": {
+   "nome": "Micofolha",
+   "elementos": [
+    "floresta"
+   ],
+   "raridade": "comum",
+   "inspiracao": "mico-leão-dourado",
+   "descricao": "Mora no alto das copas.",
+   "estagio": 1,
+   "linha": [
+    "micofolha",
+    "micorama",
+    "leoramado"
+   ],
+   "evolui_para": "micorama"
+  },
+  "micorama": {
+   "nome": "Micorama",
+   "elementos": [
+    "floresta"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "mico-leão-dourado",
+   "descricao": "Usa cipós como chicote.",
+   "estagio": 2,
+   "linha": [
+    "micofolha",
+    "micorama",
+    "leoramado"
+   ],
+   "evolui_para": "leoramado"
+  },
+  "leoramado": {
+   "nome": "Leoramado",
+   "elementos": [
+    "floresta",
+    "vento"
+   ],
+   "raridade": "rara",
+   "inspiracao": "mico-leão-dourado",
+   "descricao": "Protege a mata como um rei protege o reino.",
+   "estagio": 3,
+   "linha": [
+    "micofolha",
+    "micorama",
+    "leoramado"
+   ]
+  },
+  "cervinho": {
+   "nome": "Cervinho",
+   "elementos": [
+    "floresta"
+   ],
+   "raridade": "comum",
+   "inspiracao": "cervo-do-pantanal",
+   "descricao": "Pisa tão leve que não amassa a grama.",
+   "estagio": 1,
+   "linha": [
+    "cervinho",
+    "galhadeiro",
+    "cervarboreo"
+   ],
+   "evolui_para": "galhadeiro"
+  },
+  "galhadeiro": {
+   "nome": "Galhadeiro",
+   "elementos": [
+    "floresta"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "cervo-do-pantanal",
+   "descricao": "Os chifres dão frutos na primavera.",
+   "estagio": 2,
+   "linha": [
+    "cervinho",
+    "galhadeiro",
+    "cervarboreo"
+   ],
+   "evolui_para": "cervarboreo"
+  },
+  "cervarboreo": {
+   "nome": "Cervárboreo",
+   "elementos": [
+    "floresta"
+   ],
+   "raridade": "rara",
+   "inspiracao": "cervo-do-pantanal",
+   "descricao": "Onde ele dorme, nasce uma clareira.",
+   "estagio": 3,
+   "linha": [
+    "cervinho",
+    "galhadeiro",
+    "cervarboreo"
+   ]
+  },
+  "quatifolha": {
+   "nome": "Quatifolha",
+   "elementos": [
+    "floresta"
+   ],
+   "raridade": "comum",
+   "inspiracao": "quati",
+   "descricao": "Fuça tudo atrás de frutas.",
+   "estagio": 1,
+   "linha": [
+    "quatifolha",
+    "quatimato"
+   ],
+   "evolui_para": "quatimato"
+  },
+  "quatimato": {
+   "nome": "Quatimato",
+   "elementos": [
+    "floresta"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "quati",
+   "descricao": "Lidera bandos de dezenas.",
+   "estagio": 2,
+   "linha": [
+    "quatifolha",
+    "quatimato"
+   ]
+  },
+  "rinorrocha": {
+   "nome": "Rinorrocha",
+   "elementos": [
+    "pedra"
+   ],
+   "raridade": "comum",
+   "inspiracao": "rinoceronte",
+   "descricao": "Dá cabeçadas em pedras para brincar.",
+   "estagio": 1,
+   "linha": [
+    "rinorrocha",
+    "rinomonte",
+    "rinotita"
+   ],
+   "evolui_para": "rinomonte"
+  },
+  "rinomonte": {
+   "nome": "Rinomonte",
+   "elementos": [
+    "pedra"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "rinoceronte",
+   "descricao": "Atravessa paredes de rocha.",
+   "estagio": 2,
+   "linha": [
+    "rinorrocha",
+    "rinomonte",
+    "rinotita"
+   ],
+   "evolui_para": "rinotita"
+  },
+  "rinotita": {
+   "nome": "Rinotitã",
+   "elementos": [
+    "pedra",
+    "metal"
+   ],
+   "raridade": "rara",
+   "inspiracao": "rinoceronte",
+   "descricao": "Um só passo dele faz o chão tremer.",
+   "estagio": 3,
+   "linha": [
+    "rinorrocha",
+    "rinomonte",
+    "rinotita"
+   ]
+  },
+  "pangolito": {
+   "nome": "Pangolito",
+   "elementos": [
+    "pedra"
+   ],
+   "raridade": "comum",
+   "inspiracao": "pangolim",
+   "descricao": "Vira uma bola de pedra quando tem medo.",
+   "estagio": 1,
+   "linha": [
+    "pangolito",
+    "pangolasca"
+   ],
+   "evolui_para": "pangolasca"
+  },
+  "pangolasca": {
+   "nome": "Pangolasca",
+   "elementos": [
+    "pedra"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "pangolim",
+   "descricao": "Rola morro abaixo como uma rocha.",
+   "estagio": 2,
+   "linha": [
+    "pangolito",
+    "pangolasca"
+   ]
+  },
+  "caprito": {
+   "nome": "Caprito",
+   "elementos": [
+    "pedra"
+   ],
+   "raridade": "comum",
+   "inspiracao": "cabra-montesa",
+   "descricao": "Escala qualquer pedra.",
+   "estagio": 1,
+   "linha": [
+    "caprito",
+    "caprocha",
+    "capriforte"
+   ],
+   "evolui_para": "caprocha"
+  },
+  "caprocha": {
+   "nome": "Caprocha",
+   "elementos": [
+    "pedra"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "cabra-montesa",
+   "descricao": "Pula entre penhascos sem medo.",
+   "estagio": 2,
+   "linha": [
+    "caprito",
+    "caprocha",
+    "capriforte"
+   ],
+   "evolui_para": "capriforte"
+  },
+  "capriforte": {
+   "nome": "Capriforte",
+   "elementos": [
+    "pedra",
+    "vento"
+   ],
+   "raridade": "rara",
+   "inspiracao": "cabra-montesa",
+   "descricao": "Guarda as passagens das montanhas.",
+   "estagio": 3,
+   "linha": [
+    "caprito",
+    "caprocha",
+    "capriforte"
+   ]
+  },
+  "lontrinha": {
+   "nome": "Lontrinha",
+   "elementos": [
+    "pantano"
+   ],
+   "raridade": "comum",
+   "inspiracao": "ariranha",
+   "descricao": "Brinca na lama o dia inteiro.",
+   "estagio": 1,
+   "linha": [
+    "lontrinha",
+    "ariranho",
+    "ariranhao"
+   ],
+   "evolui_para": "ariranho"
+  },
+  "ariranho": {
+   "nome": "Ariranho",
+   "elementos": [
+    "pantano",
+    "agua"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "ariranha",
+   "descricao": "Caça em família pelos igarapés.",
+   "estagio": 2,
+   "linha": [
+    "lontrinha",
+    "ariranho",
+    "ariranhao"
+   ],
+   "evolui_para": "ariranhao"
+  },
+  "ariranhao": {
+   "nome": "Ariranhão",
+   "elementos": [
+    "pantano",
+    "agua"
+   ],
+   "raridade": "rara",
+   "inspiracao": "ariranha",
+   "descricao": "O terror dos jacarés.",
+   "estagio": 3,
+   "linha": [
+    "lontrinha",
+    "ariranho",
+    "ariranhao"
+   ]
+  },
+  "matinha": {
+   "nome": "Matinha",
+   "elementos": [
+    "pantano"
+   ],
+   "raridade": "comum",
+   "inspiracao": "mata-mata",
+   "descricao": "Parece uma folha caída.",
+   "estagio": 1,
+   "linha": [
+    "matinha",
+    "matamatao"
+   ],
+   "evolui_para": "matamatao"
+  },
+  "matamatao": {
+   "nome": "Matamatão",
+   "elementos": [
+    "pantano"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "mata-mata",
+   "descricao": "Espera imóvel por dias.",
+   "estagio": 2,
+   "linha": [
+    "matinha",
+    "matamatao"
+   ]
+  },
+  "piranim": {
+   "nome": "Piranim",
+   "elementos": [
+    "pantano",
+    "agua"
+   ],
+   "raridade": "comum",
+   "inspiracao": "piranha",
+   "descricao": "Sozinha é fofa; em bando, não.",
+   "estagio": 1,
+   "linha": [
+    "piranim",
+    "piranhal"
+   ],
+   "evolui_para": "piranhal"
+  },
+  "piranhal": {
+   "nome": "Piranhal",
+   "elementos": [
+    "pantano",
+    "agua"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "piranha",
+   "descricao": "Some com um peixe inteiro num segundo.",
+   "estagio": 2,
+   "linha": [
+    "piranim",
+    "piranhal"
+   ]
+  },
+  "urubinho": {
+   "nome": "Urubinho",
+   "elementos": [
+    "pantano",
+    "vento"
+   ],
+   "raridade": "comum",
+   "inspiracao": "urubu",
+   "descricao": "Acha tudo que está perdido.",
+   "estagio": 1,
+   "linha": [
+    "urubinho",
+    "urubruma"
+   ],
+   "evolui_para": "urubruma"
+  },
+  "urubruma": {
+   "nome": "Urubruma",
+   "elementos": [
+    "pantano",
+    "vento"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "urubu",
+   "descricao": "Voa em círculos sobre o pântano.",
+   "estagio": 2,
+   "linha": [
+    "urubinho",
+    "urubruma"
+   ]
+  },
+  "casquim": {
+   "nome": "Casquim",
+   "elementos": [
+    "agua"
+   ],
+   "raridade": "comum",
+   "inspiracao": "tartaruga-marinha",
+   "descricao": "Corre para o mar logo que nasce.",
+   "estagio": 1,
+   "linha": [
+    "casquim",
+    "tartaroa",
+    "tartalmirante"
+   ],
+   "evolui_para": "tartaroa"
+  },
+  "tartaroa": {
+   "nome": "Tartaroa",
+   "elementos": [
+    "agua"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "tartaruga-marinha",
+   "descricao": "Navega grandes correntes.",
+   "estagio": 2,
+   "linha": [
+    "casquim",
+    "tartaroa",
+    "tartalmirante"
+   ],
+   "evolui_para": "tartalmirante"
+  },
+  "tartalmirante": {
+   "nome": "Tartalmirante",
+   "elementos": [
+    "agua"
+   ],
+   "raridade": "rara",
+   "inspiracao": "tartaruga-marinha",
+   "descricao": "Comanda as tartarugas dos sete mares.",
+   "estagio": 3,
+   "linha": [
+    "casquim",
+    "tartaroa",
+    "tartalmirante"
+   ]
+  },
+  "manatim": {
+   "nome": "Manatim",
+   "elementos": [
+    "agua"
+   ],
+   "raridade": "comum",
+   "inspiracao": "peixe-boi",
+   "descricao": "Dorme boiando de barriga para cima.",
+   "estagio": 1,
+   "linha": [
+    "manatim",
+    "manatao"
+   ],
+   "evolui_para": "manatao"
+  },
+  "manatao": {
+   "nome": "Manatão",
+   "elementos": [
+    "agua"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "peixe-boi",
+   "descricao": "Cura outros Místicos com cantos.",
+   "estagio": 2,
+   "linha": [
+    "manatim",
+    "manatao"
+   ]
+  },
+  "polvinho": {
+   "nome": "Polvinho",
+   "elementos": [
+    "agua"
+   ],
+   "raridade": "comum",
+   "inspiracao": "polvo",
+   "descricao": "Solta tinta quando se assusta.",
+   "estagio": 1,
+   "linha": [
+    "polvinho",
+    "polvarca"
+   ],
+   "evolui_para": "polvarca"
+  },
+  "polvarca": {
+   "nome": "Polvarca",
+   "elementos": [
+    "agua"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "polvo",
+   "descricao": "Coleciona tesouros de naufrágios.",
+   "estagio": 2,
+   "linha": [
+    "polvinho",
+    "polvarca"
+   ]
+  },
+  "ararinha": {
+   "nome": "Ararinha",
+   "elementos": [
+    "vento"
+   ],
+   "raridade": "comum",
+   "inspiracao": "arara-azul",
+   "descricao": "Repete tudo que ouve.",
+   "estagio": 1,
+   "linha": [
+    "ararinha",
+    "araraul",
+    "arazulao"
+   ],
+   "evolui_para": "araraul"
+  },
+  "araraul": {
+   "nome": "Araraul",
+   "elementos": [
+    "vento"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "arara-azul",
+   "descricao": "Voa em pares para sempre.",
+   "estagio": 2,
+   "linha": [
+    "ararinha",
+    "araraul",
+    "arazulao"
+   ],
+   "evolui_para": "arazulao"
+  },
+  "arazulao": {
+   "nome": "Arazulão",
+   "elementos": [
+    "vento",
+    "floresta"
+   ],
+   "raridade": "rara",
+   "inspiracao": "arara-azul",
+   "descricao": "Guarda os céus das florestas.",
+   "estagio": 3,
+   "linha": [
+    "ararinha",
+    "araraul",
+    "arazulao"
+   ]
+  },
+  "carcaraz": {
+   "nome": "Carcaraz",
+   "elementos": [
+    "vento"
+   ],
+   "raridade": "comum",
+   "inspiracao": "carcará",
+   "descricao": "Esperto: rouba comida de bichos maiores.",
+   "estagio": 1,
+   "linha": [
+    "carcaraz",
+    "carcarao"
+   ],
+   "evolui_para": "carcarao"
+  },
+  "carcarao": {
+   "nome": "Carcarão",
+   "elementos": [
+    "vento"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "carcará",
+   "descricao": "Desce como uma flecha.",
+   "estagio": 2,
+   "linha": [
+    "carcaraz",
+    "carcarao"
+   ]
+  },
+  "flocolpe": {
+   "nome": "Flocolpe",
+   "elementos": [
+    "neve"
+   ],
+   "raridade": "comum",
+   "inspiracao": "raposa-do-ártico",
+   "descricao": "Some na neve quando fica parada.",
+   "estagio": 1,
+   "linha": [
+    "flocolpe",
+    "nevulpe",
+    "glacivulpe"
+   ],
+   "evolui_para": "nevulpe"
+  },
+  "nevulpe": {
+   "nome": "Nevulpe",
+   "elementos": [
+    "neve"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "raposa-do-ártico",
+   "descricao": "Corre por cima da neve sem afundar.",
+   "estagio": 2,
+   "linha": [
+    "flocolpe",
+    "nevulpe",
+    "glacivulpe"
+   ],
+   "evolui_para": "glacivulpe"
+  },
+  "glacivulpe": {
+   "nome": "Glacivulpe",
+   "elementos": [
+    "neve"
+   ],
+   "raridade": "rara",
+   "inspiracao": "raposa-do-ártico",
+   "descricao": "Dizem que nunca perdeu um duelo no inverno.",
+   "estagio": 3,
+   "linha": [
+    "flocolpe",
+    "nevulpe",
+    "glacivulpe"
+   ]
+  },
+  "gelursinho": {
+   "nome": "Gelursinho",
+   "elementos": [
+    "neve"
+   ],
+   "raridade": "comum",
+   "inspiracao": "urso-polar",
+   "descricao": "Desliza de barriga no gelo.",
+   "estagio": 1,
+   "linha": [
+    "gelursinho",
+    "ursoglacial"
+   ],
+   "evolui_para": "ursoglacial"
+  },
+  "ursoglacial": {
+   "nome": "Ursoglacial",
+   "elementos": [
+    "neve"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "urso-polar",
+   "descricao": "Quebra icebergs com uma patada.",
+   "estagio": 2,
+   "linha": [
+    "gelursinho",
+    "ursoglacial"
+   ]
+  },
+  "iaquito": {
+   "nome": "Iaquito",
+   "elementos": [
+    "neve"
+   ],
+   "raridade": "comum",
+   "inspiracao": "iaque",
+   "descricao": "Aguenta qualquer nevasca.",
+   "estagio": 1,
+   "linha": [
+    "iaquito",
+    "iaquemonte"
+   ],
+   "evolui_para": "iaquemonte"
+  },
+  "iaquemonte": {
+   "nome": "Iaquemonte",
+   "elementos": [
+    "neve",
+    "pedra"
+   ],
+   "raridade": "incomum",
+   "inspiracao": "iaque",
+   "descricao": "Carrega viajantes pelas montanhas.",
+   "estagio": 2,
+   "linha": [
+    "iaquito",
+    "iaquemonte"
+   ]
+  }
+ }
+}
