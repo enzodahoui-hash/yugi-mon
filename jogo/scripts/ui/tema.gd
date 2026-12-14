@@ -109,7 +109,44 @@ static func etiqueta_elemento(el: String) -> PanelContainer:
 
 
 ## Ícone de um item (arte/itens/<id>.png). Sem arte: círculo colorido com a inicial.
+## Frutas de captura desenhadas (até as artes do briefing existirem em arte/itens/<id>.png).
+static func desenhar_fruta(c: CanvasItem, id: String, centro: Vector2, r: float) -> void:
+	var folha := Color("#4caf50")
+	match id:
+		"jabuticaba_runica":  # cacho roxo-escuro brilhante com runas azuis
+			c.draw_colored_polygon(PackedVector2Array([centro + Vector2(-r * 0.1, -r * 0.8), centro + Vector2(r * 0.6, -r * 0.95), centro + Vector2(r * 0.2, -r * 0.55)]), folha)
+			for p in [Vector2(-0.35, 0.15), Vector2(0.35, 0.15), Vector2(0, -0.25), Vector2(0, 0.5)]:
+				var q: Vector2 = centro + p * r
+				c.draw_circle(q, r * 0.36, Color("#2a1440"))
+				c.draw_circle(q + Vector2(-r * 0.1, -r * 0.12), r * 0.09, Color(1, 1, 1, 0.7))
+				c.draw_line(q + Vector2(-r * 0.08, r * 0.05), q + Vector2(r * 0.1, r * 0.05), Color("#7fd0ff"), 2.0)
+				c.draw_line(q + Vector2(0, -r * 0.05), q + Vector2(0, r * 0.15), Color("#7fd0ff"), 2.0)
+		"pitanga_dourada":  # dourada com gomos e um brilho
+			c.draw_circle(centro + Vector2(0, r * 0.1), r * 0.72, Color("#f2b632"))
+			for k in 6:
+				var a := TAU * k / 6.0
+				c.draw_line(centro + Vector2(0, r * 0.1), centro + Vector2(0, r * 0.1) + Vector2(cos(a), sin(a)) * r * 0.7, Color("#c98a10"), 2.0)
+			c.draw_circle(centro + Vector2(-r * 0.25, -r * 0.15), r * 0.14, Color(1, 1, 0.85, 0.9))
+			c.draw_colored_polygon(PackedVector2Array([centro + Vector2(0, -r * 0.55), centro + Vector2(r * 0.55, -r * 0.95), centro + Vector2(r * 0.25, -r * 0.45)]), folha)
+			c.draw_line(centro + Vector2(r * 0.55, -r * 0.75), centro + Vector2(r * 0.8, -r), Color(1, 1, 0.7), 2.0)
+		"caja_gemeo":  # dois cajás amarelo-alaranjados unidos pelo cabo
+			for s in [-1.0, 1.0]:
+				var q: Vector2 = centro + Vector2(s * r * 0.36, r * 0.15)
+				c.draw_set_transform(q, s * 0.25, Vector2(0.75, 1.0))
+				c.draw_circle(Vector2.ZERO, r * 0.48, Color("#f5a623"))
+				c.draw_circle(Vector2(-r * 0.12, -r * 0.18), r * 0.12, Color(1, 1, 0.8, 0.8))
+				c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+				c.draw_line(q + Vector2(0, -r * 0.45), centro + Vector2(0, -r * 0.7), Color("#6b4a2a"), 2.5)
+			c.draw_colored_polygon(PackedVector2Array([centro + Vector2(0, -r * 0.7), centro + Vector2(r * 0.45, -r * 0.95), centro + Vector2(r * 0.15, -r * 0.55)]), folha)
+
+
 static func icone_item(id: String, tam := 40) -> Control:
+	if id in ["jabuticaba_runica", "pitanga_dourada", "caja_gemeo"] and not ResourceLoader.exists("res://arte/itens/%s.png" % id):
+		var f := Control.new()
+		f.custom_minimum_size = Vector2(tam, tam)
+		f.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		f.draw.connect(func(): desenhar_fruta(f, id, Vector2(tam, tam) * 0.5, tam * 0.5))
+		return f
 	var p := "res://arte/itens/%s.png" % ("pergaminho" if id.begins_with("pergaminho_") else id)
 	if not ResourceLoader.exists(p):
 		# pedras/fragmentos de elemento usam a cor do elemento

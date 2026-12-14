@@ -108,6 +108,24 @@
       "raridade": "rara",
       "uso": "raid",
       "texto": "Abre uma fenda de raid. Todo dia você ganha 1 grátis."
+    },
+    "jabuticaba_runica": {
+      "nome": "Jabuticaba Rúnica",
+      "raridade": "comum",
+      "uso": "captura",
+      "texto": "Use antes de um arremesso: chance de captura ×1,5 neste arremesso."
+    },
+    "pitanga_dourada": {
+      "nome": "Pitanga Dourada",
+      "raridade": "rara",
+      "uso": "captura",
+      "texto": "Use antes de um arremesso: chance de captura ×2,5 neste arremesso."
+    },
+    "caja_gemeo": {
+      "nome": "Cajá Gêmeo",
+      "raridade": "incomum",
+      "uso": "captura",
+      "texto": "Use antes de um arremesso: se capturar, ganha o dobro de fragmentos da espécie."
     }
   }
 }

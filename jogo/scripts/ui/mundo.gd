@@ -1341,12 +1341,13 @@ func _encontro() -> void:
 	flash.queue_free()
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	var b: Batalha = await cena.terminou
+	var extras: Array = cena.captura_extras
 	cena.queue_free()
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if guiada:
 		jogador.mundo["batalha_guiada_feita"] = true
 	var res := Campanha.aplicar_resultado(jogador, b, _zona_atual)
-	for t in res.texto:
+	for t in res.texto + extras:
 		_toast(t, Tema.BOM)
 	for idm in res.missoes_prontas:
 		_toast("Missão pronta: %s. Fale com Ozne!" % Missoes.def(idm).titulo, Tema.BOM)
@@ -1600,10 +1601,23 @@ func _raid(f: Dictionary, uids: Array) -> void:
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	var b: BatalhaRaid = await cena.terminou
 	cena.queue_free()
-	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for m in time_raid:
 		m.buffs.clear()
-	for t in Raids.aplicar_resultado(jogador, f, b, aprendizes, rng):
+	var textos: Array = []
+	if b.estado == Batalha.Estado.VITORIA:  # H7: a tela de captura com arremesso
+		var alvo := Raids.capturavel(chefe, rng, int(jogador.atributos.percepcao))
+		var sessao := Captura.new(alvo, Raids.chances_captura(b, aprendizes.size()))
+		var tc := TelaCaptura.new()
+		tc.jogador = jogador
+		tc.sessao = sessao
+		tc.titulo = "Capture %s!" % alvo.nome_exibido()
+		camada_modal.add_child(tc)
+		await tc.terminou
+		tc.queue_free()
+		jogador.diario.especies_vistas[Progressao.especie_base(alvo.especie_id)] = int(jogador.diario.especies_vistas.get(Progressao.especie_base(alvo.especie_id), 0)) + 1
+		textos.append_array(sessao.aplicar(jogador, "Fenda de raid"))
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for t in Raids.aplicar_resultado(jogador, f, b, aprendizes, rng) + textos:
 		_toast(t, Tema.OURO if b.estado == Batalha.Estado.VITORIA else Tema.TEXTO_SUAVE)
 	jogador.curar_time()
 	bloqueado = false

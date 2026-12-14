@@ -1,0 +1,184 @@
+class_name Captura
+extends RefCounted
+## Captura com arremesso (Fase H7, docs/briefings/raids-aprendizes-captura.md §3): uma sessão de captura.
+## Cada arremesso gasta 1 chance (e a fruta escolhida). Se o selo acerta, o anel de precisão no momento
+## define o acerto (Boa, Muito boa, Excelente); o Místico às vezes rebate o selo; senão, o selo balança
+## 1 a 3 vezes e confirma (ou o Místico escapa). Acabaram as chances: ele foge.
+## Chance final = chance da espécie × selo × acerto × curva × fruta. Números em data/captura.json.
+
+static var _dados: Dictionary = {}
+
+var mistico: Mistico
+var chances := 5
+var chances_total := 5
+var selo_mult := 1.0
+var arremessos := 0
+var acertos := 0
+var xp_ganho := 0
+var fragmentos_x := 1
+var resultado := ""  # "", "capturado", "fugiu" ou "desistiu"
+var rng := RandomNumberGenerator.new()
+
+
+static func dados() -> Dictionary:
+	if _dados.is_empty():
+		var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/captura.json"))
+		_dados = d if d is Dictionary else {}
+	return _dados
+
+
+func _init(m: Mistico, p_chances: int, p_selo_mult := 1.0, semente := -1) -> void:
+	Dados.garantir()
+	mistico = m
+	chances = p_chances
+	chances_total = p_chances
+	selo_mult = p_selo_mult
+	if semente >= 0:
+		rng.seed = semente
+	else:
+		rng.randomize()
+
+
+# ---------------------------------------------------------------- chances
+
+## Chances da raid: 5 + 1 por aprendiz que lutou + 1 se o seu time deu mais dano + 2 com 3 perfeitos.
+static func chances_raid(n_aprendizes: int, dano_jogador: int, dano_aprendizes: int, perfeitos: int) -> int:
+	var c: Dictionary = dados().chances
+	var n := int(c.base) + int(c.por_aprendiz) * n_aprendizes
+	if dano_jogador > dano_aprendizes:
+		n += int(c.mais_dano)
+	if perfeitos >= int(c.perfeitos_min):
+		n += int(c.por_perfeitos)
+	return mini(n, int(c.max))
+
+
+static func chance_especie(m: Mistico) -> float:
+	return float(Dados.config_cartas.captura_base.get(m.raridade, 0.3))
+
+
+## Verde (fácil), amarelo ou vermelho (difícil), pela chance da espécie.
+static func dificuldade(m: Mistico) -> String:
+	var c := chance_especie(m)
+	var d: Dictionary = dados().dificuldade
+	return "facil" if c >= float(d.facil) else ("media" if c >= float(d.media) else "dificil")
+
+
+## O acerto pelo tamanho do anel na hora do impacto (fração do raio, 0 a 1).
+static func acerto_por_anel(anel: float) -> String:
+	var a: Dictionary = dados().acertos
+	for id in ["excelente", "muito_boa", "boa"]:
+		if anel <= float(a[id].anel_max) + 0.0001:
+			return id
+	return "boa"
+
+
+## Tamanho do anel no tempo t (encolhe e cresce sem parar).
+static func anel_em(t: float) -> float:
+	var p := float(dados().periodo_anel)
+	var mn := float(dados().anel_min)
+	return mn + (1.0 - mn) * (0.5 + 0.5 * cos(TAU * t / p))
+
+
+static func mult_fruta(fruta: String) -> float:
+	return float(dados().frutas.get(fruta, {}).get("mult", 1.0))
+
+
+## Chance final de um arremesso certeiro.
+func chance(acerto: String, curva: bool, fruta := "") -> float:
+	var c := chance_especie(mistico) * selo_mult * float(dados().acertos[acerto].mult) * mult_fruta(fruta)
+	if curva:
+		c *= float(dados().curva.mult)
+	return minf(float(dados().chance_max), c)
+
+
+func acabou() -> bool:
+	return resultado != ""
+
+
+# ---------------------------------------------------------------- arremesso
+
+## Um arremesso. `acertou`: o selo chegou no Místico; `anel`: tamanho do anel no impacto; `curva`: saiu
+## em curva; `fruta`: id da fruta usada (o chamador já tirou da mochila).
+## Retorna {resultado: errou|rebateu|capturado|escapou|fugiu, acerto, balancos, chance, xp}.
+func arremessar(acertou: bool, anel: float, curva: bool, fruta := "") -> Dictionary:
+	if acabou() or chances <= 0:
+		return {}
+	chances -= 1
+	arremessos += 1
+	var r := {"resultado": "errou", "acerto": "", "balancos": 0, "chance": 0.0, "xp": 0}
+	if acertou:
+		var ac := acerto_por_anel(anel)
+		r.acerto = ac
+		acertos += 1
+		var xp := int(dados().acertos[ac].xp) + (int(dados().curva.xp) if curva else 0)
+		if arremessos == 1:
+			xp += int(dados().primeiro_arremesso_xp)
+		r.xp = xp
+		xp_ganho += xp
+		if rng.randf() < float(dados().defesa.get(mistico.raridade, 0.05)):
+			r.resultado = "rebateu"
+		else:
+			r.chance = chance(ac, curva, fruta)
+			var bal: Array = dados().balancos
+			r.balancos = rng.randi_range(int(bal[0]), int(bal[1]))
+			if rng.randf() < float(r.chance):
+				r.resultado = "capturado"
+				resultado = "capturado"
+				fragmentos_x = int(dados().frutas.get(fruta, {}).get("fragmentos_x", 1))
+			else:
+				r.resultado = "escapou"
+	if resultado == "" and chances <= 0:
+		resultado = "fugiu"
+		if r.resultado in ["errou", "rebateu", "escapou"]:
+			r["fugiu"] = true
+	return r
+
+
+## Carta de Aprisionamento: captura garantida; gasta a carta da coleção (e uma cópia do deck).
+func usar_aprisionamento(j: Jogador) -> bool:
+	if acabou() or int(j.inventario.cartas.get("aprisionamento", 0)) <= 0:
+		return false
+	j.inventario.cartas.aprisionamento = int(j.inventario.cartas.aprisionamento) - 1
+	if int(j.inventario.cartas.aprisionamento) <= 0:
+		j.inventario.cartas.erase("aprisionamento")
+	j.deck.erase("aprisionamento")
+	resultado = "capturado"
+	return true
+
+
+func desistir() -> void:
+	if not acabou():
+		resultado = "desistiu"
+
+
+## Coloca o capturado no estábulo: fragmentos (dobro com o Cajá Gêmeo), XP do arremesso para o mago.
+## Retorna textos para mostrar.
+func aplicar(j: Jogador, local: String) -> Array:
+	var txt: Array = []
+	if resultado == "capturado":
+		var m := mistico
+		m.hp = m.hp_max
+		m.buffs.clear()
+		j.adicionar_mistico(m, local)
+		j.diario.capturas += 1
+		if j.time_ids.size() < 3:
+			j.time_ids.append(m.uid)
+		txt.append("%s foi para o seu estábulo! (+%d fragmentos)" % [m.nome, 3 * fragmentos_x])
+	elif resultado == "fugiu":
+		txt.append("%s fugiu." % mistico.nome)
+	txt.append_array(aplicar_extras(j))
+	return txt
+
+
+## Só os extras do arremesso (XP de mago; fragmentos a mais do Cajá Gêmeo), para quando outro código
+## já pôs o capturado no estábulo (a captura na natureza passa pela Campanha).
+func aplicar_extras(j: Jogador) -> Array:
+	var txt: Array = []
+	if resultado == "capturado" and fragmentos_x > 1:
+		j.inventario.adicionar(Progressao.chave_fragmento(mistico.especie_id), 3 * (fragmentos_x - 1))
+		txt.append("Cajá Gêmeo: fragmentos em dobro!")
+	if xp_ganho > 0:
+		txt.append("+%d XP de mago pelos arremessos" % xp_ganho)
+		if j.dar_xp(xp_ganho) > 0:
+			txt.append("Você subiu para o nível de mago %d!" % j.nivel)
+	return txt

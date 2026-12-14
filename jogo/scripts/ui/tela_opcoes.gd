@@ -8,6 +8,7 @@ var _btn_completo: Button
 var _btn_reduzido: Button
 var _descricao: Label
 var _btn_janela: Button
+var _btn_captura: Button
 
 
 func _ready() -> void:
@@ -18,8 +19,8 @@ func _ready() -> void:
 	veu.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(veu)
 	var p := PanelContainer.new()
-	p.position = Vector2(340, 130)
-	p.size = Vector2(600, 420)
+	p.position = Vector2(340, 90)
+	p.size = Vector2(600, 500)
 	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 18, Tema.OURO, 2, 22))
 	add_child(p)
 	var v := VBoxContainer.new()
@@ -47,6 +48,12 @@ func _ready() -> void:
 	_btn_janela.toggle_mode = true
 	_btn_janela.custom_minimum_size = Vector2(540, 46)
 	v.add_child(_btn_janela)
+	v.add_child(Tema.label("Captura", 18, Tema.TEXTO))
+	_btn_captura = Tema.botao("", func():
+		Config.definir_captura("classica" if Config.captura_arremesso() else "arremesso")
+		_atualizar())
+	_btn_captura.custom_minimum_size = Vector2(540, 46)
+	v.add_child(_btn_captura)
 	var fechar := Tema.botao("Fechar", fechar_tela, true)
 	fechar.custom_minimum_size = Vector2(160, 46)
 	v.add_child(fechar)
@@ -63,6 +70,7 @@ func _atualizar() -> void:
 	_btn_completo.set_pressed_no_signal(completo)
 	_btn_reduzido.set_pressed_no_signal(not completo)
 	_btn_janela.set_pressed_no_signal(Config.janela_maior())
+	_btn_captura.text = "Místicos comuns: " + ("com arremesso (arraste o selo)" if Config.captura_arremesso() else "clássica (escolher o selo)") + "  ·  trocar"
 	_btn_janela.text = "Janela maior para o desvio perfeito (0,5 s): " + ("ligada" if Config.janela_maior() else "desligada")
 	_descricao.text = "Partículas de cada elemento, tremor de tela, cartas voando e fundo animado." if completo \
 		else "Sem partículas nem tremor de tela: só brilhos e números. Mais leve e mais calmo para os olhos."

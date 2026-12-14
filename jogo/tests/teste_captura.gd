@@ -1,0 +1,242 @@
+extends SceneTree
+## Fase H7: captura com arremesso e frutas. Chances da raid (5 + aprendizes + mais dano + perfeitos, máx. 10),
+## acertos pelo anel (Boa, Muito boa, Excelente), curva, frutas (Jabuticaba ×1,5, Pitanga ×2,5, Cajá Gêmeo
+## dobra fragmentos), defesa do Místico, fuga quando acabam as chances, Carta de Aprisionamento, frutas nos
+## arbustos e nas raids, opção clássica/arremesso. Simula a chance de levar o chefe de uma raid.
+## Com vídeo, salva a tela de captura (raid e natureza), o acerto e o fim.
+
+var falhas := 0
+var rng := RandomNumberGenerator.new()
+
+
+func _checar(ok: bool, nome: String) -> void:
+	if not ok:
+		falhas += 1
+		print("FALHOU: ", nome)
+
+
+func _initialize() -> void:
+	Jogador.caminho_save = "user://teste_save_teste_captura.json"  # nunca toca no save real
+	Config.caminho = "user://teste_config_captura.cfg"
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(Config.caminho))
+	Config.recarregar()
+	Dados.garantir()
+	rng.seed = 7707
+	_dados()
+	_chances()
+	_acertos()
+	_sessao()
+	_frutas_e_carta()
+	_recompensas()
+	_opcao()
+	_simular()
+	if DisplayServer.get_name() != "headless" and has_method("_prints"):
+		await call("_prints")
+	print("CAPTURA %s" % ("OK" if falhas == 0 else "%d FALHAS" % falhas))
+	quit(1 if falhas > 0 else 0)
+
+
+func _dados() -> void:
+	for id in ["jabuticaba_runica", "pitanga_dourada", "caja_gemeo"]:
+		_checar(Dados.itens.has(id), "fruta %s nos itens" % id)
+		_checar(Captura.dados().frutas.has(id), "fruta %s na captura" % id)
+	Missoes.garantir()
+	var raros: Dictionary = Missoes.dados.coleta.raros
+	_checar(raros.has("jabuticaba_runica") and raros.has("pitanga_dourada") and raros.has("caja_gemeo"), "frutas nos arbustos")
+
+
+func _chances() -> void:
+	_checar(Captura.chances_raid(0, 10, 50, 0) == 5, "base 5 chances")
+	_checar(Captura.chances_raid(2, 10, 50, 0) == 7, "+1 por aprendiz")
+	_checar(Captura.chances_raid(0, 60, 50, 0) == 6, "+1 se o seu time deu mais dano")
+	_checar(Captura.chances_raid(0, 10, 50, 3) == 7, "+2 com 3 perfeitos")
+	_checar(Captura.chances_raid(3, 999, 0, 9) == 10, "no máximo 10 chances")
+
+
+func _acertos() -> void:
+	_checar(Captura.acerto_por_anel(0.2) == "excelente", "anel pequeno: Excelente")
+	_checar(Captura.acerto_por_anel(0.5) == "muito_boa", "anel médio: Muito boa")
+	_checar(Captura.acerto_por_anel(0.9) == "boa", "anel grande: Boa")
+	var mn := 9.0
+	var mx := 0.0
+	for i in 200:
+		var a := Captura.anel_em(i * 0.02)
+		mn = minf(mn, a)
+		mx = maxf(mx, a)
+	_checar(mn < 0.2 and mx > 0.95, "o anel encolhe e cresce (%.2f a %.2f)" % [mn, mx])
+	var s := Captura.new(Mistico.criar("brasalim", 10, rng), 5, 1.0, 1)
+	_checar(s.chance("excelente", false) > s.chance("muito_boa", false) and s.chance("muito_boa", false) > s.chance("boa", false), "acerto melhor, chance maior")
+	_checar(s.chance("boa", true) > s.chance("boa", false), "a curva aumenta a chance")
+	_checar(is_equal_approx(s.chance("boa", false, "jabuticaba_runica"), minf(0.95, s.chance("boa", false) * 1.5)), "Jabuticaba ×1,5")
+	_checar(s.chance("excelente", true, "pitanga_dourada") <= 0.95, "chance limitada a 95%")
+	var lend := Mistico.criar(Raids.candidatos_chefe("lendaria")[0], 50, rng)
+	_checar(Captura.dificuldade(lend) == "dificil", "lendária é difícil (vermelho)")
+	_checar(Captura.dificuldade(Mistico.criar("brasalim", 5, rng)) == "facil", "comum é fácil (verde)")
+
+
+func _sessao() -> void:
+	# errar gasta a chance; acabar as chances = fuga
+	var s := Captura.new(Mistico.criar("brasalim", 10, rng), 2, 1.0, 3)
+	var r := s.arremessar(false, 0.5, false)
+	_checar(r.resultado == "errou" and s.chances == 1 and not s.acabou(), "errar gasta 1 chance")
+	r = s.arremessar(false, 0.5, false)
+	_checar(s.resultado == "fugiu" and r.get("fugiu", false), "sem chances, o Místico foge")
+	_checar(s.arremessar(true, 0.1, false).is_empty(), "depois do fim não arremessa mais")
+	# acerto: XP do 1º arremesso + do acerto; balança 1 a 3 vezes
+	var n_cap := 0
+	var n_reb := 0
+	var bal_ok := true
+	for i in 300:
+		var s2 := Captura.new(Mistico.criar("brasalim", 10, rng), 1, 1.0, 100 + i)
+		var r2 := s2.arremessar(true, 0.2, false)
+		if i == 0 and r2.resultado != "rebateu":
+			_checar(int(r2.xp) == 150, "Excelente no 1º arremesso: +150 XP")
+		if r2.resultado == "capturado":
+			n_cap += 1
+		elif r2.resultado == "rebateu":
+			n_reb += 1
+		if r2.resultado in ["capturado", "escapou"]:
+			bal_ok = bal_ok and int(r2.balancos) >= 1 and int(r2.balancos) <= 3
+	_checar(bal_ok, "o selo balança 1 a 3 vezes")
+	_checar(n_reb > 0 and n_reb < 40, "o Místico às vezes rebate o selo (%d de 300)" % n_reb)
+	_checar(n_cap > 200, "comum com Excelente quase sempre cai (%d de 300)" % n_cap)
+	# aplicar: vai para o estábulo, conta no diário, dá XP de mago
+	var j := Jogador.novo("Teste", "fogo", rng)
+	var antes := j.estabulo.size()
+	var s3 := Captura.new(Mistico.criar("brasalim", 10, rng), 5, 1.0, 5)
+	s3.xp_ganho = 60
+	s3.resultado = "capturado"
+	var xp0 := j.xp
+	var nv0 := j.nivel
+	var txt := s3.aplicar(j, "Teste")
+	_checar(j.estabulo.size() == antes + 1 and j.diario.capturas == 1, "capturado vai para o estábulo")
+	_checar(j.xp != xp0 or j.nivel != nv0, "XP de mago pelos arremessos")
+	_checar(not txt.is_empty(), "textos da captura")
+
+
+func _frutas_e_carta() -> void:
+	# Cajá Gêmeo: fragmentos em dobro
+	var j := Jogador.novo("Teste", "fogo", rng)
+	var m := Mistico.criar("brasalim", 10, rng)
+	var s := Captura.new(m, 5, 1.0, 9)
+	s.resultado = "capturado"
+	s.fragmentos_x = 2
+	var chave := Progressao.chave_fragmento(m.especie_id)
+	var f0 := j.inventario.quantidade(chave)
+	s.aplicar(j, "Teste")
+	_checar(j.inventario.quantidade(chave) - f0 == 6, "Cajá Gêmeo: 6 fragmentos (o dobro)")
+	# o arremesso com Cajá marca o dobro só se capturar
+	var achou := false
+	for i in 50:
+		var s2 := Captura.new(Mistico.criar("brasalim", 10, rng), 1, 1.0, 200 + i)
+		var r := s2.arremessar(true, 0.1, true, "caja_gemeo")
+		if r.resultado == "capturado":
+			achou = s2.fragmentos_x == 2
+			break
+	_checar(achou, "Cajá Gêmeo marca o dobro na captura")
+	# Carta de Aprisionamento: garante e gasta a carta
+	j.inventario.cartas["aprisionamento"] = 1
+	j.deck.append("aprisionamento")
+	var s4 := Captura.new(Mistico.criar(Raids.candidatos_chefe("lendaria")[0], 50, rng), 5)
+	_checar(s4.usar_aprisionamento(j) and s4.resultado == "capturado", "Aprisionamento garante a captura")
+	_checar(not j.inventario.cartas.has("aprisionamento") and not j.deck.has("aprisionamento"), "a carta é gasta")
+	_checar(not Captura.new(m, 5).usar_aprisionamento(j), "sem a carta não funciona")
+
+
+func _recompensas() -> void:
+	var j := Jogador.novo("Teste", "fogo", rng)
+	j.nivel = 45
+	var f := {"id": "t", "estrelas": 3, "elemento": "fogo", "chefe": Raids.candidatos_chefe("final")[0], "fim": Raids.agora() + 3600}
+	var total := 0
+	for i in 20:
+		var b := BatalhaRaid.new(j.time(), Raids.criar_chefe(f, 45, 3, rng), Modos.modo("raid"), Raids.info(f), i)
+		b.estado = Batalha.Estado.VITORIA
+		var antes := j.inventario.quantidade("jabuticaba_runica")
+		var txt := Raids.aplicar_resultado(j, f, b, [], rng)
+		total += j.inventario.quantidade("jabuticaba_runica") - antes
+		if i == 0:
+			_checar(not str(txt).contains("em breve"), "a vitória não diz mais 'em breve'")
+	_checar(total >= 20, "raid vencida dá Jabuticabas (%d em 20)" % total)
+	var chefe := Raids.criar_chefe(f, 45, 9, rng)
+	var alvo := Raids.capturavel(chefe, rng)
+	_checar(alvo.especie_id == chefe.especie_id and alvo.nivel == chefe.nivel and alvo.hp_max < chefe.hp_max, "o capturável é a mesma espécie, do tamanho normal")
+
+
+func _opcao() -> void:
+	_checar(not Config.captura_arremesso(), "padrão: captura clássica")
+	Config.definir_captura("arremesso")
+	Config.recarregar()
+	_checar(Config.captura_arremesso(), "opção de arremesso salva")
+	Config.definir_captura("classica")
+	Config.recarregar()
+	_checar(not Config.captura_arremesso(), "volta para a clássica")
+
+
+## Jogador simulado: acerta o selo 80% das vezes, anel sorteado, curva 30%, usa as Jabuticabas que tiver.
+func _simular() -> void:
+	for cfg in [["final", 3, 0, 7, 0], ["final", 3, 2, 7, 1], ["dragao", 5, 3, 10, 2], ["lendaria", 5, 3, 10, 2]]:
+		var pegou := 0
+		for i in 200:
+			var f := {"id": "s", "estrelas": cfg[1], "elemento": "fogo", "chefe": Raids.candidatos_chefe(cfg[0])[0], "fim": 0}
+			var s := Captura.new(Mistico.criar(f.chefe, 45, rng), cfg[3], 1.0, i)
+			var frutas: int = cfg[4]
+			while not s.acabou():
+				var fr := ""
+				if frutas > 0:
+					fr = "jabuticaba_runica"
+					frutas -= 1
+				s.arremessar(rng.randf() < 0.8, rng.randf(), rng.randf() < 0.3, fr)
+			if s.resultado == "capturado":
+				pegou += 1
+		print("Captura de chefe %s %d★ (%d chances, %d Jabuticabas): %.0f%%" % [cfg[0], cfg[1], cfg[3], cfg[4], pegou / 2.0])
+		_checar(pegou > 0, "dá para capturar chefe %s" % cfg[0])
+
+
+func _prints() -> void:
+	var j := Jogador.novo("Teste", "fogo", rng)
+	j.inventario.adicionar("jabuticaba_runica", 3)
+	j.inventario.adicionar("pitanga_dourada", 1)
+	j.inventario.adicionar("caja_gemeo", 2)
+	j.inventario.adicionar("selo_prata", 4)
+	j.inventario.cartas["aprisionamento"] = 1
+	# raid: o chefe vencido, 8 chances
+	var tc := TelaCaptura.new()
+	tc.jogador = j
+	tc.sessao = Captura.new(Mistico.criar(Raids.candidatos_chefe("dragao")[0], 45, rng), 8, 1.0, 11)
+	root.add_child(tc)
+	await process_frame
+	tc.fruta = "jabuticaba_runica"
+	tc._montar_lado()
+	await _print("captura_raid")
+	tc._selo_pos = Vector2(700, 420)
+	tc._t = 0.9
+	await _print("captura_voando")
+	tc._selo_pos = TelaCaptura.ORIGEM
+	tc.arremessar_para(TelaCaptura.CENTRO + Vector2(0, -20), true)
+	for i in 50:
+		await process_frame
+	await _print("captura_acerto")
+	while tc.ocupado:
+		await process_frame
+	tc.queue_free()
+	# natureza com selos do jogador (lendária: 5 chances)
+	var tn := TelaCaptura.new()
+	tn.jogador = j
+	tn.usa_selos_do_jogador = true
+	tn.sessao = Captura.new(Mistico.criar(Raids.candidatos_chefe("lendaria")[0], 52, rng), 5, 1.0, 12)
+	tn.titulo = "Lendária enfraquecida!"
+	root.add_child(tn)
+	await _print("captura_natureza")
+	tn.queue_free()
+	# opções com a escolha da captura
+	var op := TelaOpcoes.new()
+	root.add_child(op)
+	await _print("captura_opcoes")
+	op.queue_free()
+
+
+func _print(nome: String) -> void:
+	for i in 8:
+		await process_frame
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png("res://prints/%s.png" % nome)

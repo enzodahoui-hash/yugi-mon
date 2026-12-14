@@ -1047,6 +1047,17 @@ func tentar_captura(selo_id: String) -> String:
 	return "escapou"
 
 
+## Fim da captura com arremesso (H7) na batalha clássica: capturou ou o Místico foi embora.
+func concluir_captura(capturou: bool) -> void:
+	if estado != Estado.CAPTURA:
+		return
+	if capturou:
+		_emitir("%s foi capturado!" % inimigo.nome, "sistema")
+		_mudar_estado(Estado.CAPTURADO)
+	else:
+		_mudar_estado(Estado.FUGIU)
+
+
 func desistir_captura() -> void:
 	if estado == Estado.CAPTURA:
 		_mudar_estado(Estado.FUGIU)

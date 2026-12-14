@@ -228,7 +228,7 @@ func _batalha() -> void:
 	var txt := Raids.aplicar_resultado(j, {"estrelas": 1, "chefe": bw.chefe.especie_id}, bw, [a], rng)
 	_checar(j.inventario.quantidade("po_arcano") > po and int(j.raid.vencidas) == 1 and int(j.raid.perfeitos) == 2, "recompensas e contadores")
 	_checar(int(a.raids) == 1 and int(a.batalhas) == 1, "o aprendiz conta a raid")
-	_checar(txt.any(func(x): return String(x).contains("em breve")), "captura avisa que vem na H7")
+	_checar(not txt.any(func(x): return String(x).contains("em breve")), "a captura já existe (H7): sem 'em breve'")
 
 
 ## Cenários de equilíbrio (100 raids cada). desvio: chance de perfeito / parcial.

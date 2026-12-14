@@ -9,6 +9,9 @@ static var _carregado := false
 static var _efeitos := "completo"
 ## Acessibilidade: janela maior (0,5 s) para o desvio perfeito nas raids.
 static var _janela_maior := false
+## Captura dos Místicos comuns: "classica" (escolher o selo) ou "arremesso" (a tela da H7).
+## Lendárias na natureza (nível 50+) e raids sempre usam o arremesso.
+static var _captura := "classica"
 
 
 static func _garantir() -> void:
@@ -20,6 +23,8 @@ static func _garantir() -> void:
 		var v := String(cf.get_value("video", "efeitos", "completo"))
 		_efeitos = v if v in ["completo", "reduzido"] else "completo"
 		_janela_maior = bool(cf.get_value("acessibilidade", "janela_desvio_maior", false))
+		var cp := String(cf.get_value("jogo", "captura", "classica"))
+		_captura = cp if cp in ["classica", "arremesso"] else "classica"
 
 
 static func efeitos() -> String:
@@ -54,8 +59,23 @@ static func definir_janela_maior(v: bool) -> void:
 	cf.save(caminho)
 
 
+static func captura_arremesso() -> bool:
+	_garantir()
+	return _captura == "arremesso"
+
+
+static func definir_captura(v: String) -> void:
+	_garantir()
+	_captura = v if v in ["classica", "arremesso"] else "classica"
+	var cf := ConfigFile.new()
+	cf.load(caminho)
+	cf.set_value("jogo", "captura", _captura)
+	cf.save(caminho)
+
+
 ## Esquece o que está na memória (o próximo acesso relê o arquivo).
 static func recarregar() -> void:
 	_carregado = false
 	_efeitos = "completo"
 	_janela_maior = false
+	_captura = "classica"

@@ -171,6 +171,19 @@ static func criar_chefe(f: Dictionary, nivel_grupo: int, lutadores: int, rng: Ra
 	return m
 
 
+## O chefe vencido, já do tamanho normal, para a tela de captura (mesma espécie e nível).
+static func capturavel(chefe: Mistico, rng: RandomNumberGenerator, percepcao := 0) -> Mistico:
+	var m := Mistico.criar(chefe.especie_id, chefe.nivel, rng)
+	m.sortear_individuo(rng, percepcao)
+	m.sortear_golpes(rng)
+	return m
+
+
+## Chances de arremesso ganhas na raid.
+static func chances_captura(b: BatalhaRaid, aprendizes_que_lutaram: int) -> int:
+	return Captura.chances_raid(aprendizes_que_lutaram, b.dano_jogador, b.dano_aprendizes, b.desvios_perfeitos)
+
+
 ## Configuração da batalha para BatalhaRaid.
 static func info(f: Dictionary) -> Dictionary:
 	var e := estrela(int(f.estrelas))
@@ -208,7 +221,15 @@ static func aplicar_resultado(j: Jogador, f: Dictionary, b: BatalhaRaid, aprendi
 			Progressao.dar_xp(m, xp)
 		if j.dar_xp(30 * est) > 0:
 			txt.append("Você subiu para o nível de mago %d!" % j.nivel)
-		txt.append("Captura com arremesso: em breve (Fase H7).")
+		var fr: Dictionary = Captura.dados().raid_frutas
+		var ganhou: Array = []
+		for id in fr:
+			var q := rng.randi_range(int(fr[id][0]), int(fr[id][1])) if fr[id] is Array else (1 if rng.randf() < float(fr[id]) else 0)
+			if q > 0:
+				j.inventario.adicionar(id, q)
+				ganhou.append("%d× %s" % [q, Dados.itens[id].nome])
+		if not ganhou.is_empty():
+			txt.append("Frutas: " + ", ".join(ganhou))
 	else:
 		txt.append("A fenda se fechou. O pergaminho foi perdido.")
 	for a in aprendizes:
