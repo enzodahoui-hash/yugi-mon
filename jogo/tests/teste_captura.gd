@@ -172,24 +172,27 @@ func _opcao() -> void:
 	_checar(not Config.captura_arremesso(), "volta para a clássica")
 
 
-## Jogador simulado: acerta o selo 80% das vezes, anel sorteado, curva 30%, usa as Jabuticabas que tiver.
+## Jogador simulado: acerta o selo 80% das vezes, anel ao acaso, curva 30%, usa as Jabuticabas que tiver.
+## Sorteia o chefe entre todos os do tipo. Metas do dono: final 3★ ~75%, dragão 5★ ~55%, lendária 5★ ~35%.
 func _simular() -> void:
-	for cfg in [["final", 3, 0, 7, 0], ["final", 3, 2, 7, 1], ["dragao", 5, 3, 10, 2], ["lendaria", 5, 3, 10, 2]]:
+	print("Captura de chefe de raid (jogador acerta 80%, 400 tentativas):")
+	for cfg in [["final", 3, 7, 0, 0.75], ["dragao", 5, 10, 0, 0.55], ["lendaria", 5, 10, 2, 0.35]]:
+		var ids: Array = Raids.candidatos_chefe(cfg[0])
 		var pegou := 0
-		for i in 200:
-			var f := {"id": "s", "estrelas": cfg[1], "elemento": "fogo", "chefe": Raids.candidatos_chefe(cfg[0])[0], "fim": 0}
-			var s := Captura.new(Mistico.criar(f.chefe, 45, rng), cfg[3], 1.0, i)
-			var frutas: int = cfg[4]
+		for i in 400:
+			var s := Captura.new(Mistico.criar(ids[i % ids.size()], 45, rng), cfg[2], 1.0, i, true)
+			var frutas: int = cfg[3]
 			while not s.acabou():
 				var fr := ""
 				if frutas > 0:
 					fr = "jabuticaba_runica"
 					frutas -= 1
-				s.arremessar(rng.randf() < 0.8, rng.randf(), rng.randf() < 0.3, fr)
+				s.arremessar(rng.randf() < 0.8, Captura.anel_em(rng.randf() * 10.0), rng.randf() < 0.3, fr)
 			if s.resultado == "capturado":
 				pegou += 1
-		print("Captura de chefe %s %d★ (%d chances, %d Jabuticabas): %.0f%%" % [cfg[0], cfg[1], cfg[3], cfg[4], pegou / 2.0])
-		_checar(pegou > 0, "dá para capturar chefe %s" % cfg[0])
+		var taxa := pegou / 400.0
+		print("  %-8s %d★  %2d chances, %d Jabuticabas: %.0f%%  (meta %.0f%%)" % [cfg[0], cfg[1], cfg[2], cfg[3], taxa * 100, cfg[4] * 100])
+		_checar(absf(taxa - cfg[4]) < 0.1, "captura de chefe %s perto da meta" % cfg[0])
 
 
 func _prints() -> void:

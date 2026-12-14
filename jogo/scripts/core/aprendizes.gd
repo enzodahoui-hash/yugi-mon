@@ -248,11 +248,17 @@ static func mistico_de_batalha(j: Jogador, a: Dictionary, m: Mistico) -> Mistico
 	var c := Mistico.from_dict(m.to_dict())
 	c.nivel = mini(c.nivel, limite_nivel(a, j.nivel))
 	c.recalcular(false)
-	if elemento(a) in c.elementos:
-		var b := 1.0 + float(dados().bonus_elemento)
-		c.atk = roundi(c.atk * b)
-		c.def = roundi(c.def * b)
+	fortalecer(c, a)
 	return c
+
+
+## Bônus do Místico de reforço: vínculo com o aprendiz (sempre) + elemento do aprendiz (se combinar).
+static func fortalecer(c: Mistico, a: Dictionary) -> void:
+	var b := 1.0 + float(dados().get("bonus_reforco", 0.0))
+	if elemento(a) in c.elementos:
+		b += float(dados().bonus_elemento)
+	c.atk = roundi(c.atk * b)
+	c.def = roundi(c.def * b)
 
 
 ## Configuração do aprendiz na batalha (lida por BatalhaEstrategica.adicionar_reforco).
@@ -299,3 +305,16 @@ static func misticos_de_raid(j: Jogador, a: Dictionary) -> Array[Mistico]:
 ## Aprendizes que podem ir de reforço agora (têm ao menos 1 Místico emprestado).
 static func disponiveis(j: Jogador) -> Array:
 	return j.aprendizes.filter(func(a): return not a.emprestados.is_empty())
+
+
+## Quando o jogador leva um aprendiz de reforço, o adversário também ganha um 4º Místico (do nível médio
+## do time dele), para a luta ficar 4 contra 4 (decisão de equilíbrio do dono: ~62% contra a Vela).
+static func extra_do_adversario(time_inimigo: Array, especies: Array, rng: RandomNumberGenerator) -> Mistico:
+	var soma := 0
+	for m in time_inimigo:
+		soma += int(m.nivel)
+	var nivel := roundi(float(soma) / maxi(1, time_inimigo.size()))
+	var m := Mistico.criar(String(especies[rng.randi_range(0, especies.size() - 1)]), maxi(1, nivel), rng)
+	m.sortear_sexo(rng)
+	m.sortear_golpes(rng)
+	return m

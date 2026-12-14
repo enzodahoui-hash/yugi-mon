@@ -1403,6 +1403,7 @@ func _desafio_arena() -> void:
 		original = Aprendizes.escolher_mistico(jogador, aprendiz)
 		cena.reforco = Aprendizes.mistico_de_batalha(jogador, aprendiz, original)
 		cena.reforco_info = Aprendizes.info_batalha(aprendiz)
+		inimigos.append(Aprendizes.extra_do_adversario(inimigos, especies, rng))  # 4 contra 4
 	cena.modo = modo
 	cena.nome_adversario = String(adv.get("nome", "Adversário"))
 	cena.deck_inimigo = adv.get("deck", [])
@@ -1606,7 +1607,7 @@ func _raid(f: Dictionary, uids: Array) -> void:
 	var textos: Array = []
 	if b.estado == Batalha.Estado.VITORIA:  # H7: a tela de captura com arremesso
 		var alvo := Raids.capturavel(chefe, rng, int(jogador.atributos.percepcao))
-		var sessao := Captura.new(alvo, Raids.chances_captura(b, aprendizes.size()))
+		var sessao := Captura.new(alvo, Raids.chances_captura(b, aprendizes.size()), 1.0, -1, true)
 		var tc := TelaCaptura.new()
 		tc.jogador = jogador
 		tc.sessao = sessao

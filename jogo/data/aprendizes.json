@@ -4,6 +4,8 @@
   "candidatos_por_vaga": 3,
   "max_misticos": 3,
   "espera_reemprestar_s": 86400,
+  "bonus_reforco": 0.3,
+  "_bonus_reforco": "ATK e DEF a mais do Místico de reforço (vínculo com o aprendiz), somado ao bônus de elemento. Equilibra o 4 contra 4: o adversário também ganha um 4º Místico.",
   "bonus_elemento": 0.1,
   "deck_base": ["furia_arcana", "escudo_runas", "bencao", "maldicao"],
   "postos": [

@@ -246,10 +246,16 @@ func _simular() -> void:
 				b.append(Mistico.criar(ids[r.randi_range(0, ids.size() - 1)], maxi(3, nivel + int(adv.nivel_rel)), r))
 				a[k].sortear_golpes(r)
 				b[k].sortear_golpes(r)
+			var m: Mistico = null
+			if com_reforco:
+				m = Mistico.criar(ids[r.randi_range(0, ids.size() - 1)], nivel, r)
+				m.sortear_golpes(r)
+				Aprendizes.fortalecer(m, Aprendizes.novo("teo"))
+				b.append(Aprendizes.extra_do_adversario(b, ids, r))  # o adversário também ganha um 4º
 			var bs := BatalhaEstrategica.new(a, b, Modos.modo(String(adv.modo)), i, Dados.config_cartas.deck_inicial_teste, adv.deck)
 			if com_reforco:
-				var m := Mistico.criar(ids[r.randi_range(0, ids.size() - 1)], nivel, r)
-				m.sortear_golpes(r)
+				if i == 0:
+					_checar(bs.inimigos.size() == 4, "4 contra 4 com reforço")
 				bs.adicionar_reforco(m, Aprendizes.info_batalha(Aprendizes.novo("teo")))
 			bs.comecar()
 			var passos := 0

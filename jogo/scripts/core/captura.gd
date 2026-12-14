@@ -17,6 +17,7 @@ var acertos := 0
 var xp_ganho := 0
 var fragmentos_x := 1
 var resultado := ""  # "", "capturado", "fugiu" ou "desistiu"
+var raid := false  # chefe de raid: usa "chance_base_raid" de captura.json
 var rng := RandomNumberGenerator.new()
 
 
@@ -27,8 +28,9 @@ static func dados() -> Dictionary:
 	return _dados
 
 
-func _init(m: Mistico, p_chances: int, p_selo_mult := 1.0, semente := -1) -> void:
+func _init(m: Mistico, p_chances: int, p_selo_mult := 1.0, semente := -1, p_raid := false) -> void:
 	Dados.garantir()
+	raid = p_raid
 	mistico = m
 	chances = p_chances
 	chances_total = p_chances
@@ -52,7 +54,9 @@ static func chances_raid(n_aprendizes: int, dano_jogador: int, dano_aprendizes: 
 	return mini(n, int(c.max))
 
 
-static func chance_especie(m: Mistico) -> float:
+static func chance_especie(m: Mistico, de_raid := false) -> float:
+	if de_raid:
+		return float(dados().chance_base_raid.get(m.raridade, 0.1))
 	return float(Dados.config_cartas.captura_base.get(m.raridade, 0.3))
 
 
@@ -85,7 +89,7 @@ static func mult_fruta(fruta: String) -> float:
 
 ## Chance final de um arremesso certeiro.
 func chance(acerto: String, curva: bool, fruta := "") -> float:
-	var c := chance_especie(mistico) * selo_mult * float(dados().acertos[acerto].mult) * mult_fruta(fruta)
+	var c := chance_especie(mistico, raid) * selo_mult * float(dados().acertos[acerto].mult) * mult_fruta(fruta)
 	if curva:
 		c *= float(dados().curva.mult)
 	return minf(float(dados().chance_max), c)
