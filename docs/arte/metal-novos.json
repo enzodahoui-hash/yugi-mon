@@ -366,6 +366,60 @@
    "classe": "automato",
    "papel": "autômato antigo do laboratório de Ozne",
    "sexo": "unico"
+  },
+  "forjarca": {
+   "nome": "Forjarca",
+   "elementos": [
+    "metal",
+    "fogo"
+   ],
+   "raridade": "lendaria",
+   "inspiracao": "imaginária",
+   "descricao": "Lendária: a primeira forja do mundo ganhou vida; todo autômato que existe tem uma faísca dela no núcleo.",
+   "estagio": 1,
+   "linha": [
+    "forjarca"
+   ],
+   "classe": "automato",
+   "sexo": "unico",
+   "nivel_minimo_jogador": 50,
+   "golpe_exclusivo": "Martelo Primordial: golpe de Metal e Fogo que ignora a defesa aumentada do alvo e deixa o campo em Brasa por 3 turnos."
+  },
+  "espelhion": {
+   "nome": "Espelhion",
+   "elementos": [
+    "metal",
+    "vento"
+   ],
+   "raridade": "lendaria",
+   "inspiracao": "imaginária",
+   "descricao": "Lendária: seus espelhos mostram o reflexo de quem você poderia ser; devolve a luz e os golpes que recebe.",
+   "estagio": 1,
+   "linha": [
+    "espelhion"
+   ],
+   "classe": "automato",
+   "sexo": "unico",
+   "nivel_minimo_jogador": 50,
+   "golpe_exclusivo": "Reflexo Absoluto: no turno em que usa, devolve 60% do dano que o time recebe; depois, ataque de Vento e Metal."
+  },
+  "grilhorn": {
+   "nome": "Grilhorn",
+   "elementos": [
+    "metal",
+    "pantano"
+   ],
+   "raridade": "lendaria",
+   "inspiracao": "imaginária",
+   "descricao": "Lendária: a Ordem do Eclipse a acorrentou no fundo do pântano; cada corrente que se solta a deixa mais forte.",
+   "estagio": 1,
+   "linha": [
+    "grilhorn"
+   ],
+   "classe": "automato",
+   "sexo": "unico",
+   "nivel_minimo_jogador": 50,
+   "golpe_exclusivo": "Prisão de Ferro: prende o alvo (não pode trocar nem fugir) por 3 turnos e causa dano de Metal a cada turno."
   }
  }
 }

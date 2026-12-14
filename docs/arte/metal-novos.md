@@ -2,6 +2,46 @@
 
 Gerado por `ferramentas/gerar_metal_novos.py`.
 
+## Lendárias de Metal
+
+3 lendárias (só depois do nível 50), cada uma com golpe exclusivo
+
+### Forjarca (Metal/Fogo, Lendária)
+
+Criatura imaginária. Lendária: a primeira forja do mundo ganhou vida; todo autômato que existe tem uma faísca dela no núcleo. Golpe exclusivo: Martelo Primordial: golpe de Metal e Fogo que ignora a defesa aumentada do alvo e deixa o campo em Brasa por 3 turnos.
+
+```
+Creature design: Forjarca, a METAL and FIRE type creature fully imaginative (not based on any real animal). Appearance: a LEGENDARY ancient magical automaton (fantasy, not sci-fi), a colossal legendary four-legged dragon made of dark forge iron and polished silver plates, glowing orange molten seams running between the plates, a huge anvil-shaped chest plate, a long neck with a crest of sharp silver blades like a crown, two short chimney vents on the back breathing embers, a thick armored tail ending in a hammer head, standing proud and tall, awe-inspiring and powerful.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+Salvar: `misticos sprite imagem.png forjarca`
+
+### Espelhion (Metal/Vento, Lendária)
+
+Criatura imaginária. Lendária: seus espelhos mostram o reflexo de quem você poderia ser; devolve a luz e os golpes que recebe. Golpe exclusivo: Reflexo Absoluto: no turno em que usa, devolve 60% do dano que o time recebe; depois, ataque de Vento e Metal.
+
+```
+Creature design: Espelhion, a METAL and WIND type creature fully imaginative (not based on any real animal). Appearance: a LEGENDARY ancient magical automaton (fantasy, not sci-fi), a legendary tall bipedal titan dragon made of mirror-polished white steel with sky-blue glowing lines, a long sleek head with a visor-like face, two huge wing shields shaped like folded mirror panels on the shoulders, a slim waist with gear joints, strong clawed legs, a long curved tail, a floating ring of small mirror shards around it drawn as simple diamond shapes, awe-inspiring and powerful.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+Salvar: `misticos sprite imagem.png espelhion`
+
+### Grilhorn (Metal/Pântano, Lendária)
+
+Criatura imaginária. Lendária: a Ordem do Eclipse a acorrentou no fundo do pântano; cada corrente que se solta a deixa mais forte. Golpe exclusivo: Prisão de Ferro: prende o alvo (não pode trocar nem fugir) por 3 turnos e causa dano de Metal a cada turno.
+
+```
+Creature design: Grilhorn, a METAL and SWAMP type creature fully imaginative (not based on any real animal). Appearance: a LEGENDARY ancient magical automaton (fantasy, not sci-fi), a legendary long serpentine dragon made of heavy black iron chains and broken armor plates, glowing violet rivets, a horned helmet-like head with a single glowing eye slit, two ragged wings made of hanging chains and torn metal sheets, six short clawed legs along its body, old padlocks hanging from the chains, menacing coiled pose, awe-inspiring and powerful.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
+```
+
+Salvar: `misticos sprite imagem.png grilhorn`
+
 ## Tipo Metal: autômatos
 
 20 criaturas: 10 linhas com 1 evolução cada, versão única (sem macho/fêmea)

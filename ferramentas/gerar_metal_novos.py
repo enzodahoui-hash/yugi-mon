@@ -126,6 +126,29 @@ LINHAS = [
 ]
 
 
+# Lendárias de Metal (só nível 50+). Originais: o trio dos autômatos antigos que forjaram o próprio tipo Metal.
+LENDARIAS = [
+    ("forjarca", "Forjarca", ["metal", "fogo"],
+     "a colossal legendary four-legged dragon made of dark forge iron and polished silver plates, glowing orange molten seams running "
+     "between the plates, a huge anvil-shaped chest plate, a long neck with a crest of sharp silver blades like a crown, two short "
+     "chimney vents on the back breathing embers, a thick armored tail ending in a hammer head, standing proud and tall",
+     "Lendária: a primeira forja do mundo ganhou vida; todo autômato que existe tem uma faísca dela no núcleo.",
+     "Martelo Primordial: golpe de Metal e Fogo que ignora a defesa aumentada do alvo e deixa o campo em Brasa por 3 turnos."),
+    ("espelhion", "Espelhion", ["metal", "vento"],
+     "a legendary tall bipedal titan dragon made of mirror-polished white steel with sky-blue glowing lines, a long sleek head with a "
+     "visor-like face, two huge wing shields shaped like folded mirror panels on the shoulders, a slim waist with gear joints, strong "
+     "clawed legs, a long curved tail, a floating ring of small mirror shards around it drawn as simple diamond shapes",
+     "Lendária: seus espelhos mostram o reflexo de quem você poderia ser; devolve a luz e os golpes que recebe.",
+     "Reflexo Absoluto: no turno em que usa, devolve 60% do dano que o time recebe; depois, ataque de Vento e Metal."),
+    ("grilhorn", "Grilhorn", ["metal", "pantano"],
+     "a legendary long serpentine dragon made of heavy black iron chains and broken armor plates, glowing violet rivets, a horned "
+     "helmet-like head with a single glowing eye slit, two ragged wings made of hanging chains and torn metal sheets, six short "
+     "clawed legs along its body, old padlocks hanging from the chains, menacing coiled pose",
+     "Lendária: a Ordem do Eclipse a acorrentou no fundo do pântano; cada corrente que se solta a deixa mais forte.",
+     "Prisão de Ferro: prende o alvo (não pode trocar nem fugir) por 3 turnos e causa dano de Metal a cada turno."),
+]
+
+
 def montar():
     itens, ficha = [], {}
     for insp, papel, formas in LINHAS:
@@ -142,7 +165,19 @@ def montar():
                           "estagio": k + 1, "linha": ids, "classe": "automato", "papel": papel, "sexo": "unico"}
             if k + 1 < len(formas):
                 ficha[id_]["evolui_para"] = ids[k + 1]
-    secoes = [("metal", "Tipo Metal: autômatos", f"{len(itens)} criaturas: 10 linhas com 1 evolução cada, versão única (sem macho/fêmea)",
+    lend = []
+    for id_, nome, els, forma, desc, golpe in LENDARIAS:
+        lend.append({"id": id_, "titulo": f"{nome} ({'/'.join(NOMES_EL[e] for e in els)}, Lendária)",
+                     "nota": f"Criatura imaginária. {desc} Golpe exclusivo: {golpe}", "arquivo": f"{id_}.png",
+                     "comando": f"misticos sprite imagem.png {id_}",
+                     "prompt": g.pedido_criatura(nome, els, "a LEGENDARY ancient magical automaton (fantasy, not sci-fi), " + forma
+                                                 + ", awe-inspiring and powerful", None, 1, 1)})
+        ficha[id_] = {"nome": nome, "elementos": els, "raridade": "lendaria", "inspiracao": "imaginária", "descricao": desc,
+                      "estagio": 1, "linha": [id_], "classe": "automato", "sexo": "unico", "nivel_minimo_jogador": 50,
+                      "golpe_exclusivo": golpe}
+    secoes = [("metal_lend", "Lendárias de Metal", "3 lendárias (só depois do nível 50), cada uma com golpe exclusivo",
+               "#B8860B", lend),
+              ("metal", "Tipo Metal: autômatos", f"{len(itens)} criaturas: 10 linhas com 1 evolução cada, versão única (sem macho/fêmea)",
                "#7D8597", itens)]
     return secoes, ficha
 
