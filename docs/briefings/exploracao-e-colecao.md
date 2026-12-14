@@ -48,11 +48,13 @@ para quem só quer colecionar, progresso mesmo com o jogo fechado e uma tela de 
 
 - Item consumível. Ao acender, por **30 minutos de jogo** os encontros com criaturas comuns no mapa **não têm
   batalha**: vai direto para a tela de arremesso da H7 (com curva e Boa / Muito Boa / Excelente).
-- Como a criatura não foi enfraquecida, a chance base é **menor** que depois de batalha (sugestão: ×0,6),
-  mas as frutas e a precisão do arremesso ajudam. Lendárias, cintilantes e chefes ignoram a vela
+- A chance de captura é **a mesma** de depois de uma batalha (decisão do dono: sem redução); as frutas e a
+  precisão do arremesso somam como sempre. Lendárias, cintilantes e chefes ignoram a vela
   (continuam com batalha). Cintilante continua podendo aparecer.
 - HUD: ícone da vela com o tempo restante. Acaba com aviso.
 - Como conseguir: missões, loja (caro) e raro nos totens.
+- Feita para combinar com o **Chá do Estudo**: com os dois acesos, cada captura rápida dá o XP de coleção (K6)
+  em dobro. As duas podem estar ativas juntas; o HUD mostra os dois tempos lado a lado.
 
 ## K5. Item de XP em dobro: "Chá do Estudo" (30 min)
 
