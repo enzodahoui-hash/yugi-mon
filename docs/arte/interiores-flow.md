@@ -10,6 +10,118 @@ Gerado por `ferramentas/gerar_interiores_doc.py`. Plano de jogo: `docs/briefings
 4. Para as outras 6 escolas, anexe a casca do Fogo já pronta e peça 'same layout, new theme' para manter a mesma planta.
 5. Me mande as imagens aqui com o nome do pedido; eu converto e envio ao GitHub.
 
+## O que falta gerar
+
+9 pedidos: tudo que hoje está provisório ou em breve
+
+### Escola da Neve: Sala de aula / biblioteca / laboratório
+
+Casca 26x15. Hoje usa a sala da Água. Anexe a sala do Fogo e peça o mesmo layout.
+
+Arquivo: `int_neve_sala.png` → `misticos cenario sala imagem.png int_neve_sala 26 15`
+
+```
+Pixel-art RPG interior: a CLASSROOM of a magic school: back wall with a big slate blackboard area and tall windows, wooden floor area for desks, wall bookshelves built into the side walls (this same shell is reused for the library, the alchemy lab and the teacher's office). Theme: neve element school. Materials and colors: pale blue ice-brick floor, frosted white stone walls, fur rugs built into the floor design, ice-blue banners with snowflakes. Built-in fixtures: fireplace with a cold blue magic flame, crystal chandeliers on the wall, frosted windows showing snowy mountains, icicles on the arches. Lighting: cold blue light with white highlights. EMPTY ROOM SHELL ONLY: draw the floor, the walls, windows, doors, columns, stairs and fixtures that are built into the walls (fireplace, wall shelves, banners, wall lamps, windows). The BACK WALL fills the top 3 tiles of the image; side walls are thin borders on the left and right; the EXIT DOOR is an opening centered on the bottom edge. The middle of the floor stays free (loose furniture, tables, chairs and people are added later as separate sprites). Composition: wide 16:9 image, the room fills the whole image edge to edge, about 26 tiles wide and 15 tiles tall, no outer background, no frame.
+
+Art style (follow strictly): interior for a classic 2D pixel-art RPG, crisp pixel art built on a 16x16 pixel tile grid, top-down 3/4 view (the back wall is seen from the front, the floor is seen from above at a slight angle), no isometric diamond grid, no vanishing-point perspective. Limited palette of 24-32 colors, clean dark outlines, 2-3 shading tones per material, warm light from windows, lamps and magic crystals drawn as simple lighter pixel areas. Rich but readable: every material has a clear texture pattern (planks, tiles, bricks, carpet), small decorative details placed with intention, no noise. Forbidden: 3D render, photorealism, painterly or watercolor look, blur, glow bloom, characters, creatures, text, letters, numbers, logos, UI, watermark. Must be an ORIGINAL design: do not copy rooms from any existing game.
+```
+
+### Escola do Pântano: Sala de aula / biblioteca / laboratório
+
+Casca 26x15. Hoje usa a sala da Floresta. Anexe a sala do Fogo e peça o mesmo layout.
+
+Arquivo: `int_pantano_sala.png` → `misticos cenario sala imagem.png int_pantano_sala 26 15`
+
+```
+Pixel-art RPG interior: a CLASSROOM of a magic school: back wall with a big slate blackboard area and tall windows, wooden floor area for desks, wall bookshelves built into the side walls (this same shell is reused for the library, the alchemy lab and the teacher's office). Theme: pântano element school. Materials and colors: dark wet wooden planks on stilts, patches of murky green water with lily pads, mossy stone walls, olive banners. Built-in fixtures: giant roots coming through the walls, green glowing lanterns, a bubbling cauldron niche, windows showing misty mangroves. Lighting: eerie green light with soft fog. EMPTY ROOM SHELL ONLY: draw the floor, the walls, windows, doors, columns, stairs and fixtures that are built into the walls (fireplace, wall shelves, banners, wall lamps, windows). The BACK WALL fills the top 3 tiles of the image; side walls are thin borders on the left and right; the EXIT DOOR is an opening centered on the bottom edge. The middle of the floor stays free (loose furniture, tables, chairs and people are added later as separate sprites). Composition: wide 16:9 image, the room fills the whole image edge to edge, about 26 tiles wide and 15 tiles tall, no outer background, no frame.
+
+Art style (follow strictly): interior for a classic 2D pixel-art RPG, crisp pixel art built on a 16x16 pixel tile grid, top-down 3/4 view (the back wall is seen from the front, the floor is seen from above at a slight angle), no isometric diamond grid, no vanishing-point perspective. Limited palette of 24-32 colors, clean dark outlines, 2-3 shading tones per material, warm light from windows, lamps and magic crystals drawn as simple lighter pixel areas. Rich but readable: every material has a clear texture pattern (planks, tiles, bricks, carpet), small decorative details placed with intention, no noise. Forbidden: 3D render, photorealism, painterly or watercolor look, blur, glow bloom, characters, creatures, text, letters, numbers, logos, UI, watermark. Must be an ORIGINAL design: do not copy rooms from any existing game.
+```
+
+### Ginásio de batalha da Água
+
+Casca 40x22. Hoje usa o ginásio da Neve. Anexe o ginásio do Fogo e peça o mesmo layout.
+
+Arquivo: `int_agua_arena.png` → `misticos cenario sala imagem.png int_agua_arena 40 22`
+
+```
+Pixel-art RPG interior: the BATTLE GYM of the kingdom: a big arena floor in the middle with a glowing battle grid of two facing 3x3 squares, a raised stone border around the arena, tiered audience stands on the back wall and the upper corners, the champion's throne balcony at the center of the back wall, giant element banners, entrance corridor at the bottom. Theme: water element school. Materials and colors: white marble floor with turquoise mosaic tiles, pale blue walls, silver trims, deep blue banners with wave symbols. Built-in fixtures: indoor water channels along the walls, a wall fountain, shell-shaped wall lamps, round windows showing the sea, coral decorations. Lighting: cool aqua light with soft water reflections. EMPTY ROOM SHELL ONLY: draw the floor, the walls, windows, doors, columns, stairs and fixtures that are built into the walls (fireplace, wall shelves, banners, wall lamps, windows). The BACK WALL fills the top 4 tiles of the image; side walls are thin borders on the left and right; the EXIT DOOR is an opening centered on the bottom edge. The middle of the floor stays free (loose furniture, tables, chairs and people are added later as separate sprites). Composition: wide 16:9 image, the room fills the whole image edge to edge, about 40 tiles wide and 22 tiles tall, no outer background, no frame.
+
+Art style (follow strictly): interior for a classic 2D pixel-art RPG, crisp pixel art built on a 16x16 pixel tile grid, top-down 3/4 view (the back wall is seen from the front, the floor is seen from above at a slight angle), no isometric diamond grid, no vanishing-point perspective. Limited palette of 24-32 colors, clean dark outlines, 2-3 shading tones per material, warm light from windows, lamps and magic crystals drawn as simple lighter pixel areas. Rich but readable: every material has a clear texture pattern (planks, tiles, bricks, carpet), small decorative details placed with intention, no noise. Forbidden: 3D render, photorealism, painterly or watercolor look, blur, glow bloom, characters, creatures, text, letters, numbers, logos, UI, watermark. Must be an ORIGINAL design: do not copy rooms from any existing game.
+```
+
+### Escola do Vento: móveis do tema
+
+Folha 3x3, fundo verde. Hoje usa os móveis da Neve.
+
+Arquivo: `obj_int_vento_*.png` → `misticos cenario moveis imagem.png vento sino_vento leque_pena pipa almofada_nuvem cata_vento telescopio harpa_vento gaiola lanterna_papel`
+
+```
+Sprite sheet of 9 separate objects for a top-down 3/4 pixel-art RPG interior, arranged in a 3x3 grid with generous empty space between them, each object complete and not touching the others or the edges, all at the SAME pixel scale (one floor tile = 16x16 pixels: a chair is about 1 tile, a table 2 tiles wide, a bookshelf 2 tiles wide and 3 tiles tall), seen from the front in 3/4 view. Plain flat pure GREEN background #00FF00, no floor, no cast shadow on the background, no text. Objects, in reading order: wind chime stand, feather fan, kite on a stand, cloud-shaped cushion, weather vane, telescope, harp of the wind, white bird cage, paper lantern. Theme colors: white and pale gold stone floor with spiral wind patterns, tall open arches showing blue sky and clouds, light cloth banners.
+
+Art style (follow strictly): interior for a classic 2D pixel-art RPG, crisp pixel art built on a 16x16 pixel tile grid, top-down 3/4 view (the back wall is seen from the front, the floor is seen from above at a slight angle), no isometric diamond grid, no vanishing-point perspective. Limited palette of 24-32 colors, clean dark outlines, 2-3 shading tones per material, warm light from windows, lamps and magic crystals drawn as simple lighter pixel areas. Rich but readable: every material has a clear texture pattern (planks, tiles, bricks, carpet), small decorative details placed with intention, no noise. Forbidden: 3D render, photorealism, painterly or watercolor look, blur, glow bloom, characters, creatures, text, letters, numbers, logos, UI, watermark. Must be an ORIGINAL design: do not copy rooms from any existing game.
+```
+
+### Academia Arcana: saguão
+
+Casca 40x22. Abre o prédio da Academia Arcana na Cidade de Ozne. A Diretora Ilvara fica aqui.
+
+Arquivo: `int_academia_saguao.png` → `misticos cenario sala imagem.png int_academia_saguao 40 22`
+
+```
+Pixel-art RPG interior: the GRAND HALL of the main magic academy of the capital: a very wide hall with a big seven-pointed star rune circle in the floor, a tall statue niche of a robed archmage holding a book at the center of the back wall, two grand staircases at the back corners, seven small element alcoves along the back wall (one per kingdom), a director's balcony above the statue, mission board alcove. Theme: the ARCANE ACADEMY of the capital, neutral to all seven elements. Materials and colors: deep violet and midnight blue stone, polished gold trims, white marble floor with a seven-pointed star mosaic (one small gem of each element color: red, turquoise, green, ice blue, olive, sky blue, amber), violet banners with a golden open-book symbol. Lighting: warm candlelight mixed with soft violet magic crystals. EMPTY ROOM SHELL ONLY: draw the floor, the walls, windows, doors, columns, stairs and fixtures that are built into the walls (fireplace, wall shelves, banners, wall lamps, windows). The BACK WALL fills the top 4 tiles of the image; side walls are thin borders on the left and right; the EXIT DOOR is an opening centered on the bottom edge. The middle of the floor stays free (loose furniture, tables, chairs and people are added later as separate sprites). Composition: wide 16:9 image, the room fills the whole image edge to edge, about 40 tiles wide and 22 tiles tall, no outer background, no frame.
+
+Art style (follow strictly): interior for a classic 2D pixel-art RPG, crisp pixel art built on a 16x16 pixel tile grid, top-down 3/4 view (the back wall is seen from the front, the floor is seen from above at a slight angle), no isometric diamond grid, no vanishing-point perspective. Limited palette of 24-32 colors, clean dark outlines, 2-3 shading tones per material, warm light from windows, lamps and magic crystals drawn as simple lighter pixel areas. Rich but readable: every material has a clear texture pattern (planks, tiles, bricks, carpet), small decorative details placed with intention, no noise. Forbidden: 3D render, photorealism, painterly or watercolor look, blur, glow bloom, characters, creatures, text, letters, numbers, logos, UI, watermark. Must be an ORIGINAL design: do not copy rooms from any existing game.
+```
+
+### Biblioteca Arcana
+
+Casca 40x22. Abre a Biblioteca Arcana da Cidade de Ozne.
+
+Arquivo: `int_biblioteca_arcana.png` → `misticos cenario sala imagem.png int_biblioteca_arcana 40 22`
+
+```
+Pixel-art RPG interior: a GREAT MAGIC LIBRARY: two-storey room with tall bookshelves built into every wall, a wooden mezzanine balcony running along the back wall with a ladder, a huge round stained-glass window in the center of the back wall, floating candles near the ceiling, a reading area in the middle of the floor left free. Theme: the ARCANE ACADEMY of the capital, neutral to all seven elements. Materials and colors: deep violet and midnight blue stone, polished gold trims, white marble floor with a seven-pointed star mosaic (one small gem of each element color: red, turquoise, green, ice blue, olive, sky blue, amber), violet banners with a golden open-book symbol. Lighting: warm candlelight mixed with soft violet magic crystals. EMPTY ROOM SHELL ONLY: draw the floor, the walls, windows, doors, columns, stairs and fixtures that are built into the walls (fireplace, wall shelves, banners, wall lamps, windows). The BACK WALL fills the top 4 tiles of the image; side walls are thin borders on the left and right; the EXIT DOOR is an opening centered on the bottom edge. The middle of the floor stays free (loose furniture, tables, chairs and people are added later as separate sprites). Composition: wide 16:9 image, the room fills the whole image edge to edge, about 40 tiles wide and 22 tiles tall, no outer background, no frame.
+
+Art style (follow strictly): interior for a classic 2D pixel-art RPG, crisp pixel art built on a 16x16 pixel tile grid, top-down 3/4 view (the back wall is seen from the front, the floor is seen from above at a slight angle), no isometric diamond grid, no vanishing-point perspective. Limited palette of 24-32 colors, clean dark outlines, 2-3 shading tones per material, warm light from windows, lamps and magic crystals drawn as simple lighter pixel areas. Rich but readable: every material has a clear texture pattern (planks, tiles, bricks, carpet), small decorative details placed with intention, no noise. Forbidden: 3D render, photorealism, painterly or watercolor look, blur, glow bloom, characters, creatures, text, letters, numbers, logos, UI, watermark. Must be an ORIGINAL design: do not copy rooms from any existing game.
+```
+
+### Academia e Biblioteca Arcana: móveis
+
+Folha 3x3, fundo verde.
+
+Arquivo: `obj_int_arcana_*.png` → `misticos cenario moveis imagem.png arcana mesa_leitura poltrona estante_rodas escada globo atril_livro pilha_tomos lampada_cristal vitrine_pergaminho`
+
+```
+Sprite sheet of 9 separate objects for a top-down 3/4 pixel-art RPG interior, arranged in a 3x3 grid with generous empty space between them, each object complete and not touching the others or the edges, all at the SAME pixel scale (one floor tile = 16x16 pixels: a chair is about 1 tile, a table 2 tiles wide, a bookshelf 2 tiles wide and 3 tiles tall), seen from the front in 3/4 view. Plain flat pure GREEN background #00FF00, no floor, no cast shadow on the background, no text. Objects, in reading order: long reading table with open books, cushioned reading chair, tall bookshelf on wheels, rolling library ladder, globe of the world on a stand, lectern with a floating glowing book, pile of old tomes, crystal reading lamp, display case with an ancient scroll. Theme colors: violet, midnight blue and gold.
+
+Art style (follow strictly): interior for a classic 2D pixel-art RPG, crisp pixel art built on a 16x16 pixel tile grid, top-down 3/4 view (the back wall is seen from the front, the floor is seen from above at a slight angle), no isometric diamond grid, no vanishing-point perspective. Limited palette of 24-32 colors, clean dark outlines, 2-3 shading tones per material, warm light from windows, lamps and magic crystals drawn as simple lighter pixel areas. Rich but readable: every material has a clear texture pattern (planks, tiles, bricks, carpet), small decorative details placed with intention, no noise. Forbidden: 3D render, photorealism, painterly or watercolor look, blur, glow bloom, characters, creatures, text, letters, numbers, logos, UI, watermark. Must be an ORIGINAL design: do not copy rooms from any existing game.
+```
+
+### Ícones: selos, envelopes, pergaminhos e frutas
+
+12 ícones em 1 folha (4 colunas x 3 linhas), fundo branco. Hoje as frutas são desenhadas por código e o resto é um círculo com a inicial. Nomes, na ordem: Selo de Cobre, Selo de Prata, Selo de Ouro, Pedra Elemental, Pergaminho do Esquecer, Envelope de Carta, Envelope Supremo, Trevo Dourado, Pergaminho de Fenda, Jabuticaba Rúnica, Pitanga Dourada, Cajá Gêmeo.
+
+Arquivo: `jogo/arte/itens/<id>.png` → `misticos itens imagem.png 4 3 selo_cobre selo_prata selo_ouro pedra_elemento troca_habilidade carta_aleatoria carta_suprema trevo_dourado pergaminho_fenda jabuticaba_runica pitanga_dourada caja_gemeo`
+
+```
+Item icon sheet: 12 separate icons arranged in a grid of 4 columns and 3 rows, generous empty space between them, each icon complete and not touching the others, all at the same size. In reading order: 1) a round copper capture seal: a disc with an engraved rune circle and a small keyhole, copper and dark brown; 2) the same round capture seal in polished silver with blue rune lines; 3) the same round capture seal in shiny gold with a red gem in the center; 4) a faceted evolution stone with seven colored veins (red, turquoise, green, ice blue, olive, sky blue, amber); 5) a rolled parchment scroll tied with a violet ribbon, a faded erased rune on it, a small feather quill; 6) a sealed paper envelope with a red wax seal shaped like a star, one card corner peeking out; 7) a black and gold ornate envelope with a glowing violet wax seal, golden corners; 8) a four-leaf clover made of gold with a tiny sparkle; 9) a dark violet scroll with a crack of light running across it, silver rollers; 10) a small cluster of round glossy black-purple berries with a faint glowing rune on the biggest one, two green leaves; 11) a ribbed round golden-orange fruit with a small green star-shaped stem, shining; 12) two small oval yellow-orange fruits joined by one stem, like twins.
+
+Art style (follow strictly): game item icons matching a fantasy creature-collecting RPG, clean cel shading (1 base + at most 2 shadow tones + 1 highlight), thick uniform dark outline (dark brown or navy, never pure black), big simple readable shapes, each icon still readable at 48x48 pixels, slight 3/4 view, centered in its cell. Plain flat pure WHITE background, no shadow, no text, no numbers, no frame, no cell borders. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL.
+```
+
+### Fenda de raid no mapa
+
+Quadrada 1:1, fundo verde. Hoje é desenhada por código; o Claude do PC troca pelo sprite.
+
+Arquivo: `jogo/arte/mapa/obj_fenda_raid.png` → `misticos cenario predio imagem.png obj_fenda_raid 3 3`
+
+```
+A single map object for a top-down 3/4 pixel-art RPG world map: a RAID RIFT, a vertical tear in the air about 3 tiles wide and 3 tiles tall (one tile = 16x16 pixels), deep violet and black inside with tiny stars, jagged glowing white-violet edges, broken floating rocks around it, a round golden summoning seal engraved on the ground below it. Plain flat pure GREEN background #00FF00 around the object, no other ground, no text.
+
+Art style (follow strictly): interior for a classic 2D pixel-art RPG, crisp pixel art built on a 16x16 pixel tile grid, top-down 3/4 view (the back wall is seen from the front, the floor is seen from above at a slight angle), no isometric diamond grid, no vanishing-point perspective. Limited palette of 24-32 colors, clean dark outlines, 2-3 shading tones per material, warm light from windows, lamps and magic crystals drawn as simple lighter pixel areas. Rich but readable: every material has a clear texture pattern (planks, tiles, bricks, carpet), small decorative details placed with intention, no noise. Forbidden: 3D render, photorealism, painterly or watercolor look, blur, glow bloom, characters, creatures, text, letters, numbers, logos, UI, watermark. Must be an ORIGINAL design: do not copy rooms from any existing game.
+```
+
 ## Móveis comuns
 
 3 folhas de 9 móveis usadas em todas as escolas

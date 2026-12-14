@@ -192,6 +192,55 @@ OUTROS = [
      "magic hourglass, pedestal with the sealed grimoire, violet brazier, ring of floating runes"),
 ]
 
+# Reino de Ozne (reino inicial): prédios que ainda estão "em breve" por falta de casca
+ARCANA = ("Theme: the ARCANE ACADEMY of the capital, neutral to all seven elements. Materials and colors: deep violet and midnight blue "
+          "stone, polished gold trims, white marble floor with a seven-pointed star mosaic (one small gem of each element color: red, "
+          "turquoise, green, ice blue, olive, sky blue, amber), violet banners with a golden open-book symbol. "
+          "Lighting: warm candlelight mixed with soft violet magic crystals. ")
+
+ARCANA_SALAS = [
+    ("int_academia_saguao", "Academia Arcana: saguão", 40, 22, 4,
+     "the GRAND HALL of the main magic academy of the capital: a very wide hall with a big seven-pointed star rune circle in the floor, "
+     "a tall statue niche of a robed archmage holding a book at the center of the back wall, two grand staircases at the back corners, "
+     "seven small element alcoves along the back wall (one per kingdom), a director's balcony above the statue, mission board alcove",
+     "Abre o prédio da Academia Arcana na Cidade de Ozne. A Diretora Ilvara fica aqui."),
+    ("int_biblioteca_arcana", "Biblioteca Arcana", 40, 22, 4,
+     "a GREAT MAGIC LIBRARY: two-storey room with tall bookshelves built into every wall, a wooden mezzanine balcony running along the "
+     "back wall with a ladder, a huge round stained-glass window in the center of the back wall, floating candles near the ceiling, "
+     "a reading area in the middle of the floor left free",
+     "Abre a Biblioteca Arcana da Cidade de Ozne."),
+]
+
+ARCANA_MOVEIS = ("long reading table with open books, cushioned reading chair, tall bookshelf on wheels, rolling library ladder, "
+                 "globe of the world on a stand, lectern with a floating glowing book, pile of old tomes, crystal reading lamp, "
+                 "display case with an ancient scroll")
+
+ICONE = ("Art style (follow strictly): game item icons matching a fantasy creature-collecting RPG, clean cel shading "
+         "(1 base + at most 2 shadow tones + 1 highlight), thick uniform dark outline (dark brown or navy, never pure black), "
+         "big simple readable shapes, each icon still readable at 48x48 pixels, slight 3/4 view, centered in its cell. "
+         "Plain flat pure WHITE background, no shadow, no text, no numbers, no frame, no cell borders. "
+         "Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL.")
+
+ICONES = [
+    ("selo_cobre", "Selo de Cobre", "a round copper capture seal: a disc with an engraved rune circle and a small keyhole, copper and dark brown"),
+    ("selo_prata", "Selo de Prata", "the same round capture seal in polished silver with blue rune lines"),
+    ("selo_ouro", "Selo de Ouro", "the same round capture seal in shiny gold with a red gem in the center"),
+    ("pedra_elemento", "Pedra Elemental", "a faceted evolution stone with seven colored veins (red, turquoise, green, ice blue, olive, sky blue, amber)"),
+    ("troca_habilidade", "Pergaminho do Esquecer", "a rolled parchment scroll tied with a violet ribbon, a faded erased rune on it, a small feather quill"),
+    ("carta_aleatoria", "Envelope de Carta", "a sealed paper envelope with a red wax seal shaped like a star, one card corner peeking out"),
+    ("carta_suprema", "Envelope Supremo", "a black and gold ornate envelope with a glowing violet wax seal, golden corners"),
+    ("trevo_dourado", "Trevo Dourado", "a four-leaf clover made of gold with a tiny sparkle"),
+    ("pergaminho_fenda", "Pergaminho de Fenda", "a dark violet scroll with a crack of light running across it, silver rollers"),
+    ("jabuticaba_runica", "Jabuticaba Rúnica", "a small cluster of round glossy black-purple berries with a faint glowing rune on the biggest one, two green leaves"),
+    ("pitanga_dourada", "Pitanga Dourada", "a ribbed round golden-orange fruit with a small green star-shaped stem, shining"),
+    ("caja_gemeo", "Cajá Gêmeo", "two small oval yellow-orange fruits joined by one stem, like twins"),
+]
+
+FENDA = ("A single map object for a top-down 3/4 pixel-art RPG world map: a RAID RIFT, a vertical tear in the air about 3 tiles wide and "
+         "3 tiles tall (one tile = 16x16 pixels), deep violet and black inside with tiny stars, jagged glowing white-violet edges, "
+         "broken floating rocks around it, a round golden summoning seal engraved on the ground below it. "
+         "Plain flat pure GREEN background #00FF00 around the object, no other ground, no text.")
+
 COMO_USAR = [
     "Gere no Google Flow, um pedido por vez. As cascas de sala saem em 16:9; as folhas de móveis em 1:1.",
     "Casca = só a sala vazia (chão, paredes, janelas). Os móveis vêm das folhas 3x3 com fundo verde #00FF00, separados, "
@@ -210,8 +259,50 @@ def casca(desc, w, h, parede, tema=""):
     return f"Pixel-art RPG interior: {desc}. {tema}{CASCA.format(parede=parede, w=w, h=h)}\n\n{ESTILO}"
 
 
+def faltam():
+    """Só o que ainda falta no jogo (o resto já foi gerado e convertido)."""
+    itens = []
+    for el, sid, nota in [("neve", "sala", "Hoje usa a sala da Água."), ("pantano", "sala", "Hoje usa a sala da Floresta.")]:
+        nome, prof, materiais, fixas, luz = ESCOLAS[el]
+        tema = (f"Theme: {nome.split(' ', 2)[-1].lower()} element school. Materials and colors: {materiais}. "
+                f"Built-in fixtures: {fixas}. Lighting: {luz}. ")
+        _, snome, w, h, parede, desc = [x for x in SALAS_ESCOLA if x[0] == sid][0]
+        itens.append(item(f"falta_{el}_{sid}", f"{nome}: {snome}", f"Casca {w}x{h}. {nota} Anexe a sala do Fogo e peça o mesmo layout.",
+                          f"int_{el}_{sid}.png", f"misticos cenario sala imagem.png int_{el}_{sid} {w} {h}",
+                          casca(desc, w, h, parede, tema)))
+    nome, prof, materiais, fixas, luz = ESCOLAS["agua"]
+    tema = (f"Theme: water element school. Materials and colors: {materiais}. Built-in fixtures: {fixas}. Lighting: {luz}. ")
+    aid, anome, w, h, parede, desc = ARENA
+    itens.append(item("falta_agua_arena", f"{anome} da Água", f"Casca {w}x{h}. Hoje usa o ginásio da Neve. Anexe o ginásio do Fogo e peça o mesmo layout.",
+                      "int_agua_arena.png", f"misticos cenario sala imagem.png int_agua_arena {w} {h}", casca(desc, w, h, parede, tema)))
+    nome, prof, materiais, fixas, luz = ESCOLAS["vento"]
+    itens.append(item("falta_vento_moveis", "Escola do Vento: móveis do tema", "Folha 3x3, fundo verde. Hoje usa os móveis da Neve.",
+                      "obj_int_vento_*.png",
+                      "misticos cenario moveis imagem.png vento sino_vento leque_pena pipa almofada_nuvem cata_vento telescopio harpa_vento gaiola lanterna_papel",
+                      FOLHA.format(lista=ESCOLA_TEMA["vento"]) + f" Theme colors: {materiais}.\n\n" + ESTILO))
+    for id_, titulo, w, h, parede, desc, nota in ARCANA_SALAS:
+        itens.append(item(f"falta_{id_}", titulo, f"Casca {w}x{h}. {nota}", f"{id_}.png",
+                          f"misticos cenario sala imagem.png {id_} {w} {h}", casca(desc, w, h, parede, ARCANA)))
+    itens.append(item("falta_arcana_moveis", "Academia e Biblioteca Arcana: móveis", "Folha 3x3, fundo verde.",
+                      "obj_int_arcana_*.png",
+                      "misticos cenario moveis imagem.png arcana mesa_leitura poltrona estante_rodas escada globo atril_livro pilha_tomos lampada_cristal vitrine_pergaminho",
+                      FOLHA.format(lista=ARCANA_MOVEIS) + " Theme colors: violet, midnight blue and gold.\n\n" + ESTILO))
+    lista = "; ".join(f"{i + 1}) {d}" for i, (_, _, d) in enumerate(ICONES))
+    ids = " ".join(i for i, _, _ in ICONES)
+    itens.append(item("falta_icones", "Ícones: selos, envelopes, pergaminhos e frutas",
+                      "12 ícones em 1 folha (4 colunas x 3 linhas), fundo branco. Hoje as frutas são desenhadas por código e o resto é um círculo com a inicial. "
+                      "Nomes, na ordem: " + ", ".join(n for _, n, _ in ICONES) + ".",
+                      "jogo/arte/itens/<id>.png", f"misticos itens imagem.png 4 3 {ids}",
+                      "Item icon sheet: 12 separate icons arranged in a grid of 4 columns and 3 rows, generous empty space between them, "
+                      "each icon complete and not touching the others, all at the same size. In reading order: " + lista + ".\n\n" + ICONE))
+    itens.append(item("falta_fenda", "Fenda de raid no mapa", "Quadrada 1:1, fundo verde. Hoje é desenhada por código; o Claude do PC troca pelo sprite.",
+                      "jogo/arte/mapa/obj_fenda_raid.png", "misticos cenario predio imagem.png obj_fenda_raid 3 3",
+                      FENDA + "\n\n" + ESTILO))
+    return ("faltam", "O que falta gerar", f"{len(itens)} pedidos: tudo que hoje está provisório ou em breve", "#B8860B", itens)
+
+
 def montar():
-    secoes = []
+    secoes = [faltam()]
     itens = []
     for id_, lista in ESCOLA_MOVEIS:
         itens.append(item(f"int_{id_}", f"Móveis da escola ({id_[-1]}/3)",
