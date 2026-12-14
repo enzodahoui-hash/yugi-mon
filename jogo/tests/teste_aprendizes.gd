@@ -144,11 +144,12 @@ func _postos() -> void:
 	var ref := Mistico.from_dict(fogo.to_dict())
 	ref.nivel = 30
 	ref.recalcular(false)
-	_checar(copia.atk == roundi(ref.atk * 1.1) and copia.def == roundi(ref.def * 1.1), "bônus de elemento +10%")
+	var vinc := float(Aprendizes.dados().bonus_reforco)
+	_checar(copia.atk == roundi(ref.atk * (1.1 + vinc)) and copia.def == roundi(ref.def * (1.1 + vinc)), "vínculo +20% e elemento +10%")
 	_checar(copia.hp == copia.hp_max, "entra com vida cheia")
 	var gelo := Mistico.criar("gelino", 20, rng)
 	var cg := Aprendizes.mistico_de_batalha(j, b, gelo)
-	_checar(cg.nivel == 20 and cg.atk == gelo.atk, "outro elemento: sem bônus, nível abaixo do limite fica")
+	_checar(cg.nivel == 20 and cg.atk == roundi(gelo.atk * (1.0 + vinc)), "outro elemento: só o vínculo, nível abaixo do limite fica")
 	b.emprestados = [gelo.uid]
 	j.estabulo.append(gelo)
 	j.estabulo.append(fogo)
