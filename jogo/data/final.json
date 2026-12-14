@@ -1,0 +1,17 @@
+{
+  "_sobre": "Batalha final com Ozne (Fase H8). Lido por scripts/core/final.gd. A porta da Torre de Ozne abre no nível 'nivel_min' do mago (Arquimago). Ozne luta com o Heptárion e 2 lendárias ('lendarias' sorteadas da lista); quando os 3 caem, o Grimórix entra para a última fase. Nível dos Místicos de Ozne: média do seu time + 'nivel_rel', no mínimo 'nivel_piso'; os atributos do time de Ozne são multiplicados por mult_hp_time/mult_atk_time e o HP do Grimórix por mult_hp_supremo (calibrado: 3 formas finais nível 50 vencem ~41%). Vencendo, o Grimórix escolhe você (1 por save, no nível médio do seu time). Derrota não tira nada: Ozne espera você voltar.",
+  "nivel_min": 50,
+  "nivel_rel": 0,
+  "nivel_piso": 50,
+  "time": ["heptarion"],
+  "lendarias": ["jaguaraz", "harpionte", "abissalena", "invictor", "axolunia", "tempestauro", "cervarvore", "brumorfo", "cronocasco", "constelobo", "boitarel", "infinarco"],
+  "n_lendarias": 2,
+  "mult_hp_time": 0.75,
+  "mult_atk_time": 0.75,
+  "supremo": "grimorix",
+  "mult_hp_supremo": 1.2,
+  "max_rodadas": 25,
+  "deck": ["furia_arcana", "escudo_runas", "maldicao", "bencao", "fusao", "toque_glacial", "nevoa_toxica", "muralha_basalto", "supremo_vento", "passo_do_vento"],
+  "recompensas": {"aco_negro": 500, "po_arcano": 3000, "xp_mago": 400, "xp_misticos": 300},
+  "revanche": {"aco_negro": 120, "xp_mago": 120, "xp_misticos": 150}
+}

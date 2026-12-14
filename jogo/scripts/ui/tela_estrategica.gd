@@ -25,6 +25,9 @@ var reforco_info: Dictionary = {}
 var raid_chefe: Mistico
 var raid_info: Dictionary = {}
 var reforcos_raid: Array = []
+## Batalha final (H8): o Grimórix que Ozne guarda para a última fase; e o fundo da torre.
+var final_supremo: Mistico
+var fundo_caminho := ""
 ## Resolve os desvios sozinho com este resultado (prints e testes); vazio = o jogador desliza.
 var auto_desvio := ""
 const ESC_CHEFE := 2.0  # o chefe gigante: ~2,4x um Místico na linha do meio
@@ -87,6 +90,8 @@ func _ready() -> void:
 		batalha = BatalhaRaid.new(time_jogador, raid_chefe, modo, raid_info, -1, jogador.deck if jogador else [])
 		for r in reforcos_raid:
 			batalha.adicionar_reforco(r[0], r[1], r[2])
+	elif final_supremo:
+		batalha = BatalhaFinal.new(time_jogador, time_inimigo, final_supremo, modo, -1, jogador.deck if jogador else [], deck_inimigo)
 	else:
 		batalha = BatalhaEstrategica.new(time_jogador, time_inimigo, modo, -1, jogador.deck if jogador else [], deck_inimigo)
 	batalha.nome_adversario = nome_adversario
@@ -161,7 +166,7 @@ func _process(dt: float) -> void:
 func _montar() -> void:
 	var el := fundo_elemento if fundo_elemento != "" else String(time_inimigo[0].elementos[0])
 	fundo = TextureRect.new()
-	var p := "res://arte/batalha/%s.png" % el
+	var p := fundo_caminho if fundo_caminho != "" else "res://arte/batalha/%s.png" % el
 	if not ResourceLoader.exists(p):
 		p = "res://arte/batalha/inicial.png"
 	fundo.texture = load(p)
@@ -278,8 +283,13 @@ func _montar_topo() -> void:
 	for lado in [false, true]:
 		var lista: Array = batalha.sinergias_inimigo if lado else batalha.sinergias_jogador
 		var nomes: Array = []
-		for sg in lista:
+		var tam := 0
+		for sg in lista:  # cabe ~60 caracteres em meia tela; o resto vira "+N" (o tooltip mostra todas)
+			if tam + String(sg.nome).length() > 52 and not nomes.is_empty():
+				nomes.append("+%d" % (lista.size() - nomes.size()))
+				break
 			nomes.append(String(sg.nome))
+			tam += String(sg.nome).length() + 3
 		var ls := Tema.label(("✦ " + " · ".join(nomes)) if not nomes.is_empty() else "", 14, Color("#ffe9a8"), true)
 		ls.add_theme_constant_override("outline_size", 4)
 		ls.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
@@ -661,6 +671,8 @@ func comecar_luta() -> void:
 	batalha.carta_usada.connect(func(di, cid): _fila.append({"tipo": "carta", "ini": di, "id": cid}))
 	batalha.combo.connect(func(nome, e1, e2): _fila.append({"tipo": "combo", "nome": nome, "el1": e1, "el2": e2, "alvo": batalha.ultimo_alvo}))
 	batalha.rodada_mudou.connect(func(n): _fila.append({"tipo": "rodada", "n": n}))
+	if batalha is BatalhaFinal:
+		(batalha as BatalhaFinal).grimorio_aberto.connect(func(s): _fila.append({"tipo": "combo", "titulo": "O GRIMÓRIO SE ABRE!", "nome": s.nome, "el1": "neutro", "el2": "vento", "alvo": null}))
 	batalha.reforco_entrou.connect(func(novo, antigo): _fila.append({"tipo": "entrou", "m": novo, "antigo": antigo}))
 	if batalha is BatalhaRaid:
 		var br: BatalhaRaid = batalha
@@ -1519,6 +1531,13 @@ func _mostrar_fim() -> void:
 		var bc := Tema.botao("Continuar", func(): terminou.emit(batalha), true)
 		bc.custom_minimum_size = Vector2(220, 50)
 		painel_v.add_child(bc)
+		return
+	if batalha is BatalhaFinal:
+		var tf := "Ozne caiu de joelhos. O Grimórix olha para você…" if venceu else "Ozne fecha o grimório: \"Volte quando estiver pronto.\" Nada foi perdido."
+		painel_v.add_child(Tema.label(tf, 17, Tema.OURO if venceu else Tema.TEXTO_SUAVE))
+		var bf := Tema.botao("Continuar", func(): terminou.emit(batalha), true)
+		bf.custom_minimum_size = Vector2(220, 50)
+		painel_v.add_child(bf)
 		return
 	var txt := "Recompensas: %d Aço Negro · %d XP para cada Místico" % [int(rec.get("aco_negro", 0)), int(rec.get("xp_misticos", 0))] if venceu else "Seus Místicos precisam descansar. Tente outra formação!"
 	painel_v.add_child(Tema.label(txt, 17, Tema.OURO if venceu else Tema.TEXTO_SUAVE))

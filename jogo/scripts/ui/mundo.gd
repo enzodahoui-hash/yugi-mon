@@ -967,6 +967,8 @@ func interagir(c: Vector2i) -> void:
 			abrir_loja()
 		"V":
 			_desafio_arena()
+		"m":
+			_porta_torre()
 		"j":
 			jogador.curar_time()
 			_dialogo(["Santuário de Cura. Uma luz verde e morna envolve seus Místicos.", "Seus Místicos recuperaram toda a energia!"])
@@ -1175,7 +1177,12 @@ func _falar_ozne() -> void:
 			return
 	var ativas: Array = Missoes.ativas(jogador).filter(func(m): return Missoes.giver(m) == "ozne")
 	if ativas.is_empty():
-		_dialogo(["{serio}Ozne: \"O portão a leste ainda não reconhece sua força. Continue treinando, jovem mago.\""])
+		if Final.vencida(jogador):
+			_dialogo(["{serio}Ozne: \"Ainda por aqui? Os sete reinos são seus agora. A torre está aberta, se quiser medir forças de novo.\""])
+		elif Final.liberada(jogador):
+			_dialogo(["{sombrio}Ozne: \"Arquimago… Venha à minha torre. Há uma última lição que só eu posso dar.\""])
+		else:
+			_dialogo(["{serio}Ozne: \"O portão a leste ainda não reconhece sua força. Continue treinando, jovem mago.\""])
 	else:
 		var d := Missoes.def(ativas[0])
 		_dialogo(["Ozne: \"%s\"" % d.texto])
@@ -2300,3 +2307,148 @@ func _desenhar_efeitos() -> void:
 		c.draw_rect(Rect2(0, size.y - (i + 1) * 10, size.x, 10), Color(0, 0, 0, a))
 		c.draw_rect(Rect2(i * 10, 0, 10, size.y), Color(0, 0, 0, a))
 		c.draw_rect(Rect2(size.x - (i + 1) * 10, 0, 10, size.y), Color(0, 0, 0, a))
+
+
+# ================================================================ batalha final (H8)
+
+signal _final_escolhido(sim: bool)
+signal _fim_fechado
+
+
+## A porta da Torre de Ozne: fechada até o nível de Arquimago; depois, a revelação e a batalha final.
+func _porta_torre() -> void:
+	if bloqueado:
+		return
+	if not Final.liberada(jogador):
+		var falas: Array = (mapa.falas_portas.get("m", ["A Torre de Ozne."]) as Array).duplicate()
+		falas.append("(A porta só reconhece um Arquimago: nível %d de mago.)" % int(Final.dados().nivel_min))
+		_dialogo(falas)
+		return
+	var time_vivo: Array[Mistico] = []
+	for m in jogador.time():
+		if not m.caido():
+			time_vivo.append(m)
+	if time_vivo.is_empty():
+		_dialogo(["{serio}Ozne: \"Com o time exausto? Descanse. Eu espero.\""])
+		return
+	if Final.vencida(jogador):
+		await _dialogo(["{serio}Ozne: \"De novo? Está bem. O grimório não guarda rancor… eu talvez guarde.\""])
+	elif not bool(jogador.mundo.get("ozne_revelado", false)):
+		await _dialogo([
+			"A porta da torre se abre sozinha. Uma escada em espiral sobe até uma plataforma aberta para o céu.",
+			"{neutro}Ozne: \"Arquimago. Eu sabia que você chegaria até aqui.\"",
+			"{serio}Ozne: \"Nunca se perguntou de onde vieram os Místicos? Fui eu quem os escreveu, página por página, neste grimório.\"",
+			"{sombrio}Ozne: \"A Ordem do Eclipse? Meus alunos mais fiéis. Cada ameaça que você enfrentou fui eu que mandei… para você ficar forte.\"",
+			"{sombrio}Ozne: \"Agora quero ver quem é a minha melhor obra: você ou eles. Mostre a sua força.\""])
+		jogador.mundo["ozne_revelado"] = true
+	else:
+		await _dialogo(["{sombrio}Ozne: \"Voltou. Ótimo. O grimório continua aberto.\""])
+	if not await _confirmar_final():
+		return
+	await abrir_final(time_vivo)
+
+
+func _confirmar_final() -> bool:
+	bloqueado = true
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.97), 16, Tema.OURO, 2, 18))
+	p.position = Vector2(340, 210)
+	p.custom_minimum_size = Vector2(600, 0)
+	camada_modal.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	p.add_child(v)
+	v.add_child(Tema.label("Batalha final: Ozne", 24, Tema.OURO, true))
+	var d := Tema.label("Seu time contra o Heptárion e duas lendárias. Quando caírem, Ozne abre o grimório e o Grimórix entra. Sem aprendizes: é a sua força contra a dele. %d rodadas. Perder não tira nada." % int(Final.dados().max_rodadas), 15, Tema.TEXTO)
+	d.autowrap_mode = TextServer.AUTOWRAP_WORD
+	d.custom_minimum_size = Vector2(560, 0)
+	v.add_child(d)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 10)
+	v.add_child(h)
+	var b1 := Tema.botao("Enfrentar Ozne", func(): _final_escolhido.emit(true), true)
+	b1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(b1)
+	var b2 := Tema.botao("Agora não", func(): _final_escolhido.emit(false))
+	b2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	h.add_child(b2)
+	var sim: bool = await _final_escolhido
+	p.queue_free()
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bloqueado = false
+	return sim
+
+
+func abrir_final(time_vivo: Array[Mistico]) -> void:
+	bloqueado = true
+	minerando = Vector2i(-1, -1)
+	var nivel := Final.nivel_ozne(_nivel_medio_time())
+	var cena := TelaEstrategica.new()
+	cena.jogador = jogador
+	cena.time_jogador = time_vivo.duplicate()
+	cena.time_inimigo = Final.time_ozne(nivel, rng)
+	cena.final_supremo = Final.supremo_ozne(nivel, rng)
+	cena.modo = Final.modo()
+	cena.nome_adversario = "Ozne"
+	cena.deck_inimigo = Final.dados().deck
+	cena.fundo_caminho = "res://arte/interiores/int_torre_ozne.png"
+	camada_modal.add_child(cena)
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
+	var b: BatalhaFinal = await cena.terminou
+	cena.queue_free()
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var res := Final.aplicar_resultado(jogador, b, time_vivo, rng)
+	if b.estado == Batalha.Estado.VITORIA and res.primeira:
+		await _dialogo([
+			"{serio}Ozne: \"…Então é isso. Você superou quem te ensinou tudo.\"",
+			"{neutro}Ozne: \"O Grimórix foi o primeiro Místico que eu escrevi. Nunca obedeceu a ninguém… até agora.\"",
+			"O Grimórix fecha o grimório com a pata e caminha até você.",
+			"{sombrio}Ozne: \"Vá. Os sete reinos são seus para proteger. Eu continuo observando.\""])
+		await _tela_fim(res.grimorix)
+	elif b.estado == Batalha.Estado.VITORIA:
+		await _dialogo(["{serio}Ozne: \"Mais forte a cada vez. Interessante.\""])
+	else:
+		await _dialogo(["{sombrio}Ozne: \"Ainda não. Volte quando estiver pronto: a torre não vai a lugar nenhum.\""])
+	for t in res.texto:
+		_toast(t, Tema.OURO)
+	jogador.curar_time()
+	bloqueado = false
+	_atualizar_hud()
+	_autosalvar()
+
+
+## Fim da campanha principal: o Grimórix e o aviso de que o mundo continua aberto.
+func _tela_fim(grimorix: Mistico) -> void:
+	bloqueado = true
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
+	var fundo := ColorRect.new()
+	fundo.color = Color(0.03, 0.02, 0.08, 0.94)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	camada_modal.add_child(fundo)
+	var v := VBoxContainer.new()
+	v.position = Vector2(290, 60)
+	v.custom_minimum_size = Vector2(700, 0)
+	v.add_theme_constant_override("separation", 14)
+	fundo.add_child(v)
+	var t := Tema.label("Fim da campanha principal", 40, Tema.OURO, true)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(t)
+	if grimorix:
+		var a := ArteCriatura.new()
+		a.de_mistico(grimorix)
+		a.custom_minimum_size = Vector2(700, 300)
+		v.add_child(a)
+	var txt := Tema.label("Você venceu Ozne no topo da torre.%s\nO mundo continua aberto: raids, lendárias, aprendizes e Cintilantes esperam por você." % ("\nO Grimórix, o primeiro Místico do grimório, agora é seu." if grimorix else ""), 18, Tema.TEXTO)
+	txt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	txt.autowrap_mode = TextServer.AUTOWRAP_WORD
+	txt.custom_minimum_size = Vector2(700, 0)
+	v.add_child(txt)
+	var b := Tema.botao("Continuar", func(): _fim_fechado.emit(), true)
+	b.custom_minimum_size = Vector2(260, 50)
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	v.add_child(b)
+	await _fim_fechado
+	fundo.queue_free()
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
