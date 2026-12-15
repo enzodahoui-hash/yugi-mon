@@ -203,24 +203,31 @@ espírito vermelho e de um lendário amarelo). Cada relíquia dá um **bônus pr
 
 **Encaixes por classe do espírito** (abrem com as estrelas):
 
-| Classe | Encaixes | Abrem em | Ícones de efeito à esquerda |
+| Raridade (cor da moldura) | Encaixes | Abrem em | Ícones de efeito à esquerda |
 |---|---|---|---|
-| Básico | 2 | 1★ e 3★ | 2 (os bônus passivos) |
-| Avançado | 3 | 1★, 2★ e 4★ | 3 |
-| Lendário | 4 | 1★, 2★, 3★ e 5★ | 4 (passivos e o poder ativo) |
+| Incomum (verde): os básicos | 1 | 1★ | 2 |
+| Raro (azul): os avançados | 2 | 1★ e 3★ | 2 |
+| Épico (vermelho) | 3 | 1★, 2★ e 4★ | 3 |
+| Lendário (amarelo) | 3 + 1 | 1★, 2★, 3★ e o 4º na Transcendência II | 4 (passivos e o poder ativo) |
 
 - **Layout (das referências):** os ícones de efeito ficam numa coluna em arco à **esquerda** do espírito; os
   encaixes de relíquia ficam numa coluna em arco à **direita**, um embaixo do outro. Encaixe que a classe não tem
   não aparece; encaixe ainda fechado aparece com cadeado e a estrela que abre.
 - **Os 4 tipos de peça:** Amuleto (ataque), Anel (vida e defesa), Cristal (dano de um tipo) e Selo (economia: Aço,
   captura, XP ou essência). Qualquer peça cabe em qualquer encaixe, mas o mesmo tipo de peça não se repete no mesmo
-  espírito. Por isso só o lendário fecha um conjunto de 4 peças; básico e avançado chegam no bônus de 2 peças.
+  espírito. Por isso só o lendário transcendido fecha um conjunto de 4 peças; raros e épicos chegam no bônus de 2 peças.
 - **Raridade e valor base:** comum, rara, épica e lendária. Amuleto: +2/+4/+6/+9% de ataque. Anel: +2/+4/+6/+9% de
   vida e defesa. Cristal: +3/+6/+9/+13% de dano do tipo do conjunto. Selo: +3/+6/+10/+15% no seu recurso.
 - **Nível 1 a 10:** cada nível soma +10% do valor base. Sobe com **Aço Negro**: o nível n custa 150 × n, multiplicado
   por 1/2/3/4 conforme a raridade. Uma lendária até o nível 10 custa 33.000 de Aço, o que dá destino ao Aço no
   fim do jogo.
-- **Desmontar** uma relíquia devolve Pó Espiritual (1/3/8/20 conforme a raridade) e metade do Aço investido.
+- **Relíquia presa ao espírito:** ao equipar, a relíquia fica presa àquele espírito. Pôr outra no mesmo encaixe
+  **destrói** a anterior (a tela avisa e pede confirmação). Para tirar inteira, use a **Pinça Arcana** (loja do
+  Altar, 1.000 de Aço, ou baú de raid).
+- **Aprimoramento Rúnico (só épica e lendária, +1 a +7):** depois do nível 10, cada + soma +5% no valor da peça.
+  Chance: +1 90%, +2 80%, +3 70%, +4 55%, +5 40%, +6 30%, +7 20%. Custa Pó Espiritual (10 × o +) e Aço
+  (2.000 × o +). Se falhar, **o + atual fica**; só gasta o material.
+- **Desmontar** uma relíquia (não equipada) devolve Pó Espiritual (1/3/8/20 conforme a raridade) e metade do Aço investido.
 - **Teto:** os bônus das relíquias entram na soma da seção 5 e respeitam os mesmos tetos.
 
 **Os 6 conjuntos (4 peças cada, 24 relíquias):**
@@ -247,6 +254,110 @@ nome do espírito. Abas do painel: **Espíritos, Relíquias, Fragmentos**.
 `"reliquias": ["", "", "", ""]` (uid por encaixe). **Dados:** `jogo/data/reliquias.json`. **Arte:** ícones em
 `jogo/arte/itens/rel_<id>.png`; a cor da moldura mostra a raridade (a arte é a mesma para todas as raridades).
 **Testes:** encaixes por estrela, bônus de conjunto com 2 e 4 peças, custo de nível, desmontar, teto da soma.
+
+### 4.6 Mais sobre os espíritos (pedido do dono, 15/12)
+Ideias de mecânica de jogos de mascote que o dono trouxe, com nomes e números nossos.
+
+**Quatro raridades com cor:** Incomum (verde, os 9 básicos), Raro (azul, os 8 avançados), **Épico (vermelho, 6
+novos)** e Lendário (amarelo, os 6 lendários). A moldura das cartas, o nome na tela e o brilho do pedestal usam a cor.
+
+**Épicos (novos, cada um cuida de 2 tipos):** +12% ataque e +8% defesa às criaturas dos dois tipos (1★), mais um
+efeito próprio. Fontes: raid 4★ (1%), Fusão de raros, Guardiões Ocultos.
+
+| id | Nome | Tipos | Efeito próprio |
+|---|---|---|---|
+| leaobrasa | Leão de Brasa | Fogo e Pedra | golpes de Fogo e Pedra têm 8% de chance de crítico extra |
+| serpemare | Serpe da Maré | Água e Elétrico | +10% velocidade das criaturas desses tipos |
+| cervomata | Cervo da Mata | Floresta e Pântano | cura 3% da vida por turno às criaturas desses tipos |
+| lobopico | Lobo do Pico | Neve e Vento | +15% de chance de esquiva no primeiro turno |
+| sentinelaferro | Sentinela de Ferro | Metal e Lutador | reduz em 10% o dano de golpes supremos recebidos |
+| mariposalunar | Mariposa Lunar | Dragão e Inseto | +10% de dano dos combos de espécie e de classe |
+
+**Mais espaços de espírito:** 7 no total. Abrem nos níveis 15, 25, 35, 45, 60 e 75 do mago (os três últimos também
+custam 40, 80 e 160 de Pó Espiritual) e mais 1 pelo marco "Quarto Espírito" da Árvore Arcana. Continua valendo:
+**1 lendário equipado por vez**. Os tetos da seção 5 seguram o total.
+
+**Formações (decks):** até **5 formações salvas** (sugestão de nome: Batalha, Mineração, Captura, XP e Raid), cada
+uma com seus espíritos. O botão **"Trocar formação"** fica no canto do pedestal; trocar é grátis fora de batalha.
+Na mina, a formação Mineração pode ser posta sozinha ao entrar (opção, desligada por padrão).
+
+**Pedras de Espírito (invocação):** espíritos chegam como **Pedra de Espírito** (ícone na cor da raridade). Usar a
+pedra **invoca** o espírito. Pedra repetida serve para três coisas:
+1. **Registrar no Livro dos Espíritos** (abaixo);
+2. **Fusão**;
+3. **Transcendência**, se for lendária.
+
+**Livro dos Espíritos (códice):** cada espírito registrado dá um bônus **permanente**, equipado ou não: +0,5%
+(incomum), +1% (raro), +2% (épico) e +3% (lendário) em ataque, vida ou defesa, de um em um. Completar uma página
+(todos os espíritos de um tipo, ou todos de uma raridade) dá um bônus extra e um título. O livro mostra os que faltam
+**em sombra**.
+
+**Fusão (aba "Fusão", no Altar):** junte **4 pedras da mesma raridade** para tentar uma da raridade de cima.
+- Incomum para Raro: 100%.
+- Raro para Épico: 60%. Se falhar, devolve 1 pedra rara à toa e 5 de pó.
+- Épico para Lendário: 12%. Se falhar, devolve 1 pedra épica e 3 Fragmentos Lendários.
+
+A tela mostra a chance antes de confirmar, com uma animação de 4 pedras girando e se juntando.
+
+**Transcendência (só lendários, I a IV):** gasta uma **pedra repetida do mesmo lendário** (ou 25 Fragmentos
+Lendários no lugar dela), Fragmentos de Relíquia Lendária e Aço Negro (10.000 / 20.000 / 40.000 / 80.000).
+
+| Nível | Chance | Ganho |
+|---|---|---|
+| I | 100% | passivos +10% |
+| II | 70% | abre o 4º encaixe de relíquia |
+| III | 50% | o poder ativo sobe 1 nível (efeito +30%) |
+| IV | 30% | passivos +20% e aura dourada no pedestal e no mapa |
+
+Se falhar, **o nível atual fica**; perde só o Aço e metade dos fragmentos, e a pedra volta.
+
+**Guardiões Ocultos (de onde vêm pedras e relíquias):**
+- **Guardiões Ocultos** são chefes raros, com aura, que aparecem **de noite** nas áreas selvagens dos reinos (1 por
+  reino por noite, em lugar sorteado) e no andar 3 da mina. Vencer dá um baú com pedra de espírito ou relíquia.
+- Também dão pedras e relíquias: expedições, raids e o baú semanal da Mansão.
+- O **Altar dos Espíritos** troca Pó e Fragmentos por pedras e relíquias comuns e raras (estoque muda toda semana).
+
+**Novos espíritos (dono, 15/12: "vamos gerar mais espíritos"):** 13 a mais, total **42**.
+
+| Raridade | id | Nome | Efeito (1★) |
+|---|---|---|---|
+| Incomum | escamim | Escamim | +8% ataque, +5% defesa às criaturas Dragão |
+| Incomum | zumbim | Zumbim | o mesmo para Inseto |
+| Incomum | punhim | Punhim | o mesmo para Lutador |
+| Raro | lanterneiro | Lanterneiro | a mina fica mais clara, veios raros brilham de longe, +15% batidas antes de cansar |
+| Raro | jardineira | Jardineira | +30% frutas dos totens e 10% de chance de não gastar a fruta na captura |
+| Raro | mensageiro | Mensageiro Alado | +20% recompensa de missões e expedições voltam 20% mais rápido |
+| Raro | tesoureiro | Tesoureiro | +12% Aço Negro de todas as fontes e 5% de desconto nas lojas |
+| Raro | treinador | Mestre de Treino | +25% XP das criaturas reservas (fora do time) |
+| Épico | tartarunas | Tartaruna | Água e Pedra; as criaturas desses tipos começam a batalha com um escudo de 10% da vida |
+| Épico | falcaosol | Falcão do Sol Poente | Fogo e Vento; o primeiro golpe da batalha tem +25% de dano |
+| Épico | golemcristal | Golem de Cristal | Pedra e Elétrico; +12% de defesa contra golpes supremos |
+| Lendário | celestria | Celéstria, a Baleia das Nuvens | +15% vida de todas e viagem rápida grátis entre reinos. **Poder:** Chuva Mansa (cura 20% e tira efeitos ruins do time) |
+| Lendário | fenixarcana | Fênix Arcana | +12% dano das cartas do mago e +1 carga para golpes supremos. **Poder:** Renascer (a primeira criatura que cair volta com 40%) |
+
+**Poder Espiritual (dono, 15/12: "eles somam um poder que vai aumentar o poder do principal e das criaturas"):**
+todo espírito que o jogador **possui** soma pontos num número só, o **Poder Espiritual**. Ele aparece grande no
+canto da tela dos Espíritos (como o número 4.630 na referência) e no perfil do mago. Assim, colecionar espíritos
+fortalece mesmo os que não estão equipados.
+- Pontos por espírito: Incomum 100, Raro 250, Épico 600, Lendário 1.500.
+  - Multiplica por (1 + 0,25 por estrela acima de 1) e por (1 + 0,2 por nível de Transcendência).
+  - Espírito **equipado** soma **o dobro**.
+- **Efeito:** a cada **1.000 pontos**, as criaturas do time ganham +1% em ataque, vida e defesa, e o **mago**
+  ganha +1% na força das cartas e +1% de XP. O teto é **+25%**, que também entra na soma da seção 5.
+  - Conta de referência: a coleção inteira (42) em 1★ e sem equipar dá cerca de 21.850 pontos, ou +21%.
+  - Com estrelas e transcendência passa do teto, mas só no fim do jogo.
+  - No começo, com 1 ou 2 espíritos, fica perto de +0,2% a +0,5%: sobe devagar.
+- Ao ganhar espírito, estrela ou transcendência, aparece uma animação curta: o número sobe e brilha, e mostra
+  "+1% de poder" quando passa de mais um milhar.
+- Save: nada novo. O número é **calculado** dos espíritos que o jogador tem; teste em `teste_espiritos`.
+
+**Save (campos novos, todos com padrão):** `formacoes: [[], [], [], [], []]`, `formacao_ativa: 0`,
+`pedras_espirito: {}`, `livro_espiritos: []`, `espiritos[id].transcendencia: 0`,
+`fragmentos_reliquia_lendaria: 0`, `reliquias[].mais: 0`.
+**Testes:** fusão (chance com semente fixa), transcendência (falha mantém o nível), livro (bônus mesmo sem
+equipar), formações (trocar não perde nada), relíquia destruída ao substituir e salva com a Pinça.
+**Ordem:** entra como N8 (raridades, épicos, os 13 novos e o Poder Espiritual), N9 (pedras, livro e fusão), N10 (formações), N11 (transcendência,
+aprimoramento rúnico e Guardiões Ocultos).
 
 ## 5. Como os bônus se somam (regra única, vale para Aço, captura, XP e dano)
 
@@ -284,7 +395,7 @@ com sentido.
 ## 8. Ordem de implementação
 N1 Essência (ganho, HUD, save) → N2 Árvore Arcana (dados, tela, efeitos) → N3 Bênção da Forja e o ramo do
 Minerador → N4 Espíritos básicos e a missão do nível 15 → N5 Avançados, Altar e Pó Espiritual → N6 Lendários e
-os poderes ativos → N7 Relíquias e conjuntos.
+os poderes ativos → N7 Relíquias e conjuntos → N8 a N11 (seção 4.6).
 Em cada etapa: rodar a simulação de vitória e a de economia (Aço por hora de jogo) antes e depois e anotar os números
 no ROADMAP.
 

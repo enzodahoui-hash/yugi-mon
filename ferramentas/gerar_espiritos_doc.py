@@ -31,6 +31,9 @@ BASICOS = [
     ("brumim", "Brumim", "Pântano", "a tiny bubble of green mist with firefly-like glowing eyes and a droopy moss tuft, olive and lime"),
     ("rebitim", "Rebitim", "Metal", "a tiny floating gear-sphere spirit with one big blue rune eye and small rivet details, steel and bronze"),
     ("faiscolim", "Faiscolim", "Elétrico", "a tiny zigzag spark spirit with pointy ears and big eyes, yellow and white with a violet outline"),
+    ("escamim", "Escamim", "Dragão", "a tiny round baby-dragon-egg spirit with a cracked shell top, two little horns and stubby wings, teal and gold"),
+    ("zumbim", "Zumbim", "Inseto", "a tiny fuzzy bumblebee-like spirit with big eyes, glowing antenna tips and see-through wings, amber and black"),
+    ("punhim", "Punhim", "Lutador", "a tiny round spirit with a headband and two oversized fluffy boxing gloves, determined big eyes, red and white"),
 ]
 AVANCADOS = [
     ("forjador", "Forjador Ancião", "an old dwarf-like forge spirit floating cross-legged, long braided beard made of glowing ore, a small hammer, an anvil-shaped amulet, dark iron and warm orange"),
@@ -40,7 +43,23 @@ AVANCADOS = [
     ("guardiao", "Guardião Sereno", "a calm armored spirit like a small floating knight made of light, round shield with a rune, white and soft blue"),
     ("corujasabia", "Coruja Sábia", "a round owl spirit wearing tiny round glasses, an open floating book under it, purple and cream"),
     ("cintila", "Cintila", "a small star-shaped spirit with a cat-like face, its body made of faceted gem shapes, pink, gold and white"),
+    ("lanterneiro", "Lanterneiro", "a small hooded spirit carrying a big glowing lantern bigger than itself, warm light, deep blue cloak and yellow glow"),
+    ("jardineira", "Jardineira", "a small round mole-like spirit with a flower hat and a tiny watering can, berries hanging from its belt, brown, pink and leaf green"),
+    ("mensageiro", "Mensageiro Alado", "a small paper-crane-like spirit with a tiny satchel and a rolled letter, folded paper wings with rune marks, cream and red"),
+    ("tesoureiro", "Tesoureiro", "a small chubby piggy-bank-like spirit made of polished stone with a coin slot on its back and coins orbiting it, jade and gold"),
+    ("treinador", "Mestre de Treino", "a small floating spirit like a tiny monk with a long beard and a training staff, a whistle around its neck, orange robe and white"),
     ("elo", "Elo da Essência", "a spirit made of two interlinked rings with a small creature face in the center, holding a glowing essence orb, violet and cyan"),
+]
+EPICOS = [
+    ("leaobrasa", "Leão de Brasa", "a proud young lion spirit whose mane is made of flames and whose paws and back are covered in cracked glowing rock plates, red, orange and dark stone"),
+    ("serpemare", "Serpe da Maré", "a long floating sea serpent spirit with a fin crest crackling with small lightning sparks, wave patterns on its body, deep blue, aqua and electric yellow"),
+    ("cervomata", "Cervo da Mata", "a graceful deer spirit with antlers of branches and hanging moss, small mushrooms and lily pads on its back, glowing firefly dots, green, olive and soft brown"),
+    ("lobopico", "Lobo do Pico", "a slim wolf spirit made of snow and swirling wind, icy crystal mane, a tail that turns into a wind gust, white, icy blue and mint"),
+    ("sentinelaferro", "Sentinela de Ferro", "a sturdy floating guardian spirit of riveted steel plates with big boxing-glove-like fists and a glowing blue rune visor, steel grey, bronze and blue"),
+    ("tartarunas", "Tartaruna", "a big calm turtle spirit whose shell is a mossy floating island with a tiny waterfall and rune stones, green, blue and grey"),
+    ("falcaosol", "Falcão do Sol Poente", "a fierce falcon spirit with wings of orange-pink sunset feathers and a small sun disk behind its head, orange, pink and gold"),
+    ("golemcristal", "Golem de Cristal", "a compact floating golem spirit of violet and pink crystal clusters with a calm glowing face, violet, pink and white"),
+    ("mariposalunar", "Mariposa Lunar", "a large elegant moth spirit with dragon-like horns and a tiny dragon tail, wide wings with crescent-moon patterns, lavender, silver and soft violet"),
 ]
 LENDARIOS = [
     ("aurelion", "Aurélion, Coroa dos Sete Céus", "a majestic winged lion-like celestial spirit wearing a crown with seven small gems in the seven element colors, long flowing mane made of light ribbons, white, gold and sky blue"),
@@ -48,6 +67,8 @@ LENDARIOS = [
     ("vigiaestelar", "Vigia Estelar", "a tall serene stag-like spirit whose antlers hold small stars and a crescent moon, a starry night pattern on its body, deep blue, silver and gold"),
     ("onirion", "Onírion, Dragão do Sonho", "a long floating eastern-style dream dragon spirit curled in the air, cloud-like mane, closed sleepy eyes with a third open eye on the forehead, lavender, pink and pearl white"),
     ("umbravel", "Umbravel, Sentinela do Eclipse", "a tall hooded sentinel spirit with a black-sun eclipse halo behind its head, long cloak made of shadow shapes, a glowing golden ring as its only eye, black, deep purple and gold"),
+    ("celestria", "Celéstria, a Baleia das Nuvens", "a huge gentle sky-whale spirit swimming through clouds, a small city of light on its back, star freckles, white, pale blue and gold"),
+    ("fenixarcana", "Fênix Arcana", "a majestic phoenix spirit with wings of layered rune-covered flame feathers and a long tail of floating magic glyphs, crimson, gold and violet"),
     ("raizeterna", "Raizeterna, a Raiz do Mundo", "an ancient tree spirit shaped like a floating elder deer made of roots and bark, a small glowing tree growing from its back, green moss, brown and soft gold"),
 ]
 
@@ -55,6 +76,11 @@ ICONES = [
     ("icones_n1", "Ícones: Essência Mística, Pó Espiritual, Fragmento Espiritual", "essencia_mistica po_espiritual fragmento_espiritual",
      "1) a glowing violet-and-cyan crystal droplet holding a tiny swirling creature silhouette (Mystic Essence); "
      "2) a small pouch spilling sparkling pale-blue dust (Spirit Dust); 3) a small broken shard of a translucent blue spirit crystal (Spirit Fragment)"),
+    ("icones_n3", "Ícones: 4 Pedras de Espírito, Pinça Arcana, Livro dos Espíritos",
+     "pedra_espirito_verde pedra_espirito_azul pedra_espirito_vermelha pedra_espirito_amarela pinca_arcana livro_espiritos",
+     "1) a smooth oval spirit stone, GREEN, with a small glowing swirl rune; 2) the same stone in BLUE; 3) the same stone in RED; "
+     "4) the same stone in GOLDEN YELLOW with a tiny crown rune; 5) a pair of ornate silver tweezers with a small violet gem (Arcane Pincers); "
+     "6) a thick old book with a spirit-swirl emblem on the cover and a ribbon bookmark (Book of Spirits)"),
     ("icones_n2", "Ícones: Fragmento Lendário, Pergaminho do Recomeço", "fragmento_lendario pergaminho_recomeco",
      "1) a golden-white crystal shard with a tiny crown shape inside (Legendary Fragment); 2) a rolled parchment with a green "
      "ribbon and a circular arrow seal (Scroll of Restart)"),
@@ -109,6 +135,7 @@ def montar():
     for sid, titulo, sub, cor, lista, tier in [
         ("basicos", "Espíritos básicos (um por tipo)", "Pequenos e fofos, do tamanho de um vagalume. Ganha o 1º no nível 15.", "#62b36b", BASICOS, "small basic elemental"),
         ("avancados", "Espíritos avançados", "Mineração, velocidade, captura, XP, cintilantes e essência.", "#4f8fd1", AVANCADOS, "rare advanced"),
+        ("epicos", "Espíritos épicos (vermelhos)", "Cada um cuida de 2 tipos. Mais detalhados que os raros.", "#d0453a", EPICOS, "EPIC, strong and striking"),
         ("lendarios", "Espíritos lendários", "Raríssimos e imponentes: mais detalhe, mas o mesmo estilo chapado.", "#e0a72a", LENDARIOS, "LEGENDARY, majestic and powerful"),
     ]:
         itens = []

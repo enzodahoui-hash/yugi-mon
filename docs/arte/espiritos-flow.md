@@ -117,6 +117,42 @@ Spirit design: Faiscolim, a small basic elemental spirit companion of a young ma
 Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
 ```
 
+### Escamim (Dragão)
+
+Formato quadrado 1:1, fundo branco.
+
+Arquivo: `espirito_escamim.png` → `misticos sprite espirito_escamim.png espirito_escamim`
+
+```
+Spirit design: Escamim, a small basic elemental spirit companion of a young mage. Appearance: a tiny round baby-dragon-egg spirit with a cracked shell top, two little horns and stubby wings, teal and gold.
+
+Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
+```
+
+### Zumbim (Inseto)
+
+Formato quadrado 1:1, fundo branco.
+
+Arquivo: `espirito_zumbim.png` → `misticos sprite espirito_zumbim.png espirito_zumbim`
+
+```
+Spirit design: Zumbim, a small basic elemental spirit companion of a young mage. Appearance: a tiny fuzzy bumblebee-like spirit with big eyes, glowing antenna tips and see-through wings, amber and black.
+
+Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
+```
+
+### Punhim (Lutador)
+
+Formato quadrado 1:1, fundo branco.
+
+Arquivo: `espirito_punhim.png` → `misticos sprite espirito_punhim.png espirito_punhim`
+
+```
+Spirit design: Punhim, a small basic elemental spirit companion of a young mage. Appearance: a tiny round spirit with a headband and two oversized fluffy boxing gloves, determined big eyes, red and white.
+
+Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
+```
+
 ## Espíritos avançados (Mineração, velocidade, captura, XP, cintilantes e essência.)
 
 ### Forjador Ancião
@@ -203,6 +239,66 @@ Spirit design: Cintila, a rare advanced spirit companion of a young mage. Appear
 Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
 ```
 
+### Lanterneiro
+
+Formato quadrado 1:1, fundo branco.
+
+Arquivo: `espirito_lanterneiro.png` → `misticos sprite espirito_lanterneiro.png espirito_lanterneiro`
+
+```
+Spirit design: Lanterneiro, a rare advanced spirit companion of a young mage. Appearance: a small hooded spirit carrying a big glowing lantern bigger than itself, warm light, deep blue cloak and yellow glow.
+
+Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
+```
+
+### Jardineira
+
+Formato quadrado 1:1, fundo branco.
+
+Arquivo: `espirito_jardineira.png` → `misticos sprite espirito_jardineira.png espirito_jardineira`
+
+```
+Spirit design: Jardineira, a rare advanced spirit companion of a young mage. Appearance: a small round mole-like spirit with a flower hat and a tiny watering can, berries hanging from its belt, brown, pink and leaf green.
+
+Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
+```
+
+### Mensageiro Alado
+
+Formato quadrado 1:1, fundo branco.
+
+Arquivo: `espirito_mensageiro.png` → `misticos sprite espirito_mensageiro.png espirito_mensageiro`
+
+```
+Spirit design: Mensageiro Alado, a rare advanced spirit companion of a young mage. Appearance: a small paper-crane-like spirit with a tiny satchel and a rolled letter, folded paper wings with rune marks, cream and red.
+
+Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
+```
+
+### Tesoureiro
+
+Formato quadrado 1:1, fundo branco.
+
+Arquivo: `espirito_tesoureiro.png` → `misticos sprite espirito_tesoureiro.png espirito_tesoureiro`
+
+```
+Spirit design: Tesoureiro, a rare advanced spirit companion of a young mage. Appearance: a small chubby piggy-bank-like spirit made of polished stone with a coin slot on its back and coins orbiting it, jade and gold.
+
+Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
+```
+
+### Mestre de Treino
+
+Formato quadrado 1:1, fundo branco.
+
+Arquivo: `espirito_treinador.png` → `misticos sprite espirito_treinador.png espirito_treinador`
+
+```
+Spirit design: Mestre de Treino, a rare advanced spirit companion of a young mage. Appearance: a small floating spirit like a tiny monk with a long beard and a training staff, a whistle around its neck, orange robe and white.
+
+Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
+```
+
 ### Elo da Essência
 
 Formato quadrado 1:1, fundo branco.
@@ -211,6 +307,116 @@ Arquivo: `espirito_elo.png` → `misticos sprite espirito_elo.png espirito_elo`
 
 ```
 Spirit design: Elo da Essência, a rare advanced spirit companion of a young mage. Appearance: a spirit made of two interlinked rings with a small creature face in the center, holding a glowing essence orb, violet and cyan.
+
+Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
+```
+
+## Espíritos épicos (vermelhos) (Cada um cuida de 2 tipos. Mais detalhados que os raros.)
+
+### Leão de Brasa
+
+Formato quadrado 1:1, fundo branco.
+
+Arquivo: `espirito_leaobrasa.png` → `misticos sprite espirito_leaobrasa.png espirito_leaobrasa`
+
+```
+Spirit design: Leão de Brasa, a EPIC, strong and striking spirit companion of a young mage. Appearance: a proud young lion spirit whose mane is made of flames and whose paws and back are covered in cracked glowing rock plates, red, orange and dark stone.
+
+Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
+```
+
+### Serpe da Maré
+
+Formato quadrado 1:1, fundo branco.
+
+Arquivo: `espirito_serpemare.png` → `misticos sprite espirito_serpemare.png espirito_serpemare`
+
+```
+Spirit design: Serpe da Maré, a EPIC, strong and striking spirit companion of a young mage. Appearance: a long floating sea serpent spirit with a fin crest crackling with small lightning sparks, wave patterns on its body, deep blue, aqua and electric yellow.
+
+Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
+```
+
+### Cervo da Mata
+
+Formato quadrado 1:1, fundo branco.
+
+Arquivo: `espirito_cervomata.png` → `misticos sprite espirito_cervomata.png espirito_cervomata`
+
+```
+Spirit design: Cervo da Mata, a EPIC, strong and striking spirit companion of a young mage. Appearance: a graceful deer spirit with antlers of branches and hanging moss, small mushrooms and lily pads on its back, glowing firefly dots, green, olive and soft brown.
+
+Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
+```
+
+### Lobo do Pico
+
+Formato quadrado 1:1, fundo branco.
+
+Arquivo: `espirito_lobopico.png` → `misticos sprite espirito_lobopico.png espirito_lobopico`
+
+```
+Spirit design: Lobo do Pico, a EPIC, strong and striking spirit companion of a young mage. Appearance: a slim wolf spirit made of snow and swirling wind, icy crystal mane, a tail that turns into a wind gust, white, icy blue and mint.
+
+Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
+```
+
+### Sentinela de Ferro
+
+Formato quadrado 1:1, fundo branco.
+
+Arquivo: `espirito_sentinelaferro.png` → `misticos sprite espirito_sentinelaferro.png espirito_sentinelaferro`
+
+```
+Spirit design: Sentinela de Ferro, a EPIC, strong and striking spirit companion of a young mage. Appearance: a sturdy floating guardian spirit of riveted steel plates with big boxing-glove-like fists and a glowing blue rune visor, steel grey, bronze and blue.
+
+Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
+```
+
+### Tartaruna
+
+Formato quadrado 1:1, fundo branco.
+
+Arquivo: `espirito_tartarunas.png` → `misticos sprite espirito_tartarunas.png espirito_tartarunas`
+
+```
+Spirit design: Tartaruna, a EPIC, strong and striking spirit companion of a young mage. Appearance: a big calm turtle spirit whose shell is a mossy floating island with a tiny waterfall and rune stones, green, blue and grey.
+
+Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
+```
+
+### Falcão do Sol Poente
+
+Formato quadrado 1:1, fundo branco.
+
+Arquivo: `espirito_falcaosol.png` → `misticos sprite espirito_falcaosol.png espirito_falcaosol`
+
+```
+Spirit design: Falcão do Sol Poente, a EPIC, strong and striking spirit companion of a young mage. Appearance: a fierce falcon spirit with wings of orange-pink sunset feathers and a small sun disk behind its head, orange, pink and gold.
+
+Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
+```
+
+### Golem de Cristal
+
+Formato quadrado 1:1, fundo branco.
+
+Arquivo: `espirito_golemcristal.png` → `misticos sprite espirito_golemcristal.png espirito_golemcristal`
+
+```
+Spirit design: Golem de Cristal, a EPIC, strong and striking spirit companion of a young mage. Appearance: a compact floating golem spirit of violet and pink crystal clusters with a calm glowing face, violet, pink and white.
+
+Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
+```
+
+### Mariposa Lunar
+
+Formato quadrado 1:1, fundo branco.
+
+Arquivo: `espirito_mariposalunar.png` → `misticos sprite espirito_mariposalunar.png espirito_mariposalunar`
+
+```
+Spirit design: Mariposa Lunar, a EPIC, strong and striking spirit companion of a young mage. Appearance: a large elegant moth spirit with dragon-like horns and a tiny dragon tail, wide wings with crescent-moon patterns, lavender, silver and soft violet.
 
 Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
 ```
@@ -277,6 +483,30 @@ Spirit design: Umbravel, Sentinela do Eclipse, a LEGENDARY, majestic and powerfu
 Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
 ```
 
+### Celéstria, a Baleia das Nuvens
+
+Formato quadrado 1:1, fundo branco.
+
+Arquivo: `espirito_celestria.png` → `misticos sprite espirito_celestria.png espirito_celestria`
+
+```
+Spirit design: Celéstria, a Baleia das Nuvens, a LEGENDARY, majestic and powerful spirit companion of a young mage. Appearance: a huge gentle sky-whale spirit swimming through clouds, a small city of light on its back, star freckles, white, pale blue and gold.
+
+Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
+```
+
+### Fênix Arcana
+
+Formato quadrado 1:1, fundo branco.
+
+Arquivo: `espirito_fenixarcana.png` → `misticos sprite espirito_fenixarcana.png espirito_fenixarcana`
+
+```
+Spirit design: Fênix Arcana, a LEGENDARY, majestic and powerful spirit companion of a young mage. Appearance: a majestic phoenix spirit with wings of layered rune-covered flame feathers and a long tail of floating magic glyphs, crimson, gold and violet.
+
+Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
+```
+
 ### Raizeterna, a Raiz do Mundo
 
 Formato quadrado 1:1, fundo branco.
@@ -331,6 +561,16 @@ Arquivo: `icones_n1.png` → `misticos itens icones_n1.png 3 1 essencia_mistica 
 
 ```
 Item icon sheet: 3 separate icons in one row, generous empty space between them, same size. In order: 1) a glowing violet-and-cyan crystal droplet holding a tiny swirling creature silhouette (Mystic Essence); 2) a small pouch spilling sparkling pale-blue dust (Spirit Dust); 3) a small broken shard of a translucent blue spirit crystal (Spirit Fragment). Art style (follow strictly): game item icons matching a fantasy creature-collecting RPG, clean cel shading (1 base + at most 2 shadow tones + 1 highlight), thick uniform dark outline (dark brown or navy, never pure black), big simple readable shapes, each icon still readable at 48x48 pixels, slight 3/4 view, centered in its cell. Plain flat pure WHITE background, no shadow, no text, no numbers, no frame, no cell borders. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL.
+```
+
+### Ícones: 4 Pedras de Espírito, Pinça Arcana, Livro dos Espíritos
+
+Formato 16:9, fundo branco. 6 ícones numa linha.
+
+Arquivo: `icones_n3.png` → `misticos itens icones_n3.png 6 1 pedra_espirito_verde pedra_espirito_azul pedra_espirito_vermelha pedra_espirito_amarela pinca_arcana livro_espiritos`
+
+```
+Item icon sheet: 6 separate icons in one row, generous empty space between them, same size. In order: 1) a smooth oval spirit stone, GREEN, with a small glowing swirl rune; 2) the same stone in BLUE; 3) the same stone in RED; 4) the same stone in GOLDEN YELLOW with a tiny crown rune; 5) a pair of ornate silver tweezers with a small violet gem (Arcane Pincers); 6) a thick old book with a spirit-swirl emblem on the cover and a ribbon bookmark (Book of Spirits). Art style (follow strictly): game item icons matching a fantasy creature-collecting RPG, clean cel shading (1 base + at most 2 shadow tones + 1 highlight), thick uniform dark outline (dark brown or navy, never pure black), big simple readable shapes, each icon still readable at 48x48 pixels, slight 3/4 view, centered in its cell. Plain flat pure WHITE background, no shadow, no text, no numbers, no frame, no cell borders. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL.
 ```
 
 ### Ícones: Fragmento Lendário, Pergaminho do Recomeço
