@@ -519,6 +519,10 @@ def gerar(tema, cfg):
         sprites[l] = ["obj_%s_%s" % (tema, nome)]
     sobre_agua = "".join(letra[n] for n, p in cfg["props"] if p == "agua") + ("567" if tema == "agua" else "")
 
+    # Fase K1: 10 totens rúnicos por capital, ao lado das trilhas (letra '@')
+    from totens_mapa import colocar_totens
+    colocar_totens(G.g, 10, G.semente + 99, chao=".,", trilha="=:")
+
     k = lambda t: "%d,%d" % t
     especies = sorted({e for _, lista in zn for e in lista})
     return {
@@ -537,7 +541,7 @@ def gerar(tema, cfg):
         "bloqueia": "".join(LETRAS),
         "sobre_agua": sobre_agua,
         "legenda": {"E": cfg["escola"], "x": "porta da escola", "X": "Portão dos Reinos", "C": "casa", "d": "porta",
-                    "K": "barraca do mercado", "F": "fonte", "8": "pedra de mineração (melhora com a campanha)",
+                    "K": "barraca do mercado", "F": "fonte", "@": "Totem Rúnico (coleta: gira a cada 3 min)", "8": "pedra de mineração (melhora com a campanha)",
                     "9": "pedra de mineração (melhora com a campanha)", "0": "pedra de mineração (melhora com a campanha)",
                     **{l: "objeto: %s" % n for n, l in letra.items()}},
         "especies_selvagens": especies,
@@ -545,7 +549,7 @@ def gerar(tema, cfg):
         "placas": {k(p): t for p, t in placas.items()},
         "npcs": {k(p): n for p, n in npcs.items()},
         "portas": {},
-        "loja": {"pocao": 20, "super_pocao": 60, "reviver": 120, "selo_cobre": 15, "selo_prata": 45, "selo_ouro": 120},
+        "loja": {"pocao": 10, "super_pocao": 50, "reviver": 100, "selo_cobre": 8, "selo_prata": 45, "selo_ouro": 120},
         "falas_portas": {
             "x": ["%s. Lá dentro, alunos treinam com seus Místicos sob o olhar de %s." % (cfg["escola"], nome_prof),
                   "(Em breve: aulas, quadro de missões e a prova do reino.)"],

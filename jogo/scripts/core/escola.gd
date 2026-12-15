@@ -67,7 +67,7 @@ static func recompensar_aula(j: Jogador, tema: String, i: int, rng: RandomNumber
 	marcar_aula(j, tema, i)
 	var rec: Dictionary = Interiores.dados().get("recompensas", {}).get("aula", {})
 	var xp := int(rec.get("xp_mago", 30)) if primeira else int(rec.get("xp_mago_repetir", 10))
-	j.dar_xp(xp)
+	Colecao.dar_xp_mago(j, xp)
 	txt.append("+%d XP de mago" % xp)
 	if primeira:
 		var carta := carta_do_elemento(tema, false, rng)
@@ -91,7 +91,7 @@ static func recompensar_prova(j: Jogador, tema: String, rng: RandomNumberGenerat
 			j.ganhar_carta(sup)
 			txt.append("Carta suprema: %s" % String(Dados.cartas[sup].get("nome", sup)))
 		j.inventario.aco_negro += int(rec.get("aco_negro", 150))
-		j.dar_xp(int(rec.get("xp_mago", 120)))
+		Colecao.dar_xp_mago(j, int(rec.get("xp_mago", 120)))
 		txt.append("+%d Aço Negro, +%d XP de mago" % [int(rec.get("aco_negro", 150)), int(rec.get("xp_mago", 120))])
 	else:
 		j.inventario.aco_negro += int(rec.get("aco_negro_revanche", 40))

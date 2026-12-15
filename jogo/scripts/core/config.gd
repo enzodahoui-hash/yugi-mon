@@ -15,6 +15,8 @@ static var _captura := "classica"
 ## Animações (Fase J): "completas" ou "reduzidas" (sem balanço, paralaxe e câmera de cinema;
 ## a respiração e as ações continuam). Para PCs fracos, celular e quem enjoa com movimento.
 static var _animacoes := "completas"
+## K3: depois de vencer um selvagem, o selo padrão é jogado sozinho (ligada por padrão).
+static var _captura_auto := true
 
 
 static func _garantir() -> void:
@@ -30,6 +32,7 @@ static func _garantir() -> void:
 		_animacoes = an if an in ["completas", "reduzidas"] else "completas"
 		var cp := String(cf.get_value("jogo", "captura", "classica"))
 		_captura = cp if cp in ["classica", "arremesso"] else "classica"
+		_captura_auto = bool(cf.get_value("jogo", "captura_automatica", true))
 
 
 static func efeitos() -> String:
@@ -92,6 +95,20 @@ static func definir_captura(v: String) -> void:
 	cf.save(caminho)
 
 
+static func captura_automatica() -> bool:
+	_garantir()
+	return _captura_auto
+
+
+static func definir_captura_automatica(v: bool) -> void:
+	_garantir()
+	_captura_auto = v
+	var cf := ConfigFile.new()
+	cf.load(caminho)
+	cf.set_value("jogo", "captura_automatica", v)
+	cf.save(caminho)
+
+
 ## Esquece o que está na memória (o próximo acesso relê o arquivo).
 static func recarregar() -> void:
 	_carregado = false
@@ -99,3 +116,4 @@ static func recarregar() -> void:
 	_janela_maior = false
 	_captura = "classica"
 	_animacoes = "completas"
+	_captura_auto = true

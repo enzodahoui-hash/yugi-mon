@@ -368,6 +368,11 @@ for y in range(26, 31):
         if g[y][x] == '"':
             g[y][x] = "."
 
+# Fase K1: totens rúnicos ao lado das trilhas (letra '@')
+from totens_mapa import colocar_totens
+colocar_totens(g, 12, 4242, chao=".,", trilha="=:g")
+LEGENDA["@"] = "Totem Rúnico (coleta: gira a cada 3 min)"
+
 grade = ["".join(l) for l in g]
 k = lambda t: "%d,%d" % t
 mapa = {
@@ -384,7 +389,7 @@ mapa = {
     "placas": {k(p): t for p, t in PLACAS.items()},
     "npcs": {k(p): n for p, n in NPCS.items()},
     "portas": {"45,39": {"mapa": "casa_jogador", "x": 6, "y": 7}},
-    "loja": {"pocao": 20, "super_pocao": 60, "reviver": 120, "selo_cobre": 15, "selo_prata": 45, "selo_ouro": 120, "cristal_reaprender": {"essencia": 8}},
+    "loja": {"pocao": 10, "super_pocao": 50, "reviver": 100, "selo_cobre": 8, "selo_prata": 45, "selo_ouro": 120, "cristal_reaprender": {"essencia": 8}},
     "falas_portas": {
         "u": ["O Salão da Guilda dos Magos. Um selo na porta diz: \"Apenas Iniciados e acima.\"", "(Alcance o nível 10 de mago para entrar. Em breve.)"],
         "z": ["Biblioteca Arcana. Pelas janelas, livros flutuam sozinhos entre as estantes.", "(Em breve: pesquise cartas e a história do mundo.)"],

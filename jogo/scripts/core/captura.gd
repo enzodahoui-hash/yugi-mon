@@ -17,6 +17,8 @@ var acertos := 0
 var xp_ganho := 0
 var fragmentos_x := 1
 var resultado := ""  # "", "capturado", "fugiu" ou "desistiu"
+## O arremesso que capturou foi Excelente? (K6: +50 XP de coleção)
+var excelente := false
 var raid := false  # chefe de raid: usa "chance_base_raid" de captura.json
 var rng := RandomNumberGenerator.new()
 
@@ -128,6 +130,7 @@ func arremessar(acertou: bool, anel: float, curva: bool, fruta := "") -> Diction
 			if rng.randf() < float(r.chance):
 				r.resultado = "capturado"
 				resultado = "capturado"
+				excelente = ac == "excelente"
 				fragmentos_x = int(dados().frutas.get(fruta, {}).get("fragmentos_x", 1))
 			else:
 				r.resultado = "escapou"
@@ -163,8 +166,10 @@ func aplicar(j: Jogador, local: String) -> Array:
 		var m := mistico
 		m.hp = m.hp_max
 		m.buffs.clear()
+		var primeira := Colecao.primeira_captura(j, m.especie_id)
 		j.adicionar_mistico(m, local)
 		j.diario.capturas += 1
+		txt.append_array(Colecao.ao_capturar(j, m, primeira))
 		if j.time_ids.size() < 3:
 			j.time_ids.append(m.uid)
 		txt.append("%s foi para o seu estábulo! (+%d fragmentos)" % [m.nome, 3 * fragmentos_x])
@@ -181,8 +186,11 @@ func aplicar_extras(j: Jogador) -> Array:
 	if resultado == "capturado" and fragmentos_x > 1:
 		j.inventario.adicionar(Progressao.chave_fragmento(mistico.especie_id), 3 * (fragmentos_x - 1))
 		txt.append("Cajá Gêmeo: fragmentos em dobro!")
+	if resultado == "capturado" and excelente:
+		xp_ganho += int(Dados.progressao.get("xp_colecao", {}).get("excelente", 0))
+		excelente = false  # conta uma vez só
 	if xp_ganho > 0:
-		txt.append("+%d XP de mago pelos arremessos" % xp_ganho)
-		if j.dar_xp(xp_ganho) > 0:
+		txt.append("+%d XP de mago pelos arremessos" % (xp_ganho * Colecao.mult_xp(j)))
+		if Colecao.dar_xp_mago(j, xp_ganho) > 0:
 			txt.append("Você subiu para o nível de mago %d!" % j.nivel)
 	return txt

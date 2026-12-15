@@ -83,9 +83,9 @@ static func aplicar_resultado(j: Jogador, b: BatalhaFinal, time_usado: Array, rn
 	if rec.has("po_arcano"):
 		j.inventario.adicionar("po_arcano", int(rec.po_arcano))
 	for m in time_usado:
-		Progressao.dar_xp(m, int(rec.get("xp_misticos", 0)))
+		Colecao.dar_xp_mistico(j, m, int(rec.get("xp_misticos", 0)))
 	r.texto.append("+%d Aço Negro%s, +%d XP para o time" % [int(rec.get("aco_negro", 0)), (", +%d Pó Arcano" % int(rec.po_arcano)) if rec.has("po_arcano") else "", int(rec.get("xp_misticos", 0))])
-	if j.dar_xp(int(rec.get("xp_mago", 0))) > 0:
+	if Colecao.dar_xp_mago(j, int(rec.get("xp_mago", 0))) > 0:
 		r.texto.append("Você subiu para o nível de mago %d!" % j.nivel)
 	j.mundo["ozne_vencido"] = true
 	if not tem_grimorix(j):

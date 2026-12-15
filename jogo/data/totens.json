@@ -1,0 +1,37 @@
+{
+  "_sobre": "Totens Rúnicos (Fase K1, docs/briefings/exploracao-e-colecao.md). Lido por scripts/core/colecao.gd. Cada giro sorteia de 'itens_por_giro[0]' a 'itens_por_giro[1]' itens da tabela (peso relativo; 'nivel_min' = nível de mago para entrar no sorteio). Recarga em segundos de tempo real por totem. XP de mago por giro e bônus no 1º giro do dia.",
+  "recarga_s": 180,
+  "itens_por_giro": [3, 6],
+  "xp": 25,
+  "xp_primeiro_do_dia": 50,
+  "tabela": [
+    {"id": "selo_cobre", "peso": 30, "qtd": [2, 4]},
+    {"id": "selo_prata", "peso": 12, "qtd": [1, 2], "nivel_min": 10},
+    {"id": "selo_ouro", "peso": 4, "qtd": [1, 1], "nivel_min": 20},
+    {"id": "pocao", "peso": 26, "qtd": [1, 3]},
+    {"id": "super_pocao", "peso": 12, "qtd": [1, 3], "nivel_min": 15},
+    {"id": "reviver", "peso": 10, "qtd": [1, 1]},
+    {"id": "jabuticaba_runica", "peso": 3, "qtd": [1, 1]},
+    {"id": "caja_gemeo", "peso": 1.5, "qtd": [1, 1]},
+    {"id": "pitanga_dourada", "peso": 0.7, "qtd": [1, 1]},
+    {"id": "carta_aleatoria", "peso": 0.8, "qtd": [1, 1]},
+    {"id": "vela_laco", "peso": 0.4, "qtd": [1, 1]},
+    {"id": "cha_estudo", "peso": 0.4, "qtd": [1, 1]}
+  ],
+  "mochila": {
+    "_sobre": "Limite da mochila: conta só os consumíveis do dia a dia (categorias 'conta_no_limite'); materiais, Pó Arcano e fragmentos não contam.",
+    "limite": 350,
+    "conta_no_limite": ["cura", "selos", "frutas", "incensos"]
+  },
+  "efeitos": {
+    "_sobre": "Itens de tempo (K4 e K5): minutos de jogo por uso e o máximo acumulado.",
+    "vela_laco": {"nome": "Vela do Laço", "min": 30, "max_min": 60},
+    "cha_estudo": {"nome": "Chá do Estudo", "min": 30, "max_min": 60}
+  },
+  "expedicao": {
+    "_sobre": "K7: a cada 'intervalo_min' minutos com o jogo fechado, 1 encontro (comum ou incomum do reino). No máximo 'max_horas'. Cintilante 1 em 'cintilante_1_em'. Sem XP.",
+    "intervalo_min": 20,
+    "max_horas": 8,
+    "cintilante_1_em": 800
+  }
+}

@@ -206,7 +206,7 @@ static func atualizar_posto(a: Dictionary) -> Array:
 ## Nível máximo com que os Místicos emprestados lutam (Mago: o nível do mago).
 static func limite_nivel(a: Dictionary, nivel_mago: int) -> int:
 	var l := int(posto(a).limite_nivel)
-	return nivel_mago if l <= 0 else l
+	return mini(nivel_mago, int(Dados.progressao.mistico.nivel_max)) if l <= 0 else l  # K9: mago até 80, Místicos até 50
 
 
 ## Cartas que o aprendiz leva: o deck base e, de Adepto em diante, a carta do elemento dele.

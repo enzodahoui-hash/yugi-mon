@@ -1280,10 +1280,10 @@ func _atualizar() -> void:
 		return
 	var a := batalha.mistico_ativo()
 	var ini := batalha.inimigo
-	if arte_jog.get_meta("m", null) != a and not _tocando:
+	if (arte_jog.get_meta("m") if arte_jog.has_meta("m") else null) != a and not _tocando:
 		arte_jog.de_mistico(a)
 		arte_jog.set_meta("m", a)
-	if arte_ini.get_meta("m", null) != ini:
+	if (arte_ini.get_meta("m") if arte_ini.has_meta("m") else null) != ini:
 		arte_ini.de_mistico(ini)
 		arte_ini.set_meta("m", ini)
 	arte_jog.caido = _hp_vis.jog[0] <= 0
@@ -1508,10 +1508,31 @@ func _captura_arremesso() -> void:
 	_mostrar_fim()
 
 
+## K3: arremesso automático do selo padrão (com a opção ligada, fora da batalha guiada e das lendárias).
+func usa_automatica() -> bool:
+	return jogador != null and not batalha.guiada and Config.captura_automatica() and not usa_arremesso()
+
+
+## O selo do arremesso automático: o padrão da mochila; sem ele, o mais barato que houver.
+func selo_automatico() -> String:
+	if jogador.inventario.quantidade("selo_" + jogador.selo_padrao) > 0:
+		return jogador.selo_padrao
+	for s in ["cobre", "prata", "ouro"]:
+		if jogador.inventario.quantidade("selo_" + s) > 0:
+			return s
+	return ""
+
+
 func _mostrar_captura() -> void:
 	if usa_arremesso():
 		_captura_arremesso()
 		return
+	if usa_automatica():
+		var sid := selo_automatico()
+		if sid != "":
+			_adicionar_log("Arremesso automático: %s" % Dados.config_cartas.selos[sid].nome, "sistema")
+			_tentar(sid)
+			return
 	var v := _janela("%s está enfraquecido!" % batalha.inimigo.nome, true)
 	if batalha.guiada:
 		var d := Tema.label("3. Captura: escolha um selo para prender o Místico enfraquecido. Nesta primeira vez a captura é garantida.", 16, Tema.OURO)
@@ -1600,7 +1621,8 @@ func _tentar(sid: String) -> void:
 			EfeitosBatalha.particulas(sobreposicao, centro, {"tex": "estilhaco", "qtd": 24, "vida": 0.7, "vel": [160, 320],
 				"grav": Vector2(0, 700), "giro": [-400, 400], "cores": [cor.lightened(0.4), cor, Color(cor, 0)]})
 		EfeitosBatalha.clarao(sobreposicao, centro, Color.WHITE, 80, 0.25)
-		selo.queue_free()
+		if is_instance_valid(selo):
+			selo.queue_free()
 		arte_ini.visible = r != "fugiu"
 		arte_ini.modulate = Color(3, 3, 3)
 		if arte_ini.caido:

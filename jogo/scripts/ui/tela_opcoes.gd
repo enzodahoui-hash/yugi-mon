@@ -10,6 +10,7 @@ var _descricao: Label
 var _btn_janela: Button
 var _btn_captura: Button
 var _btn_animacoes: Button
+var _btn_auto: Button
 
 
 func _ready() -> void:
@@ -20,8 +21,8 @@ func _ready() -> void:
 	veu.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(veu)
 	var p := PanelContainer.new()
-	p.position = Vector2(340, 40)
-	p.size = Vector2(600, 600)
+	p.position = Vector2(340, 16)
+	p.size = Vector2(600, 660)
 	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 18, Tema.OURO, 2, 22))
 	add_child(p)
 	var v := VBoxContainer.new()
@@ -61,6 +62,12 @@ func _ready() -> void:
 		_atualizar())
 	_btn_captura.custom_minimum_size = Vector2(540, 46)
 	v.add_child(_btn_captura)
+	_btn_auto = Tema.botao("", func():
+		Config.definir_captura_automatica(not Config.captura_automatica())
+		_atualizar())
+	_btn_auto.toggle_mode = true
+	_btn_auto.custom_minimum_size = Vector2(540, 46)
+	v.add_child(_btn_auto)
 	var fechar := Tema.botao("Fechar", fechar_tela, true)
 	fechar.custom_minimum_size = Vector2(160, 46)
 	v.add_child(fechar)
@@ -77,6 +84,8 @@ func _atualizar() -> void:
 	_btn_completo.set_pressed_no_signal(completo)
 	_btn_reduzido.set_pressed_no_signal(not completo)
 	_btn_janela.set_pressed_no_signal(Config.janela_maior())
+	_btn_auto.set_pressed_no_signal(Config.captura_automatica())
+	_btn_auto.text = "Captura automática depois da vitória (selo padrão): " + ("ligada" if Config.captura_automatica() else "desligada")
 	_btn_captura.text = "Místicos comuns: " + ("com arremesso (arraste o selo)" if Config.captura_arremesso() else "clássica (escolher o selo)") + "  ·  trocar"
 	_btn_animacoes.text = ("Completas (balanço, câmera e fundo em camadas)" if Config.animacoes_completas() else "Reduzidas (só respiração e ações)") + "  ·  trocar"
 	_btn_janela.text = "Janela maior para o desvio perfeito (0,5 s): " + ("ligada" if Config.janela_maior() else "desligada")

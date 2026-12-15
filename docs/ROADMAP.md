@@ -120,9 +120,39 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 - ⬜ Fase F: casa e cidades
 - ⬜ Fase G: organização e expansão
 
+## Maratona 2 ([ordem de serviço](briefings/MARATONA_2.md))
+Legenda: ⬜ a fazer · 🟡 em andamento · ✅ pronto
+- ✅ Passo 1: Fase K, exploração e coleção ([briefing](briefings/exploracao-e-colecao.md))
+  - ✅ K1 Totens Rúnicos: letra `@` nos geradores (`ferramentas/totens_mapa.py`), 12 no Reino de Ozne e 10 em cada capital, sempre na grama ao lado de uma trilha e alcançáveis. Arte `obj_totem_runico(_usado).png`; o disco gira e os itens sobem em texto. Recarga de 3 min por totem (`mundo.totens`), 3 a 6 itens da tabela de `data/totens.json` (Selo de Prata no 10+, Ouro e Super Poção no 15/20+), 25 XP de mago (+50 no 1º giro do dia), "Totens girados" no diário
+  - ✅ K2 Começo com 20 Selos de Cobre, 10 Poções e 3 Essências de Retorno; preços menores (Selo de Cobre 8–10, Poção 10–15); mochila de 350 consumíveis (Pó Arcano, fragmentos e materiais não contam); totem avisa "Mochila cheia"
+  - ✅ K3 Arremesso automático do selo padrão depois de vencer um selvagem (Opções → "Captura automática", ligada por padrão; selo padrão marcado na Coleção). Lendárias de nível 50+, a batalha guiada e quem escolheu "com arremesso" continuam com a tela de antes. 3 falhas: foge
+  - ✅ K4 Vela do Laço (30 min de jogo, até 60): comuns, incomuns, raras e épicas vão direto para a tela de arremesso da H7; lendárias, supremas e Cintilantes têm batalha. Sem selos, a vela avisa e há batalha
+  - ✅ K5 Chá do Estudo (30 min, até 60): XP do mago e dos Místicos em dobro em batalha, captura, evolução, totem, escola, raid, final e missões (`Colecao.dar_xp_mago/dar_xp_mistico`). HUD com os dois tempos lado a lado
+  - ✅ K6 XP de coleção (`progressao.json` → `xp_colecao`): captura 100 (+50 Excelente), 1ª da linha +500, Cintilante +500, evoluir 500 (1ª evolução para a espécie +1000). Simulação (hora típica: 30 vitórias, 8 capturas, 15 totens, meia evolução): nível 30 em 87,8 h → 38,1 h; 50 em 211,3 h → 119,1 h; 80 em 527,4 h → 354,3 h
+  - ✅ K7 Expedição (botão na Coleção): batedor sai do time, 1 encontro comum/incomum do reino a cada 20 min com o jogo FECHADO (o tempo aberto não conta), até 8 h (24), cada um gasta 1 selo (padrão primeiro), Cintilante 1/800, sem XP; tela "Sua expedição voltou" ao abrir; relógio para trás não dá nada
+  - ✅ K8 Tela de Coleção (tecla C e botão no HUD): Místicos em 3 colunas com Poder (PM), nível, nome, favorito, Cintilante e HP; busca, ordem (Poder, Nível, Recente, Nome, Nº do bestiário), 7 elementos, raridade, Favoritos, Cintilantes, Lendárias; aba "Espécies" com as 138 do Bestiário e **as que faltam em sombra** ("???" se nunca vista); Mochila por categoria (usar Vela/Chá, selo padrão, lixeira). Abre a ficha da criatura
+  - ✅ K9 Mago até o 80: Grão-Mago no 65 (deck 22), Lenda Arcana no 80 (deck 25), recompensa a cada 5 níveis depois do 50 (3 Selos de Ouro, Chá, Vela, 1 Essência); aprendiz Mago limitado ao 50 dos Místicos
+  - Corrigido o `teste_tela` instável (anotado na H5 e na J3): o teste arremessava o 2º selo antes de a animação do 1º acabar e apagava o selo dele; agora espera a animação. 3 rodadas da suíte inteira e 3 do teste sozinho, todas OK
+  - Testes `teste_totens` e `teste_expedicao`; prints `k_totem_pronto`, `k_totem_girando`, `k_totem_usado`, `k_colecao`, `k_colecao_especies`, `k_colecao_filtro`, `k_expedicao`
+- ⬜ Passo 2: Fase L, variedade, tipo Metal e Mapa de Rastreio
+- ⬜ Passo 3: Fase M, reinos vivos, casa e mansão
+- ⬜ Passo 4: Trajes
+- ⬜ Passo 5: Batalha estratégica, Parte 6 (os modos)
+- ⬜ Passo 6: o resto do plano mestre (C, D, E, F0, F, G)
+
 ## Decisões para o dono revisar
 
 Escolhas feitas sozinho durante a maratona (docs/briefings/MARATONA.md). Cada uma é fácil de trocar.
+
+### Maratona 2
+- **K1 — tabela do totem** (`data/totens.json`, pesos): Cobre 30 (2–4), Poção 26 (1–3), Prata 12 (1–2, nv 10+), Super Poção 12 (1–3, nv 15+), Essência de Retorno 10, Ouro 4 (nv 20+), Jabuticaba 3, Cajá 1,5, Pitanga 0,7, Envelope 0,8, Vela 0,4, Chá 0,4. Totens só nos mapas de fora (não nos interiores).
+- **K2 — preços:** Selo de Cobre 8 (praça) / 10 (Mercado), Poção 10 / 15, Super Poção 50 / 60, Essência de Retorno 100. Vela do Laço 400 e Chá do Estudo 350 Aço no Mercado ("caro").
+- **K2 — limite da mochila:** só Cura, Selos, Frutas e Vela/Chá contam nos 350.
+- **K3 — prioridade:** quem escolheu "Místicos comuns: com arremesso" em Opções continua com a tela de arremesso; o automático vale no modo clássico. Sem o selo padrão, usa o mais barato que houver.
+- **K4 — o que a Vela pula:** tudo que não é lendária, suprema ou Cintilante (raras e épicas também vão direto).
+- **K6 — "1ª captura de uma espécie"** conta pela linha evolutiva (a mesma contagem do Diário). Os +50 do Excelente só valem na captura com arremesso.
+- **K7 — tempo fechado:** o relógio da expedição recomeça a cada salvamento, então só conta o tempo com o jogo fechado. O batedor fica fora do time até ser chamado de volta. Nível do encontrado: o do batedor −3 a +1.
+- **K8 — contador:** "Místicos N · Espécies X/138" (não há limite de estábulo, por isso não mostrei "/350").
 
 - **H8 — força da final:** Ozne luta no mesmo nível do seu time, mas com HP e ATK ×0,75 e Grimórix com HP ×1,2 (em `data/final.json`). Com níveis iguais e atributos cheios a vitória era 7%; meta que escolhi: ~40% para 3 formas finais nível 50, já que dá para repetir e levar lendárias.
 - **H8 — sem aprendizes na final:** o GDD diz "testar a própria força"; por isso a final não oferece reforço.

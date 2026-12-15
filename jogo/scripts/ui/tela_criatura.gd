@@ -575,6 +575,8 @@ func _evoluir() -> void:
 	if not Progressao.evoluir(_atual(), jogador.inventario):
 		return
 	msg_lbl.text = "%s evoluiu para %s!" % [antes, _atual().nome]
+	var xp_txt := Colecao.ao_evoluir(jogador, _atual().especie_id)  # K6
+	msg_lbl.text += "  " + "  ".join(xp_txt)
 	# J2: a forma antiga gira, vira silhueta de luz e cresce; no pico a nova aparece
 	arte.especie_id = id_antes
 	var tempos: Array = AnimAcao.evoluir(arte)

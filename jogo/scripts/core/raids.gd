@@ -224,8 +224,8 @@ static func aplicar_resultado(j: Jogador, f: Dictionary, b: BatalhaRaid, aprendi
 			txt.append("Carta: %s" % Dados.cartas[c].nome)
 		var xp := 40 * est
 		for m in b.proprios():
-			Progressao.dar_xp(m, xp)
-		if j.dar_xp(30 * est) > 0:
+			Colecao.dar_xp_mistico(j, m, xp)
+		if Colecao.dar_xp_mago(j, 30 * est) > 0:
 			txt.append("Você subiu para o nível de mago %d!" % j.nivel)
 		var fr: Dictionary = Captura.dados().raid_frutas
 		var ganhou: Array = []

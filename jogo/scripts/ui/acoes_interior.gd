@@ -199,7 +199,7 @@ func duelo(cfg: Dictionary) -> bool:
 	if venceu:
 		var xp := int(cfg.get("xp_misticos", 40))
 		for x in time_vivo:
-			Progressao.dar_xp(x, xp)
+			Colecao.dar_xp_mistico(m.jogador, x, xp)
 	if cfg.get("curar", true):
 		m.jogador.curar_time()
 	m.bloqueado = false
@@ -402,7 +402,7 @@ func _liga(tema: String) -> void:
 		j.inventario.essencia_arcana += ess
 		var linhas: Array = ["+%d Aço Negro, +%d Essência Arcana" % [aco, ess]]
 		if not revanche:
-			j.dar_xp(int(rec.xp_mago))
+			Colecao.dar_xp_mago(j, int(rec.xp_mago))
 			linhas.append("+%d XP de mago · título: Campeão(ã) da %s" % [int(rec.xp_mago), lg.nome])
 		st["vencida"] = true
 		st["vezes"] = int(st.get("vezes", 0)) + 1
@@ -647,7 +647,7 @@ func _covil_chefe() -> void:
 		j.mundo["vesper_vencida"] = true
 		j.inventario.aco_negro += int(rec.aco_negro)
 		j.inventario.essencia_arcana += int(rec.essencia)
-		j.dar_xp(int(rec.xp_mago))
+		Colecao.dar_xp_mago(j, int(rec.xp_mago))
 		m._dialogo(["{ferido}Comandante Vesper: \"Impossível… A Ordem não termina aqui. Ozne sabe de tudo, sabia?\"",
 			"+%d Aço Negro, +%d Essência Arcana, +%d XP de mago" % [int(rec.aco_negro), int(rec.essencia), int(rec.xp_mago)]])
 	m._autosalvar()

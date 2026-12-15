@@ -79,6 +79,11 @@ var veu: ColorRect
 
 
 var _acoes: AcoesInterior
+## Fase K: totem girando (animação curta), HUD dos itens de tempo e o retorno da expedição.
+var _giros_totem := {}  # "x,y" -> tempo restante da animação
+var hud_efeitos: HBoxContainer
+var _tempo_hud_efeitos := 0.0
+var retorno_expedicao: Array = []
 var _tex_lanterna: GradientTexture2D
 
 
@@ -101,6 +106,10 @@ func _ready() -> void:
 	# entrada com fade: cobre a montagem do mapa (nada de quadro cinza)
 	veu.color.a = 1.0
 	create_tween().tween_property(veu, "color:a", 0.0, 0.35)
+	retorno_expedicao = Colecao.resolver_expedicao(jogador, rng)
+	if not retorno_expedicao.is_empty():
+		_autosalvar()
+		call_deferred("mostrar_retorno_expedicao", retorno_expedicao)
 	if not jogador.mundo.get("tutorial_visto", false):
 		jogador.mundo.tutorial_visto = true
 		_autosalvar()
@@ -179,6 +188,7 @@ func _carregar_estado_mundo() -> void:
 
 
 func _salvar_estado_mundo() -> void:
+	Colecao.marcar_expedicao(jogador)  # K7: só o tempo com o jogo fechado conta
 	jogador.mundo.mapa = mapa.id
 	jogador.mundo.x = pos.x
 	jogador.mundo.y = pos.y
@@ -543,6 +553,10 @@ func _montar() -> void:
 	v.add_child(hud_xp)
 	hud_moedas = Tema.label("", 15, Tema.TEXTO_SUAVE)
 	v.add_child(hud_moedas)
+	# K4/K5: Vela do Laço e Chá do Estudo com o tempo restante, lado a lado
+	hud_efeitos = HBoxContainer.new()
+	hud_efeitos.add_theme_constant_override("separation", 10)
+	v.add_child(hud_efeitos)
 
 	# missão atual (superior direito)
 	var pm := PanelContainer.new()
@@ -578,6 +592,7 @@ func _montar() -> void:
 	hb.add_child(Tema.botao("Diário [J]", abrir_diario))
 	hb.add_child(Tema.botao("Bestiário [K]", abrir_bestiario))
 	hb.add_child(Tema.botao("Mochila [B]", abrir_mochila))
+	hb.add_child(Tema.botao("Coleção [C]", abrir_colecao))
 	hb.add_child(Tema.botao("Salvar", salvar))
 	hb.add_child(Tema.botao("Opções", abrir_opcoes))
 
@@ -713,6 +728,17 @@ func _checar_zona() -> void:
 
 func _process(dt: float) -> void:
 	_t += dt
+	for nome in Colecao.avancar_efeitos(jogador, dt):
+		_toast("%s apagou." % nome, Tema.TEXTO_SUAVE)
+		_atualizar_efeitos_hud()
+	_tempo_hud_efeitos += dt
+	if _tempo_hud_efeitos >= 1.0:
+		_tempo_hud_efeitos = 0.0
+		_atualizar_efeitos_hud()
+	for k in _giros_totem.keys():
+		_giros_totem[k] -= dt
+		if _giros_totem[k] <= 0.0:
+			_giros_totem.erase(k)
 	for k in pedras:
 		pedras[k].avancar(dt)
 	if not bloqueado and not _vaga_apresentada and Aprendizes.vaga_pendente(jogador):
@@ -869,6 +895,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				abrir_bestiario()
 			KEY_B:
 				abrir_mochila()
+			KEY_C:
+				abrir_colecao()
 
 
 func _clique_mundo(ev: InputEvent) -> void:
@@ -933,6 +961,9 @@ func _texto_dica(f: Vector2i) -> String:
 		"b":
 			var pronta := float(jogador.mundo.arbustos.get(_ks(f), 0)) <= Time.get_unix_time_from_system()
 			return "[E] Coletar no arbusto" if pronta else "Arbusto vazio: volte mais tarde"
+		"@":
+			var ch := _ks(f)
+			return "[E] Girar o Totem Rúnico" if Colecao.totem_pronto(jogador, ch) else "Totem apagado: volta a brilhar em %d s" % Colecao.segundos_para_totem(jogador, ch)
 		"O":
 			return "[E] Falar com Ozne"
 		"N":
@@ -1010,6 +1041,8 @@ func interagir(c: Vector2i) -> void:
 				_progresso_batida = 0.0
 		"b":
 			_coletar(c)
+		"@":
+			girar_totem(c)
 		"O":
 			_falar_ozne()
 		"N":
@@ -1381,6 +1414,12 @@ func _encontro() -> void:
 	if guiada:
 		ini = Mistico.criar(id, 3, rng)
 	ini.sortear_individuo(rng, int(jogador.atributos.percepcao))
+	# K4: com a Vela do Laço acesa, comuns vão direto para o arremesso (sem batalha)
+	if not guiada and Colecao.captura_direta(jogador, ini):
+		if jogador.inventario.quantidade("selo_cobre") + jogador.inventario.quantidade("selo_prata") + jogador.inventario.quantidade("selo_ouro") > 0:
+			await captura_rapida(ini)
+			return
+		_toast("Sem selos: a Vela do Laço não prende ninguém. Batalha!", Tema.RUIM)
 	bloqueado = true
 	minerando = Vector2i(-1, -1)
 	# transição: piscadas e fechamento em faixas
@@ -1481,10 +1520,10 @@ func _desafio_arena() -> void:
 		var rec: Dictionary = modo.get("recompensas", {})
 		jogador.inventario.aco_negro += int(rec.get("aco_negro", 0))
 		for m in time_vivo:
-			Progressao.dar_xp(m, int(rec.get("xp_misticos", 0)))
-		jogador.dar_xp(int(rec.get("xp_mago", 0)))
+			Colecao.dar_xp_mistico(jogador, m, int(rec.get("xp_misticos", 0)))
+		Colecao.dar_xp_mago(jogador, int(rec.get("xp_mago", 0)))
 		if original:
-			Progressao.dar_xp(original, int(rec.get("xp_misticos", 0)))
+			Colecao.dar_xp_mistico(jogador, original, int(rec.get("xp_misticos", 0)))
 		_toast("Vitória na Arena! +%d Aço Negro" % int(rec.get("aco_negro", 0)), Tema.BOM)
 	else:
 		_toast("A Treinadora Vela venceu desta vez. Seus Místicos foram curados.", Tema.TEXTO_SUAVE)
@@ -2113,6 +2152,8 @@ func _desenhar_mundo() -> void:
 		lista.append({"y": (cel2.y + 1) * T - 2.0, "tipo": "pedra", "cel": cel2})
 	for b in mapa.encontrar("b"):
 		lista.append({"y": (b.y + 1) * T - 2.0, "tipo": "arbusto", "cel": b})
+	for tt in mapa.encontrar("@"):
+		lista.append({"y": (tt.y + 1) * T - 2.0, "tipo": "totem", "cel": tt})
 	lista.sort_custom(func(a, b): return a.y < b.y)
 	for o in lista:
 		match o.tipo:
@@ -2136,6 +2177,8 @@ func _desenhar_mundo() -> void:
 			"arbusto":
 				var pronto := float(jogador.mundo.arbustos.get(_ks(o.cel), 0)) <= Time.get_unix_time_from_system()
 				_desenhar_sprite_cel(c, "arbusto" if pronto else "arbusto_vazio", o.cel)
+			"totem":
+				_desenhar_totem(c, o.cel)
 			_:
 				if o.tipo in "TPY":
 					# copas balançam levemente com o vento
@@ -2645,3 +2688,156 @@ func _tela_fim(grimorix: Mistico) -> void:
 	fundo.queue_free()
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
+
+
+# ================================================================ Fase K: totens, coleção, vela e expedição
+
+## K1: gira o totem rúnico da célula `c`.
+func girar_totem(c: Vector2i) -> void:
+	var r := Colecao.girar_totem(jogador, _ks(c), rng)
+	if not r.ok:
+		_toast(String(r.motivo), Tema.TEXTO_SUAVE)
+		return
+	_giros_totem[_k(c)] = 1.2
+	var partes: Array = []
+	var i := 0
+	for id in r.itens:
+		partes.append("%d× %s" % [r.itens[id], _nome_item(id)])
+		_textos_mina.append({"p": (Vector2(c) + Vector2(0.5, -2.6)) * T - Vector2(0, 24 * i), "txt": "+%d %s" % [r.itens[id], _nome_item(id)],
+			"cor": Color("#9fe3ff"), "vida": 1.6 + i * 0.15, "grande": false})
+		i += 1
+	_toast("Totem: " + ", ".join(partes), Tema.BOM)
+	_toast("+%d XP de mago%s" % [r.xp, " (1º giro do dia!)" if r.primeiro_do_dia else ""], Tema.OURO)
+	if int(r.subiu) > 0:
+		_toast("Você subiu para o nível de mago %d!" % jogador.nivel, Tema.OURO)
+	_atualizar_hud()
+
+
+func _desenhar_totem(c: Control, cel: Vector2i) -> void:
+	var pronto := Colecao.totem_pronto(jogador, _ks(cel))
+	var tex := _textura("obj_totem_runico" if pronto else "obj_totem_runico_usado")
+	if tex == null:
+		tex = _textura("obj_totem_runico")
+	var tam := Vector2(32, 48) * ESC if tex == null else Vector2(tex.get_size()) * ESC
+	var base := Vector2(cel.x * T + T / 2.0, (cel.y + 1) * T) - camera
+	var topo := base + Vector2(0, -tam.y * 0.8)
+	var giro := float(_giros_totem.get(_k(cel), 0.0))
+	if tex:
+		c.draw_texture_rect(tex, Rect2(base - Vector2(tam.x / 2.0, tam.y), tam), false)
+	else:
+		c.draw_rect(Rect2(base - Vector2(tam.x / 2.0, tam.y), tam), Color("#5a5670"))
+	if pronto and giro <= 0.0:
+		# brilho calmo do disco pronto
+		c.draw_circle(topo, 10 + sin(_t * 2.5 + cel.x) * 2, Color(0.4, 0.75, 1.0, 0.18))
+	if giro > 0.0:
+		# o disco gira e solta brilho (anel de runas em elipse girando)
+		var f := giro / 1.2
+		for k in 8:
+			var a := _t * 14.0 + k * TAU / 8.0
+			var p := topo + Vector2(cos(a) * 26, sin(a) * 8)
+			c.draw_circle(p, 3.5, Color(0.55, 0.85, 1.0, f))
+		c.draw_circle(topo, 22 * (1.0 - f) + 8, Color(0.6, 0.9, 1.0, 0.35 * f))
+
+
+func _atualizar_efeitos_hud() -> void:
+	if hud_efeitos == null:
+		return
+	for ch in hud_efeitos.get_children():
+		ch.queue_free()
+	for id in ["vela_laco", "cha_estudo"]:
+		var s := Colecao.efeito_restante(jogador, id)
+		if s <= 0.0:
+			continue
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 4)
+		h.add_child(Tema.icone_item(id, 26))
+		h.add_child(Tema.label("%d:%02d" % [int(s) / 60, int(s) % 60], 15, Color("#d6b8ff") if id == "vela_laco" else Color("#9fffb8")))
+		hud_efeitos.add_child(h)
+
+
+## K4: captura direta da Vela do Laço (a tela de arremesso da H7, sem batalha).
+func captura_rapida(ini: Mistico) -> void:
+	bloqueado = true
+	minerando = Vector2i(-1, -1)
+	ini.recalcular(false)  # sem o bônus de selvagem
+	var base := Progressao.especie_base(ini.especie_id)
+	jogador.diario.especies_vistas[base] = int(jogador.diario.especies_vistas.get(base, 0)) + 1
+	var tc := TelaCaptura.new()
+	tc.jogador = jogador
+	tc.sessao = Captura.new(ini, int(Dados.config_cartas.captura_max_tentativas))
+	tc.usa_selos_do_jogador = true
+	tc.titulo = "Vela do Laço: %s apareceu!" % ini.nome
+	tc.local = _zona_atual
+	camada_modal.add_child(tc)
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
+	await tc.terminou
+	var txt := tc.sessao.aplicar(jogador, _zona_atual)
+	if tc.sessao.resultado == "capturado":
+		for idm in Missoes.registrar(jogador, "capturar", 1, Dados.especies[ini.especie_id].elementos):
+			_toast("Missão pronta: %s. Fale com Ozne!" % Missoes.def(idm).titulo, Tema.BOM)
+	tc.queue_free()
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for t in txt:
+		_toast(t, Tema.BOM)
+	bloqueado = false
+	_atualizar_hud()
+	_autosalvar()
+
+
+func abrir_colecao() -> void:
+	if bloqueado:
+		return
+	var cena := TelaColecao.new()
+	cena.jogador = jogador
+	cena.mundo = self
+	_abrir_modal(cena)
+
+
+## K7: "Sua expedição voltou" com o que o batedor encontrou enquanto o jogo estava fechado.
+func mostrar_retorno_expedicao(res: Array) -> void:
+	if res.is_empty() or bloqueado:
+		return
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var fundo := ColorRect.new()
+	fundo.color = Color(0, 0, 0, 0.7)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.add_child(fundo)
+	var p := PanelContainer.new()
+	p.position = Vector2(140, 60)
+	p.size = Vector2(1000, 590)
+	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 18, Tema.OURO, 2, 20))
+	raiz.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	p.add_child(v)
+	var batedor := jogador.buscar(String(jogador.expedicao.get("batedor", "")))
+	var capt := res.filter(func(e): return e.capturado).size()
+	v.add_child(Tema.label("Sua expedição voltou!", 30, Tema.OURO, true))
+	v.add_child(Tema.label("%s encontrou %d Místicos enquanto você estava fora. Capturados: %d. (Expedição não dá XP.)" % [
+		batedor.nome_exibido() if batedor else "O batedor", res.size(), capt], 16, Tema.TEXTO_SUAVE))
+	var rol := ScrollContainer.new()
+	rol.custom_minimum_size = Vector2(960, 440)
+	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(rol)
+	var g := GridContainer.new()
+	g.columns = 6
+	g.add_theme_constant_override("h_separation", 8)
+	g.add_theme_constant_override("v_separation", 8)
+	rol.add_child(g)
+	for e in res:
+		var c := PanelContainer.new()
+		c.custom_minimum_size = Vector2(152, 150)
+		c.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL_2, 12, Tema.BOM if e.capturado else Tema.BORDA, 2, 6))
+		var vv := VBoxContainer.new()
+		c.add_child(vv)
+		var a := ArteCriatura.new()
+		a.especie_id = String(e.especie)
+		a.custom_minimum_size = Vector2(140, 80)
+		a.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		vv.add_child(a)
+		vv.add_child(Tema.label("%s%s  Nv %d" % ["★ " if e.cintilante else "", Dados.especies[e.especie].nome, e.nivel], 13))
+		var st := "Capturado" if e.capturado else ("Escapou do selo" if e.selo != "" else "Só visto (sem selo)")
+		vv.add_child(Tema.label(st, 13, Tema.BOM if e.capturado else Tema.TEXTO_SUAVE))
+		g.add_child(c)
+	_abrir_modal(raiz)

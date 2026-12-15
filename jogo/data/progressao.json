@@ -6,7 +6,7 @@
     "fortalecer": {"po_por_nivel": 120, "po_crescimento": 1.12, "fragmentos_por_nivel": 1, "niveis_por_uso": 1}
   },
   "mago": {
-    "nivel_max": 60,
+    "nivel_max": 80,
     "xp_base": 100, "xp_expoente": 1.5,
     "pontos_atributo_por_nivel": 1,
     "classes": [
@@ -14,7 +14,9 @@
       {"id": "iniciado",   "nome": "Iniciado",   "nivel_min": 10, "deck_max": 12},
       {"id": "conjurador", "nome": "Conjurador", "nivel_min": 20, "deck_max": 15},
       {"id": "mago",       "nome": "Mago",       "nivel_min": 35, "deck_max": 18},
-      {"id": "arquimago",  "nome": "Arquimago",  "nivel_min": 50, "deck_max": 20}
+      {"id": "arquimago",  "nome": "Arquimago",  "nivel_min": 50, "deck_max": 20},
+      {"id": "grao_mago",  "nome": "Grão-Mago",  "nivel_min": 65, "deck_max": 22, "moldura": "#9fe3ff"},
+      {"id": "lenda_arcana", "nome": "Lenda Arcana", "nivel_min": 80, "deck_max": 25, "moldura": "#f2c14e"}
     ],
     "atributos": {
       "percepcao":  {"nome": "Percepção",  "texto": "Mais encontros, encontros mais fortes e raros; vê coletas escondidas."},
@@ -26,6 +28,10 @@
       "lideranca":  {"nome": "Liderança",  "texto": "Pequeno bônus de atributos para os Místicos em batalha."}
     }
   },
+  "_recompensa_5_niveis": "K9: depois do nível 50, a cada 5 níveis de mago o jogador ganha estes itens (simbólico).",
+  "recompensa_5_niveis": {"selo_ouro": 3, "cha_estudo": 1, "vela_laco": 1, "essencia_arcana": 1},
+  "_xp_colecao": "K6: XP de mago por coleção. Capturar dá 'captura' (+'excelente' com arremesso Excelente); 1ª captura de uma espécie (linha) +'primeira_especie'; cintilante +'cintilante'; evoluir 'evoluir' (1ª evolução para aquela espécie: +'primeira_evolucao'). Totem: data/totens.json.",
+  "xp_colecao": {"captura": 100, "excelente": 50, "primeira_especie": 500, "cintilante": 500, "evoluir": 500, "primeira_evolucao": 1000},
   "encontros": {
     "chance_por_passo_base": 0.06,
     "chance_por_ponto_percepcao": 0.004,

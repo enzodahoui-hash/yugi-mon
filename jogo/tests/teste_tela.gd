@@ -39,8 +39,8 @@ func _initialize() -> void:
 						break
 			Batalha.Estado.CAPTURA:
 				await _print("captura")
-				cena._tentar("ouro")
-				await create_timer(2.0).timeout
+				await cena._tentar("ouro")  # espera a animação do selo acabar antes de tentar de novo
+				await create_timer(0.5).timeout
 			_:
 				print("Fim: ", Batalha.Estado.keys()[b.estado], " em ", b.turno, " turnos")
 				await _print("fim")

@@ -38,6 +38,13 @@ var aulas_feitas: Dictionary = {}
 var duelos_escola: Dictionary = {}
 var liga: Dictionary = {}
 var museu: Dictionary = {}
+## Fase K: itens de tempo ativos (id -> segundos de jogo restantes), selo usado no arremesso automático
+## e a expedição ({batedor, reino, inicio}). Ausentes = vazios / "cobre".
+var efeitos: Dictionary = {}
+var selo_padrao := "cobre"
+var expedicao: Dictionary = {}
+## Recompensas de nível já entregues depois do 50 (K9), para não dar duas vezes.
+var recompensas_nivel: Array = []
 var mundo := {"mapa": "reino_inicial", "x": -1, "y": -1, "revelado": "", "pedras": {}, "arbustos": {}, "tutorial_visto": false, "batalha_guiada_feita": false}
 ## Diário do Mago: registro de tudo que o jogador fez.
 var diario := {
@@ -61,8 +68,10 @@ static func novo(p_nome: String, elemento: String, rng: RandomNumberGenerator) -
 	j.deck = ["furia_arcana", "escudo_runas", "bencao"]  # quase nenhuma carta no começo (tutorial)
 	for c in j.deck:
 		j.inventario.cartas[c] = j.inventario.cartas.get(c, 0) + 1
-	j.inventario.adicionar("selo_cobre", 10)
-	j.inventario.adicionar("pocao", 5)
+	# K2: itens básicos abundantes desde o começo
+	j.inventario.adicionar("selo_cobre", 20)
+	j.inventario.adicionar("pocao", 10)
+	j.inventario.adicionar("reviver", 3)
 	return j
 
 
@@ -189,7 +198,21 @@ func dar_xp(q: int) -> int:
 		nivel += 1
 		subiu += 1
 		pontos_livres += int(Dados.progressao.mago.pontos_atributo_por_nivel)
+		_recompensa_de_nivel()
 	return subiu
+
+
+## K9: depois do nível 50, a cada 5 níveis, uma recompensa simbólica (uma vez por nível).
+func _recompensa_de_nivel() -> void:
+	if nivel <= 50 or nivel % 5 != 0 or nivel in recompensas_nivel:
+		return
+	recompensas_nivel.append(nivel)
+	var r: Dictionary = Dados.progressao.get("recompensa_5_niveis", {})
+	for id in r:
+		if id == "essencia_arcana":
+			inventario.essencia_arcana += int(r[id])
+		else:
+			inventario.adicionar(id, int(r[id]))
 
 
 func to_dict() -> Dictionary:
@@ -203,6 +226,7 @@ func to_dict() -> Dictionary:
 		"reinos_conquistados": reinos_conquistados, "missoes": missoes, "diario": diario, "mundo": mundo,
 		"aprendizes": aprendizes, "aprendizes_candidatos": aprendizes_candidatos, "emprestimo_espera": emprestimo_espera, "raid": raid,
 		"insignias": insignias, "aulas_feitas": aulas_feitas, "duelos_escola": duelos_escola, "liga": liga, "museu": museu,
+		"efeitos": efeitos, "selo_padrao": selo_padrao, "expedicao": expedicao, "recompensas_nivel": recompensas_nivel,
 	}
 
 
@@ -243,6 +267,14 @@ static func from_dict(d: Dictionary) -> Jogador:
 	j.duelos_escola = (d.get("duelos_escola", {}) as Dictionary).duplicate()
 	j.liga = (d.get("liga", {}) as Dictionary).duplicate(true)
 	j.museu = (d.get("museu", {}) as Dictionary).duplicate(true)
+	for k in d.get("efeitos", {}):
+		j.efeitos[k] = float(d.efeitos[k])
+	j.selo_padrao = String(d.get("selo_padrao", "cobre"))
+	if not j.selo_padrao in ["cobre", "prata", "ouro"]:
+		j.selo_padrao = "cobre"
+	j.expedicao = (d.get("expedicao", {}) as Dictionary).duplicate()
+	for n in d.get("recompensas_nivel", []):
+		j.recompensas_nivel.append(int(n))
 	for uid in d.get("emprestimo_espera", {}):
 		j.emprestimo_espera[uid] = int(d.emprestimo_espera[uid])
 	return j

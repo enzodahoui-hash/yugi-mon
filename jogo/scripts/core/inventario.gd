@@ -20,6 +20,8 @@ func quantidade(id: String) -> int:
 
 
 func remover(id: String, qtd := 1) -> bool:
+	if qtd <= 0:
+		return true
 	if quantidade(id) < qtd:
 		return false
 	itens[id] -= qtd

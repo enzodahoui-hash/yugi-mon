@@ -1399,12 +1399,14 @@
   "loja_mercado": {
    "nome": "Mercado",
    "itens": {
-    "selo_cobre": 20,
-    "selo_prata": 60,
-    "selo_ouro": 150,
-    "pocao": 30,
-    "super_pocao": 80,
-    "reviver": 120
+    "selo_cobre": 10,
+    "selo_prata": 50,
+    "selo_ouro": 140,
+    "pocao": 15,
+    "super_pocao": 60,
+    "reviver": 100,
+    "cha_estudo": 350,
+    "vela_laco": 400
    }
   },
   "loja_alquimista": {

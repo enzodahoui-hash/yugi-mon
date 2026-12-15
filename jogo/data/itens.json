@@ -103,6 +103,18 @@
       "uso": "atributo",
       "texto": "+1 de Fortuna ao usar."
     },
+    "vela_laco": {
+      "nome": "Vela do Laço",
+      "raridade": "rara",
+      "uso": "fora_batalha",
+      "texto": "Acesa por 30 min de jogo: Místicos comuns vão direto para o arremesso, sem batalha. Lendárias e Cintilantes ignoram."
+    },
+    "cha_estudo": {
+      "nome": "Chá do Estudo",
+      "raridade": "rara",
+      "uso": "fora_batalha",
+      "texto": "Por 30 min de jogo: XP do mago e dos Místicos em dobro (até 60 min acumulados)."
+    },
     "pergaminho_fenda": {
       "nome": "Pergaminho de Fenda",
       "raridade": "rara",

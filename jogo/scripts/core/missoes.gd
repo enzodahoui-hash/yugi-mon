@@ -83,7 +83,7 @@ static func entregar(j: Jogador, id: String) -> String:
 			j.ganhar_carta(c)
 		partes.append("carta %s" % Dados.cartas[c].nome)
 	if int(r.get("xp_mago", 0)) > 0:
-		j.dar_xp(int(r.xp_mago))
+		Colecao.dar_xp_mago(j, int(r.xp_mago))
 		partes.append("%d XP" % r.xp_mago)
 	iniciar(j, m.get("proxima", ""))
 	registrar(j, "nivel_mago")

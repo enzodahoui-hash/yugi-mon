@@ -90,7 +90,7 @@ func _initialize() -> void:
 	if j2:
 		_checar(j2.estabulo[0].especie_id == "brasarion" and j2.estabulo[0].nivel == b.nivel, "Místico preservado no save")
 		_checar(j2.estabulo[0].atk == b.atk and j2.estabulo[0].iv == b.iv, "atributos e IV preservados")
-		_checar(j2.inventario.quantidade("selo_cobre") == 10 and j2.diario.batalhas == 12, "inventário e diário preservados")
+		_checar(j2.inventario.quantidade("selo_cobre") == 20 and j2.diario.batalhas == 12, "inventário e diário preservados")
 		_checar(j2.genero == j.genero and j2.tom_pele == j.tom_pele, "gênero e tom de pele preservados")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(caminho))
 

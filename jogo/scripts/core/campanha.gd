@@ -137,7 +137,7 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 		for m in b.time:
 			if not m.caido():
 				m.estatisticas.vitorias += 1
-				var subiu := Progressao.dar_xp(m, xp)
+				var subiu := Colecao.dar_xp_mistico(j, m, xp)
 				if subiu > 0:
 					resumo.texto.append("%s subiu para o nível %d!" % [m.nome_exibido(), m.nivel])
 		var po := 60 + ini.nivel * 5
@@ -147,7 +147,7 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 		j.inventario.aco_negro += aco
 		j.diario.aco_total += aco
 		resumo.texto.append("+%d XP para o time, +%d Pó Arcano, +%d Aço Negro" % [xp, po, aco])
-		if j.dar_xp(15 + ini.nivel * 3) > 0:
+		if Colecao.dar_xp_mago(j, 15 + ini.nivel * 3) > 0:
 			resumo.texto.append("Você subiu para o nível de mago %d!" % j.nivel)
 		resumo.missoes_prontas.append_array(Missoes.registrar(j, "vencer", 1, Dados.especies[ini.especie_id].elementos))
 		resumo.missoes_prontas.append_array(Missoes.registrar(j, "nivel_mago"))
@@ -159,12 +159,14 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 		ini.hp = ini.hp_max
 		ini.buffs.clear()
 		ini.recalcular(false)  # remove o bônus de selvagem: volta aos atributos normais da espécie
+		var primeira := Colecao.primeira_captura(j, ini.especie_id)
 		j.adicionar_mistico(ini, local)
 		j.diario.capturas += 1
 		j.inventario.adicionar("po_arcano", 100)
 		if j.time_ids.size() < 3:
 			j.time_ids.append(ini.uid)
 		resumo.texto.append("%s foi para o seu estábulo! (+3 fragmentos, +100 Pó Arcano)" % ini.nome)
+		resumo.texto.append_array(Colecao.ao_capturar(j, ini, primeira))
 		resumo.missoes_prontas.append_array(Missoes.registrar(j, "capturar", 1, Dados.especies[ini.especie_id].elementos))
 	elif b.estado == Batalha.Estado.FUGIU:
 		j.diario.fugas += 1
