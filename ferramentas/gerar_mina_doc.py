@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Página de pedidos de arte da mina aprimorada (andares, veios de minério com 3 estados, objetos,
+"""Página de pedidos de arte da mina aprimorada (andares, pedras de Aço Negro por raridade com 3 estados, objetos,
 entrada nova e o ícone da Bênção da Forja). Saída: docs/arte/mina-flow.html e .md"""
 import os
 import sys
@@ -8,45 +8,54 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gerar_pedidos_gemini as g  # noqa: E402
 import gerar_interiores_doc as gi  # noqa: E402
 
-ESCURO = ("Mood: a DARK underground cave, deep shadows around the edges, and the light comes mostly from the ORE CRYSTALS "
-          "themselves (drawn as lighter flat pixel areas, not bloom) and from a few lanterns, so the ore is the most "
-          "eye-catching thing on screen. ")
+ESCURO = ("Mood: a DARK underground cave, deep shadows around the edges, and the light comes mostly from the glowing veins "
+          "of the BLACK STEEL stones (drawn as lighter flat pixel areas, not bloom) and from a few lanterns, so the stones are "
+          "the most eye-catching thing on screen. There is only one ore, black steel: dark blue-black metallic rock whose vein "
+          "color (white, green, blue, red, golden yellow) shows its rarity. ")
 
 ANDARES = [
     ("int_mina_1", "1º andar: Galeria das Lanternas", 3,
      "the first floor of a DEEP MINE: warm brown rock walls with wooden support beams and planks, mine rail tracks crossing the "
-     "floor with a curve, a wooden ladder hole going down in one corner, hanging oil lanterns on the beams, a few small white and "
-     "green crystal veins in the walls, packed dirt floor with pebbles"),
+     "floor with a curve, a wooden ladder hole going down in one corner, hanging oil lanterns on the beams, a few small black "
+     "steel stones with WHITE and GREEN glowing veins in the walls, packed dirt floor with pebbles"),
     ("int_mina_2", "2º andar: Caverna de Cristais", 3,
-     "the second floor of a deep mine: a natural cavern of dark blue-grey rock, clusters of glowing BLUE and VIOLET crystals "
-     "growing from the walls and the ceiling edges, uneven stone floor with cracks and small puddles reflecting the crystals, "
-     "an old wooden walkway, rails partly buried, a descending rock ramp in one corner"),
+     "the second floor of a deep mine: a natural cavern of dark blue-grey rock, black steel stones with glowing BLUE and RED "
+     "veins in the walls and the ceiling edges, uneven stone floor with cracks and small puddles reflecting the glow, an old "
+     "wooden walkway, rails partly buried, a descending rock ramp in one corner"),
     ("int_mina_3", "3º andar: Abismo do Aço Negro", 3,
-     "the deepest floor of a mine: black basalt rock with thin veins of molten gold in the walls, huge dark violet-black "
-     "metallic ore crystals (Black Steel) jutting from the walls, a narrow chasm crossing the room with a sturdy wooden bridge, "
-     "iron chains and an old abandoned forge corner, red-orange glow from cracks in the floor"),
+     "the deepest floor of a mine: black basalt rock, huge black steel stones with GOLDEN-YELLOW and RED glowing veins jutting "
+     "from the walls, a narrow chasm crossing the room with a sturdy wooden bridge, iron chains and an old abandoned forge "
+     "corner, red-orange glow from cracks in the floor"),
 ]
 
-ESTADOS = "for each ore: FULL (big shiny cluster), CRACKED (same cluster with cracks and some pieces missing), DEPLETED (only the rock base with small stumps, dull)"
+# Só existe UM minério no jogo: o Aço Negro. A cor de cada pedra é a RARIDADE dela (mineracao.json):
+# branca < verde < azul < vermelha < amarela. Mais rara = pedra maior, mais batidas e mais Aço por batida.
+ESTADOS = ("for each stone: FULL (glowing veins and crystals), CRACKED (same stone with cracks, fewer and smaller crystals, "
+           "dimmer glow), DEPLETED (only the dull black rock with empty holes, no glow)")
+
+def _pedra(cor, tam):
+    return f"{cor} black steel stone ({tam})"
 
 VEIOS = [
-    ("veios_1", "Veios de minério: Branco, Verde e Azul (3 estados cada)",
-     "white ore vein FULL, white ore vein CRACKED, white ore vein DEPLETED, green ore vein FULL, green ore vein CRACKED, "
-     "green ore vein DEPLETED, blue ore vein FULL, blue ore vein CRACKED, blue ore vein DEPLETED",
-     "branco_cheio branco_meio branco_vazio verde_cheio verde_meio verde_vazio azul_cheio azul_meio azul_vazio"),
-    ("veios_2", "Veios de minério: Vermelho, Amarelo e Aço Negro (3 estados cada)",
-     "red ore vein FULL, red ore vein CRACKED, red ore vein DEPLETED, tall yellow-gold ore vein FULL, tall yellow-gold ore vein "
-     "CRACKED, tall yellow-gold ore vein DEPLETED, rare BLACK STEEL heart vein FULL (black-violet metallic crystals with molten "
-     "gold cracks), black steel heart vein CRACKED, black steel heart vein DEPLETED",
-     "vermelho_cheio vermelho_meio vermelho_vazio amarelo_cheio amarelo_meio amarelo_vazio aconegro_cheio aconegro_meio aconegro_vazio"),
+    ("veios_1", "Pedras de Aço Negro: Branca, Verde e Azul (3 estados cada)",
+     ", ".join(f"{_pedra(c, t)} {e}" for c, t in [("WHITE-glow", "small, 2x2 tiles"), ("GREEN-glow", "small, 2x2 tiles"),
+                                                   ("BLUE-glow", "medium, about 2.5x2.5 tiles")]
+               for e in ("FULL", "CRACKED", "DEPLETED")),
+     " ".join(f"pedra_{c}_{e}" for c in ("branca", "verde", "azul") for e in ("cheio", "meio", "vazio"))),
+    ("veios_2", "Pedras de Aço Negro: Vermelha e Amarela (3 estados cada)",
+     ", ".join(f"{_pedra(c, t)} {e}" for c, t in [("RED-glow", "large, 3x3 tiles"), ("GOLDEN-YELLOW-glow", "the largest and tallest, 3 tiles wide and 4 tall")]
+               for e in ("FULL", "CRACKED", "DEPLETED")),
+     " ".join(f"pedra_{c}_{e}" for c in ("vermelha", "amarela") for e in ("cheio", "meio", "vazio"))),
 ]
-VEIO_FORMA = ("Each ore vein is a CLUSTER OF BIG CRYSTALS growing out of a rough rock base, like a small crystal bush, about 2x2 tiles "
-              "(the yellow one 2 tiles wide and 3 tall); bright saturated crystal color with 1 highlight and 2 shadow tones, so it "
-              "reads clearly on a dark floor. " + ESTADOS + ". ")
+VEIO_FORMA = ("There is only ONE ore in this game: BLACK STEEL. Every stone is a big chunk of dark blue-black METALLIC rock "
+              "(faceted, with steel-grey highlights) and its glow color only shows its RARITY: thin glowing veins and small "
+              "crystals embedded in the rock face in that color. The black rock stays the main body; the colored crystals are "
+              "embedded in it, never a crystal bush covering it. Rarer stones are BIGGER, with more veins and crystals. "
+              + ESTADOS + ". ")
 
 OBJETOS = ("objetos_mina", "Objetos da mina",
-           "mine cart full of glowing ore, mine cart empty, wooden support beam arch, post with a crystal lantern, foreman's table "
-           "with a map and a pickaxe, crate of tools, pile of mined ore chunks, small campfire with a cooking pot, wooden barrier "
+           "mine cart full of black steel chunks with small glowing veins, mine cart empty, wooden support beam arch, post with a crystal lantern, foreman's table "
+           "with a map and a pickaxe, crate of tools, pile of mined black steel chunks, small campfire with a cooking pot, wooden barrier "
            "with a warning sign shape (no letters)",
            "vagonete_cheio vagonete_vazio arco_viga lanterna_cristal mesa_capataz caixote_ferramentas pilha_minerio fogueira barreira")
 
@@ -64,13 +73,13 @@ def montar():
     secoes.append(("andares", "Andares da mina", "Três andares cada vez mais fundos, escuros e brilhantes.", "#7b5cff", itens))
     itens = []
     for id_, titulo, lista, nomes in VEIOS:
-        itens.append(item(id_, titulo, "Formato 16:9, fundo verde. 9 objetos numa grade 3x3: cada linha é um minério em 3 estados.",
+        itens.append(item(id_, titulo, ("Formato 16:9, fundo verde. Cada linha é uma pedra de Aço Negro em 3 estados (a cor é a raridade)." + (" Folha de 6 objetos." if id_ == "veios_2" else "")),
                           f"{id_}.png", f"misticos cenario moveis {id_}.png mina {nomes}",
-                          VEIO_FORMA + gi.FOLHA.format(lista=lista) + "\n\n" + gi.ESTILO))
+                          VEIO_FORMA + (gi.FOLHA if id_ != "veios_2" else gi.FOLHA.replace("9 separate", "6 separate").replace("3x3 grid", "grid of 3 columns and 2 rows")).format(lista=lista) + "\n\n" + gi.ESTILO))
     id_, titulo, lista, nomes = OBJETOS
     itens.append(item(id_, titulo, "Formato 16:9, fundo verde. 9 objetos numa grade 3x3.", f"{id_}.png",
                       f"misticos cenario moveis {id_}.png mina {nomes}", gi.FOLHA.format(lista=lista) + "\n\n" + gi.ESTILO))
-    secoes.append(("veios", "Veios de minério e objetos", "O minério vira o destaque da tela e muda de aparência conforme você bate.", "#3aa0e8", itens))
+    secoes.append(("veios", "Pedras de Aço Negro e objetos", "A cor da pedra é a raridade: quanto mais rara, maior, mais batidas e mais Aço. A pedra muda conforme você bate.", "#3aa0e8", itens))
     itens = [
         item("mina_entrada", "Entrada da mina no mapa (nova, maior)", "Formato 16:9, fundo verde. Um prédio só, 8x6 tiles.",
              "mina_entrada.png", "misticos cenario predio mina_entrada.png mina_entrada 8 6",
@@ -86,7 +95,7 @@ def montar():
              "like it is swinging very fast, a small lightning spark at the tip, three tiny black-steel crystals flying off "
              "(this item triples the Black Steel gained while mining); "
              "2) a simple iron pickaxe with a wooden handle, clean and readable, for a HUD button; "
-             "3) a small chunk of BLACK STEEL ore: faceted black-violet metallic crystal with molten gold cracks (the game "
+             "3) a small chunk of BLACK STEEL: faceted dark blue-black metallic rock with a few glowing veins (the game "
              "currency). " + gi.ICONE),
     ]
     secoes.append(("extra", "Entrada da mina e ícones", "A entrada vira um marco do mapa; a Bênção da Forja tem a picareta veloz.", "#e8a13a", itens))
@@ -98,7 +107,7 @@ def main():
     g.COMO_USAR[:] = [
         "Serve para o Google Flow ou o Gemini. Andares: 16:9, a imagem inteira é a sala. Veios, objetos e entrada: 16:9, fundo verde. Ícones: 16:9, fundo branco.",
         "Cole o pedido, gere e escolha a melhor opção. Se sair 3D ou realista, acrescente: \"crisp pixel art, flat colors, no bloom\".",
-        "Nos veios, confira que cada linha é o MESMO minério em 3 estados (cheio, rachado, esgotado).",
+        "Nas pedras, confira que cada linha é a MESMA pedra de Aço Negro em 3 estados (cheia, rachada, esgotada). A cor é só a raridade.",
         "Baixe pelo botão de download (não tire print) e me mande aqui, ou rode o comando indicado no PC e depois: misticos importar.",
     ]
     html = g.gerar_html(secoes)

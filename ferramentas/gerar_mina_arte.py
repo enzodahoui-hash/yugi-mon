@@ -3,7 +3,7 @@
 
 Gera, nos nomes que o briefing `docs/briefings/mineracao-aprimorada.md` espera:
   jogo/arte/interiores/int_mina_1.png, int_mina_2.png, int_mina_3.png   (40x22 tiles, 640x352)
-  jogo/arte/mapa/obj_int_mina_<minerio>_<cheio|meio|vazio>.png           (veios, 32x32 = 2x2 tiles)
+  jogo/arte/mapa/obj_int_mina_pedra_<raridade>_<cheio|meio|vazio>.png  (pedras de Aço Negro, 32 a 48x64)
   jogo/arte/mapa/obj_int_mina_<objeto>.png                               (vagonete, viga, lanterna...)
   jogo/arte/mapa/mina_entrada_nova.png                                    (8x6 tiles, 128x96)
   jogo/arte/itens/bencao_forja.png, picareta_hud.png                     (128x128)
@@ -23,14 +23,18 @@ ARTE = os.path.join(RAIZ, "jogo", "arte")
 T = 16
 CONTORNO = (22, 16, 26, 255)
 
-MINERIOS = {  # 5 tons: sombra, escuro, base, claro, brilho
-    "branco": [(92, 96, 118), (150, 154, 176), (200, 204, 222), (236, 238, 250), (255, 255, 255)],
+# Só existe um minério: o Aço Negro. A cor é a RARIDADE da pedra (jogo/data/mineracao.json):
+# quanto mais rara, maior a pedra, mais batidas e mais Aço por batida.
+MINERIOS = {  # 5 tons do brilho da raridade: sombra, escuro, base, claro, brilho
+    "branca": [(92, 96, 118), (150, 154, 176), (200, 204, 222), (236, 238, 250), (255, 255, 255)],
     "verde": [(18, 70, 48), (32, 120, 74), (60, 178, 104), (130, 232, 150), (220, 255, 220)],
     "azul": [(20, 40, 110), (36, 80, 178), (64, 132, 236), (130, 196, 255), (220, 242, 255)],
-    "vermelho": [(80, 14, 28), (150, 30, 46), (214, 60, 72), (250, 130, 120), (255, 222, 210)],
-    "amarelo": [(110, 70, 10), (176, 124, 20), (236, 188, 44), (255, 230, 110), (255, 252, 214)],
-    "aconegro": [(14, 10, 22), (34, 26, 50), (66, 48, 100), (140, 96, 210), (230, 200, 255)],
+    "vermelha": [(80, 14, 28), (150, 30, 46), (214, 60, 72), (250, 130, 120), (255, 222, 210)],
+    "amarela": [(110, 70, 10), (176, 124, 20), (236, 188, 44), (255, 230, 110), (255, 252, 214)],
 }
+# tamanho (px) e quantos cristais por raridade: pequena, pequena, média, grande, alta
+PEDRA = {"branca": (32, 32, 3), "verde": (32, 32, 4), "azul": (40, 40, 5), "vermelha": (48, 48, 7), "amarela": (48, 64, 9)}
+ACO = [(14, 12, 20), (34, 32, 46), (54, 52, 70), (80, 78, 100), (124, 122, 146)]  # rocha de Aço Negro
 ROCHA = [(30, 24, 30), (54, 44, 50), (82, 68, 70), (112, 96, 92), (140, 124, 116)]
 MADEIRA = [(52, 32, 20), (92, 58, 34), (132, 88, 50), (170, 122, 72)]
 FERRO = [(30, 30, 38), (60, 62, 74), (100, 104, 120), (150, 156, 172)]
@@ -119,34 +123,64 @@ def halo(im, cores, forca):
                     px[x, y] = luz + (int(min(1, perto / 10) * forca),)
 
 
+def bloco_aco(d, w, h, r, f=1.0):
+    """Corpo da pedra de Aço Negro: rocha preta-azulada facetada com veios metálicos."""
+    c = [escurecer(k, f) for k in ACO]
+    base = h - 3
+    topo = int(h * 0.30)
+    pts = [(2, base), (1, base - h // 4), (w // 5, topo + h // 6), (w // 2 - 2, topo), (w - w // 4, topo + h // 10),
+           (w - 2, base - h // 3), (w - 2, base)]
+    d.polygon(pts, fill=c[1])
+    d.polygon([(w // 5, topo + h // 6), (w // 2 - 2, topo), (w // 2 + 1, base - 2), (4, base - 1)], fill=c[2])
+    d.polygon([(w // 5 + 2, topo + h // 6 + 1), (w // 2 - 2, topo + 1), (w // 2 - 3, topo + h // 5)], fill=c[3])
+    for _ in range(w // 6):  # riscos de metal
+        x, y = r.randint(4, w - 6), r.randint(topo + 4, base - 3)
+        d.line([(x, y), (x + r.randint(2, 4), y - r.randint(0, 2))], fill=c[4])
+    elipse(d, 0, base - 3, w - 1, h - 1, escurecer(ROCHA[1], f))  # chão em volta
+    return topo, base
+
+
 def veio(nome, estado, seed):
     cores = MINERIOS[nome]
+    w, h, qtd = PEDRA[nome]
     r = random.Random(seed)
-    w = h = 32
     im = novo(w, h)
     d = ImageDraw.Draw(im)
-    base_rocha(d, w, h, r, 1.0 if estado != "vazio" else 0.85)
-    if estado == "cheio":
-        specs = [(9, 20, 6, 13, -1), (16, 22, 7, 19, 1), (23, 21, 6, 12, 1), (12, 24, 5, 8, 0), (20, 25, 4, 6, 0)]
-        if nome in ("amarelo", "aconegro"):
-            specs.append((16, 18, 4, 6, -1))
-        for x, by, lg, al, inc in specs:
-            cristal(d, x, by, lg, al, cores, inc)
-    elif estado == "meio":
-        for x, by, lg, al, inc in [(10, 22, 6, 8, -1), (17, 23, 6, 11, 1), (23, 23, 5, 6, 0)]:
-            cristal(d, x, by, lg, al, cores, inc, rachado=True, r=r)
-        for _ in range(5):  # lascas no chão
-            x, y = r.randint(5, 27), r.randint(26, 29)
-            d.point((x, y), fill=cores[2])
+    topo, base = bloco_aco(d, w, h, r, 1.0 if estado != "vazio" else 0.8)
+    if estado == "vazio":
+        apagado = [misturar(c, ACO[2], 0.7) for c in cores]
+        for k in range(max(2, qtd // 3)):
+            x = 6 + k * (w - 12) // max(1, qtd // 3)
+            elipse(d, x, base - 6 - k % 2 * 3, x + 4, base - 3 - k % 2 * 3, ACO[0])  # buracos
+            cristal(d, x + 2, base - 4, 3, 3, apagado, 0)
     else:
-        apagado = [misturar(c, ROCHA[2], 0.65) for c in cores]
-        for x, by, lg, al, inc in [(11, 24, 4, 3, 0), (18, 24, 5, 4, 0), (23, 25, 3, 2, 0)]:
-            cristal(d, x, by, lg, al, apagado, inc)
-        for x in (8, 15, 21):  # buracos onde havia cristal
-            elipse(d, x, 21, x + 3, 23, ROCHA[0])
+        # veios brilhantes riscando a rocha (a cor da raridade)
+        for _ in range(2 + qtd // 2):
+            x, y = r.randint(5, w - 8), r.randint(topo + 5, base - 6)
+            pts = [(x, y)]
+            for _ in range(r.randint(2, 4)):
+                x += r.randint(2, 5)
+                y += r.randint(-3, 3)
+                pts.append((x, y))
+            d.line(pts, fill=cores[2] if estado == "cheio" else cores[1], width=1)
+            d.point(pts[0], fill=cores[4])
+        # cristais encravados na face da pedra, não por cima dela
+        n = qtd if estado == "cheio" else max(2, qtd // 2)
+        for k in range(n):
+            x = r.randint(6, w - 7)
+            by = r.randint(topo + h // 4, base - 1)
+            alt = r.randint(4, 4 + h // 6)
+            if estado == "meio":
+                alt = max(3, alt * 2 // 3)
+            cristal(d, x, by, r.randint(3, 5), alt, cores, r.choice([-1, 0, 1]), rachado=(estado == "meio"), r=r)
+        for _ in range(qtd):  # pontinhos de brilho na rocha
+            d.point((r.randint(4, w - 5), r.randint(topo + 3, base - 2)), fill=cores[3])
+        if estado == "meio":
+            for _ in range(5):
+                d.point((r.randint(3, w - 4), r.randint(base - 1, h - 2)), fill=cores[2])
     contornar(im)
     if estado != "vazio":
-        halo(im, cores, 90 if estado == "cheio" else 50)
+        halo(im, cores, (60 + qtd * 8) if estado == "cheio" else 40)
     return im
 
 
@@ -166,12 +200,12 @@ def vagonete(cheio):
     if cheio:
         r = random.Random(3)
         for _ in range(9):
-            nome = r.choice(["azul", "verde", "vermelho", "branco"])
+            nome = r.choice(["azul", "verde", "vermelha", "branca"])
             x = r.randint(7, 24)
             cristal(d, x, 7, 4, r.randint(4, 7), MINERIOS[nome], r.choice([-1, 0, 1]))
         elipse(d, 6, 3, 26, 9, (40, 34, 40))
         for x in range(7, 26, 3):
-            cristal(d, x, 7, 4, 5, MINERIOS[["azul", "verde", "vermelho", "branco"][x % 4]], 0)
+            cristal(d, x, 7, 4, 5, MINERIOS[["azul", "verde", "vermelha", "branca"][x % 4]], 0)
     return contornar(im)
 
 
@@ -239,7 +273,7 @@ def pilha_minerio():
     elipse(d, 6, 8, 24, 18, ROCHA[3])
     r = random.Random(9)
     for i in range(7):
-        nome = ["azul", "verde", "branco", "vermelho"][i % 4]
+        nome = ["azul", "verde", "branca", "vermelha"][i % 4]
         cristal(d, r.randint(7, 25), r.randint(14, 19), 4, r.randint(4, 7), MINERIOS[nome], r.choice([-1, 1]))
     return contornar(im)
 
@@ -409,11 +443,11 @@ def andar(n):
     r = random.Random(100 + n)
     W, H = 40 * T, 22 * T
     tema = {
-        1: dict(rocha=ROCHA, chao=[(46, 36, 32), (70, 56, 46), (96, 78, 62), (124, 104, 84)], veios=["branco", "verde"]),
+        1: dict(rocha=ROCHA, chao=[(46, 36, 32), (70, 56, 46), (96, 78, 62), (124, 104, 84)], veios=["branca", "verde"]),
         2: dict(rocha=[(20, 22, 40), (36, 40, 70), (56, 62, 100), (84, 92, 140), (120, 130, 180)],
-                chao=[(26, 28, 46), (40, 44, 70), (58, 64, 96), (86, 96, 136)], veios=["azul", "verde", "vermelho"]),
+                chao=[(26, 28, 46), (40, 44, 70), (58, 64, 96), (86, 96, 136)], veios=["azul", "verde", "vermelha"]),
         3: dict(rocha=[(10, 8, 14), (24, 18, 30), (40, 30, 50), (62, 48, 78), (90, 70, 110)],
-                chao=[(14, 10, 18), (28, 20, 34), (42, 32, 50), (64, 50, 78)], veios=["aconegro", "amarelo", "vermelho"]),
+                chao=[(14, 10, 18), (28, 20, 34), (42, 32, 50), (64, 50, 78)], veios=["amarela", "vermelha", "azul"]),
     }[n]
     im = novo(W, H, (0, 0, 0, 255))
     d = ImageDraw.Draw(im)
@@ -463,7 +497,7 @@ def andar(n):
             elipse(d, x + 4, y + 3, x + 2 * T - 6, y + T - 4, (70, 140, 220))
             d.point((x + 10, y + 5), fill=(220, 242, 255))
         for _ in range(14):
-            nome = r.choice(["azul", "verde", "vermelho"])
+            nome = r.choice(["azul", "verde", "vermelha"])
             cristal(d, r.randint(2, 37) * T, r.randint(5, 20) * T, r.randint(5, 8), r.randint(8, 16), MINERIOS[nome], r.choice([-1, 1]))
     else:
         for _ in range(9):  # rachaduras de lava
@@ -476,7 +510,7 @@ def andar(n):
             d.line(pts, fill=(200, 70, 30), width=2)
             d.line(pts, fill=(255, 190, 80), width=1)
         for _ in range(10):
-            cristal(d, r.randint(2, 37) * T, r.randint(5, 20) * T, r.randint(6, 9), r.randint(10, 18), MINERIOS["aconegro"], r.choice([-1, 1]))
+            cristal(d, r.randint(2, 37) * T, r.randint(5, 20) * T, r.randint(6, 9), r.randint(10, 18), MINERIOS[r.choice(["amarela", "vermelha"])], r.choice([-1, 1]))
         d.rectangle((W // 2 - 3 * T, 4 * T, W // 2 + 3 * T, 6 * T), fill=(6, 4, 8))  # fenda do abismo
         d.line([(W // 2 - 3 * T, 4 * T), (W // 2 + 3 * T, 4 * T)], fill=(140, 96, 210))
     for _ in range(6):
@@ -520,7 +554,7 @@ def entrada():
     d.rectangle((50, 24, 78, 33), fill=MADEIRA[2])  # placa sem texto, com picareta
     d.line([(56, 31), (72, 26)], fill=FERRO[3], width=2)
     d.arc((52, 22, 62, 32), 200, 320, fill=FERRO[2])
-    for k, nome in enumerate(["azul", "verde", "vermelho", "amarelo"]):
+    for k, nome in enumerate(["azul", "verde", "vermelha", "amarela"]):
         cristal(d, 8 + k * 6, 72 + (k % 2) * 4, 5, 9, MINERIOS[nome], 0)
         cristal(d, 104 + k * 5, 70 + (k % 2) * 5, 4, 8, MINERIOS[nome], 0)
     colar(im, caixote(), 98, H - 18)
@@ -555,16 +589,6 @@ def _picareta(d, im):
     d.polygon([(19, 4), (29, 10), (26, 10)], fill=FERRO[3])
 
 
-def _aco(d, im):
-    c = MINERIOS["aconegro"]
-    d.polygon([(4, 20), (12, 8), (22, 6), (28, 14), (24, 26), (10, 27)], fill=c[1])
-    d.polygon([(12, 8), (22, 6), (19, 14), (11, 15)], fill=c[3])
-    d.polygon([(11, 15), (19, 14), (24, 26), (10, 27)], fill=c[2])
-    d.line([(12, 8), (11, 15), (19, 14), (22, 6)], fill=c[4])
-    d.line([(15, 18), (20, 22)], fill=(255, 210, 90))
-    d.point((16, 10), fill=(255, 255, 255))
-
-
 # ------------------------------------------------------------------ main
 
 def salvar(im, *partes):
@@ -583,7 +607,7 @@ def main():
         for j, est in enumerate(("cheio", "meio", "vazio")):
             v = veio(nome, est, i * 10 + j)
             veios[(nome, est)] = v
-            feitos.append(salvar(v, "mapa", f"obj_int_mina_{nome}_{est}.png"))
+            feitos.append(salvar(v, "mapa", f"obj_int_mina_pedra_{nome}_{est}.png"))
     objetos = {"vagonete_cheio": vagonete(True), "vagonete_vazio": vagonete(False), "arco_viga": arco_viga(),
                "lanterna_cristal": lanterna_cristal(), "mesa_capataz": mesa_capataz(), "caixote_ferramentas": caixote(),
                "pilha_minerio": pilha_minerio(), "fogueira": fogueira(), "barreira": barreira(),
