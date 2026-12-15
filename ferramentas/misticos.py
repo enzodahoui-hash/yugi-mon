@@ -17,6 +17,7 @@ Geradores (mapas, pixel art e documentos)
   mapas                  regera o Reino de Ozne, a casa e as 7 capitais, e reimporta
   pixelart               regera a pixel art original, o chão dos 7 reinos e as texturas de efeito, e reimporta
   docs                   regera os pedidos de arte (ChatGPT e Google Flow) e a página HTML
+  sons                   gera os efeitos sonoros e o grito de cada espécie em jogo/audio/ (sons efeitos | sons vozes <ids>)
 
 Ferramentas de arte (os argumentos vão direto para a ferramenta; use -h para ver o uso)
   cenario ...            processar_cenario.py   (prédios, casas, objetos, fundos de batalha, artes)
@@ -250,10 +251,15 @@ def cmd_docs(_):
     return 0
 
 
+def cmd_sons(args):
+    """Gera os efeitos sonoros e o grito de cada espécie em jogo/audio/."""
+    return python_ferramenta("gerar_sons.py", list(args))
+
+
 COMANDOS = {
     "verificar": cmd_verificar, "jogar": cmd_jogar, "editor": cmd_editor, "importar": cmd_importar,
     "testes": cmd_testes, "prints": cmd_prints, "exportar": cmd_exportar, "mapas": cmd_mapas, "sala": cmd_sala,
-    "pixelart": cmd_pixelart, "docs": cmd_docs, "golpes": cmd_golpes,
+    "pixelart": cmd_pixelart, "docs": cmd_docs, "golpes": cmd_golpes, "sons": cmd_sons,
 }
 
 
