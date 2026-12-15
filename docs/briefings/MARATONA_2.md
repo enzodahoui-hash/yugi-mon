@@ -63,6 +63,12 @@ A arte dos espíritos e dos ícones ainda pode não ter chegado: mostre a sombra
 ### Passo 4c: Mineração aprimorada (visual)
 Briefing: `docs/briefings/mineracao-aprimorada.md`. Só visual e sensação, sem mudar números.
 
+### Passo 4d: Fase O, eventos, conquistas, sons e música, ofícios, móveis 2 e celular
+Siga [eventos-conquistas-sons.md](eventos-conquistas-sons.md) na ordem O1 a O6. Os gritos das criaturas e os
+efeitos sonoros já estão em `jogo/audio/` (gerados por `misticos sons`); a música chega depois: sem arquivo, o jogo
+segue mudo naquele lugar. Releia também as "Respostas do dono (15/12)" no ROADMAP (tabela de tipos, nível 50, preço
+dos móveis).
+
 ### Passo 5: Batalha estratégica, Parte 6 (os modos)
 Briefing: `docs/briefings/batalha-estrategica.md`, Parte 6. O encontro com criatura selvagem continua
 como está hoje (aprovado pelo dono); os modos novos valem para as lutas em geral.

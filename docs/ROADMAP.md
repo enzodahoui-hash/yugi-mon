@@ -165,6 +165,12 @@ Legenda: ⬜ a fazer · 🟡 em andamento · ✅ pronto
 
 Escolhas feitas sozinho durante a maratona (docs/briefings/MARATONA.md). Cada uma é fácil de trocar.
 
+**Respostas do dono (15/12), já valem:**
+- Nível máximo das criaturas: **50** (o mago vai até 80).
+- **Elétrico** é forte contra Metal e perde para Pedra (já em `elementos.json`).
+- **Metal** fica igual aos outros tipos: ganha de 2 (Neve e Pedra) e perde para 2 (Fogo e Elétrico), sem resistências (já em `elementos.json`).
+- **Móveis:** preço **médio-alto**, para ser desafiador: multiplicar os preços atuais de `moveis.json` por 1,6 e arredondar para dezena. Mais variedade e possibilidades: [docs/briefings/eventos-conquistas-sons.md](briefings/eventos-conquistas-sons.md) seção 4.
+
 ### Maratona 2
 - **K1 — tabela do totem** (`data/totens.json`, pesos): Cobre 30 (2–4), Poção 26 (1–3), Prata 12 (1–2, nv 10+), Super Poção 12 (1–3, nv 15+), Essência de Retorno 10, Ouro 4 (nv 20+), Jabuticaba 3, Cajá 1,5, Pitanga 0,7, Envelope 0,8, Vela 0,4, Chá 0,4. Totens só nos mapas de fora (não nos interiores).
 - **K2 — preços:** Selo de Cobre 8 (praça) / 10 (Mercado), Poção 10 / 15, Super Poção 50 / 60, Essência de Retorno 100. Vela do Laço 400 e Chá do Estudo 350 Aço no Mercado ("caro").

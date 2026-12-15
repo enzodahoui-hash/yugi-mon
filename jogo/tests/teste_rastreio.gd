@@ -77,8 +77,9 @@ func _variedade() -> void:
 ## L3: tabela do Metal, golpes, evolução com a Pedra de Engrenagem e a carta Óleo Arcano.
 func _metal() -> void:
 	_checar(is_equal_approx(Dados.multiplicador("metal", ["neve"]), 2.0) and is_equal_approx(Dados.multiplicador("metal", ["pedra"]), 2.0), "Metal forte contra Neve e Pedra")
-	_checar(is_equal_approx(Dados.multiplicador("fogo", ["metal"]), 2.0) and is_equal_approx(Dados.multiplicador("agua", ["metal"]), 2.0), "Fogo e Água fortes contra Metal")
-	_checar(is_equal_approx(Dados.multiplicador("vento", ["metal"]), 0.5) and is_equal_approx(Dados.multiplicador("floresta", ["metal"]), 0.5), "Metal resiste a Vento e Floresta")
+	_checar(is_equal_approx(Dados.multiplicador("fogo", ["metal"]), 2.0) and is_equal_approx(Dados.multiplicador("eletrico", ["metal"]), 2.0), "Fogo e Elétrico fortes contra Metal (dono, 15/12)")
+	_checar(is_equal_approx(Dados.multiplicador("agua", ["metal"]), 1.0) and is_equal_approx(Dados.multiplicador("vento", ["metal"]), 1.0), "Metal sem resistências, igual aos outros tipos")
+	_checar(is_equal_approx(Dados.multiplicador("pedra", ["eletrico"]), 2.0), "Pedra forte contra Elétrico (dono, 15/12)")
 	_checar(is_equal_approx(Dados.multiplicador("eletrico", ["agua"]), 2.0) and is_equal_approx(Dados.multiplicador("fogo", ["eletrico"]), 2.0) and is_equal_approx(Dados.multiplicador("eletrico", ["pedra"]), 0.5), "Elétrico na tabela (L7)")
 	_checar(not Dados.reinos.reinos.has("metal") and not "metal" in Dados.ELEMENTOS_REINO, "Metal sem reino nem escola")
 	var autos := 0
