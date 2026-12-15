@@ -196,6 +196,58 @@ Referência: uma tela de coleção de espíritos com o espírito grande num pede
 - Clicar numa carta troca o espírito grande com uma transição curta (some, aparece com um brilho).
 - Testes e prints: tela vazia (só o primeiro espírito), tela com vários e um lendário, e os espaços bloqueados.
 
+### 4.5 Relíquias: os itens ao lado do espírito (pedido do dono, 15/12)
+Quanto **mais forte o espírito, mais encaixes de relíquia** ele tem (pedido do dono, com referência de tela de um
+espírito vermelho e de um lendário amarelo). Cada relíquia dá um **bônus próprio**, e relíquias do mesmo
+**conjunto** dão bônus extra. Só contam as relíquias dos espíritos **equipados**.
+
+**Encaixes por classe do espírito** (abrem com as estrelas):
+
+| Classe | Encaixes | Abrem em | Ícones de efeito à esquerda |
+|---|---|---|---|
+| Básico | 2 | 1★ e 3★ | 2 (os bônus passivos) |
+| Avançado | 3 | 1★, 2★ e 4★ | 3 |
+| Lendário | 4 | 1★, 2★, 3★ e 5★ | 4 (passivos e o poder ativo) |
+
+- **Layout (das referências):** os ícones de efeito ficam numa coluna em arco à **esquerda** do espírito; os
+  encaixes de relíquia ficam numa coluna em arco à **direita**, um embaixo do outro. Encaixe que a classe não tem
+  não aparece; encaixe ainda fechado aparece com cadeado e a estrela que abre.
+- **Os 4 tipos de peça:** Amuleto (ataque), Anel (vida e defesa), Cristal (dano de um tipo) e Selo (economia: Aço,
+  captura, XP ou essência). Qualquer peça cabe em qualquer encaixe, mas o mesmo tipo de peça não se repete no mesmo
+  espírito. Por isso só o lendário fecha um conjunto de 4 peças; básico e avançado chegam no bônus de 2 peças.
+- **Raridade e valor base:** comum, rara, épica e lendária. Amuleto: +2/+4/+6/+9% de ataque. Anel: +2/+4/+6/+9% de
+  vida e defesa. Cristal: +3/+6/+9/+13% de dano do tipo do conjunto. Selo: +3/+6/+10/+15% no seu recurso.
+- **Nível 1 a 10:** cada nível soma +10% do valor base. Sobe com **Aço Negro**: o nível n custa 150 × n, multiplicado
+  por 1/2/3/4 conforme a raridade. Uma lendária até o nível 10 custa 33.000 de Aço, o que dá destino ao Aço no
+  fim do jogo.
+- **Desmontar** uma relíquia devolve Pó Espiritual (1/3/8/20 conforme a raridade) e metade do Aço investido.
+- **Teto:** os bônus das relíquias entram na soma da seção 5 e respeitam os mesmos tetos.
+
+**Os 6 conjuntos (4 peças cada, 24 relíquias):**
+
+| Conjunto | Peças (Amuleto, Anel, Cristal, Selo) | 2 peças | 4 peças | Onde cai |
+|---|---|---|---|---|
+| Brasa Eterna | Amuleto da Brasa, Anel de Magma, Cristal Ígneo, Selo do Fogo-Fátuo | +10% dano de Fogo | golpes de Fogo têm 15% de chance de queimar | raids e revanche de ginásio do Fogo |
+| Maré Antiga | Amuleto da Concha, Anel da Corrente, Cristal Abissal, Selo da Pérola | +10% dano de Água e Elétrico | criaturas de Água curam 5% da vida por turno | raids de Água, expedição na costa |
+| Bosque Vivo | Amuleto da Semente, Anel de Raiz, Cristal de Seiva, Selo do Musgo | +10% dano de Floresta e Pântano | 10% do dano recebido volta para o atacante | raids de Floresta e Pântano |
+| Pico Gelado | Amuleto da Geada, Anel do Vento Norte, Cristal Glacial, Selo da Nevasca | +10% dano de Neve e Vento | +10% de velocidade das criaturas | raids de Neve e Vento |
+| Forja Profunda | Amuleto do Minerador, Anel da Picareta, Cristal do Veio, Selo do Capataz | +15% Aço Negro | batida 15% mais rápida e +5% de chance de Veio Duplo | mineração (Pedra Vermelha ou acima, 0,4%) e o Coração da Montanha |
+| Caçador de Estrelas | Amuleto da Bússola, Anel da Rede, Cristal Estelar, Selo do Colecionador | +10% captura | cintilante ×1,3 e +15% essência | totens (0,5%), expedições e primeira captura de espécie lendária |
+
+Raridade de cada queda: comum 60%, rara 28%, épica 10%, lendária 2% (raid 5★: rara 50%, épica 35%, lendária 15%).
+Pedra, Metal, Dragão, Inseto e Lutador ficam para um segundo lote de conjuntos (anote no ROADMAP).
+
+**Na tela dos Espíritos:** os encaixes aparecem como círculos com moldura à direita do pedestal; vazios mostram a
+silhueta do tipo de peça, bloqueados mostram o cadeado e a estrela que abre. Clicar num encaixe abre a aba
+**"Relíquias"** do painel direito, já filtrada pelo tipo da peça, com comparação (setas verdes e vermelhas) contra a
+peça equipada. Botões "Equipar", "Fortalecer (Aço)" e "Desmontar". Os bônus de conjunto ativos aparecem abaixo do
+nome do espírito. Abas do painel: **Espíritos, Relíquias, Fragmentos**.
+
+**Save:** `"reliquias": []` (cada uma `{"uid", "id", "raridade", "nivel"}`) e, em cada espírito,
+`"reliquias": ["", "", "", ""]` (uid por encaixe). **Dados:** `jogo/data/reliquias.json`. **Arte:** ícones em
+`jogo/arte/itens/rel_<id>.png`; a cor da moldura mostra a raridade (a arte é a mesma para todas as raridades).
+**Testes:** encaixes por estrela, bônus de conjunto com 2 e 4 peças, custo de nível, desmontar, teto da soma.
+
 ## 5. Como os bônus se somam (regra única, vale para Aço, captura, XP e dano)
 
 `valor_final = base × (1 + soma de todos os bônus percentuais)`
@@ -232,7 +284,7 @@ com sentido.
 ## 8. Ordem de implementação
 N1 Essência (ganho, HUD, save) → N2 Árvore Arcana (dados, tela, efeitos) → N3 Bênção da Forja e o ramo do
 Minerador → N4 Espíritos básicos e a missão do nível 15 → N5 Avançados, Altar e Pó Espiritual → N6 Lendários e
-os poderes ativos.
+os poderes ativos → N7 Relíquias e conjuntos.
 Em cada etapa: rodar a simulação de vitória e a de economia (Aço por hora de jogo) antes e depois e anotar os números
 no ROADMAP.
 

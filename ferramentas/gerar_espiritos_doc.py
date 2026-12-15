@@ -61,6 +61,41 @@ ICONES = [
 ]
 
 
+# Relíquias: 6 conjuntos x 4 peças (amuleto, anel, cristal, selo). Folhas 4x2 (dois conjuntos por folha).
+RELIQUIAS = [
+    ("brasa", "Brasa Eterna", [
+        ("amuleto_brasa", "a pendant amulet holding a glowing red-orange ember stone in a dark iron frame"),
+        ("anel_magma", "a thick ring made of cooled black lava with orange magma cracks"),
+        ("cristal_igneo", "a pointed red crystal with a small flame trapped inside"),
+        ("selo_fogofatuo", "a round wax seal stamp with a will-o-wisp flame symbol, red wax")]),
+    ("mare", "Maré Antiga", [
+        ("amuleto_concha", "a pendant made of a spiral sea shell with a pearl, on a blue cord"),
+        ("anel_corrente", "a silver ring shaped like a curling wave"),
+        ("cristal_abissal", "a deep blue crystal with a tiny swirl of water inside"),
+        ("selo_perola", "a round seal with a big pearl set in its center, sea-blue")]),
+    ("bosque", "Bosque Vivo", [
+        ("amuleto_semente", "a wooden pendant holding a glowing green seed"),
+        ("anel_raiz", "a ring made of twisted living roots with a tiny leaf"),
+        ("cristal_seiva", "an amber crystal with a small leaf inside"),
+        ("selo_musgo", "a round stone seal covered in soft moss with a leaf symbol")]),
+    ("gelo", "Pico Gelado", [
+        ("amuleto_geada", "a pendant with a snowflake-shaped ice gem"),
+        ("anel_vento_norte", "a pale silver ring with a small swirling wind gem"),
+        ("cristal_glacial", "a long icy blue-white crystal with frost on it"),
+        ("selo_nevasca", "a round seal of frosted glass with a snowstorm symbol")]),
+    ("forja", "Forja Profunda", [
+        ("amuleto_minerador", "a pendant shaped like a small miner's lamp with a warm light"),
+        ("anel_picareta", "a dark steel ring with a tiny pickaxe crest"),
+        ("cristal_veio", "a black-violet steel ore crystal with golden cracks"),
+        ("selo_capataz", "a heavy bronze seal with an anvil and hammer symbol")]),
+    ("estrelas", "Caçador de Estrelas", [
+        ("amuleto_bussola", "a pendant compass with a star-shaped needle"),
+        ("anel_rede", "a golden ring wrapped in a fine net pattern with a tiny star"),
+        ("cristal_estelar", "a pale gold crystal with small stars inside"),
+        ("selo_colecionador", "a round violet seal with an open book and a star symbol")]),
+]
+
+
 def item(id_, titulo, nota, arquivo, comando, prompt):
     return {"id": id_, "titulo": titulo, "nota": nota, "arquivo": arquivo, "comando": comando, "prompt": prompt}
 
@@ -116,6 +151,19 @@ def montar():
                       "broken stone pieces floating beside it, about 6 tiles wide and 3 tiles tall (one tile = 16x16 pixels). "
                       "Clean cel shading, thick dark outline, 2-3 tones per material, no bloom. Plain flat pure GREEN #00FF00 "
                       "background, no ground shadow, no text."))
+    rel = []
+    for k in range(0, len(RELIQUIAS), 2):
+        par = RELIQUIAS[k:k + 2]
+        ids = " ".join("rel_" + pid for _, _, pecas in par for pid, _ in pecas)
+        desc = "; ".join(f"{n}) {d}" for n, (_, d) in enumerate([p for _, _, pecas in par for p in pecas], 1))
+        nomes = " e ".join(nome for _, nome, _ in par)
+        fid = f"reliquias_{k // 2 + 1}"
+        rel.append(item(fid, f"Relíquias: {nomes}", "Formato 16:9, fundo branco. 8 ícones em 2 linhas de 4 (uma linha por conjunto).",
+                        f"{fid}.png", f"misticos itens {fid}.png 4 2 {ids}",
+                        "Item icon sheet: 8 separate magical RELIC icons in a 4x2 grid (4 per row, 2 rows), generous empty space "
+                        "between them, all the same size. Each row is one matching set with shared colors and motifs. In reading "
+                        f"order: {desc}. " + gi.ICONE))
+    secoes.append(("reliquias", "Relíquias dos espíritos", "24 peças em 6 conjuntos: ficam nos encaixes em volta do espírito.", "#d05a8a", rel))
     secoes.append(("icones", "Ícones e a tela da árvore", "Moeda nova, fragmentos, os fundos da Árvore Arcana e da tela dos Espíritos e o pedestal. A Bênção da Forja está na página da mina.", "#9b6bd6", itens))
     return secoes
 

@@ -289,6 +289,38 @@ Spirit design: Raizeterna, a Raiz do Mundo, a LEGENDARY, majestic and powerful s
 Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
 ```
 
+## Relíquias dos espíritos (24 peças em 6 conjuntos: ficam nos encaixes em volta do espírito.)
+
+### Relíquias: Brasa Eterna e Maré Antiga
+
+Formato 16:9, fundo branco. 8 ícones em 2 linhas de 4 (uma linha por conjunto).
+
+Arquivo: `reliquias_1.png` → `misticos itens reliquias_1.png 4 2 rel_amuleto_brasa rel_anel_magma rel_cristal_igneo rel_selo_fogofatuo rel_amuleto_concha rel_anel_corrente rel_cristal_abissal rel_selo_perola`
+
+```
+Item icon sheet: 8 separate magical RELIC icons in a 4x2 grid (4 per row, 2 rows), generous empty space between them, all the same size. Each row is one matching set with shared colors and motifs. In reading order: 1) a pendant amulet holding a glowing red-orange ember stone in a dark iron frame; 2) a thick ring made of cooled black lava with orange magma cracks; 3) a pointed red crystal with a small flame trapped inside; 4) a round wax seal stamp with a will-o-wisp flame symbol, red wax; 5) a pendant made of a spiral sea shell with a pearl, on a blue cord; 6) a silver ring shaped like a curling wave; 7) a deep blue crystal with a tiny swirl of water inside; 8) a round seal with a big pearl set in its center, sea-blue. Art style (follow strictly): game item icons matching a fantasy creature-collecting RPG, clean cel shading (1 base + at most 2 shadow tones + 1 highlight), thick uniform dark outline (dark brown or navy, never pure black), big simple readable shapes, each icon still readable at 48x48 pixels, slight 3/4 view, centered in its cell. Plain flat pure WHITE background, no shadow, no text, no numbers, no frame, no cell borders. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL.
+```
+
+### Relíquias: Bosque Vivo e Pico Gelado
+
+Formato 16:9, fundo branco. 8 ícones em 2 linhas de 4 (uma linha por conjunto).
+
+Arquivo: `reliquias_2.png` → `misticos itens reliquias_2.png 4 2 rel_amuleto_semente rel_anel_raiz rel_cristal_seiva rel_selo_musgo rel_amuleto_geada rel_anel_vento_norte rel_cristal_glacial rel_selo_nevasca`
+
+```
+Item icon sheet: 8 separate magical RELIC icons in a 4x2 grid (4 per row, 2 rows), generous empty space between them, all the same size. Each row is one matching set with shared colors and motifs. In reading order: 1) a wooden pendant holding a glowing green seed; 2) a ring made of twisted living roots with a tiny leaf; 3) an amber crystal with a small leaf inside; 4) a round stone seal covered in soft moss with a leaf symbol; 5) a pendant with a snowflake-shaped ice gem; 6) a pale silver ring with a small swirling wind gem; 7) a long icy blue-white crystal with frost on it; 8) a round seal of frosted glass with a snowstorm symbol. Art style (follow strictly): game item icons matching a fantasy creature-collecting RPG, clean cel shading (1 base + at most 2 shadow tones + 1 highlight), thick uniform dark outline (dark brown or navy, never pure black), big simple readable shapes, each icon still readable at 48x48 pixels, slight 3/4 view, centered in its cell. Plain flat pure WHITE background, no shadow, no text, no numbers, no frame, no cell borders. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL.
+```
+
+### Relíquias: Forja Profunda e Caçador de Estrelas
+
+Formato 16:9, fundo branco. 8 ícones em 2 linhas de 4 (uma linha por conjunto).
+
+Arquivo: `reliquias_3.png` → `misticos itens reliquias_3.png 4 2 rel_amuleto_minerador rel_anel_picareta rel_cristal_veio rel_selo_capataz rel_amuleto_bussola rel_anel_rede rel_cristal_estelar rel_selo_colecionador`
+
+```
+Item icon sheet: 8 separate magical RELIC icons in a 4x2 grid (4 per row, 2 rows), generous empty space between them, all the same size. Each row is one matching set with shared colors and motifs. In reading order: 1) a pendant shaped like a small miner's lamp with a warm light; 2) a dark steel ring with a tiny pickaxe crest; 3) a black-violet steel ore crystal with golden cracks; 4) a heavy bronze seal with an anvil and hammer symbol; 5) a pendant compass with a star-shaped needle; 6) a golden ring wrapped in a fine net pattern with a tiny star; 7) a pale gold crystal with small stars inside; 8) a round violet seal with an open book and a star symbol. Art style (follow strictly): game item icons matching a fantasy creature-collecting RPG, clean cel shading (1 base + at most 2 shadow tones + 1 highlight), thick uniform dark outline (dark brown or navy, never pure black), big simple readable shapes, each icon still readable at 48x48 pixels, slight 3/4 view, centered in its cell. Plain flat pure WHITE background, no shadow, no text, no numbers, no frame, no cell borders. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL.
+```
+
 ## Ícones e a tela da árvore (Moeda nova, fragmentos, os fundos da Árvore Arcana e da tela dos Espíritos e o pedestal. A Bênção da Forja está na página da mina.)
 
 ### Ícones: Essência Mística, Pó Espiritual, Fragmento Espiritual
