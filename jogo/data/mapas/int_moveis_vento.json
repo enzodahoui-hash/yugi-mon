@@ -33,8 +33,7 @@
    "sprite": "lojista",
    "falas": [],
    "acao": {
-    "tipo": "loja",
-    "loja": "loja_moveis",
+    "tipo": "loja_moveis",
     "dica": "[E] Móveis e decoração"
    }
   }

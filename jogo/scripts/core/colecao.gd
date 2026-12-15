@@ -169,7 +169,7 @@ static func dar_xp_mago(j: Jogador, xp: int) -> int:
 
 ## Dá XP a um Místico já com o Chá.
 static func dar_xp_mistico(j: Jogador, m: Mistico, xp: int) -> int:
-	return Progressao.dar_xp(m, xp * mult_xp(j))
+	return Progressao.dar_xp(m, roundi(xp * mult_xp(j) * Casa.mult_xp_altar(j, m) * Companheiro.mult_xp(j, m)))
 
 
 ## A Vela do Laço vale para este encontro? Lendárias, supremas, cintilantes e a batalha guiada têm batalha.

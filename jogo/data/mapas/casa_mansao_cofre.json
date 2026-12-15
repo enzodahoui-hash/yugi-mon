@@ -1,0 +1,87 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_casa.py — edite o gerador. Os móveis vêm do save (casa.moveis).",
+ "id": "casa_mansao_cofre",
+ "nome": "Cofre dos Baús",
+ "largura": 26,
+ "altura": 13,
+ "exterior": false,
+ "tema": "",
+ "casca": "int_casa_4",
+ "parede": 3,
+ "cor_tema": "#b08a5a",
+ "particulas": "",
+ "escuro": false,
+ "escuridao": 0.0,
+ "casa_nivel": 5,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "E": "porta",
+  "m": "móvel (do save)"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {},
+ "portas": {
+  "12,12": {
+   "mapa": "casa_jogador_5",
+   "x": 3,
+   "y": 11
+  },
+  "13,12": {
+   "mapa": "casa_jogador_5",
+   "x": 3,
+   "y": 11
+  }
+ },
+ "acoes": {},
+ "moveis": [],
+ "moveis_padrao": [
+  {
+   "id": "bau_arcano",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "id": "bau_reforcado",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "id": "bau_reforcado",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "id": "bau_madeira",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "id": "lampada_cristal",
+   "x": 3,
+   "y": 9
+  }
+ ],
+ "passeios": [],
+ "chegada": [
+  12,
+  11
+ ],
+ "grade": [
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "###.............##########",
+  "###.............##########",
+  "##....................####",
+  "##....................####",
+  "##....................####",
+  "##....................####",
+  "#........................#",
+  "#........................#",
+  "############EE############"
+ ]
+}

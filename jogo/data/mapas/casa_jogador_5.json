@@ -1,0 +1,146 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_casa.py — edite o gerador. Os móveis vêm do save (casa.moveis).",
+ "id": "casa_jogador_5",
+ "nome": "Mansão Arcana: Grande Salão",
+ "largura": 29,
+ "altura": 16,
+ "exterior": false,
+ "tema": "",
+ "casca": "int_casa_5",
+ "parede": 3,
+ "cor_tema": "#b08a5a",
+ "particulas": "",
+ "escuro": false,
+ "escuridao": 0.0,
+ "casa_nivel": 5,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "E": "porta",
+  "m": "móvel (do save)"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {},
+ "portas": {
+  "13,15": {
+   "mapa": "reino_inicial",
+   "x": 44,
+   "y": 40
+  },
+  "14,15": {
+   "mapa": "reino_inicial",
+   "x": 44,
+   "y": 40
+  },
+  "15,15": {
+   "mapa": "reino_inicial",
+   "x": 44,
+   "y": 40
+  },
+  "9,4": {
+   "mapa": "casa_mansao_quarto",
+   "x": 8,
+   "y": 9,
+   "rotulo": "Quarto principal"
+  },
+  "13,4": {
+   "mapa": "casa_mansao_galeria",
+   "x": 12,
+   "y": 11,
+   "rotulo": "Galeria dos Lendários"
+  },
+  "17,4": {
+   "mapa": "casa_mansao_companheiro",
+   "x": 5,
+   "y": 7,
+   "rotulo": "Sala do Companheiro"
+  },
+  "3,10": {
+   "mapa": "casa_mansao_cofre",
+   "x": 12,
+   "y": 11,
+   "rotulo": "Cofre dos Baús"
+  },
+  "25,10": {
+   "mapa": "casa_mansao_estufa",
+   "x": 11,
+   "y": 11,
+   "rotulo": "Jardim de inverno"
+  },
+  "21,7": {
+   "mapa": "casa_mansao_biblioteca",
+   "x": 12,
+   "y": 11,
+   "rotulo": "Biblioteca da torre"
+  }
+ },
+ "acoes": {},
+ "moveis": [],
+ "moveis_padrao": [
+  {
+   "id": "bau_madeira",
+   "x": 7,
+   "y": 6
+  },
+  {
+   "id": "mesa_leitura",
+   "x": 10,
+   "y": 6
+  },
+  {
+   "id": "tapete_runas",
+   "x": 12,
+   "y": 9
+  },
+  {
+   "id": "lareira_runas",
+   "x": 16,
+   "y": 6
+  },
+  {
+   "id": "ninho_estabulo",
+   "x": 3,
+   "y": 12
+  },
+  {
+   "id": "poltrona_arcana",
+   "x": 18,
+   "y": 9
+  },
+  {
+   "id": "relogio",
+   "x": 24,
+   "y": 9
+  },
+  {
+   "id": "estatua_dragao",
+   "x": 8,
+   "y": 11
+  }
+ ],
+ "passeios": [],
+ "chegada": [
+  13,
+  12
+ ],
+ "grade": [
+  "#############################",
+  "#############################",
+  "#############################",
+  "#############################",
+  "#########E###E###E###########",
+  "######..............#########",
+  "#####...............#########",
+  "#####...............#E#######",
+  "####.....................####",
+  "####.....................####",
+  "###E.....................E###",
+  "###.......................###",
+  "##.........................##",
+  "#############...#############",
+  "#############...#############",
+  "#############EEE#############"
+ ]
+}

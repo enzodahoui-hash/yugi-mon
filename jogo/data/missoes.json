@@ -40,6 +40,14 @@
       "objetivo": {"tipo": "nivel_mago", "quantidade": 5},
       "recompensa": {"aco_negro": 300, "essencia_arcana": 10, "itens": {"cristal_reaprender": 1}, "xp_mago": 0},
       "proxima": ""
+    },
+    "m_lar": {
+      "titulo": "Um lar para alguém",
+      "giver": "ozne",
+      "texto": "Escolha um Místico companheiro para morar na casa, ponha a caminha e o comedouro e dê a primeira fruta.",
+      "objetivo": {"tipo": "lar", "quantidade": 3},
+      "recompensa": {"aco_negro": 200, "itens": {"coleira_estelar": 1}, "xp_mago": 0},
+      "proxima": ""
     }
   },
   "coleta": {

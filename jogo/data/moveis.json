@@ -1,0 +1,1015 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_moveis.py (Fase M6). Vender devolve 'venda' do preço.",
+ "categorias": [
+  [
+   "camas",
+   "Camas"
+  ],
+  [
+   "mesas",
+   "Mesas e assentos"
+  ],
+  [
+   "estantes",
+   "Estantes e livros"
+  ],
+  [
+   "baus",
+   "Baús"
+  ],
+  [
+   "cozinha",
+   "Cozinha e alquimia"
+  ],
+  [
+   "plantas",
+   "Plantas e jardim"
+  ],
+  [
+   "luzes",
+   "Luzes e lareiras"
+  ],
+  [
+   "decoracao",
+   "Decoração e troféus"
+  ],
+  [
+   "companheiro",
+   "Companheiro"
+  ],
+  [
+   "luxo",
+   "Arcano de luxo"
+  ]
+ ],
+ "conjuntos": {
+  "cabana": "Aconchego da Cabana",
+  "arcano": "Arcano Clássico",
+  "biblioteca": "Biblioteca Arcana",
+  "estelar": "Gabinete Estelar",
+  "fornalha": "Fornalha",
+  "gelo": "Gelo Eterno",
+  "mares": "Sete Mares",
+  "bosque": "Bosque Vivo",
+  "brejo": "Brejo Encantado",
+  "rocha": "Coração da Rocha"
+ },
+ "conjunto_minimo": 5,
+ "venda": 0.5,
+ "moveis": {
+  "cama_simples": {
+   "nome": "Cama simples",
+   "sprite": "obj_int_casa_cama_simples",
+   "categoria": "camas",
+   "preco": 120,
+   "w": 3,
+   "acao": "cama",
+   "conjunto": "cabana"
+  },
+  "cama_dossel": {
+   "nome": "Cama de dossel",
+   "sprite": "obj_int_casa_cama_dossel",
+   "categoria": "camas",
+   "preco": 2400,
+   "w": 2,
+   "acao": "cama",
+   "conjunto": "arcano"
+  },
+  "cama_real": {
+   "nome": "Cama real de veludo",
+   "sprite": "obj_int_moveis_cama_dossel",
+   "categoria": "camas",
+   "preco": 6000,
+   "w": 2,
+   "acao": "cama"
+  },
+  "beliche": {
+   "nome": "Beliche da Academia",
+   "sprite": "obj_int_escola_2_beliche",
+   "categoria": "camas",
+   "preco": 450,
+   "w": 3,
+   "acao": "cama"
+  },
+  "leito_cura": {
+   "nome": "Leito do curandeiro",
+   "sprite": "obj_int_cura_leito",
+   "categoria": "camas",
+   "preco": 900,
+   "w": 2,
+   "acao": "cama"
+  },
+  "almofada_meditacao": {
+   "nome": "Almofada de meditação",
+   "sprite": "obj_int_cura_almofada_meditacao",
+   "categoria": "camas",
+   "preco": 180,
+   "w": 2,
+   "chao": true
+  },
+  "poltrona_pele": {
+   "nome": "Poltrona de pele",
+   "sprite": "obj_int_neve_poltrona_pele",
+   "categoria": "camas",
+   "preco": 700,
+   "w": 2,
+   "conjunto": "gelo",
+   "elemento": "neve"
+  },
+  "mesa_redonda": {
+   "nome": "Mesa redonda",
+   "sprite": "obj_int_casa_mesa_redonda",
+   "categoria": "mesas",
+   "preco": 90,
+   "w": 2,
+   "acao": "diario",
+   "conjunto": "cabana"
+  },
+  "mesa_jantar": {
+   "nome": "Mesa de jantar",
+   "sprite": "obj_int_casa_mesa_jantar",
+   "categoria": "mesas",
+   "preco": 600,
+   "w": 3,
+   "conjunto": "cabana"
+  },
+  "banco_madeira": {
+   "nome": "Banco de madeira",
+   "sprite": "obj_int_casa_banco_madeira",
+   "categoria": "mesas",
+   "preco": 60,
+   "w": 3,
+   "conjunto": "cabana"
+  },
+  "banquinho": {
+   "nome": "Banquinho",
+   "sprite": "obj_int_casa_banquinho",
+   "categoria": "mesas",
+   "preco": 30,
+   "w": 1,
+   "conjunto": "cabana"
+  },
+  "poltrona": {
+   "nome": "Poltrona",
+   "sprite": "obj_int_casa_poltrona",
+   "categoria": "mesas",
+   "preco": 350,
+   "w": 2,
+   "conjunto": "cabana"
+  },
+  "poltrona_arcana": {
+   "nome": "Poltrona arcana",
+   "sprite": "obj_int_arcana_poltrona",
+   "categoria": "mesas",
+   "preco": 900,
+   "w": 2,
+   "conjunto": "biblioteca"
+  },
+  "mesa_leitura": {
+   "nome": "Mesa de leitura",
+   "sprite": "obj_int_arcana_mesa_leitura",
+   "categoria": "mesas",
+   "preco": 800,
+   "w": 3,
+   "acao": "diario",
+   "conjunto": "biblioteca"
+  },
+  "mesa_jogo": {
+   "nome": "Mesa de cartas",
+   "sprite": "obj_int_cartas_mesa_jogo",
+   "categoria": "mesas",
+   "preco": 700,
+   "w": 2,
+   "acao": "cartas"
+  },
+  "cadeira_vermelha": {
+   "nome": "Cadeira vermelha",
+   "sprite": "obj_int_fogo_cadeira_vermelha",
+   "categoria": "mesas",
+   "preco": 260,
+   "w": 1,
+   "conjunto": "fornalha",
+   "elemento": "fogo"
+  },
+  "poltrona_concha": {
+   "nome": "Poltrona de concha",
+   "sprite": "obj_int_agua_poltrona_concha",
+   "categoria": "mesas",
+   "preco": 420,
+   "w": 2,
+   "conjunto": "mares",
+   "elemento": "agua"
+  },
+  "tronco_assento": {
+   "nome": "Tronco-assento",
+   "sprite": "obj_int_floresta_tronco_assento",
+   "categoria": "mesas",
+   "preco": 120,
+   "w": 1,
+   "conjunto": "bosque",
+   "elemento": "floresta"
+  },
+  "cadeira_raiz": {
+   "nome": "Cadeira de raiz",
+   "sprite": "obj_int_pantano_cadeira_raiz",
+   "categoria": "mesas",
+   "preco": 220,
+   "w": 1,
+   "conjunto": "brejo",
+   "elemento": "pantano"
+  },
+  "cadeira_pedra": {
+   "nome": "Cadeira de pedra",
+   "sprite": "obj_int_pedra_cadeira_pedra",
+   "categoria": "mesas",
+   "preco": 240,
+   "w": 2,
+   "conjunto": "rocha",
+   "elemento": "pedra"
+  },
+  "mesa_pedra": {
+   "nome": "Mesa de pedra",
+   "sprite": "obj_int_pedra_mesa_pedra",
+   "categoria": "mesas",
+   "preco": 520,
+   "w": 2,
+   "conjunto": "rocha",
+   "elemento": "pedra"
+  },
+  "banco_barco": {
+   "nome": "Banco-barco",
+   "sprite": "obj_int_pantano_banco_barco",
+   "categoria": "mesas",
+   "preco": 300,
+   "w": 3,
+   "conjunto": "brejo",
+   "elemento": "pantano"
+  },
+  "mesa_taverna": {
+   "nome": "Mesa de taverna",
+   "sprite": "obj_int_taverna_mesa_redonda",
+   "categoria": "mesas",
+   "preco": 380,
+   "w": 2
+  },
+  "cadeira_balanco": {
+   "nome": "Cadeira de balanço",
+   "sprite": "obj_int_creche_cadeira_balanco",
+   "categoria": "mesas",
+   "preco": 480,
+   "w": 2
+  },
+  "estante_arcana": {
+   "nome": "Estante arcana",
+   "sprite": "obj_int_casa_estante_arcana",
+   "categoria": "estantes",
+   "preco": 750,
+   "w": 2,
+   "acao": "livros",
+   "conjunto": "biblioteca"
+  },
+  "estante_livros": {
+   "nome": "Estante de livros",
+   "sprite": "obj_int_moveis_estante_livros",
+   "categoria": "estantes",
+   "preco": 500,
+   "w": 2,
+   "acao": "livros",
+   "conjunto": "biblioteca"
+  },
+  "estante_rodas": {
+   "nome": "Estante com rodinhas",
+   "sprite": "obj_int_arcana_estante_rodas",
+   "categoria": "estantes",
+   "preco": 650,
+   "w": 2,
+   "acao": "livros",
+   "conjunto": "biblioteca"
+  },
+  "pilha_tomos": {
+   "nome": "Pilha de tomos",
+   "sprite": "obj_int_arcana_pilha_tomos",
+   "categoria": "estantes",
+   "preco": 150,
+   "w": 2,
+   "conjunto": "biblioteca"
+  },
+  "atril_livro": {
+   "nome": "Atril com livro",
+   "sprite": "obj_int_arcana_atril_livro",
+   "categoria": "estantes",
+   "preco": 400,
+   "w": 1,
+   "acao": "livros",
+   "conjunto": "biblioteca"
+  },
+  "guarda_roupa": {
+   "nome": "Guarda-roupa",
+   "sprite": "obj_int_casa_guarda_roupa",
+   "categoria": "estantes",
+   "preco": 680,
+   "w": 2,
+   "acao": "guarda_roupa",
+   "conjunto": "cabana"
+  },
+  "criado_mudo": {
+   "nome": "Criado-mudo",
+   "sprite": "obj_int_casa_criado_mudo",
+   "categoria": "estantes",
+   "preco": 140,
+   "w": 1,
+   "conjunto": "cabana"
+  },
+  "estante_mapas": {
+   "nome": "Estante de mapas",
+   "sprite": "obj_int_observatorio_estante_mapas",
+   "categoria": "estantes",
+   "preco": 900,
+   "w": 1,
+   "conjunto": "estelar"
+  },
+  "estante_gelo": {
+   "nome": "Estante de gelo",
+   "sprite": "obj_int_neve_estante_gelo",
+   "categoria": "estantes",
+   "preco": 650,
+   "w": 2,
+   "conjunto": "gelo",
+   "elemento": "neve"
+  },
+  "estante_barco": {
+   "nome": "Estante de barco",
+   "sprite": "obj_int_agua_estante_barco",
+   "categoria": "estantes",
+   "preco": 600,
+   "w": 1,
+   "conjunto": "mares",
+   "elemento": "agua"
+  },
+  "comoda_gavetas": {
+   "nome": "Cômoda de gavetas",
+   "sprite": "obj_int_alquimista_comoda_gavetas",
+   "categoria": "estantes",
+   "preco": 420,
+   "w": 2
+  },
+  "bau_madeira": {
+   "nome": "Baú de Madeira",
+   "sprite": "obj_int_casa_bau_madeira",
+   "categoria": "baus",
+   "preco": 200,
+   "w": 2,
+   "bau": 50,
+   "acao": "bau"
+  },
+  "bau_reforcado": {
+   "nome": "Baú Reforçado",
+   "sprite": "obj_int_casa_bau_reforcado",
+   "categoria": "baus",
+   "preco": 800,
+   "w": 2,
+   "bau": 100,
+   "acao": "bau"
+  },
+  "bau_arcano": {
+   "nome": "Baú Arcano",
+   "sprite": "obj_int_casa_bau_arcano",
+   "categoria": "baus",
+   "preco": 4000,
+   "w": 2,
+   "bau": 200,
+   "acao": "bau"
+  },
+  "bau_lendario": {
+   "nome": "Baú Lendário",
+   "sprite": "obj_int_fendas_bau_dourado",
+   "categoria": "baus",
+   "preco": 20000,
+   "w": 2,
+   "bau": 500,
+   "acao": "bau"
+  },
+  "fogao": {
+   "nome": "Fogão a lenha",
+   "sprite": "obj_int_casa_fogao",
+   "categoria": "cozinha",
+   "preco": 500,
+   "w": 3,
+   "conjunto": "cabana"
+  },
+  "balcao": {
+   "nome": "Balcão",
+   "sprite": "obj_int_casa_balcao",
+   "categoria": "cozinha",
+   "preco": 380,
+   "w": 2,
+   "conjunto": "cabana"
+  },
+  "prateleira_potes": {
+   "nome": "Prateleira de potes",
+   "sprite": "obj_int_casa_prateleira_potes",
+   "categoria": "cozinha",
+   "preco": 160,
+   "w": 3,
+   "parede": true,
+   "conjunto": "cabana"
+  },
+  "barril_agua": {
+   "nome": "Barril de água",
+   "sprite": "obj_int_casa_barril_agua",
+   "categoria": "cozinha",
+   "preco": 70,
+   "w": 2,
+   "conjunto": "cabana"
+  },
+  "bancada_alquimia": {
+   "nome": "Bancada de alquimia",
+   "sprite": "obj_int_casa_bancada_alquimia",
+   "categoria": "cozinha",
+   "preco": 2500,
+   "w": 2,
+   "acao": "alquimia"
+  },
+  "caldeirao": {
+   "nome": "Caldeirão",
+   "sprite": "obj_int_alquimista_caldeirao",
+   "categoria": "cozinha",
+   "preco": 900,
+   "w": 1,
+   "acao": "alquimia"
+  },
+  "alambique": {
+   "nome": "Alambique",
+   "sprite": "obj_int_alquimista_alambique",
+   "categoria": "cozinha",
+   "preco": 1200,
+   "w": 2
+  },
+  "estante_pocoes": {
+   "nome": "Estante de poções",
+   "sprite": "obj_int_alquimista_estante_pocoes",
+   "categoria": "cozinha",
+   "preco": 800,
+   "w": 2
+  },
+  "cesta_frutas": {
+   "nome": "Cesta de frutas",
+   "sprite": "obj_int_alquimista_cesta_frutas",
+   "categoria": "cozinha",
+   "preco": 90,
+   "w": 1
+  },
+  "varal_ervas": {
+   "nome": "Varal de ervas",
+   "sprite": "obj_int_casa_varal_ervas",
+   "categoria": "cozinha",
+   "preco": 110,
+   "w": 2,
+   "parede": true,
+   "conjunto": "cabana"
+  },
+  "vasos_flores": {
+   "nome": "Vasos de flores",
+   "sprite": "obj_int_casa_vasos_flores",
+   "categoria": "plantas",
+   "preco": 80,
+   "w": 2,
+   "conjunto": "cabana"
+  },
+  "canteiro": {
+   "nome": "Canteiro de frutas",
+   "sprite": "obj_int_casa_canteiro",
+   "categoria": "plantas",
+   "preco": 600,
+   "w": 2,
+   "acao": "horta"
+  },
+  "regador": {
+   "nome": "Regador",
+   "sprite": "obj_int_casa_regador",
+   "categoria": "plantas",
+   "preco": 40,
+   "w": 1
+  },
+  "muda_vaso": {
+   "nome": "Muda no vaso",
+   "sprite": "obj_int_floresta_muda_vaso",
+   "categoria": "plantas",
+   "preco": 120,
+   "w": 1,
+   "conjunto": "bosque",
+   "elemento": "floresta"
+  },
+  "vaso_flores_floresta": {
+   "nome": "Vaso florido",
+   "sprite": "obj_int_floresta_vaso_flores",
+   "categoria": "plantas",
+   "preco": 150,
+   "w": 1,
+   "conjunto": "bosque",
+   "elemento": "floresta"
+  },
+  "pedra_musgo": {
+   "nome": "Pedra com musgo",
+   "sprite": "obj_int_floresta_pedra_musgo",
+   "categoria": "plantas",
+   "preco": 130,
+   "w": 2,
+   "conjunto": "bosque",
+   "elemento": "floresta"
+  },
+  "planta_carnivora": {
+   "nome": "Planta carnívora",
+   "sprite": "obj_int_pantano_planta_carnivora",
+   "categoria": "plantas",
+   "preco": 450,
+   "w": 1,
+   "conjunto": "brejo",
+   "elemento": "pantano"
+  },
+  "canteiro_ervas": {
+   "nome": "Canteiro de ervas",
+   "sprite": "obj_int_cura_canteiro_ervas",
+   "categoria": "plantas",
+   "preco": 380,
+   "w": 2,
+   "acao": "horta"
+  },
+  "vaso_coral": {
+   "nome": "Vaso de coral",
+   "sprite": "obj_int_agua_vaso_coral",
+   "categoria": "plantas",
+   "preco": 260,
+   "w": 1,
+   "conjunto": "mares",
+   "elemento": "agua"
+  },
+  "escola_planta": {
+   "nome": "Planta da Academia",
+   "sprite": "obj_int_escola_1_planta",
+   "categoria": "plantas",
+   "preco": 100,
+   "w": 1
+  },
+  "lareira_pequena": {
+   "nome": "Lareira pequena",
+   "sprite": "obj_int_casa_lareira_pequena",
+   "categoria": "luzes",
+   "preco": 450,
+   "w": 2,
+   "luz": "#ffb060",
+   "conjunto": "cabana"
+  },
+  "lareira_runas": {
+   "nome": "Lareira de runas",
+   "sprite": "obj_int_casa_lareira_runas",
+   "categoria": "luzes",
+   "preco": 3200,
+   "w": 2,
+   "luz": "#b090ff",
+   "conjunto": "arcano"
+  },
+  "lampada_cristal": {
+   "nome": "Lâmpada de cristal",
+   "sprite": "obj_int_arcana_lampada_cristal",
+   "categoria": "luzes",
+   "preco": 600,
+   "w": 1,
+   "luz": "#a0d8ff",
+   "conjunto": "biblioteca"
+  },
+  "candelabro": {
+   "nome": "Candelabro",
+   "sprite": "obj_int_moveis_candelabro",
+   "categoria": "luzes",
+   "preco": 350,
+   "w": 1,
+   "luz": "#ffd080"
+  },
+  "abajur_cogumelo": {
+   "nome": "Abajur de cogumelo",
+   "sprite": "obj_int_floresta_abajur_cogumelo",
+   "categoria": "luzes",
+   "preco": 280,
+   "w": 1,
+   "luz": "#c0ff90",
+   "conjunto": "bosque",
+   "elemento": "floresta"
+  },
+  "braseiro_fogo": {
+   "nome": "Braseiro",
+   "sprite": "obj_int_fogo_braseiro",
+   "categoria": "luzes",
+   "preco": 400,
+   "w": 1,
+   "luz": "#ff8040",
+   "conjunto": "fornalha",
+   "elemento": "fogo"
+  },
+  "lanterna_fogo": {
+   "nome": "Lanterna de brasa",
+   "sprite": "obj_int_fogo_lanterna",
+   "categoria": "luzes",
+   "preco": 200,
+   "w": 1,
+   "luz": "#ffa050",
+   "conjunto": "fornalha",
+   "elemento": "fogo"
+  },
+  "braseiro_azul": {
+   "nome": "Braseiro azul",
+   "sprite": "obj_int_neve_braseiro_azul",
+   "categoria": "luzes",
+   "preco": 520,
+   "w": 1,
+   "luz": "#80c8ff",
+   "conjunto": "gelo",
+   "elemento": "neve"
+  },
+  "lampada_gelo": {
+   "nome": "Lâmpada de gelo",
+   "sprite": "obj_int_neve_lampada_cristal",
+   "categoria": "luzes",
+   "preco": 450,
+   "w": 1,
+   "luz": "#c0e8ff",
+   "conjunto": "gelo",
+   "elemento": "neve"
+  },
+  "lanterna_corda": {
+   "nome": "Lanterna de corda",
+   "sprite": "obj_int_pantano_lanterna_corda",
+   "categoria": "luzes",
+   "preco": 240,
+   "w": 1,
+   "luz": "#d0ff80",
+   "conjunto": "brejo",
+   "elemento": "pantano"
+  },
+  "lampiao_pedra": {
+   "nome": "Lampião de pedra",
+   "sprite": "obj_int_pedra_lampiao",
+   "categoria": "luzes",
+   "preco": 300,
+   "w": 1,
+   "luz": "#ffd080",
+   "conjunto": "rocha",
+   "elemento": "pedra"
+  },
+  "lampada_agua": {
+   "nome": "Lâmpada de maré",
+   "sprite": "obj_int_agua_lampada_cristal",
+   "categoria": "luzes",
+   "preco": 450,
+   "w": 1,
+   "luz": "#80e0ff",
+   "conjunto": "mares",
+   "elemento": "agua"
+  },
+  "tapete_estrelas": {
+   "nome": "Tapete de estrelas",
+   "sprite": "obj_int_casa_tapete_estrelas",
+   "categoria": "decoracao",
+   "preco": 300,
+   "w": 3,
+   "chao": true,
+   "conjunto": "arcano"
+  },
+  "tapete_runas": {
+   "nome": "Tapete de runas",
+   "sprite": "obj_int_alquimista_tapete_runas",
+   "categoria": "decoracao",
+   "preco": 650,
+   "w": 2,
+   "chao": true,
+   "conjunto": "arcano"
+  },
+  "tapete_academia": {
+   "nome": "Tapete da Academia",
+   "sprite": "obj_int_escola_2_tapete",
+   "categoria": "decoracao",
+   "preco": 250,
+   "w": 3,
+   "chao": true
+  },
+  "trofeus": {
+   "nome": "Estante de troféus",
+   "sprite": "obj_int_casa_trofeus",
+   "categoria": "decoracao",
+   "preco": 1500,
+   "w": 2,
+   "acao": "trofeus"
+  },
+  "vitrine_cristal": {
+   "nome": "Vitrine de cristal",
+   "sprite": "obj_int_casa_vitrine_cristal",
+   "categoria": "decoracao",
+   "preco": 1800,
+   "w": 2,
+   "acao": "vitrine",
+   "conjunto": "arcano"
+  },
+  "vitrine_redoma": {
+   "nome": "Vitrine com redoma",
+   "sprite": "obj_int_casa_vitrine_redoma",
+   "categoria": "decoracao",
+   "preco": 2200,
+   "w": 1,
+   "acao": "vitrine",
+   "conjunto": "arcano"
+  },
+  "globo": {
+   "nome": "Globo dos reinos",
+   "sprite": "obj_int_casa_globo",
+   "categoria": "decoracao",
+   "preco": 700,
+   "w": 2,
+   "conjunto": "estelar"
+  },
+  "telescopio": {
+   "nome": "Telescópio",
+   "sprite": "obj_int_casa_telescopio",
+   "categoria": "decoracao",
+   "preco": 1600,
+   "w": 2,
+   "conjunto": "estelar"
+  },
+  "esfera_armilar": {
+   "nome": "Esfera armilar",
+   "sprite": "obj_int_observatorio_esfera_armilar",
+   "categoria": "decoracao",
+   "preco": 1900,
+   "w": 1,
+   "conjunto": "estelar"
+  },
+  "estatua_dragao": {
+   "nome": "Estátua de dragão",
+   "sprite": "obj_int_fogo_estatua_dragao",
+   "categoria": "decoracao",
+   "preco": 2600,
+   "w": 1,
+   "conjunto": "fornalha",
+   "elemento": "fogo"
+  },
+  "estatua_coruja": {
+   "nome": "Estátua de coruja",
+   "sprite": "obj_int_floresta_estatua_coruja",
+   "categoria": "decoracao",
+   "preco": 900,
+   "w": 1,
+   "conjunto": "bosque",
+   "elemento": "floresta"
+  },
+  "estatua_sapo": {
+   "nome": "Estátua de sapo",
+   "sprite": "obj_int_pantano_estatua_sapo",
+   "categoria": "decoracao",
+   "preco": 700,
+   "w": 1,
+   "conjunto": "brejo",
+   "elemento": "pantano"
+  },
+  "estatua_golem": {
+   "nome": "Estátua de golem",
+   "sprite": "obj_int_pedra_estatua_golem",
+   "categoria": "decoracao",
+   "preco": 1400,
+   "w": 1,
+   "conjunto": "rocha",
+   "elemento": "pedra"
+  },
+  "boneco_neve": {
+   "nome": "Boneco de neve",
+   "sprite": "obj_int_neve_boneco_neve",
+   "categoria": "decoracao",
+   "preco": 160,
+   "w": 1,
+   "conjunto": "gelo",
+   "elemento": "neve"
+  },
+  "ancora": {
+   "nome": "Âncora",
+   "sprite": "obj_int_agua_ancora",
+   "categoria": "decoracao",
+   "preco": 380,
+   "w": 1,
+   "conjunto": "mares",
+   "elemento": "agua"
+  },
+  "estandarte_fogo": {
+   "nome": "Estandarte do Fogo",
+   "sprite": "obj_int_fogo_estandarte",
+   "categoria": "decoracao",
+   "preco": 300,
+   "w": 1,
+   "parede": true,
+   "conjunto": "fornalha",
+   "elemento": "fogo"
+  },
+  "estandarte_estrela": {
+   "nome": "Estandarte da estrela",
+   "sprite": "obj_int_fendas_estandarte_estrela",
+   "categoria": "decoracao",
+   "preco": 900,
+   "w": 1,
+   "parede": true
+  },
+  "quadro_dragao": {
+   "nome": "Quadro de dragão",
+   "sprite": "obj_int_museu_quadro_dragao",
+   "categoria": "decoracao",
+   "preco": 1200,
+   "w": 1,
+   "parede": true
+  },
+  "mural_academia": {
+   "nome": "Mural da Academia",
+   "sprite": "obj_int_escola_3_mural",
+   "categoria": "decoracao",
+   "preco": 400,
+   "w": 2,
+   "parede": true
+  },
+  "relogio": {
+   "nome": "Relógio de pêndulo",
+   "sprite": "obj_int_moveis_relogio",
+   "categoria": "decoracao",
+   "preco": 800,
+   "w": 1
+  },
+  "armadura": {
+   "nome": "Armadura antiga",
+   "sprite": "obj_int_ferreiro_armadura",
+   "categoria": "decoracao",
+   "preco": 1300,
+   "w": 1
+  },
+  "bigorna": {
+   "nome": "Bigorna",
+   "sprite": "obj_int_ferreiro_bigorna",
+   "categoria": "decoracao",
+   "preco": 650,
+   "w": 2,
+   "elemento": "metal"
+  },
+  "caminha": {
+   "nome": "Caminha",
+   "sprite": "obj_int_creche_caminha",
+   "categoria": "companheiro",
+   "preco": 150,
+   "w": 2,
+   "companheiro": "cama"
+  },
+  "comedouro": {
+   "nome": "Comedouro",
+   "sprite": "obj_int_creche_cocho",
+   "categoria": "companheiro",
+   "preco": 120,
+   "w": 2,
+   "companheiro": "comer"
+  },
+  "bola": {
+   "nome": "Bola e novelo",
+   "sprite": "obj_int_creche_bola",
+   "categoria": "companheiro",
+   "preco": 50,
+   "w": 1,
+   "companheiro": "brincar",
+   "chao": true
+  },
+  "caixa_brinquedos": {
+   "nome": "Caixa de brinquedos",
+   "sprite": "obj_int_creche_bau_brinquedos",
+   "categoria": "companheiro",
+   "preco": 260,
+   "w": 2,
+   "companheiro": "brincar"
+  },
+  "ninho_estabulo": {
+   "nome": "Ninho do Estábulo",
+   "sprite": "obj_int_creche_ninho",
+   "categoria": "companheiro",
+   "preco": 250,
+   "w": 2,
+   "acao": "estabulo"
+  },
+  "aquario": {
+   "nome": "Aquário",
+   "sprite": "obj_int_moveis_aquario",
+   "categoria": "companheiro",
+   "preco": 1100,
+   "w": 2,
+   "companheiro": "cama",
+   "elemento": "agua"
+  },
+  "poleiro": {
+   "nome": "Poleiro",
+   "sprite": "obj_int_floresta_casa_passaro",
+   "categoria": "companheiro",
+   "preco": 380,
+   "w": 1,
+   "companheiro": "cama",
+   "elemento": "vento"
+  },
+  "toca_fogo": {
+   "nome": "Toca de brasas",
+   "sprite": "obj_int_fogo_cesto_cristais",
+   "categoria": "companheiro",
+   "preco": 520,
+   "w": 1,
+   "companheiro": "cama",
+   "elemento": "fogo"
+  },
+  "ninho_gelo": {
+   "nome": "Ninho de gelo",
+   "sprite": "obj_int_neve_bau_gelo",
+   "categoria": "companheiro",
+   "preco": 520,
+   "w": 2,
+   "companheiro": "cama",
+   "elemento": "neve"
+  },
+  "pedra_nenufar": {
+   "nome": "Pedra de nenúfar",
+   "sprite": "obj_int_pantano_pedra_nenufar",
+   "categoria": "companheiro",
+   "preco": 420,
+   "w": 1,
+   "companheiro": "cama",
+   "elemento": "pantano"
+  },
+  "cristal_ambar": {
+   "nome": "Cristal de âmbar",
+   "sprite": "obj_int_pedra_cristal_ambar",
+   "categoria": "companheiro",
+   "preco": 480,
+   "w": 2,
+   "companheiro": "cama",
+   "elemento": "pedra"
+  },
+  "regua_altura": {
+   "nome": "Régua de altura",
+   "sprite": "obj_int_creche_regua_altura",
+   "categoria": "companheiro",
+   "preco": 90,
+   "w": 1,
+   "parede": true
+  },
+  "fonte_mana": {
+   "nome": "Fonte de Mana",
+   "sprite": "obj_int_cura_fonte_cristal",
+   "categoria": "luxo",
+   "preco": 18000,
+   "w": 2,
+   "bonus": "fonte_mana",
+   "luz": "#a0e0ff",
+   "bonus_texto": "Cura o time inteiro ao entrar em casa."
+  },
+  "relogio_astral": {
+   "nome": "Relógio Astral",
+   "sprite": "obj_int_observatorio_relogio_lunar",
+   "categoria": "luxo",
+   "preco": 12000,
+   "w": 1,
+   "bonus": "relogio_astral",
+   "bonus_texto": "Mostra as fendas de raid abertas e a recarga dos totens."
+  },
+  "arvore_cristal": {
+   "nome": "Árvore de Cristal",
+   "sprite": "obj_int_joalheria_arvore_cristal",
+   "categoria": "luxo",
+   "preco": 25000,
+   "w": 1,
+   "bonus": "arvore_cristal",
+   "luz": "#c0a0ff",
+   "bonus_texto": "Dá 1 fragmento de evolução por dia (de um Místico do time)."
+  },
+  "altar_elemental": {
+   "nome": "Altar Elemental",
+   "sprite": "obj_int_fendas_pedestal_selo",
+   "categoria": "luxo",
+   "preco": 30000,
+   "w": 1,
+   "bonus": "altar_elemental",
+   "bonus_texto": "+10% de XP para os Místicos do elemento do dia."
+  },
+  "telescopio_dourado": {
+   "nome": "Telescópio Dourado",
+   "sprite": "obj_int_observatorio_telescopio",
+   "categoria": "luxo",
+   "preco": 22000,
+   "w": 2,
+   "bonus": "telescopio_dourado",
+   "bonus_texto": "Mostra 1 espécie rara do dia e onde rastreá-la."
+  },
+  "ovo_dragao": {
+   "nome": "Ovo de Dragão",
+   "sprite": "obj_int_museu_ovo_lendario",
+   "categoria": "luxo",
+   "preco": 40000,
+   "w": 2,
+   "bonus": "",
+   "bonus_texto": "Enfeite raro (também vem de raids 5★). Sem bônus."
+  }
+ }
+}

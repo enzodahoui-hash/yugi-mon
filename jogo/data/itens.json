@@ -115,6 +115,12 @@
       "uso": "fora_batalha",
       "texto": "Mapa de Rastreio: leva você até a zona da espécie escolhida (grátis se você esteve no reino nas últimas 24 h)."
     },
+    "coleira_estelar": {
+      "nome": "Coleira Estelar",
+      "raridade": "rara",
+      "uso": "atributo",
+      "texto": "Presente da missão \"Um lar para alguém\". Só visual: o companheiro usa com orgulho."
+    },
     "vela_laco": {
       "nome": "Vela do Laço",
       "raridade": "rara",

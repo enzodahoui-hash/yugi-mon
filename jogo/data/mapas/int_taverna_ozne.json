@@ -50,12 +50,12 @@
  "portas": {
   "12,14": {
    "mapa": "reino_inicial",
-   "x": 36,
+   "x": 34,
    "y": 40
   },
   "13,14": {
    "mapa": "reino_inicial",
-   "x": 36,
+   "x": 34,
    "y": 40
   }
  },

@@ -1,0 +1,120 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_casa.py — edite o gerador. Os móveis vêm do save (casa.moveis).",
+ "id": "casa_jogador_3",
+ "nome": "Casa",
+ "largura": 23,
+ "altura": 14,
+ "exterior": false,
+ "tema": "",
+ "casca": "int_casa_3",
+ "parede": 3,
+ "cor_tema": "#b08a5a",
+ "particulas": "",
+ "escuro": false,
+ "escuridao": 0.0,
+ "casa_nivel": 3,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "E": "porta",
+  "m": "móvel (do save)"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {},
+ "portas": {
+  "11,13": {
+   "mapa": "reino_inicial",
+   "x": 45,
+   "y": 40
+  }
+ },
+ "acoes": {
+  "14,3": {
+   "tipo": "horta"
+  },
+  "17,3": {
+   "tipo": "horta"
+  }
+ },
+ "moveis": [],
+ "moveis_padrao": [
+  {
+   "id": "cama_simples",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "id": "criado_mudo",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "id": "bau_madeira",
+   "x": 7,
+   "y": 3
+  },
+  {
+   "id": "bau_reforcado",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "id": "mesa_jantar",
+   "x": 3,
+   "y": 10
+  },
+  {
+   "id": "ninho_estabulo",
+   "x": 1,
+   "y": 11
+  },
+  {
+   "id": "lareira_pequena",
+   "x": 12,
+   "y": 8
+  },
+  {
+   "id": "tapete_estrelas",
+   "x": 7,
+   "y": 9
+  },
+  {
+   "id": "vitrine_cristal",
+   "x": 14,
+   "y": 11
+  },
+  {
+   "id": "balcao",
+   "x": 18,
+   "y": 9
+  },
+  {
+   "id": "mesa_redonda",
+   "x": 8,
+   "y": 6
+  }
+ ],
+ "passeios": [],
+ "chegada": [
+  11,
+  11
+ ],
+ "grade": [
+  "#######################",
+  "#######################",
+  "#######################",
+  "#.....#...............#",
+  "#.....#.....#########.#",
+  "#.....#....############",
+  "###.###....############",
+  "###.###.........#######",
+  "#....................##",
+  "#....................##",
+  "#....................##",
+  "#.....................#",
+  "###########.###########",
+  "###########E###########"
+ ]
+}

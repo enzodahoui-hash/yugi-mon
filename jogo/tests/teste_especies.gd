@@ -126,6 +126,7 @@ func _initialize() -> void:
 	j.diario.especies_capturadas["brasalim"] = 1
 	var tela := TelaBestiario.new()
 	tela.jogador = j
+	tela.revelar_tudo = true  # galeria: tudo revelado (a sombra tem print próprio em teste_casa)
 	root.add_child(tela)
 	await process_frame
 	_checar(TelaBestiario.ordem_bestiario().size() == Dados.especies.size(), "bestiário lista todas (%d)" % Dados.especies.size())

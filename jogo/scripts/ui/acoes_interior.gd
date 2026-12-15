@@ -50,6 +50,12 @@ func executar(ac: Dictionary, c: Vector2i) -> void:
 			m._dialogo(Interiores.escola(String(ac.tema)).get("livros", ["Os livros estão em branco."]))
 		"loja":
 			abrir_loja(String(ac.loja))
+		"loja_moveis":
+			m.casa_ui.abrir_loja("Catálogo Arcano" if Casa.eh_casa(m.mapa.id) else "Loja de Móveis")
+		"movel":
+			await m.casa_ui.acao_movel(ac, c)
+		"horta":
+			m.casa_ui.horta(c)
 		"alquimia":
 			_alquimia()
 		"liga":

@@ -5,6 +5,8 @@ extends Control
 ## Espécies ainda sem arte aparecem com o placeholder da ArteCriatura ("?").
 
 var jogador: Jogador = null
+## Galerias de teste: mostra tudo revelado, sem a coleção em sombra (Fase M).
+var revelar_tudo := false
 var filtro := "todos"
 var selecionado := ""
 
@@ -161,9 +163,11 @@ func _cartao(id: String) -> Control:
 	b.custom_minimum_size = Vector2(126, 132)
 	b.toggle_mode = true
 	b.button_pressed = id == selecionado
-	b.add_theme_stylebox_override("normal", Tema.caixa(Tema.PAINEL, 10, Tema.cor_elemento(e.elementos[0]).darkened(0.35), 2, 4))
+	# nunca vista: sem a cor do elemento na borda (a sombra não entrega o elemento)
+	var cor_el: Color = Tema.BORDA if ArteCriatura.estado_especie(_quem(), id) == "nunca" else Tema.cor_elemento(e.elementos[0])
+	b.add_theme_stylebox_override("normal", Tema.caixa(Tema.PAINEL, 10, cor_el.darkened(0.35), 2, 4))
 	b.add_theme_stylebox_override("pressed", Tema.caixa(Tema.PAINEL_2, 10, Tema.OURO, 3, 4))
-	b.add_theme_stylebox_override("hover", Tema.caixa(Tema.PAINEL_2, 10, Tema.cor_elemento(e.elementos[0]), 2, 4))
+	b.add_theme_stylebox_override("hover", Tema.caixa(Tema.PAINEL_2, 10, cor_el, 2, 4))
 	b.pressed.connect(func(): mostrar(id))
 	var a := ArteCriatura.new()
 	a.especie_id = id
@@ -172,6 +176,7 @@ func _cartao(id: String) -> Control:
 	a.size = Vector2(100, 92)
 	a.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(a)
+	a.sombra = ArteCriatura.sombra_de(_quem(), id)  # coleção em sombra (Fase M)
 	var n := Tema.label("%03d" % (_ordem.find(id) + 1), 12, Tema.TEXTO_SUAVE)
 	n.position = Vector2(6, 2)
 	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -182,7 +187,7 @@ func _cartao(id: String) -> Control:
 		m.position = Vector2(104, 2)
 		m.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(m)
-	var l := Tema.label(String(e.nome), 14, Tema.TEXTO)
+	var l := Tema.label(String(e.nome) if ArteCriatura.estado_especie(_quem(), id) != "nunca" else "???", 14, Tema.TEXTO)
 	l.position = Vector2(2, 100)
 	l.size = Vector2(122, 22)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -193,6 +198,10 @@ func _cartao(id: String) -> Control:
 
 
 ## ● capturada, ◦ vista (pela espécie base da linha, como o diário conta).
+func _quem() -> Jogador:
+	return null if revelar_tudo else jogador
+
+
 func _marca(id: String) -> String:
 	if jogador == null:
 		return ""
@@ -217,9 +226,10 @@ func mostrar(id: String) -> void:
 	for c in _detalhe.get_children():
 		c.queue_free()
 	var e: Dictionary = Dados.especies[id]
+	var est := ArteCriatura.estado_especie(_quem(), id)
 	var topo := HBoxContainer.new()
 	_detalhe.add_child(topo)
-	var nome := Tema.label(String(e.nome), 26, Tema.OURO, true)
+	var nome := Tema.label(String(e.nome) if est != "nunca" else "???", 26, Tema.OURO, true)
 	nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	topo.add_child(nome)
 	topo.add_child(Tema.label("Nº %03d" % (_ordem.find(id) + 1), 16, Tema.TEXTO_SUAVE))
@@ -228,6 +238,13 @@ func mostrar(id: String) -> void:
 	arte.especie_id = id
 	arte.custom_minimum_size = Vector2(390, 210)
 	_detalhe.add_child(arte)
+	arte.sombra = ArteCriatura.sombra_de(_quem(), id)
+	if est == "nunca":
+		var l0 := Tema.label("Você ainda não viu esta criatura. Explore os reinos para descobrir quem se esconde nesta sombra.", 15, Tema.TEXTO_SUAVE)
+		l0.autowrap_mode = TextServer.AUTOWRAP_WORD
+		l0.custom_minimum_size = Vector2(390, 0)
+		_detalhe.add_child(l0)
+		return
 
 	var els := HBoxContainer.new()
 	els.add_theme_constant_override("separation", 6)
@@ -244,6 +261,17 @@ func mostrar(id: String) -> void:
 			info.append("versão única")
 	els.add_child(Tema.label("  " + "  ·  ".join(info), 15, Tema.TEXTO_SUAVE))
 
+	if est == "vista":
+		var zs := Rastreio.zonas_da_especie(id, jogador.nivel)
+		var onde: Array = []
+		for z in zs.slice(0, 3):
+			onde.append("%s, %s" % [z.reino, z.zona])
+		var lv := Tema.label("Vista em: %s" % (", ".join(onde) if not onde.is_empty() else "um lugar que você não lembra"), 15, Tema.TEXTO)
+		lv.autowrap_mode = TextServer.AUTOWRAP_WORD
+		lv.custom_minimum_size = Vector2(390, 0)
+		_detalhe.add_child(lv)
+		_detalhe.add_child(Tema.label("Capture para ver a arte, os atributos e a linha evolutiva.", 14, Tema.TEXTO_SUAVE))
+		return
 	var desc := Tema.label(String(e.get("descricao", "Uma das criaturas que acompanham os aprendizes desde o começo.")), 15)
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD
 	desc.custom_minimum_size = Vector2(390, 0)
@@ -257,6 +285,22 @@ func mostrar(id: String) -> void:
 	_detalhe.add_child(Tema.label(_texto_linha(id), 14, Tema.TEXTO_SUAVE))
 	if jogador:
 		_detalhe.add_child(Tema.label("★ Cintilantes: vistos %d  ·  capturados %d" % [_cintilantes("cintilantes_vistos", id), _cintilantes("cintilantes_capturados", id)], 13, Tema.OURO))
+		# o espaço do Cintilante: sombra dourada "???" até capturar um; depois, a cor especial
+		var hc := HBoxContainer.new()
+		_detalhe.add_child(hc)
+		var ac := ArteCriatura.new()
+		ac.especie_id = id
+		ac.animar = false
+		ac.custom_minimum_size = Vector2(70, 60)
+		hc.add_child(ac)
+		if _cintilantes("cintilantes_capturados", id) > 0:
+			ac.cintilante = true
+			ac.cor_giro = 0.5
+			ac._aplicar_giro()
+			hc.add_child(Tema.label("Cintilante", 14, Tema.OURO))
+		else:
+			ac.sombra = ArteCriatura.Sombra.DOURADA
+			hc.add_child(Tema.label("Cintilante: ???", 14, Tema.OURO))
 	var extra: Array = []
 	if e.has("nivel_minimo_jogador"):
 		extra.append("Na natureza só a partir do nível %d do mago" % int(e.nivel_minimo_jogador))

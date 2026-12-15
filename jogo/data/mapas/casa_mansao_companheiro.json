@@ -1,0 +1,78 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_casa.py — edite o gerador. Os móveis vêm do save (casa.moveis).",
+ "id": "casa_mansao_companheiro",
+ "nome": "Sala do Companheiro",
+ "largura": 12,
+ "altura": 9,
+ "exterior": false,
+ "tema": "",
+ "casca": "int_casa_1",
+ "parede": 3,
+ "cor_tema": "#b08a5a",
+ "particulas": "",
+ "escuro": false,
+ "escuridao": 0.0,
+ "casa_nivel": 5,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "E": "porta",
+  "m": "móvel (do save)"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {},
+ "portas": {
+  "5,8": {
+   "mapa": "casa_jogador_5",
+   "x": 17,
+   "y": 5
+  },
+  "6,8": {
+   "mapa": "casa_jogador_5",
+   "x": 17,
+   "y": 5
+  }
+ },
+ "acoes": {},
+ "moveis": [],
+ "moveis_padrao": [
+  {
+   "id": "caminha",
+   "x": 2,
+   "y": 4
+  },
+  {
+   "id": "comedouro",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "id": "bola",
+   "x": 5,
+   "y": 6
+  },
+  {
+   "id": "caixa_brinquedos",
+   "x": 9,
+   "y": 7
+  }
+ ],
+ "passeios": [],
+ "chegada": [
+  5,
+  7
+ ],
+ "grade": [
+  "############",
+  "############",
+  "############",
+  "#..........#",
+  "#..........#",
+  "#..........#",
+  "#..........#",
+  "#..........#",
+  "#####EE#####"
+ ]
+}

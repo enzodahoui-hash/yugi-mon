@@ -1441,14 +1441,6 @@
      "essencia": 6
     }
    }
-  },
-  "loja_moveis": {
-   "nome": "Loja de Móveis",
-   "itens": {},
-   "vazia": [
-    "{sorrindo}Lojista: \"Os móveis chegam com a reforma da sua casa. Volte em breve!\"",
-    "(Móveis e decoração da casa: em breve.)"
-   ]
   }
  },
  "receitas": [
@@ -1831,14 +1823,14 @@
     "y": 19,
     "nome": "Museu das Lendas"
    },
-   "36,39": {
+   "34,39": {
     "mapa": "int_taverna_ozne",
     "x": 12,
     "y": 13,
     "nome": "Taverna da Guilda",
     "nivel_min": 10
    },
-   "37,39": {
+   "35,39": {
     "mapa": "int_taverna_ozne",
     "x": 13,
     "y": 13,

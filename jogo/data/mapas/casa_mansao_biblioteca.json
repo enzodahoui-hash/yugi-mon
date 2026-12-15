@@ -1,0 +1,97 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_casa.py — edite o gerador. Os móveis vêm do save (casa.moveis).",
+ "id": "casa_mansao_biblioteca",
+ "nome": "Biblioteca da torre",
+ "largura": 26,
+ "altura": 13,
+ "exterior": false,
+ "tema": "",
+ "casca": "int_casa_4",
+ "parede": 3,
+ "cor_tema": "#b08a5a",
+ "particulas": "",
+ "escuro": false,
+ "escuridao": 0.0,
+ "casa_nivel": 5,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "E": "porta",
+  "m": "móvel (do save)"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {},
+ "portas": {
+  "12,12": {
+   "mapa": "casa_jogador_5",
+   "x": 21,
+   "y": 8
+  },
+  "13,12": {
+   "mapa": "casa_jogador_5",
+   "x": 21,
+   "y": 8
+  }
+ },
+ "acoes": {},
+ "moveis": [],
+ "moveis_padrao": [
+  {
+   "id": "estante_livros",
+   "x": 4,
+   "y": 4
+  },
+  {
+   "id": "estante_arcana",
+   "x": 7,
+   "y": 4
+  },
+  {
+   "id": "estante_rodas",
+   "x": 10,
+   "y": 4
+  },
+  {
+   "id": "atril_livro",
+   "x": 13,
+   "y": 6
+  },
+  {
+   "id": "telescopio",
+   "x": 19,
+   "y": 8
+  },
+  {
+   "id": "globo",
+   "x": 8,
+   "y": 9
+  },
+  {
+   "id": "mesa_leitura",
+   "x": 11,
+   "y": 9
+  }
+ ],
+ "passeios": [],
+ "chegada": [
+  12,
+  11
+ ],
+ "grade": [
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "###.............##########",
+  "###.............##########",
+  "##....................####",
+  "##....................####",
+  "##....................####",
+  "##....................####",
+  "#........................#",
+  "#........................#",
+  "############EE############"
+ ]
+}

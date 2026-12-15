@@ -195,7 +195,15 @@ func _desenhar_mapa() -> void:
 		_info.add_child(Tema.label("Escolha uma espécie na lista.", 16, Tema.TEXTO_SUAVE))
 		return
 	var e: Dictionary = Dados.especies[escolhida]
-	_info.add_child(Tema.label(String(e.nome), 20, Tema.OURO, true))
+	var cab := HBoxContainer.new()
+	cab.add_theme_constant_override("separation", 8)
+	_info.add_child(cab)
+	var arte := ArteCriatura.new()
+	arte.especie_id = escolhida
+	arte.custom_minimum_size = Vector2(64, 60)
+	cab.add_child(arte)
+	arte.sombra = ArteCriatura.sombra_de(jogador, escolhida)  # vista e ainda não capturada: só a sombra
+	cab.add_child(Tema.label(String(e.nome), 20, Tema.OURO, true))
 	var esp := Rastreio.chance_especial(escolhida, jogador.nivel, int(jogador.atributos.percepcao))
 	if esp > 0.0:
 		var nome_cl: String = {"dragao": "dragão", "inseto": "inseto", "automato": "autômato"}.get(Rastreio.classe_especial(escolhida), "")

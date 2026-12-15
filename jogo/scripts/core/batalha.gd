@@ -749,6 +749,11 @@ func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: boo
 	if guiada and not _eh_ini(alvo):
 		dano = clampi(dano, 0, alvo.hp - 1)
 	alvo.hp = maxi(0, alvo.hp - dano)
+	if not _eh_ini(atac) and not g.get("supremo", false):  # M7: diário do companheiro (golpe mais usado, maior dano)
+		var gs: Dictionary = atac.estatisticas.get("golpes", {})
+		gs[String(g.get("nome", ""))] = int(gs.get(String(g.get("nome", "")), 0)) + 1
+		atac.estatisticas["golpes"] = gs
+		atac.estatisticas["maior_dano"] = maxi(int(atac.estatisticas.get("maior_dano", 0)), dano)
 	if dano > 0:
 		alvo.buffs.apanhou = {"turnos": 1, "valor": 0}
 		if alvo.buffs.has("sono"):

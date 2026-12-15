@@ -1,0 +1,88 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_casa.py — edite o gerador. Os móveis vêm do save (casa.moveis).",
+ "id": "casa_jogador_1",
+ "nome": "Cabana",
+ "largura": 12,
+ "altura": 9,
+ "exterior": false,
+ "tema": "",
+ "casca": "int_casa_1",
+ "parede": 3,
+ "cor_tema": "#b08a5a",
+ "particulas": "",
+ "escuro": false,
+ "escuridao": 0.0,
+ "casa_nivel": 1,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "E": "porta",
+  "m": "móvel (do save)"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {},
+ "portas": {
+  "5,8": {
+   "mapa": "reino_inicial",
+   "x": 45,
+   "y": 40
+  },
+  "6,8": {
+   "mapa": "reino_inicial",
+   "x": 45,
+   "y": 40
+  }
+ },
+ "acoes": {},
+ "moveis": [],
+ "moveis_padrao": [
+  {
+   "id": "cama_simples",
+   "x": 1,
+   "y": 4
+  },
+  {
+   "id": "bau_madeira",
+   "x": 9,
+   "y": 3
+  },
+  {
+   "id": "mesa_redonda",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "id": "ninho_estabulo",
+   "x": 3,
+   "y": 7
+  },
+  {
+   "id": "lareira_pequena",
+   "x": 3,
+   "y": 3
+  },
+  {
+   "id": "tapete_estrelas",
+   "x": 4,
+   "y": 6
+  }
+ ],
+ "passeios": [],
+ "chegada": [
+  5,
+  7
+ ],
+ "grade": [
+  "############",
+  "############",
+  "############",
+  "#..........#",
+  "#..........#",
+  "#..........#",
+  "#..........#",
+  "#..........#",
+  "#####EE#####"
+ ]
+}

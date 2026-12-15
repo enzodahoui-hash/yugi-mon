@@ -79,6 +79,7 @@ var veu: ColorRect
 
 
 var _acoes: AcoesInterior
+var casa_ui: CasaUI  # Fase M: casa do jogador (decorar, armazém, loja de móveis, companheiro)
 ## Fase K: totem girando (animação curta), HUD dos itens de tempo e o retorno da expedição.
 var _giros_totem := {}  # "x,y" -> tempo restante da animação
 var hud_efeitos: HBoxContainer
@@ -90,6 +91,7 @@ var _tex_lanterna: GradientTexture2D
 
 func _ready() -> void:
 	_acoes = AcoesInterior.new(self)
+	casa_ui = CasaUI.new(self)
 	rng.randomize()
 	Dados.garantir()
 	Tema.aplicar(self)
@@ -102,6 +104,7 @@ func _ready() -> void:
 	if Missoes.ativas(jogador).is_empty() and jogador.missoes.is_empty():
 		Missoes.iniciar(jogador, "m01_primeira_captura")
 	_montar()
+	casa_ui.montar()
 	_entrar_mapa(String(jogador.mundo.get("mapa", "reino_inicial")), Vector2i(int(jogador.mundo.x), int(jogador.mundo.y)))
 	_atualizar_hud()
 	# entrada com fade: cobre a montagem do mapa (nada de quadro cinza)
@@ -125,7 +128,18 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 	var na_troca := mapa != null
 	if na_troca:
 		_salvar_estado_mundo()
+	if id == "casa_jogador" or (id.begins_with("casa_jogador_") and id != Casa.mapa_do_nivel(jogador)):
+		id = Casa.mapa_do_nivel(jogador)  # save antigo ou casa de um nível que já ficou para trás
+		na_chegada = true
+	if id.begins_with("casa_mansao_") and Casa.nivel(jogador) < 5:
+		id = Casa.mapa_do_nivel(jogador)
+		na_chegada = true
 	mapa = Mapa.carregar(id)
+	if Casa.eh_casa(mapa.id):
+		Casa.montar(jogador, mapa.id)
+		Casa.aplicar_moveis(jogador, mapa)
+	Casa.aplicar_exterior(jogador, mapa)
+	Companheiro.ao_visitar_reino(jogador, mapa.id)
 	jogador.mundo.mapa = mapa.id
 	Rastreio.registrar_visita(jogador, mapa.id, int(Time.get_unix_time_from_system()))
 	if na_chegada and mapa.chegada != Vector2i(-1, -1):
@@ -147,6 +161,8 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 	_atualizar_fendas()
 	minimapa.get_parent().visible = mapa.exterior
 	_atualizar_camera()
+	if casa_ui:
+		casa_ui.ao_entrar()
 	if na_troca:
 		_autosalvar()
 
@@ -418,6 +434,8 @@ func _montar_objetos() -> void:
 			_tex[nome_mv] = Interiores.movel_provisorio(larg, mapa.cor_tema)
 		var cel_mv := Vector2i(int(mv.x), int(mv.y))
 		_add_sprite(nome_mv, Rect2i(cel_mv, Vector2i(larg, 1)), "m", cel_mv, bool(mv.get("chao", false)))
+		if int(mv.get("giro", 0)) == 1 and not _objetos.is_empty():  # Modo Decorar: R espelha o móvel
+			_objetos[-1]["espelho"] = true
 		if mv.has("luz"):
 			_luzes.append({"p": (Vector2(cel_mv) + Vector2(larg / 2.0, -0.4)) * T, "r": T * 2.0, "cor": Color(String(mv.luz), 0.22)})
 	# borboletas e vaga-lumes
@@ -753,6 +771,8 @@ func _process(dt: float) -> void:
 		entregar_rastreio()
 	if not bloqueado:
 		Rastreio.avancar(jogador, mapa.id, dt)
+	if casa_ui:
+		casa_ui.atualizar_companheiro(dt)
 	if not bloqueado:
 		_processar_movimento(dt)
 		_processar_mineracao(dt)
@@ -835,6 +855,7 @@ func _tentar_passo(c: Vector2i) -> void:
 		return
 	pos = c
 	_passos += 1
+	Companheiro.ao_andar(jogador, _passos)
 	_cooldown_passo = PASSO
 	minerando = Vector2i(-1, -1)
 	_revelar()
@@ -893,6 +914,9 @@ func _revelar() -> void:
 func _unhandled_input(ev: InputEvent) -> void:
 	if bloqueado or not entrada_real:
 		return
+	if casa_ui and casa_ui.entrada(ev):
+		get_viewport().set_input_as_handled()
+		return
 	if ev is InputEventKey and ev.pressed and not ev.echo:
 		match ev.physical_keycode:
 			KEY_E, KEY_SPACE, KEY_ENTER:
@@ -915,6 +939,10 @@ func _clique_mundo(ev: InputEvent) -> void:
 	if not entrada_real:
 		return
 	if bloqueado:
+		return
+	if casa_ui and casa_ui.decorando:
+		if ev is InputEventMouse:
+			casa_ui.entrada(ev)
 		return
 	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 		var c := Vector2i(((ev.position + camera) / T).floor())
@@ -1462,6 +1490,10 @@ func _encontro() -> void:
 	if guiada:
 		jogador.mundo["batalha_guiada_feita"] = true
 	var res := Campanha.aplicar_resultado(jogador, b, _zona_atual)
+	var t_comp := Companheiro.ao_batalhar(jogador, b.time, b.estado == Batalha.Estado.VITORIA or b.estado == Batalha.Estado.CAPTURADO,
+		b.estado == Batalha.Estado.CAPTURADO)
+	if t_comp != "":
+		extras.append(t_comp)
 	for t in res.texto + extras:
 		_toast(t, Tema.BOM)
 	for idm in res.missoes_prontas:
@@ -2168,11 +2200,15 @@ func _desenhar_mundo() -> void:
 		lista.append({"y": (b.y + 1) * T - 2.0, "tipo": "arbusto", "cel": b})
 	for tt in mapa.encontrar("@"):
 		lista.append({"y": (tt.y + 1) * T - 2.0, "tipo": "totem", "cel": tt})
+	if casa_ui and casa_ui.comp_pos.x >= 0:
+		lista.append({"y": (casa_ui.comp_pos.y + 1) * T - 1.5, "tipo": "comp_casa"})
 	lista.sort_custom(func(a, b): return a.y < b.y)
 	for o in lista:
 		match o.tipo:
 			"@":
 				_desenhar_jogador(c)
+			"comp_casa":
+				casa_ui.desenhar_companheiro(c)
 			"N":
 				var n: Dictionary = mapa.npcs.get(_k(o.cel), {})
 				_desenhar_pessoa(c, String(n.get("sprite", "aldeao_0")), Vector2(o.cel), _olhar_npc(o.cel), 0, false)
@@ -2198,8 +2234,12 @@ func _desenhar_mundo() -> void:
 					# copas balançam levemente com o vento
 					var sway := sin(_t * 1.3 + o.cel.x * 0.7) * 0.8
 					c.draw_texture_rect(o.tex, Rect2(o.rect.position - camera + Vector2(sway, 0), o.rect.size), false)
+				elif o.get("espelho", false):
+					c.draw_texture_rect(o.tex, Rect2(o.rect.position - camera + Vector2(o.rect.size.x, 0), Vector2(-o.rect.size.x, o.rect.size.y)), false)
 				else:
 					c.draw_texture_rect(o.tex, Rect2(o.rect.position - camera, o.rect.size), false)
+	if casa_ui:
+		casa_ui.desenhar(c)
 	# grama alta por cima dos pés do jogador
 	if mapa.exterior and mapa.tile(pos) == "\"" and pos_vis.distance_to(Vector2(pos)) < 0.5:
 		var frente := _textura("grama_alta_frente_" + mapa.tema) if mapa.tema != "" else null

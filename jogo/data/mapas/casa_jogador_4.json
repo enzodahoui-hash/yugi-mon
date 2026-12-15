@@ -1,0 +1,126 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_casa.py — edite o gerador. Os móveis vêm do save (casa.moveis).",
+ "id": "casa_jogador_4",
+ "nome": "Sobrado",
+ "largura": 26,
+ "altura": 13,
+ "exterior": false,
+ "tema": "",
+ "casca": "int_casa_4",
+ "parede": 3,
+ "cor_tema": "#b08a5a",
+ "particulas": "",
+ "escuro": false,
+ "escuridao": 0.0,
+ "casa_nivel": 4,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "E": "porta",
+  "m": "móvel (do save)"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {},
+ "portas": {
+  "12,12": {
+   "mapa": "reino_inicial",
+   "x": 45,
+   "y": 40
+  },
+  "13,12": {
+   "mapa": "reino_inicial",
+   "x": 45,
+   "y": 40
+  }
+ },
+ "acoes": {
+  "17,5": {
+   "tipo": "falar",
+   "dica": "[E] Escada",
+   "falas": [
+    "A escada leva ao andar de cima.",
+    "(Andar de cima do Sobrado: em breve. O espaço extra chega com a Mansão Arcana.)"
+   ]
+  }
+ },
+ "moveis": [],
+ "moveis_padrao": [
+  {
+   "id": "cama_dossel",
+   "x": 3,
+   "y": 6
+  },
+  {
+   "id": "bau_madeira",
+   "x": 6,
+   "y": 4
+  },
+  {
+   "id": "bau_reforcado",
+   "x": 8,
+   "y": 4
+  },
+  {
+   "id": "bau_reforcado",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "id": "mesa_redonda",
+   "x": 9,
+   "y": 8
+  },
+  {
+   "id": "ninho_estabulo",
+   "x": 2,
+   "y": 11
+  },
+  {
+   "id": "trofeus",
+   "x": 11,
+   "y": 4
+  },
+  {
+   "id": "bancada_alquimia",
+   "x": 18,
+   "y": 10
+  },
+  {
+   "id": "tapete_estrelas",
+   "x": 8,
+   "y": 10
+  },
+  {
+   "id": "poltrona",
+   "x": 19,
+   "y": 7
+  },
+  {
+   "id": "estante_livros",
+   "x": 4,
+   "y": 4
+  }
+ ],
+ "passeios": [],
+ "chegada": [
+  12,
+  11
+ ],
+ "grade": [
+  "##########################",
+  "##########################",
+  "##########################",
+  "##########################",
+  "###.............##########",
+  "###.............##########",
+  "##....................####",
+  "##....................####",
+  "##....................####",
+  "##....................####",
+  "#........................#",
+  "#........................#",
+  "############EE############"
+ ]
+}

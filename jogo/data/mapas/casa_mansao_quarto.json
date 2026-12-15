@@ -1,0 +1,81 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_casa.py — edite o gerador. Os móveis vêm do save (casa.moveis).",
+ "id": "casa_mansao_quarto",
+ "nome": "Quarto principal",
+ "largura": 17,
+ "altura": 12,
+ "exterior": false,
+ "tema": "",
+ "casca": "int_casa_2",
+ "parede": 3,
+ "cor_tema": "#b08a5a",
+ "particulas": "",
+ "escuro": false,
+ "escuridao": 0.0,
+ "casa_nivel": 5,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "E": "porta",
+  "m": "móvel (do save)"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {},
+ "portas": {
+  "8,11": {
+   "mapa": "casa_jogador_5",
+   "x": 9,
+   "y": 5
+  }
+ },
+ "acoes": {},
+ "moveis": [],
+ "moveis_padrao": [
+  {
+   "id": "cama_dossel",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "id": "guarda_roupa",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "id": "bau_reforcado",
+   "x": 12,
+   "y": 9
+  },
+  {
+   "id": "criado_mudo",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "id": "tapete_estrelas",
+   "x": 3,
+   "y": 7
+  }
+ ],
+ "passeios": [],
+ "chegada": [
+  8,
+  9
+ ],
+ "grade": [
+  "#################",
+  "#################",
+  "#################",
+  "#.........#.....#",
+  "#.........#.....#",
+  "#...............#",
+  "#...............#",
+  "#...............#",
+  "#.........#.....#",
+  "#.........#.....#",
+  "########.########",
+  "########E########"
+ ]
+}

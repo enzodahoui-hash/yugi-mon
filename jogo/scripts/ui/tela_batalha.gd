@@ -1649,6 +1649,12 @@ func _mostrar_fim() -> void:
 			a.de_mistico(batalha.inimigo)
 			a.custom_minimum_size = Vector2(160, 140)
 			v.add_child(a)
+			# Fase M: na primeira captura da espécie, a sombra do Bestiário "revela" a criatura
+			var base := Progressao.especie_base(batalha.inimigo.especie_id)
+			if jogador and int(jogador.diario.especies_capturadas.get(base, 0)) <= 1:
+				txt = "Nova espécie no Bestiário! " + txt
+				a.sombra = ArteCriatura.Sombra.SOMBRA
+				get_tree().create_timer(0.5).timeout.connect(func(): if is_instance_valid(a): a.revelar())
 		Batalha.Estado.FUGIU:
 			txt = "Você venceu, mas %s foi embora." % batalha.inimigo.nome
 			AnimAcao.vitoria(arte_jog)  # J2: pulos de comemoração

@@ -133,6 +133,8 @@ def loja_sala(tipo, sufixo, tema):
         s.movel("obj_int_mercado_caixa_frutas", 20, 10)
         s.movel("obj_int_mercado_saco_sementes", 6, 10)
         s.movel("obj_int_mercado_cesta_penas", 17, 10)
+        if sufixo == "ozne":  # M6: um mascate de móveis em Ozne (a loja grande fica no Reino do Vento)
+            s.npc(17, 7, "Mascate de Móveis", "aldeao_2", [], acao={"tipo": "loja_moveis", "dica": "[E] Móveis para a casa"})
     elif tipo == "ferreiro":
         s.movel("obj_int_ferreiro_bancada", 10, 7)
         s.npc(12, 6, "Ferreira", "ferreira", [], acao={"tipo": "ferreiro", "dica": "[E] Falar com a Ferreira"})
@@ -163,7 +165,7 @@ def loja_sala(tipo, sufixo, tema):
         s.movel("obj_int_cartas_abajur", 15, 6, luz="#ffd890")
     elif tipo == "moveis":
         s.movel("obj_int_moveis_rolos_tapete", 10, 8)
-        s.npc(12, 7, "Lojista", "lojista", [], acao={"tipo": "loja", "loja": lj, "dica": "[E] Móveis e decoração"})
+        s.npc(12, 7, "Lojista", "lojista", [], acao={"tipo": "loja_moveis", "dica": "[E] Móveis e decoração"})
         s.movel("obj_int_moveis_cama_dossel", 4, 6)
         s.movel("obj_int_moveis_estante_livros", 19, 6)
         s.movel("obj_int_moveis_aquario", 4, 10)
@@ -188,9 +190,6 @@ LOJAS = {
                                                         "pocao": 30, "super_pocao": 80, "erva_cura": 15}},
     "loja_cartas": {"nome": "Casa das Cartas", "itens": {"carta_aleatoria": 120, "carta_suprema": {"essencia": 5}}},
     "loja_joalheria": {"nome": "Joalheria das Pedras", "itens": {"pedra_elemento": 400, "pedra_engrenagem": 400, "pedra_universal": {"essencia": 6}}},
-    "loja_moveis": {"nome": "Loja de Móveis", "itens": {},
-                    "vazia": ["{sorrindo}Lojista: \"Os móveis chegam com a reforma da sua casa. Volte em breve!\"",
-                              "(Móveis e decoração da casa: em breve.)"]},
 }
 
 
@@ -358,7 +357,7 @@ def montar(todas, entradas, dados):
     mu = especial("museu", "ozne", "arcano")
     _ligar(mu, oz, [(42, 58)], NOMES["museu"], entradas)
     tv = especial("taverna", "ozne", "arcano")
-    _ligar(tv, oz, [(36, 39), (37, 39)], NOMES["taverna"], entradas, {"nivel_min": 10})
+    _ligar(tv, oz, [(34, 39), (35, 39)], NOMES["taverna"], entradas, {"nivel_min": 10})
     todas.extend([mu, tv])
     # I7 minas (Ozne e Pedra)
     for sfx, mundo, cel in [("ozne", oz, [(87, 39), (88, 39)]), ("pedra", "reino_pedra", [(58, 50), (59, 50)])]:

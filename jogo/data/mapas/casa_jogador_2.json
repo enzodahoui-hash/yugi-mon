@@ -1,0 +1,101 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_casa.py — edite o gerador. Os móveis vêm do save (casa.moveis).",
+ "id": "casa_jogador_2",
+ "nome": "Casinha",
+ "largura": 17,
+ "altura": 12,
+ "exterior": false,
+ "tema": "",
+ "casca": "int_casa_2",
+ "parede": 3,
+ "cor_tema": "#b08a5a",
+ "particulas": "",
+ "escuro": false,
+ "escuridao": 0.0,
+ "casa_nivel": 2,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "E": "porta",
+  "m": "móvel (do save)"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {},
+ "portas": {
+  "8,11": {
+   "mapa": "reino_inicial",
+   "x": 45,
+   "y": 40
+  }
+ },
+ "acoes": {},
+ "moveis": [],
+ "moveis_padrao": [
+  {
+   "id": "cama_simples",
+   "x": 13,
+   "y": 4
+  },
+  {
+   "id": "criado_mudo",
+   "x": 15,
+   "y": 3
+  },
+  {
+   "id": "bau_madeira",
+   "x": 12,
+   "y": 9
+  },
+  {
+   "id": "bau_madeira",
+   "x": 6,
+   "y": 3
+  },
+  {
+   "id": "mesa_redonda",
+   "x": 4,
+   "y": 5
+  },
+  {
+   "id": "ninho_estabulo",
+   "x": 1,
+   "y": 9
+  },
+  {
+   "id": "lareira_pequena",
+   "x": 2,
+   "y": 3
+  },
+  {
+   "id": "tapete_estrelas",
+   "x": 4,
+   "y": 7
+  },
+  {
+   "id": "banquinho",
+   "x": 6,
+   "y": 5
+  }
+ ],
+ "passeios": [],
+ "chegada": [
+  8,
+  9
+ ],
+ "grade": [
+  "#################",
+  "#################",
+  "#################",
+  "#.........#.....#",
+  "#.........#.....#",
+  "#...............#",
+  "#...............#",
+  "#...............#",
+  "#.........#.....#",
+  "#.........#.....#",
+  "########.########",
+  "########E########"
+ ]
+}

@@ -27,7 +27,7 @@ misticos testes             todos os testes sem janela (rápido)
 misticos testes teste_reinos   só um teste
 misticos prints             testes com janela: salva telas em jogo/prints/
 misticos importar           reimporta artes novas no Godot
-misticos mapas              regera os mapas (Reino de Ozne, casa, 7 capitais)
+misticos mapas              regera os mapas (Reino de Ozne, casa em 5 níveis e móveis, 7 capitais)
 misticos sala               regera os interiores (escolas, ginásios, lojas, mina, covil)
 misticos pixelart           regera a pixel art original e o chão dos reinos
 misticos docs               regera os pedidos de arte e a página do Google Flow

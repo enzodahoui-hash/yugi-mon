@@ -239,14 +239,14 @@ func _extra() -> void:
 		_checar((lg.especies as Array).size() >= 3, "%s: espécies da Liga" % tema)
 	var oz := Mapa.carregar("reino_inicial")
 	for par in [[Vector2i(61, 44), "int_mercado_ozne"], [Vector2i(42, 58), "int_museu_ozne"], [Vector2i(33, 43), "int_cartas_ozne"],
-			[Vector2i(36, 39), "int_taverna_ozne"], [Vector2i(87, 39), "int_mina_ozne_1"], [Vector2i(44, 11), "int_covil_1"], [Vector2i(55, 38), "int_torre"]]:
+			[Vector2i(34, 39), "int_taverna_ozne"], [Vector2i(87, 39), "int_mina_ozne_1"], [Vector2i(44, 11), "int_covil_1"], [Vector2i(55, 38), "int_torre"]]:
 		_checar(String(oz.porta_em(par[0]).get("mapa", "")) == par[1], "Ozne: %s leva a %s" % [par[0], par[1]])
-	_checar(oz.porta_em(Vector2i(45, 39)).get("mapa", "") == "casa_jogador", "a porta de casa continua a mesma")
+	_checar(oz.porta_em(Vector2i(45, 39)).get("mapa", "") == "casa_jogador_1", "a porta de casa continua no mesmo lugar (Cabana, Fase M)")
 	_checar(String(Mapa.carregar("reino_pedra").porta_em(Vector2i(58, 50)).get("mapa", "")) == "int_mina_pedra_1", "Pedra: mina profunda")
 	# portas com condição
 	var j := Jogador.novo("Teste", "fogo", rng)
 	j.nivel = 9
-	var tav := oz.porta_em(Vector2i(36, 39))
+	var tav := oz.porta_em(Vector2i(34, 39))
 	_checar(not AcoesInterior.porta_liberada(j, tav), "Taverna da Guilda fechada antes do nível 10")
 	j.nivel = 10
 	_checar(AcoesInterior.porta_liberada(j, tav), "e aberta no 10")

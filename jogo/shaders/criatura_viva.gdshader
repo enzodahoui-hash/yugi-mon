@@ -14,6 +14,8 @@ uniform float tam_pixel = 6.0;
 uniform float brilho : hint_range(0.0, 1.0) = 0.0;
 uniform vec4 cor_brilho : source_color = vec4(1.0, 0.8, 0.3, 1.0);
 uniform float espessura = 10.0;  // em pixels da textura (a arte tem 512 px)
+// Fase M (coleção em sombra): pinta a arte de uma cor só (a = força); o contorno usa o "brilho"
+uniform vec4 silhueta : source_color = vec4(0.0, 0.0, 0.0, 0.0);
 
 float ruido(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 
@@ -26,6 +28,7 @@ void fragment() {
 		float d = abs((UV.x + UV.y) * 0.5 - faixa);
 		c.rgb += vec3(1.0, 0.95, 0.7) * smoothstep(0.05, 0.0, d) * 0.45 * step(0.9, ruido(floor(UV * 64.0)) + 0.3);
 	}
+	c.rgb = mix(c.rgb, silhueta.rgb, silhueta.a);
 	// contorno do elemento: pixel transparente com vizinho opaco vira borda
 	if (brilho > 0.0 && texture(TEXTURE, UV).a < 0.5) {  // só nas bordas da arte (a sombra é polígono)
 		vec2 px = TEXTURE_PIXEL_SIZE * espessura;

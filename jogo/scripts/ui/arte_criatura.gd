@@ -99,6 +99,81 @@ func _process(dt: float) -> void:
 		_estrelas.queue_redraw()
 
 
+## Coleção em sombra (Fase M, acréscimo de 14/12): espécie que o jogador não tem aparece como silhueta.
+## NADA = arte completa; SOMBRA = escura com a borda clara; LENDARIA = escura com brilho dourado (lendárias e o
+## Grimórix nunca vistos); DOURADA = sombra dourada (o Cintilante que ainda não foi capturado).
+enum Sombra { NADA, SOMBRA, LENDARIA, DOURADA }
+var sombra := Sombra.NADA:
+	set(v):
+		sombra = v
+		_aplicar_sombra()
+
+
+func _aplicar_sombra() -> void:
+	_aplicar_giro()
+	var sm := material as ShaderMaterial
+	if sm == null:
+		return
+	match sombra:
+		Sombra.SOMBRA:
+			sm.set_shader_parameter("silhueta", Color(0.03, 0.03, 0.08, 1.0))
+			brilho = 0.35
+			cor_brilho = Color(0.55, 0.55, 0.75)
+		Sombra.LENDARIA:
+			sm.set_shader_parameter("silhueta", Color(0.03, 0.02, 0.06, 1.0))
+			brilho = 0.8
+			cor_brilho = Color(1.0, 0.82, 0.35)
+		Sombra.DOURADA:
+			sm.set_shader_parameter("silhueta", Color(0.55, 0.42, 0.12, 1.0))
+			brilho = 0.5
+			cor_brilho = Color(1.0, 0.9, 0.5)
+		_:
+			sm.set_shader_parameter("silhueta", Color(0, 0, 0, 0))
+			brilho = 0.0
+	_brilho_vis = brilho
+	sm.set_shader_parameter("brilho", brilho)
+	sm.set_shader_parameter("cor_brilho", cor_brilho)
+	queue_redraw()
+
+
+## Clarão curto que revela a arte (primeira captura).
+func revelar() -> void:
+	var tw := create_tween()
+	modulate = Color(3, 3, 3, 1)
+	sombra = Sombra.NADA
+	tw.tween_property(self, "modulate", Color.WHITE, 0.6)
+	brilhar()
+
+
+## Estado de uma espécie para o jogador: "capturada", "vista" ou "nunca" (jogador nulo = tudo revelado,
+## como nas galerias de teste).
+static func estado_especie(j: Jogador, id: String) -> String:
+	if j == null:
+		return "capturada"
+	var base := Progressao.especie_base(id)
+	if j.diario.especies_capturadas.has(id):
+		return "capturada"
+	for m in j.estabulo:
+		if m.especie_id == id:
+			return "capturada"
+	if id == base and j.diario.especies_capturadas.has(base):
+		return "capturada"
+	if j.diario.especies_vistas.has(id) or j.diario.especies_vistas.has(base):
+		return "vista"
+	return "nunca"
+
+
+## A sombra que cabe a cada estado.
+static func sombra_de(j: Jogador, id: String) -> int:
+	var est := estado_especie(j, id)
+	if est == "capturada":
+		return Sombra.NADA
+	var e: Dictionary = Dados.especies.get(id, {})
+	if est == "nunca" and (String(e.get("raridade", "")) in ["lendaria", "suprema"]):
+		return Sombra.LENDARIA
+	return Sombra.SOMBRA
+
+
 ## Mostra um indivíduo: espécie, arte fêmea e cor de Cintilante.
 func de_mistico(m: Mistico) -> void:
 	femea = m.sexo == "femea"

@@ -1,0 +1,1018 @@
+class_name CasaUI
+extends RefCounted
+## Tudo que a casa do jogador mostra no mundo (Fase M): o painel da casa, o Modo Decorar (M6), o armazém dos
+## baús (M4), a Loja de Móveis / Catálogo Arcano, a ampliação (M3), o companheiro andando pela casa e o diário
+## dele (M7) e os móveis de luxo. As regras ficam em core/casa.gd e core/companheiro.gd.
+
+var m  # o mundo (scripts/ui/mundo.gd)
+var painel: HBoxContainer
+var decorando := false
+var sel := -1             # índice do móvel selecionado em casa.moveis
+var novo := ""            # id do móvel do inventário que está sendo posto
+var cursor := Vector2i(-1, -1)
+var _aviso: Label
+var _barra: PanelContainer
+var _lista_inv: VBoxContainer
+var _cat := ""
+
+# companheiro andando pela casa
+var comp_pos := Vector2(-1, -1)
+var comp_alvo := Vector2i(-1, -1)
+var comp_caminho: Array[Vector2i] = []
+var comp_estado := "passear"
+var comp_tempo := 0.0
+var comp_balao := ""
+var comp_olha := 1.0
+var _comp_tex: Texture2D
+var _comp_uid := ""
+
+
+func _init(mundo) -> void:
+	m = mundo
+
+
+func montar() -> void:
+	painel = HBoxContainer.new()
+	painel.position = Vector2(14, 108)
+	painel.add_theme_constant_override("separation", 6)
+	painel.visible = false
+	_por_baixo_dos_modais(painel)
+	painel.add_child(Tema.botao("Decorar [F]", alternar_decorar))
+	painel.add_child(Tema.botao("Armazém", abrir_armazem))
+	painel.add_child(Tema.botao("Casa", abrir_ampliar))
+	painel.add_child(Tema.botao("Companheiro", abrir_companheiro))
+	_aviso = Tema.label("", 15, Tema.OURO, true)
+	_aviso.position = Vector2(400, 66)
+	_aviso.size = Vector2(480, 24)
+	_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_aviso.visible = false
+	_por_baixo_dos_modais(_aviso)
+
+
+## Os controles da casa ficam por baixo das telas abertas (armazém, loja, diálogos).
+func _por_baixo_dos_modais(n: Control) -> void:
+	m.add_child(n)
+	if m.camada_modal:
+		m.move_child(n, m.camada_modal.get_index())
+
+
+func na_casa() -> bool:
+	return m.mapa != null and Casa.eh_casa(m.mapa.id)
+
+
+## Chamado ao entrar num mapa: painel, montagem dos móveis e o que acontece ao chegar em casa.
+func ao_entrar() -> void:
+	if painel:
+		painel.visible = na_casa()
+	sair_decorar()
+	comp_pos = Vector2(-1, -1)
+	if not na_casa():
+		return
+	var j: Jogador = m.jogador
+	var agora := int(Time.get_unix_time_from_system())
+	if Casa.tem_bonus(j, "fonte_mana"):
+		j.curar_time()
+		m._toast("A Fonte de Mana curou o seu time.", Tema.BOM)
+	for t in Companheiro.chegar_em_casa(j, agora, m.rng):
+		m._toast(t, Tema.BOM)
+	if not Casa.estado(j).get("aviso_bau", false):
+		Casa.estado(j).aviso_bau = true
+		m.call_deferred("_dialogo", ["(Novidade: o baú da casa agora guarda itens, num armazém só para todos os baús.)",
+			"(O estábulo ganhou o Ninho do Estábulo: é nele que você troca o time.)"])
+
+
+func reaplicar() -> void:
+	Casa.aplicar_moveis(m.jogador, m.mapa)
+	m._montar_objetos()
+	m.mundo_cv.queue_redraw()
+
+
+# ================================================================ ações dos móveis
+
+func acao_movel(ac: Dictionary, c: Vector2i) -> void:
+	var d := Casa.movel(String(ac.id))
+	var j: Jogador = m.jogador
+	var agora := int(Time.get_unix_time_from_system())
+	if d.has("bonus") and String(d.bonus) != "":
+		_bonus(String(d.bonus), d)
+		return
+	if d.has("companheiro"):
+		var comp := Companheiro.atual(j)
+		var nome := comp.nome_exibido() if comp else "o seu companheiro"
+		match String(d.companheiro):
+			"comer":
+				var motivo := Companheiro.dar_fruta(j, agora)
+				m._toast(motivo if motivo != "" else "%s comeu a fruta, feliz!" % nome, Tema.TEXTO_SUAVE if motivo != "" else Tema.BOM)
+				if motivo == "":
+					comp_estado = "comer"
+					comp_tempo = 4.0
+					comp_balao = "♥"
+				m._autosalvar()
+			"brincar":
+				var mot := Companheiro.carinho(j, agora)
+				m._toast(mot if mot != "" else "Você brincou com %s. A amizade cresceu." % nome, Tema.TEXTO_SUAVE if mot != "" else Tema.BOM)
+				if mot == "":
+					comp_estado = "brincar"
+					comp_tempo = 4.0
+					comp_balao = "♪"
+				m._autosalvar()
+			_:
+				m._dialogo(["A %s de %s. Está arrumadinha." % [String(d.nome).to_lower(), nome]])
+		return
+	match String(d.get("acao", "")):
+		"cama":
+			j.curar_time()
+			m.salvar()
+			m._dialogo(["Você dorme profundamente. Seus Místicos recuperaram toda a energia.", "(Jogo salvo.)"])
+		"bau":
+			abrir_armazem()
+		"diario":
+			m.abrir_diario()
+		"estabulo":
+			m.abrir_estabulo()
+		"livros":
+			m._dialogo(["Livros sobre os sete reinos. Um deles tem uma página arrancada… justamente a que falava de quem criou os Místicos."])
+		"alquimia":
+			await m._acoes._alquimia()
+		"cartas":
+			m.abrir_mochila()
+		"horta":
+			horta(c)
+		"trofeus":
+			_trofeus()
+		"vitrine":
+			_vitrine()
+		"guarda_roupa":
+			if m.has_method("abrir_guarda_roupa"):
+				m.abrir_guarda_roupa()
+			else:
+				m._dialogo(["Suas roupas de aprendiz, bem dobradas.", "(Trajes: em breve.)"])
+		_:
+			m._dialogo(["%s." % String(d.nome)])
+
+
+func horta(c: Vector2i) -> void:
+	var r := Casa.colher(m.jogador, "%s/%d,%d" % [m.mapa.id, c.x, c.y], int(Time.get_unix_time_from_system()), m.rng)
+	if String(r.item) == "":
+		m._toast("A horta ainda está crescendo: volte em %d h %02d min." % [int(r.falta_s) / 3600, (int(r.falta_s) % 3600) / 60], Tema.TEXTO_SUAVE)
+	else:
+		m._toast("Você colheu 1 %s." % m._nome_item(String(r.item)), Tema.BOM)
+		m._autosalvar()
+
+
+func _trofeus() -> void:
+	var j: Jogador = m.jogador
+	var linhas: Array = ["Estante de troféus:"]
+	linhas.append("Insígnias: %d · Raids vencidas: %d · Vitórias: %d" % [j.insignias.size(), int(j.raid.get("vencidas", 0)), int(j.diario.get("vitorias", 0))])
+	for t in Casa.titulos(j):
+		linhas.append(t)
+	m._dialogo(["\n".join(linhas)])
+
+
+func _vitrine() -> void:
+	var j: Jogador = m.jogador
+	var raros: Array = []
+	for mi in j.estabulo:
+		if mi.cintilante or mi.raridade in ["lendaria", "suprema"]:
+			raros.append(mi.nome_exibido() + (" ✦" if mi.cintilante else ""))
+	m._dialogo(["Na vitrine: " + (", ".join(raros.slice(0, 8)) if not raros.is_empty() else "ainda vazia. Lendárias e Cintilantes aparecem aqui.")])
+
+
+func _bonus(b: String, d: Dictionary) -> void:
+	var j: Jogador = m.jogador
+	var agora := int(Time.get_unix_time_from_system())
+	match b:
+		"fonte_mana":
+			j.curar_time()
+			m._toast("A Fonte de Mana curou o seu time.", Tema.BOM)
+		"relogio_astral":
+			var fendas: Array = m._acoes.fendas_abertas()
+			var prontos := 0
+			for mid in Rastreio.MAPAS:
+				for t in Rastreio.mapa(mid).encontrar("@"):
+					if Colecao.totem_pronto(j, "%s/%d,%d" % [mid, t.x, t.y], agora):
+						prontos += 1
+			m._dialogo(["Relógio Astral: %d fenda(s) de raid aberta(s) agora." % fendas.size(),
+				"Totens prontos para girar nos 8 reinos: %d." % prontos])
+		"arvore_cristal":
+			if not Casa.usar_bonus_do_dia(j, b, agora):
+				m._toast("A Árvore de Cristal já deu o fragmento de hoje.", Tema.TEXTO_SUAVE)
+				return
+			var time := j.time()
+			if time.is_empty():
+				return
+			var alvo: Mistico = time[m.rng.randi_range(0, time.size() - 1)]
+			var frag := Progressao.chave_fragmento(alvo.especie_id)
+			j.inventario.adicionar(frag, 1)
+			m._toast("A Árvore de Cristal deu 1 fragmento de %s." % alvo.nome_exibido(), Tema.BOM)
+			m._autosalvar()
+		"altar_elemental":
+			m._dialogo(["Altar Elemental: hoje o elemento é %s. Místicos desse elemento ganham +10%% de XP." % Dados.nome_elemento(Casa.elemento_do_dia(agora))])
+		"telescopio_dourado":
+			var id := especie_rara_do_dia(agora)
+			var zs := Rastreio.zonas_da_especie(id, j.nivel)
+			var onde := "%s, %s" % [zs[0].reino, zs[0].zona] if not zs.is_empty() else "em lugar nenhum por enquanto"
+			m._dialogo(["Telescópio Dourado: a espécie rara do dia é %s. Aparece em %s." % [String(Dados.especies[id].nome), onde]])
+		_:
+			m._dialogo(["%s. %s" % [String(d.nome), String(d.get("bonus_texto", ""))]])
+
+
+static func especie_rara_do_dia(agora: int) -> String:
+	var raras: Array = []
+	for id in Dados.especies:
+		var e: Dictionary = Dados.especies[id]
+		if String(e.raridade) == "rara" and e.get("na_natureza", true) != false and String(e.get("classe", "")) != "lutador":
+			raras.append(id)
+	raras.sort()
+	return raras[Casa.dia(agora) % raras.size()] if not raras.is_empty() else "brasalim"
+
+
+# ================================================================ Modo Decorar (M6)
+
+func alternar_decorar() -> void:
+	if decorando:
+		sair_decorar()
+	elif na_casa() and not m.bloqueado:
+		decorando = true
+		sel = -1
+		novo = ""
+		_montar_barra()
+		_aviso.visible = true
+		_avisar("Clique num móvel para pegar; clique no chão para soltar. R gira · Del guarda · Esc sai")
+
+
+func sair_decorar() -> void:
+	decorando = false
+	sel = -1
+	novo = ""
+	if _barra:
+		_barra.queue_free()
+		_barra = null
+	if _aviso:
+		_aviso.visible = false
+	if m.mundo_cv:
+		m.mundo_cv.queue_redraw()
+
+
+func _avisar(t: String, cor := Tema.OURO) -> void:
+	_aviso.text = t
+	_aviso.add_theme_color_override("font_color", cor)
+
+
+func _montar_barra() -> void:
+	_barra = PanelContainer.new()
+	_barra.position = Vector2(14, 162)
+	_barra.custom_minimum_size = Vector2(300, 0)
+	_barra.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.94), 12, Tema.OURO, 2, 10))
+	_por_baixo_dos_modais(_barra)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	_barra.add_child(v)
+	v.add_child(Tema.label("Móveis guardados", 18, Tema.OURO, true))
+	var info := Casa.info_nivel(Casa.nivel(m.jogador))
+	v.add_child(Tema.label("Colocados: %d/%d · Baús: %d/%d" % [Casa.total_colocados(m.jogador), int(info.get("moveis", 0)),
+		Casa.baus_colocados(m.jogador), int(info.get("baus", 0))], 13, Tema.TEXTO_SUAVE))
+	var ob := OptionButton.new()
+	ob.add_item("Todas as categorias")
+	for c in Casa.catalogo().categorias:
+		ob.add_item(String(c[1]))
+	ob.item_selected.connect(func(i): _cat = "" if i == 0 else String(Casa.catalogo().categorias[i - 1][0]); _atualizar_inv())
+	v.add_child(ob)
+	var sc := ScrollContainer.new()
+	sc.custom_minimum_size = Vector2(290, 320)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(sc)
+	_lista_inv = VBoxContainer.new()
+	_lista_inv.custom_minimum_size = Vector2(276, 0)
+	sc.add_child(_lista_inv)
+	v.add_child(Tema.botao("Sair do Decorar [F]", sair_decorar))
+	_atualizar_inv()
+
+
+func _atualizar_inv() -> void:
+	if _lista_inv == null:
+		return
+	for n in _lista_inv.get_children():
+		n.queue_free()
+	var inv: Dictionary = Casa.estado(m.jogador).inventario_moveis
+	if inv.is_empty():
+		_lista_inv.add_child(Tema.label("Nada guardado. Compre na Loja de Móveis (Cidade de Ozne) ou guarde um móvel com Del.", 13, Tema.TEXTO_SUAVE))
+		(_lista_inv.get_child(0) as Label).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		(_lista_inv.get_child(0) as Label).custom_minimum_size = Vector2(270, 0)
+		return
+	for id in inv:
+		var d := Casa.movel(String(id))
+		if _cat != "" and String(d.get("categoria", "")) != _cat:
+			continue
+		var mid := String(id)
+		var b := Tema.botao("%s  ×%d" % [d.get("nome", id), int(inv[id])], func(): _pegar_novo(mid))
+		b.custom_minimum_size = Vector2(270, 34)
+		b.toggle_mode = true
+		b.button_pressed = novo == mid
+		_lista_inv.add_child(b)
+
+
+func _pegar_novo(id: String) -> void:
+	novo = id
+	sel = -1
+	_avisar("Clique no chão para pôr: %s" % Casa.movel(id).get("nome", id))
+	_atualizar_inv()
+
+
+## Entrada do mouse e do teclado no Modo Decorar. Retorna true se consumiu o evento.
+func entrada(ev: InputEvent) -> bool:
+	if not decorando:
+		if ev is InputEventKey and ev.pressed and not ev.echo and ev.physical_keycode == KEY_F and na_casa() and not m.bloqueado:
+			alternar_decorar()
+			return true
+		return false
+	if ev is InputEventMouseMotion:
+		cursor = Vector2i(((ev.position + m.camera) / m.T).floor())
+		m.mundo_cv.queue_redraw()
+		return false
+	if ev is InputEventKey and ev.pressed and not ev.echo:
+		match ev.physical_keycode:
+			KEY_F, KEY_ESCAPE:
+				sair_decorar()
+				return true
+			KEY_R:
+				if sel >= 0:
+					Casa.girar(m.jogador, sel)
+					reaplicar()
+				return true
+			KEY_DELETE, KEY_BACKSPACE:
+				if sel >= 0:
+					var mot := Casa.guardar(m.jogador, sel)
+					if mot != "":
+						_avisar(mot, Tema.RUIM)
+					else:
+						sel = -1
+						reaplicar()
+						_atualizar_inv()
+						_avisar("Guardado no inventário de móveis.")
+				return true
+	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+		var c := Vector2i(((ev.position + Vector2(m.camera)) / float(m.T)).floor())
+		clicar(c)
+		return true
+	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_RIGHT:
+		sel = -1
+		novo = ""
+		_atualizar_inv()
+		m.mundo_cv.queue_redraw()
+		return true
+	return false
+
+
+## Clique numa célula: pega um móvel, solta o selecionado ou põe o novo.
+func clicar(c: Vector2i) -> String:
+	var j: Jogador = m.jogador
+	var mot := ""
+	if novo != "":
+		mot = Casa.colocar(j, m.mapa.id, novo, c.x, c.y)
+		if mot == "":
+			if int(Casa.estado(j).inventario_moveis.get(novo, 0)) <= 0:
+				novo = ""
+			Companheiro.conferir_lar(j)
+			reaplicar()
+			_atualizar_inv()
+			_avisar("Pronto! (clique com o botão direito para soltar a seleção)")
+		else:
+			_avisar(mot, Tema.RUIM)
+		return mot
+	if sel >= 0:
+		var mv: Dictionary = Casa.estado(j).moveis[sel]
+		if Vector2i(int(mv.x), int(mv.y)) == c:
+			sel = -1
+			return ""
+		mot = Casa.mover(j, sel, c.x, c.y)
+		if mot == "":
+			sel = -1
+			reaplicar()
+			_avisar("Móvel no lugar novo.")
+		else:
+			_avisar(mot, Tema.RUIM)
+		return mot
+	var idx := movel_em(c)
+	if idx >= 0:
+		sel = idx
+		_avisar("Pegou: %s. Clique no destino · R gira · Del guarda" % Casa.movel(String(Casa.estado(j).moveis[idx].id)).get("nome", ""))
+	m.mundo_cv.queue_redraw()
+	return ""
+
+
+func movel_em(c: Vector2i) -> int:
+	var cs := Casa.estado(m.jogador)
+	var achou := -1
+	for i in Casa.moveis_em(m.jogador, m.mapa.id):
+		var mv: Dictionary = cs.moveis[i]
+		var w := int(Casa.movel(String(mv.id)).get("w", 1))
+		if c.y == int(mv.y) and c.x >= int(mv.x) and c.x < int(mv.x) + w:
+			if achou < 0 or not Casa.movel(String(mv.id)).get("chao", false):
+				achou = i
+	return achou
+
+
+## M5 Galeria dos Lendários: cada vitrine mostra uma lendária, suprema ou cintilante do jogador.
+func expostos() -> Array:
+	var r: Array = []
+	for mi in m.jogador.estabulo:
+		if mi.raridade in ["lendaria", "suprema"] or mi.cintilante:
+			r.append(mi)
+	r.sort_custom(func(a, b): return int(a.raridade in ["lendaria", "suprema"]) > int(b.raridade in ["lendaria", "suprema"]))
+	return r
+
+
+var _cache_tex := {}
+
+
+## Arte da criatura reduzida para o tamanho do mapa (evita o quadro branco de uma textura de 512 px desenhada pequena).
+func _tex_criatura(especie_id: String) -> Texture2D:
+	if not _cache_tex.has(especie_id):
+		var caminho := "res://arte/criaturas/%s.png" % especie_id
+		var t: Texture2D = null
+		if ResourceLoader.exists(caminho):
+			var img: Image = (load(caminho) as Texture2D).get_image()
+			if img:
+				if img.is_compressed():
+					img.decompress()
+				img.resize(96, 96, Image.INTERPOLATE_LANCZOS)
+				t = ImageTexture.create_from_image(img)
+		_cache_tex[especie_id] = t
+	return _cache_tex[especie_id]
+
+
+func _desenhar_galeria(c: Control) -> void:
+	if m.mapa.id != "casa_mansao_galeria":
+		return
+	var lista := expostos()
+	var k := 0
+	var cs := Casa.estado(m.jogador)
+	for i in Casa.moveis_em(m.jogador, m.mapa.id):
+		if String(Casa.movel(String(cs.moveis[i].id)).get("acao", "")) != "vitrine" or k >= lista.size():
+			continue
+		var mi: Mistico = lista[k]
+		k += 1
+		var tex := _tex_criatura(mi.especie_id)
+		if tex == null:
+			continue
+		var w := int(Casa.movel(String(cs.moveis[i].id)).get("w", 1))
+		var T: float = m.T
+		var centro: Vector2 = Vector2(int(cs.moveis[i].x) + w / 2.0, int(cs.moveis[i].y) - 0.55) * T - m.camera
+		var tam := Vector2(46, 46) + Vector2.ONE * sin(m._t * 2.0 + k) * 1.5
+		c.draw_circle(centro + Vector2(0, 6), 26, Color(1, 0.9, 0.5, 0.12) if not mi.cintilante else Color(0.6, 0.9, 1, 0.18))
+		c.draw_texture_rect(tex, Rect2(centro - tam / 2.0, tam), false)
+
+
+## Grade do chão, o móvel selecionado e o fantasma do que vai ser posto.
+func desenhar(c: Control) -> void:
+	if na_casa():
+		_desenhar_galeria(c)
+	if not decorando or not na_casa():
+		return
+	var T: float = m.T
+	var b := Casa.base(m.mapa.id)
+	for y in b.altura:
+		for x in b.largura:
+			if b.tile(Vector2i(x, y)) == ".":
+				c.draw_rect(Rect2(Vector2(x, y) * T - m.camera, Vector2(T, T)), Color(1, 1, 1, 0.08), false, 1.0)
+	var cs := Casa.estado(m.jogador)
+	if sel >= 0 and sel < cs.moveis.size():
+		var mv: Dictionary = cs.moveis[sel]
+		var w := int(Casa.movel(String(mv.id)).get("w", 1))
+		c.draw_rect(Rect2(Vector2(int(mv.x), int(mv.y)) * T - m.camera, Vector2(w * T, T)), Color(Tema.OURO, 0.35))
+		c.draw_rect(Rect2(Vector2(int(mv.x), int(mv.y)) * T - m.camera, Vector2(w * T, T)), Tema.OURO, false, 3.0)
+	var id := novo if novo != "" else (String(cs.moveis[sel].id) if sel >= 0 and sel < cs.moveis.size() else "")
+	if id != "" and b.dentro(cursor):
+		var ok := Casa.pode_colocar(m.jogador, m.mapa.id, id, cursor.x, cursor.y, sel if novo == "" else -1) == ""
+		var w2 := int(Casa.movel(id).get("w", 1))
+		var r: Rect2 = Rect2(Vector2(cursor) * T - m.camera, Vector2(w2 * T, T))
+		c.draw_rect(r, Color(0.3, 1, 0.4, 0.3) if ok else Color(1, 0.2, 0.2, 0.3))
+		var tex: Texture2D = m._textura(String(Casa.movel(id).sprite))
+		if tex:
+			var tam: Vector2 = Vector2(tex.get_size()) * float(m.ESC)
+			c.draw_texture_rect(tex, Rect2(Vector2(r.position.x + r.size.x / 2.0 - tam.x / 2.0, r.end.y - tam.y), tam), false, Color(1, 1, 1, 0.55))
+
+
+# ================================================================ armazém (M4)
+
+func abrir_armazem() -> void:
+	if m.bloqueado:
+		return
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var fundo := ColorRect.new()
+	fundo.color = Color(Tema.FUNDO, 0.96)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.add_child(fundo)
+	raiz.set_meta("filtro", "")
+	m._abrir_modal(raiz)
+	_montar_armazem(raiz)
+
+
+const FILTROS_ARMAZEM := [["", "Tudo"], ["selos", "Selos"], ["cura", "Poções"], ["frutas", "Frutas"], ["materiais", "Materiais"],
+	["evolucao", "Evolução"], ["outros", "Outros"]]
+
+
+func _filtro_item(item: String, f: String) -> bool:
+	if f == "":
+		return true
+	var cat := Colecao.categoria(item)
+	if f in ["selos", "cura", "frutas"]:
+		return cat == f
+	if f == "materiais":
+		return Casa.eh_material(item) and not item.begins_with("pedra_") and not item.begins_with("frag_")
+	if f == "evolucao":
+		return item.begins_with("pedra_") or item.begins_with("frag_")
+	return cat == "" and not Casa.eh_material(item)
+
+
+func _montar_armazem(raiz: Control) -> void:
+	for n in raiz.get_children():
+		if n.has_meta("arm"):
+			n.queue_free()
+	var j: Jogador = m.jogador
+	var f := String(raiz.get_meta("filtro", ""))
+	var topo := VBoxContainer.new()
+	topo.set_meta("arm", true)
+	topo.position = Vector2(24, 12)
+	raiz.add_child(topo)
+	topo.add_child(Tema.label("Armazém da casa", 30, Tema.OURO, true))
+	topo.add_child(Tema.label("Todos os baús abrem o mesmo estoque: %d / %d itens. Clique move 1; Shift+clique move tudo." % [Casa.itens_no_bau(j), Casa.capacidade(j)], 15, Tema.TEXTO_SUAVE))
+	var hf := HBoxContainer.new()
+	hf.add_theme_constant_override("separation", 6)
+	topo.add_child(hf)
+	for par in FILTROS_ARMAZEM:
+		var b := Button.new()
+		b.text = par[1]
+		b.toggle_mode = true
+		b.button_pressed = f == par[0]
+		var chave: String = par[0]
+		b.pressed.connect(func(): raiz.set_meta("filtro", chave); _montar_armazem(raiz))
+		hf.add_child(b)
+	hf.add_child(Tema.botao("Guardar materiais", func():
+		var n := Casa.guardar_materiais(j)
+		m._toast("%d materiais guardados." % n, Tema.BOM)
+		_montar_armazem(raiz)))
+	for lado in 2:
+		var col := VBoxContainer.new()
+		col.set_meta("arm", true)
+		col.position = Vector2(24 + lado * 620, 140)
+		raiz.add_child(col)
+		col.add_child(Tema.label("Mochila  →" if lado == 0 else "←  Baú", 20, Tema.OURO, true))
+		var sc := ScrollContainer.new()
+		sc.custom_minimum_size = Vector2(600, 500)
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		col.add_child(sc)
+		var lista := VBoxContainer.new()
+		lista.custom_minimum_size = Vector2(586, 0)
+		sc.add_child(lista)
+		var fonte: Dictionary = j.inventario.itens if lado == 0 else Casa.estado(j).bau
+		var ids: Array = fonte.keys()
+		ids.sort()
+		for item in ids:
+			if int(fonte[item]) <= 0 or not _filtro_item(String(item), f):
+				continue
+			var it := String(item)
+			var b := Button.new()
+			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+			b.text = "%s  ×%d" % [m._nome_item(it), int(fonte[item])]
+			b.custom_minimum_size = Vector2(580, 32)
+			var esq := lado == 0
+			b.pressed.connect(func():
+				var tudo := Input.is_key_pressed(KEY_SHIFT)
+				var q := 0
+				if esq:
+					q = Casa.guardar_item(j, it, j.inventario.quantidade(it) if tudo else 1)
+					if q == 0:
+						m._toast("O armazém está cheio. Ponha mais baús (Loja de Móveis).", Tema.RUIM)
+				else:
+					q = Casa.retirar_item(j, it, int(Casa.estado(j).bau.get(it, 0)) if tudo else 1)
+					if q == 0:
+						m._toast("A mochila está cheia.", Tema.RUIM)
+				_montar_armazem(raiz))
+			lista.add_child(b)
+
+
+# ================================================================ Loja de Móveis / Catálogo Arcano
+
+func abrir_loja(titulo := "Loja de Móveis") -> void:
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var fundo := ColorRect.new()
+	fundo.color = Color(Tema.FUNDO, 0.96)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.add_child(fundo)
+	raiz.set_meta("cat", "camas")
+	raiz.set_meta("titulo", titulo)
+	m._abrir_modal(raiz)
+	_montar_loja(raiz)
+
+
+func _montar_loja(raiz: Control) -> void:
+	for n in raiz.get_children():
+		if n.has_meta("lj"):
+			n.queue_free()
+	var j: Jogador = m.jogador
+	var cat := String(raiz.get_meta("cat"))
+	var topo := VBoxContainer.new()
+	topo.set_meta("lj", true)
+	topo.position = Vector2(24, 12)
+	raiz.add_child(topo)
+	topo.add_child(Tema.label(String(raiz.get_meta("titulo")), 30, Tema.OURO, true))
+	topo.add_child(Tema.label("Aço Negro: %d · O que você nunca teve aparece em sombra. Vender devolve 50%%." % j.inventario.aco_negro, 15, Tema.TEXTO_SUAVE))
+	var hc := GridContainer.new()
+	hc.columns = 7
+	hc.add_theme_constant_override("h_separation", 6)
+	hc.add_theme_constant_override("v_separation", 6)
+	topo.add_child(hc)
+	for par in Casa.catalogo().categorias:
+		var b := Button.new()
+		b.text = String(par[1])
+		b.toggle_mode = true
+		b.button_pressed = cat == String(par[0])
+		var chave := String(par[0])
+		b.pressed.connect(func(): raiz.set_meta("cat", chave); _montar_loja(raiz))
+		hc.add_child(b)
+	var sc := ScrollContainer.new()
+	sc.set_meta("lj", true)
+	sc.position = Vector2(24, 196)
+	sc.size = Vector2(1232, 446)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	raiz.add_child(sc)
+	var grade := GridContainer.new()
+	grade.columns = 4
+	grade.add_theme_constant_override("h_separation", 8)
+	grade.add_theme_constant_override("v_separation", 8)
+	sc.add_child(grade)
+	var ids: Array = []
+	for id in Casa.catalogo().moveis:
+		if String(Casa.movel(id).categoria) == cat:
+			ids.append(id)
+	ids.sort_custom(func(a, b): return int(Casa.movel(a).preco) < int(Casa.movel(b).preco))
+	for id in ids:
+		grade.add_child(_cartao_movel(raiz, String(id)))
+
+
+func _cartao_movel(raiz: Control, id: String) -> Control:
+	var j: Jogador = m.jogador
+	var d := Casa.movel(id)
+	var conhece := Casa.conhece(j, id)
+	var p := PanelContainer.new()
+	p.custom_minimum_size = Vector2(298, 150)
+	p.add_theme_stylebox_override("panel", Tema.caixa(Color(0.08, 0.06, 0.16), 10, Tema.BORDA, 2, 8))
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 8)
+	p.add_child(h)
+	var img := TextureRect.new()
+	img.custom_minimum_size = Vector2(84, 84)
+	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	img.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	img.texture = m._textura(String(d.sprite))
+	if not conhece:
+		img.modulate = Color(0.05, 0.04, 0.1)  # sombra: ainda não teve
+	h.add_child(img)
+	var v := VBoxContainer.new()
+	h.add_child(v)
+	var nome := Tema.label(String(d.nome), 15, Tema.OURO if conhece else Tema.TEXTO_SUAVE, true)
+	nome.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nome.custom_minimum_size = Vector2(190, 0)
+	v.add_child(nome)
+	var extra := "%d Aço" % int(d.preco)
+	if d.has("bau"):
+		extra += " · +%d itens" % int(d.bau)
+	if d.has("bonus_texto"):
+		extra += "\n" + String(d.bonus_texto)
+	var tem := int(Casa.estado(j).inventario_moveis.get(id, 0))
+	if tem > 0:
+		extra += "\nGuardado: %d" % tem
+	var l := Tema.label(extra, 12, Tema.TEXTO_SUAVE)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(190, 0)
+	v.add_child(l)
+	var hb := HBoxContainer.new()
+	v.add_child(hb)
+	var comprar := Tema.botao("Comprar", func():
+		var mot := Casa.comprar(j, id)
+		m._toast(mot if mot != "" else "Comprou: %s (Decorar [F] em casa)." % d.nome, Tema.RUIM if mot != "" else Tema.BOM)
+		m._autosalvar()
+		_montar_loja(raiz))
+	comprar.disabled = j.inventario.aco_negro < int(d.preco)
+	hb.add_child(comprar)
+	if tem > 0:
+		hb.add_child(Tema.botao("Vender (%d)" % Casa.preco_venda(id), func():
+			Casa.vender(j, id)
+			m._autosalvar()
+			_montar_loja(raiz)))
+	return p
+
+
+# ================================================================ ampliar (M3)
+
+func abrir_ampliar() -> void:
+	if m.bloqueado:
+		return
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var fundo := ColorRect.new()
+	fundo.color = Color(Tema.FUNDO, 0.96)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.add_child(fundo)
+	m._abrir_modal(raiz)
+	_montar_ampliar(raiz)
+
+
+## As 5 casas lado a lado: a sua em cores, as seguintes em sombra com o requisito (acréscimo de 14/12).
+func _montar_ampliar(raiz: Control) -> void:
+	for n in raiz.get_children():
+		if n.has_meta("amp"):
+			n.queue_free()
+	var j: Jogador = m.jogador
+	var nv := Casa.nivel(j)
+	var v := VBoxContainer.new()
+	v.set_meta("amp", true)
+	v.position = Vector2(24, 14)
+	v.add_theme_constant_override("separation", 8)
+	raiz.add_child(v)
+	v.add_child(Tema.label("Casa: %s" % Casa.info_nivel(nv).nome, 30, Tema.OURO, true))
+	var sub := "Ao ampliar, os móveis que você pôs vão para o inventário de móveis; a casa nova já vem com o básico. Aço Negro: %d" % j.inventario.aco_negro
+	var titulos := Casa.titulos(j)
+	if not titulos.is_empty():
+		sub += "\nTítulos: " + ", ".join(titulos)
+	v.add_child(Tema.label(sub, 15, Tema.TEXTO_SUAVE))
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 10)
+	v.add_child(h)
+	for d in Casa.dados().niveis:
+		var n := int(d.nivel)
+		var p := PanelContainer.new()
+		p.custom_minimum_size = Vector2(238, 520)
+		p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL_2 if n == nv else Tema.PAINEL, 12, Tema.OURO if n == nv else Tema.BORDA, 2, 10))
+		h.add_child(p)
+		var c := VBoxContainer.new()
+		c.add_theme_constant_override("separation", 6)
+		p.add_child(c)
+		var img := TextureRect.new()
+		img.custom_minimum_size = Vector2(216, 220)
+		img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		img.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		img.texture = m._textura(String(d.sprite))
+		if n > nv:
+			img.modulate = Color(0.06, 0.05, 0.12)  # sombra da casa que ainda não é sua
+		c.add_child(img)
+		c.add_child(Tema.label("%d. %s" % [n, d.nome] if n <= nv + 1 else "%d. ???" % n, 20, Tema.OURO if n <= nv else Tema.TEXTO, true))
+		var info := "%d baús · %d móveis" % [int(d.baus), int(d.moveis)]
+		if n > nv:
+			info = "Mago nível %d\n%d Aço Negro\n" % [int(d.nivel_mago), int(d.custo)] + info
+		var li := Tema.label(info, 14, Tema.TEXTO_SUAVE)
+		c.add_child(li)
+		var lb := Tema.label(String(d.libera), 13, Tema.TEXTO)
+		lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		lb.custom_minimum_size = Vector2(216, 0)
+		c.add_child(lb)
+		if n == nv:
+			c.add_child(Tema.label("(a sua casa)", 14, Tema.BOM))
+		elif n == nv + 1:
+			var mot := Casa.pode_ampliar(j)
+			var b := Tema.botao("Ampliar", func(): _ampliar(raiz))
+			b.disabled = mot != ""
+			c.add_child(b)
+			if mot != "":
+				var lm := Tema.label(mot, 13, Tema.RUIM)
+				lm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				lm.custom_minimum_size = Vector2(216, 0)
+				c.add_child(lm)
+
+
+func _ampliar(raiz: Control) -> void:
+	var j: Jogador = m.jogador
+	if not Casa.ampliar(j):
+		return
+	if Casa.nivel(j) == 2 and not j.missoes.has("m_lar"):
+		Missoes.iniciar(j, "m_lar")
+		Companheiro.conferir_lar(j)
+	m._fechar_modal(raiz)
+	m.salvar()
+	m._toast("A casa virou %s!" % Casa.info_nivel(Casa.nivel(j)).nome, Tema.OURO)
+	var info := Casa.info_nivel(Casa.nivel(j))
+	var dentro := Casa.base(String(info.mapa))
+	m._entrar_mapa(String(info.mapa), dentro.chegada)
+	m._atualizar_hud()
+
+
+# ================================================================ companheiro (M7)
+
+func abrir_companheiro() -> void:
+	if m.bloqueado:
+		return
+	var j: Jogador = m.jogador
+	var atual := Companheiro.atual(j)
+	var ops: Array = []
+	if atual:
+		ops.append({"texto": "Diário de %s" % atual.nome_exibido(), "sub": "Amizade %d/10 (%s)" % [Companheiro.nivel(j, atual.uid), Companheiro.nome_nivel(Companheiro.nivel(j, atual.uid))]})
+	ops.append({"texto": "Escolher companheiro", "sub": "Do time ou do estábulo. A amizade de cada Místico fica guardada nele."})
+	var i: int = await m._acoes.menu("Companheiro", "O companheiro mora em casa: anda pelos cômodos, dorme, come e ajuda na casa conforme o elemento. Dê 1 fruta e 1 carinho por dia (comedouro e bola).", ops)
+	if i < 0:
+		return
+	if atual and i == 0:
+		abrir_diario_companheiro()
+		return
+	await _escolher_companheiro()
+
+
+func _escolher_companheiro() -> void:
+	var j: Jogador = m.jogador
+	var lista: Array = j.estabulo.duplicate()
+	lista.sort_custom(func(a, b): return Companheiro.pontos(j, a.uid) > Companheiro.pontos(j, b.uid) or (Companheiro.pontos(j, a.uid) == Companheiro.pontos(j, b.uid) and a.nivel > b.nivel))
+	lista = lista.slice(0, 10)
+	var ops: Array = []
+	for mi in lista:
+		ops.append({"texto": "%s  (Nv %d)" % [mi.nome_exibido(), mi.nivel], "sub": "Amizade %d/10 · %s" % [Companheiro.nivel(j, mi.uid), " / ".join(mi.elementos.map(func(e): return Dados.nome_elemento(e)))]})
+	var i: int = await m._acoes.menu("Quem vem morar em casa?", "Os 10 com mais amizade e nível.", ops)
+	if i < 0:
+		return
+	Companheiro.escolher(j, lista[i])
+	comp_pos = Vector2(-1, -1)
+	m._toast("%s agora mora com você!" % lista[i].nome_exibido(), Tema.BOM)
+	m._autosalvar()
+
+
+func abrir_diario_companheiro() -> void:
+	var j: Jogador = m.jogador
+	var mi := Companheiro.atual(j)
+	if mi == null:
+		return
+	var d := Companheiro.diario(j, mi.uid)
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var fundo := ColorRect.new()
+	fundo.color = Color(Tema.FUNDO, 0.96)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.add_child(fundo)
+	var arte := ArteCriatura.new()
+	arte.especie_id = mi.especie_id
+	arte.position = Vector2(60, 90)
+	arte.size = Vector2(320, 320)
+	raiz.add_child(arte)
+	var v := VBoxContainer.new()
+	v.position = Vector2(420, 30)
+	v.custom_minimum_size = Vector2(800, 0)
+	v.add_theme_constant_override("separation", 6)
+	raiz.add_child(v)
+	var nv := Companheiro.nivel(j, mi.uid)
+	v.add_child(Tema.label("Diário de %s" % mi.nome_exibido(), 32, Tema.OURO, true))
+	v.add_child(Tema.label("Amizade %d/10 · %s · %d pontos" % [nv, Companheiro.nome_nivel(nv), Companheiro.pontos(j, mi.uid)], 18, Tema.TEXTO))
+	var barra := ProgressBar.new()
+	barra.custom_minimum_size = Vector2(700, 14)
+	barra.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	barra.max_value = 1000
+	barra.value = Companheiro.pontos(j, mi.uid)
+	barra.show_percentage = false
+	v.add_child(barra)
+	var dias := int((Time.get_unix_time_from_system() - float(d.get("inicio", 0))) / 86400.0)
+	var golpe := "—"
+	var maior := 0
+	for g in mi.estatisticas.get("golpes", {}):
+		if int(mi.estatisticas.golpes[g]) > maior:
+			maior = int(mi.estatisticas.golpes[g])
+			golpe = String(g)
+	for linha in ["Dias juntos: %d" % dias, "Batalhas juntos: %d · vitórias: %d" % [int(d.batalhas), int(d.vitorias)],
+			"Capturas em que ajudou: %d" % int(d.capturas), "Golpe mais usado: %s" % golpe,
+			"Maior dano: %d" % int(mi.estatisticas.get("maior_dano", d.get("maior_dano", 0))),
+			"Reinos visitados juntos: %d" % (d.reinos as Dictionary).size()]:
+		v.add_child(Tema.label(linha, 16, Tema.TEXTO))
+	var tarefa: Array = Companheiro.TAREFAS.get(mi.elementos[0], Companheiro.TAREFAS.neutro)
+	v.add_child(Tema.label("Em casa, %s %s." % [mi.nome_exibido(), tarefa[0]], 15, Tema.TEXTO_SUAVE))
+	var benef := ["3: traz 1 fruta da horta por dia", "5: deixa 1 item comum na porta por dia", "7: +5% de XP para ele", "10: título Inseparável e anda atrás de você no mapa"]
+	var lb := Tema.label("Presentes da amizade: " + " · ".join(benef), 13, Tema.TEXTO_SUAVE)
+	lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lb.custom_minimum_size = Vector2(780, 0)
+	v.add_child(lb)
+	v.add_child(Tema.label("Marcos:", 18, Tema.OURO, true))
+	for mc in (d.marcos as Array).slice(-8):
+		v.add_child(Tema.label("• %s  (%s)" % [mc.texto, mc.data], 14, Tema.TEXTO))
+	m._abrir_modal(raiz)
+
+
+# ---------------------------------------------------------------- companheiro andando pela casa
+
+func atualizar_companheiro(dt: float) -> void:
+	if not na_casa():
+		return
+	var mi := Companheiro.atual(m.jogador)
+	if mi == null:
+		comp_pos = Vector2(-1, -1)
+		return
+	if _comp_uid != mi.uid or _comp_tex == null:
+		_comp_uid = mi.uid
+		_comp_tex = _tex_criatura(mi.especie_id)
+		comp_pos = Vector2(-1, -1)
+	if comp_pos.x < 0:
+		var ch: Vector2i = m.mapa.chegada if m.mapa.chegada != Vector2i(-1, -1) else m.pos
+		comp_pos = Vector2(_livre_perto(ch + Vector2i(1, -1)))
+		comp_estado = "passear"
+		comp_tempo = 2.0
+	# anda pelo caminho, sem atravessar móveis
+	if not comp_caminho.is_empty():
+		var alvo := Vector2(comp_caminho[0])
+		var dirv := alvo - comp_pos
+		var passo := dt * 2.4
+		if dirv.length() <= passo:
+			comp_pos = alvo
+			comp_caminho.remove_at(0)
+		else:
+			comp_pos += dirv.normalized() * passo
+			if absf(dirv.x) > 0.01:
+				comp_olha = signf(dirv.x)
+		return
+	comp_tempo -= dt
+	if comp_tempo > 0.0:
+		return
+	_novo_estado(mi)
+
+
+func _novo_estado(mi: Mistico) -> void:
+	var perto: bool = Vector2(m.pos).distance_to(comp_pos) < 3.0
+	var r: float = m.rng.randf()
+	var estados := ["passear", "dormir", "comer", "brincar", "janela", "tarefa"]
+	comp_estado = "seguir" if perto and r < 0.3 else estados[m.rng.randi_range(0, estados.size() - 1)]
+	comp_tempo = m.rng.randf_range(6.0, 15.0)
+	comp_balao = ""
+	var alvo := Vector2i(-1, -1)
+	match comp_estado:
+		"seguir":
+			alvo = m.pos + Vector2i(1, 0)
+			comp_tempo = 3.0
+		"dormir":
+			alvo = _movel_com("cama")
+			comp_balao = "Zz"
+		"comer":
+			alvo = _movel_com("comer")
+			comp_balao = "♥"
+		"brincar":
+			alvo = _movel_com("brincar")
+			comp_balao = "♪"
+		"janela":
+			alvo = Vector2i(m.rng.randi_range(2, m.mapa.largura - 3), 0)
+			comp_balao = "…"
+		"tarefa":
+			var t: Array = Companheiro.TAREFAS.get(mi.elementos[0], Companheiro.TAREFAS.neutro)
+			comp_balao = String(t[1])
+			alvo = _movel_com("")
+		_:
+			alvo = Vector2i(m.rng.randi_range(1, m.mapa.largura - 2), m.rng.randi_range(3, m.mapa.altura - 2))
+	if alvo == Vector2i(-1, -1):
+		alvo = Vector2i(m.rng.randi_range(1, m.mapa.largura - 2), m.rng.randi_range(3, m.mapa.altura - 2))
+	alvo = _livre_perto(alvo)
+	var de := Vector2i(comp_pos.round())
+	comp_caminho = m.mapa.caminho(de, alvo) if alvo != de else []
+
+
+## Célula livre perto de um móvel com essa função de companheiro ("" = qualquer móvel).
+func _movel_com(tipo: String) -> Vector2i:
+	var cs := Casa.estado(m.jogador)
+	var opcoes: Array[Vector2i] = []
+	var pref: Array[Vector2i] = []
+	var mi := Companheiro.atual(m.jogador)
+	for i in Casa.moveis_em(m.jogador, m.mapa.id):
+		var d := Casa.movel(String(cs.moveis[i].id))
+		if tipo != "" and String(d.get("companheiro", "")) != tipo:
+			continue
+		var c := Vector2i(int(cs.moveis[i].x), int(cs.moveis[i].y) + 1)
+		opcoes.append(c)
+		if mi and Companheiro.prefere(mi, d):
+			pref.append(c)
+	var lista := pref if not pref.is_empty() else opcoes
+	return lista[m.rng.randi_range(0, lista.size() - 1)] if not lista.is_empty() else Vector2i(-1, -1)
+
+
+func _livre_perto(c: Vector2i) -> Vector2i:
+	for raio in 6:
+		for dy in range(-raio, raio + 1):
+			for dx in range(-raio, raio + 1):
+				var n := c + Vector2i(dx, dy)
+				if m.mapa.passavel(n) and m.mapa.tile(n) != "E" and n != m.pos:
+					return n
+	return m.pos
+
+
+func desenhar_companheiro(c: Control) -> void:
+	if comp_pos.x < 0 or _comp_tex == null or not na_casa():
+		return
+	var T: float = m.T
+	var andando := not comp_caminho.is_empty()
+	var pulo: float = absf(sin(m._t * 9.0)) * 5.0 if andando else sin(m._t * 2.0) * 1.5
+	var dormindo := comp_estado == "dormir" and comp_caminho.is_empty()
+	var tam := Vector2(40, 40) * (Vector2(1.08, 0.9) if dormindo else Vector2.ONE)
+	var base: Vector2 = comp_pos * T + Vector2(T / 2.0, T * 0.92) - m.camera
+	c.draw_circle(base + Vector2(0, -2), 14, Color(0, 0, 0, 0.25))
+	var r := Rect2(base - Vector2(tam.x / 2.0, tam.y + pulo), tam)
+	if comp_olha < 0:
+		r = Rect2(Vector2(r.end.x, r.position.y), Vector2(-r.size.x, r.size.y))
+	c.draw_texture_rect(_comp_tex, r, false)
+	if comp_balao != "" and comp_caminho.is_empty():
+		var p: Vector2 = base + Vector2(14, -tam.y - 14 + sin(m._t * 3.0) * 2)
+		c.draw_circle(p, 13, Color(1, 1, 1, 0.92))
+		c.draw_string(m.get_theme_default_font(), p + Vector2(-9, 5), comp_balao, HORIZONTAL_ALIGNMENT_CENTER, 18, 13, Color(0.2, 0.1, 0.3))

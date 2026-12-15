@@ -151,9 +151,9 @@ func _initialize() -> void:
 	assert(not porta.is_empty(), "porta da casa não encontrada")
 	await cena._atravessar(porta)
 	for i in 20: await process_frame
-	assert(cena.mapa.id == "casa_jogador", "não entrou na casa")
+	assert(cena.mapa.id == "casa_jogador_1", "não entrou na casa (Cabana, Fase M)")
 	await _print("mundo_casa")
-	var saida: Dictionary = cena.mapa.porta_em(Vector2i(6, 8))
+	var saida: Dictionary = cena.mapa.porta_em(Vector2i(5, 8))
 	assert(not saida.is_empty(), "saída da casa não encontrada")
 	await cena._atravessar(saida)
 	for i in 20: await process_frame

@@ -186,7 +186,7 @@ caminho_v(45, 40, 41)                          # casa do jogador
 caminho_v(55, 39, 41)                          # torre
 caminho_h(40, 56, 62)                          # biblioteca
 caminho_v(57, 40, 41)
-caminho_v(36, 40, 45, 2)                       # guilda -> estrada oeste
+caminho_v(35, 40, 45, 1)                       # guilda -> estrada oeste (M3: a guilda foi 2 tiles para oeste)
 caminho_v(33, 44, 45)                          # casa oeste
 caminho_h(53, 35, 49)                          # santuário -> estrada sul
 caminho_h(57, 52, 63)                          # arena -> estrada sul
@@ -201,8 +201,11 @@ def predio(x, y, w, h, c, portas):
         put(px_, py_, {"H": "D", "M": "m", "C": "d", "E": "x", "1": "2", "3": "4"}.get(c, c.lower()))
 
 
-predio(33, 37, 8, 3, "G", [(36, 39), (37, 39)])   # Salão da Guilda
-for p in [(36, 39), (37, 39)]:
+# M3: terreno reservado para a casa do jogador crescer até a Mansão Arcana (11x11, colunas 39-49, linhas 29-39);
+# o jogo marca a casa do nível atual por cima (Casa.aplicar_exterior)
+area(39, 29, 49, 39, ".")
+predio(31, 37, 8, 3, "G", [(34, 39), (35, 39)])   # Salão da Guilda
+for p in [(34, 39), (35, 39)]:
     put(*p, "u")
 predio(43, 38, 4, 2, "H", [(45, 39)])             # sua casa
 predio(54, 37, 3, 2, "M", [(55, 38)])             # Torre de Ozne
@@ -238,7 +241,7 @@ for y in range(56, 62):
 area(31, 57, 36, 60, ",")
 put(37, 58, ".")                                  # portãozinho
 # árvores e cercas vivas emoldurando a cidade
-for p in [(30, 48), (30, 51), (65, 50), (68, 52), (68, 58), (44, 61), (56, 61), (66, 61), (31, 38), (42, 36), (58, 35)]:
+for p in [(30, 48), (30, 51), (65, 50), (68, 52), (68, 58), (44, 61), (56, 61), (66, 61), (58, 35)]:  # M3: sem árvores no terreno da casa e na guilda
     put(*p, "T" if (p[0] + p[1]) % 3 else "Y")
 for x in range(64, 69):
     put(x, 47, "h", so_em=".")
@@ -407,7 +410,15 @@ for y in range(26, 31):
 
 # Fase K1: totens rúnicos ao lado das trilhas (letra '@')
 from totens_mapa import colocar_totens
+for _y in range(29, 40):          # o terreno da casa (M3) fica fora do sorteio dos totens
+    for _x in range(39, 50):
+        if g[_y][_x] == ".":
+            g[_y][_x] = "R"
 colocar_totens(g, 12, 4242, chao=".,", trilha="=:g")
+for _y in range(29, 40):
+    for _x in range(39, 50):
+        if g[_y][_x] == "R":
+            g[_y][_x] = "."
 LEGENDA["@"] = "Totem Rúnico (coleta: gira a cada 3 min)"
 
 grade = ["".join(l) for l in g]
@@ -425,7 +436,7 @@ mapa = {
     "zonas": ZONAS,
     "placas": {k(p): t for p, t in PLACAS.items()},
     "npcs": {k(p): n for p, n in NPCS.items()},
-    "portas": {"45,39": {"mapa": "casa_jogador", "x": 6, "y": 7}},
+    "portas": {"45,39": {"mapa": "casa_jogador_1", "x": 5, "y": 7}},  # M3: o jogo troca pela casa do nível atual (Casa.aplicar_exterior)
     "loja": {"pocao": 10, "super_pocao": 50, "reviver": 100, "selo_cobre": 8, "selo_prata": 45, "selo_ouro": 120, "cristal_reaprender": {"essencia": 8}},
     "falas_portas": {
         "u": ["O Salão da Guilda dos Magos. Um selo na porta diz: \"Apenas Iniciados e acima.\"", "(Alcance o nível 10 de mago para entrar. Em breve.)"],

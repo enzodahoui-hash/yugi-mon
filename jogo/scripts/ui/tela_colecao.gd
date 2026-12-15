@@ -317,9 +317,9 @@ func _montar_especies(tem: Dictionary) -> void:
 		a.position = Vector2(60, 4)
 		a.size = Vector2(120, 100)
 		a.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		if not tem.has(id):
-			a.modulate = Color(0.0, 0.0, 0.02, 0.85)  # sombra
 		c.add_child(a)
+		if not tem.has(id):
+			a.sombra = ArteCriatura.sombra_de(jogador, id) if ArteCriatura.estado_especie(jogador, id) != "capturada" else ArteCriatura.Sombra.SOMBRA
 		var n := Tema.label("#%d  %s" % [TelaBestiario.ordem_bestiario().find(id) + 1, nome], 15, Tema.TEXTO if tem.has(id) else Tema.TEXTO_SUAVE, tem.has(id))
 		n.position = Vector2(6, 108)
 		c.add_child(n)

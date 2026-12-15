@@ -1,0 +1,140 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_casa.py (Fases M3 a M5). Custos em Aço Negro; 'baus' = quantos baús cabem; 'moveis' = quantos móveis colocados.",
+ "niveis": [
+  {
+   "nivel": 1,
+   "nome": "Cabana",
+   "nivel_mago": 1,
+   "custo": 0,
+   "baus": 1,
+   "moveis": 10,
+   "libera": "Cama, 1 baú e a mesa do diário.",
+   "mapa": "casa_jogador_1",
+   "comodos": [
+    "casa_jogador_1"
+   ],
+   "sprite": "casa_jogador_1",
+   "porta": [
+    45,
+    39
+   ],
+   "regiao": [
+    43,
+    38,
+    4,
+    2
+   ]
+  },
+  {
+   "nivel": 2,
+   "nome": "Casinha",
+   "nivel_mago": 10,
+   "custo": 1500,
+   "baus": 2,
+   "moveis": 16,
+   "libera": "Sala e quarto, +1 baú, lugar para mais móveis.",
+   "mapa": "casa_jogador_2",
+   "comodos": [
+    "casa_jogador_2"
+   ],
+   "sprite": "casa_jogador_2",
+   "porta": [
+    45,
+    39
+   ],
+   "regiao": [
+    42,
+    38,
+    6,
+    2
+   ]
+  },
+  {
+   "nivel": 3,
+   "nome": "Casa",
+   "nivel_mago": 20,
+   "custo": 5000,
+   "baus": 4,
+   "moveis": 26,
+   "libera": "Cozinha e horta de frutas de captura, +2 baús, vitrine de Místicos.",
+   "mapa": "casa_jogador_3",
+   "comodos": [
+    "casa_jogador_3"
+   ],
+   "sprite": "casa_jogador_3",
+   "porta": [
+    45,
+    39
+   ],
+   "regiao": [
+    42,
+    38,
+    7,
+    2
+   ]
+  },
+  {
+   "nivel": 4,
+   "nome": "Sobrado",
+   "nivel_mago": 35,
+   "custo": 15000,
+   "baus": 6,
+   "moveis": 36,
+   "libera": "Oficina com bancada de alquimia, sala de troféus, +2 baús.",
+   "mapa": "casa_jogador_4",
+   "comodos": [
+    "casa_jogador_4"
+   ],
+   "sprite": "casa_jogador_4",
+   "porta": [
+    45,
+    39
+   ],
+   "regiao": [
+    42,
+    38,
+    7,
+    2
+   ]
+  },
+  {
+   "nivel": 5,
+   "nome": "Mansão Arcana",
+   "nivel_mago": 50,
+   "custo": 40000,
+   "baus": 12,
+   "moveis": 120,
+   "libera": "7 cômodos: Grande Salão, quarto, biblioteca da torre, Galeria dos Lendários, Cofre (8 baús), estufa e sala do companheiro.",
+   "mapa": "casa_jogador_5",
+   "comodos": [
+    "casa_jogador_5",
+    "casa_mansao_quarto",
+    "casa_mansao_galeria",
+    "casa_mansao_companheiro",
+    "casa_mansao_cofre",
+    "casa_mansao_estufa",
+    "casa_mansao_biblioteca"
+   ],
+   "sprite": "casa_jogador_5",
+   "porta": [
+    44,
+    39
+   ],
+   "regiao": [
+    39,
+    38,
+    11,
+    2
+   ]
+  }
+ ],
+ "terreno": [
+  39,
+  29,
+  49,
+  39
+ ],
+ "bau_inicial": "bau_madeira",
+ "cofre_baus": 8,
+ "baus_por_comodo_mansao": 1
+}
