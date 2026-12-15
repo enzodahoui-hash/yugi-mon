@@ -673,7 +673,7 @@ func _calcular(atac: Mistico, alvo: Mistico, g: Dictionary, variar := true) -> D
 	var el: String = g.elemento
 	var m := Dados.multiplicador(el, alvo.elementos)
 	if g.get("melhor_elemento", false):  # assume o elemento mais forte contra o alvo
-		for e in Dados.elementos:
+		for e in Dados.ELEMENTOS_REINO:
 			if e != "neutro" and Dados.multiplicador(e, alvo.elementos) > m:
 				m = Dados.multiplicador(e, alvo.elementos)
 				el = e
@@ -992,10 +992,13 @@ func usar_carta() -> void:
 		"debuff_atk":
 			inimigo.buffs.debuff_atk = {"turnos": c.turnos, "valor": c.valor}
 			_emitir("Carta %s: %s enfraqueceu!" % [c.nome, inimigo.nome], "bom")
-		"cura":
+		"cura", "oleo":
 			var v := roundi(a.hp_max * c.valor)
 			a.hp = mini(a.hp_max, a.hp + v)
 			_emitir("Carta %s: %s recuperou %d HP." % [c.nome, a.nome, v], "bom")
+			if c.efeito == "oleo" and "metal" in a.elementos:  # Fase L3: Óleo Arcano também blinda o Metal
+				a.buffs.buff_def = {"turnos": int(c.turnos), "valor": float(c.valor_def)}
+				_emitir("%s ficou mais resistente!" % a.nome, "bom")
 		"reforco":
 			var reserva: Array = []
 			for i in time.size():
@@ -1009,7 +1012,7 @@ func usar_carta() -> void:
 				_aplicar_golpe(r, inimigo, Dados.golpes[r.golpes[0]], true, c.valor)
 		"fusao":
 			var melhor := "fogo"
-			for e in Dados.elementos:
+			for e in Dados.ELEMENTOS_REINO:
 				if e != "neutro" and Dados.multiplicador(e, inimigo.elementos) > Dados.multiplicador(melhor, inimigo.elementos):
 					melhor = e
 			a.buffs.fusao = {"turnos": c.turnos, "valor": 0, "elemento": melhor}
@@ -1041,7 +1044,7 @@ func _comprar() -> void:
 func chance_captura(selo_id: String) -> float:
 	if guiada:
 		return 1.0
-	var base: float = Dados.config_cartas.captura_base[inimigo.raridade]
+	var base: float = Dados.config_cartas.captura_base[inimigo.raridade] * Captura.mult_estagio(inimigo.especie_id)
 	return minf(0.95, base * Dados.config_cartas.selos[selo_id].multiplicador)
 
 

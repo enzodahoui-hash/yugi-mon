@@ -1218,6 +1218,77 @@
    "precisao": 0.85,
    "texto": "Só a cada 2 turnos; ignora escudo e DEF aumentada; precisão 85%."
   },
+  "rebite": {
+   "nome": "Rebite",
+   "elemento": "metal",
+   "poder": 38,
+   "faixa": "basico",
+   "tipo": "corpo",
+   "rapido": true,
+   "texto": "Rápido: nunca erra e você age primeiro no turno seguinte."
+  },
+  "engrenagem_giratoria": {
+   "nome": "Engrenagem Giratória",
+   "elemento": "metal",
+   "poder": 44,
+   "faixa": "basico",
+   "tipo": "projetil",
+   "critico": 0.2,
+   "texto": "20% de crítico."
+  },
+  "laser_runa": {
+   "nome": "Laser de Runa",
+   "elemento": "metal",
+   "poder": 58,
+   "faixa": "medio",
+   "tipo": "raio",
+   "estado": {
+    "id": "atordoado",
+    "chance": 0.15,
+    "turnos": 9,
+    "valor": 1
+   },
+   "texto": "15% de chance de atordoar."
+  },
+  "martelo_vapor": {
+   "nome": "Martelo de Vapor",
+   "elemento": "metal",
+   "poder": 62,
+   "faixa": "medio",
+   "tipo": "corpo",
+   "buff": {
+    "alvo": "inimigo",
+    "stat": "debuff_def",
+    "valor": 0.2,
+    "turnos": 2
+   },
+   "texto": "−20% DEF do alvo por 2 turnos."
+  },
+  "blindagem": {
+   "nome": "Blindagem",
+   "elemento": "metal",
+   "poder": 0,
+   "faixa": "medio",
+   "tipo": "buff",
+   "buffs": [
+    {
+     "alvo": "si",
+     "stat": "buff_def",
+     "valor": 0.5,
+     "turnos": 3
+    }
+   ],
+   "texto": "Placas de runa cobrem o corpo: DEF +50% por 3 turnos."
+  },
+  "sobrecarga": {
+   "nome": "Sobrecarga",
+   "elemento": "metal",
+   "poder": 105,
+   "faixa": "forte",
+   "tipo": "corpo",
+   "recuo": 0.3,
+   "texto": "Solta toda a energia de uma vez; recuo: você perde 30% do dano."
+  },
   "investida": {
    "nome": "Investida",
    "elemento": "neutro",
@@ -3817,6 +3888,114 @@
    "mana_gratis": true,
    "texto": "As 7 cartas giram e viram um feitiço no elemento mais forte contra o alvo; nesse turno, as cartas do time não gastam mana.",
    "animacao": "As sete cartas giram em volta do Grimórix e se fundem num feitiço da cor do elemento mais forte."
+  },
+  "martelo_primordial": {
+   "faixa": "lendario",
+   "exclusivo": true,
+   "recarga": 3,
+   "lendario": true,
+   "nome": "Martelo Primordial",
+   "elemento": "metal",
+   "poder": 115,
+   "tipo": "corpo",
+   "dono": "forjarca",
+   "anim": "varre",
+   "estados": [
+    {
+     "id": "queimadura",
+     "chance": 1.0,
+     "turnos": 3,
+     "valor": 0.08
+    }
+   ],
+   "ignora_escudo": true,
+   "texto": "Ignora escudo e DEF aumentada; queima o alvo (8% do HP máximo por turno, 3 turnos).",
+   "animacao": "A fornalha do peito explode em brasas; um martelo de metal incandescente desce sobre o alvo."
+  },
+  "reflexo_absoluto": {
+   "faixa": "lendario",
+   "exclusivo": true,
+   "recarga": 3,
+   "lendario": true,
+   "nome": "Reflexo Absoluto",
+   "elemento": "metal",
+   "poder": 100,
+   "tipo": "raio",
+   "dono": "espelhion",
+   "anim": "ceu",
+   "efeito_proprio": [
+    {
+     "id": "reflexo",
+     "turnos": 3,
+     "valor": 0.5
+    }
+   ],
+   "texto": "Raio de luz espelhada; o Espelhion fica com Reflexo (devolve 50% do dano) por 3 turnos.",
+   "animacao": "As asas de espelho se abrem e refletem o céu; um raio prateado corta a arena."
+  },
+  "prisao_ferro": {
+   "faixa": "lendario",
+   "exclusivo": true,
+   "recarga": 3,
+   "lendario": true,
+   "nome": "Prisão de Ferro",
+   "elemento": "metal",
+   "poder": 105,
+   "tipo": "area",
+   "dono": "grilhorn",
+   "anim": "chao",
+   "area": true,
+   "estados": [
+    {
+     "id": "enraizado",
+     "chance": 1.0,
+     "turnos": 3,
+     "valor": 0.0
+    },
+    {
+     "id": "lento",
+     "chance": 1.0,
+     "turnos": 3,
+     "valor": 0.5
+    }
+   ],
+   "texto": "Atinge todos os inimigos: presos por correntes (não trocam nem fogem) e lentos (−50% de velocidade) por 3 turnos.",
+   "animacao": "Correntes de ferro saem do chão e se fecham em volta de cada inimigo."
+  },
+  "teia_peconhenta": {
+   "faixa": "lendario",
+   "exclusivo": true,
+   "recarga": 3,
+   "lendario": true,
+   "nome": "Teia Peçonhenta dos Sete Reinos",
+   "elemento": "pantano",
+   "poder": 85,
+   "tipo": "area",
+   "dono": "teiarca",
+   "anim": "varre",
+   "area": true,
+   "estados": [
+    {
+     "id": "enraizado",
+     "chance": 1.0,
+     "turnos": 3,
+     "valor": 0.0
+    },
+    {
+     "id": "lento",
+     "chance": 1.0,
+     "turnos": 3,
+     "valor": 0.5
+    },
+    {
+     "id": "veneno",
+     "chance": 1.0,
+     "turnos": 4,
+     "valor": 0.08
+    }
+   ],
+   "texto": "Atinge todos os inimigos: presos na teia por 3 turnos (não trocam nem fogem, velocidade −50%) e envenenados por 4 turnos (8% do HP máximo por rodada).",
+   "animacao": "Os seis olhos acendem; a Teiarca ergue as patas e tece no ar uma teia dourada gigante que cai sobre todo o lado inimigo; os fios ficam roxos e pingam veneno."
   },
   "dupla_fornalha_rolante": {
    "nome": "Fornalha Rolante",
@@ -22186,6 +22365,1818 @@
     32,
     "corte_horizonte"
    ]
+  ],
+  "latinho": [
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    5,
+    "engrenagem_giratoria"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "laser_runa"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    16,
+    "martelo_vapor"
+   ],
+   [
+    19,
+    "blindagem"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "sobrecarga"
+   ]
+  ],
+  "mastiferio": [
+   [
+    1,
+    "engrenagem_giratoria"
+   ],
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    3,
+    "troca_rapida"
+   ],
+   [
+    5,
+    "olhar_firme"
+   ],
+   [
+    6,
+    "golpe_duplo"
+   ],
+   [
+    7,
+    "laser_runa"
+   ],
+   [
+    12,
+    "contragolpe"
+   ],
+   [
+    12,
+    "martelo_vapor"
+   ],
+   [
+    15,
+    "blindagem"
+   ],
+   [
+    15,
+    "grito_de_guerra"
+   ],
+   [
+    18,
+    "proteger"
+   ],
+   [
+    22,
+    "colisao_total"
+   ],
+   [
+    23,
+    "sobrecarga"
+   ]
+  ],
+  "zumbolt": [
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    5,
+    "engrenagem_giratoria"
+   ],
+   [
+    7,
+    "semente_bala"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "feixe_esporos"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "laser_runa"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    16,
+    "martelo_vapor"
+   ],
+   [
+    19,
+    "blindagem"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    22,
+    "raiz_sugadora"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "sobrecarga"
+   ],
+   [
+    30,
+    "chuva_petalas"
+   ],
+   [
+    34,
+    "tronco_desabado"
+   ]
+  ],
+  "besouraco": [
+   [
+    1,
+    "engrenagem_giratoria"
+   ],
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    3,
+    "semente_bala"
+   ],
+   [
+    3,
+    "troca_rapida"
+   ],
+   [
+    5,
+    "feixe_esporos"
+   ],
+   [
+    5,
+    "olhar_firme"
+   ],
+   [
+    6,
+    "golpe_duplo"
+   ],
+   [
+    7,
+    "laser_runa"
+   ],
+   [
+    12,
+    "contragolpe"
+   ],
+   [
+    12,
+    "martelo_vapor"
+   ],
+   [
+    15,
+    "blindagem"
+   ],
+   [
+    15,
+    "grito_de_guerra"
+   ],
+   [
+    18,
+    "proteger"
+   ],
+   [
+    18,
+    "raiz_sugadora"
+   ],
+   [
+    22,
+    "colisao_total"
+   ],
+   [
+    23,
+    "sobrecarga"
+   ],
+   [
+    26,
+    "chuva_petalas"
+   ],
+   [
+    30,
+    "tronco_desabado"
+   ]
+  ],
+  "elmito": [
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    5,
+    "engrenagem_giratoria"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "laser_runa"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    16,
+    "martelo_vapor"
+   ],
+   [
+    19,
+    "blindagem"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "sobrecarga"
+   ]
+  ],
+  "armadurao": [
+   [
+    1,
+    "engrenagem_giratoria"
+   ],
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    3,
+    "troca_rapida"
+   ],
+   [
+    5,
+    "olhar_firme"
+   ],
+   [
+    6,
+    "golpe_duplo"
+   ],
+   [
+    7,
+    "laser_runa"
+   ],
+   [
+    12,
+    "contragolpe"
+   ],
+   [
+    12,
+    "martelo_vapor"
+   ],
+   [
+    15,
+    "blindagem"
+   ],
+   [
+    15,
+    "grito_de_guerra"
+   ],
+   [
+    18,
+    "proteger"
+   ],
+   [
+    22,
+    "colisao_total"
+   ],
+   [
+    23,
+    "sobrecarga"
+   ]
+  ],
+  "caldeirim": [
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    5,
+    "engrenagem_giratoria"
+   ],
+   [
+    7,
+    "brasa_arremessada"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "chama_viva"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "laser_runa"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    16,
+    "martelo_vapor"
+   ],
+   [
+    19,
+    "blindagem"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    22,
+    "fornalha_sedenta"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "sobrecarga"
+   ],
+   [
+    30,
+    "chuva_cinzas"
+   ],
+   [
+    34,
+    "cometa_rubro"
+   ]
+  ],
+  "locomotouro": [
+   [
+    1,
+    "engrenagem_giratoria"
+   ],
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    3,
+    "brasa_arremessada"
+   ],
+   [
+    3,
+    "troca_rapida"
+   ],
+   [
+    5,
+    "chama_viva"
+   ],
+   [
+    5,
+    "olhar_firme"
+   ],
+   [
+    6,
+    "golpe_duplo"
+   ],
+   [
+    7,
+    "laser_runa"
+   ],
+   [
+    12,
+    "contragolpe"
+   ],
+   [
+    12,
+    "martelo_vapor"
+   ],
+   [
+    15,
+    "blindagem"
+   ],
+   [
+    15,
+    "grito_de_guerra"
+   ],
+   [
+    18,
+    "fornalha_sedenta"
+   ],
+   [
+    18,
+    "proteger"
+   ],
+   [
+    22,
+    "colisao_total"
+   ],
+   [
+    23,
+    "sobrecarga"
+   ],
+   [
+    26,
+    "chuva_cinzas"
+   ],
+   [
+    30,
+    "cometa_rubro"
+   ]
+  ],
+  "escafim": [
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    5,
+    "engrenagem_giratoria"
+   ],
+   [
+    7,
+    "bolha_saltitante"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "jato_marinho"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "laser_runa"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    16,
+    "martelo_vapor"
+   ],
+   [
+    19,
+    "blindagem"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    22,
+    "fonte_sedenta"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "sobrecarga"
+   ],
+   [
+    30,
+    "chuva_perolas"
+   ],
+   [
+    34,
+    "martelo_onda"
+   ]
+  ],
+  "escafandrao": [
+   [
+    1,
+    "engrenagem_giratoria"
+   ],
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    3,
+    "bolha_saltitante"
+   ],
+   [
+    3,
+    "troca_rapida"
+   ],
+   [
+    5,
+    "jato_marinho"
+   ],
+   [
+    5,
+    "olhar_firme"
+   ],
+   [
+    6,
+    "golpe_duplo"
+   ],
+   [
+    7,
+    "laser_runa"
+   ],
+   [
+    12,
+    "contragolpe"
+   ],
+   [
+    12,
+    "martelo_vapor"
+   ],
+   [
+    15,
+    "blindagem"
+   ],
+   [
+    15,
+    "grito_de_guerra"
+   ],
+   [
+    18,
+    "fonte_sedenta"
+   ],
+   [
+    18,
+    "proteger"
+   ],
+   [
+    22,
+    "colisao_total"
+   ],
+   [
+    23,
+    "sobrecarga"
+   ],
+   [
+    26,
+    "chuva_perolas"
+   ],
+   [
+    30,
+    "martelo_onda"
+   ]
+  ],
+  "helicim": [
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    5,
+    "engrenagem_giratoria"
+   ],
+   [
+    7,
+    "bala_ar"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "corrente_ofuscante"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "laser_runa"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    16,
+    "martelo_vapor"
+   ],
+   [
+    19,
+    "blindagem"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    22,
+    "sopro_ladrao"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "sobrecarga"
+   ],
+   [
+    30,
+    "lamina_vento"
+   ],
+   [
+    34,
+    "mergulho_celeste"
+   ]
+  ],
+  "girocondor": [
+   [
+    1,
+    "engrenagem_giratoria"
+   ],
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    3,
+    "bala_ar"
+   ],
+   [
+    3,
+    "troca_rapida"
+   ],
+   [
+    5,
+    "corrente_ofuscante"
+   ],
+   [
+    5,
+    "olhar_firme"
+   ],
+   [
+    6,
+    "golpe_duplo"
+   ],
+   [
+    7,
+    "laser_runa"
+   ],
+   [
+    12,
+    "contragolpe"
+   ],
+   [
+    12,
+    "martelo_vapor"
+   ],
+   [
+    15,
+    "blindagem"
+   ],
+   [
+    15,
+    "grito_de_guerra"
+   ],
+   [
+    18,
+    "proteger"
+   ],
+   [
+    18,
+    "sopro_ladrao"
+   ],
+   [
+    22,
+    "colisao_total"
+   ],
+   [
+    23,
+    "sobrecarga"
+   ],
+   [
+    26,
+    "lamina_vento"
+   ],
+   [
+    30,
+    "mergulho_celeste"
+   ]
+  ],
+  "patinox": [
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    5,
+    "engrenagem_giratoria"
+   ],
+   [
+    7,
+    "bola_neve"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    9,
+    "sopro_gelido"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "laser_runa"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    16,
+    "martelo_vapor"
+   ],
+   [
+    19,
+    "blindagem"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    22,
+    "cristal_sedento"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "sobrecarga"
+   ],
+   [
+    30,
+    "nevasca_afiada"
+   ],
+   [
+    34,
+    "iceberg_desabado"
+   ]
+  ],
+  "glaciatanque": [
+   [
+    1,
+    "engrenagem_giratoria"
+   ],
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    3,
+    "bola_neve"
+   ],
+   [
+    3,
+    "troca_rapida"
+   ],
+   [
+    5,
+    "olhar_firme"
+   ],
+   [
+    5,
+    "sopro_gelido"
+   ],
+   [
+    6,
+    "golpe_duplo"
+   ],
+   [
+    7,
+    "laser_runa"
+   ],
+   [
+    12,
+    "contragolpe"
+   ],
+   [
+    12,
+    "martelo_vapor"
+   ],
+   [
+    15,
+    "blindagem"
+   ],
+   [
+    15,
+    "grito_de_guerra"
+   ],
+   [
+    18,
+    "cristal_sedento"
+   ],
+   [
+    18,
+    "proteger"
+   ],
+   [
+    22,
+    "colisao_total"
+   ],
+   [
+    23,
+    "sobrecarga"
+   ],
+   [
+    26,
+    "nevasca_afiada"
+   ],
+   [
+    30,
+    "iceberg_desabado"
+   ]
+  ],
+  "ferrugim": [
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    5,
+    "engrenagem_giratoria"
+   ],
+   [
+    7,
+    "bolota_lama"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "lama_toxica"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "laser_runa"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    16,
+    "martelo_vapor"
+   ],
+   [
+    19,
+    "blindagem"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    22,
+    "sanguessuga"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "sobrecarga"
+   ],
+   [
+    30,
+    "chuva_acida"
+   ],
+   [
+    34,
+    "desabamento_mangue"
+   ]
+  ],
+  "caracolosso": [
+   [
+    1,
+    "engrenagem_giratoria"
+   ],
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    3,
+    "bolota_lama"
+   ],
+   [
+    3,
+    "troca_rapida"
+   ],
+   [
+    5,
+    "lama_toxica"
+   ],
+   [
+    5,
+    "olhar_firme"
+   ],
+   [
+    6,
+    "golpe_duplo"
+   ],
+   [
+    7,
+    "laser_runa"
+   ],
+   [
+    12,
+    "contragolpe"
+   ],
+   [
+    12,
+    "martelo_vapor"
+   ],
+   [
+    15,
+    "blindagem"
+   ],
+   [
+    15,
+    "grito_de_guerra"
+   ],
+   [
+    18,
+    "proteger"
+   ],
+   [
+    18,
+    "sanguessuga"
+   ],
+   [
+    22,
+    "colisao_total"
+   ],
+   [
+    23,
+    "sobrecarga"
+   ],
+   [
+    26,
+    "chuva_acida"
+   ],
+   [
+    30,
+    "desabamento_mangue"
+   ]
+  ],
+  "brocalim": [
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    5,
+    "engrenagem_giratoria"
+   ],
+   [
+    7,
+    "pedra_lancada"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "feixe_quartzo"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "laser_runa"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    16,
+    "martelo_vapor"
+   ],
+   [
+    19,
+    "blindagem"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    22,
+    "geodo_faminto"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "sobrecarga"
+   ],
+   [
+    30,
+    "avalanche"
+   ],
+   [
+    34,
+    "ariete_rocha"
+   ]
+  ],
+  "escavatoupa": [
+   [
+    1,
+    "engrenagem_giratoria"
+   ],
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    3,
+    "pedra_lancada"
+   ],
+   [
+    3,
+    "troca_rapida"
+   ],
+   [
+    5,
+    "feixe_quartzo"
+   ],
+   [
+    5,
+    "olhar_firme"
+   ],
+   [
+    6,
+    "golpe_duplo"
+   ],
+   [
+    7,
+    "laser_runa"
+   ],
+   [
+    12,
+    "contragolpe"
+   ],
+   [
+    12,
+    "martelo_vapor"
+   ],
+   [
+    15,
+    "blindagem"
+   ],
+   [
+    15,
+    "grito_de_guerra"
+   ],
+   [
+    18,
+    "geodo_faminto"
+   ],
+   [
+    18,
+    "proteger"
+   ],
+   [
+    22,
+    "colisao_total"
+   ],
+   [
+    23,
+    "sobrecarga"
+   ],
+   [
+    26,
+    "avalanche"
+   ],
+   [
+    30,
+    "ariete_rocha"
+   ]
+  ],
+  "orbitom": [
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    5,
+    "engrenagem_giratoria"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "laser_runa"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    16,
+    "martelo_vapor"
+   ],
+   [
+    19,
+    "blindagem"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "sobrecarga"
+   ]
+  ],
+  "arcatron": [
+   [
+    1,
+    "engrenagem_giratoria"
+   ],
+   [
+    1,
+    "investida"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    3,
+    "troca_rapida"
+   ],
+   [
+    5,
+    "olhar_firme"
+   ],
+   [
+    6,
+    "golpe_duplo"
+   ],
+   [
+    7,
+    "laser_runa"
+   ],
+   [
+    12,
+    "contragolpe"
+   ],
+   [
+    12,
+    "martelo_vapor"
+   ],
+   [
+    15,
+    "blindagem"
+   ],
+   [
+    15,
+    "grito_de_guerra"
+   ],
+   [
+    18,
+    "proteger"
+   ],
+   [
+    22,
+    "colisao_total"
+   ],
+   [
+    23,
+    "sobrecarga"
+   ]
+  ],
+  "forjarca": [
+   [
+    1,
+    "laser_runa"
+   ],
+   [
+    1,
+    "martelo_primordial"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    5,
+    "engrenagem_giratoria"
+   ],
+   [
+    7,
+    "brasa_arremessada"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "chama_viva"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    16,
+    "martelo_vapor"
+   ],
+   [
+    19,
+    "blindagem"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    22,
+    "fornalha_sedenta"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "sobrecarga"
+   ],
+   [
+    30,
+    "chuva_cinzas"
+   ],
+   [
+    34,
+    "cometa_rubro"
+   ]
+  ],
+  "espelhion": [
+   [
+    1,
+    "laser_runa"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    1,
+    "reflexo_absoluto"
+   ],
+   [
+    5,
+    "engrenagem_giratoria"
+   ],
+   [
+    7,
+    "bala_ar"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "corrente_ofuscante"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    16,
+    "martelo_vapor"
+   ],
+   [
+    19,
+    "blindagem"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    22,
+    "sopro_ladrao"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "sobrecarga"
+   ],
+   [
+    30,
+    "lamina_vento"
+   ],
+   [
+    34,
+    "mergulho_celeste"
+   ]
+  ],
+  "grilhorn": [
+   [
+    1,
+    "laser_runa"
+   ],
+   [
+    1,
+    "prisao_ferro"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    5,
+    "engrenagem_giratoria"
+   ],
+   [
+    7,
+    "bolota_lama"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "lama_toxica"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    16,
+    "martelo_vapor"
+   ],
+   [
+    19,
+    "blindagem"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    22,
+    "sanguessuga"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "sobrecarga"
+   ],
+   [
+    30,
+    "chuva_acida"
+   ],
+   [
+    34,
+    "desabamento_mangue"
+   ]
+  ],
+  "teiarca": [
+   [
+    1,
+    "lama_toxica"
+   ],
+   [
+    1,
+    "lodo_ligeiro"
+   ],
+   [
+    1,
+    "teia_peconhenta"
+   ],
+   [
+    3,
+    "bolota_lama"
+   ],
+   [
+    5,
+    "lama_grudenta"
+   ],
+   [
+    6,
+    "bolhas_acidas"
+   ],
+   [
+    6,
+    "enxame"
+   ],
+   [
+    7,
+    "bala_ar"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "atoleiro"
+   ],
+   [
+    9,
+    "corrente_ofuscante"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "gas_do_brejo"
+   ],
+   [
+    12,
+    "ferrao_paralisante"
+   ],
+   [
+    12,
+    "sanguessuga"
+   ],
+   [
+    14,
+    "miasma"
+   ],
+   [
+    15,
+    "mandibula_brejo"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    18,
+    "chuva_acida"
+   ],
+   [
+    18,
+    "muda_de_casca"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    21,
+    "raiva_charco"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    22,
+    "sopro_ladrao"
+   ],
+   [
+    24,
+    "desabamento_mangue"
+   ],
+   [
+    24,
+    "voo_zumbido"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "boca_do_atoleiro"
+   ],
+   [
+    28,
+    "miasma_concentrado"
+   ],
+   [
+    30,
+    "lamina_vento"
+   ],
+   [
+    32,
+    "lanca_turfa"
+   ],
+   [
+    33,
+    "lodo_eterno"
+   ],
+   [
+    34,
+    "mergulho_celeste"
+   ]
   ]
  },
  "aceita": {
@@ -23085,6 +25076,142 @@
    "vento",
    "neutro",
    "agua"
+  ],
+  "latinho": [
+   "metal",
+   "neutro",
+   "pedra"
+  ],
+  "mastiferio": [
+   "metal",
+   "neutro",
+   "pedra"
+  ],
+  "zumbolt": [
+   "metal",
+   "floresta",
+   "neutro",
+   "pedra"
+  ],
+  "besouraco": [
+   "metal",
+   "floresta",
+   "neutro",
+   "pedra"
+  ],
+  "elmito": [
+   "metal",
+   "neutro",
+   "pedra"
+  ],
+  "armadurao": [
+   "metal",
+   "neutro",
+   "pedra"
+  ],
+  "caldeirim": [
+   "metal",
+   "fogo",
+   "neutro",
+   "pedra"
+  ],
+  "locomotouro": [
+   "metal",
+   "fogo",
+   "neutro",
+   "pedra"
+  ],
+  "escafim": [
+   "metal",
+   "agua",
+   "neutro",
+   "pedra"
+  ],
+  "escafandrao": [
+   "metal",
+   "agua",
+   "neutro",
+   "pedra"
+  ],
+  "helicim": [
+   "metal",
+   "vento",
+   "neutro",
+   "pedra"
+  ],
+  "girocondor": [
+   "metal",
+   "vento",
+   "neutro",
+   "pedra"
+  ],
+  "patinox": [
+   "metal",
+   "neve",
+   "neutro",
+   "pedra"
+  ],
+  "glaciatanque": [
+   "metal",
+   "neve",
+   "neutro",
+   "pedra"
+  ],
+  "ferrugim": [
+   "metal",
+   "pantano",
+   "neutro",
+   "pedra"
+  ],
+  "caracolosso": [
+   "metal",
+   "pantano",
+   "neutro",
+   "pedra"
+  ],
+  "brocalim": [
+   "metal",
+   "pedra",
+   "neutro"
+  ],
+  "escavatoupa": [
+   "metal",
+   "pedra",
+   "neutro"
+  ],
+  "orbitom": [
+   "metal",
+   "neutro",
+   "pedra"
+  ],
+  "arcatron": [
+   "metal",
+   "neutro",
+   "pedra"
+  ],
+  "forjarca": [
+   "metal",
+   "fogo",
+   "neutro",
+   "pedra"
+  ],
+  "espelhion": [
+   "metal",
+   "vento",
+   "neutro",
+   "pedra"
+  ],
+  "grilhorn": [
+   "metal",
+   "pantano",
+   "neutro",
+   "pedra"
+  ],
+  "teiarca": [
+   "pantano",
+   "vento",
+   "neutro",
+   "floresta"
   ]
  }
 }

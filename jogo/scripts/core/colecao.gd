@@ -329,7 +329,7 @@ static func resolver_expedicao(j: Jogador, rng: RandomNumberGenerator, agora := 
 		if selo != "":
 			j.inventario.remover("selo_" + selo)
 			item.selo = selo
-			var chance := minf(0.95, float(Dados.config_cartas.captura_base[m.raridade]) * float(Dados.config_cartas.selos[selo].multiplicador))
+			var chance := minf(0.95, float(Dados.config_cartas.captura_base[m.raridade]) * Captura.mult_estagio(m.especie_id) * float(Dados.config_cartas.selos[selo].multiplicador))
 			if rng.randf() < chance:
 				j.adicionar_mistico(m, "Expedição")
 				j.diario.capturas += 1

@@ -32,6 +32,14 @@
   "recompensa_5_niveis": {"selo_ouro": 3, "cha_estudo": 1, "vela_laco": 1, "essencia_arcana": 1},
   "_xp_colecao": "K6: XP de mago por coleção. Capturar dá 'captura' (+'excelente' com arremesso Excelente); 1ª captura de uma espécie (linha) +'primeira_especie'; cintilante +'cintilante'; evoluir 'evoluir' (1ª evolução para aquela espécie: +'primeira_evolucao'). Totem: data/totens.json.",
   "xp_colecao": {"captura": 100, "excelente": 50, "primeira_especie": 500, "cintilante": 500, "evoluir": 500, "primeira_evolucao": 1000},
+  "rastreio": {
+    "_sobre": "Fase L4: Mapa de Rastreio. Abre no nível 'nivel' do mago (a Diretora Ilvara entrega com 'bussolas_iniciais' Bússolas). Viagem grátis se o reino foi visitado nas últimas 'gratis_horas'; senão gasta 1 Bússola. Ao chegar, a espécie rastreada pesa 'isca_peso' nos encontros da zona por 'isca_min' minutos de jogo.",
+    "nivel": 30,
+    "bussolas_iniciais": 3,
+    "gratis_horas": 24,
+    "isca_min": 10,
+    "isca_peso": 5
+  },
   "encontros": {
     "chance_por_passo_base": 0.06,
     "chance_por_ponto_percepcao": 0.004,
@@ -41,8 +49,15 @@
     "lendaria_chance_base": 0.0005,
     "_chance_dragao": "Chance de um encontro em qualquer área virar um dragão (raros, aparecem em todos os reinos).",
     "chance_dragao": 0.03,
-    "_lutadores": "PROVISÓRIO até as escolas existirem: lutadores aparecem na natureza (1 em 40 encontros) nas áreas de pedra e terra — todo o reino de pedra e as zonas cujo nome tem uma destas palavras. Depois, mover para as escolas (docs/ROADMAP.md).",
-    "chance_lutador": 0.025,
+    "_lutadores": "Maratona 2: lutadores saíram da natureza e são das escolas e arenas (chance_lutador 0). Se o dono quiser de volta, 0.025 vale em toda zona de todos os reinos (lutador_mapas e lutador_zonas_com ficam só para a regra antiga).",
+    "chance_lutador": 0.0,
+    "_classes": "Fase L1: insetos (não evoluem) e autômatos (tipo Metal, 1ª forma) em toda zona de todos os reinos. Dentro de cada sorteio especial, a espécie do elemento do reino pesa ×3.",
+    "chance_inseto": 0.03,
+    "chance_automato": 0.03,
+    "peso_elemento_reino": 3.0,
+    "_estagio": "Fase L6: forma evoluída é mais rara. peso_estagio multiplica o peso no sorteio do encontro; nivel_min_estagio é o nível do jogador para a forma aparecer na natureza (índice 0 = 1ª forma).",
+    "peso_estagio": [1.0, 0.45, 0.15],
+    "nivel_min_estagio": [0, 15, 30],
     "lutador_mapas": ["reino_pedra"],
     "lutador_zonas_com": ["Pedreira", "Encosta", "Desfiladeiro", "Planalto", "Penhasco", "Ruínas", "Dunas"]
   },

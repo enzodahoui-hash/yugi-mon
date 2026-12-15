@@ -107,7 +107,7 @@ func abrir_envelope(suprema: bool) -> String:
 				opcoes.append(id)
 	if opcoes.is_empty():
 		for id in Dados.cartas:
-			if Dados.cartas[id].has("elemento") and Dados.cartas[id].get("efeito", "") != "supremo":
+			if (Dados.cartas[id].has("elemento") or Dados.cartas[id].get("efeito", "") == "oleo") and Dados.cartas[id].get("efeito", "") != "supremo":
 				opcoes.append(id)
 	var id: String = opcoes.pick_random()
 	ganhar_carta(id)

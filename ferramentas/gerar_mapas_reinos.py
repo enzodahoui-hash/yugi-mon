@@ -246,6 +246,102 @@ def zonas_com_fase_h(tema, zonas):
     return [(n, l) for n, l in novas]
 
 
+# Fase L2: elementos "hóspedes" de cada reino (1ª formas de outro elemento que combinam com o lugar).
+# Cada elemento é hóspede em 2 reinos, então toda 1ª forma aparece em pelo menos 1 zona de outro reino.
+HOSPEDES = {"pantano": ["agua", "floresta"], "fogo": ["pedra", "vento"], "pedra": ["fogo", "neve"],
+            "vento": ["floresta", "neve"], "floresta": ["pantano", "vento"], "agua": ["neve", "pantano"],
+            "neve": ["agua", "fogo"]}
+MIN_ZONA, MAX_ZONA = 8, 12
+
+
+def _base_de(esp, eid):
+    pai = {o["evolucao"]["para"]: k for k, o in esp.items() if o.get("evolucao")}
+    while eid in pai:
+        eid = pai[eid]
+    return eid
+
+
+def _linha(esp, base):
+    r = [base]
+    while esp[r[-1]].get("evolucao"):
+        r.append(esp[r[-1]]["evolucao"]["para"])
+    return r
+
+
+def _el1(e):
+    els = [x for x in e["elementos"] if x not in ("neutro", "metal")]
+    return els[0] if els else ("metal" if "metal" in e["elementos"] else "neutro")
+
+
+def _natural(e):
+    return e.get("classe") not in ("dragao", "lutador") and e["raridade"] not in ("suprema",) \
+        and e.get("na_natureza") is not False
+
+
+def zonas_variedade(tema, zonas):
+    """L2: mais espécies por zona (8 a 12) e 25+ por reino.
+
+    - cada 1ª forma do elemento do reino em 2 das 3 primeiras zonas; formas do meio na zona da linha e na 4ª;
+    - 1ª formas dos 2 elementos hóspedes (HOSPEDES), uma zona cada; a 2ª forma do 1º hóspede na 4ª zona;
+    - autômatos (tipo Metal) cujo 2º elemento é o do reino: 1ª forma nas zonas 2 e 3, a final na 4ª;
+    - lendárias continuam na 4ª zona (peso zero antes do nível 50).
+    Dragões, lutadores, insetos e autômatos também saem do sorteio especial em toda zona (Campanha.sortear_encontro).
+    """
+    esp = json.load(open(os.path.join(SAIDA, "..", "especies.json"), encoding="utf-8"))["especies"]
+    z = [list(l) for _, l in zonas]
+
+    def por(i, eid):
+        if eid not in z[i]:
+            z[i].append(eid)
+
+    proprias = sorted({_base_de(esp, k) for k, e in esp.items() if _natural(e) and e["raridade"] != "lendaria"
+                       and e.get("classe") != "automato" and _el1(e) == tema})
+    for i, b in enumerate(proprias):
+        za = next((k for k in range(3) if b in z[k]), i % 3)
+        por(za, b)
+        por((za + 1) % 3, b)
+        linha = _linha(esp, b)
+        if len(linha) == 3:
+            por(3, linha[1])
+    hosp = HOSPEDES.get(tema, [])
+    j = 0
+    for n, el in enumerate(hosp):
+        bases = sorted({_base_de(esp, k) for k, e in esp.items() if _natural(e) and e["raridade"] != "lendaria"
+                        and e.get("classe") != "automato" and _el1(e) == el})
+        for b in bases:
+            por(j % 4, b)
+            j += 1
+            linha = _linha(esp, b)
+            if n == 0 and len(linha) > 1:
+                por(3, linha[1])
+    for k, e in esp.items():
+        if e.get("classe") == "automato" and e["raridade"] != "lendaria" and e["elementos"][-1] == tema:
+            if k == _base_de(esp, k):
+                por(1, k)
+                por(2, k)
+            else:
+                por(3, k)
+        if e.get("classe") == "automato" and e["raridade"] == "lendaria" and e["elementos"][-1] == tema:
+            por(3, k)
+    if tema == "pantano":
+        por(3, "teiarca")
+    # 8 a 12 por zona: completa com 1ª formas do reino; corta hóspedes da zona cheia (sem sumir do reino)
+    for i in range(4):
+        for b in proprias:
+            if len(z[i]) >= MIN_ZONA:
+                break
+            por(i, b)
+        while len(z[i]) > MAX_ZONA:
+            fora = [e for e in z[i] if _el1(esp[e]) != tema and sum(e in zz for zz in z) > 1] or \
+                   [e for e in z[i] if _el1(esp[e]) != tema and e != _base_de(esp, e)
+                    and esp[e]["raridade"] != "lendaria" and esp[e].get("classe") != "automato"] or \
+                   [e for e in z[i] if sum(e in zz for zz in z) > 1]
+            if not fora:
+                break
+            z[i].remove(fora[-1])
+    return [(n, l) for (n, _), l in zip(zonas, z)]
+
+
 def predio(G, x, y, w, h, c, portas):
     G.area(x, y, x + w - 1, y + h - 1, c)
     for (px_, py_) in portas:
@@ -491,7 +587,7 @@ def gerar(tema, cfg):
         G.put(*p, "s")
 
     # ---------------------------------------------------- zonas (cidade segura + 4 áreas selvagens)
-    zn = zonas_com_fase_h(tema, cfg["zonas"])
+    zn = zonas_variedade(tema, zonas_com_fase_h(tema, cfg["zonas"]))
     zonas = [
         {"nome": cfg["cidade"], "ret": [21, 2, 50, 27], "especies": []},
         {"nome": cfg["cidade"], "ret": [4, 27, 67, 45], "especies": []},

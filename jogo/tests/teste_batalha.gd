@@ -11,11 +11,12 @@ func _initialize() -> void:
 	_checar(Dados.multiplicador("fogo", ["agua"]) == 0.5, "Fogo é fraco contra Água")
 	_checar(Dados.multiplicador("agua", ["fogo", "pedra"]) == 4.0, "Duplo elemento multiplica (x4)")
 	_checar(Dados.multiplicador("neutro", ["fogo"]) == 1.0, "Neutro é sempre x1")
-	for e in Dados.elementos:
-		if e == "neutro":
-			continue
-		_checar(Dados.elementos[e].forte_contra.size() == 2, "%s vence 2" % e)
-		_checar(Dados.counters_de(e).size() == 2, "%s perde para 2" % e)
+	# a roda dos 7 reinos: cada um vence 2 e perde para 2 entre os 7 (Metal e Elétrico ficam fora da roda, Fase L)
+	for e in Dados.ELEMENTOS_REINO:
+		var vence: Array = Dados.elementos[e].forte_contra.filter(func(x): return x in Dados.ELEMENTOS_REINO)
+		var perde: Array = Dados.counters_de(e).filter(func(x): return x in Dados.ELEMENTOS_REINO)
+		_checar(vence.size() == 2, "%s vence 2 dos 7" % e)
+		_checar(perde.size() == 2, "%s perde para 2 dos 7" % e)
 
 	# batalha guiada: mesmo contra um selvagem muito forte, o jogador não perde e a captura é garantida
 	var rg := RandomNumberGenerator.new()

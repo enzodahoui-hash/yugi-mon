@@ -84,6 +84,7 @@ var _giros_totem := {}  # "x,y" -> tempo restante da animação
 var hud_efeitos: HBoxContainer
 var _tempo_hud_efeitos := 0.0
 var retorno_expedicao: Array = []
+var btn_rastreio: Button
 var _tex_lanterna: GradientTexture2D
 
 
@@ -126,6 +127,7 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 		_salvar_estado_mundo()
 	mapa = Mapa.carregar(id)
 	jogador.mundo.mapa = mapa.id
+	Rastreio.registrar_visita(jogador, mapa.id, int(Time.get_unix_time_from_system()))
 	if na_chegada and mapa.chegada != Vector2i(-1, -1):
 		onde = mapa.chegada
 	if not mapa.passavel(onde):
@@ -593,6 +595,8 @@ func _montar() -> void:
 	hb.add_child(Tema.botao("Bestiário [K]", abrir_bestiario))
 	hb.add_child(Tema.botao("Mochila [B]", abrir_mochila))
 	hb.add_child(Tema.botao("Coleção [C]", abrir_colecao))
+	btn_rastreio = Tema.botao("Rastreio [R]", abrir_rastreio)  # L4: aparece no nível 30
+	hb.add_child(btn_rastreio)
 	hb.add_child(Tema.botao("Salvar", salvar))
 	hb.add_child(Tema.botao("Opções", abrir_opcoes))
 
@@ -684,6 +688,8 @@ func _atualizar_hud() -> void:
 		linhas.append("[color=#f2c14e][b]%s[/b][/color]\n[color=#c9c2ee]%s[/color]\n%s" % [d.titulo, d.texto, "[color=#7dffa0]Pronta! Fale com %s.[/color]" % Missoes.nome_giver(id) if pronta else "Progresso: %d / %d" % [st.progresso, d.objetivo.quantidade]])
 	hud_missao.text = "\n\n".join(linhas) if not linhas.is_empty() else "[color=#a89fd0]Nenhuma missão ativa.[/color]"
 	_atualizar_companheiro()
+	if btn_rastreio:
+		btn_rastreio.visible = Rastreio.desbloqueado(jogador)
 
 
 func _atualizar_companheiro() -> void:
@@ -743,6 +749,10 @@ func _process(dt: float) -> void:
 		pedras[k].avancar(dt)
 	if not bloqueado and not _vaga_apresentada and Aprendizes.vaga_pendente(jogador):
 		apresentar_aprendiz()
+	if not bloqueado and Rastreio.desbloqueado(jogador) and not jogador.mundo.get("rastreio_entregue", false):
+		entregar_rastreio()
+	if not bloqueado:
+		Rastreio.avancar(jogador, mapa.id, dt)
 	if not bloqueado:
 		_processar_movimento(dt)
 		_processar_mineracao(dt)
@@ -897,6 +907,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				abrir_mochila()
 			KEY_C:
 				abrir_colecao()
+			KEY_R:
+				abrir_rastreio()
 
 
 func _clique_mundo(ev: InputEvent) -> void:
@@ -1406,7 +1418,8 @@ func _encontro() -> void:
 		_toast("Seus Místicos estão sem energia. Vá ao Santuário de Cura!", Tema.RUIM)
 		return
 	var area_lut := Campanha.area_de_lutadores(mapa.id, String(mapa.zona_em(pos).get("nome", "")))
-	var id := Campanha.sortear_encontro(mapa.especies_em(pos), jogador.nivel, int(jogador.atributos.percepcao), rng, area_lut)
+	var area := Rastreio.com_isca(jogador, mapa.id, String(mapa.zona_em(pos).get("nome", "")), mapa.especies_em(pos))
+	var id := Campanha.sortear_encontro(area, jogador.nivel, int(jogador.atributos.percepcao), rng, area_lut, Campanha.elemento_do_mapa(mapa.id))
 	var nivel := Campanha.nivel_encontro(maxi(3, _nivel_medio_time()), int(jogador.atributos.percepcao), rng)
 	var ini := Campanha.criar_selvagem(id, nivel, time_vivo.size(), rng)
 	# a primeira batalha do jogo é guiada: selvagem de nível baixo, sem o bônus "3 contra 1"
@@ -2043,6 +2056,7 @@ func _imagem_reino(tema: String) -> Texture2D:
 
 ## Tela de chegada: a vista 3D do reino, o nome e a escola; depois entra no mapa.
 func _viajar(d: Dictionary) -> void:
+	var onde: Vector2i = d.get("onde", Vector2i(-1, -1))
 	bloqueado = true
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	var tela := Control.new()
@@ -2077,7 +2091,7 @@ func _viajar(d: Dictionary) -> void:
 	tw.parallel().tween_property(img, "scale", Vector2(1.06, 1.06), 3.4).from(Vector2.ONE)
 	tw.tween_interval(2.0)
 	tw.tween_callback(func():
-		_entrar_mapa(d.id, Vector2i(-1, -1), true)
+		_entrar_mapa(d.id, onde, onde == Vector2i(-1, -1))
 		jogador.diario["viagens"] = int(jogador.diario.get("viagens", 0)) + 1
 		salvar())
 	tw.tween_property(tela, "modulate:a", 0.0, 0.8)
@@ -2496,6 +2510,7 @@ func _desenhar_efeitos() -> void:
 		c.draw_rect(Rect2(cint - Vector2(5, 1), Vector2(10, 2)), Color(1, 1, 1, 0.8 * pulso_p))
 		c.draw_rect(Rect2(cint - Vector2(1, 5), Vector2(2, 10)), Color(1, 1, 1, 0.8 * pulso_p))
 	_desenhar_fx_mina(c)
+	_desenhar_seta_rastreio(c)
 	if mapa.exterior:
 		# borboletas
 		for b in _borboletas:
@@ -2841,3 +2856,79 @@ func mostrar_retorno_expedicao(res: Array) -> void:
 		vv.add_child(Tema.label(st, 13, Tema.BOM if e.capturado else Tema.TEXTO_SUAVE))
 		g.add_child(c)
 	_abrir_modal(raiz)
+
+
+# ================================================================ Mapa de Rastreio (Fase L4)
+
+func abrir_rastreio() -> void:
+	if bloqueado or not Rastreio.desbloqueado(jogador):
+		return
+	var cena := TelaRastreio.new()
+	cena.jogador = jogador
+	cena.mundo = self
+	_abrir_modal(cena)
+
+
+## Nível 30: a Diretora Ilvara entrega o Mapa de Rastreio e algumas Bússolas.
+func entregar_rastreio() -> void:
+	jogador.mundo["rastreio_entregue"] = true
+	var n := int(Rastreio.cfg().get("bussolas_iniciais", 3))
+	jogador.inventario.adicionar("bussola_rastreio", n)
+	await _dialogo([
+		"{aprovacao}Diretora Ilvara: \"Nível %d, %s. Um mago formado precisa achar o que procura sem depender da sorte.\"" % [jogador.nivel, jogador.nome],
+		"Diretora Ilvara: \"Este é o Mapa de Rastreio da Academia. Escolha uma espécie que você já viu: ele mostra as zonas onde ela vive.\"",
+		"Diretora Ilvara: \"Leve também %d Bússolas de Rastreio. Cada uma leva você até a zona; se esteve no reino há pouco, nem precisa dela.\"" % n,
+	])
+	_toast("Mapa de Rastreio liberado! Botão Rastreio [R] no rodapé.", Tema.OURO)
+	_atualizar_hud()
+	salvar()
+
+
+## "Ir para lá": viaja até o reino (ou anda até a zona, se já estiver nele) e põe o mago na entrada da zona.
+func ir_rastreio(especie: String, mapa_id: String, zona: String, cena: Control = null) -> Dictionary:
+	var destino := {}
+	for d in _destinos_viagem():
+		if d.id == mapa_id:
+			destino = d
+	if destino.is_empty() or not destino.aberto:
+		return {"ok": false, "motivo": "Esse reino ainda não abriu na sua campanha."}
+	var res := Rastreio.iniciar(jogador, especie, mapa_id, zona, int(Time.get_unix_time_from_system()))
+	if not res.ok:
+		return res
+	if cena != null:
+		_fechar_modal(cena)
+	var nome := String(Dados.especies[especie].nome)
+	if res.gastou:
+		_toast("Bússola de Rastreio usada. Rumo a %s!" % zona, Tema.OURO)
+	if mapa.id == mapa_id:
+		_entrar_mapa(mapa_id, res.entrada)
+		_atualizar_hud()
+	else:
+		var d2 := destino.duplicate()
+		d2["onde"] = res.entrada
+		_viajar(d2)
+	_toast("Rastreando %s em %s: a seta mostra a zona. Por %d min ela aparece mais ali." % [nome, zona, int(Rastreio.cfg().isca_min)], Tema.BOM)
+	salvar()
+	return res
+
+
+## Seta em volta do mago apontando para a zona rastreada (some dentro da zona).
+func _desenhar_seta_rastreio(c: Control) -> void:
+	var a := Rastreio.alvo(jogador)
+	if a.is_empty() or String(a.mapa) != mapa.id:
+		return
+	if String(mapa.zona_em(pos).get("nome", "")) == String(a.zona):
+		return
+	var alvo := Rastreio.centro_da_zona(mapa, String(a.zona))
+	if alvo == Vector2i(-1, -1):
+		return
+	var centro := pos_vis * T + Vector2(T / 2.0, T / 2.0) - camera
+	var dir := (Vector2(alvo) - pos_vis).normalized()
+	if dir == Vector2.ZERO:
+		return
+	var ponta := centro + dir * (T * 1.45 + sin(_t * 4.0) * 4.0)
+	var lado := dir.orthogonal() * 11.0
+	var base := ponta - dir * 22.0
+	c.draw_colored_polygon(PackedVector2Array([ponta, base + lado, base - lado]), Color(Tema.OURO, 0.95))
+	c.draw_polyline(PackedVector2Array([ponta, base + lado, base - lado, ponta]), Color(0, 0, 0, 0.7), 2.0)
+	c.draw_string(get_theme_default_font(), ponta + dir * 8 + Vector2(-60, -10), String(a.zona), HORIZONTAL_ALIGNMENT_CENTER, 120, 13, Tema.OURO)

@@ -91,19 +91,30 @@
   "basaltor",
   "brasalim",
   "brasoberano",
+  "brocalim",
+  "corujito",
   "cronocasco",
   "escarabrilho",
+  "escavatoupa",
+  "fagulpe",
+  "fumarel",
   "gelino",
   "granitor",
+  "guarafagulha",
   "infinarco",
   "jabutanha",
   "jabutita",
   "jabutito",
+  "lebrisco",
+  "lumefogo",
   "monturrak",
+  "morselido",
   "ramagal",
+  "rubrinho",
   "tamandureza",
   "tamanduri",
   "tamandurocha",
+  "tatuzim",
   "ventrilho"
  ],
  "zonas": [
@@ -150,7 +161,10 @@
     "basaltor",
     "brasalim",
     "jabutito",
-    "jabutanha"
+    "jabutanha",
+    "escarabrilho",
+    "lumefogo",
+    "gelino"
    ]
   },
   {
@@ -166,7 +180,12 @@
     "ventrilho",
     "ramagal",
     "tamanduri",
-    "tamandureza"
+    "tamandureza",
+    "jabutito",
+    "fagulpe",
+    "rubrinho",
+    "lebrisco",
+    "brocalim"
    ]
   },
   {
@@ -181,7 +200,12 @@
     "granitor",
     "basaltor",
     "gelino",
-    "escarabrilho"
+    "escarabrilho",
+    "tamanduri",
+    "fumarel",
+    "tatuzim",
+    "morselido",
+    "brocalim"
    ]
   },
   {
@@ -199,7 +223,12 @@
     "jabutita",
     "tamandurocha",
     "cronocasco",
-    "infinarco"
+    "infinarco",
+    "jabutanha",
+    "tamandureza",
+    "guarafagulha",
+    "corujito",
+    "escavatoupa"
    ]
   }
  ],

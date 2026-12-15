@@ -690,7 +690,7 @@ func jogador_carta(alvo: Mistico = null) -> bool:
 ## Política de cartas da IA (e do jogador automático): usa quando ajuda.
 func _quer_usar(c: Dictionary, m: Mistico) -> bool:
 	match String(c.get("efeito", "")):
-		"cura":
+		"cura", "oleo":
 			return m.hp < m.hp_max * 0.6
 		"mare":
 			return m.hp < m.hp_max * 0.8
@@ -746,8 +746,10 @@ func _efeito_carta_ia(c: Dictionary, m: Mistico, alvo: Mistico, do_jogador: bool
 			m.buffs[c.efeito] = {"turnos": c.turnos, "valor": c.valor}
 		"debuff_atk":
 			alvo.buffs.debuff_atk = {"turnos": c.turnos, "valor": c.valor}
-		"cura":
+		"cura", "oleo":
 			_curar(m, roundi(m.hp_max * float(c.valor)), "Carta %s" % c.nome)
+			if c.efeito == "oleo" and "metal" in m.elementos:  # Fase L3: Óleo Arcano também blinda o Metal
+				m.buffs.buff_def = {"turnos": int(c.turnos), "valor": float(c.valor_def)}
 		"reforco":
 			var outros := vivos(lado_de(m)).filter(func(x): return x != m)
 			if not outros.is_empty():
@@ -755,7 +757,7 @@ func _efeito_carta_ia(c: Dictionary, m: Mistico, alvo: Mistico, do_jogador: bool
 				_aplicar_golpe(r, alvo, Dados.golpes[r.golpes[0]], do_jogador, float(c.valor))
 		"fusao":
 			var melhor := "fogo"
-			for e in Dados.elementos:
+			for e in Dados.ELEMENTOS_REINO:
 				if e != "neutro" and Dados.multiplicador(e, alvo.elementos) > Dados.multiplicador(melhor, alvo.elementos):
 					melhor = e
 			m.buffs.fusao = {"turnos": c.turnos, "valor": 0, "elemento": melhor}

@@ -3324,6 +3324,618 @@
       "troca": false,
       "filhote": false,
       "anim": "voa"
+    },
+    "latinho": {
+      "nome": "Latinho",
+      "elementos": [
+        "metal"
+      ],
+      "raridade": "incomum",
+      "hp": 74,
+      "atk": 67,
+      "def": 94,
+      "vel": 43,
+      "golpes": [
+        "rebite",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "mastiferio",
+        "nivel": 20,
+        "pedra": "engrenagem",
+        "fragmentos": 50
+      },
+      "peso_kg": 24.5,
+      "altura_m": 0.59,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Late com som de chaleira e abana o rabo de mola.",
+      "inspiracao": "cachorro",
+      "anim": "anda"
+    },
+    "mastiferio": {
+      "nome": "Mastifério",
+      "elementos": [
+        "metal"
+      ],
+      "raridade": "rara",
+      "hp": 110,
+      "atk": 99,
+      "def": 129,
+      "vel": 72,
+      "golpes": [
+        "rebite",
+        "investida"
+      ],
+      "peso_kg": 138.4,
+      "altura_m": 1.57,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Guarda a oficina do dono sem dormir; nunca abandona quem o consertou.",
+      "inspiracao": "cachorro",
+      "anim": "anda"
+    },
+    "zumbolt": {
+      "nome": "Zumbolt",
+      "elementos": [
+        "metal",
+        "floresta"
+      ],
+      "raridade": "incomum",
+      "hp": 80,
+      "atk": 73,
+      "def": 80,
+      "vel": 49,
+      "golpes": [
+        "rebite",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "besouraco",
+        "nivel": 22,
+        "pedra": "engrenagem",
+        "fragmentos": 50
+      },
+      "peso_kg": 23.4,
+      "altura_m": 0.64,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Zumbe como um relógio; poliniza flores de metal da oficina.",
+      "inspiracao": "besouro",
+      "anim": "voa"
+    },
+    "besouraco": {
+      "nome": "Besouraço",
+      "elementos": [
+        "metal",
+        "floresta"
+      ],
+      "raridade": "rara",
+      "hp": 122,
+      "atk": 108,
+      "def": 110,
+      "vel": 70,
+      "golpes": [
+        "rebite",
+        "investida"
+      ],
+      "peso_kg": 147.6,
+      "altura_m": 1.44,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Empurra árvores caídas para fora da trilha; a lenda diz que nasceu de um machado mágico.",
+      "inspiracao": "besouro",
+      "anim": "pesado"
+    },
+    "elmito": {
+      "nome": "Elmito",
+      "elementos": [
+        "metal"
+      ],
+      "raridade": "incomum",
+      "hp": 75,
+      "atk": 68,
+      "def": 89,
+      "vel": 48,
+      "golpes": [
+        "rebite",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "armadurao",
+        "nivel": 28,
+        "pedra": "engrenagem",
+        "fragmentos": 50
+      },
+      "peso_kg": 26.5,
+      "altura_m": 0.59,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Um elmo que se cansou de ficar parado na parede do castelo.",
+      "inspiracao": "armadura de cavaleiro",
+      "anim": "anda"
+    },
+    "armadurao": {
+      "nome": "Armadurão",
+      "elementos": [
+        "metal"
+      ],
+      "raridade": "epica",
+      "hp": 112,
+      "atk": 113,
+      "def": 132,
+      "vel": 68,
+      "golpes": [
+        "rebite",
+        "investida"
+      ],
+      "peso_kg": 142.6,
+      "altura_m": 1.37,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Guarda os portões das escolas; só se curva diante de um mago de coração justo.",
+      "inspiracao": "armadura de cavaleiro",
+      "anim": "pesado"
+    },
+    "caldeirim": {
+      "nome": "Caldeirim",
+      "elementos": [
+        "metal",
+        "fogo"
+      ],
+      "raridade": "incomum",
+      "hp": 75,
+      "atk": 81,
+      "def": 78,
+      "vel": 46,
+      "golpes": [
+        "rebite",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "locomotouro",
+        "nivel": 24,
+        "pedra": "engrenagem",
+        "fragmentos": 50
+      },
+      "peso_kg": 24.7,
+      "altura_m": 0.64,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Robozinho com uma fornalha acesa na barriga; quanto mais carvão, mais rápido anda. Evolui para Locomotouro.",
+      "inspiracao": "locomotiva e touro",
+      "anim": "anda"
+    },
+    "locomotouro": {
+      "nome": "Locomotouro",
+      "elementos": [
+        "metal",
+        "fogo"
+      ],
+      "raridade": "rara",
+      "hp": 102,
+      "atk": 119,
+      "def": 129,
+      "vel": 60,
+      "golpes": [
+        "rebite",
+        "investida"
+      ],
+      "peso_kg": 136.2,
+      "altura_m": 1.57,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Quando corre, parece um trem desgovernado cuspindo fogo.",
+      "inspiracao": "locomotiva e touro",
+      "anim": "pesado"
+    },
+    "escafim": {
+      "nome": "Escafim",
+      "elementos": [
+        "metal",
+        "agua"
+      ],
+      "raridade": "incomum",
+      "hp": 90,
+      "atk": 68,
+      "def": 81,
+      "vel": 41,
+      "golpes": [
+        "rebite",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "escafandrao",
+        "nivel": 24,
+        "pedra": "engrenagem",
+        "fragmentos": 50
+      },
+      "peso_kg": 25.3,
+      "altura_m": 0.66,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Mini-submarino com hélice no rabo; espia o fundo dos lagos por uma escotilha. Evolui para Escafandrão.",
+      "inspiracao": "escafandro e baleia",
+      "anim": "nada"
+    },
+    "escafandrao": {
+      "nome": "Escafandrão",
+      "elementos": [
+        "metal",
+        "agua"
+      ],
+      "raridade": "rara",
+      "hp": 130,
+      "atk": 95,
+      "def": 123,
+      "vel": 62,
+      "golpes": [
+        "rebite",
+        "investida"
+      ],
+      "peso_kg": 134.9,
+      "altura_m": 1.4,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Leva magos pelo fundo do mar dentro da barriga de metal.",
+      "inspiracao": "escafandro e baleia",
+      "anim": "nada"
+    },
+    "helicim": {
+      "nome": "Helicim",
+      "elementos": [
+        "metal",
+        "vento"
+      ],
+      "raridade": "incomum",
+      "hp": 75,
+      "atk": 71,
+      "def": 75,
+      "vel": 57,
+      "golpes": [
+        "rebite",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "girocondor",
+        "nivel": 22,
+        "pedra": "engrenagem",
+        "fragmentos": 50
+      },
+      "peso_kg": 22.6,
+      "altura_m": 0.62,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Voa girando a hélice da cabeça; às vezes fica tonto.",
+      "inspiracao": "hélice e condor",
+      "anim": "voa"
+    },
+    "girocondor": {
+      "nome": "Girocondor",
+      "elementos": [
+        "metal",
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 104,
+      "atk": 98,
+      "def": 121,
+      "vel": 87,
+      "golpes": [
+        "rebite",
+        "investida"
+      ],
+      "peso_kg": 145.5,
+      "altura_m": 1.44,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Patrulha os céus de Aerília; o vento das hélices derruba pipas a quilômetros.",
+      "inspiracao": "hélice e condor",
+      "anim": "voa"
+    },
+    "patinox": {
+      "nome": "Patinox",
+      "elementos": [
+        "metal",
+        "neve"
+      ],
+      "raridade": "incomum",
+      "hp": 77,
+      "atk": 69,
+      "def": 97,
+      "vel": 37,
+      "golpes": [
+        "rebite",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "glaciatanque",
+        "nivel": 26,
+        "pedra": "engrenagem",
+        "fragmentos": 50
+      },
+      "peso_kg": 24.6,
+      "altura_m": 0.59,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Patina no gelo melhor que qualquer pinguim de verdade.",
+      "inspiracao": "pinguim e trenó",
+      "anim": "anda"
+    },
+    "glaciatanque": {
+      "nome": "Glaciatanque",
+      "elementos": [
+        "metal",
+        "neve"
+      ],
+      "raridade": "rara",
+      "hp": 117,
+      "atk": 101,
+      "def": 134,
+      "vel": 58,
+      "golpes": [
+        "rebite",
+        "investida"
+      ],
+      "peso_kg": 138.0,
+      "altura_m": 1.51,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Abre as estradas de Nevália depois das nevascas.",
+      "inspiracao": "pinguim e trenó",
+      "anim": "pesado"
+    },
+    "ferrugim": {
+      "nome": "Ferrugim",
+      "elementos": [
+        "metal",
+        "pantano"
+      ],
+      "raridade": "incomum",
+      "hp": 87,
+      "atk": 71,
+      "def": 90,
+      "vel": 34,
+      "golpes": [
+        "rebite",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "caracolosso",
+        "nivel": 26,
+        "pedra": "engrenagem",
+        "fragmentos": 50
+      },
+      "peso_kg": 23.3,
+      "altura_m": 0.59,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Robozinho de lata que carrega um caracol nas costas e anda devagar para não derrubá-lo. Evolui para Caracolosso.",
+      "inspiracao": "caracol",
+      "anim": "anda"
+    },
+    "caracolosso": {
+      "nome": "Caracolosso",
+      "elementos": [
+        "metal",
+        "pantano"
+      ],
+      "raridade": "rara",
+      "hp": 129,
+      "atk": 98,
+      "def": 127,
+      "vel": 56,
+      "golpes": [
+        "rebite",
+        "investida"
+      ],
+      "peso_kg": 139.9,
+      "altura_m": 1.38,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Carrega uma oficina inteira nas costas e anda 1 metro por hora.",
+      "inspiracao": "caracol",
+      "anim": "pesado"
+    },
+    "brocalim": {
+      "nome": "Brocalim",
+      "elementos": [
+        "metal",
+        "pedra"
+      ],
+      "raridade": "incomum",
+      "hp": 71,
+      "atk": 71,
+      "def": 101,
+      "vel": 38,
+      "golpes": [
+        "rebite",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "escavatoupa",
+        "nivel": 24,
+        "pedra": "engrenagem",
+        "fragmentos": 50
+      },
+      "peso_kg": 23.1,
+      "altura_m": 0.57,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Cava túneis tão rápido que os mineiros o seguem para achar Aço Negro.",
+      "inspiracao": "toupeira e broca",
+      "anim": "anda"
+    },
+    "escavatoupa": {
+      "nome": "Escavatoupa",
+      "elementos": [
+        "metal",
+        "pedra"
+      ],
+      "raridade": "rara",
+      "hp": 109,
+      "atk": 108,
+      "def": 146,
+      "vel": 47,
+      "golpes": [
+        "rebite",
+        "investida"
+      ],
+      "peso_kg": 138.6,
+      "altura_m": 1.39,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Abre minas inteiras numa noite; adora cristais brilhantes.",
+      "inspiracao": "toupeira e broca",
+      "anim": "anda"
+    },
+    "orbitom": {
+      "nome": "Orbitom",
+      "elementos": [
+        "metal",
+        "neutro"
+      ],
+      "raridade": "rara",
+      "hp": 77,
+      "atk": 82,
+      "def": 90,
+      "vel": 51,
+      "golpes": [
+        "rebite",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "arcatron",
+        "nivel": 28,
+        "pedra": "engrenagem",
+        "fragmentos": 50
+      },
+      "peso_kg": 27.4,
+      "altura_m": 0.63,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Um robozinho curioso com uma esfera de runas que flutua sempre ao seu lado. Evolui para Arcatron.",
+      "inspiracao": "núcleo de runa",
+      "anim": "inquieto"
+    },
+    "arcatron": {
+      "nome": "Arcatron",
+      "elementos": [
+        "metal",
+        "neutro"
+      ],
+      "raridade": "epica",
+      "hp": 115,
+      "atk": 109,
+      "def": 126,
+      "vel": 75,
+      "golpes": [
+        "rebite",
+        "investida"
+      ],
+      "peso_kg": 152.5,
+      "altura_m": 1.64,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Guarda os segredos do laboratório de Ozne; dizem que se lembra de quem o criou.",
+      "inspiracao": "núcleo de runa",
+      "anim": "inquieto"
+    },
+    "forjarca": {
+      "nome": "Forjarca",
+      "elementos": [
+        "metal",
+        "fogo"
+      ],
+      "raridade": "lendaria",
+      "hp": 144,
+      "atk": 156,
+      "def": 146,
+      "vel": 84,
+      "golpes": [
+        "laser_runa",
+        "martelo_primordial"
+      ],
+      "peso_kg": 335.4,
+      "altura_m": 2.75,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Lendária: a primeira forja do mundo ganhou vida; todo autômato que existe tem uma faísca dela no núcleo.",
+      "inspiracao": "imaginária",
+      "nivel_minimo_jogador": 50,
+      "anim": "pesado"
+    },
+    "espelhion": {
+      "nome": "Espelhion",
+      "elementos": [
+        "metal",
+        "vento"
+      ],
+      "raridade": "lendaria",
+      "hp": 133,
+      "atk": 134,
+      "def": 122,
+      "vel": 141,
+      "golpes": [
+        "laser_runa",
+        "reflexo_absoluto"
+      ],
+      "peso_kg": 311.1,
+      "altura_m": 2.7,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Lendária: seus espelhos mostram o reflexo de quem você poderia ser; devolve a luz e os golpes que recebe.",
+      "inspiracao": "imaginária",
+      "nivel_minimo_jogador": 50,
+      "anim": "voa"
+    },
+    "grilhorn": {
+      "nome": "Grilhorn",
+      "elementos": [
+        "metal",
+        "pantano"
+      ],
+      "raridade": "lendaria",
+      "hp": 149,
+      "atk": 118,
+      "def": 172,
+      "vel": 91,
+      "golpes": [
+        "laser_runa",
+        "prisao_ferro"
+      ],
+      "peso_kg": 351.5,
+      "altura_m": 2.8,
+      "classe": "automato",
+      "sexo": "unico",
+      "descricao": "Lendária: a Ordem do Eclipse a acorrentou no fundo do pântano; cada corrente que se solta a deixa mais forte.",
+      "inspiracao": "imaginária",
+      "nivel_minimo_jogador": 50,
+      "anim": "pesado"
+    },
+    "teiarca": {
+      "nome": "Teiarca",
+      "elementos": [
+        "pantano",
+        "vento"
+      ],
+      "raridade": "lendaria",
+      "hp": 123,
+      "atk": 158,
+      "def": 114,
+      "vel": 135,
+      "golpes": [
+        "lama_toxica",
+        "teia_peconhenta"
+      ],
+      "peso_kg": 311.3,
+      "altura_m": 2.46,
+      "classe": "inseto",
+      "sexo": "unico",
+      "descricao": "Lendária: tece os fios que ligam os sete reinos; dizem que sente cada passo dado no mundo pela vibração da teia.",
+      "inspiracao": "aranha",
+      "nivel_minimo_jogador": 50,
+      "anim": "anda"
     }
   },
   "golpes": {

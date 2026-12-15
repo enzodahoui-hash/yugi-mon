@@ -58,7 +58,7 @@ func _dados() -> void:
 			lend += 1
 	_checar(Dados.golpes.size() >= 220, "catálogo com a expansão (%d golpes)" % Dados.golpes.size())
 	_checar(assin == 49, "49 assinaturas (%d)" % assin)
-	_checar(lend == 14, "13 golpes de lendária + Página Final (%d)" % lend)
+	_checar(lend == 18, "13 golpes de lendária + 4 da Fase L5 + Página Final (%d)" % lend)
 	for id in ["encharcado", "enraizado", "sangramento", "paralisia", "sono", "confusao", "medo", "marcado", "maldicao",
 			"lama", "provocado", "reflexo", "furia", "foco", "barreira", "petrificado", "carga_eletrica", "invisivel"]:
 		var e: Dictionary = Dados.estados.get(id, {})

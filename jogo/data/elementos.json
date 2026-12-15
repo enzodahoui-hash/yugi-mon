@@ -1,5 +1,5 @@
 {
-  "_comentario": "Tabela de tipos (GDD 4.5). Circular: cada elemento vence os 2 seguintes na roda Fogo→Floresta→Neve→Pântano→Vento→Água→Pedra→Fogo e perde para os 2 anteriores.",
+  "_comentario": "Tabela de tipos (GDD 4.5). Circular: cada elemento vence os 2 seguintes na roda Fogo→Floresta→Neve→Pântano→Vento→Água→Pedra→Fogo e perde para os 2 anteriores. Fase L: Metal (8º, sem reino nem escola) é forte contra Neve e Pedra; Fogo e Água são fortes contra Metal; Metal resiste a Vento e Floresta ('resiste': o golpe desses elementos faz ×0,5). L7: Elétrico (9º, sem reino) é forte contra Água, Pântano e Floresta; Fogo e Neve são fortes contra Elétrico; Pedra resiste a Elétrico; contra Metal, Elétrico faz ×1.",
   "multiplicador_forte": 2.0,
   "multiplicador_fraco": 0.5,
   "elementos": {
@@ -8,7 +8,9 @@
       "cor": "#ff6b35",
       "forte_contra": [
         "floresta",
-        "neve"
+        "neve",
+        "metal",
+        "eletrico"
       ]
     },
     "agua": {
@@ -16,7 +18,8 @@
       "cor": "#3fa7ff",
       "forte_contra": [
         "pedra",
-        "fogo"
+        "fogo",
+        "metal"
       ]
     },
     "floresta": {
@@ -33,6 +36,9 @@
       "forte_contra": [
         "fogo",
         "floresta"
+      ],
+      "resiste": [
+        "eletrico"
       ]
     },
     "vento": {
@@ -48,7 +54,8 @@
       "cor": "#cfe8ff",
       "forte_contra": [
         "pantano",
-        "vento"
+        "vento",
+        "eletrico"
       ]
     },
     "pantano": {
@@ -57,6 +64,27 @@
       "forte_contra": [
         "vento",
         "agua"
+      ]
+    },
+    "metal": {
+      "nome": "Metal",
+      "cor": "#9aa4b5",
+      "forte_contra": [
+        "neve",
+        "pedra"
+      ],
+      "resiste": [
+        "vento",
+        "floresta"
+      ]
+    },
+    "eletrico": {
+      "nome": "Elétrico",
+      "cor": "#ffd23f",
+      "forte_contra": [
+        "agua",
+        "pantano",
+        "floresta"
       ]
     },
     "neutro": {

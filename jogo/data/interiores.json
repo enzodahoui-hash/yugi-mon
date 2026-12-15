@@ -1406,7 +1406,8 @@
     "super_pocao": 60,
     "reviver": 100,
     "cha_estudo": 350,
-    "vela_laco": 400
+    "vela_laco": 400,
+    "bussola_rastreio": 300
    }
   },
   "loja_alquimista": {
@@ -1435,6 +1436,7 @@
    "nome": "Joalheria das Pedras",
    "itens": {
     "pedra_elemento": 400,
+    "pedra_engrenagem": 400,
     "pedra_universal": {
      "essencia": 6
     }

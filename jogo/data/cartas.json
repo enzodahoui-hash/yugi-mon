@@ -52,6 +52,7 @@
       "turnos": 3,
       "texto": "Por 3 turnos, seus golpes também contam como o elemento mais forte contra o inimigo."
     },
+    "oleo_arcano": {"nome": "Óleo Arcano", "custo": 2, "raridade": "incomum", "efeito": "oleo", "valor": 0.25, "valor_def": 0.4, "turnos": 3, "texto": "Cura 25% do HP máximo do seu Místico ativo. Se ele for de Metal, ganha também +40% de DEF por 3 turnos."},
     "aprisionamento": {
       "nome": "Selo de Aprisionamento",
       "custo": 5,

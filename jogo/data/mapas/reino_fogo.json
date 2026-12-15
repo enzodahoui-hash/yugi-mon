@@ -89,19 +89,28 @@
   "brasalim",
   "brasarion",
   "brasoberano",
+  "caldeirim",
+  "colibrisa",
+  "escarabrilho",
   "fagulpe",
+  "forjarca",
   "fornatatu",
   "fumarel",
   "granitor",
   "guarabraseiro",
   "guarachama",
   "guarafagulha",
+  "jabutito",
   "jaguaraz",
+  "locomotouro",
   "lumefogo",
+  "morceguim",
+  "planarisco",
   "ramagal",
   "rubrinho",
   "rubroclavo",
   "rubrossauro",
+  "tamanduri",
   "tatubrasa",
   "tatuzim",
   "ventrilho"
@@ -151,7 +160,10 @@
     "granitor",
     "tatuzim",
     "tatubrasa",
-    "fagulpe"
+    "fagulpe",
+    "lumefogo",
+    "escarabrilho",
+    "colibrisa"
    ]
   },
   {
@@ -169,7 +181,12 @@
     "guarafagulha",
     "guarachama",
     "rubrinho",
-    "rubrossauro"
+    "rubrossauro",
+    "fagulpe",
+    "fumarel",
+    "tatuzim",
+    "morceguim",
+    "caldeirim"
    ]
   },
   {
@@ -184,7 +201,12 @@
     "brasalim",
     "brasarion",
     "fumarel",
-    "lumefogo"
+    "lumefogo",
+    "guarafagulha",
+    "rubrinho",
+    "jabutito",
+    "planarisco",
+    "caldeirim"
    ]
   },
   {
@@ -197,14 +219,17 @@
    ],
    "especies": [
     "brasarion",
-    "granitor",
     "brasoberano",
     "fornatatu",
     "guarabraseiro",
     "asavulpe",
     "rubroclavo",
     "jaguaraz",
-    "boitarel"
+    "boitarel",
+    "guarachama",
+    "tamanduri",
+    "locomotouro",
+    "forjarca"
    ]
   }
  ],

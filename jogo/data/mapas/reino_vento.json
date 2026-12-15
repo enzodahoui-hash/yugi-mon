@@ -87,19 +87,28 @@
  },
  "especies_selvagens": [
   "beijavento",
+  "bicolor",
   "ciclonarca",
   "colibrelio",
   "colibrisa",
+  "corujito",
+  "espelhion",
   "fumarel",
+  "gelino",
+  "girocondor",
   "granitor",
   "harpionte",
+  "helicim",
+  "lebrisco",
+  "mantifolha",
   "marevoa",
   "morcegal",
   "morceguim",
+  "morselido",
   "noctivento",
   "planarisco",
+  "preguilho",
   "ramagal",
-  "silvanteon",
   "tempestauro",
   "vendarisco",
   "ventrilho",
@@ -149,7 +158,10 @@
     "zefireon",
     "granitor",
     "colibrisa",
-    "beijavento"
+    "beijavento",
+    "planarisco",
+    "bicolor",
+    "corujito"
    ]
   },
   {
@@ -165,7 +177,11 @@
     "ramagal",
     "fumarel",
     "morceguim",
-    "morcegal"
+    "morcegal",
+    "colibrisa",
+    "mantifolha",
+    "gelino",
+    "helicim"
    ]
   },
   {
@@ -180,7 +196,11 @@
     "ventrilho",
     "zefireon",
     "marevoa",
-    "planarisco"
+    "planarisco",
+    "morceguim",
+    "preguilho",
+    "lebrisco",
+    "helicim"
    ]
   },
   {
@@ -194,12 +214,16 @@
    "especies": [
     "zefireon",
     "ciclonarca",
-    "silvanteon",
     "colibrelio",
     "noctivento",
     "vendarisco",
     "harpionte",
-    "tempestauro"
+    "tempestauro",
+    "beijavento",
+    "morcegal",
+    "morselido",
+    "girocondor",
+    "espelhion"
    ]
   }
  ],

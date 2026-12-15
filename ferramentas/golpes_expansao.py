@@ -177,6 +177,27 @@ LENDARIO = {
     "ciclo_eterno": ("raio", "ceu", {"voltar_turno_time": True, "acertos": [7, 7], "divide_poder": True,
                                      "elementos_acertos": ["fogo", "agua", "floresta", "neve", "pantano", "vento", "pedra"]}),
 }
+# Fase L5: golpes exclusivos das lendárias de Metal e da Teiarca (fichas em docs/arte/metal-novos.json)
+LENDARIOS_L5 = {
+    "martelo_primordial": {"nome": "Martelo Primordial", "elemento": "metal", "poder": 115, "tipo": "corpo", "dono": "forjarca",
+                           "anim": "varre", "estados": [QUEIMA(1.0, 0.08)], "ignora_escudo": True,
+                           "texto": "Ignora escudo e DEF aumentada; queima o alvo (8% do HP máximo por turno, 3 turnos).",
+                           "animacao": "A fornalha do peito explode em brasas; um martelo de metal incandescente desce sobre o alvo."},
+    "reflexo_absoluto": {"nome": "Reflexo Absoluto", "elemento": "metal", "poder": 100, "tipo": "raio", "dono": "espelhion",
+                         "anim": "ceu", "efeito_proprio": [{"id": "reflexo", "turnos": 3, "valor": 0.5}],
+                         "texto": "Raio de luz espelhada; o Espelhion fica com Reflexo (devolve 50% do dano) por 3 turnos.",
+                         "animacao": "As asas de espelho se abrem e refletem o céu; um raio prateado corta a arena."},
+    "prisao_ferro": {"nome": "Prisão de Ferro", "elemento": "metal", "poder": 105, "tipo": "area", "dono": "grilhorn",
+                     "anim": "chao", "area": True, "estados": [E("enraizado", 1.0, 3, 0.0), E("lento", 1.0, 3, 0.5)],
+                     "texto": "Atinge todos os inimigos: presos por correntes (não trocam nem fogem) e lentos (−50% de velocidade) por 3 turnos.",
+                     "animacao": "Correntes de ferro saem do chão e se fecham em volta de cada inimigo."},
+    "teia_peconhenta": {"nome": "Teia Peçonhenta dos Sete Reinos", "elemento": "pantano", "poder": 85, "tipo": "area", "dono": "teiarca",
+                        "anim": "varre", "area": True,
+                        "estados": [E("enraizado", 1.0, 3, 0.0), E("lento", 1.0, 3, 0.5), E("veneno", 1.0, 4, 0.08)],
+                        "texto": "Atinge todos os inimigos: presos na teia por 3 turnos (não trocam nem fogem, velocidade −50%) e envenenados por 4 turnos (8% do HP máximo por rodada).",
+                        "animacao": "Os seis olhos acendem; a Teiarca ergue as patas e tece no ar uma teia dourada gigante que cai sobre todo o lado inimigo; os fios ficam roxos e pingam veneno."},
+}
+
 PAGINA_FINAL = {"nome": "Página Final", "elemento": "neutro", "poder": 140, "faixa": "lendario", "tipo": "raio",
                 "exclusivo": True, "dono": "grimorix", "recarga": 3, "anim": "ceu", "lendario": True,
                 "melhor_elemento": True, "mana_gratis": True,
@@ -250,6 +271,10 @@ def carregar(catalogo_antigo):
         r.update(mec)
         novos[gid] = r
     novos["pagina_final"] = dict(PAGINA_FINAL)
+    for gid, g in LENDARIOS_L5.items():
+        r = {"faixa": "lendario", "exclusivo": True, "recarga": 3, "lendario": True}
+        r.update(json.loads(json.dumps(g)))
+        novos[gid] = r
     return novos, estados(brief), colisoes, brief
 
 
@@ -291,7 +316,7 @@ def distribuir(esp, estagio, aprende_de, novos, brief, iniciais_antigos):
 
         if els:
             usados = {}
-            for gid in por_el[els[0]]:
+            for gid in por_el.get(els[0], []):
                 f = brief["golpes"][gid]["faixa"]
                 i = usados.get(f, 0)
                 usados[f] = i + 1

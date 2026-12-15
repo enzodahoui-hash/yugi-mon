@@ -59,7 +59,17 @@ static func chances_raid(n_aprendizes: int, dano_jogador: int, dano_aprendizes: 
 static func chance_especie(m: Mistico, de_raid := false) -> float:
 	if de_raid:
 		return float(dados().chance_base_raid.get(m.raridade, 0.1))
-	return float(Dados.config_cartas.captura_base.get(m.raridade, 0.3))
+	return float(Dados.config_cartas.captura_base.get(m.raridade, 0.3)) * mult_estagio(m.especie_id)
+
+
+## Fase L6: forma evoluída é mais difícil de capturar (captura.json → mult_estagio).
+static func mult_estagio(especie_id: String) -> float:
+	var e: Dictionary = Dados.especies.get(especie_id, {})
+	if String(e.get("raridade", "")) in ["lendaria", "suprema"]:
+		return 1.0
+	var me: Array = dados().get("mult_estagio", [])
+	var est := Dados.estagio(especie_id)
+	return float(me[est]) if est < me.size() else 1.0
 
 
 ## Verde (fácil), amarelo ou vermelho (difícil), pela chance da espécie.

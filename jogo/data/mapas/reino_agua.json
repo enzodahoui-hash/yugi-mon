@@ -93,15 +93,23 @@
   "botoral",
   "carapacal",
   "ciclonarca",
+  "corujito",
+  "cururinho",
+  "escafandrao",
+  "escafim",
   "garrolho",
   "gelino",
   "glaciomar",
   "granitor",
+  "lebrisco",
+  "libelodo",
   "lodrako",
   "marevoa",
   "medusar",
+  "morselido",
   "ondaris",
   "patinguejo",
+  "sucurilo",
   "ventrilho"
  ],
  "zonas": [
@@ -148,7 +156,10 @@
     "ventrilho",
     "lodrako",
     "botinho",
-    "botoral"
+    "botoral",
+    "medusar",
+    "corujito",
+    "cururinho"
    ]
   },
   {
@@ -164,7 +175,10 @@
     "ondaris",
     "gelino",
     "patinguejo",
-    "garrolho"
+    "garrolho",
+    "botinho",
+    "libelodo",
+    "escafim"
    ]
   },
   {
@@ -179,7 +193,11 @@
     "marevoa",
     "granitor",
     "ventrilho",
-    "medusar"
+    "medusar",
+    "patinguejo",
+    "lebrisco",
+    "lodrako",
+    "escafim"
    ]
   },
   {
@@ -197,7 +215,12 @@
     "botareu",
     "carapacal",
     "abissalena",
-    "axolunia"
+    "axolunia",
+    "botoral",
+    "garrolho",
+    "morselido",
+    "sucurilo",
+    "escafandrao"
    ]
   }
  ],

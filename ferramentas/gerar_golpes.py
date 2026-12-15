@@ -115,6 +115,19 @@ NEUTROS = {
     "explosao_arcana": ("Explosão Arcana", "forte", "carga", 105, {"carga": True}, 30),
 }
 
+# Fase L3: tipo Metal (sem reino nem escola). 6 golpes próprios em vez das 12 vagas:
+# 2 fracos, 2 médios, 1 forte e 1 de apoio. Nível em que a 1ª forma aprende.
+METAL = {
+    "rebite": ("Rebite", "basico", "corpo", 38, {"rapido": True}, 1),
+    "engrenagem_giratoria": ("Engrenagem Giratória", "basico", "projetil", 44, {"critico": 0.2}, 5),
+    "laser_runa": ("Laser de Runa", "medio", "raio", 58, {"estado": {"id": "atordoado", "chance": 0.15, "turnos": 9, "valor": 1}}, 11),
+    "martelo_vapor": ("Martelo de Vapor", "medio", "corpo", 62, {"buff": {"alvo": "inimigo", "stat": "debuff_def", "valor": 0.2, "turnos": 2}}, 16),
+    "blindagem": ("Blindagem", "medio", "buff", 0, {"buffs": [{"alvo": "si", "stat": "buff_def", "valor": 0.5, "turnos": 3}]}, 19),
+    "sobrecarga": ("Sobrecarga", "forte", "corpo", 105, {"recuo": 0.3}, 27),
+}
+TEXTO_METAL = {"blindagem": "Placas de runa cobrem o corpo: DEF +50% por 3 turnos.",
+               "sobrecarga": "Solta toda a energia de uma vez; recuo: você perde 30% do dano."}
+
 NOME_ESTADO = {"queimadura": "queimar", "cego": "cegar", "veneno": "envenenar", "atordoado": "atordoar", "congelado": "congelar"}
 NOME_STAT = {"debuff_def": "DEF do alvo", "debuff_atk": "ATK do alvo", "buff_atk": "seu ATK", "buff_def": "sua DEF"}
 NOME_TIPO = {"projetil": "projétil", "raio": "raio contínuo", "corpo": "corpo a corpo", "area": "área no chão",
@@ -173,6 +186,11 @@ def main():
             g["texto"] = texto(g)
             golpes[gid] = g
             vaga_de[gid] = (el, vaga)
+    for gid, (nome, faixa, tipo, poder, mec, _nv) in METAL.items():
+        g = {"nome": nome, "elemento": "metal", "poder": poder, "faixa": faixa, "tipo": tipo}
+        g.update(json.loads(json.dumps(mec)))
+        g["texto"] = TEXTO_METAL.get(gid) or texto(g)
+        golpes[gid] = g
     for gid, (nome, faixa, tipo, poder, mec, _nv) in NEUTROS.items():
         g = {"nome": nome, "elemento": "neutro", "poder": poder, "faixa": faixa, "tipo": tipo}
         g.update(mec)
@@ -193,7 +211,10 @@ def main():
         els = [x for x in e["elementos"] if x != "neutro"]
         adianta = 4 * estagio[k]
         lista = {g: 1 for g in e["golpes"]}
-        if els:
+        if els and els[0] == "metal":  # autômatos: os 6 golpes de Metal
+            for gid, (*_r, nv) in METAL.items():
+                lista.setdefault(gid, max(1, nv - adianta))
+        elif els:
             for vaga, (_f, _t, _p, _m, nv) in VAGAS.items():
                 gid = NOMES[els[0]][vaga][0]
                 lista.setdefault(gid, max(1, nv - adianta))
@@ -202,7 +223,7 @@ def main():
                 lista.setdefault(NOMES[el]["M1"][0], 4 + 4 * i)
             for gid in ("rugido_arcano", "impeto_final", "explosao_arcana"):
                 lista.setdefault(gid, NEUTROS[gid][5])
-        if len(els) > 1:  # segundo elemento: alguns golpes, mais tarde
+        if len(els) > 1 and els[1] in NOMES:  # segundo elemento: alguns golpes, mais tarde
             for vaga, extra in (("B2", 4), ("M1", 8), ("M3", 10), ("M5", 12), ("F1", 10)):
                 gid = NOMES[els[1]][vaga][0]
                 lista.setdefault(gid, max(1, VAGAS[vaga][4] + extra - adianta))
@@ -213,7 +234,7 @@ def main():
             # dragões (e o Heptárion) aprendem golpes de qualquer elemento por Pergaminho
             ac = list(dict.fromkeys(els + ["neutro"] + ELEMENTOS))
         else:
-            ac = list(dict.fromkeys(els + ["neutro", AFIM[els[0]]]))
+            ac = list(dict.fromkeys(els + ["neutro", AFIM.get(els[0], "pedra")]))
         aceita[k] = ac
 
     # Fase H (H3): golpes gerais, de classe, assinaturas e das lendárias (só acrescenta)

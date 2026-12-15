@@ -103,6 +103,18 @@
       "uso": "atributo",
       "texto": "+1 de Fortuna ao usar."
     },
+    "pedra_engrenagem": {
+      "nome": "Pedra de Engrenagem",
+      "raridade": "rara",
+      "uso": "evolucao",
+      "texto": "Pedra rúnica com engrenagens por dentro. Faz os autômatos (tipo Metal) evoluírem."
+    },
+    "bussola_rastreio": {
+      "nome": "Bússola de Rastreio",
+      "raridade": "rara",
+      "uso": "fora_batalha",
+      "texto": "Mapa de Rastreio: leva você até a zona da espécie escolhida (grátis se você esteve no reino nas últimas 24 h)."
+    },
     "vela_laco": {
       "nome": "Vela do Laço",
       "raridade": "rara",

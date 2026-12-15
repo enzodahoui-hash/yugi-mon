@@ -182,11 +182,12 @@ def loja_sala(tipo, sufixo, tema):
 
 LOJAS = {
     "loja_mercado": {"nome": "Mercado", "itens": {"selo_cobre": 10, "selo_prata": 50, "selo_ouro": 140, "pocao": 15,
-                                                  "super_pocao": 60, "reviver": 100, "cha_estudo": 350, "vela_laco": 400}},
+                                                  "super_pocao": 60, "reviver": 100, "cha_estudo": 350, "vela_laco": 400,
+                                                  "bussola_rastreio": 300}},
     "loja_alquimista": {"nome": "Alquimista", "itens": {"jabuticaba_runica": 90, "caja_gemeo": 140, "pitanga_dourada": {"essencia": 2},
                                                         "pocao": 30, "super_pocao": 80, "erva_cura": 15}},
     "loja_cartas": {"nome": "Casa das Cartas", "itens": {"carta_aleatoria": 120, "carta_suprema": {"essencia": 5}}},
-    "loja_joalheria": {"nome": "Joalheria das Pedras", "itens": {"pedra_elemento": 400, "pedra_universal": {"essencia": 6}}},
+    "loja_joalheria": {"nome": "Joalheria das Pedras", "itens": {"pedra_elemento": 400, "pedra_engrenagem": 400, "pedra_universal": {"essencia": 6}}},
     "loja_moveis": {"nome": "Loja de Móveis", "itens": {},
                     "vazia": ["{sorrindo}Lojista: \"Os móveis chegam com a reforma da sua casa. Volte em breve!\"",
                               "(Móveis e decoração da casa: em breve.)"]},

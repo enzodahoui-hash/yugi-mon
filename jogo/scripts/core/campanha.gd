@@ -2,14 +2,16 @@ class_name Campanha
 extends RefCounted
 ## Ordem dos reinos e regras de encontros (GDD 3, 4.4, 4.5).
 
+static var _cache_listas: Dictionary = {}  # listas dos sorteios especiais (refeitas se o nº de espécies mudar)
+
 
 ## Ordem da campanha a partir do elemento inicial:
 ## reino natal → reinos que o inicial vence → neutros → reinos que o vencem, e o nêmesis por último.
 static func ordem_reinos(inicial: String) -> Array:
 	Dados.garantir()
 	var nemesis: String = Dados.reinos.nemesis[inicial]
-	var vence: Array = Dados.elementos[inicial].forte_contra.duplicate()
-	var perde: Array = Dados.counters_de(inicial)
+	var vence: Array = Dados.elementos[inicial].forte_contra.filter(func(e): return Dados.reinos.reinos.has(e))
+	var perde: Array = Dados.counters_de(inicial).filter(func(e): return Dados.reinos.reinos.has(e))
 	var ordem: Array = [inicial]
 	ordem.append_array(vence)
 	for r in Dados.reinos.reinos:
@@ -36,18 +38,26 @@ static func nivel_encontro(nivel_jogador: int, percepcao: int, rng: RandomNumber
 
 
 ## Sorteia a espécie de um encontro. Peso por raridade; lendárias só com jogador nível 50+.
-static func sortear_especie(especies_area: Array, nivel_jogador: int, percepcao: int, rng: RandomNumberGenerator) -> String:
+## pref_elemento: elemento do reino; as espécies dele pesam peso_elemento_reino (só nos sorteios especiais).
+static func sortear_especie(especies_area: Array, nivel_jogador: int, percepcao: int, rng: RandomNumberGenerator, pref_elemento := "") -> String:
 	var pesos := {"comum": 60.0, "incomum": 28.0, "rara": 9.0 + percepcao * 0.1, "epica": 2.5 + percepcao * 0.05, "lendaria": 0.0, "suprema": 0.0}
 	if nivel_jogador >= int(Dados.progressao.encontros.lendaria_nivel_min_jogador):
 		pesos.lendaria = 0.5
 	var total := 0.0
+	var pref := float(Dados.progressao.encontros.get("peso_elemento_reino", 1.0)) if pref_elemento != "" else 1.0
+	var ps: Array[float] = []
 	for id in especies_area:
-		total += _peso(id, pesos, nivel_jogador)
+		var p := _peso(id, pesos, nivel_jogador)
+		if pref_elemento != "" and pref_elemento in Dados.especies[id].elementos:
+			p *= pref
+		ps.append(p)
+		total += p
 	if total <= 0.0:
 		return especies_area[0]
 	var r := rng.randf() * total
-	for id in especies_area:
-		r -= _peso(id, pesos, nivel_jogador)
+	for i in especies_area.size():
+		var id: String = especies_area[i]
+		r -= ps[i]
 		if r <= 0.0:
 			return id
 	return especies_area[-1]
@@ -57,44 +67,98 @@ static func _peso(id: String, pesos: Dictionary, nivel_jogador: int) -> float:
 	var e: Dictionary = Dados.especies[id]
 	if nivel_jogador < int(e.get("nivel_minimo_jogador", 0)) or e.get("na_natureza", true) == false:
 		return 0.0
-	return float(pesos.get(e.raridade, 1.0))
+	var p := float(pesos.get(e.raridade, 1.0))
+	if e.raridade in ["lendaria", "suprema"]:
+		return p  # L6: lendárias não mudam
+	var enc: Dictionary = Dados.progressao.encontros
+	var est := Dados.estagio(id)
+	var nmin: Array = enc.get("nivel_min_estagio", [])
+	if est < nmin.size() and nivel_jogador < int(nmin[est]):
+		return 0.0
+	var pe: Array = enc.get("peso_estagio", [])
+	return p * (float(pe[est]) if est < pe.size() else 1.0)
 
 
 ## Dragões que podem aparecer em qualquer reino: as primeiras formas (as lendárias só no nível 50+).
 static func dragoes_selvagens() -> Array:
+	if int(_cache_listas.get("dragoes_selvagens_n", -1)) == Dados.especies.size():
+		return _cache_listas["dragoes_selvagens"]
 	var r: Array = []
 	for id in Dados.especies:
 		var e: Dictionary = Dados.especies[id]
 		if String(e.get("classe", "")) == "dragao" and Progressao.especie_base(id) == id:
 			r.append(id)
+	_cache_listas["dragoes_selvagens_n"] = Dados.especies.size()
+	_cache_listas["dragoes_selvagens"] = r
+	return r
+
+
+## Insetos (não evoluem) que podem aparecer em qualquer reino (L1). Lendárias e as fora da natureza não entram.
+static func insetos_selvagens() -> Array:
+	if int(_cache_listas.get("insetos_selvagens_n", -1)) == Dados.especies.size():
+		return _cache_listas["insetos_selvagens"]
+	var r: Array = []
+	for id in Dados.especies:
+		var e: Dictionary = Dados.especies[id]
+		if String(e.get("classe", "")) == "inseto" and e.raridade not in ["lendaria", "suprema"] and e.get("na_natureza", true) != false:
+			r.append(id)
+	_cache_listas["insetos_selvagens_n"] = Dados.especies.size()
+	_cache_listas["insetos_selvagens"] = r
+	return r
+
+
+## Autômatos (tipo Metal) de 1ª forma que podem aparecer em qualquer reino (L1).
+static func automatos_selvagens() -> Array:
+	if int(_cache_listas.get("automatos_selvagens_n", -1)) == Dados.especies.size():
+		return _cache_listas["automatos_selvagens"]
+	var r: Array = []
+	for id in Dados.especies:
+		var e: Dictionary = Dados.especies[id]
+		if String(e.get("classe", "")) == "automato" and e.raridade not in ["lendaria", "suprema"] and Progressao.especie_base(id) == id:
+			r.append(id)
+	_cache_listas["automatos_selvagens_n"] = Dados.especies.size()
+	_cache_listas["automatos_selvagens"] = r
 	return r
 
 
 ## Lutadores que treinam nas arenas e escolas: os que não são lendários e não estão na forma final.
 static func lutadores_arena() -> Array:
+	if int(_cache_listas.get("lutadores_arena_n", -1)) == Dados.especies.size():
+		return _cache_listas["lutadores_arena"]
 	var r: Array = []
 	for id in Dados.especies:
 		var e: Dictionary = Dados.especies[id]
 		if String(e.get("classe", "")) == "lutador" and e.raridade != "lendaria" and e.has("evolucao"):
 			r.append(id)
+	_cache_listas["lutadores_arena_n"] = Dados.especies.size()
+	_cache_listas["lutadores_arena"] = r
 	return r
 
 
 ## Sorteia o encontro de uma área: às vezes (raro) um dragão de qualquer reino, senão uma espécie da área.
 ## Em área de pedra ou terra (area_de_lutadores), 1 em 40 encontros é um lutador (provisório até as escolas).
-static func sortear_encontro(especies_area: Array, nivel_jogador: int, percepcao: int, rng: RandomNumberGenerator, area_lutadores := false) -> String:
-	var chance := float(Dados.progressao.encontros.get("chance_dragao", 0.0))
-	if chance > 0.0 and rng.randf() < chance:
-		var dragoes := dragoes_selvagens()
-		if not dragoes.is_empty():
-			return sortear_especie(dragoes, nivel_jogador, percepcao, rng)
-	if area_lutadores:
-		var cl := float(Dados.progressao.encontros.get("chance_lutador", 0.0))
-		if cl > 0.0 and rng.randf() < cl:
-			var lut := lutadores_arena()
-			if not lut.is_empty():
-				return sortear_especie(lut, nivel_jogador, percepcao, rng)
+## Fase L1: dragão, inseto e autômato em toda zona (chance_dragao, chance_inseto, chance_automato), com a espécie
+## do elemento do reino pesando ×3. Lutadores: chance_lutador (zero desde a Maratona 2: são das escolas).
+static func sortear_encontro(especies_area: Array, nivel_jogador: int, percepcao: int, rng: RandomNumberGenerator, area_lutadores := false, elemento_reino := "") -> String:
+	var enc: Dictionary = Dados.progressao.encontros
+	for par in [["chance_dragao", dragoes_selvagens()], ["chance_inseto", insetos_selvagens()], ["chance_automato", automatos_selvagens()]]:
+		var chance := float(enc.get(par[0], 0.0))
+		if chance > 0.0 and rng.randf() < chance and not (par[1] as Array).is_empty():
+			var id := sortear_especie(par[1], nivel_jogador, percepcao, rng, elemento_reino)
+			if _peso(id, {"comum": 1.0, "incomum": 1.0, "rara": 1.0, "epica": 1.0}, nivel_jogador) > 0.0:
+				return id
+	var cl := float(enc.get("chance_lutador", 0.0))
+	if area_lutadores and cl > 0.0 and rng.randf() < cl:
+		var lut := lutadores_arena()
+		if not lut.is_empty():
+			return sortear_especie(lut, nivel_jogador, percepcao, rng, elemento_reino)
 	return sortear_especie(especies_area, nivel_jogador, percepcao, rng)
+
+
+## Elemento do reino de um mapa ("reino_fogo" → "fogo"; Ozne e interiores → "").
+static func elemento_do_mapa(mapa_id: String) -> String:
+	var el := mapa_id.trim_prefix("reino_")
+	return el if el != mapa_id and Dados.ELEMENTOS_REINO.has(el) else ""
 
 
 ## A área é de pedra ou terra? (todo o mapa listado em lutador_mapas ou zona com palavra de lutador_zonas_com)

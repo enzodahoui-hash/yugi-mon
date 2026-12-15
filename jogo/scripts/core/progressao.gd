@@ -79,7 +79,8 @@ static func checar_evolucao(m: Mistico, inv: Inventario) -> Dictionary:
 	if ev.has("pedra"):
 		var pedra := "pedra_" + String(ev.pedra)
 		if inv.quantidade(pedra) < 1 and inv.quantidade("pedra_universal") < 1:
-			falta.append("Pedra de %s ou Pedra Universal" % Dados.nome_elemento(ev.pedra))
+			var nome_pedra: String = String(Dados.itens[pedra].nome) if Dados.itens.has(pedra) else "Pedra de %s" % Dados.nome_elemento(ev.pedra)
+			falta.append("%s ou Pedra Universal" % nome_pedra)
 	return {"pode": falta.is_empty(), "faltando": falta, "para": ev.para}
 
 

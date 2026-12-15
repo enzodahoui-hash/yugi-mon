@@ -138,9 +138,14 @@ static func multiplicador(atk_el: String, def_els: Array) -> float:
 	for d in def_els:
 		if d in elementos[atk_el].forte_contra:
 			m *= mult_forte
-		elif atk_el in elementos[d].forte_contra:
+		elif atk_el in elementos[d].forte_contra or atk_el in elementos[d].get("resiste", []):
 			m *= mult_fraco
 	return m
+
+
+## Os 7 elementos com reino (Fase L: Metal e Elétrico não têm reino nem escola). Golpes que escolhem
+## "o melhor elemento" (Sete Reinos, Página Final, Fusão Elemental) escolhem entre estes.
+const ELEMENTOS_REINO := ["fogo", "agua", "floresta", "pedra", "vento", "neve", "pantano"]
 
 
 ## Elementos (sem o neutro) que vencem `el`. Usado para definir o último reino da campanha.

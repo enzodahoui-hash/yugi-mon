@@ -95,7 +95,7 @@ static func cor_elemento(el: String) -> Color:
 
 
 static func icone_elemento(el: String) -> String:
-	return {"fogo": "🔥", "agua": "💧", "floresta": "🌿", "pedra": "⛰", "vento": "🌪", "neve": "❄", "pantano": "🫧", "neutro": "✦"}.get(el, "✦")
+	return {"fogo": "🔥", "agua": "💧", "floresta": "🌿", "pedra": "⛰", "vento": "🌪", "neve": "❄", "pantano": "🫧", "metal": "⚙", "eletrico": "⚡", "neutro": "✦"}.get(el, "✦")
 
 
 ## Selo colorido com o nome do elemento.

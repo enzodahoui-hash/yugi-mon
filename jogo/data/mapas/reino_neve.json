@@ -87,20 +87,33 @@
   ";": "objeto: treno"
  },
  "especies_selvagens": [
+  "botinho",
+  "botoral",
+  "brasalim",
   "constelobo",
   "corujaurora",
   "corujito",
+  "fagulpe",
+  "fumarel",
   "gelino",
   "gelirao",
+  "glaciatanque",
   "glaciomar",
   "granitor",
+  "guarafagulha",
   "lebrevasta",
   "lebrisco",
+  "lumefogo",
   "marevoa",
+  "medusar",
   "morsaglacio",
   "morselido",
   "nevascor",
+  "patinguejo",
+  "patinox",
   "plumagelo",
+  "rubrinho",
+  "tatuzim",
   "ventrilho"
  ],
  "zonas": [
@@ -147,7 +160,11 @@
     "ventrilho",
     "granitor",
     "corujito",
-    "plumagelo"
+    "plumagelo",
+    "morselido",
+    "botinho",
+    "brasalim",
+    "lumefogo"
    ]
   },
   {
@@ -162,7 +179,11 @@
     "gelino",
     "gelirao",
     "marevoa",
-    "lebrisco"
+    "lebrisco",
+    "corujito",
+    "fagulpe",
+    "rubrinho",
+    "patinox"
    ]
   },
   {
@@ -177,7 +198,12 @@
     "gelino",
     "gelirao",
     "ventrilho",
-    "morselido"
+    "morselido",
+    "lebrisco",
+    "medusar",
+    "fumarel",
+    "tatuzim",
+    "patinox"
    ]
   },
   {
@@ -195,7 +221,12 @@
     "corujaurora",
     "lebrevasta",
     "morsaglacio",
-    "constelobo"
+    "constelobo",
+    "plumagelo",
+    "botoral",
+    "patinguejo",
+    "guarafagulha",
+    "glaciatanque"
    ]
   }
  ],

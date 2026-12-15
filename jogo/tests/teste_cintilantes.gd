@@ -112,7 +112,7 @@ func _initialize() -> void:
 	var jv := Jogador.from_dict(jd)
 	_checar(jv.diario.has("cintilantes_vistos") and jv.diario.cintilantes_vistos.is_empty(), "save antigo: diário com contadores vazios")
 
-	# lutadores na natureza: só em áreas de pedra e terra, ~1 em 40
+	# área de pedra e terra (regra antiga dos lutadores, mantida para o dono religar)
 	_checar(Campanha.area_de_lutadores("reino_pedra", "Pedreira Funda"), "reino de pedra é área de lutador")
 	_checar(Campanha.area_de_lutadores("reino_inicial", "Ruínas Antigas") and Campanha.area_de_lutadores("reino_fogo", "Encosta de Cinzas"), "zonas de pedra/terra")
 	_checar(not Campanha.area_de_lutadores("reino_floresta", "Bosque Antigo"), "floresta não")
@@ -125,8 +125,8 @@ func _initialize() -> void:
 			lut_sim += 1
 		if String(Dados.especies[id_n].get("classe", "")) == "lutador":
 			lut_nao += 1
-	_checar(lut_sim > 350 and lut_sim < 650, "lutadores ~1/40 em área de pedra (%d em 20000)" % lut_sim)
-	_checar(lut_nao == 0, "sem lutadores fora das áreas de pedra")
+	# Maratona 2: lutadores saíram da natureza (chance_lutador 0), são das escolas e arenas
+	_checar(lut_sim == 0 and lut_nao == 0, "sem lutadores na natureza (%d/%d em 20000)" % [lut_sim, lut_nao])
 
 	await _prints(rng)
 	if falhas == 0:

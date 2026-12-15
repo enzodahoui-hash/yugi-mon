@@ -26,7 +26,7 @@ var _sub: Control = null  # tela por cima (criatura ou expedição)
 
 const ORDENS := [["poder", "Poder"], ["nivel", "Nível"], ["recente", "Recente"], ["nome", "Nome"], ["numero", "Nº do bestiário"]]
 const RARIDADES := [["", "Todas"], ["comum", "Comum"], ["incomum", "Incomum"], ["rara", "Rara"], ["epica", "Épica"], ["lendaria", "Lendária"]]
-const ELEMENTOS := ["fogo", "agua", "floresta", "pedra", "vento", "neve", "pantano"]
+const ELEMENTOS := ["fogo", "agua", "floresta", "pedra", "vento", "neve", "pantano", "metal"]
 
 
 func _ready() -> void:

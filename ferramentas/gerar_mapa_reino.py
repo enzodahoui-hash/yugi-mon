@@ -357,6 +357,43 @@ ZONAS = [
     {"nome": "Lago Espelhado", "ret": [60, 2, 98, 33], "especies": ["marevoa", "gelino", "lodrako"]},
     {"nome": "Pedreira do Aço Negro", "ret": [75, 35, 97, 63], "especies": ["granitor", "brasalim", "fumarel"]},
 ]
+
+
+def variedade_ozne(zonas):
+    """Fase L2: Ozne com 15+ espécies (só 1ª formas comuns e incomuns dos 7 elementos, por ser o começo).
+
+    Cada zona recebe as 1ª formas dos elementos que combinam com ela até 8 a 12 espécies; os autômatos de
+    Metal puro (Latinho, Elmito) e o Orbitom ficam nas Ruínas Antigas.
+    """
+    esp = json.load(open(os.path.join(SAIDA, "..", "especies.json"), encoding="utf-8"))["especies"]
+    pai = {o["evolucao"]["para"]: k for k, o in esp.items() if o.get("evolucao")}
+    por_el = {}
+    for k, e in esp.items():
+        if k in pai or e.get("classe") in ("dragao", "lutador", "automato") or e["raridade"] not in ("comum", "incomum") \
+                or e.get("na_natureza") is False or "descricao" not in e:
+            continue
+        els = [x for x in e["elementos"] if x != "neutro"] or ["pedra"]
+        por_el.setdefault(els[0], []).append(k)
+    afinidade = {"Rota do Norte": ["vento", "fogo", "pedra"], "Ruínas Antigas": ["pedra", "neve", "vento"],
+                 "Floresta Sussurrante": ["floresta", "pantano", "vento"], "Campo das Flores": ["floresta", "vento", "fogo"],
+                 "Lago Espelhado": ["agua", "neve", "pantano"], "Pedreira do Aço Negro": ["pedra", "fogo"]}
+    for z in zonas:
+        if z["nome"] == "Ruínas Antigas":
+            for k in ("latinho", "elmito", "orbitom"):
+                if k in esp and k not in z["especies"]:
+                    z["especies"].append(k)
+        els = afinidade.get(z["nome"], [])
+        i = 0
+        while els and len(z["especies"]) < 9 and i < 40:
+            lista = sorted(por_el.get(els[i % len(els)], []))
+            k = lista[(i // len(els)) % len(lista)] if lista else None
+            if k and k not in z["especies"]:
+                z["especies"].append(k)
+            i += 1
+    return zonas
+
+
+ZONAS = variedade_ozne(ZONAS)
 # grama alta para encontros no lago e perto da pedreira
 for y in range(26, 34):
     for x in range(60, 72):

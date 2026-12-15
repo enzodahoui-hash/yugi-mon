@@ -111,7 +111,11 @@
     "ramagal",
     "ventrilho",
     "granitor",
-    "gelino"
+    "gelino",
+    "colibrisa",
+    "fagulpe",
+    "jabutito",
+    "morceguim"
    ]
   },
   {
@@ -126,7 +130,12 @@
     "ventrilho",
     "gelino",
     "granitor",
-    "fumarel"
+    "fumarel",
+    "latinho",
+    "elmito",
+    "orbitom",
+    "jabutito",
+    "corujito"
    ]
   },
   {
@@ -140,7 +149,13 @@
    "especies": [
     "ramagal",
     "lodrako",
-    "ventrilho"
+    "ventrilho",
+    "bicolor",
+    "cururinho",
+    "colibrisa",
+    "preguilho",
+    "sucurilo",
+    "morceguim"
    ]
   },
   {
@@ -155,7 +170,12 @@
     "ramagal",
     "ventrilho",
     "brasalim",
-    "marevoa"
+    "marevoa",
+    "bicolor",
+    "colibrisa",
+    "fagulpe",
+    "preguilho",
+    "morceguim"
    ]
   },
   {
@@ -169,7 +189,13 @@
    "especies": [
     "marevoa",
     "gelino",
-    "lodrako"
+    "lodrako",
+    "botinho",
+    "corujito",
+    "cururinho",
+    "patinguejo",
+    "lebrisco",
+    "sucurilo"
    ]
   },
   {
@@ -183,7 +209,13 @@
    "especies": [
     "granitor",
     "brasalim",
-    "fumarel"
+    "fumarel",
+    "jabutito",
+    "fagulpe",
+    "tamanduri",
+    "guarafagulha",
+    "rubrinho",
+    "tatuzim"
    ]
   }
  ],
