@@ -174,6 +174,28 @@ Só **1 lendário equipado** por vez.
 
 ---
 
+### 4.4 Tela dos Espíritos (referência visual do dono, 15/12)
+Referência: uma tela de coleção de espíritos com o espírito grande num pedestal à esquerda e uma grade de cartas
+à direita. O layout é nosso; só a ideia geral vem da referência.
+
+- **Fundo:** `jogo/arte/ui/espiritos_fundo.png` (salão escuro com runas; pedido na página de artes). Sem a arte,
+  use um gradiente azul-noite com o tema do jogo.
+- **Esquerda e centro (2/3 da tela):** o espírito selecionado **grande**, flutuando sobre um **pedestal de pedra
+  rúnica** (`espiritos_pedestal.png`), balançando devagar para cima e para baixo. Acima dele, o nome e o tier
+  (Básico, Avançado ou Lendário, com a cor do tier) e as estrelas de 1 a 5.
+  - À esquerda do pedestal, uma coluna de ícones: efeitos passivos (com o valor de cada um na estrela atual e na
+    próxima) e o poder ativo, se for lendário.
+  - Abaixo do pedestal, o botão **"Fortalecer"**, com o custo em essência e pó, desativado se faltar recurso.
+- **Direita (1/3):** um painel com duas abas, **"Espíritos"** e **"Fragmentos"** (o Altar). Embaixo das abas,
+  os **espaços equipados** (1 a 4; os bloqueados mostram um cadeado e o nível que abre). Depois, a **grade** de
+  cartas pequenas com a borda na cor do tier: os que o jogador tem aparecem coloridos com as estrelas, os que não
+  tem aparecem **em sombra** com um "?". Filtros: todos, por tier, por tipo.
+- **Rodapé:** os botões **"Equipar"** e **"Remover"**. O lendário só entra se não houver outro lendário equipado;
+  se houver, aparece o aviso "Só 1 lendário por vez".
+- **Topo:** a essência, o pó espiritual e os fragmentos que o jogador tem.
+- Clicar numa carta troca o espírito grande com uma transição curta (some, aparece com um brilho).
+- Testes e prints: tela vazia (só o primeiro espírito), tela com vários e um lendário, e os espaços bloqueados.
+
 ## 5. Como os bônus se somam (regra única, vale para Aço, captura, XP e dano)
 
 `valor_final = base × (1 + soma de todos os bônus percentuais)`

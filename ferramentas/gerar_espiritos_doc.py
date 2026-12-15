@@ -102,7 +102,21 @@ def montar():
                       "glowing rune lines in the bark, the CENTER and the branches left mostly empty and calm so small round "
                       "talent icons can be placed on top later. Original 2D fantasy game art, clean cel shading, soft colors, "
                       "slightly dark so UI is readable. No characters, no text, no UI, no frames, no logos."))
-    secoes.append(("icones", "Ícones e a tela da árvore", "Moeda nova, fragmentos e o fundo da Árvore Arcana. A Bênção da Forja está na página da mina.", "#9b6bd6", itens))
+    itens.append(item("espiritos_fundo", "Fundo da tela dos Espíritos", "Formato 16:9, a imagem inteira (sem fundo verde).",
+                      "espiritos_fundo.png", "misticos cenario arte espiritos_fundo.png espiritos_fundo",
+                      "Background illustration for a game menu screen, 16:9: a quiet underground spirit sanctuary hall at night, dark "
+                      "blue-violet stone walls with softly glowing rune circles, floating dust motes drawn as a few simple shapes, the "
+                      "LEFT two thirds open and calm (a spirit and a pedestal are placed there later), the RIGHT third darker and plain "
+                      "(a UI panel goes there). Original 2D fantasy game art, clean cel shading, slightly dark so UI is readable. "
+                      "No characters, no creatures, no text, no UI, no frames, no logos."))
+    itens.append(item("espiritos_pedestal", "Pedestal rúnico dos espíritos", "Formato 16:9, fundo verde. Um objeto só.",
+                      "espiritos_pedestal.png", "misticos cenario predio espiritos_pedestal.png espiritos_pedestal 6 3",
+                      "A single object for a 2D fantasy game menu, front 3/4 view: a round floating stone PEDESTAL for a spirit, "
+                      "wide and short, carved runes glowing soft cyan on its rim, a ring of small crystals around the base, a few "
+                      "broken stone pieces floating beside it, about 6 tiles wide and 3 tiles tall (one tile = 16x16 pixels). "
+                      "Clean cel shading, thick dark outline, 2-3 tones per material, no bloom. Plain flat pure GREEN #00FF00 "
+                      "background, no ground shadow, no text."))
+    secoes.append(("icones", "Ícones e a tela da árvore", "Moeda nova, fragmentos, os fundos da Árvore Arcana e da tela dos Espíritos e o pedestal. A Bênção da Forja está na página da mina.", "#9b6bd6", itens))
     return secoes
 
 

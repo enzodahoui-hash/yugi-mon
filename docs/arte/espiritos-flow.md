@@ -289,7 +289,7 @@ Spirit design: Raizeterna, a Raiz do Mundo, a LEGENDARY, majestic and powerful s
 Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
 ```
 
-## Ícones e a tela da árvore (Moeda nova, fragmentos e o fundo da Árvore Arcana. A Bênção da Forja está na página da mina.)
+## Ícones e a tela da árvore (Moeda nova, fragmentos, os fundos da Árvore Arcana e da tela dos Espíritos e o pedestal. A Bênção da Forja está na página da mina.)
 
 ### Ícones: Essência Mística, Pó Espiritual, Fragmento Espiritual
 
@@ -319,4 +319,24 @@ Arquivo: `arvore_fundo.png` → `misticos cenario arte arvore_fundo.png arvore_f
 
 ```
 Background illustration for a game menu screen, 16:9: a huge ancient magical tree seen from the front inside a quiet starry library-observatory, five thick branches spreading out (left, upper-left, top, upper-right, right), each branch subtly tinted (red-orange, multicolor, dark iron with ore, green, violet), glowing rune lines in the bark, the CENTER and the branches left mostly empty and calm so small round talent icons can be placed on top later. Original 2D fantasy game art, clean cel shading, soft colors, slightly dark so UI is readable. No characters, no text, no UI, no frames, no logos.
+```
+
+### Fundo da tela dos Espíritos
+
+Formato 16:9, a imagem inteira (sem fundo verde).
+
+Arquivo: `espiritos_fundo.png` → `misticos cenario arte espiritos_fundo.png espiritos_fundo`
+
+```
+Background illustration for a game menu screen, 16:9: a quiet underground spirit sanctuary hall at night, dark blue-violet stone walls with softly glowing rune circles, floating dust motes drawn as a few simple shapes, the LEFT two thirds open and calm (a spirit and a pedestal are placed there later), the RIGHT third darker and plain (a UI panel goes there). Original 2D fantasy game art, clean cel shading, slightly dark so UI is readable. No characters, no creatures, no text, no UI, no frames, no logos.
+```
+
+### Pedestal rúnico dos espíritos
+
+Formato 16:9, fundo verde. Um objeto só.
+
+Arquivo: `espiritos_pedestal.png` → `misticos cenario predio espiritos_pedestal.png espiritos_pedestal 6 3`
+
+```
+A single object for a 2D fantasy game menu, front 3/4 view: a round floating stone PEDESTAL for a spirit, wide and short, carved runes glowing soft cyan on its rim, a ring of small crystals around the base, a few broken stone pieces floating beside it, about 6 tiles wide and 3 tiles tall (one tile = 16x16 pixels). Clean cel shading, thick dark outline, 2-3 tones per material, no bloom. Plain flat pure GREEN #00FF00 background, no ground shadow, no text.
 ```
