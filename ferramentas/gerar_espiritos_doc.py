@@ -55,9 +55,8 @@ ICONES = [
     ("icones_n1", "Ícones: Essência Mística, Pó Espiritual, Fragmento Espiritual", "essencia_mistica po_espiritual fragmento_espiritual",
      "1) a glowing violet-and-cyan crystal droplet holding a tiny swirling creature silhouette (Mystic Essence); "
      "2) a small pouch spilling sparkling pale-blue dust (Spirit Dust); 3) a small broken shard of a translucent blue spirit crystal (Spirit Fragment)"),
-    ("icones_n2", "Ícones: Fragmento Lendário, Bênção da Forja, Pergaminho do Recomeço", "fragmento_lendario bencao_forja pergaminho_recomeco",
-     "1) a golden-white crystal shard with a tiny crown shape inside (Legendary Fragment); 2) a small black anvil with three "
-     "golden hammer marks and a glowing x3 made of shapes, no text (Forge Blessing); 3) a rolled parchment with a green "
+    ("icones_n2", "Ícones: Fragmento Lendário, Pergaminho do Recomeço", "fragmento_lendario pergaminho_recomeco",
+     "1) a golden-white crystal shard with a tiny crown shape inside (Legendary Fragment); 2) a rolled parchment with a green "
      "ribbon and a circular arrow seal (Scroll of Restart)"),
 ]
 
@@ -90,9 +89,10 @@ def montar():
         secoes.append((sid, titulo, sub, cor, itens))
     itens = []
     for id_, titulo, nomes, lista in ICONES:
-        itens.append(item(id_, titulo, "Formato 16:9, fundo branco. Três ícones numa linha.", f"{id_}.png",
-                          f"misticos itens {id_}.png 3 1 {nomes}",
-                          "Item icon sheet: 3 separate icons in one row, generous empty space between them, same size. "
+        n = len(nomes.split())
+        itens.append(item(id_, titulo, f"Formato 16:9, fundo branco. {n} ícones numa linha.", f"{id_}.png",
+                          f"misticos itens {id_}.png {n} 1 {nomes}",
+                          f"Item icon sheet: {n} separate icons in one row, generous empty space between them, same size. "
                           f"In order: {lista}. " + gi.ICONE))
     itens.append(item("arvore_fundo", "Fundo da tela da Árvore Arcana", "Formato 16:9, sem fundo verde: é a imagem inteira.",
                       "arvore_fundo.png", "misticos cenario arte arvore_fundo.png arvore_fundo",
@@ -102,7 +102,7 @@ def montar():
                       "glowing rune lines in the bark, the CENTER and the branches left mostly empty and calm so small round "
                       "talent icons can be placed on top later. Original 2D fantasy game art, clean cel shading, soft colors, "
                       "slightly dark so UI is readable. No characters, no text, no UI, no frames, no logos."))
-    secoes.append(("icones", "Ícones e a tela da árvore", "Moeda nova, a Bênção da Forja e o fundo da Árvore Arcana.", "#9b6bd6", itens))
+    secoes.append(("icones", "Ícones e a tela da árvore", "Moeda nova, fragmentos e o fundo da Árvore Arcana. A Bênção da Forja está na página da mina.", "#9b6bd6", itens))
     return secoes
 
 

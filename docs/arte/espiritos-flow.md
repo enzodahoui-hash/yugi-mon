@@ -289,11 +289,11 @@ Spirit design: Raizeterna, a Raiz do Mundo, a LEGENDARY, majestic and powerful s
 Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature or spirit from any game, anime or franchise.
 ```
 
-## Ícones e a tela da árvore (Moeda nova, a Bênção da Forja e o fundo da Árvore Arcana.)
+## Ícones e a tela da árvore (Moeda nova, fragmentos e o fundo da Árvore Arcana. A Bênção da Forja está na página da mina.)
 
 ### Ícones: Essência Mística, Pó Espiritual, Fragmento Espiritual
 
-Formato 16:9, fundo branco. Três ícones numa linha.
+Formato 16:9, fundo branco. 3 ícones numa linha.
 
 Arquivo: `icones_n1.png` → `misticos itens icones_n1.png 3 1 essencia_mistica po_espiritual fragmento_espiritual`
 
@@ -301,14 +301,14 @@ Arquivo: `icones_n1.png` → `misticos itens icones_n1.png 3 1 essencia_mistica 
 Item icon sheet: 3 separate icons in one row, generous empty space between them, same size. In order: 1) a glowing violet-and-cyan crystal droplet holding a tiny swirling creature silhouette (Mystic Essence); 2) a small pouch spilling sparkling pale-blue dust (Spirit Dust); 3) a small broken shard of a translucent blue spirit crystal (Spirit Fragment). Art style (follow strictly): game item icons matching a fantasy creature-collecting RPG, clean cel shading (1 base + at most 2 shadow tones + 1 highlight), thick uniform dark outline (dark brown or navy, never pure black), big simple readable shapes, each icon still readable at 48x48 pixels, slight 3/4 view, centered in its cell. Plain flat pure WHITE background, no shadow, no text, no numbers, no frame, no cell borders. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL.
 ```
 
-### Ícones: Fragmento Lendário, Bênção da Forja, Pergaminho do Recomeço
+### Ícones: Fragmento Lendário, Pergaminho do Recomeço
 
-Formato 16:9, fundo branco. Três ícones numa linha.
+Formato 16:9, fundo branco. 2 ícones numa linha.
 
-Arquivo: `icones_n2.png` → `misticos itens icones_n2.png 3 1 fragmento_lendario bencao_forja pergaminho_recomeco`
+Arquivo: `icones_n2.png` → `misticos itens icones_n2.png 2 1 fragmento_lendario pergaminho_recomeco`
 
 ```
-Item icon sheet: 3 separate icons in one row, generous empty space between them, same size. In order: 1) a golden-white crystal shard with a tiny crown shape inside (Legendary Fragment); 2) a small black anvil with three golden hammer marks and a glowing x3 made of shapes, no text (Forge Blessing); 3) a rolled parchment with a green ribbon and a circular arrow seal (Scroll of Restart). Art style (follow strictly): game item icons matching a fantasy creature-collecting RPG, clean cel shading (1 base + at most 2 shadow tones + 1 highlight), thick uniform dark outline (dark brown or navy, never pure black), big simple readable shapes, each icon still readable at 48x48 pixels, slight 3/4 view, centered in its cell. Plain flat pure WHITE background, no shadow, no text, no numbers, no frame, no cell borders. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL.
+Item icon sheet: 2 separate icons in one row, generous empty space between them, same size. In order: 1) a golden-white crystal shard with a tiny crown shape inside (Legendary Fragment); 2) a rolled parchment with a green ribbon and a circular arrow seal (Scroll of Restart). Art style (follow strictly): game item icons matching a fantasy creature-collecting RPG, clean cel shading (1 base + at most 2 shadow tones + 1 highlight), thick uniform dark outline (dark brown or navy, never pure black), big simple readable shapes, each icon still readable at 48x48 pixels, slight 3/4 view, centered in its cell. Plain flat pure WHITE background, no shadow, no text, no numbers, no frame, no cell borders. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL.
 ```
 
 ### Fundo da tela da Árvore Arcana
