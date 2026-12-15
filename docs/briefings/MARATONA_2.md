@@ -69,6 +69,10 @@ efeitos sonoros já estão em `jogo/audio/` (gerados por `misticos sons`); a mú
 segue mudo naquele lugar. Releia também as "Respostas do dono (15/12)" no ROADMAP (tabela de tipos, nível 50, preço
 dos móveis).
 
+### Passo 4e: Fase P, Mural da Oficina (árvore de desbloqueios)
+Leia `docs/briefings/oficina-desbloqueios.md` e siga a ordem P1 a P5 de lá. Dados prontos em
+`docs/briefings/oficina-desbloqueios.json`. Testes, prints, commit e push a cada passo.
+
 ### Passo 5: Batalha estratégica, Parte 6 (os modos)
 Briefing: `docs/briefings/batalha-estrategica.md`, Parte 6. O encontro com criatura selvagem continua
 como está hoje (aprovado pelo dono); os modos novos valem para as lutas em geral.

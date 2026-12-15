@@ -48,6 +48,7 @@ Mais variedade por reino, tipo Metal (autômatos) e Mapa de Rastreio: [docs/brie
 Reinos com traçado próprio, mais casas e NPCs, casa do jogador em 5 níveis, baús e coleção em sombra: [docs/briefings/reinos-vivos-e-casa.md](docs/briefings/reinos-vivos-e-casa.md) (Fase M, depois da L).
 Essência Mística, Árvore Arcana (talentos do mago), Espíritos e Bênção da Forja: [docs/briefings/essencia-talentos-espiritos.md](docs/briefings/essencia-talentos-espiritos.md) (Fase N, depois dos trajes).
 Eventos com data, conquistas e títulos, sons e música, ofícios da casa (cozinha, forja, jardim), móveis 2 e celular: [docs/briefings/eventos-conquistas-sons.md](docs/briefings/eventos-conquistas-sons.md) (Fase O, depois da N e da mina).
+Mural da Oficina (árvore de desbloqueios: picaretas por raridade, ferramentas, captura, casa, móveis, ofícios): [docs/briefings/oficina-desbloqueios.md](docs/briefings/oficina-desbloqueios.md) (Fase P, depois da O).
 Criaturas vivas na batalha e arena 2.5D: [docs/briefings/animacao-batalha.md](docs/briefings/animacao-batalha.md) (Fase J).
 Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), depois a Fase I.
 
