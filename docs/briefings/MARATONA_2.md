@@ -20,6 +20,7 @@ As regras de trabalho são as mesmas da `docs/briefings/MARATONA.md` (seção "R
   Os dados estão em `docs/arte/metal-novos.json` (ou no gerador `ferramentas/gerar_metal_novos.py`).
 - Casa do jogador: `jogo/arte/mapa/casa_jogador_1..5.png`, `jogo/arte/interiores/int_casa_*.png`,
   27 móveis `jogo/arte/mapa/obj_int_casa_*.png` (Fase M).
+- Trajes já desenhados: `jogo/arte/mapa/traje_<couro_patrulha|cota_malha|aco_negro|dragao>_<menino|menina>.png`.
 - Marcos dos reinos: `jogo/arte/mapa/marco_<reino>.png` (tamanho em tiles no briefing da M).
 - Moradores: `jogo/arte/mapa/morador_<reino>_1..6.png` (Fase M).
 - Fundo de batalha do Fogo novo: `jogo/arte/batalha/fogo.png` (já é usado, confira nos prints).
@@ -53,6 +54,10 @@ Briefing: `docs/briefings/reinos-vivos-e-casa.md`. Ordem M3, M4, M6, M7, M5, M1,
 Briefing: `docs/briefings/trajes.md`. Sistema de visual no save, guarda-roupa, loja Ateliê Arcano.
 As artes `traje_<id>_<menino|menina>.png` ainda não chegaram: faça o sistema inteiro e mostre na loja
 **só os trajes cujo arquivo existe** (nada de botão falso). Com zero arquivos, a loja mostra "Em breve".
+
+### Passo 4b: Fase N, Essência, Árvore Arcana, Espíritos e Bênção da Forja
+Briefing: `docs/briefings/essencia-talentos-espiritos.md`. Ordem N1 a N6.
+A arte dos espíritos e dos ícones ainda pode não ter chegado: mostre a sombra e o nome até a arte existir.
 
 ### Passo 5: Batalha estratégica, Parte 6 (os modos)
 Briefing: `docs/briefings/batalha-estrategica.md`, Parte 6. O encontro com criatura selvagem continua

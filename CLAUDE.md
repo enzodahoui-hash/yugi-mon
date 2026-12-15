@@ -46,6 +46,7 @@ Interiores (escolas, ginásios, santuário das fendas, lojas, prédios especiais
 Exploração, totens, captura rápida, XP de coleção, expedição e tela de coleção: [docs/briefings/exploracao-e-colecao.md](docs/briefings/exploracao-e-colecao.md) (Fase K, depois de ligar as artes novas de 14/12).
 Mais variedade por reino, tipo Metal (autômatos) e Mapa de Rastreio: [docs/briefings/variedade-metal-rastreio.md](docs/briefings/variedade-metal-rastreio.md) (Fase L, depois da K).
 Reinos com traçado próprio, mais casas e NPCs, casa do jogador em 5 níveis, baús e coleção em sombra: [docs/briefings/reinos-vivos-e-casa.md](docs/briefings/reinos-vivos-e-casa.md) (Fase M, depois da L).
+Essência Mística, Árvore Arcana (talentos do mago), Espíritos e Bênção da Forja: [docs/briefings/essencia-talentos-espiritos.md](docs/briefings/essencia-talentos-espiritos.md) (Fase N, depois dos trajes).
 Criaturas vivas na batalha e arena 2.5D: [docs/briefings/animacao-batalha.md](docs/briefings/animacao-batalha.md) (Fase J).
 Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), depois a Fase I.
 

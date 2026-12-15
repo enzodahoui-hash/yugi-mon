@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Página de pedidos de arte da Fase N: os 23 espíritos, ícones e a tela da Árvore Arcana.
+Saída: docs/arte/espiritos-flow.html e .md"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gerar_pedidos_gemini as g  # noqa: E402
+import gerar_interiores_doc as gi  # noqa: E402
+
+ESTILO_ESPIRITO = (
+    "Art style (follow strictly): original 2D spirit companion for a fantasy creature-collecting game, "
+    "clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark "
+    "outline (dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes, big "
+    "expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. It FLOATS in the "
+    "air (no feet on the ground), with a small wispy tail or aura shape at the bottom drawn as 2-3 simple flat shapes. "
+    "Composition: square 1:1 image, full body, centered, filling about 75% of the image, 3/4 view turned slightly to "
+    "the LEFT. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. "
+    "Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, "
+    "blur, loose particles, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature "
+    "or spirit from any game, anime or franchise."
+)
+
+BASICOS = [
+    ("fagulhim", "Fagulhim", "Fogo", "a tiny round living flame spirit with big eyes, two small ember hands, orange and yellow"),
+    ("gotelim", "Gotelim", "Água", "a tiny living water drop spirit with big eyes and a curled wave-shaped tail, blue and aqua"),
+    ("brotelim", "Brotelim", "Floresta", "a tiny floating seed spirit with big eyes and two leaves as wings, green and light brown"),
+    ("seixim", "Seixim", "Pedra", "a tiny smooth pebble spirit with big eyes, glowing rune lines and three small crystals orbiting, grey and amber"),
+    ("sopralim", "Sopralim", "Vento", "a tiny swirling wind spirit with a cute face in the middle and two ribbon-like wind tails, white and mint"),
+    ("floquim", "Floquim", "Neve", "a tiny chubby snowflake spirit with big eyes and a little ice scarf, white and icy blue"),
+    ("brumim", "Brumim", "Pântano", "a tiny bubble of green mist with firefly-like glowing eyes and a droopy moss tuft, olive and lime"),
+    ("rebitim", "Rebitim", "Metal", "a tiny floating gear-sphere spirit with one big blue rune eye and small rivet details, steel and bronze"),
+    ("faiscolim", "Faiscolim", "Elétrico", "a tiny zigzag spark spirit with pointy ears and big eyes, yellow and white with a violet outline"),
+]
+AVANCADOS = [
+    ("forjador", "Forjador Ancião", "an old dwarf-like forge spirit floating cross-legged, long braided beard made of glowing ore, a small hammer, an anvil-shaped amulet, dark iron and warm orange"),
+    ("ventolesto", "Vento Lesto", "a slim fast fox-like wind spirit made of curved swooshing shapes, three flowing tails, mint and white"),
+    ("trevoso", "Trevo Antigo", "a small wise turtle-like spirit with a big four-leaf clover growing on its shell, a tiny coin hanging from its neck, green and gold"),
+    ("olhocacador", "Olho do Caçador", "a hawk-like spirit with one large wise eye on its chest, feathered wings folded like a cloak, brown and teal"),
+    ("guardiao", "Guardião Sereno", "a calm armored spirit like a small floating knight made of light, round shield with a rune, white and soft blue"),
+    ("corujasabia", "Coruja Sábia", "a round owl spirit wearing tiny round glasses, an open floating book under it, purple and cream"),
+    ("cintila", "Cintila", "a small star-shaped spirit with a cat-like face, its body made of faceted gem shapes, pink, gold and white"),
+    ("elo", "Elo da Essência", "a spirit made of two interlinked rings with a small creature face in the center, holding a glowing essence orb, violet and cyan"),
+]
+LENDARIOS = [
+    ("aurelion", "Aurélion, Coroa dos Sete Céus", "a majestic winged lion-like celestial spirit wearing a crown with seven small gems in the seven element colors, long flowing mane made of light ribbons, white, gold and sky blue"),
+    ("maeforja", "Mãe-Forja Ancestral", "a huge motherly forge spirit shaped like a living volcano-golem woman, molten gold veins, a crown of black steel ore crystals, holding a giant hammer, black, gold and orange"),
+    ("vigiaestelar", "Vigia Estelar", "a tall serene stag-like spirit whose antlers hold small stars and a crescent moon, a starry night pattern on its body, deep blue, silver and gold"),
+    ("onirion", "Onírion, Dragão do Sonho", "a long floating eastern-style dream dragon spirit curled in the air, cloud-like mane, closed sleepy eyes with a third open eye on the forehead, lavender, pink and pearl white"),
+    ("umbravel", "Umbravel, Sentinela do Eclipse", "a tall hooded sentinel spirit with a black-sun eclipse halo behind its head, long cloak made of shadow shapes, a glowing golden ring as its only eye, black, deep purple and gold"),
+    ("raizeterna", "Raizeterna, a Raiz do Mundo", "an ancient tree spirit shaped like a floating elder deer made of roots and bark, a small glowing tree growing from its back, green moss, brown and soft gold"),
+]
+
+ICONES = [
+    ("icones_n1", "Ícones: Essência Mística, Pó Espiritual, Fragmento Espiritual", "essencia_mistica po_espiritual fragmento_espiritual",
+     "1) a glowing violet-and-cyan crystal droplet holding a tiny swirling creature silhouette (Mystic Essence); "
+     "2) a small pouch spilling sparkling pale-blue dust (Spirit Dust); 3) a small broken shard of a translucent blue spirit crystal (Spirit Fragment)"),
+    ("icones_n2", "Ícones: Fragmento Lendário, Bênção da Forja, Pergaminho do Recomeço", "fragmento_lendario bencao_forja pergaminho_recomeco",
+     "1) a golden-white crystal shard with a tiny crown shape inside (Legendary Fragment); 2) a small black anvil with three "
+     "golden hammer marks and a glowing x3 made of shapes, no text (Forge Blessing); 3) a rolled parchment with a green "
+     "ribbon and a circular arrow seal (Scroll of Restart)"),
+]
+
+
+def item(id_, titulo, nota, arquivo, comando, prompt):
+    return {"id": id_, "titulo": titulo, "nota": nota, "arquivo": arquivo, "comando": comando, "prompt": prompt}
+
+
+def pedido(nome, tier, forma):
+    return f"Spirit design: {nome}, a {tier} spirit companion of a young mage. Appearance: {forma}.\n\n{ESTILO_ESPIRITO}"
+
+
+def montar():
+    secoes = []
+    for sid, titulo, sub, cor, lista, tier in [
+        ("basicos", "Espíritos básicos (um por tipo)", "Pequenos e fofos, do tamanho de um vagalume. Ganha o 1º no nível 15.", "#62b36b", BASICOS, "small basic elemental"),
+        ("avancados", "Espíritos avançados", "Mineração, velocidade, captura, XP, cintilantes e essência.", "#4f8fd1", AVANCADOS, "rare advanced"),
+        ("lendarios", "Espíritos lendários", "Raríssimos e imponentes: mais detalhe, mas o mesmo estilo chapado.", "#e0a72a", LENDARIOS, "LEGENDARY, majestic and powerful"),
+    ]:
+        itens = []
+        for e in lista:
+            if len(e) == 4:
+                id_, nome, tipo, forma = e
+                tit = f"{nome} ({tipo})"
+            else:
+                id_, nome, forma = e
+                tit = nome
+            itens.append(item(id_, tit, "Formato quadrado 1:1, fundo branco.", f"espirito_{id_}.png",
+                              f"misticos sprite espirito_{id_}.png espirito_{id_}", pedido(nome, tier, forma)))
+        secoes.append((sid, titulo, sub, cor, itens))
+    itens = []
+    for id_, titulo, nomes, lista in ICONES:
+        itens.append(item(id_, titulo, "Formato 16:9, fundo branco. Três ícones numa linha.", f"{id_}.png",
+                          f"misticos itens {id_}.png 3 1 {nomes}",
+                          "Item icon sheet: 3 separate icons in one row, generous empty space between them, same size. "
+                          f"In order: {lista}. " + gi.ICONE))
+    itens.append(item("arvore_fundo", "Fundo da tela da Árvore Arcana", "Formato 16:9, sem fundo verde: é a imagem inteira.",
+                      "arvore_fundo.png", "misticos cenario arte arvore_fundo.png arvore_fundo",
+                      "Background illustration for a game menu screen, 16:9: a huge ancient magical tree seen from the front "
+                      "inside a quiet starry library-observatory, five thick branches spreading out (left, upper-left, top, "
+                      "upper-right, right), each branch subtly tinted (red-orange, multicolor, dark iron with ore, green, violet), "
+                      "glowing rune lines in the bark, the CENTER and the branches left mostly empty and calm so small round "
+                      "talent icons can be placed on top later. Original 2D fantasy game art, clean cel shading, soft colors, "
+                      "slightly dark so UI is readable. No characters, no text, no UI, no frames, no logos."))
+    secoes.append(("icones", "Ícones e a tela da árvore", "Moeda nova, a Bênção da Forja e o fundo da Árvore Arcana.", "#9b6bd6", itens))
+    return secoes
+
+
+def main():
+    secoes = montar()
+    g.COMO_USAR[:] = [
+        "Serve para o Google Flow ou o Gemini. Espíritos: imagem QUADRADA (1:1), fundo branco. Ícones e fundo: 16:9.",
+        "Cole o pedido, gere e escolha a melhor opção. Se sair brilhante demais, acrescente: \"no glow, flat cel shading, thick outline\".",
+        "Baixe pelo botão de download (não tire print) e salve com o nome indicado.",
+        "Pode me mandar as imagens aqui, que eu converto e envio para o jogo; ou rode o comando indicado no PC e depois: misticos importar.",
+    ]
+    html = g.gerar_html(secoes)
+    html = (html.replace("Novas espécies e personagens: pedidos para o Flow e o Gemini", "Espíritos e Árvore Arcana: pedidos")
+                .replace("Novas espécies e personagens para o Flow e o Gemini", "Espíritos, ícones e Árvore Arcana")
+                .replace("pedidos-gemini-feitos", "pedidos-espiritos-feitos"))
+    open(os.path.join(g.SAIDA, "espiritos-flow.html"), "w", encoding="utf-8").write(html)
+    md = ["# Espíritos e Árvore Arcana: pedidos para o Google Flow e o Gemini", "", "## Como usar", ""]
+    md += [f"{i}. {t}" for i, t in enumerate(g.COMO_USAR, 1)] + [""]
+    for _id, nome, sub, _cor, itens in secoes:
+        md += [f"## {nome} ({sub})", ""]
+        for it in itens:
+            md += [f"### {it['titulo']}", "", it["nota"], "", f"Arquivo: `{it['arquivo']}` → `{it['comando']}`",
+                   "", "```", it["prompt"], "```", ""]
+    open(os.path.join(g.SAIDA, "espiritos-flow.md"), "w", encoding="utf-8").write("\n".join(md))
+    print("ok", sum(len(s[4]) for s in secoes), "pedidos")
+
+
+if __name__ == "__main__":
+    main()

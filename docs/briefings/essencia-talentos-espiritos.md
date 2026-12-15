@@ -1,0 +1,221 @@
+# Fase N: Essência Mística, Árvore Arcana, Espíritos e a Bênção da Forja
+
+Pedido do dono (15/12): capturar criaturas deve render uma **essência** que evolui uma **árvore de talentos do mago**.
+A árvore precisa ter muitas habilidades: dano por tipo, dano geral, uma área inteira de mineração (mais Aço Negro e
+mineração mais longa). No **nível 15** o mago ganha o primeiro **espírito**, que dá bônus. Os espíritos vão dos
+básicos (um tipo de criatura) aos avançados (mineração, velocidade, ganho de Aço) e aos **lendários**, muito raros e
+muito fortes. Também foi pedido um item que **triplica o Aço Negro**, com preço decidido pela conta.
+
+Tudo é original: nomes, desenhos e efeitos.
+
+---
+
+## 1. Bênção da Forja: o item que triplica o Aço Negro
+
+### A conta (dados atuais de `jogo/data/mineracao.json`)
+Uma batida dura 7 s. Aço por minuto **minerando sem parar**:
+
+| Pedra | Batidas | Aço/batida | Aço total | Tempo para esgotar | Aço por minuto |
+|---|---|---|---|---|---|
+| Branca | 60 | 1 | 60 | 7 min | **8,6** |
+| Verde | 90 | 2 | 180 | 10,5 min | **17** |
+| Azul | 125 | 4 | 500 | 14,6 min | **34** |
+| Vermelha | 190 | 7 | 1.330 | 22 min | **60** |
+| Amarela | 340 | 12 | 4.080 | 40 min | **103** |
+
+Com o Aço triplicado durante **30 minutos de mineração**, o jogador ganha a mais (2 × aço/min × 30):
+branca +514, verde +1.029, azul +2.057, vermelha +3.600, amarela +6.170.
+
+### Decisão
+- **Efeito:** o Aço Negro de cada batida vale **×3** (soma +200% ao multiplicador, veja a fórmula no item 5).
+- **Duração:** 30 minutos **de mineração ativa**. O relógio só anda enquanto o mago está batendo numa pedra,
+  assim o jogador não perde o item se parar para batalhar.
+- **Preço:** **2.500 Aço Negro**, no máximo **1 por dia** na loja (Ferreiro e Mercado).
+  Pela conta, só compensa a partir da **Pedra Vermelha** (+1.100 de lucro). Na Amarela o lucro é de +3.670.
+  Isso incentiva a minerar e a subir de pedra, sem virar dinheiro infinito: na Branca ou na Verde o jogador perde Aço.
+- **Outras fontes, de graça:** recompensa semanal de missão (1), raid 3★ ou mais (5%), totem (0,5%), baú do Coração
+  da Montanha (talento, item 3.3).
+- Não acumula duas ao mesmo tempo. Usar outra só **renova** os 30 minutos.
+- Ícone: `bencao_forja` (ver a página de artes).
+
+---
+
+## 2. Essência Mística
+
+A nova moeda da árvore. Aparece no HUD ao lado do Aço Negro, com ícone próprio (`essencia_mistica`).
+
+| Como ganhar | Essência |
+|---|---|
+| Capturar comum / incomum / rara / épica / lendária | 3 / 5 / 10 / 20 / 60 |
+| **Primeira captura da espécie** (entrada nova no Bestiário) | ×3 do valor acima |
+| Criatura **cintilante** | ×5 (soma com a primeira captura) |
+| Capturar uma forma de 2º / 3º estágio | +50% / +100% |
+| Evoluir uma criatura | +10 |
+| Libertar uma criatura repetida | +2 (e 1 Pó Espiritual) |
+| Primeira captura do dia | +15 |
+| Completar uma página de reino no Bestiário (todas as espécies daquele reino) | +300 |
+| Expedição (Fase K) | 1 por criatura trazida |
+
+Ritmo esperado: cerca de **300 a 400 por hora** jogando normalmente no começo, por causa das primeiras capturas.
+Depois cai para cerca de 150 por hora, quando o jogador já tem quase tudo. Por isso completar o Bestiário é o caminho
+mais rápido, que é exatamente o que o dono quer.
+
+---
+
+## 3. A Árvore Arcana (talentos do mago)
+
+Abre no **nível 5** (missão curta com a Diretora Ilvara: "A semente da árvore"). É uma tela própria, acessada pelo menu
+do mago, com **5 ramos** saindo de um tronco central. Cada ramo tem nós pequenos e **3 marcos** (nós grandes que
+desbloqueiam uma habilidade nova). Quatro ramos têm 12 nós pequenos; o Elemental tem 36 (3 por tipo).
+São **99 nós** ao todo.
+
+- Custo dos nós: camada 1 = **20**, camada 2 = **60**, camada 3 = **150** essência (4 nós por camada).
+- Marcos: **300** (exige mago nível 10), **800** (nível 30) e **2.000** (nível 60).
+- Para comprar um marco é preciso ter os 4 nós da camada anterior.
+- Um ramo comum completo custa **4.020**; o Elemental completo custa **5.860**. A árvore inteira custa
+  **21.940**: um objetivo de longo prazo,
+  sempre com algo novo para buscar.
+- **Pergaminho do Recomeço:** devolve toda a essência gasta. O primeiro é grátis; depois custa 2.000 Aço Negro.
+
+### 3.1 Ramo do Domador (todas as criaturas)
+Nós: +2% ataque (×4), +2% vida (×4), +2% defesa (×4), num total de +8% em cada um.
+- **Marco 1, Vínculo:** a criatura que entra numa troca ganha +10% de ataque por 2 turnos.
+- **Marco 2, Último Fôlego:** uma vez por batalha, a primeira criatura que levaria um golpe fatal fica com 1 de vida.
+- **Marco 3, Comando do Mestre:** uma vez por batalha, a primeira carta jogada não gasta a ação do turno.
+
+### 3.2 Ramo Elemental (dano por tipo)
+São 12 trilhas curtas, uma para cada tipo: Fogo, Água, Floresta, Pedra, Vento, Neve, Pântano, Metal, Elétrico,
+Dragão, Inseto e Lutador. Cada tipo tem 3 nós (custo 20, 60 e 150), cada um com +4% de dano aos golpes daquele
+tipo, até +12%. O jogador escolhe onde investir; os marcos exigem 4 nós quaisquer do ramo na camada anterior.
+- **Marco 1, Afinidade:** golpe com vantagem de tipo passa de ×2,0 para ×2,2.
+- **Marco 2, Pele Elemental:** golpe com desvantagem de tipo recebido passa de ×2,0 para ×1,8.
+- **Marco 3, Mestre dos Elementos:** golpe do mesmo tipo da criatura ganha mais +10%.
+
+### 3.3 Ramo do Minerador (Aço Negro e mineração)
+Nós: +5% Aço por batida (×4, total +20%), batida 4% mais rápida (×4, total −16% no tempo),
+pedras recarregam 5% mais rápido (×4, total −20%).
+- **Marco 1, Veio Duplo:** 6% de chance de a batida render Aço em dobro, com um brilho dourado na pedra.
+- **Marco 2, Turno Longo:** as pedras têm +25% de batidas antes de esgotar, ou seja, mais Aço e mais tempo
+  minerando cada pedra.
+- **Marco 3, Coração da Montanha:** uma vez por dia aparece na sua casa um **veio de Pedra Amarela pessoal**,
+  que só você minera, e o primeiro esgotamento do dia dá 1 baú com chance de Bênção da Forja.
+
+### 3.4 Ramo do Colecionador (captura, essência, raridade)
+Nós: +2% captura (×4), +5% essência (×4), +0,5% de chance de encontro raro (×4).
+- **Marco 1, Olhar Atento:** no mapa, as criaturas raras e cintilantes têm um brilho de longe.
+- **Marco 2, Mão Leve:** quando a captura falha, há 10% de chance de não gastar o item de captura.
+- **Marco 3, Rastro Lendário:** o Mapa de Rastreio mostra onde há chance de lendária errante naquele dia,
+  e ganha +1 tentativa de captura em raid lendária.
+
+### 3.5 Ramo Arcano (cartas e espíritos)
+Nós: cartas +5% de efeito (×4), espíritos +5% de efeito (×4), +3% de XP do mago (×4).
+- **Marco 1, Elo Espiritual:** os espíritos equipados ganham mais +25% de efeito.
+- **Marco 2, Mão Estendida:** começa a batalha com +1 carta na mão.
+- **Marco 3, Quarto Espírito:** abre o **4º espaço de espírito** (exige nível 75).
+
+---
+
+## 4. Espíritos
+
+Um espírito é um companheiro invisível na batalha, que aparece flutuando ao lado do mago no mapa. Ele dá **bônus
+passivos** o tempo todo, e os lendários têm também **um poder ativo por batalha**.
+
+- **Espaços:** 1 no **nível 15** (missão do Ozne, "O sussurro do outro lado": o primeiro espírito é um básico do
+  elemento do inicial do jogador), 2 no nível 35, 3 no nível 60 e 4 pelo marco 3.5.
+- **Estrelas (1 a 5):** sobem com essência e **Pó Espiritual** (que vem de libertar criaturas repetidas e de
+  totens). Cada estrela aumenta o efeito em +25% do valor base. Custo por estrela: 50/150/400/1.000 essência
+  mais 5/15/40/100 pó.
+- **Onde ver:** tela "Espíritos" no menu do mago, com a arte grande, as estrelas e os bônus. Os espíritos que o
+  jogador ainda não tem aparecem **em sombra**, como no Bestiário.
+
+### 4.1 Básicos (um por tipo): +8% ataque e +5% defesa às criaturas do tipo (1★)
+Fontes: missões de cada escola, totens (1%), mineração de Pedra Azul ou acima (0,3%).
+
+| id | Nome | Tipo | Aparência |
+|---|---|---|---|
+| fagulhim | Fagulhim | Fogo | chama redonda com olhinhos e duas brasas como mãos |
+| gotelim | Gotelim | Água | gota de água viva com cauda de onda |
+| brotelim | Brotelim | Floresta | semente flutuante com duas folhas como asas |
+| seixim | Seixim | Pedra | seixo liso com runas e cristais pequenos em volta |
+| sopralim | Sopralim | Vento | redemoinho com rosto e caudas de vento |
+| floquim | Floquim | Neve | floco de neve gordinho com cachecol de gelo |
+| brumim | Brumim | Pântano | bolha de névoa verde com olhos de vagalume |
+| rebitim | Rebitim | Metal | esfera de engrenagem com olho de runa azul |
+| faiscolim | Faiscolim | Elétrico | faísca em zigue-zague com orelhas pontudas |
+
+### 4.2 Avançados
+Fontes: raids 3★ (2%), a Sala do Cofre da Mansão (baú semanal), recompensa de marcos de campanha, ou o
+**Altar dos Espíritos** (cidade de Ozne), que troca 10 **Fragmentos Espirituais** por um avançado à escolha.
+
+| id | Nome | Efeito (1★) |
+|---|---|---|
+| forjador | Forjador Ancião | +20% Aço Negro por batida e batida 15% mais rápida |
+| ventolesto | Vento Lesto | +25% velocidade andando no mapa e totens recarregam 20% mais rápido |
+| trevoso | Trevo Antigo | +30% de chance de drops na mineração e nos totens |
+| olhocacador | Olho do Caçador | +10% captura; criaturas fogem 25% menos |
+| guardiao | Guardião Sereno | +6% ataque, vida e defesa a **todas** as criaturas |
+| corujasabia | Coruja Sábia | +20% XP para as criaturas e o mago |
+| cintila | Cintila | chance de cintilante ×1,5 |
+| elo | Elo da Essência | +25% Essência Mística |
+
+### 4.3 Lendários (raríssimos)
+Fontes: **raid 5★ lendária: 1%**, um à escolha ao **vencer o Ozne** (a batalha final), e o Altar dos Espíritos
+trocando **25 Fragmentos Lendários** (0,5% em raids 5★). O jogador comum deve ter 1 ou 2 no fim do jogo.
+Só **1 lendário equipado** por vez.
+
+| id | Nome | Passivo (1★) | Poder (1 vez por batalha) |
+|---|---|---|---|
+| aurelion | Aurélion, Coroa dos Sete Céus | +15% ataque, vida e defesa de todas as criaturas; +10% XP do mago | **Aurora:** cura 30% da vida do time |
+| maeforja | Mãe-Forja Ancestral | +60% Aço Negro, batida 30% mais rápida, pedras recarregam 30% mais rápido, Veio Duplo 10% | **Martelo do Núcleo:** o próximo golpe ignora a defesa |
+| vigiaestelar | Vigia Estelar | +25% captura, cintilante ×2, mostra raros no mapa | **Olhar Fixo:** a criatura selvagem não foge nesta batalha |
+| onirion | Onírion, Dragão do Sonho | criaturas Dragão +25% dano; golpes supremos carregam 1 turno antes | **Sono Profundo:** o inimigo perde o próximo turno |
+| umbravel | Umbravel, Sentinela do Eclipse | +10% defesa de todas; resiste a efeitos de status 1 vez por criatura | **Véu:** o time fica imune a dano por 1 turno |
+| raizeterna | Raizeterna, a Raiz do Mundo | regenera 4% da vida por turno; +20% essência | **Florescer:** revive a criatura caída com 50% de vida |
+
+---
+
+## 5. Como os bônus se somam (regra única, vale para Aço, captura, XP e dano)
+
+`valor_final = base × (1 + soma de todos os bônus percentuais)`
+
+Os bônus **somam entre si, não multiplicam**. Exemplo de Aço Negro no fim do jogo:
+talentos +20%, Mãe-Forja 5★ +60%×2 = +120%, Bênção da Forja +200%.
+Total: base × 4,4. Pedra Amarela: cerca de 450 Aço por minuto durante a bênção.
+
+Tetos de segurança (anote se precisar mudar): Aço até ×5, captura até +60%, dano por tipo até +60%,
+XP até +100%. Isso impede que a economia exploda e mantém os preços da loja (trajes até 80.000, Baú Lendário 20.000)
+com sentido.
+
+## 6. Save (campos novos, todos com padrão)
+```
+"essencia": 0,
+"po_espiritual": 0,
+"fragmentos_espirito": 0,
+"fragmentos_lendarios": 0,
+"talentos": {},                  // id_do_no -> true
+"recomecos_usados": 0,
+"espiritos": {},                 // id -> {"estrelas": 1}
+"espiritos_equipados": [],       // até 4 ids, no máximo 1 lendário
+"bencao_forja": {"segundos_restantes": 0, "comprada_em": ""}
+```
+
+## 7. Dados e arquivos
+- `jogo/data/talentos.json`: os 99 nós (id, ramo, camada, custo, nível mínimo, efeito, valor).
+- `jogo/data/espiritos.json`: os 23 espíritos (id, nome, tier, efeitos por estrela, poder ativo, fontes).
+- Arte: `jogo/arte/espiritos/<id>.png` (512 px, fundo transparente). Enquanto a arte não chegar, a tela mostra
+  a sombra e o nome, sem botão falso.
+- Ícones: `essencia_mistica`, `po_espiritual`, `fragmento_espiritual`, `fragmento_lendario`, `bencao_forja`,
+  `pergaminho_recomeco` em `jogo/arte/itens/`.
+
+## 8. Ordem de implementação
+N1 Essência (ganho, HUD, save) → N2 Árvore Arcana (dados, tela, efeitos) → N3 Bênção da Forja e o ramo do
+Minerador → N4 Espíritos básicos e a missão do nível 15 → N5 Avançados, Altar e Pó Espiritual → N6 Lendários e
+os poderes ativos.
+Em cada etapa: rodar a simulação de vitória e a de economia (Aço por hora de jogo) antes e depois e anotar os números
+no ROADMAP.
+
+## 9. Testes
+- `teste_talentos`: comprar nós respeita custo, nível e ordem; o recomeço devolve tudo; o save antigo abre com padrões.
+- `teste_espiritos`: espaços por nível, no máximo 1 lendário, estrelas aumentam o efeito, poder ativo 1 vez.
+- `teste_mineracao`: Bênção ×3 só durante a mineração ativa; soma de bônus respeita o teto.
+- Prints: tela da árvore, tela dos espíritos (com sombras), HUD com essência, mineração com a bênção ativa.
