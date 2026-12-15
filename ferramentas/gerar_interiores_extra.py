@@ -332,6 +332,28 @@ def torre():
     return s
 
 
+# ---------------------------------------------------------------- M1 casas de moradores que abrem
+
+def morada(tema, info):
+    """Casa simples de um morador (casca da Cabana, com a mesma colisão da casa do jogador nível 1)."""
+    import gerar_casa as GC
+    s = Sala("int_morada_%s_%d" % (tema, int(info["i"])), "Casa de um morador", 12, 9, "int_casa_1", "loja", tema)
+    base = GC.nivel_1()[0]
+    s.g = [list(l) for l in base.g]
+    for (x, y) in s.saida:
+        s.g[y][x] = "E"
+    for (sp, x, y) in [("obj_int_casa_cama_simples", 1, 2), ("obj_int_casa_mesa_redonda", 9, 2),
+                       ][:2]:
+        if os.path.exists(os.path.join(G.ARTE_MAPA, sp + ".png")):
+            try:
+                s.movel(sp, x, y)
+            except ValueError:
+                pass
+    s.npc(8, 6, "Morador", str(info["morador"]), [])
+    s.npcs["8,6"]["papel"] = str(info.get("papel", "morador"))
+    return s
+
+
 # ---------------------------------------------------------------- montagem
 
 def montar(todas, entradas, dados):
@@ -359,6 +381,13 @@ def montar(todas, entradas, dados):
     tv = especial("taverna", "ozne", "arcano")
     _ligar(tv, oz, [(34, 39), (35, 39)], NOMES["taverna"], entradas, {"nivel_min": 10})
     todas.extend([mu, tv])
+    # M1: 2 a 3 casas de moradores por capital abrem por dentro (as outras: "Ninguém atende.")
+    for tema in G.TEMAS:
+        d = json.load(io.open(os.path.join(G.MAPAS, "reino_%s.json" % tema), encoding="utf-8"))
+        for info in d.get("casas_abertas", []):
+            s = morada(tema, info)
+            _ligar(s, "reino_%s" % tema, [(int(info["x"]), int(info["y"]))], "Casa de um morador", entradas)
+            todas.append(s)
     # I7 minas (Ozne e Pedra)
     for sfx, mundo, cel in [("ozne", oz, [(87, 39), (88, 39)]), ("pedra", "reino_pedra", [(58, 50), (59, 50)])]:
         andares = mina(sfx)

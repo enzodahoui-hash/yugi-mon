@@ -453,11 +453,11 @@ def gerar(tema, cfg):
             canto = (x in (22, 49)) and (y in (14, 26))
             if not canto:
                 G.g[y][x] = ":"
-    predio(G, 35, 18, 2, 2, "F", [])                 # fonte (2x2)
+    predio(G, 34, 21, 4, 2, "F", [])                 # M1: marco do reino (sprite marco_<reino>) no centro da praça
     for (px_, py_) in [(23, 15), (48, 15), (23, 25), (48, 25), (31, 16), (40, 16)]:
         G.put(px_, py_, luz)
     praca = papeis.get("praca", [])
-    for i, (px_, py_) in enumerate([(32, 18), (39, 18), (32, 21), (39, 21), (26, 17), (45, 17)]):
+    for i, (px_, py_) in enumerate([(32, 18), (39, 18), (30, 23), (41, 23), (26, 17), (45, 17)]):
         if praca:
             G.put(px_, py_, praca[i % len(praca)])
     for (px_, py_) in [(30, 20), (41, 20)]:
@@ -547,6 +547,13 @@ def gerar(tema, cfg):
         G.area(px_ - 1, py_ - 1, px_ + 1, py_ + 1, ".", so_em='T"' + "".join(LETRAS))
         G.put(px_, py_, "b")
 
+    # ---------------------------------------------------- M1: traçado próprio dos bairros do reino
+    import tracados_reinos as TR
+    canal = cfg["agua"] in ("canal", "mar")
+    TR.limpar(G, canal)
+    ctx = {"rua": papeis.get("rua", []), "letra": letra, "papeis": papeis}
+    portas_casas = TR.TRACADOS[tema](G, rng, ctx)
+
     # ---------------------------------------------------- portão dos reinos no sul e chegada
     G.area(32, 54, 39, 57, ".", so_em='T",~bwv890' + "".join(LETRAS))
     G.area(33, 54, 38, 56, ".")
@@ -568,13 +575,57 @@ def gerar(tema, cfg):
     sprite_prof, nome_prof, falas_prof = cfg["prof"]
     npcs = {(33, 15): {"nome": nome_prof, "sprite": sprite_prof, "falas": falas_prof}}
     pos_aldeoes = [(27, 22), (44, 22), (20, 32), (26, 45)]
+    PASSA = ".,\"=:_S"
+    ocupado = set()
+
+    def perto(p, chao=".,:"):
+        """Célula livre mais próxima de p (os bairros mudam de reino para reino)."""
+        for raio in range(0, 8):
+            for dy in range(-raio, raio + 1):
+                for dx in range(-raio, raio + 1):
+                    c = (p[0] + dx, p[1] + dy)
+                    if G.get(*c) in chao and c not in ocupado and c != chegada and G.get(c[0], c[1] - 1) not in "dix":
+                        ocupado.add(c)
+                        return c
+        return None
     for i, (p, fala) in enumerate(zip(pos_aldeoes, cfg["aldeoes"])):
-        npcs[p] = {"nome": fala.split(":")[0], "sprite": "aldeao_%d" % (i % 3), "falas": [fala]}
+        p = perto(p)
+        npcs[p] = {"nome": fala.split(":")[0], "sprite": "aldeao_%d" % (i % 3), "falas": [fala], "papel": "morador"}
+    # M2: moradores do reino com papel (falas sorteadas de data/falas_npc.json) e pedidos
+    mor = ["morador_%s_%d" % (tema, i) for i in range(1, 7)]
+    papeis_m = TR.PAPEIS_MORADORES[tema]
+
+    def sprite_de(papel, k=0):
+        cands = [mor[i] for i in range(6) if papeis_m[i] == papel and os.path.exists(os.path.join(ARTE, mor[i] + ".png"))]
+        extra = {"guarda": ["guarda"], "comerciante": ["lojista"], "aluno": ["aluno_1", "aluna_1"], "viajante": ["explorador"],
+                 "crianca": ["aldeao_1"], "artesao": ["ferreira"], "morador": ["aldeao_0", "aldeao_2"]}[papel]
+        lista = cands + extra
+        return lista[k % len(lista)]
+    nome_art = TR.NOME_ARTESAO[tema]
+    fixos = [("guarda", (12, 32), "Guarda"), ("guarda", (58, 32), "Guarda"), ("comerciante", (26, 25), "Comerciante"),
+             ("comerciante", (45, 25), "Comerciante"), ("artesao", (31, 35), nome_art), ("artesao", (52, 36), nome_art),
+             ("viajante", (40, 52), "Viajante"), ("morador", (16, 36), "Morador"), ("crianca", (47, 27), "Criança")]
+    pedidos = []
+    for k, (papel, p, nome) in enumerate(fixos):
+        c = perto(p)
+        if c is None:
+            continue
+        n = {"nome": nome, "sprite": sprite_de(papel, k), "falas": [], "papel": papel}
+        if papel in ("artesao", "comerciante", "guarda") and len(pedidos) < 3 and (k % 2 == 0):
+            n["pedido"] = "p_%s_%d" % (tema, len(pedidos) + 1)
+            pedidos.append(n["pedido"])
+        npcs[c] = n
     npcs[(38, 54)] = {"nome": "Guardiã do Portão", "sprite": "aldeao_2", "falas": [
         "Guardiã do Portão: \"Este é o Portão dos Reinos. Ele leva a todos os reinos que você já tem força para visitar.\"",
         "Guardiã do Portão: \"Fique de frente para o portão e examine-o para viajar.\""]}
     for p in npcs:
         G.put(*p, "N")
+    # M1: 2 a 3 casas de moradores que abrem por dentro (gerar_interiores_extra.py cria a sala)
+    abertas = []
+    so_d = [p for p in portas_casas if G.get(*p) == "d"]
+    escolha = [so_d[i] for i in sorted({1, len(so_d) // 2, len(so_d) - 2}) if 0 <= i < len(so_d)] if len(so_d) >= 4 else so_d[:2]
+    for i, p in enumerate(escolha[:3]):
+        abertas.append({"x": p[0], "y": p[1], "morador": sprite_de("morador", i + 1), "papel": "morador", "i": i + 1})
     placas = {
         (37, 15): "%s. Bem-vindo à escola do %s." % (cfg["escola"], cfg["nome"]),
         (34, 27): "Praça de %s. Mercado, fonte e a escola logo acima." % cfg["cidade"],
@@ -618,6 +669,21 @@ def gerar(tema, cfg):
     # Fase K1: 10 totens rúnicos por capital, ao lado das trilhas (letra '@')
     from totens_mapa import colocar_totens
     colocar_totens(G.g, 10, G.semente + 99, chao=".,", trilha="=:")
+    # M2: rotinas (2 a 4 paradas, ida e volta, com pausas): casa → praça → trabalho
+    passeios = []
+    praca_pts = [(28, 19), (43, 19), (33, 25), (38, 25), (30, 16), (41, 16)]
+    trabalho = [(10, 36), (60, 36), (24, 44), (48, 44), (35, 30), (20, 31), (52, 31), (35, 50)]
+    papeis_ronda = ["morador", "crianca", "morador", "aluno", "artesao", "crianca", "comerciante", "morador"]
+    for i, papel in enumerate(papeis_ronda):
+        porta = portas_casas[(i * 3) % len(portas_casas)] if portas_casas else (35, 30)
+        inicio = (porta[0], porta[1] + 1)
+        paradas = [inicio, praca_pts[i % len(praca_pts)], trabalho[i % len(trabalho)]][: 2 + (i % 2)]
+        paradas = [pp if G.get(*pp) in PASSA else (perto(pp, PASSA) or pp) for pp in paradas]
+        tr = TR.rotina(G, rng, paradas, PASSA)
+        if tr and len(tr) >= 2:
+            nome = {"aluno": "Aluno", "crianca": "Criança", "artesao": nome_art}.get(papel, TR.NOMES_PAPEL[papel])
+            passeios.append({"sprite": sprite_de(papel, i + 3), "pontos": [list(x) for x in tr], "vaivem": True,
+                             "pausa": 2.5, "papel": papel, "nome": nome})
 
     k = lambda t: "%d,%d" % t
     especies = sorted({e for _, lista in zn for e in lista})
@@ -633,7 +699,10 @@ def gerar(tema, cfg):
         "chegada": list(chegada),
         "casas": casas,
         "sprites": sprites,
-        "predios": {"E": escola},
+        "predios": {"E": escola, "F": "marco_%s" % tema if os.path.exists(os.path.join(ARTE, "marco_%s.png" % tema)) else "fonte"},
+        "passeios": passeios,
+        "casas_abertas": abertas,
+        "pedidos": pedidos,
         "bloqueia": "".join(LETRAS),
         "sobre_agua": sobre_agua,
         "legenda": {"E": cfg["escola"], "x": "porta da escola", "X": "Portão dos Reinos", "C": "casa", "d": "porta",
@@ -650,6 +719,7 @@ def gerar(tema, cfg):
             "x": ["%s. Lá dentro, alunos treinam com seus Místicos sob o olhar de %s." % (cfg["escola"], nome_prof),
                   "(Em breve: aulas, quadro de missões e a prova do reino.)"],
             "d": ["A porta está trancada. Alguém lá dentro diz: \"Volte mais tarde, aprendiz.\""],
+            "i": ["Você bate na porta do sobrado. Ninguém atende."],
             "n": ["Você se senta um pouco e observa o movimento de %s." % cfg["cidade"]],
             "2": ["A boca da mina sopra um ar quente e metálico.", "(Em breve: as galerias profundas de Durmont.)"],
         },
@@ -658,11 +728,32 @@ def gerar(tema, cfg):
 
 
 def main():
+    import tracados_reinos as TR
+    especies = json.load(open(os.path.join(SAIDA, "..", "especies.json"), encoding="utf-8"))
+    especies = especies.get("especies", especies)
+    elementos = json.load(open(os.path.join(SAIDA, "..", "elementos.json"), encoding="utf-8"))
+    elementos = elementos.get("elementos", elementos)
+    nome_esp = lambda e: especies.get(e, {}).get("nome", e)
+    nome_el = lambda t: elementos.get(t, {}).get("nome", t.capitalize()) if isinstance(elementos.get(t), dict) else t.capitalize()
+    falas = {"_comentario": "GERADO por ferramentas/gerar_mapas_reinos.py (textos em tracados_reinos.py). Falas por papel e por reino, sorteadas sem repetir seguidas (core/falas.gd).",
+             "geral": TR.FALAS_GERAIS}
+    pedidos = {}
     for tema, cfg in REINOS.items():
         mapa = gerar(tema, cfg)
         caminho = os.path.join(SAIDA, "%s.json" % mapa["id"])
         json.dump(mapa, open(caminho, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        print("%s: %d casas, %d NPCs" % (mapa["id"], sum(l.count("d") for l in mapa["grade"]), len(mapa["npcs"])))
+        casas = sum(l.count("d") + l.count("i") for l in mapa["grade"])
+        print("%s: %d casas, %d NPCs + %d em rotina" % (mapa["id"], casas, len(mapa["npcs"]), len(mapa["passeios"])))
+        zonas_sel = [(z["nome"], z["especies"]) for z in mapa["zonas"] if z["especies"]]
+        f = dict(TR.FALAS_REINO.get(tema, {}))
+        f["dicas"] = TR.dicas_do_reino(cfg, zonas_sel, nome_esp)
+        falas[tema] = f
+        quem = [(n["pedido"], n["nome"]) for n in mapa["npcs"].values() if "pedido" in n]
+        pedidos.update(TR.pedidos_do_reino(tema, cfg, quem, nome_el(tema)))
+    json.dump(falas, open(os.path.join(SAIDA, "..", "falas_npc.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({"_comentario": "GERADO por ferramentas/gerar_mapas_reinos.py. Pedidos dos moradores (M2); o jogo junta com missoes.json.",
+               "pedidos": pedidos}, open(os.path.join(SAIDA, "..", "pedidos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("ok: falas_npc.json e %d pedidos" % len(pedidos))
 
 
 if __name__ == "__main__":

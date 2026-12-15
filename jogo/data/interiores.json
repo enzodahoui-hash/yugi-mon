@@ -1526,6 +1526,24 @@
     "x": 12,
     "y": 13,
     "nome": "Santuário de Cura"
+   },
+   "15,35": {
+    "mapa": "int_morada_fogo_1",
+    "x": 5,
+    "y": 7,
+    "nome": "Casa de um morador"
+   },
+   "56,35": {
+    "mapa": "int_morada_fogo_2",
+    "x": 5,
+    "y": 7,
+    "nome": "Casa de um morador"
+   },
+   "20,43": {
+    "mapa": "int_morada_fogo_3",
+    "x": 5,
+    "y": 7,
+    "nome": "Casa de um morador"
    }
   },
   "reino_agua": {
@@ -1570,6 +1588,24 @@
     "x": 12,
     "y": 13,
     "nome": "Santuário de Cura"
+   },
+   "8,43": {
+    "mapa": "int_morada_agua_1",
+    "x": 5,
+    "y": 7,
+    "nome": "Casa de um morador"
+   },
+   "41,42": {
+    "mapa": "int_morada_agua_2",
+    "x": 5,
+    "y": 7,
+    "nome": "Casa de um morador"
+   },
+   "60,42": {
+    "mapa": "int_morada_agua_3",
+    "x": 5,
+    "y": 7,
+    "nome": "Casa de um morador"
    }
   },
   "reino_floresta": {
@@ -1614,6 +1650,24 @@
     "x": 12,
     "y": 13,
     "nome": "Santuário de Cura"
+   },
+   "18,38": {
+    "mapa": "int_morada_floresta_1",
+    "x": 5,
+    "y": 7,
+    "nome": "Casa de um morador"
+   },
+   "30,35": {
+    "mapa": "int_morada_floresta_2",
+    "x": 5,
+    "y": 7,
+    "nome": "Casa de um morador"
+   },
+   "53,39": {
+    "mapa": "int_morada_floresta_3",
+    "x": 5,
+    "y": 7,
+    "nome": "Casa de um morador"
    }
   },
   "reino_neve": {
@@ -1658,6 +1712,24 @@
     "x": 12,
     "y": 13,
     "nome": "Santuário de Cura"
+   },
+   "12,41": {
+    "mapa": "int_morada_neve_1",
+    "x": 5,
+    "y": 7,
+    "nome": "Casa de um morador"
+   },
+   "31,40": {
+    "mapa": "int_morada_neve_2",
+    "x": 5,
+    "y": 7,
+    "nome": "Casa de um morador"
+   },
+   "50,41": {
+    "mapa": "int_morada_neve_3",
+    "x": 5,
+    "y": 7,
+    "nome": "Casa de um morador"
    }
   },
   "reino_pantano": {
@@ -1702,6 +1774,24 @@
     "x": 12,
     "y": 13,
     "nome": "Santuário de Cura"
+   },
+   "15,43": {
+    "mapa": "int_morada_pantano_1",
+    "x": 5,
+    "y": 7,
+    "nome": "Casa de um morador"
+   },
+   "42,43": {
+    "mapa": "int_morada_pantano_2",
+    "x": 5,
+    "y": 7,
+    "nome": "Casa de um morador"
+   },
+   "55,43": {
+    "mapa": "int_morada_pantano_3",
+    "x": 5,
+    "y": 7,
+    "nome": "Casa de um morador"
    }
   },
   "reino_vento": {
@@ -1746,6 +1836,24 @@
     "x": 12,
     "y": 13,
     "nome": "Santuário de Cura"
+   },
+   "28,35": {
+    "mapa": "int_morada_vento_1",
+    "x": 5,
+    "y": 7,
+    "nome": "Casa de um morador"
+   },
+   "7,43": {
+    "mapa": "int_morada_vento_2",
+    "x": 5,
+    "y": 7,
+    "nome": "Casa de um morador"
+   },
+   "42,43": {
+    "mapa": "int_morada_vento_3",
+    "x": 5,
+    "y": 7,
+    "nome": "Casa de um morador"
    }
   },
   "reino_pedra": {
@@ -1790,6 +1898,24 @@
     "x": 12,
     "y": 13,
     "nome": "Santuário de Cura"
+   },
+   "17,35": {
+    "mapa": "int_morada_pedra_1",
+    "x": 5,
+    "y": 7,
+    "nome": "Casa de um morador"
+   },
+   "54,36": {
+    "mapa": "int_morada_pedra_2",
+    "x": 5,
+    "y": 7,
+    "nome": "Casa de um morador"
+   },
+   "41,44": {
+    "mapa": "int_morada_pedra_3",
+    "x": 5,
+    "y": 7,
+    "nome": "Casa de um morador"
    },
    "58,50": {
     "mapa": "int_mina_pedra_1",

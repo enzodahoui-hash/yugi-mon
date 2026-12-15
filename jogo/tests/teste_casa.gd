@@ -28,9 +28,11 @@ func _initialize() -> void:
 	_companheiro()
 	_horta_bonus()
 	await _mundo()
+	_reinos_vivos()
 	if DisplayServer.get_name() != "headless":
 		await _prints()
 		await _print_sombra()
+		await _print_reinos()
 	print("CASA %s" % ("OK" if falhas == 0 else "%d FALHAS" % falhas))
 	quit(1 if falhas > 0 else 0)
 
@@ -316,6 +318,60 @@ func _mundo() -> void:
 	await process_frame
 
 
+## M1/M2: cada capital com 12 a 20 casas, marco no centro, 15 a 25 moradores (parados e em rotina), 2 a 3 casas
+## que abrem, 2 a 3 pedidos e falas por papel sem repetir seguidas.
+func _reinos_vivos() -> void:
+	var formas := {}
+	for tema in Dados.ELEMENTOS_REINO:
+		var m := Mapa.carregar("reino_" + tema)
+		var casas := 0
+		for l in m.grade:
+			casas += String(l).count("d") + String(l).count("i")
+		_checar(casas >= 12 and casas <= 22, "%s: 12 a 20 casas de moradores + prédios (%d)" % [tema, casas])
+		var gente := m.npcs.size() + m.passeios.size()
+		_checar(gente >= 15 and gente <= 25, "%s: 15 a 25 moradores (%d)" % [tema, gente])
+		_checar(String(m.predios.get("F", "")) == "marco_" + tema, "%s: marco do reino" % tema)
+		var pedidos := 0
+		var papeis := {}
+		for k in m.npcs:
+			if m.npcs[k].has("pedido"):
+				pedidos += 1
+				_checar(not Missoes.def(String(m.npcs[k].pedido)).is_empty(), "%s: pedido %s existe" % [tema, m.npcs[k].pedido])
+			if m.npcs[k].has("papel"):
+				papeis[String(m.npcs[k].papel)] = true
+		_checar(pedidos >= 2 and pedidos <= 3, "%s: 2 a 3 pedidos (%d)" % [tema, pedidos])
+		_checar(papeis.size() >= 5, "%s: papéis variados (%s)" % [tema, papeis.keys()])
+		var rotinas := 0
+		for ps in m.passeios:
+			if ps.get("vaivem", false):
+				rotinas += 1
+				for pt in ps.pontos:
+					_checar(m.passavel(Vector2i(int(pt[0]), int(pt[1]))) or m.tile(Vector2i(int(pt[0]), int(pt[1]))) == "N", "%s: rotina passa só por chão (%s)" % [tema, pt])
+		_checar(rotinas >= 6, "%s: moradores com rotina (%d)" % [tema, rotinas])
+		var abertas := 0
+		for k in Interiores.dados().entradas.get("reino_" + tema, {}):
+			if String(Interiores.dados().entradas["reino_" + tema][k].mapa).begins_with("int_morada_"):
+				abertas += 1
+		_checar(abertas >= 2 and abertas <= 3, "%s: 2 a 3 casas abrem por dentro (%d)" % [tema, abertas])
+		# a forma da cidade muda de reino para reino (assinatura da faixa dos bairros)
+		var assinatura := ""
+		for y in range(32, 46):
+			assinatura += String(m.grade[y]).substr(4, 64)
+		formas[assinatura.hash()] = tema
+	_checar(formas.size() == 7, "7 traçados diferentes (%d)" % formas.size())
+	# falas sorteadas sem repetir a anterior
+	var r := RandomNumberGenerator.new()
+	r.seed = 9
+	var ant := ""
+	var repetiu := false
+	for i in 30:
+		var f := Falas.sortear("fogo", "guarda", "teste", "Guarda", r)
+		repetiu = repetiu or f == ant
+		ant = f
+	_checar(not repetiu, "falas não repetem seguidas")
+	_checar(Falas.opcoes("agua", "morador").size() >= 6, "falas do morador da Água com dicas")
+
+
 # ---------------------------------------------------------------- prints
 
 func _cena(j: Jogador) -> Control:
@@ -417,6 +473,30 @@ func _print_sombra() -> void:
 	_checar(ArteCriatura.sombra_de(null, "grimorix") == ArteCriatura.Sombra.NADA, "galeria de teste: tudo revelado")
 	tela.queue_free()
 	await process_frame
+
+
+func _print_reinos() -> void:
+	for tema in Dados.ELEMENTOS_REINO:
+		var j := _novo(30)
+		j.adicionar_mistico(Mistico.criar("brasalim", 20, rng), "Teste")
+		j.mundo.mapa = "reino_" + tema
+		j.mundo.x = 35
+		j.mundo.y = 39 if tema in ["fogo", "agua", "pantano"] else 40
+		j.mundo["tutorial_visto"] = true
+		var cena := _cena(j)
+		for i in 60:
+			await process_frame
+		cena.bloqueado = false
+		for c in cena.camada_modal.get_children():
+			cena._fechar_modal(c)
+		cena._t = 3.0
+		await _print("m_reino_%s" % tema)
+		if tema in ["fogo", "floresta"]:
+			cena.pos = Vector2i(35, 25)
+			cena.pos_vis = Vector2(cena.pos)
+			await _print("m_marco_%s" % tema)
+		cena.queue_free()
+		await process_frame
 
 
 func _print(nome: String) -> void:

@@ -8,6 +8,11 @@ static var dados: Dictionary = {}
 static func garantir() -> void:
 	if dados.is_empty():
 		dados = JSON.parse_string(FileAccess.get_file_as_string("res://data/missoes.json"))
+		# M2: pedidos dos moradores das capitais (gerados por ferramentas/gerar_mapas_reinos.py)
+		if FileAccess.file_exists("res://data/pedidos.json"):
+			var p = JSON.parse_string(FileAccess.get_file_as_string("res://data/pedidos.json"))
+			if p is Dictionary:
+				dados.missoes.merge(p.get("pedidos", {}))
 
 
 static func def(id: String) -> Dictionary:

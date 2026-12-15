@@ -1,0 +1,228 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_mapas_reinos.py (textos em tracados_reinos.py). Falas por papel e por reino, sorteadas sem repetir seguidas (core/falas.gd).",
+ "geral": {
+  "morador": [
+   "Moro aqui desde pequeno. Cada estação os Místicos mudam de lugar, sabia?",
+   "Dizem que quem gira os totens todo dia acha mais coisa. Eu nunca tenho paciência.",
+   "Se você cansar, a cama de casa cura todo o time. Simples assim.",
+   "Minha avó jurava que já viu um Místico brilhando de outra cor. Cintilante, ela dizia."
+  ],
+  "crianca": [
+   "Quando eu crescer vou ter um Místico enorme! Maior que a escola!",
+   "Aposto corrida até a praça! …Ah, você é aprendiz, não vale.",
+   "Você já viu um dragão de verdade? Eu vi um no céu. Juro!",
+   "Minha mãe disse que não posso entrar na grama alta sozinho."
+  ],
+  "guarda": [
+   "Tudo calmo por aqui. Fique de olho nas fendas que se abrem perto da cidade.",
+   "Aprendiz, mantenha seus Místicos curados antes de sair da cidade.",
+   "Ouvi falar de magos de capa escura rondando os reinos. Cuidado."
+  ],
+  "comerciante": [
+   "Selos e poções na praça e no Mercado. Quem vai longe leva de sobra!",
+   "Preço bom é preço justo. Mas para aprendiz eu faço um desconto… de sorriso.",
+   "Os totens dão selos de graça, mas não dão conselho. Esse eu dou: compre poções."
+  ],
+  "artesao": [
+   "Trabalho com as mãos e com magia. Uma sem a outra não serve.",
+   "Aço Negro bom vem das pedras mais fundas. Bata com paciência."
+  ],
+  "aluno": [
+   "A prova da escola é difícil, mas a Liga do ginásio é pior!",
+   "Estou estudando as fraquezas dos elementos. Tem tanta coisa!"
+  ],
+  "viajante": [
+   "Já passei por seis reinos. Cada capital tem um jeito de viver.",
+   "O Portão dos Reinos leva longe, mas só se você tiver força para chegar."
+  ]
+ },
+ "fogo": {
+  "artesao": [
+   "A forja aberta do centro nunca apaga. Nem nas noites de chuva.",
+   "Bigorna boa canta quando o martelo acerta."
+  ],
+  "crianca": [
+   "Eu levo o carvão da ferreira em troca de um pão quente!"
+  ],
+  "morador": [
+   "As casas de basalto seguram o calor da cratera. No inverno é uma beleza."
+  ],
+  "guarda": [
+   "Não chegue perto da mureta da cratera. A lava não perdoa."
+  ],
+  "comerciante": [
+   "Especiarias de Brasária! Ardem na língua e aquecem o coração."
+  ],
+  "dicas": [
+   "Já vi Colibrisa lá pelos lados de \"Encosta de Cinzas\". Vale a pena procurar.",
+   "Já vi Rubrinho lá pelos lados de \"Bosque Chamuscado\". Vale a pena procurar.",
+   "Já vi Jabutito lá pelos lados de \"Campos de Brasa\". Vale a pena procurar.",
+   "Já vi Tamanduri lá pelos lados de \"Margem do Rio de Lava\". Vale a pena procurar.",
+   "Os totens rúnicos de Brasária giram de novo em 3 minutos. Dá para fazer uma volta pela cidade.",
+   "Quando o céu racha perto da cidade é uma fenda de raid. O Santuário das Fendas sabe quais estão abertas.",
+   "O Ginásio do Reino tem a Liga de Brasária: 5 duelos seguidos, sem curar no meio."
+  ]
+ },
+ "agua": {
+  "artesao": [
+   "A maré está boa hoje. As redes voltaram cheias.",
+   "Barco bem amarrado não foge na cheia."
+  ],
+  "crianca": [
+   "Eu pego conchas embaixo das pontes! Quer uma?"
+  ],
+  "morador": [
+   "Aqui se anda mais de ponte do que de rua. Você se acostuma."
+  ],
+  "guarda": [
+   "O farol guia os barcos e os aprendizes perdidos."
+  ],
+  "comerciante": [
+   "Peixe fresco do cais! Bom para você, melhor ainda para o seu Místico."
+  ],
+  "dicas": [
+   "Já vi Botinho lá pelos lados de \"Praia Oeste\". Vale a pena procurar.",
+   "Já vi Garrolho lá pelos lados de \"Recife Leste\". Vale a pena procurar.",
+   "Já vi Patinguejo lá pelos lados de \"Dunas do Sul\". Vale a pena procurar.",
+   "Já vi Abissalena lá pelos lados de \"Margem dos Canais\". Vale a pena procurar.",
+   "Os totens rúnicos de Maréolis giram de novo em 3 minutos. Dá para fazer uma volta pela cidade.",
+   "Quando o céu racha perto da cidade é uma fenda de raid. O Santuário das Fendas sabe quais estão abertas.",
+   "O Ginásio do Reino tem a Liga de Maréolis: 5 duelos seguidos, sem curar no meio."
+  ]
+ },
+ "floresta": {
+  "artesao": [
+   "Só corto árvore velha. A floresta dá, a gente agradece.",
+   "As trilhas daqui não são retas: quem manda é a raiz."
+  ],
+  "crianca": [
+   "Meu estilingue é de galho de árvore-mãe! Dá sorte!"
+  ],
+  "morador": [
+   "A árvore-mãe escuta. Se você falar baixinho, ela responde com o vento."
+  ],
+  "guarda": [
+   "Siga as trilhas. Quem sai delas acaba falando com cogumelos."
+  ],
+  "comerciante": [
+   "Ervas, raízes e chás! Bons para curar e para pensar."
+  ],
+  "dicas": [
+   "Já vi Mantífolha lá pelos lados de \"Bosque Antigo\". Vale a pena procurar.",
+   "Já vi Gelino lá pelos lados de \"Trilha dos Cogumelos\". Vale a pena procurar.",
+   "Já vi Zumbolt lá pelos lados de \"Clareira do Sul\". Vale a pena procurar.",
+   "Já vi Tucanopla lá pelos lados de \"Lago das Raízes\". Vale a pena procurar.",
+   "Os totens rúnicos de Silvânia giram de novo em 3 minutos. Dá para fazer uma volta pela cidade.",
+   "Quando o céu racha perto da cidade é uma fenda de raid. O Santuário das Fendas sabe quais estão abertas.",
+   "O Ginásio do Reino tem a Liga de Silvânia: 5 duelos seguidos, sem curar no meio."
+  ]
+ },
+ "neve": {
+  "artesao": [
+   "A caçada é longa no vale. Agasalhe bem seus Místicos.",
+   "Lenha seca vale ouro aqui dentro da muralha."
+  ],
+  "crianca": [
+   "O lago congelado é o melhor lugar para patinar! Você sabe patinar?"
+  ],
+  "morador": [
+   "As ruas são tortas para cortar o vento. Funciona, viu?"
+  ],
+  "guarda": [
+   "A muralha segura o vento e os curiosos. Bem-vindo, aprendiz."
+  ],
+  "comerciante": [
+   "Chá quente! Esquenta a mão e a coragem."
+  ],
+  "dicas": [
+   "Já vi Brasalim lá pelos lados de \"Pinheiral Branco\". Vale a pena procurar.",
+   "Já vi Gelirão lá pelos lados de \"Encosta da Aurora\". Vale a pena procurar.",
+   "Já vi Fumarel lá pelos lados de \"Planície Gelada\". Vale a pena procurar.",
+   "Já vi Gelirão lá pelos lados de \"Margem do Lago Congelado\". Vale a pena procurar.",
+   "Os totens rúnicos de Nevália giram de novo em 3 minutos. Dá para fazer uma volta pela cidade.",
+   "Quando o céu racha perto da cidade é uma fenda de raid. O Santuário das Fendas sabe quais estão abertas.",
+   "O Ginásio do Reino tem a Liga de Nevália: 5 duelos seguidos, sem curar no meio."
+  ]
+ },
+ "pantano": {
+  "artesao": [
+   "Passarela de madeira rangendo é sinal de que está firme.",
+   "Barco de junco não afunda: ele boia por teimosia."
+  ],
+  "crianca": [
+   "Esse sapo no meu ombro é meu melhor amigo. Ele não fala, mas entende."
+  ],
+  "morador": [
+   "A névoa daqui esconde muita coisa. Inclusive Místicos raros."
+  ],
+  "guarda": [
+   "De noite as lanternas penduradas mostram o caminho. Não saia delas."
+  ],
+  "comerciante": [
+   "Ervas do brejo curam o que a cidade grande nem conhece."
+  ],
+  "dicas": [
+   "Já vi Ramagal lá pelos lados de \"Mangue das Névoas\". Vale a pena procurar.",
+   "Já vi Sucurilo lá pelos lados de \"Charco Leste\". Vale a pena procurar.",
+   "Já vi Sucurilo lá pelos lados de \"Brejo do Sul\". Vale a pena procurar.",
+   "Já vi Brumorfo lá pelos lados de \"Margem dos Canais\". Vale a pena procurar.",
+   "Os totens rúnicos de Brumávia giram de novo em 3 minutos. Dá para fazer uma volta pela cidade.",
+   "Quando o céu racha perto da cidade é uma fenda de raid. O Santuário das Fendas sabe quais estão abertas.",
+   "O Ginásio do Reino tem a Liga de Brumávia: 5 duelos seguidos, sem curar no meio."
+  ]
+ },
+ "vento": {
+  "artesao": [
+   "O moinho gira, a farinha sai e eu canto junto.",
+   "Lá em cima do platô o vento é mais forte. E mais bonito."
+  ],
+  "crianca": [
+   "Minha pipa já chegou mais alto que o moinho gigante!"
+  ],
+  "morador": [
+   "Aqui se sobe escada o dia inteiro. As pernas agradecem… depois."
+  ],
+  "guarda": [
+   "Segure o chapéu nas pontes. Já perdi três."
+  ],
+  "comerciante": [
+   "Tecidos leves que dançam com o vento! Olhe só esse azul."
+  ],
+  "dicas": [
+   "Já vi Granitor lá pelos lados de \"Penhascos do Oeste\". Vale a pena procurar.",
+   "Já vi Mantífolha lá pelos lados de \"Prados Ventosos\". Vale a pena procurar.",
+   "Já vi Zefireon lá pelos lados de \"Campos de Moinhos\". Vale a pena procurar.",
+   "Já vi Morsélido lá pelos lados de \"Margem do Lago do Céu\". Vale a pena procurar.",
+   "Os totens rúnicos de Aerília giram de novo em 3 minutos. Dá para fazer uma volta pela cidade.",
+   "Quando o céu racha perto da cidade é uma fenda de raid. O Santuário das Fendas sabe quais estão abertas.",
+   "O Ginásio do Reino tem a Liga de Aerília: 5 duelos seguidos, sem curar no meio."
+  ]
+ },
+ "pedra": {
+  "artesao": [
+   "Pedra boa avisa antes de rachar. É só escutar.",
+   "O elevador da mina sobe e desce o dia todo. Eu também."
+  ],
+  "crianca": [
+   "Meu vagonete de brinquedo é o mais rápido do cânion!"
+  ],
+  "morador": [
+   "Moramos em terraços: cada degrau é uma rua."
+  ],
+  "guarda": [
+   "Armadura de pedra pesa, mas ninguém passa."
+  ],
+  "comerciante": [
+   "Joias do cânion! Brilham mais que aço polido."
+  ],
+  "dicas": [
+   "Já vi Lumefogo lá pelos lados de \"Encosta Rúnica\". Vale a pena procurar.",
+   "Já vi Lebrisco lá pelos lados de \"Desfiladeiro Leste\". Vale a pena procurar.",
+   "Já vi Tatuzim lá pelos lados de \"Planalto do Sul\". Vale a pena procurar.",
+   "Já vi Brasoberano lá pelos lados de \"Pedreira Funda\". Vale a pena procurar.",
+   "Os totens rúnicos de Durmont giram de novo em 3 minutos. Dá para fazer uma volta pela cidade.",
+   "Quando o céu racha perto da cidade é uma fenda de raid. O Santuário das Fendas sabe quais estão abertas.",
+   "O Ginásio do Reino tem a Liga de Durmont: 5 duelos seguidos, sem curar no meio."
+  ]
+ }
+}

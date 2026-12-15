@@ -1034,6 +1034,12 @@ func _atualizar_dica() -> void:
 # ================================================================ interações
 
 func interagir(c: Vector2i) -> void:
+	var ip := _passeio_em(c)
+	if ip >= 0:
+		var ps: Dictionary = mapa.passeios[ip]
+		if ps.has("papel"):
+			_dialogo([Falas.sortear(mapa.tema, String(ps.papel), "%s/p%d" % [mapa.id, ip], String(ps.get("nome", "Morador")), rng)])
+			return
 	var fd := _fenda_perto(c)
 	if not fd.is_empty():
 		abrir_fenda(fd)
@@ -1045,7 +1051,7 @@ func interagir(c: Vector2i) -> void:
 			_acoes.executar(ac, c)
 			return
 		if t == "N":
-			_dialogo(mapa.npcs.get(_k(c), {}).get("falas", ["..."]))
+			_falar_npc(c)
 			return
 		if mapa.escuro and PEDRA_LETRA.has(t) and pedras.has(_k(c)):  # mina profunda
 			var pm: PedraMineracao = pedras[_k(c)]
@@ -1086,8 +1092,7 @@ func interagir(c: Vector2i) -> void:
 		"O":
 			_falar_ozne()
 		"N":
-			var n: Dictionary = mapa.npcs.get(_k(c), {})
-			_dialogo(n.get("falas", ["..."]))
+			_falar_npc(c)
 		"s":
 			_dialogo([String(mapa.placas.get(_k(c), "A placa está apagada pelo tempo."))])
 		"X":
@@ -1144,7 +1149,7 @@ func _processar_mineracao(dt: float) -> void:
 			_estouro_mina(Vector2(minerando) * T + Vector2(T, T) / 2, Tema.OURO, 26, "brilho")
 			_toast("Encontrou: %s" % nome, Tema.OURO)
 		for id in Missoes.registrar(jogador, "minerar_batidas"):
-			_toast("Missão pronta: %s. Fale com Ozne!" % Missoes.def(id).titulo, Tema.BOM)
+			_toast("Missão pronta: %s. Fale com %s!" % [Missoes.def(id).titulo, Missoes.nome_giver(id)], Tema.BOM)
 		if p.esgotada():
 			_toast("A pedra se esgotou.", Tema.TEXTO_SUAVE)
 			minerando = Vector2i(-1, -1)
@@ -1255,7 +1260,7 @@ func _coletar(c: Vector2i) -> void:
 			ganhos.append("[raro] %s" % _nome_item(it))
 	_toast("Coletou: " + ", ".join(ganhos), Tema.BOM)
 	for id in Missoes.registrar(jogador, "coletar"):
-		_toast("Missão pronta: %s. Fale com Ozne!" % Missoes.def(id).titulo, Tema.BOM)
+		_toast("Missão pronta: %s. Fale com %s!" % [Missoes.def(id).titulo, Missoes.nome_giver(id)], Tema.BOM)
 	_atualizar_hud()
 
 
@@ -1497,7 +1502,7 @@ func _encontro() -> void:
 	for t in res.texto + extras:
 		_toast(t, Tema.BOM)
 	for idm in res.missoes_prontas:
-		_toast("Missão pronta: %s. Fale com Ozne!" % Missoes.def(idm).titulo, Tema.BOM)
+		_toast("Missão pronta: %s. Fale com %s!" % [Missoes.def(idm).titulo, Missoes.nome_giver(idm)], Tema.BOM)
 	if b.estado == Batalha.Estado.DERROTA:
 		jogador.curar_time()
 		var casa: Array[Vector2i] = mapa.encontrar("D")
@@ -2163,6 +2168,69 @@ func _shortcut_input(ev: InputEvent) -> void:
 				return
 
 
+## Rotina dos moradores (M2): anda até a última parada, espera, volta e espera de novo.
+func _pos_vaivem(ps: Dictionary, i: int, dt: float) -> Vector2:
+	var pts: Array = ps.pontos
+	var compr := 0.0
+	for k in pts.size() - 1:
+		compr += Vector2(pts[k][0], pts[k][1]).distance_to(Vector2(pts[k + 1][0], pts[k + 1][1]))
+	var vel := 1.3
+	var pausa := float(ps.get("pausa", 2.0))
+	var ida := compr / vel
+	var ciclo := 2.0 * (ida + pausa)
+	var t := fmod(_t + dt + i * 5.3, ciclo)
+	var d := 0.0
+	if t < pausa:
+		d = 0.0
+	elif t < pausa + ida:
+		d = (t - pausa) * vel
+	elif t < 2.0 * pausa + ida:
+		d = compr
+	else:
+		d = compr - (t - 2.0 * pausa - ida) * vel
+	for k in pts.size() - 1:
+		var a := Vector2(pts[k][0], pts[k][1])
+		var b := Vector2(pts[k + 1][0], pts[k + 1][1])
+		var l := a.distance_to(b)
+		if d <= l:
+			return a.lerp(b, d / maxf(0.001, l))
+		d -= l
+	return Vector2(pts[-1][0], pts[-1][1])
+
+
+## Moradores parados: pedido (M2), falas fixas ou sorteadas pelo papel.
+func _falar_npc(c: Vector2i) -> void:
+	var n: Dictionary = mapa.npcs.get(_k(c), {})
+	if n.has("pedido") and not Missoes.def(String(n.pedido)).is_empty():
+		await _falar_pedido(n)
+		return
+	var falas: Array = n.get("falas", [])
+	if falas.is_empty() and n.has("papel"):
+		_dialogo([Falas.sortear(mapa.tema, String(n.papel), mapa.id + "/" + _k(c), String(n.get("nome", "Morador")), rng)])
+		return
+	_dialogo(falas if not falas.is_empty() else ["..."])
+
+
+## Pequenos pedidos dos moradores: usa o sistema de missões (giver = o morador).
+func _falar_pedido(n: Dictionary) -> void:
+	var id := String(n.pedido)
+	var d := Missoes.def(id)
+	var nome := String(n.get("nome", "Morador"))
+	if not jogador.missoes.has(id):
+		Missoes.iniciar(jogador, id)
+		await _dialogo(["%s: \"%s\"" % [nome, String(d.get("fala", d.texto))], "Novo pedido: %s. %s" % [d.titulo, d.texto]])
+	elif String(jogador.missoes[id].estado) == "pronta":
+		var rec := Missoes.entregar(jogador, id)
+		await _dialogo(["%s: \"%s\"" % [nome, String(d.get("agradece", "Muito obrigado, aprendiz!"))], "Recompensa: " + rec])
+		_autosalvar()
+	elif String(jogador.missoes[id].estado) == "ativa":
+		await _dialogo(["%s: \"Ainda conto com você: %s\"" % [nome, String(d.texto).to_lower()],
+			"Progresso: %d / %d" % [int(jogador.missoes[id].progresso), int(d.objetivo.quantidade)]])
+	else:
+		await _dialogo([Falas.sortear(mapa.tema, String(n.get("papel", "morador")), mapa.id + "/" + nome, nome, rng)])
+	_atualizar_hud()
+
+
 # ================================================================ desenho
 
 func _desenhar_mundo() -> void:
@@ -2220,8 +2288,11 @@ func _desenhar_mundo() -> void:
 			"passeio":
 				var ps: Dictionary = mapa.passeios[o.i]
 				var vel := _pos_passeio(ps, o.i) - _pos_passeio(ps, o.i, -0.05)
-				var lin := 0 if vel.y > 0.001 else (3 if vel.y < -0.001 else (2 if vel.x > 0 else 1))
-				_desenhar_pessoa(c, String(ps.sprite), o.p, lin, int(_t * 6.0) % 3, false)
+				var parado := vel.length() < 0.001
+				var lin := 0 if parado or vel.y > 0.001 else (3 if vel.y < -0.001 else (2 if vel.x > 0 else 1))
+				# as folhas dos moradores têm uma pose por direção: um leve sobe e desce no passo dá vida
+				var pulo := 0.0 if parado else absf(sin(_t * 11.0 + o.i)) * 0.06
+				_desenhar_pessoa(c, String(ps.sprite), o.p - Vector2(0, pulo), lin, 0 if parado else int(_t * 6.0) % 3, false)
 			"pedra":
 				_desenhar_pedra(c, o.cel)
 			"arbusto":
@@ -2254,8 +2325,18 @@ func _desenhar_mundo() -> void:
 
 
 ## Posição de um aluno que passeia: anda em volta dos pontos, devagar, sem parar.
+## Índice do morador em rotina que está na célula c (para conversar), ou -1.
+func _passeio_em(c: Vector2i) -> int:
+	for i in mapa.passeios.size():
+		if Vector2i(_pos_passeio(mapa.passeios[i], i).round()) == c:
+			return i
+	return -1
+
+
 func _pos_passeio(ps: Dictionary, i: int, dt := 0.0) -> Vector2:
 	var pts: Array = ps.pontos
+	if ps.get("vaivem", false) and pts.size() >= 2:
+		return _pos_vaivem(ps, i, dt)
 	if pts.size() < 2:
 		return Vector2(pts[0][0], pts[0][1]) if pts.size() == 1 else Vector2.ZERO
 	var compr := 0.0
@@ -2829,7 +2910,7 @@ func captura_rapida(ini: Mistico) -> void:
 	var txt := tc.sessao.aplicar(jogador, _zona_atual)
 	if tc.sessao.resultado == "capturado":
 		for idm in Missoes.registrar(jogador, "capturar", 1, Dados.especies[ini.especie_id].elementos):
-			_toast("Missão pronta: %s. Fale com Ozne!" % Missoes.def(idm).titulo, Tema.BOM)
+			_toast("Missão pronta: %s. Fale com %s!" % [Missoes.def(idm).titulo, Missoes.nome_giver(idm)], Tema.BOM)
 	tc.queue_free()
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for t in txt:

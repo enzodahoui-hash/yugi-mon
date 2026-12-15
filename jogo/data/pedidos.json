@@ -1,0 +1,439 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_mapas_reinos.py. Pedidos dos moradores (M2); o jogo junta com missoes.json.",
+ "pedidos": {
+  "p_fogo_1": {
+   "titulo": "Pedido: Guarda de Brasária",
+   "giver": "npc_p_fogo_1",
+   "giver_nome": "Guarda de Brasária",
+   "texto": "Capture 2 Místicos de Fogo.",
+   "fala": "Queria ver de perto os Místicos de Fogo que vivem fora da cidade. Pode capturar 2 para mim?",
+   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "objetivo": {
+    "tipo": "capturar",
+    "quantidade": 2,
+    "elemento": "fogo"
+   },
+   "recompensa": {
+    "aco_negro": 250,
+    "itens": {
+     "selo_prata": 2
+    },
+    "xp_mago": 150
+   },
+   "proxima": ""
+  },
+  "p_fogo_2": {
+   "titulo": "Pedido: Comerciante de Brasária",
+   "giver": "npc_p_fogo_2",
+   "giver_nome": "Comerciante de Brasária",
+   "texto": "Vença 5 Místicos selvagens de Fogo.",
+   "fala": "Os selvagens de Fogo andam agitados perto das casas. Vença 5 deles para acalmar a região?",
+   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "objetivo": {
+    "tipo": "vencer",
+    "quantidade": 5,
+    "elemento": "fogo"
+   },
+   "recompensa": {
+    "aco_negro": 300,
+    "itens": {
+     "super_pocao": 2
+    },
+    "xp_mago": 150
+   },
+   "proxima": ""
+  },
+  "p_fogo_3": {
+   "titulo": "Pedido: Ferreira de Brasária",
+   "giver": "npc_p_fogo_3",
+   "giver_nome": "Ferreira de Brasária",
+   "texto": "Colha 3 vezes nos arbustos de frutas.",
+   "fala": "Os arbustos dos campos estão carregados e minhas costas não ajudam. Colha 3 vezes para mim?",
+   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "objetivo": {
+    "tipo": "coletar",
+    "quantidade": 3
+   },
+   "recompensa": {
+    "aco_negro": 200,
+    "itens": {
+     "jabuticaba_runica": 2
+    },
+    "xp_mago": 150
+   },
+   "proxima": ""
+  },
+  "p_agua_1": {
+   "titulo": "Pedido: Guarda de Maréolis",
+   "giver": "npc_p_agua_1",
+   "giver_nome": "Guarda de Maréolis",
+   "texto": "Capture 2 Místicos de Água.",
+   "fala": "Queria ver de perto os Místicos de Água que vivem fora da cidade. Pode capturar 2 para mim?",
+   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "objetivo": {
+    "tipo": "capturar",
+    "quantidade": 2,
+    "elemento": "agua"
+   },
+   "recompensa": {
+    "aco_negro": 250,
+    "itens": {
+     "selo_prata": 2
+    },
+    "xp_mago": 150
+   },
+   "proxima": ""
+  },
+  "p_agua_2": {
+   "titulo": "Pedido: Comerciante de Maréolis",
+   "giver": "npc_p_agua_2",
+   "giver_nome": "Comerciante de Maréolis",
+   "texto": "Vença 5 Místicos selvagens de Água.",
+   "fala": "Os selvagens de Água andam agitados perto das casas. Vença 5 deles para acalmar a região?",
+   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "objetivo": {
+    "tipo": "vencer",
+    "quantidade": 5,
+    "elemento": "agua"
+   },
+   "recompensa": {
+    "aco_negro": 300,
+    "itens": {
+     "super_pocao": 2
+    },
+    "xp_mago": 150
+   },
+   "proxima": ""
+  },
+  "p_agua_3": {
+   "titulo": "Pedido: Pescador de Maréolis",
+   "giver": "npc_p_agua_3",
+   "giver_nome": "Pescador de Maréolis",
+   "texto": "Colha 3 vezes nos arbustos de frutas.",
+   "fala": "Os arbustos dos campos estão carregados e minhas costas não ajudam. Colha 3 vezes para mim?",
+   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "objetivo": {
+    "tipo": "coletar",
+    "quantidade": 3
+   },
+   "recompensa": {
+    "aco_negro": 200,
+    "itens": {
+     "jabuticaba_runica": 2
+    },
+    "xp_mago": 150
+   },
+   "proxima": ""
+  },
+  "p_floresta_1": {
+   "titulo": "Pedido: Guarda de Silvânia",
+   "giver": "npc_p_floresta_1",
+   "giver_nome": "Guarda de Silvânia",
+   "texto": "Capture 2 Místicos de Floresta.",
+   "fala": "Queria ver de perto os Místicos de Floresta que vivem fora da cidade. Pode capturar 2 para mim?",
+   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "objetivo": {
+    "tipo": "capturar",
+    "quantidade": 2,
+    "elemento": "floresta"
+   },
+   "recompensa": {
+    "aco_negro": 250,
+    "itens": {
+     "selo_prata": 2
+    },
+    "xp_mago": 150
+   },
+   "proxima": ""
+  },
+  "p_floresta_2": {
+   "titulo": "Pedido: Comerciante de Silvânia",
+   "giver": "npc_p_floresta_2",
+   "giver_nome": "Comerciante de Silvânia",
+   "texto": "Vença 5 Místicos selvagens de Floresta.",
+   "fala": "Os selvagens de Floresta andam agitados perto das casas. Vença 5 deles para acalmar a região?",
+   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "objetivo": {
+    "tipo": "vencer",
+    "quantidade": 5,
+    "elemento": "floresta"
+   },
+   "recompensa": {
+    "aco_negro": 300,
+    "itens": {
+     "super_pocao": 2
+    },
+    "xp_mago": 150
+   },
+   "proxima": ""
+  },
+  "p_floresta_3": {
+   "titulo": "Pedido: Lenhador de Silvânia",
+   "giver": "npc_p_floresta_3",
+   "giver_nome": "Lenhador de Silvânia",
+   "texto": "Colha 3 vezes nos arbustos de frutas.",
+   "fala": "Os arbustos dos campos estão carregados e minhas costas não ajudam. Colha 3 vezes para mim?",
+   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "objetivo": {
+    "tipo": "coletar",
+    "quantidade": 3
+   },
+   "recompensa": {
+    "aco_negro": 200,
+    "itens": {
+     "jabuticaba_runica": 2
+    },
+    "xp_mago": 150
+   },
+   "proxima": ""
+  },
+  "p_neve_1": {
+   "titulo": "Pedido: Guarda de Nevália",
+   "giver": "npc_p_neve_1",
+   "giver_nome": "Guarda de Nevália",
+   "texto": "Capture 2 Místicos de Neve.",
+   "fala": "Queria ver de perto os Místicos de Neve que vivem fora da cidade. Pode capturar 2 para mim?",
+   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "objetivo": {
+    "tipo": "capturar",
+    "quantidade": 2,
+    "elemento": "neve"
+   },
+   "recompensa": {
+    "aco_negro": 250,
+    "itens": {
+     "selo_prata": 2
+    },
+    "xp_mago": 150
+   },
+   "proxima": ""
+  },
+  "p_neve_2": {
+   "titulo": "Pedido: Comerciante de Nevália",
+   "giver": "npc_p_neve_2",
+   "giver_nome": "Comerciante de Nevália",
+   "texto": "Vença 5 Místicos selvagens de Neve.",
+   "fala": "Os selvagens de Neve andam agitados perto das casas. Vença 5 deles para acalmar a região?",
+   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "objetivo": {
+    "tipo": "vencer",
+    "quantidade": 5,
+    "elemento": "neve"
+   },
+   "recompensa": {
+    "aco_negro": 300,
+    "itens": {
+     "super_pocao": 2
+    },
+    "xp_mago": 150
+   },
+   "proxima": ""
+  },
+  "p_neve_3": {
+   "titulo": "Pedido: Caçadora de Nevália",
+   "giver": "npc_p_neve_3",
+   "giver_nome": "Caçadora de Nevália",
+   "texto": "Colha 3 vezes nos arbustos de frutas.",
+   "fala": "Os arbustos dos campos estão carregados e minhas costas não ajudam. Colha 3 vezes para mim?",
+   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "objetivo": {
+    "tipo": "coletar",
+    "quantidade": 3
+   },
+   "recompensa": {
+    "aco_negro": 200,
+    "itens": {
+     "jabuticaba_runica": 2
+    },
+    "xp_mago": 150
+   },
+   "proxima": ""
+  },
+  "p_pantano_1": {
+   "titulo": "Pedido: Guarda de Brumávia",
+   "giver": "npc_p_pantano_1",
+   "giver_nome": "Guarda de Brumávia",
+   "texto": "Capture 2 Místicos de Pântano.",
+   "fala": "Queria ver de perto os Místicos de Pântano que vivem fora da cidade. Pode capturar 2 para mim?",
+   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "objetivo": {
+    "tipo": "capturar",
+    "quantidade": 2,
+    "elemento": "pantano"
+   },
+   "recompensa": {
+    "aco_negro": 250,
+    "itens": {
+     "selo_prata": 2
+    },
+    "xp_mago": 150
+   },
+   "proxima": ""
+  },
+  "p_pantano_2": {
+   "titulo": "Pedido: Comerciante de Brumávia",
+   "giver": "npc_p_pantano_2",
+   "giver_nome": "Comerciante de Brumávia",
+   "texto": "Vença 5 Místicos selvagens de Pântano.",
+   "fala": "Os selvagens de Pântano andam agitados perto das casas. Vença 5 deles para acalmar a região?",
+   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "objetivo": {
+    "tipo": "vencer",
+    "quantidade": 5,
+    "elemento": "pantano"
+   },
+   "recompensa": {
+    "aco_negro": 300,
+    "itens": {
+     "super_pocao": 2
+    },
+    "xp_mago": 150
+   },
+   "proxima": ""
+  },
+  "p_pantano_3": {
+   "titulo": "Pedido: Barqueiro de Brumávia",
+   "giver": "npc_p_pantano_3",
+   "giver_nome": "Barqueiro de Brumávia",
+   "texto": "Colha 3 vezes nos arbustos de frutas.",
+   "fala": "Os arbustos dos campos estão carregados e minhas costas não ajudam. Colha 3 vezes para mim?",
+   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "objetivo": {
+    "tipo": "coletar",
+    "quantidade": 3
+   },
+   "recompensa": {
+    "aco_negro": 200,
+    "itens": {
+     "jabuticaba_runica": 2
+    },
+    "xp_mago": 150
+   },
+   "proxima": ""
+  },
+  "p_vento_1": {
+   "titulo": "Pedido: Guarda de Aerília",
+   "giver": "npc_p_vento_1",
+   "giver_nome": "Guarda de Aerília",
+   "texto": "Capture 2 Místicos de Vento.",
+   "fala": "Queria ver de perto os Místicos de Vento que vivem fora da cidade. Pode capturar 2 para mim?",
+   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "objetivo": {
+    "tipo": "capturar",
+    "quantidade": 2,
+    "elemento": "vento"
+   },
+   "recompensa": {
+    "aco_negro": 250,
+    "itens": {
+     "selo_prata": 2
+    },
+    "xp_mago": 150
+   },
+   "proxima": ""
+  },
+  "p_vento_2": {
+   "titulo": "Pedido: Comerciante de Aerília",
+   "giver": "npc_p_vento_2",
+   "giver_nome": "Comerciante de Aerília",
+   "texto": "Vença 5 Místicos selvagens de Vento.",
+   "fala": "Os selvagens de Vento andam agitados perto das casas. Vença 5 deles para acalmar a região?",
+   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "objetivo": {
+    "tipo": "vencer",
+    "quantidade": 5,
+    "elemento": "vento"
+   },
+   "recompensa": {
+    "aco_negro": 300,
+    "itens": {
+     "super_pocao": 2
+    },
+    "xp_mago": 150
+   },
+   "proxima": ""
+  },
+  "p_vento_3": {
+   "titulo": "Pedido: Moleiro de Aerília",
+   "giver": "npc_p_vento_3",
+   "giver_nome": "Moleiro de Aerília",
+   "texto": "Colha 3 vezes nos arbustos de frutas.",
+   "fala": "Os arbustos dos campos estão carregados e minhas costas não ajudam. Colha 3 vezes para mim?",
+   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "objetivo": {
+    "tipo": "coletar",
+    "quantidade": 3
+   },
+   "recompensa": {
+    "aco_negro": 200,
+    "itens": {
+     "jabuticaba_runica": 2
+    },
+    "xp_mago": 150
+   },
+   "proxima": ""
+  },
+  "p_pedra_1": {
+   "titulo": "Pedido: Guarda de Durmont",
+   "giver": "npc_p_pedra_1",
+   "giver_nome": "Guarda de Durmont",
+   "texto": "Capture 2 Místicos de Pedra.",
+   "fala": "Queria ver de perto os Místicos de Pedra que vivem fora da cidade. Pode capturar 2 para mim?",
+   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "objetivo": {
+    "tipo": "capturar",
+    "quantidade": 2,
+    "elemento": "pedra"
+   },
+   "recompensa": {
+    "aco_negro": 250,
+    "itens": {
+     "selo_prata": 2
+    },
+    "xp_mago": 150
+   },
+   "proxima": ""
+  },
+  "p_pedra_2": {
+   "titulo": "Pedido: Comerciante de Durmont",
+   "giver": "npc_p_pedra_2",
+   "giver_nome": "Comerciante de Durmont",
+   "texto": "Vença 5 Místicos selvagens de Pedra.",
+   "fala": "Os selvagens de Pedra andam agitados perto das casas. Vença 5 deles para acalmar a região?",
+   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "objetivo": {
+    "tipo": "vencer",
+    "quantidade": 5,
+    "elemento": "pedra"
+   },
+   "recompensa": {
+    "aco_negro": 300,
+    "itens": {
+     "super_pocao": 2
+    },
+    "xp_mago": 150
+   },
+   "proxima": ""
+  },
+  "p_pedra_3": {
+   "titulo": "Pedido: Mineiro de Durmont",
+   "giver": "npc_p_pedra_3",
+   "giver_nome": "Mineiro de Durmont",
+   "texto": "Colha 3 vezes nos arbustos de frutas.",
+   "fala": "Os arbustos dos campos estão carregados e minhas costas não ajudam. Colha 3 vezes para mim?",
+   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "objetivo": {
+    "tipo": "coletar",
+    "quantidade": 3
+   },
+   "recompensa": {
+    "aco_negro": 200,
+    "itens": {
+     "jabuticaba_runica": 2
+    },
+    "xp_mago": 150
+   },
+   "proxima": ""
+  }
+ }
+}

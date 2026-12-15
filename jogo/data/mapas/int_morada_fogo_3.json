@@ -1,0 +1,64 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_morada_fogo_3",
+ "nome": "Casa de um morador",
+ "largura": 12,
+ "altura": 9,
+ "exterior": false,
+ "tema": "fogo",
+ "casca": "int_casa_1",
+ "parede": 3,
+ "cor_tema": "#e0603a",
+ "particulas": "fagulha",
+ "escuro": false,
+ "escuridao": 0.0,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "8,6": {
+   "nome": "Morador",
+   "sprite": "morador_fogo_5",
+   "falas": [],
+   "papel": "morador"
+  }
+ },
+ "portas": {
+  "5,8": {
+   "mapa": "reino_fogo",
+   "x": 20,
+   "y": 44
+  },
+  "6,8": {
+   "mapa": "reino_fogo",
+   "x": 20,
+   "y": 44
+  }
+ },
+ "acoes": {},
+ "moveis": [],
+ "passeios": [],
+ "grade": [
+  "############",
+  "############",
+  "############",
+  "#..........#",
+  "#..........#",
+  "#..........#",
+  "#.......N..#",
+  "#..........#",
+  "#####EE#####"
+ ]
+}
