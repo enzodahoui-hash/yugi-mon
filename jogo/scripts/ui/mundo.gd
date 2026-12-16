@@ -588,7 +588,15 @@ func _montar() -> void:
 	hud_missao.bbcode_enabled = true
 	hud_missao.fit_content = true
 	hud_missao.custom_minimum_size = Vector2(370, 0)
+	hud_missao.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pm.add_child(hud_missao)
+	# clicar na missão leva o mago andando até onde ela se resolve
+	pm.mouse_filter = Control.MOUSE_FILTER_STOP
+	pm.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	pm.tooltip_text = "Clique para ir até a missão"
+	pm.gui_input.connect(func(ev: InputEvent):
+		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+			ir_para_missao())
 
 	# minimapa (inferior direito)
 	var pmini := PanelContainer.new()
@@ -603,23 +611,24 @@ func _montar() -> void:
 	minimapa.draw.connect(_desenhar_marcador_mini)
 	pmini.add_child(minimapa)
 
-	# botões inferiores
+	# barra de botões (inferior esquerdo): ícone, nome e tecla
 	var hb := HBoxContainer.new()
-	hb.position = Vector2(14, 660)
-	hb.add_theme_constant_override("separation", 8)
+	hb.position = Vector2(12, 638)
+	hb.add_theme_constant_override("separation", 6)
 	add_child(hb)
-	hb.add_child(Tema.botao("Estábulo [I]", abrir_estabulo))
-	hb.add_child(Tema.botao("Diário [J]", abrir_diario))
-	hb.add_child(Tema.botao("Bestiário [K]", abrir_bestiario))
-	hb.add_child(Tema.botao("Mochila [B]", abrir_mochila))
-	hb.add_child(Tema.botao("Coleção [C]", abrir_colecao))
-	btn_rastreio = Tema.botao("Rastreio [R]", abrir_rastreio)  # L4: aparece no nível 30
+	hb.add_child(Tema.botao_dock("selo_ouro", "Estábulo", "I", abrir_estabulo))
+	hb.add_child(Tema.botao_dock("bau_madeira", "Mochila", "B", abrir_mochila))
+	hb.add_child(Tema.botao_dock("carta_aleatoria", "Deck", "X", abrir_deck))
+	hb.add_child(Tema.botao_dock("trevo_dourado", "Coleção", "C", abrir_colecao))
+	hb.add_child(Tema.botao_dock("flor_visao", "Bestiário", "K", abrir_bestiario))
+	hb.add_child(Tema.botao_dock("pergaminho", "Diário", "J", abrir_diario))
+	btn_rastreio = Tema.botao_dock("bussola_rastreio", "Rastreio", "R", abrir_rastreio)  # L4: aparece no nível 30
 	hb.add_child(btn_rastreio)
-	hb.add_child(Tema.botao("Salvar", salvar))
-	hb.add_child(Tema.botao("Opções", abrir_opcoes))
+	hb.add_child(Tema.botao_dock("cristal_reaprender", "Salvar", "", salvar))
+	hb.add_child(Tema.botao_dock("⚙", "Opções", "", abrir_opcoes))
 
 	dica = Tema.label("", 16, Tema.OURO, true)
-	dica.position = Vector2(390, 622)
+	dica.position = Vector2(390, 604)
 	dica.size = Vector2(500, 26)
 	dica.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(dica)
@@ -708,6 +717,70 @@ func _atualizar_hud() -> void:
 	_atualizar_companheiro()
 	if btn_rastreio:
 		btn_rastreio.visible = Rastreio.desbloqueado(jogador)
+
+
+## Primeira missão em aberto (as prontas vêm antes: é só falar com quem deu).
+func _missao_em_aberto() -> String:
+	var aberta := ""
+	for id in jogador.missoes:
+		var st: Dictionary = jogador.missoes[id]
+		if st.estado == "pronta":
+			return id
+		if st.estado != "concluida" and aberta == "":
+			aberta = id
+	return aberta
+
+
+## Onde a missão se resolve neste mapa: lista de células candidatas e se é para interagir ao chegar.
+func _alvos_missao(id: String) -> Dictionary:
+	if jogador.missoes[id].estado == "pronta":
+		return {"celulas": mapa.encontrar("O"), "interagir": true, "onde": "falar com " + Missoes.nome_giver(id)}
+	match String(Missoes.def(id).objetivo.tipo):
+		"capturar", "vencer", "nivel_mago":
+			return {"celulas": mapa.encontrar("\""), "interagir": false, "onde": "a grama alta"}
+		"minerar_batidas":
+			var cs: Array[Vector2i] = []
+			for k in pedras:
+				var p: PackedStringArray = String(k).split(",")
+				cs.append(Vector2i(int(p[0]), int(p[1])))
+			return {"celulas": cs, "interagir": true, "onde": "as pedras de Aço Negro"}
+		"coletar":
+			return {"celulas": mapa.encontrar("b"), "interagir": true, "onde": "os arbustos"}
+		"lar":
+			var casa: Array[Vector2i] = []
+			for c in mapa.encontrar("D"):
+				if mapa.porta_em(c + Vector2i.DOWN).is_empty() and not mapa.porta_em(c).is_empty():
+					casa.append(c)
+			if casa.is_empty():
+				casa = mapa.encontrar("D")
+			return {"celulas": casa, "interagir": false, "onde": "a sua casa"}
+	return {"celulas": [], "interagir": false, "onde": ""}
+
+
+## Clique no painel de missão: anda sozinho até o ponto mais perto da missão.
+func ir_para_missao() -> void:
+	if bloqueado:
+		return
+	var id := _missao_em_aberto()
+	if id == "":
+		_toast("Nenhuma missão ativa.", Tema.TEXTO_SUAVE)
+		return
+	var a := _alvos_missao(id)
+	var cs: Array = a.celulas.duplicate()
+	cs.sort_custom(func(x, y): return (x - pos).length_squared() < (y - pos).length_squared())
+	for c in cs.slice(0, 12):  # tenta os mais perto até achar um caminho
+		if c == pos:
+			_toast("Você já está aqui: %s." % a.onde, Tema.TEXTO_SUAVE)
+			return
+		var rota := mapa.caminho(pos, c)
+		if rota.is_empty() and (c - pos).length() > 1.01:
+			continue
+		caminho = rota
+		_alvo_interacao = c if a.interagir else Vector2i(-1, -1)
+		minerando = Vector2i(-1, -1)
+		_toast("Indo até %s…" % a.onde, Tema.OURO)
+		return
+	_toast("%s: não dá para chegar daqui. %s" % [Missoes.def(id).titulo, Missoes.def(id).texto], Tema.TEXTO_SUAVE)
 
 
 func _atualizar_companheiro() -> void:
@@ -935,6 +1008,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				abrir_mochila()
 			KEY_C:
 				abrir_colecao()
+			KEY_X:
+				abrir_deck()
 			KEY_R:
 				abrir_rastreio()
 
@@ -1020,6 +1095,8 @@ func _texto_dica(f: Vector2i) -> String:
 			return "[E] Comprar no mercado"
 		"j":
 			return "[E] Entrar no Santuário de Cura"
+		"F":
+			return "[E] Beber da fonte (cura o time)"
 	if mapa.falas_portas.has(t):
 		return "[E] Examinar"
 	return ""
@@ -1090,6 +1167,8 @@ func interagir(c: Vector2i) -> void:
 				minerando = c
 				_progresso_batida = 0.0
 		"b":
+			if Campanha.eh_arbusto_secreto(mapa.id, c) and _arbusto_secreto_acorda():
+				return
 			_coletar(c)
 		"@":
 			girar_totem(c)
@@ -1107,6 +1186,11 @@ func interagir(c: Vector2i) -> void:
 			_desafio_arena()
 		"m":
 			_porta_torre()
+		"F":
+			# a fonte encantada da praça também cura (a Lia conta que foi o Ozne quem a encantou)
+			jogador.curar_time()
+			_atualizar_hud()
+			_toast("A água encantada da fonte curou todos os seus Místicos!", Tema.BOM)
 		"j":
 			jogador.curar_time()
 			_dialogo(["Santuário de Cura. Uma luz verde e morna envolve seus Místicos.", "Seus Místicos recuperaram toda a energia!"])
@@ -1446,7 +1530,20 @@ func _modal_e_dialogo() -> bool:
 
 # ================================================================ batalha
 
-func _encontro() -> void:
+## Arbusto secreto: se estiver pronto, solta um Épico ou Lendário. Retorna true se houve encontro.
+func _arbusto_secreto_acorda() -> bool:
+	var agora := Time.get_unix_time_from_system()
+	if Campanha.arbusto_secreto_espera(jogador, agora) > 0:
+		return false
+	if not jogador.mundo.get("batalha_guiada_feita", false) and int(jogador.diario.get("batalhas", 0)) == 0:
+		return false  # a primeira batalha do jogo é sempre a guiada
+	jogador.mundo["arbusto_secreto_t"] = agora
+	_toast("O arbusto treme… algo poderoso salta de dentro dele!", Tema.OURO)
+	_encontro(Campanha.especie_arbusto_secreto(rng))
+	return true
+
+
+func _encontro(forcar_especie := "") -> void:
 	var time_vivo: Array[Mistico] = []
 	for m in jogador.time():
 		if not m.caido():
@@ -1456,11 +1553,12 @@ func _encontro() -> void:
 		return
 	var area_lut := Campanha.area_de_lutadores(mapa.id, String(mapa.zona_em(pos).get("nome", "")))
 	var area := Rastreio.com_isca(jogador, mapa.id, String(mapa.zona_em(pos).get("nome", "")), mapa.especies_em(pos))
-	var id := Campanha.sortear_encontro(area, jogador.nivel, int(jogador.atributos.percepcao), rng, area_lut, Campanha.elemento_do_mapa(mapa.id))
+	var id := Campanha.sortear_encontro(area, jogador.nivel, int(jogador.atributos.percepcao), rng, area_lut, Campanha.elemento_do_mapa(mapa.id)) \
+		if forcar_especie == "" else forcar_especie
 	var nivel := Campanha.nivel_encontro(maxi(3, _nivel_medio_time()), int(jogador.atributos.percepcao), rng)
 	var ini := Campanha.criar_selvagem(id, nivel, time_vivo.size(), rng)
 	# a primeira batalha do jogo é guiada: selvagem de nível baixo, sem o bônus "3 contra 1"
-	var guiada: bool = not jogador.mundo.get("batalha_guiada_feita", false) and int(jogador.diario.get("batalhas", 0)) == 0
+	var guiada: bool = forcar_especie == "" and not jogador.mundo.get("batalha_guiada_feita", false) and int(jogador.diario.get("batalhas", 0)) == 0
 	if guiada:
 		ini = Mistico.criar(id, 3, rng)
 	ini.sortear_individuo(rng, int(jogador.atributos.percepcao))
@@ -1871,6 +1969,157 @@ func abrir_bestiario() -> void:
 	_abrir_modal(cena)
 
 
+var _msg_mochila := ""
+var _msg_mochila_lbl: Label
+
+
+## Clique num item da bolsa.
+func _clicar_item_mochila(it: String, raiz: Control) -> void:
+	if it in Jogador.CURA_ITENS or it == "reviver":
+		_escolher_alvo_cura(it, raiz)
+	elif it in ["vela_laco", "cha_estudo"]:
+		var erro := Colecao.usar_efeito(jogador, it)
+		_reabrir_mochila(raiz, erro if erro != "" else "%s ativado!" % _nome_item(it))
+		if erro == "":
+			_atualizar_hud()
+	elif it == "bussola_rastreio":
+		_fechar_modal(raiz)
+		abrir_rastreio()
+	else:
+		var txt := String(Dados.itens.get(it, {}).get("texto", ""))
+		if txt == "" and it.begins_with("frag_"):
+			txt = "Junte fragmentos para fortalecer e evoluir esta espécie (tela da criatura)."
+		elif txt == "" and it.begins_with("pedra_"):
+			txt = "Usada para evoluir Místicos deste elemento (tela da criatura)."
+		_msg_mochila_lbl.text = "%s: %s" % [_nome_item(it), txt if txt != "" else "não se usa por aqui."]
+		_msg_mochila_lbl.add_theme_color_override("font_color", Tema.TEXTO_SUAVE)
+
+
+func _reabrir_mochila(raiz: Control, msg: String) -> void:
+	_msg_mochila = msg
+	_fechar_modal(raiz)
+	abrir_mochila()
+
+
+## Lista os Místicos (time primeiro) para escolher quem recebe a cura.
+func _escolher_alvo_cura(it: String, raiz: Control) -> void:
+	var caixa := PanelContainer.new()
+	caixa.position = Vector2(340, 120)
+	caixa.size = Vector2(600, 480)
+	caixa.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 18, Tema.OURO, 2, 18))
+	raiz.add_child(caixa)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	caixa.add_child(v)
+	v.add_child(Tema.label("%s em quem?  (×%d)" % [_nome_item(it), jogador.inventario.quantidade(it)], 22, Tema.OURO, true))
+	var rol := ScrollContainer.new()
+	rol.custom_minimum_size = Vector2(0, 360)
+	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(rol)
+	var lista := VBoxContainer.new()
+	lista.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lista.add_theme_constant_override("separation", 6)
+	rol.add_child(lista)
+	var ordem: Array = jogador.estabulo.duplicate()
+	ordem.sort_custom(func(a, b): return (a.uid in jogador.time_ids) and not (b.uid in jogador.time_ids))
+	for m in ordem:
+		var pode: bool = (m.hp <= 0) if it == "reviver" else (m.hp > 0 and m.hp < m.hp_max)
+		var marca := "  ✦ time" if m.uid in jogador.time_ids else ""
+		var b := Tema.botao("%s  Nv %d   HP %d/%d%s" % [m.nome_exibido(), m.nivel, m.hp, m.hp_max, marca], func():
+			var antes: int = m.hp
+			var erro := jogador.usar_cura(it, m)
+			_reabrir_mochila(raiz, erro if erro != "" else "%s recuperou %d HP." % [m.nome_exibido(), m.hp - antes]))
+		b.disabled = not pode
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		lista.add_child(b)
+	v.add_child(Tema.botao("Voltar", func(): caixa.queue_free()))
+
+
+## Montar deck: em cima o deck (clique tira), embaixo a coleção (clique põe).
+func abrir_deck(msg := "") -> void:
+	if bloqueado:
+		return
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var fundo := ColorRect.new()
+	fundo.color = Color(0, 0, 0, 0.7)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.add_child(fundo)
+	var p := PanelContainer.new()
+	p.position = Vector2(40, 24)
+	p.size = Vector2(1200, 630)
+	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 18, Tema.OURO, 2, 18))
+	raiz.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	p.add_child(v)
+	var topo := HBoxContainer.new()
+	v.add_child(topo)
+	var t := Tema.label("Montar deck", 28, Tema.OURO, true)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	topo.add_child(t)
+	topo.add_child(Tema.label("%s: até %d cartas  ·  mínimo %d" % [jogador.classe().get("nome", ""), jogador.deck_max(), Jogador.DECK_MIN], 17, Tema.TEXTO_SUAVE))
+	var aviso := Tema.label(msg if msg != "" else "Clique numa carta do deck para tirar; clique numa da coleção para pôr.", 15,
+		Tema.RUIM if msg != "" else Tema.TEXTO_SUAVE)
+	v.add_child(aviso)
+	var refazer := func(m: String):
+		_fechar_modal(raiz)
+		abrir_deck(m)
+	# deck atual
+	v.add_child(Tema.label("Seu deck  %d / %d" % [jogador.deck.size(), jogador.deck_max()], 19, Tema.OURO, true))
+	var ids_deck: Array = []
+	for c in jogador.deck:
+		if not c in ids_deck:
+			ids_deck.append(c)
+	v.add_child(_fileira_cartas(ids_deck, func(id): return jogador.deck.count(id), func(id):
+		refazer.call(jogador.tirar_do_deck(id))))
+	# coleção (cópias fora do deck)
+	var livres: Array = []
+	var todas: Array = jogador.inventario.cartas.keys()
+	todas.sort()
+	for c in todas:
+		if jogador.cartas_livres(c) > 0:
+			livres.append(c)
+	v.add_child(Tema.label("Coleção (fora do deck)", 19, Tema.OURO, true))
+	if livres.is_empty():
+		v.add_child(Tema.label("Todas as suas cartas já estão no deck. Ganhe mais em missões, escolas, envelopes e chefes.", 15, Tema.TEXTO_SUAVE))
+	else:
+		v.add_child(_fileira_cartas(livres, func(id): return jogador.cartas_livres(id), func(id):
+			refazer.call(jogador.por_no_deck(id))))
+	_abrir_modal(raiz)
+
+
+## Fileira rolável de cartas clicáveis, com a quantidade embaixo.
+func _fileira_cartas(ids: Array, qtd: Callable, ao_clicar: Callable) -> Control:
+	var rol := ScrollContainer.new()
+	rol.custom_minimum_size = Vector2(0, 212)
+	rol.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 10)
+	rol.add_child(h)
+	for id in ids:
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override("separation", 2)
+		h.add_child(col)
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(120, 180)
+		b.flat = true
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		var cd: Dictionary = Dados.cartas[id]
+		b.tooltip_text = "%s (%d de mana)\n%s" % [cd.nome, cd.custo, cd.texto]
+		var cv := CartaVisual.new()
+		cv.size = Vector2(120, 180)
+		cv.carta_id = id
+		cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(cv)
+		b.pressed.connect(func(): ao_clicar.call(id))
+		col.add_child(b)
+		var l := Tema.label("×%d" % int(qtd.call(id)), 16, Tema.OURO, true)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		col.add_child(l)
+	return rol
+
+
 func abrir_mochila() -> void:
 	if bloqueado:
 		return
@@ -1909,11 +2158,20 @@ func abrir_mochila() -> void:
 	for it in ids:
 		if int(jogador.inventario.itens[it]) <= 0:
 			continue
-		var slot := PanelContainer.new()
+		# cada item é um botão: clicar usa (cura, efeitos de tempo, bússola) ou explica para que serve
+		var slot := Button.new()
 		slot.custom_minimum_size = Vector2(218, 64)
-		slot.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL_2, 12, Tema.BORDA, 1, 8))
+		slot.add_theme_stylebox_override("normal", Tema.caixa(Tema.PAINEL_2, 12, Tema.BORDA, 1, 8))
+		slot.add_theme_stylebox_override("hover", Tema.caixa(Tema.PAINEL_2.lightened(0.12), 12, Tema.OURO, 2, 8))
+		slot.add_theme_stylebox_override("pressed", Tema.caixa(Tema.PAINEL_2.darkened(0.1), 12, Tema.OURO, 2, 8))
+		slot.add_theme_stylebox_override("focus", Tema.caixa(Color(0, 0, 0, 0), 12, Tema.OURO, 1, 8))
+		slot.tooltip_text = String(Dados.itens.get(it, {}).get("texto", ""))
+		slot.pressed.connect(_clicar_item_mochila.bind(it, raiz))
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 8)
+		h.set_anchors_preset(Control.PRESET_FULL_RECT)
+		h.offset_left = 8
+		h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		slot.add_child(h)
 		h.add_child(Tema.icone_item(it, 46))
 		var vv := VBoxContainer.new()
@@ -1924,8 +2182,22 @@ func abrir_mochila() -> void:
 		grade.add_child(slot)
 	if grade.get_child_count() == 0:
 		v.add_child(Tema.label("Nenhum item ainda. Gire pontos de coleta e minere na pedreira!", 16, Tema.TEXTO_SUAVE))
+	else:
+		_msg_mochila_lbl = Tema.label(_msg_mochila if _msg_mochila != "" else "Clique num item para usar.", 16,
+			Tema.BOM if _msg_mochila != "" else Tema.TEXTO_SUAVE)
+		_msg_mochila_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		v.add_child(_msg_mochila_lbl)
+		_msg_mochila = ""
 	# deck
-	v.add_child(Tema.label("Deck (%d cartas)" % jogador.deck.size(), 20, Tema.OURO, true))
+	var linha_deck := HBoxContainer.new()
+	linha_deck.add_theme_constant_override("separation", 14)
+	v.add_child(linha_deck)
+	linha_deck.add_child(Tema.label("Deck (%d / %d cartas)" % [jogador.deck.size(), jogador.deck_max()], 20, Tema.OURO, true))
+	var montar := Tema.botao("Montar deck", func():
+		_fechar_modal(raiz)
+		abrir_deck())
+	montar.custom_minimum_size = Vector2(160, 34)
+	linha_deck.add_child(montar)
 	var cartas := HBoxContainer.new()
 	cartas.add_theme_constant_override("separation", 8)
 	v.add_child(cartas)

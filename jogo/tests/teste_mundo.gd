@@ -146,6 +146,59 @@ func _initialize() -> void:
 	cena.abrir_mochila()
 	for i in 20: await process_frame
 	await _print("mundo_mochila")
+	# bolsa funcional: clicar na Poção abre a lista e cura o Místico ferido
+	var ferido: Mistico = cena.jogador.time()[0]
+	ferido.hp = 5
+	var pocoes: int = cena.jogador.inventario.quantidade("pocao")
+	var bolsa: Control = cena.camada_modal.get_child(cena.camada_modal.get_child_count() - 1)
+	cena._clicar_item_mochila("pocao", bolsa)
+	for i in 10: await process_frame
+	await _print("mundo_mochila_cura")
+	assert(cena.jogador.usar_cura("pocao", ferido) == "", "a poção devia curar")
+	assert(ferido.hp == mini(ferido.hp_max, 55), "a poção cura 50 HP")
+	assert(cena.jogador.inventario.quantidade("pocao") == pocoes - 1, "a poção é gasta")
+	assert(cena.jogador.usar_cura("reviver", ferido) != "", "não revive quem está de pé")
+	ferido.hp = 0
+	assert(cena.jogador.melhor_cura(ferido) == "reviver", "caído pede Essência de Retorno")
+	assert(cena.jogador.usar_cura("pocao", ferido) != "", "poção não levanta caído")
+	assert(cena.jogador.usar_cura("reviver", ferido) == "" and ferido.hp == maxi(1, ferido.hp_max / 2), "revive com metade")
+	ferido.hp = ferido.hp_max
+	assert(cena.jogador.usar_cura("pocao", ferido) != "", "HP cheio não gasta poção")
+	for c in cena.camada_modal.get_children():
+		c.queue_free()
+	cena.bloqueado = false
+	for i in 5: await process_frame
+	# clicar na missão: anda sozinho até onde ela se resolve
+	cena.caminho.clear()
+	cena.ir_para_missao()
+	assert(not cena.caminho.is_empty() or cena._alvo_interacao != Vector2i(-1, -1), "clicar na missão devia traçar um caminho")
+	cena.caminho.clear()
+	cena._alvo_interacao = Vector2i(-1, -1)
+	# arbusto secreto (easter egg): fica num arbusto de verdade e só solta Épicos e Lendários
+	assert(cena.mapa.id != Campanha.ARBUSTO_SECRETO_MAPA or cena.mapa.tile(Campanha.ARBUSTO_SECRETO) == "b", "o arbusto secreto sumiu do mapa")
+	var rs := RandomNumberGenerator.new()
+	rs.seed = 3
+	for i in 40:
+		var esp := Campanha.especie_arbusto_secreto(rs)
+		assert(String(Dados.especies[esp].raridade) in ["epica", "lendaria"], "o arbusto secreto deu um fraco")
+	cena.jogador.mundo["arbusto_secreto_t"] = 1000.0
+	assert(Campanha.arbusto_secreto_espera(cena.jogador, 1000.0 + 60) > 0, "arbusto secreto devia estar recarregando")
+	assert(Campanha.arbusto_secreto_espera(cena.jogador, 1000.0 + 20 * 60) == 0, "arbusto secreto devia acordar em 20 min")
+	cena.jogador.mundo.erase("arbusto_secreto_t")
+	# montar deck: tira e põe cartas, respeitando mínimo e limite da classe
+	var j: Jogador = cena.jogador
+	j.ganhar_carta("maldicao")
+	var tam := j.deck.size()
+	assert(j.tirar_do_deck("maldicao") == "" and j.deck.size() == tam - 1, "tirar carta do deck")
+	assert(j.cartas_livres("maldicao") == 1, "a carta tirada volta para a coleção")
+	assert(j.por_no_deck("maldicao") == "" and j.deck.size() == tam, "pôr carta no deck")
+	assert(j.por_no_deck("maldicao") != "", "não põe cópia que não tem")
+	while j.deck.size() > Jogador.DECK_MIN:
+		j.tirar_do_deck(j.deck[0])
+	assert(j.tirar_do_deck(j.deck[0]) != "", "o deck não fica abaixo do mínimo")
+	cena.abrir_deck()
+	for i in 20: await process_frame
+	await _print("mundo_deck")
 	for c in cena.camada_modal.get_children():
 		c.queue_free()
 	cena.bloqueado = false

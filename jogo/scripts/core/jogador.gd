@@ -102,6 +102,38 @@ func ganhar_carta(id: String) -> void:
 	deck.append(id)
 
 
+## Montar deck: o limite vem da classe do mago (deck_max em progressao.json).
+const DECK_MIN := 3
+
+
+func deck_max() -> int:
+	return int(classe().get("deck_max", 10))
+
+
+## Quantas cópias da carta estão fora do deck (na coleção).
+func cartas_livres(id: String) -> int:
+	return int(inventario.cartas.get(id, 0)) - deck.count(id)
+
+
+## Põe uma carta da coleção no deck. Devolve "" ou o motivo.
+func por_no_deck(id: String) -> String:
+	if deck.size() >= deck_max():
+		return "Deck cheio (%d cartas para %s)." % [deck_max(), classe().get("nome", "")]
+	if cartas_livres(id) <= 0:
+		return "Todas as suas cópias já estão no deck."
+	deck.append(id)
+	return ""
+
+
+func tirar_do_deck(id: String) -> String:
+	if not id in deck:
+		return "Essa carta não está no deck."
+	if deck.size() <= DECK_MIN:
+		return "O deck precisa de pelo menos %d cartas." % DECK_MIN
+	deck.erase(id)
+	return ""
+
+
 ## Abre um envelope: o comum dá uma carta de elemento; o supremo, um golpe supremo que o
 ## jogador ainda não tem (se já tem todos, vira uma carta de elemento). Retorna o id da carta.
 func abrir_envelope(suprema: bool) -> String:
@@ -147,6 +179,50 @@ func completar_time() -> void:
 		if time_ids.size() >= 3:
 			break
 		time_ids.append(m.uid)
+
+
+## Itens de cura usados fora da batalha (bolsa e tela da criatura).
+const CURA_ITENS := {"pocao": 50, "super_pocao": 150}
+
+
+## Usa uma Poção, Super Poção ou Essência de Retorno em um Místico.
+## Devolve "" se deu certo ou o motivo de não ter usado (o item não é gasto).
+func usar_cura(id: String, m: Mistico) -> String:
+	if m == null:
+		return "Escolha um Místico."
+	var nome_item: String = Dados.itens.get(id, {}).get("nome", id)
+	if id == "reviver":
+		if m.hp > 0:
+			return "%s não está caído." % m.nome_exibido()
+		if not inventario.remover(id):
+			return "Você não tem %s." % nome_item
+		m.hp = maxi(1, m.hp_max / 2)
+		return ""
+	if not CURA_ITENS.has(id):
+		return "%s não se usa em um Místico." % nome_item
+	if m.hp <= 0:
+		return "%s está caído: use a Essência de Retorno." % m.nome_exibido()
+	if m.hp >= m.hp_max:
+		return "%s já está com o HP cheio." % m.nome_exibido()
+	if not inventario.remover(id):
+		return "Você não tem %s." % nome_item
+	m.hp = mini(m.hp_max, m.hp + int(CURA_ITENS[id]))
+	return ""
+
+
+## Escolhe o item certo para curar este Místico (o mais barato que resolve).
+func melhor_cura(m: Mistico) -> String:
+	if m.hp <= 0:
+		return "reviver" if inventario.quantidade("reviver") > 0 else ""
+	if m.hp >= m.hp_max:
+		return ""
+	var falta := m.hp_max - m.hp
+	if falta > 50 and inventario.quantidade("super_pocao") > 0:
+		return "super_pocao"
+	for id in ["pocao", "super_pocao"]:
+		if inventario.quantidade(id) > 0:
+			return id
+	return ""
 
 
 func curar_time() -> void:

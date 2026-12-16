@@ -89,6 +89,65 @@ static func botao(t: String, acao: Callable, destaque := false) -> Button:
 	return b
 
 
+## Botão da barra do HUD: ícone grande, nome embaixo e a tecla num selinho no canto.
+## icone é o id de uma arte de jogo/arte/itens/ ou um símbolo de texto (ex.: "⚙").
+static func botao_dock(icone: String, texto: String, tecla: String, acao: Callable) -> Button:
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(80, 74)
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.tooltip_text = texto + ("  [%s]" % tecla if tecla != "" else "")
+	var normal := caixa(Color(PAINEL, 0.92), 14, BORDA, 2, 4)
+	normal.shadow_color = Color(0, 0, 0, 0.45)
+	normal.shadow_size = 4
+	normal.shadow_offset = Vector2(0, 3)
+	var hover := caixa(Color("#3a2f72"), 14, OURO, 2, 4)
+	hover.shadow_color = Color(OURO, 0.35)
+	hover.shadow_size = 8
+	var apertado := caixa(Color("#16122a"), 14, OURO, 2, 4)
+	b.add_theme_stylebox_override("normal", normal)
+	b.add_theme_stylebox_override("hover", hover)
+	b.add_theme_stylebox_override("pressed", apertado)
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	b.pressed.connect(acao)
+	var v := VBoxContainer.new()
+	v.set_anchors_preset(Control.PRESET_FULL_RECT)
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_theme_constant_override("separation", 1)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(v)
+	var ic: Control
+	if ResourceLoader.exists("res://arte/itens/%s.png" % icone):
+		ic = icone_item(icone, 40)
+	else:
+		var g := label(icone, 28, OURO, true)
+		g.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		g.custom_minimum_size = Vector2(40, 40)
+		g.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		ic = g
+	ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(ic)
+	var l := label(texto, 13, TEXTO, true)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(l)
+	if tecla != "":
+		var selo := PanelContainer.new()
+		selo.add_theme_stylebox_override("panel", caixa(OURO, 6, Color(0, 0, 0, 0), 0, 2))
+		selo.position = Vector2(56, 3)
+		selo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var t := label(tecla, 11, Color("#16122a"), true)
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		selo.add_child(t)
+		b.add_child(selo)
+	# cresce um pouco ao passar o mouse
+	b.pivot_offset = Vector2(40, 37)
+	b.mouse_entered.connect(func(): b.create_tween().tween_property(b, "scale", Vector2(1.08, 1.08), 0.08))
+	b.mouse_exited.connect(func(): b.create_tween().tween_property(b, "scale", Vector2.ONE, 0.08))
+	return b
+
+
 static func cor_elemento(el: String) -> Color:
 	Dados.garantir()
 	return Color(Dados.elementos[el].cor) if Dados.elementos.has(el) else TEXTO

@@ -173,6 +173,39 @@ static func area_de_lutadores(mapa_id: String, nome_zona: String) -> bool:
 
 
 ## Cria um selvagem com força ajustada ao tamanho do time (balanceado para 3 contra 1).
+## Easter egg do dono: o arbusto ao lado da Academia, perto do rio, no Reino de Ozne.
+## De vez em quando, em vez de frutas, salta dele um Místico Épico ou Lendário.
+const ARBUSTO_SECRETO_MAPA := "reino_inicial"
+const ARBUSTO_SECRETO := Vector2i(64, 34)
+const ARBUSTO_SECRETO_RECARGA := 20 * 60  # segundos de tempo real
+
+
+static func eh_arbusto_secreto(mapa_id: String, c: Vector2i) -> bool:
+	return mapa_id == ARBUSTO_SECRETO_MAPA and c == ARBUSTO_SECRETO
+
+
+## Segundos até o arbusto secreto acordar de novo (0 = pronto).
+static func arbusto_secreto_espera(j: Jogador, agora: float) -> int:
+	var t := float(j.mundo.get("arbusto_secreto_t", 0.0))
+	return maxi(0, int(t + ARBUSTO_SECRETO_RECARGA - agora))
+
+
+## Sorteia a espécie do arbusto secreto: 80% Épica, 20% Lendária (ignora o nível mínimo).
+static func especie_arbusto_secreto(rng: RandomNumberGenerator) -> String:
+	var epicas: Array = []
+	var lendarias: Array = []
+	for id in Dados.especies:
+		var e: Dictionary = Dados.especies[id]
+		if e.get("na_natureza", true) == false:
+			continue
+		if String(e.raridade) == "epica":
+			epicas.append(id)
+		elif String(e.raridade) == "lendaria":
+			lendarias.append(id)
+	var lista: Array = lendarias if rng.randf() < 0.2 and not lendarias.is_empty() else epicas
+	return lista[rng.randi_range(0, lista.size() - 1)]
+
+
 static func criar_selvagem(id: String, nivel: int, tamanho_time: int, rng: RandomNumberGenerator) -> Mistico:
 	var cfg: Dictionary = Dados.config_cartas.selvagem
 	var f := clampf(tamanho_time / 3.0, 0.34, 1.0)

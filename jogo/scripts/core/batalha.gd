@@ -3,8 +3,8 @@ extends RefCounted
 ## Regras de uma batalha 3 contra 1 (GDD seção 5). Não depende de telas:
 ## a interface só chama os métodos públicos e escuta o sinal `evento`.
 ##
-## Fluxo de um turno: a ordem é sorteada. Se o inimigo age primeiro, ele age
-## dentro de novo_turno(). O jogador pode usar 1 carta (ação extra) e depois
+## Fluxo de um turno: o jogador age primeiro (só um buff de prioridade do inimigo passa a frente;
+## nesse caso o inimigo age dentro de novo_turno()). O jogador pode usar 1 carta (ação extra) e depois
 ## escolhe golpe OU troca, o que encerra a ação dele.
 
 signal evento(texto: String, tipo: String)  # tipo: "info", "bom", "ruim", "sistema"
@@ -112,7 +112,9 @@ func novo_turno() -> void:
 	inimigo.passar_turno_buffs()
 	if carta_atual == "":
 		_comprar()
-	jogador_primeiro = true if guiada else rng.randf() < 0.5
+	# pedido do dono (16/12): o jogador sempre age primeiro; só um golpe/carta de prioridade do inimigo
+	# (buff "primeiro") passa a frente, e o mesmo buff no Místico do jogador devolve a vez.
+	jogador_primeiro = true
 	if inimigo.buffs.has("primeiro") and not guiada:
 		jogador_primeiro = false
 	if mistico_ativo().buffs.has("primeiro"):
@@ -517,6 +519,16 @@ func _limpar_estados(m: Mistico) -> void:
 	_emitir("%s ficou livre dos estados ruins." % m.nome, "info")
 
 
+## Começo do jogo (inimigo até o nível 10): um golpe só não derruba um Místico do jogador que estava
+## com a vida cheia; ele fica com 1 HP. Pedido do dono (16/12), depois de perder de cara para um raro.
+const NIVEL_AGUENTA_FIRME := 10
+
+
+func _aguenta_firme(alvo: Mistico, dano: int) -> bool:
+	return not _eh_ini(alvo) and inimigo.nivel <= NIVEL_AGUENTA_FIRME and alvo.hp == alvo.hp_max \
+		and alvo.hp > 1 and dano >= alvo.hp
+
+
 ## Dano sem golpe (tiques, confusão, reflexo) que respeita a batalha guiada.
 func _ferir(m: Mistico, d: int, el := "") -> void:
 	if guiada and not _eh_ini(m):
@@ -748,6 +760,9 @@ func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: boo
 	absorvido += extra
 	if guiada and not _eh_ini(alvo):
 		dano = clampi(dano, 0, alvo.hp - 1)
+	elif _aguenta_firme(alvo, dano):
+		dano = alvo.hp - 1
+		_emitir("%s aguentou firme com 1 HP!" % alvo.nome, "info")
 	alvo.hp = maxi(0, alvo.hp - dano)
 	if not _eh_ini(atac) and not g.get("supremo", false):  # M7: diário do companheiro (golpe mais usado, maior dano)
 		var gs: Dictionary = atac.estatisticas.get("golpes", {})

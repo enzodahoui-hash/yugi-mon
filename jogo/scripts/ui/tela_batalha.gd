@@ -355,6 +355,7 @@ func _montar_batalha() -> void:
 
 	caixa_troca = VBoxContainer.new()
 	caixa_troca.custom_minimum_size = Vector2(220, 0)
+	caixa_troca.clip_contents = true
 	h.add_child(caixa_troca)
 
 	camada_topo = _camada()
@@ -1394,6 +1395,10 @@ func _atualizar() -> void:
 		var b := Tema.botao("%s%s  %s" % [m.nome_exibido(), m.marcas(), "caído" if m.caido() else "PM %d · %d/%d" % [m.pm(), m.hp, m.hp_max]], func(): _agir(func(): batalha.jogador_trocar(i)))
 		b.custom_minimum_size = Vector2(0, 30)
 		b.add_theme_font_size_override("font_size", 14)
+		# o texto longo (nome, PM e HP) empurrava a lista para fora da janela: corta com "…" e mostra tudo na dica
+		b.clip_text = true
+		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		b.tooltip_text = b.text
 		for st in ["normal", "hover", "pressed", "disabled"]:
 			var sb: StyleBoxFlat = b.get_theme_stylebox(st).duplicate()
 			sb.content_margin_top = 4

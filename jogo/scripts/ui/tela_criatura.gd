@@ -22,6 +22,7 @@ var estrela_cint: Label
 var tipos_box: HBoxContainer
 var hp_barra: ProgressBar
 var hp_lbl: Label
+var btn_curar: Button
 var medidas_box: HBoxContainer
 var iv_caixa: VBoxContainer
 var golpes_box: VBoxContainer
@@ -180,8 +181,17 @@ func _montar() -> void:
 	hp_barra.show_percentage = false
 	hp_barra.add_theme_stylebox_override("background", Tema.caixa(Color("#e4e2ee"), 6, Color(0, 0, 0, 0), 0, 0))
 	esq.add_child(hp_barra)
+	var linha_hp := HBoxContainer.new()
+	linha_hp.add_theme_constant_override("separation", 10)
+	esq.add_child(linha_hp)
 	hp_lbl = Tema.label("", 16, ESCURO)
-	esq.add_child(hp_lbl)
+	hp_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	linha_hp.add_child(hp_lbl)
+	# cura direto daqui com o item certo da bolsa (Poção, Super Poção ou Essência de Retorno)
+	btn_curar = Tema.botao("", _curar)
+	btn_curar.custom_minimum_size = Vector2(0, 34)
+	btn_curar.add_theme_font_size_override("font_size", 14)
+	linha_hp.add_child(btn_curar)
 	medidas_box = HBoxContainer.new()
 	medidas_box.add_theme_constant_override("separation", 26)
 	esq.add_child(medidas_box)
@@ -200,7 +210,9 @@ func _montar() -> void:
 	dir.custom_minimum_size = Vector2(440, 0)
 	dir.add_theme_constant_override("separation", 8)
 	cols.add_child(dir)
-	recursos_lbl = Tema.label("", 15, ESCURO)
+	recursos_lbl = Tema.label("", 14, ESCURO)
+	recursos_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	recursos_lbl.custom_minimum_size = Vector2(440, 0)
 	dir.add_child(recursos_lbl)
 	btn_fortalecer = Tema.botao("", _fortalecer, true)
 	btn_fortalecer.custom_minimum_size = Vector2(0, 50)
@@ -300,6 +312,14 @@ func _atualizar() -> void:
 	hp_barra.value = m.hp
 	hp_barra.add_theme_stylebox_override("fill", Tema.caixa(Color("#4fcf8e") if m.hp > m.hp_max * 0.3 else Tema.RUIM, 6, Color(0, 0, 0, 0), 0, 0))
 	hp_lbl.text = "HP %d / %d      Nível %d      ATK %d   ·   DEF %d" % [m.hp, m.hp_max, m.nivel, m.atk, m.def]
+	var cura := jogador.melhor_cura(m)
+	btn_curar.disabled = cura == ""
+	if cura != "":
+		btn_curar.text = "✚ %s  ×%d" % [Dados.itens[cura].nome, jogador.inventario.quantidade(cura)]
+	elif m.hp >= m.hp_max:
+		btn_curar.text = "HP cheio"
+	else:
+		btn_curar.text = "Sem item de cura"
 
 	for c in medidas_box.get_children():
 		c.queue_free()
@@ -361,9 +381,18 @@ func _atualizar() -> void:
 	var fk := Progressao.chave_fragmento(m.especie_id)
 	var c := Progressao.custo_fortalecer(m)
 	var base_nome: String = Dados.especies[Progressao.especie_base(m.especie_id)].nome
-	recursos_lbl.text = "✧ Pó Arcano  %d          ◆ Fragmentos de %s  %d" % [jogador.inventario.quantidade("po_arcano"), base_nome, jogador.inventario.quantidade(fk)]
-	btn_fortalecer.text = "FORTALECER        ✧ %d     ◆ %d" % [c.po_arcano, c.fragmentos]
-	btn_fortalecer.disabled = jogador.inventario.quantidade("po_arcano") < c.po_arcano or jogador.inventario.quantidade(fk) < c.fragmentos
+	# "tem / precisa" de cada recurso, para saber na hora o que falta
+	var tem_po := jogador.inventario.quantidade("po_arcano")
+	var tem_fr := jogador.inventario.quantidade(fk)
+	recursos_lbl.text = "Fortalecer:  ✧ Pó Arcano %d / %d %s     ◆ Fragmentos de %s %d / %d %s" % [
+		tem_po, c.po_arcano, _ok(tem_po >= c.po_arcano), base_nome, tem_fr, c.fragmentos, _ok(tem_fr >= c.fragmentos)]
+	btn_fortalecer.disabled = tem_po < c.po_arcano or tem_fr < c.fragmentos
+	if not btn_fortalecer.disabled:
+		btn_fortalecer.text = "FORTALECER   (gasta ✧ %d  ◆ %d)" % [c.po_arcano, c.fragmentos]
+	elif tem_po < c.po_arcano:
+		btn_fortalecer.text = "FORTALECER   faltam ✧ %d de Pó Arcano" % (c.po_arcano - tem_po)
+	else:
+		btn_fortalecer.text = "FORTALECER   falta%s ◆ %d fragmento%s" % ["" if c.fragmentos - tem_fr == 1 else "m", c.fragmentos - tem_fr, "" if c.fragmentos - tem_fr == 1 else "s"]
 
 	_montar_linha(m)
 	var ev := Progressao.checar_evolucao(m, jogador.inventario)
@@ -374,7 +403,7 @@ func _atualizar() -> void:
 	else:
 		btn_evoluir.text = "EVOLUIR  →  %s" % Dados.especies[ev.para].nome
 		btn_evoluir.disabled = not ev.pode
-		evol_lbl.text = "Pronto para evoluir!" if ev.pode else "Falta: " + ", ".join(ev.faltando)
+		evol_lbl.text = ("Pronto para evoluir!  " if ev.pode else "") + _requisitos_evolucao(m)
 	btn_companheiro.text = "✦ É o seu companheiro" if jogador.companheiro_uid == m.uid else "Tornar companheiro"
 	btn_companheiro.disabled = jogador.companheiro_uid == m.uid
 	var com := Aprendizes.com_quem(jogador, m.uid)
@@ -558,6 +587,41 @@ func _ensinar(item: String, gid: String) -> void:
 	if m.ensinar(gid) and jogador.inventario.remover(item):
 		msg_lbl.text = "%s aprendeu %s! (equipar é grátis)" % [m.nome_exibido(), Dados.golpes[gid].nome]
 	_abrir_golpes()
+
+
+func _ok(v: bool) -> String:
+	return "✔" if v else "✘"
+
+
+## Requisitos da evolução com "tem / precisa" de cada um.
+func _requisitos_evolucao(m: Mistico) -> String:
+	var ev: Dictionary = Dados.especies[m.especie_id].evolucao
+	var inv := jogador.inventario
+	var partes: Array = []
+	if ev.has("nivel"):
+		partes.append("Nível %d / %d %s" % [m.nivel, int(ev.nivel), _ok(m.nivel >= int(ev.nivel))])
+	if ev.has("fragmentos"):
+		var f := inv.quantidade(Progressao.chave_fragmento(m.especie_id))
+		partes.append("Fragmentos %d / %d %s" % [f, int(ev.fragmentos), _ok(f >= int(ev.fragmentos))])
+	if ev.has("pedra"):
+		var pedra := "pedra_" + String(ev.pedra)
+		var nome_pedra: String = String(Dados.itens[pedra].nome) if Dados.itens.has(pedra) else "Pedra de %s" % Dados.nome_elemento(ev.pedra)
+		var tp := inv.quantidade(pedra)
+		var tu := inv.quantidade("pedra_universal")
+		partes.append("%s %d (ou Universal %d) %s" % [nome_pedra, tp, tu, _ok(tp + tu > 0)])
+	return "   ·   ".join(partes)
+
+
+func _curar() -> void:
+	var m := _atual()
+	var id := jogador.melhor_cura(m)
+	var antes := m.hp
+	var erro := jogador.usar_cura(id, m)
+	if erro != "":
+		msg_lbl.text = erro
+		return
+	msg_lbl.text = "%s: %s recuperou %d HP." % [Dados.itens[id].nome, m.nome_exibido(), m.hp - antes]
+	_atualizar()
 
 
 func _fortalecer() -> void:
