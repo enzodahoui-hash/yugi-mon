@@ -449,7 +449,7 @@ static func guardar_item(j: Jogador, item: String, qtd: int) -> int:
 static func retirar_item(j: Jogador, item: String, qtd: int) -> int:
 	var c := estado(j)
 	var q := mini(qtd, int(c.bau.get(item, 0)))
-	if Colecao.categoria(item) != "" and Colecao.categoria(item) in Colecao.dados().mochila.conta_no_limite:
+	if Colecao.limite_mochila() > 0 and Colecao.categoria(item) != "" and Colecao.categoria(item) in Colecao.dados().mochila.conta_no_limite:
 		q = mini(q, maxi(0, Colecao.limite_mochila() - Colecao.itens_na_mochila(j)))
 	if q <= 0:
 		return 0

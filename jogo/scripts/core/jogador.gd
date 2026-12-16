@@ -171,6 +171,33 @@ func time() -> Array[Mistico]:
 	return r
 
 
+## Aba Time: põe ou tira um Místico do time (máximo 3, mínimo 1). Devolve "" ou o motivo.
+func alternar_time(uid: String) -> String:
+	var m := buscar(uid)
+	if m == null:
+		return "Escolha um Místico."
+	if uid in time_ids:
+		if time_ids.size() <= 1:
+			return "O time precisa de pelo menos 1 Místico."
+		time_ids.erase(uid)
+		return ""
+	if Aprendizes.com_quem(self, uid) != "":
+		return "%s está treinando com um aprendiz." % m.nome_exibido()
+	if String(expedicao.get("batedor", "")) == uid:
+		return "%s está em expedição." % m.nome_exibido()
+	if time_ids.size() >= 3:
+		return "Time cheio: tire alguém antes."
+	time_ids.append(uid)
+	return ""
+
+
+## Põe este Místico do time na frente (é o primeiro a entrar na batalha).
+func por_na_frente(uid: String) -> void:
+	if uid in time_ids:
+		time_ids.erase(uid)
+		time_ids.insert(0, uid)
+
+
 ## Coloca automaticamente no time os melhores Místicos até completar 3.
 func completar_time() -> void:
 	var resto := estabulo.filter(func(m): return not m.uid in time_ids and Aprendizes.com_quem(self, m.uid) == "")

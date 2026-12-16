@@ -97,15 +97,15 @@ func _itens_e_mochila() -> void:
 	_checar(j.inventario.quantidade("reviver") == 3, "começa com 3 Essências de Retorno")
 	var loja: Dictionary = Mapa.carregar("reino_inicial").loja
 	_checar(int(loja.selo_cobre) <= 10 and int(loja.pocao) <= 10, "selo e poção baratos na loja")
-	_checar(Colecao.limite_mochila() == 350, "mochila de 350")
-	j.inventario.adicionar("pocao", 400)
-	_checar(Colecao.mochila_cheia(j), "mochila cheia")
-	var r := Colecao.girar_totem(j, "x", rng, 1_800_000_000.0)
-	_checar(not r.ok and String(r.motivo).contains("Mochila cheia"), "totem avisa Mochila cheia")
-	j.inventario.adicionar("po_arcano", 5000)
-	j.inventario.remover("pocao", 400)
-	_checar(not Colecao.mochila_cheia(j), "Pó Arcano não conta no limite")
+	_checar(Colecao.limite_mochila() == 0, "mochila sem limite (pedido do dono)")
+	j.inventario.adicionar("pocao", 4000)
+	_checar(not Colecao.mochila_cheia(j), "mochila nunca enche")
+	j.inventario.remover("pocao", 4000)
 	_checar(Colecao.descartar(j, "pocao", 2) and j.inventario.quantidade("pocao") == 8, "lixeira descarta")
+	var aco := j.inventario.aco_negro
+	_checar(Colecao.preco_venda("pocao") == 5, "poção vende pela metade do preço da loja")
+	_checar(Colecao.vender(j, "pocao", 1) == 5 and j.inventario.aco_negro == aco + 5, "vender 1")
+	_checar(Colecao.vender(j, "pocao", -1) == 35 and j.inventario.quantidade("pocao") == 0, "vender tudo")
 
 
 func _automatica() -> void:

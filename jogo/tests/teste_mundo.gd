@@ -203,6 +203,27 @@ func _initialize() -> void:
 		c.queue_free()
 	cena.bloqueado = false
 	for i in 5: await process_frame
+	# aba Time: põe, tira, limite de 3, mínimo de 1 e quem entra primeiro
+	var rt := RandomNumberGenerator.new()
+	rt.seed = 11
+	for esp in ["colibrisa", "morceguim", "brasalim"]:
+		j.estabulo.append(Mistico.criar(esp, 6, rt))
+	j.time_ids = [j.estabulo[0].uid]
+	assert(j.alternar_time(j.estabulo[0].uid) != "", "o time não fica vazio")
+	for k in range(1, 3):
+		assert(j.alternar_time(j.estabulo[k].uid) == "", "pôr no time")
+	assert(j.time_ids.size() == 3, "time com 3")
+	assert(j.alternar_time(j.estabulo[3].uid) != "", "time cheio não aceita o 4º")
+	j.por_na_frente(j.estabulo[2].uid)
+	assert(j.time()[0] == j.estabulo[2], "o escolhido entra primeiro")
+	assert(j.alternar_time(j.estabulo[1].uid) == "" and j.time_ids.size() == 2, "tirar do time")
+	cena.abrir_time()
+	for i in 20: await process_frame
+	await _print("mundo_time")
+	for c in cena.camada_modal.get_children():
+		c.queue_free()
+	cena.bloqueado = false
+	for i in 5: await process_frame
 
 	# entra na casa pela porta e volta
 	var porta: Dictionary = cena.mapa.porta_em(Vector2i(45, 39))

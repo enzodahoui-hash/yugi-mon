@@ -29,12 +29,13 @@ static func dar_xp(m: Mistico, quantidade: int) -> int:
 	return subiu
 
 
-## Custo para fortalecer (subir 1 nível usando Pó Arcano + fragmentos da espécie).
+## Custo para fortalecer (subir 1 nível). Pedido do dono: só Pó Arcano; os fragmentos
+## ficam só para evoluir (a chave "fragmentos" continua, sempre 0).
 static func custo_fortalecer(m: Mistico) -> Dictionary:
 	var c: Dictionary = Dados.progressao.mistico.fortalecer
 	return {
 		"po_arcano": roundi(c.po_por_nivel * pow(c.po_crescimento, m.nivel - 1)),
-		"fragmentos": int(c.fragmentos_por_nivel) + int(m.nivel / 10),
+		"fragmentos": 0,
 	}
 
 
@@ -76,11 +77,7 @@ static func checar_evolucao(m: Mistico, inv: Inventario) -> Dictionary:
 		falta.append("nível %d" % ev.nivel)
 	if ev.has("fragmentos") and inv.quantidade(chave_fragmento(m.especie_id)) < int(ev.fragmentos):
 		falta.append("%d fragmentos" % ev.fragmentos)
-	if ev.has("pedra"):
-		var pedra := "pedra_" + String(ev.pedra)
-		if inv.quantidade(pedra) < 1 and inv.quantidade("pedra_universal") < 1:
-			var nome_pedra: String = String(Dados.itens[pedra].nome) if Dados.itens.has(pedra) else "Pedra de %s" % Dados.nome_elemento(ev.pedra)
-			falta.append("%s ou Pedra Universal" % nome_pedra)
+	# pedido do dono: evoluir pede só nível e fragmentos (a pedra de elemento não é mais exigida)
 	return {"pode": falta.is_empty(), "faltando": falta, "para": ev.para}
 
 
@@ -91,9 +88,6 @@ static func evoluir(m: Mistico, inv: Inventario) -> bool:
 	var ev: Dictionary = Dados.especies[m.especie_id].evolucao
 	if ev.has("fragmentos"):
 		inv.remover(chave_fragmento(m.especie_id), int(ev.fragmentos))
-	if ev.has("pedra"):
-		if not inv.remover("pedra_" + String(ev.pedra)):
-			inv.remover("pedra_universal")
 	var e: Dictionary = Dados.especies[ev.para]
 	var antiga: Dictionary = Dados.especies[m.especie_id]
 	# mantém a "personalidade" do tamanho (maior ou menor que a média) na nova forma

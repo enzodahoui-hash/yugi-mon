@@ -384,11 +384,11 @@ func _atualizar() -> void:
 	# "tem / precisa" de cada recurso, para saber na hora o que falta
 	var tem_po := jogador.inventario.quantidade("po_arcano")
 	var tem_fr := jogador.inventario.quantidade(fk)
-	recursos_lbl.text = "Fortalecer:  ✧ Pó Arcano %d / %d %s     ◆ Fragmentos de %s %d / %d %s" % [
-		tem_po, c.po_arcano, _ok(tem_po >= c.po_arcano), base_nome, tem_fr, c.fragmentos, _ok(tem_fr >= c.fragmentos)]
+	recursos_lbl.text = "Fortalecer:  ✧ Pó Arcano %d / %d %s       ◆ Fragmentos de %s: %d (para evoluir)" % [
+		tem_po, c.po_arcano, _ok(tem_po >= c.po_arcano), base_nome, tem_fr]
 	btn_fortalecer.disabled = tem_po < c.po_arcano or tem_fr < c.fragmentos
 	if not btn_fortalecer.disabled:
-		btn_fortalecer.text = "FORTALECER   (gasta ✧ %d  ◆ %d)" % [c.po_arcano, c.fragmentos]
+		btn_fortalecer.text = "FORTALECER   (gasta ✧ %d)" % c.po_arcano
 	elif tem_po < c.po_arcano:
 		btn_fortalecer.text = "FORTALECER   faltam ✧ %d de Pó Arcano" % (c.po_arcano - tem_po)
 	else:
@@ -700,12 +700,6 @@ func _requisitos_evolucao(m: Mistico) -> String:
 	if ev.has("fragmentos"):
 		var f := inv.quantidade(Progressao.chave_fragmento(m.especie_id))
 		partes.append("Fragmentos %d / %d %s" % [f, int(ev.fragmentos), _ok(f >= int(ev.fragmentos))])
-	if ev.has("pedra"):
-		var pedra := "pedra_" + String(ev.pedra)
-		var nome_pedra: String = String(Dados.itens[pedra].nome) if Dados.itens.has(pedra) else "Pedra de %s" % Dados.nome_elemento(ev.pedra)
-		var tp := inv.quantidade(pedra)
-		var tu := inv.quantidade("pedra_universal")
-		partes.append("%s %d (ou Universal %d) %s" % [nome_pedra, tp, tu, _ok(tp + tu > 0)])
 	return "   ·   ".join(partes)
 
 

@@ -33,6 +33,7 @@ var _anda_t := 0.0
 func _ready() -> void:
 	rng.randomize()
 	Dados.garantir()
+	Config.aplicar_video()
 	Tema.aplicar(self)
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	for i in 90:

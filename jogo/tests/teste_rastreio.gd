@@ -103,9 +103,8 @@ func _metal() -> void:
 	j.adicionar_mistico(lat, "Teste")
 	j.inventario.adicionar("frag_latinho", 60)
 	var ce := Progressao.checar_evolucao(lat, j.inventario)
-	_checar(not ce.pode and " ".join(ce.faltando).contains("Pedra de Engrenagem"), "sem Pedra de Engrenagem não evolui (%s)" % [ce.faltando])
-	j.inventario.adicionar("pedra_engrenagem", 1)
-	_checar(Progressao.checar_evolucao(lat, j.inventario).pode, "com a Pedra de Engrenagem evolui")
+	# pedido do dono: evoluir pede só nível e fragmentos (a Pedra de Engrenagem não é mais exigida)
+	_checar(ce.pode, "Latinho evolui só com nível e fragmentos (%s)" % [ce.faltando])
 	# Óleo Arcano: cura e, no Metal, +DEF
 	var c: Dictionary = Dados.cartas.get("oleo_arcano", {})
 	_checar(not c.is_empty() and String(c.efeito) == "oleo", "carta Óleo Arcano")

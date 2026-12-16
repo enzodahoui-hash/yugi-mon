@@ -22,7 +22,7 @@
   ],
   "mochila": {
     "_sobre": "Limite da mochila: conta só os consumíveis do dia a dia (categorias 'conta_no_limite'); materiais, Pó Arcano e fragmentos não contam.",
-    "limite": 350,
+    "limite": 0,
     "conta_no_limite": ["cura", "selos", "frutas", "incensos"]
   },
   "efeitos": {

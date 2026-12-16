@@ -24,6 +24,7 @@ var camera := Vector2.ZERO
 const AUTOSALVAR_A_CADA := 120.0  # segundos explorando
 var _tempo_autosave := 0.0
 var aviso_salvando: Label
+var painel_minimapa: PanelContainer
 ## Os testes com janela desligam o teclado e o mouse reais (o dono pode estar usando o PC).
 var entrada_real := true
 ## Mineração: 3 golpes de picareta por batida; impacto solta faíscas, lascas e poeira.
@@ -159,7 +160,7 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 	_revelar()
 	_checar_zona()
 	_atualizar_fendas()
-	minimapa.get_parent().visible = mapa.exterior
+	minimapa.get_parent().visible = mapa.exterior and Config.minimapa()
 	_atualizar_camera()
 	if casa_ui:
 		casa_ui.ao_entrar()
@@ -600,6 +601,7 @@ func _montar() -> void:
 
 	# minimapa (inferior direito)
 	var pmini := PanelContainer.new()
+	painel_minimapa = pmini
 	pmini.position = Vector2(1052, 538)
 	pmini.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.9), 10, Tema.BORDA, 2, 6))
 	add_child(pmini)
@@ -616,6 +618,7 @@ func _montar() -> void:
 	hb.position = Vector2(12, 638)
 	hb.add_theme_constant_override("separation", 6)
 	add_child(hb)
+	hb.add_child(Tema.botao_dock("⚔", "Time", "T", abrir_time))
 	hb.add_child(Tema.botao_dock("selo_ouro", "Estábulo", "I", abrir_estabulo))
 	hb.add_child(Tema.botao_dock("bau_madeira", "Mochila", "B", abrir_mochila))
 	hb.add_child(Tema.botao_dock("carta_aleatoria", "Deck", "X", abrir_deck))
@@ -715,6 +718,8 @@ func _atualizar_hud() -> void:
 		linhas.append("[color=#f2c14e][b]%s[/b][/color]\n[color=#c9c2ee]%s[/color]\n%s" % [d.titulo, d.texto, "[color=#7dffa0]Pronta! Fale com %s.[/color]" % Missoes.nome_giver(id) if pronta else "Progresso: %d / %d" % [st.progresso, d.objetivo.quantidade]])
 	hud_missao.text = "\n\n".join(linhas) if not linhas.is_empty() else "[color=#a89fd0]Nenhuma missão ativa.[/color]"
 	_atualizar_companheiro()
+	if painel_minimapa and mapa:
+		painel_minimapa.visible = Config.minimapa() and mapa.exterior
 	if btn_rastreio:
 		btn_rastreio.visible = Rastreio.desbloqueado(jogador)
 
@@ -1010,6 +1015,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				abrir_colecao()
 			KEY_X:
 				abrir_deck()
+			KEY_T:
+				abrir_time()
 			KEY_R:
 				abrir_rastreio()
 
@@ -1937,7 +1944,139 @@ func abrir_opcoes() -> void:
 	camada_modal.add_child(op)
 	op.fechou.connect(func():
 		camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		bloqueado = false)
+		bloqueado = false
+		_atualizar_hud())
+
+
+## Aba Time: escolhe os 3 Místicos que lutam e quem entra primeiro.
+func abrir_time(msg := "") -> void:
+	if bloqueado:
+		return
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var fundo := ColorRect.new()
+	fundo.color = Color(0, 0, 0, 0.7)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.add_child(fundo)
+	var p := PanelContainer.new()
+	p.position = Vector2(40, 20)
+	p.size = Vector2(1200, 640)
+	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 18, Tema.OURO, 2, 16))
+	raiz.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	p.add_child(v)
+	var topo := HBoxContainer.new()
+	v.add_child(topo)
+	var t := Tema.label("Time de batalha  %d / 3" % jogador.time_ids.size(), 28, Tema.OURO, true)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	topo.add_child(t)
+	topo.add_child(Tema.label("Clique num Místico para pôr ou tirar  ·  o 1º da fila entra primeiro", 15, Tema.TEXTO_SUAVE))
+	var aviso := Tema.label(msg, 15, Tema.RUIM if msg != "" else Tema.TEXTO_SUAVE)
+	v.add_child(aviso)
+	var refazer := func(m: String):
+		_fechar_modal(raiz)
+		abrir_time(m)
+	# as 3 vagas do time
+	var vagas := HBoxContainer.new()
+	vagas.add_theme_constant_override("separation", 12)
+	v.add_child(vagas)
+	var time := jogador.time()
+	for i in 3:
+		var caixa := PanelContainer.new()
+		caixa.custom_minimum_size = Vector2(380, 176)
+		var ocupada := i < time.size()
+		caixa.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL_2 if ocupada else Color(Tema.PAINEL_2, 0.4),
+			14, Tema.OURO if i == 0 and ocupada else Tema.BORDA, 2, 10))
+		vagas.add_child(caixa)
+		if not ocupada:
+			var l := Tema.label("Vaga livre\nescolha um Místico abaixo", 16, Tema.TEXTO_SUAVE)
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			caixa.add_child(l)
+			continue
+		var m: Mistico = time[i]
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 10)
+		caixa.add_child(h)
+		var a := ArteCriatura.new()
+		a.custom_minimum_size = Vector2(140, 140)
+		a.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		h.add_child(a)
+		a.de_mistico(m)
+		var c := VBoxContainer.new()
+		c.add_theme_constant_override("separation", 3)
+		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(c)
+		c.add_child(Tema.label("1º · entra primeiro" if i == 0 else "%dº da fila" % (i + 1), 13, Tema.OURO, true))
+		c.add_child(Tema.label(m.nome_exibido(), 18, Tema.TEXTO, true))
+		c.add_child(Tema.label("Nv %d  ·  PM %d" % [m.nivel, m.pm()], 14, Tema.TEXTO_SUAVE))
+		var els := HBoxContainer.new()
+		els.add_theme_constant_override("separation", 4)
+		for e in m.elementos:
+			els.add_child(Tema.etiqueta_elemento(e))
+		c.add_child(els)
+		var bts := HBoxContainer.new()
+		bts.add_theme_constant_override("separation", 6)
+		c.add_child(bts)
+		var tirar := Tema.botao("Tirar", func(): refazer.call(jogador.alternar_time(m.uid)))
+		tirar.custom_minimum_size = Vector2(80, 32)
+		tirar.add_theme_font_size_override("font_size", 13)
+		bts.add_child(tirar)
+		if i > 0:
+			var frente := Tema.botao("Pôr em 1º", func():
+				jogador.por_na_frente(m.uid)
+				refazer.call(""))
+			frente.custom_minimum_size = Vector2(100, 32)
+			frente.add_theme_font_size_override("font_size", 13)
+			bts.add_child(frente)
+	# todos os Místicos, do mais forte ao mais fraco
+	v.add_child(Tema.label("Seus Místicos (%d)" % jogador.estabulo.size(), 19, Tema.OURO, true))
+	var rol := ScrollContainer.new()
+	rol.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	rol.custom_minimum_size = Vector2(0, 300)
+	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(rol)
+	var g := GridContainer.new()
+	g.columns = 6
+	g.add_theme_constant_override("h_separation", 8)
+	g.add_theme_constant_override("v_separation", 8)
+	rol.add_child(g)
+	var todos: Array = jogador.estabulo.duplicate()
+	todos.sort_custom(func(x, y): return x.pm() > y.pm())
+	for m in todos:
+		var no_time: bool = m.uid in jogador.time_ids
+		var ocupado: bool = Aprendizes.com_quem(jogador, m.uid) != "" or String(jogador.expedicao.get("batedor", "")) == m.uid
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(186, 150)
+		b.focus_mode = Control.FOCUS_NONE
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		var cor := Tema.cor_elemento(m.elementos[0])
+		b.add_theme_stylebox_override("normal", Tema.caixa(cor.darkened(0.65), 12, Tema.OURO if no_time else cor.darkened(0.3), 3 if no_time else 2, 6))
+		b.add_theme_stylebox_override("hover", Tema.caixa(cor.darkened(0.5), 12, Tema.OURO, 3, 6))
+		b.pressed.connect(func(): refazer.call(jogador.alternar_time(m.uid)))
+		var vv := VBoxContainer.new()
+		vv.set_anchors_preset(Control.PRESET_FULL_RECT)
+		vv.add_theme_constant_override("separation", 0)
+		vv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(vv)
+		var a := ArteCriatura.new()
+		a.custom_minimum_size = Vector2(186, 92)
+		a.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		vv.add_child(a)
+		a.de_mistico(m)
+		var n := Tema.label(m.nome_exibido(), 14, Tema.TEXTO, true)
+		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		n.clip_text = true
+		vv.add_child(n)
+		var info := "✦ no time" if no_time else ("ocupado" if ocupado else "Nv %d · PM %d" % [m.nivel, m.pm()])
+		var l := Tema.label(info, 13, Tema.OURO if no_time else (Tema.TEXTO_SUAVE if ocupado else cor.lightened(0.4)))
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		vv.add_child(l)
+		for x in [n, l]:
+			x.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		g.add_child(b)
+	_abrir_modal(raiz)
 
 
 func abrir_estabulo() -> void:
@@ -2000,7 +2139,7 @@ func _clicar_item_mochila(it: String, raiz: Control) -> void:
 		if txt == "" and it.begins_with("frag_"):
 			txt = "Junte fragmentos para fortalecer e evoluir esta espécie (tela da criatura)."
 		elif txt == "" and it.begins_with("pedra_"):
-			txt = "Usada para evoluir Místicos deste elemento (tela da criatura)."
+			txt = "Não é mais exigida para evoluir: pode vender na Coleção."
 		_msg_mochila_lbl.text = "%s: %s" % [_nome_item(it), txt if txt != "" else "não se usa por aqui."]
 		_msg_mochila_lbl.add_theme_color_override("font_color", Tema.TEXTO_SUAVE)
 

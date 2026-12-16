@@ -351,7 +351,8 @@ func _abrir_sub(cena: Control) -> void:
 func _montar_mochila() -> void:
 	for c in _mochila.get_children():
 		c.queue_free()
-	_mochila_titulo.text = "Mochila %d/%d" % [Colecao.itens_na_mochila(jogador), Colecao.limite_mochila()]
+	_mochila_titulo.text = ("Mochila %d/%d" % [Colecao.itens_na_mochila(jogador), Colecao.limite_mochila()]) if Colecao.limite_mochila() > 0 \
+		else "Mochila  (%d itens)" % Colecao.itens_na_mochila(jogador)
 	var por_cat := {}
 	var ids: Array = jogador.inventario.itens.keys()
 	ids.sort()
@@ -399,11 +400,19 @@ func _linha_item(id: String) -> Control:
 		b2.pressed.connect(func(): jogador.selo_padrao = s; _msg.text = "Selo padrão: %s." % _nome_item(id); atualizar())
 		h.add_child(b2)
 	if Colecao.categoria(id) != "materiais":
-		var lx := Button.new()
-		lx.text = "🗑"
-		lx.tooltip_text = "Descartar 1"
-		lx.pressed.connect(func(): descartar(id))
-		h.add_child(lx)
+		var preco := Colecao.preco_venda(id)
+		var v1 := Button.new()
+		v1.text = "Vender 1"
+		v1.tooltip_text = "+%d Aço Negro" % preco
+		v1.add_theme_font_size_override("font_size", 13)
+		v1.pressed.connect(func(): vender(id, 1))
+		h.add_child(v1)
+		var vt := Button.new()
+		vt.text = "Tudo"
+		vt.tooltip_text = "Vender todos: +%d Aço Negro" % (preco * jogador.inventario.quantidade(id))
+		vt.add_theme_font_size_override("font_size", 13)
+		vt.pressed.connect(func(): vender(id, -1))
+		h.add_child(vt)
 	return h
 
 
@@ -420,6 +429,16 @@ func usar(id: String) -> void:
 	_msg.text = r if r != "" else "%s acesa: %d min." % [_nome_item(id), ceili(Colecao.efeito_restante(jogador, id) / 60.0)]
 	if mundo and mundo.has_method("_atualizar_efeitos_hud"):
 		mundo._atualizar_efeitos_hud()
+	atualizar()
+
+
+func vender(id: String, qtd: int) -> void:
+	var n := jogador.inventario.quantidade(id) if qtd < 0 else mini(qtd, jogador.inventario.quantidade(id))
+	var ganho := Colecao.vender(jogador, id, qtd)
+	if ganho > 0:
+		_msg.text = "Vendeu %d× %s: +%d Aço Negro." % [n, _nome_item(id), ganho]
+	if mundo and mundo.has_method("_atualizar_hud"):
+		mundo._atualizar_hud()
 	atualizar()
 
 

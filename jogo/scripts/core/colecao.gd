@@ -50,13 +50,39 @@ static func itens_na_mochila(j: Jogador) -> int:
 	return n
 
 
+## Pedido do dono: a mochila não tem limite (limite 0 em totens.json = sem limite).
 static func mochila_cheia(j: Jogador) -> bool:
-	return itens_na_mochila(j) >= limite_mochila()
+	return limite_mochila() > 0 and itens_na_mochila(j) >= limite_mochila()
 
 
 ## Descarta itens (lixeira da tela de coleção).
 static func descartar(j: Jogador, id: String, qtd := 1) -> bool:
 	return j.inventario.remover(id, mini(qtd, j.inventario.quantidade(id)))
+
+
+## Venda na mochila (pedido do dono): metade do preço da loja; o que a loja não vende
+## vale pela raridade. Sempre menos do que custa comprar, então não dá lucro infinito.
+const VENDA_RARIDADE := {"comum": 3, "incomum": 8, "rara": 20, "epica": 50, "épica": 50, "lendaria": 150}
+static var _precos_loja: Dictionary = {}
+
+
+static func preco_venda(id: String) -> int:
+	if _precos_loja.is_empty():
+		_precos_loja = Mapa.carregar("reino_inicial").loja
+	var p = _precos_loja.get(id)
+	if p is float or p is int:
+		return maxi(1, int(p) / 2)
+	return int(VENDA_RARIDADE.get(String(Dados.itens.get(id, {}).get("raridade", "comum")), 3))
+
+
+## Vende `qtd` (ou tudo, com qtd < 0). Retorna o Aço Negro ganho.
+static func vender(j: Jogador, id: String, qtd := 1) -> int:
+	var n := j.inventario.quantidade(id) if qtd < 0 else mini(qtd, j.inventario.quantidade(id))
+	if n <= 0 or not j.inventario.remover(id, n):
+		return 0
+	var ganho := n * preco_venda(id)
+	j.inventario.aco_negro += ganho
+	return ganho
 
 
 # ================================================================ totens (K1)

@@ -1,9 +1,17 @@
 class_name TelaOpcoes
 extends Control
-## Tela de opções (menu principal e mundo). Salva em user://config.cfg pela classe Config.
+## Configurações (menu principal e mundo), em abas: Jogo, Batalha, Vídeo, Áudio e Controles.
+## Salva em user://config.cfg pela classe Config (fora do save do jogo).
 
 signal fechou
 
+const ABAS := [["jogo", "Jogo", "pergaminho"], ["batalha", "Batalha", "⚔"], ["video", "Vídeo", "flor_visao"],
+	["audio", "Áudio", "♪"], ["controles", "Controles", "⌨"]]
+
+var aba := "jogo"
+var _conteudo: VBoxContainer
+var _botoes_aba := {}
+# os testes antigos usam estes nomes
 var _btn_completo: Button
 var _btn_reduzido: Button
 var _descricao: Label
@@ -17,61 +25,151 @@ func _ready() -> void:
 	Tema.aplicar(self)
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	var veu := ColorRect.new()
-	veu.color = Color(0, 0, 0, 0.6)
+	veu.color = Color(0, 0, 0, 0.65)
 	veu.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(veu)
 	var p := PanelContainer.new()
-	p.position = Vector2(340, 16)
-	p.size = Vector2(600, 660)
-	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 18, Tema.OURO, 2, 22))
+	p.position = Vector2(170, 40)
+	p.size = Vector2(940, 640)
+	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 18, Tema.OURO, 2, 20))
 	add_child(p)
 	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 10)
+	v.add_theme_constant_override("separation", 12)
 	p.add_child(v)
-	v.add_child(Tema.label("Opções", 30, Tema.OURO, true))
-	v.add_child(Tema.label("Efeitos de batalha", 18, Tema.TEXTO))
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 10)
-	v.add_child(h)
-	_btn_completo = Tema.botao("Completo", func(): _escolher("completo"))
-	_btn_reduzido = Tema.botao("Reduzido", func(): _escolher("reduzido"))
-	for b in [_btn_completo, _btn_reduzido]:
-		b.toggle_mode = true
-		b.custom_minimum_size = Vector2(200, 46)
-		h.add_child(b)
-	_descricao = Tema.label("", 15, Tema.TEXTO_SUAVE)
-	_descricao.autowrap_mode = TextServer.AUTOWRAP_WORD
-	_descricao.custom_minimum_size = Vector2(540, 60)
-	v.add_child(_descricao)
-	v.add_child(Tema.label("Animações das criaturas", 18, Tema.TEXTO))
-	_btn_animacoes = Tema.botao("", func():
-		Config.definir_animacoes("reduzidas" if Config.animacoes_completas() else "completas")
-		_atualizar())
-	_btn_animacoes.custom_minimum_size = Vector2(540, 46)
-	v.add_child(_btn_animacoes)
-	v.add_child(Tema.label("Desvio nas raids", 18, Tema.TEXTO))
-	_btn_janela = Tema.botao("", func():
-		Config.definir_janela_maior(not Config.janela_maior())
-		_atualizar())
-	_btn_janela.toggle_mode = true
-	_btn_janela.custom_minimum_size = Vector2(540, 46)
-	v.add_child(_btn_janela)
-	v.add_child(Tema.label("Captura", 18, Tema.TEXTO))
-	_btn_captura = Tema.botao("", func():
-		Config.definir_captura("classica" if Config.captura_arremesso() else "arremesso")
-		_atualizar())
-	_btn_captura.custom_minimum_size = Vector2(540, 46)
-	v.add_child(_btn_captura)
-	_btn_auto = Tema.botao("", func():
-		Config.definir_captura_automatica(not Config.captura_automatica())
-		_atualizar())
-	_btn_auto.toggle_mode = true
-	_btn_auto.custom_minimum_size = Vector2(540, 46)
-	v.add_child(_btn_auto)
-	var fechar := Tema.botao("Fechar", fechar_tela, true)
-	fechar.custom_minimum_size = Vector2(160, 46)
-	v.add_child(fechar)
+	var topo := HBoxContainer.new()
+	v.add_child(topo)
+	var t := Tema.label("Configurações", 30, Tema.OURO, true)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	topo.add_child(t)
+	var fechar := Tema.botao("Fechar [Esc]", fechar_tela, true)
+	fechar.custom_minimum_size = Vector2(160, 44)
+	topo.add_child(fechar)
+	var corpo := HBoxContainer.new()
+	corpo.add_theme_constant_override("separation", 18)
+	corpo.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(corpo)
+	# abas à esquerda
+	var lado := VBoxContainer.new()
+	lado.add_theme_constant_override("separation", 8)
+	corpo.add_child(lado)
+	for a in ABAS:
+		var b := Tema.botao("  %s" % a[1], _trocar_aba.bind(a[0]))
+		b.custom_minimum_size = Vector2(190, 52)
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.add_theme_font_size_override("font_size", 18)
+		if ResourceLoader.exists("res://arte/itens/%s.png" % a[2]):
+			b.icon = load("res://arte/itens/%s.png" % a[2])
+			b.expand_icon = true
+			b.add_theme_constant_override("icon_max_width", 30)
+		else:
+			b.text = "%s  %s" % [a[2], a[1]]
+		_botoes_aba[a[0]] = b
+		lado.add_child(b)
+	var sep := VSeparator.new()
+	corpo.add_child(sep)
+	var rol := ScrollContainer.new()
+	rol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	corpo.add_child(rol)
+	_conteudo = VBoxContainer.new()
+	_conteudo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_conteudo.add_theme_constant_override("separation", 10)
+	rol.add_child(_conteudo)
+	_trocar_aba(aba)
+
+
+func _trocar_aba(id: String) -> void:
+	aba = id
+	for k in _botoes_aba:
+		var sel: bool = k == id
+		_botoes_aba[k].add_theme_stylebox_override("normal", Tema.caixa(Color("#7b45d6") if sel else Tema.PAINEL_2, 12, Tema.OURO if sel else Tema.BORDA, 2))
+	for c in _conteudo.get_children():
+		c.queue_free()
+	match id:
+		"jogo":
+			_titulo("Captura")
+			_btn_captura = _alternar("", func():
+				Config.definir_captura("classica" if Config.captura_arremesso() else "arremesso"))
+			_btn_auto = _alternar("", func(): Config.definir_captura_automatica(not Config.captura_automatica()))
+			_titulo("Interface")
+			_alternar_simples(func(): return "Minimapa no canto da tela: " + _lig(Config.minimapa()),
+				func(): Config.definir_minimapa(not Config.minimapa()))
+			_nota("O jogo salva sozinho ao trocar de mapa, de tempos em tempos e ao fechar a janela. O botão Salvar da barra salva na hora.")
+		"batalha":
+			_titulo("Efeitos de batalha")
+			var h := HBoxContainer.new()
+			h.add_theme_constant_override("separation", 10)
+			_conteudo.add_child(h)
+			_btn_completo = Tema.botao("Completo", func(): _escolher("completo"))
+			_btn_reduzido = Tema.botao("Reduzido", func(): _escolher("reduzido"))
+			for b in [_btn_completo, _btn_reduzido]:
+				b.toggle_mode = true
+				b.custom_minimum_size = Vector2(200, 46)
+				h.add_child(b)
+			_descricao = Tema.label("", 15, Tema.TEXTO_SUAVE)
+			_descricao.autowrap_mode = TextServer.AUTOWRAP_WORD
+			_descricao.custom_minimum_size = Vector2(600, 44)
+			_conteudo.add_child(_descricao)
+			_titulo("Animações das criaturas")
+			_btn_animacoes = _alternar("", func():
+				Config.definir_animacoes("reduzidas" if Config.animacoes_completas() else "completas"))
+			_titulo("Raids")
+			_btn_janela = _alternar("", func(): Config.definir_janela_maior(not Config.janela_maior()))
+		"video":
+			_titulo("Janela")
+			_alternar_simples(func(): return "Tela cheia: " + _lig(Config.tela_cheia()),
+				func(): Config.definir_tela_cheia(not Config.tela_cheia()))
+			_alternar_simples(func(): return "V-Sync (evita a imagem rasgada): " + _lig(Config.vsync()),
+				func(): Config.definir_vsync(not Config.vsync()))
+			_nota("Resolução de referência 1280x720, pixel art nítida em qualquer tamanho de janela.")
+		"audio":
+			_titulo("Músicas e sons")
+			_nota("Em breve: o jogo ainda não tem músicas nem sons. Quando chegarem (Fase O), os volumes de música, efeitos e vozes ficam aqui.")
+		"controles":
+			_titulo("Teclado e mouse")
+			for par in [["W A S D / setas", "andar"], ["Clique no mapa", "andar até lá"], ["E / Espaço", "interagir e avançar diálogo"],
+					["T", "Time"], ["I", "Estábulo"], ["B", "Mochila"], ["X", "Deck"], ["C", "Coleção"], ["K", "Bestiário"],
+					["J", "Diário"], ["R", "Rastreio (nível 30)"], ["Esc", "fechar janelas"], ["Clique na missão", "ir até ela"]]:
+				var l := HBoxContainer.new()
+				var k := Tema.label(par[0], 16, Tema.OURO, true)
+				k.custom_minimum_size = Vector2(220, 0)
+				l.add_child(k)
+				l.add_child(Tema.label(par[1], 16, Tema.TEXTO))
+				_conteudo.add_child(l)
 	_atualizar()
+
+
+func _titulo(t: String) -> void:
+	_conteudo.add_child(Tema.label(t, 19, Tema.OURO, true))
+
+
+func _nota(t: String) -> void:
+	var l := Tema.label(t, 14, Tema.TEXTO_SUAVE)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(600, 0)
+	_conteudo.add_child(l)
+
+
+func _alternar(texto: String, acao: Callable) -> Button:
+	var b := Tema.botao(texto, func():
+		acao.call()
+		_atualizar())
+	b.toggle_mode = true
+	b.custom_minimum_size = Vector2(620, 46)
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_conteudo.add_child(b)
+	return b
+
+
+## Botão cujo texto vem de uma função (atualiza sozinho depois do clique).
+func _alternar_simples(texto: Callable, acao: Callable) -> void:
+	var b := _alternar(texto.call(), acao)
+	b.toggle_mode = false
+	b.pressed.connect(func(): b.text = texto.call())
+
+
+func _lig(v: bool) -> String:
+	return "ligado" if v else "desligado"
 
 
 func _escolher(v: String) -> void:
@@ -80,17 +178,22 @@ func _escolher(v: String) -> void:
 
 
 func _atualizar() -> void:
-	var completo := Config.efeitos_completos()
-	_btn_completo.set_pressed_no_signal(completo)
-	_btn_reduzido.set_pressed_no_signal(not completo)
-	_btn_janela.set_pressed_no_signal(Config.janela_maior())
-	_btn_auto.set_pressed_no_signal(Config.captura_automatica())
-	_btn_auto.text = "Captura automática depois da vitória (selo padrão): " + ("ligada" if Config.captura_automatica() else "desligada")
-	_btn_captura.text = "Místicos comuns: " + ("com arremesso (arraste o selo)" if Config.captura_arremesso() else "clássica (escolher o selo)") + "  ·  trocar"
-	_btn_animacoes.text = ("Completas (balanço, câmera e fundo em camadas)" if Config.animacoes_completas() else "Reduzidas (só respiração e ações)") + "  ·  trocar"
-	_btn_janela.text = "Janela maior para o desvio perfeito (0,5 s): " + ("ligada" if Config.janela_maior() else "desligada")
-	_descricao.text = "Partículas de cada elemento, tremor de tela, cartas voando e fundo animado." if completo \
-		else "Sem partículas nem tremor de tela: só brilhos e números. Mais leve e mais calmo para os olhos."
+	if is_instance_valid(_btn_completo) and _btn_completo.is_inside_tree():
+		var completo := Config.efeitos_completos()
+		_btn_completo.set_pressed_no_signal(completo)
+		_btn_reduzido.set_pressed_no_signal(not completo)
+		_descricao.text = "Partículas de cada elemento, tremor de tela, cartas voando e fundo animado." if completo \
+			else "Sem partículas nem tremor de tela: só brilhos e números. Mais leve e mais calmo para os olhos."
+	if is_instance_valid(_btn_janela) and _btn_janela.is_inside_tree():
+		_btn_janela.set_pressed_no_signal(Config.janela_maior())
+		_btn_janela.text = "Janela maior para o desvio perfeito (0,5 s): " + _lig(Config.janela_maior())
+	if is_instance_valid(_btn_animacoes) and _btn_animacoes.is_inside_tree():
+		_btn_animacoes.text = ("Completas (balanço, câmera e fundo em camadas)" if Config.animacoes_completas() else "Reduzidas (só respiração e ações)") + "  ·  trocar"
+	if is_instance_valid(_btn_auto) and _btn_auto.is_inside_tree():
+		_btn_auto.set_pressed_no_signal(Config.captura_automatica())
+		_btn_auto.text = "Captura automática depois da vitória (selo padrão): " + ("ligada" if Config.captura_automatica() else "desligada")
+	if is_instance_valid(_btn_captura) and _btn_captura.is_inside_tree():
+		_btn_captura.text = "Místicos comuns: " + ("com arremesso (arraste o selo)" if Config.captura_arremesso() else "clássica (escolher o selo)") + "  ·  trocar"
 
 
 func fechar_tela() -> void:

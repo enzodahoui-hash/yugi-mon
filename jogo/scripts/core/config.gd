@@ -17,6 +17,10 @@ static var _captura := "classica"
 static var _animacoes := "completas"
 ## K3: depois de vencer um selvagem, o selo padrão é jogado sozinho (ligada por padrão).
 static var _captura_auto := true
+## Vídeo e interface (menu de Configurações).
+static var _tela_cheia := false
+static var _vsync := true
+static var _minimapa := true
 
 
 static func _garantir() -> void:
@@ -33,6 +37,9 @@ static func _garantir() -> void:
 		var cp := String(cf.get_value("jogo", "captura", "classica"))
 		_captura = cp if cp in ["classica", "arremesso"] else "classica"
 		_captura_auto = bool(cf.get_value("jogo", "captura_automatica", true))
+		_tela_cheia = bool(cf.get_value("video", "tela_cheia", false))
+		_vsync = bool(cf.get_value("video", "vsync", true))
+		_minimapa = bool(cf.get_value("interface", "minimapa", true))
 
 
 static func efeitos() -> String:
@@ -109,6 +116,57 @@ static func definir_captura_automatica(v: bool) -> void:
 	cf.save(caminho)
 
 
+static func _gravar(secao: String, chave: String, valor) -> void:
+	var cf := ConfigFile.new()
+	cf.load(caminho)
+	cf.set_value(secao, chave, valor)
+	cf.save(caminho)
+
+
+static func tela_cheia() -> bool:
+	_garantir()
+	return _tela_cheia
+
+
+static func definir_tela_cheia(v: bool) -> void:
+	_garantir()
+	_tela_cheia = v
+	_gravar("video", "tela_cheia", v)
+	aplicar_video()
+
+
+static func vsync() -> bool:
+	_garantir()
+	return _vsync
+
+
+static func definir_vsync(v: bool) -> void:
+	_garantir()
+	_vsync = v
+	_gravar("video", "vsync", v)
+	aplicar_video()
+
+
+static func minimapa() -> bool:
+	_garantir()
+	return _minimapa
+
+
+static func definir_minimapa(v: bool) -> void:
+	_garantir()
+	_minimapa = v
+	_gravar("interface", "minimapa", v)
+
+
+## Aplica tela cheia e V-Sync na janela (sem efeito nos testes sem janela).
+static func aplicar_video() -> void:
+	_garantir()
+	if DisplayServer.get_name() == "headless":
+		return
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if _tela_cheia else DisplayServer.WINDOW_MODE_WINDOWED)
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if _vsync else DisplayServer.VSYNC_DISABLED)
+
+
 ## Esquece o que está na memória (o próximo acesso relê o arquivo).
 static func recarregar() -> void:
 	_carregado = false
@@ -117,3 +175,6 @@ static func recarregar() -> void:
 	_captura = "classica"
 	_animacoes = "completas"
 	_captura_auto = true
+	_tela_cheia = false
+	_vsync = true
+	_minimapa = true
