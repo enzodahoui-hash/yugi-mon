@@ -240,6 +240,19 @@ func _initialize() -> void:
 		c.queue_free()
 	cena.bloqueado = false
 	for i in 5: await process_frame
+	# clicar numa criatura do Time abre a ficha dela; ao fechar, volta para o Time
+	var alvo_ficha: Mistico = j.estabulo[j.estabulo.size() - 1]
+	cena.abrir_estabulo(alvo_ficha.uid, true)
+	for i in 5: await process_frame
+	var ficha: Control = cena.camada_modal.get_child(cena.camada_modal.get_child_count() - 1)
+	assert(ficha.indice == j.estabulo.size() - 1, "a ficha não abriu na criatura clicada")
+	cena._fechar_modal(ficha)
+	for i in 10: await process_frame
+	assert(cena.bloqueado and cena.camada_modal.get_child_count() > 0, "fechar a ficha devia voltar para o Time")
+	for c in cena.camada_modal.get_children():
+		c.queue_free()
+	cena.bloqueado = false
+	for i in 5: await process_frame
 
 	# entra na casa pela porta e volta
 	var porta: Dictionary = cena.mapa.porta_em(Vector2i(45, 39))

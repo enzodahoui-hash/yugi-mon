@@ -35,7 +35,7 @@ func _initialize() -> void:
 		batidas += 1
 		for k in r.itens:
 			drops[k] = drops.get(k, 0) + r.itens[k]
-	_checar(batidas == 60 and aco == 60, "pedra branca: 60 batidas, 1 aço cada")
+	_checar(batidas == 60 and aco == 300, "pedra branca: 60 batidas, 5 aço cada")
 	_checar(p.bater(rng).is_empty(), "pedra esgotada não minera")
 	p.avancar(299)
 	_checar(p.esgotada(), "ainda recarregando")
@@ -50,7 +50,7 @@ func _initialize() -> void:
 		for k in r.itens:
 			drops_am[k] = drops_am.get(k, 0) + r.itens[k]
 	print("Pedra amarela: %d aço, %.0f min de batidas, drops %s" % [aco_am, 340 * PedraMineracao.duracao_batida() / 60.0, drops_am])
-	_checar(aco_am == 340 * 12, "pedra amarela: 12 aço por batida")
+	_checar(aco_am == 340 * 30, "pedra amarela: 30 aço por batida")
 
 	# ---------- progressão / evolução
 	var j := Jogador.novo("Teste", "fogo", rng)
@@ -118,6 +118,29 @@ func _initialize() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(caminho))
 	var antigo := Mistico.from_dict({"especie": "brasalim", "nivel": 5, "iv": {"hp": 1, "atk": 1, "def": 1}})
 	_checar(antigo.golpes == Dados.especies.brasalim.golpes and antigo.golpes_ensinados.is_empty(), "save antigo: golpes padrão")
+
+	# ---------- Jornada dos Reinos: começa após a 1ª captura e se entrega sozinha
+	var jj := Jogador.novo("Teste", "fogo", rng)
+	Missoes.iniciar(jj, "m01_primeira_captura")
+	Missoes.atualizar_jornada(jj)
+	_checar(not jj.missoes.has("jornada_fogo_1"), "Jornada só começa depois da 1ª captura")
+	jj.missoes.m01_primeira_captura.estado = "concluida"
+	Missoes.atualizar_jornada(jj)
+	_checar(jj.missoes.has("jornada_fogo_1"), "Jornada começa pelo reino natal")
+	var aco0 := jj.inventario.aco_negro
+	Missoes.registrar(jj, "visitar_reino", 1, ["agua"])
+	_checar(String(jj.missoes.jornada_fogo_1.estado) == "ativa", "visitar outro reino não conta")
+	Missoes.registrar(jj, "visitar_reino", 1, ["fogo"])
+	_checar(String(jj.missoes.jornada_fogo_1.estado) == "concluida" and jj.inventario.aco_negro > aco0, "chegar ao reino entrega sozinha")
+	_checar(jj.missoes.has("jornada_fogo_2"), "liga a próxima etapa")
+	for i in 3:
+		Missoes.registrar(jj, "capturar", 1, ["fogo"])
+	_checar(jj.missoes.has("jornada_fogo_3") and String(jj.missoes.jornada_fogo_2.estado) == "concluida", "capturas do tipo concluem a etapa 2")
+	for i in 5:
+		Missoes.registrar(jj, "vencer", 1, ["fogo"])
+	var seg: String = "jornada_%s_1" % Campanha.ordem_reinos("fogo")[1]
+	_checar(jj.missoes.has(seg), "depois do reino natal vem o próximo da campanha")
+	Missoes.avisos.clear()
 
 	print("TESTES: %s" % ("OK" if falhas == 0 else "%d FALHAS" % falhas))
 	quit(1 if falhas > 0 else 0)

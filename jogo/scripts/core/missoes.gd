@@ -13,6 +13,65 @@ static func garantir() -> void:
 			var p = JSON.parse_string(FileAccess.get_file_as_string("res://data/pedidos.json"))
 			if p is Dictionary:
 				dados.missoes.merge(p.get("pedidos", {}))
+		dados.missoes.merge(_gerar_jornada())
+
+
+## Avisos de missões da Jornada entregues sozinhas (a tela mostra e limpa).
+static var avisos: Array = []
+
+const ETAPAS_JORNADA := 3
+
+
+## Jornada dos Reinos: para cada reino, 3 missões que se entregam sozinhas
+## (chegar ao reino, capturar do tipo dele, vencer do tipo dele), com recompensas variadas.
+static func _gerar_jornada() -> Dictionary:
+	var r := {}
+	var reinos: Dictionary = Dados.reinos.get("reinos", {})
+	var carta_do: Dictionary = {}
+	for c in Dados.cartas:
+		var cd: Dictionary = Dados.cartas[c]
+		if String(cd.get("raridade", "")) == "rara" and cd.get("elemento") != null:
+			carta_do[String(cd.elemento)] = c
+	for tema in reinos:
+		var nome: String = reinos[tema].nome
+		var el: String = Dados.nome_elemento(tema)
+		var base := {"giver": "jornada", "giver_nome": "Jornada", "auto": true, "reino": tema}
+		var m1 := base.duplicate()
+		m1.merge({"titulo": "Rumo a " + nome, "texto": "Atravesse o Portão dos Reinos e chegue a %s." % nome,
+			"objetivo": {"tipo": "visitar_reino", "quantidade": 1, "elemento": tema},
+			"recompensa": {"aco_negro": 150, "xp_mago": 120, "itens": {"pocao": 3, "pedra_elemento": 1}}})
+		var m2 := base.duplicate()
+		var rec2 := {"aco_negro": 200, "xp_mago": 160, "itens": {"selo_prata": 2, "super_pocao": 2}}
+		if carta_do.has(tema):
+			rec2["cartas"] = {carta_do[tema]: 1}
+		m2.merge({"titulo": "Vínculos de " + el, "texto": "Capture 3 Místicos do tipo %s. Eles vivem na grama alta de %s." % [el, nome],
+			"objetivo": {"tipo": "capturar", "quantidade": 3, "elemento": tema}, "recompensa": rec2})
+		var m3 := base.duplicate()
+		m3.merge({"titulo": "Desafio de " + nome, "texto": "Vença 5 batalhas contra Místicos do tipo %s." % el,
+			"objetivo": {"tipo": "vencer", "quantidade": 5, "elemento": tema},
+			"recompensa": {"aco_negro": 400, "essencia_arcana": 10, "xp_mago": 250,
+				"itens": {"selo_ouro": 1, "cristal_reaprender": 1, "carta_aleatoria": 1, "reviver": 2}}})
+		r["jornada_%s_1" % tema] = m1
+		r["jornada_%s_2" % tema] = m2
+		r["jornada_%s_3" % tema] = m3
+	return r
+
+
+## Liga a próxima missão da Jornada, na ordem de reinos do jogador. Começa depois da 1ª captura.
+static func atualizar_jornada(j: Jogador) -> void:
+	garantir()
+	if not j.missoes.has("m01_primeira_captura") or String(j.missoes.m01_primeira_captura.estado) != "concluida":
+		return
+	for id in j.missoes:
+		if String(id).begins_with("jornada_") and String(j.missoes[id].estado) != "concluida":
+			return  # já tem uma em andamento
+	var ordem: Array = Campanha.ordem_reinos(j.elemento_inicial) if Dados.reinos.nemesis.has(j.elemento_inicial) else Dados.reinos.reinos.keys()
+	for tema in ordem:
+		for n in range(1, ETAPAS_JORNADA + 1):
+			var id := "jornada_%s_%d" % [tema, n]
+			if not j.missoes.has(id):
+				iniciar(j, id)
+				return
 
 
 static func def(id: String) -> Dictionary:
@@ -62,6 +121,16 @@ static func registrar(j: Jogador, tipo: String, qtd := 1, elementos: Array = [])
 			j.missoes[id].progresso = int(obj.quantidade)
 			j.missoes[id].estado = "pronta"
 			prontas.append(id)
+	# as da Jornada se entregam sozinhas e já ligam a próxima
+	var auto: Array = prontas.filter(func(x): return bool(def(x).get("auto", false)))
+	for id in auto:
+		prontas.erase(id)
+		var rec := entregar(j, id)
+		avisos.append("Jornada concluída: %s! %s" % [def(id).titulo, rec])
+		atualizar_jornada(j)
+		for nova in ativas(j):
+			if String(nova).begins_with("jornada_") and j.missoes[nova].progresso == 0:
+				avisos.append("Nova etapa da Jornada: %s" % def(nova).titulo)
 	return prontas
 
 
@@ -92,4 +161,6 @@ static func entregar(j: Jogador, id: String) -> String:
 		partes.append("%d XP" % r.xp_mago)
 	iniciar(j, m.get("proxima", ""))
 	registrar(j, "nivel_mago")
+	if not bool(m.get("auto", false)):
+		atualizar_jornada(j)
 	return ", ".join(partes)

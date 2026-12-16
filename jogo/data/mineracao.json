@@ -2,11 +2,11 @@
   "_comentario": "Mineração (GDD 6). Tempos em segundos. Drops: chance por batida; 'fortuna' do mago multiplica as chances.",
   "duracao_batida": 7.0,
   "pedras": {
-    "branca":   {"nome": "Pedra Branca",   "tamanho": "pequena", "batidas": 60,  "aco_por_batida": 1,  "recarga": 300,  "nivel_regiao": 1},
-    "verde":    {"nome": "Pedra Verde",    "tamanho": "pequena", "batidas": 90,  "aco_por_batida": 2,  "recarga": 480,  "nivel_regiao": 1},
-    "azul":     {"nome": "Pedra Azul",     "tamanho": "média",   "batidas": 125, "aco_por_batida": 4,  "recarga": 900,  "nivel_regiao": 2},
-    "vermelha": {"nome": "Pedra Vermelha", "tamanho": "grande",  "batidas": 190, "aco_por_batida": 7,  "recarga": 1500, "nivel_regiao": 3},
-    "amarela":  {"nome": "Pedra Amarela",  "tamanho": "alta",    "batidas": 340, "aco_por_batida": 12, "recarga": 1800, "nivel_regiao": 4}
+    "branca":   {"nome": "Pedra Branca",   "tamanho": "pequena", "batidas": 60,  "aco_por_batida": 5,  "recarga": 300,  "nivel_regiao": 1},
+    "verde":    {"nome": "Pedra Verde",    "tamanho": "pequena", "batidas": 90,  "aco_por_batida": 8,  "recarga": 480,  "nivel_regiao": 1},
+    "azul":     {"nome": "Pedra Azul",     "tamanho": "média",   "batidas": 125, "aco_por_batida": 13,  "recarga": 900,  "nivel_regiao": 2},
+    "vermelha": {"nome": "Pedra Vermelha", "tamanho": "grande",  "batidas": 190, "aco_por_batida": 20,  "recarga": 1500, "nivel_regiao": 3},
+    "amarela":  {"nome": "Pedra Amarela",  "tamanho": "alta",    "batidas": 340, "aco_por_batida": 30, "recarga": 1800, "nivel_regiao": 4}
   },
   "drops": {
     "branca":   {"pocao": 0.010, "reviver": 0.003, "fragmento_minerio": 0.020},

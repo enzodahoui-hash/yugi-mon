@@ -104,6 +104,7 @@ func _ready() -> void:
 		jogador = Jogador.novo("Aprendiz", "fogo", rng)
 	if Missoes.ativas(jogador).is_empty() and jogador.missoes.is_empty():
 		Missoes.iniciar(jogador, "m01_primeira_captura")
+	Missoes.atualizar_jornada(jogador)  # saves antigos também entram na Jornada dos Reinos
 	_montar()
 	casa_ui.montar()
 	_entrar_mapa(String(jogador.mundo.get("mapa", "reino_inicial")), Vector2i(int(jogador.mundo.x), int(jogador.mundo.y)))
@@ -143,6 +144,8 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 	Companheiro.ao_visitar_reino(jogador, mapa.id)
 	jogador.mundo.mapa = mapa.id
 	Rastreio.registrar_visita(jogador, mapa.id, int(Time.get_unix_time_from_system()))
+	if mapa.id.begins_with("reino_") and mapa.id != "reino_inicial":
+		Missoes.registrar(jogador, "visitar_reino", 1, [mapa.id.trim_prefix("reino_")])
 	if na_chegada and mapa.chegada != Vector2i(-1, -1):
 		onde = mapa.chegada
 	if not mapa.passavel(onde):
@@ -702,6 +705,9 @@ func _desenhar_marcador_mini() -> void:
 
 
 func _atualizar_hud() -> void:
+	for aviso in Missoes.avisos:
+		_toast(aviso, Tema.OURO)
+	Missoes.avisos.clear()
 	var cl := jogador.classe()
 	hud_info.text = "%s  ·  %s  ·  Nv %d" % [jogador.nome, cl.get("nome", ""), jogador.nivel]
 	hud_xp.max_value = Progressao.xp_para_nivel_mago(jogador.nivel)
@@ -715,6 +721,14 @@ func _atualizar_hud() -> void:
 			continue
 		var d := Missoes.def(id)
 		var pronta: bool = st.estado == "pronta"
+		if d.has("reino"):
+			var trava := ""
+			if String(d.objetivo.tipo) == "visitar_reino":
+				for dest in _destinos_viagem():
+					if dest.get("tema", "") == d.reino and not dest.aberto:
+						trava = "\n[color=#ff9c7a]Abre no nível de mago %d.[/color]" % dest.nivel
+			linhas.append("[color=#7dd3ff][b]Jornada · %s[/b][/color]\n[color=#c9c2ee]%s[/color]%s\nProgresso: %d / %d   [color=#7dffa0](clique para ir)[/color]" % [d.titulo, d.texto, trava, st.progresso, d.objetivo.quantidade])
+			continue
 		linhas.append("[color=#f2c14e][b]%s[/b][/color]\n[color=#c9c2ee]%s[/color]\n%s" % [d.titulo, d.texto, "[color=#7dffa0]Pronta! Fale com %s.[/color]" % Missoes.nome_giver(id) if pronta else "Progresso: %d / %d" % [st.progresso, d.objetivo.quantidade]])
 	if linhas.is_empty():
 		# sem missão: guia até o Portão dos Reinos (clicar leva até ele)
@@ -744,7 +758,11 @@ func _missao_em_aberto() -> String:
 func _alvos_missao(id: String) -> Dictionary:
 	if jogador.missoes[id].estado == "pronta":
 		return {"celulas": mapa.encontrar("O"), "interagir": true, "onde": "falar com " + Missoes.nome_giver(id)}
-	match String(Missoes.def(id).objetivo.tipo):
+	var obj: Dictionary = Missoes.def(id).objetivo
+	# missão de um reino (Jornada): se não está nele, o caminho é o Portão dos Reinos
+	if obj.has("elemento") and Missoes.def(id).has("reino") and mapa.id != "reino_" + String(obj.elemento):
+		return {"celulas": mapa.encontrar("X"), "interagir": true, "onde": "o Portão dos Reinos (destino: %s)" % Dados.reinos.reinos[obj.elemento].nome}
+	match String(obj.tipo):
 		"capturar", "vencer", "nivel_mago":
 			return {"celulas": mapa.encontrar("\""), "interagir": false, "onde": "a grama alta"}
 		"minerar_batidas":
@@ -1986,7 +2004,7 @@ func abrir_time(msg := "") -> void:
 	var t := Tema.label("Time de batalha  %d / 3" % jogador.time_ids.size(), 28, Tema.OURO, true)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	topo.add_child(t)
-	topo.add_child(Tema.label("Clique num Místico para pôr ou tirar  ·  o 1º da fila entra primeiro", 15, Tema.TEXTO_SUAVE))
+	topo.add_child(Tema.label("Clique num Místico para ver a ficha  ·  ＋ Time põe ou tira", 15, Tema.TEXTO_SUAVE))
 	var aviso := Tema.label(msg, 15, Tema.RUIM if msg != "" else Tema.TEXTO_SUAVE)
 	v.add_child(aviso)
 	var refazer := func(m: String):
@@ -2015,7 +2033,7 @@ func abrir_time(msg := "") -> void:
 		h.add_theme_constant_override("separation", 10)
 		caixa.add_child(h)
 		var a := ArteCriatura.new()
-		a.custom_minimum_size = Vector2(120, 120)
+		a.custom_minimum_size = Vector2(96, 110)
 		a.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		h.add_child(a)
 		a.de_mistico(m)
@@ -2035,15 +2053,21 @@ func abrir_time(msg := "") -> void:
 		bts.add_theme_constant_override("separation", 6)
 		c.add_child(bts)
 		var tirar := Tema.botao("Tirar", func(): refazer.call(jogador.alternar_time(m.uid)))
-		tirar.custom_minimum_size = Vector2(80, 32)
-		tirar.add_theme_font_size_override("font_size", 13)
+		tirar.custom_minimum_size = Vector2(62, 32)
+		tirar.add_theme_font_size_override("font_size", 12)
 		bts.add_child(tirar)
+		var ficha := Tema.botao("Ficha", func():
+			_fechar_modal(raiz)
+			abrir_estabulo(m.uid, true), true)
+		ficha.custom_minimum_size = Vector2(62, 32)
+		ficha.add_theme_font_size_override("font_size", 12)
+		bts.add_child(ficha)
 		if i > 0:
-			var frente := Tema.botao("Pôr em 1º", func():
+			var frente := Tema.botao("1º lugar", func():
 				jogador.por_na_frente(m.uid)
 				refazer.call(""))
-			frente.custom_minimum_size = Vector2(100, 32)
-			frente.add_theme_font_size_override("font_size", 13)
+			frente.custom_minimum_size = Vector2(84, 32)
+			frente.add_theme_font_size_override("font_size", 12)
 			bts.add_child(frente)
 	# filtros: tipo, ordem e o botão Automático
 	var barra := HBoxContainer.new()
@@ -2118,7 +2142,10 @@ func abrir_time(msg := "") -> void:
 		var cor := Tema.cor_elemento(m.elementos[0])
 		b.add_theme_stylebox_override("normal", Tema.caixa(cor.darkened(0.65), 12, Tema.OURO if no_time else cor.darkened(0.3), 3 if no_time else 2, 6))
 		b.add_theme_stylebox_override("hover", Tema.caixa(cor.darkened(0.5), 12, Tema.OURO, 3, 6))
-		b.pressed.connect(func(): refazer.call(jogador.alternar_time(m.uid)))
+		b.tooltip_text = "Clique para ver a ficha (fortalecer, evoluir, golpes)"
+		b.pressed.connect(func():
+			_fechar_modal(raiz)
+			abrir_estabulo(m.uid, true))
 		var vv := VBoxContainer.new()
 		vv.set_anchors_preset(Control.PRESET_FULL_RECT)
 		vv.add_theme_constant_override("separation", 0)
@@ -2139,15 +2166,32 @@ func abrir_time(msg := "") -> void:
 		vv.add_child(l)
 		for x in [n, l]:
 			x.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		# botãozinho no canto: põe ou tira do time sem abrir a ficha
+		var bt_time := Tema.botao("✓ Time" if no_time else "＋ Time", func(): refazer.call(jogador.alternar_time(m.uid)))
+		bt_time.add_theme_font_size_override("font_size", 12)
+		bt_time.custom_minimum_size = Vector2(70, 26)
+		bt_time.size = Vector2(70, 26)
+		bt_time.position = Vector2(110, 4)
+		bt_time.tooltip_text = "Tirar do time" if no_time else "Pôr no time"
+		b.add_child(bt_time)
 		g.add_child(b)
 	_abrir_modal(raiz)
 
 
-func abrir_estabulo() -> void:
+## Abre a ficha das criaturas. Com uid, já abre nela; com voltar_time, ao fechar volta para a aba Time.
+func abrir_estabulo(uid := "", voltar_time := false) -> void:
 	if bloqueado:
 		return
 	var cena: Control = load("res://scenes/criatura.tscn").instantiate()
 	cena.jogador = jogador
+	if uid != "":
+		for i in jogador.estabulo.size():
+			if jogador.estabulo[i].uid == uid:
+				cena.indice = i
+	if voltar_time:
+		cena.tree_exited.connect(func():
+			if is_inside_tree() and not bloqueado:
+				abrir_time.call_deferred())
 	_abrir_modal(cena)
 
 
@@ -2500,7 +2544,7 @@ func abrir_loja(titulo := "Mercado da Praça") -> void:
 func _destinos_viagem() -> Array:
 	var r := [{"id": "reino_inicial", "tema": "", "nome": "Reino de Ozne", "sub": "Cidade de Ozne · Academia Arcana", "nivel": 1, "aberto": true}]
 	var ordem: Array = Campanha.ordem_reinos(jogador.elemento_inicial) if Dados.reinos.nemesis.has(jogador.elemento_inicial) else Dados.reinos.reinos.keys()
-	var niveis: Array = Dados.reinos.get("viagem", {}).get("niveis", [1, 5, 10, 16, 23, 31, 40])
+	var niveis: Array = Dados.reinos.get("viagem", {}).get("niveis", [1, 3, 7, 12, 18, 25, 33])
 	for i in ordem.size():
 		var tema: String = ordem[i]
 		var info: Dictionary = Dados.reinos.reinos[tema]
