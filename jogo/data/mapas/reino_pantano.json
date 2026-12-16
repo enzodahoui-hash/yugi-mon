@@ -594,10 +594,13 @@
   ";": "objeto: vitoria_regia"
  },
  "especies_selvagens": [
-  "bicolor",
+  "ariranhao",
+  "ariranho",
   "botinho",
   "brumorfo",
   "caracolosso",
+  "casquim",
+  "cervinho",
   "cururao",
   "cururei",
   "cururinho",
@@ -607,18 +610,27 @@
   "libelodo",
   "lodrako",
   "lodrasco",
+  "lontrinha",
+  "manatim",
   "mangrakor",
   "mantifolha",
   "marevoa",
+  "matamatao",
+  "matinha",
   "medusar",
-  "monturrak",
+  "micofolha",
   "patinguejo",
-  "preguilho",
+  "piranhal",
+  "piranim",
+  "polvinho",
+  "quatifolha",
   "ramagal",
   "sucurana",
   "sucuriao",
   "sucurilo",
   "teiarca",
+  "urubinho",
+  "urubruma",
   "ventrilho"
  ],
  "zonas": [
@@ -662,13 +674,17 @@
    ],
    "especies": [
     "lodrako",
-    "ramagal",
-    "marevoa",
     "cururinho",
     "cururao",
+    "lontrinha",
+    "ariranho",
+    "urubinho",
     "libelodo",
+    "piranim",
     "botinho",
-    "bicolor"
+    "medusar",
+    "cervinho",
+    "quatifolha"
    ]
   },
   {
@@ -685,10 +701,13 @@
     "ventrilho",
     "sucurilo",
     "sucurana",
+    "matinha",
     "cururinho",
-    "marevoa",
+    "lontrinha",
+    "casquim",
+    "patinguejo",
     "mantifolha",
-    "ferrugim"
+    "ramagal"
    ]
   },
   {
@@ -704,9 +723,12 @@
     "lodrasco",
     "gelino",
     "libelodo",
+    "piranim",
+    "matinha",
     "sucurilo",
-    "medusar",
-    "preguilho",
+    "manatim",
+    "polvinho",
+    "micofolha",
     "ferrugim"
    ]
   },
@@ -719,16 +741,16 @@
     59
    ],
    "especies": [
-    "lodrasco",
     "mangrakor",
-    "monturrak",
     "cururei",
     "sucuriao",
     "brumorfo",
     "teiarca",
-    "cururao",
-    "sucurana",
-    "patinguejo",
+    "ariranhao",
+    "matamatao",
+    "piranhal",
+    "urubruma",
+    "marevoa",
     "caracolosso",
     "grilhorn"
    ]

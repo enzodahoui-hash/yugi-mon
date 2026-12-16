@@ -223,8 +223,8 @@ def zonas_com_fase_h(tema, zonas):
     linha_i = 0
     for eid, e in esp.items():
         if eid in ja or "descricao" not in e or e.get("classe") in ("dragao", "lutador") \
-                or e["raridade"] == "suprema" or e.get("na_natureza") is False:
-            continue
+                or e["raridade"] == "suprema" or e.get("na_natureza") is False or e.get("errante"):
+            continue  # errantes (felinos do lote 2) aparecem em qualquer reino pelo sorteio especial
         els = [x for x in e["elementos"] if x != "neutro"] or ["neutro"]
         if els[0] != tema and not (els[0] == "neutro" and tema == "pedra"):
             continue
@@ -248,9 +248,10 @@ def zonas_com_fase_h(tema, zonas):
 
 # Fase L2: elementos "hóspedes" de cada reino (1ª formas de outro elemento que combinam com o lugar).
 # Cada elemento é hóspede em 2 reinos, então toda 1ª forma aparece em pelo menos 1 zona de outro reino.
+# Lote 2: o Elétrico (sem reino próprio) é hóspede nos reinos de tempestade, rio e mata.
 HOSPEDES = {"pantano": ["agua", "floresta"], "fogo": ["pedra", "vento"], "pedra": ["fogo", "neve"],
-            "vento": ["floresta", "neve"], "floresta": ["pantano", "vento"], "agua": ["neve", "pantano"],
-            "neve": ["agua", "fogo"]}
+            "vento": ["floresta", "neve", "eletrico"], "floresta": ["pantano", "vento", "eletrico"],
+            "agua": ["neve", "pantano", "eletrico"], "neve": ["agua", "fogo"]}
 MIN_ZONA, MAX_ZONA = 8, 12
 
 
@@ -275,7 +276,7 @@ def _el1(e):
 
 def _natural(e):
     return e.get("classe") not in ("dragao", "lutador") and e["raridade"] not in ("suprema",) \
-        and e.get("na_natureza") is not False
+        and e.get("na_natureza") is not False and not e.get("errante")
 
 
 def zonas_variedade(tema, zonas):
@@ -335,7 +336,11 @@ def zonas_variedade(tema, zonas):
             fora = [e for e in z[i] if _el1(esp[e]) != tema and sum(e in zz for zz in z) > 1] or \
                    [e for e in z[i] if _el1(esp[e]) != tema and e != _base_de(esp, e)
                     and esp[e]["raridade"] != "lendaria" and esp[e].get("classe") != "automato"] or \
-                   [e for e in z[i] if sum(e in zz for zz in z) > 1]
+                   [e for e in z[i] if sum(e in zz for zz in z) > 1] or \
+                   [e for e in z[i] if _el1(esp[e]) not in (tema, "eletrico") and esp[e]["raridade"] != "lendaria"
+                    and esp[e].get("classe") != "automato"] or \
+                   [e for e in z[i] if _el1(esp[e]) != tema and esp[e]["raridade"] != "lendaria"
+                    and esp[e].get("classe") != "automato"]  # hóspede: aparece também em outro reino
             if not fora:
                 break
             z[i].remove(fora[-1])

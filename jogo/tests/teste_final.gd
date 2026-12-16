@@ -31,7 +31,8 @@ func _initialize() -> void:
 
 
 func _time(nivel: int, r: RandomNumberGenerator) -> Array[Mistico]:
-	var finais: Array = Raids.candidatos_chefe("final")
+	# o jogador leva formas finais raras ou épicas (as finais incomuns do lote 2 são mais fracas)
+	var finais: Array = Raids.candidatos_chefe("final").filter(func(id): return Dados.especies[id].raridade in ["rara", "epica"])
 	var t: Array[Mistico] = []
 	for k in 3:
 		var m := Mistico.criar(finais[r.randi_range(0, finais.size() - 1)], nivel, r)

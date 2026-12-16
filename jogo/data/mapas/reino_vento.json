@@ -549,17 +549,29 @@
   ";": "objeto: sinos"
  },
  "especies_selvagens": [
+  "araraul",
+  "ararinha",
+  "arazulao",
   "beijavento",
   "bicolor",
+  "calanfaisca",
+  "carcarao",
+  "carcaraz",
+  "cervinho",
   "ciclonarca",
   "colibrelio",
   "colibrisa",
-  "corujito",
+  "cuandeco",
   "espelhion",
+  "faiscui",
+  "faisquim",
+  "flocolpe",
   "fumarel",
   "gelino",
+  "gelursinho",
   "girocondor",
   "granitor",
+  "grilovolt",
   "harpionte",
   "helicim",
   "lebrisco",
@@ -571,8 +583,12 @@
   "noctivento",
   "planarisco",
   "preguilho",
+  "quatifolha",
+  "raiolim",
   "ramagal",
+  "saguim",
   "tempestauro",
+  "tevim",
   "vendarisco",
   "ventrilho",
   "zefireon"
@@ -622,9 +638,13 @@
     "granitor",
     "colibrisa",
     "beijavento",
-    "planarisco",
+    "ararinha",
     "bicolor",
-    "corujito"
+    "preguilho",
+    "flocolpe",
+    "lebrisco",
+    "faiscui",
+    "raiolim"
    ]
   },
   {
@@ -637,14 +657,17 @@
    ],
    "especies": [
     "ventrilho",
-    "ramagal",
     "fumarel",
     "morceguim",
     "morcegal",
-    "colibrisa",
-    "mantifolha",
+    "carcaraz",
+    "ararinha",
+    "cervinho",
+    "quatifolha",
     "gelino",
-    "helicim"
+    "morselido",
+    "faisquim",
+    "saguim"
    ]
   },
   {
@@ -660,9 +683,13 @@
     "zefireon",
     "marevoa",
     "planarisco",
-    "morceguim",
-    "preguilho",
-    "lebrisco",
+    "carcaraz",
+    "mantifolha",
+    "ramagal",
+    "gelursinho",
+    "calanfaisca",
+    "grilovolt",
+    "tevim",
     "helicim"
    ]
   },
@@ -675,16 +702,16 @@
     59
    ],
    "especies": [
-    "zefireon",
     "ciclonarca",
     "colibrelio",
     "noctivento",
     "vendarisco",
     "harpionte",
     "tempestauro",
-    "beijavento",
-    "morcegal",
-    "morselido",
+    "arazulao",
+    "carcarao",
+    "araraul",
+    "cuandeco",
     "girocondor",
     "espelhion"
    ]

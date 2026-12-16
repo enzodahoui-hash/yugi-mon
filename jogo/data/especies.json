@@ -3936,6 +3936,1549 @@
       "inspiracao": "aranha",
       "nivel_minimo_jogador": 50,
       "anim": "anda"
+    },
+    "faiscui": {
+      "nome": "Faiscuí",
+      "elementos": [
+        "eletrico"
+      ],
+      "raridade": "incomum",
+      "hp": 62,
+      "atk": 77,
+      "def": 50,
+      "vel": 79,
+      "golpes": [
+        "faisca_rapida",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "poraquel",
+        "nivel": 16,
+        "pedra": "eletrico",
+        "fragmentos": 25
+      },
+      "peso_kg": 7.7,
+      "altura_m": 0.49,
+      "descricao": "Dá choquinhos quando fica feliz.",
+      "inspiracao": "enguia-elétrica (poraquê)",
+      "anim": "nada"
+    },
+    "poraquel": {
+      "nome": "Poraquel",
+      "elementos": [
+        "eletrico",
+        "agua"
+      ],
+      "raridade": "rara",
+      "hp": 91,
+      "atk": 89,
+      "def": 66,
+      "vel": 90,
+      "golpes": [
+        "faisca_rapida",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "voltaguacu",
+        "nivel": 32,
+        "pedra": "eletrico",
+        "fragmentos": 75
+      },
+      "peso_kg": 27.6,
+      "altura_m": 0.96,
+      "descricao": "Mora em rios escuros e acende a água à noite.",
+      "inspiracao": "enguia-elétrica (poraquê)",
+      "anim": "nada"
+    },
+    "voltaguacu": {
+      "nome": "Voltaguaçu",
+      "elementos": [
+        "eletrico",
+        "agua"
+      ],
+      "raridade": "epica",
+      "hp": 109,
+      "atk": 113,
+      "def": 83,
+      "vel": 110,
+      "golpes": [
+        "faisca_rapida",
+        "investida"
+      ],
+      "peso_kg": 87.0,
+      "altura_m": 1.67,
+      "descricao": "Um golpe dele ilumina o rio inteiro; os pescadores rezam para não encontrá-lo.",
+      "inspiracao": "enguia-elétrica (poraquê)",
+      "anim": "nada"
+    },
+    "faisquim": {
+      "nome": "Faisquim",
+      "elementos": [
+        "eletrico"
+      ],
+      "raridade": "incomum",
+      "hp": 62,
+      "atk": 80,
+      "def": 51,
+      "vel": 75,
+      "golpes": [
+        "faisca_rapida",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "faiscao",
+        "nivel": 16,
+        "pedra": "eletrico",
+        "fragmentos": 25
+      },
+      "peso_kg": 8.6,
+      "altura_m": 0.52,
+      "descricao": "Corre em círculos até soltar faíscas.",
+      "inspiracao": "cachorro-vinagre",
+      "anim": "anda"
+    },
+    "faiscao": {
+      "nome": "Faiscão",
+      "elementos": [
+        "eletrico"
+      ],
+      "raridade": "rara",
+      "hp": 77,
+      "atk": 98,
+      "def": 63,
+      "vel": 98,
+      "golpes": [
+        "faisca_rapida",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "trovascao",
+        "nivel": 32,
+        "pedra": "eletrico",
+        "fragmentos": 75
+      },
+      "peso_kg": 30.0,
+      "altura_m": 1.0,
+      "descricao": "Caça em matilha; os relâmpagos mostram o caminho.",
+      "inspiracao": "cachorro-vinagre",
+      "anim": "anda"
+    },
+    "trovascao": {
+      "nome": "Trovascão",
+      "elementos": [
+        "eletrico",
+        "pedra"
+      ],
+      "raridade": "epica",
+      "hp": 110,
+      "atk": 113,
+      "def": 85,
+      "vel": 107,
+      "golpes": [
+        "faisca_rapida",
+        "investida"
+      ],
+      "peso_kg": 85.6,
+      "altura_m": 1.66,
+      "descricao": "Guarda as montanhas durante as tempestades; diz-se que nunca foi derrubado por um raio.",
+      "inspiracao": "cachorro-vinagre",
+      "anim": "anda"
+    },
+    "pirilume": {
+      "nome": "Pirilume",
+      "elementos": [
+        "eletrico"
+      ],
+      "raridade": "comum",
+      "hp": 64,
+      "atk": 81,
+      "def": 55,
+      "vel": 85,
+      "golpes": [
+        "faisca_rapida",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "fulgurela",
+        "nivel": 24,
+        "pedra": "eletrico",
+        "fragmentos": 50
+      },
+      "peso_kg": 7.5,
+      "altura_m": 0.48,
+      "descricao": "Ilumina trilhas à noite; dezenas deles parecem um céu estrelado.",
+      "inspiracao": "vaga-lume",
+      "anim": "anda"
+    },
+    "fulgurela": {
+      "nome": "Fulgurela",
+      "elementos": [
+        "eletrico",
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 107,
+      "atk": 114,
+      "def": 75,
+      "vel": 119,
+      "golpes": [
+        "faisca_rapida",
+        "investida"
+      ],
+      "peso_kg": 95.3,
+      "altura_m": 1.75,
+      "descricao": "Dança nas tempestades; o brilho dela atrai raios.",
+      "inspiracao": "vaga-lume",
+      "anim": "anda"
+    },
+    "cuandeco": {
+      "nome": "Cuandeco",
+      "elementos": [
+        "eletrico"
+      ],
+      "raridade": "comum",
+      "hp": 64,
+      "atk": 83,
+      "def": 55,
+      "vel": 83,
+      "golpes": [
+        "faisca_rapida",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "cuandoltar",
+        "nivel": 24,
+        "pedra": "eletrico",
+        "fragmentos": 50
+      },
+      "peso_kg": 8.1,
+      "altura_m": 0.5,
+      "descricao": "Os espinhos ficam arrepiados de estática.",
+      "inspiracao": "ouriço-cacheiro (cuandu)",
+      "anim": "anda"
+    },
+    "cuandoltar": {
+      "nome": "Cuandoltar",
+      "elementos": [
+        "eletrico"
+      ],
+      "raridade": "rara",
+      "hp": 92,
+      "atk": 125,
+      "def": 79,
+      "vel": 119,
+      "golpes": [
+        "faisca_rapida",
+        "investida"
+      ],
+      "peso_kg": 92.0,
+      "altura_m": 1.72,
+      "descricao": "Quem encosta leva um choque que arrepia até a alma.",
+      "inspiracao": "ouriço-cacheiro (cuandu)",
+      "anim": "anda"
+    },
+    "tevim": {
+      "nome": "Tevim",
+      "elementos": [
+        "eletrico",
+        "vento"
+      ],
+      "raridade": "comum",
+      "hp": 70,
+      "atk": 80,
+      "def": 51,
+      "vel": 84,
+      "golpes": [
+        "faisca_rapida",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "trovetevi",
+        "nivel": 24,
+        "pedra": "eletrico",
+        "fragmentos": 50
+      },
+      "peso_kg": 7.9,
+      "altura_m": 0.5,
+      "descricao": "Grita tão alto que o trovão responde.",
+      "inspiracao": "bem-te-vi",
+      "anim": "anda"
+    },
+    "trovetevi": {
+      "nome": "Trovetevi",
+      "elementos": [
+        "eletrico",
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 103,
+      "atk": 114,
+      "def": 77,
+      "vel": 121,
+      "golpes": [
+        "faisca_rapida",
+        "investida"
+      ],
+      "peso_kg": 84.3,
+      "altura_m": 1.65,
+      "descricao": "Anuncia as tempestades sobre os campos.",
+      "inspiracao": "bem-te-vi",
+      "anim": "anda"
+    },
+    "saguim": {
+      "nome": "Saguim",
+      "elementos": [
+        "eletrico"
+      ],
+      "raridade": "comum",
+      "hp": 65,
+      "atk": 83,
+      "def": 54,
+      "vel": 83,
+      "golpes": [
+        "faisca_rapida",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "saguitrao",
+        "nivel": 24,
+        "pedra": "eletrico",
+        "fragmentos": 50
+      },
+      "peso_kg": 8.0,
+      "altura_m": 0.5,
+      "descricao": "Rouba frutas e deixa um choquinho de troco.",
+      "inspiracao": "sagui",
+      "anim": "anda"
+    },
+    "saguitrao": {
+      "nome": "Saguitrão",
+      "elementos": [
+        "eletrico",
+        "floresta"
+      ],
+      "raridade": "incomum",
+      "hp": 114,
+      "atk": 110,
+      "def": 81,
+      "vel": 110,
+      "golpes": [
+        "faisca_rapida",
+        "investida"
+      ],
+      "peso_kg": 92.2,
+      "altura_m": 1.72,
+      "descricao": "Salta de galho em galho em zigue-zague, rápido como um raio.",
+      "inspiracao": "sagui",
+      "anim": "anda"
+    },
+    "raiolim": {
+      "nome": "Raiolim",
+      "elementos": [
+        "eletrico",
+        "agua"
+      ],
+      "raridade": "incomum",
+      "hp": 74,
+      "atk": 76,
+      "def": 57,
+      "vel": 78,
+      "golpes": [
+        "faisca_rapida",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "arraiovolt",
+        "nivel": 24,
+        "pedra": "eletrico",
+        "fragmentos": 50
+      },
+      "peso_kg": 7.9,
+      "altura_m": 0.5,
+      "descricao": "Fica escondida na areia e assusta quem pisa nela.",
+      "inspiracao": "raia de água doce",
+      "anim": "anda"
+    },
+    "arraiovolt": {
+      "nome": "Arraiovolt",
+      "elementos": [
+        "eletrico",
+        "agua"
+      ],
+      "raridade": "rara",
+      "hp": 113,
+      "atk": 108,
+      "def": 84,
+      "vel": 110,
+      "golpes": [
+        "faisca_rapida",
+        "investida"
+      ],
+      "peso_kg": 95.5,
+      "altura_m": 1.75,
+      "descricao": "Suas manchas acendem uma por uma antes da descarga.",
+      "inspiracao": "raia de água doce",
+      "anim": "anda"
+    },
+    "calanfaisca": {
+      "nome": "Calanfaísca",
+      "elementos": [
+        "eletrico"
+      ],
+      "raridade": "incomum",
+      "hp": 71,
+      "atk": 91,
+      "def": 61,
+      "vel": 95,
+      "golpes": [
+        "faisca_rapida",
+        "investida"
+      ],
+      "peso_kg": 7.4,
+      "altura_m": 0.48,
+      "descricao": "Sem evolução, mas é dos mais rápidos do jogo; some num estalo.",
+      "inspiracao": "calango",
+      "anim": "anda"
+    },
+    "grilovolt": {
+      "nome": "Grilovolt",
+      "elementos": [
+        "eletrico"
+      ],
+      "raridade": "rara",
+      "hp": 68,
+      "atk": 89,
+      "def": 63,
+      "vel": 98,
+      "golpes": [
+        "faisca_rapida",
+        "investida"
+      ],
+      "peso_kg": 0.4,
+      "altura_m": 0.13,
+      "classe": "inseto",
+      "descricao": "Classe inseto: sem evolução, mas com poder base maior. O cricrilar dele derruba pássaros do céu.",
+      "inspiracao": "grilo",
+      "anim": "anda"
+    },
+    "tigrovolt": {
+      "nome": "Tigrovolt",
+      "elementos": [
+        "eletrico"
+      ],
+      "raridade": "lendaria",
+      "hp": 124,
+      "atk": 143,
+      "def": 101,
+      "vel": 162,
+      "golpes": [
+        "faisca_rapida",
+        "garra_relampago"
+      ],
+      "peso_kg": 229.1,
+      "altura_m": 2.4,
+      "sexo": "unico",
+      "nivel_minimo_jogador": 40,
+      "errante": true,
+      "familia": "felinos",
+      "descricao": "Errante: aparece nos reinos quando cai uma tempestade. Ruge e o céu responde com um raio.",
+      "inspiracao": "tiger",
+      "anim": "anda"
+    },
+    "solionte": {
+      "nome": "Solionte",
+      "elementos": [
+        "fogo"
+      ],
+      "raridade": "lendaria",
+      "hp": 192,
+      "atk": 139,
+      "def": 82,
+      "vel": 117,
+      "golpes": [
+        "chama_viva",
+        "rugido_solar"
+      ],
+      "peso_kg": 214.3,
+      "altura_m": 2.32,
+      "sexo": "unico",
+      "nivel_minimo_jogador": 40,
+      "errante": true,
+      "familia": "felinos",
+      "descricao": "Errante: aparece ao meio-dia nos reinos quentes. Dizem que a juba nunca apaga.",
+      "inspiracao": "lion",
+      "anim": "anda"
+    },
+    "nevoanter": {
+      "nome": "Névoanter",
+      "elementos": [
+        "pantano"
+      ],
+      "raridade": "lendaria",
+      "hp": 192,
+      "atk": 117,
+      "def": 103,
+      "vel": 118,
+      "golpes": [
+        "lama_toxica",
+        "bote_da_nevoa"
+      ],
+      "peso_kg": 213.0,
+      "altura_m": 2.32,
+      "sexo": "unico",
+      "nivel_minimo_jogador": 40,
+      "errante": true,
+      "familia": "felinos",
+      "descricao": "Errante: aparece à noite nos pântanos e nas florestas. Ninguém a ouve chegar.",
+      "inspiracao": "black panther",
+      "anim": "anda"
+    },
+    "micofolha": {
+      "nome": "Micofolha",
+      "elementos": [
+        "floresta"
+      ],
+      "raridade": "comum",
+      "hp": 107,
+      "atk": 50,
+      "def": 60,
+      "vel": 51,
+      "golpes": [
+        "feixe_esporos",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "micorama",
+        "nivel": 16,
+        "pedra": "floresta",
+        "fragmentos": 25
+      },
+      "peso_kg": 8.4,
+      "altura_m": 0.51,
+      "descricao": "Mora no alto das copas.",
+      "inspiracao": "mico-leão-dourado",
+      "anim": "anda"
+    },
+    "micorama": {
+      "nome": "Micorama",
+      "elementos": [
+        "floresta"
+      ],
+      "raridade": "incomum",
+      "hp": 138,
+      "atk": 63,
+      "def": 71,
+      "vel": 64,
+      "golpes": [
+        "feixe_esporos",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "leoramado",
+        "nivel": 32,
+        "pedra": "floresta",
+        "fragmentos": 75
+      },
+      "peso_kg": 28.1,
+      "altura_m": 0.97,
+      "descricao": "Usa cipós como chicote.",
+      "inspiracao": "mico-leão-dourado",
+      "anim": "anda"
+    },
+    "leoramado": {
+      "nome": "Leoramado",
+      "elementos": [
+        "floresta",
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 153,
+      "atk": 88,
+      "def": 83,
+      "vel": 91,
+      "golpes": [
+        "feixe_esporos",
+        "investida"
+      ],
+      "peso_kg": 92.4,
+      "altura_m": 1.72,
+      "descricao": "Protege a mata como um rei protege o reino.",
+      "inspiracao": "mico-leão-dourado",
+      "anim": "anda"
+    },
+    "cervinho": {
+      "nome": "Cervinho",
+      "elementos": [
+        "floresta"
+      ],
+      "raridade": "comum",
+      "hp": 105,
+      "atk": 52,
+      "def": 58,
+      "vel": 53,
+      "golpes": [
+        "feixe_esporos",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "galhadeiro",
+        "nivel": 16,
+        "pedra": "floresta",
+        "fragmentos": 25
+      },
+      "peso_kg": 7.8,
+      "altura_m": 0.49,
+      "descricao": "Pisa tão leve que não amassa a grama.",
+      "inspiracao": "cervo-do-pantanal",
+      "anim": "anda"
+    },
+    "galhadeiro": {
+      "nome": "Galhadeiro",
+      "elementos": [
+        "floresta"
+      ],
+      "raridade": "incomum",
+      "hp": 134,
+      "atk": 67,
+      "def": 71,
+      "vel": 64,
+      "golpes": [
+        "feixe_esporos",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "cervarboreo",
+        "nivel": 32,
+        "pedra": "floresta",
+        "fragmentos": 75
+      },
+      "peso_kg": 31.0,
+      "altura_m": 1.02,
+      "descricao": "Os chifres dão frutos na primavera.",
+      "inspiracao": "cervo-do-pantanal",
+      "anim": "anda"
+    },
+    "cervarboreo": {
+      "nome": "Cervárboreo",
+      "elementos": [
+        "floresta"
+      ],
+      "raridade": "rara",
+      "hp": 164,
+      "atk": 79,
+      "def": 91,
+      "vel": 81,
+      "golpes": [
+        "feixe_esporos",
+        "investida"
+      ],
+      "peso_kg": 87.0,
+      "altura_m": 1.67,
+      "descricao": "Onde ele dorme, nasce uma clareira.",
+      "inspiracao": "cervo-do-pantanal",
+      "anim": "anda"
+    },
+    "quatifolha": {
+      "nome": "Quatifolha",
+      "elementos": [
+        "floresta"
+      ],
+      "raridade": "comum",
+      "hp": 111,
+      "atk": 57,
+      "def": 62,
+      "vel": 55,
+      "golpes": [
+        "feixe_esporos",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "quatimato",
+        "nivel": 24,
+        "pedra": "floresta",
+        "fragmentos": 50
+      },
+      "peso_kg": 7.6,
+      "altura_m": 0.49,
+      "descricao": "Fuça tudo atrás de frutas.",
+      "inspiracao": "quati",
+      "anim": "anda"
+    },
+    "quatimato": {
+      "nome": "Quatimato",
+      "elementos": [
+        "floresta"
+      ],
+      "raridade": "incomum",
+      "hp": 165,
+      "atk": 80,
+      "def": 93,
+      "vel": 77,
+      "golpes": [
+        "feixe_esporos",
+        "investida"
+      ],
+      "peso_kg": 88.6,
+      "altura_m": 1.69,
+      "descricao": "Lidera bandos de dezenas.",
+      "inspiracao": "quati",
+      "anim": "anda"
+    },
+    "rinorrocha": {
+      "nome": "Rinorrocha",
+      "elementos": [
+        "pedra"
+      ],
+      "raridade": "comum",
+      "hp": 109,
+      "atk": 51,
+      "def": 63,
+      "vel": 45,
+      "golpes": [
+        "feixe_quartzo",
+        "esmagar"
+      ],
+      "evolucao": {
+        "para": "rinomonte",
+        "nivel": 16,
+        "pedra": "pedra",
+        "fragmentos": 25
+      },
+      "peso_kg": 7.6,
+      "altura_m": 0.49,
+      "descricao": "Dá cabeçadas em pedras para brincar.",
+      "inspiracao": "rinoceronte",
+      "anim": "pesado"
+    },
+    "rinomonte": {
+      "nome": "Rinomonte",
+      "elementos": [
+        "pedra"
+      ],
+      "raridade": "incomum",
+      "hp": 136,
+      "atk": 64,
+      "def": 81,
+      "vel": 55,
+      "golpes": [
+        "feixe_quartzo",
+        "esmagar"
+      ],
+      "evolucao": {
+        "para": "rinotita",
+        "nivel": 32,
+        "pedra": "pedra",
+        "fragmentos": 75
+      },
+      "peso_kg": 31.2,
+      "altura_m": 1.02,
+      "descricao": "Atravessa paredes de rocha.",
+      "inspiracao": "rinoceronte",
+      "anim": "pesado"
+    },
+    "rinotita": {
+      "nome": "Rinotitã",
+      "elementos": [
+        "pedra",
+        "metal"
+      ],
+      "raridade": "rara",
+      "hp": 151,
+      "atk": 89,
+      "def": 106,
+      "vel": 69,
+      "golpes": [
+        "feixe_quartzo",
+        "esmagar"
+      ],
+      "peso_kg": 90.5,
+      "altura_m": 1.71,
+      "descricao": "Um só passo dele faz o chão tremer.",
+      "inspiracao": "rinoceronte",
+      "anim": "pesado"
+    },
+    "pangolinho": {
+      "nome": "Pangolinho",
+      "elementos": [
+        "pedra"
+      ],
+      "raridade": "comum",
+      "hp": 115,
+      "atk": 54,
+      "def": 67,
+      "vel": 49,
+      "golpes": [
+        "feixe_quartzo",
+        "esmagar"
+      ],
+      "evolucao": {
+        "para": "pangolasca",
+        "nivel": 24,
+        "pedra": "pedra",
+        "fragmentos": 50
+      },
+      "peso_kg": 8.2,
+      "altura_m": 0.51,
+      "descricao": "Vira uma bola de pedra quando tem medo.",
+      "inspiracao": "pangolim",
+      "anim": "pesado"
+    },
+    "pangolasca": {
+      "nome": "Pangolasca",
+      "elementos": [
+        "pedra"
+      ],
+      "raridade": "incomum",
+      "hp": 167,
+      "atk": 79,
+      "def": 98,
+      "vel": 71,
+      "golpes": [
+        "feixe_quartzo",
+        "esmagar"
+      ],
+      "peso_kg": 93.8,
+      "altura_m": 1.74,
+      "descricao": "Rola morro abaixo como uma rocha.",
+      "inspiracao": "pangolim",
+      "anim": "pesado"
+    },
+    "caprito": {
+      "nome": "Caprito",
+      "elementos": [
+        "pedra"
+      ],
+      "raridade": "comum",
+      "hp": 111,
+      "atk": 49,
+      "def": 65,
+      "vel": 43,
+      "golpes": [
+        "feixe_quartzo",
+        "esmagar"
+      ],
+      "evolucao": {
+        "para": "caprocha",
+        "nivel": 16,
+        "pedra": "pedra",
+        "fragmentos": 25
+      },
+      "peso_kg": 7.4,
+      "altura_m": 0.48,
+      "descricao": "Escala qualquer pedra.",
+      "inspiracao": "cabra-montesa",
+      "anim": "anda"
+    },
+    "caprocha": {
+      "nome": "Caprocha",
+      "elementos": [
+        "pedra"
+      ],
+      "raridade": "incomum",
+      "hp": 133,
+      "atk": 65,
+      "def": 82,
+      "vel": 56,
+      "golpes": [
+        "feixe_quartzo",
+        "esmagar"
+      ],
+      "evolucao": {
+        "para": "capriforte",
+        "nivel": 32,
+        "pedra": "pedra",
+        "fragmentos": 75
+      },
+      "peso_kg": 28.7,
+      "altura_m": 0.98,
+      "descricao": "Pula entre penhascos sem medo.",
+      "inspiracao": "cabra-montesa",
+      "anim": "anda"
+    },
+    "capriforte": {
+      "nome": "Capriforte",
+      "elementos": [
+        "pedra",
+        "vento"
+      ],
+      "raridade": "rara",
+      "hp": 160,
+      "atk": 83,
+      "def": 89,
+      "vel": 83,
+      "golpes": [
+        "feixe_quartzo",
+        "esmagar"
+      ],
+      "peso_kg": 84.3,
+      "altura_m": 1.65,
+      "descricao": "Guarda as passagens das montanhas.",
+      "inspiracao": "cabra-montesa",
+      "anim": "anda"
+    },
+    "lontrinha": {
+      "nome": "Lontrinha",
+      "elementos": [
+        "pantano"
+      ],
+      "raridade": "comum",
+      "hp": 108,
+      "atk": 56,
+      "def": 55,
+      "vel": 49,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "ariranho",
+        "nivel": 16,
+        "pedra": "pantano",
+        "fragmentos": 25
+      },
+      "peso_kg": 8.5,
+      "altura_m": 0.52,
+      "descricao": "Brinca na lama o dia inteiro.",
+      "inspiracao": "ariranha",
+      "anim": "anda"
+    },
+    "ariranho": {
+      "nome": "Ariranho",
+      "elementos": [
+        "pantano",
+        "agua"
+      ],
+      "raridade": "incomum",
+      "hp": 132,
+      "atk": 71,
+      "def": 68,
+      "vel": 65,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "ariranhao",
+        "nivel": 32,
+        "pedra": "pantano",
+        "fragmentos": 75
+      },
+      "peso_kg": 29.2,
+      "altura_m": 0.99,
+      "descricao": "Caça em família pelos igarapés.",
+      "inspiracao": "ariranha",
+      "anim": "anda"
+    },
+    "ariranhao": {
+      "nome": "Ariranhão",
+      "elementos": [
+        "pantano",
+        "agua"
+      ],
+      "raridade": "rara",
+      "hp": 160,
+      "atk": 87,
+      "def": 87,
+      "vel": 81,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "peso_kg": 84.0,
+      "altura_m": 1.64,
+      "descricao": "O terror dos jacarés.",
+      "inspiracao": "ariranha",
+      "anim": "anda"
+    },
+    "matinha": {
+      "nome": "Matinha",
+      "elementos": [
+        "pantano"
+      ],
+      "raridade": "comum",
+      "hp": 115,
+      "atk": 60,
+      "def": 59,
+      "vel": 51,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "matamatao",
+        "nivel": 24,
+        "pedra": "pantano",
+        "fragmentos": 50
+      },
+      "peso_kg": 7.8,
+      "altura_m": 0.49,
+      "descricao": "Parece uma folha caída.",
+      "inspiracao": "mata-mata",
+      "anim": "anda"
+    },
+    "matamatao": {
+      "nome": "Matamatão",
+      "elementos": [
+        "pantano"
+      ],
+      "raridade": "incomum",
+      "hp": 163,
+      "atk": 87,
+      "def": 90,
+      "vel": 75,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "peso_kg": 91.8,
+      "altura_m": 1.72,
+      "descricao": "Espera imóvel por dias.",
+      "inspiracao": "mata-mata",
+      "anim": "anda"
+    },
+    "piranim": {
+      "nome": "Piranim",
+      "elementos": [
+        "pantano",
+        "agua"
+      ],
+      "raridade": "comum",
+      "hp": 111,
+      "atk": 60,
+      "def": 60,
+      "vel": 54,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "piranhal",
+        "nivel": 24,
+        "pedra": "pantano",
+        "fragmentos": 50
+      },
+      "peso_kg": 8.4,
+      "altura_m": 0.51,
+      "descricao": "Sozinha é fofa; em bando, não.",
+      "inspiracao": "piranha",
+      "anim": "anda"
+    },
+    "piranhal": {
+      "nome": "Piranhal",
+      "elementos": [
+        "pantano",
+        "agua"
+      ],
+      "raridade": "incomum",
+      "hp": 163,
+      "atk": 84,
+      "def": 89,
+      "vel": 79,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "peso_kg": 93.6,
+      "altura_m": 1.73,
+      "descricao": "Some com um peixe inteiro num segundo.",
+      "inspiracao": "piranha",
+      "anim": "anda"
+    },
+    "urubinho": {
+      "nome": "Urubinho",
+      "elementos": [
+        "pantano",
+        "vento"
+      ],
+      "raridade": "comum",
+      "hp": 107,
+      "atk": 61,
+      "def": 55,
+      "vel": 62,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "evolucao": {
+        "para": "urubruma",
+        "nivel": 24,
+        "pedra": "pantano",
+        "fragmentos": 50
+      },
+      "peso_kg": 7.9,
+      "altura_m": 0.5,
+      "descricao": "Acha tudo que está perdido.",
+      "inspiracao": "urubu",
+      "anim": "voa"
+    },
+    "urubruma": {
+      "nome": "Urubruma",
+      "elementos": [
+        "pantano",
+        "vento"
+      ],
+      "raridade": "incomum",
+      "hp": 155,
+      "atk": 89,
+      "def": 79,
+      "vel": 92,
+      "golpes": [
+        "lama_toxica",
+        "mordida"
+      ],
+      "peso_kg": 86.8,
+      "altura_m": 1.67,
+      "descricao": "Voa em círculos sobre o pântano.",
+      "inspiracao": "urubu",
+      "anim": "voa"
+    },
+    "casquim": {
+      "nome": "Casquim",
+      "elementos": [
+        "agua"
+      ],
+      "raridade": "comum",
+      "hp": 102,
+      "atk": 54,
+      "def": 55,
+      "vel": 57,
+      "golpes": [
+        "jato_marinho",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "tartaroa",
+        "nivel": 16,
+        "pedra": "agua",
+        "fragmentos": 25
+      },
+      "peso_kg": 7.5,
+      "altura_m": 0.48,
+      "descricao": "Corre para o mar logo que nasce.",
+      "inspiracao": "tartaruga-marinha",
+      "anim": "nada"
+    },
+    "tartaroa": {
+      "nome": "Tartaroa",
+      "elementos": [
+        "agua"
+      ],
+      "raridade": "incomum",
+      "hp": 125,
+      "atk": 64,
+      "def": 72,
+      "vel": 75,
+      "golpes": [
+        "jato_marinho",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "tartalmirante",
+        "nivel": 32,
+        "pedra": "agua",
+        "fragmentos": 75
+      },
+      "peso_kg": 29.8,
+      "altura_m": 1.0,
+      "descricao": "Navega grandes correntes.",
+      "inspiracao": "tartaruga-marinha",
+      "anim": "nada"
+    },
+    "tartalmirante": {
+      "nome": "Tartalmirante",
+      "elementos": [
+        "agua"
+      ],
+      "raridade": "rara",
+      "hp": 151,
+      "atk": 87,
+      "def": 86,
+      "vel": 91,
+      "golpes": [
+        "jato_marinho",
+        "investida"
+      ],
+      "peso_kg": 92.7,
+      "altura_m": 1.73,
+      "descricao": "Comanda as tartarugas dos sete mares.",
+      "inspiracao": "tartaruga-marinha",
+      "anim": "nada"
+    },
+    "manatim": {
+      "nome": "Manatim",
+      "elementos": [
+        "agua"
+      ],
+      "raridade": "comum",
+      "hp": 109,
+      "atk": 54,
+      "def": 61,
+      "vel": 61,
+      "golpes": [
+        "jato_marinho",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "manatao",
+        "nivel": 24,
+        "pedra": "agua",
+        "fragmentos": 50
+      },
+      "peso_kg": 7.5,
+      "altura_m": 0.48,
+      "descricao": "Dorme boiando de barriga para cima.",
+      "inspiracao": "peixe-boi",
+      "anim": "nada"
+    },
+    "manatao": {
+      "nome": "Manatão",
+      "elementos": [
+        "agua"
+      ],
+      "raridade": "incomum",
+      "hp": 154,
+      "atk": 87,
+      "def": 85,
+      "vel": 89,
+      "golpes": [
+        "jato_marinho",
+        "investida"
+      ],
+      "peso_kg": 83.1,
+      "altura_m": 1.63,
+      "descricao": "Cura outros Místicos com cantos.",
+      "inspiracao": "peixe-boi",
+      "anim": "nada"
+    },
+    "polvinho": {
+      "nome": "Polvinho",
+      "elementos": [
+        "agua"
+      ],
+      "raridade": "comum",
+      "hp": 108,
+      "atk": 56,
+      "def": 61,
+      "vel": 60,
+      "golpes": [
+        "jato_marinho",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "polvarca",
+        "nivel": 24,
+        "pedra": "agua",
+        "fragmentos": 50
+      },
+      "peso_kg": 7.5,
+      "altura_m": 0.49,
+      "descricao": "Solta tinta quando se assusta.",
+      "inspiracao": "polvo",
+      "anim": "anda"
+    },
+    "polvarca": {
+      "nome": "Polvarca",
+      "elementos": [
+        "agua"
+      ],
+      "raridade": "incomum",
+      "hp": 156,
+      "atk": 82,
+      "def": 84,
+      "vel": 93,
+      "golpes": [
+        "jato_marinho",
+        "investida"
+      ],
+      "peso_kg": 95.9,
+      "altura_m": 1.75,
+      "descricao": "Coleciona tesouros de naufrágios.",
+      "inspiracao": "polvo",
+      "anim": "anda"
+    },
+    "ararinha": {
+      "nome": "Ararinha",
+      "elementos": [
+        "vento"
+      ],
+      "raridade": "comum",
+      "hp": 81,
+      "atk": 65,
+      "def": 42,
+      "vel": 80,
+      "golpes": [
+        "corrente_ofuscante",
+        "rasante"
+      ],
+      "evolucao": {
+        "para": "araraul",
+        "nivel": 16,
+        "pedra": "vento",
+        "fragmentos": 25
+      },
+      "peso_kg": 7.9,
+      "altura_m": 0.5,
+      "descricao": "Repete tudo que ouve.",
+      "inspiracao": "arara-azul",
+      "anim": "voa"
+    },
+    "araraul": {
+      "nome": "Araraul",
+      "elementos": [
+        "vento"
+      ],
+      "raridade": "incomum",
+      "hp": 101,
+      "atk": 84,
+      "def": 52,
+      "vel": 99,
+      "golpes": [
+        "corrente_ofuscante",
+        "rasante"
+      ],
+      "evolucao": {
+        "para": "arazulao",
+        "nivel": 32,
+        "pedra": "vento",
+        "fragmentos": 75
+      },
+      "peso_kg": 30.1,
+      "altura_m": 1.0,
+      "descricao": "Voa em pares para sempre.",
+      "inspiracao": "arara-azul",
+      "anim": "voa"
+    },
+    "arazulao": {
+      "nome": "Arazulão",
+      "elementos": [
+        "vento",
+        "floresta"
+      ],
+      "raridade": "rara",
+      "hp": 136,
+      "atk": 97,
+      "def": 68,
+      "vel": 114,
+      "golpes": [
+        "corrente_ofuscante",
+        "rasante"
+      ],
+      "peso_kg": 94.0,
+      "altura_m": 1.74,
+      "descricao": "Guarda os céus das florestas.",
+      "inspiracao": "arara-azul",
+      "anim": "voa"
+    },
+    "carcaraz": {
+      "nome": "Carcaraz",
+      "elementos": [
+        "vento"
+      ],
+      "raridade": "comum",
+      "hp": 86,
+      "atk": 68,
+      "def": 45,
+      "vel": 86,
+      "golpes": [
+        "corrente_ofuscante",
+        "rasante"
+      ],
+      "evolucao": {
+        "para": "carcarao",
+        "nivel": 24,
+        "pedra": "vento",
+        "fragmentos": 50
+      },
+      "peso_kg": 7.9,
+      "altura_m": 0.5,
+      "descricao": "Esperto: rouba comida de bichos maiores.",
+      "inspiracao": "carcará",
+      "anim": "anda"
+    },
+    "carcarao": {
+      "nome": "Carcarão",
+      "elementos": [
+        "vento"
+      ],
+      "raridade": "incomum",
+      "hp": 124,
+      "atk": 102,
+      "def": 62,
+      "vel": 127,
+      "golpes": [
+        "corrente_ofuscante",
+        "rasante"
+      ],
+      "peso_kg": 86.4,
+      "altura_m": 1.67,
+      "descricao": "Desce como uma flecha.",
+      "inspiracao": "carcará",
+      "anim": "anda"
+    },
+    "flocolpe": {
+      "nome": "Flocolpe",
+      "elementos": [
+        "neve"
+      ],
+      "raridade": "comum",
+      "hp": 94,
+      "atk": 60,
+      "def": 55,
+      "vel": 59,
+      "golpes": [
+        "sopro_gelido",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "nevulpe",
+        "nivel": 16,
+        "pedra": "neve",
+        "fragmentos": 25
+      },
+      "peso_kg": 7.5,
+      "altura_m": 0.48,
+      "descricao": "Some na neve quando fica parada.",
+      "inspiracao": "raposa-do-ártico",
+      "anim": "anda"
+    },
+    "nevulpe": {
+      "nome": "Nevulpe",
+      "elementos": [
+        "neve"
+      ],
+      "raridade": "incomum",
+      "hp": 122,
+      "atk": 72,
+      "def": 69,
+      "vel": 73,
+      "golpes": [
+        "sopro_gelido",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "glacivulpe",
+        "nivel": 32,
+        "pedra": "neve",
+        "fragmentos": 75
+      },
+      "peso_kg": 30.4,
+      "altura_m": 1.01,
+      "descricao": "Corre por cima da neve sem afundar.",
+      "inspiracao": "raposa-do-ártico",
+      "anim": "anda"
+    },
+    "glacivulpe": {
+      "nome": "Glacivulpe",
+      "elementos": [
+        "neve"
+      ],
+      "raridade": "rara",
+      "hp": 150,
+      "atk": 94,
+      "def": 84,
+      "vel": 87,
+      "golpes": [
+        "sopro_gelido",
+        "investida"
+      ],
+      "peso_kg": 90.0,
+      "altura_m": 1.7,
+      "descricao": "Dizem que nunca perdeu um duelo no inverno.",
+      "inspiracao": "raposa-do-ártico",
+      "anim": "anda"
+    },
+    "gelursinho": {
+      "nome": "Gelursinho",
+      "elementos": [
+        "neve"
+      ],
+      "raridade": "comum",
+      "hp": 102,
+      "atk": 62,
+      "def": 60,
+      "vel": 61,
+      "golpes": [
+        "sopro_gelido",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "ursoglacial",
+        "nivel": 24,
+        "pedra": "neve",
+        "fragmentos": 50
+      },
+      "peso_kg": 8.3,
+      "altura_m": 0.51,
+      "descricao": "Desliza de barriga no gelo.",
+      "inspiracao": "urso-polar",
+      "anim": "anda"
+    },
+    "ursoglacial": {
+      "nome": "Ursoglacial",
+      "elementos": [
+        "neve"
+      ],
+      "raridade": "incomum",
+      "hp": 150,
+      "atk": 92,
+      "def": 84,
+      "vel": 89,
+      "golpes": [
+        "sopro_gelido",
+        "investida"
+      ],
+      "peso_kg": 92.5,
+      "altura_m": 1.72,
+      "descricao": "Quebra icebergs com uma patada.",
+      "inspiracao": "urso-polar",
+      "anim": "anda"
+    },
+    "iaquito": {
+      "nome": "Iaquito",
+      "elementos": [
+        "neve"
+      ],
+      "raridade": "comum",
+      "hp": 104,
+      "atk": 61,
+      "def": 58,
+      "vel": 62,
+      "golpes": [
+        "sopro_gelido",
+        "investida"
+      ],
+      "evolucao": {
+        "para": "iaquemonte",
+        "nivel": 24,
+        "pedra": "neve",
+        "fragmentos": 50
+      },
+      "peso_kg": 7.6,
+      "altura_m": 0.49,
+      "descricao": "Aguenta qualquer nevasca.",
+      "inspiracao": "iaque",
+      "anim": "anda"
+    },
+    "iaquemonte": {
+      "nome": "Iaquemonte",
+      "elementos": [
+        "neve",
+        "pedra"
+      ],
+      "raridade": "incomum",
+      "hp": 153,
+      "atk": 90,
+      "def": 89,
+      "vel": 83,
+      "golpes": [
+        "sopro_gelido",
+        "investida"
+      ],
+      "peso_kg": 84.9,
+      "altura_m": 1.65,
+      "descricao": "Carrega viajantes pelas montanhas.",
+      "inspiracao": "iaque",
+      "anim": "anda"
     }
   },
   "golpes": {

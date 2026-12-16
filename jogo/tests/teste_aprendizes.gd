@@ -236,7 +236,7 @@ func _simular() -> void:
 	for com_reforco in [false, true]:
 		var v := 0
 		var cartas := 0
-		for i in 100:
+		for i in 300:
 			var r := RandomNumberGenerator.new()
 			r.seed = 900 + i
 			var nivel := r.randi_range(8, 25)
@@ -268,7 +268,7 @@ func _simular() -> void:
 			cartas += bs.cartas_reforco
 		res[com_reforco] = v
 		if com_reforco:
-			print("Vela, 100 batalhas: sem reforço %d%% · com aprendiz Iniciante %d%% (%.1f cartas do aprendiz por batalha)" % [res[false], v, cartas / 100.0])
+			print("Vela, 300 batalhas: sem reforço %d · com aprendiz Iniciante %d vitórias (%.1f cartas do aprendiz por batalha)" % [res[false], v, cartas / 300.0])
 	_checar(res[true] >= res[false], "o reforço ajuda")
 
 

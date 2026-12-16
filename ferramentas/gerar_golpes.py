@@ -36,7 +36,7 @@ ESTADO = {
 }
 # elemento afim (pode aprender por Pergaminho)
 AFIM = {"fogo": "pedra", "agua": "neve", "floresta": "pantano", "pedra": "fogo",
-        "vento": "agua", "neve": "agua", "pantano": "floresta"}
+        "vento": "agua", "neve": "agua", "pantano": "floresta", "eletrico": "vento"}
 
 # vaga -> (faixa, tipo, poder, mecânicas, nível em que a forma inicial aprende)
 VAGAS = {
@@ -128,6 +128,45 @@ METAL = {
 TEXTO_METAL = {"blindagem": "Placas de runa cobrem o corpo: DEF +50% por 3 turnos.",
                "sobrecarga": "Solta toda a energia de uma vez; recuo: você perde 30% do dano."}
 
+# Lote 2 (dono, 15/12): tipo Elétrico. Forte contra Água, Pântano, Floresta e Metal; fraco contra Fogo, Neve e Pedra.
+# (id: nome, faixa, tipo de animação, poder, mecânica, nível em que aprende, texto)
+ELETRICO = {
+    "faisca_rapida": ("Faísca Rápida", "basico", "corpo", 38, {"rapido": True, "choque": True}, 1,
+                      "Rápido: nunca erra e você age primeiro no turno seguinte."),
+    "choque_estatico": ("Choque Estático", "basico", "projetil", 45,
+                        {"estados": [{"id": "paralisia", "chance": 0.2, "turnos": 2, "valor": 0.0}], "choque": True}, 5,
+                        "20% de paralisia."),
+    "arco_voltaico": ("Arco Voltaico", "medio", "raio", 60,
+                      {"estados": [{"id": "paralisia", "chance": 0.3, "turnos": 2, "valor": 0.0}], "choque": True}, 11,
+                      "30% de paralisia."),
+    "carregar_bateria": ("Carregar Bateria", "medio", "buff", 0,
+                         {"buffs": [{"alvo": "si", "stat": "buff_atk", "valor": 0.4, "turnos": 3}],
+                          "efeito_proprio": [{"id": "carga_eletrica", "turnos": 2, "valor": 0.0}]}, 15,
+                         "Acumula carga: seu ATK +40% por 3 turnos."),
+    "corrente_em_cadeia": ("Corrente em Cadeia", "medio", "sequencia", 26, {"acertos": [2, 4], "choque": True}, 19,
+                           "Salta de um alvo para outro: acerta 2 a 4 vezes."),
+    "trovao_rachado": ("Trovão Rachado", "forte", "chuva", 100,
+                       {"estados": [{"id": "paralisia", "chance": 0.2, "turnos": 2, "valor": 0.0}],
+                        "bonus_se": {"encharcado": 1.5}, "precisao": 0.85, "choque": True}, 27,
+                       "Dano +50% em alvo Encharcado; 20% de paralisia; precisão 85%."),
+}
+# golpes exclusivos do trio de felinos errantes (fichas em docs/arte/especies-lote2.json)
+FELINOS = {
+    "garra_relampago": {"nome": "Garra do Relâmpago", "elemento": "eletrico", "poder": 80, "faixa": "assinatura",
+                        "tipo": "corpo", "rapido": True, "choque": True, "exclusivo": True, "dono": "tigrovolt",
+                        "estados": [{"id": "paralisia", "chance": 0.3, "turnos": 2, "valor": 0.0}],
+                        "texto": "Sempre age primeiro; 30% de paralisia."},
+    "rugido_solar": {"nome": "Rugido Solar", "elemento": "fogo", "poder": 75, "faixa": "assinatura", "tipo": "area",
+                     "area": True, "exclusivo": True, "dono": "solionte", "recarga": 2,
+                     "buff": {"alvo": "inimigo", "stat": "debuff_def", "valor": 0.25, "turnos": 2},
+                     "texto": "Atinge todos os inimigos e baixa a DEF deles em 25% por 2 turnos."},
+    "bote_da_nevoa": {"nome": "Bote da Névoa", "elemento": "pantano", "poder": 110, "faixa": "assinatura",
+                      "tipo": "carga", "carga": 1, "exclusivo": True, "dono": "nevoanter",
+                      "efeito_proprio": [{"id": "invisivel", "turnos": 1, "valor": 1.0}],
+                      "estados": [{"id": "veneno", "chance": 0.5, "turnos": 3, "valor": 0.06}],
+                      "texto": "Some na névoa por 1 turno (não pode ser atingida) e volta com um bote; 50% de veneno."},
+}
+
 NOME_ESTADO = {"queimadura": "queimar", "cego": "cegar", "veneno": "envenenar", "atordoado": "atordoar", "congelado": "congelar"}
 NOME_STAT = {"debuff_def": "DEF do alvo", "debuff_atk": "ATK do alvo", "buff_atk": "seu ATK", "buff_def": "sua DEF"}
 NOME_TIPO = {"projetil": "projétil", "raio": "raio contínuo", "corpo": "corpo a corpo", "area": "área no chão",
@@ -191,6 +230,13 @@ def main():
         g.update(json.loads(json.dumps(mec)))
         g["texto"] = TEXTO_METAL.get(gid) or texto(g)
         golpes[gid] = g
+    for gid, (nome, faixa, tipo, poder, mec, _nv, txt) in ELETRICO.items():
+        g = {"nome": nome, "elemento": "eletrico", "poder": poder, "faixa": faixa, "tipo": tipo}
+        g.update(json.loads(json.dumps(mec)))
+        g["texto"] = txt
+        golpes[gid] = g
+    for gid, g in FELINOS.items():
+        golpes[gid] = json.loads(json.dumps(g))
     for gid, (nome, faixa, tipo, poder, mec, _nv) in NEUTROS.items():
         g = {"nome": nome, "elemento": "neutro", "poder": poder, "faixa": faixa, "tipo": tipo}
         g.update(mec)
@@ -214,6 +260,9 @@ def main():
         if els and els[0] == "metal":  # autômatos: os 6 golpes de Metal
             for gid, (*_r, nv) in METAL.items():
                 lista.setdefault(gid, max(1, nv - adianta))
+        elif els and els[0] == "eletrico":  # Elétrico: os 6 golpes do tipo
+            for gid, (*_r, nv, _t) in ELETRICO.items():
+                lista.setdefault(gid, max(1, nv - adianta))
         elif els:
             for vaga, (_f, _t, _p, _m, nv) in VAGAS.items():
                 gid = NOMES[els[0]][vaga][0]
@@ -227,6 +276,9 @@ def main():
             for vaga, extra in (("B2", 4), ("M1", 8), ("M3", 10), ("M5", 12), ("F1", 10)):
                 gid = NOMES[els[1]][vaga][0]
                 lista.setdefault(gid, max(1, VAGAS[vaga][4] + extra - adianta))
+        if len(els) > 1 and els[1] == "eletrico":  # Elétrico como 2º elemento
+            for gid, extra in (("choque_estatico", 4), ("arco_voltaico", 8), ("trovao_rachado", 10)):
+                lista.setdefault(gid, max(1, ELETRICO[gid][5] + extra - adianta))
         for gid in ("golpe_duplo", "contragolpe", "colisao_total"):
             lista.setdefault(gid, max(1, NEUTROS[gid][5] - adianta))
         aprende[k] = sorted([[nv, g] for g, nv in lista.items()], key=lambda x: (x[0], x[1]))

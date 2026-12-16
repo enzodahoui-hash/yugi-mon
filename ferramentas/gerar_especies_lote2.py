@@ -159,7 +159,7 @@ LINHAS_COMUNS = [
          "massive fists like boulders, a cracked stone cape on the back, unstoppable stance", "Um só passo dele faz o chão tremer."),
     ]),
     ("pangolim", "pangolin", "pedra", [
-        ("pangolito", "Pangolito", ["pedra"], "comum",
+        ("pangolinho", "Pangolinho", ["pedra"], "comum",
          "a small pangolin with overlapping round stone scales, a long nose, curling into a half ball shyly", "Vira uma bola de pedra quando tem medo."),
         ("pangolasca", "Pangolasca", ["pedra"], "incomum",
          "a big armored pangolin with sharp stone-plate scales like roof tiles, a heavy tail like a club, big digging claws", "Rola morro abaixo como uma rocha."),

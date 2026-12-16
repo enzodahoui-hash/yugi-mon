@@ -105,6 +105,11 @@ func _simular(deck_sim: Array, rotulo: String, variados := false) -> void:
 					for gi in a.golpes.size():
 						if not b.golpe_usavel(a, a.golpes[gi], ini):
 							continue
+						if int(Dados.golpes[a.golpes[gi]].poder) <= 0 and melhor >= 0:
+							continue  # prefere golpe de dano (só escudo vira empate infinito)
+						if melhor >= 0 and int(Dados.golpes[a.golpes[melhor]].poder) <= 0 and int(Dados.golpes[a.golpes[gi]].poder) > 0:
+							melhor = gi
+							continue
 						if melhor < 0 or Dados.multiplicador(Dados.golpes[a.golpes[gi]].elemento, ini.elementos) > Dados.multiplicador(Dados.golpes[a.golpes[melhor]].elemento, ini.elementos):
 							melhor = gi
 					melhor = maxi(melhor, 0)

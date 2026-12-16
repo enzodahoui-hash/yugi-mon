@@ -609,17 +609,22 @@
  "especies_selvagens": [
   "basaltor",
   "brasalim",
-  "brasoberano",
   "brocalim",
+  "capriforte",
+  "caprito",
+  "caprocha",
   "corujito",
   "cronocasco",
   "escarabrilho",
   "escavatoupa",
   "fagulpe",
+  "flocolpe",
   "fumarel",
   "gelino",
+  "gelursinho",
   "granitor",
   "guarafagulha",
+  "iaquito",
   "infinarco",
   "jabutanha",
   "jabutita",
@@ -628,7 +633,12 @@
   "lumefogo",
   "monturrak",
   "morselido",
+  "pangolasca",
+  "pangolinho",
   "ramagal",
+  "rinomonte",
+  "rinorrocha",
+  "rinotita",
   "rubrinho",
   "tamandureza",
   "tamanduri",
@@ -681,9 +691,13 @@
     "brasalim",
     "jabutito",
     "jabutanha",
+    "rinorrocha",
+    "rinomonte",
+    "caprito",
     "escarabrilho",
     "lumefogo",
-    "gelino"
+    "flocolpe",
+    "lebrisco"
    ]
   },
   {
@@ -700,10 +714,12 @@
     "ramagal",
     "tamanduri",
     "tamandureza",
+    "pangolinho",
     "jabutito",
+    "rinorrocha",
     "fagulpe",
     "rubrinho",
-    "lebrisco",
+    "morselido",
     "brocalim"
    ]
   },
@@ -720,10 +736,13 @@
     "basaltor",
     "gelino",
     "escarabrilho",
+    "caprito",
+    "caprocha",
+    "pangolinho",
     "tamanduri",
     "fumarel",
     "tatuzim",
-    "morselido",
+    "gelursinho",
     "brocalim"
    ]
   },
@@ -736,17 +755,17 @@
     59
    ],
    "especies": [
-    "basaltor",
     "monturrak",
-    "brasoberano",
     "jabutita",
     "tamandurocha",
     "cronocasco",
     "infinarco",
-    "jabutanha",
-    "tamandureza",
+    "rinotita",
+    "pangolasca",
+    "capriforte",
     "guarafagulha",
     "corujito",
+    "iaquito",
     "escavatoupa"
    ]
   }

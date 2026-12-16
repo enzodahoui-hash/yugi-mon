@@ -338,19 +338,19 @@ Creature design: Rinotitã, a STONE and METAL type creature inspired by the real
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
-### Pangolito (Pedra)
+### Pangolinho (Pedra)
 
-Inspirado em: pangolim. Linha comum nova. Linha: Pangolito → Pangolasca. Vira uma bola de pedra quando tem medo.
+Inspirado em: pangolim. Linha comum nova. Linha: Pangolinho → Pangolasca. Vira uma bola de pedra quando tem medo.
 
 ```
-Creature design: Pangolito, a STONE type creature inspired by the real pangolin. Appearance: a small pangolin with overlapping round stone scales, a long nose, curling into a half ball shyly. This is stage 1 of 2 of an evolution line (the youngest, smallest, cutest form).
+Creature design: Pangolinho, a STONE type creature inspired by the real pangolin. Appearance: a small pangolin with overlapping round stone scales, a long nose, curling into a half ball shyly. This is stage 1 of 2 of an evolution line (the youngest, smallest, cutest form).
 
 Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, never pure black), limited palette of 12-16 colors, big simple readable shapes (fur, feathers, scales and leaves as a few large tufts or plates, never strand by strand), big expressive eyes with one white highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects only attached to the body and simple (2-3 shapes max), no loose particles. Composition: square 1:1 image, full body, centered, filling about 80% of the image, 3/4 view turned slightly to the LEFT, feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly or watercolor look, cinematic lighting, strong glow or bloom, blur, tiny noisy details. Must be an ORIGINAL design: do not resemble any existing creature from any game, anime or franchise.
 ```
 
 ### Pangolasca (Pedra)
 
-Inspirado em: pangolim. Linha comum nova. Linha: Pangolito → Pangolasca. Rola morro abaixo como uma rocha. Anexe a imagem do Pangolito.
+Inspirado em: pangolim. Linha comum nova. Linha: Pangolinho → Pangolasca. Rola morro abaixo como uma rocha. Anexe a imagem do Pangolinho.
 
 ```
 Creature design: Pangolasca, a STONE type creature inspired by the real pangolin. Appearance: a big armored pangolin with sharp stone-plate scales like roof tiles, a heavy tail like a club, big digging claws. This is stage 2 of 2 of an evolution line: use the ATTACHED image as the previous stage and keep the same colors, markings and face features, but bigger, stronger and a little more elaborate, at the same level of detail.

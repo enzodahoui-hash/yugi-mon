@@ -579,12 +579,15 @@
   ";": "objeto: rocha_vulcanica"
  },
  "especies_selvagens": [
+  "ararinha",
   "asavulpe",
   "boitarel",
   "brasalim",
   "brasarion",
   "brasoberano",
   "caldeirim",
+  "caprito",
+  "carcaraz",
   "colibrisa",
   "escarabrilho",
   "fagulpe",
@@ -600,8 +603,10 @@
   "locomotouro",
   "lumefogo",
   "morceguim",
+  "pangolinho",
   "planarisco",
   "ramagal",
+  "rinorrocha",
   "rubrinho",
   "rubroclavo",
   "rubrossauro",
@@ -657,8 +662,10 @@
     "tatubrasa",
     "fagulpe",
     "lumefogo",
-    "escarabrilho",
-    "colibrisa"
+    "caprito",
+    "pangolinho",
+    "carcaraz",
+    "ventrilho"
    ]
   },
   {
@@ -672,7 +679,6 @@
    "especies": [
     "brasalim",
     "ramagal",
-    "ventrilho",
     "guarafagulha",
     "guarachama",
     "rubrinho",
@@ -680,8 +686,9 @@
     "fagulpe",
     "fumarel",
     "tatuzim",
-    "morceguim",
-    "caldeirim"
+    "escarabrilho",
+    "rinorrocha",
+    "colibrisa"
    ]
   },
   {
@@ -699,8 +706,9 @@
     "lumefogo",
     "guarafagulha",
     "rubrinho",
-    "jabutito",
-    "planarisco",
+    "granitor",
+    "tamanduri",
+    "morceguim",
     "caldeirim"
    ]
   },
@@ -713,7 +721,6 @@
     59
    ],
    "especies": [
-    "brasarion",
     "brasoberano",
     "fornatatu",
     "guarabraseiro",
@@ -721,8 +728,9 @@
     "rubroclavo",
     "jaguaraz",
     "boitarel",
-    "guarachama",
-    "tamanduri",
+    "jabutito",
+    "ararinha",
+    "planarisco",
     "locomotouro",
     "forjarca"
    ]

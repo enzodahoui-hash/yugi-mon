@@ -502,8 +502,8 @@
     "rinotita"
    ]
   },
-  "pangolito": {
-   "nome": "Pangolito",
+  "pangolinho": {
+   "nome": "Pangolinho",
    "elementos": [
     "pedra"
    ],
@@ -512,7 +512,7 @@
    "descricao": "Vira uma bola de pedra quando tem medo.",
    "estagio": 1,
    "linha": [
-    "pangolito",
+    "pangolinho",
     "pangolasca"
    ],
    "evolui_para": "pangolasca"
@@ -527,7 +527,7 @@
    "descricao": "Rola morro abaixo como uma rocha.",
    "estagio": 2,
    "linha": [
-    "pangolito",
+    "pangolinho",
     "pangolasca"
    ]
   },

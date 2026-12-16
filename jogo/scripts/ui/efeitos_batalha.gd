@@ -361,6 +361,7 @@ static func cores(el: String) -> Array:
 		"pantano": [Color("#d8f0a0"), Color("#7a9a3f"), Color("#4a3a22")],
 		"vento": [Color("#ffffff"), Color("#c8f0e6"), Color("#7fbfb0")],
 		"pedra": [Color("#efe0c4"), Color("#a08a6a"), Color("#5a4a3a")],
+		"eletrico": [Color("#fffbd0"), Color("#ffe03a"), Color("#3a8fe0")],
 	}
 	if tab.has(el):
 		return tab[el]

@@ -138,7 +138,7 @@ func _initialize() -> void:
 	await _print("bestiario_dragoes")
 	tela.mudar_filtro("lendaria")
 	tela.mostrar("grimorix")
-	_checar(tela.ids_filtrados().size() == 18, "17 lendárias (13 + 3 de Metal + Teiarca) + supremo (%d)" % tela.ids_filtrados().size())
+	_checar(tela.ids_filtrados().size() == 21, "20 lendárias (13 + 3 de Metal + Teiarca + 3 felinos) + supremo (%d)" % tela.ids_filtrados().size())
 	await _print("bestiario_lendarias")
 	tela.mudar_filtro("fogo")
 	tela.mostrar("lumefogo")

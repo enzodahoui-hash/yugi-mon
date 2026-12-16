@@ -35,16 +35,62 @@ static func textura(caminho: String, tom: int) -> Texture2D:
 	if masc.is_compressed():
 		masc.decompress()
 	img.convert(Image.FORMAT_RGBA8)
+	if masc.get_size() != img.get_size():
+		masc.resize(img.get_width(), img.get_height(), Image.INTERPOLATE_NEAREST)
 	var alvo: Color = TONS[tom]
-	for y in img.get_height():
-		for x in img.get_width():
-			var k := masc.get_pixel(x, y).r
-			if k <= 0.0:
+	var w := img.get_width()
+	var h := img.get_height()
+	# A máscara da ferramenta tem furos e bordas soltas (davam pontinhos claros na pele escura).
+	# 1) máscara dilatada (3 px na arte grande, 1 px no mapa) + cor de pele de verdade;
+	# 2) borda: pixel quente vizinho de pele também escurece, um pouco menos.
+	var raio := 3 if w > 150 else 1
+	var perto := PackedByteArray()
+	perto.resize(w * h)
+	for y in h:
+		for x in w:
+			if masc.get_pixel(x, y).r <= 0.0:
 				continue
-			var c := img.get_pixel(x, y)
-			var f := maxf(c.r, maxf(c.g, c.b)) / BRILHO_REF
-			var nova := Color(minf(alvo.r * f, 1.0), minf(alvo.g * f, 1.0), minf(alvo.b * f, 1.0), c.a)
-			img.set_pixel(x, y, c.lerp(nova, k))
+			for yy in range(maxi(0, y - raio), mini(h, y + raio + 1)):
+				for xx in range(maxi(0, x - raio), mini(w, x + raio + 1)):
+					perto[yy * w + xx] = 1
+	var pele := PackedByteArray()
+	pele.resize(w * h)
+	var orig := img.duplicate() as Image
+	for y in h:
+		for x in w:
+			if perto[y * w + x] == 0:
+				continue
+			var c := orig.get_pixel(x, y)
+			if c.a > 0.16 and _cor_de_pele(c):
+				pele[y * w + x] = 1
+				img.set_pixel(x, y, _tingir(c, alvo, 1.0))
+	for y in h:
+		for x in w:
+			if pele[y * w + x] == 1:
+				continue
+			var c := orig.get_pixel(x, y)
+			if c.a <= 0.16 or c.r < 0.35 or not (c.r >= c.g and c.g >= c.b):
+				continue
+			var viz := 0
+			for yy in range(maxi(0, y - 1), mini(h, y + 2)):
+				for xx in range(maxi(0, x - 1), mini(w, x + 2)):
+					viz += pele[yy * w + xx]
+			if viz >= 2:
+				img.set_pixel(x, y, _tingir(c, alvo, 0.8))
 	var tex := ImageTexture.create_from_image(img)
 	_cache[chave] = tex
 	return tex
+
+
+static func _cor_de_pele(c: Color) -> bool:
+	if c.r < 0.55:
+		return false
+	var gr := c.g / c.r
+	var br := c.b / c.r
+	return gr >= 0.62 and gr <= 0.95 and br >= 0.45 and br <= 0.90 and gr - br > 0.04
+
+
+static func _tingir(c: Color, alvo: Color, k: float) -> Color:
+	var f := maxf(c.r, maxf(c.g, c.b)) / BRILHO_REF
+	var nova := Color(minf(alvo.r * f, 1.0), minf(alvo.g * f, 1.0), minf(alvo.b * f, 1.0), c.a)
+	return c.lerp(nova, k)

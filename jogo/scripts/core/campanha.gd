@@ -79,6 +79,16 @@ static func _peso(id: String, pesos: Dictionary, nivel_jogador: int) -> float:
 	return p * (float(pe[est]) if est < pe.size() else 1.0)
 
 
+## Feras errantes (espécies com "errante": true) que o mago já pode encontrar.
+static func errantes(nivel_jogador: int) -> Array:
+	var r: Array = []
+	for id in Dados.especies:
+		var e: Dictionary = Dados.especies[id]
+		if e.get("errante", false) and nivel_jogador >= int(e.get("nivel_minimo_jogador", 0)):
+			r.append(id)
+	return r
+
+
 ## Dragões que podem aparecer em qualquer reino: as primeiras formas (as lendárias só no nível 50+).
 static func dragoes_selvagens() -> Array:
 	if int(_cache_listas.get("dragoes_selvagens_n", -1)) == Dados.especies.size():
@@ -141,6 +151,12 @@ static func lutadores_arena() -> Array:
 ## do elemento do reino pesando ×3. Lutadores: chance_lutador (zero desde a Maratona 2: são das escolas).
 static func sortear_encontro(especies_area: Array, nivel_jogador: int, percepcao: int, rng: RandomNumberGenerator, area_lutadores := false, elemento_reino := "") -> String:
 	var enc: Dictionary = Dados.progressao.encontros
+	# Lote 2: feras errantes (trio de felinos) em qualquer reino, a partir do nível mínimo delas.
+	var ce := float(enc.get("chance_errante", 0.004))
+	if ce > 0.0 and rng.randf() < ce:
+		var err := errantes(nivel_jogador)
+		if not err.is_empty():
+			return err[rng.randi_range(0, err.size() - 1)]
 	for par in [["chance_dragao", dragoes_selvagens()], ["chance_inseto", insetos_selvagens()], ["chance_automato", automatos_selvagens()]]:
 		var chance := float(enc.get(par[0], 0.0))
 		if chance > 0.0 and rng.randf() < chance and not (par[1] as Array).is_empty():
