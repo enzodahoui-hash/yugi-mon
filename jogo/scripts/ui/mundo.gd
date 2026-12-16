@@ -725,8 +725,12 @@ func _toast(texto: String, cor := Tema.TEXTO) -> void:
 	l.custom_minimum_size = Vector2(370, 0)
 	p.add_child(l)
 	toasts.add_child(p)
+	# remove_child antes do queue_free: o queue_free só apaga no fim do quadro, e a contagem
+	# não caía nunca (laço infinito que congelava o jogo com 6 avisos ao mesmo tempo, p.ex. no totem)
 	while toasts.get_child_count() > 5:
-		toasts.get_child(0).queue_free()
+		var velho := toasts.get_child(0)
+		toasts.remove_child(velho)
+		velho.queue_free()
 	var tw := create_tween()
 	tw.tween_interval(3.5)
 	tw.tween_property(p, "modulate:a", 0.0, 0.6)

@@ -17,6 +17,11 @@ func _initialize() -> void:
 	cena.entrada_real = false  # ignora teclado e mouse reais durante o teste
 	root.add_child(cena)
 	for i in 30: await process_frame
+	# muitos avisos no mesmo quadro (ex.: girar o totem) não podem congelar o jogo: ficam no máximo 5
+	for i in 9:
+		cena._toast("aviso %d" % i)
+	assert(cena.toasts.get_child_count() == 5, "no máximo 5 avisos na tela")
+	for i in 5: await process_frame
 	await _print("mundo_ozne")
 	# segunda fala: o protagonista responde, com retrato e tom de pele
 	cena._avancou.emit()
