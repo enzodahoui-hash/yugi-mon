@@ -35,6 +35,21 @@ func _initialize() -> void:
 	_checar(tg[0].hp >= 1, "batalha guiada nunca derruba o Místico do jogador")
 	_checar(bg.chance_captura("cobre") == 1.0, "captura guiada é garantida")
 
+	# selvagem amigável: nenhum golpe do inimigo tira mais de 1/3 da vida (precisa de 3 golpes)
+	var ta: Array[Mistico] = [Mistico.criar(ids_g[0], 10, rg)]
+	var bruto := Mistico.criar(ids_g[1], 40, rg)
+	var ba := Batalha.new(ta, bruto, ["furia_arcana"], 2)
+	ba.amigavel = true
+	ba.comecar()
+	var maior_golpe := 0
+	for k in 3:
+		if ba.estado != Batalha.Estado.AGUARDANDO_JOGADOR:
+			break
+		var antes := ta[0].hp
+		ba.jogador_golpe(0)
+		maior_golpe = maxi(maior_golpe, antes - ta[0].hp)
+	_checar(maior_golpe <= ceili(ta[0].hp_max * Batalha.TETO_DANO_AMIGAVEL), "selvagem amigável: golpe tira no máximo 1/3 (%d de %d)" % [maior_golpe, ta[0].hp_max])
+
 	_testar_cartas_novas()
 	var basico: Array = Dados.config_cartas.deck_inicial_teste
 	var forte_deck: Array = basico.duplicate()

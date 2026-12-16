@@ -132,6 +132,8 @@ func _initialize() -> void:
 	_checar(String(jj.missoes.jornada_fogo_1.estado) == "ativa", "visitar outro reino não conta")
 	Missoes.registrar(jj, "visitar_reino", 1, ["fogo"])
 	_checar(String(jj.missoes.jornada_fogo_1.estado) == "concluida" and jj.inventario.aco_negro > aco0, "chegar ao reino entrega sozinha")
+	_checar(jj.missoes.has("jornada_fogo_escola") and not jj.missoes.has("jornada_fogo_2"), "depois de chegar, vai à escola")
+	Missoes.registrar(jj, "visitar_escola", 1, ["fogo"])
 	_checar(jj.missoes.has("jornada_fogo_2"), "liga a próxima etapa")
 	for i in 3:
 		Missoes.registrar(jj, "capturar", 1, ["fogo"])

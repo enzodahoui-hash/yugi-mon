@@ -18,6 +18,7 @@ var time_inicial: Array[Mistico] = []
 var inimigo_inicial: Mistico
 var local := "Bosque"
 var guiada := false  # primeira batalha do jogo, com dicas na tela
+var amigavel := false  # selvagem comum: golpe do inimigo tira no máximo 1/3 da vida
 var _circ := {}  # círculos rúnicos do chão ("ini" e "jog")
 var dica_guiada: PanelContainer
 var dica_guiada_lbl: Label
@@ -544,6 +545,7 @@ func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
 	tela.show()
 	var deck: Array = jogador.deck if jogador else Dados.config_cartas.deck_inicial_teste
 	batalha = Batalha.new(t, ini, deck)
+	batalha.amigavel = amigavel
 	if guiada:
 		batalha.guiada = true
 		# a primeira carta é a Fúria Arcana, para ensinar a usar carta logo no 1º turno

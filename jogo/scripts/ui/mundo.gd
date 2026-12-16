@@ -146,6 +146,8 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 	Rastreio.registrar_visita(jogador, mapa.id, int(Time.get_unix_time_from_system()))
 	if mapa.id.begins_with("reino_") and mapa.id != "reino_inicial":
 		Missoes.registrar(jogador, "visitar_reino", 1, [mapa.id.trim_prefix("reino_")])
+	if mapa.id.begins_with("int_escola_") and mapa.id.ends_with("_saguao"):
+		Missoes.registrar(jogador, "visitar_escola", 1, [mapa.id.trim_prefix("int_escola_").trim_suffix("_saguao")])
 	if na_chegada and mapa.chegada != Vector2i(-1, -1):
 		onde = mapa.chegada
 	if not mapa.passavel(onde):
@@ -763,6 +765,13 @@ func _alvos_missao(id: String) -> Dictionary:
 	if obj.has("elemento") and Missoes.def(id).has("reino") and mapa.id != "reino_" + String(obj.elemento):
 		return {"celulas": mapa.encontrar("X"), "interagir": true, "onde": "o Portão dos Reinos (destino: %s)" % Dados.reinos.reinos[obj.elemento].nome}
 	match String(obj.tipo):
+		"visitar_escola":
+			var portas_escola: Array[Vector2i] = []
+			for k in mapa.portas:
+				if String(mapa.portas[k].get("mapa", "")) == "int_escola_%s_saguao" % obj.elemento:
+					var xy: PackedStringArray = String(k).split(",")
+					portas_escola.append(Vector2i(int(xy[0]), int(xy[1])))
+			return {"celulas": portas_escola, "interagir": false, "onde": "a porta da escola"}
 		"capturar", "vencer", "nivel_mago":
 			return {"celulas": mapa.encontrar("\""), "interagir": false, "onde": "a grama alta"}
 		"minerar_batidas":
@@ -1631,6 +1640,7 @@ func _encontro(forcar_especie := "") -> void:
 	cena.inimigo_inicial = ini
 	cena.local = _zona_atual
 	cena.guiada = guiada
+	cena.amigavel = true
 	camada_modal.add_child(cena)
 	flash.queue_free()
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP

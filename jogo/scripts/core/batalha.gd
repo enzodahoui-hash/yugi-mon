@@ -43,6 +43,10 @@ var _novo_turno_pendente := false
 ## Batalha guiada (a primeira do jogo): o jogador sempre age primeiro, o inimigo nunca derruba
 ## o Místico do jogador e a captura é garantida. Só vale para esta batalha; as regras normais não mudam.
 var guiada := false
+## Batalha selvagem comum: um golpe do inimigo tira no máximo 1/3 da vida de um Místico do jogador
+## (pedido do dono: dois golpes não podem derrubar ninguém). Raids, ginásios e chefes não usam.
+var amigavel := false
+const TETO_DANO_AMIGAVEL := 0.34
 ## Último golpe aplicado (só para a tela escolher a animação; não muda regra nenhuma).
 var ultimo_golpe: Dictionary = {}
 ## Quem bateu e quem apanhou no último golpe (a tela estratégica usa para achar as criaturas).
@@ -763,6 +767,8 @@ func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: boo
 	elif _aguenta_firme(alvo, dano):
 		dano = alvo.hp - 1
 		_emitir("%s aguentou firme com 1 HP!" % alvo.nome, "info")
+	if amigavel and not _eh_ini(alvo):
+		dano = mini(dano, ceili(alvo.hp_max * TETO_DANO_AMIGAVEL))
 	alvo.hp = maxi(0, alvo.hp - dano)
 	if not _eh_ini(atac) and not g.get("supremo", false):  # M7: diário do companheiro (golpe mais usado, maior dano)
 		var gs: Dictionary = atac.estatisticas.get("golpes", {})

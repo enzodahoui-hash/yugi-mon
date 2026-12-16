@@ -19,7 +19,8 @@ static func garantir() -> void:
 ## Avisos de missões da Jornada entregues sozinhas (a tela mostra e limpa).
 static var avisos: Array = []
 
-const ETAPAS_JORNADA := 3
+## Ordem das etapas de cada reino: chegar, conhecer a escola, capturar, vencer.
+const ETAPAS_JORNADA := ["1", "escola", "2", "3"]
 
 
 ## Jornada dos Reinos: para cada reino, 3 missões que se entregam sozinhas
@@ -51,6 +52,12 @@ static func _gerar_jornada() -> Dictionary:
 			"objetivo": {"tipo": "vencer", "quantidade": 5, "elemento": tema},
 			"recompensa": {"aco_negro": 400, "essencia_arcana": 10, "xp_mago": 250,
 				"itens": {"selo_ouro": 1, "cristal_reaprender": 1, "carta_aleatoria": 1, "reviver": 2}}})
+		var me := base.duplicate()
+		var escola: String = String(Interiores.escola(tema).get("nome", "Escola de " + el))
+		me.merge({"titulo": "Matrícula: " + escola, "texto": "Entre na %s, em %s, e conheça o saguão." % [escola, nome],
+			"objetivo": {"tipo": "visitar_escola", "quantidade": 1, "elemento": tema},
+			"recompensa": {"aco_negro": 200, "essencia_arcana": 5, "xp_mago": 150, "itens": {"cristal_reaprender": 1, "pocao": 2}}})
+		r["jornada_%s_escola" % tema] = me
 		r["jornada_%s_1" % tema] = m1
 		r["jornada_%s_2" % tema] = m2
 		r["jornada_%s_3" % tema] = m3
@@ -67,8 +74,8 @@ static func atualizar_jornada(j: Jogador) -> void:
 			return  # já tem uma em andamento
 	var ordem: Array = Campanha.ordem_reinos(j.elemento_inicial) if Dados.reinos.nemesis.has(j.elemento_inicial) else Dados.reinos.reinos.keys()
 	for tema in ordem:
-		for n in range(1, ETAPAS_JORNADA + 1):
-			var id := "jornada_%s_%d" % [tema, n]
+		for n in ETAPAS_JORNADA:
+			var id := "jornada_%s_%s" % [tema, n]
 			if not j.missoes.has(id):
 				iniciar(j, id)
 				return
