@@ -5,6 +5,7 @@ gênero, no mesmo formato da folha do protagonista (3x3 quadros), para trocar s�
 
 Gera docs/arte/trajes.html. Rodar: python ferramentas/gerar_trajes_doc.py
 """
+import json
 import os
 import sys
 
@@ -121,6 +122,17 @@ def main():
                 .replace("Novas espécies e personagens para o Flow e o Gemini", "Trajes do protagonista: básicos e loja")
                 .replace("pedidos-gemini-feitos", "pedidos-trajes-feitos"))
     open(os.path.join(g.SAIDA, "trajes.html"), "w", encoding="utf-8").write(html)
+    # catálogo para o jogo (jogo/data/trajes.json): nome, categoria e preço em Aço Negro
+    # (0 = grátis no menu de criação; -1 = só recompensa de raid)
+    cat = {"_comentario": "GERADO por ferramentas/gerar_trajes_doc.py. preco em Aço Negro: 0 = grátis na criação, "
+           "-1 = recompensa de raid. A arte fica em arte/mapa/traje_<id>_<menino|menina>.png; sem arte: 'Em breve'.",
+           "categorias": {k: v[0] for k, v in TRAJES.items()}, "trajes": {}}
+    for cat_id, (_nome, _cor, lista) in TRAJES.items():
+        for id_, nome, preco, _roupa, _paleta in lista:
+            cat["trajes"][id_] = {"nome": nome, "categoria": cat_id, "preco": preco}
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    open(os.path.join(raiz, "jogo", "data", "trajes.json"), "w", encoding="utf-8", newline="\n").write(
+        json.dumps(cat, ensure_ascii=False, indent=1) + "\n")
     print(sum(len(s[4]) for s in secoes), "pedidos")
 
 

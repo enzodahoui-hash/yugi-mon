@@ -21,6 +21,8 @@ var _confirmar: Button
 var _tela_criacao: Control
 var _genero := "menino"
 var _tom := 0
+var _traje := "aprendiz"
+var _botoes_traje := {}
 var _prev_ref: TextureRect
 var _prev_retrato: TextureRect
 var _prev_mapa: Control
@@ -274,7 +276,23 @@ func _montar_criacao() -> void:
 		ht.add_child(b)
 		_botoes_tom.append(b)
 
-	var dica := Tema.label("Você cresce com o nível: aos 15 vira adolescente, aos 30 se forma na Academia e aos 50 é um mestre.", 15, Tema.TEXTO_SUAVE)
+	# roupa inicial: os trajes básicos (grátis); os outros ficam na loja de trajes do jogo
+	lado.add_child(Tema.label("Roupa (mais trajes na loja do jogo)", 18, Tema.TEXTO_SUAVE))
+	var hr := HBoxContainer.new()
+	hr.add_theme_constant_override("separation", 6)
+	lado.add_child(hr)
+	for tid in Dados.trajes:
+		if int(Dados.trajes[tid].preco) != 0:
+			continue
+		var curto: String = {"aprendiz": "Aprendiz", "viajante": "Viajante", "capuz": "Capuz", "explorador": "Explorador", "campones": "Vilarejo"}.get(tid, String(Dados.trajes[tid].nome))
+		var b := Tema.botao(curto, _escolher_traje.bind(tid))
+		b.custom_minimum_size = Vector2(85, 44)
+		b.add_theme_font_size_override("font_size", 14)
+		b.tooltip_text = String(Dados.trajes[tid].nome)
+		hr.add_child(b)
+		_botoes_traje[tid] = b
+
+	var dica := Tema.label("Você cresce com o nível: aos 15 vira adolescente, aos 30 se forma e aos 50 é um mestre.", 15, Tema.TEXTO_SUAVE)
 	dica.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dica.custom_minimum_size = Vector2(450, 0)
 	lado.add_child(dica)
@@ -288,6 +306,22 @@ func _montar_criacao() -> void:
 	_escolher_tom(0)
 
 
+func _escolher_traje(t: String) -> void:
+	_traje = t
+	_pintar_trajes()
+	_atualizar_previa()
+
+
+func _pintar_trajes() -> void:
+	for k in _botoes_traje:
+		var b: Button = _botoes_traje[k]
+		var sel: bool = k == _traje
+		var tem := Jogador.traje_tem_arte(k, _genero)
+		b.disabled = not tem
+		b.add_theme_stylebox_override("normal", Tema.caixa(Tema.PAINEL_2 if sel else Tema.PAINEL, 10, Tema.OURO if sel else Tema.BORDA, 3 if sel else 2))
+		b.add_theme_color_override("font_color", Tema.OURO if sel else Tema.TEXTO)
+
+
 func _escolher_genero(g: String) -> void:
 	_genero = g
 	for k in _botoes_genero:
@@ -295,6 +329,9 @@ func _escolher_genero(g: String) -> void:
 		var sel: bool = k == g
 		b.add_theme_stylebox_override("normal", Tema.caixa(Tema.PAINEL_2 if sel else Tema.PAINEL, 12, Tema.OURO if sel else Tema.BORDA, 3 if sel else 2))
 		b.add_theme_color_override("font_color", Tema.OURO if sel else Tema.TEXTO)
+	if not Jogador.traje_tem_arte(_traje, g):
+		_traje = "aprendiz"
+	_pintar_trajes()
 	_atualizar_previa()
 
 
@@ -317,7 +354,8 @@ func _atualizar_previa() -> void:
 	_prev_retrato.texture = Pele.textura(base + "_feliz.png", _tom)
 	_prev_aviso.visible = _prev_ref.texture == null
 	_prev_aviso.text = "A arte da %s ainda está sendo desenhada.\n\nVocê já pode escolher: quando a arte chegar, ela aparece no jogo sozinha." % ("menina" if _genero == "menina" else "criança")
-	_prev_mapa.set_meta("folha", Pele.textura("res://arte/mapa/%s.png" % id, _tom))
+	var folha := id if _traje == "aprendiz" or not Jogador.traje_tem_arte(_traje, _genero) else "traje_%s_%s" % [_traje, _genero]
+	_prev_mapa.set_meta("folha", Pele.textura("res://arte/mapa/%s.png" % folha, _tom))
 	_prev_mapa.queue_redraw()
 
 
@@ -474,5 +512,6 @@ func _comecar() -> void:
 	var j := Jogador.novo(nome, el, rng)
 	j.genero = _genero
 	j.tom_pele = _tom
+	j.traje = _traje
 	j.salvar()
 	get_tree().change_scene_to_file(CENA_MUNDO)

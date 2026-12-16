@@ -23,6 +23,7 @@ static var config_cartas: Dictionary = {}
 static var mineracao: Dictionary = {}
 static var itens: Dictionary = {}
 static var progressao: Dictionary = {}
+static var trajes: Dictionary = {}  # catálogo de trajes (data/trajes.json)
 static var reinos: Dictionary = {}
 static var mult_forte := 2.0
 static var mult_fraco := 0.5
@@ -72,6 +73,7 @@ static func carregar() -> void:
 	progressao = _ler_json("res://data/progressao.json")
 	_calibrar_poder()
 	reinos = _ler_json("res://data/reinos.json")
+	trajes = _ler_json("res://data/trajes.json").get("trajes", {}) if FileAccess.file_exists("res://data/trajes.json") else {}
 
 
 static func _montar_linhas() -> void:

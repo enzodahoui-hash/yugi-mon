@@ -197,6 +197,15 @@ func _initialize() -> void:
 		c.queue_free()
 	cena.bloqueado = false
 	for i in 3: await process_frame
+	# trajes: guarda-roupa e loja
+	cena.jogador.inventario.aco_negro += 3000
+	cena.abrir_trajes()
+	for i in 4: await process_frame
+	await _print("mundo_trajes")
+	for c in cena.camada_modal.get_children():
+		c.queue_free()
+	cena.bloqueado = false
+	for i in 3: await process_frame
 	# sem missão, o painel leva ao Portão dos Reinos: ele tem de existir e ser alcançável
 	if cena.mapa.exterior:
 		var portoes: Array = cena.mapa.encontrar("X")

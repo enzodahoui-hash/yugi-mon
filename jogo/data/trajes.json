@@ -1,0 +1,141 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_trajes_doc.py. preco em Aço Negro: 0 = grátis na criação, -1 = recompensa de raid. A arte fica em arte/mapa/traje_<id>_<menino|menina>.png; sem arte: 'Em breve'.",
+ "categorias": {
+  "basicos": "Básicos (menu de criação, grátis)",
+  "mago": "Trajes de mago (loja)",
+  "armaduras": "Armaduras (loja)",
+  "bichos": "Fantasias de bicho (loja)"
+ },
+ "trajes": {
+  "aprendiz": {
+   "nome": "Uniforme de Aprendiz",
+   "categoria": "basicos",
+   "preco": 0
+  },
+  "viajante": {
+   "nome": "Roupa de Viajante",
+   "categoria": "basicos",
+   "preco": 0
+  },
+  "capuz": {
+   "nome": "Capuz de Estudante",
+   "categoria": "basicos",
+   "preco": 0
+  },
+  "explorador": {
+   "nome": "Explorador",
+   "categoria": "basicos",
+   "preco": 0
+  },
+  "campones": {
+   "nome": "Roupa do Vilarejo",
+   "categoria": "basicos",
+   "preco": 0
+  },
+  "manto_estelar": {
+   "nome": "Manto Estelar",
+   "categoria": "mago",
+   "preco": 3000
+  },
+  "manto_runas": {
+   "nome": "Manto das Runas Vivas",
+   "categoria": "mago",
+   "preco": 12000
+  },
+  "arquimago": {
+   "nome": "Traje do Arquimago",
+   "categoria": "mago",
+   "preco": 25000
+  },
+  "sete_elementos": {
+   "nome": "Robe dos Sete Elementos",
+   "categoria": "mago",
+   "preco": 60000
+  },
+  "eclipse": {
+   "nome": "Manto do Eclipse (recompensa de raid)",
+   "categoria": "mago",
+   "preco": -1
+  },
+  "druida": {
+   "nome": "Traje do Druida",
+   "categoria": "mago",
+   "preco": 8000
+  },
+  "couro_patrulha": {
+   "nome": "Armadura de Couro do Patrulheiro",
+   "categoria": "armaduras",
+   "preco": 2500
+  },
+  "cota_malha": {
+   "nome": "Cota de Malha",
+   "categoria": "armaduras",
+   "preco": 6000
+  },
+  "aco_negro": {
+   "nome": "Armadura de Aço Negro",
+   "categoria": "armaduras",
+   "preco": 20000
+  },
+  "dragao": {
+   "nome": "Armadura do Dragão",
+   "categoria": "armaduras",
+   "preco": 45000
+  },
+  "automato": {
+   "nome": "Armadura do Autômato",
+   "categoria": "armaduras",
+   "preco": 30000
+  },
+  "celeste": {
+   "nome": "Armadura Celeste (lendária)",
+   "categoria": "armaduras",
+   "preco": 80000
+  },
+  "fantasia_capivara": {
+   "nome": "Fantasia de Capivara",
+   "categoria": "bichos",
+   "preco": 800
+  },
+  "fantasia_onca": {
+   "nome": "Fantasia de Onça",
+   "categoria": "bichos",
+   "preco": 1500
+  },
+  "fantasia_tucano": {
+   "nome": "Fantasia de Tucano",
+   "categoria": "bichos",
+   "preco": 1200
+  },
+  "fantasia_pinguim": {
+   "nome": "Fantasia de Pinguim",
+   "categoria": "bichos",
+   "preco": 1000
+  },
+  "fantasia_sapo": {
+   "nome": "Fantasia de Sapo",
+   "categoria": "bichos",
+   "preco": 900
+  },
+  "fantasia_preguica": {
+   "nome": "Fantasia de Preguiça",
+   "categoria": "bichos",
+   "preco": 1000
+  },
+  "fantasia_tubarao": {
+   "nome": "Fantasia de Tubarão",
+   "categoria": "bichos",
+   "preco": 2000
+  },
+  "fantasia_brasalim": {
+   "nome": "Fantasia de Brasalim (o inicial de Fogo)",
+   "categoria": "bichos",
+   "preco": 3500
+  },
+  "fantasia_dragao": {
+   "nome": "Fantasia de Dragãozinho",
+   "categoria": "bichos",
+   "preco": 5000
+  }
+ }
+}

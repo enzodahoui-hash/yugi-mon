@@ -607,7 +607,7 @@ def main():
         sys.exit(1)
     modo, img, id_ = sys.argv[1], sys.argv[2], sys.argv[3]
     global COM_PELE
-    COM_PELE = id_.startswith("protagonista")
+    COM_PELE = id_.startswith("protagonista") or id_.startswith("traje_")  # trajes também levam o tom
     resto = [a for a in sys.argv[4:] if not a.startswith("--")]
     opc = dict(a[2:].split("=", 1) for a in sys.argv[4:] if a.startswith("--") and "=" in a)
     if modo == "referencia":

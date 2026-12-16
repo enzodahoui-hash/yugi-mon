@@ -638,6 +638,7 @@ func _montar() -> void:
 	hb.add_child(Tema.botao_dock("trevo_dourado", "Coleção", "C", abrir_colecao))
 	hb.add_child(Tema.botao_dock("flor_visao", "Bestiário", "K", abrir_bestiario))
 	hb.add_child(Tema.botao_dock("pergaminho", "Diário", "J", abrir_diario))
+	hb.add_child(Tema.botao_dock("✦", "Trajes", "V", abrir_trajes))
 	btn_rastreio = Tema.botao_dock("bussola_rastreio", "Rastreio", "R", abrir_rastreio)  # L4: aparece no nível 30
 	hb.add_child(btn_rastreio)
 	hb.add_child(Tema.botao_dock("cristal_reaprender", "Salvar", "", salvar))
@@ -1079,6 +1080,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				abrir_estabulo()
 			KEY_J:
 				abrir_diario()
+			KEY_V:
+				abrir_trajes()
 			KEY_K:
 				abrir_bestiario()
 			KEY_B:
@@ -2361,6 +2364,119 @@ func _escolher_alvo_cura(it: String, raiz: Control) -> void:
 
 
 ## Montar deck: em cima o deck (clique tira), embaixo a coleção (clique põe).
+## Guarda-roupa e loja de trajes (Ateliê Arcano): vestir os que tem, comprar os outros com Aço Negro.
+func abrir_trajes(msg := "", erro := false) -> void:
+	if bloqueado:
+		return
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var fundo := ColorRect.new()
+	fundo.color = Color(0, 0, 0, 0.7)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.add_child(fundo)
+	var p := PanelContainer.new()
+	p.position = Vector2(40, 24)
+	p.size = Vector2(1200, 630)
+	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 18, Tema.OURO, 2, 18))
+	raiz.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 8)
+	p.add_child(v)
+	var topo := HBoxContainer.new()
+	v.add_child(topo)
+	var t := Tema.label("Trajes · Ateliê Arcano", 28, Tema.OURO, true)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	topo.add_child(t)
+	topo.add_child(Tema.label("Aço Negro: %d" % jogador.inventario.aco_negro, 19, Tema.OURO))
+	v.add_child(Tema.label(msg if msg != "" else "Clique para vestir. Os trajes da loja custam Aço Negro; os de raid vêm como recompensa.", 15,
+		(Tema.RUIM if erro else Tema.BOM) if msg != "" else Tema.TEXTO_SUAVE))
+	var rol := ScrollContainer.new()
+	rol.custom_minimum_size = Vector2(1150, 520)
+	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(rol)
+	var lista := VBoxContainer.new()
+	lista.add_theme_constant_override("separation", 10)
+	rol.add_child(lista)
+	var refazer := func(m: String, e: bool):
+		_fechar_modal(raiz)
+		abrir_trajes(m, e)
+	var cats: Dictionary = {"basicos": "Básicos", "mago": "Trajes de mago", "armaduras": "Armaduras", "bichos": "Fantasias de bicho"}
+	for cat in cats:
+		lista.add_child(Tema.label(cats[cat], 20, Tema.OURO, true))
+		var g := GridContainer.new()
+		g.columns = 6
+		g.add_theme_constant_override("h_separation", 8)
+		g.add_theme_constant_override("v_separation", 8)
+		lista.add_child(g)
+		for tid in Dados.trajes:
+			var td: Dictionary = Dados.trajes[tid]
+			if String(td.categoria) != cat:
+				continue
+			g.add_child(_cartao_traje(tid, td, refazer))
+	_abrir_modal(raiz)
+
+
+func _cartao_traje(tid: String, td: Dictionary, refazer: Callable) -> Control:
+	var c := PanelContainer.new()
+	var vestido: bool = jogador.traje == tid
+	c.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL_2, 12, Tema.OURO if vestido else Tema.BORDA, 3 if vestido else 1, 6))
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	c.add_child(v)
+	var tem_arte := Jogador.traje_tem_arte(tid, jogador.genero)
+	var img := TextureRect.new()
+	img.custom_minimum_size = Vector2(150, 150)
+	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	img.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	if tem_arte:
+		var folha := Jogador.id_arte(jogador.genero, jogador.fase_vida()) if tid == "aprendiz" else "traje_%s_%s" % [tid, jogador.genero]
+		var tex := Pele.textura(ARTE + folha + ".png", jogador.tom_pele)
+		if tex:
+			var at := AtlasTexture.new()
+			at.atlas = tex
+			at.region = Rect2(0, 0, tex.get_width() / 3.0, tex.get_height() / 4.0)
+			img.texture = at
+	v.add_child(img)
+	if not tem_arte:
+		var aviso := Tema.label("?\nArte a caminho", 16, Tema.TEXTO_SUAVE, true)
+		aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		aviso.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		aviso.set_anchors_preset(Control.PRESET_FULL_RECT)
+		img.add_child(aviso)
+	var nome := Tema.label(String(td.nome), 14, Tema.TEXTO)
+	nome.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nome.custom_minimum_size = Vector2(150, 40)
+	nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(nome)
+	var preco := int(td.preco)
+	var b: Button
+	if not tem_arte:
+		b = Tema.botao("Em breve", func(): pass)
+		b.disabled = true
+	elif vestido:
+		b = Tema.botao("Vestindo", func(): pass)
+		b.disabled = true
+	elif jogador.possui_traje(tid):
+		b = Tema.botao("Vestir", func():
+			var e := jogador.vestir_traje(tid)
+			jogador.salvar()
+			refazer.call(e if e != "" else "Você vestiu: %s." % td.nome, e != ""))
+	elif preco < 0:
+		b = Tema.botao("Recompensa de raid", func(): pass)
+		b.disabled = true
+	else:
+		b = Tema.botao("Comprar · %d Aço" % preco, func():
+			var e := jogador.comprar_traje(tid)
+			if e == "":
+				jogador.vestir_traje(tid)
+				jogador.salvar()
+			refazer.call(e if e != "" else "Comprado e vestido: %s!" % td.nome, e != ""))
+	b.add_theme_font_size_override("font_size", 13)
+	v.add_child(b)
+	return c
+
+
 func abrir_deck(msg := "") -> void:
 	if bloqueado:
 		return

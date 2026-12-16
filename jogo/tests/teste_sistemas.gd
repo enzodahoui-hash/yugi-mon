@@ -85,6 +85,21 @@ func _initialize() -> void:
 	j.genero = "menina"
 	j.tom_pele = 3
 	_checar(j.sprite_mapa() == "protagonista_menina_" + j.fase_vida(), "sprite do mapa segue gênero e fase")
+	# trajes: básicos de graça, loja com Aço Negro, raid não se compra, save guarda tudo
+	_checar(j.possui_traje("viajante") and j.vestir_traje("viajante") == "" and j.sprite_mapa() == "traje_viajante_menina", "veste traje básico")
+	_checar(j.caminho_retrato("feliz").contains("protagonista_menina_"), "retrato continua do uniforme")
+	var aco_t := j.inventario.aco_negro
+	j.inventario.aco_negro = 0
+	_checar(j.comprar_traje("dragao") != "" and not j.possui_traje("dragao"), "sem Aço não compra")
+	j.inventario.aco_negro = 50000
+	_checar(j.comprar_traje("dragao") == "" and j.possui_traje("dragao") and j.inventario.aco_negro == 50000 - int(Dados.trajes.dragao.preco), "compra traje da loja")
+	_checar(j.comprar_traje("eclipse") != "", "traje de raid não se compra")
+	j.inventario.aco_negro = aco_t
+	_checar(j.salvar(caminho), "salvou")
+	var jt := Jogador.carregar(caminho)
+	_checar(jt.traje == "viajante" and "dragao" in jt.trajes, "save guarda traje e trajes comprados")
+
+	j.traje = "aprendiz"
 	_checar(j.salvar(caminho), "salvou")
 	var j2 := Jogador.carregar(caminho)
 	_checar(j2 != null, "carregou")

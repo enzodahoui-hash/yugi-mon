@@ -10,6 +10,8 @@ const VERSAO_SAVE := 1
 var nome := "Aprendiz"
 var genero := "menino"  # "menino" ou "menina": escolhe as artes do protagonista
 var tom_pele := 0  # índice em Pele.TONS
+var traje := "aprendiz"  # traje vestido (data/trajes.json); "aprendiz" = uniforme da Academia
+var trajes: Array = []  # trajes comprados na loja (os básicos já vêm de graça)
 var nivel := 1
 var xp := 0
 var elemento_inicial := ""
@@ -294,13 +296,54 @@ static func id_arte(p_genero: String, fase: String) -> String:
 
 
 ## Nome da folha de sprites do mapa (arte/mapa/<nome>.png) para a fase atual.
+## Com um traje vestido (e com arte), a folha do traje; senão a do uniforme da fase de vida.
 func sprite_mapa() -> String:
+	if traje != "aprendiz" and traje_tem_arte(traje, genero):
+		return "traje_%s_%s" % [traje, genero]
 	return id_arte(genero, fase_vida())
 
 
 ## Caminho do retrato com a expressão pedida (neutro, feliz, determinado, surpreso).
+## Os retratos são do uniforme (os trajes só têm a folha do mapa).
 func caminho_retrato(expressao := "neutro") -> String:
-	return "res://arte/personagens/%s_%s.png" % [sprite_mapa(), expressao]
+	return "res://arte/personagens/%s_%s.png" % [id_arte(genero, fase_vida()), expressao]
+
+
+# ---------------------------------------------------------------- trajes
+
+static func traje_tem_arte(id: String, p_genero: String) -> bool:
+	return id == "aprendiz" or ResourceLoader.exists("res://arte/mapa/traje_%s_%s.png" % [id, p_genero])
+
+
+func possui_traje(id: String) -> bool:
+	return int(Dados.trajes.get(id, {}).get("preco", -1)) == 0 or id in trajes
+
+
+## Compra um traje da loja. Devolve "" se deu certo ou o motivo.
+func comprar_traje(id: String) -> String:
+	var t: Dictionary = Dados.trajes.get(id, {})
+	if t.is_empty():
+		return "Traje desconhecido."
+	if possui_traje(id):
+		return "Você já tem este traje."
+	var preco := int(t.preco)
+	if preco < 0:
+		return "Este traje só vem como recompensa de raid."
+	if not traje_tem_arte(id, genero):
+		return "Em breve: a arte deste traje ainda está sendo desenhada."
+	if not inventario.gastar_aco(preco):
+		return "Faltam %d de Aço Negro." % (preco - inventario.aco_negro)
+	trajes.append(id)
+	return ""
+
+
+func vestir_traje(id: String) -> String:
+	if not possui_traje(id):
+		return "Você ainda não tem este traje."
+	if not traje_tem_arte(id, genero):
+		return "Em breve: a arte deste traje ainda está sendo desenhada."
+	traje = id
+	return ""
 
 
 func classe() -> Dictionary:
@@ -337,7 +380,7 @@ func to_dict() -> Dictionary:
 	for m in estabulo:
 		est.append(m.to_dict())
 	return {
-		"versao": VERSAO_SAVE, "nome": nome, "genero": genero, "tom_pele": tom_pele, "nivel": nivel, "xp": xp, "elemento_inicial": elemento_inicial,
+		"versao": VERSAO_SAVE, "nome": nome, "genero": genero, "tom_pele": tom_pele, "traje": traje, "trajes": trajes, "nivel": nivel, "xp": xp, "elemento_inicial": elemento_inicial,
 		"atributos": atributos, "pontos_livres": pontos_livres, "inventario": inventario.to_dict(),
 		"estabulo": est, "time_ids": time_ids, "companheiro_uid": companheiro_uid, "deck": deck,
 		"reinos_conquistados": reinos_conquistados, "missoes": missoes, "diario": diario, "mundo": mundo,
@@ -352,6 +395,8 @@ static func from_dict(d: Dictionary) -> Jogador:
 	j.nome = d.nome
 	j.genero = String(d.get("genero", "menino"))
 	j.tom_pele = int(d.get("tom_pele", 0))
+	j.traje = String(d.get("traje", "aprendiz"))
+	j.trajes = Array(d.get("trajes", []))
 	j.nivel = int(d.nivel)
 	j.xp = int(d.xp)
 	j.elemento_inicial = d.elemento_inicial
