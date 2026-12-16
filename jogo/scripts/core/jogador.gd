@@ -14,6 +14,7 @@ var traje := "aprendiz"  # traje vestido (data/trajes.json); "aprendiz" = unifor
 var trajes: Array = []  # trajes comprados na loja (os básicos já vêm de graça)
 var espiritos: Dictionary = {}  # id -> {"estrelas": 1..5} (Fase N)
 var espiritos_equipados: Array = []  # ids, até Espiritos.espacos(); no máximo 1 lendário
+var reliquias: Array = []  # [{uid, id, raridade, nivel}] (Fase N)
 var avisos: Array = []  # textos para o mundo mostrar (não vai para o save)
 var nivel := 1
 var xp := 0
@@ -387,7 +388,7 @@ func to_dict() -> Dictionary:
 	for m in estabulo:
 		est.append(m.to_dict())
 	return {
-		"versao": VERSAO_SAVE, "nome": nome, "genero": genero, "tom_pele": tom_pele, "traje": traje, "trajes": trajes, "espiritos": espiritos, "espiritos_equipados": espiritos_equipados, "nivel": nivel, "xp": xp, "elemento_inicial": elemento_inicial,
+		"versao": VERSAO_SAVE, "nome": nome, "genero": genero, "tom_pele": tom_pele, "traje": traje, "trajes": trajes, "espiritos": espiritos, "espiritos_equipados": espiritos_equipados, "reliquias": reliquias, "nivel": nivel, "xp": xp, "elemento_inicial": elemento_inicial,
 		"atributos": atributos, "pontos_livres": pontos_livres, "inventario": inventario.to_dict(),
 		"estabulo": est, "time_ids": time_ids, "companheiro_uid": companheiro_uid, "deck": deck,
 		"reinos_conquistados": reinos_conquistados, "missoes": missoes, "diario": diario, "mundo": mundo,
@@ -405,7 +406,12 @@ static func from_dict(d: Dictionary) -> Jogador:
 	j.traje = String(d.get("traje", "aprendiz"))
 	j.trajes = Array(d.get("trajes", []))
 	for k in d.get("espiritos", {}):
-		j.espiritos[String(k)] = {"estrelas": clampi(int(d.espiritos[k].get("estrelas", 1)), 1, 5)}
+		var rl: Array = []
+		for u in d.espiritos[k].get("reliquias", []):
+			rl.append(String(u))
+		j.espiritos[String(k)] = {"estrelas": clampi(int(d.espiritos[k].get("estrelas", 1)), 1, 5), "reliquias": rl}
+	for r in d.get("reliquias", []):
+		j.reliquias.append({"uid": String(r.uid), "id": String(r.id), "raridade": String(r.raridade), "nivel": int(r.get("nivel", 1))})
 	for k in d.get("espiritos_equipados", []):
 		if j.espiritos.has(String(k)):
 			j.espiritos_equipados.append(String(k))

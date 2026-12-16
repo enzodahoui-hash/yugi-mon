@@ -138,6 +138,9 @@ static func girar_totem(j: Jogador, chave: String, rng: RandomNumberGenerator, a
 	for id in itens:
 		j.inventario.adicionar(id, itens[id])
 	var t_esp := Espiritos.tentar_drop(j, float(Espiritos.cfg().chances.totem), "incomum", rng)
+	var t_rel := Reliquias.tentar_drop(j, float(Reliquias.cfg().chances.totem), rng, "cacador")
+	if t_rel != "":
+		t_esp = (t_esp + "  " + t_rel).strip_edges()
 	var hoje := dia_de(agora)
 	var primeiro: bool = String(j.mundo.get("totem_dia", "")) != hoje
 	j.mundo["totem_dia"] = hoje

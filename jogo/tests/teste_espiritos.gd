@@ -78,11 +78,64 @@ func _initialize() -> void:
 	Espiritos.ganhar(j, "olhocacador")
 	Espiritos.equipar(j, "olhocacador")
 	_checar(is_equal_approx(Espiritos.bonus(j, "captura"), 0.1), "Olho do Caçador +10% captura")
+	# relíquias
+	_checar(Reliquias.cfg().pecas.size() == 24, "24 relíquias")
+	for id in Reliquias.cfg().pecas:
+		_checar(ResourceLoader.exists("res://arte/itens/rel_%s.png" % id), "ícone de " + id)
+	_checar(Reliquias.encaixes(j, "gotelim").size() == 1, "incomum tem 1 encaixe")
+	_checar(Reliquias.encaixes(j, "aurelion").size() == 3, "lendário tem 3 encaixes")
+	var enc_f := Reliquias.encaixes(j, "forjador")
+	_checar(enc_f.size() == 2 and enc_f[1].aberto, "raro 5★ tem os 2 encaixes abertos")
+	j.espiritos["corujasabia"] = {"estrelas": 1, "reliquias": []}
+	_checar(not Reliquias.encaixes(j, "corujasabia")[1].aberto, "2º encaixe do raro fecha antes de 3★")
+	Reliquias.ganhar(j, "amuleto_minerador", "comum")
+	Reliquias.ganhar(j, "selo_capataz", "rara")
+	Reliquias.ganhar(j, "amuleto_brasa", "epica")
+	var u1 := String(j.reliquias[0].uid)
+	var u2 := String(j.reliquias[1].uid)
+	var u3 := String(j.reliquias[2].uid)
+	_checar(u1 != u2 and u2 != u3, "uids diferentes")
+	var aco_antes := Espiritos.bonus(j, "aco")
+	_checar(Reliquias.por(j, "forjador", 0, u1) == "", "põe amuleto no encaixe 1")
+	_checar(Reliquias.por(j, "forjador", 1, u3) != "", "não repete amuleto no mesmo espírito")
+	_checar(Reliquias.por(j, "forjador", 1, u2) == "", "põe selo no encaixe 2")
+	_checar(Reliquias.conjuntos_ativos(j, "forjador") == ["forja"], "conjunto Forja ativo com 2 peças")
+	_checar(Espiritos.bonus(j, "aco") >= minf(5.0, aco_antes + 0.06 + 0.15) - 0.0001 or Espiritos.bonus(j, "aco") == 4.0, "selo e conjunto somam Aço")
+	var bf := Reliquias.bonus_espirito(j, "forjador")
+	_checar(is_equal_approx(float(bf.atk), 0.02) and is_equal_approx(float(bf.aco), 0.06 + 0.15), "bônus das relíquias do Forjador")
+	# nível
+	j.inventario.aco_negro = 100000
+	var r1 := Reliquias.buscar(j, u1)
+	_checar(Reliquias.custo_nivel(r1) == 300, "nível 2 da comum custa 300")
+	_checar(Reliquias.fortalecer(j, u1) == "" and int(r1.nivel) == 2 and is_equal_approx(Reliquias.valor(r1), 0.022), "nível 2 = +10% do valor")
+	var lend := {"uid": "x", "id": "anel_rede", "raridade": "lendaria", "nivel": 1}
+	var tot := 0
+	while Reliquias.custo_nivel(lend) > 0:
+		tot += Reliquias.custo_nivel(lend)
+		lend.nivel = int(lend.nivel) + 1
+	_checar(tot == 32400, "lendária até o nível 10 custa 32.400 de Aço (%d)" % tot)
+	# trocar destrói, tirar devolve
+	Reliquias.ganhar(j, "amuleto_geada", "comum")
+	var u4 := String(j.reliquias[-1].uid)
+	_checar(Reliquias.por(j, "forjador", 0, u4) == "" and Reliquias.buscar(j, u1).is_empty(), "pôr por cima destrói a antiga")
+	var aco0 := j.inventario.aco_negro
+	_checar(Reliquias.tirar(j, "forjador", 0) == "" and j.inventario.aco_negro == aco0 - 1000 and not Reliquias.buscar(j, u4).is_empty(), "Pinça tira inteira por 1.000 Aço")
+	_checar(Reliquias.desmontar(j, u2) != "" and not Reliquias.buscar(j, u2).is_empty(), "não desmonta presa")
+	var po1 := j.inventario.quantidade("po_espiritual")
+	Reliquias.desmontar(j, u3)
+	_checar(j.inventario.quantidade("po_espiritual") == po1 + 8 and Reliquias.buscar(j, u3).is_empty(), "desmontar épica dá 8 de pó")
+	# drop
+	var rng2 := RandomNumberGenerator.new()
+	rng2.seed = 3
+	var n0 := j.reliquias.size()
+	Reliquias.tentar_drop(j, 1.0, rng2, "brasa", "raid5")
+	_checar(j.reliquias.size() == n0 + 1 and String(Reliquias.peca(j.reliquias[-1].id).conjunto) == "brasa" and String(j.reliquias[-1].raridade) != "comum", "drop de raid 5★ do conjunto certo, nunca comum")
 	# save
 	j.salvar()
 	var k := Jogador.carregar()
 	_checar(k.espiritos.size() == j.espiritos.size() and Espiritos.estrelas(k, "forjador") == 5, "save guarda espíritos e estrelas")
 	_checar(k.espiritos_equipados == j.espiritos_equipados, "save guarda equipados")
+	_checar(k.reliquias.size() == j.reliquias.size() and Reliquias.no_encaixe(k, "forjador", 1) == u2, "save guarda relíquias e encaixes")
 	var velho := j.to_dict()
 	velho.erase("espiritos")
 	velho.erase("espiritos_equipados")
@@ -104,6 +157,15 @@ func _initialize() -> void:
 	tela.filtro = "raro"
 	tela._montar()
 	await _print("espiritos_raros")
+	tela.sel = "aurelion"
+	tela.filtro = ""
+	tela._montar()
+	await _print("espiritos_subir_estrela")
+	tela.sel = "forjador"
+	tela.encaixe = 0
+	tela.aba = "reliquias"
+	tela._montar()
+	await _print("espiritos_reliquias")
 	tela.queue_free()
 	print("ESPIRITOS OK" if falhas == 0 else "ESPIRITOS FALHOU (%d)" % falhas)
 	quit(1 if falhas > 0 else 0)

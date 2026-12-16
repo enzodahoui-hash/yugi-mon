@@ -1,0 +1,308 @@
+{
+ "_comentario": "Relíquias (Fase N, briefing 4.5). Valores em fração por raridade (comum, rara, epica, lendaria) no nível 1; cada nível soma +10% do valor base.",
+ "raridades": {
+  "comum": {
+   "nome": "Comum",
+   "cor": "#cfcfcf",
+   "mult_custo": 1,
+   "po_desmontar": 1
+  },
+  "rara": {
+   "nome": "Rara",
+   "cor": "#4f9dff",
+   "mult_custo": 2,
+   "po_desmontar": 3
+  },
+  "epica": {
+   "nome": "Épica",
+   "cor": "#ff5a5a",
+   "mult_custo": 3,
+   "po_desmontar": 8
+  },
+  "lendaria": {
+   "nome": "Lendária",
+   "cor": "#ffcc33",
+   "mult_custo": 4,
+   "po_desmontar": 20
+  }
+ },
+ "valores": {
+  "amuleto": [
+   0.02,
+   0.04,
+   0.06,
+   0.09
+  ],
+  "anel": [
+   0.02,
+   0.04,
+   0.06,
+   0.09
+  ],
+  "cristal": [
+   0.03,
+   0.06,
+   0.09,
+   0.13
+  ],
+  "selo": [
+   0.03,
+   0.06,
+   0.1,
+   0.15
+  ]
+ },
+ "pecas_nome": {
+  "amuleto": "Amuleto",
+  "anel": "Anel",
+  "cristal": "Cristal",
+  "selo": "Selo"
+ },
+ "encaixes": {
+  "incomum": [
+   1
+  ],
+  "raro": [
+   1,
+   3
+  ],
+  "epico": [
+   1,
+   2,
+   4
+  ],
+  "lendario": [
+   1,
+   2,
+   3
+  ]
+ },
+ "custo_nivel_aco": 150,
+ "nivel_max": 10,
+ "custo_tirar_aco": 1000,
+ "sorteio": {
+  "normal": {
+   "comum": 0.6,
+   "rara": 0.28,
+   "epica": 0.1,
+   "lendaria": 0.02
+  },
+  "raid5": {
+   "rara": 0.5,
+   "epica": 0.35,
+   "lendaria": 0.15
+  }
+ },
+ "chances": {
+  "raid": {
+   "1": 0.15,
+   "2": 0.25,
+   "3": 0.5,
+   "4": 1.0,
+   "5": 1.0
+  },
+  "mineracao_vermelha_ou_mais": 0.004,
+  "totem": 0.005
+ },
+ "conjunto_por_elemento": {
+  "fogo": "brasa",
+  "agua": "mare",
+  "eletrico": "mare",
+  "floresta": "bosque",
+  "pantano": "bosque",
+  "neve": "pico",
+  "vento": "pico",
+  "pedra": "forja",
+  "metal": "forja"
+ },
+ "conjuntos": {
+  "brasa": {
+   "nome": "Brasa Eterna",
+   "tipos": [
+    "fogo"
+   ],
+   "recurso_selo": "xp",
+   "bonus_2": {
+    "atk_tipo": 0.1
+   }
+  },
+  "mare": {
+   "nome": "Maré Antiga",
+   "tipos": [
+    "agua",
+    "eletrico"
+   ],
+   "recurso_selo": "essencia",
+   "bonus_2": {
+    "atk_tipo": 0.1
+   }
+  },
+  "bosque": {
+   "nome": "Bosque Vivo",
+   "tipos": [
+    "floresta",
+    "pantano"
+   ],
+   "recurso_selo": "totem",
+   "bonus_2": {
+    "atk_tipo": 0.1
+   }
+  },
+  "pico": {
+   "nome": "Pico Gelado",
+   "tipos": [
+    "neve",
+    "vento"
+   ],
+   "recurso_selo": "missao",
+   "bonus_2": {
+    "atk_tipo": 0.1
+   }
+  },
+  "forja": {
+   "nome": "Forja Profunda",
+   "tipos": [
+    "pedra",
+    "metal"
+   ],
+   "recurso_selo": "aco",
+   "bonus_2": {
+    "aco": 0.15
+   }
+  },
+  "cacador": {
+   "nome": "Caçador de Estrelas",
+   "tipos": [
+    "dragao",
+    "inseto",
+    "lutador"
+   ],
+   "recurso_selo": "captura",
+   "bonus_2": {
+    "captura": 0.1
+   }
+  }
+ },
+ "pecas": {
+  "amuleto_brasa": {
+   "nome": "Amuleto da Brasa",
+   "peca": "amuleto",
+   "conjunto": "brasa"
+  },
+  "anel_magma": {
+   "nome": "Anel de Magma",
+   "peca": "anel",
+   "conjunto": "brasa"
+  },
+  "cristal_igneo": {
+   "nome": "Cristal Ígneo",
+   "peca": "cristal",
+   "conjunto": "brasa"
+  },
+  "selo_fogofatuo": {
+   "nome": "Selo do Fogo-Fátuo",
+   "peca": "selo",
+   "conjunto": "brasa"
+  },
+  "amuleto_concha": {
+   "nome": "Amuleto da Concha",
+   "peca": "amuleto",
+   "conjunto": "mare"
+  },
+  "anel_corrente": {
+   "nome": "Anel da Corrente",
+   "peca": "anel",
+   "conjunto": "mare"
+  },
+  "cristal_abissal": {
+   "nome": "Cristal Abissal",
+   "peca": "cristal",
+   "conjunto": "mare"
+  },
+  "selo_perola": {
+   "nome": "Selo da Pérola",
+   "peca": "selo",
+   "conjunto": "mare"
+  },
+  "amuleto_semente": {
+   "nome": "Amuleto da Semente",
+   "peca": "amuleto",
+   "conjunto": "bosque"
+  },
+  "anel_raiz": {
+   "nome": "Anel de Raiz",
+   "peca": "anel",
+   "conjunto": "bosque"
+  },
+  "cristal_seiva": {
+   "nome": "Cristal de Seiva",
+   "peca": "cristal",
+   "conjunto": "bosque"
+  },
+  "selo_musgo": {
+   "nome": "Selo do Musgo",
+   "peca": "selo",
+   "conjunto": "bosque"
+  },
+  "amuleto_geada": {
+   "nome": "Amuleto da Geada",
+   "peca": "amuleto",
+   "conjunto": "pico"
+  },
+  "anel_vento_norte": {
+   "nome": "Anel do Vento Norte",
+   "peca": "anel",
+   "conjunto": "pico"
+  },
+  "cristal_glacial": {
+   "nome": "Cristal Glacial",
+   "peca": "cristal",
+   "conjunto": "pico"
+  },
+  "selo_nevasca": {
+   "nome": "Selo da Nevasca",
+   "peca": "selo",
+   "conjunto": "pico"
+  },
+  "amuleto_minerador": {
+   "nome": "Amuleto do Minerador",
+   "peca": "amuleto",
+   "conjunto": "forja"
+  },
+  "anel_picareta": {
+   "nome": "Anel da Picareta",
+   "peca": "anel",
+   "conjunto": "forja"
+  },
+  "cristal_veio": {
+   "nome": "Cristal do Veio",
+   "peca": "cristal",
+   "conjunto": "forja"
+  },
+  "selo_capataz": {
+   "nome": "Selo do Capataz",
+   "peca": "selo",
+   "conjunto": "forja"
+  },
+  "amuleto_bussola": {
+   "nome": "Amuleto da Bússola",
+   "peca": "amuleto",
+   "conjunto": "cacador"
+  },
+  "anel_rede": {
+   "nome": "Anel da Rede",
+   "peca": "anel",
+   "conjunto": "cacador"
+  },
+  "cristal_estelar": {
+   "nome": "Cristal Estelar",
+   "peca": "cristal",
+   "conjunto": "cacador"
+  },
+  "selo_colecionador": {
+   "nome": "Selo do Colecionador",
+   "peca": "selo",
+   "conjunto": "cacador"
+  }
+ }
+}

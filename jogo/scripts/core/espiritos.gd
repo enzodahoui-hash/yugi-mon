@@ -93,7 +93,7 @@ static func ganhar(j: Jogador, id: String) -> String:
 		var po := int(raridade(id).get("duplicata_po", 10))
 		j.inventario.adicionar("po_espiritual", po)
 		return "Espírito repetido: %s virou %d de Pó Espiritual." % [d.nome, po]
-	j.espiritos[id] = {"estrelas": 1}
+	j.espiritos[id] = {"estrelas": 1, "reliquias": []}
 	if j.espiritos_equipados.size() < espacos(j) and pode_equipar(j, id) == "":
 		j.espiritos_equipados.append(id)
 	return "Novo espírito: %s (%s)!" % [d.nome, raridade(id).nome]
@@ -197,6 +197,7 @@ static func bonus(j: Jogador, chave: String) -> float:
 	var t := 0.0
 	for id in j.espiritos_equipados:
 		t += valor(id, chave, estrelas(j, id))
+		t += float(Reliquias.bonus_espirito(j, id).get(chave, 0.0))
 	return minf(t, float(cfg().tetos.get(chave, 1.0)))
 
 
@@ -223,6 +224,15 @@ static func bonus_criatura(j: Jogador, m: Mistico) -> Dictionary:
 				r.atk += valor(id, "atk_tipo", est)
 				r.def += valor(id, "def_tipo", est)
 				break
+		var rb := Reliquias.bonus_espirito(j, id)  # relíquias presas a este espírito
+		r.atk += float(rb.get("atk", 0.0))
+		r.def += float(rb.get("def", 0.0))
+		r.hp += float(rb.get("hp", 0.0))
+		var melhor := 0.0
+		for t in rb.tipos:
+			if t in tipos:
+				melhor = maxf(melhor, float(rb.tipos[t]))
+		r.atk += melhor
 	var bp := bonus_poder(j)
 	for k in r:
 		r[k] = minf(float(r[k]) + bp, float(cfg().tetos[k]))

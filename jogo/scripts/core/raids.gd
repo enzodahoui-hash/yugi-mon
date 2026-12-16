@@ -227,6 +227,11 @@ static func aplicar_resultado(j: Jogador, f: Dictionary, b: BatalhaRaid, aprendi
 			var t_esp := Espiritos.tentar_drop(j, float(dr[str(est)][1]), String(dr[str(est)][0]), rng)
 			if t_esp != "":
 				txt.append(t_esp)
+		var crel: Dictionary = Reliquias.cfg()
+		var t_rel := Reliquias.tentar_drop(j, float(crel.chances.raid.get(str(est), 0.0)), rng,
+			String(crel.conjunto_por_elemento.get(String(f.get("elemento", "")), "")), "raid5" if est >= 5 else "normal")
+		if t_rel != "":
+			txt.append(t_rel)
 		j.inventario.adicionar("po_espiritual", 2 * est)
 		txt.append("+%d Pó Espiritual" % (2 * est))
 		var xp := 40 * est

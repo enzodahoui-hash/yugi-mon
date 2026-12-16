@@ -1318,6 +1318,10 @@ func _processar_mineracao(dt: float) -> void:
 			var t_esp := Espiritos.tentar_drop(jogador, float(Espiritos.cfg().chances.mineracao_azul_ou_mais), "incomum", rng)
 			if t_esp != "":
 				_toast(t_esp, Tema.OURO)
+		if String(p.tipo) in ["vermelha", "amarela"]:
+			var t_rel := Reliquias.tentar_drop(jogador, float(Reliquias.cfg().chances.mineracao_vermelha_ou_mais), rng, "forja")
+			if t_rel != "":
+				_toast(t_rel, Tema.OURO)
 		var topo := Vector2(minerando) * T + Vector2(T / 2.0, -T * 0.4)
 		_textos_mina.append({"p": topo, "txt": "+%d Aço Negro" % int(r.aco), "cor": Color("#9fe3ff"), "vida": 1.4, "grande": false})
 		var k := 0
