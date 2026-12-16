@@ -3,7 +3,7 @@
   "mistico": {
     "nivel_max": 50,
     "xp_base": 30, "xp_expoente": 1.6,
-    "fortalecer": {"po_por_nivel": 120, "po_crescimento": 1.12, "fragmentos_por_nivel": 1, "niveis_por_uso": 1}
+    "fortalecer": {"po_por_nivel": 60, "po_crescimento": 1.07, "fragmentos_por_nivel": 1, "niveis_por_uso": 1}
   },
   "mago": {
     "nivel_max": 80,

@@ -174,6 +174,15 @@ func _initialize() -> void:
 	assert(not cena.caminho.is_empty() or cena._alvo_interacao != Vector2i(-1, -1), "clicar na missão devia traçar um caminho")
 	cena.caminho.clear()
 	cena._alvo_interacao = Vector2i(-1, -1)
+	# sem missão, o painel leva ao Portão dos Reinos: ele tem de existir e ser alcançável
+	if cena.mapa.exterior:
+		var portoes: Array = cena.mapa.encontrar("X")
+		assert(not portoes.is_empty(), "o reino não tem Portão dos Reinos")
+		var alcanca := false
+		for c in portoes:
+			if not cena.mapa.caminho(cena.pos, c).is_empty():
+				alcanca = true
+		assert(alcanca, "não dá para andar até o Portão dos Reinos")
 	# arbusto secreto (easter egg): fica num arbusto de verdade e só solta Épicos e Lendários
 	assert(cena.mapa.id != Campanha.ARBUSTO_SECRETO_MAPA or cena.mapa.tile(Campanha.ARBUSTO_SECRETO) == "b", "o arbusto secreto sumiu do mapa")
 	var rs := RandomNumberGenerator.new()

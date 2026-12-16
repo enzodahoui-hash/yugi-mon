@@ -716,7 +716,11 @@ func _atualizar_hud() -> void:
 		var d := Missoes.def(id)
 		var pronta: bool = st.estado == "pronta"
 		linhas.append("[color=#f2c14e][b]%s[/b][/color]\n[color=#c9c2ee]%s[/color]\n%s" % [d.titulo, d.texto, "[color=#7dffa0]Pronta! Fale com %s.[/color]" % Missoes.nome_giver(id) if pronta else "Progresso: %d / %d" % [st.progresso, d.objetivo.quantidade]])
-	hud_missao.text = "\n\n".join(linhas) if not linhas.is_empty() else "[color=#a89fd0]Nenhuma missão ativa.[/color]"
+	if linhas.is_empty():
+		# sem missão: guia até o Portão dos Reinos (clicar leva até ele)
+		var abertos := _destinos_viagem().filter(func(d): return d.aberto and d.id != mapa.id).size()
+		linhas.append("[color=#f2c14e][b]Próximo passo[/b][/color]\n[color=#c9c2ee]Use o Portão dos Reinos para viajar (%d reino%s aberto%s).[/color]\n[color=#7dffa0]Clique aqui para ir até o portão.[/color]" % [abertos, "" if abertos == 1 else "s", "" if abertos == 1 else "s"])
+	hud_missao.text = "\n\n".join(linhas)
 	_atualizar_companheiro()
 	if painel_minimapa and mapa:
 		painel_minimapa.visible = Config.minimapa() and mapa.exterior
@@ -767,10 +771,14 @@ func ir_para_missao() -> void:
 	if bloqueado:
 		return
 	var id := _missao_em_aberto()
+	var a: Dictionary
 	if id == "":
-		_toast("Nenhuma missão ativa.", Tema.TEXTO_SUAVE)
-		return
-	var a := _alvos_missao(id)
+		a = {"celulas": mapa.encontrar("X"), "interagir": true, "onde": "o Portão dos Reinos"}
+		if a.celulas.is_empty():
+			_toast("Saia para a rua: o Portão dos Reinos fica do lado de fora.", Tema.TEXTO_SUAVE)
+			return
+	else:
+		a = _alvos_missao(id)
 	var cs: Array = a.celulas.duplicate()
 	cs.sort_custom(func(x, y): return (x - pos).length_squared() < (y - pos).length_squared())
 	for c in cs.slice(0, 12):  # tenta os mais perto até achar um caminho
@@ -785,7 +793,10 @@ func ir_para_missao() -> void:
 		minerando = Vector2i(-1, -1)
 		_toast("Indo até %s…" % a.onde, Tema.OURO)
 		return
-	_toast("%s: não dá para chegar daqui. %s" % [Missoes.def(id).titulo, Missoes.def(id).texto], Tema.TEXTO_SUAVE)
+	if id == "":
+		_toast("Não achei caminho até o Portão dos Reinos daqui.", Tema.TEXTO_SUAVE)
+	else:
+		_toast("%s: não dá para chegar daqui. %s" % [Missoes.def(id).titulo, Missoes.def(id).texto], Tema.TEXTO_SUAVE)
 
 
 func _atualizar_companheiro() -> void:
