@@ -1543,6 +1543,14 @@ func _arbusto_secreto_acorda() -> bool:
 	return true
 
 
+## Regra do dono: só as raids deixam os Místicos feridos. Nas outras batalhas
+## (selvagens, arena, treinadores, escolas, final) quem lutou volta com a vida cheia.
+func _curar_quem_lutou(time_lutou: Array) -> void:
+	for m in time_lutou:
+		if m is Mistico:
+			m.hp = m.hp_max
+
+
 func _encontro(forcar_especie := "") -> void:
 	var time_vivo: Array[Mistico] = []
 	for m in jogador.time():
@@ -1597,6 +1605,7 @@ func _encontro(forcar_especie := "") -> void:
 	if guiada:
 		jogador.mundo["batalha_guiada_feita"] = true
 	var res := Campanha.aplicar_resultado(jogador, b, _zona_atual)
+	_curar_quem_lutou(b.time)  # fora das raids ninguém sai ferido
 	var t_comp := Companheiro.ao_batalhar(jogador, b.time, b.estado == Batalha.Estado.VITORIA or b.estado == Batalha.Estado.CAPTURADO,
 		b.estado == Batalha.Estado.CAPTURADO)
 	if t_comp != "":
@@ -1668,6 +1677,7 @@ func _desafio_arena() -> void:
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for m in b.time:
 		m.buffs.clear()
+	_curar_quem_lutou(b.time)
 	if b.estado == Batalha.Estado.VITORIA:
 		var rec: Dictionary = modo.get("recompensas", {})
 		jogador.inventario.aco_negro += int(rec.get("aco_negro", 0))
@@ -3047,6 +3057,7 @@ func abrir_final(time_vivo: Array[Mistico]) -> void:
 	cena.queue_free()
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var res := Final.aplicar_resultado(jogador, b, time_vivo, rng)
+	_curar_quem_lutou(time_vivo)
 	if b.estado == Batalha.Estado.VITORIA and res.primeira:
 		await _dialogo([
 			"{serio}Ozne: \"…Então é isso. Você superou quem te ensinou tudo.\"",

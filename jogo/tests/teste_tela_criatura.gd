@@ -16,6 +16,10 @@ func _initialize() -> void:
 	cena.indice = 3
 	cena._atualizar()
 	await _print("criatura_outra")
+	# tela de golpes: equipados, disponíveis com custo e próximos por nível
+	cena._abrir_golpes()
+	await _print("criatura_golpes")
+	cena._golpes_tela.queue_free()
 	print("TELA CRIATURA OK")
 	quit()
 

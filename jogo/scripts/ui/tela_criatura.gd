@@ -470,86 +470,107 @@ func _abrir_golpes() -> void:
 	if _golpes_tela and is_instance_valid(_golpes_tela):
 		_golpes_tela.queue_free()
 	var m := _atual()
+	var cristais := jogador.inventario.quantidade("cristal_reaprender")
 	var raiz := Control.new()
 	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(raiz)
 	_golpes_tela = raiz
 	var veu := ColorRect.new()
-	veu.color = Color(0.03, 0.02, 0.08, 0.82)
+	veu.color = Color(0.03, 0.02, 0.08, 0.85)
 	veu.set_anchors_preset(Control.PRESET_FULL_RECT)
 	raiz.add_child(veu)
 	var p := PanelContainer.new()
-	p.position = Vector2(80, 36)
-	p.size = Vector2(1120, 648)
+	p.position = Vector2(80, 28)
+	p.size = Vector2(1120, 664)
 	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 18, Tema.OURO, 2, 18))
 	raiz.add_child(p)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	p.add_child(v)
+	# topo
 	var topo := HBoxContainer.new()
+	topo.add_theme_constant_override("separation", 8)
 	v.add_child(topo)
 	var titulo := Tema.label("Golpes de %s  ·  Nv %d" % [m.nome_exibido(), m.nivel], 26, Tema.OURO, true)
 	titulo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	topo.add_child(titulo)
 	topo.add_child(Tema.icone_item("cristal_reaprender", 30))
-	topo.add_child(Tema.label("Cristais: %d" % jogador.inventario.quantidade("cristal_reaprender"), 17, Color("#9fe3ff")))
+	topo.add_child(Tema.label("Cristais de Reaprendizado: %d" % cristais, 16, Color("#9fe3ff")))
 	var fechar := Tema.botao("Fechar", func():
 		m.golpes_vistos_nivel = m.nivel  # o que era novo deixa de ser
 		raiz.queue_free()
 		_atualizar())
 	topo.add_child(fechar)
-	v.add_child(Tema.label("1) Escolha qual golpe equipado sai.  2) Clique no golpe aprendido que entra.  Novos = grátis; antigos = 1 Cristal.", 14, Tema.TEXTO_SUAVE))
-	# equipados
+
+	# 1) equipados: escolhe qual sai
+	v.add_child(_titulo_secao("1  EQUIPADOS", "clique para escolher qual golpe vai sair"))
 	var eq := HBoxContainer.new()
 	eq.add_theme_constant_override("separation", 12)
 	v.add_child(eq)
 	for i in 2:
 		var gid: String = m.golpes[i] if i < m.golpes.size() else ""
-		var txt := "Vazio" if gid == "" else _txt_golpe(gid)
-		var b := Tema.botao(("▶ " if i == _slot_escolhido else "") + txt, func():
-			_slot_escolhido = i
-			_abrir_golpes(), i == _slot_escolhido)
-		b.custom_minimum_size = Vector2(540, 64)
-		b.add_theme_font_size_override("font_size", 15)
-		if gid != "":
-			b.icon = EfeitosBatalha.macia("tipo_" + String(Dados.golpes[gid].get("tipo", "projetil")))
-			b.expand_icon = true
-			b.add_theme_constant_override("icon_max_width", 30)
-			b.tooltip_text = String(Dados.golpes[gid].get("texto", ""))
-		eq.add_child(b)
-	# aprendidos e bloqueados
+		var sel := i == _slot_escolhido
+		var c := _cartao_golpe(gid, Vector2(536, 86), "SAI ESTE" if sel else "Golpe %d" % (i + 1),
+			Tema.OURO if sel else Tema.BORDA, sel, func():
+				_slot_escolhido = i
+				_abrir_golpes())
+		eq.add_child(c)
+
+	# 2) disponíveis: clique para colocar no lugar
+	var saindo: String = m.golpes[_slot_escolhido] if _slot_escolhido < m.golpes.size() else ""
+	var disp: Array = []
+	for gid in m.golpes_aprendidos():
+		if not gid in m.golpes:
+			disp.append(gid)
+	disp.sort_custom(func(a, b): return m.golpe_novo(a) and not m.golpe_novo(b))
+	v.add_child(_titulo_secao("2  DISPONÍVEIS  (%d)" % disp.size(),
+		("clique para colocar no lugar de %s  ·  NOVO = grátis, já usado = 1 Cristal" % Dados.golpes[saindo].nome) if saindo != "" else "clique para equipar"))
 	var rol := ScrollContainer.new()
-	rol.custom_minimum_size = Vector2(0, 330)
+	rol.custom_minimum_size = Vector2(0, 300)
+	rol.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(rol)
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 10)
+	rol.add_child(col)
 	var grade := GridContainer.new()
 	grade.columns = 3
 	grade.add_theme_constant_override("h_separation", 8)
-	grade.add_theme_constant_override("v_separation", 6)
-	rol.add_child(grade)
-	for gid in m.golpes_aprendidos():
-		if gid in m.golpes:
-			continue
+	grade.add_theme_constant_override("v_separation", 8)
+	col.add_child(grade)
+	for gid in disp:
 		var novo := m.golpe_novo(gid)
-		var b := Tema.botao(("✦ NOVO  " if novo else "") + _txt_golpe(gid), _equipar.bind(gid))
-		b.custom_minimum_size = Vector2(354, 52)
-		b.add_theme_font_size_override("font_size", 13)
-		b.tooltip_text = String(Dados.golpes[gid].get("texto", ""))
-		b.icon = EfeitosBatalha.macia("tipo_" + String(Dados.golpes[gid].get("tipo", "projetil")))
-		b.expand_icon = true
-		b.add_theme_constant_override("icon_max_width", 26)
-		var cor := Tema.cor_elemento(String(Dados.golpes[gid].elemento))
-		b.add_theme_stylebox_override("normal", Tema.caixa(cor.darkened(0.6), 10, Tema.OURO if novo else cor.darkened(0.2), 2))
-		grade.add_child(b)
-	for par in m.golpes_bloqueados():
-		var l := Tema.label("🔒 Nv %d · %s" % [int(par[0]), _txt_golpe(String(par[1]))], 13, Color(0.7, 0.68, 0.8, 0.6))
-		l.custom_minimum_size = Vector2(354, 52)
-		l.tooltip_text = String(Dados.golpes[String(par[1])].get("texto", ""))
-		grade.add_child(l)
+		var selo := "NOVO · GRÁTIS" if novo else ("1 Cristal" if cristais > 0 else "sem Cristal")
+		var cor_selo: Color = Tema.OURO if novo else (Color("#9fe3ff") if cristais > 0 else Tema.RUIM)
+		grade.add_child(_cartao_golpe(gid, Vector2(354, 86), selo, cor_selo, novo, _equipar.bind(gid)))
+	if disp.is_empty():
+		col.add_child(Tema.label("Nenhum outro golpe aprendido ainda. Suba de nível ou use um pergaminho.", 14, Tema.TEXTO_SUAVE))
+	# 3) próximos: o que vem com o nível (só informação)
+	var bloq: Array = m.golpes_bloqueados()
+	if not bloq.is_empty():
+		col.add_child(_titulo_secao("3  PRÓXIMOS", "aprende sozinho ao chegar no nível"))
+		var fluxo := HFlowContainer.new()
+		fluxo.add_theme_constant_override("h_separation", 6)
+		fluxo.add_theme_constant_override("v_separation", 6)
+		col.add_child(fluxo)
+		for par in bloq:
+			var g: Dictionary = Dados.golpes[String(par[1])]
+			var chip := PanelContainer.new()
+			chip.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL_2, 0.7), 8, Color(Tema.BORDA, 0.6), 1, 6))
+			chip.tooltip_text = String(g.get("texto", ""))
+			var h := HBoxContainer.new()
+			h.add_theme_constant_override("separation", 6)
+			chip.add_child(h)
+			h.add_child(Tema.label("Nv %d" % int(par[0]), 13, Tema.OURO, true))
+			h.add_child(Tema.label(String(g.nome), 13, Tema.TEXTO))
+			h.add_child(Tema.label(_forca(g), 12, Tema.TEXTO_SUAVE))
+			fluxo.add_child(chip)
+
 	# pergaminhos que servem para este Místico
 	var perg := HBoxContainer.new()
 	perg.add_theme_constant_override("separation", 8)
 	v.add_child(perg)
+	perg.add_child(Tema.icone_item("pergaminho", 28))
 	perg.add_child(Tema.label("Pergaminhos:", 15, Tema.OURO))
 	var algum := false
 	for it in jogador.inventario.itens.keys():
@@ -559,11 +580,87 @@ func _abrir_golpes() -> void:
 		var serve := m.aceita_golpe(gid) and not gid in m.golpes_aprendidos()
 		var b := Tema.botao("Ensinar %s" % Dados.golpes[gid].nome if serve else "%s (não serve)" % Dados.golpes[gid].nome, _ensinar.bind(it, gid))
 		b.disabled = not serve
+		b.custom_minimum_size = Vector2(0, 34)
 		b.add_theme_font_size_override("font_size", 13)
 		perg.add_child(b)
 		algum = true
 	if not algum:
 		perg.add_child(Tema.label("nenhum. Eles vêm de baús, chefes, provas e missões.", 14, Tema.TEXTO_SUAVE))
+
+
+func _titulo_secao(t: String, sub: String) -> Control:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 12)
+	h.add_child(Tema.label(t, 16, Tema.OURO, true))
+	h.add_child(Tema.label(sub, 13, Tema.TEXTO_SUAVE))
+	return h
+
+
+## "poder 42" para golpes de dano; "efeito" para os de status (poder 0).
+func _forca(g: Dictionary) -> String:
+	return "poder %d" % int(g.poder) if int(g.get("poder", 0)) > 0 else "efeito"
+
+
+## Cartão de golpe: ícone do tipo, nome, elemento · tipo · poder, descrição e um selo no canto.
+func _cartao_golpe(gid: String, tam: Vector2, selo: String, cor_selo: Color, destaque: bool, acao: Callable) -> Button:
+	var b := Button.new()
+	b.custom_minimum_size = tam
+	b.focus_mode = Control.FOCUS_NONE
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.pressed.connect(acao)
+	var cor := Tema.cor_elemento(String(Dados.golpes[gid].elemento)) if gid != "" else Tema.BORDA
+	var fundo := cor.darkened(0.62)
+	b.add_theme_stylebox_override("normal", Tema.caixa(fundo, 12, cor_selo if destaque else cor.darkened(0.25), 3 if destaque else 2, 8))
+	b.add_theme_stylebox_override("hover", Tema.caixa(fundo.lightened(0.1), 12, Tema.OURO, 3, 8))
+	b.add_theme_stylebox_override("pressed", Tema.caixa(fundo.darkened(0.2), 12, Tema.OURO, 3, 8))
+	var h := HBoxContainer.new()
+	h.set_anchors_preset(Control.PRESET_FULL_RECT)
+	h.offset_left = 12
+	h.offset_right = -10
+	h.add_theme_constant_override("separation", 10)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(h)
+	if gid == "":
+		var l := Tema.label("Vazio", 16, Tema.TEXTO_SUAVE)
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		h.add_child(l)
+	else:
+		var g: Dictionary = Dados.golpes[gid]
+		b.tooltip_text = String(g.get("texto", ""))
+		var ic := TextureRect.new()
+		ic.texture = EfeitosBatalha.macia("tipo_" + String(g.get("tipo", "projetil")))
+		ic.custom_minimum_size = Vector2(34, 34)
+		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		h.add_child(ic)
+		var tx := VBoxContainer.new()
+		tx.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tx.alignment = BoxContainer.ALIGNMENT_CENTER
+		tx.add_theme_constant_override("separation", 0)
+		tx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		h.add_child(tx)
+		var nome := Tema.label(String(g.nome), 16, Tema.TEXTO, true)
+		var partes: Array = [Dados.nome_elemento(g.elemento), String(Dados.tipos_golpe.get(String(g.get("tipo", "projetil")), "")), _forca(g)]
+		var info := Tema.label(" · ".join(partes.filter(func(x): return x != "")), 13, cor.lightened(0.45))
+		var desc := Tema.label(String(g.get("texto", "")), 12, Tema.TEXTO_SUAVE)
+		desc.clip_text = true
+		desc.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		desc.custom_minimum_size = Vector2(tam.x - 80, 0)
+		for l in [nome, info, desc]:
+			l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			tx.add_child(l)
+	# selo no canto superior direito
+	var chip := PanelContainer.new()
+	chip.add_theme_stylebox_override("panel", Tema.caixa(cor_selo, 7, Color(0, 0, 0, 0), 0, 3))
+	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var t := Tema.label(selo, 11, Color("#16122a"))
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	chip.add_child(t)
+	b.add_child(chip)
+	chip.position = Vector2(tam.x - 14 - selo.length() * 7.4, 6)
+	return b
 
 
 func _txt_golpe(gid: String) -> String:

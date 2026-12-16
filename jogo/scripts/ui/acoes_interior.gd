@@ -201,6 +201,7 @@ func duelo(cfg: Dictionary) -> bool:
 	m.camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for x in b.time:
 		x.buffs.clear()
+	m._curar_quem_lutou(b.time)  # fora das raids ninguém sai ferido
 	var venceu := b.estado == Batalha.Estado.VITORIA
 	if venceu:
 		var xp := int(cfg.get("xp_misticos", 40))
