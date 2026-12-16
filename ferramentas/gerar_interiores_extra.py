@@ -255,29 +255,54 @@ def especial(tipo, sufixo, tema):
 MINA_PEDRAS = {1: "wwvv", 2: "v889", 3: "8990"}
 
 
+# Arte de cada andar (int_mina_1..3, do dono): a escada de descer e a de subir ficam onde a arte desenha.
+MINA_DESCER = {1: (34, 17), 2: (12, 10)}   # 1º: buraco com escada à direita · 2º: escada de trilhos à esquerda
+MINA_SUBIR = {2: (34, 7), 3: (4, 6)}       # 2º: escadaria no alto à direita · 3º: canto de cima
+MINA_FENDA = (24, 27)                      # 3º andar: fenda de lava, só se passa pela ponte (linhas 10 a 14)
+
+
 def mina(sufixo, andares=3):
     salas = []
     for a in range(1, andares + 1):
-        s = Sala("int_mina_%s_%d" % (sufixo, a), "Mina profunda · %dº andar" % a, 40, 22, "int_mina", "mina", "mina")
+        casca = "int_mina_%d" % a if a <= 3 else "int_mina"
+        s = Sala("int_mina_%s_%d" % (sufixo, a), "Mina profunda · %dº andar" % a, 40, 22, casca, "mina", "mina")
         s.escuro = True
         s.escuridao = round(0.55 + 0.15 * a, 2)  # mais escuro quanto mais fundo
         letras = MINA_PEDRAS[a]
         pontos = [(5, 8), (9, 12), (14, 8), (25, 9), (30, 13), (34, 8), (6, 16), (15, 15), (24, 16), (33, 17), (11, 18), (28, 18)]
         for i, (x, y) in enumerate(pontos):
+            if a == 3 and MINA_FENDA[0] - 1 <= x <= MINA_FENDA[1] + 1:
+                x -= 5  # fora da fenda de lava
+            perto = False
+            for esc in (MINA_DESCER.get(a), MINA_SUBIR.get(a)):
+                if esc and abs(x - esc[0]) + abs(y - esc[1]) <= 1:
+                    perto = True
+            if perto:
+                x -= 3  # não tampa a escada nem o ponto de chegada
             s.g[y][x] = letras[i % len(letras)]
+        if a == 3:
+            for y in range(6, 20):
+                if not 10 <= y <= 14:
+                    for x in range(MINA_FENDA[0], MINA_FENDA[1] + 1):
+                        s.g[y][x] = "#"
         s.movel("obj_int_mina_poste_lanterna", 19, 8, luz="#ffcf80")
-        s.movel("obj_int_mina_vagonete", 21, 13)
+        if a < 3:
+            s.movel("obj_int_mina_vagonete", 21 if a == 1 else 28, 13 if a == 1 else 15)
         s.movel("obj_int_mina_entulho", 3, 12)
-        s.movel("obj_int_mina_entulho", 34, 12)
+        s.movel("obj_int_mina_entulho", 34 if a != 1 else 30, 12)
         salas.append(s)
     for i, s in enumerate(salas):
+        a = i + 1
         if i + 1 < len(salas):
             prox = salas[i + 1]
-            s.porta(36, 6, prox.id, 35, 7, "Descer")
-            prox.porta(4, 6, s.id, 4, 7, "Subir")
+            dx, dy = MINA_DESCER.get(a, (36, 6))
+            sx, sy = MINA_SUBIR.get(a + 1, (4, 6))
+            s.porta(dx, dy, prox.id, sx, sy + 1, "Descer")
+            prox.porta(sx, sy, s.id, dx, dy - 1 if dy > 7 else dy + 1, "Subir")
     for i, s in enumerate(salas):
         if i > 0:  # a saída de baixo dos andares fundos leva de volta ao de cima (perto da escada)
-            s.sair_para(salas[i - 1].id, 35, 7)
+            dx, dy = MINA_DESCER.get(i, (36, 6))
+            s.sair_para(salas[i - 1].id, dx, dy - 1 if dy > 7 else dy + 1)
     return salas
 
 
