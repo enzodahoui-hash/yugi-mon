@@ -105,6 +105,10 @@ func _ready() -> void:
 	if Missoes.ativas(jogador).is_empty() and jogador.missoes.is_empty():
 		Missoes.iniciar(jogador, "m01_primeira_captura")
 	Missoes.atualizar_jornada(jogador)  # saves antigos também entram na Jornada dos Reinos
+	var t_esp := Espiritos.verificar_presente(jogador)  # saves que já passaram do nível 15 ganham o primeiro espírito
+	if t_esp != "":
+		jogador.avisos.append(t_esp)
+	_aplicar_espiritos()
 	_montar()
 	casa_ui.montar()
 	_entrar_mapa(String(jogador.mundo.get("mapa", "reino_inicial")), Vector2i(int(jogador.mundo.x), int(jogador.mundo.y)))
@@ -639,6 +643,7 @@ func _montar() -> void:
 	hb.add_child(Tema.botao_dock("flor_visao", "Bestiário", "K", abrir_bestiario))
 	hb.add_child(Tema.botao_dock("pergaminho", "Diário", "J", abrir_diario))
 	hb.add_child(Tema.botao_dock("✦", "Trajes", "V", abrir_trajes))
+	hb.add_child(Tema.botao_dock("po_espiritual", "Espíritos", "G", abrir_espiritos))
 	btn_rastreio = Tema.botao_dock("bussola_rastreio", "Rastreio", "R", abrir_rastreio)  # L4: aparece no nível 30
 	hb.add_child(btn_rastreio)
 	hb.add_child(Tema.botao_dock("cristal_reaprender", "Salvar", "", salvar))
@@ -907,6 +912,8 @@ func _checar_zona() -> void:
 
 func _process(dt: float) -> void:
 	_t += dt
+	while not jogador.avisos.is_empty():
+		_toast(String(jogador.avisos.pop_front()), Tema.OURO)
 	for nome in Colecao.avancar_efeitos(jogador, dt):
 		_toast("%s apagou." % nome, Tema.TEXTO_SUAVE)
 		_atualizar_efeitos_hud()
@@ -1082,6 +1089,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				abrir_diario()
 			KEY_V:
 				abrir_trajes()
+			KEY_G:
+				abrir_espiritos()
 			KEY_K:
 				abrir_bestiario()
 			KEY_B:
@@ -1301,9 +1310,14 @@ func _processar_mineracao(dt: float) -> void:
 		if r.is_empty():
 			minerando = Vector2i(-1, -1)
 			return
+		r.aco = roundi(int(r.aco) * Espiritos.mult(jogador, "aco"))
 		jogador.inventario.aco_negro += int(r.aco)
 		jogador.diario.aco_total += int(r.aco)
 		jogador.diario.batidas_mineracao += 1
+		if String(p.tipo) in ["azul", "vermelha", "amarela"]:
+			var t_esp := Espiritos.tentar_drop(jogador, float(Espiritos.cfg().chances.mineracao_azul_ou_mais), "incomum", rng)
+			if t_esp != "":
+				_toast(t_esp, Tema.OURO)
 		var topo := Vector2(minerando) * T + Vector2(T / 2.0, -T * 0.4)
 		_textos_mina.append({"p": topo, "txt": "+%d Aço Negro" % int(r.aco), "cor": Color("#9fe3ff"), "vida": 1.4, "grande": false})
 		var k := 0
@@ -2365,6 +2379,25 @@ func _escolher_alvo_cura(it: String, raiz: Control) -> void:
 
 ## Montar deck: em cima o deck (clique tira), embaixo a coleção (clique põe).
 ## Guarda-roupa e loja de trajes (Ateliê Arcano): vestir os que tem, comprar os outros com Aço Negro.
+## Tela dos Espíritos (Fase N). Antes do nível 15 mostra o aviso do Ozne.
+func abrir_espiritos() -> void:
+	if bloqueado:
+		return
+	if jogador.espiritos.is_empty() and jogador.nivel < Espiritos.nivel_do_espaco(0):
+		_toast("Os espíritos aparecem no nível %d do mago. Ozne vai te ensinar a ouvi-los." % Espiritos.nivel_do_espaco(0), Tema.TEXTO_SUAVE)
+		return
+	var t := TelaEspiritos.new()
+	t.jogador = jogador
+	t.mudou.connect(func():
+		_aplicar_espiritos()
+		_autosalvar())
+	_abrir_modal(t)
+
+
+func _aplicar_espiritos() -> void:
+	Mistico.mult_cintilante = 1.0 + Espiritos.bonus(jogador, "cintilante")
+
+
 func abrir_trajes(msg := "", erro := false) -> void:
 	if bloqueado:
 		return
@@ -3562,6 +3595,8 @@ func girar_totem(c: Vector2i) -> void:
 		i += 1
 	_toast("Totem: " + ", ".join(partes), Tema.BOM)
 	_toast("+%d XP de mago%s" % [r.xp, " (1º giro do dia!)" if r.primeiro_do_dia else ""], Tema.OURO)
+	if String(r.get("espirito", "")) != "":
+		_toast(String(r.espirito), Tema.OURO)
 	if int(r.subiu) > 0:
 		_toast("Você subiu para o nível de mago %d!" % jogador.nivel, Tema.OURO)
 	_atualizar_hud()

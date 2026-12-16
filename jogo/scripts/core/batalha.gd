@@ -38,6 +38,7 @@ var carta_usada_no_turno := false
 var descartes := 2
 var aprisionado := false
 var falhas_captura := 0
+var bonus_captura := 0.0  # Espíritos: soma na chance de captura (fração)
 var rng := RandomNumberGenerator.new()
 var _novo_turno_pendente := false
 ## Batalha guiada (a primeira do jogo): o jogador sempre age primeiro, o inimigo nunca derruba
@@ -743,7 +744,7 @@ func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: boo
 	if pode_esquivar and alvo.buffs.has("invisivel") and rng.randf() < float(alvo.buffs.invisivel.valor):
 		_emitir("%s usou %s, mas %s sumiu na névoa!" % [atac.nome, g.nome, alvo.nome], lado_bom)
 		return 0
-	var dano := maxi(1, roundi(r.dano * escala * _mod_posicao(atac, alvo, g)))
+	var dano := maxi(1, roundi(r.dano * escala * _mod_posicao(atac, alvo, g) / (1.0 + float(alvo.bonus_esp.get("hp", 0.0)))))
 	var chance_crit := float(g.get("critico", 0.0)) + (float(atac.buffs.critico.valor) if atac.buffs.has("critico") else 0.0) + _bonus_critico(atac)
 	var critico := chance_crit > 0.0 and rng.randf() < chance_crit
 	if atac.buffs.has("foco"):  # Foco: este golpe é crítico garantido
@@ -1074,7 +1075,7 @@ func chance_captura(selo_id: String) -> float:
 	if guiada:
 		return 1.0
 	var base: float = Dados.config_cartas.captura_base[inimigo.raridade] * Captura.mult_estagio(inimigo.especie_id)
-	return minf(0.95, base * Dados.config_cartas.selos[selo_id].multiplicador * Captura.mult_fruta(fruta_captura))
+	return minf(0.95, base * Dados.config_cartas.selos[selo_id].multiplicador * Captura.mult_fruta(fruta_captura) * (1.0 + bonus_captura))
 
 
 ## Retorna "capturado", "escapou" ou "fugiu".

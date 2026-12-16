@@ -12,6 +12,9 @@ var genero := "menino"  # "menino" ou "menina": escolhe as artes do protagonista
 var tom_pele := 0  # índice em Pele.TONS
 var traje := "aprendiz"  # traje vestido (data/trajes.json); "aprendiz" = uniforme da Academia
 var trajes: Array = []  # trajes comprados na loja (os básicos já vêm de graça)
+var espiritos: Dictionary = {}  # id -> {"estrelas": 1..5} (Fase N)
+var espiritos_equipados: Array = []  # ids, até Espiritos.espacos(); no máximo 1 lendário
+var avisos: Array = []  # textos para o mundo mostrar (não vai para o save)
 var nivel := 1
 var xp := 0
 var elemento_inicial := ""
@@ -359,6 +362,10 @@ func dar_xp(q: int) -> int:
 		subiu += 1
 		pontos_livres += int(Dados.progressao.mago.pontos_atributo_por_nivel)
 		_recompensa_de_nivel()
+	if subiu > 0:
+		var t := Espiritos.verificar_presente(self)
+		if t != "":
+			avisos.append(t)
 	return subiu
 
 
@@ -380,7 +387,7 @@ func to_dict() -> Dictionary:
 	for m in estabulo:
 		est.append(m.to_dict())
 	return {
-		"versao": VERSAO_SAVE, "nome": nome, "genero": genero, "tom_pele": tom_pele, "traje": traje, "trajes": trajes, "nivel": nivel, "xp": xp, "elemento_inicial": elemento_inicial,
+		"versao": VERSAO_SAVE, "nome": nome, "genero": genero, "tom_pele": tom_pele, "traje": traje, "trajes": trajes, "espiritos": espiritos, "espiritos_equipados": espiritos_equipados, "nivel": nivel, "xp": xp, "elemento_inicial": elemento_inicial,
 		"atributos": atributos, "pontos_livres": pontos_livres, "inventario": inventario.to_dict(),
 		"estabulo": est, "time_ids": time_ids, "companheiro_uid": companheiro_uid, "deck": deck,
 		"reinos_conquistados": reinos_conquistados, "missoes": missoes, "diario": diario, "mundo": mundo,
@@ -397,6 +404,11 @@ static func from_dict(d: Dictionary) -> Jogador:
 	j.tom_pele = int(d.get("tom_pele", 0))
 	j.traje = String(d.get("traje", "aprendiz"))
 	j.trajes = Array(d.get("trajes", []))
+	for k in d.get("espiritos", {}):
+		j.espiritos[String(k)] = {"estrelas": clampi(int(d.espiritos[k].get("estrelas", 1)), 1, 5)}
+	for k in d.get("espiritos_equipados", []):
+		if j.espiritos.has(String(k)):
+			j.espiritos_equipados.append(String(k))
 	j.nivel = int(d.nivel)
 	j.xp = int(d.xp)
 	j.elemento_inicial = d.elemento_inicial

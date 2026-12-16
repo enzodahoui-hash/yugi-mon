@@ -130,15 +130,21 @@ static func girar_totem(j: Jogador, chave: String, rng: RandomNumberGenerator, a
 				var q := rng.randi_range(int(e.qtd[0]), int(e.qtd[1]))
 				itens[e.id] = int(itens.get(e.id, 0)) + q
 				break
+	if rng.randf() < Espiritos.bonus(j, "totem") and not tabela.is_empty():  # Espíritos: um item a mais
+		var ex: Dictionary = tabela[rng.randi_range(0, tabela.size() - 1)]
+		itens[ex.id] = int(itens.get(ex.id, 0)) + int(ex.qtd[0])
+	if rng.randf() < 0.3:
+		itens["po_espiritual"] = int(itens.get("po_espiritual", 0)) + 1
 	for id in itens:
 		j.inventario.adicionar(id, itens[id])
+	var t_esp := Espiritos.tentar_drop(j, float(Espiritos.cfg().chances.totem), "incomum", rng)
 	var hoje := dia_de(agora)
 	var primeiro: bool = String(j.mundo.get("totem_dia", "")) != hoje
 	j.mundo["totem_dia"] = hoje
 	var xp := int(d.xp) + (int(d.xp_primeiro_do_dia) if primeiro else 0)
 	var subiu := dar_xp_mago(j, xp)
 	j.diario["totens_girados"] = int(j.diario.get("totens_girados", 0)) + 1
-	return {"ok": true, "itens": itens, "xp": xp * mult_xp(j), "primeiro_do_dia": primeiro, "subiu": subiu}
+	return {"ok": true, "itens": itens, "xp": xp * mult_xp(j), "primeiro_do_dia": primeiro, "subiu": subiu, "espirito": t_esp}
 
 
 # ================================================================ itens de tempo (K4, K5)
@@ -190,12 +196,12 @@ static func mult_xp(j: Jogador) -> int:
 
 ## Dá XP ao mago já com o Chá. Retorna quantos níveis subiu.
 static func dar_xp_mago(j: Jogador, xp: int) -> int:
-	return j.dar_xp(xp * mult_xp(j))
+	return j.dar_xp(roundi(xp * mult_xp(j) * Espiritos.mult(j, "xp")))
 
 
 ## Dá XP a um Místico já com o Chá.
 static func dar_xp_mistico(j: Jogador, m: Mistico, xp: int) -> int:
-	return Progressao.dar_xp(m, roundi(xp * mult_xp(j) * Casa.mult_xp_altar(j, m) * Companheiro.mult_xp(j, m)))
+	return Progressao.dar_xp(m, roundi(xp * mult_xp(j) * Casa.mult_xp_altar(j, m) * Companheiro.mult_xp(j, m) * Espiritos.mult(j, "xp")))
 
 
 ## A Vela do Laço vale para este encontro? Lendárias, supremas, cintilantes e a batalha guiada têm batalha.

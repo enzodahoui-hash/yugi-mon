@@ -14,6 +14,7 @@ var hp: int
 var atk: int
 var def: int
 var buffs: Dictionary = {}  # nome -> {turnos, valor, ...}
+var bonus_esp: Dictionary = {}  # bônus dos Espíritos nesta batalha {atk, def, hp}; não vai para o save
 ## Velocidade (decide a ordem na batalha estratégica). Calculada, não vai no save.
 var vel := 50
 ## Golpes ensinados por Pergaminho (além dos que a espécie aprende por nível).
@@ -253,6 +254,10 @@ func sortear_sexo(rng: RandomNumberGenerator) -> void:
 
 
 ## Chance de um encontro vir Cintilante: 1 em 400, até 1 em 200 com Percepção (progressao.json).
+## Multiplicador da chance de cintilante dos encontros (Espíritos: Cintila, Vigia Estelar). O mundo atualiza.
+static var mult_cintilante := 1.0
+
+
 static func chance_cintilante(percepcao: int) -> float:
 	var c: Dictionary = Dados.progressao.get("cintilante", {})
 	return minf(float(c.get("chance_max", 0.005)), float(c.get("chance_base", 0.0025)) + percepcao * float(c.get("por_ponto_percepcao", 0.00005)))
@@ -274,7 +279,7 @@ func sortear_individuo(rng: RandomNumberGenerator, percepcao := 0, pode_cintilar
 		var lo := int(cfg.get("talentoso_iv_min", 12))
 		iv = {"hp": rng.randi_range(lo, 15), "atk": rng.randi_range(lo, 15), "def": rng.randi_range(lo, 15)}
 		recalcular(false)
-	if pode_cintilar and rng.randf() < Mistico.chance_cintilante(percepcao):
+	if pode_cintilar and rng.randf() < Mistico.chance_cintilante(percepcao) * mult_cintilante:
 		virar_cintilante(rng)
 
 
@@ -316,7 +321,7 @@ func caido() -> bool:
 
 
 func atk_efetivo() -> float:
-	var v := float(atk)
+	var v := float(atk) * (1.0 + float(bonus_esp.get("atk", 0.0)))
 	if buffs.has("buff_atk"):
 		v *= 1.0 + buffs.buff_atk.valor
 	if buffs.has("debuff_atk"):
@@ -329,7 +334,7 @@ func atk_efetivo() -> float:
 
 
 func def_efetiva() -> float:
-	var v := float(def)
+	var v := float(def) * (1.0 + float(bonus_esp.get("def", 0.0)))
 	if buffs.has("buff_def"):
 		v *= 1.0 + buffs.buff_def.valor
 	if buffs.has("debuff_def"):

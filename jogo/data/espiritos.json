@@ -1,0 +1,553 @@
+{
+ "_comentario": "Espíritos (Fase N). efeitos em fração a 1 estrela; cada estrela acima soma +25% do valor. tipos = elementos ou classes (dragao, inseto, lutador).",
+ "raridades": {
+  "incomum": {
+   "nome": "Incomum",
+   "cor": "#5fcf6a",
+   "poder": 100,
+   "duplicata_po": 10
+  },
+  "raro": {
+   "nome": "Raro",
+   "cor": "#4f9dff",
+   "poder": 250,
+   "duplicata_po": 25
+  },
+  "epico": {
+   "nome": "Épico",
+   "cor": "#ff5a5a",
+   "poder": 600,
+   "duplicata_po": 60
+  },
+  "lendario": {
+   "nome": "Lendário",
+   "cor": "#ffcc33",
+   "poder": 1500,
+   "duplicata_po": 150
+  }
+ },
+ "espacos_por_nivel": [
+  15,
+  25,
+  35,
+  45,
+  60,
+  75
+ ],
+ "custo_estrela": {
+  "essencia": [
+   10,
+   25,
+   60,
+   150
+  ],
+  "po": [
+   5,
+   15,
+   40,
+   100
+  ]
+ },
+ "tetos": {
+  "atk": 0.6,
+  "def": 0.6,
+  "hp": 0.6,
+  "aco": 4.0,
+  "captura": 0.6,
+  "xp": 1.0,
+  "totem": 1.0,
+  "essencia": 1.0,
+  "missao": 1.0,
+  "cintilante": 2.0
+ },
+ "poder_por_milhar": 0.01,
+ "poder_teto": 0.25,
+ "chances": {
+  "totem": 0.01,
+  "mineracao_azul_ou_mais": 0.003,
+  "vitoria_selvagem": 0.004,
+  "po_vitoria": 0.25,
+  "raid": {
+   "3": [
+    "raro",
+    0.02
+   ],
+   "4": [
+    "epico",
+    0.015
+   ],
+   "5": [
+    "lendario",
+    0.01
+   ]
+  }
+ },
+ "espiritos": [
+  {
+   "id": "fagulhim",
+   "nome": "Fagulhim",
+   "raridade": "incomum",
+   "tipos": [
+    "fogo"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.08,
+    "def_tipo": 0.05
+   }
+  },
+  {
+   "id": "gotelim",
+   "nome": "Gotelim",
+   "raridade": "incomum",
+   "tipos": [
+    "agua"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.08,
+    "def_tipo": 0.05
+   }
+  },
+  {
+   "id": "brotelim",
+   "nome": "Brotelim",
+   "raridade": "incomum",
+   "tipos": [
+    "floresta"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.08,
+    "def_tipo": 0.05
+   }
+  },
+  {
+   "id": "seixim",
+   "nome": "Seixim",
+   "raridade": "incomum",
+   "tipos": [
+    "pedra"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.08,
+    "def_tipo": 0.05
+   }
+  },
+  {
+   "id": "sopralim",
+   "nome": "Sopralim",
+   "raridade": "incomum",
+   "tipos": [
+    "vento"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.08,
+    "def_tipo": 0.05
+   }
+  },
+  {
+   "id": "floquim",
+   "nome": "Floquim",
+   "raridade": "incomum",
+   "tipos": [
+    "neve"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.08,
+    "def_tipo": 0.05
+   }
+  },
+  {
+   "id": "brumim",
+   "nome": "Brumim",
+   "raridade": "incomum",
+   "tipos": [
+    "pantano"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.08,
+    "def_tipo": 0.05
+   }
+  },
+  {
+   "id": "rebitim",
+   "nome": "Rebitim",
+   "raridade": "incomum",
+   "tipos": [
+    "metal"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.08,
+    "def_tipo": 0.05
+   }
+  },
+  {
+   "id": "faiscolim",
+   "nome": "Faiscolim",
+   "raridade": "incomum",
+   "tipos": [
+    "eletrico"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.08,
+    "def_tipo": 0.05
+   }
+  },
+  {
+   "id": "escamim",
+   "nome": "Escamim",
+   "raridade": "incomum",
+   "tipos": [
+    "dragao"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.08,
+    "def_tipo": 0.05
+   }
+  },
+  {
+   "id": "zumbim",
+   "nome": "Zumbim",
+   "raridade": "incomum",
+   "tipos": [
+    "inseto"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.08,
+    "def_tipo": 0.05
+   }
+  },
+  {
+   "id": "punhim",
+   "nome": "Punhim",
+   "raridade": "incomum",
+   "tipos": [
+    "lutador"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.08,
+    "def_tipo": 0.05
+   }
+  },
+  {
+   "id": "forjador",
+   "nome": "Forjador Ancião",
+   "raridade": "raro",
+   "tipos": [],
+   "efeitos": {
+    "aco": 0.2
+   }
+  },
+  {
+   "id": "ventolesto",
+   "nome": "Vento Lesto",
+   "raridade": "raro",
+   "tipos": [],
+   "efeitos": {
+    "totem": 0.2,
+    "xp": 0.05
+   }
+  },
+  {
+   "id": "trevoso",
+   "nome": "Trevo Antigo",
+   "raridade": "raro",
+   "tipos": [],
+   "efeitos": {
+    "totem": 0.3
+   }
+  },
+  {
+   "id": "olhocacador",
+   "nome": "Olho do Caçador",
+   "raridade": "raro",
+   "tipos": [],
+   "efeitos": {
+    "captura": 0.1
+   }
+  },
+  {
+   "id": "guardiao",
+   "nome": "Guardião Sereno",
+   "raridade": "raro",
+   "tipos": [],
+   "efeitos": {
+    "atk": 0.06,
+    "def": 0.06,
+    "hp": 0.06
+   }
+  },
+  {
+   "id": "corujasabia",
+   "nome": "Coruja Sábia",
+   "raridade": "raro",
+   "tipos": [],
+   "efeitos": {
+    "xp": 0.2
+   }
+  },
+  {
+   "id": "cintila",
+   "nome": "Cintila",
+   "raridade": "raro",
+   "tipos": [],
+   "efeitos": {
+    "cintilante": 0.5
+   }
+  },
+  {
+   "id": "elo",
+   "nome": "Elo da Essência",
+   "raridade": "raro",
+   "tipos": [],
+   "efeitos": {
+    "essencia": 0.25
+   }
+  },
+  {
+   "id": "lanterneiro",
+   "nome": "Lanterneiro",
+   "raridade": "raro",
+   "tipos": [],
+   "efeitos": {
+    "aco": 0.1,
+    "totem": 0.1
+   }
+  },
+  {
+   "id": "jardineira",
+   "nome": "Jardineira",
+   "raridade": "raro",
+   "tipos": [],
+   "efeitos": {
+    "totem": 0.3
+   }
+  },
+  {
+   "id": "mensageiro",
+   "nome": "Mensageiro Alado",
+   "raridade": "raro",
+   "tipos": [],
+   "efeitos": {
+    "missao": 0.2
+   }
+  },
+  {
+   "id": "tesoureiro",
+   "nome": "Tesoureiro",
+   "raridade": "raro",
+   "tipos": [],
+   "efeitos": {
+    "aco": 0.12
+   }
+  },
+  {
+   "id": "treinador",
+   "nome": "Mestre de Treino",
+   "raridade": "raro",
+   "tipos": [],
+   "efeitos": {
+    "xp": 0.15
+   }
+  },
+  {
+   "id": "leaobrasa",
+   "nome": "Leão de Brasa",
+   "raridade": "epico",
+   "tipos": [
+    "fogo",
+    "pedra"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.12,
+    "def_tipo": 0.08
+   }
+  },
+  {
+   "id": "serpemare",
+   "nome": "Serpe da Maré",
+   "raridade": "epico",
+   "tipos": [
+    "agua",
+    "eletrico"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.12,
+    "def_tipo": 0.08
+   }
+  },
+  {
+   "id": "cervomata",
+   "nome": "Cervo da Mata",
+   "raridade": "epico",
+   "tipos": [
+    "floresta",
+    "pantano"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.12,
+    "def_tipo": 0.08
+   }
+  },
+  {
+   "id": "lobopico",
+   "nome": "Lobo do Pico",
+   "raridade": "epico",
+   "tipos": [
+    "neve",
+    "vento"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.12,
+    "def_tipo": 0.08
+   }
+  },
+  {
+   "id": "sentinelaferro",
+   "nome": "Sentinela de Ferro",
+   "raridade": "epico",
+   "tipos": [
+    "metal",
+    "lutador"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.12,
+    "def_tipo": 0.08
+   }
+  },
+  {
+   "id": "mariposalunar",
+   "nome": "Mariposa Lunar",
+   "raridade": "epico",
+   "tipos": [
+    "dragao",
+    "inseto"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.12,
+    "def_tipo": 0.08
+   }
+  },
+  {
+   "id": "tartarunas",
+   "nome": "Tartaruna",
+   "raridade": "epico",
+   "tipos": [
+    "agua",
+    "pedra"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.12,
+    "def_tipo": 0.08
+   }
+  },
+  {
+   "id": "falcaosol",
+   "nome": "Falcão do Sol Poente",
+   "raridade": "epico",
+   "tipos": [
+    "fogo",
+    "vento"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.12,
+    "def_tipo": 0.08
+   }
+  },
+  {
+   "id": "golemcristal",
+   "nome": "Golem de Cristal",
+   "raridade": "epico",
+   "tipos": [
+    "pedra",
+    "eletrico"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.12,
+    "def_tipo": 0.08
+   }
+  },
+  {
+   "id": "aurelion",
+   "nome": "Aurélion, Coroa dos Sete Céus",
+   "raridade": "lendario",
+   "tipos": [],
+   "efeitos": {
+    "atk": 0.15,
+    "def": 0.15,
+    "hp": 0.15,
+    "xp": 0.1
+   }
+  },
+  {
+   "id": "maeforja",
+   "nome": "Mãe-Forja Ancestral",
+   "raridade": "lendario",
+   "tipos": [],
+   "efeitos": {
+    "aco": 0.6
+   }
+  },
+  {
+   "id": "vigiaestelar",
+   "nome": "Vigia Estelar",
+   "raridade": "lendario",
+   "tipos": [],
+   "efeitos": {
+    "captura": 0.25,
+    "cintilante": 1.0
+   }
+  },
+  {
+   "id": "onirion",
+   "nome": "Onírion, Dragão do Sonho",
+   "raridade": "lendario",
+   "tipos": [
+    "dragao"
+   ],
+   "efeitos": {
+    "atk_tipo": 0.25,
+    "def_tipo": 0.1,
+    "atk": 0.05
+   }
+  },
+  {
+   "id": "umbravel",
+   "nome": "Umbravel, Sentinela do Eclipse",
+   "raridade": "lendario",
+   "tipos": [],
+   "efeitos": {
+    "def": 0.12,
+    "hp": 0.06
+   }
+  },
+  {
+   "id": "raizeterna",
+   "nome": "Raizeterna, a Raiz do Mundo",
+   "raridade": "lendario",
+   "tipos": [],
+   "efeitos": {
+    "hp": 0.12,
+    "essencia": 0.2
+   }
+  },
+  {
+   "id": "celestria",
+   "nome": "Celéstria, a Baleia das Nuvens",
+   "raridade": "lendario",
+   "tipos": [],
+   "efeitos": {
+    "hp": 0.15,
+    "missao": 0.15
+   }
+  },
+  {
+   "id": "fenixarcana",
+   "nome": "Fênix Arcana",
+   "raridade": "lendario",
+   "tipos": [],
+   "efeitos": {
+    "atk": 0.12,
+    "xp": 0.1
+   }
+  }
+ ]
+}

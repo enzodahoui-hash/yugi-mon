@@ -222,6 +222,13 @@ static func aplicar_resultado(j: Jogador, f: Dictionary, b: BatalhaRaid, aprendi
 		elif rng.randf() < float(r.chance_envelope):
 			var c := j.abrir_envelope(false)
 			txt.append("Carta: %s" % Dados.cartas[c].nome)
+		var dr: Dictionary = Espiritos.cfg().chances.raid
+		if dr.has(str(est)):
+			var t_esp := Espiritos.tentar_drop(j, float(dr[str(est)][1]), String(dr[str(est)][0]), rng)
+			if t_esp != "":
+				txt.append(t_esp)
+		j.inventario.adicionar("po_espiritual", 2 * est)
+		txt.append("+%d Pó Espiritual" % (2 * est))
 		var xp := 40 * est
 		for m in b.proprios():
 			Colecao.dar_xp_mistico(j, m, xp)

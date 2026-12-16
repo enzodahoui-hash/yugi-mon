@@ -151,11 +151,13 @@ static func entregar(j: Jogador, id: String) -> String:
 	j.missoes[id].estado = "concluida"
 	j.diario.missoes_concluidas += 1
 	if r.has("aco_negro"):
-		j.inventario.aco_negro += int(r.aco_negro)
-		partes.append("%d Aço Negro" % r.aco_negro)
+		var aco := roundi(int(r.aco_negro) * Espiritos.mult(j, "missao"))
+		j.inventario.aco_negro += aco
+		partes.append("%d Aço Negro" % aco)
 	if r.has("essencia_arcana"):
-		j.inventario.essencia_arcana += int(r.essencia_arcana)
-		partes.append("%d Essência Arcana" % r.essencia_arcana)
+		var ess := roundi(int(r.essencia_arcana) * (Espiritos.mult(j, "missao") + Espiritos.bonus(j, "essencia")))
+		j.inventario.essencia_arcana += ess
+		partes.append("%d Essência Arcana" % ess)
 	for it in r.get("itens", {}):
 		j.inventario.adicionar(it, int(r.itens[it]))
 		partes.append("%d× %s" % [r.itens[it], Dados.itens[it].nome])

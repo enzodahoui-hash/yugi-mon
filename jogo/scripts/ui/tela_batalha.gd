@@ -546,6 +546,10 @@ func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
 	var deck: Array = jogador.deck if jogador else Dados.config_cartas.deck_inicial_teste
 	batalha = Batalha.new(t, ini, deck)
 	batalha.amigavel = amigavel
+	if jogador:
+		for m in t:
+			m.bonus_esp = Espiritos.bonus_criatura(jogador, m)
+		batalha.bonus_captura = Espiritos.bonus(jogador, "captura")
 	if guiada:
 		batalha.guiada = true
 		# a primeira carta é a Fúria Arcana, para ensinar a usar carta logo no 1º turno
