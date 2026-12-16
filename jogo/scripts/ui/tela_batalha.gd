@@ -1540,6 +1540,11 @@ func _mostrar_captura() -> void:
 			_adicionar_log("Arremesso automático: %s" % Dados.config_cartas.selos[sid].nome, "sistema")
 			_tentar(sid)
 			return
+	_janela_captura()
+
+
+## Janela da captura clássica: escolha da fruta (antes do selo) e dos selos com a chance já com a fruta.
+func _janela_captura() -> void:
 	var v := _janela("%s está enfraquecido!" % batalha.inimigo.nome, true)
 	if batalha.guiada:
 		var d := Tema.label("3. Captura: escolha um selo para prender o Místico enfraquecido. Nesta primeira vez a captura é garantida.", 16, Tema.OURO)
@@ -1547,6 +1552,8 @@ func _mostrar_captura() -> void:
 		d.custom_minimum_size = Vector2(440, 0)
 		v.add_child(d)
 	v.add_child(Tema.label("Escolha um selo. Tentativas restantes: %d" % (int(Dados.config_cartas.captura_max_tentativas) - batalha.falhas_captura), 16, Tema.TEXTO_SUAVE))
+	if jogador and not batalha.guiada:
+		_linha_frutas(v)
 	var tem_selo := false
 	for sid in Dados.config_cartas.selos:
 		var s: Dictionary = Dados.config_cartas.selos[sid]
@@ -1568,10 +1575,43 @@ func _mostrar_captura() -> void:
 		v.add_child(Tema.label("Você não tem selos!", 15, Tema.RUIM))
 
 
+## Botões das frutas de captura: clique para escolher (clique de novo para tirar). Gasta 1 no próximo selo.
+func _linha_frutas(v: VBoxContainer) -> void:
+	var fr: Dictionary = Captura.dados().frutas
+	if batalha.fruta_captura != "" and jogador.inventario.quantidade(batalha.fruta_captura) <= 0:
+		batalha.fruta_captura = ""
+	v.add_child(Tema.label("Fruta antes do selo (gasta 1 no próximo arremesso):", 14, Tema.TEXTO_SUAVE))
+	var linha := HBoxContainer.new()
+	linha.add_theme_constant_override("separation", 6)
+	v.add_child(linha)
+	for fid in fr:
+		var qtd := jogador.inventario.quantidade(fid)
+		var efeito := "fragmentos ×%d" % int(fr[fid].get("fragmentos_x", 1)) if int(fr[fid].get("fragmentos_x", 1)) > 1 \
+			else "chance ×%s" % str(snappedf(float(fr[fid].get("mult", 1.0)), 0.1))
+		var nome: String = String(Dados.itens.get(fid, {}).get("nome", fid)).split(" ")[0]
+		var marcada: bool = batalha.fruta_captura == fid
+		var b := Tema.botao("%s%s ×%d\n%s" % ["✓ " if marcada else "", nome, qtd, efeito], func():
+			batalha.fruta_captura = "" if batalha.fruta_captura == fid else fid
+			_janela_captura())
+		b.disabled = qtd <= 0
+		b.add_theme_font_size_override("font_size", 13)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		if marcada:
+			b.modulate = Color(1.15, 1.1, 0.7)
+		linha.add_child(b)
+
+
 func _tentar(sid: String) -> void:
 	if jogador:
 		if not jogador.inventario.remover("selo_" + sid):
 			return
+	var fruta_usada := ""
+	if jogador and batalha.fruta_captura != "":
+		if jogador.inventario.remover(batalha.fruta_captura):
+			fruta_usada = batalha.fruta_captura
+			_adicionar_log("Você ofereceu %s." % String(Dados.itens.get(fruta_usada, {}).get("nome", fruta_usada)), "sistema")
+		else:
+			batalha.fruta_captura = ""
 	for c in sobreposicao.get_children():
 		c.queue_free()
 	var completo := Config.efeitos_completos()
@@ -1603,6 +1643,12 @@ func _tentar(sid: String) -> void:
 		faiscas = EfeitosBatalha.particulas(sobreposicao, centro, {"unico": false, "tex": "faisca", "qtd": 24, "vida": 0.6,
 			"vel": [20, 50], "orbita": [0.8, 1.4], "raio": 66.0, "cores": [Color.WHITE, cor, Color(cor, 0)]})
 	var r := batalha.tentar_captura(sid)
+	batalha.fruta_captura = ""
+	if r == "capturado" and fruta_usada != "" and jogador:
+		var fx := int(Captura.dados().frutas.get(fruta_usada, {}).get("fragmentos_x", 1))
+		if fx > 1:
+			jogador.inventario.adicionar(Progressao.chave_fragmento(batalha.inimigo.especie_id), 3 * (fx - 1))
+			_adicionar_log("Cajá Gêmeo: +%d fragmentos extras!" % (3 * (fx - 1)), "sistema")
 	var tw := create_tween()
 	for i in 3:
 		tw.tween_property(selo, "rotation", 0.35, 0.15)

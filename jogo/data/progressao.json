@@ -3,6 +3,8 @@
   "mistico": {
     "nivel_max": 50,
     "xp_base": 30, "xp_expoente": 1.6,
+    "_poder": "PM no nível máximo com IV perfeito (15/15/15). A forma final de cada linha é colocada numa faixa: lendárias e supremas em 'alvo_lendaria', as outras em 'alvo_normal', na ordem da força original da espécie. Só ATQ e DEF sobem (o HP fica), para as batalhas não ficarem mais longas. iv_peso: quanto o IV pesa em cada atributo (0,2 = IV 0 tem 80% do atributo de IV 15).",
+    "poder": {"alvo_normal": [3350, 3900], "alvo_lendaria": [4200, 4500], "divisor_pm": 29.4, "iv_peso": 0.2, "talentoso_chance": 0.1, "talentoso_iv_min": 12},
     "fortalecer": {"po_por_nivel": 60, "po_crescimento": 1.07, "fragmentos_por_nivel": 1, "niveis_por_uso": 1}
   },
   "mago": {

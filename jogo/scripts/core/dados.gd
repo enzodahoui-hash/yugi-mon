@@ -70,6 +70,7 @@ static func carregar() -> void:
 			"texto": "Ensina %s (%s, poder %d) a um Místico que aceite %s." % [g.nome, nome_elemento(g.elemento), int(g.poder), nome_elemento(g.elemento)]}
 	_montar_linhas()
 	progressao = _ler_json("res://data/progressao.json")
+	_calibrar_poder()
 	reinos = _ler_json("res://data/reinos.json")
 
 
@@ -92,6 +93,44 @@ static func _montar_linhas() -> void:
 			linha.append(atual)
 		_linha[id] = linha
 		_estagio[id] = linha.find(id)
+
+
+## Calcula, para cada espécie, a base de HP/ATQ/DEF com IV perfeito ("poder"), de modo que a forma final
+## da linha chegue à faixa de PM de progressao.json → mistico.poder no nível máximo.
+static func _calibrar_poder() -> void:
+	var cfg: Dictionary = progressao.mistico.get("poder", {})
+	var div := float(cfg.get("divisor_pm", 60.0))
+	var fmax := 1.0 + (int(progressao.mistico.nivel_max) - 10) * 0.03
+	var bruto := {}
+	for id in especies:
+		var e: Dictionary = especies[id]
+		var h := (float(e.hp) + 15.0) * fmax
+		var a := (float(e.atk) + 15.0) * fmax
+		var d := (float(e.def) + 15.0) * fmax
+		bruto[id] = a * sqrt(d * h) / div
+	var grupos := {"lendaria": [], "normal": []}
+	for id in especies:
+		if _linha[id].back() == id:
+			grupos["lendaria" if String(especies[id].raridade) in ["lendaria", "suprema"] else "normal"].append(id)
+	var fator := {}
+	for g in grupos:
+		var alvo: Array = cfg.get("alvo_" + g, [0, 0])
+		var lo := INF
+		var hi := -INF
+		for id in grupos[g]:
+			lo = minf(lo, float(bruto[id]))
+			hi = maxf(hi, float(bruto[id]))
+		for id in grupos[g]:
+			if alvo[1] <= 0:
+				fator[id] = 1.0
+				continue
+			var t: float = 1.0 if hi <= lo else (float(bruto[id]) - lo) / (hi - lo)
+			var meta: float = lerpf(float(alvo[0]), float(alvo[1]), t)
+			fator[id] = pow(meta / float(bruto[id]), 1.0 / 1.5)  # PM cresce com ATQ × √DEF
+	for id in especies:
+		var e: Dictionary = especies[id]
+		var s: float = fator.get(_linha[id].back(), 1.0)
+		e["poder"] = {"hp": float(e.hp) + 15.0, "atk": (float(e.atk) + 15.0) * s, "def": (float(e.def) + 15.0) * s}
 
 
 ## Todas as formas da linha evolutiva da espécie (da 1ª à final).

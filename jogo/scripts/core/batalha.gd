@@ -1067,11 +1067,14 @@ func _comprar() -> void:
 
 # ---------------------------------------------------------------- captura
 
+var fruta_captura := ""  # fruta escolhida para o próximo selo (Jabuticaba/Pitanga: mais chance; Cajá: fragmentos em dobro)
+
+
 func chance_captura(selo_id: String) -> float:
 	if guiada:
 		return 1.0
 	var base: float = Dados.config_cartas.captura_base[inimigo.raridade] * Captura.mult_estagio(inimigo.especie_id)
-	return minf(0.95, base * Dados.config_cartas.selos[selo_id].multiplicador)
+	return minf(0.95, base * Dados.config_cartas.selos[selo_id].multiplicador * Captura.mult_fruta(fruta_captura))
 
 
 ## Retorna "capturado", "escapou" ou "fugiu".

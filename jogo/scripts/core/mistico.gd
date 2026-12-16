@@ -55,9 +55,9 @@ static func criar(id: String, nv: int, rng: RandomNumberGenerator, iv_fixo = nul
 	else:
 		m.iv = {"hp": rng.randi_range(0, 15), "atk": rng.randi_range(0, 15), "def": rng.randi_range(0, 15)}
 	var f := 1.0 + (nv - 10) * 0.03
-	m.hp_max = roundi((e.hp + m.iv.hp) * f * mult_hp)
-	m.atk = roundi((e.atk + m.iv.atk) * f * mult_atk)
-	m.def = roundi((e.def + m.iv.def) * f)
+	m.hp_max = roundi(atributo(id, "hp", m.iv.hp) * f * mult_hp)
+	m.atk = roundi(atributo(id, "atk", m.iv.atk) * f * mult_atk)
+	m.def = roundi(atributo(id, "def", m.iv.def) * f)
 	m.vel = roundi((float(e.get("vel", 50)) + (m.iv.atk + m.iv.def) * 0.25) * f)
 	m.hp = m.hp_max
 	m.uid = "%d-%d" % [Time.get_ticks_usec(), rng.randi()]
@@ -69,14 +69,24 @@ static func criar(id: String, nv: int, rng: RandomNumberGenerator, iv_fixo = nul
 	return m
 
 
+## Atributo base da espécie (sem o nível) para um IV de 0 a 15: o IV perfeito dá 100%, o IV 0 dá (1 − iv_peso).
+static func atributo(id: String, chave: String, valor_iv: int) -> float:
+	var e: Dictionary = Dados.especies[id]
+	var p: Dictionary = e.get("poder", {})
+	if p.is_empty():
+		return float(e[chave]) + valor_iv
+	var w := float(Dados.progressao.mistico.get("poder", {}).get("iv_peso", 0.2))
+	return float(p[chave]) * (1.0 - w + w * clampf(valor_iv / 15.0, 0.0, 1.0))
+
+
 ## Recalcula atributos a partir de espécie, nível e IV (após subir de nível ou evoluir).
 func recalcular(manter_proporcao_hp := true) -> void:
 	var e: Dictionary = Dados.especies[especie_id]
 	var prop := float(hp) / maxf(1.0, float(hp_max))
 	var f := 1.0 + (nivel - 10) * 0.03
-	hp_max = roundi((e.hp + iv.hp) * f)
-	atk = roundi((e.atk + iv.atk) * f)
-	def = roundi((e.def + iv.def) * f)
+	hp_max = roundi(atributo(especie_id, "hp", iv.hp) * f)
+	atk = roundi(atributo(especie_id, "atk", iv.atk) * f)
+	def = roundi(atributo(especie_id, "def", iv.def) * f)
 	vel = roundi((float(e.get("vel", 50)) + (iv.atk + iv.def) * 0.25) * f)
 	hp = roundi(hp_max * prop) if manter_proporcao_hp else hp_max
 
@@ -258,6 +268,12 @@ func virar_cintilante(rng: RandomNumberGenerator) -> void:
 ## Encontro na natureza: sorteia o sexo e a chance de Cintilante.
 func sortear_individuo(rng: RandomNumberGenerator, percepcao := 0, pode_cintilar := true) -> void:
 	sortear_sexo(rng)
+	# Talentoso: às vezes vem um indivíduo com IV alto em tudo (mais variedade de PM nos encontros)
+	var cfg: Dictionary = Dados.progressao.mistico.get("poder", {})
+	if rng.randf() < float(cfg.get("talentoso_chance", 0.0)):
+		var lo := int(cfg.get("talentoso_iv_min", 12))
+		iv = {"hp": rng.randi_range(lo, 15), "atk": rng.randi_range(lo, 15), "def": rng.randi_range(lo, 15)}
+		recalcular(false)
 	if pode_cintilar and rng.randf() < Mistico.chance_cintilante(percepcao):
 		virar_cintilante(rng)
 
@@ -291,7 +307,8 @@ func iv_porcento() -> int:
 
 ## Poder Místico (PM): número que resume a força.
 func pm() -> int:
-	return maxi(10, roundi(atk * sqrt(float(def)) * sqrt(float(hp_max)) / 60.0))
+	var div := float(Dados.progressao.mistico.get("poder", {}).get("divisor_pm", 60.0))
+	return maxi(10, roundi(atk * sqrt(float(def)) * sqrt(float(hp_max)) / div))
 
 
 func caido() -> bool:
