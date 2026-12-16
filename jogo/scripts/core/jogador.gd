@@ -191,6 +191,15 @@ func alternar_time(uid: String) -> String:
 	return ""
 
 
+## Botão Automático da aba Time: os 3 mais fortes (PM) que estão livres, o mais forte em 1º.
+func time_automatico() -> void:
+	var livres := estabulo.filter(func(m): return Aprendizes.com_quem(self, m.uid) == "" and String(expedicao.get("batedor", "")) != m.uid)
+	livres.sort_custom(func(a, b): return a.pm() > b.pm())
+	time_ids.clear()
+	for m in livres.slice(0, 3):
+		time_ids.append(m.uid)
+
+
 ## Põe este Místico do time na frente (é o primeiro a entrar na batalha).
 func por_na_frente(uid: String) -> void:
 	if uid in time_ids:

@@ -1948,6 +1948,10 @@ func abrir_opcoes() -> void:
 		_atualizar_hud())
 
 
+var _time_filtro := ""
+var _time_ordem := "forca"
+
+
 ## Aba Time: escolhe os 3 Místicos que lutam e quem entra primeiro.
 func abrir_time(msg := "") -> void:
 	if bloqueado:
@@ -1984,7 +1988,7 @@ func abrir_time(msg := "") -> void:
 	var time := jogador.time()
 	for i in 3:
 		var caixa := PanelContainer.new()
-		caixa.custom_minimum_size = Vector2(380, 176)
+		caixa.custom_minimum_size = Vector2(380, 150)
 		var ocupada := i < time.size()
 		caixa.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL_2 if ocupada else Color(Tema.PAINEL_2, 0.4),
 			14, Tema.OURO if i == 0 and ocupada else Tema.BORDA, 2, 10))
@@ -2000,7 +2004,7 @@ func abrir_time(msg := "") -> void:
 		h.add_theme_constant_override("separation", 10)
 		caixa.add_child(h)
 		var a := ArteCriatura.new()
-		a.custom_minimum_size = Vector2(140, 140)
+		a.custom_minimum_size = Vector2(120, 120)
 		a.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		h.add_child(a)
 		a.de_mistico(m)
@@ -2030,11 +2034,62 @@ func abrir_time(msg := "") -> void:
 			frente.custom_minimum_size = Vector2(100, 32)
 			frente.add_theme_font_size_override("font_size", 13)
 			bts.add_child(frente)
-	# todos os Místicos, do mais forte ao mais fraco
-	v.add_child(Tema.label("Seus Místicos (%d)" % jogador.estabulo.size(), 19, Tema.OURO, true))
+	# filtros: tipo, ordem e o botão Automático
+	var barra := HBoxContainer.new()
+	barra.add_theme_constant_override("separation", 6)
+	v.add_child(barra)
+	var auto := Tema.botao("⚡ Automático: os 3 mais fortes", func():
+		jogador.time_automatico()
+		refazer.call(""), true)
+	auto.custom_minimum_size = Vector2(0, 36)
+	auto.add_theme_font_size_override("font_size", 14)
+	barra.add_child(auto)
+	var espaco := Control.new()
+	espaco.custom_minimum_size = Vector2(14, 0)
+	barra.add_child(espaco)
+	barra.add_child(Tema.label("Ordem:", 14, Tema.TEXTO_SUAVE))
+	for o in [["forca", "Força"], ["nivel", "Nível"], ["nome", "Nome"]]:
+		var bo := Tema.botao(o[1], func():
+			_time_ordem = o[0]
+			refazer.call(""))
+		bo.custom_minimum_size = Vector2(0, 36)
+		bo.add_theme_font_size_override("font_size", 14)
+		if _time_ordem == o[0]:
+			bo.add_theme_stylebox_override("normal", Tema.caixa(Color("#7b45d6"), 12, Tema.OURO, 2))
+		barra.add_child(bo)
+	var tipos := HBoxContainer.new()
+	tipos.add_theme_constant_override("separation", 5)
+	v.add_child(tipos)
+	var presentes: Array = [""]
+	for m in jogador.estabulo:
+		for e in m.elementos:
+			if not e in presentes:
+				presentes.append(e)
+	for e in presentes:
+		var nome_e: String = "Todos" if e == "" else Dados.nome_elemento(e)
+		var bt := Tema.botao(nome_e, func():
+			_time_filtro = e
+			refazer.call(""))
+		bt.custom_minimum_size = Vector2(0, 32)
+		bt.add_theme_font_size_override("font_size", 13)
+		var cor_e: Color = Tema.OURO if e == "" else Tema.cor_elemento(e)
+		var sel: bool = _time_filtro == e
+		bt.add_theme_stylebox_override("normal", Tema.caixa(cor_e.darkened(0.3) if sel else cor_e.darkened(0.7), 10, Tema.OURO if sel else cor_e.darkened(0.2), 2, 8))
+		bt.add_theme_color_override("font_color", Color.WHITE if sel else cor_e.lightened(0.3))
+		tipos.add_child(bt)
+	# lista filtrada e ordenada
+	var todos: Array = jogador.estabulo.filter(func(x): return _time_filtro == "" or _time_filtro in x.elementos)
+	match _time_ordem:
+		"nivel":
+			todos.sort_custom(func(x, y): return x.nivel > y.nivel or (x.nivel == y.nivel and x.pm() > y.pm()))
+		"nome":
+			todos.sort_custom(func(x, y): return x.nome_exibido() < y.nome_exibido())
+		_:
+			todos.sort_custom(func(x, y): return x.pm() > y.pm())
+	v.add_child(Tema.label("Seus Místicos (%d de %d)" % [todos.size(), jogador.estabulo.size()], 19, Tema.OURO, true))
 	var rol := ScrollContainer.new()
 	rol.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	rol.custom_minimum_size = Vector2(0, 300)
+	rol.custom_minimum_size = Vector2(0, 200)
 	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(rol)
 	var g := GridContainer.new()
@@ -2042,8 +2097,6 @@ func abrir_time(msg := "") -> void:
 	g.add_theme_constant_override("h_separation", 8)
 	g.add_theme_constant_override("v_separation", 8)
 	rol.add_child(g)
-	var todos: Array = jogador.estabulo.duplicate()
-	todos.sort_custom(func(x, y): return x.pm() > y.pm())
 	for m in todos:
 		var no_time: bool = m.uid in jogador.time_ids
 		var ocupado: bool = Aprendizes.com_quem(jogador, m.uid) != "" or String(jogador.expedicao.get("batedor", "")) == m.uid
