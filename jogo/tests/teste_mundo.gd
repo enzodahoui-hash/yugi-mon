@@ -174,6 +174,29 @@ func _initialize() -> void:
 	assert(not cena.caminho.is_empty() or cena._alvo_interacao != Vector2i(-1, -1), "clicar na missão devia traçar um caminho")
 	cena.caminho.clear()
 	cena._alvo_interacao = Vector2i(-1, -1)
+	# clicar no minimapa: anda (sem teleporte) até o chão mais perto do ponto
+	var antes: Vector2i = cena.pos
+	assert(cena.andar_ate(cena.pos + Vector2i(6, 4)) or cena.andar_ate(cena.pos + Vector2i(-6, -4)), "andar_ate devia achar um caminho")
+	assert(cena.pos == antes and not cena.caminho.is_empty(), "andar_ate anda passo a passo, não teleporta")
+	cena.caminho.clear()
+	# Diário: missões em aberto com "Ir até lá"
+	cena.abrir_diario()
+	for i in 3: await process_frame
+	var achou_ir := false
+	for bt in cena.camada_modal.find_children("*", "Button", true, false):
+		if (bt as Button).text.contains("Ir até lá"):
+			achou_ir = true
+			(bt as Button).pressed.emit()
+			break
+	if not cena.jogador.missoes.is_empty():
+		assert(achou_ir, "o Diário devia ter 'Ir até lá' nas missões")
+	for i in 3: await process_frame
+	cena.caminho.clear()
+	cena._alvo_interacao = Vector2i(-1, -1)
+	for c in cena.camada_modal.get_children():
+		c.queue_free()
+	cena.bloqueado = false
+	for i in 3: await process_frame
 	# sem missão, o painel leva ao Portão dos Reinos: ele tem de existir e ser alcançável
 	if cena.mapa.exterior:
 		var portoes: Array = cena.mapa.encontrar("X")

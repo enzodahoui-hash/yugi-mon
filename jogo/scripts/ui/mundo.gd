@@ -616,6 +616,14 @@ func _montar() -> void:
 	minimapa.stretch_mode = TextureRect.STRETCH_SCALE
 	minimapa.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	minimapa.draw.connect(_desenhar_marcador_mini)
+	# clicar no minimapa leva o mago andando até o ponto (pedido do dono)
+	minimapa.mouse_filter = Control.MOUSE_FILTER_STOP
+	minimapa.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	minimapa.tooltip_text = "Clique para ir até lá"
+	minimapa.gui_input.connect(func(ev: InputEvent):
+		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and mapa != null:
+			var c := Vector2i((ev.position / minimapa.size * Vector2(mapa.largura, mapa.altura)).floor())
+			andar_ate(c))
 	pmini.add_child(minimapa)
 
 	# barra de botões (inferior esquerdo): ícone, nome e tecla
@@ -793,11 +801,37 @@ func _alvos_missao(id: String) -> Dictionary:
 	return {"celulas": [], "interagir": false, "onde": ""}
 
 
-## Clique no painel de missão: anda sozinho até o ponto mais perto da missão.
-func ir_para_missao() -> void:
+## Anda (sem teleporte) até a célula passável mais perto de `alvo`. Devolve se achou caminho.
+func andar_ate(alvo: Vector2i) -> bool:
+	if bloqueado or mapa == null:
+		return false
+	alvo = Vector2i(clampi(alvo.x, 0, mapa.largura - 1), clampi(alvo.y, 0, mapa.altura - 1))
+	var melhor := Vector2i(-1, -1)
+	for r in 6:  # o ponto clicado pode ser parede ou água: procura chão em volta
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				var c := alvo + Vector2i(dx, dy)
+				if mapa.dentro(c) and mapa.passavel(c) and (melhor.x < 0 or (c - alvo).length_squared() < (melhor - alvo).length_squared()):
+					melhor = c
+		if melhor.x >= 0:
+			break
+	if melhor.x < 0 or melhor == pos:
+		return false
+	var rota := mapa.caminho(pos, melhor)
+	if rota.is_empty():
+		_toast("Não dá para chegar lá daqui.", Tema.TEXTO_SUAVE)
+		return false
+	caminho = rota
+	_alvo_interacao = Vector2i(-1, -1)
+	minerando = Vector2i(-1, -1)
+	return true
+
+
+## Clique no painel de missão (ou "Ir até lá" no Diário): anda sozinho até o ponto mais perto da missão.
+func ir_para_missao(missao_id := "") -> void:
 	if bloqueado:
 		return
-	var id := _missao_em_aberto()
+	var id := missao_id if missao_id != "" else _missao_em_aberto()
 	var a: Dictionary
 	if id == "":
 		a = {"celulas": mapa.encontrar("X"), "interagir": true, "onde": "o Portão dos Reinos"}
@@ -2218,6 +2252,30 @@ func abrir_diario() -> void:
 		"Missões concluídas: %d" % d.missoes_concluidas,
 		"Estábulo: %d Místicos" % jogador.estabulo.size(),
 	])
+	# missões em aberto, cada uma com "Ir até lá" (o mago sai andando até o lugar)
+	var v: VBoxContainer = cena.get_child(1).get_child(0)
+	v.add_child(Tema.label("Missões em andamento", 22, Tema.OURO, true))
+	var tem := false
+	for id in jogador.missoes:
+		var st: Dictionary = jogador.missoes[id]
+		if st.estado == "concluida":
+			continue
+		tem = true
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 10)
+		var def: Dictionary = Missoes.def(id)
+		var t := Tema.label("%s%s" % [String(def.get("titulo", id)), "  (pronta: fale com quem deu)" if st.estado == "pronta" else ""], 16)
+		t.custom_minimum_size = Vector2(560, 0)
+		t.autowrap_mode = TextServer.AUTOWRAP_WORD
+		h.add_child(t)
+		var mid: String = id
+		var b := Tema.botao("Ir até lá", func():
+			_fechar_modal(cena)
+			ir_para_missao(mid))
+		h.add_child(b)
+		v.add_child(h)
+	if not tem:
+		v.add_child(Tema.label("Nenhuma missão em aberto agora.", 16, Tema.TEXTO_SUAVE))
 	_abrir_modal(cena)
 
 
