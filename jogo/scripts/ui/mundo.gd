@@ -105,6 +105,7 @@ func _ready() -> void:
 	if Missoes.ativas(jogador).is_empty() and jogador.missoes.is_empty():
 		Missoes.iniciar(jogador, "m01_primeira_captura")
 	Missoes.atualizar_jornada(jogador)  # saves antigos também entram na Jornada dos Reinos
+	Oficina.migrar(jogador)
 	var t_esp := Espiritos.verificar_presente(jogador)  # saves que já passaram do nível 15 ganham o primeiro espírito
 	if t_esp != "":
 		jogador.avisos.append(t_esp)
@@ -611,7 +612,7 @@ func _montar() -> void:
 	# minimapa (inferior direito)
 	var pmini := PanelContainer.new()
 	painel_minimapa = pmini
-	pmini.position = Vector2(1052, 538)
+	pmini.position = Vector2(1052, 470)
 	pmini.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.9), 10, Tema.BORDA, 2, 6))
 	add_child(pmini)
 	minimapa = TextureRect.new()
@@ -645,6 +646,7 @@ func _montar() -> void:
 	hb.add_child(Tema.botao_dock("✦", "Trajes", "V", abrir_trajes))
 	hb.add_child(Tema.botao_dock("po_espiritual", "Espíritos", "G", abrir_espiritos))
 	hb.add_child(Tema.botao_dock("essencia_mistica", "Árvore", "H", abrir_arvore))
+	hb.add_child(Tema.botao_dock("ramo_picaretas", "Oficina", "O", abrir_oficina))
 	btn_rastreio = Tema.botao_dock("bussola_rastreio", "Rastreio", "R", abrir_rastreio)  # L4: aparece no nível 30
 	hb.add_child(btn_rastreio)
 	hb.add_child(Tema.botao_dock("cristal_reaprender", "Salvar", "", salvar))
@@ -946,7 +948,7 @@ func _process(dt: float) -> void:
 			_atualizar_fendas()
 		if _tempo_autosave >= AUTOSALVAR_A_CADA:
 			_autosalvar()
-	pos_vis = pos_vis.move_toward(Vector2(pos), dt / PASSO)
+	pos_vis = pos_vis.move_toward(Vector2(pos), dt / _passo())
 	_tique = maxf(0.0, _tique - dt)
 	_tremor_pedra = maxf(0.0, _tremor_pedra - dt)
 	_avancar_fx_mina(dt)
@@ -1012,14 +1014,19 @@ func _processar_movimento(dt: float) -> void:
 			interagir(alvo)
 
 
+## Tempo de um passo: as botas do Mural da Oficina deixam o mago mais rápido.
+func _passo() -> float:
+	return PASSO / Oficina.mult_velocidade(jogador)
+
+
 func _tentar_passo(c: Vector2i) -> void:
 	if not mapa.passavel(c):
-		_cooldown_passo = PASSO * 0.5
+		_cooldown_passo = _passo() * 0.5
 		return
 	pos = c
 	_passos += 1
 	Companheiro.ao_andar(jogador, _passos)
-	_cooldown_passo = PASSO
+	_cooldown_passo = _passo()
 	minerando = Vector2i(-1, -1)
 	_revelar()
 	_checar_zona()
@@ -1094,6 +1101,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				abrir_espiritos()
 			KEY_H:
 				abrir_arvore()
+			KEY_O:
+				abrir_oficina()
 			KEY_K:
 				abrir_bestiario()
 			KEY_B:
@@ -1299,7 +1308,7 @@ func _processar_mineracao(dt: float) -> void:
 		return
 	var p: PedraMineracao = pedras[_k(minerando)]
 	painel_mina.visible = true
-	var dur := PedraMineracao.duracao_batida(int(jogador.atributos.vigor), minf(0.6, Talentos.bonus(jogador, "batida")))
+	var dur := Oficina.duracao_batida(jogador)
 	_progresso_batida += dt / dur
 	var fase := fmod(_progresso_batida * GOLPES_POR_BATIDA, 1.0)
 	if _fase_golpe_ant < IMPACTO_GOLPE and fase >= IMPACTO_GOLPE:
@@ -1309,11 +1318,16 @@ func _processar_mineracao(dt: float) -> void:
 	barra_mina_lbl.text = "Minerando %s… %d s   (%d/%d)   ·   ande para parar" % [p.dados().nome, ceili((1.0 - _progresso_batida) * dur), p.batidas_restantes, int(p.dados().batidas)]
 	if _progresso_batida >= 1.0:
 		_progresso_batida = 0.0
-		var r := p.bater(rng, int(jogador.atributos.fortuna))
+		var r := p.bater(rng, int(jogador.atributos.fortuna), Oficina.valor(jogador, "itens_pedra"))
 		if r.is_empty():
 			minerando = Vector2i(-1, -1)
 			return
-		r.aco = roundi(int(r.aco) * Espiritos.mult(jogador, "aco"))
+		r.aco = roundi(int(r.aco) * (Espiritos.mult(jogador, "aco") + Oficina.bonus_aco(jogador)))
+		var gl := Oficina.golpe_lendario(jogador)
+		if gl > 0 and (int(jogador.diario.batidas_mineracao) + 1) % gl == 0:
+			r.aco = int(r.aco) * 5
+			_toast("Golpe Lendário! Esta batida vale ×5.", Tema.OURO)
+			_estouro_mina(Vector2(minerando) * T + Vector2(T, T) / 2, Tema.OURO, 40, "brilho")
 		if rng.randf() < Talentos.bonus(jogador, "veio_duplo"):
 			r.aco = int(r.aco) * 2
 			_toast("Veio Duplo! Aço em dobro.", Tema.OURO)
@@ -2418,8 +2432,20 @@ func abrir_arvore() -> void:
 	_abrir_modal(t)
 
 
+func abrir_oficina() -> void:
+	if bloqueado:
+		return
+	var t := TelaOficina.new()
+	t.jogador = jogador
+	t.mudou.connect(func():
+		_aplicar_espiritos()
+		_autosalvar())
+	_abrir_modal(t)
+
+
 func _aplicar_espiritos() -> void:
-	Mistico.mult_cintilante = 1.0 + Espiritos.bonus(jogador, "cintilante")
+	Mistico.mult_cintilante = (1.0 + Espiritos.bonus(jogador, "cintilante")) * Oficina.mult_cintilante(jogador)
+	Captura.bonus_excelente = Oficina.bonus_excelente(jogador)
 
 
 func abrir_trajes(msg := "", erro := false) -> void:
@@ -2746,7 +2772,7 @@ func abrir_loja(titulo := "Mercado da Praça") -> void:
 	atualizar.call()
 	for it in mapa.loja:
 		var em_essencia: bool = mapa.loja[it] is Dictionary
-		var preco := int(mapa.loja[it].essencia) if em_essencia else int(mapa.loja[it])
+		var preco := int(mapa.loja[it].essencia) if em_essencia else Oficina.preco_loja(jogador, it, int(mapa.loja[it]))
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 14)
 		h.add_child(Tema.icone_item(it, 44))

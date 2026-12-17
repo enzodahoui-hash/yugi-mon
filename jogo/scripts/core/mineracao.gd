@@ -32,12 +32,12 @@ static func duracao_batida(vigor := 0, bonus_picareta := 0.0) -> float:
 
 
 ## Executa uma batida. Retorna {"aco": int, "itens": {id: qtd}} ou {} se esgotada.
-func bater(rng: RandomNumberGenerator, fortuna := 0) -> Dictionary:
+func bater(rng: RandomNumberGenerator, fortuna := 0, extra_itens := 0.0) -> Dictionary:
 	if esgotada():
 		return {}
 	batidas_restantes -= 1
 	var r := {"aco": int(dados().aco_por_batida), "itens": {}}
-	var mult := 1.0 + fortuna * 0.02
+	var mult := (1.0 + fortuna * 0.02) * (1.0 + extra_itens)
 	var drops: Dictionary = Dados.mineracao.drops[tipo]
 	for item in drops:
 		if rng.randf() < float(drops[item]) * mult:

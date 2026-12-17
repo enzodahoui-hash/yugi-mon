@@ -17,6 +17,8 @@ var espiritos_equipados: Array = []  # ids, até Espiritos.espacos(); no máximo
 var reliquias: Array = []  # [{uid, id, raridade, nivel}] (Fase N)
 var talentos: Dictionary = {}  # Árvore Arcana: id_do_no -> true
 var recomecos_usados := 0
+var oficina: Array = ["picareta_comum", "moveis_comuns"]  # Mural da Oficina: ids comprados
+var picareta_equipada := "picareta_comum"
 var avisos: Array = []  # textos para o mundo mostrar (não vai para o save)
 var nivel := 1
 var xp := 0
@@ -390,7 +392,7 @@ func to_dict() -> Dictionary:
 	for m in estabulo:
 		est.append(m.to_dict())
 	return {
-		"versao": VERSAO_SAVE, "nome": nome, "genero": genero, "tom_pele": tom_pele, "traje": traje, "trajes": trajes, "espiritos": espiritos, "espiritos_equipados": espiritos_equipados, "reliquias": reliquias, "talentos": talentos, "recomecos_usados": recomecos_usados, "nivel": nivel, "xp": xp, "elemento_inicial": elemento_inicial,
+		"versao": VERSAO_SAVE, "nome": nome, "genero": genero, "tom_pele": tom_pele, "traje": traje, "trajes": trajes, "espiritos": espiritos, "espiritos_equipados": espiritos_equipados, "reliquias": reliquias, "talentos": talentos, "recomecos_usados": recomecos_usados, "oficina": oficina, "picareta_equipada": picareta_equipada, "nivel": nivel, "xp": xp, "elemento_inicial": elemento_inicial,
 		"atributos": atributos, "pontos_livres": pontos_livres, "inventario": inventario.to_dict(),
 		"estabulo": est, "time_ids": time_ids, "companheiro_uid": companheiro_uid, "deck": deck,
 		"reinos_conquistados": reinos_conquistados, "missoes": missoes, "diario": diario, "mundo": mundo,
@@ -416,6 +418,10 @@ static func from_dict(d: Dictionary) -> Jogador:
 		if bool(d.talentos[k]):
 			j.talentos[String(k)] = true
 	j.recomecos_usados = int(d.get("recomecos_usados", 0))
+	for k in d.get("oficina", []):
+		if not String(k) in j.oficina:
+			j.oficina.append(String(k))
+	j.picareta_equipada = String(d.get("picareta_equipada", "picareta_comum"))
 	for r in d.get("reliquias", []):
 		j.reliquias.append({"uid": String(r.uid), "id": String(r.id), "raridade": String(r.raridade), "nivel": int(r.get("nivel", 1))})
 	for k in d.get("espiritos_equipados", []):

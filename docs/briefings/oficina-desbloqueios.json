@@ -15,7 +15,10 @@
      "essencia": 0,
      "nivel": 1,
      "efeito": "Batida de 7,0 s. Já vem com o mago.",
-     "icone": "picareta_comum"
+     "icone": "picareta_comum",
+     "valores": {
+      "batida": 7.0
+     }
     },
     {
      "id": "cabo_freixo",
@@ -28,7 +31,10 @@
      "essencia": 80,
      "nivel": 5,
      "efeito": "Batida −0,1 s.",
-     "icone": "cabo_freixo"
+     "icone": "cabo_freixo",
+     "valores": {
+      "menos_batida": 0.1
+     }
     },
     {
      "id": "picareta_verde",
@@ -41,7 +47,11 @@
      "essencia": 300,
      "nivel": 10,
      "efeito": "Batida 6,6 s e +5% de Aço por batida.",
-     "icone": "picareta_verde"
+     "icone": "picareta_verde",
+     "valores": {
+      "batida": 6.6,
+      "aco": 0.05
+     }
     },
     {
      "id": "lamina_temperada",
@@ -54,7 +64,10 @@
      "essencia": 500,
      "nivel": 15,
      "efeito": "+3% de Aço por batida.",
-     "icone": "lamina_temperada"
+     "icone": "lamina_temperada",
+     "valores": {
+      "aco": 0.03
+     }
     },
     {
      "id": "picareta_azul",
@@ -67,7 +80,11 @@
      "essencia": 1000,
      "nivel": 20,
      "efeito": "Batida 6,2 s e +10% de Aço por batida.",
-     "icone": "picareta_azul"
+     "icone": "picareta_azul",
+     "valores": {
+      "batida": 6.2,
+      "aco": 0.1
+     }
     },
     {
      "id": "gema_foco",
@@ -80,7 +97,10 @@
      "essencia": 1800,
      "nivel": 28,
      "efeito": "+20% na chance dos itens que caem da pedra.",
-     "icone": "gema_foco"
+     "icone": "gema_foco",
+     "valores": {
+      "itens_pedra": 0.2
+     }
     },
     {
      "id": "picareta_vermelha",
@@ -93,7 +113,11 @@
      "essencia": 3000,
      "nivel": 35,
      "efeito": "Batida 5,7 s e +18% de Aço por batida.",
-     "icone": "picareta_vermelha"
+     "icone": "picareta_vermelha",
+     "valores": {
+      "batida": 5.7,
+      "aco": 0.18
+     }
     },
     {
      "id": "empunhadura_runica",
@@ -106,11 +130,14 @@
      "essencia": 5500,
      "nivel": 42,
      "efeito": "Batida −0,2 s.",
-     "icone": "empunhadura_runica"
+     "icone": "empunhadura_runica",
+     "valores": {
+      "menos_batida": 0.2
+     }
     },
     {
      "id": "picareta_amarela",
-     "nome": "Picareta Amarela (lendária)",
+     "nome": "Picareta Lendária",
      "raridade": "amarela",
      "pais": [
       "empunhadura_runica"
@@ -119,7 +146,12 @@
      "essencia": 9000,
      "nivel": 50,
      "efeito": "Batida 5,2 s, +30% de Aço e o Golpe Lendário: a cada 25 batidas, uma vale ×5 com faíscas douradas.",
-     "icone": "picareta_amarela"
+     "icone": "picareta_amarela",
+     "valores": {
+      "batida": 5.2,
+      "aco": 0.3,
+      "golpe_lendario": 25
+     }
     }
    ]
   },
@@ -129,17 +161,6 @@
    "lado": "esq",
    "nos": [
     {
-     "id": "mochila_couro",
-     "nome": "Mochila de Couro",
-     "raridade": "comum",
-     "pais": [],
-     "aco": 2000,
-     "essencia": 100,
-     "nivel": 5,
-     "efeito": "+50 espaços na mochila.",
-     "icone": "mochila_couro"
-    },
-    {
      "id": "lanterna_mineiro",
      "nome": "Lanterna de Mineiro",
      "raridade": "comum",
@@ -148,7 +169,9 @@
      "essencia": 200,
      "nivel": 8,
      "efeito": "A mina fica 25% mais clara em volta do mago.",
-     "icone": "lanterna_mineiro"
+     "icone": "lanterna_mineiro",
+     "valores": {},
+     "em_breve": true
     },
     {
      "id": "botas_trilha",
@@ -159,20 +182,10 @@
      "essencia": 300,
      "nivel": 12,
      "efeito": "Anda 5% mais rápido no mapa.",
-     "icone": "botas_trilha"
-    },
-    {
-     "id": "mochila_reforcada",
-     "nome": "Mochila Reforçada",
-     "raridade": "verde",
-     "pais": [
-      "mochila_couro"
-     ],
-     "aco": 9000,
-     "essencia": 500,
-     "nivel": 18,
-     "efeito": "+100 espaços na mochila.",
-     "icone": "mochila_reforcada"
+     "icone": "botas_trilha",
+     "valores": {
+      "velocidade": 0.05
+     }
     },
     {
      "id": "bussola_veios",
@@ -185,7 +198,9 @@
      "essencia": 800,
      "nivel": 22,
      "efeito": "As pedras de Aço aparecem no minimapa.",
-     "icone": "bussola_veios"
+     "icone": "bussola_veios",
+     "valores": {},
+     "em_breve": true
     },
     {
      "id": "botas_vento",
@@ -198,20 +213,10 @@
      "essencia": 1200,
      "nivel": 30,
      "efeito": "Anda 10% mais rápido (substitui as de Trilha).",
-     "icone": "botas_vento"
-    },
-    {
-     "id": "mochila_arcana",
-     "nome": "Mochila Arcana",
-     "raridade": "vermelha",
-     "pais": [
-      "mochila_reforcada"
-     ],
-     "aco": 35000,
-     "essencia": 2000,
-     "nivel": 40,
-     "efeito": "+200 espaços na mochila.",
-     "icone": "mochila_arcana"
+     "icone": "botas_vento",
+     "valores": {
+      "velocidade": 0.1
+     }
     },
     {
      "id": "lanterna_cristal",
@@ -224,7 +229,9 @@
      "essencia": 2500,
      "nivel": 45,
      "efeito": "Mostra a raridade e as batidas restantes das pedras de longe.",
-     "icone": "lanterna_cristal"
+     "icone": "lanterna_cristal",
+     "valores": {},
+     "em_breve": true
     }
    ]
   },
@@ -242,7 +249,10 @@
      "essencia": 250,
      "nivel": 10,
      "efeito": "Selos de Cobre custam 10% menos.",
-     "icone": "sacola_selos"
+     "icone": "sacola_selos",
+     "valores": {
+      "desconto_cobre": 0.1
+     }
     },
     {
      "id": "isca_aromatica",
@@ -253,7 +263,9 @@
      "essencia": 150,
      "nivel": 8,
      "efeito": "Libera a receita da isca: por 5 minutos, criaturas do reino aparecem mais perto.",
-     "icone": "isca_aromatica"
+     "icone": "isca_aromatica",
+     "valores": {},
+     "em_breve": true
     },
     {
      "id": "luvas_arremesso",
@@ -264,20 +276,24 @@
      "essencia": 400,
      "nivel": 15,
      "efeito": "A faixa de 'Excelente' no arremesso fica 10% maior.",
-     "icone": "luvas_arremesso"
+     "icone": "luvas_arremesso",
+     "valores": {
+      "excelente": 0.1
+     }
     },
     {
      "id": "rede_expedicao",
      "nome": "Rede de Expedição",
      "raridade": "azul",
-     "pais": [
-      "isca_aromatica"
-     ],
+     "pais": [],
      "aco": 15000,
      "essencia": 1000,
      "nivel": 25,
      "efeito": "+1 criatura trazida por expedição.",
-     "icone": "rede_expedicao"
+     "icone": "rede_expedicao",
+     "valores": {
+      "expedicao_extra": 1
+     }
     },
     {
      "id": "luvas_mestre",
@@ -290,7 +306,10 @@
      "essencia": 1600,
      "nivel": 32,
      "efeito": "A faixa de 'Excelente' fica 20% maior (substitui).",
-     "icone": "luvas_mestre"
+     "icone": "luvas_mestre",
+     "valores": {
+      "excelente": 0.2
+     }
     },
     {
      "id": "selos_nobres",
@@ -303,7 +322,10 @@
      "essencia": 2000,
      "nivel": 38,
      "efeito": "Selos de Prata e Ouro custam 10% menos.",
-     "icone": "selos_nobres"
+     "icone": "selos_nobres",
+     "valores": {
+      "desconto_nobre": 0.1
+     }
     },
     {
      "id": "amuleto_cintilante",
@@ -317,7 +339,10 @@
      "essencia": 7000,
      "nivel": 50,
      "efeito": "Chance de criatura cintilante ×1,25.",
-     "icone": "amuleto_cintilante"
+     "icone": "amuleto_cintilante",
+     "valores": {
+      "cintilante": 1.25
+     }
     }
    ]
   },
@@ -335,7 +360,8 @@
      "essencia": 0,
      "nivel": 10,
      "efeito": "Nível 2 da casa (Fase M): sala e quarto, +1 baú.",
-     "icone": "bau_madeira"
+     "icone": "bau_madeira",
+     "valores": {}
     },
     {
      "id": "cama_pet",
@@ -348,7 +374,9 @@
      "essencia": 250,
      "nivel": 12,
      "efeito": "O Místico companheiro passa a andar pela casa.",
-     "icone": "cama_pet"
+     "icone": "cama_pet",
+     "valores": {},
+     "em_breve": true
     },
     {
      "id": "casa_3",
@@ -361,7 +389,8 @@
      "essencia": 0,
      "nivel": 20,
      "efeito": "Nível 3: cozinha e jardim, +2 baús, vitrine de 3 Místicos.",
-     "icone": "bau_reforcado"
+     "icone": "bau_reforcado",
+     "valores": {}
     },
     {
      "id": "bau_extra_1",
@@ -373,8 +402,11 @@
      "aco": 6000,
      "essencia": 300,
      "nivel": 15,
-     "efeito": "+1 baú em qualquer nível da casa.",
-     "icone": "bau_reforcado"
+     "efeito": "+100 espaços no armazém da casa.",
+     "icone": "bau_reforcado",
+     "valores": {
+      "armazem": 100
+     }
     },
     {
      "id": "casa_4",
@@ -387,7 +419,8 @@
      "essencia": 0,
      "nivel": 35,
      "efeito": "Nível 4: 2 andares, oficina e sala de troféus, +2 baús.",
-     "icone": "bau_arcano"
+     "icone": "bau_arcano",
+     "valores": {}
     },
     {
      "id": "bau_extra_2",
@@ -399,8 +432,11 @@
      "aco": 18000,
      "essencia": 900,
      "nivel": 30,
-     "efeito": "+1 baú.",
-     "icone": "bau_arcano"
+     "efeito": "+200 espaços no armazém da casa.",
+     "icone": "bau_arcano",
+     "valores": {
+      "armazem": 200
+     }
     },
     {
      "id": "casa_5",
@@ -413,7 +449,8 @@
      "essencia": 0,
      "nivel": 50,
      "efeito": "Nível 5: torre, biblioteca e sala dos lendários, +3 baús.",
-     "icone": "bau_arcano"
+     "icone": "bau_arcano",
+     "valores": {}
     }
    ]
   },
@@ -427,11 +464,14 @@
      "nome": "Móveis Comuns",
      "raridade": "comum",
      "pais": [],
-     "aco": 1000,
+     "aco": 0,
      "essencia": 0,
-     "nivel": 3,
-     "efeito": "Libera na Loja de Móveis os conjuntos comuns.",
-     "icone": "moveis_comuns"
+     "nivel": 1,
+     "efeito": "Móveis até 500 Aço na Loja de Móveis. Já vem com o mago.",
+     "icone": "moveis_comuns",
+     "valores": {
+      "moveis_ate": 500
+     }
     },
     {
      "id": "modo_foto",
@@ -444,7 +484,9 @@
      "essencia": 100,
      "nivel": 8,
      "efeito": "Tira foto da casa sem o HUD.",
-     "icone": "modo_foto"
+     "icone": "modo_foto",
+     "valores": {},
+     "em_breve": true
     },
     {
      "id": "papeis_pisos",
@@ -457,7 +499,9 @@
      "essencia": 150,
      "nivel": 10,
      "efeito": "Troca o papel de parede e o piso de cada cômodo.",
-     "icone": "papeis_pisos"
+     "icone": "papeis_pisos",
+     "valores": {},
+     "em_breve": true
     },
     {
      "id": "moveis_verdes",
@@ -469,8 +513,11 @@
      "aco": 5000,
      "essencia": 200,
      "nivel": 12,
-     "efeito": "Libera os conjuntos incomuns (verde).",
-     "icone": "moveis_verdes"
+     "efeito": "Libera na Loja de Móveis os móveis de até 1.500 Aço.",
+     "icone": "moveis_verdes",
+     "valores": {
+      "moveis_ate": 1500
+     }
     },
     {
      "id": "moveis_azuis",
@@ -482,8 +529,11 @@
      "aco": 15000,
      "essencia": 700,
      "nivel": 22,
-     "efeito": "Libera os conjuntos raros (azul).",
-     "icone": "moveis_azuis"
+     "efeito": "Libera os móveis de até 5.000 Aço.",
+     "icone": "moveis_azuis",
+     "valores": {
+      "moveis_ate": 5000
+     }
     },
     {
      "id": "moveis_vermelhos",
@@ -495,8 +545,11 @@
      "aco": 40000,
      "essencia": 2000,
      "nivel": 35,
-     "efeito": "Libera os conjuntos épicos (vermelho).",
-     "icone": "moveis_vermelhos"
+     "efeito": "Libera os móveis de até 20.000 Aço.",
+     "icone": "moveis_vermelhos",
+     "valores": {
+      "moveis_ate": 20000
+     }
     },
     {
      "id": "moveis_amarelos",
@@ -508,8 +561,11 @@
      "aco": 100000,
      "essencia": 6000,
      "nivel": 50,
-     "efeito": "Libera os conjuntos lendários (amarelo), os que dão bônus maiores.",
-     "icone": "moveis_amarelos"
+     "efeito": "Libera todos os móveis, até os mais caros.",
+     "icone": "moveis_amarelos",
+     "valores": {
+      "moveis_ate": 999999
+     }
     }
    ]
   },
@@ -527,7 +583,9 @@
      "essencia": 150,
      "nivel": 10,
      "efeito": "Libera o fogão e as receitas ★ (Fase O).",
-     "icone": "cozinha_arcana"
+     "icone": "cozinha_arcana",
+     "valores": {},
+     "em_breve": true
     },
     {
      "id": "jardim",
@@ -538,7 +596,9 @@
      "essencia": 200,
      "nivel": 12,
      "efeito": "Libera a horta de frutas e ervas (Fase O).",
-     "icone": "jardim"
+     "icone": "jardim",
+     "valores": {},
+     "em_breve": true
     },
     {
      "id": "fornalha_1",
@@ -549,7 +609,9 @@
      "essencia": 0,
      "nivel": 15,
      "efeito": "Forja Rúnica: relíquias comuns e raras.",
-     "icone": "fornalha_1"
+     "icone": "fornalha_1",
+     "valores": {},
+     "em_breve": true
     },
     {
      "id": "fogao_pedra",
@@ -562,7 +624,9 @@
      "essencia": 800,
      "nivel": 25,
      "efeito": "Receitas ★★★ e 2 pratos por vez na panela.",
-     "icone": "fogao_pedra"
+     "icone": "fogao_pedra",
+     "valores": {},
+     "em_breve": true
     },
     {
      "id": "estufa",
@@ -575,7 +639,9 @@
      "essencia": 1000,
      "nivel": 30,
      "efeito": "As plantas crescem 25% mais rápido.",
-     "icone": "estufa"
+     "icone": "estufa",
+     "valores": {},
+     "em_breve": true
     },
     {
      "id": "fornalha_2",
@@ -588,7 +654,9 @@
      "essencia": 0,
      "nivel": 30,
      "efeito": "Forja relíquias épicas.",
-     "icone": "fornalha_2"
+     "icone": "fornalha_2",
+     "valores": {},
+     "em_breve": true
     },
     {
      "id": "fornalha_3",
@@ -601,11 +669,13 @@
      "essencia": 0,
      "nivel": 45,
      "efeito": "Forja relíquias lendárias.",
-     "icone": "fornalha_3"
+     "icone": "fornalha_3",
+     "valores": {},
+     "em_breve": true
     }
    ]
   }
  ],
- "total_aco": 968700,
- "total_essencia": 53930
+ "total_aco": 921700,
+ "total_essencia": 51330
 }

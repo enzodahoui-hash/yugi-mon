@@ -6,6 +6,8 @@ extends RefCounted
 ## 1 a 3 vezes e confirma (ou o Místico escapa). Acabaram as chances: ele foge.
 ## Chance final = chance da espécie × selo × acerto × curva × fruta. Números em data/captura.json.
 
+static var bonus_excelente := 0.0  # Luvas do Mural da Oficina: a faixa de Excelente fica maior
+
 static var _dados: Dictionary = {}
 
 var mistico: Mistico
@@ -83,7 +85,7 @@ static func dificuldade(m: Mistico) -> String:
 static func acerto_por_anel(anel: float) -> String:
 	var a: Dictionary = dados().acertos
 	for id in ["excelente", "muito_boa", "boa"]:
-		if anel <= float(a[id].anel_max) + 0.0001:
+		if anel <= float(a[id].anel_max) * (1.0 + bonus_excelente if id == "excelente" else 1.0) + 0.0001:
 			return id
 	return "boa"
 

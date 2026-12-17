@@ -27,6 +27,7 @@ static var trajes: Dictionary = {}  # catálogo de trajes (data/trajes.json)
 static var espiritos: Dictionary = {}  # data/espiritos.json (config + lista)
 static var reliquias: Dictionary = {}  # data/reliquias.json
 static var talentos: Dictionary = {}  # data/talentos.json (Árvore Arcana)
+static var oficina: Dictionary = {}  # data/oficina.json (Mural da Oficina)
 static var reinos: Dictionary = {}
 static var mult_forte := 2.0
 static var mult_fraco := 0.5
@@ -80,6 +81,7 @@ static func carregar() -> void:
 	espiritos = _ler_json("res://data/espiritos.json")
 	reliquias = _ler_json("res://data/reliquias.json")
 	talentos = _ler_json("res://data/talentos.json")
+	oficina = _ler_json("res://data/oficina.json")
 
 
 static func _montar_linhas() -> void:

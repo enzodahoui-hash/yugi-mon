@@ -5,7 +5,8 @@ Pedido do dono (15/12), com referência de um mural de contatos: um quadro escur
 no centro e 6 ramos com cartões, cada nó um ícone quadrado com preço em Aço Negro e Essência Mística.
 
 Gera:
-  docs/briefings/oficina-desbloqueios.json   dados dos nós (o Claude do PC copia para jogo/data/oficina.json)
+  docs/briefings/oficina-desbloqueios.json   dados dos nós
+  jogo/data/oficina.json                     os mesmos dados, lidos pelo jogo (oficina.gd)
   docs/arte/oficina-mural.html               prévia visual do mural + pedidos de arte dos ícones
   jogo/arte/itens/picareta_<raridade>.png    5 picaretas provisórias (o Flow pode substituir)
 Rodar: python ferramentas/gerar_oficina.py
@@ -39,17 +40,14 @@ RAMOS = [
         ("gema_foco", "Gema de Foco", "azul", ["picareta_azul"], 25000, 1800, 28, "+20% na chance dos itens que caem da pedra.", "gema_foco"),
         ("picareta_vermelha", "Picareta Vermelha", "vermelha", ["gema_foco"], 45000, 3000, 35, "Batida 5,7 s e +18% de Aço por batida.", "picareta_vermelha"),
         ("empunhadura_runica", "Empunhadura Rúnica", "vermelha", ["picareta_vermelha"], 80000, 5500, 42, "Batida −0,2 s.", "empunhadura_runica"),
-        ("picareta_amarela", "Picareta Amarela (lendária)", "amarela", ["empunhadura_runica"], 140000, 9000, 50,
+        ("picareta_amarela", "Picareta Lendária", "amarela", ["empunhadura_runica"], 140000, 9000, 50,
          "Batida 5,2 s, +30% de Aço e o Golpe Lendário: a cada 25 batidas, uma vale ×5 com faíscas douradas.", "picareta_amarela"),
     ]),
     ("ferramentas", "Ferramentas", "esq", [
-        ("mochila_couro", "Mochila de Couro", "comum", [], 2000, 100, 5, "+50 espaços na mochila.", "mochila_couro"),
         ("lanterna_mineiro", "Lanterna de Mineiro", "comum", [], 3500, 200, 8, "A mina fica 25% mais clara em volta do mago.", "lanterna_mineiro"),
         ("botas_trilha", "Botas de Trilha", "verde", [], 5000, 300, 12, "Anda 5% mais rápido no mapa.", "botas_trilha"),
-        ("mochila_reforcada", "Mochila Reforçada", "verde", ["mochila_couro"], 9000, 500, 18, "+100 espaços na mochila.", "mochila_reforcada"),
         ("bussola_veios", "Bússola de Veios", "azul", ["lanterna_mineiro"], 12000, 800, 22, "As pedras de Aço aparecem no minimapa.", "bussola_veios"),
         ("botas_vento", "Botas do Vento", "azul", ["botas_trilha"], 20000, 1200, 30, "Anda 10% mais rápido (substitui as de Trilha).", "botas_vento"),
-        ("mochila_arcana", "Mochila Arcana", "vermelha", ["mochila_reforcada"], 35000, 2000, 40, "+200 espaços na mochila.", "mochila_arcana"),
         ("lanterna_cristal", "Lanterna de Cristal", "vermelha", ["bussola_veios"], 40000, 2500, 45,
          "Mostra a raridade e as batidas restantes das pedras de longe.", "lanterna_cristal"),
     ]),
@@ -58,7 +56,7 @@ RAMOS = [
         ("isca_aromatica", "Isca Aromática", "verde", [], 2500, 150, 8,
          "Libera a receita da isca: por 5 minutos, criaturas do reino aparecem mais perto.", "isca_aromatica"),
         ("luvas_arremesso", "Luvas de Arremesso", "verde", [], 6000, 400, 15, "A faixa de 'Excelente' no arremesso fica 10% maior.", "luvas_arremesso"),
-        ("rede_expedicao", "Rede de Expedição", "azul", ["isca_aromatica"], 15000, 1000, 25, "+1 criatura trazida por expedição.", "rede_expedicao"),
+        ("rede_expedicao", "Rede de Expedição", "azul", [], 15000, 1000, 25, "+1 criatura trazida por expedição.", "rede_expedicao"),
         ("luvas_mestre", "Luvas do Mestre", "azul", ["luvas_arremesso"], 25000, 1600, 32, "A faixa de 'Excelente' fica 20% maior (substitui).", "luvas_mestre"),
         ("selos_nobres", "Cofre de Selos", "vermelha", ["sacola_selos"], 30000, 2000, 38, "Selos de Prata e Ouro custam 10% menos.", "selos_nobres"),
         ("amuleto_cintilante", "Amuleto Cintilante", "amarela", ["rede_expedicao", "luvas_mestre"], 90000, 7000, 50,
@@ -68,20 +66,20 @@ RAMOS = [
         ("casa_2", "Casinha", "comum", [], 1500, 0, 10, "Nível 2 da casa (Fase M): sala e quarto, +1 baú.", "bau_madeira"),
         ("cama_pet", "Cama do Companheiro", "comum", ["casa_2"], 4000, 250, 12, "O Místico companheiro passa a andar pela casa.", "cama_pet"),
         ("casa_3", "Casa", "verde", ["casa_2"], 5000, 0, 20, "Nível 3: cozinha e jardim, +2 baús, vitrine de 3 Místicos.", "bau_reforcado"),
-        ("bau_extra_1", "Baú Extra I", "verde", ["casa_3"], 6000, 300, 15, "+1 baú em qualquer nível da casa.", "bau_reforcado"),
+        ("bau_extra_1", "Baú Extra I", "verde", ["casa_3"], 6000, 300, 15, "+100 espaços no armazém da casa.", "bau_reforcado"),
         ("casa_4", "Sobrado", "azul", ["casa_3"], 15000, 0, 35, "Nível 4: 2 andares, oficina e sala de troféus, +2 baús.", "bau_arcano"),
-        ("bau_extra_2", "Baú Extra II", "azul", ["casa_4"], 18000, 900, 30, "+1 baú.", "bau_arcano"),
+        ("bau_extra_2", "Baú Extra II", "azul", ["casa_4"], 18000, 900, 30, "+200 espaços no armazém da casa.", "bau_arcano"),
         ("casa_5", "Mansão Arcana", "amarela", ["casa_4"], 40000, 0, 50, "Nível 5: torre, biblioteca e sala dos lendários, +3 baús.", "bau_arcano"),
     ]),
     ("moveis", "Móveis", "dir", [
-        ("moveis_comuns", "Móveis Comuns", "comum", [], 1000, 0, 3, "Libera na Loja de Móveis os conjuntos comuns.", "moveis_comuns"),
+        ("moveis_comuns", "Móveis Comuns", "comum", [], 0, 0, 1, "Móveis até 500 Aço na Loja de Móveis. Já vem com o mago.", "moveis_comuns"),
         ("modo_foto", "Modo Foto", "comum", ["moveis_comuns"], 2000, 100, 8, "Tira foto da casa sem o HUD.", "modo_foto"),
         ("papeis_pisos", "Papéis e Pisos", "verde", ["moveis_comuns"], 3000, 150, 10, "Troca o papel de parede e o piso de cada cômodo.", "papeis_pisos"),
-        ("moveis_verdes", "Móveis Incomuns", "verde", ["moveis_comuns"], 5000, 200, 12, "Libera os conjuntos incomuns (verde).", "moveis_verdes"),
-        ("moveis_azuis", "Móveis Raros", "azul", ["moveis_verdes"], 15000, 700, 22, "Libera os conjuntos raros (azul).", "moveis_azuis"),
-        ("moveis_vermelhos", "Móveis Épicos", "vermelha", ["moveis_azuis"], 40000, 2000, 35, "Libera os conjuntos épicos (vermelho).", "moveis_vermelhos"),
+        ("moveis_verdes", "Móveis Incomuns", "verde", ["moveis_comuns"], 5000, 200, 12, "Libera na Loja de Móveis os móveis de até 1.500 Aço.", "moveis_verdes"),
+        ("moveis_azuis", "Móveis Raros", "azul", ["moveis_verdes"], 15000, 700, 22, "Libera os móveis de até 5.000 Aço.", "moveis_azuis"),
+        ("moveis_vermelhos", "Móveis Épicos", "vermelha", ["moveis_azuis"], 40000, 2000, 35, "Libera os móveis de até 20.000 Aço.", "moveis_vermelhos"),
         ("moveis_amarelos", "Móveis Lendários", "amarela", ["moveis_vermelhos"], 100000, 6000, 50,
-         "Libera os conjuntos lendários (amarelo), os que dão bônus maiores.", "moveis_amarelos"),
+         "Libera todos os móveis, até os mais caros.", "moveis_amarelos"),
     ]),
     ("oficios", "Ofícios", "dir", [
         ("cozinha_arcana", "Cozinha Arcana", "comum", [], 3000, 150, 10, "Libera o fogão e as receitas ★ (Fase O).", "cozinha_arcana"),
@@ -93,6 +91,26 @@ RAMOS = [
         ("fornalha_3", "Fornalha Arcana", "amarela", ["fornalha_2"], 40000, 0, 45, "Forja relíquias lendárias.", "fornalha_3"),
     ]),
 ]
+
+# nós cujo sistema ainda não existe: aparecem no mural com "Em breve" e não se compram (regra 4 do CLAUDE.md)
+EM_BREVE = {"lanterna_mineiro", "bussola_veios", "lanterna_cristal", "isca_aromatica", "cama_pet", "modo_foto", "papeis_pisos",
+            "cozinha_arcana", "jardim", "fornalha_1", "fogao_pedra", "estufa", "fornalha_2", "fornalha_3"}
+
+# números que o jogo usa (oficina.gd): batida base da picareta (s), desconto na batida (s), +% de Aço, etc.
+VALORES = {
+    "picareta_comum": {"batida": 7.0}, "cabo_freixo": {"menos_batida": 0.1},
+    "picareta_verde": {"batida": 6.6, "aco": 0.05}, "lamina_temperada": {"aco": 0.03},
+    "picareta_azul": {"batida": 6.2, "aco": 0.10}, "gema_foco": {"itens_pedra": 0.20},
+    "picareta_vermelha": {"batida": 5.7, "aco": 0.18}, "empunhadura_runica": {"menos_batida": 0.2},
+    "picareta_amarela": {"batida": 5.2, "aco": 0.30, "golpe_lendario": 25},
+    "botas_trilha": {"velocidade": 0.05}, "botas_vento": {"velocidade": 0.10},
+    "sacola_selos": {"desconto_cobre": 0.10}, "selos_nobres": {"desconto_nobre": 0.10},
+    "luvas_arremesso": {"excelente": 0.10}, "luvas_mestre": {"excelente": 0.20},
+    "rede_expedicao": {"expedicao_extra": 1}, "amuleto_cintilante": {"cintilante": 1.25},
+    "bau_extra_1": {"armazem": 100}, "bau_extra_2": {"armazem": 200},
+    "moveis_comuns": {"moveis_ate": 500}, "moveis_verdes": {"moveis_ate": 1500}, "moveis_azuis": {"moveis_ate": 5000},
+    "moveis_vermelhos": {"moveis_ate": 20000}, "moveis_amarelos": {"moveis_ate": 999999},
+}
 
 # ícones que já existem no jogo (o resto vem da página do Flow)
 JA_EXISTEM = {"bau_madeira", "bau_reforcado", "bau_arcano"}
@@ -304,13 +322,15 @@ document.querySelectorAll('button.copiar').forEach(b=>b.addEventListener('click'
 
 
 def main():
-    for rar in COR:
-        picareta(rar).save(os.path.join(ITENS, f"picareta_{rar}.png"))
+    for rar in COR:  # só desenha a provisória se ainda não houver arte (não apaga a do Flow)
+        if not os.path.exists(os.path.join(ITENS, f"picareta_{rar}.png")):
+            picareta(rar).save(os.path.join(ITENS, f"picareta_{rar}.png"))
     dados = {"_comentario": "Mural da Oficina (pedido do dono, 15/12). Comprar exige todos os pais, o nível do mago e o preço. "
                             "Gerado por ferramentas/gerar_oficina.py.", "ramos": []}
     for rid, nome, lado, nos in RAMOS:
         dados["ramos"].append({"id": rid, "nome": nome, "lado": lado, "nos": [
-            {"id": i, "nome": n, "raridade": r, "pais": p, "aco": a, "essencia": e, "nivel": lv, "efeito": ef, "icone": ic}
+            dict({"id": i, "nome": n, "raridade": r, "pais": p, "aco": a, "essencia": e, "nivel": lv, "efeito": ef, "icone": ic,
+                  "valores": VALORES.get(i, {})}, **({"em_breve": True} if i in EM_BREVE else {}))
             for i, n, r, p, a, e, lv, ef, ic in nos]})
     todos = [n for r in dados["ramos"] for n in r["nos"]]
     ids = {n["id"] for n in todos}
@@ -321,6 +341,8 @@ def main():
     dados["total_aco"] = sum(n["aco"] for n in todos)
     dados["total_essencia"] = sum(n["essencia"] for n in todos)
     with open(os.path.join(RAIZ, "docs", "briefings", "oficina-desbloqueios.json"), "w", encoding="utf-8") as f:
+        json.dump(dados, f, ensure_ascii=False, indent=1)
+    with open(os.path.join(RAIZ, "jogo", "data", "oficina.json"), "w", encoding="utf-8") as f:
         json.dump(dados, f, ensure_ascii=False, indent=1)
     with open(os.path.join(RAIZ, "docs", "arte", "oficina-mural.html"), "w", encoding="utf-8") as f:
         f.write(html(dados, pedidos()))

@@ -219,6 +219,8 @@ func _loja() -> void:
 	var j := _novo()
 	j.inventario.aco_negro = 1000
 	_checar(not Casa.conhece(j, "bau_reforcado"), "baú reforçado em sombra antes de comprar")
+	_checar(Casa.comprar(j, "bau_reforcado").begins_with("Desbloqueie"), "móvel de 800 pede os Móveis Incomuns do Mural")
+	j.oficina.append("moveis_verdes")
 	_checar(Casa.comprar(j, "bau_reforcado") == "" and j.inventario.aco_negro == 200, "compra o baú reforçado (800)")
 	_checar(Casa.conhece(j, "bau_reforcado"), "depois de comprar sai da sombra")
 	_checar(Casa.comprar(j, "bau_reforcado") != "", "sem Aço Negro não compra")

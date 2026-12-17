@@ -698,7 +698,10 @@ func _cartao_movel(raiz: Control, id: String) -> Control:
 		m._toast(mot if mot != "" else "Comprou: %s (Decorar [F] em casa)." % d.nome, Tema.RUIM if mot != "" else Tema.BOM)
 		m._autosalvar()
 		_montar_loja(raiz))
-	comprar.disabled = j.inventario.aco_negro < int(d.preco)
+	comprar.disabled = j.inventario.aco_negro < int(d.preco) or not Oficina.movel_liberado(j, int(d.preco))
+	if not Oficina.movel_liberado(j, int(d.preco)):
+		comprar.text = "🔒 Mural"
+		comprar.tooltip_text = "Desbloqueie esta faixa de móveis no Mural da Oficina."
 	hb.add_child(comprar)
 	if tem > 0:
 		hb.add_child(Tema.botao("Vender (%d)" % Casa.preco_venda(id), func():

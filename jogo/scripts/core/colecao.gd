@@ -343,6 +343,7 @@ static func resolver_expedicao(j: Jogador, rng: RandomNumberGenerator, agora := 
 	var n := mini(maximo, int(passou / intervalo))
 	if n <= 0:
 		return []
+	n += int(Oficina.valor(j, "expedicao_extra"))  # Rede de Expedição
 	# o resto do intervalo continua contando
 	j.expedicao.inicio = agora - fmod(passou, intervalo) if int(passou / intervalo) <= maximo else agora
 	var especies := especies_expedicao(String(j.expedicao.get("reino", "")))

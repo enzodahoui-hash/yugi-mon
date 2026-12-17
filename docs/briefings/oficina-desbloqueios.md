@@ -14,6 +14,15 @@ a mesma escala das pedras de Aço (comum. verde. azul. vermelha. amarela): quant
 
 Esta é a **Fase P**, depois da Fase O. Não muda batalha nem captura além do que os nós dizem.
 
+## 0. O que foi feito (17/12)
+- Implementado: `jogo/scripts/core/oficina.gd`, tela `tela_oficina.gd` (botão **Oficina** [O] na barra), `teste_oficina`.
+- 42 nós: as 3 mochilas saíram, porque a bolsa não tem mais limite (pedido do dono). A Rede de Expedição não pede mais a Isca.
+- Funcionam: as 9 peças de picareta (batida, Aço, Gema, Golpe Lendário), botas, luvas, desconto de selos, Rede de
+  Expedição, Amuleto Cintilante, casa (é o mesmo ampliar do construtor, com o preço de `casa.json`), Baús Extra
+  (+100 e +200 no armazém) e as faixas de móveis por preço (comum até 500, verde até 1.500, azul até 5.000, vermelha
+  até 20.000, amarela todos). Save antigo: os móveis que o mago já tinha liberam a faixa deles.
+- "Em breve" (sem sistema ainda): lanternas, bússola, isca, cama do companheiro, modo foto, papéis e pisos e todos os Ofícios.
+
 ## 1. Regras
 1. Para comprar um nó: todos os **pais** comprados, o **nível do mago** e o preço. Comprou, é para sempre.
 2. O mural abre na loja da Ferreira (Cidade de Ozne) e pelo menu ("Oficina"). Na casa, o nível da casa e os baús

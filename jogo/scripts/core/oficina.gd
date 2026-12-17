@@ -1,0 +1,188 @@
+class_name Oficina
+extends RefCounted
+## Mural da Oficina (Fase P, docs/briefings/oficina-desbloqueios.md): desbloqueios pagos com Aço Negro e Essência Mística.
+## Dados em data/oficina.json (gerado por ferramentas/gerar_oficina.py). Save: Jogador.oficina (ids), Jogador.picareta_equipada.
+## Os nós casa_N são o mesmo ampliar da casa (Casa.ampliar): comprado em qualquer lugar, vale nos dois.
+
+const PICARETAS := ["picareta_comum", "picareta_verde", "picareta_azul", "picareta_vermelha", "picareta_amarela"]
+const PISO_BATIDA := 3.5
+
+static var _nos: Dictionary = {}
+
+
+static func ramos() -> Array:
+	return Dados.oficina.get("ramos", [])
+
+
+static func no(id: String) -> Dictionary:
+	if _nos.is_empty():
+		for r in ramos():
+			for n in r.nos:
+				var c: Dictionary = n.duplicate()
+				c["ramo"] = r.id
+				_nos[String(n.id)] = c
+	return _nos.get(id, {})
+
+
+static func _nivel_casa(id: String) -> int:
+	return int(id.substr(5)) if id.begins_with("casa_") else 0
+
+
+static func tem(j: Jogador, id: String) -> bool:
+	var nc := _nivel_casa(id)
+	if nc > 0:
+		return Casa.nivel(j) >= nc
+	return id in j.oficina
+
+
+static func valor(j: Jogador, chave: String) -> float:
+	var t := 0.0
+	for id in j.oficina:
+		t += float(no(String(id)).get("valores", {}).get(chave, 0.0))
+	return t
+
+
+## O maior valor entre os nós comprados (botas e luvas substituem, não somam).
+static func maior(j: Jogador, chave: String) -> float:
+	var t := 0.0
+	for id in j.oficina:
+		t = maxf(t, float(no(String(id)).get("valores", {}).get(chave, 0.0)))
+	return t
+
+
+## Preço em Aço: a casa usa o preço do construtor (data/casa.json).
+static func preco_aco(id: String) -> int:
+	var nc := _nivel_casa(id)
+	if nc > 0:
+		return int(Casa.info_nivel(nc).get("custo", no(id).get("aco", 0)))
+	return int(no(id).get("aco", 0))
+
+
+## "" se pode comprar, senão o que falta.
+static func motivo(j: Jogador, id: String) -> String:
+	var d := no(id)
+	if d.is_empty():
+		return "Desbloqueio desconhecido."
+	if tem(j, id):
+		return "Já é seu."
+	if d.get("em_breve", false):
+		return "Em breve."
+	var falta: Array = []
+	for p in d.pais:
+		if not tem(j, String(p)):
+			falta.append(String(no(String(p)).nome))
+	var nv := int(d.nivel)
+	var nc := _nivel_casa(id)
+	if nc > 0:
+		nv = int(Casa.info_nivel(nc).get("nivel_mago", nv))
+	if j.nivel < nv:
+		falta.append("nível %d" % nv)
+	if not falta.is_empty():
+		return "Precisa: " + ", ".join(falta) + "."
+	if j.inventario.aco_negro < preco_aco(id):
+		return "Falta Aço Negro (%d de %d)." % [j.inventario.aco_negro, preco_aco(id)]
+	if j.inventario.essencia_mistica < int(d.essencia):
+		return "Falta Essência Mística (%d de %d)." % [j.inventario.essencia_mistica, int(d.essencia)]
+	return ""
+
+
+static func comprar(j: Jogador, id: String) -> String:
+	var m := motivo(j, id)
+	if m != "":
+		return m
+	if _nivel_casa(id) > 0:
+		if not Casa.ampliar(j):
+			return Casa.pode_ampliar(j)
+	else:
+		j.inventario.aco_negro -= preco_aco(id)
+		j.oficina.append(id)
+	j.inventario.essencia_mistica -= int(no(id).essencia)
+	if id in PICARETAS:
+		j.picareta_equipada = id  # a melhor comprada entra sozinha
+	return ""
+
+
+# ================================================================ picaretas
+
+static func picareta(j: Jogador) -> String:
+	return j.picareta_equipada if tem(j, j.picareta_equipada) else "picareta_comum"
+
+
+static func equipar_picareta(j: Jogador, id: String) -> String:
+	if not id in PICARETAS or not tem(j, id):
+		return "Você não tem essa picareta."
+	j.picareta_equipada = id
+	return ""
+
+
+## Tempo de uma batida: base da picareta, menos as peças (Cabo, Empunhadura), menos os talentos e o Vigor. Piso 3,5 s.
+static func duracao_batida(j: Jogador) -> float:
+	var base := float(no(picareta(j)).valores.get("batida", 7.0)) - valor(j, "menos_batida")
+	var desconto := minf(0.6, Talentos.bonus(j, "batida"))
+	return maxf(PISO_BATIDA, base * (1.0 - int(j.atributos.get("vigor", 0)) * 0.01) * (1.0 - desconto))
+
+
+## +% de Aço da picareta equipada e da Lâmina (soma com espíritos e talentos).
+static func bonus_aco(j: Jogador) -> float:
+	return float(no(picareta(j)).valores.get("aco", 0.0)) + valor(j, "aco") - float(_so_picaretas_aco(j))
+
+
+static func _so_picaretas_aco(j: Jogador) -> float:  # as picaretas compradas e não equipadas não contam
+	var t := 0.0
+	for id in PICARETAS:
+		if tem(j, id):
+			t += float(no(id).valores.get("aco", 0.0))
+	return t
+
+
+## A cada N batidas com a Picareta Amarela, uma vale ×5 (0 = sem Golpe Lendário).
+static func golpe_lendario(j: Jogador) -> int:
+	return int(no(picareta(j)).valores.get("golpe_lendario", 0))
+
+
+# ================================================================ outros ramos
+
+static func mult_velocidade(j: Jogador) -> float:
+	return 1.0 + maior(j, "velocidade")
+
+
+static func bonus_excelente(j: Jogador) -> float:
+	return maior(j, "excelente")
+
+
+static func mult_cintilante(j: Jogador) -> float:
+	return maxf(1.0, maior(j, "cintilante"))
+
+
+static func preco_loja(j: Jogador, item: String, preco: int) -> int:
+	var d := 0.0
+	if item == "selo_cobre":
+		d = valor(j, "desconto_cobre")
+	elif item in ["selo_prata", "selo_ouro"]:
+		d = valor(j, "desconto_nobre")
+	return roundi(preco * (1.0 - d))
+
+
+## Até quanto custa um móvel que a Loja de Móveis vende para este mago.
+static func moveis_ate(j: Jogador) -> int:
+	return int(maior(j, "moveis_ate"))
+
+
+static func movel_liberado(j: Jogador, preco: int) -> bool:
+	return preco <= moveis_ate(j)
+
+
+## Ao carregar um save antigo: os móveis que o mago já tinha continuam à venda (libera a faixa de preço deles).
+static func migrar(j: Jogador) -> void:
+	for id in ["picareta_comum", "moveis_comuns"]:
+		if not id in j.oficina:
+			j.oficina.append(id)
+	var mais_caro := 0
+	var c := Casa.estado(j)
+	for id in c.inventario_moveis:
+		mais_caro = maxi(mais_caro, int(Casa.movel(String(id)).get("preco", 0)))
+	for mv in c.moveis:
+		mais_caro = maxi(mais_caro, int(Casa.movel(String(mv.id)).get("preco", 0)))
+	for id in ["moveis_verdes", "moveis_azuis", "moveis_vermelhos", "moveis_amarelos"]:
+		if mais_caro > moveis_ate(j) and not id in j.oficina:
+			j.oficina.append(id)
