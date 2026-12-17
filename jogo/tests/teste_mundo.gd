@@ -333,6 +333,17 @@ func _initialize() -> void:
 	assert(Rect2(200, 150, 880, 420).has_point(na_tela), "jogador fora da tela ao entrar: %s" % na_tela)
 	for i in 3: await process_frame
 	await _print("mundo_entrada")
+	# barra enxuta: o grupo Mago abre um menu com as 5 telas do mago
+	var g_mago: Button = null
+	for bt in cena2.find_children("*", "Button", true, false):
+		if bt.tooltip_text.begins_with("Mago"):
+			g_mago = bt
+	assert(g_mago != null, "botão Mago na barra")
+	g_mago.pressed.emit()
+	for i in 3: await process_frame
+	assert(is_instance_valid(cena2._grupo_aberto), "grupo Mago abriu")
+	await _print("mundo_menu_mago")
+	cena2._fechar_grupo()
 	cena = cena2
 	print("MUNDO OK")
 	quit()

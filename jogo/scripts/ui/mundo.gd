@@ -612,7 +612,7 @@ func _montar() -> void:
 	# minimapa (inferior direito)
 	var pmini := PanelContainer.new()
 	painel_minimapa = pmini
-	pmini.position = Vector2(1052, 470)
+	pmini.position = Vector2(1052, 538)
 	pmini.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.9), 10, Tema.BORDA, 2, 6))
 	add_child(pmini)
 	minimapa = TextureRect.new()
@@ -636,21 +636,26 @@ func _montar() -> void:
 	hb.position = Vector2(12, 638)
 	hb.add_theme_constant_override("separation", 6)
 	add_child(hb)
+	# 5 botões: Time e Mochila diretos; Criaturas, Mago e Menu abrem um menu pequeno (as teclas seguem valendo)
 	hb.add_child(Tema.botao_dock("⚔", "Time", "T", abrir_time))
-	hb.add_child(Tema.botao_dock("selo_ouro", "Estábulo", "I", abrir_estabulo))
 	hb.add_child(Tema.botao_dock("bau_madeira", "Mochila", "B", abrir_mochila))
-	hb.add_child(Tema.botao_dock("carta_aleatoria", "Deck", "X", abrir_deck))
-	hb.add_child(Tema.botao_dock("trevo_dourado", "Coleção", "C", abrir_colecao))
-	hb.add_child(Tema.botao_dock("flor_visao", "Bestiário", "K", abrir_bestiario))
-	hb.add_child(Tema.botao_dock("pergaminho", "Diário", "J", abrir_diario))
-	hb.add_child(Tema.botao_dock("✦", "Trajes", "V", abrir_trajes))
-	hb.add_child(Tema.botao_dock("po_espiritual", "Espíritos", "G", abrir_espiritos))
-	hb.add_child(Tema.botao_dock("essencia_mistica", "Árvore", "H", abrir_arvore))
-	hb.add_child(Tema.botao_dock("ramo_picaretas", "Oficina", "O", abrir_oficina))
-	btn_rastreio = Tema.botao_dock("bussola_rastreio", "Rastreio", "R", abrir_rastreio)  # L4: aparece no nível 30
-	hb.add_child(btn_rastreio)
-	hb.add_child(Tema.botao_dock("cristal_reaprender", "Salvar", "", salvar))
-	hb.add_child(Tema.botao_dock("⚙", "Opções", "", abrir_opcoes))
+	hb.add_child(_botao_grupo("trevo_dourado", "Criaturas", func(): return [
+		["selo_ouro", "Estábulo", "I", "Todas as criaturas guardadas", abrir_estabulo],
+		["trevo_dourado", "Coleção", "C", "Álbum das espécies e prêmios", abrir_colecao],
+		["flor_visao", "Bestiário", "K", "O que você já viu de cada espécie", abrir_bestiario]]))
+	hb.add_child(_botao_grupo("essencia_mistica", "Mago", func(): return [
+		["carta_aleatoria", "Deck", "X", "Cartas que vão para a batalha", abrir_deck],
+		["po_espiritual", "Espíritos", "G", "Espíritos e relíquias equipados", abrir_espiritos],
+		["essencia_mistica", "Árvore Arcana", "H", "Talentos com Essência Mística", abrir_arvore],
+		["ramo_picaretas", "Oficina", "O", "Picaretas e desbloqueios", abrir_oficina],
+		["✦", "Trajes", "V", "Roupas do mago", abrir_trajes]]))
+	hb.add_child(_botao_grupo("⚙", "Menu", func():
+		var itens: Array = [["pergaminho", "Diário", "J", "Missões e anotações", abrir_diario]]
+		if Rastreio.desbloqueado(jogador):
+			itens.append(["bussola_rastreio", "Rastreio", "R", "Mapa de rastreio de criaturas", abrir_rastreio])
+		itens.append(["cristal_reaprender", "Salvar", "", "Guarda o jogo agora", salvar])
+		itens.append(["⚙", "Opções", "", "Som, tela e controles", abrir_opcoes])
+		return itens))
 
 	dica = Tema.label("", 16, Tema.OURO, true)
 	dica.position = Vector2(390, 604)
@@ -2432,6 +2437,82 @@ func abrir_arvore() -> void:
 	_abrir_modal(t)
 
 
+func _botao_grupo(icone: String, nome: String, itens: Callable) -> Button:
+	var b := Tema.botao_dock(icone, nome + " ▴", "", func(): pass)
+	b.pressed.connect(func(): _abrir_grupo(b, itens.call()))
+	return b
+
+
+## Menu pequeno que sobe de um botão da barra: cada linha tem ícone, nome, para que serve e a tecla.
+var _grupo_aberto: Control
+
+
+func _fechar_grupo() -> void:
+	if is_instance_valid(_grupo_aberto):
+		_grupo_aberto.queue_free()
+	_grupo_aberto = null
+
+
+func _abrir_grupo(botao: Button, itens: Array) -> void:
+	var era: bool = is_instance_valid(_grupo_aberto) and _grupo_aberto.get_meta("botao", null) == botao
+	_fechar_grupo()
+	if era or bloqueado:
+		return
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.set_meta("botao", botao)
+	add_child(raiz)
+	_grupo_aberto = raiz
+	var fora := ColorRect.new()  # clicar fora fecha
+	fora.color = Color(0, 0, 0, 0.0)
+	fora.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fora.gui_input.connect(func(ev: InputEvent):
+		if ev is InputEventMouseButton and ev.pressed:
+			_fechar_grupo())
+	raiz.add_child(fora)
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.97), 14, Tema.OURO, 2, 8))
+	raiz.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	p.add_child(v)
+	for it in itens:
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(300, 52)
+		b.focus_mode = Control.FOCUS_NONE
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		b.add_theme_stylebox_override("normal", Tema.caixa(Color(0, 0, 0, 0), 10, Color(0, 0, 0, 0), 0, 4))
+		b.add_theme_stylebox_override("hover", Tema.caixa(Color("#3a2f72"), 10, Tema.OURO, 1, 4))
+		b.add_theme_stylebox_override("pressed", Tema.caixa(Color("#16122a"), 10, Tema.OURO, 1, 4))
+		var acao: Callable = it[4]
+		b.pressed.connect(func():
+			_fechar_grupo()
+			acao.call())
+		var h := HBoxContainer.new()
+		h.position = Vector2(8, 6)
+		h.add_theme_constant_override("separation", 10)
+		h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(h)
+		var ic: Control
+		if ResourceLoader.exists("res://arte/itens/%s.png" % it[0]):
+			ic = Tema.icone_item(String(it[0]), 38)
+		else:
+			ic = Tema.label(String(it[0]), 26, Tema.OURO, true)
+			ic.custom_minimum_size = Vector2(38, 38)
+		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		h.add_child(ic)
+		var t := VBoxContainer.new()
+		t.add_theme_constant_override("separation", -2)
+		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		h.add_child(t)
+		t.add_child(Tema.label(String(it[1]) + ("   [%s]" % it[2] if String(it[2]) != "" else ""), 16, Tema.TEXTO))
+		t.add_child(Tema.label(String(it[3]), 12, Tema.TEXTO_SUAVE))
+		v.add_child(b)
+	p.reset_size()
+	var alto := itens.size() * 56 + 18
+	p.position = Vector2(clampf(botao.global_position.x, 8, 1280 - 320), botao.global_position.y - alto - 6)
+
+
 func abrir_oficina() -> void:
 	if bloqueado:
 		return
@@ -2961,6 +3042,10 @@ func _painel_texto(titulo: String, linhas: Array) -> Control:
 
 
 func _shortcut_input(ev: InputEvent) -> void:
+	if ev is InputEventKey and ev.pressed and ev.physical_keycode == KEY_ESCAPE and is_instance_valid(_grupo_aberto):
+		_fechar_grupo()
+		get_viewport().set_input_as_handled()
+		return
 	if ev is InputEventKey and ev.pressed and ev.physical_keycode == KEY_ESCAPE:
 		for c in camada_modal.get_children():
 			if c.has_method("_atual") or c.get_child_count() > 0 and c.get_child(0) is ColorRect:
