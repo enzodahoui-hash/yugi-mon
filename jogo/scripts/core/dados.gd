@@ -26,6 +26,7 @@ static var progressao: Dictionary = {}
 static var trajes: Dictionary = {}  # catálogo de trajes (data/trajes.json)
 static var espiritos: Dictionary = {}  # data/espiritos.json (config + lista)
 static var reliquias: Dictionary = {}  # data/reliquias.json
+static var talentos: Dictionary = {}  # data/talentos.json (Árvore Arcana)
 static var reinos: Dictionary = {}
 static var mult_forte := 2.0
 static var mult_fraco := 0.5
@@ -78,6 +79,7 @@ static func carregar() -> void:
 	trajes = _ler_json("res://data/trajes.json").get("trajes", {}) if FileAccess.file_exists("res://data/trajes.json") else {}
 	espiritos = _ler_json("res://data/espiritos.json")
 	reliquias = _ler_json("res://data/reliquias.json")
+	talentos = _ler_json("res://data/talentos.json")
 
 
 static func _montar_linhas() -> void:

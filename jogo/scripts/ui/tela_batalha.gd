@@ -550,6 +550,7 @@ func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
 		for m in t:
 			m.bonus_esp = Espiritos.bonus_criatura(jogador, m)
 		batalha.bonus_captura = Espiritos.bonus(jogador, "captura")
+		batalha.talentos_jog = Talentos.efeitos_batalha(jogador)
 	if guiada:
 		batalha.guiada = true
 		# a primeira carta é a Fúria Arcana, para ensinar a usar carta logo no 1º turno

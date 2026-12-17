@@ -67,7 +67,7 @@ mais rápido, que é exatamente o que o dono quer.
 Abre no **nível 5** (missão curta com a Diretora Ilvara: "A semente da árvore"). É uma tela própria, acessada pelo menu
 do mago, com **5 ramos** saindo de um tronco central. Cada ramo tem nós pequenos e **3 marcos** (nós grandes que
 desbloqueiam uma habilidade nova). Quatro ramos têm 12 nós pequenos; o Elemental tem 36 (3 por tipo).
-São **99 nós** ao todo.
+São **93 nós** ao todo (o Elemental usa os 10 tipos que têm golpes: os 9 elementos e Neutro).
 
 - Custo dos nós: camada 1 = **20**, camada 2 = **60**, camada 3 = **150** essência (4 nós por camada).
 - Marcos: **300** (exige mago nível 10), **800** (nível 30) e **2.000** (nível 60).
@@ -385,7 +385,7 @@ com sentido.
 ```
 
 ## 7. Dados e arquivos
-- `jogo/data/talentos.json`: os 99 nós (id, ramo, camada, custo, nível mínimo, efeito, valor).
+- `jogo/data/talentos.json`: os 93 nós (id, ramo, camada, custo, nível mínimo, efeito, valor).
 - `jogo/data/espiritos.json`: os 23 espíritos (id, nome, tier, efeitos por estrela, poder ativo, fontes).
 - Arte: `jogo/arte/espiritos/<id>.png` (512 px, fundo transparente). Enquanto a arte não chegar, a tela mostra
   a sombra e o nome, sem botão falso.

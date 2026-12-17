@@ -100,6 +100,8 @@ func _ready() -> void:
 			for m in time_jogador:
 				m.bonus_esp = Espiritos.bonus_criatura(jogador, m)
 		batalha = BatalhaRaid.new(time_jogador, raid_chefe, modo, raid_info, -1, jogador.deck if jogador else [])
+		if jogador and batalha is Batalha:
+			batalha.talentos_jog = Talentos.efeitos_batalha(jogador)
 		for r in reforcos_raid:
 			batalha.adicionar_reforco(r[0], r[1], r[2])
 	elif final_supremo:

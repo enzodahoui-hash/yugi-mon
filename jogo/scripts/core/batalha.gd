@@ -39,6 +39,8 @@ var descartes := 2
 var aprisionado := false
 var falhas_captura := 0
 var bonus_captura := 0.0  # Espíritos: soma na chance de captura (fração)
+var talentos_jog: Dictionary = {}  # Árvore Arcana do jogador: dano_<tipo>, afinidade, pele_elemental, mestre_elementos, ultimo_folego
+var _ultimo_folego_usado := false
 var rng := RandomNumberGenerator.new()
 var _novo_turno_pendente := false
 ## Batalha guiada (a primeira do jogo): o jogador sempre age primeiro, o inimigo nunca derruba
@@ -711,6 +713,12 @@ func _calcular(atac: Mistico, alvo: Mistico, g: Dictionary, variar := true) -> D
 	var defesa := float(alvo.def) if g.get("ignora_escudo", false) else alvo.def_efetiva()
 	if g.get("ignora_escudo", false) and alvo.buffs.has("debuff_def"):
 		defesa = alvo.def_efetiva()
+	if not talentos_jog.is_empty():  # Árvore Arcana (só o lado do jogador)
+		if not _eh_ini(atac):
+			poder *= 1.0 + float(talentos_jog.get("dano_" + el, 0.0)) + (float(talentos_jog.get("afinidade", 0.0)) if m > 1.0 else 0.0) \
+				+ (float(talentos_jog.get("mestre_elementos", 0.0)) if stab > 1.0 else 0.0)
+		elif m > 1.0:
+			poder *= 1.0 - float(talentos_jog.get("pele_elemental", 0.0))
 	var dano := maxf(1.0, round(poder * (atac.atk_efetivo() / maxf(1.0, defesa)) * m * stab * variacao * 0.55))
 	return {"dano": dano, "mult": m, "elemento": el}
 
@@ -768,6 +776,10 @@ func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: boo
 	elif _aguenta_firme(alvo, dano):
 		dano = alvo.hp - 1
 		_emitir("%s aguentou firme com 1 HP!" % alvo.nome, "info")
+	elif not _eh_ini(alvo) and dano >= alvo.hp and alvo.hp > 1 and float(talentos_jog.get("ultimo_folego", 0.0)) > 0.0 and not _ultimo_folego_usado:
+		_ultimo_folego_usado = true
+		dano = alvo.hp - 1
+		_emitir("Último Fôlego: %s ficou de pé com 1 HP!" % alvo.nome, "bom")
 	if amigavel and not _eh_ini(alvo):
 		dano = mini(dano, ceili(alvo.hp_max * TETO_DANO_AMIGAVEL))
 	alvo.hp = maxi(0, alvo.hp - dano)

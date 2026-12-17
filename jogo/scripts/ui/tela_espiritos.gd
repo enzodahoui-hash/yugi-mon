@@ -207,9 +207,10 @@ func _montar_lista(v: VBoxContainer) -> void:
 	var slots := HBoxContainer.new()
 	slots.add_theme_constant_override("separation", 6)
 	v.add_child(slots)
-	for i in 6:
+	var total := maxi(6, Espiritos.espacos(jogador))  # o marco Quarto Espírito da Árvore Arcana dá um 7º
+	for i in total:
 		var s := PanelContainer.new()
-		s.custom_minimum_size = Vector2(58, 58)
+		s.custom_minimum_size = Vector2(58, 58) if total <= 6 else Vector2(50, 50)
 		var aberto := i < Espiritos.espacos(jogador)
 		var id := String(jogador.espiritos_equipados[i]) if i < jogador.espiritos_equipados.size() else ""
 		s.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL_2, 29, Espiritos.cor(id) if id != "" else Tema.BORDA, 2, 2))

@@ -6,6 +6,7 @@ signal mudou
 
 var aco_negro := 0      # moeda comum
 var essencia_arcana := 0  # moeda rara
+var essencia_mistica := 0  # moeda da Árvore Arcana (Fase N)
 var itens: Dictionary = {}  # id -> quantidade
 var cartas: Dictionary = {}  # id -> quantidade (coleção/álbum)
 
@@ -40,13 +41,14 @@ func gastar_aco(v: int) -> bool:
 
 
 func to_dict() -> Dictionary:
-	return {"aco_negro": aco_negro, "essencia_arcana": essencia_arcana, "itens": itens, "cartas": cartas}
+	return {"aco_negro": aco_negro, "essencia_arcana": essencia_arcana, "essencia_mistica": essencia_mistica, "itens": itens, "cartas": cartas}
 
 
 static func from_dict(d: Dictionary) -> Inventario:
 	var inv := Inventario.new()
 	inv.aco_negro = int(d.get("aco_negro", 0))
 	inv.essencia_arcana = int(d.get("essencia_arcana", 0))
+	inv.essencia_mistica = int(d.get("essencia_mistica", 0))
 	for k in d.get("itens", {}):
 		inv.itens[k] = int(d.itens[k])
 	for k in d.get("cartas", {}):

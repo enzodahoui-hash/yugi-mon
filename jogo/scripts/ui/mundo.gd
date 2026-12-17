@@ -644,6 +644,7 @@ func _montar() -> void:
 	hb.add_child(Tema.botao_dock("pergaminho", "Diário", "J", abrir_diario))
 	hb.add_child(Tema.botao_dock("✦", "Trajes", "V", abrir_trajes))
 	hb.add_child(Tema.botao_dock("po_espiritual", "Espíritos", "G", abrir_espiritos))
+	hb.add_child(Tema.botao_dock("essencia_mistica", "Árvore", "H", abrir_arvore))
 	btn_rastreio = Tema.botao_dock("bussola_rastreio", "Rastreio", "R", abrir_rastreio)  # L4: aparece no nível 30
 	hb.add_child(btn_rastreio)
 	hb.add_child(Tema.botao_dock("cristal_reaprender", "Salvar", "", salvar))
@@ -729,7 +730,7 @@ func _atualizar_hud() -> void:
 	hud_xp.max_value = Progressao.xp_para_nivel_mago(jogador.nivel)
 	hud_xp.value = jogador.xp
 	var inv := jogador.inventario
-	hud_moedas.text = "Aço Negro %d   ·   Essência %d   ·   Selos %d   ·   Time %d/3" % [inv.aco_negro, inv.essencia_arcana, inv.quantidade("selo_cobre") + inv.quantidade("selo_prata") + inv.quantidade("selo_ouro"), jogador.time().size()]
+	hud_moedas.text = "Aço Negro %d   ·   Essência %d   ·   Mística %d   ·   Selos %d   ·   Time %d/3" % [inv.aco_negro, inv.essencia_arcana, inv.essencia_mistica, inv.quantidade("selo_cobre") + inv.quantidade("selo_prata") + inv.quantidade("selo_ouro"), jogador.time().size()]
 	var linhas: Array = []
 	for id in jogador.missoes:
 		var st: Dictionary = jogador.missoes[id]
@@ -926,7 +927,7 @@ func _process(dt: float) -> void:
 		if _giros_totem[k] <= 0.0:
 			_giros_totem.erase(k)
 	for k in pedras:
-		pedras[k].avancar(dt)
+		pedras[k].avancar(dt * (1.0 + minf(0.6, Talentos.bonus(jogador, "recarga"))))
 	if not bloqueado and not _vaga_apresentada and Aprendizes.vaga_pendente(jogador):
 		apresentar_aprendiz()
 	if not bloqueado and Rastreio.desbloqueado(jogador) and not jogador.mundo.get("rastreio_entregue", false):
@@ -1091,6 +1092,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				abrir_trajes()
 			KEY_G:
 				abrir_espiritos()
+			KEY_H:
+				abrir_arvore()
 			KEY_K:
 				abrir_bestiario()
 			KEY_B:
@@ -1296,7 +1299,7 @@ func _processar_mineracao(dt: float) -> void:
 		return
 	var p: PedraMineracao = pedras[_k(minerando)]
 	painel_mina.visible = true
-	var dur := PedraMineracao.duracao_batida(int(jogador.atributos.vigor))
+	var dur := PedraMineracao.duracao_batida(int(jogador.atributos.vigor), minf(0.6, Talentos.bonus(jogador, "batida")))
 	_progresso_batida += dt / dur
 	var fase := fmod(_progresso_batida * GOLPES_POR_BATIDA, 1.0)
 	if _fase_golpe_ant < IMPACTO_GOLPE and fase >= IMPACTO_GOLPE:
@@ -1311,6 +1314,9 @@ func _processar_mineracao(dt: float) -> void:
 			minerando = Vector2i(-1, -1)
 			return
 		r.aco = roundi(int(r.aco) * Espiritos.mult(jogador, "aco"))
+		if rng.randf() < Talentos.bonus(jogador, "veio_duplo"):
+			r.aco = int(r.aco) * 2
+			_toast("Veio Duplo! Aço em dobro.", Tema.OURO)
 		jogador.inventario.aco_negro += int(r.aco)
 		jogador.diario.aco_total += int(r.aco)
 		jogador.diario.batidas_mineracao += 1
@@ -2391,6 +2397,20 @@ func abrir_espiritos() -> void:
 		_toast("Os espíritos aparecem no nível %d do mago. Ozne vai te ensinar a ouvi-los." % Espiritos.nivel_do_espaco(0), Tema.TEXTO_SUAVE)
 		return
 	var t := TelaEspiritos.new()
+	t.jogador = jogador
+	t.mudou.connect(func():
+		_aplicar_espiritos()
+		_autosalvar())
+	_abrir_modal(t)
+
+
+func abrir_arvore() -> void:
+	if bloqueado:
+		return
+	if not Talentos.aberta(jogador):
+		_toast("A Árvore Arcana abre no nível %d do mago." % int(Talentos.cfg().nivel_abre), Tema.TEXTO_SUAVE)
+		return
+	var t := TelaArvore.new()
 	t.jogador = jogador
 	t.mudou.connect(func():
 		_aplicar_espiritos()

@@ -1,0 +1,1131 @@
+{
+ "_comentario": "Árvore Arcana (Fase N, briefing 3). Camada c dos nós exige o marco c-1; o marco c exige 4 nós da camada c do ramo e o nível.",
+ "nivel_abre": 5,
+ "custo_recomeco_aco": 2000,
+ "essencia": {
+  "captura": {
+   "comum": 3,
+   "incomum": 5,
+   "rara": 10,
+   "epica": 20,
+   "lendaria": 60
+  },
+  "primeira_mult": 3,
+  "cintilante_mult": 5,
+  "estagio_bonus": [
+   0,
+   0.5,
+   1.0
+  ],
+  "evoluir": 10,
+  "primeira_do_dia": 15
+ },
+ "ramos": {
+  "domador": {
+   "nome": "Domador"
+  },
+  "minerador": {
+   "nome": "Minerador"
+  },
+  "colecionador": {
+   "nome": "Colecionador"
+  },
+  "arcano": {
+   "nome": "Arcano"
+  },
+  "elemental": {
+   "nome": "Elemental"
+  }
+ },
+ "nos": {
+  "domador_1_1": {
+   "ramo": "domador",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "atk": 0.02
+   },
+   "nome": "+2% ataque",
+   "ordem": 0
+  },
+  "domador_1_2": {
+   "ramo": "domador",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "hp": 0.02
+   },
+   "nome": "+2% vida",
+   "ordem": 1
+  },
+  "domador_1_3": {
+   "ramo": "domador",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "def": 0.02
+   },
+   "nome": "+2% defesa",
+   "ordem": 2
+  },
+  "domador_1_4": {
+   "ramo": "domador",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "atk": 0.02
+   },
+   "nome": "+2% ataque",
+   "ordem": 3
+  },
+  "domador_2_1": {
+   "ramo": "domador",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "hp": 0.02
+   },
+   "nome": "+2% vida",
+   "ordem": 0
+  },
+  "domador_2_2": {
+   "ramo": "domador",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "def": 0.02
+   },
+   "nome": "+2% defesa",
+   "ordem": 1
+  },
+  "domador_2_3": {
+   "ramo": "domador",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "atk": 0.02
+   },
+   "nome": "+2% ataque",
+   "ordem": 2
+  },
+  "domador_2_4": {
+   "ramo": "domador",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "hp": 0.02
+   },
+   "nome": "+2% vida",
+   "ordem": 3
+  },
+  "domador_3_1": {
+   "ramo": "domador",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "def": 0.02
+   },
+   "nome": "+2% defesa",
+   "ordem": 0
+  },
+  "domador_3_2": {
+   "ramo": "domador",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "atk": 0.02
+   },
+   "nome": "+2% ataque",
+   "ordem": 1
+  },
+  "domador_3_3": {
+   "ramo": "domador",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "hp": 0.02
+   },
+   "nome": "+2% vida",
+   "ordem": 2
+  },
+  "domador_3_4": {
+   "ramo": "domador",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "def": 0.02
+   },
+   "nome": "+2% defesa",
+   "ordem": 3
+  },
+  "domador_m1": {
+   "ramo": "domador",
+   "camada": 1,
+   "marco": true,
+   "custo": 300,
+   "nivel": 10,
+   "efeito": {
+    "atk": 0.05,
+    "hp": 0.05,
+    "def": 0.05
+   },
+   "nome": "Vínculo",
+   "descricao": "+5% ataque, vida e defesa de todas as criaturas.",
+   "ordem": 99
+  },
+  "domador_m2": {
+   "ramo": "domador",
+   "camada": 2,
+   "marco": true,
+   "custo": 800,
+   "nivel": 30,
+   "efeito": {
+    "ultimo_folego": 1
+   },
+   "nome": "Último Fôlego",
+   "descricao": "Uma vez por batalha, a primeira criatura sua que levaria um golpe fatal fica com 1 de vida.",
+   "ordem": 99
+  },
+  "domador_m3": {
+   "ramo": "domador",
+   "camada": 3,
+   "marco": true,
+   "custo": 2000,
+   "nivel": 60,
+   "efeito": {
+    "atk": 0.1,
+    "hp": 0.1,
+    "def": 0.1
+   },
+   "nome": "Comando do Mestre",
+   "descricao": "+10% ataque, vida e defesa de todas as criaturas.",
+   "ordem": 99
+  },
+  "minerador_1_1": {
+   "ramo": "minerador",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "aco": 0.05
+   },
+   "nome": "+5% Aço Negro",
+   "ordem": 0
+  },
+  "minerador_1_2": {
+   "ramo": "minerador",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "batida": 0.04
+   },
+   "nome": "+4% batida rápida",
+   "ordem": 1
+  },
+  "minerador_1_3": {
+   "ramo": "minerador",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "recarga": 0.05
+   },
+   "nome": "+5% recarga das pedras",
+   "ordem": 2
+  },
+  "minerador_1_4": {
+   "ramo": "minerador",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "aco": 0.05
+   },
+   "nome": "+5% Aço Negro",
+   "ordem": 3
+  },
+  "minerador_2_1": {
+   "ramo": "minerador",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "batida": 0.04
+   },
+   "nome": "+4% batida rápida",
+   "ordem": 0
+  },
+  "minerador_2_2": {
+   "ramo": "minerador",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "recarga": 0.05
+   },
+   "nome": "+5% recarga das pedras",
+   "ordem": 1
+  },
+  "minerador_2_3": {
+   "ramo": "minerador",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "aco": 0.05
+   },
+   "nome": "+5% Aço Negro",
+   "ordem": 2
+  },
+  "minerador_2_4": {
+   "ramo": "minerador",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "batida": 0.04
+   },
+   "nome": "+4% batida rápida",
+   "ordem": 3
+  },
+  "minerador_3_1": {
+   "ramo": "minerador",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "recarga": 0.05
+   },
+   "nome": "+5% recarga das pedras",
+   "ordem": 0
+  },
+  "minerador_3_2": {
+   "ramo": "minerador",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "aco": 0.05
+   },
+   "nome": "+5% Aço Negro",
+   "ordem": 1
+  },
+  "minerador_3_3": {
+   "ramo": "minerador",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "batida": 0.04
+   },
+   "nome": "+4% batida rápida",
+   "ordem": 2
+  },
+  "minerador_3_4": {
+   "ramo": "minerador",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "recarga": 0.05
+   },
+   "nome": "+5% recarga das pedras",
+   "ordem": 3
+  },
+  "minerador_m1": {
+   "ramo": "minerador",
+   "camada": 1,
+   "marco": true,
+   "custo": 300,
+   "nivel": 10,
+   "efeito": {
+    "veio_duplo": 0.06
+   },
+   "nome": "Veio Duplo",
+   "descricao": "6% de chance de a batida render Aço Negro em dobro.",
+   "ordem": 99
+  },
+  "minerador_m2": {
+   "ramo": "minerador",
+   "camada": 2,
+   "marco": true,
+   "custo": 800,
+   "nivel": 30,
+   "efeito": {
+    "batida": 0.15
+   },
+   "nome": "Mão Firme",
+   "descricao": "Batida mais 15% rápida.",
+   "ordem": 99
+  },
+  "minerador_m3": {
+   "ramo": "minerador",
+   "camada": 3,
+   "marco": true,
+   "custo": 2000,
+   "nivel": 60,
+   "efeito": {
+    "aco": 0.3,
+    "veio_duplo": 0.06
+   },
+   "nome": "Coração da Montanha",
+   "descricao": "+30% Aço Negro na mineração e Veio Duplo com mais 6% de chance.",
+   "ordem": 99
+  },
+  "colecionador_1_1": {
+   "ramo": "colecionador",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "captura": 0.02
+   },
+   "nome": "+2% captura",
+   "ordem": 0
+  },
+  "colecionador_1_2": {
+   "ramo": "colecionador",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "essencia_mistica": 0.05
+   },
+   "nome": "+5% Essência",
+   "ordem": 1
+  },
+  "colecionador_1_3": {
+   "ramo": "colecionador",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "totem": 0.05
+   },
+   "nome": "+5% itens do totem",
+   "ordem": 2
+  },
+  "colecionador_1_4": {
+   "ramo": "colecionador",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "captura": 0.02
+   },
+   "nome": "+2% captura",
+   "ordem": 3
+  },
+  "colecionador_2_1": {
+   "ramo": "colecionador",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "essencia_mistica": 0.05
+   },
+   "nome": "+5% Essência",
+   "ordem": 0
+  },
+  "colecionador_2_2": {
+   "ramo": "colecionador",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "totem": 0.05
+   },
+   "nome": "+5% itens do totem",
+   "ordem": 1
+  },
+  "colecionador_2_3": {
+   "ramo": "colecionador",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "captura": 0.02
+   },
+   "nome": "+2% captura",
+   "ordem": 2
+  },
+  "colecionador_2_4": {
+   "ramo": "colecionador",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "essencia_mistica": 0.05
+   },
+   "nome": "+5% Essência",
+   "ordem": 3
+  },
+  "colecionador_3_1": {
+   "ramo": "colecionador",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "totem": 0.05
+   },
+   "nome": "+5% itens do totem",
+   "ordem": 0
+  },
+  "colecionador_3_2": {
+   "ramo": "colecionador",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "captura": 0.02
+   },
+   "nome": "+2% captura",
+   "ordem": 1
+  },
+  "colecionador_3_3": {
+   "ramo": "colecionador",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "essencia_mistica": 0.05
+   },
+   "nome": "+5% Essência",
+   "ordem": 2
+  },
+  "colecionador_3_4": {
+   "ramo": "colecionador",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "totem": 0.05
+   },
+   "nome": "+5% itens do totem",
+   "ordem": 3
+  },
+  "colecionador_m1": {
+   "ramo": "colecionador",
+   "camada": 1,
+   "marco": true,
+   "custo": 300,
+   "nivel": 10,
+   "efeito": {
+    "cintilante": 0.5
+   },
+   "nome": "Olhar Atento",
+   "descricao": "Chance de cintilante +50%.",
+   "ordem": 99
+  },
+  "colecionador_m2": {
+   "ramo": "colecionador",
+   "camada": 2,
+   "marco": true,
+   "custo": 800,
+   "nivel": 30,
+   "efeito": {
+    "captura": 0.1
+   },
+   "nome": "Mão Leve",
+   "descricao": "+10% de captura.",
+   "ordem": 99
+  },
+  "colecionador_m3": {
+   "ramo": "colecionador",
+   "camada": 3,
+   "marco": true,
+   "custo": 2000,
+   "nivel": 60,
+   "efeito": {
+    "essencia_mistica": 0.25,
+    "cintilante": 0.5
+   },
+   "nome": "Rastro Lendário",
+   "descricao": "+25% Essência Mística e chance de cintilante mais +50%.",
+   "ordem": 99
+  },
+  "arcano_1_1": {
+   "ramo": "arcano",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "espiritos": 0.05
+   },
+   "nome": "+5% espíritos",
+   "ordem": 0
+  },
+  "arcano_1_2": {
+   "ramo": "arcano",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "xp": 0.03
+   },
+   "nome": "+3% XP das criaturas",
+   "ordem": 1
+  },
+  "arcano_1_3": {
+   "ramo": "arcano",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "missao": 0.05
+   },
+   "nome": "+5% nas missões",
+   "ordem": 2
+  },
+  "arcano_1_4": {
+   "ramo": "arcano",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "espiritos": 0.05
+   },
+   "nome": "+5% espíritos",
+   "ordem": 3
+  },
+  "arcano_2_1": {
+   "ramo": "arcano",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "xp": 0.03
+   },
+   "nome": "+3% XP das criaturas",
+   "ordem": 0
+  },
+  "arcano_2_2": {
+   "ramo": "arcano",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "missao": 0.05
+   },
+   "nome": "+5% nas missões",
+   "ordem": 1
+  },
+  "arcano_2_3": {
+   "ramo": "arcano",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "espiritos": 0.05
+   },
+   "nome": "+5% espíritos",
+   "ordem": 2
+  },
+  "arcano_2_4": {
+   "ramo": "arcano",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "xp": 0.03
+   },
+   "nome": "+3% XP das criaturas",
+   "ordem": 3
+  },
+  "arcano_3_1": {
+   "ramo": "arcano",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "missao": 0.05
+   },
+   "nome": "+5% nas missões",
+   "ordem": 0
+  },
+  "arcano_3_2": {
+   "ramo": "arcano",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "espiritos": 0.05
+   },
+   "nome": "+5% espíritos",
+   "ordem": 1
+  },
+  "arcano_3_3": {
+   "ramo": "arcano",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "xp": 0.03
+   },
+   "nome": "+3% XP das criaturas",
+   "ordem": 2
+  },
+  "arcano_3_4": {
+   "ramo": "arcano",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "missao": 0.05
+   },
+   "nome": "+5% nas missões",
+   "ordem": 3
+  },
+  "arcano_m1": {
+   "ramo": "arcano",
+   "camada": 1,
+   "marco": true,
+   "custo": 300,
+   "nivel": 10,
+   "efeito": {
+    "espiritos": 0.25
+   },
+   "nome": "Elo Espiritual",
+   "descricao": "Os espíritos equipados ganham mais +25% de efeito.",
+   "ordem": 99
+  },
+  "arcano_m2": {
+   "ramo": "arcano",
+   "camada": 2,
+   "marco": true,
+   "custo": 800,
+   "nivel": 30,
+   "efeito": {
+    "xp": 0.15
+   },
+   "nome": "Sabedoria Antiga",
+   "descricao": "+15% XP do mago e das criaturas.",
+   "ordem": 99
+  },
+  "arcano_m3": {
+   "ramo": "arcano",
+   "camada": 3,
+   "marco": true,
+   "custo": 2000,
+   "nivel": 75,
+   "efeito": {
+    "espaco_espirito": 1
+   },
+   "nome": "Quarto Espírito",
+   "descricao": "Abre mais um espaço de espírito.",
+   "ordem": 99
+  },
+  "elemental_fogo_1": {
+   "ramo": "elemental",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "dano_fogo": 0.04
+   },
+   "nome": "+4% dano de Fogo",
+   "tipo": "fogo",
+   "ordem": 0
+  },
+  "elemental_fogo_2": {
+   "ramo": "elemental",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "dano_fogo": 0.04
+   },
+   "nome": "+4% dano de Fogo",
+   "tipo": "fogo",
+   "ordem": 0
+  },
+  "elemental_fogo_3": {
+   "ramo": "elemental",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "dano_fogo": 0.04
+   },
+   "nome": "+4% dano de Fogo",
+   "tipo": "fogo",
+   "ordem": 0
+  },
+  "elemental_agua_1": {
+   "ramo": "elemental",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "dano_agua": 0.04
+   },
+   "nome": "+4% dano de Água",
+   "tipo": "agua",
+   "ordem": 1
+  },
+  "elemental_agua_2": {
+   "ramo": "elemental",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "dano_agua": 0.04
+   },
+   "nome": "+4% dano de Água",
+   "tipo": "agua",
+   "ordem": 1
+  },
+  "elemental_agua_3": {
+   "ramo": "elemental",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "dano_agua": 0.04
+   },
+   "nome": "+4% dano de Água",
+   "tipo": "agua",
+   "ordem": 1
+  },
+  "elemental_floresta_1": {
+   "ramo": "elemental",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "dano_floresta": 0.04
+   },
+   "nome": "+4% dano de Floresta",
+   "tipo": "floresta",
+   "ordem": 2
+  },
+  "elemental_floresta_2": {
+   "ramo": "elemental",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "dano_floresta": 0.04
+   },
+   "nome": "+4% dano de Floresta",
+   "tipo": "floresta",
+   "ordem": 2
+  },
+  "elemental_floresta_3": {
+   "ramo": "elemental",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "dano_floresta": 0.04
+   },
+   "nome": "+4% dano de Floresta",
+   "tipo": "floresta",
+   "ordem": 2
+  },
+  "elemental_pedra_1": {
+   "ramo": "elemental",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "dano_pedra": 0.04
+   },
+   "nome": "+4% dano de Pedra",
+   "tipo": "pedra",
+   "ordem": 3
+  },
+  "elemental_pedra_2": {
+   "ramo": "elemental",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "dano_pedra": 0.04
+   },
+   "nome": "+4% dano de Pedra",
+   "tipo": "pedra",
+   "ordem": 3
+  },
+  "elemental_pedra_3": {
+   "ramo": "elemental",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "dano_pedra": 0.04
+   },
+   "nome": "+4% dano de Pedra",
+   "tipo": "pedra",
+   "ordem": 3
+  },
+  "elemental_vento_1": {
+   "ramo": "elemental",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "dano_vento": 0.04
+   },
+   "nome": "+4% dano de Vento",
+   "tipo": "vento",
+   "ordem": 4
+  },
+  "elemental_vento_2": {
+   "ramo": "elemental",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "dano_vento": 0.04
+   },
+   "nome": "+4% dano de Vento",
+   "tipo": "vento",
+   "ordem": 4
+  },
+  "elemental_vento_3": {
+   "ramo": "elemental",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "dano_vento": 0.04
+   },
+   "nome": "+4% dano de Vento",
+   "tipo": "vento",
+   "ordem": 4
+  },
+  "elemental_neve_1": {
+   "ramo": "elemental",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "dano_neve": 0.04
+   },
+   "nome": "+4% dano de Neve",
+   "tipo": "neve",
+   "ordem": 5
+  },
+  "elemental_neve_2": {
+   "ramo": "elemental",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "dano_neve": 0.04
+   },
+   "nome": "+4% dano de Neve",
+   "tipo": "neve",
+   "ordem": 5
+  },
+  "elemental_neve_3": {
+   "ramo": "elemental",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "dano_neve": 0.04
+   },
+   "nome": "+4% dano de Neve",
+   "tipo": "neve",
+   "ordem": 5
+  },
+  "elemental_pantano_1": {
+   "ramo": "elemental",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "dano_pantano": 0.04
+   },
+   "nome": "+4% dano de Pântano",
+   "tipo": "pantano",
+   "ordem": 6
+  },
+  "elemental_pantano_2": {
+   "ramo": "elemental",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "dano_pantano": 0.04
+   },
+   "nome": "+4% dano de Pântano",
+   "tipo": "pantano",
+   "ordem": 6
+  },
+  "elemental_pantano_3": {
+   "ramo": "elemental",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "dano_pantano": 0.04
+   },
+   "nome": "+4% dano de Pântano",
+   "tipo": "pantano",
+   "ordem": 6
+  },
+  "elemental_metal_1": {
+   "ramo": "elemental",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "dano_metal": 0.04
+   },
+   "nome": "+4% dano de Metal",
+   "tipo": "metal",
+   "ordem": 7
+  },
+  "elemental_metal_2": {
+   "ramo": "elemental",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "dano_metal": 0.04
+   },
+   "nome": "+4% dano de Metal",
+   "tipo": "metal",
+   "ordem": 7
+  },
+  "elemental_metal_3": {
+   "ramo": "elemental",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "dano_metal": 0.04
+   },
+   "nome": "+4% dano de Metal",
+   "tipo": "metal",
+   "ordem": 7
+  },
+  "elemental_eletrico_1": {
+   "ramo": "elemental",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "dano_eletrico": 0.04
+   },
+   "nome": "+4% dano de Elétrico",
+   "tipo": "eletrico",
+   "ordem": 8
+  },
+  "elemental_eletrico_2": {
+   "ramo": "elemental",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "dano_eletrico": 0.04
+   },
+   "nome": "+4% dano de Elétrico",
+   "tipo": "eletrico",
+   "ordem": 8
+  },
+  "elemental_eletrico_3": {
+   "ramo": "elemental",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "dano_eletrico": 0.04
+   },
+   "nome": "+4% dano de Elétrico",
+   "tipo": "eletrico",
+   "ordem": 8
+  },
+  "elemental_m1": {
+   "ramo": "elemental",
+   "camada": 1,
+   "marco": true,
+   "custo": 300,
+   "nivel": 10,
+   "efeito": {
+    "afinidade": 0.1
+   },
+   "nome": "Afinidade",
+   "descricao": "Golpe com vantagem de tipo dá 10% a mais de dano.",
+   "ordem": 99
+  },
+  "elemental_m2": {
+   "ramo": "elemental",
+   "camada": 2,
+   "marco": true,
+   "custo": 800,
+   "nivel": 30,
+   "efeito": {
+    "pele_elemental": 0.1
+   },
+   "nome": "Pele Elemental",
+   "descricao": "Golpe com vantagem de tipo recebido tira 10% a menos.",
+   "ordem": 99
+  },
+  "elemental_m3": {
+   "ramo": "elemental",
+   "camada": 3,
+   "marco": true,
+   "custo": 2000,
+   "nivel": 60,
+   "efeito": {
+    "mestre_elementos": 0.1
+   },
+   "nome": "Mestre dos Elementos",
+   "descricao": "Golpe do mesmo tipo da criatura dá mais 10% de dano.",
+   "ordem": 99
+  },
+  "elemental_neutro_1": {
+   "ramo": "elemental",
+   "camada": 1,
+   "custo": 20,
+   "nivel": 5,
+   "efeito": {
+    "dano_neutro": 0.04
+   },
+   "nome": "+4% dano Neutro",
+   "tipo": "neutro",
+   "ordem": 9
+  },
+  "elemental_neutro_2": {
+   "ramo": "elemental",
+   "camada": 2,
+   "custo": 60,
+   "nivel": 5,
+   "efeito": {
+    "dano_neutro": 0.04
+   },
+   "nome": "+4% dano Neutro",
+   "tipo": "neutro",
+   "ordem": 9
+  },
+  "elemental_neutro_3": {
+   "ramo": "elemental",
+   "camada": 3,
+   "custo": 150,
+   "nivel": 5,
+   "efeito": {
+    "dano_neutro": 0.04
+   },
+   "nome": "+4% dano Neutro",
+   "tipo": "neutro",
+   "ordem": 9
+  }
+ }
+}

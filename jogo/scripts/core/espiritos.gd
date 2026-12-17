@@ -52,7 +52,7 @@ static func espacos(j: Jogador) -> int:
 	for lv in cfg().espacos_por_nivel:
 		if j.nivel >= int(lv):
 			n += 1
-	return n
+	return n + int(Talentos.bonus(j, "espaco_espirito"))
 
 
 static func nivel_do_espaco(i: int) -> int:
@@ -195,10 +195,17 @@ static func bonus_poder(j: Jogador) -> float:
 ## Soma de uma chave de efeito dos espíritos equipados (sem o Poder Espiritual), com teto.
 static func bonus(j: Jogador, chave: String) -> float:
 	var t := 0.0
+	var me := mult_efeito(j)
 	for id in j.espiritos_equipados:
-		t += valor(id, chave, estrelas(j, id))
+		t += valor(id, chave, estrelas(j, id)) * me
 		t += float(Reliquias.bonus_espirito(j, id).get(chave, 0.0))
+	t += Talentos.bonus(j, chave)  # Árvore Arcana soma junto
 	return minf(t, float(cfg().tetos.get(chave, 1.0)))
+
+
+## Talentos do ramo Arcano aumentam o efeito dos espíritos (não das relíquias).
+static func mult_efeito(j: Jogador) -> float:
+	return 1.0 + Talentos.bonus(j, "espiritos")
 
 
 static func _tipos_de(m: Mistico) -> Array:
@@ -212,17 +219,18 @@ static func _tipos_de(m: Mistico) -> Array:
 ## Bônus de batalha de uma criatura do jogador: {atk, def, hp} em fração.
 static func bonus_criatura(j: Jogador, m: Mistico) -> Dictionary:
 	var tipos := _tipos_de(m)
-	var r := {"atk": 0.0, "def": 0.0, "hp": 0.0}
+	var r := {"atk": Talentos.bonus(j, "atk"), "def": Talentos.bonus(j, "def"), "hp": Talentos.bonus(j, "hp")}
+	var me := mult_efeito(j)
 	for id in j.espiritos_equipados:
 		var est := estrelas(j, id)
 		var d := dados(id)
-		r.atk += valor(id, "atk", est)
-		r.def += valor(id, "def", est)
-		r.hp += valor(id, "hp", est)
+		r.atk += valor(id, "atk", est) * me
+		r.def += valor(id, "def", est) * me
+		r.hp += valor(id, "hp", est) * me
 		for t in d.get("tipos", []):
 			if t in tipos:
-				r.atk += valor(id, "atk_tipo", est)
-				r.def += valor(id, "def_tipo", est)
+				r.atk += valor(id, "atk_tipo", est) * me
+				r.def += valor(id, "def_tipo", est) * me
 				break
 		var rb := Reliquias.bonus_espirito(j, id)  # relíquias presas a este espírito
 		r.atk += float(rb.get("atk", 0.0))
