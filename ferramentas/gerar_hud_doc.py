@@ -46,21 +46,22 @@ def _gema(d, x, y):
     d.point((x + 2, y + 3), fill=GEMA_ESC)
 
 
-def moldura(w, h, fundo=FUNDO, alfa=255, gemas=True):
+def moldura(w, h, fundo=FUNDO, alfa=255, gemas=True, entalhe=True, ouro=(OURO_ESC, OURO, OURO_CLARO)):
     """Moldura em pixel art: contorno escuro, aro de ouro em 2 tons, filete violeta, fundo escuro e gemas nos cantos."""
     sw, sh = w // P, h // P
     im = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle([0, 0, sw - 1, sh - 1], radius=3, fill=CONTORNO)
-    d.rounded_rectangle([1, 1, sw - 2, sh - 2], radius=3, fill=OURO_ESC)
-    d.line([(3, 1), (sw - 4, 1)], fill=OURO_CLARO)
-    d.line([(1, 3), (1, sh - 4)], fill=OURO)
+    d.rounded_rectangle([1, 1, sw - 2, sh - 2], radius=3, fill=ouro[0])
+    d.line([(3, 1), (sw - 4, 1)], fill=ouro[2])
+    d.line([(1, 3), (1, sh - 4)], fill=ouro[1])
     d.rounded_rectangle([2, 2, sw - 3, sh - 3], radius=2, fill=CONTORNO)
     d.rectangle([3, 3, sw - 4, sh - 4], fill=VIOLETA)
     d.rectangle([4, 4, sw - 5, sh - 5], fill=fundo + (alfa,))
     if gemas:
         for x, y in [(-1, -1), (sw - 4, -1), (-1, sh - 4), (sw - 4, sh - 4)]:
             _gema(d, x, y)
+    if gemas and entalhe:
         cx = sw // 2  # entalhe de ouro no meio de cima
         d.polygon([(cx - 3, 0), (cx + 3, 0), (cx, 3)], fill=OURO)
         d.point((cx, 1), fill=OURO_CLARO)
@@ -256,7 +257,19 @@ def gi_item(id_, titulo, nota, comando, prompt):
     return {"id": id_, "titulo": titulo, "nota": nota, "arquivo": arq, "comando": comando, "prompt": prompt}
 
 
+def molduras_do_jogo():
+    """Molduras provisórias do HUD em jogo/arte/ui/ (9-slice: bordas de 18 px). A arte do Flow substitui depois."""
+    ui = os.path.join(RAIZ, "jogo", "arte", "ui")
+    os.makedirs(ui, exist_ok=True)
+    moldura(48 * P, 36 * P, entalhe=False).save(os.path.join(ui, "hud_painel.png"))
+    moldura(26 * P, 26 * P, fundo=(42, 35, 70), gemas=False).save(os.path.join(ui, "hud_botao_normal.png"))
+    moldura(26 * P, 26 * P, fundo=(64, 50, 120), gemas=False, ouro=(OURO, OURO_CLARO, (255, 248, 210))).save(os.path.join(ui, "hud_botao_aceso.png"))
+    pergaminho(60 * P, 40 * P).save(os.path.join(ui, "hud_pergaminho.png"))
+    faixa(60 * P, 22 * P).save(os.path.join(ui, "hud_faixa.png"))
+
+
 def main():
+    molduras_do_jogo()
     saida_png = os.path.join(g.SAIDA, "hud-previa.png")
     previa(os.path.join(RAIZ, "jogo", "prints", "mundo_entrada.png"), saida_png)
     secoes = montar()

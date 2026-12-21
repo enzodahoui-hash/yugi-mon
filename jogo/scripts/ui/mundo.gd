@@ -569,7 +569,7 @@ func _montar() -> void:
 	var p := PanelContainer.new()
 	p.position = Vector2(14, 12)
 	p.custom_minimum_size = Vector2(340, 0)
-	p.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.9), 14, Tema.BORDA, 2, 12))
+	p.add_theme_stylebox_override("panel", Tema.moldura_ui("hud_painel"))
 	add_child(p)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 4)
@@ -593,12 +593,13 @@ func _montar() -> void:
 	var pm := PanelContainer.new()
 	pm.position = Vector2(866, 12)
 	pm.custom_minimum_size = Vector2(400, 0)
-	pm.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.88), 14, Tema.BORDA, 2, 12))
+	pm.add_theme_stylebox_override("panel", Tema.moldura_ui("hud_pergaminho"))
 	add_child(pm)
 	hud_missao = RichTextLabel.new()
 	hud_missao.bbcode_enabled = true
 	hud_missao.fit_content = true
-	hud_missao.custom_minimum_size = Vector2(370, 0)
+	hud_missao.custom_minimum_size = Vector2(340, 0)
+	hud_missao.add_theme_color_override("default_color", Color("#4a3620"))
 	hud_missao.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pm.add_child(hud_missao)
 	# clicar na missão leva o mago andando até onde ela se resolve
@@ -612,8 +613,8 @@ func _montar() -> void:
 	# minimapa (inferior direito)
 	var pmini := PanelContainer.new()
 	painel_minimapa = pmini
-	pmini.position = Vector2(1052, 538)
-	pmini.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.9), 10, Tema.BORDA, 2, 6))
+	pmini.position = Vector2(1032, 528)
+	pmini.add_theme_stylebox_override("panel", Tema.moldura_ui("hud_mini"))
 	add_child(pmini)
 	minimapa = TextureRect.new()
 	minimapa.custom_minimum_size = Vector2(200, 140)
@@ -680,8 +681,8 @@ func _montar() -> void:
 	vm.add_child(barra_mina)
 
 	faixa_zona = PanelContainer.new()
-	faixa_zona.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.FUNDO, 0.85), 12, Tema.OURO, 2, 14))
-	faixa_zona.position = Vector2(440, 90)
+	faixa_zona.add_theme_stylebox_override("panel", Tema.moldura_ui("hud_faixa"))
+	faixa_zona.position = Vector2(440, 140)
 	faixa_zona.custom_minimum_size = Vector2(400, 0)
 	faixa_zona.modulate.a = 0.0
 	faixa_zona.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -750,14 +751,14 @@ func _atualizar_hud() -> void:
 			if String(d.objetivo.tipo) == "visitar_reino":
 				for dest in _destinos_viagem():
 					if dest.get("tema", "") == d.reino and not dest.aberto:
-						trava = "\n[color=#ff9c7a]Abre no nível de mago %d.[/color]" % dest.nivel
-			linhas.append("[color=#7dd3ff][b]Jornada · %s[/b][/color]\n[color=#c9c2ee]%s[/color]%s\nProgresso: %d / %d   [color=#7dffa0](clique para ir)[/color]" % [d.titulo, d.texto, trava, st.progresso, d.objetivo.quantidade])
+						trava = "\n[color=#a33a20]Abre no nível de mago %d.[/color]" % dest.nivel
+			linhas.append("[color=#1f5a8a][b]Jornada · %s[/b][/color]\n[color=#4a3620]%s[/color]%s\nProgresso: %d / %d   [color=#2f7a3a](clique para ir)[/color]" % [d.titulo, d.texto, trava, st.progresso, d.objetivo.quantidade])
 			continue
-		linhas.append("[color=#f2c14e][b]%s[/b][/color]\n[color=#c9c2ee]%s[/color]\n%s" % [d.titulo, d.texto, "[color=#7dffa0]Pronta! Fale com %s.[/color]" % Missoes.nome_giver(id) if pronta else "Progresso: %d / %d" % [st.progresso, d.objetivo.quantidade]])
+		linhas.append("[color=#7a2a1a][b]%s[/b][/color]\n[color=#4a3620]%s[/color]\n%s" % [d.titulo, d.texto, "[color=#2f7a3a]Pronta! Fale com %s.[/color]" % Missoes.nome_giver(id) if pronta else "Progresso: %d / %d" % [st.progresso, d.objetivo.quantidade]])
 	if linhas.is_empty():
 		# sem missão: guia até o Portão dos Reinos (clicar leva até ele)
 		var abertos := _destinos_viagem().filter(func(d): return d.aberto and d.id != mapa.id).size()
-		linhas.append("[color=#f2c14e][b]Próximo passo[/b][/color]\n[color=#c9c2ee]Use o Portão dos Reinos para viajar (%d reino%s aberto%s).[/color]\n[color=#7dffa0]Clique aqui para ir até o portão.[/color]" % [abertos, "" if abertos == 1 else "s", "" if abertos == 1 else "s"])
+		linhas.append("[color=#7a2a1a][b]Próximo passo[/b][/color]\n[color=#4a3620]Use o Portão dos Reinos para viajar (%d reino%s aberto%s).[/color]\n[color=#2f7a3a]Clique aqui para ir até o portão.[/color]" % [abertos, "" if abertos == 1 else "s", "" if abertos == 1 else "s"])
 	hud_missao.text = "\n\n".join(linhas)
 	_atualizar_companheiro()
 	if painel_minimapa and mapa:

@@ -66,6 +66,36 @@ static func caixa(cor: Color, raio := 12, borda := Color(0, 0, 0, 0), largura_bo
 	return s
 
 
+## Molduras do HUD (jogo/arte/ui/). Cada uma: [margens da textura E,C,D,B], [margens do conteúdo E,C,D,B].
+## Sem a imagem, volta para a caixa lisa de sempre.
+const MOLDURAS := {
+	"hud_painel": [[12, 12, 12, 12], [20, 16, 20, 16]],
+	"hud_mini": [[12, 12, 12, 12], [12, 12, 12, 12]],
+	"hud_botao_normal": [[12, 12, 12, 12], [4, 4, 4, 4]],
+	"hud_botao_aceso": [[12, 12, 12, 12], [4, 4, 4, 4]],
+	"hud_pergaminho": [[24, 12, 66, 36], [32, 16, 44, 18]],
+	"hud_faixa": [[42, 12, 42, 30], [56, 10, 56, 26]],
+}
+
+
+static func moldura_ui(nome: String) -> StyleBox:
+	var caminho := "res://arte/ui/%s.png" % ("hud_painel" if nome == "hud_mini" else nome)
+	if not MOLDURAS.has(nome) or not ResourceLoader.exists(caminho):
+		return caixa(Color(PAINEL, 0.9), 14, BORDA, 2, 12)
+	var m: Array = MOLDURAS[nome]
+	var s := StyleBoxTexture.new()
+	s.texture = load(caminho)
+	s.texture_margin_left = m[0][0]
+	s.texture_margin_top = m[0][1]
+	s.texture_margin_right = m[0][2]
+	s.texture_margin_bottom = m[0][3]
+	s.content_margin_left = m[1][0]
+	s.content_margin_top = m[1][1]
+	s.content_margin_right = m[1][2]
+	s.content_margin_bottom = m[1][3]
+	return s
+
+
 static func label(t: String, tam := 17, cor := TEXTO, sombra := false) -> Label:
 	var l := Label.new()
 	l.text = t
@@ -97,14 +127,11 @@ static func botao_dock(icone: String, texto: String, tecla: String, acao: Callab
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	b.tooltip_text = texto + ("  [%s]" % tecla if tecla != "" else "")
-	var normal := caixa(Color(PAINEL, 0.92), 14, BORDA, 2, 4)
-	normal.shadow_color = Color(0, 0, 0, 0.45)
-	normal.shadow_size = 4
-	normal.shadow_offset = Vector2(0, 3)
-	var hover := caixa(Color("#3a2f72"), 14, OURO, 2, 4)
-	hover.shadow_color = Color(OURO, 0.35)
-	hover.shadow_size = 8
-	var apertado := caixa(Color("#16122a"), 14, OURO, 2, 4)
+	var normal := moldura_ui("hud_botao_normal")
+	var hover := moldura_ui("hud_botao_aceso")
+	var apertado := moldura_ui("hud_botao_aceso")
+	if apertado is StyleBoxTexture:
+		apertado.modulate_color = Color(0.75, 0.75, 0.8)
 	b.add_theme_stylebox_override("normal", normal)
 	b.add_theme_stylebox_override("hover", hover)
 	b.add_theme_stylebox_override("pressed", apertado)
