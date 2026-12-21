@@ -167,6 +167,67 @@ def t_pedra_piso(seed):
     return im
 
 
+def t_piso_var(seed, tipo):
+    """Variações do piso da praça, para quebrar a repetição: laje grande, rachada e com musgo."""
+    r = random.Random(seed)
+    im = novo(T, T)
+    ret(im, 0, 0, 15, 15, PEDRA[0])
+    if tipo == "grande":
+        blocos = ((0, 0, 15, 8), (0, 9, 6, 15), (7, 9, 15, 15))
+    else:
+        blocos = ((0, 0, 4, 6), (5, 0, 15, 6), (0, 8, 9, 15), (10, 8, 15, 15))
+    for (x0, y0, x1, y1) in blocos:
+        ret(im, x0, y0, x1 - 1, y1 - 1, PEDRA[2])
+        ret(im, x0, y0, x1 - 1, y0, PEDRA[3])
+        px(im, x0 + r.randrange(1, 3), y0 + r.randrange(2, 4), PEDRA[1])
+    if tipo == "rachada":
+        x, y = r.randrange(6, 10), 1
+        while y < 14:
+            px(im, x, y, PEDRA[0])
+            y += 1
+            x += r.choice((-1, 0, 1))
+            x = max(1, min(14, x))
+    if tipo == "musgo":
+        for (x, y) in ((4, 7), (5, 7), (10, 7), (11, 6), (9, 15), (0, 12), (15, 3), (6, 14)):
+            px(im, x, y, GRAMA[1])
+        px(im, 5, 6, GRAMA[2]); px(im, 10, 8, GRAMA[2])
+    return im
+
+
+def t_piso_borda():
+    """Meio-fio da praça: pedras escuras e largas em volta do piso."""
+    im = novo(T, T)
+    ret(im, 0, 0, 15, 15, PEDRA[0])
+    for (x0, y0, x1, y1) in ((0, 0, 7, 7), (8, 0, 15, 7), (0, 8, 7, 15), (8, 8, 15, 15)):
+        ret(im, x0, y0, x1 - 1, y1 - 1, PEDRA[1])
+        ret(im, x0, y0, x1 - 1, y0, PEDRA[2])
+    return im
+
+
+def t_lajota(k):
+    """Lajotas decoradas do caminho central (eixo da escola): losango, roseta e faixa."""
+    im = novo(T, T)
+    clara = PEDRA[3]
+    ret(im, 0, 0, 15, 15, PEDRA[1])
+    ret(im, 1, 1, 14, 14, clara)
+    acento = ROCHA[2]
+    if k == 0:  # losango
+        for i in range(6):
+            px(im, 7 - i, 2 + i, acento); px(im, 8 + i, 2 + i, acento)
+            px(im, 7 - i, 13 - i, acento); px(im, 8 + i, 13 - i, acento)
+        ret(im, 7, 7, 8, 8, FLORES[1])
+    elif k == 1:  # roseta
+        for (x, y) in ((7, 3), (8, 3), (7, 12), (8, 12), (3, 7), (3, 8), (12, 7), (12, 8)):
+            px(im, x, y, acento)
+        ret(im, 6, 6, 9, 9, acento)
+        ret(im, 7, 7, 8, 8, FLORES[1])
+    else:  # faixa
+        ret(im, 1, 6, 14, 9, PEDRA[2])
+        ret(im, 1, 6, 14, 6, acento)
+        ret(im, 1, 9, 14, 9, acento)
+    return im
+
+
 def t_agua(mask, quadro):
     im = novo(T, T)
     ret(im, 0, 0, 15, 15, AGUA[1])
@@ -286,6 +347,9 @@ def gerar_chao():
     tiles["parede"] = [t_parede_face(900), t_parede_face(901, janela=True)]
     tiles["borda"] = [t_borda_interior()]
     tiles["cascalho"] = [t_areia_mask(1000 + i, 15, base=[(120, 108, 100), (150, 138, 124), (176, 164, 148), (200, 190, 176)]) for i in range(3)]
+    tiles["piso_var"] = [t_piso_var(1100, "grande"), t_piso_var(1101, "rachada"), t_piso_var(1102, "musgo")]
+    tiles["piso_borda"] = [t_piso_borda()]
+    tiles["lajota"] = [t_lajota(k) for k in range(3)]
     total = sum(len(v) for v in tiles.values())
     cols = 16
     linhas = (total + cols - 1) // cols

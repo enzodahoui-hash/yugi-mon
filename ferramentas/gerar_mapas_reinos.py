@@ -20,6 +20,8 @@ ARTE = os.path.join(os.path.dirname(__file__), "..", "jogo", "arte", "mapa")
 W, H = 72, 60
 LETRAS = "!$%&*+?|;"   # 9 letras livres para os objetos do reino
 AV = (35, 36)          # avenida principal (2 tiles)
+# lado do marco na praça de cada capital (-1 esquerda, 1 direita): alterna para as capitais não ficarem iguais
+LADO_MARCO = {"fogo": -1, "agua": 1, "floresta": -1, "neve": 1, "pantano": -1, "vento": 1, "pedra": -1}
 CX = 35                # centro da cidade (coluna esquerda da avenida)
 
 # ----------------------------------------------------------------- reinos
@@ -458,17 +460,30 @@ def gerar(tema, cfg):
             canto = (x in (22, 49)) and (y in (14, 26))
             if not canto:
                 G.g[y][x] = ":"
-    predio(G, 34, 21, 4, 2, "F", [])                 # M1: marco do reino (sprite marco_<reino>) no centro da praça
-    for (px_, py_) in [(23, 15), (48, 15), (23, 25), (48, 25), (31, 16), (40, 16)]:
-        G.put(px_, py_, luz)
+    # Varredura B: o eixo da porta da escola até a avenida fica livre, com lajotas decoradas; o marco do
+    # reino vai para um dos lados (o lado alterna entre as capitais) e o outro lado tem o mercado.
+    lado = LADO_MARCO.get(tema, -1)              # -1: marco à esquerda, 1: à direita
+    esp = lambda x: x if lado < 0 else 71 - x    # espelha uma coluna (a praça é simétrica em 35/36)
+    for y in range(14, 27):
+        for x in AV:
+            G.g[y][x] = "-"
+    mx = esp(26) if lado < 0 else esp(26) - 3
+    predio(G, mx, 19, 4, 2, "F", [])                 # M1: marco do reino (sprite marco_<reino>)
+    for (cx, cy) in [(esp(24), 16), (esp(30), 16)]:  # canteiros de flores dos dois lados do marco
+        G.area(min(cx, cx + 1), cy, max(cx, cx + 1), cy + 1, ",")
+    for (cx, cy) in [(esp(46), 16), (esp(46), 22)]:  # canteiros do lado do mercado
+        G.area(min(cx, cx + 1), cy, max(cx, cx + 1), cy + 1, ",")
+    for (px_, py_) in [(33, 16), (38, 16), (33, 22), (38, 22), (23, 15), (48, 15)]:
+        G.put(px_, py_, luz)                       # postes acompanhando o caminho central
     praca = papeis.get("praca", [])
-    for i, (px_, py_) in enumerate([(32, 18), (39, 18), (30, 23), (41, 23), (26, 17), (45, 17)]):
+    for i, (px_, py_) in enumerate([(esp(24), 22), (esp(30), 22), (esp(43), 18), (esp(47), 19)]):
         if praca:
             G.put(px_, py_, praca[i % len(praca)])
-    for (px_, py_) in [(30, 20), (41, 20)]:
-        G.put(px_, py_, "n")
-    for x in (25, 27, 29, 41, 43, 45):              # barracas do mercado (2x1 cada)
-        G.area(x, 24, x + 1, 24, "K")
+    for (px_, py_) in [(esp(25), 24), (esp(29), 24), (esp(31), 19)]:
+        G.put(px_, py_, "n")                       # bancos virados para o marco
+    for x in (40, 42, 44):                         # barracas do mercado (2x1 cada), do lado oposto ao marco
+        xx = x if lado < 0 else 71 - x - 1
+        G.area(xx, 25, xx + 1, 25, "K")
 
     # ---------------------------------------------------- avenida, ruas e travessas
     for y in range(27, 55):
@@ -580,7 +595,7 @@ def gerar(tema, cfg):
     sprite_prof, nome_prof, falas_prof = cfg["prof"]
     npcs = {(33, 15): {"nome": nome_prof, "sprite": sprite_prof, "falas": falas_prof}}
     pos_aldeoes = [(27, 22), (44, 22), (20, 32), (26, 45)]
-    PASSA = ".,\"=:_S"
+    PASSA = ".,\"=:_S-"
     ocupado = set()
 
     def perto(p, chao=".,:"):
@@ -676,7 +691,7 @@ def gerar(tema, cfg):
     colocar_totens(G.g, 10, G.semente + 99, chao=".,", trilha="=:")
     # M2: rotinas (2 a 4 paradas, ida e volta, com pausas): casa → praça → trabalho
     passeios = []
-    praca_pts = [(28, 19), (43, 19), (33, 25), (38, 25), (30, 16), (41, 16)]
+    praca_pts = [(34, 19), (37, 19), (34, 24), (37, 24), (32, 15), (39, 15)]
     trabalho = [(10, 36), (60, 36), (24, 44), (48, 44), (35, 30), (20, 31), (52, 31), (35, 50)]
     papeis_ronda = ["morador", "crianca", "morador", "aluno", "artesao", "crianca", "comerciante", "morador"]
     for i, papel in enumerate(papeis_ronda):

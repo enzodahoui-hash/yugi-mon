@@ -102,6 +102,9 @@ def gerar(reino, pal):
     tiles["borda"] = [gp.t_borda_interior()]
     cas = [tuple(int(c * 0.82) for c in p) for p in pal["PEDRA"]]
     tiles["cascalho"] = [gp.t_areia_mask(1000 + i, 15, base=cas) for i in range(3)]
+    tiles["piso_var"] = [gp.t_piso_var(1100, "grande"), gp.t_piso_var(1101, "rachada"), gp.t_piso_var(1102, "musgo")]
+    tiles["piso_borda"] = [gp.t_piso_borda()]
+    tiles["lajota"] = [gp.t_lajota(k) for k in range(3)]
     # mesma ordem do chao.json original
     indice = json.load(open(os.path.join(gp.RAIZ, "chao.json")))["tiles"]
     total = sum(len(v) for v in tiles.values())

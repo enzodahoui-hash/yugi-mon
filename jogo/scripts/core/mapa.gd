@@ -6,7 +6,7 @@ extends RefCounted
 ## Tiles que bloqueiam a passagem (exterior e interior).
 const BLOQUEIA := "@#~^TPYrfslRQbwvHCMFXONGuZzJjVaKUnqkhIidmWBtcApLEx1234567890"
 ## Tiles de chão "puro" (o resto é objeto em cima de um chão).
-const CHAO := ".,\"=:g~_^#Wje"
+const CHAO := ".,\"=:g~_^#Wje-"
 ## Prédios de vários tiles: letra do prédio -> letras de porta que fazem parte dele.
 const PREDIOS := {"H": "D", "C": "d", "M": "m", "G": "u", "Z": "z", "J": "j", "V": "a", "I": "i", "E": "x", "1": "2", "3": "4", "F": "", "X": "", "K": "", "U": "", "L": "", "t": "", "g": ""}
 
@@ -163,6 +163,8 @@ func chao_de(c: Vector2i) -> String:
 	var conta := {}
 	for d in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
 		var n := tile(c + d)
+		if n == "-":
+			n = ":"  # lajota decorada conta como piso de pedra
 		if n in ".,\"=:g":
 			conta[n] = conta.get(n, 0) + 1
 	if conta.has(":"):

@@ -360,6 +360,15 @@ func _mascara(c: Vector2i, iguais: String) -> int:
 	return m
 
 
+## Piso de pedra encostado em grama, terra ou água vira meio-fio (pedras escuras e largas).
+func _borda_da_praca(c: Vector2i) -> bool:
+	for d in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT, Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(-1, -1)]:
+		var n: Vector2i = c + d
+		if mapa.dentro(n) and not mapa.chao_de(n) in ":-":
+			return true
+	return false
+
+
 func _tile_chao(c: Vector2i, quadro: int, tiles: Dictionary) -> Array:
 	var h := absi(hash(c * 7919))
 	var t := mapa.chao_de(c)
@@ -382,6 +391,14 @@ func _tile_chao(c: Vector2i, quadro: int, tiles: Dictionary) -> Array:
 		"=":
 			return tiles.caminho[_mascara(c, "=:_")]
 		":":
+			if tiles.has("piso_borda") and _borda_da_praca(c):
+				return tiles.piso_borda[0]
+			if tiles.has("piso_var") and h % 9 < 2:
+				return tiles.piso_var[(h / 9) % tiles.piso_var.size()]
+			return tiles.piso_pedra[h % 2]
+		"-":
+			if tiles.has("lajota"):
+				return tiles.lajota[c.y % 3]
 			return tiles.piso_pedra[h % 2]
 		"g":
 			return tiles.cascalho[h % 3]
