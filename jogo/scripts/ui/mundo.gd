@@ -730,7 +730,8 @@ func _montar() -> void:
 	hb.add_child(_botao_grupo("trevo_dourado", "Criaturas", func(): return [
 		["selo_ouro", "Estábulo", "I", "Todas as criaturas guardadas", abrir_estabulo],
 		["trevo_dourado", "Coleção", "C", "Álbum das espécies e prêmios", abrir_colecao],
-		["flor_visao", "Bestiário", "K", "O que você já viu de cada espécie", abrir_bestiario]]))
+		["flor_visao", "Bestiário", "K", "O que você já viu de cada espécie", abrir_bestiario],
+		["ovo_criatura" if ResourceLoader.exists("res://arte/itens/ovo_criatura.png") else "selo_ouro", "Ovos", "U", "Ovos dos totens chocando enquanto você anda", abrir_ovos]]))
 	hb.add_child(_botao_grupo("essencia_mistica", "Mago", func(): return [
 		["carta_aleatoria", "Deck", "X", "Cartas que vão para a batalha", abrir_deck],
 		["po_espiritual", "Espíritos", "G", "Espíritos e relíquias equipados", abrir_espiritos],
@@ -1168,6 +1169,9 @@ func _tentar_passo(c: Vector2i) -> void:
 	pos = c
 	_passos += 1
 	Companheiro.ao_andar(jogador, _passos)
+	for ch in Ovos.andar(jogador, 1.0, rng):  # ovos chocam com a distância andada
+		var mo: Mistico = ch.mistico
+		_toast("O %s chocou: %s%s! +%d fragmentos." % [Ovos.info(String(ch.raridade)).nome, mo.nome, " ★" if mo.cintilante else "", int(ch.fragmentos)], Tema.OURO)
 	_cooldown_passo = _passo()
 	minerando = Vector2i(-1, -1)
 	_revelar()
@@ -1275,6 +1279,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				abrir_oficina()
 			KEY_K:
 				abrir_bestiario()
+			KEY_U:
+				abrir_ovos()
 			KEY_B:
 				abrir_mochila()
 			KEY_C:
@@ -3949,6 +3955,9 @@ func girar_totem(c: Vector2i) -> void:
 	_toast("+%d XP de mago%s" % [r.xp, " (1º giro do dia!)" if r.primeiro_do_dia else ""], Tema.OURO)
 	if String(r.get("espirito", "")) != "":
 		_toast(String(r.espirito), Tema.OURO)
+	if String(r.get("ovo", "")) != "":
+		var oi := Ovos.info(String(r.ovo))
+		_toast("Você ganhou um %s! Ande para chocar (%d passos). Veja em Criaturas › Ovos [U]." % [oi.nome, int(oi.distancia)], Color(String(oi.cor)))
 	if int(r.subiu) > 0:
 		_toast("Você subiu para o nível de mago %d!" % jogador.nivel, Tema.OURO)
 	_atualizar_hud()
@@ -4356,6 +4365,14 @@ func _mostrar_resumo_vigilia(v: Vigilia) -> void:
 
 
 # ================================================================ Mapa de Rastreio (Fase L4)
+
+func abrir_ovos() -> void:
+	if bloqueado:
+		return
+	var cena := TelaOvos.new()
+	cena.jogador = jogador
+	_abrir_modal(cena)
+
 
 func abrir_rastreio() -> void:
 	if bloqueado or not Rastreio.desbloqueado(jogador):

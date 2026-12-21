@@ -147,7 +147,8 @@ static func girar_totem(j: Jogador, chave: String, rng: RandomNumberGenerator, a
 	var xp := int(d.xp) + (int(d.xp_primeiro_do_dia) if primeiro else 0)
 	var subiu := dar_xp_mago(j, xp)
 	j.diario["totens_girados"] = int(j.diario.get("totens_girados", 0)) + 1
-	return {"ok": true, "itens": itens, "xp": xp * mult_xp(j), "primeiro_do_dia": primeiro, "subiu": subiu, "espirito": t_esp}
+	var ovo := Ovos.tentar_do_totem(j, rng)  # às vezes o totem dá um ovo (choca andando)
+	return {"ok": true, "itens": itens, "xp": xp * mult_xp(j), "primeiro_do_dia": primeiro, "subiu": subiu, "espirito": t_esp, "ovo": ovo}
 
 
 # ================================================================ itens de tempo (K4, K5)

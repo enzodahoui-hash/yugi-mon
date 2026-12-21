@@ -1,0 +1,12 @@
+{
+ "_leia": "Ovos dos totens. Chocam sozinhos pela distância que o mago anda (em casas do mapa). Os mais raros demoram mais e dão criaturas mais raras e mais fragmentos. Todos chocam ao mesmo tempo.",
+ "chance_totem": 0.3,
+ "max_ovos": 9,
+ "iv_min": 8,
+ "raridades": {
+  "comum":   {"nome": "Ovo Comum",   "peso": 50, "distancia": 200,  "fragmentos": 20, "cor": "#cfd6e4"},
+  "incomum": {"nome": "Ovo Incomum", "peso": 30, "distancia": 400,  "fragmentos": 35, "cor": "#7fd08a"},
+  "rara":    {"nome": "Ovo Raro",    "peso": 15, "distancia": 800,  "fragmentos": 60, "cor": "#6fb6ff"},
+  "epica":   {"nome": "Ovo Épico",   "peso": 5,  "distancia": 1500, "fragmentos": 100, "cor": "#c58cff"}
+ }
+}
