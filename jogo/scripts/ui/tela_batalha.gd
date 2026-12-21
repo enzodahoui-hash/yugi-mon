@@ -631,6 +631,8 @@ func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
 	_hp_vis.ini = [ini.hp, ini.hp_max]
 	_atualizar()
 	_preparar_ambiente()
+	Som.entrar(self, "batalha_selvagem")
+	Som.voz_de(ini)
 	_entrada(arte_ini, ini.elementos[0])
 	_entrada(arte_jog, batalha.mistico_ativo().elementos[0])
 	if ini.cintilante:
@@ -671,6 +673,7 @@ func _tocar_fila() -> void:
 				arte_jog.caido = false
 				if _circ.has("jog") and is_instance_valid(_circ.jog):
 					_circ.jog.set_meta("cor", Tema.cor_elemento(String(batalha.time[ev.i].elementos[0])))
+				Som.voz_de(batalha.time[ev.i])
 				await _entrada(arte_jog, batalha.time[ev.i].elementos[0]).finished
 			"carta":
 				await _animar_carta(ev)
@@ -688,6 +691,7 @@ func _tocar_fila() -> void:
 
 ## Cura (carta, maré, dreno): número verde subindo e a barra enchendo.
 func _animar_cura(ev: Dictionary) -> void:
+	Som.efeito("cura")
 	var alvo: ArteCriatura = arte_ini if ev.ini else arte_jog
 	var chave := "ini" if ev.ini else "jog"
 	_hp_vis[chave] = [ev.hp, ev.max]
@@ -711,6 +715,8 @@ func _animar_cura(ev: Dictionary) -> void:
 ## Golpe supremo, parte 1: a tela escurece quase toda, a câmera vai no atacante, uma aura
 ## gigante sobe e o céu da arena ganha raios girando. Retorna o véu escuro (some no fim).
 func _carga_suprema(atac: ArteCriatura, alvo: ArteCriatura, el: String, completo: bool, anim := "varre") -> ColorRect:
+	Som.efeito("supremo")
+	Som.voz_de(atac.get_meta("m", null) if atac.has_meta("m") else (batalha.inimigo if atac == arte_ini else batalha.mistico_ativo()), 2.0, 0.8)
 	var escuro := ColorRect.new()
 	escuro.color = Color(0.01, 0.0, 0.04, 0.0)
 	escuro.size = Vector2(1280, 720)
@@ -772,6 +778,7 @@ func _carga_suprema(atac: ArteCriatura, alvo: ArteCriatura, el: String, completo
 
 ## Golpe supremo, parte 2: o impacto ocupa a tela inteira, câmera lenta de 0,3 s e flash branco.
 func _impacto_supremo(centro: Vector2, el: String, completo: bool, anim := "varre") -> void:
+	Som.efeito("bau_estouro", 2.0, 0.8)
 	var cor := Tema.cor_elemento(el)
 	# flash bem curto: um lampejo claro e logo a COR DO ELEMENTO domina a tela
 	var flash := ColorRect.new()
@@ -838,6 +845,7 @@ const PODER_ESPECIAL := 80
 
 ## Golpe especial: a tela escurece, a câmera aproxima o atacante e a aura cresce antes do golpe.
 func _carga_especial(atac: ArteCriatura, el: String) -> ColorRect:
+	Som.efeito("buff", -2.0, 0.8)
 	var escuro := ColorRect.new()
 	escuro.color = Color(0.02, 0.0, 0.06, 0.0)
 	escuro.size = Vector2(1280, 720)
@@ -906,6 +914,10 @@ func _animar_dano(ev: Dictionary) -> void:
 	# pausa de impacto (60–100 ms) com o alvo estourado de luz; crítico congela 0,1 s a mais
 	alvo.modulate = Color(3, 3, 3)
 	var critico: bool = ev.get("critico", false)
+	if not (completo and el != ""):  # sem a explosão na tela, o som do golpe sai daqui
+		Som.golpe(el if el != "" else "neutro")
+	if critico:
+		Som.efeito("critico")
 	AnimAcao.levar_dano(alvo, critico, forte)
 	if not seguinte and not supremo:
 		AnimAcao.voltar(atac)
@@ -1046,6 +1058,7 @@ func _entrega_golpe(tipo: String, atac: ArteCriatura, alvo: ArteCriatura, el: St
 ## Golpe de carga, turno 1: a criatura concentra energia (aura e brilho) e espera.
 ## Golpe de apoio (sem dano): nome do golpe e aura em quem usou.
 func _animar_apoio(ev: Dictionary) -> void:
+	Som.efeito("buff")
 	var quem: ArteCriatura = arte_jog if ev.jog else arte_ini
 	_texto_flutuante(quem, String(ev.nome), Tema.cor_elemento(String(ev.el) if ev.el != "neutro" else "vento").lightened(0.4), 24)
 	if Config.efeitos_completos():
@@ -1054,6 +1067,7 @@ func _animar_apoio(ev: Dictionary) -> void:
 
 
 func _animar_carregando(ev: Dictionary) -> void:
+	Som.efeito("buff", -2.0, 0.7)
 	var quem: ArteCriatura = arte_jog if ev.jog else arte_ini
 	var cor := Tema.cor_elemento(String(ev.el))
 	_texto_flutuante(quem, "Concentrando…", cor.lightened(0.4), 24)
@@ -1066,6 +1080,7 @@ func _animar_carregando(ev: Dictionary) -> void:
 
 ## Dano de queimadura, veneno ou recuo: só um piscar, o número e a barra.
 func _animar_tique(ev: Dictionary, alvo: ArteCriatura) -> void:
+	Som.golpe(String(ev.get("el", "fogo")), -9.0, 1.3)
 	var cor := Tema.cor_elemento(String(ev.get("el", "fogo")))
 	alvo.modulate = Color(1.0 + cor.r, 1.0 + cor.g, 1.0 + cor.b)
 	create_tween().tween_property(alvo, "modulate", Color.WHITE, 0.35)
@@ -1151,6 +1166,8 @@ const COR_CAIDO := Color(0.5, 0.48, 0.62)
 ## Desmaio: a criatura se desfaz em blocos de pixel; o inimigo fica escurecido e caído (enfraquecido).
 func _desmaiar(a: ArteCriatura, inimigo: bool) -> void:
 	var m := batalha.inimigo if inimigo else batalha.mistico_ativo()
+	Som.voz_de(m, -2.0, 0.78)  # o grito cai junto com ela
+	Som.efeito("desmaio")
 	var cs := EfeitosBatalha.cores(String(m.elementos[0]))
 	(a.material as ShaderMaterial).set_shader_parameter("cor_borda", cs[0])
 	var tw := create_tween()
@@ -1232,6 +1249,13 @@ func _usar_carta() -> void:
 
 ## A carta voa até o centro, brilha na cor da raridade e solta o efeito na criatura.
 func _animar_carta(ev: Dictionary) -> void:
+	Som.efeito("carta")
+	if String(ev.efeito).begins_with("debuff") or ev.efeito in ["prisao", "congelar", "veneno"]:
+		Som.efeito("debuff")
+	elif ev.efeito == "cura":
+		Som.efeito("cura")
+	elif ev.efeito != "supremo":
+		Som.efeito("buff")
 	var rc: Color = RAR_COR.get(ev.raridade, Tema.OURO)
 	var no_inimigo: bool = ev.efeito in ["debuff_atk", "prisao", "congelar", "veneno", "supremo"]
 	var alvo: ArteCriatura = arte_ini if no_inimigo else arte_jog
@@ -1736,6 +1760,7 @@ func _tentar(sid: String) -> void:
 	selo.size = Vector2(110, 110)
 	selo.pivot_offset = Vector2(55, 55)
 	selo.position = _centro(arte_jog) - Vector2(55, 55)
+	Som.efeito("arremesso")
 	var tw0 := create_tween().set_parallel()
 	tw0.tween_property(selo, "position", centro - Vector2(55, 55), 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw0.tween_property(selo, "rotation", TAU * 2, 0.35)
@@ -1765,6 +1790,7 @@ func _tentar(sid: String) -> void:
 			_adicionar_log("Cajá Gêmeo: +%d fragmentos extras!" % (3 * (fx - 1)), "sistema")
 	var tw := create_tween()
 	for i in 3:
+		tw.tween_callback(Som.efeito.bind("batimento", float(i) * 1.5))
 		tw.tween_property(selo, "rotation", 0.35, 0.15)
 		tw.tween_property(selo, "rotation", -0.35, 0.15)
 		tw.tween_property(selo, "rotation", 0.0, 0.1)
@@ -1773,6 +1799,8 @@ func _tentar(sid: String) -> void:
 	if faiscas:
 		EfeitosBatalha.parar(faiscas)
 	if r == "capturado":
+		Som.entrar(self, "")
+		Som.jingle("captura")
 		if completo:
 			EfeitosBatalha.estouro_estrelas(sobreposicao, centro)
 		else:
@@ -1784,6 +1812,8 @@ func _tentar(sid: String) -> void:
 		_mostrar_fim()
 	else:
 		# o selo racha e a criatura escapa num clarão
+		Som.efeito("captura_falha")
+		Som.voz_de(batalha.inimigo)
 		if completo:
 			EfeitosBatalha.particulas(sobreposicao, centro, {"tex": "estilhaco", "qtd": 24, "vida": 0.7, "vel": [160, 320],
 				"grav": Vector2(0, 700), "giro": [-400, 400], "cores": [cor.lightened(0.4), cor, Color(cor, 0)]})
@@ -1809,6 +1839,11 @@ func _mostrar_fim() -> void:
 	var titulo: String = {Batalha.Estado.CAPTURADO: "Captura!", Batalha.Estado.FUGIU: "Vitória", Batalha.Estado.DERROTA: "Derrota"}.get(batalha.estado, "Fim")
 	if batalha.jogador_fugiu:
 		titulo = "Você fugiu"
+	Som.entrar(self, "")
+	if batalha.estado == Batalha.Estado.DERROTA:
+		Som.jingle("derrota")
+	elif batalha.estado == Batalha.Estado.FUGIU and not batalha.jogador_fugiu:
+		Som.jingle("vitoria")
 	var v := _janela(titulo)
 	var txt := ""
 	match batalha.estado:

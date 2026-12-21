@@ -42,6 +42,8 @@ func _ready() -> void:
 	Tema.aplicar(self)
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	Som.entrar(self, "batalha_raid" if not usa_selos_do_jogador else "batalha_selvagem")
+	Som.voz_de(sessao.mistico)
 	_arte = ArteCriatura.new()
 	_arte.de_mistico(sessao.mistico)
 	_arte.size = Vector2(280, 280)
@@ -227,6 +229,7 @@ func arremessar_para(ponto: Vector2, curva := false) -> void:
 		f = ""
 	fruta = ""
 	_montar_lado()
+	Som.efeito("arremesso")
 	if curva:
 		ponto += Vector2(sessao.rng.randf_range(-35, 35), sessao.rng.randf_range(-20, 20))
 	var lado := signf(_giro) if _giro != 0.0 else 1.0
@@ -254,11 +257,13 @@ func _animar(r: Dictionary, curva: bool) -> void:
 	match String(r.resultado):
 		"errou":
 			_mostrar("Errou!", Tema.TEXTO_SUAVE)
+			Som.efeito("passo", 8.0)
 			var tw := create_tween()
 			tw.tween_property(self, "_selo_pos", _selo_pos + Vector2(0, 160), 0.35)
 			await tw.finished
 		"rebateu":
 			_mostrar("%s  %s rebateu o selo!" % [Captura.dados().acertos[r.acerto].nome, sessao.mistico.nome], Tema.RUIM)
+			Som.efeito("captura_falha")
 			var tw := create_tween()
 			tw.tween_property(_arte, "rotation", -0.25, 0.08)
 			tw.tween_property(_arte, "rotation", 0.0, 0.1)
@@ -273,7 +278,9 @@ func _animar(r: Dictionary, curva: bool) -> void:
 			tw.tween_property(_arte, "modulate", Color(3, 3, 3, 0), 0.25)
 			tw.tween_property(self, "_selo_pos", CENTRO + Vector2(0, 60), 0.25)
 			await tw.finished
+			Som.efeito("bonus")
 			for i in int(r.balancos):  # o selo balança 1 a 3 vezes
+				Som.efeito("batimento", float(i) * 1.5)
 				var tb := create_tween()
 				tb.tween_property(self, "_balanco", 0.4, 0.14)
 				tb.tween_property(self, "_balanco", -0.4, 0.18)
@@ -281,6 +288,8 @@ func _animar(r: Dictionary, curva: bool) -> void:
 				tb.tween_interval(0.3)
 				await tb.finished
 			if r.resultado == "capturado":
+				Som.entrar(self, "")
+				Som.jingle("captura")
 				if Config.efeitos_completos():
 					EfeitosBatalha.estouro_estrelas(self, CENTRO + Vector2(0, 60))
 				else:
@@ -289,6 +298,8 @@ func _animar(r: Dictionary, curva: bool) -> void:
 				await get_tree().create_timer(1.0).timeout
 				return
 			_mostrar("%s escapou do selo!" % sessao.mistico.nome, Tema.RUIM)
+			Som.efeito("captura_falha")
+			Som.voz_de(sessao.mistico)
 			EfeitosBatalha.clarao(self, CENTRO, Color.WHITE, 80, 0.25)
 			_arte.scale = Vector2.ONE
 			_arte.modulate = Color(3, 3, 3)
@@ -318,6 +329,8 @@ func _usar_carta() -> void:
 		return
 	_voando = true
 	_mostrar("Carta de Aprisionamento: captura garantida!", Tema.OURO)
+	Som.entrar(self, "")
+	Som.jingle("captura")
 	EfeitosBatalha.clarao(self, CENTRO, Tema.OURO, 120, 0.4)
 	var tw := create_tween().set_parallel()
 	tw.tween_property(_arte, "scale", Vector2(0.05, 0.05), 0.4)

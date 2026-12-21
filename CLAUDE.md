@@ -30,6 +30,8 @@ misticos importar           reimporta artes novas no Godot
 misticos mapas              regera os mapas (Reino de Ozne, casa em 5 níveis e móveis, 7 capitais)
 misticos sala               regera os interiores (escolas, ginásios, lojas, mina, covil)
 misticos pixelart           regera a pixel art original e o chão dos reinos
+misticos sons               regera efeitos e gritos (jogo/audio/sfx e vozes)
+misticos musicas            recompõe as músicas (jogo/audio/musica; precisa de numpy e ffmpeg)
 misticos docs               regera os pedidos de arte e a página do Google Flow
 misticos cenario|personagem|sprite|folha|itens|moldura|ui <args>   ferramentas de arte
 ```
@@ -58,7 +60,7 @@ Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), 
 | `jogo/data/*.json` | Conteúdo editável: espécies e golpes, elementos, cartas, itens, mineração, progressão, missões, reinos |
 | `jogo/data/mapas/*.json` | Mapas em grade de caracteres (legenda dentro de cada JSON). **Gerados** por `ferramentas/gerar_mapa*.py`: edite o gerador, não o JSON |
 | `jogo/scripts/core/` | Regras sem tela: `batalha`, `mistico`, `progressao`, `campanha`, `missoes`, `mineracao`, `jogador` (save), `inventario`, `mapa`, `dados` (autoload), `config` (opções em `user://config.cfg`, fora do save) |
-| `jogo/scripts/ui/` | Telas: `menu`, `mundo` (exploração, HUD, diálogos, viagem), `tela_batalha`, `efeitos_batalha` (partículas e efeitos por elemento), `tela_opcoes`, `tela_criatura`, `carta_visual`, `tema` (cores e componentes), `pele` (tom de pele) |
+| `jogo/scripts/ui/` | Telas: `menu`, `mundo` (exploração, HUD, diálogos, viagem), `tela_batalha`, `efeitos_batalha` (partículas e efeitos por elemento), `tela_opcoes`, `tela_criatura`, `carta_visual`, `tema` (cores e componentes), `som` (efeitos, gritos, música e vinhetas), `pele` (tom de pele) |
 | `jogo/arte/` | `criaturas/` 512 px, `personagens/` folhas e retratos, `mapa/` tiles e sprites 16 px, `batalha/` fundos, `reinos/` vistas 3D, `cartas/`, `itens/` |
 | `jogo/tests/` | Testes automáticos (cada um imprime `... OK` no fim) e galerias de prints |
 | `ferramentas/` | Python: geradores de mapa e pixel art, conversores de arte, documentos de pedidos de arte |

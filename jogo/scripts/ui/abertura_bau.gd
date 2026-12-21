@@ -25,6 +25,7 @@ var _btn: Button
 var _rng := RandomNumberGenerator.new()
 var _estourou := false
 var _pulou := false
+var _prox_tremida := 0.0
 const C := Vector2(640, 330)
 const NIVEIS := {"": 0, "incomum": 1, "raro": 2, "epico": 3, "lendario": 4}
 const TITULOS := {0: "Baú aberto!", 1: "Espírito Incomum!", 2: "Espírito Raro!", 3: "ESPÍRITO ÉPICO!", 4: "LENDÁRIO!"}
@@ -45,6 +46,9 @@ func _ready() -> void:
 	else:
 		t_estouro = 1.1 + 0.45 * nivel + (0.8 if nivel >= 4 else 0.0)  # o lendário segura mais
 		t_fim = t_estouro + 1.6 + 0.5 * nivel
+	Som.entrar(self, "")  # silêncio: só o baú, a tensão e a revelação
+	if nivel >= 2 and Config.animacoes_completas():
+		Som.efeito("suspense", 0.0, clampf(2.6 / t_estouro, 0.7, 1.4), 0.0)
 	_bau = TextureRect.new()
 	var p := "res://arte/itens/%s.png" % String(resultado.get("tipo", "bau_espiritual"))
 	_bau.texture = load(p) if ResourceLoader.exists(p) else null
@@ -126,6 +130,9 @@ func _process(dt: float) -> void:
 	# ---------------- antes do estouro: o baú treme cada vez mais
 	var k := clampf(t / t_estouro, 0.0, 1.0)
 	if t < t_estouro:
+		if t >= _prox_tremida:  # as tremidas vão ficando mais rápidas
+			_prox_tremida = t + lerpf(0.42, 0.2, k)
+			Som.efeito("bau_tremer", -6.0 + 6.0 * k, 0.9 + 0.3 * k)
 		var amp := (2.0 + 3.0 * nivel) * k * k
 		_bau.position = C - Vector2(100, 100) + Vector2(_rng.randf_range(-amp, amp), _rng.randf_range(-amp, amp))
 		_bau.rotation = sin(t * (18.0 + 6.0 * nivel)) * 0.06 * k * (1 + nivel * 0.3)
@@ -191,6 +198,13 @@ func _cor_pre(k: float) -> Color:
 
 
 func _estouro(forca := 1.0) -> void:
+	Som.efeito("bau_estouro", -6.0 + nivel * 2.0 if forca >= 1.0 else -4.0, 1.1 - nivel * 0.07)
+	if forca >= 1.0:
+		var j: String = {1: "revela_incomum", 2: "revela_raro", 3: "revela_epico", 4: "revela_lendario"}.get(nivel, "")
+		if j != "":
+			Som.jingle(j)
+		else:
+			Som.efeito("bau_abrir")
 	var n := int((24 + 34 * nivel) * forca)
 	for i in n:
 		var a := _rng.randf() * TAU

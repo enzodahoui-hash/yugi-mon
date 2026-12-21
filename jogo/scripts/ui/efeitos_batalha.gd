@@ -377,6 +377,7 @@ const FORMA := {"fogo": "chama", "agua": "gota", "floresta": "folha", "neve": "c
 ## Golpe viajando do atacante ao alvo: cabeça de luz com easing, rastro do elemento e um
 ## risco de luz ligando os dois. Retorna a duração do voo.
 static func projetil(pai: Node, de: Vector2, ate: Vector2, el: String, forca := 1.0) -> float:
+	Som.efeito("arremesso", -4.0, 1.25)
 	var dur := 0.24
 	var cs := cores(el)
 	var dir := (ate - de).normalized()
@@ -432,6 +433,7 @@ static func projetil(pai: Node, de: Vector2, ate: Vector2, el: String, forca := 
 ## grandes na frente, com formas próprias de cada elemento. `forca` > 1 para super efetivo
 ## e golpe especial (o golpe forte ocupa de 1/3 a 1/2 da tela).
 static func impacto(pai: Node, centro: Vector2, el: String, forca := 1.0, de := Vector2.ZERO) -> void:
+	Som.golpe(el, clampf((forca - 1.0) * 5.0, -5.0, 4.0), clampf(1.12 - forca * 0.12, 0.8, 1.1))
 	var cs := cores(el)
 	var q := forca
 	var nq := clampf(forca, 0.6, 2.0)

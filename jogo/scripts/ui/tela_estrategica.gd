@@ -28,6 +28,7 @@ var reforcos_raid: Array = []
 ## Batalha final (H8): o Grimórix que Ozne guarda para a última fase; e o fundo da torre.
 var final_supremo: Mistico
 var fundo_caminho := ""
+var musica := "batalha_mago"  ## duelos de ginásio e chefes trocam
 ## J2: as criaturas caem do alto ao abrir a tela (os testes de print podem desligar).
 var entrada_animada := true
 ## Resolve os desvios sozinho com este resultado (prints e testes); vazio = o jogador desliza.
@@ -95,7 +96,9 @@ func _ready() -> void:
 		nome_adversario = "%s gigante" % raid_chefe.nome
 	if time_inimigo.is_empty():
 		return
+	Som.entrar(self, "batalha_raid" if raid_chefe else ("batalha_ozne" if final_supremo else musica))
 	if raid_chefe:
+		Som.voz_de(raid_chefe, 3.0, 0.65)  # gigante: grito grave
 		if jogador:
 			for m in time_jogador:
 				m.bonus_esp = Espiritos.bonus_criatura(jogador, m)
@@ -427,6 +430,7 @@ func _alternar_carta() -> void:
 
 ## Uma carta aparece grande do lado de quem a usou.
 func _animar_carta(ev: Dictionary) -> void:
+	Som.efeito("carta")
 	var cv := CartaVisual.new()
 	cv.carta_id = String(ev.id)
 	cv.size = Vector2(150, 225)
@@ -894,6 +898,7 @@ func _desvio(ev: Dictionary) -> void:
 	create_tween().tween_property(l, "modulate:a", 0.0, 0.9).set_delay(0.6)
 	get_tree().create_timer(1.6).timeout.connect(l.queue_free)
 	(batalha as BatalhaRaid).resolver_desvio(res)
+	Som.efeito("bonus" if res == "perfeito" else ("arremesso" if res == "parcial" else "captura_falha"))
 	if res == "perfeito":  # câmera lenta curta
 		Engine.time_scale = 0.3
 		await get_tree().create_timer(0.45 * 0.3).timeout
@@ -908,6 +913,7 @@ func _animar_dano(ev: Dictionary) -> void:
 	var completo := Config.efeitos_completos()
 	var c_alvo := _centro(alvo)
 	if g.get("convergencia", false):
+		Som.golpe(el, 2.0, 0.85)
 		_piscar(a_alvo, Tema.cor_elemento(el))
 		_numero(alvo, ev.valor, Tema.OURO, 52)
 		_atualizar_hp(alvo, ev.hp, ev.max)
@@ -916,6 +922,7 @@ func _animar_dano(ev: Dictionary) -> void:
 		await get_tree().create_timer(0.22).timeout
 		return
 	if g.get("tique", false):
+		Som.golpe(el, -9.0, 1.3)
 		_piscar(a_alvo, Tema.cor_elemento(el))
 		_numero(alvo, ev.valor, Tema.cor_elemento(el).lightened(0.3), 26)
 		_atualizar_hp(alvo, ev.hp, ev.max)
@@ -927,7 +934,9 @@ func _animar_dano(ev: Dictionary) -> void:
 	if not seguinte and completo and atac and (g.get("lendario", false) or g.get("assinatura", false)):
 		# assinatura e golpe de lendária: nome na tela; a lendária ainda escurece a arena e faz o motivo dela
 		AnimGolpes.faixa_nome(camada_ui, String(g.get("nome", "")), Tema.cor_elemento(el), g.get("lendario", false))
+		Som.voz_de(atac, 1.0, 0.9)
 		if g.get("lendario", false):
+			Som.efeito("supremo")
 			var veu := ColorRect.new()
 			veu.color = Color(0.01, 0.0, 0.04, 0.0)
 			veu.size = Vector2(1280, 720)
@@ -985,6 +994,10 @@ func _animar_dano(ev: Dictionary) -> void:
 	if completo:
 		EfeitosBatalha.impacto(camada_fx, c_alvo, el, (1.4 if forte else (0.8 if fraco else 1.1)) * (0.7 if seguinte else 1.0), _centro(atac) if atac else Vector2.ZERO)
 		EfeitosBatalha.luz(camada_fx, "anel", c_alvo, Color(Tema.cor_elemento(el).lightened(0.3), 0.9), 60, 360, 0.45, true, 3.0)
+	else:
+		Som.golpe(el)
+	if g.get("_critico", false):
+		Som.efeito("critico")
 	a_alvo.modulate = Color(3, 3, 3)
 	if completo and el != "":  # J3: a luz do elemento acende o chão sob o alvo
 		EfeitosBatalha.luz(camada_chao, "brilho", _pe(alvo), Color(Tema.cor_elemento(el), 0.55), 90, 300, 0.5, true, 0.0, 0.35)
@@ -1017,6 +1030,7 @@ func _animar_dano(ev: Dictionary) -> void:
 
 ## Faixa "COMBO!" com o nome e as duas cores, antes do golpe combinado.
 func _animar_combo(ev: Dictionary) -> void:
+	Som.efeito("bonus")
 	var c1 := Tema.cor_elemento(String(ev.el1))
 	var c2 := Tema.cor_elemento(String(ev.el2))
 	var faixa := Control.new()
@@ -1077,6 +1091,7 @@ func _animar_dupla(ev: Dictionary) -> void:
 ## Convergência: os 3 brilham, linhas de energia os ligam, a arena escurece e o golpe de equipe
 ## cai sobre o outro lado com uma forma por tipo (triplo, par, trio) e uma camada por elemento.
 func _animar_convergencia(ev: Dictionary) -> void:
+	Som.efeito("supremo")
 	var conv: Dictionary = ev.conv
 	var quem: Array = ev.quem
 	var completo := Config.efeitos_completos()
@@ -1358,6 +1373,7 @@ func _animar_cura(ev: Dictionary) -> void:
 	var m: Mistico = ev.m
 	if m == null or not _arte.has(m):
 		return
+	Som.efeito("cura")
 	_numero(m, ev.valor, Color("#7dffa0"), 28, "+")
 	_atualizar_hp(m, ev.hp, ev.max)
 	if Config.efeitos_completos():
@@ -1369,6 +1385,7 @@ func _animar_carga(ev: Dictionary) -> void:
 	var m: Mistico = ev.m
 	if m == null or not _arte.has(m):
 		return
+	Som.efeito("buff", -2.0, 0.7)
 	_rotulo(m, "Concentrando…", Tema.cor_elemento(String(ev.el)).lightened(0.4))
 	if Config.efeitos_completos():
 		EfeitosBatalha.aura(camada_fx, _pe(m), _centro(m), String(ev.el), 0.7)
@@ -1376,6 +1393,8 @@ func _animar_carga(ev: Dictionary) -> void:
 
 
 func _desmaiar(m: Mistico) -> void:
+	Som.voz_de(m, -2.0, 0.6 if m == raid_chefe else 0.78)
+	Som.efeito("desmaio")
 	var a: ArteCriatura = _arte[m]
 	var cs := EfeitosBatalha.cores(String(m.elementos[0]))
 	(a.material as ShaderMaterial).set_shader_parameter("cor_borda", cs[0])
@@ -1607,6 +1626,8 @@ func _mostrar_fim() -> void:
 	_limpar_painel()
 	dica_lbl.text = ""
 	var venceu := batalha.estado == Batalha.Estado.VITORIA
+	Som.entrar(self, "")
+	Som.jingle("vitoria" if venceu else "derrota")
 	if venceu:  # J2: pulos de comemoração
 		var k := 0
 		for m in batalha.vivos(batalha.time):

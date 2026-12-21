@@ -876,6 +876,7 @@ func _ampliar(raiz: Control) -> void:
 	var j: Jogador = m.jogador
 	if not Casa.ampliar(j):
 		return
+	Som.jingle("conquista_jingle")
 	if Casa.nivel(j) == 2 and not j.missoes.has("m_lar"):
 		Missoes.iniciar(j, "m_lar")
 		Companheiro.conferir_lar(j)

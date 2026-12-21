@@ -226,6 +226,7 @@ func _montar_ficha() -> void:
 					var r := Oficina.comprar(jogador, sel)
 					msg = "Desbloqueado: %s!" % d.nome if r == "" else r
 					if r == "":
+						Som.efeito("conquista")
 						mudou.emit()
 					_montar(), true))
 			else:

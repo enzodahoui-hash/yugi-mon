@@ -170,6 +170,25 @@ def efeitos():
     s["golpe_eletrico"] = mix(*[tom(lambda t, f=f: f * (1 + 0.3 * (int(t * 60) % 2)), 0.4, "quadrada", 0.3) for f in (120, 180)],
                               ruido(0.4, rng, 9000, 0.3))
     s["golpe_neutro"] = mix(ruido(0.15, rng, 1800, 0.9, queda=0.2), tom(lambda t: 150 - 80 * t, 0.15, "triangulo", 0.6))
+    # recompensas, baús e a revelação dos Espíritos (semente própria: não muda os sons de cima)
+    rng = random.Random(70)
+    s["recompensa"] = mix(*[tom(lambda t, f=f: f, 0.35, "triangulo", 0.4, queda=0.3) for f in (1047, 1319, 1568, 2093)], em=[0, 0.07, 0.14, 0.21])
+    s["doce"] = mix(*[tom(lambda t, b=b: b * 2 ** (t * 3), 0.12, "seno", 0.5) for b in (700, 930, 1240)], em=[0, 0.09, 0.18])
+    s["bau_tremer"] = mix(*[ruido(0.06, rng, 1100, 0.9) for _ in range(4)], *[tom(lambda t: 140 - 200 * t, 0.07, "triangulo", 0.7) for _ in range(4)],
+                          em=[0, 0.09, 0.17, 0.25, 0, 0.09, 0.17, 0.25])
+    s["bau_abrir"] = mix(tom(lambda t: 160 + 60 * math.sin(t * 22) + 120 * t, 0.45, "serra", 0.2), ruido(0.35, rng, 1500, 0.35, ataque=0.05),
+                         tom(lambda t: 300 * 2 ** (t * 2.2), 0.8, "triangulo", 0.35, ataque=0.2), em=[0, 0, 0.2])
+    s["bau_estouro"] = mix(ruido(1.1, rng, 5200, 0.9, queda=0.3), tom(lambda t: 95 * 2 ** (-t * 1.6), 1.0, "triangulo", 1.0, queda=0.4),
+                           *[tom(lambda t, f=f: f, 0.8, "seno", 0.16) for f in (1319, 1760, 2217, 2637)], em=[0, 0, 0.06, 0.12, 0.18, 0.24])
+    s["suspense"] = mix(tom(lambda t: 55 * 2 ** (t * 0.55), 2.6, "serra", 0.35, ataque=1.6, queda=0.9), tom(lambda t: 82.5 * 2 ** (t * 0.55), 2.6, "triangulo", 0.4, ataque=1.8, queda=0.9),
+                        ruido(2.6, rng, 2600, 0.30, ataque=2.2, queda=0.9))
+    s["batimento"] = mix(tom(lambda t: 70 - 60 * t, 0.16, "seno", 1.0), tom(lambda t: 60 - 60 * t, 0.2, "seno", 0.8), em=[0, 0.2])
+    s["selo_gravar"] = mix(tom(lambda t: 900 + 900 * t, 0.12, "triangulo", 0.5), tom(lambda t: 1760, 0.3, "seno", 0.35), em=[0, 0.08])
+    s["ovo_chocar"] = mix(*[ruido(0.05, rng, 5000, 0.8) for _ in range(3)], *[tom(lambda t, f=f: f, 0.3, "triangulo", 0.45) for f in (784, 988, 1319)],
+                          em=[0, 0.16, 0.3, 0.42, 0.5, 0.58])
+    s["viagem"] = mix(ruido(0.9, rng, 2600, 0.5, ataque=0.35, queda=0.6), tom(lambda t: 330 * 2 ** (t * 1.8), 0.9, "seno", 0.4, ataque=0.3))
+    s["encontro"] = mix(*[tom(lambda t, f=f: f, 0.11, "quadrada", 0.35) for f in (392, 523, 392, 523, 659, 880)], em=[i * 0.075 for i in range(6)])
+    s["bonus"] = mix(*[tom(lambda t, f=f: f, 0.16, "quadrada", 0.3) for f in (880, 1175, 1760)], em=[0, 0.06, 0.12])
     for nome, a in s.items():
         salvar(os.path.join(JOGO, "audio", "sfx", nome + ".wav"), a)
     print("ok %d efeitos" % len(s))

@@ -189,6 +189,7 @@ func _montar_detalhe() -> void:
 				var r := Talentos.comprar(jogador, sel)
 				msg = "Talento aprendido: %s!" % d.nome if r == "" else r
 				if r == "":
+					Som.efeito("conquista")
 					mudou.emit()
 				_montar(), m == "")
 			b.disabled = m != ""

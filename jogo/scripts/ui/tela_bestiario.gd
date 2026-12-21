@@ -213,6 +213,9 @@ func _marca(id: String) -> String:
 	return ""
 
 
+var _ouvir := false
+
+
 func mostrar(id: String) -> void:
 	if id == "" or not Dados.especies.has(id):
 		return
@@ -227,6 +230,9 @@ func mostrar(id: String) -> void:
 		c.queue_free()
 	var e: Dictionary = Dados.especies[id]
 	var est := ArteCriatura.estado_especie(_quem(), id)
+	if est != "nunca" and is_inside_tree() and _ouvir:
+		Som.voz(id)
+	_ouvir = true  # a primeira ficha, ao abrir a tela, entra calada
 	var topo := HBoxContainer.new()
 	_detalhe.add_child(topo)
 	var nome := Tema.label(String(e.nome) if est != "nunca" else "???", 26, Tema.OURO, true)

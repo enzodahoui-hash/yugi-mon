@@ -30,6 +30,7 @@ var recursos_lbl: Label
 var linha_box: HBoxContainer
 var btn_fortalecer: Button
 var btn_evoluir: Button
+var _uid_ouvido := ""
 var evol_lbl: Label
 var btn_companheiro: Button
 var btn_aprendizes: Button
@@ -294,6 +295,9 @@ func _atual() -> Mistico:
 
 func _atualizar() -> void:
 	var m := _atual()
+	if m.uid != _uid_ouvido:  # cada criatura se apresenta com o próprio grito
+		_uid_ouvido = m.uid
+		Som.voz_de(m)
 	_cor = Color(Dados.elementos[m.elementos[0]].cor)
 	_cor2 = Color(Dados.elementos[m.elementos[-1]].cor)
 	arte.de_mistico(m)
@@ -730,6 +734,7 @@ func _curar() -> void:
 
 func _fortalecer() -> void:
 	if Progressao.fortalecer(_atual(), jogador.inventario):
+		Som.efeito("nivel", 0.0, 1.0 + 0.004 * _atual().nivel)
 		msg_lbl.text = "%s ficou mais forte! Nível %d." % [_atual().nome_exibido(), _atual().nivel]
 		var tw := create_tween()
 		tw.tween_property(arte, "scale", Vector2(1.08, 1.08), 0.1)
@@ -743,6 +748,7 @@ func _evoluir() -> void:
 	if not Progressao.evoluir(_atual(), jogador.inventario):
 		return
 	msg_lbl.text = "%s evoluiu para %s!" % [antes, _atual().nome]
+	Som.efeito("evolucao")
 	var xp_txt := Colecao.ao_evoluir(jogador, _atual().especie_id)  # K6
 	msg_lbl.text += "  " + "  ".join(xp_txt)
 	# J2: a forma antiga gira, vira silhueta de luz e cresce; no pico a nova aparece
@@ -751,7 +757,10 @@ func _evoluir() -> void:
 	var tw := create_tween()
 	tw.tween_interval(float(tempos[0]) - 0.25)
 	tw.tween_property(brilho, "color:a", 1.0, 0.25)
-	tw.tween_callback(_atualizar)
+	tw.tween_callback(func():
+		_atualizar()
+		Som.jingle("evolucao_jingle")
+		Som.voz_de(_atual(), 2.0))
 	tw.tween_property(brilho, "color:a", 0.0, 0.6)
 	_atualizar_sem_arte()
 

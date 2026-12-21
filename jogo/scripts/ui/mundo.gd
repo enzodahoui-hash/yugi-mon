@@ -194,6 +194,7 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 	_montar_minimapa()
 	_revelar()
 	_checar_zona()
+	Som.base(Som.musica_do_mapa(mapa.id, Som.eh_noite()))
 	_atualizar_fendas()
 	minimapa.get_parent().visible = mapa.exterior and Config.minimapa()
 	_atualizar_camera()
@@ -1075,7 +1076,9 @@ func _recompensa(icone: String, titulo: String, sub := "", cor := Tema.OURO) -> 
 		r.add_child(s)
 	var tw := create_tween()
 	tw.tween_interval(atraso)
-	tw.tween_callback(func(): r.scale = Vector2(0.3, 0.3))
+	tw.tween_callback(func():
+		Som.efeito("recompensa")
+		r.scale = Vector2(0.3, 0.3))
 	tw.tween_property(r, "modulate:a", 1.0, 0.2)
 	tw.parallel().tween_property(r, "scale", Vector2(1.12, 1.12), 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(r, "scale", Vector2.ONE, 0.12)
@@ -1087,11 +1090,118 @@ func _recompensa(icone: String, titulo: String, sub := "", cor := Tema.OURO) -> 
 	gira.tween_callback(brilho.queue_redraw).set_delay(0.05)
 
 
+# ---------------------------------------------------------------- subir de nível
+
+var _aco_visto := -1
+var _festa_nivel: Control
+
+
+## Percebe o que mudou no jogador, venha de onde vier: gastou Aço (moeda) ou subiu de nível (festa).
+func _notar_ganhos() -> void:
+	var aco := jogador.inventario.aco_negro
+	if aco < _aco_visto:
+		Som.efeito("moeda")
+	_aco_visto = aco
+	var visto := int(jogador.mundo.get("nivel_festejado", 0))
+	if visto <= 0:  # save de antes desta festa: começa a contar daqui
+		jogador.mundo["nivel_festejado"] = jogador.nivel
+	elif jogador.nivel > visto and not bloqueado and _t > 0.6:
+		jogador.mundo["nivel_festejado"] = jogador.nivel
+		festejar_nivel(visto, jogador.nivel)
+
+
+## Festa de subir de nível: medalhão com o número, raios girando e o que esse nível abriu.
+## Fica alguns segundos por cima do mundo, sem travar o jogo; clique some com ela.
+func festejar_nivel(de: int, ate: int) -> void:
+	if is_instance_valid(_festa_nivel):
+		_festa_nivel.queue_free()
+	Som.jingle("conquista_jingle")
+	_atualizar_hud()
+	var itens := Marcos.entre(jogador, de, ate)
+	var pontos := (ate - de) * int(Dados.progressao.mago.pontos_atributo_por_nivel)
+	itens.push_front({"icone": "essencia_mistica", "texto": "+%d ponto%s de atributo" % [pontos, "" if pontos == 1 else "s"]})
+	itens = itens.slice(0, 5)
+	var alt := 262.0 + 38.0 * itens.size()
+	var r := Control.new()
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.size = Vector2(620, alt)
+	r.position = Vector2(330, maxf(70.0, 330.0 - alt / 2.0))
+	r.pivot_offset = r.size / 2.0
+	r.z_index = 60
+	add_child(r)
+	_festa_nivel = r
+	var c := Vector2(310, 104)
+	var fundo := Control.new()
+	fundo.size = r.size
+	fundo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fundo.draw.connect(func():
+		var t := _t
+		fundo.draw_style_box(Tema.caixa(Color(0.07, 0.05, 0.14, 0.9), 20, Tema.OURO, 3, 0), Rect2(20, 104, 580, alt - 104))
+		for i in 16:
+			var a := t * 0.5 + TAU * i / 16.0
+			fundo.draw_colored_polygon(PackedVector2Array([c + Vector2.from_angle(a - 0.05) * 74, c + Vector2.from_angle(a + 0.05) * 74,
+				c + Vector2.from_angle(a + 0.09) * (150 + 12 * sin(t * 3 + i)), c + Vector2.from_angle(a - 0.09) * (150 + 12 * sin(t * 3 + i))]), Color(Tema.OURO, 0.22))
+		fundo.draw_circle(c, 88, Color("#2a1c4a"))
+		fundo.draw_circle(c, 78, Color("#7b45d6"))
+		fundo.draw_circle(c, 68, Color("#4b2a94"))
+		fundo.draw_arc(c, 88, 0, TAU, 64, Tema.OURO, 5, true)
+		for i in 7:  # as 7 runas dos elementos em volta do medalhão
+			fundo.draw_circle(c + Vector2.from_angle(-PI / 2 + TAU * i / 7.0 + t * 0.3) * 88, 7, Tema.cor_elemento(["fogo", "agua", "floresta", "pedra", "vento", "neve", "pantano"][i])))
+	r.add_child(fundo)
+	var num := Tema.label(str(ate), 74, Color.WHITE, true)
+	num.add_theme_constant_override("outline_size", 12)
+	num.add_theme_color_override("font_outline_color", Color("#1c1036"))
+	num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	num.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	num.position = c - Vector2(90, 56)
+	num.size = Vector2(180, 108)
+	r.add_child(num)
+	var ti := Tema.label("Nível de mago %d!" % ate, 34, Tema.OURO, true)
+	ti.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ti.position = Vector2(20, 196)
+	ti.size = Vector2(580, 46)
+	r.add_child(ti)
+	var linhas: Array = []
+	for i in itens.size():
+		var h := HBoxContainer.new()
+		h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		h.position = Vector2(70, 248 + 38 * i)
+		h.size = Vector2(500, 34)
+		h.add_theme_constant_override("separation", 12)
+		var ic := String(itens[i].icone)
+		if ic != "" and ResourceLoader.exists("res://arte/itens/%s.png" % ic):
+			h.add_child(Tema.icone_item(ic, 32))
+		else:
+			var est := Tema.label("★", 22, Tema.OURO, true)
+			est.custom_minimum_size = Vector2(32, 0)
+			est.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			h.add_child(est)
+		h.add_child(Tema.label(String(itens[i].texto), 18, Tema.TEXTO, true))
+		h.modulate.a = 0.0
+		r.add_child(h)
+		linhas.append(h)
+	r.scale = Vector2(0.2, 0.2)
+	r.modulate.a = 0.0
+	var tw := r.create_tween()
+	tw.tween_property(r, "modulate:a", 1.0, 0.15)
+	tw.parallel().tween_property(r, "scale", Vector2.ONE, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	for l in linhas:
+		tw.tween_callback(Som.efeito.bind("bonus", -4.0))
+		tw.tween_property(l, "modulate:a", 1.0, 0.22)
+	tw.tween_interval(2.6 + 0.5 * itens.size())
+	tw.tween_property(r, "modulate:a", 0.0, 0.5)
+	tw.tween_callback(r.queue_free)
+	var gira := r.create_tween().set_loops()
+	gira.tween_callback(fundo.queue_redraw).set_delay(0.033)
+
+
 func _recompensa_criatura(m: Mistico, titulo: String, sub := "") -> void:
 	_recompensa("res://arte/criaturas/%s.png" % m.especie_id, titulo, sub, Tema.OURO)
 
 
 func _toast(texto: String, cor := Tema.TEXTO) -> void:
+	if cor == Tema.RUIM:
+		Som.efeito("ui_erro")
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.92), 10, cor, 2, 8))
 	var l := Tema.label(texto, 15, cor)
@@ -1130,6 +1240,7 @@ func _checar_zona() -> void:
 
 func _process(dt: float) -> void:
 	_t += dt
+	_notar_ganhos()
 	while not jogador.avisos.is_empty():
 		var av = jogador.avisos.pop_front()
 		if av is Dictionary and av.has("recompensa"):  # [ícone, título, texto, cor]
@@ -1273,10 +1384,14 @@ func _tentar_passo(c: Vector2i) -> void:
 		return
 	pos = c
 	_passos += 1
+	if _passos % 2 == 0:
+		Som.efeito("passo", 0.0, 1.0 if mapa.exterior else 1.25, 0.12)
 	Companheiro.ao_andar(jogador, _passos)
 	jogador.diario["casas_andadas"] = int(jogador.diario.get("casas_andadas", 0)) + 1  # desafio do dia "Ande N passos"
 	for ch in Ovos.andar(jogador, Lar.mult(jogador, "ovos"), rng):  # ovos chocam com a distância andada
 		var mo: Mistico = ch.mistico
+		Som.efeito("ovo_chocar")
+		Som.voz_de(mo)
 		_toast("O %s chocou: %s%s! +%d fragmentos." % [Ovos.info(String(ch.raridade)).nome, mo.nome, " ★" if mo.cintilante else "", int(ch.fragmentos)], Tema.OURO)
 		_recompensa_criatura(mo, "Chocou: %s!" % mo.nome, "+%d fragmentos" % int(ch.fragmentos))
 	_cooldown_passo = _passo()
@@ -1305,6 +1420,7 @@ func _atravessar(porta: Dictionary) -> void:
 			_dialogo(AcoesInterior.falas_porta_trancada(jogador, porta))
 		return
 	bloqueado = true
+	Som.efeito("porta")
 	var tw := create_tween()
 	tw.tween_property(veu, "color:a", 1.0, 0.25)
 	await tw.finished
@@ -1645,6 +1761,7 @@ func _aplicar_batida(p: PedraMineracao, cel: Vector2i, visual := true) -> bool:
 	var topo := Vector2(cel) * T + Vector2(T / 2.0, -T * 0.4)
 	if visual:
 		_textos_mina.append({"p": topo, "txt": "+%d Aço Negro" % int(r.aco), "cor": Color("#9fe3ff"), "vida": 1.4, "grande": false})
+		Som.efeito("aco")
 	var k := 0
 	for it in r.itens:
 		var nome := _nome_item(it)
@@ -1656,6 +1773,7 @@ func _aplicar_batida(p: PedraMineracao, cel: Vector2i, visual := true) -> bool:
 		# drop raro: texto dourado maior e estouro de brilho
 		if visual:
 			_textos_mina.append({"p": topo - Vector2(0, 26 * k), "txt": "★ %s" % nome, "cor": Tema.OURO, "vida": 2.2, "grande": true})
+			Som.efeito("bonus")
 			_estouro_mina(Vector2(cel) * T + Vector2(T, T) / 2, Tema.OURO, 26, "brilho")
 		_aviso_mina(visual, "Encontrou: %s" % nome, Tema.OURO)
 	for id in Missoes.registrar(jogador, "minerar_batidas"):
@@ -1663,6 +1781,7 @@ func _aplicar_batida(p: PedraMineracao, cel: Vector2i, visual := true) -> bool:
 	if p.esgotada():
 		if visual:
 			_toast("A pedra se esgotou.", Tema.TEXTO_SUAVE)
+			Som.efeito("veio_quebra")
 		minerando = Vector2i(-1, -1)
 	if visual:
 		_atualizar_hud()
@@ -1681,6 +1800,7 @@ const IMPACTO_GOLPE := 0.78
 
 
 func _impacto_mina(cel: Vector2i, tipo: String) -> void:
+	Som.efeito("batida_mina", 0.0, 1.0, 0.12)
 	var cor: Color = COR_PEDRA.get(tipo, Color.WHITE)
 	var ponto := Vector2(cel) * T + Vector2(T / 2.0, T * 0.55) - Vector2(cel - pos) * T * 0.3
 	_estouro_mina(ponto, Color("#fff6c8"), 9, "faisca")
@@ -1820,6 +1940,7 @@ func _falar_ozne() -> void:
 		if jogador.missoes[id].estado == "pronta" and Missoes.giver(id) == "ozne":
 			var d := Missoes.def(id)
 			var rec := Missoes.entregar(jogador, id)
+			Som.jingle("conquista_jingle")
 			var linhas := ["Ozne: \"%s… muito bem. Você aprende rápido.\"" % d.titulo, "Recompensa: " + rec]
 			for nova in Missoes.ativas(jogador):
 				if not nova == id:
@@ -2009,6 +2130,7 @@ func _encontro(forcar_especie := "") -> void:
 		_toast("Sem selos: a Vela do Laço não prende ninguém. Batalha!", Tema.RUIM)
 	bloqueado = true
 	minerando = Vector2i(-1, -1)
+	Som.efeito("encontro")
 	# transição: piscadas e fechamento em faixas
 	var flash := ColorRect.new()
 	flash.color = Color(1, 1, 1, 0)
@@ -2346,6 +2468,7 @@ func _nivel_medio_time() -> int:
 # ================================================================ menus
 
 func _abrir_modal(cena: Control) -> void:
+	Som.efeito("ui_abrir")
 	bloqueado = true  # a mineração continua com o menu aberto (pedido do dono)
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	camada_modal.add_child(cena)
@@ -2356,6 +2479,7 @@ func _abrir_modal(cena: Control) -> void:
 
 
 func _fechar_modal(cena: Control) -> void:
+	Som.efeito("ui_fechar")
 	cena.queue_free()
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bloqueado = false
@@ -2938,6 +3062,7 @@ func _nome_do_mapa(id: String) -> String:
 
 ## Teleporte curto com um círculo de runas (sem a vista do reino da viagem longa).
 func _teleporte(id: String, onde: Vector2i, texto: String) -> void:
+	Som.efeito("viagem")
 	bloqueado = true
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	var tela := Control.new()
@@ -3445,6 +3570,7 @@ func _imagem_reino(tema: String) -> Texture2D:
 
 ## Tela de chegada: a vista 3D do reino, o nome e a escola; depois entra no mapa.
 func _viajar(d: Dictionary) -> void:
+	Som.efeito("viagem")
 	var onde: Vector2i = d.get("onde", Vector2i(-1, -1))
 	bloqueado = true
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -3577,6 +3703,7 @@ func _falar_pedido(n: Dictionary) -> void:
 		await _dialogo(["%s: \"%s\"" % [nome, String(d.get("fala", d.texto))], "Novo pedido: %s. %s" % [d.titulo, d.texto]])
 	elif String(jogador.missoes[id].estado) == "pronta":
 		var rec := Missoes.entregar(jogador, id)
+		Som.jingle("conquista_jingle")
 		await _dialogo(["%s: \"%s\"" % [nome, String(d.get("agradece", "Muito obrigado, aprendiz!"))], "Recompensa: " + rec])
 		_autosalvar()
 	elif String(jogador.missoes[id].estado) == "ativa":
@@ -4226,6 +4353,7 @@ func girar_totem(c: Vector2i) -> void:
 		_toast(String(r.motivo), Tema.TEXTO_SUAVE)
 		return
 	_giros_totem[_k(c)] = 1.2
+	Som.efeito("totem_girar")
 	var partes: Array = []
 	var i := 0
 	for id in r.itens:
@@ -4241,8 +4369,6 @@ func girar_totem(c: Vector2i) -> void:
 		var oi := Ovos.info(String(r.ovo))
 		_toast("Você ganhou um %s! Ande para chocar (%d passos). Veja em Criaturas › Ovos [U]." % [oi.nome, int(oi.distancia)], Color(String(oi.cor)))
 		_recompensa("ovo_criatura", "%s!" % oi.nome, "Choca sozinho enquanto você anda.", Color(String(oi.cor)))
-	if int(r.subiu) > 0:
-		_toast("Você subiu para o nível de mago %d!" % jogador.nivel, Tema.OURO)
 	_atualizar_hud()
 
 

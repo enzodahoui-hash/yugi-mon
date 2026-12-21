@@ -36,6 +36,7 @@ func _ready() -> void:
 	rng.randomize()
 	Dados.garantir()
 	Config.aplicar_video()
+	Som.base("menu")
 	Tema.aplicar(self)
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	for i in 90:
@@ -177,6 +178,7 @@ func _trocar_vitrine() -> void:
 
 
 func _continuar() -> void:
+	Som.efeito("login")
 	get_tree().change_scene_to_file(CENA_MUNDO)
 
 
@@ -459,6 +461,7 @@ func _montar_escolha() -> void:
 
 
 func _selecionar(id: String) -> void:
+	Som.voz(id)
 	_escolhido = id
 	for k in _cartoes:
 		var b: Button = _cartoes[k]
@@ -505,6 +508,7 @@ func _selecionar(id: String) -> void:
 
 
 func _comecar() -> void:
+	Som.efeito("login")
 	var nome := _nome.text.strip_edges()
 	if nome.is_empty():
 		nome = "Aprendiz"

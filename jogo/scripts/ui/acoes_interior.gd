@@ -191,6 +191,7 @@ func duelo(cfg: Dictionary) -> bool:
 	cena.time_inimigo = inimigos
 	cena.modo = modo
 	cena.nome_adversario = String(cfg.get("nome", "Adversário"))
+	cena.musica = String(cfg.get("musica", "batalha_mago"))
 	cena.deck_inimigo = cfg.get("deck", Modos.adversario("treinadora_vela").get("deck", []))
 	if String(cfg.get("fundo", "")) != "":
 		cena.fundo_caminho = String(cfg.fundo)
@@ -276,7 +277,7 @@ func _prova(tema: String) -> void:
 		return
 	await m._dialogo(["{determinado}%s: \"Mostre tudo o que aprendeu.\"" % e.professor])
 	var pv: Dictionary = e.prova
-	var venceu := await duelo({"nome": String(e.professor), "especies": pv.especies, "n": int(pv.n), "nivel_rel": int(pv.nivel_rel), "clima": String(pv.get("clima", "")), "xp_misticos": 80})
+	var venceu := await duelo({"nome": String(e.professor), "especies": pv.especies, "n": int(pv.n), "nivel_rel": int(pv.nivel_rel), "clima": String(pv.get("clima", "")), "xp_misticos": 80, "musica": "batalha_ginasio"})
 	if venceu:
 		var txt := Escola.recompensar_prova(j, tema, m.rng)
 		await m._dialogo(["{feliz}%s: \"Você é digno do Reino %s.\"" % [e.professor, Dados.nome_elemento(tema)], "\n".join(txt)])
@@ -395,7 +396,8 @@ func _liga(tema: String) -> void:
 		var nome := String(lg.magos[k])
 		await m._dialogo(["{determinado}%s: \"Duelo %d de 5. Prepare-se!\"" % [nome, k + 1]])
 		var ok := await duelo({"nome": nome, "especies": lg.finais if k == 4 else lg.especies, "n": int(lg.n),
-			"nivel_rel": int(lg.niveis[k]) + extra, "clima": String(lg.clima), "deck": lg.deck, "curar": false, "xp_misticos": 30})
+			"nivel_rel": int(lg.niveis[k]) + extra, "clima": String(lg.clima), "deck": lg.deck, "curar": false, "xp_misticos": 30,
+			"musica": "batalha_ginasio"})
 		if not ok:
 			break
 		vencidos += 1
@@ -642,7 +644,7 @@ func _covil_chefe() -> void:
 	var ja := bool(j.mundo.get("vesper_vencida", false))
 	await m._dialogo(["{furioso}Comandante Vesper: \"%s\"" % ("De novo você? Desta vez não saio daqui de mãos vazias." if ja else "Então você é a cria favorita de Ozne. Vamos ver se merece."),])
 	var ch: Dictionary = cv.chefe
-	var ok := await duelo({"nome": String(ch.nome), "especies": ch.especies, "n": int(ch.n), "nivel_rel": int(ch.nivel_rel), "xp_misticos": 120})
+	var ok := await duelo({"nome": String(ch.nome), "especies": ch.especies, "n": int(ch.n), "nivel_rel": int(ch.nivel_rel), "xp_misticos": 120, "musica": "batalha_ginasio"})
 	if not ok:
 		m._dialogo(["{rindo}Comandante Vesper: \"Volte quando for um mago de verdade.\""])
 		return

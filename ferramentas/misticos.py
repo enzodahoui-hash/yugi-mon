@@ -18,6 +18,7 @@ Geradores (mapas, pixel art e documentos)
   pixelart               regera a pixel art original, o chão dos 7 reinos e as texturas de efeito, e reimporta
   docs                   regera os pedidos de arte (ChatGPT e Google Flow) e a página HTML
   sons                   gera os efeitos sonoros e o grito de cada espécie em jogo/audio/ (sons efeitos | sons vozes <ids>)
+  musicas                compõe as músicas em jogo/audio/musica/ (musicas <nome> refaz só uma; precisa de numpy e ffmpeg)
 
 Ferramentas de arte (os argumentos vão direto para a ferramenta; use -h para ver o uso)
   cenario ...            processar_cenario.py   (prédios, casas, objetos, fundos de batalha, artes)
@@ -44,7 +45,7 @@ WINDOWS = os.name == "nt"
 
 # ordem: rápidos primeiro
 TESTES = ["teste_sistemas", "teste_batalha", "teste_estrategica", "teste_reinos", "teste_mundo", "teste_tela",
-          "teste_tela_criatura", "teste_menu", "teste_efeitos", "teste_especies", "teste_cintilantes", "teste_golpes_expansao", "teste_duplas", "teste_aprendizes", "teste_raids", "teste_captura", "teste_final", "teste_animacao", "teste_interiores", "teste_totens", "teste_expedicao", "teste_rastreio", "teste_casa", "teste_espiritos", "teste_talentos", "teste_oficina", "teste_vigilia", "teste_simbolos", "teste_fruta_captura", "teste_ovos", "teste_veterano", "teste_baus", "teste_lar", "teste_rotina"]
+          "teste_tela_criatura", "teste_menu", "teste_efeitos", "teste_especies", "teste_cintilantes", "teste_golpes_expansao", "teste_duplas", "teste_aprendizes", "teste_raids", "teste_captura", "teste_final", "teste_animacao", "teste_interiores", "teste_totens", "teste_expedicao", "teste_rastreio", "teste_casa", "teste_espiritos", "teste_talentos", "teste_oficina", "teste_vigilia", "teste_simbolos", "teste_fruta_captura", "teste_ovos", "teste_veterano", "teste_baus", "teste_lar", "teste_rotina", "teste_som"]
 GALERIAS = ["galeria", "galeria_cartas", "galeria_evolucoes"]
 FERRAMENTAS = {
     "cenario": "processar_cenario.py", "personagem": "processar_personagem.py", "sprite": "preparar_sprite.py",
@@ -151,7 +152,7 @@ def _falta_importar():
     if not os.path.exists(marca):
         return True
     ultima = os.path.getmtime(marca)
-    for pasta in ("arte", "fontes", "sons", "scripts"):
+    for pasta in ("arte", "fontes", "audio", "scripts"):
         for d, _, fs in os.walk(os.path.join(JOGO, pasta)):
             for f in fs:
                 c = os.path.join(d, f)
@@ -281,10 +282,15 @@ def cmd_sons(args):
     return python_ferramenta("gerar_sons.py", list(args))
 
 
+def cmd_musicas(args):
+    """Compõe as músicas do jogo em jogo/audio/musica/ (musicas | musicas menu reino_fogo). Precisa de numpy e ffmpeg."""
+    return python_ferramenta("gerar_musicas.py", list(args))
+
+
 COMANDOS = {
     "verificar": cmd_verificar, "jogar": cmd_jogar, "editor": cmd_editor, "importar": cmd_importar,
     "testes": cmd_testes, "prints": cmd_prints, "exportar": cmd_exportar, "mapas": cmd_mapas, "sala": cmd_sala,
-    "pixelart": cmd_pixelart, "docs": cmd_docs, "golpes": cmd_golpes, "sons": cmd_sons,
+    "pixelart": cmd_pixelart, "docs": cmd_docs, "golpes": cmd_golpes, "sons": cmd_sons, "musicas": cmd_musicas,
 }
 
 

@@ -21,6 +21,10 @@ static var _captura_auto := false  # desligada: a janela deixa escolher fruta e 
 static var _tela_cheia := false
 static var _vsync := true
 static var _minimapa := true
+## Som: volume de cada canal (0 a 100) e o botão de calar tudo.
+const VOLUMES := {"Musica": 60, "Efeitos": 80, "Vozes": 70, "Interface": 60}
+static var _volumes := VOLUMES.duplicate()
+static var _mudo := false
 
 
 static func _garantir() -> void:
@@ -40,6 +44,9 @@ static func _garantir() -> void:
 		_tela_cheia = bool(cf.get_value("video", "tela_cheia", false))
 		_vsync = bool(cf.get_value("video", "vsync", true))
 		_minimapa = bool(cf.get_value("interface", "minimapa", true))
+		for c in VOLUMES:
+			_volumes[c] = clampi(int(cf.get_value("audio", String(c).to_lower(), VOLUMES[c])), 0, 100)
+		_mudo = bool(cf.get_value("audio", "mudo", false))
 
 
 static func efeitos() -> String:
@@ -158,6 +165,28 @@ static func definir_minimapa(v: bool) -> void:
 	_gravar("interface", "minimapa", v)
 
 
+static func volume(canal: String) -> int:
+	_garantir()
+	return int(_volumes.get(canal, 100))
+
+
+static func definir_volume(canal: String, v: int) -> void:
+	_garantir()
+	_volumes[canal] = clampi(v, 0, 100)
+	_gravar("audio", canal.to_lower(), _volumes[canal])
+
+
+static func mudo() -> bool:
+	_garantir()
+	return _mudo
+
+
+static func definir_mudo(v: bool) -> void:
+	_garantir()
+	_mudo = v
+	_gravar("audio", "mudo", v)
+
+
 ## Aplica tela cheia e V-Sync na janela (sem efeito nos testes sem janela).
 static func aplicar_video() -> void:
 	_garantir()
@@ -178,3 +207,5 @@ static func recarregar() -> void:
 	_tela_cheia = false
 	_vsync = true
 	_minimapa = true
+	_volumes = VOLUMES.duplicate()
+	_mudo = false

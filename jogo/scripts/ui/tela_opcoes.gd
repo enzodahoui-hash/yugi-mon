@@ -124,7 +124,13 @@ func _trocar_aba(id: String) -> void:
 			_nota("Resolução de referência 1280x720, pixel art nítida em qualquer tamanho de janela.")
 		"audio":
 			_titulo("Músicas e sons")
-			_nota("Em breve: o jogo ainda não tem músicas nem sons. Quando chegarem (Fase O), os volumes de música, efeitos e vozes ficam aqui.")
+			_alternar_simples(func(): return "Som do jogo: " + ("desligado (tudo mudo)" if Config.mudo() else "ligado"), func():
+				Config.definir_mudo(not Config.mudo())
+				Som.aplicar_volumes())
+			for c in [["Musica", "Música", ""], ["Efeitos", "Efeitos (golpes, mineração, prêmios)", "critico"],
+					["Vozes", "Gritos das criaturas", "voz"], ["Interface", "Botões e menus", "ui_clique"]]:
+				_volume(c[0], c[1], c[2])
+			_nota("Cada reino, a casa, a escola, a mina, as lojas e cada tipo de batalha têm música própria. À noite, no relógio de verdade, o Reino de Ozne toca a versão noturna.\nTudo foi composto para este jogo. Para trocar uma faixa, ponha outro .ogg com o mesmo nome em jogo/audio/musica.")
 		"controles":
 			_titulo("Teclado e mouse")
 			for par in [["W A S D / setas", "andar"], ["Clique no mapa", "andar até lá"], ["E / Espaço", "interagir e avançar diálogo"],
@@ -166,6 +172,38 @@ func _alternar_simples(texto: Callable, acao: Callable) -> void:
 	var b := _alternar(texto.call(), acao)
 	b.toggle_mode = false
 	b.pressed.connect(func(): b.text = texto.call())
+
+
+## Linha de volume: nome, barra de 0 a 100 e o número. Ao soltar, toca uma amostra.
+func _volume(canal: String, nome: String, amostra: String) -> void:
+	var l := HBoxContainer.new()
+	l.add_theme_constant_override("separation", 14)
+	_conteudo.add_child(l)
+	var n := Tema.label(nome, 16, Tema.TEXTO)
+	n.custom_minimum_size = Vector2(300, 40)
+	n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.add_child(n)
+	var b := HSlider.new()
+	b.name = "Volume" + canal
+	b.max_value = 100
+	b.step = 5
+	b.custom_minimum_size = Vector2(250, 40)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.value = Config.volume(canal)
+	l.add_child(b)
+	var num := Tema.label("%d%%" % Config.volume(canal), 16, Tema.OURO, true)
+	num.custom_minimum_size = Vector2(56, 40)
+	num.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.add_child(num)
+	b.value_changed.connect(func(v: float):
+		Config.definir_volume(canal, int(v))
+		Som.aplicar_volumes()
+		num.text = "%d%%" % int(v))
+	b.drag_ended.connect(func(_mudou: bool):
+		if amostra == "voz":
+			Som.voz("brasalim")
+		elif amostra != "":
+			Som.efeito(amostra))
 
 
 func _lig(v: bool) -> String:

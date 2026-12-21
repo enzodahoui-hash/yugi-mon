@@ -214,6 +214,7 @@ func _resgatar() -> void:
 	_festa_dados = r
 	_montar()
 	_abrir_festa()
+	Som.jingle("conquista_jingle")
 
 
 # ---------------------------------------------------------------- festa do presente

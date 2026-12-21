@@ -343,6 +343,7 @@ func _carta(id: String) -> Control:
 func _fortalecer() -> void:
 	var e := Espiritos.fortalecer(jogador, sel)
 	msg = e if e != "" else "%s subiu para %d★!" % [Espiritos.dados(sel).nome, Espiritos.estrelas(jogador, sel)]
+	Som.efeito("nivel" if e == "" else "ui_erro")
 	if e == "":
 		mudou.emit()
 	_montar()
