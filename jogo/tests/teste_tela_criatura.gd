@@ -31,6 +31,15 @@ func _initialize() -> void:
 	await _print("criatura_favorita")
 	cena.estrela.pressed.emit()
 	assert(fav.favorito == antes)
+	# nível 40: o custo mostra as Marcas de Batalha e o botão diz quantas faltam
+	fav.nivel = 40
+	fav.marcas_batalha = 1
+	fav.recalcular()
+	cena._atualizar()
+	assert(cena.recursos_lbl.text.contains("Marcas de Batalha 1 / 3"), "custo de Marcas na tela")
+	assert(cena.btn_fortalecer.disabled and cena.btn_fortalecer.text.contains("2 Marcas"), "botão diz quantas Marcas faltam")
+	await create_timer(1.0).timeout  # espera a entrada da arte terminar
+	await _print("criatura_marcas")
 	print("TELA CRIATURA OK")
 	quit()
 

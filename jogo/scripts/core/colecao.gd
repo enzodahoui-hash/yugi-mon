@@ -204,7 +204,9 @@ static func dar_xp_mago(j: Jogador, xp: int) -> int:
 
 
 ## Dá XP a um Místico já com o Chá.
+## Só é chamado em vitórias de batalha: aí também entra a Marca de Batalha (nível 40 a 50).
 static func dar_xp_mistico(j: Jogador, m: Mistico, xp: int) -> int:
+	Progressao.ganhar_marca(m)
 	return Progressao.dar_xp(m, roundi(xp * mult_xp(j) * Casa.mult_xp_altar(j, m) * Companheiro.mult_xp(j, m) * Espiritos.mult(j, "xp")))
 
 

@@ -59,6 +59,28 @@ func _initialize() -> void:
 	await create_timer(2.0).timeout
 	cena.queue_free()
 	await process_frame
+
+	# 4) padrão (captura automática desligada): janela com frutas e os 3 selos, nada lançado sozinho
+	Config.definir_captura_automatica(false)
+	var j4 := Jogador.novo("T", "fogo", rng)
+	j4.inventario.adicionar("pitanga_dourada", 2)
+	j4.inventario.adicionar("selo_cobre", 5)
+	j4.inventario.adicionar("selo_prata", 3)
+	j4.inventario.adicionar("selo_ouro", 1)
+	var cobre_antes := j4.inventario.quantidade("selo_cobre")
+	await _batalha(j4, rng)
+	cena._mostrar_captura()
+	await process_frame
+	var textos := []
+	for b in cena.sobreposicao.find_children("*", "Button", true, false):
+		textos.append(String(b.text))
+	var tudo := " | ".join(textos)
+	assert(tudo.contains("Selo de Cobre") and tudo.contains("Selo de Prata") and tudo.contains("Selo de Ouro"), "janela com os 3 selos: " + tudo)
+	assert(tudo.contains(String(Dados.itens.pitanga_dourada.nome).split(" ")[0]), "janela com a fruta")
+	assert(j4.inventario.quantidade("selo_cobre") == cobre_antes, "nada foi lançado sozinho")
+	await _print("captura_janela_escolha")
+	cena.queue_free()
+	await process_frame
 	print("FRUTA CAPTURA OK")
 	quit()
 

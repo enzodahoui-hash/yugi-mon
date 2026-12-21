@@ -388,8 +388,15 @@ func _atualizar() -> void:
 	var tem_fr := jogador.inventario.quantidade(fk)
 	recursos_lbl.text = "Fortalecer:  ✧ Pó Arcano %d / %d %s       ◆ Fragmentos de %s: %d (para evoluir)" % [
 		tem_po, c.po_arcano, _ok(tem_po >= c.po_arcano), base_nome, tem_fr]
-	btn_fortalecer.disabled = tem_po < c.po_arcano or tem_fr < c.fragmentos
-	if not btn_fortalecer.disabled:
+	var marcas_ok: bool = m.marcas_batalha >= int(c.marcas)
+	if int(c.marcas) > 0:
+		recursos_lbl.text += "\n⚔ Marcas de Batalha %d / %d %s  (do nível %d em diante ela não ganha XP: vença batalhas com ela no time)" % [
+			m.marcas_batalha, c.marcas, _ok(marcas_ok), Progressao.nivel_veterano()]
+	btn_fortalecer.disabled = tem_po < c.po_arcano or tem_fr < c.fragmentos or not marcas_ok
+	if not marcas_ok and tem_po >= c.po_arcano:
+		var f: int = int(c.marcas) - m.marcas_batalha
+		btn_fortalecer.text = "FORTALECER   falta%s ⚔ %d Marca%s de Batalha" % ["" if f == 1 else "m", f, "" if f == 1 else "s"]
+	elif not btn_fortalecer.disabled:
 		btn_fortalecer.text = "FORTALECER   (gasta ✧ %d)" % c.po_arcano
 	elif tem_po < c.po_arcano:
 		btn_fortalecer.text = "FORTALECER   faltam ✧ %d de Pó Arcano" % (c.po_arcano - tem_po)

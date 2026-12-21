@@ -256,7 +256,10 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 		for m in b.time:
 			if not m.caido():
 				m.estatisticas.vitorias += 1
+				var marcas_antes := m.marcas_batalha
 				var subiu := Colecao.dar_xp_mistico(j, m, xp)
+				if m.marcas_batalha > marcas_antes:
+					resumo.texto.append("%s ganhou 1 Marca de Batalha (%d / %d)" % [m.nome_exibido(), m.marcas_batalha, Progressao.marcas_para_subir(m)])
 				if subiu > 0:
 					resumo.texto.append("%s subiu para o nível %d!" % [m.nome_exibido(), m.nivel])
 		var po := 60 + ini.nivel * 5

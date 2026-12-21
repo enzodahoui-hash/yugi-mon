@@ -109,11 +109,10 @@ func _itens_e_mochila() -> void:
 
 
 func _automatica() -> void:
-	_checar(Config.captura_automatica(), "captura automática ligada por padrão")
-	Config.definir_captura_automatica(false)
-	Config.recarregar()
-	_checar(not Config.captura_automatica(), "opção salva desligada")
+	_checar(not Config.captura_automatica(), "captura automática desligada por padrão (a janela deixa escolher o selo)")
 	Config.definir_captura_automatica(true)
+	Config.recarregar()
+	_checar(Config.captura_automatica(), "opção salva ligada")
 	var tela: Control = load("res://scenes/batalha.tscn").instantiate()
 	var j := Jogador.novo("T", "fogo", rng)
 	tela.jogador = j
