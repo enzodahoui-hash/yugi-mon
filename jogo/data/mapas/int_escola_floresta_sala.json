@@ -37,6 +37,46 @@
     "tema": "floresta",
     "dica": "[E] Assistir às aulas de Prof. Silvo"
    }
+  },
+  "5,10": {
+   "nome": "Aluna",
+   "sprite": "crianca_menina",
+   "falas": [
+    "{feliz}Aluna: \"Psiu! Prof. Silvo não gosta de conversa durante a aula.\""
+   ],
+   "olha": 3
+  },
+  "16,10": {
+   "nome": "Aluno",
+   "sprite": "aluno_1",
+   "falas": [
+    "{neutro}Aluno: \"Estou anotando tudo. A prova do reino é difícil!\""
+   ],
+   "olha": 3
+  },
+  "19,10": {
+   "nome": "Aluno",
+   "sprite": "crianca_menino",
+   "falas": [
+    "{feliz}Aluno: \"Meu Místico dormiu no meu colo a aula inteira.\""
+   ],
+   "olha": 3
+  },
+  "8,13": {
+   "nome": "Aluno",
+   "sprite": "aluno_1",
+   "falas": [
+    "{neutro}Aluno: \"Dizem que quem presta atenção aqui vence o ginásio na primeira tentativa.\""
+   ],
+   "olha": 3
+  },
+  "19,13": {
+   "nome": "Aluna",
+   "sprite": "crianca_menina",
+   "falas": [
+    "{feliz}Aluna: \"Senta aí! Ainda tem lugar na frente.\""
+   ],
+   "olha": 3
   }
  },
  "portas": {
@@ -61,37 +101,37 @@
   },
   {
    "s": "obj_int_escola_1_carteira",
-   "x": 4,
-   "y": 10,
+   "x": 5,
+   "y": 9,
    "w": 2
   },
   {
    "s": "obj_int_escola_1_carteira",
-   "x": 7,
-   "y": 10,
+   "x": 8,
+   "y": 9,
    "w": 2
   },
   {
    "s": "obj_int_escola_1_carteira",
    "x": 16,
-   "y": 10,
+   "y": 9,
    "w": 2
   },
   {
    "s": "obj_int_escola_1_carteira",
    "x": 19,
-   "y": 10,
+   "y": 9,
    "w": 2
   },
   {
    "s": "obj_int_escola_1_carteira",
-   "x": 4,
+   "x": 5,
    "y": 12,
    "w": 2
   },
   {
    "s": "obj_int_escola_1_carteira",
-   "x": 7,
+   "x": 8,
    "y": 12,
    "w": 2
   },
@@ -151,11 +191,11 @@
   "#.m.........N..........m.#",
   "#........mmm.............#",
   "#........................#",
-  "#.mmm....................#",
-  "#...mm.mm.......mm.mm..mm#",
+  "#.mmmmm.mm......mm.mm....#",
+  "#....N..........N..N...mm#",
   "#........................#",
-  "#...mm.mm.......mm.mm..m.#",
-  "#........................#",
+  "#....mm.mm......mm.mm..m.#",
+  "#.......N..........N.....#",
   "############EE############"
  ]
 }

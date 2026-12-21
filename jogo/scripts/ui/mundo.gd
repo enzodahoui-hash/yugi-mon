@@ -3351,7 +3351,7 @@ func _desenhar_mundo() -> void:
 				casa_ui.desenhar_companheiro(c)
 			"N":
 				var n: Dictionary = mapa.npcs.get(_k(o.cel), {})
-				_desenhar_pessoa(c, String(n.get("sprite", "aldeao_0")), Vector2(o.cel), _olhar_npc(o.cel), 0, false,
+				_desenhar_pessoa(c, String(n.get("sprite", "aldeao_0")), Vector2(o.cel), _olhar_npc(o.cel, int(n.get("olha", -1))), 0, false,
 					Vector2.ZERO, _respiro(o.cel))
 			"O":
 				_desenhar_pessoa(c, "ozne", Vector2(o.cel), 0, 0, false, Vector2.ZERO, _respiro(o.cel))
@@ -3478,12 +3478,16 @@ func _porta_dupla(cel: Vector2i) -> bool:
 	return not vizinha.is_empty() and vizinha.get("nome", "") == mapa.porta_em(cel).get("nome", "-")
 
 
-func _olhar_npc(cel: Vector2i) -> int:
+func _olhar_npc(cel: Vector2i, fixo := -1) -> int:
 	if (cel - pos).length() <= 1.5:
 		var d := pos - cel
 		if absi(d.x) > absi(d.y):
 			return 2 if d.x > 0 else 1
 		return 0 if d.y >= 0 else 3
+	if fixo >= 0:
+		# sentado: olha para a frente e, de vez em quando, para o colega do lado
+		var k := int(_t * 0.3 + absi(hash(cel)) % 11) % 11
+		return [1, 2][absi(hash(cel)) % 2] if k == 0 else fixo
 	return [0, 0, 1, 0, 2, 0][int(_t * 0.4 + absi(hash(cel)) % 7) % 6]
 
 

@@ -116,13 +116,15 @@ class Sala:
                 self.acoes["%d,%d" % (x + i, y)] = acao
         return m
 
-    def npc(self, x, y, nome, sprite, falas, acao=None):
+    def npc(self, x, y, nome, sprite, falas, acao=None, olha=None):
         if not self.livre(x, y):
             raise ValueError("%s: NPC %s em (%d,%d) cai em '%s'" % (self.id, nome, x, y, self.g[y][x]))
         self.g[y][x] = "N"
         n = {"nome": nome, "sprite": sprite, "falas": falas}
         if acao:
             n["acao"] = acao
+        if olha is not None:
+            n["olha"] = olha  # 0 baixo, 1 esquerda, 2 direita, 3 cima
         self.npcs["%d,%d" % (x, y)] = n
 
     def porta(self, x, y, mapa, dx, dy, rotulo=""):
@@ -297,9 +299,19 @@ def escola(tema):
     salas["sala"] = sa
     sa.movel("obj_int_escola_1_mesa_professor", 9, 7)
     sa.npc(12, 6, prof, prof_sprite, [], acao={"tipo": "aulas", "tema": tema, "dica": "[E] Assistir às aulas de %s" % prof})
-    for y in (10, 12):
-        for x in (4, 7, 16, 19):
+    for y in (9, 12):  # duas fileiras com espaço para o aluno sentar atrás de cada carteira
+        for x in (5, 8, 16, 19):
             sa.movel("obj_int_escola_1_carteira", x, y)
+    # alunos sentados nas carteiras, de costas, olhando para o professor
+    alunos = [
+        (5, 10, "crianca_menina", "{feliz}Aluna: \"Psiu! %s não gosta de conversa durante a aula.\"" % prof),
+        (16, 10, "aluno_1", "{neutro}Aluno: \"Estou anotando tudo. A prova do reino é difícil!\""),
+        (19, 10, "crianca_menino", "{feliz}Aluno: \"Meu Místico dormiu no meu colo a aula inteira.\""),
+        (8, 13, "aluno_1", "{neutro}Aluno: \"Dizem que quem presta atenção aqui vence o ginásio na primeira tentativa.\""),
+        (19, 13, "crianca_menina", "{feliz}Aluna: \"Senta aí! Ainda tem lugar na frente.\""),
+    ]
+    for x, y, spr, fala in alunos:
+        sa.npc(x, y, fala.split(":")[0].split("}")[1], spr, [fala], olha=3)
     sa.movel(mt(tema, dec[0]), 2, 6, luz=luz)
     sa.movel(mt(tema, dec[0]), 23, 6, luz=luz)
     sa.movel("obj_int_escola_1_estante", 2, 9)
