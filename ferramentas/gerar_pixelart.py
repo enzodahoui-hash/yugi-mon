@@ -95,25 +95,42 @@ def t_grama(seed, flores=False):
 
 
 def t_grama_alta(seed, so_frente=False):
+    """Moitas de capim em tufos soltos: cada semente muda a posição, a altura e a
+    inclinação das folhas, para o campo não virar um xadrez repetido."""
     r = random.Random(seed)
     im = novo(T, T)
     if not so_frente:
         ret(im, 0, 0, 15, 15, ALTA[1])
-    for linha in range(4):
-        y0 = 3 + linha * 4
+        for _ in range(6):  # sombra e terra entre os tufos
+            px(im, r.randrange(16), r.randrange(16), ALTA[0])
+    # linhas de base com deslocamento aleatório (sempre cobrindo o tile inteiro)
+    bases = [3 + k * 4 + r.choice((-1, 0, 0, 1)) for k in range(4)]
+    for y0 in bases:
         if so_frente and y0 < 9:
             continue
-        off = (linha % 2) * 2
-        for bx in range(-2, 16, 4):
-            x = bx + off
-            # folha em forma de chama
-            for i in range(5):
-                h = [1, 3, 5, 3, 1][i]
+        x = r.randrange(-3, 1)
+        while x < 16:
+            alto = r.choice((5, 6, 6, 7))
+            incl = r.choice((-1, 0, 0, 1))
+            larg = r.choice((5, 5, 6))
+            for i in range(larg):
+                meio = (larg - 1) / 2.0
+                h = max(1, round(alto - abs(i - meio) * 1.9))
                 for k in range(h):
-                    c = ALTA[3] if (i == 1 and k > 1) else (ALTA[2] if i < 3 else ALTA[0])
-                    px(im, x + i, y0 - k + 2, c)
-            px(im, x + 2, y0 - 3, ALTA[3])
-            px(im, x + 1, y0 + 3, ALTA[0]); px(im, x + 3, y0 + 3, ALTA[0])
+                    dx = round(incl * k / 3.0)
+                    if k >= h - 1:
+                        c = ALTA[3] if i <= meio else ALTA[2]
+                    elif i < meio:
+                        c = ALTA[2]
+                    elif i > meio:
+                        c = ALTA[0]
+                    else:
+                        c = ALTA[2] if k > 1 else ALTA[1]
+                    px(im, x + i + dx, y0 - k + 2, c)
+            px(im, x + 1, y0 + 3, ALTA[0])
+            if r.random() < 0.15 and not so_frente:  # florzinha ou semente clara
+                px(im, x + larg // 2, y0 - alto + 2, ALTA[3])
+            x += larg - 1 + r.choice((0, 1, 1, 2))
     return im
 
 
@@ -228,17 +245,24 @@ def t_lajota(k):
     return im
 
 
-def t_agua(mask, quadro):
+def t_agua(mask, quadro, var=0):
     im = novo(T, T)
     ret(im, 0, 0, 15, 15, AGUA[1])
-    for y in range(16):
-        for x in range(16):
-            if (x * 3 + y * 7 + quadro * 5) % 23 == 0:
-                px(im, x, y, AGUA[0])
-    # ondinhas
-    for (x, y) in ((2, 3), (9, 6), (4, 11), (12, 13)):
-        x = (x + quadro * 2) % 14
-        px(im, x, y, AGUA[3]); px(im, x + 1, y - 1, AGUA[3]); px(im, x + 2, y, AGUA[3])
+    r = random.Random(1000 + mask * 7 + var * 131)
+    # manchas mais fundas, em lugares diferentes em cada variação
+    for _ in range(r.randint(1, 3)):
+        cx, cy = r.randrange(16), r.randrange(16)
+        for _ in range(r.randint(4, 9)):
+            px(im, (cx + r.randint(-2, 2)) % 16, (cy + r.randint(-1, 1)) % 16, AGUA[0])
+    # ondinhas: posição e tamanho variam; no outro quadro elas andam para o lado
+    for _ in range(r.randint(2, 4)):
+        x, y = r.randrange(0, 13), r.randrange(2, 15)
+        x = (x + quadro * 2) % 13
+        larg = r.choice((2, 3, 3, 4))
+        for i in range(larg):
+            px(im, x + i, y - (1 if 0 < i < larg - 1 else 0), AGUA[3])
+    if r.random() < 0.5:  # brilho solto
+        px(im, r.randrange(16), r.randrange(16), AGUA[4] if len(AGUA) > 4 else AGUA[3])
     # margens
     def borda(xs, ys):
         for x in xs:
@@ -336,11 +360,14 @@ def gerar_chao():
     tiles = {}
     tiles["grama"] = [t_grama(100 + i) for i in range(4)]
     tiles["flores"] = [t_grama(200 + i, flores=True) for i in range(3)]
-    tiles["grama_alta"] = [t_grama_alta(300 + i) for i in range(2)]
+    tiles["grama_alta"] = [t_grama_alta(300 + i) for i in range(4)]
     tiles["caminho"] = [t_areia_mask(400 + m, m) for m in range(16)]
     tiles["piso_pedra"] = [t_pedra_piso(500 + i) for i in range(2)]
     tiles["agua0"] = [t_agua(m, 0) for m in range(16)]
     tiles["agua1"] = [t_agua(m, 1) for m in range(16)]
+    # água aberta com 3 variações a mais, para o lago não repetir o mesmo desenho
+    tiles["agua0_v"] = [t_agua(15, 0, v) for v in range(1, 4)]
+    tiles["agua1_v"] = [t_agua(15, 1, v) for v in range(1, 4)]
     tiles["penhasco"] = [t_penhasco(bool(m & 1), bool(m & 2), 600 + m) for m in range(4)]
     tiles["ponte"] = [t_ponte(700)]
     tiles["madeira"] = [t_madeira_piso(800 + i) for i in range(3)]

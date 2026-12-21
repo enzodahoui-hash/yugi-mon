@@ -385,7 +385,11 @@ func _tile_chao(c: Vector2i, quadro: int, tiles: Dictionary) -> Array:
 		return tiles.madeira[h % tiles.madeira.size()]
 	match t:
 		"~":
-			return tiles["agua%d" % quadro][_mascara(c, "~_")]
+			var m := _mascara(c, "~_")
+			var v := "agua%d_v" % quadro
+			if m == 15 and tiles.has(v) and h % 4 > 0:
+				return tiles[v][h % 4 - 1]
+			return tiles["agua%d" % quadro][m]
 		"_":
 			return tiles.ponte[0]
 		"=":
@@ -407,7 +411,7 @@ func _tile_chao(c: Vector2i, quadro: int, tiles: Dictionary) -> Array:
 			var base := 0 if mapa.tile(c + Vector2i.DOWN) == "^" else 2
 			return tiles.penhasco[topo | base]
 		"\"":
-			return tiles.grama_alta[h % 2]
+			return tiles.grama_alta[h % tiles.grama_alta.size()]
 		",":
 			return tiles.flores[h % 3]
 	return tiles.grama[h % 4] if h % 7 else tiles.flores[h % 3]

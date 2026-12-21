@@ -90,11 +90,14 @@ def gerar(reino, pal):
     tiles = {}
     tiles["grama"] = [gp.t_grama(100 + i) for i in range(4)]
     tiles["flores"] = [gp.t_grama(200 + i, flores=True) for i in range(3)]
-    tiles["grama_alta"] = [gp.t_grama_alta(300 + i) for i in range(2)]
+    tiles["grama_alta"] = [gp.t_grama_alta(300 + i) for i in range(4)]
     tiles["caminho"] = [gp.t_areia_mask(400 + m, m, base=pal["AREIA"], borda_cor=pal["GRAMA"]) for m in range(16)]
     tiles["piso_pedra"] = [gp.t_pedra_piso(500 + i) for i in range(2)]
     tiles["agua0"] = [gp.t_agua(m, 0) for m in range(16)]
     tiles["agua1"] = [gp.t_agua(m, 1) for m in range(16)]
+    # água aberta com 3 variações a mais, para o lago não repetir o mesmo desenho
+    tiles["agua0_v"] = [gp.t_agua(15, 0, v) for v in range(1, 4)]
+    tiles["agua1_v"] = [gp.t_agua(15, 1, v) for v in range(1, 4)]
     tiles["penhasco"] = [gp.t_penhasco(bool(m & 1), bool(m & 2), 600 + m) for m in range(4)]
     tiles["ponte"] = [gp.t_ponte(700)]
     tiles["madeira"] = [gp.t_madeira_piso(800 + i) for i in range(3)]
