@@ -414,7 +414,7 @@ for _y in range(29, 40):          # o terreno da casa (M3) fica fora do sorteio 
     for _x in range(39, 50):
         if g[_y][_x] == ".":
             g[_y][_x] = "R"
-colocar_totens(g, 12, 4242, chao=".,", trilha="=:g")
+colocar_totens(g, 6, 4242, chao=".,", trilha="=:g", dist_min=16)
 for _y in range(29, 40):
     for _x in range(39, 50):
         if g[_y][_x] == "R":

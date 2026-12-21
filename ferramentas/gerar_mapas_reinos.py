@@ -688,7 +688,7 @@ def gerar(tema, cfg):
 
     # Fase K1: 10 totens rúnicos por capital, ao lado das trilhas (letra '@')
     from totens_mapa import colocar_totens
-    colocar_totens(G.g, 10, G.semente + 99, chao=".,", trilha="=:")
+    colocar_totens(G.g, 5, G.semente + 99, chao=".,", trilha="=:", dist_min=16)
     # M2: rotinas (2 a 4 paradas, ida e volta, com pausas): casa → praça → trabalho
     passeios = []
     praca_pts = [(34, 19), (37, 19), (34, 24), (37, 24), (32, 15), (39, 15)]

@@ -41,7 +41,7 @@ func _mapas() -> void:
 	for id in ["reino_inicial", "reino_fogo", "reino_agua", "reino_floresta", "reino_neve", "reino_pantano", "reino_vento", "reino_pedra"]:
 		var m := Mapa.carregar(id)
 		var tot := m.encontrar("@")
-		_checar(tot.size() >= 8 and tot.size() <= 12, "%s tem 8 a 12 totens (%d)" % [id, tot.size()])
+		_checar(tot.size() >= 4 and tot.size() <= 6, "%s tem 4 a 6 totens (%d)" % [id, tot.size()])
 		_checar(not m.passavel(tot[0]), "%s: totem bloqueia a passagem" % id)
 		# BFS a partir da chegada
 		var ini := m.chegada if m.chegada != Vector2i(-1, -1) else m.encontrar("S")[0]
