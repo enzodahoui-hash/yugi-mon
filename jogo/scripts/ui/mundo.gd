@@ -729,6 +729,8 @@ func _montar() -> void:
 	# 5 botões: Time e Mochila diretos; Criaturas, Mago e Menu abrem um menu pequeno (as teclas seguem valendo)
 	hb.add_child(Tema.botao_dock("⚔", "Time", "T", abrir_time))
 	hb.add_child(Tema.botao_dock("bau_madeira", "Mochila", "B", abrir_mochila))
+	btn_casa = Tema.botao_dock("ramo_casa", "Casa", "L", ir_para_casa)
+	hb.add_child(btn_casa)
 	hb.add_child(_botao_grupo("trevo_dourado", "Criaturas", func(): return [
 		["selo_ouro", "Estábulo", "I", "Todas as criaturas guardadas", abrir_estabulo],
 		["trevo_dourado", "Coleção", "C", "Álbum das espécies e prêmios", abrir_colecao],
@@ -1251,7 +1253,7 @@ func _tentar_passo(c: Vector2i) -> void:
 	pos = c
 	_passos += 1
 	Companheiro.ao_andar(jogador, _passos)
-	for ch in Ovos.andar(jogador, 1.0, rng):  # ovos chocam com a distância andada
+	for ch in Ovos.andar(jogador, Lar.mult(jogador, "ovos"), rng):  # ovos chocam com a distância andada
 		var mo: Mistico = ch.mistico
 		_toast("O %s chocou: %s%s! +%d fragmentos." % [Ovos.info(String(ch.raridade)).nome, mo.nome, " ★" if mo.cintilante else "", int(ch.fragmentos)], Tema.OURO)
 		_recompensa_criatura(mo, "Chocou: %s!" % mo.nome, "+%d fragmentos" % int(ch.fragmentos))
@@ -1364,6 +1366,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				abrir_bestiario()
 			KEY_U:
 				abrir_ovos()
+			KEY_L:
+				ir_para_casa()
 			KEY_B:
 				abrir_mochila()
 			KEY_C:
@@ -1600,6 +1604,7 @@ func _aplicar_batida(p: PedraMineracao, cel: Vector2i, visual := true) -> bool:
 		r.aco = int(r.aco) * 2
 		if visual:
 			_toast("Veio Duplo! Aço em dobro.", Tema.OURO)
+	r.aco = roundi(int(r.aco) * Lar.mult(jogador, "aco"))  # pet de fogo/pedra/metal em casa
 	jogador.inventario.aco_negro += int(r.aco)
 	jogador.diario.aco_total += int(r.aco)
 	jogador.diario.batidas_mineracao += 1
@@ -2792,11 +2797,138 @@ func _abrir_grupo(botao: Button, itens: Array) -> void:
 	p.position = Vector2(clampf(botao.global_position.x, 8, 1280 - 320), botao.global_position.y - alto - 6)
 
 
-func abrir_oficina() -> void:
+# ================================================================ ir para casa
+
+var btn_casa: Button  # testes
+var ultimo_aviso_casa := ""  # testes
+
+
+## Botão Casa [L]: leva para a casa num piscar de runas. Em casa, volta para onde estava.
+## Só com a Cabana (a casa de graça), mostra onde conseguir uma casa maior: Mural da Oficina, ramo Casa.
+func ir_para_casa() -> void:
+	if bloqueado:
+		return
+	if vigilia:
+		_toast("Pare a Vigília antes de ir para casa [N].", Tema.TEXTO_SUAVE)
+		return
+	if Casa.eh_casa(mapa.id):
+		var a: Dictionary = jogador.mundo.get("antes_casa", {})
+		if a.is_empty():
+			_toast("Você já está em casa.", Tema.TEXTO_SUAVE)
+			return
+		_teleporte(String(a.mapa), Vector2i(int(a.x), int(a.y)), "Voltando para %s…" % _nome_do_mapa(String(a.mapa)))
+		return
+	if Casa.nivel(jogador) <= 1:
+		_janela_casa_cabana()
+		return
+	_ir_casa_agora()
+
+
+func _ir_casa_agora() -> void:
+	jogador.mundo["antes_casa"] = {"mapa": mapa.id, "x": pos.x, "y": pos.y}
+	var n := String(Casa.info_nivel(Casa.nivel(jogador)).get("nome", "Casa"))
+	ultimo_aviso_casa = "casa"
+	_teleporte(Casa.mapa_do_nivel(jogador), Vector2i(-1, -1), "Indo para a sua %s…" % n)
+
+
+## Só com a Cabana: explica onde conseguir a casa e deixa ir para a Cabana mesmo assim.
+func _janela_casa_cabana() -> void:
+	ultimo_aviso_casa = "oficina"
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var fundo := ColorRect.new()
+	fundo.color = Color(0, 0, 0, 0.6)
+	fundo.size = Vector2(1280, 720)
+	raiz.add_child(fundo)
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 16, Tema.OURO, 2))
+	p.position = Vector2(360, 170)
+	p.custom_minimum_size = Vector2(560, 0)
+	raiz.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 10)
+	p.add_child(v)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 12)
+	h.add_child(Tema.icone_item("ramo_casa", 64))
+	h.add_child(Tema.label("Sua casa", 28, Tema.OURO, true))
+	v.add_child(h)
+	var prox := Casa.info_nivel(2)
+	var txt := Tema.label("Por enquanto você tem só a Cabana, a casinha de aprendiz.\n\nPara ter uma casa de verdade (%s e as próximas), abra o Mural da Oficina [O], ramo Casa: lá você desbloqueia e amplia com Aço Negro (a %s pede o nível %d de mago e %d Aço Negro)." % [
+		String(prox.get("nome", "Casinha")), String(prox.get("nome", "Casinha")), int(prox.get("nivel_mago", 10)), int(prox.get("custo", 1500))], 17, Tema.TEXTO)
+	txt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	txt.custom_minimum_size = Vector2(520, 0)
+	v.add_child(txt)
+	v.add_child(Tema.botao("Abrir o Mural da Oficina (ramo Casa)", func():
+		_fechar_modal(raiz)
+		abrir_oficina("casa_%d" % (Casa.nivel(jogador) + 1)), true))
+	v.add_child(Tema.botao("Ir para a Cabana mesmo assim", func():
+		_fechar_modal(raiz)
+		_ir_casa_agora()))
+	_abrir_modal(raiz)
+
+
+func _nome_do_mapa(id: String) -> String:
+	if id == "reino_inicial":
+		return "o Reino de Ozne"
+	if id.begins_with("reino_"):
+		return "o reino " + id.trim_prefix("reino_").capitalize()
+	return "onde você estava"
+
+
+## Teleporte curto com um círculo de runas (sem a vista do reino da viagem longa).
+func _teleporte(id: String, onde: Vector2i, texto: String) -> void:
+	bloqueado = true
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
+	var tela := Control.new()
+	tela.set_anchors_preset(Control.PRESET_FULL_RECT)
+	tela.mouse_filter = Control.MOUSE_FILTER_STOP
+	tela.modulate.a = 0.0
+	camada_modal.add_child(tela)
+	var t0 := Time.get_ticks_msec()
+	tela.draw.connect(func():
+		var t := (Time.get_ticks_msec() - t0) / 1000.0
+		tela.draw_rect(Rect2(0, 0, 1280, 720), Color(0.05, 0.03, 0.12, 0.96))
+		var c := Vector2(640, 330)
+		for i in 3:
+			var r := 90.0 + i * 46.0
+			tela.draw_arc(c, r, t * (1.6 - i * 0.5), t * (1.6 - i * 0.5) + TAU * 0.8, 64, Color(Tema.OURO, 0.75 - i * 0.18), 3.0)
+		for i in 12:
+			var a := t * 0.9 + TAU * i / 12.0
+			tela.draw_circle(c + Vector2.from_angle(a) * 160.0, 4.0, Color("#b58cff")))
+	var lbl := Tema.label(texto, 24, Tema.OURO, true)
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.size = Vector2(1280, 40)
+	lbl.position = Vector2(0, 520)
+	tela.add_child(lbl)
+	var giro := create_tween().set_loops(40)
+	giro.tween_callback(tela.queue_redraw).set_delay(0.03)
+	var tw := create_tween()
+	tw.tween_property(tela, "modulate:a", 1.0, 0.35)
+	tw.tween_interval(0.35)
+	tw.tween_callback(func():
+		if Casa.eh_casa(id) or not Casa.eh_casa(mapa.id):
+			pass
+		else:
+			jogador.mundo.erase("antes_casa")  # voltou: o próximo [L] leva para casa de novo
+		_entrar_mapa(id, onde, onde == Vector2i(-1, -1))
+		salvar())
+	tw.tween_property(tela, "modulate:a", 0.0, 0.45)
+	tw.tween_callback(func():
+		giro.kill()
+		tela.queue_free()
+		camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bloqueado = false
+		_atualizar_hud())
+
+
+func abrir_oficina(foco := "") -> void:
 	if bloqueado:
 		return
 	var t := TelaOficina.new()
 	t.jogador = jogador
+	if foco != "":
+		t.sel = foco  # já abre com a ficha deste nó (ex.: a próxima casa)
 	t.mudou.connect(func():
 		_aplicar_espiritos()
 		_autosalvar())
@@ -3434,6 +3566,8 @@ func _desenhar_mundo() -> void:
 		lista.append({"y": (tt.y + 1) * T - 2.0, "tipo": "totem", "cel": tt})
 	if casa_ui and casa_ui.comp_pos.x >= 0:
 		lista.append({"y": (casa_ui.comp_pos.y + 1) * T - 1.5, "tipo": "comp_casa"})
+	if casa_ui and casa_ui.pet_pos.x >= 0:
+		lista.append({"y": (casa_ui.pet_pos.y + 1) * T - 1.4, "tipo": "pet_casa"})
 	lista.sort_custom(func(a, b): return a.y < b.y)
 	for o in lista:
 		match o.tipo:
@@ -3441,6 +3575,8 @@ func _desenhar_mundo() -> void:
 				_desenhar_jogador(c)
 			"comp_casa":
 				casa_ui.desenhar_companheiro(c)
+			"pet_casa":
+				casa_ui.desenhar_pet(c)
 			"N":
 				var n: Dictionary = mapa.npcs.get(_k(o.cel), {})
 				_desenhar_pessoa(c, String(n.get("sprite", "aldeao_0")), Vector2(o.cel), _olhar_npc(o.cel, int(n.get("olha", -1))), 0, false,

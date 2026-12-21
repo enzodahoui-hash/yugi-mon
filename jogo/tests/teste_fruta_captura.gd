@@ -81,6 +81,28 @@ func _initialize() -> void:
 	await _print("captura_janela_escolha")
 	cena.queue_free()
 	await process_frame
+
+	# 5) sair já na pergunta da fruta: deixa ir, sem gastar fruta nem selo
+	Config.definir_captura_automatica(true)
+	var j5 := Jogador.novo("T", "fogo", rng)
+	j5.inventario.adicionar("pitanga_dourada", 1)
+	var selos5 := j5.inventario.quantidade("selo_cobre")
+	await _batalha(j5, rng)
+	cena._mostrar_captura()
+	await process_frame
+	var sair: Button = null
+	for b in cena.sobreposicao.find_children("*", "Button", true, false):
+		if String(b.text).contains("Sair da batalha"):
+			sair = b
+	assert(sair != null, "a pergunta da fruta tem o botão de sair")
+	await _print("captura_sair_fruta")
+	sair.pressed.emit()
+	await process_frame
+	assert(cena.batalha.estado == Batalha.Estado.FUGIU, "saiu da captura")
+	assert(j5.inventario.quantidade("pitanga_dourada") == 1 and j5.inventario.quantidade("selo_cobre") == selos5, "sair não gasta nada")
+	cena.queue_free()
+	await process_frame
+	Config.definir_captura_automatica(false)
 	print("FRUTA CAPTURA OK")
 	quit()
 

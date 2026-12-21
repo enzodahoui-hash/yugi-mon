@@ -373,10 +373,9 @@
      "aco": 4000,
      "essencia": 250,
      "nivel": 12,
-     "efeito": "O Místico companheiro passa a andar pela casa.",
+     "efeito": "O Pet da Casa dá ×1,5 de bônus e o companheiro anda pela casa.",
      "icone": "cama_pet",
-     "valores": {},
-     "em_breve": true
+     "valores": {}
     },
     {
      "id": "casa_3",

@@ -134,6 +134,17 @@ static func botao(t: String, acao: Callable, destaque := false) -> Button:
 	return b
 
 
+## Botão vermelho de saída (sair da batalha, deixar a criatura ir): sempre fácil de achar.
+static func botao_sair(t: String, acao: Callable) -> Button:
+	var b := botao(t, acao)
+	b.add_theme_stylebox_override("normal", caixa(Color("#7a2633"), 12, Color("#d9616f"), 2))
+	b.add_theme_stylebox_override("hover", caixa(Color("#963041"), 12, Color("#ffb0b8"), 2))
+	b.add_theme_stylebox_override("pressed", caixa(Color("#5e1c27"), 12, Color("#d9616f"), 2))
+	b.add_theme_color_override("font_color", Color("#ffe6e9"))
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	return b
+
+
 ## Botão da barra do HUD: ícone grande, nome embaixo e a tecla num selinho no canto.
 ## icone é o id de uma arte de jogo/arte/itens/ ou um símbolo de texto (ex.: "⚙").
 static func botao_dock(icone: String, texto: String, tecla: String, acao: Callable) -> Button:

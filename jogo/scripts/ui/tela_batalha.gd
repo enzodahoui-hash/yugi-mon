@@ -350,8 +350,11 @@ func _montar_batalha() -> void:
 	btn_descartar = Tema.botao("Descartar", func(): _agir(func(): batalha.descartar_carta()))
 	vb.add_child(btn_descartar)
 	if not guiada:  # na primeira batalha (guiada) não dá para fugir
-		btn_fugir = Tema.botao("Fugir", func():
-			if batalha and batalha.fugir():
+		btn_fugir = Tema.botao_sair("Fugir", func():
+			if batalha and batalha.estado == Batalha.Estado.CAPTURA:  # na captura: deixa ir e sai
+				batalha.desistir_captura()
+				_mostrar_fim()
+			elif batalha and batalha.fugir():
 				_verificar_fim())
 		btn_fugir.custom_minimum_size = Vector2(120, 40)
 		btn_fugir.position = Vector2(1146, 506)
@@ -1596,6 +1599,7 @@ func _perguntar_fruta() -> void:
 		batalha.fruta_captura = ""
 		_mostrar_captura()))
 	btn_fruta_sem = v.get_child(v.get_child_count() - 1)
+	v.add_child(Tema.botao_sair("✕  Sair da batalha (deixar ir)", func(): batalha.desistir_captura(); _mostrar_fim()))
 
 
 func _captura_arremesso() -> void:
@@ -1680,7 +1684,7 @@ func _janela_captura() -> void:
 		icone.modulate.a = 0.45 if qtd <= 0 else 1.0
 		linha.add_child(b)
 		v.add_child(linha)
-	v.add_child(Tema.botao("Desistir (deixar ir)", func(): batalha.desistir_captura(); _mostrar_fim()))
+	v.add_child(Tema.botao_sair("✕  Sair da batalha (deixar ir)", func(): batalha.desistir_captura(); _mostrar_fim()))
 	if not tem_selo:
 		v.add_child(Tema.label("Você não tem selos!", 15, Tema.RUIM))
 

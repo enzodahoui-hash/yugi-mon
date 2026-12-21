@@ -262,10 +262,10 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 					resumo.texto.append("%s ganhou 1 Marca de Batalha (%d / %d)" % [m.nome_exibido(), m.marcas_batalha, Progressao.marcas_para_subir(m)])
 				if subiu > 0:
 					resumo.texto.append("%s subiu para o nível %d!" % [m.nome_exibido(), m.nivel])
-		var po := 60 + ini.nivel * 5
+		var po := roundi((60 + ini.nivel * 5) * Lar.mult(j, "po"))  # pet de floresta/pântano em casa
 		j.inventario.adicionar("po_arcano", po)
 		j.inventario.adicionar(Progressao.chave_fragmento(ini.especie_id), 1)
-		var aco := 5 + ini.nivel
+		var aco := roundi((5 + ini.nivel) * Lar.mult(j, "aco"))
 		j.inventario.aco_negro += aco
 		j.diario.aco_total += aco
 		resumo.texto.append("+%d XP para o time, +%d Pó Arcano, +%d Aço Negro" % [xp, po, aco])

@@ -5,7 +5,23 @@ extends RefCounted
 ## dele (M7) e os móveis de luxo. As regras ficam em core/casa.gd e core/companheiro.gd.
 
 var m  # o mundo (scripts/ui/mundo.gd)
-var painel: HBoxContainer
+var painel: PanelContainer  # o Painel do Lar (canto esquerdo, só dentro de casa)
+var _painel_v: VBoxContainer
+var _luz: ColorRect  # tom do clima da casa (multiplica o mapa)
+var _luz_jogador: TextureRect  # luz em volta do mago na Noite e nas Velas
+var _editor_topo: PanelContainer
+var _lbl_aconchego: Label
+var _t_aconchego := 0.0
+# pet da casa andando
+var pet_pos := Vector2(-1, -1)
+var pet_caminho: Array[Vector2i] = []
+var pet_tempo := 0.0
+var pet_balao := ""
+var pet_balao_t := 0.0
+var pet_olha := 1.0
+var pet_dorme := false
+var _pet_tex: Texture2D
+var _pet_uid := ""
 var decorando := false
 var sel := -1             # índice do móvel selecionado em casa.moveis
 var novo := ""            # id do móvel do inventário que está sendo posto
@@ -32,18 +48,49 @@ func _init(mundo) -> void:
 
 
 func montar() -> void:
-	painel = HBoxContainer.new()
-	painel.position = Vector2(14, 108)
-	painel.add_theme_constant_override("separation", 6)
+	painel = PanelContainer.new()
+	painel.position = Vector2(12, 104)
+	painel.custom_minimum_size = Vector2(262, 0)
+	painel.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.93), 14, Color("#c9a24a"), 2, 12))
 	painel.visible = false
 	_por_baixo_dos_modais(painel)
-	painel.add_child(Tema.botao("Decorar [F]", alternar_decorar))
-	painel.add_child(Tema.botao("Armazém", abrir_armazem))
-	painel.add_child(Tema.botao("Casa", abrir_ampliar))
-	painel.add_child(Tema.botao("Companheiro", abrir_companheiro))
+	_painel_v = VBoxContainer.new()
+	_painel_v.add_theme_constant_override("separation", 6)
+	painel.add_child(_painel_v)
+	# clima da casa: um tom que multiplica o mapa, por cima dele e por baixo do HUD
+	_luz = ColorRect.new()
+	_luz.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_luz.size = Vector2(1280, 720)
+	var mat := CanvasItemMaterial.new()
+	mat.blend_mode = CanvasItemMaterial.BLEND_MODE_MUL
+	_luz.material = mat
+	_luz.visible = false
+	_luz_jogador = TextureRect.new()
+	_luz_jogador.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var g := GradientTexture2D.new()
+	g.fill = GradientTexture2D.FILL_RADIAL
+	g.fill_from = Vector2(0.5, 0.5)
+	g.fill_to = Vector2(1.0, 0.5)
+	g.width = 256
+	g.height = 256
+	var gr := Gradient.new()
+	gr.set_color(0, Color(1.0, 0.8, 0.5, 0.42))
+	gr.set_color(1, Color(1.0, 0.8, 0.5, 0.0))
+	g.gradient = gr
+	_luz_jogador.texture = g
+	_luz_jogador.size = Vector2(420, 420)
+	var mat2 := CanvasItemMaterial.new()
+	mat2.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	_luz_jogador.material = mat2
+	_luz_jogador.visible = false
+	if m.mundo_cv:
+		m.add_child(_luz)
+		m.move_child(_luz, m.mundo_cv.get_index() + 1)
+		m.add_child(_luz_jogador)
+		m.move_child(_luz_jogador, _luz.get_index() + 1)
 	_aviso = Tema.label("", 15, Tema.OURO, true)
-	_aviso.position = Vector2(400, 66)
-	_aviso.size = Vector2(480, 24)
+	_aviso.position = Vector2(560, 118)  # logo abaixo da faixa do Editor
+	_aviso.size = Vector2(700, 24)
 	_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_aviso.visible = false
 	_por_baixo_dos_modais(_aviso)
@@ -66,10 +113,18 @@ func ao_entrar() -> void:
 		painel.visible = na_casa()
 	sair_decorar()
 	comp_pos = Vector2(-1, -1)
+	pet_pos = Vector2(-1, -1)
+	aplicar_clima()
 	if not na_casa():
 		return
+	atualizar_painel()
 	var j: Jogador = m.jogador
 	var agora := int(Time.get_unix_time_from_system())
+	var pr := Lar.presente(j, agora, m.rng)  # o pet traz um presente por dia
+	if not pr.is_empty():
+		m._recompensa(String(pr.item), "Presente do pet!", String(pr.texto), Color("#ff9ec7"))
+		pet_balao = "♥"
+		pet_balao_t = 4.0
 	if Casa.tem_bonus(j, "fonte_mana"):
 		j.curar_time()
 		m._toast("A Fonte de Mana curou o seu time.", Tema.BOM)
@@ -236,18 +291,32 @@ func alternar_decorar() -> void:
 		decorando = true
 		sel = -1
 		novo = ""
+		painel.visible = false
 		_montar_barra()
+		_montar_editor_topo()
+		if m.hud_missao:
+			m.hud_missao.get_parent().visible = false  # Editor limpo: só a casa
 		_aviso.visible = true
-		_avisar("Clique num móvel para pegar; clique no chão para soltar. R gira · Del guarda · Esc sai")
+		_avisar("Escolha um móvel para mexer.", Tema.TEXTO_SUAVE)
 
 
 func sair_decorar() -> void:
+	var estava := decorando
 	decorando = false
 	sel = -1
 	novo = ""
 	if _barra:
 		_barra.queue_free()
 		_barra = null
+	if _editor_topo:
+		_editor_topo.queue_free()
+		_editor_topo = null
+	if estava and m.hud_missao:
+		m.hud_missao.get_parent().visible = true
+	if painel and na_casa():
+		painel.visible = true
+		if estava:
+			atualizar_painel()
 	if _aviso:
 		_aviso.visible = false
 	if m.mundo_cv:
@@ -269,6 +338,9 @@ func _montar_barra() -> void:
 	v.add_theme_constant_override("separation", 4)
 	_barra.add_child(v)
 	v.add_child(Tema.label("Móveis guardados", 18, Tema.OURO, true))
+	_lbl_aconchego = Tema.label("", 13, Color("#ffd98a"))
+	v.add_child(_lbl_aconchego)
+	_atualizar_lbl_aconchego()
 	var info := Casa.info_nivel(Casa.nivel(m.jogador))
 	v.add_child(Tema.label("Colocados: %d/%d · Baús: %d/%d" % [Casa.total_colocados(m.jogador), int(info.get("moveis", 0)),
 		Casa.baus_colocados(m.jogador), int(info.get("baus", 0))], 13, Tema.TEXTO_SUAVE))
@@ -285,7 +357,7 @@ func _montar_barra() -> void:
 	_lista_inv = VBoxContainer.new()
 	_lista_inv.custom_minimum_size = Vector2(276, 0)
 	sc.add_child(_lista_inv)
-	v.add_child(Tema.botao("Sair do Decorar [F]", sair_decorar))
+	v.add_child(Tema.botao("Sair do Editor [F]", sair_decorar))
 	_atualizar_inv()
 
 
@@ -325,6 +397,17 @@ func entrada(ev: InputEvent) -> bool:
 		if ev is InputEventKey and ev.pressed and not ev.echo and ev.physical_keycode == KEY_F and na_casa() and not m.bloqueado:
 			alternar_decorar()
 			return true
+		# carinho no pet: E perto dele, ou clique nele
+		if na_casa() and pet_pos.x >= 0 and not m.bloqueado:
+			var perto: bool = Vector2(m.pos).distance_to(pet_pos) < 1.6
+			if ev is InputEventKey and ev.pressed and not ev.echo and ev.physical_keycode in [KEY_E, KEY_SPACE] and perto:
+				carinho_no_pet()
+				return true
+			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+				var c := Vector2((ev.position + Vector2(m.camera)) / float(m.T)) - Vector2(0.5, 0.5)
+				if c.distance_to(pet_pos) < 0.9:
+					carinho_no_pet()
+					return true
 		return false
 	if ev is InputEventMouseMotion:
 		cursor = Vector2i(((ev.position + m.camera) / m.T).floor())
@@ -904,6 +987,13 @@ func abrir_diario_companheiro() -> void:
 func atualizar_companheiro(dt: float) -> void:
 	if not na_casa():
 		return
+	_atualizar_luz_jogador()
+	_atualizar_pet(dt)
+	if decorando:
+		_t_aconchego -= dt
+		if _t_aconchego <= 0.0:
+			_t_aconchego = 0.5
+			_atualizar_lbl_aconchego()
 	var mi := Companheiro.atual(m.jogador)
 	if mi == null:
 		comp_pos = Vector2(-1, -1)
@@ -1019,3 +1109,388 @@ func desenhar_companheiro(c: Control) -> void:
 		var p: Vector2 = base + Vector2(14, -tam.y - 14 + sin(m._t * 3.0) * 2)
 		c.draw_circle(p, 13, Color(1, 1, 1, 0.92))
 		c.draw_string(m.get_theme_default_font(), p + Vector2(-9, 5), comp_balao, HORIZONTAL_ALIGNMENT_CENTER, 18, 13, Color(0.2, 0.1, 0.3))
+
+
+# ================================================================ Painel do Lar
+
+## Monta o Painel do Lar: nome e nível da casa, Aconchego, o pet e os botões com ícone.
+func atualizar_painel() -> void:
+	if _painel_v == null:
+		return
+	for c in _painel_v.get_children():
+		c.queue_free()
+	var j: Jogador = m.jogador
+	var inf := Casa.info_nivel(Casa.nivel(j))
+	var topo := HBoxContainer.new()
+	topo.add_theme_constant_override("separation", 10)
+	topo.add_child(Tema.icone_item("ramo_casa", 44))
+	var tv := VBoxContainer.new()
+	tv.add_theme_constant_override("separation", 0)
+	tv.add_child(Tema.label(String(inf.get("nome", "Casa")), 21, Tema.OURO, true))
+	tv.add_child(Tema.label("Casa nível %d de 5" % Casa.nivel(j), 13, Tema.TEXTO_SUAVE))
+	topo.add_child(tv)
+	_painel_v.add_child(topo)
+	# Aconchego
+	var pts := Lar.aconchego(j)
+	var n := Lar.nivel_aconchego(j)
+	var prox := Lar.proximo_aconchego(j)
+	_painel_v.add_child(Tema.label("Aconchego: %s  ·  %d%s" % [Lar.nome_aconchego(n), pts, (" / %d" % prox) if prox > 0 else ""], 14, Color("#ffd98a")))
+	var barra := ProgressBar.new()
+	barra.show_percentage = false
+	barra.custom_minimum_size = Vector2(236, 8)
+	var ini := int(Lar.cfg().aconchego.niveis[n][0])
+	barra.max_value = maxf(1.0, float(prox - ini)) if prox > 0 else 1.0
+	barra.value = float(pts - ini) if prox > 0 else 1.0
+	barra.add_theme_stylebox_override("fill", Tema.caixa(Color("#ffb347"), 4))
+	barra.add_theme_stylebox_override("background", Tema.caixa(Color(0, 0, 0, 0.4), 4))
+	_painel_v.add_child(barra)
+	# pet
+	var p := Lar.pet(j)
+	var hp := HBoxContainer.new()
+	hp.add_theme_constant_override("separation", 8)
+	if p:
+		var tr := TextureRect.new()
+		tr.texture = _tex_criatura(p.especie_id)
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.custom_minimum_size = Vector2(40, 40)
+		hp.add_child(tr)
+	var pv := VBoxContainer.new()
+	pv.add_theme_constant_override("separation", 0)
+	pv.add_child(Tema.label(("Pet: %s  %s" % [p.nome_exibido(), "♥".repeat(mini(5, (Lar.afeto(j) + 1) / 2))]) if p else "Sem pet", 14, Tema.TEXTO, true))
+	var lb := Tema.label(Lar.texto_bonus(j), 12, Tema.BOM if p else Tema.TEXTO_SUAVE)
+	lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lb.custom_minimum_size = Vector2(190 if p else 236, 0)
+	pv.add_child(lb)
+	hp.add_child(pv)
+	_painel_v.add_child(hp)
+	# botões com ícone, 2 por linha
+	var g := GridContainer.new()
+	g.columns = 2
+	g.add_theme_constant_override("h_separation", 6)
+	g.add_theme_constant_override("v_separation", 6)
+	for b in [["movel_editor", "Editor [F]", alternar_decorar], ["bau_madeira", "Armazém", abrir_armazem],
+			["cama_pet", "Pet da Casa", abrir_pet], ["ramo_casa", "Ampliar", abrir_ampliar],
+			["trevo_dourado", "Companheiro", abrir_companheiro], ["clima_casa", "Clima", _ciclar_clima]]:
+		g.add_child(_botao_icone(b[0], b[1], b[2]))
+	_painel_v.add_child(g)
+	var sair := Tema.botao("Sair de casa  [L]", func(): m.ir_para_casa())
+	sair.custom_minimum_size = Vector2(236, 36)
+	sair.add_theme_font_size_override("font_size", 14)
+	_painel_v.add_child(sair)
+
+
+func _botao_icone(icone: String, texto: String, f: Callable) -> Button:
+	var b := Tema.botao(texto, f)
+	b.custom_minimum_size = Vector2(115, 40)
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.add_theme_font_size_override("font_size", 14)
+	var p := "res://arte/itens/%s.png" % icone
+	if ResourceLoader.exists(p):
+		b.icon = load(p)
+		b.expand_icon = false
+		b.add_theme_constant_override("icon_max_width", 24)
+	else:
+		b.text = {"movel_editor": "✎ ", "clima_casa": "☀ "}.get(icone, "") + texto
+	return b
+
+
+# ================================================================ clima da casa
+
+func aplicar_clima() -> void:
+	if _luz == null:
+		return
+	var em_casa := na_casa()
+	var c := Lar.clima(m.jogador)
+	_luz.visible = em_casa and c != "natural"
+	_luz.color = Lar.cor_clima(m.jogador)
+	_luz_jogador.visible = em_casa and c in ["noite", "velas"]
+	_luz_jogador.modulate = Color("#9fb4ff") if c == "noite" else Color.WHITE
+
+
+func _ciclar_clima() -> void:
+	var ids: Array = Lar.cfg().climas.keys()
+	var i := ids.find(Lar.clima(m.jogador))
+	Lar.definir_clima(m.jogador, String(ids[(i + 1) % ids.size()]))
+	aplicar_clima()
+	m._toast("Clima da casa: %s" % String(Lar.cfg().climas[Lar.clima(m.jogador)].nome), Tema.OURO)
+	m._autosalvar()
+
+
+func _atualizar_luz_jogador() -> void:
+	if _luz_jogador and _luz_jogador.visible:
+		var centro: Vector2 = Vector2(m.pos) * m.T + Vector2(m.T, m.T) * 0.5 - m.camera
+		_luz_jogador.position = centro - _luz_jogador.size * 0.5 + Vector2(sin(m._t * 7.0), cos(m._t * 5.0)) * 2.0
+
+
+func _atualizar_lbl_aconchego() -> void:
+	if _lbl_aconchego:
+		var j: Jogador = m.jogador
+		var prox := Lar.proximo_aconchego(j)
+		_lbl_aconchego.text = "Aconchego %d · %s%s" % [Lar.aconchego(j), Lar.nome_aconchego(Lar.nivel_aconchego(j)),
+			("  (próximo: %d)" % prox) if prox > 0 else ""]
+
+
+## Faixa do Editor no topo: o que cada tecla faz e o clima.
+func _montar_editor_topo() -> void:
+	_editor_topo = PanelContainer.new()
+	_editor_topo.position = Vector2(560, 14)  # no lugar do pergaminho da missão, escondido no Editor
+	_editor_topo.custom_minimum_size = Vector2(700, 0)
+	_editor_topo.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.94), 12, Color("#b58cff"), 2, 8))
+	_por_baixo_dos_modais(_editor_topo)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 4)
+	_editor_topo.add_child(v)
+	var t := Tema.label("✎  EDITOR DA CASA", 18, Color("#d7c2ff"), true)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(t)
+	var dica := Tema.label("Clique: pegar / soltar  ·  R: girar  ·  Del: guardar  ·  F ou Esc: sair", 12, Tema.TEXTO_SUAVE)
+	dica.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(dica)
+	var h := HBoxContainer.new()
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_theme_constant_override("separation", 6)
+	h.add_child(Tema.label("Clima:", 13, Tema.TEXTO))
+	for id in Lar.cfg().climas:
+		var cid := String(id)
+		var b := Tema.botao(String(Lar.cfg().climas[cid].get("curto", Lar.cfg().climas[cid].nome)), func():
+			Lar.definir_clima(m.jogador, cid)
+			aplicar_clima()
+			m._autosalvar()
+			_editor_topo.queue_free()
+			_montar_editor_topo())
+		b.custom_minimum_size = Vector2(0, 28)
+		b.add_theme_font_size_override("font_size", 11)
+		b.toggle_mode = true
+		b.button_pressed = Lar.clima(m.jogador) == cid
+		h.add_child(b)
+	v.add_child(h)
+
+
+# ================================================================ pet da casa
+
+func carinho_no_pet() -> void:
+	var t := Lar.carinho(m.jogador, int(Time.get_unix_time_from_system()))
+	if t == "":
+		return
+	pet_balao = "♥"
+	pet_balao_t = 3.0
+	pet_caminho.clear()
+	pet_tempo = 3.0
+	m._toast(t, Color("#ff9ec7"))
+	atualizar_painel()
+	m._autosalvar()
+
+
+func _atualizar_pet(dt: float) -> void:
+	var p := Lar.pet(m.jogador)
+	if p == null:
+		pet_pos = Vector2(-1, -1)
+		return
+	if _pet_uid != p.uid or _pet_tex == null:
+		_pet_uid = p.uid
+		_pet_tex = _tex_criatura(p.especie_id)
+		pet_pos = Vector2(-1, -1)
+	if pet_pos.x < 0:
+		var ch: Vector2i = m.mapa.chegada if m.mapa.chegada != Vector2i(-1, -1) else m.pos
+		pet_pos = Vector2(_livre_perto(ch + Vector2i(-2, -2)))
+		pet_tempo = 1.5
+	pet_balao_t -= dt
+	if pet_balao_t <= 0.0 and pet_balao == "♥":
+		pet_balao = ""
+	if not pet_caminho.is_empty():
+		var alvo := Vector2(pet_caminho[0])
+		var dirv := alvo - pet_pos
+		var passo := dt * 2.8
+		if dirv.length() <= passo:
+			pet_pos = alvo
+			pet_caminho.remove_at(0)
+		else:
+			pet_pos += dirv.normalized() * passo
+			if absf(dirv.x) > 0.01:
+				pet_olha = signf(dirv.x)
+		return
+	pet_tempo -= dt
+	if pet_tempo > 0.0:
+		return
+	# próximo passeio: às vezes vem até o mago, às vezes dorme, às vezes passeia
+	var r: float = m.rng.randf()
+	pet_dorme = false
+	var alvo_c := Vector2i(-1, -1)
+	if r < 0.35:
+		alvo_c = m.pos + Vector2i(-1 if m.rng.randf() < 0.5 else 1, 0)
+		pet_tempo = 4.0
+		if Lar.pode_carinho(m.jogador, int(Time.get_unix_time_from_system())):
+			pet_balao = "?"  # quer carinho
+	elif r < 0.5:
+		pet_dorme = true
+		pet_tempo = m.rng.randf_range(8.0, 14.0)
+		pet_balao = "Zz"
+		return
+	else:
+		alvo_c = Vector2i(m.rng.randi_range(1, m.mapa.largura - 2), m.rng.randi_range(3, m.mapa.altura - 2))
+		pet_tempo = m.rng.randf_range(3.0, 7.0)
+		if pet_balao != "?":
+			pet_balao = ""
+	alvo_c = _livre_perto(alvo_c)
+	var de := Vector2i(pet_pos.round())
+	pet_caminho = m.mapa.caminho(de, alvo_c) if alvo_c != de else []
+
+
+func desenhar_pet(c: Control) -> void:
+	if pet_pos.x < 0 or _pet_tex == null or not na_casa():
+		return
+	var T: float = m.T
+	var andando := not pet_caminho.is_empty()
+	var pulo: float = absf(sin(m._t * 10.0)) * 6.0 if andando else (0.0 if pet_dorme else sin(m._t * 2.4) * 1.5)
+	var tam := Vector2(38, 38) * (Vector2(1.1, 0.85) if pet_dorme else Vector2.ONE)
+	var base: Vector2 = pet_pos * T + Vector2(T / 2.0, T * 0.92) - m.camera
+	c.draw_circle(base + Vector2(0, -2), 13, Color(0, 0, 0, 0.25))
+	var r := Rect2(base - Vector2(tam.x / 2.0, tam.y + pulo), tam)
+	if pet_olha < 0:
+		r = Rect2(Vector2(r.end.x, r.position.y), Vector2(-r.size.x, r.size.y))
+	c.draw_texture_rect(_pet_tex, r, false)
+	if pet_balao != "" and not andando:
+		var p: Vector2 = base + Vector2(14, -tam.y - 14 + sin(m._t * 3.0) * 2)
+		var cor := Color("#ffd6e8") if pet_balao == "♥" else Color(1, 1, 1, 0.92)
+		c.draw_circle(p, 13, cor)
+		c.draw_string(m.get_theme_default_font(), p + Vector2(-9, 5), pet_balao, HORIZONTAL_ALIGNMENT_CENTER, 18, 13, Color("#c0306a") if pet_balao == "♥" else Color(0.2, 0.1, 0.3))
+
+
+## Tela do Pet da Casa: o pet atual (bônus, afeto, carinho, remover) e as criaturas fora do time para escolher.
+func abrir_pet() -> void:
+	if m.bloqueado:
+		return
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.set_meta("tela_pet", true)
+	_montar_pet(raiz)
+	m._abrir_modal(raiz)
+
+
+func _montar_pet(raiz: Control) -> void:
+	for c in raiz.get_children():
+		if not c.has_meta("fechar_modal"):
+			c.queue_free()
+	var j: Jogador = m.jogador
+	var fundo := ColorRect.new()
+	fundo.color = Color(0.04, 0.03, 0.08, 0.92)
+	fundo.size = Vector2(1280, 720)
+	raiz.add_child(fundo)
+	var titulo := Tema.label("Pet da Casa", 32, Tema.OURO, true)
+	titulo.position = Vector2(40, 22)
+	raiz.add_child(titulo)
+	var sub := Tema.label("Uma criatura fora do time mora em casa: dá bônus pelo elemento, ganha afeto com carinho (1 por dia, [E] perto dela) e traz um presente por dia.", 15, Tema.TEXTO_SUAVE)
+	sub.position = Vector2(42, 70)
+	sub.size = Vector2(1200, 24)
+	raiz.add_child(sub)
+	# ficha do pet atual
+	var ficha := PanelContainer.new()
+	ficha.position = Vector2(40, 110)
+	ficha.custom_minimum_size = Vector2(360, 520)
+	ficha.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 14, Color("#ff9ec7"), 2, 14))
+	raiz.add_child(ficha)
+	var fv := VBoxContainer.new()
+	fv.add_theme_constant_override("separation", 8)
+	ficha.add_child(fv)
+	var p := Lar.pet(j)
+	if p:
+		var a := ArteCriatura.new()
+		a.de_mistico(p)
+		a.custom_minimum_size = Vector2(330, 230)
+		fv.add_child(a)
+		fv.add_child(Tema.label(p.nome_exibido() + "   Nv %d" % p.nivel, 24, Tema.TEXTO, true))
+		var afe := Lar.afeto(j)
+		fv.add_child(Tema.label("Afeto  " + "♥".repeat(afe) + "♡".repeat(int(Lar.cfg().pet.afeto_max) - afe), 18, Color("#ff9ec7")))
+		var bl := Tema.label("Bônus: " + Lar.texto_bonus(j), 17, Tema.BOM, true)
+		bl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		bl.custom_minimum_size = Vector2(330, 0)
+		fv.add_child(bl)
+		var det := Tema.label("Cresce com a raridade, o Aconchego da casa (%s), o afeto%s." % [
+			Lar.nome_aconchego(Lar.nivel_aconchego(j)), " e a Cama do Companheiro (×1,5)" if Lar.tem_cama_pet(j) else " e a Cama do Companheiro da Oficina"], 13, Tema.TEXTO_SUAVE)
+		det.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		det.custom_minimum_size = Vector2(330, 0)
+		fv.add_child(det)
+		var agora := int(Time.get_unix_time_from_system())
+		var bc := Tema.botao("Fazer carinho ♥" if Lar.pode_carinho(j, agora) else "Carinho feito hoje ♥", func():
+			carinho_no_pet()
+			_montar_pet(raiz), true)
+		bc.disabled = not Lar.pode_carinho(j, agora)
+		fv.add_child(bc)
+		fv.add_child(Tema.botao_sair("Tirar o pet de casa", func():
+			Lar.remover_pet(j)
+			pet_pos = Vector2(-1, -1)
+			atualizar_painel()
+			m._autosalvar()
+			_montar_pet(raiz)))
+	else:
+		fv.add_child(Tema.label("Sem pet ainda", 24, Tema.TEXTO, true))
+		var e := Tema.label("Escolha ao lado. O bônus depende do elemento:\n\n• Fogo, Pedra, Metal: + Aço Negro\n• Água, Neutro: + XP das criaturas\n• Floresta, Pântano: + Pó Arcano\n• Vento, Neve: ovos chocam mais rápido\n• Elétrico: + XP do mago", 15, Tema.TEXTO_SUAVE)
+		e.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		e.custom_minimum_size = Vector2(330, 0)
+		fv.add_child(e)
+	# lista para escolher
+	var lt := Tema.label("Escolher um pet (criaturas fora do time)", 18, Tema.OURO, true)
+	lt.position = Vector2(430, 110)
+	raiz.add_child(lt)
+	var sc := ScrollContainer.new()
+	sc.position = Vector2(430, 144)
+	sc.size = Vector2(810, 500)
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	raiz.add_child(sc)
+	var g := GridContainer.new()
+	g.columns = 5
+	g.add_theme_constant_override("h_separation", 8)
+	g.add_theme_constant_override("v_separation", 8)
+	sc.add_child(g)
+	var lista: Array = j.estabulo.filter(func(x): return not x.uid in j.time_ids)
+	lista.sort_custom(func(a, b): return a.pm() > b.pm())
+	if lista.is_empty():
+		var vz := Tema.label("Todas as suas criaturas estão no time. Capture mais para ter um pet!", 15, Tema.TEXTO_SUAVE)
+		g.add_child(vz)
+	for mi in lista.slice(0, 60):
+		var cand: Mistico = mi
+		var b := Button.new()
+		b.custom_minimum_size = Vector2(152, 150)
+		b.add_theme_stylebox_override("normal", Tema.caixa(Tema.PAINEL_2 if not (p and p.uid == cand.uid) else Color("#5a2d4a"), 10, Tema.cor_elemento(String(cand.elementos[0])) if not cand.elementos.is_empty() else Tema.OURO, 2))
+		b.add_theme_stylebox_override("hover", Tema.caixa(Color("#3a2f66"), 10, Tema.OURO, 2))
+		b.pressed.connect(func():
+			var mot := Lar.escolher_pet(j, cand)
+			if mot != "":
+				m._toast(mot, Tema.RUIM)
+				return
+			pet_pos = Vector2(-1, -1)
+			atualizar_painel()
+			m._autosalvar()
+			_montar_pet(raiz))
+		var bv := VBoxContainer.new()
+		bv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bv.position = Vector2(6, 4)
+		bv.size = Vector2(140, 142)
+		bv.add_theme_constant_override("separation", 0)
+		var tr := TextureRect.new()
+		tr.texture = _tex_criatura(cand.especie_id)
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.custom_minimum_size = Vector2(140, 84)
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bv.add_child(tr)
+		var ln := Tema.label(cand.nome_exibido(), 14, Tema.TEXTO, true)
+		ln.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		ln.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bv.add_child(ln)
+		var lb2 := Tema.label("+ " + String(Lar.tipo_bonus(cand)[1]), 11, Tema.BOM)
+		lb2.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lb2.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		lb2.custom_minimum_size = Vector2(140, 0)
+		lb2.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bv.add_child(lb2)
+		b.add_child(bv)
+		g.add_child(b)
+	call_deferred("_fechar_na_frente", raiz)
+
+
+func _fechar_na_frente(raiz: Control) -> void:
+	if is_instance_valid(raiz):
+		for c in raiz.get_children():
+			if c.has_meta("fechar_modal"):
+				raiz.move_child(c, -1)

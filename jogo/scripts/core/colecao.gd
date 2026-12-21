@@ -200,14 +200,14 @@ static func mult_xp(j: Jogador) -> int:
 
 ## Dá XP ao mago já com o Chá. Retorna quantos níveis subiu.
 static func dar_xp_mago(j: Jogador, xp: int) -> int:
-	return j.dar_xp(roundi(xp * mult_xp(j) * Espiritos.mult(j, "xp")))
+	return j.dar_xp(roundi(xp * mult_xp(j) * Espiritos.mult(j, "xp") * Lar.mult(j, "xp_mago")))
 
 
 ## Dá XP a um Místico já com o Chá.
 ## Só é chamado em vitórias de batalha: aí também entra a Marca de Batalha (nível 40 a 50).
 static func dar_xp_mistico(j: Jogador, m: Mistico, xp: int) -> int:
 	Progressao.ganhar_marca(m)
-	return Progressao.dar_xp(m, roundi(xp * mult_xp(j) * Casa.mult_xp_altar(j, m) * Companheiro.mult_xp(j, m) * Espiritos.mult(j, "xp")))
+	return Progressao.dar_xp(m, roundi(xp * mult_xp(j) * Casa.mult_xp_altar(j, m) * Companheiro.mult_xp(j, m) * Espiritos.mult(j, "xp") * Lar.mult(j, "xp")))
 
 
 ## A Vela do Laço vale para este encontro? Lendárias, supremas, cintilantes e a batalha guiada têm batalha.

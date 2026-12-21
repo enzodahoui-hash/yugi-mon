@@ -1,0 +1,49 @@
+{
+ "_comentario": "Lar: Aconchego da casa (soma do valor e da variedade dos móveis colocados), clima da casa (só o visual) e o Pet da Casa. O pet é uma criatura do estábulo fora do time que mora em casa: dá um bônus pelo elemento, maior com a raridade, com o Aconchego, com o afeto (carinho 1x por dia) e com a Cama do Companheiro da Oficina. Ele traz um presente por dia quando você chega em casa.",
+ "aconchego": {
+  "niveis": [[0, "Simples"], [40, "Aconchegante"], [100, "Charmosa"], [180, "Encantadora"], [300, "Lendária"]],
+  "por_preco": 0.012,
+  "minimo_por_movel": 2,
+  "por_categoria": 6,
+  "por_conjunto": 25
+ },
+ "climas": {
+  "natural": {"curto": "Natural", "nome": "Natural", "cor": "#ffffff"},
+  "manha": {"curto": "Manhã", "nome": "Manhã dourada", "cor": "#fff0cc"},
+  "entardecer": {"curto": "Entardecer", "nome": "Entardecer", "cor": "#ffc79e"},
+  "noite": {"curto": "Noite", "nome": "Noite estrelada", "cor": "#8f9be0"},
+  "velas": {"curto": "Velas", "nome": "Luz de velas", "cor": "#ffb877"},
+  "arcano": {"curto": "Arcano", "nome": "Brilho arcano", "cor": "#cbb0ff"}
+ },
+ "pet": {
+  "base": 0.05,
+  "raridade": {"comum": 1.0, "incomum": 1.25, "rara": 1.5, "epica": 2.0, "lendaria": 2.6, "suprema": 3.0},
+  "por_nivel_aconchego": 0.15,
+  "por_afeto": 0.1,
+  "afeto_max": 10,
+  "cama_pet": 1.5,
+  "bonus": {
+   "fogo": ["aco", "Aço Negro (vitórias e mina)"],
+   "pedra": ["aco", "Aço Negro (vitórias e mina)"],
+   "metal": ["aco", "Aço Negro (vitórias e mina)"],
+   "agua": ["xp", "XP das criaturas"],
+   "neutro": ["xp", "XP das criaturas"],
+   "floresta": ["po", "Pó Arcano das vitórias"],
+   "pantano": ["po", "Pó Arcano das vitórias"],
+   "vento": ["ovos", "passos para chocar ovos"],
+   "neve": ["ovos", "passos para chocar ovos"],
+   "eletrico": ["xp_mago", "XP do mago"]
+  },
+  "presentes": [
+   ["po_arcano", 40, 120, 40],
+   ["aco", 30, 90, 30],
+   ["selo_cobre", 2, 4, 25],
+   ["selo_prata", 1, 2, 12],
+   ["pitanga_dourada", 1, 1, 6],
+   ["jabuticaba_runica", 1, 1, 6],
+   ["caja_gemeo", 1, 1, 4],
+   ["selo_ouro", 1, 1, 4],
+   ["doce_universal", 1, 1, 1]
+  ]
+ }
+}

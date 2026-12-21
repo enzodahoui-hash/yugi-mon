@@ -122,7 +122,7 @@ func _montar_lado() -> void:
 	var esp := Control.new()
 	esp.custom_minimum_size = Vector2(0, 16)
 	_lado.add_child(esp)
-	var d := Tema.botao("Desistir (deixar ir)", func():
+	var d := Tema.botao_sair("✕  Sair da batalha (deixar ir)", func():
 		sessao.desistir()
 		_fim())
 	d.disabled = _voando or sessao.acabou()
