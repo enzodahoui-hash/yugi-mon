@@ -72,6 +72,11 @@ var _mini_chao: Image
 # interface
 var mundo_cv: Control
 var efeitos_cv: Control
+## Névoa de exploração: 1 pixel por tile, esticada com filtro suave (borda em degradê, sem quadrados).
+var nevoa_cv: Control
+var _nevoa_img: Image
+var _nevoa_tex: ImageTexture
+const COR_NEVOA := Color(0.04, 0.03, 0.09)
 var companheiro: ArteCriatura
 var _comp_vis := Vector2.INF
 var hud_info: Label
@@ -175,6 +180,7 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 	minerando = Vector2i(-1, -1)
 	_zona_atual = ""
 	_carregar_estado_mundo()
+	_montar_nevoa()
 	_montar_chao()
 	_montar_objetos()
 	_montar_minimapa()
@@ -582,6 +588,12 @@ func _montar() -> void:
 	companheiro.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(companheiro)
 
+	nevoa_cv = Control.new()
+	nevoa_cv.set_anchors_preset(Control.PRESET_FULL_RECT)
+	nevoa_cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	nevoa_cv.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	nevoa_cv.draw.connect(_desenhar_nevoa)
+	add_child(nevoa_cv)
 	efeitos_cv = Control.new()
 	efeitos_cv.set_anchors_preset(Control.PRESET_FULL_RECT)
 	efeitos_cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1021,6 +1033,7 @@ func _process(dt: float) -> void:
 	companheiro.z_index = 0
 	_atualizar_dica()
 	mundo_cv.queue_redraw()
+	nevoa_cv.queue_redraw()
 	efeitos_cv.queue_redraw()
 	minimapa.queue_redraw()
 
@@ -1124,6 +1137,34 @@ func _atravessar(porta: Dictionary) -> void:
 	bloqueado = false
 
 
+## Monta a imagem da névoa a partir de `revelado` (chamado ao entrar no mapa).
+func _montar_nevoa() -> void:
+	_nevoa_img = null
+	_nevoa_tex = null
+	if not mapa.exterior:
+		return
+	_nevoa_img = Image.create(mapa.largura, mapa.altura, false, Image.FORMAT_RGBA8)
+	for y in mapa.altura:
+		for x in mapa.largura:
+			_nevoa_img.set_pixel(x, y, Color(COR_NEVOA, 0.0 if revelado[y * mapa.largura + x] else 0.96))
+	_nevoa_tex = ImageTexture.create_from_image(_nevoa_suave())
+
+
+## A névoa ampliada 4x com interpolação cúbica: a borda vira curva em vez de degraus.
+func _nevoa_suave() -> Image:
+	var im := _nevoa_img.duplicate() as Image
+	im.resize(mapa.largura * 4, mapa.altura * 4, Image.INTERPOLATE_CUBIC)
+	return im
+
+
+func _desenhar_nevoa() -> void:
+	if _nevoa_tex == null or mapa == null or not mapa.exterior:
+		return
+	# cada pixel fica no centro do seu tile; a borda do mapa repete a última linha (sem faixa clara)
+	var r := Rect2(-camera, Vector2(mapa.largura, mapa.altura) * T)
+	nevoa_cv.draw_texture_rect(_nevoa_tex, r, false)
+
+
 func _revelar() -> void:
 	if not mapa.exterior:
 		return
@@ -1134,9 +1175,13 @@ func _revelar() -> void:
 			var c := Vector2i(x, y)
 			if mapa.dentro(c) and (c - pos).length() <= raio + 0.5 and revelado[y * mapa.largura + x] == 0:
 				revelado[y * mapa.largura + x] = 1
+				if _nevoa_img:
+					_nevoa_img.set_pixel(x, y, Color(COR_NEVOA, 0.0))
 				if _minimapa_img:
 					_pintar_mini(c)
 				mudou = true
+	if mudou and _nevoa_tex:
+		_nevoa_tex.update(_nevoa_suave())
 	if mudou and _minimapa_tex:
 		_minimapa_tex.update(_minimapa_img)
 
@@ -3619,17 +3664,6 @@ func _desenhar_efeitos() -> void:
 					c.draw_line(sp - Vector2(5, 0), sp + Vector2(5, 0), Color(1, 1, 1, 0.8), 2)
 					c.draw_line(sp - Vector2(0, 4), sp + Vector2(0, 4), Color(1, 1, 1, 0.8), 2)
 		_desenhar_fendas(c)
-		# névoa de guerra com borda suave
-		for y in range(y0, y1 + 1):
-			for x in range(x0, x1 + 1):
-				if revelado[y * mapa.largura + x] == 0:
-					var r := Rect2(Vector2(x, y) * T - camera, Vector2(T, T))
-					var viz := 0
-					for d: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
-						var n: Vector2i = Vector2i(x, y) + d
-						if mapa.dentro(n) and revelado[n.y * mapa.largura + n.x]:
-							viz += 1
-					c.draw_rect(r, Color(0.04, 0.03, 0.09, 0.78 if viz > 0 else 0.97))
 		# luz do dia: leve tom quente
 		c.draw_rect(Rect2(Vector2.ZERO, size), Color(1.0, 0.92, 0.75, 0.05))
 	else:
