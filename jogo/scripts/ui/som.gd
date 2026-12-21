@@ -206,6 +206,8 @@ class Tocador extends Node:
 	var _posicao := {}     # onde cada música parou
 	var _vez := 0
 	var _cache := {}
+	const MUSICAS_NA_WEB := 4
+	var _recentes: Array = []
 
 	func _init() -> void:
 		process_mode = Node.PROCESS_MODE_ALWAYS
@@ -283,10 +285,33 @@ class Tocador extends Node:
 			if s is AudioStreamOggVorbis:
 				s.loop = true
 			_musicas[novo].stream = s
+			_usar_recente(id)
 			_musicas[novo].volume_db = -80.0
 			if s:
 				_musicas[novo].play(float(_posicao.get(id, 0.0)))
 		set_process(true)
+
+	## No navegador cada música tocada fica aberta na memória (uns 20 MB) e o motor não solta sozinho:
+	## guarda as 4 últimas e solta as outras, para o jogo aberto a noite inteira não pesar.
+	func _usar_recente(id: String) -> void:
+		if not OS.has_feature("web"):
+			return
+		_recentes.erase(id)
+		_recentes.append(id)
+		var k := 0
+		while _recentes.size() > MUSICAS_NA_WEB and k < _recentes.size():
+			var velha: String = _recentes[k]
+			if velha in _ids:
+				k += 1
+				continue
+			_recentes.remove_at(k)
+			var s: AudioStream = _cache.get(Som.PASTA_MUSICA % velha)
+			_cache.erase(Som.PASTA_MUSICA % velha)
+			if s:
+				for p in _musicas:
+					if p.stream == s:
+						p.stream = null
+				JavaScriptBridge.eval("(function(){try{GodotAudio.sample_driver.removeStream('%d')}catch(e){}})()" % s.get_instance_id())
 
 	func _guardar(i: int) -> void:
 		if _ids[i].begins_with("batalha"):
