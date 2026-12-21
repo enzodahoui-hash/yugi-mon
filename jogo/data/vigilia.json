@@ -1,0 +1,10 @@
+{
+ "_sobre": "Vigília: o mago trabalha sozinho com o jogo aberto (até minimizado). Mina: mesmo ritmo da mineração à mão. Grama alta: um encontro a cada intervalo, selos arremessados sozinhos.",
+ "max_horas": 12,
+ "intervalo_grama_s": 30,
+ "pontaria": 0.85,
+ "anel_min": 0.45,
+ "alcancar_a_partir_s": 3.0,
+ "fps_minimizado": 10,
+ "salvar_a_cada_s": 300
+}

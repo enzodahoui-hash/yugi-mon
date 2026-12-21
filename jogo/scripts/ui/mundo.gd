@@ -38,6 +38,17 @@ var _tremor_pedra := 0.0
 var _tique := 0.0
 var revelado := PackedByteArray()
 var pedras := {}  # "x,y" -> PedraMineracao
+## Vigília: o mago trabalha sozinho (mina ou grama alta). null = parada.
+var vigilia: Vigilia = null
+var painel_vigilia: PanelContainer
+var _vig_titulo: Label
+var _vig_info: Label
+var _avisos_vigilia: Array = []
+var _vig_salvar := 0.0
+var _vig_busca := 0.0
+var _vig_painel_t := 0.0
+var _fps_antes := -1
+var _pular_recarga := false
 var minerando := Vector2i(-1, -1)
 var _progresso_batida := 0.0
 var bloqueado := false
@@ -250,6 +261,18 @@ func _autosalvar() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		_autosalvar()
+	# Vigília com a janela minimizada ou atrás de outra: menos quadros, mesmo ritmo (conta pelo relógio)
+	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT and vigilia and _fps_antes < 0:
+		_fps_antes = Engine.max_fps
+		Engine.max_fps = int(Vigilia.cfg().get("fps_minimizado", 10))
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		_restaurar_fps()
+
+
+func _restaurar_fps() -> void:
+	if _fps_antes >= 0:
+		Engine.max_fps = _fps_antes
+		_fps_antes = -1
 
 
 func _k(c: Vector2i) -> String:
@@ -651,7 +674,8 @@ func _montar() -> void:
 		["ramo_picaretas", "Oficina", "O", "Picaretas e desbloqueios", abrir_oficina],
 		["✦", "Trajes", "V", "Roupas do mago", abrir_trajes]]))
 	hb.add_child(_botao_grupo("⚙", "Menu", func():
-		var itens: Array = [["pergaminho", "Diário", "J", "Missões e anotações", abrir_diario]]
+		var itens: Array = [["pergaminho", "Diário", "J", "Missões e anotações", abrir_diario],
+			["vigilia" if ResourceLoader.exists("res://arte/itens/vigilia.png") else "lanterna_mineiro", "Vigília", "N", "O mago minera ou caça sozinho (pode minimizar)", alternar_vigilia]]
 		if Rastreio.desbloqueado(jogador):
 			itens.append(["bussola_rastreio", "Rastreio", "R", "Mapa de rastreio de criaturas", abrir_rastreio])
 		itens.append(["cristal_reaprender", "Salvar", "", "Guarda o jogo agora", salvar])
@@ -679,6 +703,31 @@ func _montar() -> void:
 	barra_mina.max_value = 1.0
 	barra_mina.add_theme_stylebox_override("fill", Tema.caixa(Color("#9fe3ff"), 5, Color(0, 0, 0, 0), 0, 0))
 	vm.add_child(barra_mina)
+
+	painel_vigilia = PanelContainer.new()
+	painel_vigilia.position = Vector2(380, 436)
+	painel_vigilia.custom_minimum_size = Vector2(520, 0)
+	painel_vigilia.add_theme_stylebox_override("panel", Tema.moldura_ui("hud_painel"))
+	painel_vigilia.visible = false
+	add_child(painel_vigilia)
+	var hv := HBoxContainer.new()
+	hv.add_theme_constant_override("separation", 12)
+	painel_vigilia.add_child(hv)
+	var ic_vig := "vigilia" if ResourceLoader.exists("res://arte/itens/vigilia.png") else "lanterna_mineiro"
+	if ResourceLoader.exists("res://arte/itens/%s.png" % ic_vig):
+		hv.add_child(Tema.icone_item(ic_vig, 44))
+	var vv := VBoxContainer.new()
+	vv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hv.add_child(vv)
+	_vig_titulo = Tema.label("", 18, Tema.OURO, true)
+	vv.add_child(_vig_titulo)
+	_vig_info = Tema.label("", 14, Tema.TEXTO)
+	_vig_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	vv.add_child(_vig_info)
+	var bp := Tema.botao("Parar", func(): parar_vigilia("Você encerrou a vigília."))
+	bp.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bp.focus_mode = Control.FOCUS_NONE
+	hv.add_child(bp)
 
 	faixa_zona = PanelContainer.new()
 	faixa_zona.add_theme_stylebox_override("panel", Tema.moldura_ui("hud_faixa"))
@@ -934,8 +983,11 @@ func _process(dt: float) -> void:
 		_giros_totem[k] -= dt
 		if _giros_totem[k] <= 0.0:
 			_giros_totem.erase(k)
-	for k in pedras:
-		pedras[k].avancar(dt * (1.0 + minf(0.6, Talentos.bonus(jogador, "recarga"))))
+	_processar_vigilia()
+	if not _pular_recarga and not (vigilia and bloqueado):  # na Vigília, o tempo de menu aberto é alcançado depois
+		for k in pedras:
+			pedras[k].avancar(dt * (1.0 + minf(0.6, Talentos.bonus(jogador, "recarga"))))
+	_pular_recarga = false
 	if not bloqueado and not _vaga_apresentada and Aprendizes.vaga_pendente(jogador):
 		apresentar_aprendiz()
 	if not bloqueado and Rastreio.desbloqueado(jogador) and not jogador.mundo.get("rastreio_entregue", false):
@@ -1004,6 +1056,8 @@ func _processar_movimento(dt: float) -> void:
 	if not entrada_real:
 		d = Vector2i.ZERO
 	if d != Vector2i.ZERO:
+		if vigilia:
+			parar_vigilia("Você saiu andando.")
 		caminho.clear()
 		_alvo_interacao = Vector2i(-1, -1)
 		direcao = d
@@ -1097,6 +1151,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 		match ev.physical_keycode:
 			KEY_E, KEY_SPACE, KEY_ENTER:
 				interagir(pos + direcao)
+			KEY_N:
+				alternar_vigilia()
 			KEY_I:
 				abrir_estabulo()
 			KEY_J:
@@ -1136,6 +1192,8 @@ func _clique_mundo(ev: InputEvent) -> void:
 		var c := Vector2i(((ev.position + camera) / T).floor())
 		if not mapa.dentro(c):
 			return
+		if vigilia:
+			parar_vigilia("Você saiu andando.")
 		minerando = Vector2i(-1, -1)
 		if not mapa.passavel(c) and _interage(c):
 			if (c - pos).length() <= 1.01:
@@ -1324,51 +1382,73 @@ func _processar_mineracao(dt: float) -> void:
 	barra_mina_lbl.text = "Minerando %s… %d s   (%d/%d)   ·   ande para parar" % [p.dados().nome, ceili((1.0 - _progresso_batida) * dur), p.batidas_restantes, int(p.dados().batidas)]
 	if _progresso_batida >= 1.0:
 		_progresso_batida = 0.0
-		var r := p.bater(rng, int(jogador.atributos.fortuna), Oficina.valor(jogador, "itens_pedra"))
-		if r.is_empty():
-			minerando = Vector2i(-1, -1)
-			return
-		r.aco = roundi(int(r.aco) * (Espiritos.mult(jogador, "aco") + Oficina.bonus_aco(jogador)))
-		var gl := Oficina.golpe_lendario(jogador)
-		if gl > 0 and (int(jogador.diario.batidas_mineracao) + 1) % gl == 0:
-			r.aco = int(r.aco) * 5
-			_toast("Golpe Lendário! Esta batida vale ×5.", Tema.OURO)
-			_estouro_mina(Vector2(minerando) * T + Vector2(T, T) / 2, Tema.OURO, 40, "brilho")
-		if rng.randf() < Talentos.bonus(jogador, "veio_duplo"):
-			r.aco = int(r.aco) * 2
-			_toast("Veio Duplo! Aço em dobro.", Tema.OURO)
-		jogador.inventario.aco_negro += int(r.aco)
-		jogador.diario.aco_total += int(r.aco)
-		jogador.diario.batidas_mineracao += 1
-		if String(p.tipo) in ["azul", "vermelha", "amarela"]:
-			var t_esp := Espiritos.tentar_drop(jogador, float(Espiritos.cfg().chances.mineracao_azul_ou_mais), "incomum", rng)
-			if t_esp != "":
-				_toast(t_esp, Tema.OURO)
-		if String(p.tipo) in ["vermelha", "amarela"]:
-			var t_rel := Reliquias.tentar_drop(jogador, float(Reliquias.cfg().chances.mineracao_vermelha_ou_mais), rng, "forja")
-			if t_rel != "":
-				_toast(t_rel, Tema.OURO)
-		var topo := Vector2(minerando) * T + Vector2(T / 2.0, -T * 0.4)
-		_textos_mina.append({"p": topo, "txt": "+%d Aço Negro" % int(r.aco), "cor": Color("#9fe3ff"), "vida": 1.4, "grande": false})
-		var k := 0
-		for it in r.itens:
-			var nome := _nome_item(it)
-			if it in ["carta_aleatoria", "carta_suprema"]:  # envelope abre na hora: a carta vai para o deck
-				nome = "Carta " + String(Dados.cartas[jogador.abrir_envelope(it == "carta_suprema")].nome)
-			else:
-				jogador.inventario.adicionar(it, int(r.itens[it]))
-			k += 1
-			# drop raro: texto dourado maior e estouro de brilho
-			_textos_mina.append({"p": topo - Vector2(0, 26 * k), "txt": "★ %s" % nome, "cor": Tema.OURO, "vida": 2.2, "grande": true})
-			_estouro_mina(Vector2(minerando) * T + Vector2(T, T) / 2, Tema.OURO, 26, "brilho")
-			_toast("Encontrou: %s" % nome, Tema.OURO)
-		for id in Missoes.registrar(jogador, "minerar_batidas"):
-			_toast("Missão pronta: %s. Fale com %s!" % [Missoes.def(id).titulo, Missoes.nome_giver(id)], Tema.BOM)
-		if p.esgotada():
-			_toast("A pedra se esgotou.", Tema.TEXTO_SUAVE)
-			minerando = Vector2i(-1, -1)
-		_atualizar_hud()
+		_aplicar_batida(p, minerando)
 
+## Uma batida na pedra `cel`: Aço, Golpe Lendário, Veio Duplo, espíritos, relíquias e itens.
+## `visual` = false na Vigília alcançando o atraso: soma tudo sem efeitos nem avisos.
+func _aplicar_batida(p: PedraMineracao, cel: Vector2i, visual := true) -> bool:
+	var r := p.bater(rng, int(jogador.atributos.fortuna), Oficina.valor(jogador, "itens_pedra"))
+	if r.is_empty():
+		minerando = Vector2i(-1, -1)
+		return false
+	r.aco = roundi(int(r.aco) * (Espiritos.mult(jogador, "aco") + Oficina.bonus_aco(jogador)))
+	var gl := Oficina.golpe_lendario(jogador)
+	if gl > 0 and (int(jogador.diario.batidas_mineracao) + 1) % gl == 0:
+		r.aco = int(r.aco) * 5
+		if visual:
+			_toast("Golpe Lendário! Esta batida vale ×5.", Tema.OURO)
+		if visual:
+			_estouro_mina(Vector2(cel) * T + Vector2(T, T) / 2, Tema.OURO, 40, "brilho")
+	if rng.randf() < Talentos.bonus(jogador, "veio_duplo"):
+		r.aco = int(r.aco) * 2
+		if visual:
+			_toast("Veio Duplo! Aço em dobro.", Tema.OURO)
+	jogador.inventario.aco_negro += int(r.aco)
+	jogador.diario.aco_total += int(r.aco)
+	jogador.diario.batidas_mineracao += 1
+	if vigilia:
+		vigilia.somar_batida(r)
+	if String(p.tipo) in ["azul", "vermelha", "amarela"]:
+		var t_esp := Espiritos.tentar_drop(jogador, float(Espiritos.cfg().chances.mineracao_azul_ou_mais), "incomum", rng)
+		if t_esp != "":
+			_aviso_mina(visual, t_esp, Tema.OURO)
+	if String(p.tipo) in ["vermelha", "amarela"]:
+		var t_rel := Reliquias.tentar_drop(jogador, float(Reliquias.cfg().chances.mineracao_vermelha_ou_mais), rng, "forja")
+		if t_rel != "":
+			_aviso_mina(visual, t_rel, Tema.OURO)
+	var topo := Vector2(cel) * T + Vector2(T / 2.0, -T * 0.4)
+	if visual:
+		_textos_mina.append({"p": topo, "txt": "+%d Aço Negro" % int(r.aco), "cor": Color("#9fe3ff"), "vida": 1.4, "grande": false})
+	var k := 0
+	for it in r.itens:
+		var nome := _nome_item(it)
+		if it in ["carta_aleatoria", "carta_suprema"]:  # envelope abre na hora: a carta vai para o deck
+			nome = "Carta " + String(Dados.cartas[jogador.abrir_envelope(it == "carta_suprema")].nome)
+		else:
+			jogador.inventario.adicionar(it, int(r.itens[it]))
+		k += 1
+		# drop raro: texto dourado maior e estouro de brilho
+		if visual:
+			_textos_mina.append({"p": topo - Vector2(0, 26 * k), "txt": "★ %s" % nome, "cor": Tema.OURO, "vida": 2.2, "grande": true})
+			_estouro_mina(Vector2(cel) * T + Vector2(T, T) / 2, Tema.OURO, 26, "brilho")
+		_aviso_mina(visual, "Encontrou: %s" % nome, Tema.OURO)
+	for id in Missoes.registrar(jogador, "minerar_batidas"):
+		_aviso_mina(visual, "Missão pronta: %s. Fale com %s!" % [Missoes.def(id).titulo, Missoes.nome_giver(id)], Tema.BOM)
+	if p.esgotada():
+		if visual:
+			_toast("A pedra se esgotou.", Tema.TEXTO_SUAVE)
+		minerando = Vector2i(-1, -1)
+	if visual:
+		_atualizar_hud()
+	return true
+
+
+## Aviso da mineração: na Vigília alcançando o atraso, guarda para o resumo em vez de piscar na tela.
+func _aviso_mina(visual: bool, txt: String, cor: Color) -> void:
+	if visual:
+		_toast(txt, cor)
+	elif vigilia and vigilia.fim == "" and _avisos_vigilia.size() < 40:
+		_avisos_vigilia.append(txt)
 
 ## Momento em que a picareta acerta a pedra (fração do golpe).
 const IMPACTO_GOLPE := 0.78
@@ -3865,6 +3945,277 @@ func mostrar_retorno_expedicao(res: Array) -> void:
 		var st := "Capturado" if e.capturado else ("Escapou do selo" if e.selo != "" else "Só visto (sem selo)")
 		vv.add_child(Tema.label(st, 13, Tema.BOM if e.capturado else Tema.TEXTO_SUAVE))
 		g.add_child(c)
+	_abrir_modal(raiz)
+
+
+# ================================================================ Vigília (o mago trabalha sozinho)
+
+func alternar_vigilia() -> void:
+	if vigilia:
+		parar_vigilia("Você encerrou a vigília.")
+	else:
+		iniciar_vigilia()
+
+
+## Na mina: bate nas pedras e vai de veio em veio. Na grama alta: procura Místicos e arremessa selos.
+func iniciar_vigilia(agora := -1.0) -> bool:
+	if bloqueado or vigilia or mapa == null:
+		return false
+	var modo := ""
+	if mapa.exterior and mapa.tile(pos) == "\"":
+		if not Vigilia.tem_selo(jogador):
+			_toast("Sem selos na mochila: a vigília na grama alta precisa deles.", Tema.RUIM)
+			return false
+		modo = "grama"
+	elif not pedras.is_empty():
+		modo = "mina"
+	else:
+		_toast("Para a Vigília, pare na grama alta ou entre na mina.", Tema.TEXTO_SUAVE)
+		return false
+	vigilia = Vigilia.comecar(modo, agora if agora >= 0.0 else Time.get_unix_time_from_system())
+	_avisos_vigilia.clear()
+	_vig_salvar = 0.0
+	_vig_busca = 0.0
+	caminho.clear()
+	_alvo_interacao = Vector2i(-1, -1)
+	DisplayServer.screen_set_keep_on(true)
+	painel_vigilia.visible = true
+	_atualizar_painel_vigilia()
+	_toast("Vigília: %s. Pode minimizar o jogo." % ("o mago vai minerando de pedra em pedra" if modo == "mina" else "o mago procura Místicos na grama alta"), Tema.OURO)
+	return true
+
+
+func parar_vigilia(motivo := "") -> void:
+	if vigilia == null:
+		return
+	var v := vigilia
+	if v.fim == "":
+		v.fim = motivo if motivo != "" else "Vigília encerrada."
+	vigilia = null
+	_restaurar_fps()
+	painel_vigilia.visible = false
+	caminho.clear()
+	_alvo_interacao = Vector2i(-1, -1)
+	_atualizar_hud()
+	_autosalvar()
+	_mostrar_resumo_vigilia(v)
+
+
+## Chamado a cada quadro. Conta pelo relógio real: com o jogo parado (menu aberto, janela sem quadros),
+## o tempo fica guardado e é alcançado de uma vez.
+func _processar_vigilia(agora := -1.0) -> void:
+	if vigilia == null or mapa == null or bloqueado:
+		return
+	var d := vigilia.passo(agora if agora >= 0.0 else Time.get_unix_time_from_system())
+	var alcancar := d >= float(Vigilia.cfg().get("alcancar_a_partir_s", 3.0))
+	if vigilia.modo == "mina":
+		if alcancar:
+			_vigilia_alcancar_mina(d)
+		else:
+			_vig_busca -= d
+			if _vig_busca <= 0.0:
+				_vig_busca = 1.0
+				_vigilia_proxima_pedra()
+	else:
+		var n := vigilia.encontros_devidos(d)
+		for i in n:
+			if not _vigilia_encontro(n <= 2):
+				break
+		if n > 2:
+			_atualizar_hud()
+	_vig_salvar += d
+	if _vig_salvar >= float(Vigilia.cfg().get("salvar_a_cada_s", 300)):
+		_autosalvar()
+		_vig_salvar = 0.0
+	_vig_painel_t -= d
+	if _vig_painel_t <= 0.0 or alcancar:
+		_vig_painel_t = 0.5
+		_atualizar_painel_vigilia()
+	if vigilia.fim != "":
+		parar_vigilia()
+
+
+func _cel_de(k: String) -> Vector2i:
+	var p := k.split(",")
+	return Vector2i(int(p[0]), int(p[1]))
+
+
+## Pedra que dá para bater agora: a que já está minerando ou a mais perto.
+func _vigilia_pedra_disponivel() -> Vector2i:
+	if minerando != Vector2i(-1, -1) and pedras.has(_k(minerando)) and not pedras[_k(minerando)].esgotada():
+		return minerando
+	var melhor := Vector2i(-1, -1)
+	for k in pedras:
+		if pedras[k].esgotada():
+			continue
+		var c := _cel_de(k)
+		if melhor.x < 0 or (c - pos).length_squared() < (melhor - pos).length_squared():
+			melhor = c
+	return melhor
+
+
+## Com o jogo rodando: quando a pedra acaba, anda até a próxima e começa a bater.
+func _vigilia_proxima_pedra() -> void:
+	if minerando != Vector2i(-1, -1) or not caminho.is_empty() or _alvo_interacao != Vector2i(-1, -1):
+		return
+	var alvos: Array = []
+	for k in pedras:
+		if not pedras[k].esgotada():
+			alvos.append(_cel_de(k))
+	if alvos.is_empty():
+		return  # todas esgotadas: espera renascer
+	alvos.sort_custom(func(a, b): return (a - pos).length_squared() < (b - pos).length_squared())
+	for c in alvos.slice(0, 8):
+		if (c - pos).length() <= 1.01:
+			direcao = c - pos
+			interagir(c)
+			return
+		for viz in [c + Vector2i.DOWN, c + Vector2i.LEFT, c + Vector2i.RIGHT, c + Vector2i.UP]:
+			if mapa.dentro(viz) and mapa.passavel(viz):
+				var rota := mapa.caminho(pos, viz)
+				if not rota.is_empty():
+					caminho = rota
+					_alvo_interacao = c
+					return
+
+
+## Alcança o tempo em que o jogo ficou sem quadros: mesmas batidas e recargas, sem efeitos na tela.
+func _vigilia_alcancar_mina(segundos: float) -> void:
+	var dur := Oficina.duracao_batida(jogador)
+	var mult_recarga := 1.0 + minf(0.6, Talentos.bonus(jogador, "recarga"))
+	var tempo := segundos
+	var guarda := 0
+	while tempo > 0.0 and guarda < 50000:
+		guarda += 1
+		var cel := _vigilia_pedra_disponivel()
+		if cel == Vector2i(-1, -1):
+			var espera := INF
+			for k in pedras:
+				if pedras[k].esgotada():
+					espera = minf(espera, pedras[k].recarga_restante / mult_recarga)
+			if espera == INF:
+				break
+			var pulo := minf(espera + 0.01, tempo)
+			for k in pedras:
+				pedras[k].avancar(pulo * mult_recarga)
+			tempo -= pulo
+			continue
+		if tempo < dur:
+			break
+		_aplicar_batida(pedras[_k(cel)], cel, false)
+		for k in pedras:
+			pedras[k].avancar(dur * mult_recarga)
+		tempo -= dur
+	_pular_recarga = true
+	_progresso_batida = 0.0
+	_atualizar_hud()
+
+
+## Um encontro na grama alta: sorteia como o encontro normal e arremessa selos sozinho.
+func _vigilia_encontro(mostrar: bool) -> bool:
+	if not Vigilia.tem_selo(jogador):
+		vigilia.fim = "Acabaram os selos."
+		return false
+	var zona := String(mapa.zona_em(pos).get("nome", ""))
+	var area := Rastreio.com_isca(jogador, mapa.id, zona, mapa.especies_em(pos))
+	var id := Campanha.sortear_encontro(area, jogador.nivel, int(jogador.atributos.percepcao), rng,
+		Campanha.area_de_lutadores(mapa.id, zona), Campanha.elemento_do_mapa(mapa.id))
+	if id == "" or not Dados.especies.has(id):
+		return true
+	var nivel := Campanha.nivel_encontro(maxi(3, _nivel_medio_time()), int(jogador.atributos.percepcao), rng)
+	var ini := Campanha.criar_selvagem(id, nivel, 3, rng)
+	ini.sortear_individuo(rng, int(jogador.atributos.percepcao))
+	ini.recalcular(false)
+	var base := Progressao.especie_base(ini.especie_id)
+	jogador.diario.especies_vistas[base] = int(jogador.diario.especies_vistas.get(base, 0)) + 1
+	var res := Vigilia.tentar_captura(jogador, ini, _zona_atual, rng)
+	vigilia.registrar_encontro(ini, res)
+	if res.resultado == "capturado":
+		for idm in Missoes.registrar(jogador, "capturar", 1, Dados.especies[ini.especie_id].elementos):
+			_aviso_mina(mostrar, "Missão pronta: %s. Fale com %s!" % [Missoes.def(idm).titulo, Missoes.nome_giver(idm)], Tema.BOM)
+	if mostrar:
+		direcao = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT][rng.randi() % 4]
+		if res.resultado == "capturado":
+			_toast("Vigília: %s%s capturado!" % ["★ " if ini.cintilante else "", ini.nome], Tema.BOM)
+		else:
+			_toast("Vigília: %s escapou." % ini.nome, Tema.TEXTO_SUAVE)
+		_atualizar_hud()
+	return true
+
+
+func _atualizar_painel_vigilia() -> void:
+	if vigilia == null or _vig_titulo == null:
+		return
+	var v := vigilia
+	if v.modo == "mina":
+		_vig_titulo.text = "Vigília na mina  ·  %s" % Vigilia.tempo_txt(v.duracao())
+		var itens := 0
+		for it in v.itens:
+			itens += int(v.itens[it])
+		_vig_info.text = "Aço Negro +%d   ·   Batidas %d   ·   Itens %d\nPode minimizar o jogo. Andar ou Parar encerra." % [v.aco, v.batidas, itens]
+	else:
+		var selos := 0
+		for sid in ["cobre", "prata", "ouro"]:
+			selos += jogador.inventario.quantidade("selo_" + sid)
+		_vig_titulo.text = "Vigília na grama alta  ·  %s" % Vigilia.tempo_txt(v.duracao())
+		_vig_info.text = "Encontros %d   ·   Capturados %d   ·   Escaparam %d   ·   Selos %d\nPode minimizar o jogo. Andar ou Parar encerra." % [v.encontros, v.capturas.size(), v.fugiram, selos]
+
+
+func _mostrar_resumo_vigilia(v: Vigilia) -> void:
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	var fundo := ColorRect.new()
+	fundo.color = Color(0, 0, 0, 0.7)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.add_child(fundo)
+	var p := PanelContainer.new()
+	p.position = Vector2(140, 60)
+	p.size = Vector2(1000, 590)
+	p.add_theme_stylebox_override("panel", Tema.moldura_ui("hud_painel"))
+	raiz.add_child(p)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 8)
+	p.add_child(vb)
+	vb.add_child(Tema.label("Fim da vigília  ·  %s" % Vigilia.tempo_txt(v.duracao()), 30, Tema.OURO, true))
+	vb.add_child(Tema.label(v.fim, 16, Tema.TEXTO_SUAVE))
+	if v.modo == "mina":
+		vb.add_child(Tema.label("Aço Negro: +%d   ·   Batidas: %d" % [v.aco, v.batidas], 22, Color("#9fe3ff")))
+		var nomes: Array = []
+		for it in v.itens:
+			nomes.append("%s ×%d" % [_nome_item(it), int(v.itens[it])])
+		var li := Tema.label("Itens: " + (", ".join(nomes) if not nomes.is_empty() else "nenhum desta vez."), 16)
+		li.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		li.custom_minimum_size = Vector2(940, 0)
+		vb.add_child(li)
+	else:
+		vb.add_child(Tema.label("Encontros: %d   ·   Capturados: %d   ·   Escaparam: %d   ·   Selos gastos: %d" % [v.encontros, v.capturas.size(), v.fugiram, v.selos_gastos], 20, Tema.BOM))
+	for a in _avisos_vigilia.slice(0, 6):
+		vb.add_child(Tema.label("• " + String(a), 14, Tema.OURO))
+	if not v.capturas.is_empty():
+		var rol := ScrollContainer.new()
+		rol.custom_minimum_size = Vector2(960, 330)
+		rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		vb.add_child(rol)
+		var g := GridContainer.new()
+		g.columns = 7
+		g.add_theme_constant_override("h_separation", 6)
+		g.add_theme_constant_override("v_separation", 6)
+		rol.add_child(g)
+		for e in v.capturas.slice(0, 70):
+			var c := PanelContainer.new()
+			c.custom_minimum_size = Vector2(130, 118)
+			c.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL_2, 10, Tema.OURO if e.cintilante else Tema.BORDA, 2, 4))
+			var cv := VBoxContainer.new()
+			c.add_child(cv)
+			var art := ArteCriatura.new()
+			art.especie_id = String(e.especie)
+			art.custom_minimum_size = Vector2(120, 76)
+			art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			cv.add_child(art)
+			cv.add_child(Tema.label("%s%s  Nv %d" % ["★ " if e.cintilante else "", Dados.especies[e.especie].nome, e.nivel], 12))
+			g.add_child(c)
+		if v.capturas.size() > 70:
+			vb.add_child(Tema.label("… e mais %d no estábulo." % (v.capturas.size() - 70), 14, Tema.TEXTO_SUAVE))
 	_abrir_modal(raiz)
 
 

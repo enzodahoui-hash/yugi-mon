@@ -249,7 +249,17 @@ def montar():
                 "4) MAGE: a pointed wizard hat with a glowing violet crystal on the band; 5) MENU: a small gear inside an "
                 "open scroll. " + gi.ICONE),
     ]
-    return [("hud", "HUD novo", "Molduras em pixel art, pergaminho da missão, faixa do lugar e os ícones da barra.", "#e8b040", itens)]
+    vigilia = [
+        gi_item("vigilia_icones", "Ícones da Vigília (3)", "Formato 16:9, fundo branco. 3 ícones numa linha.",
+                "misticos itens vigilia_icones.png 3 1 vigilia vigilia_mina vigilia_grama",
+                "Item icon sheet: 3 separate icons in one row, generous empty space between them, same size, night theme "
+                "with a deep blue and violet palette and warm gold light. In order: 1) NIGHT WATCH: a brass lantern with a "
+                "warm glowing flame and a small silver crescent moon hanging beside it, two tiny stars; 2) NIGHT MINING: a "
+                "pickaxe leaning on a dark stone with glowing cyan ore veins, a small crescent moon above; 3) NIGHT HUNT: a "
+                "round golden capture seal resting in tall grass with fireflies, a small crescent moon above. " + gi.ICONE),
+    ]
+    return [("hud", "HUD novo", "Molduras em pixel art, pergaminho da missão, faixa do lugar e os ícones da barra.", "#e8b040", itens),
+            ("vigilia", "Vigília (modo automático)", "Ícones do botão e do painel da Vigília.", "#7d8cff", vigilia)]
 
 
 def gi_item(id_, titulo, nota, comando, prompt):

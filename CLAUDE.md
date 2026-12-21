@@ -31,7 +31,7 @@ misticos mapas              regera os mapas (Reino de Ozne, casa em 5 níveis e 
 misticos sala               regera os interiores (escolas, ginásios, lojas, mina, covil)
 misticos pixelart           regera a pixel art original e o chão dos reinos
 misticos docs               regera os pedidos de arte e a página do Google Flow
-misticos cenario|personagem|sprite|folha|itens|moldura <args>   ferramentas de arte
+misticos cenario|personagem|sprite|folha|itens|moldura|ui <args>   ferramentas de arte
 ```
 Fora do Windows: `python ferramentas/misticos.py <comando>`. O Godot é achado pela variável
 `GODOT`, pelo PATH ou na pasta `godot/` da raiz (no Windows use o `*_console.exe`).
