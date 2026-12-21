@@ -43,6 +43,12 @@
       "uso": "evolucao",
       "texto": "Sai de um elemento aleatório (ex.: Pedra de Fogo). Usada para evoluir."
     },
+    "doce_universal": {
+      "nome": "Doce Universal",
+      "raridade": "épica",
+      "uso": "evolucao",
+      "texto": "Evolui qualquer criatura no lugar dos fragmentos (o nível ainda é pedido). 15% de chance a cada batalha lutada."
+    },
     "pedra_universal": {
       "nome": "Pedra Universal",
       "raridade": "épica",

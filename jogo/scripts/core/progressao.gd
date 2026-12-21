@@ -75,10 +75,14 @@ static func checar_evolucao(m: Mistico, inv: Inventario) -> Dictionary:
 	var falta: Array = []
 	if m.nivel < int(ev.get("nivel", 0)):
 		falta.append("nível %d" % ev.nivel)
+	var usa_doce := false
 	if ev.has("fragmentos") and inv.quantidade(chave_fragmento(m.especie_id)) < int(ev.fragmentos):
-		falta.append("%d fragmentos" % ev.fragmentos)
+		if inv.quantidade("doce_universal") > 0:
+			usa_doce = true  # o Doce Universal faz as vezes dos fragmentos de qualquer espécie
+		else:
+			falta.append("%d fragmentos" % ev.fragmentos)
 	# pedido do dono: evoluir pede só nível e fragmentos (a pedra de elemento não é mais exigida)
-	return {"pode": falta.is_empty(), "faltando": falta, "para": ev.para}
+	return {"pode": falta.is_empty(), "faltando": falta, "para": ev.para, "usa_doce": usa_doce}
 
 
 static func evoluir(m: Mistico, inv: Inventario) -> bool:
@@ -86,7 +90,9 @@ static func evoluir(m: Mistico, inv: Inventario) -> bool:
 	if not c.pode:
 		return false
 	var ev: Dictionary = Dados.especies[m.especie_id].evolucao
-	if ev.has("fragmentos"):
+	if c.get("usa_doce", false):
+		inv.remover("doce_universal", 1)
+	elif ev.has("fragmentos"):
 		inv.remover(chave_fragmento(m.especie_id), int(ev.fragmentos))
 	var e: Dictionary = Dados.especies[ev.para]
 	var antiga: Dictionary = Dados.especies[m.especie_id]

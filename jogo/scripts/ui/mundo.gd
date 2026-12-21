@@ -996,6 +996,81 @@ func _atualizar_companheiro() -> void:
 		companheiro.de_mistico(c)
 
 
+## Recompensa em destaque: o ícone aparece grande no meio da tela com brilho, fica um instante e sobe
+## sumindo. Não trava o jogo; várias seguidas entram em fila (uma depois da outra).
+var _fila_recompensa := 0.0
+var ultima_recompensa := ""  # testes
+
+
+func _recompensa(icone: String, titulo: String, sub := "", cor := Tema.OURO) -> void:
+	ultima_recompensa = titulo
+	var atraso := maxf(0.0, _fila_recompensa - Time.get_ticks_msec() / 1000.0)
+	_fila_recompensa = Time.get_ticks_msec() / 1000.0 + atraso + 1.6
+	var r := Control.new()
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.size = Vector2(420, 300)
+	r.position = Vector2(640 - 210, 170)
+	r.pivot_offset = Vector2(210, 110)
+	r.modulate.a = 0.0
+	r.z_index = 50
+	add_child(r)
+	var brilho := Control.new()
+	brilho.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	brilho.size = r.size
+	brilho.draw.connect(func():
+		var t := Time.get_ticks_msec() / 1000.0
+		brilho.draw_circle(Vector2(210, 110), 104, Color(0.07, 0.05, 0.14, 0.78))
+		brilho.draw_rect(Rect2(20, 190, 380, 100 if sub != "" else 52), Color(0.07, 0.05, 0.14, 0.82))
+		for i in 12:
+			var a := t * 0.8 + TAU * i / 12.0
+			brilho.draw_line(Vector2(210, 110) + Vector2.from_angle(a) * 70, Vector2(210, 110) + Vector2.from_angle(a) * 150, Color(cor, 0.35), 6)
+		brilho.draw_circle(Vector2(210, 110), 90, Color(cor, 0.22))
+		brilho.draw_circle(Vector2(210, 110), 64, Color(cor, 0.28))
+		brilho.draw_arc(Vector2(210, 110), 104, 0, TAU, 48, Color(cor, 0.9), 3))
+	r.add_child(brilho)
+	var ic: Control
+	if icone.begins_with("res://") and ResourceLoader.exists(icone):  # arte de criatura
+		var tr := TextureRect.new()
+		tr.texture = load(icone)
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ic = tr
+	else:
+		ic = Tema.icone_item(icone, 128)
+	ic.position = Vector2(146, 46)
+	ic.size = Vector2(128, 128)
+	r.add_child(ic)
+	var l := Tema.label(titulo, 30, cor, true)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.position = Vector2(0, 196)
+	l.size = Vector2(420, 40)
+	r.add_child(l)
+	if sub != "":
+		var s := Tema.label(sub, 16, Tema.TEXTO, true)
+		s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		s.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		s.position = Vector2(0, 238)
+		s.size = Vector2(420, 50)
+		r.add_child(s)
+	var tw := create_tween()
+	tw.tween_interval(atraso)
+	tw.tween_callback(func(): r.scale = Vector2(0.3, 0.3))
+	tw.tween_property(r, "modulate:a", 1.0, 0.2)
+	tw.parallel().tween_property(r, "scale", Vector2(1.12, 1.12), 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(r, "scale", Vector2.ONE, 0.12)
+	tw.tween_interval(1.1)
+	tw.tween_property(r, "position:y", r.position.y - 70, 0.5).set_ease(Tween.EASE_IN)
+	tw.parallel().tween_property(r, "modulate:a", 0.0, 0.5)
+	tw.tween_callback(r.queue_free)
+	var gira := create_tween().set_loops(int((atraso + 2.2) / 0.05))
+	gira.tween_callback(brilho.queue_redraw).set_delay(0.05)
+
+
+func _recompensa_criatura(m: Mistico, titulo: String, sub := "") -> void:
+	_recompensa("res://arte/criaturas/%s.png" % m.especie_id, titulo, sub, Tema.OURO)
+
+
 func _toast(texto: String, cor := Tema.TEXTO) -> void:
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.92), 10, cor, 2, 8))
@@ -1172,6 +1247,7 @@ func _tentar_passo(c: Vector2i) -> void:
 	for ch in Ovos.andar(jogador, 1.0, rng):  # ovos chocam com a distância andada
 		var mo: Mistico = ch.mistico
 		_toast("O %s chocou: %s%s! +%d fragmentos." % [Ovos.info(String(ch.raridade)).nome, mo.nome, " ★" if mo.cintilante else "", int(ch.fragmentos)], Tema.OURO)
+		_recompensa_criatura(mo, "Chocou: %s!" % mo.nome, "+%d fragmentos" % int(ch.fragmentos))
 	_cooldown_passo = _passo()
 	minerando = Vector2i(-1, -1)
 	_revelar()
@@ -1932,6 +2008,8 @@ func _encontro(forcar_especie := "") -> void:
 		extras.append(t_comp)
 	for t in res.texto + extras:
 		_toast(t, Tema.BOM)
+	if res.get("doce", false):
+		_recompensa("doce_universal", "Doce Universal!", "Evolui qualquer criatura no lugar dos fragmentos.", Color("#c58cff"))
 	for idm in res.missoes_prontas:
 		_toast("Missão pronta: %s. Fale com %s!" % [Missoes.def(idm).titulo, Missoes.nome_giver(idm)], Tema.BOM)
 	if b.estado == Batalha.Estado.DERROTA:
@@ -3958,6 +4036,7 @@ func girar_totem(c: Vector2i) -> void:
 	if String(r.get("ovo", "")) != "":
 		var oi := Ovos.info(String(r.ovo))
 		_toast("Você ganhou um %s! Ande para chocar (%d passos). Veja em Criaturas › Ovos [U]." % [oi.nome, int(oi.distancia)], Color(String(oi.cor)))
+		_recompensa("ovo_criatura", "%s!" % oi.nome, "Choca sozinho enquanto você anda.", Color(String(oi.cor)))
 	if int(r.subiu) > 0:
 		_toast("Você subiu para o nível de mago %d!" % jogador.nivel, Tema.OURO)
 	_atualizar_hud()

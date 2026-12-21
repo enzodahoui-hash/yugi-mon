@@ -701,7 +701,11 @@ func _requisitos_evolucao(m: Mistico) -> String:
 		partes.append("Nível %d / %d %s" % [m.nivel, int(ev.nivel), _ok(m.nivel >= int(ev.nivel))])
 	if ev.has("fragmentos"):
 		var f := inv.quantidade(Progressao.chave_fragmento(m.especie_id))
-		partes.append("Fragmentos %d / %d %s" % [f, int(ev.fragmentos), _ok(f >= int(ev.fragmentos))])
+		var doces := inv.quantidade("doce_universal")
+		if f < int(ev.fragmentos) and doces > 0:
+			partes.append("Fragmentos %d / %d  ·  usa 1 Doce Universal (tem %d) ✓" % [f, int(ev.fragmentos), doces])
+		else:
+			partes.append("Fragmentos %d / %d %s" % [f, int(ev.fragmentos), _ok(f >= int(ev.fragmentos))])
 	return "   ·   ".join(partes)
 
 

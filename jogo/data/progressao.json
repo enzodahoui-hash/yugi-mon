@@ -1,5 +1,6 @@
 {
   "_comentario": "Progressão do mago e dos Místicos (GDD 2, 4.1, 4.2, 9.1).",
+  "doce_universal_chance": 0.15,
   "mistico": {
     "nivel_max": 50,
     "xp_base": 30, "xp_expoente": 1.6,

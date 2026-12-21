@@ -22,6 +22,7 @@ func _initialize() -> void:
 	_totem()
 	_chocar()
 	_save()
+	_doce()
 	if DisplayServer.get_name() != "headless":
 		await _prints()
 	print("OVOS %s" % ("OK" if falhas == 0 else "%d FALHAS" % falhas))
@@ -102,7 +103,44 @@ func _save() -> void:
 	_checar(Ovos.lista(c).is_empty(), "save antigo sem ovos fica com a lista vazia")
 
 
+## Doce Universal: 15% por batalha; evolui no lugar dos fragmentos (o nível continua valendo).
+func _doce() -> void:
+	_checar(is_equal_approx(float(Dados.progressao.get("doce_universal_chance", 0)), 0.15), "chance do doce é 15%")
+	_checar(Dados.itens.has("doce_universal"), "Doce Universal cadastrado")
+	var j := Jogador.novo("T", "fogo", rng)
+	var m := Mistico.criar("brasalim", 30, rng)
+	j.adicionar_mistico(m, "Teste")
+	j.inventario.remover(Progressao.chave_fragmento("brasalim"), j.inventario.quantidade(Progressao.chave_fragmento("brasalim")))
+	_checar(not Progressao.checar_evolucao(m, j.inventario).pode, "sem fragmentos nem doce não evolui")
+	j.inventario.adicionar("doce_universal", 1)
+	var c := Progressao.checar_evolucao(m, j.inventario)
+	_checar(c.pode and c.get("usa_doce", false), "com o doce evolui")
+	_checar(Progressao.evoluir(m, j.inventario) and j.inventario.quantidade("doce_universal") == 0, "evoluir gasta 1 doce")
+	var baixo := Mistico.criar("brasalim", 2, rng)
+	j.inventario.adicionar("doce_universal", 1)
+	_checar(not Progressao.checar_evolucao(baixo, j.inventario).pode, "o doce não pula o nível")
+	j.inventario.adicionar(Progressao.chave_fragmento("ramagal"), 100)
+	var r2 := Mistico.criar("ramagal", 30, rng)
+	_checar(Progressao.evoluir(r2, j.inventario) and j.inventario.quantidade("doce_universal") == 1, "com fragmentos, guarda o doce")
+
+
 func _prints() -> void:
+	# aviso de recompensa em destaque no mundo
+	var jm := Jogador.novo("Aprendiz", "fogo", rng)
+	jm.mundo.tutorial_visto = true
+	var cena: Control = load("res://scenes/mundo.tscn").instantiate()
+	cena.jogador = jm
+	cena.entrada_real = false
+	root.add_child(cena)
+	for i in 120:
+		await process_frame
+	cena._recompensa("doce_universal", "Doce Universal!", "Evolui qualquer criatura no lugar dos fragmentos.", Color("#c58cff"))
+	await create_timer(0.9).timeout
+	_checar(cena.ultima_recompensa == "Doce Universal!", "aviso de recompensa aparece")
+	root.get_texture().get_image().save_png("res://prints/recompensa_doce.png")
+	await create_timer(2.0).timeout
+	cena.queue_free()
+	await process_frame
 	var j := Jogador.novo("Aprendiz", "fogo", rng)
 	for r in ["comum", "incomum", "rara", "epica", "comum"]:
 		Ovos.adicionar(j, r)
