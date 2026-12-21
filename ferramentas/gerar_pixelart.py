@@ -285,6 +285,31 @@ def t_agua(mask, quadro, var=0):
         ret(im, 0, 12, 3, 15, AREIA[2]); px(im, 3, 12, ROCHA[1])
     if not mask & 4 and not mask & 2:
         ret(im, 12, 12, 15, 15, AREIA[2]); px(im, 12, 12, ROCHA[1])
+    # margem viva: beira irregular, pedrinhas e juncos (mesma semente nos 2 quadros: não piscam)
+    rm = random.Random(5000 + mask * 17 + var * 3)
+    lados = []
+    if not mask & 1:
+        lados.append(lambda t: (t, 3))       # cima: linha da pedra em y=3
+    if not mask & 4:
+        lados.append(lambda t: (t, 14))
+    if not mask & 8:
+        lados.append(lambda t: (2, t))
+    if not mask & 2:
+        lados.append(lambda t: (13, t))
+    for lado in lados:
+        for t in range(1, 15):
+            if rm.random() < 0.28:  # beira entra 1 px na água ou na areia
+                x, y = lado(t)
+                px(im, x, y, AREIA[2] if rm.random() < 0.5 else ROCHA[0])
+        for _ in range(rm.randint(1, 2)):  # pedrinha arredondada
+            x, y = lado(rm.randrange(2, 13))
+            px(im, x, y, ROCHA[1]); px(im, min(15, x + 1), y, ROCHA[0])
+            px(im, x, max(0, y - 1), ROCHA[2] if len(ROCHA) > 2 else ROCHA[1])
+        if rm.random() < 0.6:  # tufo de juncos saindo da beira
+            x, y = lado(rm.randrange(2, 13))
+            for k, alt in enumerate((3, 5, 4)):
+                for j in range(alt):
+                    px(im, min(15, x + k - 1), max(0, y - j), GRAMA[1] if j < alt - 1 else GRAMA[3])
     return im
 
 

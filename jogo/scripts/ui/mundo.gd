@@ -21,6 +21,7 @@ var _alvo_interacao := Vector2i(-1, -1)
 var _t := 0.0
 var _passos := 0
 var camera := Vector2.ZERO
+var _cam_sobe := 0.0  # quanto a câmera sobe para mostrar o prédio grande à frente (px, suavizado)
 const AUTOSALVAR_A_CADA := 120.0  # segundos explorando
 var _tempo_autosave := 0.0
 var aviso_salvando: Label
@@ -63,6 +64,7 @@ var _tex := {}  # nome -> Texture2D
 var _chao: Array[Texture2D] = []
 var _objetos: Array = []  # [{y, tex, rect, cel, tipo}]
 var _luzes: Array = []  # [{p: Vector2 (mundo), r: float, cor: Color}]
+var _fumacas: Array = []  # pontos (mundo) de onde sai fumaça: telhado das casas
 var _borboletas: Array = []
 var _minimapa_img: Image
 var _minimapa_tex: ImageTexture
@@ -442,6 +444,7 @@ const SPRITE_PREDIO_INT := {"L": "cama", "t": "mesa", "g": "tapete"}
 func _montar_objetos() -> void:
 	_objetos.clear()
 	_luzes.clear()
+	_fumacas.clear()
 	var visto := {}
 	var regioes := SPRITE_PREDIO.duplicate() if mapa.exterior else SPRITE_PREDIO_INT.duplicate()
 	if mapa.exterior:
@@ -471,6 +474,9 @@ func _montar_objetos() -> void:
 					"K":
 						nome = ["barraca_0", "barraca_1", "barraca_2"][h % 3]
 				_add_sprite(nome, r, t, r.position, t in mapa.no_chao)
+				if t in "CI" and mapa.exterior and h % 3 != 0 and not _objetos.is_empty():
+					var rr: Rect2 = _objetos[-1].rect
+					_fumacas.append(rr.position + Vector2(rr.size.x * (0.68 if h % 2 else 0.3), rr.size.y * 0.12))
 				if t in "JGZME":
 					_luzes.append({"p": (Vector2(r.position) + Vector2(r.size.x / 2.0, r.size.y)) * T, "r": T * 2.2, "cor": Color(1, 0.85, 0.5, 0.18)})
 			elif simples.has(t):
@@ -617,6 +623,9 @@ func _montar() -> void:
 	nevoa_cv.set_anchors_preset(Control.PRESET_FULL_RECT)
 	nevoa_cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	nevoa_cv.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	var mat_nevoa := ShaderMaterial.new()
+	mat_nevoa.shader = load("res://shaders/nevoa.gdshader")
+	nevoa_cv.material = mat_nevoa
 	nevoa_cv.draw.connect(_desenhar_nevoa)
 	add_child(nevoa_cv)
 	efeitos_cv = Control.new()
@@ -768,7 +777,7 @@ func _montar() -> void:
 
 	faixa_zona = PanelContainer.new()
 	faixa_zona.add_theme_stylebox_override("panel", Tema.moldura_ui("hud_faixa"))
-	faixa_zona.position = Vector2(440, 140)
+	faixa_zona.position = Vector2(440, 588)  # perto da base: não cobre a fachada da escola
 	faixa_zona.custom_minimum_size = Vector2(400, 0)
 	faixa_zona.modulate.a = 0.0
 	faixa_zona.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1068,6 +1077,23 @@ func _atualizar_camera() -> void:
 	var tela := size if size.x > 0 and size.y > 0 else Vector2(1280, 720)
 	var mundo_px := Vector2(mapa.largura, mapa.altura) * T
 	var alvo := pos_vis * T + Vector2(T, T) / 2 - tela / 2
+	# prédio grande logo acima do jogador: sobe a câmera até mostrar o telhado
+	# (o jogador nunca fica a menos de 3 tiles da borda de baixo)
+	var quer := 0.0
+	var pe := (pos_vis.y + 1.0) * T
+	for o in _objetos:
+		var r: Rect2 = o.rect
+		if o.chao or r.size.y < 6 * T or r.end.y > pe or pe - r.end.y > 5 * T:
+			continue
+		if r.end.x < alvo.x or r.position.x > alvo.x + tela.x:
+			continue
+		var topo := r.position.y - T * 0.5
+		quer = maxf(quer, alvo.y - topo)
+	quer = clampf(quer, 0.0, maxf(0.0, tela.y / 2 - 3.0 * T))
+	_cam_sobe = lerpf(_cam_sobe, quer, 0.12)
+	if absf(_cam_sobe - quer) < 0.5:
+		_cam_sobe = quer
+	alvo.y -= _cam_sobe
 	for eixo in 2:
 		if mundo_px[eixo] <= tela[eixo]:
 			alvo[eixo] = (mundo_px[eixo] - tela[eixo]) / 2.0
@@ -1172,14 +1198,8 @@ func _montar_nevoa() -> void:
 	for y in mapa.altura:
 		for x in mapa.largura:
 			_nevoa_img.set_pixel(x, y, Color(COR_NEVOA, 0.0 if revelado[y * mapa.largura + x] else 0.96))
-	_nevoa_tex = ImageTexture.create_from_image(_nevoa_suave())
-
-
-## A névoa ampliada 4x com interpolação cúbica: a borda vira curva em vez de degraus.
-func _nevoa_suave() -> Image:
-	var im := _nevoa_img.duplicate() as Image
-	im.resize(mapa.largura * 4, mapa.altura * 4, Image.INTERPOLATE_CUBIC)
-	return im
+	# 1 px por tile; o shader nevoa.gdshader borra e recorta a borda em nuvem
+	_nevoa_tex = ImageTexture.create_from_image(_nevoa_img)
 
 
 func _desenhar_nevoa() -> void:
@@ -1206,7 +1226,7 @@ func _revelar() -> void:
 					_pintar_mini(c)
 				mudou = true
 	if mudou and _nevoa_tex:
-		_nevoa_tex.update(_nevoa_suave())
+		_nevoa_tex.update(_nevoa_img)
 	if mudou and _minimapa_tex:
 		_minimapa_tex.update(_minimapa_img)
 
@@ -3313,9 +3333,10 @@ func _desenhar_mundo() -> void:
 				casa_ui.desenhar_companheiro(c)
 			"N":
 				var n: Dictionary = mapa.npcs.get(_k(o.cel), {})
-				_desenhar_pessoa(c, String(n.get("sprite", "aldeao_0")), Vector2(o.cel), _olhar_npc(o.cel), 0, false)
+				_desenhar_pessoa(c, String(n.get("sprite", "aldeao_0")), Vector2(o.cel), _olhar_npc(o.cel), 0, false,
+					Vector2.ZERO, _respiro(o.cel))
 			"O":
-				_desenhar_pessoa(c, "ozne", Vector2(o.cel), 0, 0, false)
+				_desenhar_pessoa(c, "ozne", Vector2(o.cel), 0, 0, false, Vector2.ZERO, _respiro(o.cel))
 				var topo := Vector2(o.cel) * T - camera + Vector2(T / 2.0, -T * 0.55 + sin(_t * 3) * 3)
 				if _missao_pronta():
 					_balao(c, topo, "!")
@@ -3359,6 +3380,11 @@ func _desenhar_mundo() -> void:
 
 
 ## Posição de um aluno que passeia: anda em volta dos pontos, devagar, sem parar.
+## Respiração de quem está parado: o corpo sobe e desce um pouquinho, cada um no seu ritmo.
+func _respiro(cel: Vector2i) -> Vector2:
+	return Vector2(1.0, 1.0 + 0.03 * maxf(0.0, sin(_t * 2.1 + cel.x * 1.7 + cel.y * 0.9)))
+
+
 ## Índice do morador em rotina que está na célula c (para conversar), ou -1.
 func _passeio_em(c: Vector2i) -> int:
 	for i in mapa.passeios.size():
@@ -3587,12 +3613,21 @@ const COR_PARTICULA := {"fagulha": Color("#ffb050"), "bolha": Color("#bfeaff"), 
 	"vagalume": Color("#e8ff7a"), "pena": Color("#f6fff8"), "po": Color("#ffd870")}
 
 
+## Ao ar livre: o que voa pelo ar em cada reino (folhas, plumas, flocos, fagulhas...).
+const AR_LIVRE := {"": "folha", "floresta": "folha", "vento": "pena", "neve": "floco", "fogo": "fagulha",
+	"pantano": "vagalume", "agua": "folha", "pedra": "po"}
+
+
 func _desenhar_ar_da_sala(c: Control) -> void:
 	var tipo := mapa.particulas
+	var fora := mapa.exterior
+	if fora and tipo == "":
+		tipo = String(AR_LIVRE.get(mapa.tema, ""))
 	if tipo != "" and COR_PARTICULA.has(tipo):
 		var cor: Color = COR_PARTICULA[tipo]
-		var area := Vector2(mapa.largura, mapa.altura) * T
-		for i in 34:
+		# lá fora as partículas ocupam só a tela (com paralaxe); dentro, a sala inteira
+		var area := (size + Vector2(80, 80)) if fora else Vector2(mapa.largura, mapa.altura) * T
+		for i in (22 if fora else 34):
 			var h := absi(hash(Vector2i(i, 7)))
 			var vel := 14.0 + h % 20
 			var x0 := float(h % 1000) / 1000.0 * area.x
@@ -3605,7 +3640,10 @@ func _desenhar_ar_da_sala(c: Control) -> void:
 				_:
 					p.y = fposmod(y0 + _t * vel, area.y)
 					p.x += sin(_t * 0.8 + i) * 22.0
-			p -= camera
+			if fora:
+				p = Vector2(fposmod(p.x - camera.x * 0.6, area.x), fposmod(p.y - camera.y * 0.6, area.y)) - Vector2(40, 40)
+			else:
+				p -= camera
 			if p.x < -10 or p.y < -10 or p.x > size.x + 10 or p.y > size.y + 10:
 				continue
 			var a := 0.35 + 0.35 * sin(_t * 3.0 + i * 1.7)
@@ -3645,9 +3683,27 @@ func _desenhar_efeitos() -> void:
 		var p: Vector2 = l.p - camera
 		if p.x < -200 or p.y < -200 or p.x > size.x + 200 or p.y > size.y + 200:
 			continue
+		if mapa.exterior and not revelado.is_empty():  # luz em área ainda escondida pela névoa não aparece
+			var cel := Vector2i((l.p / T).floor())
+			if mapa.dentro(cel) and revelado[cel.y * mapa.largura + cel.x] == 0:
+				continue
 		var pulso := 1.0 + sin(_t * 2.0 + p.x * 0.01) * 0.05
 		for i in 4:
 			c.draw_circle(p, l.r * pulso * (1.0 - i * 0.22), Color(l.cor, l.cor.a * 0.45))
+	# fumaça subindo dos telhados (bolinhas que crescem e somem, levadas pelo vento)
+	for i in _fumacas.size():
+		var f: Vector2 = _fumacas[i]
+		var fp := f - camera
+		if fp.x < -60 or fp.y < -120 or fp.x > size.x + 60 or fp.y > size.y + 40:
+			continue
+		var cel_f := Vector2i((f / T).floor())
+		if not revelado.is_empty() and mapa.dentro(cel_f) and revelado[cel_f.y * mapa.largura + cel_f.x] == 0:
+			continue
+		for k in 6:
+			var vida := fposmod(_t * 0.22 + k / 6.0 + i * 0.37, 1.0)
+			var pp := fp + Vector2(sin(_t * 0.9 + k * 1.3 + i) * 4.0 + vida * 26.0, -vida * 70.0)
+			var cinza := 0.62 + 0.2 * vida
+			c.draw_circle(pp, 5.0 + vida * 12.0, Color(cinza, cinza, cinza + 0.04, 0.5 * (1.0 - vida) * minf(1.0, vida * 6.0)))
 	# brilho especial nas pedras melhores (azul em diante): o jogador sente que vale mais
 	for k in pedras:
 		var pd: PedraMineracao = pedras[k]
@@ -3689,6 +3745,7 @@ func _desenhar_efeitos() -> void:
 					c.draw_line(sp - Vector2(5, 0), sp + Vector2(5, 0), Color(1, 1, 1, 0.8), 2)
 					c.draw_line(sp - Vector2(0, 4), sp + Vector2(0, 4), Color(1, 1, 1, 0.8), 2)
 		_desenhar_fendas(c)
+		_desenhar_ar_da_sala(c)
 		# luz do dia: leve tom quente
 		c.draw_rect(Rect2(Vector2.ZERO, size), Color(1.0, 0.92, 0.75, 0.05))
 	else:
