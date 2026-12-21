@@ -24,7 +24,9 @@ func _ready() -> void:
 
 func _montar() -> void:
 	for c in get_children():
-		c.queue_free()
+		if not c.has_meta("fechar_modal"):  # o "Fechar [Esc]" do mundo fica
+			c.queue_free()
+	call_deferred("_fechar_na_frente")
 	_centros.clear()
 	var fundo := ColorRect.new()
 	fundo.color = Color("#1b1a20")
@@ -236,3 +238,10 @@ func _montar_ficha() -> void:
 		lm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		lm.custom_minimum_size = Vector2(300, 0)
 		v.add_child(lm)
+
+
+## O botão "Fechar [Esc]" do mundo volta para a frente depois de remontar a tela.
+func _fechar_na_frente() -> void:
+	for c in get_children():
+		if c.has_meta("fechar_modal"):
+			move_child(c, -1)

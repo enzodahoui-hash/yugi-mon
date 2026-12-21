@@ -1,0 +1,13 @@
+{
+ "_comentario": "Baús Espirituais: do nível 20 do mago em diante, cada nível novo dá um baú; a cada 5 níveis, o Dourado. Saves que já passaram do 20 ganham um Dourado de boas-vindas. Abrem na tela de Espíritos. 'espirito': chance de cada raridade (sorteada da mais rara para a mais comum).",
+ "nivel_min": 20,
+ "dourado_a_cada": 5,
+ "tipos": {
+  "bau_espiritual": {"nome": "Baú Espiritual", "cor": "#9a8cff",
+   "essencia": [3, 6], "po": [10, 25], "aco": [40, 120],
+   "espirito": {"lendario": 0.003, "epico": 0.012, "raro": 0.05, "incomum": 0.15}},
+  "bau_espiritual_dourado": {"nome": "Baú Espiritual Dourado", "cor": "#ffcc33",
+   "essencia": [8, 14], "po": [30, 60], "aco": [150, 300],
+   "espirito": {"lendario": 0.015, "epico": 0.05, "raro": 0.15, "incomum": 0.30}}
+ }
+}

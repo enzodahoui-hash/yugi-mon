@@ -14,6 +14,9 @@ var _confirmar := ""  # uid que vai destruir a relíquia do encaixe ao ser posto
 var msg := ""
 var _arte: TextureRect
 var _tempo := 0.0
+var btn_bau: Button  # testes
+var abertura: AberturaBau  # testes
+var _rng_bau := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
@@ -37,7 +40,9 @@ static func arte(id: String) -> Texture2D:
 
 func _montar() -> void:
 	for c in get_children():
-		c.queue_free()
+		if not c.has_meta("fechar_modal"):  # o "Fechar [Esc]" do mundo fica
+			c.queue_free()
+	call_deferred("_fechar_na_frente")
 	var fundo := ColorRect.new()
 	fundo.color = Tema.FUNDO
 	fundo.size = Vector2(1280, 720)
@@ -91,6 +96,44 @@ func _montar_topo() -> void:
 		_milhar(Espiritos.poder(jogador)), roundi(bp * 100)], 17, Tema.TEXTO, true)
 	r.position = Vector2(250, 22)
 	add_child(r)
+	# Baús Espirituais (nível 20+): abrir aqui, com a abertura cinematográfica
+	var n := BausEspirito.total(jogador)
+	var dour := jogador.inventario.quantidade("bau_espiritual_dourado")
+	var bb := Tema.botao("Abrir Baú Espiritual  ×%d%s" % [n, ("  (%d dourado%s)" % [dour, "s" if dour > 1 else ""]) if dour > 0 else ""], _abrir_bau)
+	bb.position = Vector2(28, 646)
+	bb.size = Vector2(340, 48)
+	bb.disabled = n <= 0
+	bb.tooltip_text = "Do nível 20 do mago em diante, cada nível dá um Baú Espiritual; a cada 5 níveis, um Dourado."
+	btn_bau = bb
+	add_child(bb)
+	if n <= 0:
+		var dica := Tema.label("Baús: 1 por nível do mago a partir do %d (Dourado a cada 5)." % int(BausEspirito.cfg().get("nivel_min", 20)), 13, Tema.TEXTO_SUAVE, true)
+		dica.position = Vector2(30, 622)
+		add_child(dica)
+
+
+func _abrir_bau() -> void:
+	if is_instance_valid(abertura):
+		return
+	var tipo := "bau_espiritual_dourado" if jogador.inventario.quantidade("bau_espiritual_dourado") > 0 else "bau_espiritual"
+	_rng_bau.randomize()
+	var res := BausEspirito.abrir(jogador, tipo, _rng_bau)
+	if res.is_empty():
+		return
+	mostrar_abertura(res)
+
+
+## Toca a abertura de um resultado de baú (também usado pelos testes).
+func mostrar_abertura(res: Dictionary) -> void:
+	abertura = AberturaBau.new()
+	abertura.resultado = res
+	add_child(abertura)
+	mudou.emit()  # salva já: o que saiu do baú não se perde se o jogo fechar na animação
+	abertura.terminou.connect(func():
+		abertura.queue_free()
+		if String(res.espirito) != "":
+			sel = String(res.espirito)
+		_montar())
 
 
 func _milhar(n: int) -> String:
@@ -469,3 +512,10 @@ func _resultado(erro: String, ok: String) -> void:
 func enc_aberto(i: int) -> bool:
 	var e := Reliquias.encaixes(jogador, sel)
 	return i < e.size() and bool(e[i].aberto)
+
+
+## O botão "Fechar [Esc]" do mundo volta para a frente depois de remontar a tela.
+func _fechar_na_frente() -> void:
+	for c in get_children():
+		if c.has_meta("fechar_modal"):
+			move_child(c, -1)

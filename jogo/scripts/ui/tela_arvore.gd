@@ -31,7 +31,9 @@ func _ready() -> void:
 
 func _montar() -> void:
 	for c in get_children():
-		c.queue_free()
+		if not c.has_meta("fechar_modal"):  # o "Fechar [Esc]" do mundo fica
+			c.queue_free()
+	call_deferred("_fechar_na_frente")
 	var fundo := ColorRect.new()
 	fundo.color = Tema.FUNDO
 	fundo.size = Vector2(1280, 720)
@@ -263,3 +265,10 @@ func _valor(k: String, x: float) -> String:
 	if k == "ultimo_folego":
 		return ""
 	return "+%d%%" % roundi(x * 100)
+
+
+## O botão "Fechar [Esc]" do mundo volta para a frente depois de remontar a tela.
+func _fechar_na_frente() -> void:
+	for c in get_children():
+		if c.has_meta("fechar_modal"):
+			move_child(c, -1)

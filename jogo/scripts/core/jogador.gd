@@ -371,6 +371,8 @@ func dar_xp(q: int) -> int:
 		var t := Espiritos.verificar_presente(self)
 		if t != "":
 			avisos.append(t)
+		for b in BausEspirito.verificar(self):  # do nível 20 em diante, cada nível dá um baú
+			avisos.append({"bau": b})
 	return subiu
 
 

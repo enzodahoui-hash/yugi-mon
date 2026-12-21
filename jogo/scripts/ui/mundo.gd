@@ -127,6 +127,8 @@ func _ready() -> void:
 	var t_esp := Espiritos.verificar_presente(jogador)  # saves que já passaram do nível 15 ganham o primeiro espírito
 	if t_esp != "":
 		jogador.avisos.append(t_esp)
+	for b in BausEspirito.verificar(jogador):  # saves que já passaram do 20 ganham o Dourado de boas-vindas
+		jogador.avisos.append({"bau": b})
 	_aplicar_espiritos()
 	_montar()
 	casa_ui.montar()
@@ -1111,7 +1113,12 @@ func _checar_zona() -> void:
 func _process(dt: float) -> void:
 	_t += dt
 	while not jogador.avisos.is_empty():
-		_toast(String(jogador.avisos.pop_front()), Tema.OURO)
+		var av = jogador.avisos.pop_front()
+		if av is Dictionary and av.has("bau"):  # baú ganho: o símbolo no centro da tela
+			var inf := BausEspirito.info(String(av.bau))
+			_recompensa(String(av.bau), String(inf.get("nome", "Baú Espiritual")) + "!", "Abra na tela de Espíritos (Mago ▸ Espíritos).", Color(String(inf.get("cor", "#ffcc33"))))
+		else:
+			_toast(String(av), Tema.OURO)
 	for nome in Colecao.avancar_efeitos(jogador, dt):
 		_toast("%s apagou." % nome, Tema.TEXTO_SUAVE)
 		_atualizar_efeitos_hud()
@@ -2315,6 +2322,7 @@ func _abrir_modal(cena: Control) -> void:
 	camada_modal.add_child(cena)
 	var fechar := Tema.botao("Fechar [Esc]", func(): _fechar_modal(cena))
 	fechar.position = Vector2(1120, 666)
+	fechar.set_meta("fechar_modal", true)  # telas que se remontam guardam este botão
 	cena.add_child(fechar)
 
 

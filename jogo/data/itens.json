@@ -162,6 +162,18 @@
       "raridade": "incomum",
       "uso": "captura",
       "texto": "Use antes de um arremesso: se capturar, ganha o dobro de fragmentos da espécie."
+    },
+    "bau_espiritual": {
+      "nome": "Baú Espiritual",
+      "raridade": "rara",
+      "uso": "bau",
+      "texto": "Ganho a cada nível do mago a partir do 20. Abra na tela de Espíritos: Essência Arcana, Pó Espiritual, Aço Negro e, com sorte, um espírito."
+    },
+    "bau_espiritual_dourado": {
+      "nome": "Baú Espiritual Dourado",
+      "raridade": "épica",
+      "uso": "bau",
+      "texto": "Ganho a cada 5 níveis do mago a partir do 20. Mais recompensas e mais chance de espírito raro. Abra na tela de Espíritos."
     }
   }
 }
