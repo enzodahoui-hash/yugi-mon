@@ -80,6 +80,8 @@ var camada_fx: Control
 var camada_topo: Control
 var _amb: CPUParticles2D
 var _ultimo_el := ""
+var palco: Control  # J3: céu, cenário, criaturas e efeitos; a câmera de cinema mexe só nele (não nos painéis)
+var _cam_tw: Tween
 
 
 func _ready() -> void:
@@ -190,6 +192,11 @@ func _montar_batalha() -> void:
 	tela = Control.new()
 	tela.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(tela)
+	palco = Control.new()
+	palco.size = Vector2(1280, 720)
+	palco.pivot_offset = Vector2(640, 360)
+	palco.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tela.add_child(palco)
 	# céu e chão
 	var ceu := TextureRect.new()
 	var grad := Gradient.new()
@@ -203,26 +210,26 @@ func _montar_batalha() -> void:
 	gt.fill_to = Vector2(0, 1)
 	ceu.texture = gt
 	ceu.size = Vector2(1280, 330)
-	tela.add_child(ceu)
+	palco.add_child(ceu)
 	var cenario := Control.new()
 	cenario.size = Vector2(1280, 720)
 	cenario.draw.connect(func(): _desenhar_cenario(cenario))
-	tela.add_child(cenario)
+	palco.add_child(cenario)
 	_cenario_cv = cenario
-	camada_amb = _camada()
+	camada_amb = _camada(palco)
 
 	arte_ini = ArteCriatura.new()
 	arte_ini.position = Vector2(770, 120)
 	arte_ini.size = Vector2(250, 250)
-	tela.add_child(arte_ini)
+	palco.add_child(arte_ini)
 	arte_jog = ArteCriatura.new()
 	arte_jog.costas = true
 	arte_jog.position = Vector2(150, 200)
 	arte_jog.size = Vector2(330, 330)
-	tela.add_child(arte_jog)
+	palco.add_child(arte_jog)
 	for a in [arte_ini, arte_jog]:
 		a.material = EfeitosBatalha.material_dissolver()
-	camada_fx = _camada()
+	camada_fx = _camada(palco)
 
 	# painel do inimigo (topo direito)
 	var pi := _painel(Vector2(840, 18), Vector2(420, 96))
@@ -516,12 +523,40 @@ func _plataforma(c: Control, centro: Vector2, r: Vector2, cor: Color = Color("#8
 	c.draw_colored_polygon(pts2, cor.lightened(0.15))
 
 
-func _camada() -> Control:
+func _camada(pai: Control = null) -> Control:
 	var c := Control.new()
 	c.set_anchors_preset(Control.PRESET_FULL_RECT)
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tela.add_child(c)
+	(pai if pai else tela).add_child(c)
+	if pai:
+		c.size = pai.size
 	return c
+
+
+## J3: câmera de cinema na batalha comum. Aproxima o palco de um ponto sem nunca mostrar a borda
+## e sem prender a fila (tween solto). Desligada com animações reduzidas ou efeitos simples.
+func _camera(foco: Vector2, zoom: float, dur := 0.3) -> void:
+	if palco == null or not Config.animacoes_completas() or not Config.efeitos_completos():
+		return
+	if _cam_tw and _cam_tw.is_valid():
+		_cam_tw.kill()
+	var folga := Vector2(640, 360) * (zoom - 1.0)
+	var pos := (-(foco - Vector2(640, 360)) * (zoom - 1.0)).clamp(-folga, folga)
+	_cam_tw = create_tween().set_parallel()
+	_cam_tw.tween_property(palco, "scale", Vector2(zoom, zoom), dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_cam_tw.tween_property(palco, "position", pos, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
+func _camera_volta(dur := 0.45) -> void:
+	if palco == null:
+		return
+	if _cam_tw and _cam_tw.is_valid():
+		_cam_tw.kill()
+	if palco.scale == Vector2.ONE and palco.position == Vector2.ZERO:
+		return
+	_cam_tw = create_tween().set_parallel()
+	_cam_tw.tween_property(palco, "scale", Vector2.ONE, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	_cam_tw.tween_property(palco, "position", Vector2.ZERO, dur).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 
 
 func _painel(pos: Vector2, tam: Vector2) -> PanelContainer:
@@ -845,6 +880,7 @@ func _animar_dano(ev: Dictionary) -> void:
 	# J2: antecipação (encolhe para trás; gesto da classe) e disparo
 	var corpo_a_corpo: bool = tipo == "corpo" and completo and el != "" and not supremo
 	if not seguinte and not supremo:
+		_camera(c_atac, 1.12 if especial else 1.07, 0.25)  # foco no atacante enquanto ele prepara
 		var m_atac: Mistico = batalha.mistico_ativo() if ev.ini else batalha.inimigo
 		await get_tree().create_timer(AnimAcao.antecipar(atac, m_atac, corpo_a_corpo)).timeout
 		AnimAcao.disparar(atac, corpo_a_corpo)
@@ -857,6 +893,8 @@ func _animar_dano(ev: Dictionary) -> void:
 		tw.tween_property(atac, "position", orig_a, 0.16)
 		await get_tree().create_timer(0.12).timeout
 	# o golpe chega ao alvo do jeito do seu TIPO, na forma do elemento
+	if not seguinte and not supremo:
+		_camera(c_alvo, 1.14 if (especial or forte) else 1.09, 0.28)  # e corre até o alvo
 	if completo and el != "" and not supremo:
 		await _entrega_golpe(tipo, atac, alvo, el, especial, seguinte)
 	var forca := (1.5 if forte else (0.75 if fraco else 1.0)) * (1.5 if especial else 1.0) * (1.5 if supremo else 1.0) * (0.7 if seguinte or tipo == "sequencia" else 1.0)
@@ -878,6 +916,7 @@ func _animar_dano(ev: Dictionary) -> void:
 		_tremer_tela(34.0 if completo else 14.0, 0.7 if completo else 0.35)
 	elif completo:
 		_tremer_tela(clampf(4.0 + frac * 40.0, 4.0, 22.0) * (1.4 if especial else 1.0), 0.22 + frac * 0.25)
+	_camera_volta(0.5)
 	var orig := alvo.position
 	var recuo := (c_alvo - c_atac).normalized() * (18.0 + frac * 40.0) * (0.5 if fraco else 1.0)
 	var tw2 := create_tween()

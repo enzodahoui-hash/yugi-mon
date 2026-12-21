@@ -28,6 +28,13 @@ func _initialize() -> void:
 				if not printou and b.turno >= 2:
 					printou = true
 					await _print("batalha")
+					# J3: câmera de cinema da batalha comum (só o palco aproxima; painéis ficam parados)
+					cena._camera(cena._centro(cena.arte_ini), 1.12, 0.05)
+					await create_timer(0.2).timeout
+					assert(cena.palco.scale.x > 1.05 or not Config.animacoes_completas(), "câmera de cinema não aproximou")
+					await _print("anim_j3_camera_comum")
+					cena._camera_volta(0.05)
+					await create_timer(0.15).timeout
 				for n in cena.caixa_golpes.get_children():
 					if n is Button and not n.disabled:
 						n.pressed.emit()
