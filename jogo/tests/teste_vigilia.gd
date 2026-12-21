@@ -84,6 +84,14 @@ func _initialize() -> void:
 	_checar(cena.minerando != Vector2i(-1, -1), "anda até uma pedra e começa a bater")
 	for i in 20: await process_frame
 	await _print("vigilia_mina")
+	# a mineração continua com a mochila aberta (pedido do dono)
+	var cel_m: Vector2i = cena.minerando
+	var prog0: float = cena._progresso_batida
+	cena.abrir_mochila()
+	for i in 40: await process_frame
+	_checar(cena.bloqueado and cena.minerando == cel_m and cena._progresso_batida != prog0, "segue minerando com a mochila aberta")
+	_fechar_modal()
+	for i in 3: await process_frame
 	cena.parar_vigilia("Teste encerrou.")
 	_checar(cena.vigilia == null and cena.bloqueado, "parar mostra o resumo")
 	for i in 5: await process_frame

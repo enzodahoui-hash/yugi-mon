@@ -984,7 +984,7 @@ func _process(dt: float) -> void:
 		if _giros_totem[k] <= 0.0:
 			_giros_totem.erase(k)
 	_processar_vigilia()
-	if not _pular_recarga and not (vigilia and bloqueado):  # na Vigília, o tempo de menu aberto é alcançado depois
+	if not _pular_recarga:
 		for k in pedras:
 			pedras[k].avancar(dt * (1.0 + minf(0.6, Talentos.bonus(jogador, "recarga"))))
 	_pular_recarga = false
@@ -996,9 +996,9 @@ func _process(dt: float) -> void:
 		Rastreio.avancar(jogador, mapa.id, dt)
 	if casa_ui:
 		casa_ui.atualizar_companheiro(dt)
+	_processar_mineracao(dt)  # segue batendo com a mochila ou outro menu aberto
 	if not bloqueado:
 		_processar_movimento(dt)
-		_processar_mineracao(dt)
 		_tempo_autosave += dt
 		_tempo_fendas += dt
 		if _tempo_fendas >= 30.0:
@@ -1627,7 +1627,6 @@ func _missao_pronta(giver := "ozne") -> bool:
 ## Um prefixo "{expressão}" escolhe o retrato: "{feliz}Ana: \"Oi!\"".
 func _dialogo(linhas: Array) -> void:
 	bloqueado = true
-	minerando = Vector2i(-1, -1)
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	var p := PanelContainer.new()
 	p.position = Vector2(24, 496)
@@ -2119,8 +2118,7 @@ func _nivel_medio_time() -> int:
 # ================================================================ menus
 
 func _abrir_modal(cena: Control) -> void:
-	bloqueado = true
-	minerando = Vector2i(-1, -1)
+	bloqueado = true  # a mineração continua com o menu aberto (pedido do dono)
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	camada_modal.add_child(cena)
 	var fechar := Tema.botao("Fechar [Esc]", func(): _fechar_modal(cena))
@@ -4004,8 +4002,8 @@ func parar_vigilia(motivo := "") -> void:
 ## Chamado a cada quadro. Conta pelo relógio real: com o jogo parado (menu aberto, janela sem quadros),
 ## o tempo fica guardado e é alcançado de uma vez.
 func _processar_vigilia(agora := -1.0) -> void:
-	if vigilia == null or mapa == null or bloqueado:
-		return
+	if vigilia == null or mapa == null:
+		return  # segue com menu aberto: a mina continua batendo e a grama continua procurando
 	var d := vigilia.passo(agora if agora >= 0.0 else Time.get_unix_time_from_system())
 	var alcancar := d >= float(Vigilia.cfg().get("alcancar_a_partir_s", 3.0))
 	if vigilia.modo == "mina":
@@ -4013,7 +4011,7 @@ func _processar_vigilia(agora := -1.0) -> void:
 			_vigilia_alcancar_mina(d)
 		else:
 			_vig_busca -= d
-			if _vig_busca <= 0.0:
+			if _vig_busca <= 0.0 and not bloqueado:  # com menu aberto ele não anda até a próxima pedra
 				_vig_busca = 1.0
 				_vigilia_proxima_pedra()
 	else:
