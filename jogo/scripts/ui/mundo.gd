@@ -2402,7 +2402,7 @@ func abrir_time(msg := "") -> void:
 	var t := Tema.label("Time de batalha  %d / 3" % jogador.time_ids.size(), 28, Tema.OURO, true)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	topo.add_child(t)
-	topo.add_child(Tema.label("Clique num Místico para ver a ficha  ·  ＋ Time põe ou tira", 15, Tema.TEXTO_SUAVE))
+	topo.add_child(Tema.label("Clique num Místico para ver a ficha  ·  + Time põe ou tira", 15, Tema.TEXTO_SUAVE))
 	var aviso := Tema.label(msg, 15, Tema.RUIM if msg != "" else Tema.TEXTO_SUAVE)
 	v.add_child(aviso)
 	var refazer := func(m: String):
@@ -2565,7 +2565,7 @@ func abrir_time(msg := "") -> void:
 		for x in [n, l]:
 			x.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		# botãozinho no canto: põe ou tira do time sem abrir a ficha
-		var bt_time := Tema.botao("✓ Time" if no_time else "＋ Time", func(): refazer.call(jogador.alternar_time(m.uid)))
+		var bt_time := Tema.botao("✓ Time" if no_time else "+ Time", func(): refazer.call(jogador.alternar_time(m.uid)))
 		bt_time.add_theme_font_size_override("font_size", 12)
 		bt_time.custom_minimum_size = Vector2(70, 26)
 		bt_time.size = Vector2(70, 26)

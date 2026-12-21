@@ -145,7 +145,31 @@ def cmd_verificar(_):
     return 0 if ok else 1
 
 
+def _falta_importar():
+    """Há arte, fonte ou som novo (ou trocado) desde a última importação? Então o jogo abriria sem ele."""
+    marca = os.path.join(JOGO, ".godot", "uid_cache.bin")
+    if not os.path.exists(marca):
+        return True
+    ultima = os.path.getmtime(marca)
+    for pasta in ("arte", "fontes", "sons", "scripts"):
+        for d, _, fs in os.walk(os.path.join(JOGO, pasta)):
+            for f in fs:
+                c = os.path.join(d, f)
+                if f.lower().endswith((".png", ".ttf", ".ogg", ".wav", ".mp3")):
+                    if not os.path.exists(c + ".import") or os.path.getmtime(c) > ultima:
+                        return True
+                elif f.endswith(".gd") and os.path.getmtime(c) > ultima:
+                    return True
+    return False
+
+
 def cmd_jogar(_):
+    if _falta_importar():
+        print("Há novidades desde a última vez: preparando o jogo…")
+        cmd_importar([])
+        marca = os.path.join(JOGO, ".godot", "uid_cache.bin")
+        if os.path.exists(marca):
+            os.utime(marca)
     return rodar([godot_ou_sair(), "--path", JOGO]).returncode
 
 

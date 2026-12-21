@@ -22,16 +22,26 @@ static func aplicar(no: Control) -> void:
 
 ## Símbolos (♂ ♀ ★ ⚔ ⚙ ✦ …) que a fonte padrão não tem: no navegador viravam quadradinhos.
 ## A fonte de reserva vem de ferramentas/gerar_fonte_simbolos.py (recorte da DejaVu Sans).
+const FONTES_RESERVA := ["res://fontes/simbolos.ttf", "res://fontes/emojis.ttf"]
+
+
 static func _ligar_simbolos() -> void:
-	if not ResourceLoader.exists("res://fontes/simbolos.ttf"):
-		return
 	var base: Font = ThemeDB.fallback_font
-	var f: Font = load("res://fontes/simbolos.ttf")
-	if base == null or f == null or base.fallbacks.has(f):
+	if base == null or base.has_meta("simbolos_ligados"):
 		return
 	var fb := base.fallbacks.duplicate()
-	fb.append(f)
+	for p in FONTES_RESERVA:
+		var f: Font = null
+		if ResourceLoader.exists(p):
+			f = load(p)
+		elif FileAccess.file_exists(p):  # baixou a atualização e ainda não importou: lê o arquivo direto
+			var ff := FontFile.new()
+			if ff.load_dynamic_font(p) == OK:
+				f = ff
+		if f:
+			fb.append(f)
 	base.fallbacks = fb
+	base.set_meta("simbolos_ligados", true)
 
 
 static func obter() -> Theme:

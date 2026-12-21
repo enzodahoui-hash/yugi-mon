@@ -18,6 +18,20 @@ func _initialize() -> void:
 	for ch in "♂♀⚔⚙▴★✦❄▼":
 		if not _tem(f, ch):
 			falta += ch
+	# varre TODO o texto do jogo: símbolo novo sem glifo vira quadradinho no navegador
+	# (conserto: python ferramentas/gerar_fonte_simbolos.py CAMINHO_DA_NOTO_EMOJI)
+	var vistos := {}
+	for pasta in ["res://scripts/ui", "res://scripts/core", "res://data", "res://data/mapas"]:
+		for arq in DirAccess.get_files_at(pasta):
+			if not (arq.ends_with(".gd") or arq.ends_with(".json")):
+				continue
+			var txt := FileAccess.get_file_as_string(pasta + "/" + arq)
+			for i in txt.length():
+				var cod := txt.unicode_at(i)
+				if cod >= 0x2000 and cod != 0xFE0F and cod != 0x200D and not vistos.has(cod):
+					vistos[cod] = true
+					if not _tem(f, String.chr(cod)):
+						falta += " %s (U+%04X em %s)" % [String.chr(cod), cod, arq]
 	for i in 5: await process_frame
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
