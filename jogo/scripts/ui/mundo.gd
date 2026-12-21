@@ -541,6 +541,10 @@ func _add_sprite(nome: String, area: Rect2i, tipo: String, cel: Vector2i, no_cha
 	if tex == null:
 		return
 	var tam := Vector2(tex.get_size()) * ESC
+	# prédio grande com versão nítida (<nome>_hd.png): ocupa o mesmo espaço, com 3x mais detalhe
+	var hd := _textura(nome + "_hd")
+	if hd != null:
+		tex = hd
 	var base_y := float(area.end.y) * T
 	var x := (area.position.x + area.size.x / 2.0) * T - tam.x / 2.0
 	var rect := Rect2(Vector2(x, base_y - tam.y), tam)

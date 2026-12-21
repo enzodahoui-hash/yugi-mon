@@ -2,7 +2,8 @@
 """Transforma imagens do ChatGPT (fundo verde #00FF00) em peças de cenário do jogo.
 
 Uso:
-  processar_cenario.py predio  <imagem> <id> <largura_tiles> <altura_tiles> [--cores=32]
+  processar_cenario.py predio  <imagem> <id> <largura_tiles> <altura_tiles> [--cores=32] [--hd]
+      --hd também salva <id>_hd.png com 48 px por tile (prédios grandes ficam nítidos)
       -> jogo/arte/mapa/<id>.png  (pixel art, 1 tile = 16 px, base alinhada embaixo)
   processar_cenario.py casas   <imagem> <reino>
       -> jogo/arte/mapa/casa_<reino>_0..2.png  (64x64 cada)
@@ -97,11 +98,14 @@ def desfazer_selecao(im):
     return im
 
 
-def cmd_predio(img, id_, w, h, cores=32):
+def cmd_predio(img, id_, w, h, cores=32, hd=False):
     im = abrir_recortado(img)
     fig = pp.maior_pedaco(pp.recortar(im))
     out = encaixar(fig, w * TILE, h * TILE, cores)
     pp.salvar(out, os.path.join(MAPA, id_ + ".png"))
+    if hd:
+        # versão nítida: 48 px por tile (o jogo desenha em escala 1 no mesmo espaço da normal)
+        pp.salvar(encaixar(fig, w * TILE * 3, h * TILE * 3, 96), os.path.join(MAPA, id_ + "_hd.png"))
 
 
 def _figuras_ordenadas(im, area_min):
@@ -249,7 +253,7 @@ def main():
         sys.exit(1)
     modo, img, id_ = a[0], a[1], a[2]
     if modo == "predio":
-        cmd_predio(img, id_, int(a[3]), int(a[4]), int(op.get("cores", 32)))
+        cmd_predio(img, id_, int(a[3]), int(a[4]), int(op.get("cores", 32)), "hd" in op)
     elif modo == "casas":
         cmd_casas(img, id_, inicio=int(op.get("inicio", 0)))
     elif modo == "objetos":

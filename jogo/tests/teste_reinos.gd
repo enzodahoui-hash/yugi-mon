@@ -65,9 +65,14 @@ func _initialize() -> void:
 		var m: Mapa = cena.mapa
 		var nomes := {}
 		for o in cena._objetos:
-			nomes[String(o.tex.resource_path.get_file().get_basename())] = true
+			nomes[String(o.tex.resource_path.get_file().get_basename()).trim_suffix("_hd")] = true
 		var escola: String = m.predios.get("E", "")
 		assert(nomes.has(escola), "%s: escola %s não desenhada" % [tema, escola])
+		if ResourceLoader.exists("res://arte/mapa/%s_hd.png" % escola):
+			var achou_hd := false
+			for o in cena._objetos:
+				achou_hd = achou_hd or o.tex.resource_path.ends_with(escola + "_hd.png")
+			assert(achou_hd, "%s: escola sem a versão nítida" % tema)
 		var casas := 0
 		for n in nomes:
 			if String(n).begins_with("casa_%s_" % tema):
