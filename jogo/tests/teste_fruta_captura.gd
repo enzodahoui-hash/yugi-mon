@@ -1,0 +1,86 @@
+extends SceneTree
+## Captura com arremesso automático: antes do primeiro selo pergunta se quer usar uma fruta
+## (só quando há fruta na mochila). Escolher gasta 1 fruta no arremesso; "Seguir sem fruta" não gasta.
+
+var cena: Control
+
+
+func _initialize() -> void:
+	Jogador.caminho_save = "user://teste_save_teste_fruta_captura.json"  # nunca toca no save real
+	Config.caminho = "user://teste_config_fruta_captura.cfg"  # nunca toca na configuração real
+	Dados.garantir()
+	Config.definir_captura_automatica(true)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+
+	# 1) com fruta: pergunta, escolhe a Pitanga e o arremesso automático gasta 1
+	var j := Jogador.novo("T", "fogo", rng)
+	j.inventario.adicionar("pitanga_dourada", 2)
+	j.inventario.adicionar("selo_cobre", 5)
+	await _batalha(j, rng)
+	cena._mostrar_captura()
+	await process_frame
+	assert(cena.btn_fruta_sem != null and is_instance_valid(cena.btn_fruta_sem), "deveria perguntar pela fruta")
+	await _print("fruta_pergunta")
+	var escolheu := false
+	for b in cena.sobreposicao.find_children("*", "Button", true, false):
+		if String(b.text).begins_with(String(Dados.itens.pitanga_dourada.nome)):
+			b.pressed.emit()
+			escolheu = true
+			break
+	assert(escolheu, "botão da Pitanga")
+	await create_timer(0.3).timeout
+	assert(j.inventario.quantidade("pitanga_dourada") == 1, "a fruta deveria ser gasta no arremesso (%d)" % j.inventario.quantidade("pitanga_dourada"))
+	await create_timer(2.0).timeout
+	cena.queue_free()
+	await process_frame
+
+	# 2) com fruta, mas segue sem: não gasta
+	var j2 := Jogador.novo("T", "fogo", rng)
+	j2.inventario.adicionar("jabuticaba_runica", 1)
+	j2.inventario.adicionar("selo_cobre", 5)
+	await _batalha(j2, rng)
+	cena._mostrar_captura()
+	await process_frame
+	cena.btn_fruta_sem.pressed.emit()
+	await create_timer(0.3).timeout
+	assert(j2.inventario.quantidade("jabuticaba_runica") == 1, "sem fruta não gasta")
+	await create_timer(2.0).timeout
+	cena.queue_free()
+	await process_frame
+
+	# 3) sem fruta: não pergunta, arremessa direto
+	var j3 := Jogador.novo("T", "fogo", rng)
+	j3.inventario.adicionar("selo_cobre", 5)
+	await _batalha(j3, rng)
+	cena._mostrar_captura()
+	await process_frame
+	assert(cena.btn_fruta_sem == null, "sem fruta não deveria perguntar")
+	await create_timer(2.0).timeout
+	cena.queue_free()
+	await process_frame
+	print("FRUTA CAPTURA OK")
+	quit()
+
+
+func _batalha(j: Jogador, rng: RandomNumberGenerator) -> void:
+	cena = load("res://scenes/batalha.tscn").instantiate()
+	cena.jogador = j
+	cena.time_inicial = [Mistico.criar("brasalim", 12, rng), Mistico.criar("marevoa", 12, rng), Mistico.criar("gelino", 12, rng)] as Array[Mistico]
+	cena.inimigo_inicial = Campanha.criar_selvagem("ramagal", 10, 1, rng)
+	root.add_child(cena)
+	await create_timer(0.5).timeout
+	var b: Batalha = cena.batalha
+	b.inimigo.hp = 0
+	b._verificar()
+	assert(b.estado == Batalha.Estado.CAPTURA)
+
+
+func _print(nome: String) -> void:
+	await process_frame
+	if DisplayServer.get_name() == "headless":
+		return
+	await RenderingServer.frame_post_draw
+	var img := root.get_texture().get_image()
+	if img:
+		img.save_png("res://prints/%s.png" % nome)

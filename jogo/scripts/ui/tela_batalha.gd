@@ -1515,7 +1515,48 @@ func usa_arremesso() -> bool:
 	return Config.captura_arremesso() or (batalha.inimigo.raridade == "lendaria" and batalha.inimigo.nivel >= 50)
 
 
-var captura_extras: Array = []  # textos da captura com arremesso, para o mundo mostrar
+var captura_extras: Array = []
+var _fruta_perguntada := false
+var btn_fruta_sem: Button  # testes  # textos da captura com arremesso, para o mundo mostrar
+
+
+func _tem_fruta() -> bool:
+	if jogador == null or batalha.guiada:
+		return false
+	for fid in Captura.dados().frutas:
+		if jogador.inventario.quantidade(fid) > 0:
+			return true
+	return false
+
+
+## Antes de arremessar: escolher uma fruta (ou seguir sem). A escolha vale para o próximo selo.
+func _perguntar_fruta() -> void:
+	var v := _janela("Usar uma fruta antes do selo?")
+	var info := Tema.label("%s está enfraquecido. A fruta é gasta no primeiro arremesso." % batalha.inimigo.nome, 16, Tema.TEXTO_SUAVE)
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD
+	info.custom_minimum_size = Vector2(460, 0)
+	v.add_child(info)
+	var fr: Dictionary = Captura.dados().frutas
+	for fid in fr:
+		var qtd := jogador.inventario.quantidade(fid)
+		if qtd <= 0:
+			continue
+		var efeito := "fragmentos ×%d" % int(fr[fid].get("fragmentos_x", 1)) if int(fr[fid].get("fragmentos_x", 1)) > 1 \
+			else "chance ×%s" % str(snappedf(float(fr[fid].get("mult", 1.0)), 0.1))
+		var linha := HBoxContainer.new()
+		linha.add_theme_constant_override("separation", 10)
+		linha.add_child(Tema.icone_item(fid, 44))
+		var id_fruta: String = fid
+		var b := Tema.botao("%s ×%d   ·   %s" % [Dados.itens.get(fid, {}).get("nome", fid), qtd, efeito], func():
+			batalha.fruta_captura = id_fruta
+			_mostrar_captura())
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		linha.add_child(b)
+		v.add_child(linha)
+	v.add_child(Tema.botao("Seguir sem fruta", func():
+		batalha.fruta_captura = ""
+		_mostrar_captura()))
+	btn_fruta_sem = v.get_child(v.get_child_count() - 1)
 
 
 func _captura_arremesso() -> void:
@@ -1528,6 +1569,8 @@ func _captura_arremesso() -> void:
 	tc.jogador = jogador
 	tc.sessao = Captura.new(batalha.inimigo, n)
 	tc.usa_selos_do_jogador = true
+	if batalha.fruta_captura != "" and jogador.inventario.quantidade(batalha.fruta_captura) > 0:
+		tc.fruta = batalha.fruta_captura
 	tc.titulo = "%s está enfraquecido!" % batalha.inimigo.nome
 	sobreposicao.add_child(tc)
 	await tc.terminou
@@ -1553,6 +1596,12 @@ func selo_automatico() -> String:
 
 
 func _mostrar_captura() -> void:
+	# antes do primeiro selo: pergunta se quer usar uma fruta (só quando há fruta na mochila e a janela
+	# clássica não vai aparecer, porque nela a fruta já fica na tela)
+	if (usa_arremesso() or usa_automatica()) and not _fruta_perguntada and _tem_fruta():
+		_fruta_perguntada = true
+		_perguntar_fruta()
+		return
 	if usa_arremesso():
 		_captura_arremesso()
 		return
