@@ -66,6 +66,7 @@ var zoom_carta: CartaVisual
 var _carta_mostrada := "-"
 var btn_usar: Button
 var btn_descartar: Button
+var btn_fugir: Button
 var deck_lbl: Label
 var caixa_golpes: HBoxContainer
 var caixa_troca: VBoxContainer
@@ -298,7 +299,7 @@ func _montar_batalha() -> void:
 
 	# carta
 	carta_painel = PanelContainer.new()
-	carta_painel.custom_minimum_size = Vector2(330, 136)
+	carta_painel.custom_minimum_size = Vector2(316, 136)
 	h.add_child(carta_painel)
 	var hcarta := HBoxContainer.new()
 	hcarta.add_theme_constant_override("separation", 10)
@@ -341,6 +342,15 @@ func _montar_batalha() -> void:
 	vb.add_child(btn_usar)
 	btn_descartar = Tema.botao("Descartar", func(): _agir(func(): batalha.descartar_carta()))
 	vb.add_child(btn_descartar)
+	if not guiada:  # na primeira batalha (guiada) não dá para fugir
+		btn_fugir = Tema.botao("Fugir", func():
+			if batalha and batalha.fugir():
+				_verificar_fim())
+		btn_fugir.custom_minimum_size = Vector2(120, 40)
+		btn_fugir.position = Vector2(1146, 506)
+		btn_fugir.focus_mode = Control.FOCUS_NONE
+		btn_fugir.tooltip_text = "Sai da batalha sem recompensa"
+		tela.add_child(btn_fugir)
 	deck_lbl = Tema.label("", 12, Tema.TEXTO_SUAVE)
 	vb.add_child(deck_lbl)
 
@@ -352,10 +362,13 @@ func _montar_batalha() -> void:
 	caixa_golpes.add_theme_constant_override("separation", 10)
 	vg.add_child(caixa_golpes)
 	aviso = Tema.label("", 15, Tema.OURO)
+	# sem quebrar a linha, o aviso longo empurrava a coluna TROCAR para fora da tela
+	aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	aviso.custom_minimum_size = Vector2(120, 0)
 	vg.add_child(aviso)
 
 	caixa_troca = VBoxContainer.new()
-	caixa_troca.custom_minimum_size = Vector2(220, 0)
+	caixa_troca.custom_minimum_size = Vector2(206, 0)
 	caixa_troca.clip_contents = true
 	h.add_child(caixa_troca)
 
@@ -1355,6 +1368,8 @@ func _atualizar() -> void:
 	btn_usar.text = "Carta já usada" if batalha.carta_usada_no_turno else ("Usar carta" if c.is_empty() or batalha.mana >= int(c.get("custo", 0)) else "Mana insuficiente")
 	btn_descartar.disabled = not livre or c.is_empty() or batalha.descartes <= 0 or batalha.carta_usada_no_turno or not batalha.pode_agir()
 	btn_descartar.text = "Descartar (%d)" % batalha.descartes
+	if btn_fugir:
+		btn_fugir.disabled = not livre or not batalha.pode_agir()
 	deck_lbl.text = "Mana %d/%d (+%d)  ·  Deck %d" % [batalha.mana, batalha.mana_max, batalha.mana_por_turno, batalha.deck.size()]
 
 	for n in caixa_golpes.get_children():
@@ -1363,7 +1378,7 @@ func _atualizar() -> void:
 		var gid: String = a.golpes[i]
 		var g: Dictionary = Dados.golpes[gid]
 		var m := Dados.multiplicador(g.elemento, ini.elementos)
-		var sub := "%s · %s · poder %d%s" % [Dados.nome_elemento(g.elemento), Dados.tipos_golpe.get(String(g.get("tipo", "projetil")), ""), g.poder,
+		var sub := "%s · %s\npoder %d%s" % [Dados.nome_elemento(g.elemento), Dados.tipos_golpe.get(String(g.get("tipo", "projetil")), ""), g.poder,
 			"  ▲" if m > 1 else ("  ▼" if m < 1 else "")]
 		var titulo := String(g.nome)
 		var improviso := batalha.sem_golpe_usavel(a, ini)
@@ -1376,8 +1391,10 @@ func _atualizar() -> void:
 			sub = _motivo_bloqueio(a, gid, ini)
 		var b := Tema.botao("%s\n%s" % [titulo, sub], func(): _agir(func(): batalha.jogador_golpe(i)))
 		b.tooltip_text = "%s (%s)\n%s" % [g.nome, Dados.tipos_golpe.get(String(g.get("tipo", "projetil")), ""), g.get("texto", "")]
-		b.add_theme_font_size_override("font_size", 15)
-		b.custom_minimum_size = Vector2(240, 76)
+		b.add_theme_font_size_override("font_size", 13)
+		b.custom_minimum_size = Vector2(220, 76)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.clip_text = true  # texto longo não pode empurrar a coluna TROCAR para fora da tela
 		var cor := Tema.cor_elemento(g.elemento)
 		b.add_theme_stylebox_override("normal", Tema.caixa(cor.darkened(0.55), 12, cor, 3))
 		b.add_theme_stylebox_override("hover", Tema.caixa(cor.darkened(0.4), 12, Tema.OURO, 3))
@@ -1575,7 +1592,7 @@ func _janela_captura() -> void:
 		icone.modulate.a = 0.45 if qtd <= 0 else 1.0
 		linha.add_child(b)
 		v.add_child(linha)
-	v.add_child(Tema.botao("Deixar ir", func(): batalha.desistir_captura(); _mostrar_fim()))
+	v.add_child(Tema.botao("Desistir (deixar ir)", func(): batalha.desistir_captura(); _mostrar_fim()))
 	if not tem_selo:
 		v.add_child(Tema.label("Você não tem selos!", 15, Tema.RUIM))
 
@@ -1698,6 +1715,8 @@ func _tentar(sid: String) -> void:
 
 func _mostrar_fim() -> void:
 	var titulo: String = {Batalha.Estado.CAPTURADO: "Captura!", Batalha.Estado.FUGIU: "Vitória", Batalha.Estado.DERROTA: "Derrota"}.get(batalha.estado, "Fim")
+	if batalha.jogador_fugiu:
+		titulo = "Você fugiu"
 	var v := _janela(titulo)
 	var txt := ""
 	match batalha.estado:
@@ -1714,8 +1733,11 @@ func _mostrar_fim() -> void:
 				a.sombra = ArteCriatura.Sombra.SOMBRA
 				get_tree().create_timer(0.5).timeout.connect(func(): if is_instance_valid(a): a.revelar())
 		Batalha.Estado.FUGIU:
-			txt = "Você venceu, mas %s foi embora." % batalha.inimigo.nome
-			AnimAcao.vitoria(arte_jog)  # J2: pulos de comemoração
+			if batalha.jogador_fugiu:
+				txt = "Você saiu da batalha. %s ficou para trás (sem recompensas)." % batalha.inimigo.nome
+			else:
+				txt = "Você venceu, mas %s foi embora." % batalha.inimigo.nome
+				AnimAcao.vitoria(arte_jog)  # J2: pulos de comemoração
 		Batalha.Estado.DERROTA:
 			txt = "Seus Místicos caíram. Você volta para casa para se recuperar, sem perder itens."
 	var l := Tema.label(txt, 17)

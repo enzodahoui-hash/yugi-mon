@@ -46,6 +46,8 @@ var _novo_turno_pendente := false
 ## Batalha guiada (a primeira do jogo): o jogador sempre age primeiro, o inimigo nunca derruba
 ## o Místico do jogador e a captura é garantida. Só vale para esta batalha; as regras normais não mudam.
 var guiada := false
+## O jogador saiu correndo (botão Fugir): termina sem vitória nem recompensa.
+var jogador_fugiu := false
 ## Batalha selvagem comum: um golpe do inimigo tira no máximo 1/3 da vida de um Místico do jogador
 ## (pedido do dono: dois golpes não podem derrubar ninguém). Raids, ginásios e chefes não usam.
 var amigavel := false
@@ -1117,6 +1119,16 @@ func concluir_captura(capturou: bool) -> void:
 		_mudar_estado(Estado.CAPTURADO)
 	else:
 		_mudar_estado(Estado.FUGIU)
+
+
+## Botão Fugir (pedido do dono): sai da batalha selvagem na vez do jogador. Não vale na batalha guiada.
+func fugir() -> bool:
+	if guiada or not pode_agir():
+		return false
+	jogador_fugiu = true
+	_emitir("Você recolheu seus Místicos e saiu da batalha.", "sistema")
+	_mudar_estado(Estado.FUGIU)
+	return true
 
 
 func desistir_captura() -> void:

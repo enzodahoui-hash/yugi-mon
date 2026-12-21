@@ -236,6 +236,12 @@ static func criar_selvagem(id: String, nivel: int, tamanho_time: int, rng: Rando
 static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictionary:
 	var resumo := {"texto": [], "missoes_prontas": []}
 	var ini := b.inimigo
+	if b.jogador_fugiu:  # saiu correndo: só conta que viu a espécie
+		var bf := Progressao.especie_base(b.inimigo.especie_id)
+		j.diario.especies_vistas[bf] = j.diario.especies_vistas.get(bf, 0) + 1
+		j.diario["saidas"] = int(j.diario.get("saidas", 0)) + 1
+		resumo.texto.append("Você saiu da batalha. Sem recompensas desta vez.")
+		return resumo
 	var venceu := b.estado == Batalha.Estado.CAPTURADO or b.estado == Batalha.Estado.FUGIU
 	j.diario.batalhas += 1
 	var base := Progressao.especie_base(ini.especie_id)
