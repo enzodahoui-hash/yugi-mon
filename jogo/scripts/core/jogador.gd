@@ -59,6 +59,7 @@ var recompensas_nivel: Array = []
 ## montado: {comodo: true}, ...}) e o Místico companheiro ({uid, amizade: {uid: pontos}, diario: {uid: {...}}}).
 ## Ausentes = Cabana com o baú vazio (os móveis padrão entram na primeira visita).
 var casa: Dictionary = {}
+var rotina: Dictionary = {}  # Rotina do Mago: presente do dia, sequência, desafios do dia (scripts/core/rotina.gd)
 var companheiro: Dictionary = {}
 var mundo := {"mapa": "reino_inicial", "x": -1, "y": -1, "revelado": "", "pedras": {}, "arbustos": {}, "tutorial_visto": false, "batalha_guiada_feita": false}
 ## Diário do Mago: registro de tudo que o jogador fez.
@@ -400,7 +401,7 @@ func to_dict() -> Dictionary:
 		"reinos_conquistados": reinos_conquistados, "missoes": missoes, "diario": diario, "mundo": mundo,
 		"aprendizes": aprendizes, "aprendizes_candidatos": aprendizes_candidatos, "emprestimo_espera": emprestimo_espera, "raid": raid,
 		"insignias": insignias, "aulas_feitas": aulas_feitas, "duelos_escola": duelos_escola, "liga": liga, "museu": museu,
-		"efeitos": efeitos, "selo_padrao": selo_padrao, "expedicao": expedicao, "recompensas_nivel": recompensas_nivel, "casa": casa, "companheiro": companheiro,
+		"efeitos": efeitos, "selo_padrao": selo_padrao, "expedicao": expedicao, "recompensas_nivel": recompensas_nivel, "casa": casa, "rotina": rotina, "companheiro": companheiro,
 	}
 
 
@@ -470,6 +471,7 @@ static func from_dict(d: Dictionary) -> Jogador:
 	for n in d.get("recompensas_nivel", []):
 		j.recompensas_nivel.append(int(n))
 	j.casa = (d.get("casa", {}) as Dictionary).duplicate(true)
+	j.rotina = (d.get("rotina", {}) as Dictionary).duplicate(true)
 	j.companheiro = (d.get("companheiro", {}) as Dictionary).duplicate(true)
 	for uid in d.get("emprestimo_espera", {}):
 		j.emprestimo_espera[uid] = int(d.emprestimo_espera[uid])

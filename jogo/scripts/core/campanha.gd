@@ -262,13 +262,18 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 					resumo.texto.append("%s ganhou 1 Marca de Batalha (%d / %d)" % [m.nome_exibido(), m.marcas_batalha, Progressao.marcas_para_subir(m)])
 				if subiu > 0:
 					resumo.texto.append("%s subiu para o nível %d!" % [m.nome_exibido(), m.nivel])
-		var po := roundi((60 + ini.nivel * 5) * Lar.mult(j, "po"))  # pet de floresta/pântano em casa
+		var dobro := Rotina.usar_vitoria(j, Rotina.agora())  # primeira vitória do dia: Pó e Aço em dobro
+		var mult_v := float(Rotina.cfg().primeira_vitoria.mult) if dobro else 1.0
+		var po := roundi((60 + ini.nivel * 5) * Lar.mult(j, "po") * mult_v)  # pet de floresta/pântano em casa
 		j.inventario.adicionar("po_arcano", po)
 		j.inventario.adicionar(Progressao.chave_fragmento(ini.especie_id), 1)
-		var aco := roundi((5 + ini.nivel) * Lar.mult(j, "aco"))
+		var aco := roundi((5 + ini.nivel) * Lar.mult(j, "aco") * mult_v)
 		j.inventario.aco_negro += aco
 		j.diario.aco_total += aco
 		resumo.texto.append("+%d XP para o time, +%d Pó Arcano, +%d Aço Negro" % [xp, po, aco])
+		if dobro:
+			resumo.texto.append("Primeira vitória do dia: Pó Arcano e Aço Negro em dobro!")
+			j.avisos.append({"recompensa": ["vitoria_dia", "Primeira vitória do dia!", "+%d Pó Arcano e +%d Aço Negro (em dobro)" % [po, aco], "#ffcc33"]})
 		if Colecao.dar_xp_mago(j, 15 + ini.nivel * 3) > 0:
 			resumo.texto.append("Você subiu para o nível de mago %d!" % j.nivel)
 		var ch: Dictionary = Espiritos.cfg().chances

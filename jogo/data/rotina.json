@@ -1,0 +1,32 @@
+{
+ "_comentario": "Rotina do Mago: presente do dia num calendário de 7 dias (a sequência cresce a cada dia seguido; 1 dia de folga não quebra; cada semana completa aumenta as quantidades), 3 desafios por dia medidos pelo Diário do Mago (o progresso conta a partir da hora em que o desafio apareceu) e a primeira vitória do dia com Pó e Aço em dobro. O dia vira à meia-noite do horário do computador.",
+ "folga_dias": 1,
+ "bonus_semana": 0.25,
+ "bonus_semana_max": 1.0,
+ "nivel_bau": 20,
+ "presente": [
+  {"itens": [["po_arcano", 150]]},
+  {"itens": [["selo_prata", 3]]},
+  {"itens": [["aco", 250]]},
+  {"itens": [["pitanga_dourada", 1], ["jabuticaba_runica", 1]]},
+  {"itens": [["essencia", 3], ["po_arcano", 200]]},
+  {"itens": [["doce_universal", 1], ["selo_ouro", 1]]},
+  {"itens": [["bau_espiritual_dourado", 1]], "sem_bau": [["selo_ouro", 3], ["aco", 500]], "grande": true}
+ ],
+ "desafios": {
+  "por_dia": 3,
+  "lista": [
+   {"id": "vitorias", "chave": "vitorias", "texto": "Vença %d batalhas", "alvo": [4, 8], "premio": [["po_arcano", 90], ["aco", 70]]},
+   {"id": "capturas", "chave": "capturas", "texto": "Capture %d criaturas", "alvo": [2, 4], "premio": [["selo_prata", 2], ["po_arcano", 60]]},
+   {"id": "mina", "chave": "batidas_mineracao", "texto": "Dê %d batidas na mina", "alvo": [15, 30], "premio": [["aco", 160]]},
+   {"id": "aco", "chave": "aco_total", "texto": "Junte %d de Aço Negro", "alvo": [150, 350], "premio": [["po_arcano", 110]]},
+   {"id": "totens", "chave": "totens_girados", "texto": "Gire %d totens", "alvo": [2, 4], "premio": [["selo_prata", 2], ["aco", 50]]},
+   {"id": "andar", "chave": "casas_andadas", "texto": "Ande %d passos", "alvo": [400, 900], "premio": [["po_arcano", 70], ["selo_cobre", 4]]},
+   {"id": "ovos", "chave": "ovos_chocados", "texto": "Choque %d ovo", "alvo": [1, 1], "premio": [["po_arcano", 120], ["aco", 80]], "precisa": "ovos"},
+   {"id": "missao", "chave": "missoes_concluidas", "texto": "Conclua %d missão", "alvo": [1, 1], "premio": [["aco", 130], ["selo_prata", 1]]}
+  ],
+  "completo": [["bau_espiritual", 1]],
+  "completo_sem_bau": [["doce_universal", 1], ["selo_ouro", 1]]
+ },
+ "primeira_vitoria": {"mult": 2.0}
+}

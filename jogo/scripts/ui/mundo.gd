@@ -146,6 +146,10 @@ func _ready() -> void:
 		_autosalvar()
 		await get_tree().process_frame
 		_dialogo_ozne_intro()
+	elif entrada_real and Rotina.presente_disponivel(jogador, Rotina.agora()):
+		get_tree().create_timer(1.3).timeout.connect(func():  # o Presente do Dia se apresenta sozinho
+			if is_inside_tree() and not bloqueado and Rotina.presente_disponivel(jogador, Rotina.agora()):
+				abrir_rotina())
 
 
 # ================================================================ mapas
@@ -731,6 +735,16 @@ func _montar() -> void:
 	hb.add_child(Tema.botao_dock("bau_madeira", "Mochila", "B", abrir_mochila))
 	btn_casa = Tema.botao_dock("ramo_casa", "Casa", "L", ir_para_casa)
 	hb.add_child(btn_casa)
+	btn_rotina = Tema.botao_dock("calendario_rotina", "Rotina", "Y", abrir_rotina)
+	hb.add_child(btn_rotina)
+	selo_rotina = Tema.label("!", 15, Color.WHITE, true)  # presente do dia esperando
+	selo_rotina.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	selo_rotina.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	selo_rotina.size = Vector2(22, 22)
+	selo_rotina.position = Vector2(62, -6)
+	selo_rotina.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	selo_rotina.add_theme_stylebox_override("normal", Tema.caixa(Color("#e0414f"), 11, Color.WHITE, 2, 0))
+	btn_rotina.add_child(selo_rotina)
 	hb.add_child(_botao_grupo("trevo_dourado", "Criaturas", func(): return [
 		["selo_ouro", "Estábulo", "I", "Todas as criaturas guardadas", abrir_estabulo],
 		["trevo_dourado", "Coleção", "C", "Álbum das espécies e prêmios", abrir_colecao],
@@ -848,6 +862,8 @@ func _desenhar_marcador_mini() -> void:
 
 
 func _atualizar_hud() -> void:
+	if selo_rotina:
+		selo_rotina.visible = Rotina.presente_disponivel(jogador, Rotina.agora())
 	for aviso in Missoes.avisos:
 		_toast(aviso, Tema.OURO)
 	Missoes.avisos.clear()
@@ -1116,7 +1132,10 @@ func _process(dt: float) -> void:
 	_t += dt
 	while not jogador.avisos.is_empty():
 		var av = jogador.avisos.pop_front()
-		if av is Dictionary and av.has("bau"):  # baú ganho: o símbolo no centro da tela
+		if av is Dictionary and av.has("recompensa"):  # [ícone, título, texto, cor]
+			var rc: Array = av.recompensa
+			_recompensa(String(rc[0]), String(rc[1]), String(rc[2]), Color(String(rc[3])))
+		elif av is Dictionary and av.has("bau"):  # baú ganho: o símbolo no centro da tela
 			var inf := BausEspirito.info(String(av.bau))
 			_recompensa(String(av.bau), String(inf.get("nome", "Baú Espiritual")) + "!", "Abra na tela de Espíritos (Mago ▸ Espíritos).", Color(String(inf.get("cor", "#ffcc33"))))
 		else:
@@ -1128,6 +1147,8 @@ func _process(dt: float) -> void:
 	if _tempo_hud_efeitos >= 1.0:
 		_tempo_hud_efeitos = 0.0
 		_atualizar_efeitos_hud()
+		if not bloqueado:  # depois da batalha ou da tela aberta, o prêmio aparece no mundo
+			verificar_rotina()
 	for k in _giros_totem.keys():
 		_giros_totem[k] -= dt
 		if _giros_totem[k] <= 0.0:
@@ -1253,6 +1274,7 @@ func _tentar_passo(c: Vector2i) -> void:
 	pos = c
 	_passos += 1
 	Companheiro.ao_andar(jogador, _passos)
+	jogador.diario["casas_andadas"] = int(jogador.diario.get("casas_andadas", 0)) + 1  # desafio do dia "Ande N passos"
 	for ch in Ovos.andar(jogador, Lar.mult(jogador, "ovos"), rng):  # ovos chocam com a distância andada
 		var mo: Mistico = ch.mistico
 		_toast("O %s chocou: %s%s! +%d fragmentos." % [Ovos.info(String(ch.raridade)).nome, mo.nome, " ★" if mo.cintilante else "", int(ch.fragmentos)], Tema.OURO)
@@ -1368,6 +1390,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				abrir_ovos()
 			KEY_L:
 				ir_para_casa()
+			KEY_Y:
+				abrir_rotina()
 			KEY_B:
 				abrir_mochila()
 			KEY_C:
@@ -2795,6 +2819,42 @@ func _abrir_grupo(botao: Button, itens: Array) -> void:
 	p.reset_size()
 	var alto := itens.size() * 56 + 18
 	p.position = Vector2(clampf(botao.global_position.x, 8, 1280 - 320), botao.global_position.y - alto - 6)
+
+
+# ================================================================ Rotina do Mago
+
+var btn_rotina: Button  # testes
+var selo_rotina: Label
+var ultimo_desafio := ""  # testes
+
+
+func abrir_rotina() -> void:
+	if bloqueado:
+		return
+	var t := TelaRotina.new()
+	t.jogador = jogador
+	t.mudou.connect(func():
+		_autosalvar()
+		_atualizar_hud())
+	_abrir_modal(t)
+
+
+## Confere os Desafios do Dia: o que bateu o alvo entrega o prêmio com o símbolo no centro da tela.
+func verificar_rotina() -> void:
+	var novos := Rotina.verificar(jogador, Rotina.agora())
+	for n in novos:
+		var itens: Array = n.itens
+		var ic := Rotina.icone_item(String(itens[0][0])) if not itens.is_empty() else "desafio_diario"
+		if bool(n.completo):
+			ultimo_desafio = "completo"
+			_recompensa(ic, "Desafios do dia completos!", "Baú do Dia: " + Rotina.texto_itens(itens), Color("#b58cff"))
+		else:
+			ultimo_desafio = String(n.texto)
+			_toast("Desafio do dia: %s ✓" % n.texto, Tema.BOM)
+			_recompensa("desafio_diario", "Desafio do dia!", "%s  ·  +%s" % [n.texto, Rotina.texto_itens(itens)], Tema.BOM)
+	if not novos.is_empty():
+		_autosalvar()
+		_atualizar_hud()
 
 
 # ================================================================ ir para casa
