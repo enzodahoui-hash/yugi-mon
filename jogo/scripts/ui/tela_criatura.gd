@@ -124,8 +124,10 @@ func _montar() -> void:
 	estrela.position = Vector2(1180, 20)
 	estrela.flat = true
 	estrela.add_theme_font_size_override("font_size", 40)
+	estrela.tooltip_text = "Favoritar (aparece no filtro Favoritos da Coleção)"
 	estrela.pressed.connect(func():
 		_atual().favorito = not _atual().favorito
+		jogador.salvar()
 		_atualizar())
 	add_child(estrela)
 	contador_lbl = Tema.label("", 16, Color(1, 1, 1, 0.8), true)

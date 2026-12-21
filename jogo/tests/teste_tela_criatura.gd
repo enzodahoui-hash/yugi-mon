@@ -20,6 +20,17 @@ func _initialize() -> void:
 	cena._abrir_golpes()
 	await _print("criatura_golpes")
 	cena._golpes_tela.queue_free()
+	# favoritar pela estrela: marca, salva na hora e desmarca
+	var fav: Mistico = cena._atual()
+	var antes: bool = fav.favorito
+	cena.estrela.pressed.emit()
+	assert(fav.favorito != antes, "a estrela não alternou o favorito")
+	assert(cena.estrela.text == ("★" if fav.favorito else "☆"))
+	var txt := FileAccess.get_file_as_string(Jogador.caminho_save)
+	assert(txt.contains("\"favorito\": %s" % str(fav.favorito).to_lower()) or txt.contains("\"favorito\":%s" % str(fav.favorito).to_lower()), "favorito não foi salvo")
+	await _print("criatura_favorita")
+	cena.estrela.pressed.emit()
+	assert(fav.favorito == antes)
 	print("TELA CRIATURA OK")
 	quit()
 
