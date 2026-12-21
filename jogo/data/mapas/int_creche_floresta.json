@@ -30,7 +30,7 @@
  "npcs": {
   "12,7": {
    "nome": "Cuidadora",
-   "sprite": "agricultor",
+   "sprite": "cuidadora",
    "falas": [],
    "acao": {
     "tipo": "creche",

@@ -441,6 +441,20 @@ const LUZ_OBJ := {
 const SPRITE_PREDIO_INT := {"L": "cama", "t": "mesa", "g": "tapete"}
 
 
+## Loja com fachada própria: procura a entrada logo abaixo do prédio e usa fachada_<tipo> se a arte existir.
+func _fachada_loja(r: Rect2i) -> String:
+	var ent := Interiores.entradas(mapa.id)
+	for yy in [r.end.y, r.end.y - 1]:
+		for xx in range(r.position.x, r.end.x):
+			var info = ent.get("%d,%d" % [xx, yy])
+			if info == null:
+				continue
+			var partes := String(info.get("mapa", "")).split("_")
+			if partes.size() >= 2 and _textura("fachada_" + partes[1]) != null:
+				return "fachada_" + partes[1]
+	return ""
+
+
 func _montar_objetos() -> void:
 	_objetos.clear()
 	_luzes.clear()
@@ -473,6 +487,10 @@ func _montar_objetos() -> void:
 						nome = ["sobrado_0", "sobrado_1"][h % 2]
 					"K":
 						nome = ["barraca_0", "barraca_1", "barraca_2"][h % 3]
+				if t in "CIG" and mapa.exterior:
+					var fach := _fachada_loja(r)
+					if fach != "":
+						nome = fach
 				_add_sprite(nome, r, t, r.position, t in mapa.no_chao)
 				if t in "CI" and mapa.exterior and h % 3 != 0 and not _objetos.is_empty():
 					var rr: Rect2 = _objetos[-1].rect

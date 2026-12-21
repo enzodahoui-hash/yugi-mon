@@ -30,7 +30,7 @@
  "npcs": {
   "12,6": {
    "nome": "Joalheira",
-   "sprite": "idosa",
+   "sprite": "joalheira",
    "falas": [],
    "acao": {
     "tipo": "loja",

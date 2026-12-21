@@ -173,7 +173,7 @@ def loja_sala(tipo, sufixo, tema):
         s.movel("obj_int_moveis_candelabro", 16, 10, luz="#ffd890")
     elif tipo == "joalheria":
         s.movel("obj_int_joalheria_vitrine_gemas", 10, 7)
-        s.npc(12, 6, "Joalheira", "idosa", [], acao={"tipo": "loja", "loja": lj, "dica": "[E] Pedras de evolução"})
+        s.npc(12, 6, "Joalheira", "joalheira", [], acao={"tipo": "loja", "loja": lj, "dica": "[E] Pedras de evolução"})
         s.movel("obj_int_joalheria_arvore_cristal", 3, 6, luz="#bfe8ff")
         s.movel("obj_int_joalheria_pedestal_cristal", 21, 6, luz="#ffe08a")
         s.movel("obj_int_joalheria_bancada_lupa", 4, 10)
@@ -209,7 +209,7 @@ def especial(tipo, sufixo, tema):
         s.movel("obj_int_cura_canteiro_ervas", 18, 10)
         s.movel("obj_int_cura_almofada_meditacao", 22, 10)
     elif tipo == "creche":
-        s.npc(12, 7, "Cuidadora", "agricultor", [], acao={"tipo": "creche", "dica": "[E] Deixar Místicos na creche"})
+        s.npc(12, 7, "Cuidadora", "cuidadora", [], acao={"tipo": "creche", "dica": "[E] Deixar Místicos na creche"})
         s.movel("obj_int_creche_chocadeira", 4, 6, luz="#ffd8a0")
         s.movel("obj_int_creche_ninho", 8, 6)
         s.movel("obj_int_creche_caminha", 18, 6)
@@ -228,10 +228,10 @@ def especial(tipo, sufixo, tema):
         s.movel("obj_int_museu_redoma_miniatura", 27, 14)
         s.movel("obj_int_museu_banco", 9, 18)
         s.movel("obj_int_museu_banco", 28, 18)
-        s.npc(22, 12, "Curador", "idosa", ["{sorrindo}Curador: \"Cada lendária que você captura ganha uma estátua num pedestal.\""])
+        s.npc(22, 12, "Curador", "curador", ["{sorrindo}Curador: \"Cada lendária que você captura ganha uma estátua num pedestal.\""])
     elif tipo == "observatorio":
         s.movel("obj_int_observatorio_telescopio", 11, 7, acao={"tipo": "observatorio", "dica": "[E] Olhar pelo telescópio (previsão)"})
-        s.npc(15, 8, "Astrônoma", "idosa", [], acao={"tipo": "observatorio", "dica": "[E] Previsão da semana"})
+        s.npc(15, 8, "Astrônoma", "astronoma", [], acao={"tipo": "observatorio", "dica": "[E] Previsão da semana"})
         s.movel("obj_int_observatorio_esfera_armilar", 3, 6)
         s.movel("obj_int_observatorio_mesa_cartas_celestes", 19, 6)
         s.movel("obj_int_observatorio_bola_cristal", 4, 10, luz="#c8a8ff")

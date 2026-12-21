@@ -83,7 +83,7 @@ func _initialize() -> void:
 			if String(n).begins_with("obj_%s_" % tema):
 				objs += 1
 		assert(objs >= 6, "%s: poucos objetos do reino no mapa (%d)" % [tema, objs])
-		for vista in [Vector2i(35, 16), Vector2i(48, 40), Vector2i(14, 14)]:
+		for vista in [Vector2i(35, 16), Vector2i(48, 40), Vector2i(14, 14), Vector2i(32, 33)]:
 			cena.pos = vista
 			cena.pos_vis = Vector2(vista)
 			cena._revelar()

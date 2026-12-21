@@ -30,7 +30,7 @@
  "npcs": {
   "15,8": {
    "nome": "Astrônoma",
-   "sprite": "idosa",
+   "sprite": "astronoma",
    "falas": [],
    "acao": {
     "tipo": "observatorio",

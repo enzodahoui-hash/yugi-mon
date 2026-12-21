@@ -30,7 +30,7 @@
  "npcs": {
   "22,12": {
    "nome": "Curador",
-   "sprite": "idosa",
+   "sprite": "curador",
    "falas": [
     "{sorrindo}Curador: \"Cada lendária que você captura ganha uma estátua num pedestal.\""
    ]

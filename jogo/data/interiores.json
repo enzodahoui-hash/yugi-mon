@@ -153,9 +153,12 @@
      "clima": "",
      "especies": [
       "botinho",
+      "casquim",
       "gingota",
+      "manatim",
       "marevoa",
-      "patinguejo"
+      "patinguejo",
+      "polvinho"
      ],
      "n": 2,
      "nivel_rel": -3
@@ -169,9 +172,12 @@
      "clima": "",
      "especies": [
       "botinho",
+      "casquim",
       "gingota",
+      "manatim",
       "marevoa",
-      "patinguejo"
+      "patinguejo",
+      "polvinho"
      ],
      "n": 2,
      "nivel_rel": -2
@@ -185,9 +191,12 @@
      "clima": "chuva",
      "especies": [
       "botinho",
+      "casquim",
       "gingota",
+      "manatim",
       "marevoa",
-      "patinguejo"
+      "patinguejo",
+      "polvinho"
      ],
      "n": 3,
      "nivel_rel": -1
@@ -200,7 +209,10 @@
      "capivarao",
      "carapacal",
      "glaciomar",
+     "manatao",
      "maregolpe",
+     "polvarca",
+     "tartalmirante",
      "trovaque"
     ],
     "n": 3,
@@ -212,9 +224,12 @@
      "nome": "Darian",
      "especies": [
       "botinho",
+      "casquim",
       "gingota",
+      "manatim",
       "marevoa",
-      "patinguejo"
+      "patinguejo",
+      "polvinho"
      ],
      "n": 3,
      "nivel_rel": -1
@@ -223,9 +238,12 @@
      "nome": "Lina",
      "especies": [
       "botinho",
+      "casquim",
       "gingota",
+      "manatim",
       "marevoa",
-      "patinguejo"
+      "patinguejo",
+      "polvinho"
      ],
      "n": 3,
      "nivel_rel": -1
@@ -234,9 +252,12 @@
      "nome": "Tobi",
      "especies": [
       "botinho",
+      "casquim",
       "gingota",
+      "manatim",
       "marevoa",
-      "patinguejo"
+      "patinguejo",
+      "polvinho"
      ],
      "n": 3,
      "nivel_rel": -1
@@ -279,8 +300,11 @@
      "clima": "",
      "especies": [
       "bicolor",
+      "cervinho",
       "galhito",
+      "micofolha",
       "preguilho",
+      "quatifolha",
       "ramagal"
      ],
      "n": 2,
@@ -295,8 +319,11 @@
      "clima": "",
      "especies": [
       "bicolor",
+      "cervinho",
       "galhito",
+      "micofolha",
       "preguilho",
+      "quatifolha",
       "ramagal"
      ],
      "n": 2,
@@ -311,8 +338,11 @@
      "clima": "floresta_viva",
      "especies": [
       "bicolor",
+      "cervinho",
       "galhito",
+      "micofolha",
       "preguilho",
+      "quatifolha",
       "ramagal"
      ],
      "n": 3,
@@ -322,7 +352,10 @@
    "prova": {
     "especies": [
      "carvalhaco",
+     "cervarboreo",
+     "leoramado",
      "musgareu",
+     "quatimato",
      "silvanteon",
      "teiurax",
      "tucanopla"
@@ -336,8 +369,11 @@
      "nome": "Darian",
      "especies": [
       "bicolor",
+      "cervinho",
       "galhito",
+      "micofolha",
       "preguilho",
+      "quatifolha",
       "ramagal"
      ],
      "n": 3,
@@ -347,8 +383,11 @@
      "nome": "Lina",
      "especies": [
       "bicolor",
+      "cervinho",
       "galhito",
+      "micofolha",
       "preguilho",
+      "quatifolha",
       "ramagal"
      ],
      "n": 3,
@@ -358,8 +397,11 @@
      "nome": "Tobi",
      "especies": [
       "bicolor",
+      "cervinho",
       "galhito",
+      "micofolha",
       "preguilho",
+      "quatifolha",
       "ramagal"
      ],
      "n": 3,
@@ -401,7 +443,10 @@
      "clima": "",
      "especies": [
       "corujito",
+      "flocolpe",
       "gelino",
+      "gelursinho",
+      "iaquito",
       "lebrisco",
       "pingelo"
      ],
@@ -417,7 +462,10 @@
      "clima": "",
      "especies": [
       "corujito",
+      "flocolpe",
       "gelino",
+      "gelursinho",
+      "iaquito",
       "lebrisco",
       "pingelo"
      ],
@@ -433,7 +481,10 @@
      "clima": "nevasca",
      "especies": [
       "corujito",
+      "flocolpe",
       "gelino",
+      "gelursinho",
+      "iaquito",
       "lebrisco",
       "pingelo"
      ],
@@ -445,9 +496,12 @@
     "especies": [
      "corujaurora",
      "gelochute",
+     "glacivulpe",
+     "iaquemonte",
      "lebrevasta",
      "morsaglacio",
-     "nevascor"
+     "nevascor",
+     "ursoglacial"
     ],
     "n": 3,
     "nivel_rel": 2,
@@ -458,7 +512,10 @@
      "nome": "Darian",
      "especies": [
       "corujito",
+      "flocolpe",
       "gelino",
+      "gelursinho",
+      "iaquito",
       "lebrisco",
       "pingelo"
      ],
@@ -469,7 +526,10 @@
      "nome": "Lina",
      "especies": [
       "corujito",
+      "flocolpe",
       "gelino",
+      "gelursinho",
+      "iaquito",
       "lebrisco",
       "pingelo"
      ],
@@ -480,7 +540,10 @@
      "nome": "Tobi",
      "especies": [
       "corujito",
+      "flocolpe",
       "gelino",
+      "gelursinho",
+      "iaquito",
       "lebrisco",
       "pingelo"
      ],
@@ -526,7 +589,11 @@
      "especies": [
       "cururinho",
       "lodrako",
-      "sucurilo"
+      "lontrinha",
+      "matinha",
+      "piranim",
+      "sucurilo",
+      "urubinho"
      ],
      "n": 2,
      "nivel_rel": -3
@@ -541,7 +608,11 @@
      "especies": [
       "cururinho",
       "lodrako",
-      "sucurilo"
+      "lontrinha",
+      "matinha",
+      "piranim",
+      "sucurilo",
+      "urubinho"
      ],
      "n": 2,
      "nivel_rel": -2
@@ -556,7 +627,11 @@
      "especies": [
       "cururinho",
       "lodrako",
-      "sucurilo"
+      "lontrinha",
+      "matinha",
+      "piranim",
+      "sucurilo",
+      "urubinho"
      ],
      "n": 3,
      "nivel_rel": -1
@@ -564,11 +639,15 @@
    ],
    "prova": {
     "especies": [
+     "ariranhao",
      "cururei",
      "eclipsar",
      "mangrakor",
+     "matamatao",
+     "piranhal",
      "sucuriao",
-     "trimoreal"
+     "trimoreal",
+     "urubruma"
     ],
     "n": 3,
     "nivel_rel": 2,
@@ -580,7 +659,11 @@
      "especies": [
       "cururinho",
       "lodrako",
-      "sucurilo"
+      "lontrinha",
+      "matinha",
+      "piranim",
+      "sucurilo",
+      "urubinho"
      ],
      "n": 3,
      "nivel_rel": -1
@@ -590,7 +673,11 @@
      "especies": [
       "cururinho",
       "lodrako",
-      "sucurilo"
+      "lontrinha",
+      "matinha",
+      "piranim",
+      "sucurilo",
+      "urubinho"
      ],
      "n": 3,
      "nivel_rel": -1
@@ -600,7 +687,11 @@
      "especies": [
       "cururinho",
       "lodrako",
-      "sucurilo"
+      "lontrinha",
+      "matinha",
+      "piranim",
+      "sucurilo",
+      "urubinho"
      ],
      "n": 3,
      "nivel_rel": -1
@@ -642,6 +733,8 @@
      ],
      "clima": "",
      "especies": [
+      "ararinha",
+      "carcaraz",
       "colibrisa",
       "morceguim",
       "ventrilho"
@@ -657,6 +750,8 @@
      ],
      "clima": "",
      "especies": [
+      "ararinha",
+      "carcaraz",
       "colibrisa",
       "morceguim",
       "ventrilho"
@@ -672,6 +767,8 @@
      ],
      "clima": "ventania",
      "especies": [
+      "ararinha",
+      "carcaraz",
       "colibrisa",
       "morceguim",
       "ventrilho"
@@ -682,6 +779,8 @@
    ],
    "prova": {
     "especies": [
+     "arazulao",
+     "carcarao",
      "ciclonarca",
      "colibrelio",
      "mantarau",
@@ -697,6 +796,8 @@
     "darian": {
      "nome": "Darian",
      "especies": [
+      "ararinha",
+      "carcaraz",
       "colibrisa",
       "morceguim",
       "ventrilho"
@@ -707,6 +808,8 @@
     "lina": {
      "nome": "Lina",
      "especies": [
+      "ararinha",
+      "carcaraz",
       "colibrisa",
       "morceguim",
       "ventrilho"
@@ -717,6 +820,8 @@
     "tobi": {
      "nome": "Tobi",
      "especies": [
+      "ararinha",
+      "carcaraz",
       "colibrisa",
       "morceguim",
       "ventrilho"
@@ -759,9 +864,12 @@
      ],
      "clima": "",
      "especies": [
+      "caprito",
       "granitor",
       "jabutito",
+      "pangolinho",
       "pedrunho",
+      "rinorrocha",
       "tamanduri"
      ],
      "n": 2,
@@ -775,9 +883,12 @@
      ],
      "clima": "",
      "especies": [
+      "caprito",
       "granitor",
       "jabutito",
+      "pangolinho",
       "pedrunho",
+      "rinorrocha",
       "tamanduri"
      ],
      "n": 2,
@@ -791,9 +902,12 @@
      ],
      "clima": "tempestade_areia",
      "especies": [
+      "caprito",
       "granitor",
       "jabutito",
+      "pangolinho",
       "pedrunho",
+      "rinorrocha",
       "tamanduri"
      ],
      "n": 3,
@@ -802,11 +916,14 @@
    ],
    "prova": {
     "especies": [
+     "capriforte",
      "geodraco",
      "jabutita",
      "martelorroc",
      "monturrak",
      "pangolaco",
+     "pangolasca",
+     "rinotita",
      "tamandurocha",
      "templodraco",
      "titamurro"
@@ -819,9 +936,12 @@
     "darian": {
      "nome": "Darian",
      "especies": [
+      "caprito",
       "granitor",
       "jabutito",
+      "pangolinho",
       "pedrunho",
+      "rinorrocha",
       "tamanduri"
      ],
      "n": 3,
@@ -830,9 +950,12 @@
     "lina": {
      "nome": "Lina",
      "especies": [
+      "caprito",
       "granitor",
       "jabutito",
+      "pangolinho",
       "pedrunho",
+      "rinorrocha",
       "tamanduri"
      ],
      "n": 3,
@@ -841,9 +964,12 @@
     "tobi": {
      "nome": "Tobi",
      "especies": [
+      "caprito",
       "granitor",
       "jabutito",
+      "pangolinho",
       "pedrunho",
+      "rinorrocha",
       "tamanduri"
      ],
      "n": 3,
@@ -949,15 +1075,21 @@
    ],
    "especies": [
     "botinho",
+    "casquim",
     "gingota",
+    "manatim",
     "marevoa",
     "patinguejo",
+    "polvinho",
     "abissomante",
     "botareu",
     "capivarao",
     "carapacal",
     "glaciomar",
+    "manatao",
     "maregolpe",
+    "polvarca",
+    "tartalmirante",
     "trovaque"
    ],
    "finais": [
@@ -966,7 +1098,10 @@
     "capivarao",
     "carapacal",
     "glaciomar",
+    "manatao",
     "maregolpe",
+    "polvarca",
+    "tartalmirante",
     "trovaque"
    ],
    "niveis": [
@@ -1000,18 +1135,27 @@
    ],
    "especies": [
     "bicolor",
+    "cervinho",
     "galhito",
+    "micofolha",
     "preguilho",
+    "quatifolha",
     "ramagal",
     "carvalhaco",
+    "cervarboreo",
+    "leoramado",
     "musgareu",
+    "quatimato",
     "silvanteon",
     "teiurax",
     "tucanopla"
    ],
    "finais": [
     "carvalhaco",
+    "cervarboreo",
+    "leoramado",
     "musgareu",
+    "quatimato",
     "silvanteon",
     "teiurax",
     "tucanopla"
@@ -1047,21 +1191,30 @@
    ],
    "especies": [
     "corujito",
+    "flocolpe",
     "gelino",
+    "gelursinho",
+    "iaquito",
     "lebrisco",
     "pingelo",
     "corujaurora",
     "gelochute",
+    "glacivulpe",
+    "iaquemonte",
     "lebrevasta",
     "morsaglacio",
-    "nevascor"
+    "nevascor",
+    "ursoglacial"
    ],
    "finais": [
     "corujaurora",
     "gelochute",
+    "glacivulpe",
+    "iaquemonte",
     "lebrevasta",
     "morsaglacio",
-    "nevascor"
+    "nevascor",
+    "ursoglacial"
    ],
    "niveis": [
     -1,
@@ -1095,19 +1248,31 @@
    "especies": [
     "cururinho",
     "lodrako",
+    "lontrinha",
+    "matinha",
+    "piranim",
     "sucurilo",
+    "urubinho",
+    "ariranhao",
     "cururei",
     "eclipsar",
     "mangrakor",
+    "matamatao",
+    "piranhal",
     "sucuriao",
-    "trimoreal"
+    "trimoreal",
+    "urubruma"
    ],
    "finais": [
+    "ariranhao",
     "cururei",
     "eclipsar",
     "mangrakor",
+    "matamatao",
+    "piranhal",
     "sucuriao",
-    "trimoreal"
+    "trimoreal",
+    "urubruma"
    ],
    "niveis": [
     -1,
@@ -1139,9 +1304,13 @@
     "muralha_basalto"
    ],
    "especies": [
+    "ararinha",
+    "carcaraz",
     "colibrisa",
     "morceguim",
     "ventrilho",
+    "arazulao",
+    "carcarao",
     "ciclonarca",
     "colibrelio",
     "mantarau",
@@ -1150,6 +1319,8 @@
     "vendarisco"
    ],
    "finais": [
+    "arazulao",
+    "carcarao",
     "ciclonarca",
     "colibrelio",
     "mantarau",
@@ -1187,25 +1358,34 @@
     "toque_glacial"
    ],
    "especies": [
+    "caprito",
     "granitor",
     "jabutito",
+    "pangolinho",
     "pedrunho",
+    "rinorrocha",
     "tamanduri",
+    "capriforte",
     "geodraco",
     "jabutita",
     "martelorroc",
     "monturrak",
     "pangolaco",
+    "pangolasca",
+    "rinotita",
     "tamandurocha",
     "templodraco",
     "titamurro"
    ],
    "finais": [
+    "capriforte",
     "geodraco",
     "jabutita",
     "martelorroc",
     "monturrak",
     "pangolaco",
+    "pangolasca",
+    "rinotita",
     "tamandurocha",
     "templodraco",
     "titamurro"
@@ -2038,11 +2218,17 @@
    "nivel_rel": 4,
    "n": 3,
    "especies": [
+    "ariranhao",
     "cururei",
     "eclipsar",
     "mangrakor",
+    "matamatao",
+    "piranhal",
     "sucuriao",
     "trimoreal",
+    "urubruma",
+    "arazulao",
+    "carcarao",
     "ciclonarca",
     "colibrelio",
     "mantarau",
@@ -2054,13 +2240,22 @@
   "soldados": [
    "cururinho",
    "lodrako",
+   "lontrinha",
+   "matinha",
+   "piranim",
    "sucurilo",
+   "urubinho",
+   "ararinha",
+   "carcaraz",
    "colibrisa",
    "morceguim",
    "ventrilho",
+   "caprito",
    "granitor",
    "jabutito",
+   "pangolinho",
    "pedrunho",
+   "rinorrocha",
    "tamanduri"
   ],
   "recompensa": {
