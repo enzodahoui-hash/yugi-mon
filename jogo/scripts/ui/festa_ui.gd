@@ -232,7 +232,8 @@ func desenhar(c: CanvasItem, o: Dictionary) -> void:
 		"teo":
 			m._desenhar_pessoa(c, "teo_neve", Vector2(o.cel), m._olhar_npc(o.cel, 0), 0, false, Vector2.ZERO, m._respiro(o.cel))
 		"monte":
-			var tex: Texture2D = load(PASTA + "monte.png")
+			# pelo cache do mundo: carregada aqui dentro, a imagem seria solta antes de chegar à tela (quadrado branco)
+			var tex: Texture2D = m._textura("neve/monte")
 			c.draw_texture_rect(tex, Rect2(Vector2(o.cel) * m.T - m.camera, Vector2(m.T, m.T)), false)
 
 
