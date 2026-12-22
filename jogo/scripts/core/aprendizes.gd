@@ -137,6 +137,8 @@ static func motivo_nao_emprestar(j: Jogador, a: Dictionary, uid: String, t := -1
 		return "Místico não encontrado."
 	if com_quem(j, uid) != "":
 		return "Já está com %s." % nome(buscar(j, com_quem(j, uid)))
+	if Guilda.em_servico(j, uid):
+		return "Está num serviço da Guilda."
 	if a.emprestados.size() >= int(dados().max_misticos):
 		return "%s já tem %d Místicos." % [nome(a), int(dados().max_misticos)]
 	var e := espera_restante(j, uid, t)

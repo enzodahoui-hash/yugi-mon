@@ -104,6 +104,7 @@ var veu: ColorRect
 var _acoes: AcoesInterior
 var festa_ui: FestaUI  # festa da época: neve, árvore, montes, botão do HUD
 var semana_ui: SemanaUI  # tipo do dia, evento do fim de semana, Pregoeiro
+var guilda_ui: GuildaUI  # Procurados, serviços e posto da Guilda
 var casa_ui: CasaUI  # Fase M: casa do jogador (decorar, armazém, loja de móveis, companheiro)
 ## Fase K: totem girando (animação curta), HUD dos itens de tempo e o retorno da expedição.
 var toque: ControleToque    # joystick e botão de ação (celular)
@@ -126,6 +127,7 @@ func _ready() -> void:
 	casa_ui = CasaUI.new(self)
 	festa_ui = FestaUI.new(self)
 	semana_ui = SemanaUI.new(self)
+	guilda_ui = GuildaUI.new(self)
 	rng.randomize()
 	Dados.garantir()
 	Tema.aplicar(self)
@@ -958,6 +960,8 @@ func _montar() -> void:
 			["vigilia" if ResourceLoader.exists("res://arte/itens/vigilia.png") else "lanterna_mineiro", "Vigília", "N", "O mago minera ou caça sozinho (pode minimizar)", alternar_vigilia]]
 		if Rastreio.desbloqueado(jogador):
 			itens.append(["bussola_rastreio", "Rastreio", "R", "Mapa de rastreio de criaturas", abrir_rastreio])
+		if Guilda.estado(jogador).aberta:
+			itens.append(["contrato_guilda", "Guilda", "", "Procurados, serviços, posto e Brasões", guilda_ui.abrir])
 		itens.append(["modo_foto", "Modo Foto", "Z", "Sem painéis, com zoom, filtros e moldura", abrir_foto])
 		itens.append(["cristal_reaprender", "Salvar", "", "Guarda o jogo agora", salvar])
 		itens.append(["⚙", "Opções", "", "Som, tela e controles", abrir_opcoes])
@@ -1577,6 +1581,7 @@ func _process(dt: float) -> void:
 				_atualizar_prontas()
 			verificar_rotina()
 			festa_ui.verificar()
+			guilda_ui.processar(1.0)
 			_ate_conquistas -= 1
 			if _ate_conquistas <= 0 and _t > 2.0 and _fila_recompensa < Time.get_ticks_msec() / 1000.0:  # um símbolo por vez
 				_ate_conquistas = 3
@@ -1785,6 +1790,8 @@ func _tentar_passo(c: Vector2i) -> void:
 		_atravessar(porta)
 		return
 	if mapa.exterior and mapa.tile(pos) == "\"":
+		if vigilia == null and guilda_ui.pisou_grama():  # o Procurado do contrato apareceu
+			return
 		if rng.randf() < Campanha.chance_encontro(int(jogador.atributos.percepcao)):
 			caminho.clear()
 			_encontro()
@@ -2530,7 +2537,8 @@ func _curar_quem_lutou(time_lutou: Array) -> void:
 			m.hp = m.hp_max
 
 
-func _encontro(forcar_especie := "") -> void:
+## `procurado`: o contrato da Guilda, quando quem saiu da moita é o Procurado (core/guilda.gd).
+func _encontro(forcar_especie := "", procurado := {}) -> void:
 	var time_vivo: Array[Mistico] = []
 	for m in jogador.time():
 		if not m.caido():
@@ -2552,9 +2560,12 @@ func _encontro(forcar_especie := "") -> void:
 	var guiada: bool = forcar_especie == "" and not jogador.mundo.get("batalha_guiada_feita", false) and int(jogador.diario.get("batalhas", 0)) == 0
 	if guiada:
 		ini = Mistico.criar(id, 3, rng)
-	ini.sortear_individuo(rng, int(jogador.atributos.percepcao))
+	if procurado.is_empty():
+		ini.sortear_individuo(rng, int(jogador.atributos.percepcao))
+	else:
+		ini = Guilda.criar_procurado(procurado, maxi(3, _nivel_medio_time()), time_vivo.size(), rng)
 	# K4: com a Vela do Laço acesa, comuns vão direto para o arremesso (sem batalha)
-	if not guiada and Colecao.captura_direta(jogador, ini):
+	if not guiada and procurado.is_empty() and Colecao.captura_direta(jogador, ini):
 		if jogador.inventario.quantidade("selo_cobre") + jogador.inventario.quantidade("selo_prata") + jogador.inventario.quantidade("selo_ouro") > 0:
 			await captura_rapida(ini)
 			return
@@ -2591,14 +2602,16 @@ func _encontro(forcar_especie := "") -> void:
 		jogador.mundo["batalha_guiada_feita"] = true
 	var res := Campanha.aplicar_resultado(jogador, b, _zona_atual)
 	_curar_quem_lutou(b.time)  # fora das raids ninguém sai ferido
-	var t_comp := Companheiro.ao_batalhar(jogador, b.time, b.estado == Batalha.Estado.VITORIA or b.estado == Batalha.Estado.CAPTURADO,
-		b.estado == Batalha.Estado.CAPTURADO)
+	# na grama a vitória é capturar ou deixar a criatura ir embora (o estado VITORIA é só dos duelos)
+	var capturou := b.estado == Batalha.Estado.CAPTURADO
+	var ganhou: bool = capturou or (b.estado == Batalha.Estado.FUGIU and not b.jogador_fugiu)
+	var t_comp := Companheiro.ao_batalhar(jogador, b.time, ganhou, capturou)
 	if t_comp != "":
 		extras.append(t_comp)
 	for t in res.texto + extras:
 		_toast(t, Tema.BOM)
-	festa_ui.depois_da_batalha(ini.especie_id, b.estado == Batalha.Estado.VITORIA or b.estado == Batalha.Estado.CAPTURADO)
-	if b.estado == Batalha.Estado.VITORIA or b.estado == Batalha.Estado.CAPTURADO:
+	festa_ui.depois_da_batalha(ini.especie_id, ganhou)
+	if ganhou:
 		_achados(Oficios.drop_batalha(jogador, ini.elementos, rng))
 	if res.get("doce", false):
 		_recompensa("doce_universal", "Doce Universal!", "Vale %d fragmentos da espécie que você escolher." % Progressao.fragmentos_por_doce(), Color("#c58cff"))
@@ -2613,6 +2626,8 @@ func _encontro(forcar_especie := "") -> void:
 		_toast("Você acordou em casa. Seus Místicos foram curados.", Tema.TEXTO_SUAVE)
 	for m in b.time:
 		m.buffs.clear()
+	if not procurado.is_empty():
+		guilda_ui.fim_da_caca(procurado, ganhou, capturou)
 	bloqueado = false
 	_atualizar_hud()
 	_autosalvar()
@@ -3160,7 +3175,7 @@ func abrir_time(msg := "") -> void:
 	rol.add_child(g)
 	for m in todos.slice(_time_pagina * TIME_POR_PAGINA, (_time_pagina + 1) * TIME_POR_PAGINA):
 		var no_time: bool = m.uid in jogador.time_ids
-		var ocupado: bool = Aprendizes.com_quem(jogador, m.uid) != "" or String(jogador.expedicao.get("batedor", "")) == m.uid
+		var ocupado: bool = jogador.onde_esta(m.uid) != ""
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(186, 150)
 		b.focus_mode = Control.FOCUS_NONE
@@ -5309,6 +5324,9 @@ func _atualizar_efeitos_hud() -> void:
 		h.add_child(Tema.icone_item("descanso_lareira", 26))
 		h.add_child(Tema.label("%d:%02d" % [desc / 60, desc % 60], 15, Color("#ffb070")))
 		hud_efeitos.add_child(h)
+	var caca := guilda_ui.aviso()
+	if caca:
+		hud_efeitos.add_child(caca)
 	var prato := Cozinha.ativo(jogador)
 	if not prato.is_empty():
 		var s := Cozinha.restante_s(jogador)
@@ -5817,12 +5835,19 @@ func ir_rastreio(especie: String, mapa_id: String, zona: String, cena: Control =
 
 ## Seta em volta do mago apontando para a zona rastreada (some dentro da zona).
 func _desenhar_seta_rastreio(c: Control) -> void:
+	var caca := guilda_ui.alvo_da_seta()
+	if not caca.is_empty():
+		_seta_para_zona(c, String(caca.zona), caca.cor)
 	var a := Rastreio.alvo(jogador)
-	if a.is_empty() or String(a.mapa) != mapa.id:
+	if a.is_empty() or String(a.mapa) != mapa.id or String(a.zona) == String(caca.get("zona", "")):
 		return
-	if String(mapa.zona_em(pos).get("nome", "")) == String(a.zona):
+	_seta_para_zona(c, String(a.zona), Tema.OURO)
+
+
+func _seta_para_zona(c: Control, zona: String, cor: Color) -> void:
+	if String(mapa.zona_em(pos).get("nome", "")) == zona:
 		return
-	var alvo := Rastreio.centro_da_zona(mapa, String(a.zona))
+	var alvo := Rastreio.centro_da_zona(mapa, zona)
 	if alvo == Vector2i(-1, -1):
 		return
 	var centro := pos_vis * T + Vector2(T / 2.0, T / 2.0) - camera
@@ -5832,6 +5857,6 @@ func _desenhar_seta_rastreio(c: Control) -> void:
 	var ponta := centro + dir * (T * 1.45 + sin(_t * 4.0) * 4.0)
 	var lado := dir.orthogonal() * 11.0
 	var base := ponta - dir * 22.0
-	c.draw_colored_polygon(PackedVector2Array([ponta, base + lado, base - lado]), Color(Tema.OURO, 0.95))
+	c.draw_colored_polygon(PackedVector2Array([ponta, base + lado, base - lado]), Color(cor, 0.95))
 	c.draw_polyline(PackedVector2Array([ponta, base + lado, base - lado, ponta]), Color(0, 0, 0, 0.7), 2.0)
-	c.draw_string(get_theme_default_font(), ponta + dir * 8 + Vector2(-60, -10), String(a.zona), HORIZONTAL_ALIGNMENT_CENTER, 120, 13, Tema.OURO)
+	c.draw_string(get_theme_default_font(), ponta + dir * 8 + Vector2(-60, -10), zona, HORIZONTAL_ALIGNMENT_CENTER, 120, 13, cor)

@@ -116,6 +116,14 @@ class Sala:
                 self.acoes["%d,%d" % (x + i, y)] = acao
         return m
 
+    def na_parede(self, sprite, x, y, acao=None):
+        """Quadro pendurado na parede do fundo (linhas 0 a 5): não ocupa o chão; a ação vale para quem encosta na parede."""
+        larg = max(1, min(3, int(round(Image.open(os.path.join(ARTE_MAPA, sprite + ".png")).size[0] / 16.0))))
+        self.moveis.append({"s": sprite, "x": x, "y": y, "w": larg})
+        if acao:
+            for i in range(larg):
+                self.acoes["%d,5" % (x + i)] = acao
+
     def npc(self, x, y, nome, sprite, falas, acao=None, olha=None):
         if not self.livre(x, y):
             raise ValueError("%s: NPC %s em (%d,%d) cai em '%s'" % (self.id, nome, x, y, self.g[y][x]))

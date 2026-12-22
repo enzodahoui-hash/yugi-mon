@@ -272,7 +272,7 @@
    "nome": "Guarda",
    "sprite": "guarda",
    "falas": [
-    "Guarda: \"O Salão da Guilda só abre as portas para magos de classe Iniciado ou acima.\""
+    "Guarda: \"O Salão da Guilda abre para magos de nível 10. Lá tem Procurados, serviços e, no fundo, a Taverna.\""
    ]
   },
   "20,46": {

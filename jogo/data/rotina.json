@@ -334,6 +334,38 @@
      ]
     ],
     "precisa": "jardim"
+   },
+   {
+    "id": "contrato",
+    "chave": "contratos_guilda",
+    "texto": "Cumpra %d contrato da Guilda",
+    "alvo": [
+     1,
+     1
+    ],
+    "premio": [
+     [
+      "tesouro_prata",
+      1
+     ]
+    ],
+    "precisa": "guilda"
+   },
+   {
+    "id": "servico",
+    "chave": "servicos_guilda",
+    "texto": "Receba o pagamento de %d serviço da Guilda",
+    "alvo": [
+     1,
+     1
+    ],
+    "premio": [
+     [
+      "tesouro_bronze",
+      1
+     ]
+    ],
+    "precisa": "guilda"
    }
   ],
   "completo": [

@@ -110,6 +110,10 @@
    "Barril de água",
    "Água fresca, com uma caneca pendurada."
   ],
+  "casa_bau_madeira": [
+   "Baú de madeira",
+   "Trancado. Na tampa: \"nada de interessante aqui\". Suspeito."
+  ],
   "casa_cama_simples": [
    "Cama arrumada",
    "A colcha é feita de retalhos de capas de mago."
@@ -134,17 +138,13 @@
    "Poltrona",
    "Tem pelo de Místico no estofado inteiro."
   ],
-  "casa_vasos_flores": [
-   "Vasos de flores",
-   "Regados hoje de manhã."
-  ],
-  "casa_bau_madeira": [
-   "Baú de madeira",
-   "Trancado. Na tampa: \"nada de interessante aqui\". Suspeito."
-  ],
   "casa_prateleira_potes": [
    "Prateleira de potes",
    "Geleia de amora, sal grosso e um pote só de botões."
+  ],
+  "casa_vasos_flores": [
+   "Vasos de flores",
+   "Regados hoje de manhã."
   ],
   "creche_bau_brinquedos": [
    "Baú de brinquedos",
@@ -449,6 +449,10 @@
   "fogo_lanterna": [
    "Lanterna de Brasária",
    "A fagulha lá dentro tem nome: Tita."
+  ],
+  "guilda_quadro": [
+   "Cartaz de Procurado",
+   "A tinta ainda está fresca. O retrato não ajuda muito."
   ],
   "joalheria_almofada_gema": [
    "Gema na almofada",

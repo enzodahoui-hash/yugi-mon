@@ -103,6 +103,8 @@ static func escolher_pet(j: Jogador, m: Mistico) -> String:
 		return "Escolha uma criatura."
 	if m.uid in j.time_ids:
 		return "%s está no time. O pet mora em casa: tire do time primeiro." % m.nome_exibido()
+	if Guilda.em_servico(j, m.uid):
+		return "%s está num serviço da Guilda." % m.nome_exibido()
 	Casa.estado(j)["pet"] = m.uid
 	return ""
 

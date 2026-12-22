@@ -97,7 +97,7 @@ func _init(p_time: Array[Mistico], p_inimigo: Mistico, p_deck: Array, semente :=
 
 
 func comecar() -> void:
-	_emitir("Um %s selvagem apareceu!" % inimigo.nome, "sistema")
+	_emitir("Um %s selvagem apareceu!" % inimigo.nome if inimigo.apelido == "" else "%s, o Procurado, apareceu!" % inimigo.apelido, "sistema")
 	novo_turno()
 
 
@@ -931,9 +931,9 @@ func _tique_estados(m: Mistico) -> void:
 ## Retorna true se a batalha saiu do fluxo normal (vitória, derrota ou troca obrigatória).
 func _verificar() -> bool:
 	if inimigo.caido():
-		_emitir("%s foi derrotado e está enfraquecido!" % inimigo.nome, "bom")
+		_emitir("%s foi derrotado e está enfraquecido!" % inimigo.nome_exibido(), "bom")
 		if aprisionado:
-			_emitir("O Selo de Aprisionamento se fecha… %s foi capturado!" % inimigo.nome, "sistema")
+			_emitir("O Selo de Aprisionamento se fecha… %s foi capturado!" % inimigo.nome_exibido(), "sistema")
 			_mudar_estado(Estado.CAPTURADO)
 		else:
 			_mudar_estado(Estado.CAPTURA)
@@ -1033,7 +1033,7 @@ func usar_carta() -> void:
 			_emitir("Carta %s: %s ficou mais %s!" % [c.nome, a.nome, "forte" if c.efeito == "buff_atk" else "resistente"], "bom")
 		"debuff_atk":
 			inimigo.buffs.debuff_atk = {"turnos": c.turnos, "valor": c.valor}
-			_emitir("Carta %s: %s enfraqueceu!" % [c.nome, inimigo.nome], "bom")
+			_emitir("Carta %s: %s enfraqueceu!" % [c.nome, inimigo.nome_exibido()], "bom")
 		"cura", "oleo":
 			var v := roundi(a.hp_max * c.valor)
 			a.hp = mini(a.hp_max, a.hp + v)
@@ -1061,7 +1061,7 @@ func usar_carta() -> void:
 			_emitir("Carta %s: %s fundiu seu poder com %s!" % [c.nome, a.nome, Dados.nome_elemento(melhor)], "bom")
 		"prisao":
 			aprisionado = true
-			_emitir("Carta %s: um selo envolve %s…" % [c.nome, inimigo.nome], "bom")
+			_emitir("Carta %s: um selo envolve %s…" % [c.nome, inimigo.nome_exibido()], "bom")
 	# Carta usada só volta ao deck depois da batalha (GDD 5.1).
 	carta_atual = ""
 	_comprar()
@@ -1100,15 +1100,15 @@ func tentar_captura(selo_id: String) -> String:
 	selo_captura = selo_id
 	var selo: Dictionary = Dados.config_cartas.selos[selo_id]
 	if rng.randf() < chance_captura(selo_id):
-		_emitir("O %s brilhou… %s foi capturado!" % [selo.nome, inimigo.nome], "sistema")
+		_emitir("O %s brilhou… %s foi capturado!" % [selo.nome, inimigo.nome_exibido()], "sistema")
 		_mudar_estado(Estado.CAPTURADO)
 		return "capturado"
 	falhas_captura += 1
 	if falhas_captura >= int(Dados.config_cartas.captura_max_tentativas):
-		_emitir("%s se libertou e fugiu!" % inimigo.nome, "ruim")
+		_emitir("%s se libertou e fugiu!" % inimigo.nome_exibido(), "ruim")
 		_mudar_estado(Estado.FUGIU)
 		return "fugiu"
-	_emitir("%s escapou do selo! (%d/%d)" % [inimigo.nome, falhas_captura, Dados.config_cartas.captura_max_tentativas], "ruim")
+	_emitir("%s escapou do selo! (%d/%d)" % [inimigo.nome_exibido(), falhas_captura, Dados.config_cartas.captura_max_tentativas], "ruim")
 	return "escapou"
 
 
@@ -1117,7 +1117,7 @@ func concluir_captura(capturou: bool) -> void:
 	if estado != Estado.CAPTURA:
 		return
 	if capturou:
-		_emitir("%s foi capturado!" % inimigo.nome, "sistema")
+		_emitir("%s foi capturado!" % inimigo.nome_exibido(), "sistema")
 		_mudar_estado(Estado.CAPTURADO)
 	else:
 		_mudar_estado(Estado.FUGIU)

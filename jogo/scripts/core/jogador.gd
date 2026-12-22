@@ -191,6 +191,17 @@ func time() -> Array[Mistico]:
 	return r
 
 
+## Onde está a criatura que não pode lutar agora: "Com aprendiz", "Em expedição", "Em serviço da Guilda" ou "".
+func onde_esta(uid: String) -> String:
+	if Aprendizes.com_quem(self, uid) != "":
+		return "Com aprendiz"
+	if String(expedicao.get("batedor", "")) == uid:
+		return "Em expedição"
+	if Guilda.em_servico(self, uid):
+		return "Em serviço da Guilda"
+	return ""
+
+
 ## Aba Time: põe ou tira um Místico do time (máximo 3, mínimo 1). Devolve "" ou o motivo.
 func alternar_time(uid: String) -> String:
 	var m := buscar(uid)
@@ -205,6 +216,8 @@ func alternar_time(uid: String) -> String:
 		return "%s está treinando com um aprendiz." % m.nome_exibido()
 	if String(expedicao.get("batedor", "")) == uid:
 		return "%s está em expedição." % m.nome_exibido()
+	if Guilda.em_servico(self, uid):
+		return "%s está num serviço da Guilda." % m.nome_exibido()
 	if time_ids.size() >= 3:
 		return "Time cheio: tire alguém antes."
 	time_ids.append(uid)
@@ -213,7 +226,7 @@ func alternar_time(uid: String) -> String:
 
 ## Botão Automático da aba Time: os 3 mais fortes (PM) que estão livres, o mais forte em 1º.
 func time_automatico() -> void:
-	var livres := estabulo.filter(func(m): return Aprendizes.com_quem(self, m.uid) == "" and String(expedicao.get("batedor", "")) != m.uid)
+	var livres := estabulo.filter(func(m): return onde_esta(m.uid) == "")
 	livres.sort_custom(func(a, b): return a.pm() > b.pm())
 	time_ids.clear()
 	for m in livres.slice(0, 3):
@@ -229,7 +242,7 @@ func por_na_frente(uid: String) -> void:
 
 ## Coloca automaticamente no time os melhores Místicos até completar 3.
 func completar_time() -> void:
-	var resto := estabulo.filter(func(m): return not m.uid in time_ids and Aprendizes.com_quem(self, m.uid) == "")
+	var resto := estabulo.filter(func(m): return not m.uid in time_ids and onde_esta(m.uid) == "")
 	resto.sort_custom(func(a, b): return a.pm() > b.pm())
 	for m in resto:
 		if time_ids.size() >= 3:

@@ -44,6 +44,7 @@ TIPO = {
     "museu": ["museu_cordao", "museu_cordao", "torre_ozne_pedestal_livro_selado", "cartas_trofeu_carta", "joalheria_almofada_gema"],
     "observatorio": ["observatorio_mesa_astrolabio", "observatorio_bussola_cristal", "observatorio_banqueta", "vento_cata_vento"],
     "taverna": ["taverna_alaude", "taverna_banquinho", "mercado_placa_suspensa", "taverna_banquinho", "agua_barril_chuva"],
+    "guilda": ["moveis_estante_trofeus", "cartas_trofeu_carta", "taverna_banquinho", "escola_3_poste_lampiao", "taverna_caixote_suprimentos"],
     "academia": ["escola_1_quadro", "escola_1_estante_baixa", "observatorio_mesa_astrolabio", "escola_3_poste_lampiao", "escola_1_estante_baixa"],
     "biblioteca_ozne": ["arcana_escada", "observatorio_bussola_cristal", "torre_ozne_pedestal_livro_selado", "moveis_poltrona"],
     "covil": ["eclipse_poste_correntes", "eclipse_suporte_cajados", "eclipse_poste_correntes", "eclipse_suporte_cajados"],

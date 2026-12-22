@@ -2173,17 +2173,17 @@
     "nome": "Museu das Lendas"
    },
    "34,39": {
-    "mapa": "int_taverna_ozne",
-    "x": 12,
-    "y": 13,
-    "nome": "Taverna da Guilda",
+    "mapa": "int_guilda_ozne",
+    "x": 19,
+    "y": 19,
+    "nome": "Salão da Guilda",
     "nivel_min": 10
    },
    "35,39": {
-    "mapa": "int_taverna_ozne",
-    "x": 13,
-    "y": 13,
-    "nome": "Taverna da Guilda",
+    "mapa": "int_guilda_ozne",
+    "x": 20,
+    "y": 19,
+    "nome": "Salão da Guilda",
     "nivel_min": 10
    },
    "59,25": {

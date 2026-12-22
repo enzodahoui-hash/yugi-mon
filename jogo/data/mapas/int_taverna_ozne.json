@@ -49,14 +49,14 @@
  },
  "portas": {
   "12,14": {
-   "mapa": "reino_inicial",
-   "x": 34,
-   "y": 40
+   "mapa": "int_guilda_ozne",
+   "x": 33,
+   "y": 6
   },
   "13,14": {
-   "mapa": "reino_inicial",
-   "x": 34,
-   "y": 40
+   "mapa": "int_guilda_ozne",
+   "x": 33,
+   "y": 6
   }
  },
  "acoes": {

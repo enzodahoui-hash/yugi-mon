@@ -184,6 +184,36 @@ def biblioteca_arcana():
     return s
 
 
+def guilda_ozne():
+    """Salão da Guilda (core/guilda.gd). O fundo é de gerar_salao_guilda.py: lareira no meio e a porta da Taverna à direita."""
+    s = Sala("int_guilda_ozne", "Salão da Guilda", 40, 22, "int_guilda", "salao", "arcano")
+    s.bloq(17, 6, 22, 6)       # soleira da lareira
+    s.bloq(18, 18, 18, 21)     # pilares da entrada: o vão é o tapete, casas 19 e 20
+    s.bloq(21, 18, 21, 21)
+    s.bloq(0, 20, 17, 21)
+    s.bloq(22, 20, 39, 21)
+    s.npc(20, 9, "Capitã Jaciara", "capita_jaciara", [], acao={"tipo": "guilda", "aba": "contratos", "dica": "[E] Falar com a Capitã Jaciara"})
+    mural = {"tipo": "guilda", "aba": "contratos", "dica": "[E] Mural dos Procurados"}
+    s.movel("obj_int_taverna_quadro_missoes", 6, 7, acao=mural)
+    s.na_parede("obj_int_guilda_quadro", 9, 4, acao=mural)
+    s.na_parede("obj_int_guilda_quadro", 11, 4, acao=mural)
+    serv = {"tipo": "guilda", "aba": "servicos", "dica": "[E] Mesa de Serviços"}
+    s.movel("obj_int_observatorio_mesa_cartas_celestes", 7, 13, acao=serv)
+    s.npc(9, 12, "Escrivão Aurélio", "escrivao_guilda", [], acao=serv)
+    balcao = {"tipo": "guilda", "aba": "balcao", "dica": "[E] Balcão de trocas"}
+    s.movel("obj_int_mercado_balcao_balanca", 28, 13, acao=balcao)
+    s.npc(29, 12, "Intendente Rosa", "intendente_guilda", [], acao=balcao)
+    s.movel("obj_int_museu_trofeu", 25, 7, acao={"tipo": "guilda", "aba": "posto", "dica": "[E] Seu Posto na Guilda"})
+    s.movel("obj_int_ferreiro_armadura", 27, 7)
+    s.movel("obj_int_ferreiro_armadura", 14, 7)
+    s.movel("obj_int_fendas_bau_dourado", 32, 13)
+    s.npc(34, 9, "Caçador veterano", "explorador", ["{determinado}Caçador veterano: \"Três pistas e ele aparece. Leve o time descansado: Procurado bate mais forte.\""])
+    s.npc(12, 16, "Guarda", "guarda", ["Guarda: \"A Taverna é por aquela porta ali no canto. Limpe os pés.\""])
+    s.passeio("morador_neve_4", [(26, 17), (34, 17), (34, 16), (26, 16)])
+    s.particulas_override = "po"
+    return s
+
+
 # ---------------------------------------------------------------- I5 lojas
 
 def loja_sala(tipo, sufixo, tema):
@@ -469,8 +499,14 @@ def montar(todas, entradas, dados):
     mu = especial("museu", "ozne", "arcano")
     _ligar(mu, oz, [(42, 58)], NOMES["museu"], entradas)
     tv = especial("taverna", "ozne", "arcano")
-    _ligar(tv, oz, [(34, 39), (35, 39)], NOMES["taverna"], entradas, {"nivel_min": 10})
-    todas.extend([mu, tv])
+    gl = guilda_ozne()   # a porta da rua dá no Salão; a Taverna fica pela porta de dentro
+    _ligar(gl, oz, [(34, 39), (35, 39)], "Salão da Guilda", entradas, {"nivel_min": 10})
+    cx, cy = tv.chegada_saida()
+    gl.porta(33, 5, tv.id, cx, cy)
+    gl.portas["33,5"]["nome"] = "Taverna"   # a porta já está pintada no fundo: só o letreiro
+    gl.porta(34, 5, tv.id, cx + 1, cy)
+    tv.sair_para(gl.id, 33, 6)
+    todas.extend([mu, gl, tv])
     ac = academia()
     _ligar(ac, oz, [(59, 25), (60, 25)], "Academia Arcana", entradas, {"faz": "Aulas curtas da Diretora Ilvara, com prêmio na primeira vez."})
     bb = biblioteca_arcana()

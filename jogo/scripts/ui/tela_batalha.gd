@@ -1379,7 +1379,7 @@ func _atualizar() -> void:
 	nome_jog.text = a.nome_exibido() + a.marcas(false)
 	estrela_jog.visible = a.cintilante
 	sub_jog.text = "Nv %d · PM %d" % [a.nivel, a.pm()]
-	nome_ini.text = ini.nome + ini.marcas(false)
+	nome_ini.text = ini.nome_exibido() + ini.marcas(false)
 	estrela_ini.visible = ini.cintilante
 	sub_ini.text = "Nv %d · PM %d%s" % [ini.nivel, ini.pm(), "  · aprisionado" if batalha.aprisionado else ""]
 	els_ini.text = "HP %d / %d   ·   %s   ·   %s" % [_hp_vis.ini[0], _hp_vis.ini[1], _els(ini.elementos), ini.raridade.capitalize()]
@@ -1600,7 +1600,7 @@ func _tem_fruta() -> bool:
 ## Antes de arremessar: escolher uma fruta (ou seguir sem). A escolha vale para o próximo selo.
 func _perguntar_fruta() -> void:
 	var v := _janela("Usar uma fruta antes do selo?")
-	var info := Tema.label("%s está enfraquecido. A fruta é gasta no primeiro arremesso." % batalha.inimigo.nome, 16, Tema.TEXTO_SUAVE)
+	var info := Tema.label("%s está enfraquecido. A fruta é gasta no primeiro arremesso." % batalha.inimigo.nome_exibido(), 16, Tema.TEXTO_SUAVE)
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD
 	info.custom_minimum_size = Vector2(460, 0)
 	v.add_child(info)
@@ -1640,7 +1640,7 @@ func _captura_arremesso() -> void:
 	tc.usa_selos_do_jogador = true
 	if batalha.fruta_captura != "" and jogador.inventario.quantidade(batalha.fruta_captura) > 0:
 		tc.fruta = batalha.fruta_captura
-	tc.titulo = "%s está enfraquecido!" % batalha.inimigo.nome
+	tc.titulo = "%s está enfraquecido!" % batalha.inimigo.nome_exibido()
 	sobreposicao.add_child(tc)
 	await tc.terminou
 	captura_extras = tc.sessao.aplicar_extras(jogador)
@@ -1685,7 +1685,7 @@ func _mostrar_captura() -> void:
 
 ## Janela da captura clássica: escolha da fruta (antes do selo) e dos selos com a chance já com a fruta.
 func _janela_captura() -> void:
-	var v := _janela("%s está enfraquecido!" % batalha.inimigo.nome, true)
+	var v := _janela("%s está enfraquecido!" % batalha.inimigo.nome_exibido(), true)
 	if batalha.guiada:
 		var d := Tema.label("3. Captura: escolha um selo para prender o Místico enfraquecido. Nesta primeira vez a captura é garantida.", 16, Tema.OURO)
 		d.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -1830,7 +1830,7 @@ func _tentar(sid: String) -> void:
 			arte_ini.scale = Vector2(1.04, 0.9)
 		create_tween().tween_property(arte_ini, "modulate", COR_CAIDO if arte_ini.caido else Color.WHITE, 0.35)
 		_fila.clear()
-		_adicionar_log("%s escapou do selo!" % batalha.inimigo.nome if r == "escapou" else "%s fugiu!" % batalha.inimigo.nome, "ruim")
+		_adicionar_log("%s escapou do selo!" % batalha.inimigo.nome_exibido() if r == "escapou" else "%s fugiu!" % batalha.inimigo.nome_exibido(), "ruim")
 		await get_tree().create_timer(0.4).timeout
 		if r == "fugiu":
 			_mostrar_fim()
@@ -1851,7 +1851,7 @@ func _mostrar_fim() -> void:
 	var txt := ""
 	match batalha.estado:
 		Batalha.Estado.CAPTURADO:
-			txt = "%s entrou para o seu estábulo." % batalha.inimigo.nome
+			txt = "%s entrou para o seu estábulo." % batalha.inimigo.nome_exibido()
 			var a := ArteCriatura.new()
 			a.de_mistico(batalha.inimigo)
 			a.custom_minimum_size = Vector2(160, 140)
@@ -1864,9 +1864,9 @@ func _mostrar_fim() -> void:
 				get_tree().create_timer(0.5).timeout.connect(func(): if is_instance_valid(a): a.revelar())
 		Batalha.Estado.FUGIU:
 			if batalha.jogador_fugiu:
-				txt = "Você saiu da batalha. %s ficou para trás (sem recompensas)." % batalha.inimigo.nome
+				txt = "Você saiu da batalha. %s ficou para trás (sem recompensas)." % batalha.inimigo.nome_exibido()
 			else:
-				txt = "Você venceu, mas %s foi embora." % batalha.inimigo.nome
+				txt = "Você venceu, mas %s foi embora." % batalha.inimigo.nome_exibido()
 				AnimAcao.vitoria(arte_jog)  # J2: pulos de comemoração
 		Batalha.Estado.DERROTA:
 			txt = "Seus Místicos caíram. Você volta para casa para se recuperar, sem perder itens."

@@ -289,6 +289,8 @@ static func iniciar_expedicao(j: Jogador, uid: String, reino: String, agora := -
 		return "Escolha um Místico."
 	if Aprendizes.com_quem(j, uid) != "":
 		return "Este Místico está emprestado a um aprendiz."
+	if Guilda.em_servico(j, uid):
+		return "Este Místico está num serviço da Guilda."
 	if uid in j.time_ids and j.time_ids.size() <= 1:
 		return "Ele é o único do seu time."
 	j.time_ids.erase(uid)

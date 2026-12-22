@@ -378,6 +378,11 @@ static func guardar(j: Jogador, idx: int) -> String:
 	return ""
 
 
+## Quantos deste móvel estão guardados (sem contar os que já estão na casa).
+static func guardados(j: Jogador, id: String) -> int:
+	return int((estado(j).inventario_moveis as Dictionary).get(id, 0))
+
+
 static func _inv_mais(c: Dictionary, id: String, q: int) -> void:
 	var n := int(c.inventario_moveis.get(id, 0)) + q
 	if n <= 0:
@@ -388,12 +393,22 @@ static func _inv_mais(c: Dictionary, id: String, q: int) -> void:
 
 # ---------------------------------------------------------------- loja de móveis
 
+## Móvel que não se compra com Aço: [texto do botão, de onde ele vem].
+static func origem_festa(d: Dictionary) -> Array:
+	match String(d.festa):
+		"torneio":
+			return ["Do Torneio", "Só se troca por Medalhas do Torneio, na Semana dos Reinos [Q]."]
+		"guilda":
+			return ["Da Guilda", "Só se troca por Brasões, no Balcão do Salão da Guilda."]
+	return ["Da festa", "Só se troca por Fichas, na Festa do Inverno Estrelado."]
+
+
 static func comprar(j: Jogador, id: String) -> String:
 	var d := movel(id)
 	if d.is_empty():
 		return "Móvel desconhecido."
 	if d.has("festa"):
-		return "Este móvel só se troca por Medalhas do Torneio, na Semana dos Reinos [Q]." if String(d.festa) == "torneio" else "Este móvel só se troca por Fichas, na festa dele."
+		return origem_festa(d)[1]
 	if d.has("oficio") and not Oficios.aberto(j, String(d.oficio)):
 		return "Este móvel vem com a %s, no Mural da Oficina." % String(Oficios.info(String(d.oficio)).nome)
 	if not d.has("oficio") and not Oficina.movel_liberado(j, int(d.preco)):

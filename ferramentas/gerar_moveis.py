@@ -207,6 +207,9 @@ M = {
     "torneio_vitrine": ("torneio_vitrine", "Vitrine de Medalhas", "decoracao", 1900, {"festa": "torneio"}),
     "torneio_estandarte": ("torneio_estandarte", "Estandarte do Campeão", "decoracao", 900, {"festa": "torneio", "parede": True}),
     "torneio_boneco": ("torneio_boneco", "Boneco de treino", "decoracao", 1100, {"festa": "torneio"}),
+    # Guilda: só se troca por Brasões (data/guilda.json)
+    "guilda_quadro": ("guilda_quadro", "Cartaz de Procurado", "decoracao", 1000, {"festa": "guilda", "parede": True}),
+    "guilda_estandarte": ("guilda_estandarte", "Estandarte da Guilda", "decoracao", 1200, {"festa": "guilda", "parede": True}),
 }
 
 CONJUNTOS = {"cabana": "Aconchego da Cabana", "arcano": "Arcano Clássico", "biblioteca": "Biblioteca Arcana",

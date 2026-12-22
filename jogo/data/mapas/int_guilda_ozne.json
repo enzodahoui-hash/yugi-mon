@@ -1,0 +1,280 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_guilda_ozne",
+ "nome": "Salão da Guilda",
+ "largura": 40,
+ "altura": 22,
+ "exterior": false,
+ "tema": "arcano",
+ "casca": "int_guilda",
+ "parede": 4,
+ "cor_tema": "#8a6ad0",
+ "particulas": "po",
+ "escuro": false,
+ "escuridao": 0.0,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "20,9": {
+   "nome": "Capitã Jaciara",
+   "sprite": "capita_jaciara",
+   "falas": [],
+   "acao": {
+    "tipo": "guilda",
+    "aba": "contratos",
+    "dica": "[E] Falar com a Capitã Jaciara"
+   }
+  },
+  "9,12": {
+   "nome": "Escrivão Aurélio",
+   "sprite": "escrivao_guilda",
+   "falas": [],
+   "acao": {
+    "tipo": "guilda",
+    "aba": "servicos",
+    "dica": "[E] Mesa de Serviços"
+   }
+  },
+  "29,12": {
+   "nome": "Intendente Rosa",
+   "sprite": "intendente_guilda",
+   "falas": [],
+   "acao": {
+    "tipo": "guilda",
+    "aba": "balcao",
+    "dica": "[E] Balcão de trocas"
+   }
+  },
+  "34,9": {
+   "nome": "Caçador veterano",
+   "sprite": "explorador",
+   "falas": [
+    "{determinado}Caçador veterano: \"Três pistas e ele aparece. Leve o time descansado: Procurado bate mais forte.\""
+   ]
+  },
+  "12,16": {
+   "nome": "Guarda",
+   "sprite": "guarda",
+   "falas": [
+    "Guarda: \"A Taverna é por aquela porta ali no canto. Limpe os pés.\""
+   ]
+  }
+ },
+ "portas": {
+  "19,21": {
+   "mapa": "reino_inicial",
+   "x": 34,
+   "y": 40
+  },
+  "20,21": {
+   "mapa": "reino_inicial",
+   "x": 34,
+   "y": 40
+  },
+  "33,5": {
+   "mapa": "int_taverna_ozne",
+   "x": 12,
+   "y": 13,
+   "nome": "Taverna"
+  },
+  "34,5": {
+   "mapa": "int_taverna_ozne",
+   "x": 13,
+   "y": 13
+  }
+ },
+ "acoes": {
+  "6,7": {
+   "tipo": "guilda",
+   "aba": "contratos",
+   "dica": "[E] Mural dos Procurados"
+  },
+  "7,7": {
+   "tipo": "guilda",
+   "aba": "contratos",
+   "dica": "[E] Mural dos Procurados"
+  },
+  "9,5": {
+   "tipo": "guilda",
+   "aba": "contratos",
+   "dica": "[E] Mural dos Procurados"
+  },
+  "11,5": {
+   "tipo": "guilda",
+   "aba": "contratos",
+   "dica": "[E] Mural dos Procurados"
+  },
+  "7,13": {
+   "tipo": "guilda",
+   "aba": "servicos",
+   "dica": "[E] Mesa de Serviços"
+  },
+  "8,13": {
+   "tipo": "guilda",
+   "aba": "servicos",
+   "dica": "[E] Mesa de Serviços"
+  },
+  "28,13": {
+   "tipo": "guilda",
+   "aba": "balcao",
+   "dica": "[E] Balcão de trocas"
+  },
+  "29,13": {
+   "tipo": "guilda",
+   "aba": "balcao",
+   "dica": "[E] Balcão de trocas"
+  },
+  "25,7": {
+   "tipo": "guilda",
+   "aba": "posto",
+   "dica": "[E] Seu Posto na Guilda"
+  }
+ },
+ "moveis": [
+  {
+   "s": "obj_int_taverna_quadro_missoes",
+   "x": 6,
+   "y": 7,
+   "w": 2
+  },
+  {
+   "s": "obj_int_guilda_quadro",
+   "x": 9,
+   "y": 4,
+   "w": 1
+  },
+  {
+   "s": "obj_int_guilda_quadro",
+   "x": 11,
+   "y": 4,
+   "w": 1
+  },
+  {
+   "s": "obj_int_observatorio_mesa_cartas_celestes",
+   "x": 7,
+   "y": 13,
+   "w": 2
+  },
+  {
+   "s": "obj_int_mercado_balcao_balanca",
+   "x": 28,
+   "y": 13,
+   "w": 2
+  },
+  {
+   "s": "obj_int_museu_trofeu",
+   "x": 25,
+   "y": 7,
+   "w": 1
+  },
+  {
+   "s": "obj_int_ferreiro_armadura",
+   "x": 27,
+   "y": 7,
+   "w": 1
+  },
+  {
+   "s": "obj_int_ferreiro_armadura",
+   "x": 14,
+   "y": 7,
+   "w": 1
+  },
+  {
+   "s": "obj_int_fendas_bau_dourado",
+   "x": 32,
+   "y": 13,
+   "w": 2
+  },
+  {
+   "s": "obj_int_moveis_estante_trofeus",
+   "x": 28,
+   "y": 6,
+   "w": 2
+  },
+  {
+   "s": "obj_int_cartas_trofeu_carta",
+   "x": 2,
+   "y": 12,
+   "w": 1
+  },
+  {
+   "s": "obj_int_taverna_banquinho",
+   "x": 16,
+   "y": 6,
+   "w": 1
+  },
+  {
+   "s": "obj_int_escola_3_poste_lampiao",
+   "x": 36,
+   "y": 10,
+   "w": 2,
+   "luz": "#ffd890"
+  },
+  {
+   "s": "obj_int_taverna_caixote_suprimentos",
+   "x": 2,
+   "y": 6,
+   "w": 2
+  }
+ ],
+ "passeios": [
+  {
+   "sprite": "morador_neve_4",
+   "pontos": [
+    [
+     26,
+     17
+    ],
+    [
+     34,
+     17
+    ],
+    [
+     34,
+     16
+    ],
+    [
+     26,
+     16
+    ]
+   ]
+  }
+ ],
+ "grade": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "#################################EE#####",
+  "##mm............m######.....mm........##",
+  "##....mm......m..........m.m..........##",
+  "##....................................##",
+  "##..................N.............N...##",
+  "##..................................mm##",
+  "##....................................##",
+  "##m......N...................N........##",
+  "##.....mm...................mm..mm....##",
+  "##....................................##",
+  "##....................................##",
+  "##..........N.........................##",
+  "##....................................##",
+  "##................#..#................##",
+  "##................#..#................##",
+  "###################..###################",
+  "###################EE###################"
+ ]
+}

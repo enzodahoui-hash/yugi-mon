@@ -1431,6 +1431,24 @@
    "preco": 1100,
    "w": 1,
    "festa": "torneio"
+  },
+  "guilda_quadro": {
+   "nome": "Cartaz de Procurado",
+   "sprite": "obj_int_guilda_quadro",
+   "categoria": "decoracao",
+   "preco": 1000,
+   "w": 1,
+   "festa": "guilda",
+   "parede": true
+  },
+  "guilda_estandarte": {
+   "nome": "Estandarte da Guilda",
+   "sprite": "obj_int_guilda_estandarte",
+   "categoria": "decoracao",
+   "preco": 1200,
+   "w": 1,
+   "festa": "guilda",
+   "parede": true
   }
  }
 }

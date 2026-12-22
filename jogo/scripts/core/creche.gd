@@ -44,6 +44,8 @@ static func motivo(j: Jogador, m: Mistico) -> String:
 		return "%s está treinando com um aprendiz." % m.nome_exibido()
 	if String(j.expedicao.get("batedor", "")) == m.uid:
 		return "%s está em expedição." % m.nome_exibido()
+	if Guilda.em_servico(j, m.uid):
+		return "%s está num serviço da Guilda." % m.nome_exibido()
 	return ""
 
 

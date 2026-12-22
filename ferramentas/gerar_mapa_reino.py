@@ -301,7 +301,7 @@ NPCS = {
     (54, 54): {"nome": "Bento", "sprite": "morador_pedra_1", "falas": ["Bento: \"Fui minerar na pedreira e voltei com Aço Negro no bolso. Cada batida rende sempre a mesma coisa... mas às vezes cai algo raro!\""]},
     (63, 45): {"nome": "Iara", "sprite": "morador_pantano_2", "falas": ["Iara: \"Na grama alta os Místicos sentem a sua presença. Quanto maior sua Percepção, mais deles aparecem.\"", "Iara: \"Se o seu time cair, o Santuário de Cura ou a sua cama resolvem.\""]},
     (51, 49): {"nome": "Mercadora", "sprite": "morador_fogo_4", "falas": ["Mercadora: \"As barracas aceitam Aço Negro! Selos, poções e reviver para a sua jornada.\""]},
-    (38, 41): {"nome": "Guarda", "sprite": "guarda", "falas": ["Guarda: \"O Salão da Guilda só abre as portas para magos de classe Iniciado ou acima.\""]},
+    (38, 41): {"nome": "Guarda", "sprite": "guarda", "falas": ["Guarda: \"O Salão da Guilda abre para magos de nível 10. Lá tem Procurados, serviços e, no fundo, a Taverna.\""]},
     (20, 46): {"nome": "Caçador", "sprite": "explorador", "falas": ["Caçador: \"Esta floresta sussurra à noite. Os Místicos de Floresta e Pântano adoram a umidade daqui.\""]},
     (70, 34): {"nome": "Pescadora", "sprite": "morador_agua_2", "falas": ["Pescadora: \"O Lago Espelhado reflete o céu de um jeito estranho... como se houvesse outro mundo embaixo.\""]},
     # personagens da história (arte em jogo/arte/mapa e retratos em jogo/arte/personagens)

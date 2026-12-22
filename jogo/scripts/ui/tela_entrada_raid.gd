@@ -33,7 +33,7 @@ func _maximo() -> int:
 
 ## Pode lutar: é seu, não está com um aprendiz e está de pé.
 func disponiveis() -> Array:
-	return jogador.estabulo.filter(func(m): return Aprendizes.com_quem(jogador, m.uid) == "" and not m.caido())
+	return jogador.estabulo.filter(func(m): return Aprendizes.com_quem(jogador, m.uid) == "" and not Guilda.em_servico(jogador, m.uid) and not m.caido())
 
 
 ## Começa com o time e completa com os de maior poder.

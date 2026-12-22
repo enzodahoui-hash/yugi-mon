@@ -322,13 +322,9 @@ func _carta(m: Mistico) -> Control:
 	return b
 
 
-## Onde está o Místico, se não está disponível (expedição ou aprendiz).
+## Onde está o Místico, se não está disponível (expedição, aprendiz ou serviço).
 func uid_fora(uid: String) -> String:
-	if String(jogador.expedicao.get("batedor", "")) == uid:
-		return "Em expedição"
-	if Aprendizes.com_quem(jogador, uid) != "":
-		return "Com aprendiz"
-	return ""
+	return jogador.onde_esta(uid)
 
 
 ## Aba "Espécies": todas, na ordem do Bestiário; as que o jogador não tem ficam em sombra.
@@ -542,7 +538,7 @@ func abrir_expedicao() -> void:
 		var lista := jogador.estabulo.duplicate()
 		lista.sort_custom(func(a, b): return a.pm() > b.pm())
 		for m in lista:
-			if Aprendizes.com_quem(jogador, m.uid) != "":
+			if Aprendizes.com_quem(jogador, m.uid) != "" or Guilda.em_servico(jogador, m.uid):
 				continue
 			uids.append(m.uid)
 			ob.add_item("%s  ·  Nv %d%s" % [m.nome_exibido(), m.nivel, "  (time)" if m.uid in jogador.time_ids else ""])

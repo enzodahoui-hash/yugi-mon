@@ -75,6 +75,8 @@ func executar(ac: Dictionary, c: Vector2i) -> void:
 			await _ferreiro()
 		"ver_cartas":
 			m.abrir_mochila()
+		"guilda":
+			await m.guilda_ui.visitar(String(ac.aba))
 		"creche":
 			await m._dialogo(["{sorrindo}Cuidadora: \"Aqui os Místicos brincam, comem e dormem quentinhos.\"",
 				"{sorrindo}Cuidadora: \"Deixe um macho e uma fêmea da mesma família e saia para andar. Quando você voltar a olhar, terá um ovo!\"",
