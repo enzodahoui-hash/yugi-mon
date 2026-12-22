@@ -31,6 +31,8 @@ static var _qualidade := "alta"
 const VOLUMES := {"Musica": 60, "Efeitos": 80, "Vozes": 70, "Interface": 60}
 static var _volumes := VOLUMES.duplicate()
 static var _mudo := false
+## Velocidade das animações de batalha (×1, ×2 ou ×3), a mesma na batalha comum e nos duelos.
+static var _velocidade := 1
 
 
 static func _garantir() -> void:
@@ -58,6 +60,7 @@ static func _garantir() -> void:
 		_qualidade = ql if ql in QUALIDADES else "alta"
 		for c in VOLUMES:
 			_volumes[c] = clampi(int(cf.get_value("audio", String(c).to_lower(), VOLUMES[c])), 0, 100)
+		_velocidade = clampi(int(cf.get_value("jogo", "velocidade_batalha", 1)), 1, 3)
 		_mudo = bool(cf.get_value("audio", "mudo", false))
 
 
@@ -76,6 +79,20 @@ static func definir_efeitos(v: String) -> void:
 	var cf := ConfigFile.new()
 	cf.load(caminho)  # mantém outras opções que existirem
 	cf.set_value("video", "efeitos", _efeitos)
+	cf.save(caminho)
+
+
+static func velocidade_batalha() -> int:
+	_garantir()
+	return _velocidade
+
+
+static func definir_velocidade_batalha(v: int) -> void:
+	_garantir()
+	_velocidade = clampi(v, 1, 3)
+	var cf := ConfigFile.new()
+	cf.load(caminho)
+	cf.set_value("jogo", "velocidade_batalha", _velocidade)
 	cf.save(caminho)
 
 

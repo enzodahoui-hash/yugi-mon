@@ -7,7 +7,7 @@ extends Control
 
 signal terminou(b: BatalhaEstrategica)
 
-const TAM := 236.0  # tamanho base da arte de cada criatura
+const TAM := 214.0  # tamanho base da arte de cada criatura
 const AZUL := Color("#5aa8ff")
 const VERMELHO := Color("#ff6b6b")
 
@@ -37,7 +37,7 @@ var premio := {}  ## o que a vitória dá de verdade: {aco, xp}. Vazio = as reco
 var entrada_animada := true
 ## Resolve os desvios sozinho com este resultado (prints e testes); vazio = o jogador desliza.
 var auto_desvio := ""
-const ESC_CHEFE := 2.0  # o chefe gigante: ~2,4x um Místico na linha do meio
+const ESC_CHEFE := 2.2  # o chefe gigante: ~2,4x um Místico na linha do meio
 var barra_chefe: Control
 var _escudo_vis := [0, 0]
 var _fase_vis := 1
@@ -65,6 +65,9 @@ var _arrastando: Mistico
 var _golpe_escolhido := -1
 var _modo_mover := false
 var _velocidade := 1.0
+var resumo: ResumoBatalha
+var automatico := false  # botão Auto: joga por você até desligar (o desvio das raids continua seu)
+var btn_auto: Button
 var _t := 0.0
 
 var fundo: TextureRect
@@ -73,6 +76,7 @@ var palco: Control
 var camada_marcas: Control
 var camada_frente: Control
 var _cam_tw: Tween
+const PAINEL_Y := 566.0
 const FUNDO_TAM := Vector2(1400, 788)
 const FUNDO_POS := Vector2(-60, -34)
 var camada_chao: Control
@@ -117,6 +121,7 @@ func _ready() -> void:
 		batalha = BatalhaEstrategica.new(time_jogador, time_inimigo, modo, -1, jogador.deck if jogador else [], deck_inimigo)
 	if jogador:
 		Atributos.aplicar_batalha(jogador, batalha)
+	resumo = ResumoBatalha.new(batalha)
 	batalha.nome_adversario = nome_adversario
 	batalha.nome_jogador = jogador.nome if jogador else "Você"
 	if reforco:
@@ -321,13 +326,14 @@ func _montar() -> void:
 	add_child(camada_ui)
 	# as criaturas usam z_index pela linha (0 a 2); clima, efeitos e interface ficam sempre por cima
 	camada_clima.z_index = 3
+	camada_marcas.z_index = 3  # barras de vida na frente de chifres e caudas
 	camada_fx.z_index = 4
 	camada_ui.z_index = 5
 	_montar_topo()
 	# painel de ações (baixo, à esquerda)
 	painel = PanelContainer.new()
-	painel.position = Vector2(16, 584)
-	painel.size = Vector2(1020, 122)
+	painel.position = Vector2(16, PAINEL_Y)
+	painel.size = Vector2(1000, 144)
 	painel.add_theme_stylebox_override("panel", Tema.caixa(Color(0.08, 0.06, 0.16, 0.92), 16, Color(1, 1, 1, 0.12), 2, 12))
 	camada_ui.add_child(painel)
 	painel_v = VBoxContainer.new()
@@ -346,26 +352,30 @@ func _montar() -> void:
 	log_lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
 	camada_ui.add_child(log_lbl)
 	dica_lbl = Tema.label("", 18, Tema.OURO, true)
-	dica_lbl.position = Vector2(0, 540)
+	dica_lbl.position = Vector2(0, PAINEL_Y - 36)
 	dica_lbl.size = Vector2(1280, 30)
 	dica_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	dica_lbl.add_theme_constant_override("outline_size", 6)
 	dica_lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	camada_ui.add_child(dica_lbl)
 	# botão redondo de velocidade (canto de baixo, à direita)
-	btn_vel = _botao_redondo("×1", func():
-		_velocidade = 2.0 if _velocidade == 1.0 else 1.0
-		btn_vel.text = "×%d" % int(_velocidade)
-		if tocando:
-			Engine.time_scale = _velocidade)
-	btn_vel.position = Vector2(1170, 610)
-	btn_vel.tooltip_text = "Velocidade das animações"
+	_velocidade = Config.velocidade_batalha()
+	btn_vel = _botao_redondo("×%d" % int(_velocidade), _trocar_velocidade)
+	btn_vel.position = Vector2(1202, 602)
+	btn_vel.tooltip_text = "Velocidade da batalha (tecla V)"
 	camada_ui.add_child(btn_vel)
+	btn_auto = _botao_redondo("Auto", _alternar_auto)
+	btn_auto.position = Vector2(1044, 602)
+	btn_auto.add_theme_font_size_override("font_size", 16)
+	btn_auto.tooltip_text = "O jogo joga por você até desligar (tecla R)"
+	camada_ui.add_child(btn_auto)
 	# botão redondo das cartas (abre a carta da mão)
 	btn_carta = _botao_redondo("Carta", _alternar_carta)
-	btn_carta.position = Vector2(1062, 610)
-	btn_carta.add_theme_font_size_override("font_size", 17)
+	btn_carta.position = Vector2(1123, 602)
+	btn_carta.add_theme_font_size_override("font_size", 16)
 	btn_carta.visible = modo.get("cartas", true)
+	if not btn_carta.visible:
+		btn_auto.position.x = btn_carta.position.x
 	camada_ui.add_child(btn_carta)
 
 
@@ -470,7 +480,7 @@ func _alternar_carta() -> void:
 		return
 	painel_carta = PanelContainer.new()
 	painel_carta.add_theme_stylebox_override("panel", Tema.caixa(Color(0.08, 0.06, 0.16, 0.96), 16, Tema.OURO, 2, 12))
-	painel_carta.position = Vector2(1030, 170)
+	painel_carta.position = Vector2(1030, 140)
 	camada_ui.add_child(painel_carta)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
@@ -522,11 +532,12 @@ func _animar_carta(ev: Dictionary) -> void:
 func _botao_redondo(t: String, acao: Callable) -> Button:
 	var b := Button.new()
 	b.text = t
-	b.custom_minimum_size = Vector2(86, 86)
-	b.size = Vector2(86, 86)
+	b.custom_minimum_size = Vector2(74, 74)
+	b.size = Vector2(74, 74)
+	b.focus_mode = Control.FOCUS_NONE
 	b.add_theme_font_size_override("font_size", 26)
 	for st in ["normal", "hover", "pressed", "focus"]:
-		var sb := Tema.caixa(Color("#2b1f55") if st != "hover" else Color("#3d2c78"), 43, Tema.OURO, 3, 6)
+		var sb := Tema.caixa(Color("#2b1f55") if st != "hover" else Color("#3d2c78"), 37, Tema.OURO, 3, 2)
 		b.add_theme_stylebox_override(st, sb)
 	b.pressed.connect(acao)
 	return b
@@ -542,7 +553,8 @@ func pos_casa(do_jogador: bool, c: Vector2i) -> Vector2:
 ## J3: chão em perspectiva (trapézio). Linha de trás (y = 0) mais alta, menor e mais junta;
 ## a da frente (y = 2) maior e mais aberta. Aceita frações para desenhar a grade do chão.
 func _pos_f(do_jogador: bool, fx: float, fy: float) -> Vector2:
-	var dx := (150.0 + fx * 168.0) * _esc_f(fy)
+	# colunas afastadas e linhas em diagonal (a de baixo mais para o centro): ninguém tampa ninguém
+	var dx := (142.0 + fx * 186.0) * _esc_f(fy) + (1.0 - fy) * 22.0
 	var y := 318.0 + fy * 96.0
 	return Vector2(640.0 - dx if do_jogador else 640.0 + dx, y)
 
@@ -608,6 +620,10 @@ func _desenhar_barra(bar: Control, m: Mistico) -> void:
 	bar.draw_rect(Rect2(Vector2(20, 7), Vector2(90, 10)), Color(0, 0, 0, 0.7))
 	var cor_hp := Color("#4fd67a") if f > 0.5 else (Color("#f2c14e") if f > 0.25 else Color("#ff6b5a"))
 	bar.draw_rect(Rect2(Vector2(21, 8), Vector2(88 * f, 8)), cor_hp)
+	if _golpe_escolhido >= 0 and not tocando and batalha._eh_ini(m) and batalha.pode_agir() and m in batalha.alvos_validos(batalha.atual, _gid_escolhido()):
+		var tira := float(batalha.previsao(batalha.atual, m, _gid_escolhido(), _extra_combo(m, _gid_escolhido())).media) / maxf(1.0, float(hv[1]))
+		var de := maxf(0.0, f - tira)  # o pedaço que o golpe deve tirar pisca
+		bar.draw_rect(Rect2(Vector2(21 + 88 * de, 8), Vector2(maxf(2.0, 88 * (f - de)), 8)), Color(1, 0.96, 0.8, 0.5 + 0.4 * sin(_t * 9.0)))
 	bar.draw_circle(Vector2(10, 12), 10, Color(0, 0, 0, 0.7))
 	bar.draw_circle(Vector2(10, 12), 8, cor_el)
 	var fonte := get_theme_default_font()
@@ -789,11 +805,16 @@ func _input(ev: InputEvent) -> void:
 			var alvo := _criatura_sob(p, time_inimigo)
 			if alvo:
 				clicar_alvo(alvo)
+			return
+		if not FichaBatalha.fechar(camada_ui) and p.y > 125 and p.y < PAINEL_Y and painel_carta == null:
+			for lado in [time_inimigo, batalha.time]:
+				var quem := _criatura_sob(p, lado)
+				if quem:
+					FichaBatalha.abrir(camada_ui, quem, not batalha._eh_ini(quem), " · vel %d" % batalha.vel_efetiva(quem))
+					break
 	elif ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_RIGHT and ev.pressed:
-		_golpe_escolhido = -1
-		_modo_mover = false
-		_carta_mirando = false
-		_atualizar_painel()
+		FichaBatalha.fechar(camada_ui)
+		_cancelar_escolha()
 	elif ev is InputEventMouseMotion and _arrastando:
 		var a: ArteCriatura = _arte[_arrastando]
 		a.position = ev.position - Vector2(-TAM * absf(a.scale.x) * 0.5, TAM * absf(a.scale.y) * 0.55)
@@ -805,9 +826,9 @@ func comecar_luta() -> void:
 	if not _formacao:
 		return
 	_formacao = false
-	painel.position.y = 584
-	painel.size.y = 122
-	dica_lbl.position.y = 540
+	painel.position.y = PAINEL_Y
+	painel.size.y = 144
+	dica_lbl.position.y = PAINEL_Y - 36
 	batalha.evento.connect(func(txt, tipo): _fila.append({"tipo": "texto", "texto": txt, "cor": tipo}))
 	batalha.golpe_elemento.connect(func(_el, _i): pass)
 	batalha.golpe_acertou.connect(func(_ai, valor, mult, hp, hpm): _fila.append({"tipo": "dano", "atac": batalha.ultimo_atac,
@@ -840,12 +861,108 @@ func _agir(acao: Callable) -> void:
 	if tocando:
 		return
 	_golpe_escolhido = -1
+	FichaBatalha.fechar(camada_ui)
 	acao.call()
 	_tocar_fila()
 
 
 func jogar_automatico() -> void:
 	_agir(func(): batalha.acao_automatica())
+
+
+func _alternar_auto() -> void:
+	automatico = not automatico
+	Som.efeito("ui_clique")
+	btn_auto.text = "Auto\nligado" if automatico else "Auto"
+	btn_auto.add_theme_font_size_override("font_size", 13 if automatico else 16)
+	btn_auto.add_theme_color_override("font_color", Tema.OURO if automatico else Color.WHITE)
+	btn_auto.add_theme_stylebox_override("normal", Tema.caixa(Color("#8a5a00") if automatico else Color("#2b1f55"), 37, Tema.OURO, 3, 2))
+	if not _formacao and not tocando:
+		_passo_auto()
+
+
+## Auto ligado: um respiro (dá tempo de desligar) e a próxima jogada.
+func _passo_auto() -> void:
+	if not automatico or not batalha.pode_agir():
+		return
+	await get_tree().create_timer(0.3 / _velocidade).timeout
+	if automatico and not tocando and batalha.pode_agir():
+		_golpe_escolhido = -1
+		_modo_mover = false
+		_carta_mirando = false
+		if painel_carta and is_instance_valid(painel_carta):
+			_alternar_carta()
+		jogar_automatico()
+
+
+func _trocar_velocidade() -> void:
+	Config.definir_velocidade_batalha(int(_velocidade) % 3 + 1)
+	_velocidade = Config.velocidade_batalha()
+	Som.efeito("ui_clique")
+	btn_vel.text = "×%d" % int(_velocidade)
+	if tocando:
+		Engine.time_scale = _velocidade
+
+
+## Atalhos: 1 a 4 escolhe o golpe (de novo: ataca o alvo sugerido), C carta, V velocidade, R automático, Esc cancela.
+func _unhandled_key_input(ev: InputEvent) -> void:
+	if not (ev is InputEventKey and ev.pressed and not ev.echo) or batalha == null or _formacao or apresentacao != null and is_instance_valid(apresentacao):
+		return
+	var k: int = ev.physical_keycode
+	if k == KEY_V:
+		_trocar_velocidade()
+	elif k == KEY_R:
+		_alternar_auto()
+	elif tocando or not batalha.pode_agir():
+		return
+	elif k == KEY_C and btn_carta.visible:
+		_alternar_carta()
+	elif k == KEY_ESCAPE:
+		FichaBatalha.fechar(camada_ui)
+		_cancelar_escolha()
+	elif k >= KEY_1 and k <= KEY_4 and k - KEY_1 < batalha.atual.golpes.size():
+		_apertar_golpe(k - KEY_1)
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+
+func _cancelar_escolha() -> void:
+	_golpe_escolhido = -1
+	_modo_mover = false
+	_carta_mirando = false
+	_atualizar_painel()
+
+
+## Botão do golpe: escolhe; se já estava escolhido, ou se só existe um alvo, ataca direto.
+func _apertar_golpe(i: int) -> void:
+	var gid := String(batalha.atual.golpes[i])
+	if not batalha.atual.buffs.has("carga") and not batalha.golpe_usavel(batalha.atual, gid) and not batalha.sem_golpe_usavel(batalha.atual):
+		return
+	var repetiu := _golpe_escolhido == i
+	escolher_golpe(i)
+	var alvos := batalha.alvos_validos(batalha.atual, _gid_escolhido())
+	if alvos.size() == 1 or (repetiu and not alvos.is_empty()):
+		var m := alvo_sugerido(_gid_escolhido())
+		if m:
+			clicar_alvo(m)
+
+
+func _extra_combo(alvo: Mistico, gid: String) -> float:
+	return 1.0 if batalha.combo_possivel(batalha.atual, alvo, gid).is_empty() else 1.0 + float(BatalhaEstrategica.tabela().get("bonus_combo", 0.25))
+
+
+## O melhor alvo deste golpe: quem cai com ele; senão, quem perde a maior parte da vida.
+func alvo_sugerido(gid: String) -> Mistico:
+	var melhor: Mistico = null
+	var nota := -1.0
+	for m in batalha.alvos_validos(batalha.atual, gid):
+		var p := batalha.previsao(batalha.atual, m, gid, _extra_combo(m, gid))
+		var n := float(p.media) / maxf(1.0, float(m.hp)) + (10.0 if p.nocaute == "certo" else 0.0)
+		if n > nota:
+			nota = n
+			melhor = m
+	return melhor
 
 
 func escolher_golpe(i: int) -> void:
@@ -937,6 +1054,7 @@ func _tocar_fila() -> void:
 	tocando = false
 	Engine.time_scale = 1.0
 	_atualizar_painel()
+	_passo_auto()
 	if batalha.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA]:
 		_mostrar_fim()
 
@@ -1086,6 +1204,8 @@ func _animar_dano(ev: Dictionary) -> void:
 	no_impacto = false
 	if ev.hp <= 0:
 		_desmaiar(alvo)
+		if tocando and batalha.estado == Batalha.Estado.VITORIA and _fila.filter(func(e): return e.tipo == "dano").is_empty():
+			await _golpe_final(alvo)
 	if a_atac and not seguinte:
 		await get_tree().create_timer(0.12).timeout
 		var tw3 := create_tween()
@@ -1478,6 +1598,17 @@ func _desmaiar(m: Mistico) -> void:
 		EfeitosBatalha.poeira_dissolucao(camada_fx, Rect2(_centro(m) - Vector2(60, 60), Vector2(120, 140)), cs[1])
 
 
+## O golpe que decide o duelo: câmera colada no alvo e um instante de câmera lenta.
+func _golpe_final(alvo: Mistico) -> void:
+	if not Config.efeitos_completos() or not Config.animacoes_completas():
+		return
+	_camera(_centro(alvo), 1.26, 0.02, 0.18)
+	_rotulo(alvo, "GOLPE FINAL!", Tema.OURO)
+	Engine.time_scale = 0.3
+	await get_tree().create_timer(0.5, true, false, true).timeout
+	Engine.time_scale = _velocidade
+
+
 func _piscar(a: ArteCriatura, cor: Color) -> void:
 	a.modulate = Color(1.4 + cor.r, 1.4 + cor.g, 1.4 + cor.b)
 	create_tween().tween_property(a, "modulate", Color.WHITE, 0.3)
@@ -1591,37 +1722,38 @@ func _atualizar_painel() -> void:
 	duplas_a.sort_custom(func(x, y): return int(Dados.golpes[x.golpe].poder) > int(Dados.golpes[y.golpe].poder))
 	var extras := (1 if not duplas_a.is_empty() else 0) + (1 if batalha.pode_convergir(false) else 0)
 	var larg_golpe: int = [330, 250, 200][extras]
+	if a.golpes.size() > 2:
+		larg_golpe = int((960.0 - (170.0 if extras < 2 else 130.0) - 210.0 * extras) / a.golpes.size()) - 10
 	for i in a.golpes.size():
 		var gid: String = a.golpes[i]
 		var g: Dictionary = Dados.golpes[gid]
 		var improviso := batalha.sem_golpe_usavel(a)
 		var pronto := batalha.golpe_usavel(a, gid) or improviso
-		var titulo := String(g.nome)
-		if a.buffs.has("carga"):
-			titulo = "Soltar %s!" % Dados.golpes[String(a.buffs.carga.golpe)].nome
-		var sub := "%s · %s · poder %d" % [Dados.nome_elemento(g.elemento), Dados.tipos_golpe.get(String(g.get("tipo", "projetil")), ""), int(g.poder)]
-		if improviso and not a.buffs.has("carga"):
-			sub = "sem golpe livre: sai uma Investida"
-		elif not pronto and not a.buffs.has("carga"):
+		var carregado: bool = a.buffs.has("carga")
+		var gid_sai: String = String(a.buffs.carga.golpe) if carregado else gid
+		var sug := alvo_sugerido(gid_sai)
+		var b := BotaoGolpe.criar(Dados.golpes[gid_sai] if carregado else g, batalha.previsao(a, sug, gid_sai, _extra_combo(sug, gid_sai)) if sug else {}, i + 1, _apertar_golpe.bind(i))
+		if carregado:
+			b.titulo = "Soltar %s!" % Dados.golpes[gid_sai].nome
+		elif improviso:
+			b.nota = "sem golpe livre: sai uma Investida"
+		elif not pronto:
 			var falta := batalha.recarga_restante(a, gid)
-			sub = ("recarga: %d turno%s" % [falta, "s" if falta > 1 else ""]) if falta > 0 else "com medo: não concentra"
-		var b := Tema.botao("%s\n%s" % [titulo, sub], escolher_golpe.bind(i), i == _golpe_escolhido)
-		b.custom_minimum_size = Vector2(larg_golpe, 62)
-		b.add_theme_font_size_override("font_size", 15)
-		b.icon = EfeitosBatalha.macia("tipo_" + String(g.get("tipo", "projetil")))
-		b.expand_icon = true
-		b.add_theme_constant_override("icon_max_width", 30)
-		b.tooltip_text = String(g.get("texto", ""))
-		var cor := Tema.cor_elemento(String(g.elemento))
-		if i != _golpe_escolhido:
-			b.add_theme_stylebox_override("normal", Tema.caixa(cor.darkened(0.55), 12, cor, 2))
-		b.disabled = not pronto and not a.buffs.has("carga")
+			b.motivo = ("recarga: %d turno%s" % [falta, "s" if falta > 1 else ""]) if falta > 0 else "com medo: não concentra"
+		elif sug == null:
+			b.motivo = "ninguém ao alcance"
+		if sug:
+			b.alvo_nome = sug.nome
+			b.tooltip_text += "\nPrevisão contra %s, o melhor alvo dele agora." % sug.nome_exibido()
+		b.custom_minimum_size = Vector2(larg_golpe, 84)
+		b.estilo(i == _golpe_escolhido)
+		b.disabled = not pronto and not carregado
 		h.add_child(b)
 	for d in duplas_a.slice(0, 1):  # golpe em dupla (H4): gasta a ação dos dois e metade do medidor
 		var gd: Dictionary = Dados.golpes[d.golpe]
 		var bd := Tema.botao("Dupla: %s\ncom %s · medidor %d" % [d.nome, d.parceiro.nome_exibido(), BatalhaEstrategica.CUSTO_DUPLA],
 			func(): _agir(func(): batalha.jogador_dupla(String(d.golpe), d.parceiro)), true)
-		bd.custom_minimum_size = Vector2(250 if extras < 2 else 200, 62)
+		bd.custom_minimum_size = Vector2(210 if extras < 2 else 200, 84)
 		bd.add_theme_font_size_override("font_size", 14)
 		bd.tooltip_text = "%s (poder %d)\n%s\nUsa a ação dos dois nesta rodada." % [gd.nome, int(gd.poder), gd.get("texto", "")]
 		var cd := Tema.cor_elemento(String(gd.elemento) if gd.elemento != "neutro" else "vento")
@@ -1631,7 +1763,7 @@ func _atualizar_painel() -> void:
 	if batalha.pode_convergir(false):
 		var conv := batalha.convergencia_de(false)
 		var bc := Tema.botao("CONVERGÊNCIA!\n%s" % conv.nome, func(): _agir(func(): batalha.jogador_convergencia()), true)
-		bc.custom_minimum_size = Vector2(250 if extras < 2 else 200, 62)
+		bc.custom_minimum_size = Vector2(210 if extras < 2 else 200, 84)
 		bc.add_theme_font_size_override("font_size", 15)
 		bc.tooltip_text = String(conv.texto)
 		bc.add_theme_stylebox_override("normal", Tema.caixa(Color("#7a4a00"), 12, Tema.OURO, 3))
@@ -1640,14 +1772,14 @@ func _atualizar_painel() -> void:
 		_modo_mover = true
 		_golpe_escolhido = -1
 		dica_lbl.text = "Clique numa casa do seu lado (troca com quem estiver lá) · botão direito cancela", _modo_mover)
-	bm.custom_minimum_size = Vector2(160 if extras < 2 else 120, 62)
+	bm.custom_minimum_size = Vector2(160 if extras < 2 else 120, 84)
 	bm.add_theme_font_size_override("font_size", 15)
 	h.add_child(bm)
 	if _golpe_escolhido >= 0:
-		dica_lbl.text = "Escolha o alvo (dourado) · botão direito cancela"
+		dica_lbl.text = "Escolha o alvo (dourado), ou aperte o golpe de novo para atacar o sugerido"
 		_mostrar_efetividade()
 	elif not _modo_mover:
-		dica_lbl.text = "Escolha um golpe de %s" % a.nome_exibido()
+		dica_lbl.text = "Escolha um golpe de %s · toque numa criatura para ver a ficha" % a.nome_exibido()
 
 
 ## Sobre cada inimigo: dano estimado e efetividade do golpe escolhido (ou "fora de alcance").
@@ -1659,19 +1791,26 @@ func _mostrar_efetividade() -> void:
 		var txt := "fora de alcance"
 		var cor := Color(0.7, 0.7, 0.8)
 		if m in alvos:
-			var mult := Dados.multiplicador(String(Dados.golpes[gid].elemento), m.elementos)
 			var cb := batalha.combo_possivel(a, m, gid)
-			var est := batalha.dano_estimado(a, m, gid)
-			if not cb.is_empty():
-				est = roundi(est * 1.25)
-			txt = "~%d  %s%s" % [est, "▲ eficaz" if mult > 1 else ("▼ fraco" if mult < 1 else ""), ("  COMBO " + String(cb.nome)) if not cb.is_empty() else ""]
-			cor = Tema.OURO if mult > 1 else (Color("#a0a0b4") if mult < 1 else Color.WHITE)
+			var p := batalha.previsao(a, m, gid, _extra_combo(m, gid))
+			if p.apoio:
+				txt = "alvo do efeito"
+			elif String(p.motivo) != "":
+				txt = String(p.motivo)
+			else:
+				txt = "%d a %d%s%s" % [p.min, p.max, " ▲" if p.mult > 1.0 else (" ▼" if p.mult < 1.0 else ""), ("\nCOMBO " + String(cb.nome)) if not cb.is_empty() else ""]
+				if p.nocaute == "certo":
+					txt = "NOCAUTE!\n" + txt
+				cor = Color("#ff8a6a") if p.nocaute == "certo" else (Tema.OURO if p.mult > 1.0 else (Color("#a0a0b4") if p.mult < 1.0 else Color.WHITE))
 		var l := Tema.label(txt, 16, cor, true)
 		l.add_theme_constant_override("outline_size", 5)
 		l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.size = Vector2(200, 24)
-		l.position = _centro(m) + Vector2(-100, -TAM * escala_casa(batalha.casa[m]) * 0.62 - 30)
+		var linhas := txt.count("\n") + 1
+		l.size = Vector2(200, 24 * linhas)
+		l.add_theme_constant_override("line_spacing", -2)
+		l.position = _centro(m) + Vector2(-100, -TAM * _escala(m) * 0.62 - 6 - 23 * linhas)
+		l.z_index = 2
 		camada_ui.add_child(l)
 		_rotulos_alvo.append(l)
 
@@ -1710,16 +1849,20 @@ func _mostrar_fim() -> void:
 	t.add_theme_color_override("font_outline_color", Color("#2a0f00"))
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.size = Vector2(1280, 90)
-	t.position = Vector2(0, 440)
+	t.position = Vector2(0, 122)
 	var faixa := ColorRect.new()
 	faixa.color = Color(0.03, 0.02, 0.08, 0.7)
 	faixa.size = Vector2(1280, 100)
-	faixa.position = Vector2(0, 435)
+	faixa.position = Vector2(0, 117)
 	camada_ui.add_child(faixa)
 	camada_ui.add_child(t)
 	t.pivot_offset = Vector2(640, 45)
 	t.scale = Vector2(0.4, 0.4)
 	create_tween().tween_property(t, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK)
+	for b in [btn_vel, btn_auto, btn_carta]:
+		b.visible = false
+	log_lbl.visible = false
+	_mostrar_resumo(venceu)
 	var rec: Dictionary = modo.get("recompensas", {})
 	if batalha is BatalhaRaid:
 		var br: BatalhaRaid = batalha
@@ -1750,6 +1893,23 @@ func _mostrar_fim() -> void:
 	var b := Tema.botao("Continuar", func(): terminou.emit(batalha), true)
 	b.custom_minimum_size = Vector2(220, 50)
 	painel_v.add_child(b)
+
+
+## Resumo da luta do lado que ficou vazio: à direita na vitória, à esquerda na derrota.
+func _mostrar_resumo(venceu: bool) -> void:
+	if barra_chefe:
+		barra_chefe.visible = false
+	if resumo.por.is_empty():
+		return
+	var px := PanelContainer.new()
+	px.name = "Resumo"
+	px.add_theme_stylebox_override("panel", Tema.caixa(Color(0.07, 0.05, 0.15, 0.93), 16, Tema.OURO if venceu else Color("#6a58b0"), 2, 12))
+	px.add_child(PainelResumo.criar(resumo, batalha.time, "%d rodada%s" % [batalha.rodada, "" if batalha.rodada == 1 else "s"], 460.0))
+	px.position = Vector2(760 if venceu else 28, 224)
+	camada_ui.add_child(px)
+	px.modulate.a = 0.0
+	var tw := create_tween()
+	tw.tween_property(px, "modulate:a", 1.0, 0.3).set_delay(0.35)
 
 
 func _exit_tree() -> void:

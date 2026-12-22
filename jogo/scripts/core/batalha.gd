@@ -689,6 +689,159 @@ func _acao_inimigo() -> void:
 	_verificar()
 
 
+# ---------------------------------------------------------------- previsão e automático (só leitura das regras)
+
+## O que o golpe deve causar em `alvo` agora, com a conta de verdade (sem sortear nada):
+## {min, max, media, mult, chance, nocaute: "" | "pode" | "certo", apoio, concentra, motivo}.
+## `extra` multiplica o dano (combo da batalha estratégica).
+func previsao(atac: Mistico, alvo: Mistico, gid: String, extra := 1.0) -> Dictionary:
+	var r := {"min": 0, "max": 0, "media": 0, "mult": 1.0, "chance": 1.0, "nocaute": "", "apoio": false, "concentra": false, "motivo": ""}
+	var g: Dictionary = Dados.golpes[gid].duplicate()
+	g["_id"] = gid
+	if int(g.poder) <= 0:
+		r.apoio = true
+		return r
+	r.concentra = bool(g.get("carga", false)) and not atac.buffs.has("carga")
+	var pre := _calcular(atac, alvo, g, false)
+	r.mult = float(pre.mult)
+	if g.get("nao_acerta_voadores", false) and (voa(alvo) or no_ar(alvo)):
+		r.motivo = "não alcança quem voa"
+		return r
+	if no_ar(alvo):
+		r.motivo = "está no alto"
+		return r
+	if alvo.buffs.has("protegido"):
+		r.motivo = "está protegido"
+		return r
+	if not g.get("rapido", false):
+		var prec := float(g.get("precisao", 1.0))
+		if atac.buffs.has("cego"):
+			prec -= float(atac.buffs.cego.valor)
+		if atac.buffs.has("lama"):
+			prec -= 0.25
+		r.chance = clampf(prec, 0.0, 1.0)
+	var n0 := 1
+	var n1 := 1
+	if g.has("acertos"):
+		n0 = int(g.acertos[0])
+		n1 = int(g.acertos[1])
+	r.min = _soma_prevista(atac, alvo, g, n0, 0.9, extra)
+	r.max = _soma_prevista(atac, alvo, g, n0, 1.1, extra)
+	for n in range(n0 + 1, n1 + 1):  # golpe que divide o poder: mais acertos nem sempre é mais dano
+		r.min = mini(r.min, _soma_prevista(atac, alvo, g, n, 0.9, extra))
+		r.max = maxi(r.max, _soma_prevista(atac, alvo, g, n, 1.1, extra))
+	r.media = roundi((r.min + r.max) / 2.0)
+	if r.min >= alvo.hp:
+		r.nocaute = "certo"
+	elif r.max >= alvo.hp:
+		r.nocaute = "pode"
+	return r
+
+
+func _soma_prevista(atac: Mistico, alvo: Mistico, g: Dictionary, n: int, variacao: float, extra: float) -> int:
+	var total := 0
+	var quebra: bool = g.get("quebra_escudo", false)
+	var escudo := int(alvo.buffs.escudo.valor) if alvo.buffs.has("escudo") and not quebra and not g.get("ignora_escudo", false) else 0
+	var barreira: bool = alvo.buffs.has("barreira") and not quebra and not g.get("ignora_barreira", false)
+	for i in n:
+		var gi := g
+		if g.has("elementos_acertos") or g.get("divide_poder", false):
+			gi = g.duplicate()
+			if g.has("elementos_acertos"):
+				gi.elemento = g.elementos_acertos[i % (g.elementos_acertos as Array).size()]
+			if g.get("divide_poder", false):
+				gi.poder = float(g.poder) / float(n)
+		var c := _calcular(atac, alvo, gi, false)
+		if barreira:
+			var bels: Array = alvo.buffs.barreira.get("elementos", [])
+			if bels.is_empty() or c.elemento in bels:
+				barreira = false
+				continue
+		var d := maxi(1, roundi(float(c.dano) * variacao * extra * _mod_posicao(atac, alvo, gi) / (1.0 + float(alvo.bonus_esp.get("hp", 0.0)))))
+		if i == 0 and atac.buffs.has("foco"):
+			d = roundi(d * 1.5)
+		var tira := mini(d, escudo)
+		escudo -= tira
+		d -= tira
+		if amigavel and not _eh_ini(alvo):
+			d = mini(d, ceili(alvo.hp_max * TETO_DANO_AMIGAVEL))
+		total += d
+	return total
+
+
+## O golpe mais perigoso do inimigo contra quem está em campo: {gid, previsao} ou vazio.
+func ameaca() -> Dictionary:
+	var alvo := mistico_ativo()
+	var melhor := {}
+	var gids: Array = [String(inimigo.buffs.carga.golpe)] if inimigo.buffs.has("carga") else inimigo.golpes
+	for gid in gids:
+		if not inimigo.buffs.has("carga") and not golpe_usavel(inimigo, gid, alvo):
+			continue
+		var p := previsao(inimigo, alvo, gid)
+		if not p.apoio and (melhor.is_empty() or int(p.media) > int(melhor.previsao.media)):
+			melhor = {"gid": gid, "previsao": p}
+	return melhor
+
+
+## Como `m` se sai contra `outro`: x = maior vantagem dos golpes dele; y = maior vantagem de quem ataca ele.
+func vantagem(m: Mistico, outro: Mistico) -> Vector2:
+	var r := Vector2(0.0, 0.0)
+	for gid in m.golpes:
+		if int(Dados.golpes[gid].poder) > 0:
+			r.x = maxf(r.x, Dados.multiplicador(String(Dados.golpes[gid].elemento), outro.elementos))
+	for gid in outro.golpes:
+		if int(Dados.golpes[gid].poder) > 0:
+			r.y = maxf(r.y, Dados.multiplicador(String(Dados.golpes[gid].elemento), m.elementos))
+	return r
+
+
+## Botão Auto: joga pelo jogador (carta útil + melhor golpe; se alguém caiu, chama o melhor substituto).
+func acao_automatica() -> void:
+	if estado == Estado.TROCA_OBRIGATORIA:
+		var quem := -1
+		var nota := -1.0
+		for i in time.size():
+			if time[i].caido():
+				continue
+			var v := vantagem(time[i], inimigo)
+			var n := (0.5 + v.x) / (0.5 + v.y) * time[i].hp
+			if n > nota:
+				nota = n
+				quem = i
+		if quem >= 0:
+			jogador_trocar(quem)
+		return
+	if not pode_agir():
+		return
+	var a := mistico_ativo()
+	if pode_usar_carta() and _quer_usar(carta(), a):
+		usar_carta()
+		if not pode_agir():
+			return
+	var melhor := 0
+	var valor := -2.0
+	for i in a.golpes.size():
+		var gid: String = a.golpes[i]
+		var p := previsao(a, inimigo, gid)
+		var v := valor_ia(a, inimigo, gid, float(p.media) * float(p.chance) * (0.6 if p.concentra else 1.0))
+		if p.nocaute == "certo":
+			v *= 1.5
+		if v > valor:
+			valor = v
+			melhor = i
+	jogador_golpe(melhor)
+
+func _quer_usar(c: Dictionary, m: Mistico) -> bool:
+	match String(c.get("efeito", "")):
+		"cura", "oleo":
+			return m.hp < m.hp_max * 0.6
+		"mare":
+			return m.hp < m.hp_max * 0.8
+		"prisao", "":
+			return false
+	return true
+
+
 # ---------------------------------------------------------------- dano
 
 func _calcular(atac: Mistico, alvo: Mistico, g: Dictionary, variar := true) -> Dictionary:

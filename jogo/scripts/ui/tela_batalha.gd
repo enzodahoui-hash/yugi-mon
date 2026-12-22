@@ -67,6 +67,15 @@ var _carta_mostrada := "-"
 var btn_usar: Button
 var btn_descartar: Button
 var btn_fugir: Button
+var btn_vel: Button
+var btn_auto: Button
+var perigo_lbl: Label
+var resumo: ResumoBatalha
+## Auto: o jogo escolhe por você. Fica ligado entre um encontro e outro até desligar (não vai para o save).
+static var auto_ligado := false
+var _ts_base := 1.0  # Engine.time_scale antes de tocar a fila (o ×2 e o ×3 multiplicam em cima)
+var _previa := {}  # previsão do golpe sob o mouse: pisca na barra de HP do inimigo
+var _previa_cv: Control
 var deck_lbl: Label
 var caixa_golpes: HBoxContainer
 var caixa_troca: VBoxContainer
@@ -255,6 +264,17 @@ func _montar_batalha() -> void:
 	hi2.add_child(els_ini)
 	buffs_ini = _rotulo_estados()
 	vi.add_child(buffs_ini)
+	perigo_lbl = Tema.label("", 14, Color("#ffb0a0"))
+	perigo_lbl.tooltip_text = "O golpe mais perigoso que ele pode usar agora em quem está em campo. Às vezes ele varia."
+	perigo_lbl.mouse_filter = Control.MOUSE_FILTER_PASS
+	vi.add_child(perigo_lbl)
+	_previa_cv = Control.new()  # pedaço da barra que o golpe apontado deve tirar
+	_previa_cv.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_previa_cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_previa_cv.draw.connect(_desenhar_previa)
+	_trilha(hp_ini).add_child(_previa_cv)
+	arte_ini.gui_input.connect(_toque_na_criatura.bind(false))
+	arte_jog.gui_input.connect(_toque_na_criatura.bind(true))
 
 	# painel do jogador (topo esquerdo)
 	var pj := _painel(Vector2(20, 18), Vector2(420, 118))
@@ -361,6 +381,20 @@ func _montar_batalha() -> void:
 		btn_fugir.focus_mode = Control.FOCUS_NONE
 		btn_fugir.tooltip_text = "Sai da batalha sem recompensa"
 		tela.add_child(btn_fugir)
+	btn_vel = Tema.botao("", _trocar_velocidade)
+	btn_vel.custom_minimum_size = Vector2(58, 40)
+	btn_vel.position = Vector2(1080, 506)
+	btn_vel.focus_mode = Control.FOCUS_NONE
+	btn_vel.tooltip_text = "Velocidade da batalha (tecla V)"
+	tela.add_child(btn_vel)
+	if not guiada:
+		btn_auto = Tema.botao("Auto", _alternar_auto)
+		btn_auto.custom_minimum_size = Vector2(92, 40)
+		btn_auto.position = Vector2(980, 506)
+		btn_auto.focus_mode = Control.FOCUS_NONE
+		btn_auto.tooltip_text = "O jogo escolhe os golpes e as cartas por você até desligar (tecla R). A captura continua sendo sua."
+		tela.add_child(btn_auto)
+	_pintar_controles()
 	deck_lbl = Tema.label("", 12, Tema.TEXTO_SUAVE)
 	vb.add_child(deck_lbl)
 
@@ -614,6 +648,7 @@ func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
 	var tema := _tema_cenario()
 	_grad_ceu.set_color(0, tema.ceu0)
 	_grad_ceu.set_color(1, tema.ceu1)
+	resumo = ResumoBatalha.new(batalha)
 	batalha.evento.connect(func(txt, tipo): _fila.append({"tipo": "texto", "texto": txt, "cor": tipo}))
 	batalha.golpe_elemento.connect(func(el, _alvo_ini): _ultimo_el = el)
 	batalha.golpe_acertou.connect(func(alvo_ini, valor, mult, hp, hpm): _fila.append({"tipo": "dano", "ini": alvo_ini, "valor": valor, "mult": mult, "hp": hp, "max": hpm, "el": _ultimo_el,
@@ -648,6 +683,8 @@ func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
 func _agir(acao: Callable) -> void:
 	if _tocando or batalha == null:
 		return
+	_previa = {}
+	FichaBatalha.fechar(tela)
 	acao.call()
 	_tocar_fila()
 
@@ -656,6 +693,8 @@ func _tocar_fila() -> void:
 	if _tocando:
 		return
 	_tocando = true
+	_ts_base = Engine.time_scale
+	Engine.time_scale = _ts_base * Config.velocidade_batalha()
 	_atualizar()
 	while not _fila.is_empty():
 		var ev: Dictionary = _fila.pop_front()
@@ -686,8 +725,105 @@ func _tocar_fila() -> void:
 				await _animar_apoio(ev)
 		_atualizar()
 	_tocando = false
+	Engine.time_scale = _ts_base
 	_atualizar()
 	_verificar_fim()
+	_passo_auto()
+
+
+## Auto ligado: espera um instante (dá tempo de desligar) e faz a próxima jogada.
+func _passo_auto() -> void:
+	if not auto_ligado or guiada or batalha == null or not (batalha.pode_agir() or batalha.estado == Batalha.Estado.TROCA_OBRIGATORIA):
+		return
+	await get_tree().create_timer(0.3 / Config.velocidade_batalha()).timeout
+	if auto_ligado and not _tocando and batalha and (batalha.pode_agir() or batalha.estado == Batalha.Estado.TROCA_OBRIGATORIA):
+		_agir(func(): batalha.acao_automatica())
+
+
+func _alternar_auto() -> void:
+	auto_ligado = not auto_ligado
+	Som.efeito("ui_clique")
+	_pintar_controles()
+	if not _tocando:
+		_passo_auto()
+
+
+func _trocar_velocidade() -> void:
+	Config.definir_velocidade_batalha(Config.velocidade_batalha() % 3 + 1)
+	Som.efeito("ui_clique")
+	if _tocando:
+		Engine.time_scale = _ts_base * Config.velocidade_batalha()
+	_pintar_controles()
+
+
+func _pintar_controles() -> void:
+	btn_vel.text = "×%d" % Config.velocidade_batalha()
+	btn_vel.add_theme_color_override("font_color", Tema.OURO if Config.velocidade_batalha() > 1 else Color.WHITE)
+	if btn_auto:
+		btn_auto.add_theme_stylebox_override("normal", Tema.caixa(Color("#8a5a00") if auto_ligado else Color("#2b1f55"), 12, Tema.OURO if auto_ligado else Color("#6a58b0"), 2))
+		btn_auto.text = "Auto: sim" if auto_ligado else "Auto"
+		btn_auto.add_theme_font_size_override("font_size", 14 if auto_ligado else 17)
+
+
+func _exit_tree() -> void:
+	if _tocando:  # saiu no meio de uma animação: a velocidade do jogo volta ao normal
+		Engine.time_scale = _ts_base
+
+
+## Toque na criatura: ficha com fraquezas, golpes e estados.
+func _toque_na_criatura(ev: InputEvent, do_jogador: bool) -> void:
+	if not (ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT) or batalha == null or _tocando:
+		return
+	if not (batalha.pode_agir() or batalha.estado == Batalha.Estado.TROCA_OBRIGATORIA):
+		return
+	if not FichaBatalha.fechar(tela):
+		FichaBatalha.abrir(tela, batalha.mistico_ativo() if do_jogador else batalha.inimigo, do_jogador)
+
+
+## Atalhos: 1 a 4 golpes, C carta, V velocidade, R automático, Esc fecha a ficha.
+func _unhandled_key_input(ev: InputEvent) -> void:
+	if not (ev is InputEventKey and ev.pressed and not ev.echo) or batalha == null or not tela.visible or sobreposicao.mouse_filter == Control.MOUSE_FILTER_STOP:
+		return
+	var k: int = ev.physical_keycode
+	if k == KEY_V:
+		_trocar_velocidade()
+	elif k == KEY_R and btn_auto:
+		_alternar_auto()
+	elif k == KEY_ESCAPE and FichaBatalha.fechar(tela):
+		pass
+	elif k == KEY_C and not btn_usar.disabled:
+		_usar_carta()
+	elif k >= KEY_1 and k <= KEY_4:
+		var bs := caixa_golpes.get_children().filter(func(n): return n is BotaoGolpe and not n.is_queued_for_deletion())
+		var i := k - KEY_1
+		if i < bs.size() and not bs[i].disabled:
+			bs[i].pressed.emit()
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+
+func _desenhar_previa() -> void:
+	if _previa.is_empty() or int(_previa.get("media", 0)) <= 0:
+		return
+	var mx := maxf(1.0, float(_hp_vis.ini[1]))
+	var fim := clampf(float(_hp_vis.ini[0]) / mx, 0.0, 1.0) * _previa_cv.size.x
+	var ini := clampf(float(_hp_vis.ini[0] - int(_previa.media)) / mx, 0.0, 1.0) * _previa_cv.size.x
+	var br := 0.45 + 0.4 * sin(Time.get_ticks_msec() / 110.0)
+	_previa_cv.draw_rect(Rect2(ini, 1, maxf(2.0, fim - ini), _previa_cv.size.y - 2), Color(1.0, 0.95, 0.75, br))
+	_previa_cv.draw_rect(Rect2(ini, 0, 2, _previa_cv.size.y), Tema.OURO)
+
+
+## O golpe que derruba o selvagem: câmera colada nele e um instante de câmera lenta.
+func _golpe_final(alvo: ArteCriatura) -> void:
+	if not Config.efeitos_completos() or not Config.animacoes_completas():
+		return
+	_camera(_centro(alvo), 1.24, 0.18)
+	_texto_flutuante(alvo, "GOLPE FINAL!", Tema.OURO, 34)
+	Engine.time_scale = _ts_base * 0.3
+	await get_tree().create_timer(0.45, true, false, true).timeout
+	Engine.time_scale = _ts_base * Config.velocidade_batalha()
+	_camera_volta(0.6)
 
 
 ## Cura (carta, maré, dreno): número verde subindo e a barra enchendo.
@@ -837,7 +973,7 @@ func _impacto_supremo(centro: Vector2, el: String, completo: bool, anim := "varr
 	# câmera lenta de 0,3 s (tempo real) no instante do impacto
 	Engine.time_scale = 0.25
 	await get_tree().create_timer(0.3, true, false, true).timeout
-	Engine.time_scale = 1.0
+	Engine.time_scale = _ts_base * (Config.velocidade_batalha() if _tocando else 1)
 
 
 ## Golpes com este poder ou mais ganham a animação de golpe especial.
@@ -985,6 +1121,8 @@ func _animar_dano(ev: Dictionary) -> void:
 		_desmaiar(alvo, ev.ini)
 	if ev.get("critico", false):
 		_texto_flutuante(alvo, "CRÍTICO!", Color("#ff6b5a"), 26)
+	if ev.hp <= 0 and ev.ini and _tocando:
+		await _golpe_final(alvo)
 	var fim_n := int(ev.get("n", 1))
 	if fim_n > 1 and int(ev.get("i", 0)) < fim_n - 1 and ev.hp > 0:
 		await get_tree().create_timer(RITMO * 0.3).timeout  # sequência: acertos em ritmo rápido
@@ -1445,37 +1583,21 @@ func _atualizar() -> void:
 	for i in a.golpes.size():
 		var gid: String = a.golpes[i]
 		var g: Dictionary = Dados.golpes[gid]
-		var m := Dados.multiplicador(g.elemento, ini.elementos)
-		var sub := "%s · %s\npoder %d%s" % [Dados.nome_elemento(g.elemento), Dados.tipos_golpe.get(String(g.get("tipo", "projetil")), ""), g.poder,
-			"  ▲" if m > 1 else ("  ▼" if m < 1 else "")]
-		var titulo := String(g.nome)
 		var improviso := batalha.sem_golpe_usavel(a, ini)
 		var pronto := batalha.golpe_usavel(a, gid, ini) or improviso
-		if a.buffs.has("carga"):
-			titulo = "Soltar %s!" % Dados.golpes[String(a.buffs.carga.golpe)].nome
+		var carregado: bool = a.buffs.has("carga")
+		var gid_sai: String = String(a.buffs.carga.golpe) if carregado else gid
+		var b := BotaoGolpe.criar(Dados.golpes[gid_sai] if carregado else g, batalha.previsao(a, ini, gid_sai), i + 1, func(): _agir(func(): batalha.jogador_golpe(i)))
+		if carregado:
+			b.titulo = "Soltar %s!" % Dados.golpes[gid_sai].nome
 		elif improviso:
-			sub = "sem golpe livre: sai uma Investida"
+			b.nota = "sem golpe livre: sai uma Investida"
 		elif not pronto:
-			sub = _motivo_bloqueio(a, gid, ini)
-		var b := Tema.botao("%s\n%s" % [titulo, sub], func(): _agir(func(): batalha.jogador_golpe(i)))
-		b.tooltip_text = "%s (%s)\n%s" % [g.nome, Dados.tipos_golpe.get(String(g.get("tipo", "projetil")), ""), g.get("texto", "")]
-		b.add_theme_font_size_override("font_size", 13)
-		b.custom_minimum_size = Vector2(220, 76)
+			b.motivo = _motivo_bloqueio(a, gid, ini)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.clip_text = true  # texto longo não pode empurrar a coluna TROCAR para fora da tela
-		var cor := Tema.cor_elemento(g.elemento)
-		b.add_theme_stylebox_override("normal", Tema.caixa(cor.darkened(0.55), 12, cor, 3))
-		b.add_theme_stylebox_override("hover", Tema.caixa(cor.darkened(0.4), 12, Tema.OURO, 3))
-		b.add_theme_stylebox_override("disabled", Tema.caixa(cor.darkened(0.72), 12, cor.darkened(0.35), 2))
-		b.add_theme_color_override("font_disabled_color", Color(0.8, 0.78, 0.9, 0.75))
-		b.icon = EfeitosBatalha.macia("tipo_" + String(g.get("tipo", "projetil")))
-		b.expand_icon = true
-		b.add_theme_constant_override("icon_max_width", 34)
-		for st in ["icon_normal_color", "icon_hover_color", "icon_pressed_color", "icon_focus_color"]:
-			b.add_theme_color_override(st, cor.lightened(0.35))
-		b.add_theme_color_override("icon_disabled_color", Color(cor, 0.45))
-		b.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-		b.disabled = not livre or not batalha.pode_agir() or (not pronto and not a.buffs.has("carga"))
+		b.disabled = not livre or not batalha.pode_agir() or (not pronto and not carregado)
+		b.mouse_entered.connect(func(): _previa = b.previsao if not b.disabled else {})
+		b.mouse_exited.connect(func(): _previa = {})
 		caixa_golpes.add_child(b)
 
 	for n in caixa_troca.get_children():
@@ -1491,6 +1613,16 @@ func _atualizar() -> void:
 		b.clip_text = true
 		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		b.tooltip_text = b.text
+		if not m.caido() and i != batalha.ativo:  # vale a pena chamar este contra o inimigo?
+			var vt := batalha.vantagem(m, ini)
+			var bom := vt.x > 1.0 and vt.y <= 1.0
+			if bom or (vt.y > 1.0 and vt.x <= 1.0):
+				var sv := Tema.label("▲" if bom else "▼", 15, Color("#7dffa0") if bom else Color("#ff9d8f"), true)
+				sv.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+				sv.position = Vector2(6, -11)
+				sv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				b.add_child(sv)
+				b.tooltip_text += "\n" + ("▲ Bom contra ele: bate forte e aguenta os golpes." if bom else "▼ Ruim contra ele: apanha forte.")
 		for st in ["normal", "hover", "pressed", "disabled"]:
 			var sb: StyleBoxFlat = b.get_theme_stylebox(st).duplicate()
 			sb.content_margin_top = 4
@@ -1498,9 +1630,16 @@ func _atualizar() -> void:
 			b.add_theme_stylebox_override(st, sb)
 		b.disabled = not livre or i == batalha.ativo or m.caido() or not (batalha.pode_agir() or obrig)
 		caixa_troca.add_child(b)
+	var am := batalha.ameaca() if livre and batalha.pode_agir() else {}
+	perigo_lbl.visible = not am.is_empty() and int(am.previsao.media) > 0
+	if perigo_lbl.visible:
+		var pa: Dictionary = am.previsao
+		perigo_lbl.text = "Cuidado: %s, cerca de %d em você%s%s" % [Dados.golpes[am.gid].nome, int(pa.media), " ▲" if pa.mult > 1.0 else (" ▼" if pa.mult < 1.0 else ""),
+			" · pode derrubar!" if pa.nocaute != "" and not batalha.guiada else ""]
+		perigo_lbl.add_theme_color_override("font_color", Color("#ff7a6a") if pa.nocaute != "" else (Color("#ffb0a0") if pa.mult >= 1.0 else Tema.TEXTO_SUAVE))
 	aviso.text = "" if livre else "…"
 	if livre and batalha.pode_agir():
-		aviso.text = "Seu turno: use uma carta (opcional) e escolha um golpe ou troque."
+		aviso.text = "Sua vez! Toque numa criatura para ver a ficha dela."
 	_atualizar_dica_guiada(livre)
 
 
@@ -1874,6 +2013,8 @@ func _mostrar_fim() -> void:
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD
 	l.custom_minimum_size = Vector2(460, 0)
 	v.add_child(l)
+	if resumo and not batalha.jogador_fugiu:
+		v.add_child(PainelResumo.criar(resumo, batalha.time, "%d turno%s" % [batalha.turno, "" if batalha.turno == 1 else "s"], 460.0))
 	v.add_child(Tema.botao("Continuar", _sair, true))
 
 
@@ -1934,6 +2075,8 @@ func _rotulo_estados() -> RichTextLabel:
 
 
 func _process(_dt: float) -> void:
+	if _previa_cv and is_instance_valid(_previa_cv):
+		_previa_cv.queue_redraw()
 	if _cenario_cv and is_instance_valid(_cenario_cv) and _cenario_cv.is_visible_in_tree():
 		_cenario_cv.queue_redraw()
 	if batalha and arte_jog and arte_ini:  # J1: contorno do elemento com buff ou golpe carregando

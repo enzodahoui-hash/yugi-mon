@@ -690,17 +690,6 @@ func jogador_carta(alvo: Mistico = null) -> bool:
 
 
 ## Política de cartas da IA (e do jogador automático): usa quando ajuda.
-func _quer_usar(c: Dictionary, m: Mistico) -> bool:
-	match String(c.get("efeito", "")):
-		"cura", "oleo":
-			return m.hp < m.hp_max * 0.6
-		"mare":
-			return m.hp < m.hp_max * 0.8
-		"prisao", "":
-			return false
-	return true
-
-
 func _ia_carta(m: Mistico, do_jogador: bool) -> void:
 	if not modo.get("cartas", true):
 		return

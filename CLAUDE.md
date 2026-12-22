@@ -54,6 +54,7 @@ Eventos com data, conquistas e títulos, sons e música, ofícios da casa (cozin
 Mural da Oficina (árvore de desbloqueios: picaretas por raridade, ferramentas, captura, casa, móveis, ofícios): [docs/briefings/oficina-desbloqueios.md](docs/briefings/oficina-desbloqueios.md) (Fase P, depois da O).
 Online (ginásios, loja, montarias, passe): [docs/briefings/online-loja-passe.md](docs/briefings/online-loja-passe.md). **Só plano: nada disso entra no jogo até o dono dizer "vamos".**
 Criaturas vivas na batalha e arena 2.5D: [docs/briefings/animacao-batalha.md](docs/briefings/animacao-batalha.md) (Fase J).
+Nas duas batalhas: `Batalha.previsao()` diz o dano que o golpe vai causar (mudou a conta em `_aplicar_golpe` ou `_golpe_em`? mude a previsão junto; `teste_combate` compara os dois em todos os golpes), `acao_automatica()` é o botão Auto, `BotaoGolpe`, `FichaBatalha` e `PainelResumo` são as peças de tela em comum. A velocidade ×1 a ×3 fica no `Config`.
 Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), depois a Fase I.
 
 ## Mapa do código
