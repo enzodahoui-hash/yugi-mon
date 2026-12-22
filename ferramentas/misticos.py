@@ -12,6 +12,7 @@ Comandos do jogo (Godot)
   testes [nome ...]      roda os testes sem janela (padrão: todos)
   prints [nome ...]      roda os testes com janela e salva os prints em jogo/prints/
   exportar               gera o executável do Windows em builds/ (precisa dos export templates)
+  web                    exporta a versão do navegador em builds/web
 
 Geradores (mapas, pixel art e documentos)
   mapas                  regera o Reino de Ozne, a casa e as 7 capitais, e reimporta
@@ -47,7 +48,7 @@ WINDOWS = os.name == "nt"
 
 # ordem: rápidos primeiro
 TESTES = ["teste_sistemas", "teste_batalha", "teste_estrategica", "teste_reinos", "teste_mundo", "teste_tela",
-          "teste_tela_criatura", "teste_menu", "teste_efeitos", "teste_especies", "teste_cintilantes", "teste_golpes_expansao", "teste_duplas", "teste_aprendizes", "teste_raids", "teste_captura", "teste_final", "teste_animacao", "teste_interiores", "teste_totens", "teste_expedicao", "teste_rastreio", "teste_casa", "teste_espiritos", "teste_talentos", "teste_oficina", "teste_vigilia", "teste_simbolos", "teste_fruta_captura", "teste_ovos", "teste_veterano", "teste_baus", "teste_lar", "teste_rotina", "teste_som", "teste_conquistas", "teste_tesouros", "teste_evolucao", "teste_festa", "teste_oficios", "teste_semana", "teste_moveis_vivos", "teste_decoracao", "teste_toque", "teste_cidade", "teste_creche", "teste_academia"]
+          "teste_tela_criatura", "teste_menu", "teste_efeitos", "teste_especies", "teste_cintilantes", "teste_golpes_expansao", "teste_duplas", "teste_aprendizes", "teste_raids", "teste_captura", "teste_final", "teste_animacao", "teste_interiores", "teste_totens", "teste_expedicao", "teste_rastreio", "teste_casa", "teste_espiritos", "teste_talentos", "teste_oficina", "teste_vigilia", "teste_simbolos", "teste_fruta_captura", "teste_ovos", "teste_veterano", "teste_baus", "teste_lar", "teste_rotina", "teste_som", "teste_conquistas", "teste_tesouros", "teste_evolucao", "teste_festa", "teste_oficios", "teste_semana", "teste_moveis_vivos", "teste_decoracao", "teste_toque", "teste_cidade", "teste_creche", "teste_academia", "teste_salas"]
 GALERIAS = ["galeria", "galeria_cartas", "galeria_evolucoes"]
 FERRAMENTAS = {
     "cenario": "processar_cenario.py", "personagem": "processar_personagem.py", "sprite": "preparar_sprite.py",
@@ -274,6 +275,11 @@ def cmd_exportar(_):
     return rodar([g, "--headless", "--path", JOGO, "--export-release", preset, destino]).returncode
 
 
+def cmd_web(args):
+    """Exporta a versão do navegador para builds/web (precisa dos Export Templates)."""
+    return python_ferramenta("exportar_web.py", [godot_ou_sair()] + list(args))
+
+
 def cmd_mapas(_):
     # o chão pintado sai da grade dos mapas: tem de vir depois deles (precisa de numpy e scipy)
     for f in ["gerar_mapa_reino.py", "gerar_mapas_reinos.py", "gerar_moveis.py", "gerar_casa.py", "gerar_chao_pintado.py"]:
@@ -321,7 +327,7 @@ def cmd_musicas(args):
 
 COMANDOS = {
     "verificar": cmd_verificar, "jogar": cmd_jogar, "editor": cmd_editor, "importar": cmd_importar,
-    "testes": cmd_testes, "prints": cmd_prints, "exportar": cmd_exportar, "mapas": cmd_mapas, "sala": cmd_sala,
+    "testes": cmd_testes, "prints": cmd_prints, "exportar": cmd_exportar, "web": cmd_web, "mapas": cmd_mapas, "sala": cmd_sala,
     "pixelart": cmd_pixelart, "docs": cmd_docs, "golpes": cmd_golpes, "sons": cmd_sons, "musicas": cmd_musicas,
 }
 
