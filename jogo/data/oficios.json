@@ -1,0 +1,591 @@
+{
+ "_comentario": "Ofícios da casa (Fase O, briefing 5). Cozinha: efeito por prato (★ = valor cheio da tabela; ★★ e ★★★ multiplicam por 'estrela'). Jardim: min = minutos REAIS de crescimento. Forja: chances por fornalha.",
+ "nivel_max": 20,
+ "xp_base": 30,
+ "xp_passo": 15,
+ "oficios": {
+  "cozinha": {
+   "nome": "Cozinha Arcana",
+   "no": "cozinha_arcana",
+   "movel": "fogao_arcano",
+   "titulo": "Chef Arcano"
+  },
+  "forja": {
+   "nome": "Forja Rúnica",
+   "no": "fornalha_1",
+   "movel": "bigorna_runica",
+   "titulo": "Mão da Forja"
+  },
+  "jardim": {
+   "nome": "Jardim",
+   "no": "jardim",
+   "movel": "canteiro",
+   "titulo": "Guardião do Canteiro"
+  }
+ },
+ "ingredientes": {
+  "trigo_runico": {
+   "nome": "Trigo Rúnico",
+   "onde": "Jardim, totens e mercado do Reino de Ozne"
+  },
+  "amora_brasa": {
+   "nome": "Amora-Brasa",
+   "onde": "Jardim e totens"
+  },
+  "mirtilo_nevoa": {
+   "nome": "Mirtilo da Névoa",
+   "onde": "Jardim e totens"
+  },
+  "estrela_fruta": {
+   "nome": "Fruta-Estrela",
+   "onde": "Jardim (nível 12)"
+  },
+  "mel_inseto": {
+   "nome": "Mel de Inseto",
+   "onde": "vencer criaturas de Floresta e Pântano"
+  },
+  "leite_nuvem": {
+   "nome": "Leite de Nuvem",
+   "onde": "vencer criaturas de Vento e Neve"
+  },
+  "sal_pedra": {
+   "nome": "Sal de Pedra",
+   "onde": "vencer criaturas de Pedra e Metal"
+  },
+  "pimenta_fogo": {
+   "nome": "Pimenta-de-Fogo",
+   "onde": "mercado do Reino do Fogo",
+   "especiaria": "fogo"
+  },
+  "alga_mare": {
+   "nome": "Alga da Maré",
+   "onde": "mercado do Reino da Água",
+   "especiaria": "agua"
+  },
+  "canela_bosque": {
+   "nome": "Canela do Bosque",
+   "onde": "mercado do Reino da Floresta",
+   "especiaria": "floresta"
+  },
+  "hortela_neve": {
+   "nome": "Hortelã-da-Neve",
+   "onde": "mercado do Reino da Neve",
+   "especiaria": "neve"
+  },
+  "gengibre_brejo": {
+   "nome": "Gengibre do Brejo",
+   "onde": "mercado do Reino do Pântano",
+   "especiaria": "pantano"
+  },
+  "anis_vento": {
+   "nome": "Anis do Vento",
+   "onde": "mercado do Reino do Vento",
+   "especiaria": "vento"
+  },
+  "cominho_rocha": {
+   "nome": "Cominho da Rocha",
+   "onde": "mercado do Reino da Pedra",
+   "especiaria": "pedra"
+  }
+ },
+ "cozinha": {
+  "estrela": [
+   1.0,
+   1.25,
+   1.5
+  ],
+  "xp": [
+   10,
+   3
+  ],
+  "xp_estrela": [
+   1.0,
+   1.3,
+   1.7
+  ],
+  "xp_descoberta": 40,
+  "inicio": [
+   "torta_bosque",
+   "pao_minerador"
+  ],
+  "zona_bom": 0.3,
+  "zona_perfeito": 0.09,
+  "zona_por_nivel": 0.004,
+  "segundos": 5.0,
+  "kit": {
+   "trigo_runico": 4,
+   "amora_brasa": 2,
+   "mirtilo_nevoa": 2,
+   "mel_inseto": 2,
+   "sal_pedra": 2
+  },
+  "sopa": {
+   "nome": "Sopa Misteriosa",
+   "efeito": {
+    "xp": 0.05
+   },
+   "min": 10,
+   "texto": "Três ingredientes que nunca tinham se visto."
+  },
+  "amizade": [
+   3,
+   5,
+   8
+  ]
+ },
+ "receitas": {
+  "torta_bosque": {
+   "nome": "Torta de Frutas do Bosque",
+   "nivel": 1,
+   "ingredientes": {
+    "trigo_runico": 1,
+    "amora_brasa": 1,
+    "mirtilo_nevoa": 1
+   },
+   "efeito": {
+    "xp": 0.1
+   },
+   "min": 30,
+   "texto": "Crosta dourada e recheio de duas cores."
+  },
+  "pao_minerador": {
+   "nome": "Pão do Minerador",
+   "nivel": 1,
+   "ingredientes": {
+    "trigo_runico": 1,
+    "mel_inseto": 1,
+    "sal_pedra": 1
+   },
+   "efeito": {
+    "aco": 0.15
+   },
+   "min": 30,
+   "texto": "Pesa na mochila, mas segura a fome da mina inteira."
+  },
+  "cha_nevoa": {
+   "nome": "Chá de Névoa",
+   "nivel": 2,
+   "ingredientes": {
+    "mirtilo_nevoa": 2,
+    "leite_nuvem": 1
+   },
+   "efeito": {
+    "captura": 0.1
+   },
+   "min": 20,
+   "texto": "A fumaça faz desenhos de selos no ar."
+  },
+  "ensopado_brasa": {
+   "nome": "Ensopado de Brasa",
+   "nivel": 3,
+   "ingredientes": {
+    "amora_brasa": 1,
+    "sal_pedra": 1,
+    "pimenta_fogo": 1
+   },
+   "efeito": {
+    "tipo:fogo": 0.08
+   },
+   "min": 30,
+   "texto": "Ferve sozinho por meia hora depois de servido."
+  },
+  "caldo_mare": {
+   "nome": "Caldo da Maré",
+   "nivel": 4,
+   "ingredientes": {
+    "mirtilo_nevoa": 1,
+    "sal_pedra": 1,
+    "alga_mare": 1
+   },
+   "efeito": {
+    "tipo:agua": 0.08
+   },
+   "min": 30,
+   "texto": "Dentro da tigela, a maré sobe e desce."
+  },
+  "marmita_trilha": {
+   "nome": "Marmita da Trilha",
+   "nivel": 4,
+   "ingredientes": {
+    "trigo_runico": 1,
+    "sal_pedra": 1,
+    "amora_brasa": 1
+   },
+   "efeito": {
+    "velocidade": 0.12
+   },
+   "min": 30,
+   "texto": "Para comer andando, e andando mais rápido."
+  },
+  "assado_canela": {
+   "nome": "Assado de Canela",
+   "nivel": 5,
+   "ingredientes": {
+    "trigo_runico": 1,
+    "mel_inseto": 1,
+    "canela_bosque": 1
+   },
+   "efeito": {
+    "tipo:floresta": 0.08
+   },
+   "min": 30,
+   "texto": "Cheira a tronco depois da chuva."
+  },
+  "mingau_sabio": {
+   "nome": "Mingau do Sábio",
+   "nivel": 6,
+   "ingredientes": {
+    "trigo_runico": 1,
+    "mel_inseto": 1,
+    "leite_nuvem": 1
+   },
+   "efeito": {
+    "xp_mago": 0.12
+   },
+   "min": 30,
+   "texto": "A professora jura que é ele que faz decorar feitiço."
+  },
+  "sorvete_pico": {
+   "nome": "Sorvete do Pico",
+   "nivel": 6,
+   "ingredientes": {
+    "mirtilo_nevoa": 1,
+    "leite_nuvem": 1,
+    "hortela_neve": 1
+   },
+   "efeito": {
+    "tipo:neve": 0.08
+   },
+   "min": 30,
+   "texto": "Não derrete nem perto da forja."
+  },
+  "guisado_brejo": {
+   "nome": "Guisado do Brejo",
+   "nivel": 7,
+   "ingredientes": {
+    "amora_brasa": 1,
+    "mel_inseto": 1,
+    "gengibre_brejo": 1
+   },
+   "efeito": {
+    "tipo:pantano": 0.08
+   },
+   "min": 30,
+   "texto": "Feio na panela e ótimo no prato."
+  },
+  "geleia_mistica": {
+   "nome": "Geleia Mística",
+   "nivel": 8,
+   "ingredientes": {
+    "mirtilo_nevoa": 1,
+    "amora_brasa": 1,
+    "mel_inseto": 1
+   },
+   "efeito": {
+    "essencia": 0.15
+   },
+   "min": 30,
+   "texto": "Brilha de leve no escuro."
+  },
+  "sufle_ventos": {
+   "nome": "Suflê dos Ventos",
+   "nivel": 8,
+   "ingredientes": {
+    "trigo_runico": 1,
+    "leite_nuvem": 1,
+    "anis_vento": 1
+   },
+   "efeito": {
+    "tipo:vento": 0.08
+   },
+   "min": 30,
+   "texto": "Precisa de tampa, senão sai voando."
+  },
+  "torrao_rocha": {
+   "nome": "Torrão da Rocha",
+   "nivel": 9,
+   "ingredientes": {
+    "sal_pedra": 2,
+    "cominho_rocha": 1
+   },
+   "efeito": {
+    "tipo:pedra": 0.08
+   },
+   "min": 30,
+   "texto": "Quebra um dente e levanta o ânimo."
+  },
+  "banquete_mago": {
+   "nome": "Banquete do Mago",
+   "nivel": 15,
+   "ingredientes": {
+    "trigo_runico": 2,
+    "amora_brasa": 2,
+    "mirtilo_nevoa": 2,
+    "mel_inseto": 1,
+    "leite_nuvem": 1,
+    "sal_pedra": 1,
+    "estrela_fruta": 1
+   },
+   "efeito": {
+    "atk": 0.05,
+    "def": 0.05,
+    "hp": 0.05,
+    "xp": 0.1
+   },
+   "min": 60,
+   "texto": "Mesa posta para o time inteiro."
+  },
+  "doce_cintilante": {
+   "nome": "Doce Cintilante",
+   "nivel": 20,
+   "ingredientes": {
+    "estrela_fruta": 2,
+    "mel_inseto": 1,
+    "leite_nuvem": 1
+   },
+   "efeito": {
+    "cintilante": 0.5
+   },
+   "min": 15,
+   "texto": "Quem come passa a ver um brilho a mais em tudo."
+  },
+  "biscoito_estrelado": {
+   "nome": "Biscoito Estrelado",
+   "nivel": 1,
+   "ingredientes": {
+    "trigo_runico": 2,
+    "mel_inseto": 1
+   },
+   "efeito": {
+    "xp": 0.1,
+    "captura": 0.05
+   },
+   "min": 30,
+   "texto": "Receita da Nívea: só sai do forno durante a festa.",
+   "festa": "inverno"
+  }
+ },
+ "drops": {
+  "chance": 0.35,
+  "tipos": {
+   "floresta": [
+    "mel_inseto"
+   ],
+   "pantano": [
+    "mel_inseto"
+   ],
+   "vento": [
+    "leite_nuvem"
+   ],
+   "neve": [
+    "leite_nuvem"
+   ],
+   "pedra": [
+    "sal_pedra"
+   ],
+   "metal": [
+    "sal_pedra"
+   ]
+  },
+  "chance_semente": 0.18,
+  "totem": 0.45,
+  "totem_itens": [
+   "trigo_runico",
+   "amora_brasa",
+   "mirtilo_nevoa"
+  ]
+ },
+ "mercado": {
+  "reino_inicial": {
+   "trigo_runico": 60,
+   "mel_inseto": 180,
+   "leite_nuvem": 180,
+   "sal_pedra": 180
+  },
+  "especiaria": 250
+ },
+ "plantas": {
+  "trigo_runico": {
+   "min": 30,
+   "qtd": [
+    2,
+    4
+   ],
+   "nivel": 1,
+   "xp": 8,
+   "peso": 30,
+   "preco": 60
+  },
+  "amora_brasa": {
+   "min": 45,
+   "qtd": [
+    2,
+    3
+   ],
+   "nivel": 1,
+   "xp": 10,
+   "peso": 24,
+   "preco": 80
+  },
+  "mirtilo_nevoa": {
+   "min": 45,
+   "qtd": [
+    2,
+    3
+   ],
+   "nivel": 1,
+   "xp": 10,
+   "peso": 24,
+   "preco": 80
+  },
+  "erva_cura": {
+   "min": 90,
+   "qtd": [
+    2,
+    4
+   ],
+   "nivel": 3,
+   "xp": 14,
+   "peso": 14,
+   "preco": 90
+  },
+  "jabuticaba_runica": {
+   "min": 180,
+   "qtd": [
+    2,
+    3
+   ],
+   "nivel": 5,
+   "xp": 24,
+   "peso": 10,
+   "preco": 220
+  },
+  "caja_gemeo": {
+   "min": 300,
+   "qtd": [
+    1,
+    3
+   ],
+   "nivel": 8,
+   "xp": 34,
+   "peso": 6,
+   "preco": 320
+  },
+  "pitanga_dourada": {
+   "min": 360,
+   "qtd": [
+    1,
+    2
+   ],
+   "nivel": 10,
+   "xp": 44,
+   "peso": 4,
+   "preco": 900
+  },
+  "estrela_fruta": {
+   "min": 480,
+   "qtd": [
+    1,
+    2
+   ],
+   "nivel": 12,
+   "xp": 60,
+   "peso": 2,
+   "preco": 0
+  }
+ },
+ "jardim": {
+  "canteiros": [
+   [
+    1,
+    3
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    8,
+    5
+   ],
+   [
+    14,
+    6
+   ]
+  ],
+  "estufa": 0.25,
+  "rega": 0.2,
+  "por_nivel": 0.02,
+  "semente_volta": 0.35,
+  "amizade_rega": 3,
+  "kit": {
+   "trigo_runico": 3,
+   "amora_brasa": 2,
+   "mirtilo_nevoa": 2
+  }
+ },
+ "forja": {
+  "fornalhas": [
+   {
+    "no": "fornalha_1",
+    "nome": "Fornalha de Pedra",
+    "aco": 5000,
+    "minerio": 3,
+    "chances": {
+     "comum": 0.62,
+     "rara": 0.38
+    },
+    "xp": 30
+   },
+   {
+    "no": "fornalha_2",
+    "nome": "Fornalha de Ferro",
+    "aco": 15000,
+    "minerio": 8,
+    "chances": {
+     "comum": 0.15,
+     "rara": 0.52,
+     "epica": 0.33
+    },
+    "xp": 70
+   },
+   {
+    "no": "fornalha_3",
+    "nome": "Fornalha Arcana",
+    "aco": 40000,
+    "minerio": 20,
+    "chances": {
+     "rara": 0.42,
+     "epica": 0.44,
+     "lendaria": 0.14
+    },
+    "xp": 160
+   }
+  ],
+  "martelo": [
+   0.0,
+   0.03,
+   0.06,
+   0.1
+  ],
+  "desconto_nivel": 0.01,
+  "desconto_max": 0.19,
+  "fundir": {
+   "comum": [
+    1500,
+    "fornalha_1",
+    20
+   ],
+   "rara": [
+    5000,
+    "fornalha_2",
+    45
+   ],
+   "epica": [
+    16000,
+    "fornalha_3",
+    110
+   ]
+  }
+ }
+}

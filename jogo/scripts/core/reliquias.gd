@@ -90,6 +90,7 @@ static func ganhar(j: Jogador, id: String, raridade: String) -> String:
 	for r in j.reliquias:
 		n = maxi(n, int(String(r.uid).substr(1)))
 	j.reliquias.append({"uid": "r%d" % (n + 1), "id": id, "raridade": raridade, "nivel": 1})
+	Forja.conjuntos(j)  # o conjunto achado fica conhecido, mesmo que a peça seja desmontada
 	return "Relíquia: %s (%s)!" % [peca(id).nome, cfg().raridades[raridade].nome]
 
 

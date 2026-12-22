@@ -244,6 +244,10 @@ static func bonus_criatura(j: Jogador, m: Mistico) -> Dictionary:
 	var bp := bonus_poder(j) + Conquistas.bonus(j) + Atributos.bonus_criaturas(j)  # medalhas e Liderança
 	for k in r:
 		r[k] = minf(float(r[k]) + bp, float(cfg().tetos[k]))
+	# o prato da Cozinha Arcana soma por fora do teto: é curto e vale para todo mundo
+	r.atk += Cozinha.bonus_ataque(j, tipos)
+	r.def += Cozinha.bonus(j, "def")
+	r.hp += Cozinha.bonus(j, "hp")
 	return r
 
 

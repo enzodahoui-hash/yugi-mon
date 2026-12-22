@@ -166,7 +166,7 @@ static func aplicar_moveis(j: Jogador, m: Mapa) -> void:
 const DICAS := {"cama": "[E] Dormir (cura e salva)", "bau": "[E] Abrir o armazém", "diario": "[E] Ler o diário",
 	"estabulo": "[E] Ninho do Estábulo (trocar o time)", "livros": "[E] Ler", "alquimia": "[E] Bancada de alquimia",
 	"horta": "[E] Colher", "trofeus": "[E] Ver troféus", "vitrine": "[E] Ver a vitrine", "guarda_roupa": "[E] Guarda-roupa",
-	"cartas": "[E] Ver suas cartas"}
+	"cartas": "[E] Ver suas cartas", "cozinha": "[E] Cozinhar", "forja": "[E] Usar a bigorna"}
 
 
 static func dica_movel(d: Dictionary) -> String:
@@ -312,6 +312,20 @@ static func colocar(j: Jogador, comodo: String, id: String, x: int, y: int) -> S
 	_inv_mais(c, id, -1)
 	c.moveis.append({"id": id, "comodo": comodo, "x": x, "y": y, "giro": 0})
 	return ""
+
+
+## Põe um móvel novo (que não estava guardado) no primeiro lugar livre da casa, de preferência na parede do fundo.
+## Retorna se coube.
+static func colocar_sozinho(j: Jogador, id: String) -> bool:
+	for comodo in comodos(j):
+		montar(j, comodo)
+		var b := base(comodo)
+		for y in b.altura:
+			for x in b.largura:
+				if b.tile(Vector2i(x, y)) == "." and pode_colocar(j, comodo, id, x, y) == "":
+					estado(j).moveis.append({"id": id, "comodo": comodo, "x": x, "y": y, "giro": 0})
+					return true
+	return false
 
 
 static func mover(j: Jogador, idx: int, x: int, y: int) -> String:

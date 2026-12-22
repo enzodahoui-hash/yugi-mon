@@ -63,6 +63,7 @@ var recompensas_nivel: Array = []
 ## Ausentes = Cabana com o baú vazio (os móveis padrão entram na primeira visita).
 var casa: Dictionary = {}
 var festa: Dictionary = {}  # Festas (scripts/core/festas.gd): fichas, estrelas, missões, compras
+var oficios: Dictionary = {}  # Ofícios da casa (scripts/core/oficios.gd): níveis, despensa, sementes, pratos, canteiros
 var rotina: Dictionary = {}  # Rotina do Mago: presente do dia, sequência, desafios do dia (scripts/core/rotina.gd)
 var companheiro: Dictionary = {}
 var mundo := {"mapa": "reino_inicial", "x": -1, "y": -1, "revelado": "", "pedras": {}, "arbustos": {}, "tutorial_visto": false, "batalha_guiada_feita": false}
@@ -408,7 +409,7 @@ func to_dict() -> Dictionary:
 		"reinos_conquistados": reinos_conquistados, "missoes": missoes, "diario": diario, "mundo": mundo,
 		"aprendizes": aprendizes, "aprendizes_candidatos": aprendizes_candidatos, "emprestimo_espera": emprestimo_espera, "raid": raid,
 		"insignias": insignias, "aulas_feitas": aulas_feitas, "duelos_escola": duelos_escola, "liga": liga, "museu": museu,
-		"efeitos": efeitos, "selo_padrao": selo_padrao, "expedicao": expedicao, "recompensas_nivel": recompensas_nivel, "casa": casa, "rotina": rotina, "festa": festa, "companheiro": companheiro,
+		"efeitos": efeitos, "selo_padrao": selo_padrao, "expedicao": expedicao, "recompensas_nivel": recompensas_nivel, "casa": casa, "rotina": rotina, "festa": festa, "oficios": oficios, "companheiro": companheiro,
 	}
 
 
@@ -483,6 +484,7 @@ static func from_dict(d: Dictionary) -> Jogador:
 	j.casa = (d.get("casa", {}) as Dictionary).duplicate(true)
 	j.rotina = (d.get("rotina", {}) as Dictionary).duplicate(true)
 	j.festa = (d.get("festa", {}) as Dictionary).duplicate(true)
+	j.oficios = (d.get("oficios", {}) as Dictionary).duplicate(true)
 	j.companheiro = (d.get("companheiro", {}) as Dictionary).duplicate(true)
 	for uid in d.get("emprestimo_espera", {}):
 		j.emprestimo_espera[uid] = int(d.emprestimo_espera[uid])

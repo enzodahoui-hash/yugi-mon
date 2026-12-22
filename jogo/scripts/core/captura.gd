@@ -102,7 +102,7 @@ static func anel_em(t: float) -> float:
 
 ## Bônus de captura do mago: espíritos equipados e o atributo Vínculo.
 static func bonus_do_mago(j: Jogador) -> float:
-	return Espiritos.bonus(j, "captura") + Atributos.bonus_captura(j) if j else 0.0
+	return Espiritos.bonus(j, "captura") + Atributos.bonus_captura(j) + Cozinha.bonus(j, "captura") if j else 0.0
 
 
 ## Conta para as conquistas: de primeira e rara com Selo de Cobre.
