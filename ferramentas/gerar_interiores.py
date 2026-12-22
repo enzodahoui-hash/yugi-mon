@@ -258,6 +258,7 @@ ALUNOS = [("Darian", "darian", "darian"), ("Lina", "lina", "lina"), ("Tobi", "to
 
 def especies_do(tema, finais=False):
     e = json.load(io.open(os.path.join(JOGO, "data", "especies.json"), encoding="utf-8"))["especies"]
+    e = {k: v for k, v in e.items() if not v.get("festa")}   # as da Festa só aparecem na festa
     vem = {v["evolucao"]["para"] for v in e.values() if v.get("evolucao")}
     if finais:
         return sorted(k for k, v in e.items() if v["elementos"][0] == tema and "evolucao" not in v and k in vem
