@@ -87,5 +87,14 @@ func _initialize() -> void:
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png("res://prints/sala_curiosidade.png")
+	# sair para a cidade e entrar de novo: a água do rio fica lá fora
+	cena._entrar_mapa("reino_inicial", Vector2i(61, 40))
+	for i in 5:
+		await process_frame
+	_checar(cena._agua_viva != null, "a cidade tem a água animada")
+	cena._entrar_mapa("int_biblioteca_ozne", Vector2i(19, 14))
+	for i in 5:
+		await process_frame
+	_checar(cena._agua_viva == null, "dentro do prédio não corre a água de fora")
 	print("SALAS OK" if falhas == 0 else "SALAS: %d falhas" % falhas)
 	quit(0 if falhas == 0 else 1)

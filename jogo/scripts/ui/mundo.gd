@@ -401,6 +401,7 @@ func _textura(nome: String) -> Texture2D:
 
 
 func _montar_chao() -> void:
+	_agua_viva = null  # a água do mapa anterior não pode continuar correndo dentro da sala
 	if not mapa.exterior and mapa.casca != "":  # Fase I: a sala inteira é uma imagem (ou a casca provisória)
 		var tex := Interiores.textura_casca(mapa)
 		if Casa.eh_casa(mapa.id) and Decoracao.aceita(mapa.casca):  # piso e parede escolhidos pelo jogador
