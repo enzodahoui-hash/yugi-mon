@@ -140,7 +140,7 @@ func _tela(rng: RandomNumberGenerator) -> void:
 	var ms := Time.get_ticks_usec()
 	var pr := Avaliacao.prontas(j)
 	print("  prontas com %d criaturas: %.1f ms" % [j.estabulo.size(), (Time.get_ticks_usec() - ms) / 1000.0])
-	_checar(pr.has("brasalim") and pr.brasalim.fragmentos >= 2, "brasalim pronto pelos fragmentos")
+	_checar(pr.has("brasalim") and pr.brasalim >= 2, "brasalim pronto pelos fragmentos")
 	for b in pr:  # confere com a regra oficial
 		_checar(Avaliacao.linhas(j)[b].any(func(m): return Progressao.checar_evolucao(m, j.inventario).pode), "%s está mesmo pronta" % b)
 	var mundo = load("res://scenes/mundo.tscn").instantiate()
@@ -193,6 +193,25 @@ func _tela(rng: RandomNumberGenerator) -> void:
 	t.atualizar()
 	await process_frame
 	await _print("evolucao_todas")
+	# doces: a linha sem fragmentos não fica pronta por causa deles; a troca é por botão, com a quantidade
+	j.inventario.adicionar("doce_universal", 40)
+	t.base = "ramagal"
+	t.filtro = "todas"
+	j.inventario.itens["frag_ramagal"] = 3
+	t._recontar()
+	t.atualizar()
+	_checar(not t._prontas.has("ramagal"), "com doces e sem fragmentos a linha não fica pronta")
+	t.botoes.doces.pressed.emit()
+	await process_frame
+	var troca: TrocaDoce = t.aba
+	_checar(troca.pede > 0 and 3 + troca.qtd * 5 >= troca.pede and 3 + (troca.qtd - 1) * 5 < troca.pede, "a janela já sugere a conta certa")
+	await _print("troca_doces")
+	troca.botoes.menos.pressed.emit()
+	await process_frame
+	var n: int = troca.qtd
+	troca.botoes.trocar.pressed.emit()
+	await process_frame
+	_checar(j.inventario.quantidade("frag_ramagal") == 3 + n * 5 and j.inventario.quantidade("doce_universal") == 40 - n and not is_instance_valid(t.aba), "trocou %d doces e fechou" % n)
 	# evoluir uma que não é a melhor: pergunta antes
 	t.base = "brasalim"
 	t.busca = "brasalim"

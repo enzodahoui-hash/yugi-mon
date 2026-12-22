@@ -221,7 +221,7 @@ func _save() -> void:
 	_checar(Ovos.lista(c).is_empty(), "save antigo sem ovos fica com a lista vazia")
 
 
-## Doce Universal: 15% por batalha; evolui no lugar dos fragmentos (o nível continua valendo).
+## Doce Universal: 15% por batalha; vale fragmentos, mas não evolui ninguém sozinho (pedido do dono em 22/12).
 func _doce() -> void:
 	_checar(is_equal_approx(float(Dados.progressao.get("doce_universal_chance", 0)), 0.15), "chance do doce é 15%")
 	_checar(Dados.itens.has("doce_universal"), "Doce Universal cadastrado")
@@ -230,13 +230,20 @@ func _doce() -> void:
 	j.adicionar_mistico(m, "Teste")
 	j.inventario.remover(Progressao.chave_fragmento("brasalim"), j.inventario.quantidade(Progressao.chave_fragmento("brasalim")))
 	_checar(not Progressao.checar_evolucao(m, j.inventario).pode, "sem fragmentos nem doce não evolui")
-	j.inventario.adicionar("doce_universal", 1)
-	var c := Progressao.checar_evolucao(m, j.inventario)
-	_checar(c.pode and c.get("usa_doce", false), "com o doce evolui")
-	_checar(Progressao.evoluir(m, j.inventario) and j.inventario.quantidade("doce_universal") == 0, "evoluir gasta 1 doce")
+	var pede := int(Dados.especies["brasalim"].evolucao.fragmentos)
+	var por := Progressao.fragmentos_por_doce()
+	j.inventario.adicionar("doce_universal", 30)
+	_checar(not Progressao.evoluir(m, j.inventario) and m.especie_id == "brasalim" and j.inventario.quantidade("doce_universal") == 30, "com doces e sem fragmentos NÃO evolui, e nenhum doce é gasto")
+	_checar(Progressao.fragmentos_faltando(m, j.inventario) == pede, "diz quantos fragmentos faltam")
+	_checar(Progressao.trocar_doces(j.inventario, "brasalim", 1) == por and j.inventario.quantidade("frag_brasalim") == por and j.inventario.quantidade("doce_universal") == 29, "1 doce vira %d fragmentos" % por)
+	_checar(not Progressao.checar_evolucao(m, j.inventario).pode, "alguns fragmentos ainda não bastam")
+	Progressao.trocar_doces(j.inventario, "brasarion", ceili((pede - por) / float(por)))
+	_checar(Progressao.evoluir(m, j.inventario) and j.inventario.quantidade("frag_brasalim") < pede, "com todos os fragmentos evolui e gasta os fragmentos")
 	var baixo := Mistico.criar("brasalim", 2, rng)
+	j.inventario.adicionar("frag_brasalim", 200)
+	_checar(not Progressao.checar_evolucao(baixo, j.inventario).pode, "fragmentos não pulam o nível")
+	_checar(Progressao.trocar_doces(j.inventario, "brasalim", 999) == (30 - 1 - ceili((pede - por) / float(por))) * por and j.inventario.quantidade("doce_universal") == 0, "não troca mais doces do que tem")
 	j.inventario.adicionar("doce_universal", 1)
-	_checar(not Progressao.checar_evolucao(baixo, j.inventario).pode, "o doce não pula o nível")
 	j.inventario.adicionar(Progressao.chave_fragmento("ramagal"), 100)
 	var r2 := Mistico.criar("ramagal", 30, rng)
 	_checar(Progressao.evoluir(r2, j.inventario) and j.inventario.quantidade("doce_universal") == 1, "com fragmentos, guarda o doce")
@@ -252,7 +259,7 @@ func _prints() -> void:
 	root.add_child(cena)
 	for i in 120:
 		await process_frame
-	cena._recompensa("doce_universal", "Doce Universal!", "Evolui qualquer criatura no lugar dos fragmentos.", Color("#c58cff"))
+	cena._recompensa("doce_universal", "Doce Universal!", "Vale 5 fragmentos da espécie que você escolher.", Color("#c58cff"))
 	await create_timer(0.9).timeout
 	_checar(cena.ultima_recompensa == "Doce Universal!", "aviso de recompensa aparece")
 	root.get_texture().get_image().save_png("res://prints/recompensa_doce.png")

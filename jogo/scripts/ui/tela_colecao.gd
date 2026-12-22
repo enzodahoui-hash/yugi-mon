@@ -374,10 +374,10 @@ func abrir_criatura(m: Mistico) -> void:
 	var cena: Control = load("res://scenes/criatura.tscn").instantiate()
 	cena.jogador = jogador
 	cena.indice = jogador.estabulo.find(m)
-	_abrir_sub(cena)
+	_abrir_sub(cena, Vector2(30, 58))  # em cima à esquerda: embaixo cobria os botões da ficha
 
 
-func _abrir_sub(cena: Control) -> void:
+func _abrir_sub(cena: Control, onde := Vector2(930, 666)) -> void:
 	if _sub:
 		_sub.queue_free()
 	_sub = cena
@@ -386,7 +386,7 @@ func _abrir_sub(cena: Control) -> void:
 		cena.queue_free()
 		_sub = null
 		atualizar())
-	voltar.position = Vector2(930, 666)
+	voltar.position = onde
 	cena.add_child(voltar)
 
 

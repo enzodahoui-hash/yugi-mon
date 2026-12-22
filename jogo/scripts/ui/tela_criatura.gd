@@ -30,6 +30,8 @@ var recursos_lbl: Label
 var linha_box: HBoxContainer
 var btn_fortalecer: Button
 var btn_evoluir: Button
+var btn_doces: Button  # trocar Doces Universais por fragmentos
+var tela_doces: TrocaDoce
 var _uid_ouvido := ""
 var evol_lbl: Label
 var btn_companheiro: Button
@@ -228,23 +230,40 @@ func _montar() -> void:
 	dir.add_child(btn_evoluir)
 	evol_lbl = Tema.label("", 14, SUAVE)
 	evol_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	evol_lbl.custom_minimum_size = Vector2(440, 0)
-	dir.add_child(evol_lbl)
+	evol_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	evol_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var linha_ev := HBoxContainer.new()
+	linha_ev.custom_minimum_size = Vector2(440, 0)
+	linha_ev.add_theme_constant_override("separation", 8)
+	linha_ev.add_child(evol_lbl)
+	btn_doces = Tema.botao("", abrir_doces)
+	btn_doces.custom_minimum_size = Vector2(0, 32)
+	btn_doces.add_theme_font_size_override("font_size", 13)
+	linha_ev.add_child(btn_doces)
+	dir.add_child(linha_ev)
 	btn_companheiro = Tema.botao("", func():
 		jogador.companheiro_uid = _atual().uid
 		msg_lbl.text = "%s agora caminha ao seu lado." % _atual().nome_exibido()
 		_atualizar())
-	btn_companheiro.custom_minimum_size = Vector2(0, 40)
-	dir.add_child(btn_companheiro)
+	# lado a lado: um embaixo do outro, a ficha passava do fim da tela
+	var par := HBoxContainer.new()
+	par.add_theme_constant_override("separation", 8)
+	dir.add_child(par)
 	btn_aprendizes = Tema.botao("", abrir_aprendizes)
-	btn_aprendizes.custom_minimum_size = Vector2(0, 40)
-	dir.add_child(btn_aprendizes)
+	for b in [btn_companheiro, btn_aprendizes]:
+		b.custom_minimum_size = Vector2(216, 40)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.clip_text = true
+		b.add_theme_font_size_override("font_size", 14)
+		par.add_child(b)
 	stats_lbl = Tema.label("", 13, SUAVE)
 	dir.add_child(stats_lbl)
-	msg_lbl = Tema.label("", 18, Tema.BOM, true)
-	msg_lbl.position = Vector2(140, 262)
-	msg_lbl.size = Vector2(1000, 30)
+	msg_lbl = Tema.label("", 16, Tema.BOM, true)
+	msg_lbl.position = Vector2(110, 234)
+	msg_lbl.size = Vector2(1060, 58)
 	msg_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	msg_lbl.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	msg_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # aviso comprido quebra a linha em vez de sair da tela
 	add_child(msg_lbl)
 
 	add_child(brilho)
@@ -329,7 +348,7 @@ func _atualizar() -> void:
 
 	for c in medidas_box.get_children():
 		c.queue_free()
-	for par in [["%.1f kg" % m.peso_kg, "peso"], ["%.2f m" % m.altura_m, "altura"], [m.raridade.capitalize(), "raridade"]]:
+	for par in [["%.1f kg" % m.peso_kg, "peso"], ["%.2f m" % m.altura_m, "altura"], [TelaBestiario.NOME_RARIDADE.get(m.raridade, m.raridade.capitalize()), "raridade"]]:
 		var v := VBoxContainer.new()
 		v.add_theme_constant_override("separation", -4)
 		v.add_child(Tema.label(par[0], 18, ESCURO))
@@ -419,11 +438,14 @@ func _atualizar() -> void:
 		btn_evoluir.text = "EVOLUIR  →  %s" % Dados.especies[ev.para].nome
 		btn_evoluir.disabled = not ev.pode
 		evol_lbl.text = ("Pronto para evoluir!  " if ev.pode else "") + _requisitos_evolucao(m)
+	var doces := jogador.inventario.quantidade("doce_universal")
+	btn_doces.visible = doces > 0 and Progressao.fragmentos_faltando(m, jogador.inventario) > 0
+	btn_doces.text = "Trocar Doces por ◆ (%d)" % doces
 	btn_companheiro.text = "✦ É o seu companheiro" if jogador.companheiro_uid == m.uid else "Tornar companheiro"
 	btn_companheiro.disabled = jogador.companheiro_uid == m.uid
 	var com := Aprendizes.com_quem(jogador, m.uid)
-	btn_aprendizes.text = ("Aprendizes ▸  (treinando com %s)" % Aprendizes.nome(Aprendizes.buscar(jogador, com))) if com != "" \
-		else ("Aprendizes ▸" if not jogador.aprendizes.is_empty() or Aprendizes.vaga_pendente(jogador) else "Aprendizes ▸  (a partir do nível %d)" % int(Aprendizes.dados().niveis_vaga[0]))
+	btn_aprendizes.text = ("Aprendizes ▸ (com %s)" % Aprendizes.nome(Aprendizes.buscar(jogador, com))) if com != "" \
+		else ("Aprendizes ▸" if not jogador.aprendizes.is_empty() or Aprendizes.vaga_pendente(jogador) else "Aprendizes ▸ (nível %d)" % int(Aprendizes.dados().niveis_vaga[0]))
 	var st2: Dictionary = m.estatisticas
 	stats_lbl.text = "Batalhas %d  ·  Vitórias %d  ·  Derrotas %d\nCapturado em %s  ·  %s" % [st2.batalhas, st2.vitorias, st2.derrotas, m.capturado_em.local, m.capturado_em.data.substr(0, 10)]
 	queue_redraw()
@@ -714,11 +736,7 @@ func _requisitos_evolucao(m: Mistico) -> String:
 		partes.append("Nível %d / %d %s" % [m.nivel, int(ev.nivel), _ok(m.nivel >= int(ev.nivel))])
 	if ev.has("fragmentos"):
 		var f := inv.quantidade(Progressao.chave_fragmento(m.especie_id))
-		var doces := inv.quantidade("doce_universal")
-		if f < int(ev.fragmentos) and doces > 0:
-			partes.append("Fragmentos %d / %d  ·  usa 1 Doce Universal (tem %d) ✓" % [f, int(ev.fragmentos), doces])
-		else:
-			partes.append("Fragmentos %d / %d %s" % [f, int(ev.fragmentos), _ok(f >= int(ev.fragmentos))])
+		partes.append("Fragmentos %d / %d %s" % [f, int(ev.fragmentos), _ok(f >= int(ev.fragmentos))])
 	return "   ·   ".join(partes)
 
 
@@ -742,6 +760,28 @@ func _fortalecer() -> void:
 		tw.tween_property(arte, "scale", Vector2(1.08, 1.08), 0.1)
 		tw.tween_property(arte, "scale", Vector2.ONE, 0.18)
 	_atualizar()
+
+
+## Doces Universais viram fragmentos desta espécie, na quantidade que o jogador escolher.
+func abrir_doces() -> void:
+	var m := _atual()
+	var t := TrocaDoce.new()
+	t.jogador = jogador
+	t.especie_id = m.especie_id
+	t.pede = int(Dados.especies[m.especie_id].get("evolucao", {}).get("fragmentos", 0))
+	t.trocou.connect(func(g):
+		msg_lbl.text = "+%d fragmentos de %s!" % [g, Dados.especies[Progressao.especie_base(m.especie_id)].nome]
+		_atualizar())
+	add_child(t)
+	tela_doces = t
+
+
+## O Esc do mundo fecha primeiro a janela dos doces, depois a ficha.
+func fechar_aba() -> bool:
+	if not is_instance_valid(tela_doces) or tela_doces.is_queued_for_deletion():
+		return false
+	tela_doces.fechar()
+	return true
 
 
 func _evoluir() -> void:

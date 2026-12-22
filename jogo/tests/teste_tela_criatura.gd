@@ -13,6 +13,31 @@ func _initialize() -> void:
 	cena.btn_evoluir.pressed.emit()
 	print("Depois de evoluir: ", m.nome, " nv ", m.nivel, " PM ", m.pm())
 	await _print("criatura_evoluiu")
+	# com doces e sem fragmentos não evolui: a ficha oferece a troca, e só a troca gasta os doces
+	var inv: Inventario = cena.jogador.inventario
+	var t: Mistico = Mistico.criar("faiscao", 36, RandomNumberGenerator.new())
+	cena.jogador.adicionar_mistico(t)
+	cena.indice = cena.jogador.estabulo.find(t)
+	inv.itens["frag_faisquim"] = 8
+	inv.itens["doce_universal"] = 20
+	cena._atualizar()
+	assert(cena.btn_evoluir.disabled and cena.btn_doces.visible, "sem os 75 fragmentos o botão fica apagado")
+	cena.btn_evoluir.pressed.emit()
+	assert(t.especie_id == "faiscao" and inv.quantidade("doce_universal") == 20, "não evoluiu nem gastou doce")
+	await create_timer(0.9).timeout
+	await _print("criatura_sem_fragmentos")
+	cena.btn_doces.pressed.emit()
+	await process_frame
+	assert(cena.tela_doces.qtd == 14, "sugere os 14 doces que fecham 75")
+	await _print("criatura_trocar_doces")
+	cena.tela_doces.botoes.trocar.pressed.emit()
+	await process_frame
+	assert(inv.quantidade("frag_faisquim") == 78 and inv.quantidade("doce_universal") == 6 and not cena.btn_evoluir.disabled)
+	cena.btn_evoluir.pressed.emit()
+	assert(t.especie_id == "trovascao" and inv.quantidade("frag_faisquim") == 3, "evoluiu gastando os 75 fragmentos")
+	await create_timer(4.0).timeout
+	assert(not cena.arte.sem_arte, "Trovascão aparece com a arte dele")
+	await _print("criatura_trovascao")
 	cena.indice = 3
 	cena._atualizar()
 	await _print("criatura_outra")

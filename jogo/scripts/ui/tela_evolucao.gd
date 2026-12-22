@@ -157,8 +157,8 @@ func _filtradas() -> Array:
 		if b != "" and not Dados.linha_de(id).any(func(x): return b in String(Dados.especies[x].nome).to_lower()):
 			continue
 		r.append(id)
-	# prontas com fragmentos, depois as que precisam de doce, depois as outras; em cada grupo, por nome
-	var peso := func(id): return 0 if _prontas.has(id) and _prontas[id].fragmentos > 0 else (1 if _prontas.has(id) else 2)
+	# as prontas primeiro; em cada grupo, por nome
+	var peso := func(id): return 0 if _prontas.has(id) else 1
 	var pares := r.map(func(id): return [peso.call(id), String(Dados.especies[id].nome), id])
 	pares.sort()
 	return pares.map(func(p): return p[2])
@@ -248,13 +248,12 @@ func _montar_lista() -> void:
 func _cartao_linha(id: String, r: Rect2) -> void:
 	var sel := id == base
 	var cor := Tema.cor_elemento(Dados.especies[id].elementos[0])
-	var pr: Dictionary = _prontas.get(id, {})
 	var b := Button.new()
 	b.position = r.position
 	b.size = r.size
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var borda := Tema.OURO if sel else (Tema.BOM.darkened(0.25) if not pr.is_empty() else cor.darkened(0.45))
+	var borda := Tema.OURO if sel else (Tema.BOM.darkened(0.25) if _prontas.has(id) else cor.darkened(0.45))
 	b.add_theme_stylebox_override("normal", Tema.caixa(cor.darkened(0.62 if sel else 0.78), 12, borda, 3 if sel else 2, 0))
 	b.add_theme_stylebox_override("hover", Tema.caixa(cor.darkened(0.6), 12, Tema.OURO, 2, 0))
 	b.add_theme_stylebox_override("pressed", Tema.caixa(cor.darkened(0.7), 12, Tema.OURO, 3, 0))
@@ -291,10 +290,9 @@ func _cartao_linha(id: String, r: Rect2) -> void:
 	var melhor := lista.filter(func(m): return m.uid == _melhor(id, "poder"))[0] as Mistico
 	_icone("coroa_iv", Vector2(122, 28), 18, b)
 	_txt("IV %d%%" % melhor.iv_porcento(), 13, Tema.OURO, Vector2(143, 28), b)
-	if not pr.is_empty():
-		var so_doce: bool = pr.fragmentos == 0
-		var s := _painel(Rect2(296, 20, 112, 30), Color("#c58cff") if so_doce else Tema.BOM, Color("#2c1d47") if so_doce else Color("#173a2a"), b)
-		_txt("Com doce" if so_doce else "PRONTA!", 14, Color("#d9a8ff") if so_doce else Tema.BOM, Vector2(0, 4), s, 112, true)
+	if _prontas.has(id):
+		var s := _painel(Rect2(296, 20, 112, 30), Tema.BOM, Color("#173a2a"), b)
+		_txt("PRONTA!", 14, Tema.BOM, Vector2(0, 4), s, 112, true)
 
 
 ## Fragmentos da próxima evolução da criatura mais adiantada que ainda evolui (0 = ninguém evolui mais).
@@ -331,8 +329,11 @@ func _montar_linha() -> void:
 		x += 92
 	var tem := jogador.inventario.quantidade(Progressao.chave_fragmento(base))
 	_txt("◆ %s fragmentos" % Rotina.milhar(tem), 18, Tema.OURO, Vector2(560, 10), p, 216, true)
-	_txt("PM perfeito: %s" % Rotina.milhar(Avaliacao.pm_perfeito(base)), 14, Tema.TEXTO_SUAVE, Vector2(560, 38), p, 216)
-	_txt("%d no seu estábulo" % lista.size(), 14, Tema.TEXTO_SUAVE, Vector2(560, 58), p, 216)
+	_txt("PM perfeito: %s" % Rotina.milhar(Avaliacao.pm_perfeito(base)), 14, Tema.TEXTO_SUAVE, Vector2(560, 35), p, 216)
+	_txt("%d no seu estábulo" % lista.size(), 14, Tema.TEXTO_SUAVE, Vector2(560, 53), p, 216)
+	# Doces Universais viram fragmentos desta espécie: só quando o jogador manda
+	if jogador.inventario.quantidade("doce_universal") > 0 and formas.size() > 1:
+		botoes["doces"] = _bt("Trocar Doces por ◆", abrir_doces, Vector2(588, 73), Vector2(160, 22), p, 12)
 	# comparar por
 	_txt("Melhor para:", 15, Tema.TEXTO, Vector2(16, 104), p)
 	var bx := 118.0
@@ -425,12 +426,12 @@ func _cartao_criatura(m: Mistico, i: int, r: Rect2, pai: Control) -> void:
 	if ev.para == "":
 		_txt("Forma final", 14, Tema.TEXTO_SUAVE, Vector2(608, 10), p, 150)
 	elif ev.pode:
-		var b := _bt("Evoluir%s" % (" com doce" if ev.usa_doce else ""), func(): pedir_evolucao(m), Vector2(608, 5), Vector2(150, 36), p, 14, true)
+		var b := _bt("Evoluir", func(): pedir_evolucao(m), Vector2(608, 5), Vector2(150, 36), p, 14, true)
 		b.tooltip_text = "PM %s → %s" % [Rotina.milhar(m.pm()), Rotina.milhar(Avaliacao.pm_se_evoluir(m))]
 		botoes["evoluir_" + m.uid] = b
 	else:
 		for k in ev.faltando.size():
-			_txt(("Falta " if k == 0 else "e ") + String(ev.faltando[k]), 12, Tema.TEXTO_SUAVE, Vector2(604, 4 + k * 17 + (9 if ev.faltando.size() == 1 else 0)), p, 158)
+			_txt(("Falta " if k == 0 else "e mais ") + String(ev.faltando[k]), 12, Tema.TEXTO_SUAVE, Vector2(604, 4 + k * 17 + (9 if ev.faltando.size() == 1 else 0)), p, 158)
 	botoes["ficha_" + m.uid] = _bt("Ver ficha", func(): ver_ficha.emit(m.uid), Vector2(608, 45), Vector2(150, 26), p, 12)
 
 
@@ -460,6 +461,21 @@ func _nova_aba(escuro := 0.8) -> Control:
 	aba.add_child(f)
 	add_child(aba)
 	return aba
+
+
+## Troca de Doces Universais por fragmentos da linha escolhida.
+func abrir_doces() -> void:
+	fechar_aba()
+	var t := TrocaDoce.new()
+	t.jogador = jogador
+	t.especie_id = base
+	t.pede = _fragmentos_pedidos(base, _linhas[base])
+	t.trocou.connect(func(_g):
+		_recontar()
+		atualizar()
+		mudou.emit())
+	aba = t
+	add_child(t)
 
 
 ## Há outra criatura na mesma forma com IV melhor? Então pergunta antes de gastar os fragmentos.

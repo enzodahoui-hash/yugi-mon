@@ -2,6 +2,9 @@
 
 Gere cada uma com fundo BRANCO e mande aqui. As de evolução: anexe a imagem da forma anterior.
 
+**Desde 22/12 as 5 já têm desenho no jogo** (antes apareciam em sombra com um "?"): `ferramentas/gerar_formas_finais.py`
+monta cada uma a partir da arte da forma anterior. Os pedidos abaixo continuam valendo se quiser trocar por uma arte pintada.
+
 ## Voltaguaçu (Elétrico/Água)
 
 ```

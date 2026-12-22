@@ -319,5 +319,5 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 	if b.rng.randf() < float(Dados.progressao.get("doce_universal_chance", 0.15)):
 		j.inventario.adicionar("doce_universal", 1)
 		resumo["doce"] = true
-		resumo.texto.append("+1 Doce Universal! Evolui qualquer criatura no lugar dos fragmentos.")
+		resumo.texto.append("+1 Doce Universal! Vale %d fragmentos da espécie que você escolher." % Progressao.fragmentos_por_doce())
 	return resumo

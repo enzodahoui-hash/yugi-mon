@@ -1,6 +1,8 @@
 {
   "_comentario": "Progressão do mago e dos Místicos (GDD 2, 4.1, 4.2, 9.1).",
   "doce_universal_chance": 0.15,
+  "_doce_universal": "O Doce Universal não evolui ninguém sozinho: cada um é trocado por 'doce_universal_fragmentos' fragmentos da espécie que o jogador escolher.",
+  "doce_universal_fragmentos": 5,
   "mistico": {
     "nivel_max": 50,
     "xp_base": 30, "xp_expoente": 1.6,

@@ -142,12 +142,11 @@ static func aviso_nova(j: Jogador, m: Mistico) -> Array:
 
 # ---------------------------------------------------------------- quem já pode evoluir
 
-## Linhas com alguém pronto: {espécie inicial: {"fragmentos": n, "doce": n}}. "fragmentos": evolui já com os
-## fragmentos; "doce": tem o nível, mas gastaria um Doce Universal. Feita para estábulos enormes.
+## Linhas com alguém pronto (tem o nível e todos os fragmentos): {espécie inicial: quantas criaturas}.
+## Feita para estábulos enormes.
 static func prontas(j: Jogador) -> Dictionary:
 	var r := {}
 	var por_especie := {}  # espécie -> [nível pedido, tem fragmentos?, base]
-	var doce := j.inventario.quantidade("doce_universal") > 0
 	for m in j.estabulo:
 		var id: String = m.especie_id
 		if not por_especie.has(id):
@@ -155,14 +154,12 @@ static func prontas(j: Jogador) -> Dictionary:
 			por_especie[id] = [int(ev.get("nivel", 0)), j.inventario.quantidade(Progressao.chave_fragmento(id)) >= int(ev.get("fragmentos", 0)),
 				Progressao.especie_base(id)] if ev is Dictionary else null
 		var q = por_especie[id]
-		if q == null or m.nivel < q[0] or not (q[1] or doce):
+		if q == null or m.nivel < q[0] or not q[1]:
 			continue
-		if not r.has(q[2]):
-			r[q[2]] = {"fragmentos": 0, "doce": 0}
-		r[q[2]]["fragmentos" if q[1] else "doce"] += 1
+		r[q[2]] = int(r.get(q[2], 0)) + 1
 	return r
 
 
-## Quantas espécies já evoluem só com os fragmentos (o número no botão Criaturas).
+## Quantas espécies já podem evoluir (o número no botão Criaturas).
 static func total_prontas(j: Jogador) -> int:
-	return prontas(j).values().filter(func(x): return x.fragmentos > 0).size()
+	return prontas(j).size()

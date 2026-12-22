@@ -47,7 +47,7 @@
       "nome": "Doce Universal",
       "raridade": "épica",
       "uso": "evolucao",
-      "texto": "Evolui qualquer criatura no lugar dos fragmentos (o nível ainda é pedido). 15% de chance a cada batalha lutada."
+      "texto": "Vira 5 fragmentos da espécie que você escolher (na ficha da criatura ou em Criaturas ▸ Evolução). 15% de chance a cada batalha lutada."
     },
     "pedra_universal": {
       "nome": "Pedra Universal",

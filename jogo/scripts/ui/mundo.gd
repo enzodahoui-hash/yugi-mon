@@ -2252,7 +2252,7 @@ func _encontro(forcar_especie := "") -> void:
 	for t in res.texto + extras:
 		_toast(t, Tema.BOM)
 	if res.get("doce", false):
-		_recompensa("doce_universal", "Doce Universal!", "Evolui qualquer criatura no lugar dos fragmentos.", Color("#c58cff"))
+		_recompensa("doce_universal", "Doce Universal!", "Vale %d fragmentos da espécie que você escolher." % Progressao.fragmentos_por_doce(), Color("#c58cff"))
 	for idm in res.missoes_prontas:
 		_toast("Missão pronta: %s. Fale com %s!" % [Missoes.def(idm).titulo, Missoes.nome_giver(idm)], Tema.BOM)
 	if b.estado == Batalha.Estado.DERROTA:
