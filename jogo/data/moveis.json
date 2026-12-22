@@ -51,6 +51,8 @@
   "gelo": "Gelo Eterno",
   "mares": "Sete Mares",
   "inverno": "Inverno Estrelado",
+  "rustico": "Rústico",
+  "real": "Real",
   "bosque": "Bosque Vivo",
   "brejo": "Brejo Encantado",
   "rocha": "Coração da Rocha"
@@ -577,6 +579,7 @@
    "categoria": "luzes",
    "preco": 450,
    "w": 2,
+   "acao": "lareira",
    "luz": "#ffb060",
    "conjunto": "cabana"
   },
@@ -586,6 +589,7 @@
    "categoria": "luzes",
    "preco": 3200,
    "w": 2,
+   "acao": "lareira",
    "luz": "#b090ff",
    "conjunto": "arcano"
   },
@@ -752,6 +756,7 @@
    "categoria": "decoracao",
    "preco": 1600,
    "w": 2,
+   "acao": "telescopio",
    "conjunto": "estelar"
   },
   "esfera_armilar": {
@@ -1030,6 +1035,288 @@
    "w": 2,
    "bonus": "",
    "bonus_texto": "Enfeite raro (também vem de raids 5★). Sem bônus."
+  },
+  "aquario_vivo": {
+   "nome": "Aquário Vivo",
+   "sprite": "obj_int_casa_aquario_vivo",
+   "categoria": "companheiro",
+   "preco": 6500,
+   "w": 2,
+   "acao": "aquario",
+   "elemento": "agua",
+   "luz": "#80f0e0"
+  },
+  "poleiro_vivo": {
+   "nome": "Poleiro Vivo",
+   "sprite": "obj_int_casa_poleiro",
+   "categoria": "companheiro",
+   "preco": 3800,
+   "w": 1,
+   "acao": "poleiro",
+   "elemento": "vento"
+  },
+  "lareira_pedra": {
+   "nome": "Lareira de pedra",
+   "sprite": "obj_int_casa_lareira",
+   "categoria": "luzes",
+   "preco": 4200,
+   "w": 2,
+   "acao": "lareira",
+   "luz": "#ffb060"
+  },
+  "piano_encantado": {
+   "nome": "Piano Encantado",
+   "sprite": "obj_int_casa_piano_encantado",
+   "categoria": "decoracao",
+   "preco": 9000,
+   "w": 2,
+   "acao": "piano"
+  },
+  "caixa_musica": {
+   "nome": "Caixa de Música",
+   "sprite": "obj_int_casa_caixa_musica",
+   "categoria": "decoracao",
+   "preco": 3400,
+   "w": 1,
+   "acao": "caixa_musica"
+  },
+  "banheira": {
+   "nome": "Banheira de espuma",
+   "sprite": "obj_int_casa_banheira",
+   "categoria": "decoracao",
+   "preco": 5200,
+   "w": 2,
+   "acao": "banho"
+  },
+  "parede_trofeus": {
+   "nome": "Parede de Troféus",
+   "sprite": "obj_int_casa_parede_trofeus",
+   "categoria": "decoracao",
+   "preco": 4800,
+   "w": 2,
+   "acao": "parede_trofeus"
+  },
+  "estante_espiritos": {
+   "nome": "Estante dos Espíritos",
+   "sprite": "obj_int_casa_estante_espiritos",
+   "categoria": "estantes",
+   "preco": 7000,
+   "w": 2,
+   "acao": "estante_espiritos"
+  },
+  "mesa_duelo": {
+   "nome": "Mesa de Duelo",
+   "sprite": "obj_int_casa_mesa_duelo",
+   "categoria": "mesas",
+   "preco": 8000,
+   "w": 2,
+   "acao": "duelo_mesa"
+  },
+  "mesa_alquimia": {
+   "nome": "Mesa de alquimia",
+   "sprite": "obj_int_casa_mesa_alquimia",
+   "categoria": "cozinha",
+   "preco": 3600,
+   "w": 2,
+   "acao": "alquimia"
+  },
+  "espelho_magico": {
+   "nome": "Espelho Mágico",
+   "sprite": "obj_int_casa_espelho_magico",
+   "categoria": "decoracao",
+   "preco": 3000,
+   "w": 1,
+   "acao": "espelho"
+  },
+  "relogio_arcano": {
+   "nome": "Relógio Arcano",
+   "sprite": "obj_int_casa_relogio_arcano",
+   "categoria": "decoracao",
+   "preco": 5600,
+   "w": 1,
+   "acao": "agenda"
+  },
+  "tapete_voador": {
+   "nome": "Tapete Voador",
+   "sprite": "obj_int_casa_tapete_voador",
+   "categoria": "luxo",
+   "preco": 25000,
+   "w": 3,
+   "acao": "tapete_voador",
+   "bonus_texto": "Voa da sua casa para qualquer reino já aberto."
+  },
+  "bau_grande": {
+   "nome": "Baú de Viagem",
+   "sprite": "obj_int_casa_bau_grande",
+   "categoria": "baus",
+   "preco": 3000,
+   "w": 2,
+   "bau": 150,
+   "acao": "bau"
+  },
+  "luneta": {
+   "nome": "Luneta de latão",
+   "sprite": "obj_int_vento_telescopio",
+   "categoria": "decoracao",
+   "preco": 3000,
+   "w": 2,
+   "acao": "telescopio"
+  },
+  "rustico_cama": {
+   "nome": "Cama rústica",
+   "sprite": "obj_int_moveis2_rustico_cama",
+   "categoria": "camas",
+   "preco": 900,
+   "w": 2,
+   "acao": "cama",
+   "conjunto": "rustico"
+  },
+  "rustico_mesa": {
+   "nome": "Mesa rústica",
+   "sprite": "obj_int_moveis2_rustico_mesa",
+   "categoria": "mesas",
+   "preco": 520,
+   "w": 2,
+   "acao": "diario",
+   "conjunto": "rustico"
+  },
+  "rustico_cadeira": {
+   "nome": "Cadeira rústica",
+   "sprite": "obj_int_moveis2_rustico_cadeira",
+   "categoria": "mesas",
+   "preco": 180,
+   "w": 1,
+   "conjunto": "rustico"
+  },
+  "rustico_sofa": {
+   "nome": "Sofá xadrez",
+   "sprite": "obj_int_moveis2_rustico_sofa",
+   "categoria": "mesas",
+   "preco": 850,
+   "w": 2,
+   "conjunto": "rustico"
+  },
+  "rustico_estante": {
+   "nome": "Estante rústica",
+   "sprite": "obj_int_moveis2_rustico_estante",
+   "categoria": "estantes",
+   "preco": 700,
+   "w": 2,
+   "acao": "livros",
+   "conjunto": "rustico"
+  },
+  "rustico_armario": {
+   "nome": "Armário rústico",
+   "sprite": "obj_int_moveis2_rustico_armario",
+   "categoria": "decoracao",
+   "preco": 950,
+   "w": 2,
+   "acao": "guarda_roupa",
+   "conjunto": "rustico"
+  },
+  "rustico_relogio": {
+   "nome": "Relógio rústico",
+   "sprite": "obj_int_moveis2_rustico_decoracao",
+   "categoria": "decoracao",
+   "preco": 600,
+   "w": 1,
+   "conjunto": "rustico"
+  },
+  "rustico_luminaria": {
+   "nome": "Luminária rústica",
+   "sprite": "obj_int_moveis2_rustico_luminaria",
+   "categoria": "luzes",
+   "preco": 380,
+   "w": 1,
+   "luz": "#ffdf9a",
+   "conjunto": "rustico"
+  },
+  "rustico_tapete": {
+   "nome": "Tapete xadrez",
+   "sprite": "obj_int_moveis2_rustico_tapete",
+   "categoria": "decoracao",
+   "preco": 420,
+   "w": 3,
+   "chao": true,
+   "conjunto": "rustico"
+  },
+  "real_cama": {
+   "nome": "Cama do Rei",
+   "sprite": "obj_int_moveis2_real_cama",
+   "categoria": "camas",
+   "preco": 9500,
+   "w": 2,
+   "acao": "cama",
+   "conjunto": "real"
+  },
+  "real_mesa": {
+   "nome": "Mesa real",
+   "sprite": "obj_int_moveis2_real_mesa",
+   "categoria": "mesas",
+   "preco": 5200,
+   "w": 2,
+   "acao": "diario",
+   "conjunto": "real"
+  },
+  "real_cadeira": {
+   "nome": "Cadeira real",
+   "sprite": "obj_int_moveis2_real_cadeira",
+   "categoria": "mesas",
+   "preco": 2600,
+   "w": 1,
+   "conjunto": "real"
+  },
+  "real_sofa": {
+   "nome": "Sofá de veludo",
+   "sprite": "obj_int_moveis2_real_sofa",
+   "categoria": "mesas",
+   "preco": 6000,
+   "w": 2,
+   "conjunto": "real"
+  },
+  "real_estante": {
+   "nome": "Estante real",
+   "sprite": "obj_int_moveis2_real_estante",
+   "categoria": "estantes",
+   "preco": 5400,
+   "w": 2,
+   "acao": "livros",
+   "conjunto": "real"
+  },
+  "real_armario": {
+   "nome": "Armário real",
+   "sprite": "obj_int_moveis2_real_armario",
+   "categoria": "decoracao",
+   "preco": 6400,
+   "w": 2,
+   "acao": "guarda_roupa",
+   "conjunto": "real"
+  },
+  "real_relogio": {
+   "nome": "Relógio real",
+   "sprite": "obj_int_moveis2_real_decoracao",
+   "categoria": "decoracao",
+   "preco": 4600,
+   "w": 1,
+   "conjunto": "real"
+  },
+  "real_luminaria": {
+   "nome": "Luminária de rubi",
+   "sprite": "obj_int_moveis2_real_luminaria",
+   "categoria": "luzes",
+   "preco": 3200,
+   "w": 1,
+   "luz": "#ff9a70",
+   "conjunto": "real"
+  },
+  "real_tapete": {
+   "nome": "Tapete real",
+   "sprite": "obj_int_moveis2_real_tapete",
+   "categoria": "decoracao",
+   "preco": 4000,
+   "w": 3,
+   "chao": true,
+   "conjunto": "real"
   },
   "inverno_arvorezinha": {
    "nome": "Arvorezinha enfeitada",

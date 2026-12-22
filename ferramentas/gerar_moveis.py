@@ -96,8 +96,8 @@ M = {
     "vaso_coral": ("agua_vaso_coral", "Vaso de coral", "plantas", 260, {"conjunto": "mares", "elemento": "agua"}),
     "escola_planta": ("escola_1_planta", "Planta da Academia", "plantas", 100, {}),
     # luzes e lareiras
-    "lareira_pequena": ("casa_lareira_pequena", "Lareira pequena", "luzes", 450, {"luz": "#ffb060", "conjunto": "cabana"}),
-    "lareira_runas": ("casa_lareira_runas", "Lareira de runas", "luzes", 3200, {"luz": "#b090ff", "conjunto": "arcano"}),
+    "lareira_pequena": ("casa_lareira_pequena", "Lareira pequena", "luzes", 450, {"acao": "lareira", "luz": "#ffb060", "conjunto": "cabana"}),
+    "lareira_runas": ("casa_lareira_runas", "Lareira de runas", "luzes", 3200, {"acao": "lareira", "luz": "#b090ff", "conjunto": "arcano"}),
     "lampada_cristal": ("arcana_lampada_cristal", "Lâmpada de cristal", "luzes", 600, {"luz": "#a0d8ff", "conjunto": "biblioteca"}),
     "candelabro": ("moveis_candelabro", "Candelabro", "luzes", 350, {"luz": "#ffd080"}),
     "abajur_cogumelo": ("floresta_abajur_cogumelo", "Abajur de cogumelo", "luzes", 280, {"luz": "#c0ff90", "conjunto": "bosque", "elemento": "floresta"}),
@@ -116,7 +116,7 @@ M = {
     "vitrine_cristal": ("casa_vitrine_cristal", "Vitrine de cristal", "decoracao", 1800, {"acao": "vitrine", "conjunto": "arcano"}),
     "vitrine_redoma": ("casa_vitrine_redoma", "Vitrine com redoma", "decoracao", 2200, {"acao": "vitrine", "conjunto": "arcano"}),
     "globo": ("casa_globo", "Globo dos reinos", "decoracao", 700, {"conjunto": "estelar"}),
-    "telescopio": ("casa_telescopio", "Telescópio", "decoracao", 1600, {"conjunto": "estelar"}),
+    "telescopio": ("casa_telescopio", "Telescópio", "decoracao", 1600, {"acao": "telescopio", "conjunto": "estelar"}),
     "esfera_armilar": ("observatorio_esfera_armilar", "Esfera armilar", "decoracao", 1900, {"conjunto": "estelar"}),
     "estatua_dragao": ("fogo_estatua_dragao", "Estátua de dragão", "decoracao", 2600, {"conjunto": "fornalha", "elemento": "fogo"}),
     "estatua_coruja": ("floresta_estatua_coruja", "Estátua de coruja", "decoracao", 900, {"conjunto": "bosque", "elemento": "floresta"}),
@@ -157,6 +157,42 @@ M = {
                            "bonus_texto": "Mostra 1 espécie rara do dia e onde rastreá-la."}),
     "ovo_dragao": ("museu_ovo_lendario", "Ovo de Dragão", "luxo", 40000, {"bonus": "",
                    "bonus_texto": "Enfeite raro (também vem de raids 5★). Sem bônus."}),
+    # móveis com função (Fase O, seção 4; ações em ui/moveis_ui.gd)
+    "aquario_vivo": ("casa_aquario_vivo", "Aquário Vivo", "companheiro", 6500, {"acao": "aquario", "elemento": "agua", "luz": "#80f0e0"}),
+    "poleiro_vivo": ("casa_poleiro", "Poleiro Vivo", "companheiro", 3800, {"acao": "poleiro", "elemento": "vento"}),
+    "lareira_pedra": ("casa_lareira", "Lareira de pedra", "luzes", 4200, {"acao": "lareira", "luz": "#ffb060"}),
+    "piano_encantado": ("casa_piano_encantado", "Piano Encantado", "decoracao", 9000, {"acao": "piano"}),
+    "caixa_musica": ("casa_caixa_musica", "Caixa de Música", "decoracao", 3400, {"acao": "caixa_musica"}),
+    "banheira": ("casa_banheira", "Banheira de espuma", "decoracao", 5200, {"acao": "banho"}),
+    "parede_trofeus": ("casa_parede_trofeus", "Parede de Troféus", "decoracao", 4800, {"acao": "parede_trofeus"}),
+    "estante_espiritos": ("casa_estante_espiritos", "Estante dos Espíritos", "estantes", 7000, {"acao": "estante_espiritos"}),
+    "mesa_duelo": ("casa_mesa_duelo", "Mesa de Duelo", "mesas", 8000, {"acao": "duelo_mesa"}),
+    "mesa_alquimia": ("casa_mesa_alquimia", "Mesa de alquimia", "cozinha", 3600, {"acao": "alquimia"}),
+    "espelho_magico": ("casa_espelho_magico", "Espelho Mágico", "decoracao", 3000, {"acao": "espelho"}),
+    "relogio_arcano": ("casa_relogio_arcano", "Relógio Arcano", "decoracao", 5600, {"acao": "agenda"}),
+    "tapete_voador": ("casa_tapete_voador", "Tapete Voador", "luxo", 25000, {"acao": "tapete_voador", "bonus_texto": "Voa da sua casa para qualquer reino já aberto."}),
+    "bau_grande": ("casa_bau_grande", "Baú de Viagem", "baus", 3000, {"bau": 150, "acao": "bau"}),
+    "luneta": ("vento_telescopio", "Luneta de latão", "decoracao", 3000, {"acao": "telescopio"}),
+    # conjunto Rústico
+    "rustico_cama": ("moveis2_rustico_cama", "Cama rústica", "camas", 900, {"acao": "cama", "conjunto": "rustico"}),
+    "rustico_mesa": ("moveis2_rustico_mesa", "Mesa rústica", "mesas", 520, {"acao": "diario", "conjunto": "rustico"}),
+    "rustico_cadeira": ("moveis2_rustico_cadeira", "Cadeira rústica", "mesas", 180, {"conjunto": "rustico"}),
+    "rustico_sofa": ("moveis2_rustico_sofa", "Sofá xadrez", "mesas", 850, {"conjunto": "rustico"}),
+    "rustico_estante": ("moveis2_rustico_estante", "Estante rústica", "estantes", 700, {"acao": "livros", "conjunto": "rustico"}),
+    "rustico_armario": ("moveis2_rustico_armario", "Armário rústico", "decoracao", 950, {"acao": "guarda_roupa", "conjunto": "rustico"}),
+    "rustico_relogio": ("moveis2_rustico_decoracao", "Relógio rústico", "decoracao", 600, {"conjunto": "rustico"}),
+    "rustico_luminaria": ("moveis2_rustico_luminaria", "Luminária rústica", "luzes", 380, {"luz": "#ffdf9a", "conjunto": "rustico"}),
+    "rustico_tapete": ("moveis2_rustico_tapete", "Tapete xadrez", "decoracao", 420, {"chao": True, "conjunto": "rustico"}),
+    # conjunto Real
+    "real_cama": ("moveis2_real_cama", "Cama do Rei", "camas", 9500, {"acao": "cama", "conjunto": "real"}),
+    "real_mesa": ("moveis2_real_mesa", "Mesa real", "mesas", 5200, {"acao": "diario", "conjunto": "real"}),
+    "real_cadeira": ("moveis2_real_cadeira", "Cadeira real", "mesas", 2600, {"conjunto": "real"}),
+    "real_sofa": ("moveis2_real_sofa", "Sofá de veludo", "mesas", 6000, {"conjunto": "real"}),
+    "real_estante": ("moveis2_real_estante", "Estante real", "estantes", 5400, {"acao": "livros", "conjunto": "real"}),
+    "real_armario": ("moveis2_real_armario", "Armário real", "decoracao", 6400, {"acao": "guarda_roupa", "conjunto": "real"}),
+    "real_relogio": ("moveis2_real_decoracao", "Relógio real", "decoracao", 4600, {"conjunto": "real"}),
+    "real_luminaria": ("moveis2_real_luminaria", "Luminária de rubi", "luzes", 3200, {"luz": "#ff9a70", "conjunto": "real"}),
+    "real_tapete": ("moveis2_real_tapete", "Tapete real", "decoracao", 4000, {"chao": True, "conjunto": "real"}),
     # Festa do Inverno Estrelado: só se troca por Fichas da Festa (data/eventos.json); o preço é o da venda (metade)
     "inverno_arvorezinha": ("inverno_arvorezinha", "Arvorezinha enfeitada", "decoracao", 1600, {"conjunto": "inverno", "festa": "inverno", "luz": "#ffd98a", "elemento": "neve"}),
     "inverno_globo": ("inverno_globo", "Globo de neve", "decoracao", 1400, {"conjunto": "inverno", "festa": "inverno", "elemento": "neve"}),
@@ -175,7 +211,7 @@ M = {
 
 CONJUNTOS = {"cabana": "Aconchego da Cabana", "arcano": "Arcano Clássico", "biblioteca": "Biblioteca Arcana",
              "estelar": "Gabinete Estelar", "fornalha": "Fornalha", "gelo": "Gelo Eterno", "mares": "Sete Mares",
-             "inverno": "Inverno Estrelado", "bosque": "Bosque Vivo", "brejo": "Brejo Encantado", "rocha": "Coração da Rocha"}
+             "inverno": "Inverno Estrelado", "rustico": "Rústico", "real": "Real", "bosque": "Bosque Vivo", "brejo": "Brejo Encantado", "rocha": "Coração da Rocha"}
 
 
 def largura(sprite):

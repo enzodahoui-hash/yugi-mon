@@ -166,7 +166,11 @@ static func aplicar_moveis(j: Jogador, m: Mapa) -> void:
 const DICAS := {"cama": "[E] Dormir (cura e salva)", "bau": "[E] Abrir o armazém", "diario": "[E] Ler o diário",
 	"estabulo": "[E] Ninho do Estábulo (trocar o time)", "livros": "[E] Ler", "alquimia": "[E] Bancada de alquimia",
 	"horta": "[E] Colher", "trofeus": "[E] Ver troféus", "vitrine": "[E] Ver a vitrine", "guarda_roupa": "[E] Guarda-roupa",
-	"cartas": "[E] Ver suas cartas", "cozinha": "[E] Cozinhar", "forja": "[E] Usar a bigorna"}
+	"cartas": "[E] Ver suas cartas", "cozinha": "[E] Cozinhar", "forja": "[E] Usar a bigorna",
+	"lareira": "[E] Descansar perto do fogo (+5% XP por 1 h)", "banho": "[E] Banho de espuma para o time", "caixa_musica": "[E] Dar corda na caixinha",
+	"piano": "[E] Tocar (trocar a música da casa)", "aquario": "[E] Olhar dentro do aquário", "poleiro": "[E] Chamar quem está no poleiro",
+	"parede_trofeus": "[E] Ver medalhas e conquistas", "estante_espiritos": "[E] Ver seus espíritos", "telescopio": "[E] Ver a Semana dos Reinos",
+	"tapete_voador": "[E] Voar para outro reino", "espelho": "[E] Mudar a aparência", "duelo_mesa": "[E] Desafio do dia", "agenda": "[E] Ver o que está pronto hoje"}
 
 
 static func dica_movel(d: Dictionary) -> String:

@@ -366,7 +366,7 @@ func processar(dt: float) -> void:
 			Som.base(Som.existente("festa_inverno"))
 		elif _tocando and d > RAIO_MUSICA + 4.0:
 			_tocando = false
-			Som.base(Som.musica_do_mapa(m.mapa.id, Som.eh_noite()))
+			Som.base(m.musica_daqui())
 
 
 ## Confere as missões da festa (chamado junto com os Desafios do Dia).

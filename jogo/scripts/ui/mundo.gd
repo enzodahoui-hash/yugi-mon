@@ -162,6 +162,13 @@ func _ready() -> void:
 
 # ================================================================ mapas
 
+## A música do lugar; em casa, a que o Piano Encantado escolheu.
+func musica_daqui() -> String:
+	if Casa.eh_casa(mapa.id) and MoveisVivos.musica(jogador) != "":
+		return Som.existente(MoveisVivos.musica(jogador))
+	return Som.musica_do_mapa(mapa.id, Som.eh_noite())
+
+
 func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 	_comp_vis = Vector2.INF
 	var na_troca := mapa != null
@@ -204,7 +211,7 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 	_montar_minimapa()
 	_revelar()
 	_checar_zona()
-	Som.base(Som.musica_do_mapa(mapa.id, Som.eh_noite()))
+	Som.base(musica_daqui())
 	_atualizar_fendas()
 	minimapa.get_parent().visible = mapa.exterior and Config.minimapa()
 	_atualizar_camera()
@@ -1742,7 +1749,7 @@ func _atualizar_dica() -> void:
 	var txt := _texto_dica(pos + direcao)
 	var porta_f := mapa.porta_em(pos + direcao)
 	if not porta_f.is_empty():
-		txt = "Entrar: %s" % String(porta_f.get("nome", porta_f.get("rotulo", ""))) if porta_f.has("nome") or porta_f.has("rotulo") else "Entrar"
+		txt = "Entrar: %s" % String(porta_f.get("nome", porta_f.get("rotulo", ""))) if porta_f.has("nome") or porta_f.has("rotulo") else ("Sair" if Casa.eh_casa(mapa.id) and not Casa.eh_casa(String(porta_f.get("mapa", ""))) else "Entrar")
 	if minerando != Vector2i(-1, -1):
 		txt = ""
 	dica.text = txt
@@ -3960,7 +3967,7 @@ func _destinos_viagem() -> Array:
 	return r
 
 
-func abrir_viagem() -> void:
+func abrir_viagem(tapete := false) -> void:
 	if bloqueado:
 		return
 	var raiz := Control.new()
@@ -3970,21 +3977,22 @@ func abrir_viagem() -> void:
 	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	raiz.add_child(fundo)
 	var p := PanelContainer.new()
-	p.position = Vector2(34, 22)
-	p.size = Vector2(1212, 636)
+	p.position = Vector2(14, 14)  # 4 cartões de 293 px: a janela ocupa a largura toda sem passar da borda
+	p.size = Vector2(1252, 636)
 	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 18, Tema.OURO, 2, 18))
 	raiz.add_child(p)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	p.add_child(v)
-	v.add_child(Tema.label("Portão dos Reinos", 30, Tema.OURO, true))
-	v.add_child(Tema.label("As runas se acendem. Escolha para onde viajar. Os reinos abrem conforme você sobe de nível na sua campanha.", 15, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.label("Tapete Voador" if tapete else "Portão dos Reinos", 30, Tema.OURO, true))
+	v.add_child(Tema.label(("O tapete se desenrola e flutua." if tapete else "As runas se acendem.") + " Escolha para onde viajar. Os reinos abrem conforme você sobe de nível na sua campanha.", 15, Tema.TEXTO_SUAVE))
 	var grade := GridContainer.new()
 	grade.columns = 4
 	grade.add_theme_constant_override("h_separation", 12)
 	grade.add_theme_constant_override("v_separation", 12)
 	v.add_child(grade)
 	for d in _destinos_viagem():
+		d["tapete"] = tapete
 		grade.add_child(_cartao_destino(d, raiz))
 	_abrir_modal(raiz)
 
@@ -3993,13 +4001,13 @@ func _cartao_destino(d: Dictionary, raiz: Control) -> Control:
 	var aqui: bool = mapa.id == d.id
 	var cor: Color = Tema.cor_elemento(d.tema) if d.tema != "" else Tema.OURO
 	var cartao := PanelContainer.new()
-	cartao.custom_minimum_size = Vector2(285, 262)
+	cartao.custom_minimum_size = Vector2(285, 240)
 	cartao.add_theme_stylebox_override("panel", Tema.caixa(Color(0.08, 0.06, 0.16), 12, cor if d.aberto else Color(0.3, 0.28, 0.4), 2, 8))
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 4)
 	cartao.add_child(v)
 	var img := TextureRect.new()
-	img.custom_minimum_size = Vector2(269, 151)
+	img.custom_minimum_size = Vector2(269, 134)
 	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	img.texture = _imagem_reino(d.tema)
@@ -4062,6 +4070,8 @@ func _viajar(d: Dictionary) -> void:
 	var sub := Tema.label(d.sub, 20, Tema.TEXTO)
 	sub.position = Vector2(64, 630)
 	tela.add_child(sub)
+	if d.get("tapete", false):
+		_voo_do_tapete(tela)
 	var tw := create_tween()
 	tw.tween_property(tela, "modulate:a", 1.0, 0.6)
 	tw.parallel().tween_property(img, "scale", Vector2(1.06, 1.06), 3.4).from(Vector2.ONE)
@@ -4076,6 +4086,33 @@ func _viajar(d: Dictionary) -> void:
 		camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		bloqueado = false
 		_atualizar_hud())
+
+
+## O mago atravessa a vista do reino em cima do Tapete Voador.
+func _voo_do_tapete(tela: Control) -> void:
+	var voo := Control.new()
+	voo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	voo.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	voo.position = Vector2(-260, 330)
+	tela.add_child(voo)
+	var tapete: Texture2D = load(ARTE + "obj_int_casa_tapete_voador.png")
+	var folha := Pele.textura(ARTE + jogador.sprite_mapa() + ".png", jogador.tom_pele)
+	var q := Vector2(folha.get_width() / 3.0, folha.get_height() / 4.0)
+	var ini := Time.get_ticks_msec()
+	voo.draw.connect(func():
+		var t := (Time.get_ticks_msec() - ini) / 1000.0
+		var o := Vector2(0, sin(t * 3.1) * 14.0)
+		for k in 9:  # rastro de brilho
+			var f := fposmod(t * 0.9 + k * 0.111, 1.0)
+			voo.draw_circle(o + Vector2(-60 - 190 * f, 20 + sin(k * 2.3 + t * 4.0) * 16.0), 5.0 * (1.0 - f) + 1.0, Color(1, 0.88, 0.5, 1.0 - f))
+		var tam := Vector2(tapete.get_size()) * 5.0
+		voo.draw_texture_rect(tapete, Rect2(o - tam / 2.0, tam), false)
+		var tm := q * (5.0 * 24.0 / q.x)
+		voo.draw_texture_rect_region(folha, Rect2(o + Vector2(-tm.x / 2.0, -tm.y + 6), tm), Rect2(Vector2(0, q.y * 2), q)))
+	var tw := voo.create_tween().set_parallel()
+	tw.tween_property(voo, "position:x", 1540.0, 3.3)
+	tw.tween_property(voo, "position:y", 210.0, 3.3).set_trans(Tween.TRANS_SINE)
+	tw.tween_method(func(_x): voo.queue_redraw(), 0.0, 1.0, 3.3)
 
 
 func _painel_texto(titulo: String, linhas: Array) -> Control:
@@ -4273,6 +4310,8 @@ func _desenhar_mundo() -> void:
 					c.draw_texture_rect(o.tex, Rect2(o.rect.position - camera + Vector2(o.rect.size.x, 0), Vector2(-o.rect.size.x, o.rect.size.y)), false)
 				else:
 					c.draw_texture_rect(o.tex, Rect2(o.rect.position - camera, o.rect.size), false)
+				if o.tipo == "m" and casa_ui and Casa.eh_casa(mapa.id):
+					casa_ui.moveis.sobre(c, o)
 	if casa_ui:
 		casa_ui.desenhar(c)
 	# grama alta por cima dos pés do jogador
@@ -4902,7 +4941,15 @@ func _atualizar_efeitos_hud() -> void:
 		h.add_child(Tema.label("%d:%02d" % [int(s) / 60, int(s) % 60], 15, Color("#d6b8ff") if id == "vela_laco" else Color("#9fffb8")))
 		hud_efeitos.add_child(h)
 	if casa_ui and casa_ui.painel:  # com efeito ativo o HUD ganha uma linha: o painel da casa desce junto
-		casa_ui.painel.position.y = 104.0 if Cozinha.ativo(jogador).is_empty() and Colecao.efeito_restante(jogador, "vela_laco") <= 0.0 and Colecao.efeito_restante(jogador, "cha_estudo") <= 0.0 else 136.0
+		casa_ui.painel.position.y = 104.0 if Cozinha.ativo(jogador).is_empty() and Colecao.efeito_restante(jogador, "vela_laco") <= 0.0 and Colecao.efeito_restante(jogador, "cha_estudo") <= 0.0 and MoveisVivos.descanso_s(jogador) <= 0 else 136.0
+	var desc := MoveisVivos.descanso_s(jogador)
+	if desc > 0:
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 4)
+		h.tooltip_text = "Descanso da lareira: +5% de XP para as criaturas"
+		h.add_child(Tema.icone_item("descanso_lareira", 26))
+		h.add_child(Tema.label("%d:%02d" % [desc / 60, desc % 60], 15, Color("#ffb070")))
+		hud_efeitos.add_child(h)
 	var prato := Cozinha.ativo(jogador)
 	if not prato.is_empty():
 		var s := Cozinha.restante_s(jogador)

@@ -47,7 +47,7 @@ WINDOWS = os.name == "nt"
 
 # ordem: rápidos primeiro
 TESTES = ["teste_sistemas", "teste_batalha", "teste_estrategica", "teste_reinos", "teste_mundo", "teste_tela",
-          "teste_tela_criatura", "teste_menu", "teste_efeitos", "teste_especies", "teste_cintilantes", "teste_golpes_expansao", "teste_duplas", "teste_aprendizes", "teste_raids", "teste_captura", "teste_final", "teste_animacao", "teste_interiores", "teste_totens", "teste_expedicao", "teste_rastreio", "teste_casa", "teste_espiritos", "teste_talentos", "teste_oficina", "teste_vigilia", "teste_simbolos", "teste_fruta_captura", "teste_ovos", "teste_veterano", "teste_baus", "teste_lar", "teste_rotina", "teste_som", "teste_conquistas", "teste_tesouros", "teste_evolucao", "teste_festa", "teste_oficios", "teste_semana"]
+          "teste_tela_criatura", "teste_menu", "teste_efeitos", "teste_especies", "teste_cintilantes", "teste_golpes_expansao", "teste_duplas", "teste_aprendizes", "teste_raids", "teste_captura", "teste_final", "teste_animacao", "teste_interiores", "teste_totens", "teste_expedicao", "teste_rastreio", "teste_casa", "teste_espiritos", "teste_talentos", "teste_oficina", "teste_vigilia", "teste_simbolos", "teste_fruta_captura", "teste_ovos", "teste_veterano", "teste_baus", "teste_lar", "teste_rotina", "teste_som", "teste_conquistas", "teste_tesouros", "teste_evolucao", "teste_festa", "teste_oficios", "teste_semana", "teste_moveis_vivos"]
 GALERIAS = ["galeria", "galeria_cartas", "galeria_evolucoes"]
 FERRAMENTAS = {
     "cenario": "processar_cenario.py", "personagem": "processar_personagem.py", "sprite": "preparar_sprite.py",
@@ -243,7 +243,8 @@ def _rodar_testes(nomes, com_janela):
             falhas += 1
             linhas = [l for l in saida.splitlines() if l.strip()]
             importantes = [l for l in linhas if any(k in l for k in ("ERROR", "Assert", "at:", "FALHA", "TRAVOU"))]
-            for l in (importantes or linhas)[-14:]:
+            nossas = [l for l in linhas if "FALH" in l]  # o que o próprio teste disse vem primeiro
+            for l in nossas[:14] or (importantes or linhas)[-14:]:
                 print("    " + l)
             if codigo == 124:
                 print(cor("    (passou do tempo limite de 10 minutos)", "aviso"))

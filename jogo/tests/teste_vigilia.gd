@@ -77,10 +77,9 @@ func _initialize() -> void:
 	_checar(vm.batidas > 100, "uma hora dá muitas batidas (%d)" % vm.batidas)
 	_checar(vm.aco > 0 and jg.inventario.aco_negro - aco0 == vm.aco, "o Aço da vigília vai para a mochila")
 	# com o jogo rodando ele anda até uma pedra e bate
-	for i in 400:
+	var fim := Time.get_ticks_msec() + 15000  # por tempo, não por quadros: com o PC folgado 400 quadros passam rápido demais
+	while cena.minerando == Vector2i(-1, -1) and Time.get_ticks_msec() < fim:
 		await process_frame
-		if cena.minerando != Vector2i(-1, -1):
-			break
 	_checar(cena.minerando != Vector2i(-1, -1), "anda até uma pedra e começa a bater")
 	for i in 20: await process_frame
 	await _print("vigilia_mina")

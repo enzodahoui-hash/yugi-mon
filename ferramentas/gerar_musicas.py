@@ -82,6 +82,16 @@ def cravo(f, dur, rng):
     return _soma(f, t, p, fase=2.1) * np.clip(t / 0.0015, 0, 1) * 0.7
 
 
+def piano(f, dur, rng):
+    """Corda batida: harmônicos um pouco esticados, duas cordas quase iguais e o toque do martelo."""
+    t = _t(min(dur + 1.1, 3.4))
+    brilho = min(1.0, 330.0 / max(f, 1.0)) * 0.35 + 0.75
+    p = [(k * (1 + 0.00035 * k * k), 1.0 / k ** (1.15 + 0.35 / brilho), 0.9 + 0.55 * k + f / 900.0) for k in range(1, 12)]
+    x = _soma(f, t, p, fase=0.9) + 0.6 * _soma(f * 1.0011, t, p, fase=1.7)
+    martelo = _grave(rng.standard_normal(len(t)), 1800) * np.exp(-t * 70) * 0.35
+    return (x + martelo) * np.clip(t / 0.003, 0, 1) * np.where(t > dur, np.exp(-(t - dur) * 5.0), 1.0)
+
+
 def marimba(f, dur, rng):
     t = _t(0.9)
     return _soma(f, t, [(1, 1.0, 5.5), (3.93, 0.32, 14), (9.6, 0.12, 30)]) * np.clip(t / 0.002, 0, 1)
@@ -162,7 +172,7 @@ def baixo(f, dur, rng):
 
 
 INSTRUMENTOS = {k: v for k, v in globals().items() if k in (
-    "harpa", "alaude", "cravo", "marimba", "caixinha", "sino", "flauta", "cordas", "almofada", "coro", "metais", "orgao", "clarone", "baixo")}
+    "harpa", "alaude", "cravo", "piano", "marimba", "caixinha", "sino", "flauta", "cordas", "almofada", "coro", "metais", "orgao", "clarone", "baixo")}
 
 
 # ------------------------------------------------------------------ percussão
@@ -272,6 +282,19 @@ FAIXAS = {
     "casa": dict(tom=60, escala="maior", bpm=92, tempos=3, a=[0, 5, 3, 4, 0, 5, 1, 4], b=[3, 4, 2, 5, 3, 1, 4, 4],
         motivo=[(1, 4), (1, 2), (1, 5), (2, 4), (1, 1)], solo="caixinha", solo_b="flauta", arpejo="harpa", arp=[0, 4, 7, 9, 7, 4],
         fundo="almofada", baixo="longo", bateria={}, eco=1.5),
+    # Piano Encantado: três peças para escolher tocando, e a canção da Caixa de Música (melodias originais)
+    "casa_valsa": dict(tom=62, escala="maior", bpm=138, tempos=3, a=[0, 5, 1, 4, 0, 3, 4, 0], b=[5, 2, 3, 0, 5, 1, 4, 4],
+        motivo=[(2, 4), (1, 5), (1, 7), (1, 6), (1, 4)], solo="piano", solo_b="cordas", arpejo="piano", arp=[None, None, 2, None, 4, None],
+        fundo="cordas", baixo="longo", bateria={}, eco=1.8),
+    "casa_noturno": dict(tom=57, escala="menor", bpm=66, tempos=4, a=[0, 3, 6, 2, 5, 3, 4, 0], b=[5, 6, 2, 0, 3, 5, 4, 4],
+        motivo=[(1.5, 4), (0.5, 3), (1, 2), (1, 4), (3, 7), (1, None)], solo="piano", solo_b="piano", arpejo="piano", arp=[0, 4, 7, 9, 7, 4, 7, 4],
+        fundo="almofada", baixo="longo", bateria={}, eco=2.6, oit=-1),
+    "casa_ragtime": dict(tom=60, escala="maior", bpm=112, tempos=4, a=[0, 0, 3, 3, 4, 4, 0, 4], b=[3, 3, 0, 0, 1, 4, 0, 4],
+        motivo=[(0.5, 0), (0.25, 2), (0.75, 4), (0.25, 5), (0.75, 4), (0.5, 2), (1, 5), (0.25, 4), (0.75, 2), (0.5, 1), (0.5, 2), (1, 0), (1, None)], solo="piano",
+        solo_b="clarone", arpejo="piano", arp=[None, 2, None, 4, None, 2, None, 4], fundo=None, baixo="salto", bateria={"m": "....x.......x..."}, eco=0.8),
+    "casa_ninar": dict(tom=65, escala="maior", bpm=76, tempos=3, a=[0, 0, 3, 0, 5, 3, 4, 0], b=[3, 0, 1, 4, 3, 0, 4, 4],
+        motivo=[(1, 4), (1, 2), (1, 4), (2, 5), (1, 4)], solo="caixinha", solo_b="caixinha", arpejo="caixinha", arp=[0, None, 4, None, 2, None],
+        fundo=None, baixo="longo", bateria={}, eco=2.2),
     "escola": dict(tom=57, escala="dorico", bpm=98, tempos=4, a=[0, 3, 6, 0, 0, 3, 4, 0], b=[2, 6, 3, 0, 2, 5, 4, 4],
         motivo=[(0.5, 4), (0.5, 3), (0.5, 2), (0.5, 3), (1, 4), (1, 0), (0.5, 2), (0.5, 1), (0.5, 0), (0.5, 1), (1.5, 2), (0.5, None)], solo="cravo", solo_b="flauta", arpejo="cravo",
         arp=[0, 2, 4, 2, 7, 4, 2, 4], fundo="cordas", baixo="passeio", bateria={}, eco=1.8, solo_oit=1),

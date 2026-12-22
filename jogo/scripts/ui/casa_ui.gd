@@ -43,10 +43,12 @@ var comp_balao := ""
 var comp_olha := 1.0
 var _comp_tex: Texture2D
 var _comp_uid := ""
+var moveis: MoveisUI  # aquário, piano, lareira e os outros móveis com função
 
 
 func _init(mundo) -> void:
 	m = mundo
+	moveis = MoveisUI.new(mundo)
 
 
 func montar() -> void:
@@ -134,8 +136,8 @@ func ao_entrar() -> void:
 		m._toast(t, Tema.BOM)
 	if not Casa.estado(j).get("aviso_bau", false):
 		Casa.estado(j).aviso_bau = true
-		m.call_deferred("_dialogo", ["(Novidade: o baú da casa agora guarda itens, num armazém só para todos os baús.)",
-			"(O estábulo ganhou o Ninho do Estábulo: é nele que você troca o time.)"])
+		m.call_deferred("_dialogo", ["O baú da casa agora guarda itens! Todos os baús abrem o mesmo armazém.",
+			"O estábulo ganhou o Ninho do Estábulo. É nele que você troca o time."])
 
 
 func reaplicar() -> void:
@@ -207,13 +209,9 @@ func acao_movel(ac: Dictionary, c: Vector2i) -> void:
 			_trofeus()
 		"vitrine":
 			_vitrine()
-		"guarda_roupa":
-			if m.has_method("abrir_guarda_roupa"):
-				m.abrir_guarda_roupa()
-			else:
-				m._dialogo(["Suas roupas de aprendiz, bem dobradas.", "(Trajes: em breve.)"])
 		_:
-			m._dialogo(["%s." % String(d.nome)])
+			if not moveis.acao(String(d.get("acao", "")), d):
+				m._dialogo(["%s." % String(d.nome)])
 
 
 func horta(c: Vector2i) -> void:
@@ -1082,6 +1080,7 @@ func atualizar_companheiro(dt: float) -> void:
 		return
 	_atualizar_luz_jogador()
 	_atualizar_pet(dt)
+	moveis.processar(dt)
 	if decorando:
 		_t_aconchego -= dt
 		if _t_aconchego <= 0.0:
@@ -1153,7 +1152,9 @@ func _novo_estado(mi: Mistico) -> void:
 		alvo = Vector2i(m.rng.randi_range(1, m.mapa.largura - 2), m.rng.randi_range(3, m.mapa.altura - 2))
 	alvo = _livre_perto(alvo)
 	var de := Vector2i(comp_pos.round())
-	comp_caminho = m.mapa.caminho(de, alvo) if alvo != de else []
+	comp_caminho.clear()
+	if alvo != de:
+		comp_caminho.assign(m.mapa.caminho(de, alvo))
 
 
 ## Célula livre perto de um móvel com essa função de companheiro ("" = qualquer móvel).
@@ -1431,7 +1432,25 @@ func _atualizar_pet(dt: float) -> void:
 			pet_balao = ""
 	alvo_c = _livre_perto(alvo_c)
 	var de := Vector2i(pet_pos.round())
-	pet_caminho = m.mapa.caminho(de, alvo_c) if alvo_c != de else []
+	_andar_ate(de, alvo_c)
+
+
+func _andar_ate(de: Vector2i, alvo: Vector2i) -> void:
+	pet_caminho.clear()
+	if alvo != de:
+		pet_caminho.assign(m.mapa.caminho(de, alvo))
+
+
+## O pet larga o que está fazendo e vem deitar perto (Lareira).
+func pet_vem_para(c: Vector2i) -> void:
+	if pet_pos.x < 0:
+		return
+	var alvo := _livre_perto(c + Vector2i(1, 0))
+	var de := Vector2i(pet_pos.round())
+	_andar_ate(de, alvo)
+	pet_dorme = true
+	pet_tempo = 16.0
+	pet_balao = "Zz"
 
 
 func desenhar_pet(c: Control) -> void:

@@ -355,6 +355,14 @@ func comprar_traje(id: String) -> String:
 	return ""
 
 
+## Espelho Mágico: troca a aparência a qualquer hora. Sem arte do traje no novo corpo, volta ao uniforme.
+func mudar_aparencia(p_genero: String, p_tom: int) -> void:
+	genero = p_genero if p_genero in ["menino", "menina"] else genero
+	tom_pele = maxi(0, p_tom)
+	if not traje_tem_arte(traje, genero):
+		traje = "aprendiz"
+
+
 func vestir_traje(id: String) -> String:
 	if not possui_traje(id):
 		return "Você ainda não tem este traje."

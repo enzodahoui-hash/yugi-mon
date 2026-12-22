@@ -159,6 +159,16 @@ mostra o ícone do tipo do dia.
   - "modo foto" sem HUD.
 - Pedidos de arte: lote "Móveis 2" na página de pedidos (cerca de 60 móveis em folhas 3x3, mais papéis de parede e pisos).
 
+**Feito em 22/12: móveis com função e os conjuntos Rústico e Real.** O que entrou e onde:
+- 33 móveis novos em `ferramentas/gerar_moveis.py` (15 com função e 18 dos conjuntos). Regras em `core/moveis_vivos.gd`,
+  tela em `ui/moveis_ui.gd` e `ui/tela_aquario.gd`. Save: `casa.uso_dia`, `casa.descanso_ate` e `casa.musica`.
+- Aquário Vivo (as suas criaturas de Água nadam no móvel e numa tela própria), Poleiro Vivo, Lareira (+5% de XP por 1 h, o pet
+  vem deitar), Piano Encantado (4 músicas), Caixa de Música (amizade do pet e do companheiro), Banheira (cura e amizade),
+  Parede de Troféus, Estante dos Espíritos, Mesa de Duelo (time novo por dia, baú na primeira vitória), Telescópio e Luneta
+  (abrem a Semana dos Reinos), Espelho Mágico (corpo, tom de pele e trajes), Relógio Arcano (o que está pronto no dia),
+  Tapete Voador (viaja da casa para qualquer reino aberto), Mesa de alquimia e Baú de Viagem (150 lugares).
+- Teste: `teste_moveis_vivos`. Ainda faltam desta seção: papel de parede e piso, girar móvel, trocar a cor e modo foto.
+
 ## 5. Ofícios da casa (a ideia completa)
 Três ofícios, cada um com **nível de 1 a 20**. Sobem com XP de ofício, e cada nível abre receitas novas.
 Ficam na casa: o Fogão e a Bigorna são móveis com função. Sem eles, a casa só oferece a receita básica.
