@@ -12,6 +12,7 @@ import tempfile
 
 from PIL import Image
 
+import processar_personagem as pp
 from gerar_criaturas_festa import K, el, estrela, f, p
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -222,6 +223,11 @@ def guardia():
             h, s, v = hsv((r, g, b))
             if 0.55 < h < 0.75 and s > 0.28 and v > 0.13:   # o manto azul-marinho vira gelo claro
                 px[x, y] = rampa(min(0.99, (v - 0.13) * 2.1 + 0.22), GELO) + (a,)
+    pp.por_cima(im, tiara).save(os.path.join(MAPA, "guardia_estrela.png"), optimize=True)
+
+
+def tiara(im):
+    px = im.load()
     # faixa dourada e estrela na testa, olhando para a frente e para os lados
     for l in range(4):
         for c in range(3):
@@ -236,7 +242,7 @@ def guardia():
                 cx = (min(meio) + max(meio)) // 2 + (0 if l == 0 else (-3 if l == 1 else 3))
                 for dx, dy in ((0, -1), (-1, 0), (0, 0), (1, 0), (0, 1)):
                     px[cx + dx, topo + 4 + dy] = rgb("#fff3b8" if (dx, dy) == (0, 0) else "#ffd24a") + (255,)
-    im.save(os.path.join(MAPA, "guardia_estrela.png"), optimize=True)
+    return im
 
 
 def gorro(im, tons, pompom, linhas=7):
@@ -278,8 +284,9 @@ def roupa(im, tons, de=30, barra=True):
     """Troca as cores da roupa (tons quentes escuros e verdes) abaixo do rosto; pele e contorno ficam."""
     px = im.load()
     lh = im.height // 4
+    k = lh // 48                                         # 1 na folha antiga, 2 na nítida
     for y in range(im.height):
-        yy = y % lh
+        yy = y % lh // k
         if yy < de:
             continue
         for x in range(im.width):
@@ -298,7 +305,7 @@ def roupa(im, tons, de=30, barra=True):
         lw = im.width // 3
         for l in range(4):
             for c in range(3):
-                for yy, cor in ((41, NEVE), (42, NEVE3)):
+                for yy, cor in [(41 * k + i, NEVE) for i in range(k)] + [(42 * k + i, NEVE3) for i in range(k)]:
                     y = l * lh + yy
                     xs = [x for x in range(c * lw, c * lw + lw) if px[x, y][3] > 100]
                     for x in xs[1:-1]:
@@ -310,10 +317,10 @@ def roupa(im, tons, de=30, barra=True):
 def personagens():
     guardia()
     teo = Image.open(os.path.join(MAPA, "crianca_menino.png")).convert("RGBA")
-    gorro(teo, VERDE, "#ff9aa8", 5).save(os.path.join(MAPA, "teo_neve.png"), optimize=True)
+    pp.por_cima(teo, lambda q: gorro(q, VERDE, "#ff9aa8", 5)).save(os.path.join(MAPA, "teo_neve.png"), optimize=True)
     for g in ("menino", "menina"):
         im = Image.open(os.path.join(MAPA, "traje_viajante_%s.png" % g)).convert("RGBA")
-        gorro(roupa(im, NOITE), NOITE, "#ffd24a").save(os.path.join(MAPA, "traje_inverno_estrelado_%s.png" % g), optimize=True)
+        pp.por_cima(roupa(im, NOITE), lambda q: gorro(q, NOITE, "#ffd24a")).save(os.path.join(MAPA, "traje_inverno_estrelado_%s.png" % g), optimize=True)
 
 
 def main():

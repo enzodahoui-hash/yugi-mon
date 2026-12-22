@@ -215,7 +215,7 @@ Converta com `misticos personagem mapa-auto <imagem> morador_<reino> --linhas=4`
   nível deve usar esses tamanhos).
 - **Baús:** ícones `arte/itens/bau_madeira|bau_reforcado|bau_arcano.png` (128 px) e objetos do mapa
   `arte/mapa/obj_int_casa_bau_*.png` (24x24).
-- **Moradores:** `arte/mapa/morador_<reino>_1..6.png`, 42 folhas no formato dos NPCs (96x192: 3 colunas x 4 linhas,
+- **Moradores:** `arte/mapa/morador_<reino>_1..6.png`, 42 folhas no formato dos NPCs (192x384: 3 colunas x 4 linhas,
   baixo, esquerda, direita, cima). As folhas trazem só uma pose por direção, então as 3 colunas são iguais: o
   NPC anda sem balançar as pernas. Para dar vida, use um leve sobe e desce no passo. Ordem de cada reino, igual
   à tabela E acima (1 = primeiro da lista).

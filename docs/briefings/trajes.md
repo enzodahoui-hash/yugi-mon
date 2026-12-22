@@ -43,7 +43,7 @@ Artes: `docs/arte/trajes.html` (gerada por `ferramentas/gerar_trajes_doc.py`).
   o conjunto completo de uma categoria dá um título no Registro.
 - Save: `visual = {traje: "aprendiz", cor: 0, trajes: ["aprendiz", ...os 5 básicos]}`, com padrão para saves
   antigos (todo mundo começa com os 5 básicos e o Aprendiz vestido).
-- Arquivos: `jogo/arte/mapa/traje_<id>_<menino|menina>.png` (mesmo formato 96x192 da folha do protagonista).
+- Arquivos: `jogo/arte/mapa/traje_<id>_<menino|menina>.png` (mesmo formato 192x384 da folha do protagonista).
   O tom de pele escolhido é aplicado por cima com as mesmas máscaras do protagonista.
 - Testes: comprar com e sem Aço suficiente; vestir e salvar/carregar; save antigo abre com o Aprendiz;
   prints do menu de criação, da loja e do mapa com 3 trajes diferentes.

@@ -6,8 +6,8 @@ Uso:
       -> jogo/arte/personagens/<id>_frente.png, _perfil.png, _costas.png (altura 512)
   python3 ferramentas/processar_personagem.py retratos <imagem> <id> [exp1 exp2 exp3 exp4]
       -> jogo/arte/personagens/<id>_<exp>.png (256x256); padrão: neutro feliz determinado surpreso
-  python3 ferramentas/processar_personagem.py mapa <imagem> <id> [--quadro=32x48] [--cores=24]
-      -> jogo/arte/mapa/<id>.png: folha de pixel art 3 colunas x 4 linhas
+  python3 ferramentas/processar_personagem.py mapa <imagem> <id> [--quadro=32x48]
+      -> jogo/arte/mapa/<id>.png: folha de pixel art 3 colunas x 4 linhas, com o dobro do detalhe do quadro (64x96)
          (linhas: baixo, esquerda, direita (espelho da esquerda), cima)
       --altura=0.83 faz a figura mais alta ocupar 83% do quadro (crianças menores que adultos)
 
@@ -502,6 +502,74 @@ def pixelizar(cel, qw, qh, escala, cores):
     return quadro
 
 
+def nitida(fig, qw, qh, escala, base=1, cores=160, vezes=3):
+    """Versão _hd: a mesma figura com `vezes` mais detalhe, no mesmo lugar da versão qw x qh feita com `escala`."""
+    import numpy as np
+    a = np.array(fig.convert("RGBA")).astype(np.float32)
+    al = np.where(a[..., 3:] >= 110, 1.0, 0.0)
+    nw, nh = max(1, round(fig.width * escala * vezes)), max(1, round(fig.height * escala * vezes))
+    red = lambda m: np.array(Image.fromarray(m.astype(np.float32), "F").resize((nw, nh), Image.BOX if escala * vezes < 1 else Image.BICUBIC))
+    alfa = red(al[..., 0])
+    rgb = np.dstack([red(a[..., i] * al[..., 0]) for i in range(3)]) / np.maximum(alfa, 0.05)[..., None]
+    cheio = alfa >= 0.5
+    # resto do fundo verde na beirada: tira o excesso de verde
+    beira = cheio & ~_miolo(cheio, 2)
+    lim = np.maximum(rgb[..., 0], rgb[..., 2]) + 12
+    rgb[..., 1] = np.where(beira & (rgb[..., 1] > lim + 40), lim, rgb[..., 1])
+    im = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).filter(ImageFilter.UnsharpMask(0.8, 60, 0))
+    x = np.array(im)
+    x[~cheio] = CONTORNO
+    im = Image.fromarray(x).quantize(cores, Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
+    fora = np.zeros((qh * vezes, qw * vezes), bool)
+    y0, x0 = qh * vezes - nh - vezes * base, (qw * vezes - nw) // 2
+    sy, sx = max(0, -y0), max(0, -x0)
+    parte = cheio[sy:, sx:][: qh * vezes - max(0, y0), : qw * vezes - max(0, x0)]
+    fora[max(0, y0): max(0, y0) + parte.shape[0], max(0, x0): max(0, x0) + parte.shape[1]] = parte
+    out = np.zeros((qh * vezes, qw * vezes, 4), np.uint8)
+    out[max(0, y0): max(0, y0) + parte.shape[0], max(0, x0): max(0, x0) + parte.shape[1], :3] = np.array(im)[sy:, sx:][: parte.shape[0], : parte.shape[1]]
+    viz = np.zeros_like(fora)
+    viz[1:] |= fora[:-1]; viz[:-1] |= fora[1:]; viz[:, 1:] |= fora[:, :-1]; viz[:, :-1] |= fora[:, 1:]
+    out[viz & ~fora, :3] = CONTORNO
+    out[..., 3] = np.where(fora | viz, 255, 0)
+    out[out[..., 3] == 0] = 0
+    return Image.fromarray(out, "RGBA")
+
+
+def _miolo(m, n):
+    import numpy as np
+    for _ in range(n):
+        p = np.pad(m, 1)
+        m = m & p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]
+    return m
+
+
+def dobrar(im):
+    """Scale2x: dobra o desenho arredondando as escadinhas, sem inventar cor."""
+    w, h = im.size
+    q = lambda x, y: im.getpixel((min(w - 1, max(0, x)), min(h - 1, max(0, y))))
+    out = Image.new("RGBA", (w * 2, h * 2))
+    for y in range(h):
+        for x in range(w):
+            b, d, e, f, g = q(x, y - 1), q(x - 1, y), q(x, y), q(x + 1, y), q(x, y + 1)
+            n = (d if d == b else e, f if b == f else e, d if d == g else e, f if g == f else e) if b != g and d != f else (e, e, e, e)
+            for k in range(4):
+                out.putpixel((x * 2 + k % 2, y * 2 + k // 2), n[k])
+    return out
+
+
+def por_cima(im, desenha):
+    """Aplica numa folha de 64x96 um desenho feito em quadros de 32x48 (gorro, tiara, pena): só o que ele muda é trocado."""
+    import numpy as np
+    if im.width == 96:
+        return desenha(im)
+    antes = im.resize((im.width // 2, im.height // 2), Image.NEAREST)
+    depois = desenha(antes.copy())
+    muda = (np.array(antes) != np.array(depois)).any(2).repeat(2, 0).repeat(2, 1)
+    out = np.array(im)
+    out[muda] = np.array(dobrar(depois))[muda]
+    return Image.fromarray(out, "RGBA")
+
+
 def cmd_mapa(img, id_, qw, qh, cores, altura=None, colunas=3, usar=(0, 1, 2)):
     im = limpar_aviso(Image.open(img)).convert("RGBA")
     cels = [[recortar(remover_verde(linha[c])) for c in usar] for linha in grade(im, colunas, 3)]
@@ -515,11 +583,12 @@ def cmd_mapa(img, id_, qw, qh, cores, altura=None, colunas=3, usar=(0, 1, 2)):
         escala = min(qh * altura / alt, (qw - 2) / larg)
     if colunas != 3:
         escala = min(qh * (altura or 0.85) / alt, (qw - 2) / larg)
-    folha = Image.new("RGBA", (qw * 3, qh * 4), (0, 0, 0, 0))
+    # cada quadro sai com o dobro do detalhe (32x48 vira 64x96); o jogo desenha no mesmo tamanho
+    folha = Image.new("RGBA", (qw * 6, qh * 8), (0, 0, 0, 0))
     linhas = [cels[0], cels[1], [c.transpose(Image.FLIP_LEFT_RIGHT) for c in cels[1]], cels[2]]
     for l, linha in enumerate(linhas):
         for q, cel in enumerate(linha):
-            folha.paste(pixelizar(cel, qw, qh, escala, cores), (q * qw, l * qh))
+            folha.paste(nitida(cel, qw, qh, escala, cores=64, vezes=2), (q * qw * 2, l * qh * 2))
     salvar_com_pele(folha, os.path.join(PASTA_MAPA, f"{id_}.png"))
 
 
@@ -569,11 +638,12 @@ def cmd_mapa_auto(img, id_, qw, qh, cores, altura=None, perfil="esquerda", quadr
     alt = max(c.height for linha in cels for c in linha)
     larg = max(c.width for linha in cels for c in linha)
     escala = min(qh * (altura or 0.85) / alt, (qw - 2) / larg)
-    folha = Image.new("RGBA", (qw * 3, qh * 4), (0, 0, 0, 0))
+    # cada quadro sai com o dobro do detalhe (32x48 vira 64x96); o jogo desenha no mesmo tamanho
+    folha = Image.new("RGBA", (qw * 6, qh * 8), (0, 0, 0, 0))
     ordem = [cels[0], cels[1], [c.transpose(Image.FLIP_LEFT_RIGHT) for c in cels[1]], cels[2]]
     for l, linha in enumerate(ordem):
         for q, cel in enumerate(linha):
-            folha.paste(pixelizar(cel, qw, qh, escala, cores), (q * qw, l * qh))
+            folha.paste(nitida(cel, qw, qh, escala, cores=64, vezes=2), (q * qw * 2, l * qh * 2))
     salvar_com_pele(folha, os.path.join(PASTA_MAPA, f"{id_}.png"))
 
 

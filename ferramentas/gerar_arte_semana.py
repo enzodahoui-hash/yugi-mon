@@ -12,6 +12,7 @@ import shutil
 from PIL import Image
 
 from gerar_arte_festa import ITENS, MAPA, RAIZ, desenhar, floco, hsv, pixelar, rampa, rgb
+import processar_personagem as pp
 from gerar_criaturas_festa import K, el, estrela, f, p
 
 BRANCO, OURO, OURO2, OURO3 = "#fdf8ea", "#ffcf4a", "#d9962a", "#fff0b0"
@@ -116,6 +117,11 @@ def pregoeiro():
             h, s, v = hsv((r, g, b))
             if 0.5 < h < 0.75 and s > 0.25 and v > 0.16:  # a farda azul vira vinho
                 px[x, y] = rampa(min(0.99, v * 1.35), VINHO) + (a,)
+    pp.por_cima(im, quepe).save(os.path.join(MAPA, "pregoeiro.png"), optimize=True)
+
+
+def quepe(im):
+    px = im.load()
     for l in range(4):  # galão dourado no quepe e pena
         for c in range(3):
             x0, y0 = c * 32, l * 48
@@ -141,7 +147,7 @@ def pregoeiro():
                 xx, yy = px0 + dx, topo + 2 + dy
                 if x0 <= xx < x0 + 32 and y0 <= yy:
                     px[xx, yy] = rgb(cor) + (255,)
-    im.save(os.path.join(MAPA, "pregoeiro.png"), optimize=True)
+    return im
 
 
 def traje():

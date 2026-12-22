@@ -371,7 +371,7 @@ func _desenhar_prev_mapa() -> void:
 	var q := Vector2(tex.get_width() / 3.0, tex.get_height() / 4.0)
 	var linha: int = [0, 2, 3, 1][int(_anda_t / 1.6) % 4]
 	var quadro: int = [1, 0, 2, 0][int(_anda_t / 0.18) % 4]
-	var tam := q * 4.0
+	var tam := q * maxf(1.0, roundf(192.0 / q.y))  # mesma altura para folhas de 48 e de 96 px
 	var pos := (_prev_mapa.size - tam) / 2.0
 	_prev_mapa.draw_texture_rect_region(tex, Rect2(pos, tam), Rect2(Vector2(quadro, linha) * q, q))
 

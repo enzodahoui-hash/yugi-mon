@@ -3,11 +3,15 @@
 
 Saída em jogo/arte/mapa/:
   lugar_<tipo>.png      o símbolo sozinho, 12x12 (minimapa, Painel da Cidade e faixa com o nome)
-  letreiro_<tipo>.png   a plaquinha de madeira com o símbolo, 18x26 (fica ao lado da porta)
+  letreiro_<tipo>.png   a plaquinha de madeira com o símbolo, 18x27 (fica ao lado da porta)
+  letreiro_<tipo>_hd.png  a mesma placa com 3x mais detalhe (é a que aparece no mapa)
 """
 import os
+import sys
 
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAIDA = os.path.join(RAIZ, "jogo", "arte", "mapa")
@@ -378,11 +382,68 @@ def letreiro(ic, cor):
     return im
 
 
+def triplo(im):
+    """Scale3x: triplica o desenho arredondando as escadinhas, sem inventar cor."""
+    w, h = im.size
+    q = lambda x, y: im.getpixel((min(w - 1, max(0, x)), min(h - 1, max(0, y))))
+    out = Image.new("RGBA", (w * 3, h * 3))
+    for y in range(h):
+        for x in range(w):
+            a, b, c, d, e, f, g, i, j = [q(x + dx, y + dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1)]
+            n = [e] * 9
+            if b != i and d != f:
+                n = [d if d == b else e, b if (d == b and e != c) or (b == f and e != a) else e, f if b == f else e,
+                     d if (d == b and e != g) or (d == i and e != a) else e, e, f if (b == f and e != j) or (i == f and e != c) else e,
+                     d if d == i else e, i if (d == i and e != j) or (i == f and e != g) else e, f if i == f else e]
+            for k in range(9):
+                out.putpixel((x * 3 + k % 3, y * 3 + k // 3), n[k])
+    return out
+
+
+def letreiro_hd(ic, cor):
+    """Placa nítida: poste torneado, moldura de tábuas com pregos dourados e o fundo do lugar com luz de cima."""
+    from gerar_natureza import capim
+    from gerar_predios_ozne import MADEIRA, OURO, S, Obra, Rampa
+    hx = lambda c: "#%02x%02x%02x" % c
+    f = [misturar(C[cor], C["k"], t) for t in (0.74, 0.62, 0.50, 0.36)]
+    fundo = Rampa(*[hx(c) for c in f])
+    o = Obra(54, 81, sum(map(ord, cor)))
+    o.poste(23.5, 48, 30.5, 78, MADEIRA, 1.3, 0, 0.58)
+    o.barra(17, 74.5, 37, 79, MADEIRA, 1.2, 0.2, 0.56)
+    capim(o, (15, 39), 79.5)
+    im, d = o.folha()
+    d.rounded_rectangle([2 * S, 2 * S, 52 * S, 52 * S], 4 * S, fill=MADEIRA(0.62))
+    o.por(im, 1.5, 0.3, 0, 4)
+    im, d = o.folha()
+    d.rectangle([7 * S, 7 * S, 47 * S, 47 * S], fill=fundo(0.35))
+    d.rectangle([7 * S, 7 * S, 47 * S, 26 * S], fill=fundo(0.66))
+    d.polygon([(7 * S, 7 * S), (30 * S, 7 * S), (12 * S, 47 * S), (7 * S, 47 * S)], fill=fundo(0.86))
+    d.polygon([(7 * S, 26 * S), (21.5 * S, 26 * S), (12 * S, 47 * S), (7 * S, 47 * S)], fill=fundo(0.58))
+    o.por(im, 1.2, 0)
+    o.barra(3, 3, 51, 7.6, MADEIRA, 0.7, 0.35, 0.86)
+    o.barra(3, 46.4, 51, 51, MADEIRA, 0.7, 0.2, 0.52)
+    o.poste(3, 6, 7.4, 48, MADEIRA, 0.7, 0.2, 0.74)
+    o.poste(46.6, 6, 51, 48, MADEIRA, 0.7, 0.2, 0.54)
+    for x in (5.4, 48.6):
+        for y in (5.4, 48.6):
+            o.bola(x, y, 2.0, OURO, 0.8, 0.2)
+    return o, triplo(ic)
+
+
 def main():
     for nome, (txt, cor) in SIMBOLOS.items():
         ic = simbolo(txt)
         ic.save(os.path.join(SAIDA, "lugar_%s.png" % nome), optimize=True)
+        o, grande = letreiro_hd(ic, cor)
+        o.salvar("letreiro_%s" % nome, 200)
         letreiro(ic, cor).save(os.path.join(SAIDA, "letreiro_%s.png" % nome), optimize=True)
+        caminho = os.path.join(SAIDA, "letreiro_%s_hd.png" % nome)
+        placa = Image.open(caminho).convert("RGBA")
+        sombra = Image.new("RGBA", grande.size, C["k"] + (0,))
+        sombra.putalpha(grande.getchannel("A").point(lambda v: 90 if v else 0))
+        placa.alpha_composite(sombra, (11, 11))
+        placa.alpha_composite(grande, (9, 9))
+        placa.save(caminho, optimize=True)
     print("ok", len(SIMBOLOS), "letreiros")
 
 

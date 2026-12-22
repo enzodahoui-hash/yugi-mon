@@ -140,6 +140,9 @@ func _initialize() -> void:
 	tela_b.amigavel = true
 	root.add_child(tela_b)
 	for i in 30: await process_frame
+	var limite := Time.get_ticks_msec() + 6000  # o botão libera quando a abertura da batalha acaba (tempo, não quadros)
+	while tela_b.btn_fugir != null and tela_b.btn_fugir.disabled and Time.get_ticks_msec() < limite:
+		await process_frame
 	_checar(tela_b.btn_fugir != null and tela_b.btn_fugir.visible and not tela_b.btn_fugir.disabled, "batalha normal tem o botão Fugir")
 	await _print("batalha_fugir")
 	var saidas0 := int(jg.diario.get("saidas", 0))

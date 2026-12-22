@@ -43,7 +43,7 @@ static func textura(caminho: String, tom: int) -> Texture2D:
 	# A máscara da ferramenta tem furos e bordas soltas (davam pontinhos claros na pele escura).
 	# 1) máscara dilatada (3 px na arte grande, 1 px no mapa) + cor de pele de verdade;
 	# 2) borda: pixel quente vizinho de pele também escurece, um pouco menos.
-	var raio := 3 if w > 150 else 1
+	var raio := 1 if w <= 100 else 2 if caminho.contains("/mapa/") else 3
 	var perto := PackedByteArray()
 	perto.resize(w * h)
 	for y in h:
