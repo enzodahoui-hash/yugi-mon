@@ -4,6 +4,40 @@ extends SceneTree
 const MAPAS := ["reino_inicial", "reino_fogo", "reino_agua", "reino_floresta", "reino_neve", "reino_pantano", "reino_vento", "reino_pedra"]
 
 
+## Toda versão nítida mede exatamente 3x a peça que diz o tamanho no mapa; as peças de fora têm a sua.
+func _arte_nitida() -> void:
+	var n := 0
+	for arq in ResourceLoader.list_directory("res://arte/mapa/"):
+		if arq.ends_with("_hd.png"):
+			var hd: Texture2D = load("res://arte/mapa/" + arq)
+			var base: Texture2D = load("res://arte/mapa/" + arq.replace("_hd.png", ".png"))
+			assert(hd.get_size() == base.get_size() * 3.0, arq)
+			n += 1
+	var pecas := ["fonte", "estatua", "estatua_1", "poste", "banco", "poco", "barris", "placa", "portao", "pilar", "pilar_quebrado", "rocha", "arbusto", "arbusto_vazio"]
+	for k in 3:
+		pecas.append_array(["barraca_%d" % k, "pinheiro_%d" % k])
+	for k in 5:
+		pecas.append_array(["arvore_%d" % k, "casa_jogador_%d" % (k + 1), "pedra_%s" % ["branca", "verde", "azul", "amarela", "vermelha"][k]])
+	for k in 16:
+		pecas.append("cerca_%d" % k)
+	for p in pecas:
+		assert(ResourceLoader.exists("res://arte/mapa/%s_hd.png" % p), "falta a versão nítida de " + p)
+	print("%d peças nítidas" % n)
+
+
+## Cada pedaço de cerca aponta para as cercas vizinhas, e só para elas.
+func _cercas(mundo, id: String) -> void:
+	for o in mundo._objetos:
+		if o.tipo != "f":
+			continue
+		var liga := 0
+		var v := [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
+		for i in 4:
+			if mundo.mapa.dentro(o.cel + v[i]) and mundo.mapa.tile(o.cel + v[i]) == "f":
+				liga |= 1 << i
+		assert(o.tex.resource_path.get_file() == "cerca_%d_hd.png" % liga, "%s: cerca solta em %s" % [id, o.cel])
+
+
 func _initialize() -> void:
 	_rodar()
 
@@ -36,6 +70,7 @@ func _rodar() -> void:
 			assert(tipos.has(t), "%s sem %s" % [id, t])
 		assert(tipos.size() >= 7, id)
 		_quintais(m)
+	_arte_nitida()
 
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
@@ -61,6 +96,7 @@ func _rodar() -> void:
 		print("%s: %d lugares, trocou de mapa em %d ms" % [id, mundo.lugares.size(), ms])
 		var letreiros: int = mundo._objetos.filter(func(o): return o.tipo == "letreiro").size()
 		assert(letreiros >= 7, "%s só com %d letreiros" % [id, letreiros])
+		_cercas(mundo, id)
 		var painel: Array = mundo.lugares_do_painel()
 		for l in painel:
 			var chega := false

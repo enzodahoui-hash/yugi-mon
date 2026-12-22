@@ -76,6 +76,8 @@ Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), 
 - Quintais (`quintais_mapa.py`, letras `([{]}<>/')`) entram por último nos geradores e nunca fecham rota, porta ou caminho.
 - Prédio grande nítido: `<nome>_hd.png` tem o triplo do detalhe e `<nome>.png` (1/3) define o espaço que ocupa. Para desenhar um
   prédio novo, use as peças de `gerar_predios_ozne.py` (parede, telhas, janela, porta, coluna, estandarte...).
+  Já feitos com elas: `gerar_praca_ozne.py` (fonte, estátuas, barracas, postes), `gerar_natureza.py` (árvores, minérios, cercas,
+  portão) e `gerar_casas_ozne.py` (vila e os 5 níveis da casa do jogador). Depois de mudar arte de fora, rode `gerar_neve_festa.py`.
 - Desenho: textura usada em `_draw` vem de `_textura()` ou de uma variável do nó; `load()` local vira quadrado branco.
 - Arte nova: o dono gera no Google Flow/ChatGPT com fundo verde `#00FF00` (cenário e personagens)
   ou branco (criaturas e itens); a ferramenta certa converte e salva no lugar certo; depois `misticos importar`.

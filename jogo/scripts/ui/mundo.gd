@@ -527,14 +527,15 @@ func _tile_chao(c: Vector2i, quadro: int, tiles: Dictionary) -> Array:
 # ================================================================ arte: objetos
 
 const SPRITE_1 := {
-	"T": ["arvore_0", "arvore_1", "arvore_2"], "P": ["pinheiro_0", "pinheiro_1"], "Y": ["arvore_outono"],
-	"r": ["rocha"], "f": ["cerca"], "s": ["placa"], "l": ["poste"], "R": ["pilar"], "Q": ["pilar_quebrado"],
+	"T": ["arvore_0", "arvore_1", "arvore_2", "arvore_0", "arvore_1", "arvore_3", "arvore_4"], "P": ["pinheiro_0", "pinheiro_1", "pinheiro_2"],
+	"Y": ["arvore_outono", "arvore_outono_1"],
+	"r": ["rocha"], "f": ["cerca_0"], "s": ["placa"], "l": ["poste"], "R": ["pilar"], "Q": ["pilar_quebrado"],
 	"n": ["banco"], "q": ["poco"], "k": ["barris"], "h": ["cerca_viva_0", "cerca_viva_1"],
 	"5": ["obj_agua_barco"], "6": ["obj_agua_redes"], "7": ["obj_agua_ancora"],
 }
 const SPRITE_1_INT := {"B": ["estante"], "c": ["cristais"], "A": ["bau"], "k": ["caldeirao"], "p": ["vaso"], "e": ["capacho"]}
 const SPRITE_PREDIO := {
-	"H": "casa_jogador", "M": "torre_ozne", "G": "salao_guilda", "E": "academia_arcana", "1": "mina_entrada", "3": "templo_ruina", "Z": "biblioteca", "J": "santuario", "V": "arena",
+	"H": "casa_jogador_1", "M": "torre_ozne", "G": "salao_guilda", "E": "academia_arcana", "1": "mina_entrada", "3": "templo_ruina", "Z": "biblioteca", "J": "santuario", "V": "arena",
 	"F": "fonte", "X": "portao", "U": "estatua",
 }
 ## Objetos dos reinos que brilham (parte do nome -> cor da luz).
@@ -615,6 +616,12 @@ func _montar_objetos() -> void:
 			elif simples.has(t):
 				var lista: Array = simples[t]
 				var h2 := absi(hash(c * 31))
+				if t == "f" and lista[0] == "cerca_0":  # a cerca se liga às vizinhas: cima 1, direita 2, baixo 4, esquerda 8
+					var liga := 0
+					for b in [[Vector2i.UP, 1], [Vector2i.RIGHT, 2], [Vector2i.DOWN, 4], [Vector2i.LEFT, 8]]:
+						if mapa.dentro(c + b[0]) and mapa.tile(c + b[0]) == "f":
+							liga |= int(b[1])
+					lista = ["cerca_%d" % liga]
 				_add_sprite(lista[h2 % lista.size()], Rect2i(c, Vector2i.ONE), t, c, t == "e" or (mapa.exterior and t in mapa.no_chao))
 				if t == "l":
 					_luzes.append({"p": (Vector2(c) + Vector2(0.5, -0.7)) * T, "r": T * 1.6, "cor": Color(1, 0.85, 0.45, 0.22)})
@@ -4731,6 +4738,8 @@ func _desenhar_sprite_cel(c: Control, nome: String, cel: Vector2i, mod := Color.
 	if tex == null:
 		return
 	var tam := Vector2(tex.get_size()) * ESC
+	if _textura(nome + "_hd") != null:  # mesma medida, com 3x mais detalhe
+		tex = _textura(nome + "_hd")
 	var p := Vector2(cel.x * T + (T - tam.x) / 2.0, (cel.y + 1) * T - tam.y) - camera
 	c.draw_texture_rect(tex, Rect2(p, tam), false, mod)
 
@@ -4750,6 +4759,8 @@ func _desenhar_pedra(c: Control, cel: Vector2i) -> void:
 	if p:
 		resta = clampf(float(p.batidas_restantes) / maxf(1.0, float(p.dados().batidas)), 0.0, 1.0)
 	var tam := (Vector2(tex.get_size()) * ESC * (0.8 + 0.2 * resta)).round()
+	if _textura(nome + "_hd") != null:
+		tex = _textura(nome + "_hd")
 	var pp := Vector2(cel.x * T + (T - tam.x) / 2.0, (cel.y + 1) * T - tam.y) - camera + tremor
 	c.draw_texture_rect(tex, Rect2(pp, tam), false)
 	if resta < 0.75:

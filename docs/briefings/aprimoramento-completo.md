@@ -64,6 +64,8 @@ Acrescentar, sem mudar nenhuma regra:
   (Tab) que leva até a porta; quintais nos terrenos vazios, escola própria em Brasária e moradores do reino no
   lugar dos aldeões antigos. Os cinco prédios próprios de Ozne (Guilda, Biblioteca, Santuário,
   Arena e Torre) foram refeitos em versão nítida por `gerar_predios_ozne.py`.
+  Depois vieram a praça (`gerar_praca_ozne.py`, com a água da fonte caindo), a natureza dos 8 mapas (`gerar_natureza.py`: árvores,
+  pinheiros, minérios, cercas que se ligam, Portão) e as casas (`gerar_casas_ozne.py`: vila e os 5 níveis da casa do jogador).
 
 ## Etapa 4 — Casa do jogador aprimorada (`data/mapas/casa_jogador.json`)
 - Interior mais aconchegante: móveis em pixel art (cama, baú, mesa, estante, tapete, lareira acesa,

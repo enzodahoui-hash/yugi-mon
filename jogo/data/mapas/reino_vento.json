@@ -28,7 +28,8 @@
  "sprites": {
   "T": [
    "arvore_0",
-   "arvore_1"
+   "arvore_1",
+   "arvore_4"
   ],
   "!": [
    "obj_vento_arbusto_vento"

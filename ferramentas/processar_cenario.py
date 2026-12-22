@@ -45,6 +45,48 @@ def encaixar(fig, qw, qh, cores):
     return pp.pixelizar(fig, qw, qh, escala, cores)
 
 
+def nitida(fig, qw, qh, escala, base=1, cores=160):
+    """Versão _hd: a mesma figura com o triplo do detalhe, no mesmo lugar da versão qw x qh feita com `escala`."""
+    import numpy as np
+    from PIL import ImageFilter
+    a = np.array(fig.convert("RGBA")).astype(np.float32)
+    al = np.where(a[..., 3:] >= 110, 1.0, 0.0)
+    nw, nh = max(1, round(fig.width * escala * 3)), max(1, round(fig.height * escala * 3))
+    red = lambda m: np.array(Image.fromarray(m.astype(np.float32), "F").resize((nw, nh), Image.BOX if escala * 3 < 1 else Image.BICUBIC))
+    alfa = red(al[..., 0])
+    rgb = np.dstack([red(a[..., i] * al[..., 0]) for i in range(3)]) / np.maximum(alfa, 0.05)[..., None]
+    cheio = alfa >= 0.5
+    # resto do fundo verde na beirada: tira o excesso de verde
+    beira = cheio & ~_miolo(cheio, 2)
+    lim = np.maximum(rgb[..., 0], rgb[..., 2]) + 12
+    rgb[..., 1] = np.where(beira & (rgb[..., 1] > lim + 40), lim, rgb[..., 1])
+    im = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).filter(ImageFilter.UnsharpMask(0.8, 60, 0))
+    x = np.array(im)
+    x[~cheio] = pp.CONTORNO
+    im = Image.fromarray(x).quantize(cores, Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
+    fora = np.zeros((qh * 3, qw * 3), bool)
+    y0, x0 = qh * 3 - nh - 3 * base, (qw * 3 - nw) // 2
+    sy, sx = max(0, -y0), max(0, -x0)
+    parte = cheio[sy:, sx:][: qh * 3 - max(0, y0), : qw * 3 - max(0, x0)]
+    fora[max(0, y0): max(0, y0) + parte.shape[0], max(0, x0): max(0, x0) + parte.shape[1]] = parte
+    out = np.zeros((qh * 3, qw * 3, 4), np.uint8)
+    out[max(0, y0): max(0, y0) + parte.shape[0], max(0, x0): max(0, x0) + parte.shape[1], :3] = np.array(im)[sy:, sx:][: parte.shape[0], : parte.shape[1]]
+    viz = np.zeros_like(fora)
+    viz[1:] |= fora[:-1]; viz[:-1] |= fora[1:]; viz[:, 1:] |= fora[:, :-1]; viz[:, :-1] |= fora[:, 1:]
+    out[viz & ~fora, :3] = pp.CONTORNO
+    out[..., 3] = np.where(fora | viz, 255, 0)
+    out[out[..., 3] == 0] = 0
+    return Image.fromarray(out, "RGBA")
+
+
+def _miolo(m, n):
+    import numpy as np
+    for _ in range(n):
+        p = np.pad(m, 1)
+        m = m & p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]
+    return m
+
+
 def desfazer_selecao(im):
     """O Flow clareia (mistura com branco) a área selecionada com o mouse. Acha o
     retângulo onde o verde do fundo ficou mais claro e desfaz a mistura ali."""
@@ -126,6 +168,7 @@ def cmd_casas(img, reino, cores=28, inicio=0):
     for i, f in enumerate(figs):
         out = pp.pixelizar(f, 64, 64, escala, cores)
         pp.salvar(out, os.path.join(MAPA, f"casa_{reino}_{inicio + i}.png"))
+        pp.salvar(nitida(f, 64, 64, escala), os.path.join(MAPA, f"casa_{reino}_{inicio + i}_hd.png"))
 
 
 def cmd_objetos(img, reino, nomes, cores=20):
@@ -145,6 +188,8 @@ def cmd_objetos(img, reino, nomes, cores=20):
         qw, qh = (TILE, TILE * 2) if alto else (TILE, TILE)
         nome = nomes[i] if i < len(nomes) else str(i)
         pp.salvar(encaixar(f, qw, qh, cores), os.path.join(MAPA, f"obj_{reino}_{nome}.png"))
+        f = pp.recortar(f)
+        pp.salvar(nitida(f, qw, qh, min((qw - 2) / f.width, (qh - 2) / f.height)), os.path.join(MAPA, f"obj_{reino}_{nome}_hd.png"))
 
 
 def _figuras_3x3(im):

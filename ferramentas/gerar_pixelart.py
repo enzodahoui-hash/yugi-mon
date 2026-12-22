@@ -422,42 +422,6 @@ def gerar_chao():
 
 
 # ------------------------------------------------------------------ objetos
-def arvore_redonda(seed, outono=False):
-    r = random.Random(seed)
-    im = novo(16, 32)
-    pal = COPA if not outono else [(110, 52, 40), (168, 84, 48), (214, 132, 60), (240, 182, 90), (250, 222, 140)]
-    ret(im, 6, 22, 9, 30, MADEIRA[1]); ret(im, 6, 22, 6, 30, MADEIRA[0]); ret(im, 9, 24, 9, 30, MADEIRA[2])
-    ret(im, 5, 30, 10, 31, MADEIRA[0])
-    elipse(im, 0, 3, 15, 24, pal[1])
-    elipse(im, 1, 2, 13, 18, pal[2])
-    elipse(im, 3, 3, 11, 12, pal[3])
-    for _ in range(14):
-        x, y = r.randrange(2, 14), r.randrange(4, 22)
-        if im.getpixel((x, y))[3]:
-            px(im, x, y, pal[r.choice([0, 1, 3])])
-    elipse(im, 4, 4, 7, 7, pal[4])
-    contornar(im)
-    return im
-
-
-def pinheiro(seed):
-    r = random.Random(seed)
-    im = novo(16, 32)
-    ret(im, 7, 25, 8, 31, MADEIRA[1])
-    for i, (y0, larg) in enumerate(((1, 3), (6, 5), (11, 7), (16, 8))):
-        pts = [(8, y0), (8 - larg, y0 + 9), (8 + larg - 1, y0 + 9)]
-        ImageDraw.Draw(im).polygon(pts, fill=PINHO[1])
-        ImageDraw.Draw(im).polygon([(8, y0 + 1), (8 - larg + 2, y0 + 8), (8, y0 + 8)], fill=PINHO[2])
-        ret(im, 8 - larg + 1, y0 + 9, 8 + larg - 2, y0 + 9, PINHO[0])
-        px(im, 6, y0 + 4, PINHO[3])
-    for _ in range(6):
-        x, y = r.randrange(3, 13), r.randrange(6, 25)
-        if im.getpixel((x, y))[3]:
-            px(im, x, y, PINHO[3] if r.random() < 0.5 else PINHO[0])
-    contornar(im)
-    return im
-
-
 def rocha(seed):
     im = novo(16, 16)
     elipse(im, 1, 4, 14, 15, PEDRA[1])
@@ -468,125 +432,11 @@ def rocha(seed):
     return im
 
 
-def pedra_mineracao(tipo):
-    cores = {
-        "branca": [(150, 150, 166), (196, 196, 210), (232, 232, 242), (255, 255, 255)],
-        "verde": [(36, 110, 70), (60, 160, 96), (110, 210, 130), (196, 250, 200)],
-        "azul": [(36, 70, 150), (60, 110, 210), (110, 170, 250), (200, 230, 255)],
-        "vermelha": [(130, 30, 40), (190, 50, 60), (240, 100, 100), (255, 200, 200)],
-        "amarela": [(150, 110, 20), (210, 170, 40), (250, 220, 90), (255, 248, 200)],
-    }[tipo]
-    alto = {"branca": 0, "verde": 2, "azul": 4, "vermelha": 3, "amarela": 10}[tipo]
-    h = 16 + alto
-    im = novo(16, h)
-    # base de rocha
-    elipse(im, 0, h - 9, 15, h - 1, ROCHA[1])
-    elipse(im, 2, h - 9, 12, h - 4, ROCHA[2])
-    # cristais
-    ImageDraw.Draw(im).polygon([(4, h - 6), (6, 2), (9, h - 6)], fill=cores[1])
-    ImageDraw.Draw(im).polygon([(6, 2), (7, h - 6), (5, h - 6)], fill=cores[2])
-    ImageDraw.Draw(im).polygon([(8, h - 5), (11, 6 + alto // 3), (13, h - 5)], fill=cores[0])
-    ImageDraw.Draw(im).polygon([(1, h - 5), (2, 8 + alto // 2), (5, h - 5)], fill=cores[0])
-    px(im, 6, 4, cores[3]); px(im, 6, 5, cores[3]); px(im, 11, 8 + alto // 3, cores[3])
-    contornar(im)
-    return im
-
-
-def arbusto(seed, frutas=True):
-    r = random.Random(seed)
-    im = novo(16, 16)
-    elipse(im, 0, 3, 15, 15, COPA[1])
-    elipse(im, 2, 3, 12, 11, COPA[2])
-    elipse(im, 4, 4, 8, 7, COPA[3])
-    if frutas:
-        for (x, y) in ((4, 9), (10, 7), (7, 12), (12, 11)):
-            px(im, x, y, (220, 60, 90)); px(im, x + 1, y, (220, 60, 90)); px(im, x, y - 1, (255, 150, 170))
-    contornar(im)
-    return im
-
-
-def cerca():
-    im = novo(16, 16)
-    ret(im, 0, 6, 15, 7, MADEIRA[2]); ret(im, 0, 10, 15, 11, MADEIRA[2])
-    ret(im, 0, 8, 15, 8, MADEIRA[1]); ret(im, 0, 12, 15, 12, MADEIRA[1])
-    for x in (1, 9):
-        ret(im, x, 3, x + 3, 14, MADEIRA[2]); ret(im, x, 3, x, 14, MADEIRA[3]); ret(im, x + 3, 4, x + 3, 14, MADEIRA[1])
-    contornar(im)
-    return im
-
-
-def pilar(quebrado):
-    im = novo(16, 32)
-    topo = 12 if quebrado else 2
-    ret(im, 3, topo, 12, 29, PEDRA[2]); ret(im, 3, topo, 4, 29, PEDRA[3]); ret(im, 11, topo, 12, 29, PEDRA[1])
-    for x in (6, 9):
-        ret(im, x, topo + 2, x, 27, PEDRA[1])
-    ret(im, 1, 28, 14, 31, PEDRA[1]); ret(im, 1, 28, 14, 28, PEDRA[3])
-    if quebrado:
-        ImageDraw.Draw(im).polygon([(3, topo), (6, topo - 3), (8, topo), (10, topo - 2), (12, topo)], fill=PEDRA[2])
-    else:
-        ret(im, 1, 1, 14, 4, PEDRA[3]); ret(im, 1, 4, 14, 4, PEDRA[1])
-    # musgo
-    for (x, y) in ((4, 26), (5, 27), (11, 20), (10, 21)):
-        px(im, x, y, GRAMA[1])
-    contornar(im)
-    return im
-
-
 def janela(im, x, y, w=6, h=5):
     ret(im, x - 1, y - 1, x + w, y + h, (70, 52, 44))
     ret(im, x, y, x + w - 1, y + h - 1, (110, 176, 230))
     ret(im, x, y, x + 1, y + 1, (190, 226, 250))
     ret(im, x + w // 2, y, x + w // 2, y + h - 1, (70, 52, 44))
-
-
-def casa(telhado, largura=64, altura=60, runa=False, chamine=True):
-    """Casa vista de cima/frente: telhado grande, parede com porta na base central."""
-    im = novo(largura, altura)
-    escuro = tuple(max(0, c - 50) for c in telhado)
-    claro = tuple(min(255, c + 45) for c in telhado)
-    parede_y = altura - 24
-    # parede
-    ret(im, 3, parede_y, largura - 4, altura - 1, PAREDE[1])
-    ret(im, 3, parede_y, largura - 4, parede_y + 1, PAREDE[0])
-    ret(im, 3, altura - 2, largura - 4, altura - 1, PAREDE[0])
-    for x in range(3, largura - 3, 8):
-        ret(im, x, parede_y + 2, x, altura - 3, PAREDE[0])
-    # telhado
-    ImageDraw.Draw(im).polygon([(0, parede_y + 1), (8, 6), (largura - 9, 6), (largura - 1, parede_y + 1)], fill=telhado)
-    for y in range(9, parede_y, 4):
-        ret(im, 6, y, largura - 7, y, escuro)
-    ret(im, 8, 6, largura - 9, 8, claro)
-    ret(im, 0, parede_y, largura - 1, parede_y + 1, escuro)
-    if chamine:
-        ret(im, largura - 20, 0, largura - 14, 9, (150, 90, 70)); ret(im, largura - 21, 0, largura - 13, 1, (110, 64, 52))
-    if runa:
-        cx, cy = largura // 2, 16
-        for (dx, dy) in ((0, -4), (0, -3), (0, -2), (0, -1), (0, 0), (0, 1), (0, 2), (-2, -2), (2, -2), (-1, -3), (1, -3), (-3, 1), (3, 1)):
-            px(im, cx + dx, cy + dy, (250, 230, 140))
-    # porta e janelas
-    cx = largura // 2 + 8  # porta centrada no 3º tile
-    ret(im, cx - 5, altura - 14, cx + 4, altura - 1, (92, 60, 44)); ret(im, cx - 4, altura - 13, cx + 3, altura - 1, MADEIRA[2])
-    px(im, cx + 2, altura - 7, (250, 220, 120))
-    ret(im, cx - 6, altura - 1, cx + 5, altura - 1, (70, 50, 40))
-    janela(im, 9, parede_y + 6)
-    janela(im, largura - 15, parede_y + 6)
-    contornar(im)
-    return im
-
-
-def portao():
-    im = novo(32, 48)
-    ret(im, 0, 6, 5, 47, PEDRA[1]); ret(im, 26, 6, 31, 47, PEDRA[1])
-    ret(im, 0, 2, 31, 9, PEDRA[2]); ret(im, 0, 2, 31, 3, PEDRA[3])
-    ret(im, 6, 10, 25, 47, (52, 40, 72))
-    for x in range(8, 25, 4):
-        ret(im, x, 10, x + 1, 47, (90, 80, 110))
-    # runas pulsando
-    for (x, y) in ((15, 20), (16, 20), (14, 22), (17, 22), (15, 24), (16, 24), (13, 30), (18, 30), (15, 34), (16, 34)):
-        px(im, x, y, (180, 140, 255))
-    contornar(im)
-    return im
 
 
 def ruina_arco():
@@ -769,24 +619,7 @@ def sombra():
 
 
 def gerar_objetos():
-    for i in range(3):
-        salvar(arvore_redonda(10 + i), "arvore_%d" % i)
-    salvar(arvore_redonda(20, outono=True), "arvore_outono")
-    for i in range(2):
-        salvar(pinheiro(30 + i), "pinheiro_%d" % i)
     salvar(rocha(1), "rocha")
-    for t in ("branca", "verde", "azul", "vermelha", "amarela"):
-        salvar(pedra_mineracao(t), "pedra_" + t)
-    salvar(arbusto(1), "arbusto")
-    salvar(arbusto(1, frutas=False), "arbusto_vazio")
-    salvar(cerca(), "cerca")
-    salvar(pilar(False), "pilar")
-    salvar(pilar(True), "pilar_quebrado")
-    salvar(casa((112, 82, 186), runa=True), "casa_jogador")
-    salvar(casa((196, 74, 66)), "casa_vermelha")
-    salvar(casa((66, 146, 104), chamine=False), "casa_verde")
-    salvar(casa((70, 112, 196)), "casa_azul")
-    salvar(portao(), "portao")
     salvar(ruina_arco(), "ruina_arco")
     salvar(estante(), "estante")
     salvar(cama(), "cama")
@@ -803,7 +636,6 @@ def gerar_objetos():
     salvar(personagem((190, 120, 70), (150, 90, 50), cabelo=(60, 40, 30)), "aldeao_0")
     salvar(personagem((80, 150, 110), (60, 110, 80), cabelo=(200, 160, 90)), "aldeao_1")
     salvar(personagem((200, 90, 120), (160, 60, 90), cabelo=(40, 30, 30)), "aldeao_2")
-
 
 
 # ------------------------------------------------------------------ área de mineração
@@ -962,63 +794,6 @@ def estandarte(im, x, y, cor=(120, 60, 180)):
     px(im, x + 2, y + 5, (250, 220, 120)); px(im, x + 3, y + 5, (250, 220, 120)); px(im, x + 2, y + 6, (250, 220, 120)); px(im, x + 3, y + 7, (250, 220, 120))
 
 
-def cerca_viva(seed):
-    """Sebe podada com folhas em tufos e florzinhas; encaixa com a vizinha dos dois lados."""
-    r = random.Random(seed)
-    im = novo(16, 18)
-    tinta, tons = (24, 58, 34), [(34, 84, 44), (52, 118, 54), (80, 152, 62), (126, 194, 84)]
-    topo = [2, 1, 1, 0, 0, 1, 2, 2, 1, 0, 0, 0, 1, 1, 2, 2]
-    for x in range(16):
-        px(im, x, topo[x], tinta)
-        for y in range(topo[x] + 1, 17):
-            px(im, x, y, tons[2] if y < 6 else tons[1] if y < 12 else tons[0])
-        px(im, x, 17, tinta)
-    for k in range(17):          # tufos: luz em cima à esquerda, sombra embaixo
-        x, y = (k * 5 + r.randrange(2)) % 16, 3 + (k * 7) % 12
-        t = 3 if y < 6 else 2 if y < 11 else 1
-        for dx, dy, c in ((0, 0, tons[t]), (1, 0, tons[t]), (0, 1, tons[t]), (2, 1, tons[max(0, t - 2)]), (1, 2, tons[max(0, t - 2)]), (2, 2, tinta)):
-            if topo[(x + dx) % 16] < y + dy < 17:
-                px(im, (x + dx) % 16, y + dy, c)
-    for k in range(3):
-        x, y = (seed * 3 + k * 6 + r.randrange(2)) % 16, r.choice((4, 7, 10))
-        px(im, x, y, (255, 214, 226)); px(im, (x + 1) % 16, y, (240, 130, 160))
-    return im
-
-
-def sobrado(telhado):
-    """Casa de dois andares (64x80) com varanda."""
-    im = novo(64, 80)
-    esc = tuple(max(0, c - 55) for c in telhado)
-    ret(im, 3, 30, 60, 79, PAREDE[1])
-    for x in range(3, 61, 8):
-        ret(im, x, 32, x, 78, PAREDE[0])
-    ret(im, 3, 52, 60, 54, MADEIRA[1])  # divisão dos andares / varanda
-    for x in range(5, 60, 3):
-        ret(im, x, 47, x, 52, MADEIRA[2])
-    ret(im, 3, 46, 60, 47, MADEIRA[2])
-    telhado_telhas(im, 0, 6, 63, 30, telhado)
-    ImageDraw.Draw(im).polygon([(0, 30), (8, 6), (55, 6), (63, 30)], outline=esc)
-    ret(im, 44, 0, 50, 8, (150, 90, 70))
-    for x in (9, 27, 45):
-        janela(im, x, 35, 7, 7)
-    janela(im, 9, 60, 7, 7)
-    cx = 40
-    ret(im, cx - 5, 64, cx + 4, 79, (92, 60, 44)); ret(im, cx - 4, 65, cx + 3, 79, MADEIRA[2]); px(im, cx + 2, 72, (250, 220, 120))
-    # vasos de flores na varanda
-    for x in (20, 52):
-        ret(im, x, 43, x + 5, 46, (190, 110, 70)); px(im, x + 1, 42, FLORES[0]); px(im, x + 3, 41, FLORES[1]); px(im, x + 4, 42, FLORES[4])
-    contornar(im)
-    return im
-
-
-def gerar_cidade():
-    for i in range(2):
-        salvar(cerca_viva(40 + i), "cerca_viva_%d" % i)
-    salvar(sobrado((180, 96, 64)), "sobrado_0")
-    salvar(sobrado((90, 120, 170)), "sobrado_1")
-
-
-
 def gerar_previa():
     """Folha de contato para conferir a arte (ampliada 4x)."""
     nomes = sorted(f for f in os.listdir(RAIZ) if f.endswith(".png") and f not in ("previa.png",))
@@ -1046,6 +821,5 @@ if __name__ == "__main__":
     gerar_chao()
     gerar_objetos()
     gerar_mina()
-    gerar_cidade()
     gerar_previa()
     print("ok", len(os.listdir(RAIZ)), "arquivos em", os.path.normpath(RAIZ))
