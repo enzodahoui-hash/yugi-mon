@@ -82,17 +82,31 @@ def _ligar(s, mundo, cel_porta, nome, entradas, extra=None):
 
 # ---------------------------------------------------------------- I3 ginásio
 
+# Boneco de cada mago da Liga (4 duelos + campeão): gente do próprio reino, sem repetir aluno da escola.
+BONECOS_LIGA = {
+    "fogo": ["morador_fogo_1", "morador_fogo_5", "morador_fogo_4", "morador_fogo_6", "traje_dragao_menina"],
+    "agua": ["morador_agua_2", "morador_agua_5", "morador_agua_3", "morador_agua_1", "traje_campeao_torneio_menino"],
+    "floresta": ["morador_floresta_2", "morador_floresta_3", "morador_floresta_4", "morador_floresta_1", "morador_floresta_5"],
+    "neve": ["morador_neve_1", "morador_neve_2", "morador_neve_6", "morador_neve_5", "morador_neve_3"],
+    "pantano": ["morador_pantano_2", "morador_pantano_1", "morador_pantano_4", "morador_pantano_3", "morador_pantano_6"],
+    "vento": ["morador_vento_2", "morador_vento_4", "morador_vento_5", "morador_vento_6", "morador_vento_3"],
+    "pedra": ["morador_pedra_2", "morador_pedra_5", "morador_pedra_6", "morador_pedra_1", "traje_aco_negro_menina"],
+}
+
+
 def ginasio(tema):
     s = Sala("int_ginasio_%s" % tema, "Ginásio do Reino", 40, 22, G.casca(tema, "arena"), "arena", tema)
     nomes = LIGA[tema]
     s.npc(19, 9, "Mestre da Liga", "guarda", [], acao={"tipo": "liga", "tema": tema, "dica": "[E] Liga do Reino"})
     for i, (x, y) in enumerate([(8, 10), (31, 10), (8, 16), (31, 16)]):
-        s.npc(x, y, nomes[i], ["aluno_1", "aluna_1", "explorador", "lina"][i],
+        s.npc(x, y, nomes[i], BONECOS_LIGA[tema][i],
               ["{determinado}%s: \"Sou o %dº duelo da Liga. Fale com o Mestre da Liga para começar.\"" % (nomes[i], i + 1)])
+    s.npc(14, 9, nomes[4], BONECOS_LIGA[tema][4],
+          ["{determinado}%s: \"Eu fecho a Liga. Vença os quatro e a gente conversa.\"" % nomes[4]])
     s.movel("obj_int_escola_3_trofeus", 26, 9, acao={"tipo": "liga_trofeus", "tema": tema, "dica": "[E] Ver os campeões"})
     _dec(s, tema, [(3, 7), (36, 7), (3, 18), (36, 18)])
     nome_reino = json.load(io.open(os.path.join(G.MAPAS, "reino_%s.json" % tema), encoding="utf-8"))["nome"]
-    liga = {"nome": "Liga de %s" % nome_reino, "magos": nomes, "clima": G.CLIMA[tema], "deck": _deck(tema),
+    liga = {"nome": "Liga do %s" % nome_reino, "magos": nomes, "bonecos": BONECOS_LIGA[tema], "clima": G.CLIMA[tema], "deck": _deck(tema),
             "especies": G.especies_do(tema) + G.especies_do(tema, True), "finais": G.especies_do(tema, True) or G.especies_do(tema),
             "niveis": [-1, 0, 0, 1, 3], "n": 3}
     return s, liga

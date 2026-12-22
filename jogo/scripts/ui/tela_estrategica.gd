@@ -29,6 +29,10 @@ var reforcos_raid: Array = []
 var final_supremo: Mistico
 var fundo_caminho := ""
 var musica := "batalha_mago"  ## duelos de ginásio e chefes trocam
+## Duelo contra um mago: {id, sprite, titulo, legenda, grupo, nome?}. Vazio = sem apresentação nem reação no fim.
+var rival := {}
+var apresentacao: ApresentacaoDuelo
+var premio := {}  ## o que a vitória dá de verdade: {aco, xp}. Vazio = as recompensas do modo
 ## J2: as criaturas caem do alto ao abrir a tela (os testes de print podem desligar).
 var entrada_animada := true
 ## Resolve os desvios sozinho com este resultado (prints e testes); vazio = o jogador desliza.
@@ -122,12 +126,76 @@ func _ready() -> void:
 	for m in time_jogador + time_inimigo:
 		_hp_vis[m] = [m.hp, m.hp_max]
 		_criar_criatura(m)
-		if entrada_animada:
+		if entrada_animada and rival.is_empty():
 			AnimAcao.entrada(_arte[m], k * 0.07)  # J2: caem do alto, uma depois da outra
 		k += 1
 	if raid_chefe:
 		_montar_barra_chefe()
 	_mostrar_formacao()
+	if not rival.is_empty():
+		_apresentar()
+
+
+## Abertura do duelo; as criaturas só caem na arena quando ela termina.
+func _apresentar() -> void:
+	var a := ApresentacaoDuelo.new()
+	a.jogador = jogador
+	a.rival = String(rival.get("nome", nome_adversario))
+	a.rival_id = String(rival.get("id", ""))
+	a.rival_sprite = String(rival.get("sprite", ""))
+	a.legenda = String(rival.get("legenda", ""))
+	var grupo := String(rival.get("grupo", "geral"))
+	a.titulo_rival = String(rival.get("titulo", ApresentacaoDuelo.ficha(a.rival_id, grupo).get("titulo", "")))
+	a.fala = ApresentacaoDuelo.sortear_fala(a.rival_id, "entrada", grupo)
+	a.time_eu = time_jogador.duplicate()
+	a.time_ele = time_inimigo.duplicate()
+	apresentacao = a
+	add_child(a)
+	await a.terminou
+	apresentacao = null
+	var tw := create_tween()
+	tw.tween_property(a, "modulate:a", 0.0, 0.18)
+	tw.tween_callback(a.queue_free)
+	a.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if entrada_animada:
+		var k := 0
+		for m in time_jogador + time_inimigo:
+			if _arte.has(m):
+				AnimAcao.entrada(_arte[m], k * 0.07)
+				k += 1
+
+
+## No fim do duelo o rival reage: o rosto dele e uma fala, ao lado do resultado.
+## `resumo` (o prêmio) entra na mesma linha para o painel não passar da tela.
+func _reacao_do_rival(venceu: bool, resumo: Label) -> void:
+	var id := String(rival.get("id", ""))
+	var tex := Retratos.rosto(id, "perdeu" if venceu else "venceu")
+	var pixel := false
+	if tex == null:
+		tex = Retratos.do_boneco(String(rival.get("sprite", "")))
+		pixel = true
+	var frase := ApresentacaoDuelo.sortear_fala(id, "perdeu" if venceu else "venceu", String(rival.get("grupo", "geral")))
+	if frase == "":
+		painel_v.add_child(resumo)
+		return
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 14)
+	h.set_meta("reacao", true)
+	if tex:
+		var tr := TextureRect.new()
+		tr.texture = tex
+		tr.custom_minimum_size = Vector2(76, 76)
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if pixel else CanvasItem.TEXTURE_FILTER_LINEAR
+		h.add_child(tr)
+	var v := VBoxContainer.new()
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_child(v)
+	v.add_child(Tema.label(String(rival.get("nome", nome_adversario)), 16, Tema.OURO, true))
+	v.add_child(Tema.label("\"%s\"" % frase, 18))
+	v.add_child(resumo)
+	painel_v.add_child(h)
 
 
 func eh_chefe(m: Mistico) -> bool:
@@ -1663,13 +1731,22 @@ func _mostrar_fim() -> void:
 		return
 	if batalha is BatalhaFinal:
 		var tf := "Ozne caiu de joelhos. O Grimórix olha para você…" if venceu else "Ozne fecha o grimório: \"Volte quando estiver pronto.\" Nada foi perdido."
-		painel_v.add_child(Tema.label(tf, 17, Tema.OURO if venceu else Tema.TEXTO_SUAVE))
+		var lf := Tema.label(tf, 17, Tema.OURO if venceu else Tema.TEXTO_SUAVE)
+		if rival.is_empty():
+			painel_v.add_child(lf)
+		else:
+			_reacao_do_rival(venceu, lf)
 		var bf := Tema.botao("Continuar", func(): terminou.emit(batalha), true)
 		bf.custom_minimum_size = Vector2(220, 50)
 		painel_v.add_child(bf)
 		return
-	var txt := "Recompensas: %d Aço Negro · %d XP para cada Místico" % [int(rec.get("aco_negro", 0)), int(rec.get("xp_misticos", 0))] if venceu else "Seus Místicos precisam descansar. Tente outra formação!"
-	painel_v.add_child(Tema.label(txt, 17, Tema.OURO if venceu else Tema.TEXTO_SUAVE))
+	var aco := int(premio.get("aco", 0 if not premio.is_empty() else rec.get("aco_negro", 0)))
+	var txt := "Recompensas: %s%d XP para cada Místico" % ["%d Aço Negro · " % aco if aco > 0 else "", int(premio.get("xp", rec.get("xp_misticos", 0)))] if venceu else "Seus Místicos precisam descansar. Tente outra formação!"
+	var lt := Tema.label(txt, 17, Tema.OURO if venceu else Tema.TEXTO_SUAVE)
+	if rival.is_empty():
+		painel_v.add_child(lt)
+	else:
+		_reacao_do_rival(venceu, lt)
 	var b := Tema.botao("Continuar", func(): terminou.emit(batalha), true)
 	b.custom_minimum_size = Vector2(220, 50)
 	painel_v.add_child(b)

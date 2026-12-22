@@ -40,30 +40,37 @@
   },
   "8,10": {
    "nome": "Tina Cascalho",
-   "sprite": "aluno_1",
+   "sprite": "morador_pedra_2",
    "falas": [
     "{determinado}Tina Cascalho: \"Sou o 1º duelo da Liga. Fale com o Mestre da Liga para começar.\""
    ]
   },
   "31,10": {
    "nome": "Beto Granito",
-   "sprite": "aluna_1",
+   "sprite": "morador_pedra_5",
    "falas": [
     "{determinado}Beto Granito: \"Sou o 2º duelo da Liga. Fale com o Mestre da Liga para começar.\""
    ]
   },
   "8,16": {
    "nome": "Opala Rocha",
-   "sprite": "explorador",
+   "sprite": "morador_pedra_6",
    "falas": [
     "{determinado}Opala Rocha: \"Sou o 3º duelo da Liga. Fale com o Mestre da Liga para começar.\""
    ]
   },
   "31,16": {
    "nome": "Davi Basalto",
-   "sprite": "lina",
+   "sprite": "morador_pedra_1",
    "falas": [
     "{determinado}Davi Basalto: \"Sou o 4º duelo da Liga. Fale com o Mestre da Liga para começar.\""
+   ]
+  },
+  "14,9": {
+   "nome": "Campeã Ônix",
+   "sprite": "traje_aco_negro_menina",
+   "falas": [
+    "{determinado}Campeã Ônix: \"Eu fecho a Liga. Vença os quatro e a gente conversa.\""
    ]
   }
  },
@@ -172,7 +179,7 @@
   "##..m...mm..m..##########mm...........##",
   "##.m...........##########...........mm##",
   "##....................................##",
-  "##mm...............N......mm..........##",
+  "##mm..........N....N......mm..........##",
   "##......N......................N......##",
   "##....................................##",
   "##....................................##",

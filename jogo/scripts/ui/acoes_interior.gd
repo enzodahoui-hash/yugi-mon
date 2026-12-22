@@ -137,7 +137,9 @@ func menu(titulo: String, texto: String, opcoes: Array, retrato := "") -> int:
 	v.add_child(topo)
 	if retrato != "":
 		var tr := TextureRect.new()
-		tr.texture = m._retrato_de(retrato, "neutro")
+		var rosto := Retratos.para_fala(m.mapa, retrato, "neutro")
+		tr.texture = rosto.tex
+		tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if rosto.pixel else CanvasItem.TEXTURE_FILTER_LINEAR
 		tr.custom_minimum_size = Vector2(84, 84)
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -186,6 +188,7 @@ func fechar_menu() -> void:
 # ---------------------------------------------------------------- duelo com NPC
 
 ## Duelo estratégico contra um time de NPC. cfg: {nome, especies, n, nivel_rel, clima?, deck?, curar?, time?}.
+## "personagem": quem aparece na apresentação (padrão: nome); "legenda", "titulo" e "grupo" são os textos dela.
 ## Devolve true na vitória. Com "curar": false (Liga), o time do jogador não é curado no fim.
 func duelo(cfg: Dictionary) -> bool:
 	var time_vivo: Array[Mistico] = []
@@ -216,6 +219,8 @@ func duelo(cfg: Dictionary) -> bool:
 	cena.nome_adversario = String(cfg.get("nome", "Adversário"))
 	cena.musica = String(cfg.get("musica", "batalha_mago"))
 	cena.deck_inimigo = cfg.get("deck", Modos.adversario("treinadora_vela").get("deck", []))
+	cena.rival = rival_do_duelo(m.mapa, cfg, runa)
+	cena.premio = {"aco": int(cfg.get("aco", 0)), "xp": int(cfg.get("xp_misticos", 40))}
 	if String(cfg.get("fundo", "")) != "":
 		cena.fundo_caminho = String(cfg.fundo)
 	m.camada_modal.add_child(cena)
@@ -242,6 +247,26 @@ func duelo(cfg: Dictionary) -> bool:
 	m._atualizar_hud()
 	m._autosalvar()
 	return venceu
+
+
+## Dados da apresentação do duelo (TelaEstrategica.rival).
+static func rival_do_duelo(mapa: Mapa, cfg: Dictionary, runa := "livre") -> Dictionary:
+	var quem := String(cfg.get("personagem", cfg.get("nome", "Adversário")))
+	var id := Retratos.id_de(quem)
+	var partes: Array = []
+	if String(cfg.get("legenda", "")) != "":
+		partes.append(String(cfg.legenda))
+	if Runas.teto(runa) > 0:
+		partes.append(String(Runas.info(runa).nome))
+	var r := {"id": id, "nome": quem, "legenda": "  ·  ".join(partes), "grupo": String(cfg.get("grupo", "geral")),
+		"sprite": String(cfg.get("sprite", ""))}
+	if r.sprite == "":
+		r.sprite = Retratos.boneco(mapa, quem)
+	if r.sprite == "":
+		r.sprite = String(ApresentacaoDuelo.ficha(id).get("sprite", ""))
+	if cfg.has("titulo"):
+		r["titulo"] = String(cfg.titulo)
+	return r
 
 
 # ---------------------------------------------------------------- escola
@@ -281,10 +306,10 @@ func _aulas(tema: String) -> void:
 	var a: Dictionary = lista[i]
 	var falas: Array = []
 	for f in a.falas:
-		falas.append("{sorrindo}%s: \"%s\"" % [e.professor, f])
-	falas.append("{sorrindo}%s: \"Agora mostre que entendeu: vença o desafio!\"" % e.professor)
+		falas.append("{explicando}%s: \"%s\"" % [e.professor, f])
+	falas.append("{determinado}%s: \"Agora mostre que entendeu: vença o desafio!\"" % e.professor)
 	await m._dialogo(falas)
-	var venceu := await duelo({"nome": "Desafio: %s" % a.titulo, "especies": a.especies, "n": int(a.n), "nivel_rel": int(a.nivel_rel), "clima": String(a.get("clima", ""))})
+	var venceu := await duelo({"nome": "Desafio: %s" % a.titulo, "personagem": String(e.professor), "legenda": "Aula %d: %s" % [i + 1, a.titulo], "especies": a.especies, "n": int(a.n), "nivel_rel": int(a.nivel_rel), "clima": String(a.get("clima", ""))})
 	if venceu:
 		var txt := Escola.recompensar_aula(j, tema, i, m.rng)
 		await m._dialogo(["{feliz}%s: \"Muito bem! Aula concluída.\"" % e.professor, "\n".join(txt)])
@@ -305,7 +330,7 @@ func _prova(tema: String) -> void:
 		return
 	await m._dialogo(["{determinado}%s: \"Mostre tudo o que aprendeu.\"" % e.professor])
 	var pv: Dictionary = e.prova
-	var venceu := await duelo({"nome": String(e.professor), "especies": pv.especies, "n": int(pv.n), "nivel_rel": int(pv.nivel_rel), "clima": String(pv.get("clima", "")), "xp_misticos": 80, "musica": "batalha_ginasio"})
+	var venceu := await duelo({"nome": String(e.professor), "especies": pv.especies, "n": int(pv.n), "nivel_rel": int(pv.nivel_rel), "clima": String(pv.get("clima", "")), "xp_misticos": 80, "musica": "batalha_ginasio", "legenda": "Prova do reino"})
 	if venceu:
 		var txt := Escola.recompensar_prova(j, tema, m.rng)
 		await m._dialogo(["{feliz}%s: \"Você é digno do Reino %s.\"" % [e.professor, Dados.nome_elemento(tema)], "\n".join(txt)])
@@ -324,7 +349,8 @@ func _duelo_aluno(tema: String, aluno: String) -> void:
 	var runa: String = await m.escolher_runa(String(al.nome), m.jogador.time())
 	if runa == "":
 		return
-	var venceu := await duelo({"nome": String(al.nome), "especies": al.especies, "n": int(al.n), "nivel_rel": int(al.nivel_rel), "runa": runa})
+	var venceu := await duelo({"nome": String(al.nome), "especies": al.especies, "n": int(al.n), "nivel_rel": int(al.nivel_rel), "runa": runa, "legenda": "Pátio da escola",
+		"aco": Runas.aco(runa, int(Interiores.dados().get("recompensas", {}).get("aluno", {}).get("aco_negro", 20)))})
 	if venceu:
 		Escola.registrar_duelo_aluno(m.jogador, tema)
 		var rec: Dictionary = Interiores.dados().get("recompensas", {}).get("aluno", {})
@@ -435,7 +461,9 @@ func _liga(tema: String) -> void:
 		await m._dialogo(["{determinado}%s: \"Duelo %d de 5. Prepare-se!\"" % [nome, k + 1]])
 		var ok := await duelo({"nome": nome, "especies": lg.finais if k == 4 else lg.especies, "n": int(lg.n),
 			"nivel_rel": int(lg.niveis[k]) + extra, "clima": String(lg.clima), "deck": lg.deck, "curar": false, "xp_misticos": 30, "runa": runa, "conta_runa": k == 4,
-			"musica": "batalha_ginasio"})
+			"musica": "batalha_ginasio", "legenda": "%s  ·  duelo %d de 5" % [lg.nome, k + 1], "grupo": "campeao" if k == 4 else "liga",
+			"sprite": String((lg.get("bonecos", []) as Array)[k]) if (lg.get("bonecos", []) as Array).size() > k else "",
+			"titulo": "%s da Liga" % ("Campeã" if nome.begins_with("Campeã ") else "Campeão") if k == 4 else "%dº duelo da Liga" % (k + 1)})
 		if not ok:
 			break
 		vencidos += 1
@@ -673,7 +701,7 @@ func _duelo_rapido() -> void:
 	var runa: String = await m.escolher_runa("um jogador de cartas", m.jogador.time())
 	if runa == "":
 		return
-	var ok := await duelo({"nome": "Jogador de cartas", "especies": todas, "n": 3, "nivel_rel": -1, "runa": runa})
+	var ok := await duelo({"legenda": "Duelo rápido", "aco": Runas.aco(runa, 25), "nome": "Jogador de cartas", "especies": todas, "n": 3, "nivel_rel": -1, "runa": runa})
 	if ok:
 		m.jogador.inventario.aco_negro += Runas.aco(runa, 25)
 		m._toast("Vitória na mesa! +%d Aço Negro" % Runas.aco(runa, 25), Tema.BOM)
@@ -699,9 +727,10 @@ func _covil(ac: Dictionary) -> void:
 		m._dialogo(["O soldado está caído, sem forças para lutar de novo."])
 		return
 	var cv: Dictionary = Interiores.dados().covil
-	await m._dialogo(["{rindo}Soldado do Eclipse: \"Um aprendiz no covil? A Comandante vai adorar isso.\""])
 	var k := (["e0", "e1", "s0", "s1", "s2"] as Array).find(id)
-	var ok := await duelo({"nome": "Soldado do Eclipse", "especies": cv.soldados, "n": 3, "nivel_rel": int(cv.nivel_rel[maxi(0, k)]), "xp_misticos": 50})
+	var quem := "Elite do Eclipse" if id == "s2" else "Soldado do Eclipse"
+	await m._dialogo(["{rindo}%s: \"Um aprendiz no covil? A Comandante vai adorar isso.\"" % quem])
+	var ok := await duelo({"legenda": "Covil do Eclipse", "aco": 30, "nome": quem, "especies": cv.soldados, "n": 3, "nivel_rel": int(cv.nivel_rel[maxi(0, k)]), "xp_misticos": 50})
 	if ok:
 		var l: Array = covil_vencidos(j).duplicate()
 		l.append(id)
@@ -717,7 +746,7 @@ func _covil_chefe() -> void:
 	var ja := bool(j.mundo.get("vesper_vencida", false))
 	await m._dialogo(["{furioso}Comandante Vesper: \"%s\"" % ("De novo você? Desta vez não saio daqui de mãos vazias." if ja else "Então você é a cria favorita de Ozne. Vamos ver se merece."),])
 	var ch: Dictionary = cv.chefe
-	var ok := await duelo({"nome": String(ch.nome), "especies": ch.especies, "n": int(ch.n), "nivel_rel": int(ch.nivel_rel), "xp_misticos": 120, "musica": "batalha_ginasio"})
+	var ok := await duelo({"nome": String(ch.nome), "especies": ch.especies, "n": int(ch.n), "nivel_rel": int(ch.nivel_rel), "xp_misticos": 120, "musica": "batalha_ginasio", "legenda": "Covil do Eclipse"})
 	if not ok:
 		m._dialogo(["{rindo}Comandante Vesper: \"Volte quando for um mago de verdade.\""])
 		return

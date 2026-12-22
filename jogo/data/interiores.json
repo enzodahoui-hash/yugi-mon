@@ -993,13 +993,20 @@
  },
  "ligas": {
   "fogo": {
-   "nome": "Liga de Reino de Brasária",
+   "nome": "Liga do Reino de Brasária",
    "magos": [
     "Iara Cinza",
     "Bento Fornalha",
     "Rubi Chama",
     "Teo Brasido",
     "Campeã Solara"
+   ],
+   "bonecos": [
+    "morador_fogo_1",
+    "morador_fogo_5",
+    "morador_fogo_4",
+    "morador_fogo_6",
+    "traje_dragao_menina"
    ],
    "clima": "calor",
    "deck": [
@@ -1048,13 +1055,20 @@
    "n": 3
   },
   "agua": {
-   "nome": "Liga de Reino de Maréolis",
+   "nome": "Liga do Reino de Maréolis",
    "magos": [
     "Nina Correnteza",
     "Davi Maré",
     "Coral Ondina",
     "Breno Abissal",
     "Campeão Tritan"
+   ],
+   "bonecos": [
+    "morador_agua_2",
+    "morador_agua_5",
+    "morador_agua_3",
+    "morador_agua_1",
+    "traje_campeao_torneio_menino"
    ],
    "clima": "chuva",
    "deck": [
@@ -1108,13 +1122,20 @@
    "n": 3
   },
   "floresta": {
-   "nome": "Liga de Reino de Silvânia",
+   "nome": "Liga do Reino de Silvânia",
    "magos": [
     "Flora Ipê",
     "Caio Raiz",
     "Jade Musgo",
     "Vítor Cipó",
     "Campeã Aroeira"
+   ],
+   "bonecos": [
+    "morador_floresta_2",
+    "morador_floresta_3",
+    "morador_floresta_4",
+    "morador_floresta_1",
+    "morador_floresta_5"
    ],
    "clima": "floresta_viva",
    "deck": [
@@ -1164,13 +1185,20 @@
    "n": 3
   },
   "neve": {
-   "nome": "Liga de Reino de Nevália",
+   "nome": "Liga do Reino de Nevália",
    "magos": [
     "Lia Geada",
     "Otto Sincelo",
     "Neve Alva",
     "Igor Glacial",
     "Campeão Boreal"
+   ],
+   "bonecos": [
+    "morador_neve_1",
+    "morador_neve_2",
+    "morador_neve_6",
+    "morador_neve_5",
+    "morador_neve_3"
    ],
    "clima": "nevasca",
    "deck": [
@@ -1220,13 +1248,20 @@
    "n": 3
   },
   "pantano": {
-   "nome": "Liga de Reino de Brumávia",
+   "nome": "Liga do Reino de Brumávia",
    "magos": [
     "Mara Brejo",
     "Zeca Lodo",
     "Íris Turfa",
     "Nilo Charco",
     "Campeã Mangue"
+   ],
+   "bonecos": [
+    "morador_pantano_2",
+    "morador_pantano_1",
+    "morador_pantano_4",
+    "morador_pantano_3",
+    "morador_pantano_6"
    ],
    "clima": "nevoa_toxica",
    "deck": [
@@ -1278,13 +1313,20 @@
    "n": 3
   },
   "vento": {
-   "nome": "Liga de Reino de Aerília",
+   "nome": "Liga do Reino de Aerília",
    "magos": [
     "Ana Brisa",
     "Leo Rajada",
     "Céu Alado",
     "Rui Tufão",
     "Campeão Zéfiro"
+   ],
+   "bonecos": [
+    "morador_vento_2",
+    "morador_vento_4",
+    "morador_vento_5",
+    "morador_vento_6",
+    "morador_vento_3"
    ],
    "clima": "ventania",
    "deck": [
@@ -1332,13 +1374,20 @@
    "n": 3
   },
   "pedra": {
-   "nome": "Liga de Reino de Durmont",
+   "nome": "Liga do Reino de Durmont",
    "magos": [
     "Tina Cascalho",
     "Beto Granito",
     "Opala Rocha",
     "Davi Basalto",
     "Campeã Ônix"
+   ],
+   "bonecos": [
+    "morador_pedra_2",
+    "morador_pedra_5",
+    "morador_pedra_6",
+    "morador_pedra_1",
+    "traje_aco_negro_menina"
    ],
    "clima": "tempestade_areia",
    "deck": [

@@ -2430,7 +2430,13 @@ func _dialogo(linhas: Array) -> void:
 		var fala := _partes_fala(String(linha))
 		quem.text = fala.nome
 		quem.visible = fala.nome != ""
+		var pixel := false
 		retrato.texture = _retrato_de(fala.nome, fala.expressao)
+		if retrato.texture == null:  # sem ilustração: o próprio boneco do mapa, ampliado
+			var rosto := Retratos.para_fala(mapa, fala.nome, fala.expressao)
+			retrato.texture = rosto.tex
+			pixel = rosto.pixel
+		retrato.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if pixel else CanvasItem.TEXTURE_FILTER_PARENT_NODE
 		retrato.visible = retrato.texture != null
 		l.custom_minimum_size.x = 820.0 if retrato.visible else 960.0
 		l.text = fala.texto
@@ -2471,11 +2477,7 @@ func _retrato_de(nome: String, exp: String) -> Texture2D:
 			if t:
 				return t
 		return null
-	var id: String = {"Ozne": "ozne", "???": "ozne"}.get(nome, nome.to_lower().replace(".", "").replace(" ", "_"))
-	var cam := "res://arte/personagens/%s_%s.png" % [id, e]
-	if not ResourceLoader.exists(cam):
-		cam = "res://arte/personagens/%s_neutro.png" % id
-	return load(cam) if ResourceLoader.exists(cam) else null
+	return Retratos.rosto(Retratos.id_de(nome), e)
 
 
 signal _avancou
@@ -2670,6 +2672,8 @@ func _desafio_arena() -> void:
 	cena.modo = modo
 	cena.nome_adversario = String(adv.get("nome", "Adversário"))
 	cena.deck_inimigo = adv.get("deck", [])
+	cena.rival = AcoesInterior.rival_do_duelo(mapa, {"nome": cena.nome_adversario, "legenda": "Arena"}, runa)
+	cena.premio = {"aco": Runas.aco(runa, int(modo.get("recompensas", {}).get("aco_negro", 0))), "xp": int(modo.get("recompensas", {}).get("xp_misticos", 0))}
 	camada_modal.add_child(cena)
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	var b: BatalhaEstrategica = await cena.terminou
@@ -5154,6 +5158,7 @@ func abrir_final(time_vivo: Array[Mistico]) -> void:
 	cena.final_supremo = Final.supremo_ozne(nivel, rng)
 	cena.modo = Final.modo()
 	cena.nome_adversario = "Ozne"
+	cena.rival = AcoesInterior.rival_do_duelo(mapa, {"nome": "Ozne", "legenda": "Torre de Ozne  ·  batalha final"})
 	cena.deck_inimigo = Final.dados().deck
 	cena.fundo_caminho = "res://arte/interiores/int_torre_ozne.png"
 	camada_modal.add_child(cena)

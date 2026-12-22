@@ -219,7 +219,7 @@ func _mesa_de_duelo() -> void:
 	var liga: String = await m.escolher_runa("Mesa de Duelo", j.time())
 	if liga == "":
 		return
-	var venceu: bool = await m._acoes.duelo({"nome": "Mesa de Duelo", "especies": especies, "n": 3, "nivel_rel": 0, "runa": liga})
+	var venceu: bool = await m._acoes.duelo({"nome": "Mesa de Duelo", "especies": especies, "n": 3, "nivel_rel": 0, "runa": liga, "titulo": "Treino em casa", "legenda": "Mesa de Duelo"})
 	if not venceu:
 		m._toast("As runas apagam. O mesmo time espera por você até a meia-noite.", Tema.TEXTO_SUAVE)
 		return

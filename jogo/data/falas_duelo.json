@@ -1,0 +1,297 @@
+{
+ "_sobre": "Título e falas dos magos nos duelos (tela de apresentação e fim da batalha). A chave é o id do personagem (Retratos.id_de); quem não está aqui usa um dos grupos. sprite: boneco do mapa quando o personagem não aparece como NPC.",
+ "personagens": {
+  "darian": {
+   "titulo": "Rival da academia",
+   "entrada": [
+    "Tente durar mais que da última vez.",
+    "Vou terminar isto antes do almoço.",
+    "Meu time treinou mais que o seu. Sempre."
+   ],
+   "venceu": [
+    "Previsível. Volte quando evoluir.",
+    "Eu avisei."
+   ],
+   "perdeu": [
+    "Isso… foi sorte. Só pode.",
+    "Não conte isso para ninguém."
+   ]
+  },
+  "lina": {
+   "titulo": "A mais corajosa da turma",
+   "entrada": [
+    "Hoje eu não vou pegar leve!",
+    "Meus Místicos estão pulando de vontade!",
+    "Se eu ganhar, você paga o suco!"
+   ],
+   "venceu": [
+    "Ganhei! De novo? De novo?",
+    "Você quase me pegou naquela hora!"
+   ],
+   "perdeu": [
+    "Uau! Me ensina essa jogada?",
+    "Perdi, mas foi divertido demais!"
+   ]
+  },
+  "tobi": {
+   "titulo": "Estudioso da biblioteca",
+   "entrada": [
+    "Eu li três livros sobre isto. Acho que basta.",
+    "P-pode começar… quando quiser.",
+    "Pelos meus cálculos, tenho 48% de chance."
+   ],
+   "venceu": [
+    "Deu certo?! Deu certo!",
+    "Vou anotar essa estratégia agora mesmo."
+   ],
+   "perdeu": [
+    "Eu sabia que faltava um capítulo.",
+    "Tudo bem… aprendi bastante."
+   ]
+  },
+  "prof_brann": {
+   "titulo": "Professor de Brasária",
+   "entrada": [
+    "Mostre o calor que há em você!",
+    "Forja fria não faz lâmina. Venha!"
+   ],
+   "venceu": [
+    "Boa tentativa. O fogo também se aprende.",
+    "Volte quando a brasa pegar."
+   ],
+   "perdeu": [
+    "Ha! Assim que se faz!",
+    "Você acendeu esta arena."
+   ]
+  },
+  "profa_mare": {
+   "titulo": "Professora do Reino da Água",
+   "entrada": [
+    "A maré sobe devagar… e depois leva tudo.",
+    "Respire. Agora, comece."
+   ],
+   "venceu": [
+    "A água sempre encontra o caminho.",
+    "Observe a corrente antes de nadar contra ela."
+   ],
+   "perdeu": [
+    "Você leu a maré melhor que eu.",
+    "Que correnteza bonita."
+   ]
+  },
+  "prof_silvo": {
+   "titulo": "Professor do Reino da Floresta",
+   "entrada": [
+    "Raiz funda não tem medo de vento.",
+    "Pise com cuidado: aqui tudo cresce."
+   ],
+   "venceu": [
+    "Toda árvore já foi semente. Paciência.",
+    "A mata ensina quem volta."
+   ],
+   "perdeu": [
+    "Você floresceu.",
+    "Boa colheita, aprendiz."
+   ]
+  },
+  "profa_hela": {
+   "titulo": "Professora do Reino da Neve",
+   "entrada": [
+    "Mantenha a cabeça fria.",
+    "O silêncio antes da nevasca é o melhor momento."
+   ],
+   "venceu": [
+    "Você escorregou no detalhe.",
+    "Aqueça as mãos e tente de novo."
+   ],
+   "perdeu": [
+    "Até o gelo se rende.",
+    "Execução impecável."
+   ]
+  },
+  "prof_lodo": {
+   "titulo": "Professor do Reino do Pântano",
+   "entrada": [
+    "No brejo, quem corre afunda.",
+    "Cuidado com o que borbulha."
+   ],
+   "venceu": [
+    "Preso no lodo, hein?",
+    "O pântano não perdoa pressa."
+   ],
+   "perdeu": [
+    "Escapou limpo. Impressionante.",
+    "Nem respingou em você."
+   ]
+  },
+  "profa_brisa": {
+   "titulo": "Professora de Ventária",
+   "entrada": [
+    "Consegue acertar o que não para quieto?",
+    "O vento já me contou o seu plano."
+   ],
+   "venceu": [
+    "Rápido, mas não o bastante.",
+    "Deixe o vento virar e tente outra vez."
+   ],
+   "perdeu": [
+    "Você foi mais leve que o ar!",
+    "Que rajada!"
+   ]
+  },
+  "prof_dorn": {
+   "titulo": "Professor do Reino da Pedra",
+   "entrada": [
+    "Eu não saio do lugar. Você sai?",
+    "Pedra não discute: aguenta."
+   ],
+   "venceu": [
+    "Faltou base.",
+    "Uma rachadura de cada vez."
+   ],
+   "perdeu": [
+    "Você moveu a montanha.",
+    "Firme. Muito firme."
+   ]
+  },
+  "treinadora_vela": {
+   "titulo": "Treinadora da Arena",
+   "sprite": "morador_fogo_6",
+   "entrada": [
+    "Frente, meio e trás. Já pensou na sua formação?",
+    "A Arena está aberta. Mostre o que treinou!"
+   ],
+   "venceu": [
+    "Mude a formação e volte!",
+    "Quase. Repare em quem apanha primeiro."
+   ],
+   "perdeu": [
+    "Formação perfeita!",
+    "É por isso que eu gosto deste trabalho!"
+   ]
+  },
+  "eclipse_soldado": {
+   "titulo": "Ordem do Eclipse",
+   "entrada": [
+    "Ninguém passa sem pagar a sombra.",
+    "A Ordem vê tudo."
+   ],
+   "venceu": [
+    "Mais um que se apaga.",
+    "Volte para a luz, aprendiz."
+   ],
+   "perdeu": [
+    "Não… a Comandante vai saber disso.",
+    "A sombra… recua."
+   ]
+  },
+  "eclipse_elite": {
+   "titulo": "Elite do Eclipse",
+   "entrada": [
+    "Os soldados foram só o aquecimento.",
+    "Você chegou longe demais."
+   ],
+   "venceu": [
+    "Era só isso?",
+    "A Elite não perde tempo."
+   ],
+   "perdeu": [
+    "Impossível… eu sou da Elite!",
+    "Você… não é um aprendiz comum."
+   ]
+  },
+  "comandante_vesper": {
+   "titulo": "Comandante da Ordem do Eclipse",
+   "entrada": [
+    "Ajoelhe-se, e eu serei breve.",
+    "Vou apagar cada estrela que você carrega."
+   ],
+   "venceu": [
+    "A escuridão sempre vence no fim.",
+    "Patético."
+   ],
+   "perdeu": [
+    "Você vai se arrepender disso…",
+    "A Ordem… não termina aqui."
+   ]
+  },
+  "ozne": {
+   "titulo": "O Grão-Mago",
+   "entrada": [
+    "Tudo o que você sabe, eu ensinei. Quase tudo.",
+    "Mostre-me o que virou, aprendiz."
+   ],
+   "venceu": [
+    "Ainda não. Mas está perto.",
+    "O grimório se fecha. Por hoje."
+   ],
+   "perdeu": [
+    "Então é isso que eu criei.",
+    "Finalmente."
+   ]
+  },
+  "jogador_de_cartas": {
+   "titulo": "Cliente da taverna",
+   "entrada": [
+    "Uma partida rápida antes do jantar?",
+    "As cartas estão comigo hoje."
+   ],
+   "venceu": [
+    "A casa sempre ganha!",
+    "Mais uma?"
+   ],
+   "perdeu": [
+    "Você marcou essas cartas, só pode.",
+    "Lá se foi o dinheiro da sopa."
+   ]
+  }
+ },
+ "grupos": {
+  "liga": {
+   "titulo": "",
+   "entrada": [
+    "Aqui ninguém passa de graça.",
+    "A Liga inteira está assistindo.",
+    "Meu reino conta comigo."
+   ],
+   "venceu": [
+    "A Liga continua de pé.",
+    "Treine e volte na próxima."
+   ],
+   "perdeu": [
+    "O próximo não vai ser tão gentil.",
+    "Pode seguir. Você mereceu."
+   ]
+  },
+  "campeao": {
+   "titulo": "",
+   "entrada": [
+    "Quatro caíram para você chegar aqui. Eu não caio.",
+    "Este título custou caro. Venha buscar."
+   ],
+   "venceu": [
+    "O título fica em casa.",
+    "Você chegou à final. Isso já é muito."
+   ],
+   "perdeu": [
+    "O título é seu. Carregue com orgulho.",
+    "Que duelo! Valeu cada segundo."
+   ]
+  },
+  "geral": {
+   "titulo": "",
+   "entrada": [
+    "Vamos ver do que você é capaz.",
+    "Que vença o melhor elo!"
+   ],
+   "venceu": [
+    "Desta vez foi minha.",
+    "Bom duelo. Volte quando quiser."
+   ],
+   "perdeu": [
+    "Você é bom nisso.",
+    "Preciso treinar mais."
+   ]
+  }
+ }
+}
