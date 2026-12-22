@@ -448,18 +448,18 @@ mapa = {
     "portas": {"45,39": {"mapa": "casa_jogador_1", "x": 5, "y": 7}},  # M3: o jogo troca pela casa do nível atual (Casa.aplicar_exterior)
     "loja": {"pocao": 10, "super_pocao": 50, "reviver": 100, "selo_cobre": 8, "selo_prata": 45, "selo_ouro": 120, "cristal_reaprender": {"essencia": 8}},
     "falas_portas": {
-        "u": ["O Salão da Guilda dos Magos. Um selo na porta diz: \"Apenas Iniciados e acima.\"", "(Alcance o nível 10 de mago para entrar. Em breve.)"],
-        "z": ["Biblioteca Arcana. Pelas janelas, livros flutuam sozinhos entre as estantes.", "(Em breve: pesquise cartas e a história do mundo.)"],
-        "a": ["Arena de Duelos. Gritos e luzes mágicas vêm lá de dentro.", "(Em breve: duelos contra magos e rankings.)"],
+        "u": ["O Salão da Guilda dos Magos. Um selo na porta diz: \"Apenas Iniciados e acima.\"", "(Alcance o nível 10 de mago para entrar.)"],
+        "z": ["Biblioteca Arcana. Pelas janelas, livros flutuam sozinhos entre as estantes."],
+        "a": ["Arena de Duelos. Gritos e luzes mágicas vêm lá de dentro."],
         "d": ["A porta está trancada. Alguém lá dentro murmura: \"Volte mais tarde, aprendiz.\""],
         "i": ["Um sobrado bem cuidado. Cheiro de pão quente vem da janela.", "(Ninguém atende.)"],
         "m": ["A Torre de Ozne. A porta não tem fechadura... nem maçaneta.", "Ozne: \"Ainda não, jovem mago. Ainda não.\""],
         "U": ["Estátua do Primeiro Arquimago. A placa está apagada pelo tempo... só se lê \"O...e\"."],
         "q": ["Um poço antigo. Lá no fundo, algo brilha por um instante."],
         "n": ["Você se senta um pouco e observa a cidade."],
-        "x": ["Academia Arcana. No salão, alunos praticam feitiços com seus Místicos.", "(Em breve: aulas, quadro de missões e provas de classe.)"],
+        "x": ["Academia Arcana. No salão, alunos praticam feitiços com seus Místicos."],
         **QM.FALAS,
-        "2": ["Minas de Aço Negro. Um vento frio sai lá de dentro, com cheiro de metal.", "(Em breve: as galerias profundas, com pedras vermelhas e amarelas.)"],
+        "2": ["Minas de Aço Negro. Um vento frio sai lá de dentro, com cheiro de metal."],
         "4": ["O templo está em silêncio. No altar, um cristal roxo pulsa fraco quando você se aproxima...", "Por um instante, você jura ouvir a voz de Ozne."]
     },
     "casas_trancadas": "A porta está trancada. Alguém lá dentro murmura: \"Volte mais tarde, aprendiz.\"",

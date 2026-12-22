@@ -5,6 +5,7 @@ class_name Ovos
 ## ganhas em baús, e as coloridas cortam os passos (azul 20%, vermelha 40%, amarela 60%).
 ## Ao chocar: criatura nova (IV mínimo bom) e bastante fragmento da linha dela.
 ## Save: jogador.mundo.ovos = [{r, falta, total, inc}]; sem "inc" o ovo está guardado (saves antigos também).
+## O ovo da Creche traz a linha certa e o IV herdado: {linha, iv, cint} (Creche.andar).
 
 const ORDEM := ["comum", "incomum", "rara", "epica", "cintilante", "lendaria"]  # o cintilante só vem de prêmio (peso 0)
 const INCUBADORAS := ["normal", "azul", "vermelha", "amarela"]  # as que se compram e gastam
@@ -206,9 +207,9 @@ static func andar(j: Jogador, casas: float, rng: RandomNumberGenerator) -> Array
 			o.falta = maxf(0.0, float(o.falta) - casas / (1.0 - float(incubadora(em(o)).get("reduz", 0.0))))
 	for i in range(ovos.size() - 1, -1, -1):
 		if float(ovos[i].falta) <= 0.001:
-			var r := String(ovos[i].r)
+			var o: Dictionary = ovos[i]
 			ovos.remove_at(i)
-			var res := chocar(j, r, rng)
+			var res := chocar(j, String(o.r), rng, o)
 			if not res.is_empty():
 				chocados.append(res)
 	if not chocados.is_empty():
@@ -216,8 +217,33 @@ static func andar(j: Jogador, casas: float, rng: RandomNumberGenerator) -> Array
 	return chocados
 
 
-static func chocar(j: Jogador, raridade: String, rng: RandomNumberGenerator) -> Dictionary:
+# ---------------------------------------------------------------- um ovo só (o da Creche já sabe o que sai)
+
+static func nome_de(o: Dictionary) -> String:
+	return "Ovo de %s" % Dados.especies[String(o.linha)].nome if da_creche(o) else String(info(String(o.r)).get("nome", "Ovo"))
+
+
+static func da_creche(o: Dictionary) -> bool:
+	return o.has("linha") and Dados.especies.has(String(o.linha))
+
+
+static func chances_de(o: Dictionary) -> Dictionary:
+	return {String(o.r): 1.0} if da_creche(o) else chances(String(o.r))
+
+
+static func especies_de(o: Dictionary, raridade: String) -> Array:
+	return [String(o.linha)] if da_creche(o) else especies_do_ovo(String(o.r), raridade)
+
+
+static func fragmentos_de(o: Dictionary) -> int:
+	var n := int(info(String(o.r)).get("fragmentos", 20))
+	return roundi(n * float(Creche.cfg().fragmentos)) if da_creche(o) else n
+
+
+## `ovo`: o ovo guardado, quando existe. O da Creche nasce da linha dos pais, com o IV herdado.
+static func chocar(j: Jogador, raridade: String, rng: RandomNumberGenerator, ovo := {}) -> Dictionary:
 	var inf := info(raridade)
+	var filhote := da_creche(ovo)
 	var sai := raridade
 	var x := rng.randf()
 	for r in chances(raridade):
@@ -233,17 +259,26 @@ static func chocar(j: Jogador, raridade: String, rng: RandomNumberGenerator) -> 
 	var id: String = possiveis[rng.randi_range(0, possiveis.size() - 1)]
 	var lo := int(inf.get("iv_min", cfg().get("iv_min", 8)))
 	var iv := {"hp": rng.randi_range(lo, 15), "atk": rng.randi_range(lo, 15), "def": rng.randi_range(lo, 15)}
+	var cint := Mistico.chance_cintilante(int(j.atributos.get("percepcao", 0))) * 2.0
+	if filhote:
+		id = String(ovo.linha)
+		cint = maxf(cint, float(ovo.get("cint", 0.0)))
+		for k in iv:
+			iv[k] = clampi(int((ovo.get("iv", {}) as Dictionary).get(k, iv[k])), 0, 15)
 	var nv := clampi(j.nivel, 3, 50)
 	var m := Mistico.criar(id, nv, rng, iv)
 	m.sortear_golpes(rng)
 	m.sortear_sexo(rng)
-	if bool(inf.get("cintilante", false)) or rng.randf() < Mistico.chance_cintilante(int(j.atributos.get("percepcao", 0))) * 2.0:
+	if bool(inf.get("cintilante", false)) or rng.randf() < cint:
 		m.virar_cintilante(rng)
 	var nova := ArteCriatura.estado_especie(j, id) != "capturada"
-	j.adicionar_mistico(m, "Ovo")
-	var frag := int(info(raridade).get("fragmentos", 20))
+	j.adicionar_mistico(m, "Creche" if filhote else "Ovo")
+	var frag := fragmentos_de(ovo if filhote else {"r": raridade})
 	j.inventario.adicionar(Progressao.chave_fragmento(id), frag)
 	j.diario["ovos_chocados"] = int(j.diario.get("ovos_chocados", 0)) + 1
+	if filhote:
+		j.diario["filhotes"] = int(j.diario.get("filhotes", 0)) + 1
 	if raridade == "lendaria":
 		j.diario["ovos_lendarios"] = int(j.diario.get("ovos_lendarios", 0)) + 1
-	return {"raridade": raridade, "mistico": m, "fragmentos": frag + 3, "nova": nova}
+	return {"raridade": raridade, "mistico": m, "fragmentos": frag + 3, "nova": nova, "filhote": filhote,
+		"nome": nome_de(ovo if filhote else {"r": raridade})}

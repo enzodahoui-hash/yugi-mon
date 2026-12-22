@@ -19,16 +19,16 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 - ✅ Ordem da campanha pelo elemento inicial (nêmesis por último)
 - ✅ Encontros conforme a Percepção, lendárias só depois do nível 50
 - ✅ Save e load (inventário, estábulo, diário)
-- ⬜ Efeitos de status (aguardando Q2-18)
-- ⬜ Batalha contra magos NPC (3 contra 3, com cartas do inimigo)
-- ⬜ Filhotes no estábulo (herança de IV)
+- ✅ Efeitos de status (queimadura, veneno, congelar e outros, por golpes e cartas)
+- ✅ Batalha contra magos NPC (3 contra 3, com cartas do inimigo)
+- ✅ Filhotes (herança de IV): Creche dos Místicos em Raiz do Elo, `core/creche.gd`, `ui/tela_creche.gd`, `data/creche.json`
 - ✅ Missões (motor de objetivos e recompensas)
 
 ## Fase 2: telas
 - ✅ Tela de batalha (cenário muda conforme o elemento do selvagem, arte final das criaturas)
 - ✅ Tela de detalhes da criatura (GDD 12.2): arco de nível, PM, IV, Fortalecer, Evoluir, companheiro, estatísticas
 - 🔨 Estábulo e coleção (tela da criatura pronta; faltam filtros por elemento, PM e IV)
-- ⬜ Montagem de deck e álbum de cartas
+- ✅ Montagem de deck e álbum de cartas
 - 🔨 Bestiário (tela com todas as espécies pronta na H1; faltam marcos e dicas da Fase C)
 - 🔨 Diário do Mago (estatísticas básicas na mesa da casa)
 - ✅ Menu principal, novo jogo, escolha da criatura inicial
@@ -51,21 +51,21 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 - ✅ Arte final das 22 criaturas atuais (7 linhas iniciais completas + Fumarel)
 - ✅ 7 capitais de reino jogáveis (72x60): escola no alto, praça com fonte e mercado, 20 casas do reino, objetos, canais/lago/pedreira, 4 áreas selvagens, pedras que melhoram com a campanha (ferramentas/gerar_mapas_reinos.py)
 - ✅ Portão dos Reinos: viagem na ordem da campanha, abertura por nível de mago, tela de chegada com a vista 3D
-- ⬜ Interior das escolas, aulas e prova de cada reino
+- ✅ Interior das escolas, aulas e prova de cada reino
 - ⬜ Guardiões e a Ordem do Eclipse
 - ⬜ Campanha completa e confronto com Ozne
 
 ## Fase 5: polimento e plataformas
-- ⬜ Sons e música
+- ✅ Sons e música
 - ⬜ Exportação para PC
-- ⬜ Versão para celular (controles de toque e interface maior)
+- 🟡 Versão para celular: no navegador já tem toque e interface maior; falta o .apk
 - ⬜ Multiplayer (futuro, com servidor): plano em [online-loja-passe.md](briefings/online-loja-passe.md), só começa quando o dono disser "vamos"
 
 ## Plano de aprimoramento completo ([briefing](briefings/aprimoramento-completo.md))
 - ✅ Etapa 1: efeitos visuais nas batalhas (golpe com partículas por elemento, super/pouco efetivo, carta voando, círculo rúnico, dissolução, selo com estrelas, fundo vivo, tela de Opções com efeitos completo/reduzido em `user://config.cfg`; teste `teste_efeitos`)
-- ⬜ Etapa 2: universo otimizado
-- ⬜ Etapa 3: prédios e cidades mais bonitos, vida no mundo
-- ⬜ Etapa 4: casa do jogador aprimorada e decoração
+- ✅ Etapa 2: universo otimizado (chão pintado, natureza nítida, água e névoa)
+- ✅ Etapa 3: prédios e cidades mais bonitos, vida no mundo
+- ✅ Etapa 4: casa do jogador aprimorada e decoração
 - ⬜ Etapa 5: pronto para expandir (COMO_EXPANDIR e misticos validar)
 
 ## Plano mestre ([briefing](briefings/plano-mestre.md)) — manda na ordem
@@ -108,7 +108,7 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
   - ✅ I3 Ginásios e Liga do Reino: `int_ginasio_<tema>` na casa x=30 da linha 30 de cada capital (casca `arena`; a da Água é provisória, a da Neve). Mestre da Liga: a Liga abre com a Insígnia do Reino; 5 duelos estratégicos seguidos sem curar entre eles (4 magos e o Campeão, nomes próprios por reino; níveis −1, 0, 0, +1, +3 em relação ao seu time; o Campeão leva formas finais), deck com cartas do elemento + as da Vela. Regra da casa: o clima do reino em todos os duelos (a única regra de casa que o motor já tem; "Vento age 1 vez a mais" pediria mudar o combate). Vencer: 300 Aço, 3 Essência, 200 XP de mago, título e estrela no troféu; revanche semanal com os magos +3 níveis (150 Aço, 1 Essência). Perder: o time é curado e fica a melhor campanha. Troféus no ginásio e no museu. Save: `liga[tema] = {vencida, vezes, semana, melhor}`
   - ✅ I4 Santuário das Fendas: `int_fendas_<tema>` (x=41). Mesa do mapa rúnico (lista as fendas abertas dos 7 reinos com estrelas e minutos restantes; escolher leva até a fenda), portal (entra direto na raid de qualquer fenda aberta, gastando um Pergaminho de Fenda), Diretora Ilvara abre a tela dos aprendizes, mural das lendárias (acende as capturadas e as vencidas em raid; novo `raid.lendarias_vencidas`, ausente = vazio)
   - ✅ I5 Lojas: Mercado (selos, poções, reviver), Ferraria (troca 5 fragmentos de minério por 60 Aço; picaretas melhores: em breve), Alquimista (frutas de captura, poções, ervas; receitas da alquimia), Casa das Cartas (envelopes; mesa e álbum mostram o seu deck na Mochila; montar o deck: em breve), Joalheria (pedras de evolução), Loja de Móveis (diz "em breve", ligada à Etapa 4). A loja do mundo ganhou título e rolagem
-  - ✅ I6 Especiais: Santuário de Cura em todas as capitais (cura de graça e salva), Creche (a cuidadora explica; ovos: em breve, porque o sistema de ovos ainda não existe), Museu das Lendas (pedestais das lendárias capturadas, vitrine dos Cintilantes, troféus da Liga, marcos do Bestiário), Observatório (fendas abertas, em que reino surge a próxima, climas; noite cintilante: em breve), Taverna da Guilda (rumores de espécies raras e onde vivem, quadro com as missões ativas, duelo rápido na mesa por 25 Aço; missões diárias: em breve; na Cidade de Ozne abre no nível 10, como o selo da porta já dizia)
+  - ✅ I6 Especiais: Santuário de Cura em todas as capitais (cura de graça e salva), Creche (casal bota ovos enquanto o mago anda; o filhote herda 2 dos 3 IVs), Museu das Lendas (pedestais das lendárias capturadas, vitrine dos Cintilantes, troféus da Liga, marcos do Bestiário), Observatório (fendas abertas, em que reino surge a próxima, climas; noite cintilante: em breve), Taverna da Guilda (rumores de espécies raras e onde vivem, quadro com as missões ativas, duelo rápido na mesa por 25 Aço; missões diárias: em breve; na Cidade de Ozne abre no nível 10, como o selo da porta já dizia)
   - ✅ I7 Mina profunda: 3 andares (`int_mina_ozne_*` na boca da mina de Ozne e `int_mina_pedra_*` na de Durmont) ligados por escadas; 12 pedras por andar (1º branca/verde, 2º verde/azul/vermelha, 3º azul/vermelha/amarela), mineradas como no mundo; escuro com a luz da lanterna em volta do jogador, mais escuro a cada andar
   - ✅ I8 Covil do Eclipse e Torre de Ozne: o templo de Ozne leva ao Covil (nível 25): 3 salas, 2 e 3 soldados (o 3º é Elite) que trancam a passagem até serem vencidos (`mundo.covil_vencidos`), e a Comandante Vesper no trono (400 Aço, 2 Essência, 250 XP na 1ª vez; revanche 100 Aço; `mundo.vesper_vencida`). A porta da torre leva à sala do topo no nível 50; antes disso mostra a mesma mensagem da H8; lá dentro Ozne começa a batalha final (H8) como antes
   - 📌 Missões da escola e diárias que renovam, picaretas melhores, montar o deck, creche, móveis da casa e a noite cintilante (todos dizem "em breve")
@@ -123,10 +123,10 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
   - ✅ Tamanho real: pet, companheiro de casa e o companheiro que segue o mago aparecem pela altura da criatura (`CasaUI.altura_na_casa`: 0,5 m = 67 px, 3,4 m = 190 px; o mago tem 72). Olham para onde andam, mantêm a cor de Cintilante, ficam atrás ou na frente das coisas conforme a posição e ficam transparentes se taparem o mago. Teste `teste_lar`
   - 📌 Passe de batalha (ideia do dono, para depois): trilha de temporada que dá, entre outros prêmios, uma multi-incubadora (vários ovos de uma vez). Basta somar em `Ovos.fixas_livres`, que hoje lê `fixas: 2` do JSON
 - ⬜ Fase C: essência geracional (Bestiário, magos NPC, marcos, dicas)
-- ⬜ Fase D: som
+- ✅ Fase D: som
 - ⬜ Fase E: interface premium
-- ⬜ Fase F0: gráficos do mapa otimizados (nitidez, troca sem travar, água, névoa, chão, luz)
-- ⬜ Fase F: casa e cidades
+- ✅ Fase F0: gráficos do mapa otimizados (nitidez, troca sem travar, água, névoa, chão, luz)
+- ✅ Fase F: casa e cidades
 - ⬜ Fase G: organização e expansão
 
 ## Maratona 2 ([ordem de serviço](briefings/MARATONA_2.md))
@@ -166,7 +166,7 @@ Legenda: ⬜ a fazer · 🟡 em andamento · ✅ pronto
   - ✅ M1 Traçado por reino (`ferramentas/tracados_reinos.py`): Brasária com rio de lava, forja aberta e cratera com mureta; Aquária com canais, pontes e barcos; Silvânia com trilhas tortas e clareiras; a cidade da Neve com muralha e ruas tortas; Brumávia com palafitas, passarelas e poças; a do Vento com penhascos e escadas; a da Pedra com terraços e rampas. Cada capital tem de 11 a 16 casas de moradores além dos prédios, um marco no centro da praça (`marco_<tema>`) e 3 casas que abrem por dentro (`int_morada_*`, com morador; as outras dizem "Ninguém atende"). Uma validação garante que todas as portas, NPCs e totens se alcançam a partir da chegada
   - ✅ M2 Moradores: 15 parados por papel (guarda, comerciante, artesão, viajante, morador, criança) e 8 em rotina (vai e volta entre casa, praça e trabalho, com pausa e sobe e desce no passo; dá para conversar com eles). As falas vêm de `data/falas_npc.json` (por reino e por papel, com dicas úteis sobre onde aparece tal Místico, totens, fendas e Liga) e nunca repetem seguidas (`core/falas.gd`). Há 3 pedidos por reino, 21 no total, em `data/pedidos.json` (capturar 2 do elemento, vencer 5 ou colher 3), que entram no sistema de missões; o aviso de missão pronta agora diz o nome de quem pediu. Prints `m_reino_<tema>` e `m_marco_fogo/floresta`
   - Faltando arte: os 7 marcos e as folhas `morador_<tema>_N` usam o que já existe ou caem no aldeão padrão; as moradas usam a casca da Cabana
-- ⬜ Passo 4: Trajes
+- ✅ Passo 4: Trajes
 - ⬜ Passo 5: Batalha estratégica, Parte 6 (os modos)
 - ⬜ Passo 6: o resto do plano mestre (C, D, E, F0, F, G)
 
@@ -221,3 +221,5 @@ Escolhas feitas sozinho durante a maratona (docs/briefings/MARATONA.md). Cada um
 - **I5/I6 — Cidade de Ozne:** os sobrados viraram Mercado e Museu, a casa da vila virou a Casa das Cartas, a Guilda virou a Taverna, a mina leva à mina profunda e o templo ao Covil. A Biblioteca Arcana e a Academia Arcana continuam com o texto "em breve" (não há casca para elas). O Santuário (cura), a Arena (Vela) e a casa continuam como eram.
 - **I8 — Covil no nível 25:** escolhi o nível porque os soldados lutam no nível do seu time e a Vesper +4.
 - **Evolução (22/12, pedido do dono):** evoluir pede SEMPRE o nível e todos os fragmentos. O Doce Universal valia sozinho por todos os fragmentos e era gasto sem perguntar; agora cada doce é trocado por 5 fragmentos (`doce_universal_fragmentos` em `data/progressao.json`), num botão próprio. O 5 é escolha minha: uma captura dá 3. Quem já evoluiu fica como está.
+- **Creche (22/12):** segue a regra do briefing dos interiores (macho e fêmea da mesma espécie), aceitando qualquer forma da mesma linha. Números meus, em `data/creche.json`: um ovo a cada 250/400/700/1.200 passos (comum/incomum/rara/épica), que choca com 75% dos passos do ovo de totem da mesma raridade e dá metade dos fragmentos. 2 dos 3 IVs vêm dos pais e o terceiro é sorteado. Lendárias, supremas, dragões de versão única e as da festa não têm filhote. Com pai ou mãe Cintilante, 1 em 100. Na Vigília não conta, como os outros ovos.
+- **Academia e Biblioteca Arcana (22/12):** abriram na Cidade de Ozne (`core/academia.gd`, `data/academia.json`, `gerar_interiores_extra.py`). Escolhas minhas: 6 aulas curtas da Diretora Ilvara, cada uma com uma pergunta e prêmio só na primeira vez; formatura com 1 Baú de Ouro e 2 Selos de Ouro. Na Biblioteca, um enigma por dia (acerto: 1 Baú de Bronze e 300 de Aço; a cada 7 acertos seguidos, 1 Baú de Prata) e os livros dos sete reinos. Os quadros da taverna e das escolas mostram os desafios do dia, a Ferraria leva ao Mural da Oficina e o Observatório diz quando caem as próximas Noites Cintilantes: esses textos ainda diziam "Em breve".

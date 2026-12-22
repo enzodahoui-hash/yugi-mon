@@ -147,7 +147,7 @@ def nivel_4():
     c.bloq(22, 6, 24, 9)           # lareira de tijolo
     f = fora(4)
     c.saida([12, 13], 12, f["mapa"], f["x"], f["y"])
-    c.acoes["17,5"] = {"tipo": "falar", "dica": "[E] Escada", "falas": ["A escada leva ao andar de cima.", "(Andar de cima do Sobrado: em breve. O espaço extra chega com a Mansão Arcana.)"]}
+    c.acoes["17,5"] = {"tipo": "falar", "dica": "[E] Escada", "falas": ["A escada leva a um sótão cheio de caixas.", "(O espaço extra chega com a Mansão Arcana.)"]}
     for mid, x, y in [("cama_dossel", 3, 6), ("bau_madeira", 6, 4), ("bau_reforcado", 8, 4), ("bau_reforcado", 13, 4),
                       ("mesa_redonda", 9, 8), ("ninho_estabulo", 2, 11), ("trofeus", 11, 4), ("bancada_alquimia", 18, 10),
                       ("tapete_estrelas", 8, 10), ("poltrona", 19, 7), ("estante_livros", 4, 4)]:

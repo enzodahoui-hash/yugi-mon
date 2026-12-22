@@ -1,0 +1,178 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_academia_ozne",
+ "nome": "Academia Arcana",
+ "largura": 40,
+ "altura": 22,
+ "exterior": false,
+ "tema": "arcano",
+ "casca": "int_academia_saguao",
+ "parede": 4,
+ "cor_tema": "#8a6ad0",
+ "particulas": "po",
+ "escuro": false,
+ "escuridao": 0.0,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "19,11": {
+   "nome": "Diretora Ilvara",
+   "sprite": "diretora_ilvara",
+   "falas": [],
+   "acao": {
+    "tipo": "academia",
+    "dica": "[E] Aulas da Academia"
+   }
+  },
+  "31,14": {
+   "nome": "Aluno",
+   "sprite": "aluno_1",
+   "falas": [
+    "{feliz}Aluno: \"Uma partida rápida antes da aula?\""
+   ],
+   "acao": {
+    "tipo": "duelo_rapido",
+    "dica": "[E] Duelo rápido"
+   }
+  },
+  "8,14": {
+   "nome": "Aluna",
+   "sprite": "aluna_1",
+   "falas": [
+    "{feliz}Aluna: \"A Diretora explica cada coisa do jogo de mago em três frases. Errou? É só tentar de novo.\""
+   ]
+  }
+ },
+ "portas": {
+  "19,21": {
+   "mapa": "reino_inicial",
+   "x": 59,
+   "y": 26
+  },
+  "20,21": {
+   "mapa": "reino_inicial",
+   "x": 59,
+   "y": 26
+  }
+ },
+ "acoes": {
+  "25,11": {
+   "tipo": "rotina",
+   "dica": "[E] Quadro de desafios do dia"
+  },
+  "26,11": {
+   "tipo": "rotina",
+   "dica": "[E] Quadro de desafios do dia"
+  },
+  "27,11": {
+   "tipo": "rotina",
+   "dica": "[E] Quadro de desafios do dia"
+  },
+  "13,12": {
+   "tipo": "globo",
+   "dica": "[E] Roda dos elementos"
+  },
+  "14,12": {
+   "tipo": "globo",
+   "dica": "[E] Roda dos elementos"
+  }
+ },
+ "moveis": [
+  {
+   "s": "obj_int_escola_3_quadro_missoes",
+   "x": 25,
+   "y": 11,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_3_atril",
+   "x": 13,
+   "y": 12,
+   "w": 2
+  },
+  {
+   "s": "obj_int_escola_1_banco",
+   "x": 5,
+   "y": 17,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_1_banco",
+   "x": 32,
+   "y": 17,
+   "w": 3
+  },
+  {
+   "s": "obj_int_escola_1_planta",
+   "x": 5,
+   "y": 12,
+   "w": 1
+  },
+  {
+   "s": "obj_int_escola_1_planta",
+   "x": 34,
+   "y": 12,
+   "w": 1
+  }
+ ],
+ "passeios": [
+  {
+   "sprite": "crianca_menina",
+   "pontos": [
+    [
+     10,
+     17
+    ],
+    [
+     29,
+     17
+    ],
+    [
+     29,
+     18
+    ],
+    [
+     10,
+     18
+    ]
+   ]
+  }
+ ],
+ "grade": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "#############...########...#############",
+  "#############...########...#############",
+  "#############...########...#############",
+  "#############...########...#############",
+  "#############..............#############",
+  "#####..............N.....mmm.......#####",
+  "#####m.......mm...................m#####",
+  "#####..............................#####",
+  "####....N......................N....####",
+  "####................................####",
+  "####................................####",
+  "###..mmm........................mmm..###",
+  "###..................................###",
+  "###...............#..#...............###",
+  "###################..###################",
+  "###################EE###################"
+ ]
+}

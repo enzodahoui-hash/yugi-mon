@@ -1,0 +1,66 @@
+{
+ "_comentario": "Academia Arcana e Biblioteca Arcana (Cidade de Ozne). 'aulas': explicação curta da Diretora Ilvara e uma pergunta; acertar dá o prêmio uma vez só. 'opcoes': a primeira é a certa (o jogo embaralha). 'formatura': prêmio por terminar todas. 'enigma': um por dia na Biblioteca; 'perguntas' são as fixas, o resto sai da tabela de tipos e das criaturas que o jogador já viu. 'livros_premio': ler sobre os 7 reinos.",
+ "aulas": [
+  {
+   "id": "selos", "titulo": "O selo certo", "sobre": "Selos, frutas e a hora de arremessar",
+   "falas": ["Enfraqueça a criatura primeiro: quanto menos vida ela tem, mais fácil o vínculo.", "Antes do arremesso você escolhe o selo. O de Ouro segura melhor que o de Prata, e o de Prata, melhor que o de Cobre.", "Uma fruta dada antes ajuda ainda mais. E, se não quiser a criatura, é só sair: ninguém é obrigado a capturar."],
+   "pergunta": "Uma criatura rara apareceu. Qual é o melhor plano?",
+   "opcoes": ["Enfraquecer, dar uma fruta e usar o melhor selo", "Jogar logo um Selo de Cobre", "Esperar que ela se canse sozinha"],
+   "premio": [["selo_prata", 5]]
+  },
+  {
+   "id": "tipos", "titulo": "A roda dos elementos", "sobre": "Quem vence quem",
+   "falas": ["Cada elemento da roda vence os dois seguintes: Fogo, Floresta, Neve, Pântano, Vento, Água, Pedra… e volta ao Fogo.", "Com vantagem, o golpe causa o dobro de dano. Em desvantagem, causa metade.", "Metal e Elétrico ficam fora da roda, com regras próprias. O globo da Biblioteca Arcana mostra tudo."],
+   "pergunta": "O ginásio é de Fogo. Que Místico você põe na frente?",
+   "opcoes": ["Um de Água", "Um de Floresta", "Um de Neve"],
+   "premio": [["jabuticaba_runica", 2]]
+  },
+  {
+   "id": "evolucao", "titulo": "A hora de evoluir", "sobre": "Nível, fragmentos e o Doce Universal",
+   "falas": ["Para evoluir, o Místico precisa chegar ao nível e você precisa juntar todos os fragmentos da família dele.", "Fragmentos vêm de capturar a mesma família e de chocar ovos.", "O Doce Universal vira fragmentos da família que você escolher. A tela Evolução mostra quem já está pronto."],
+   "pergunta": "O que é preciso para um Místico evoluir?",
+   "opcoes": ["O nível e todos os fragmentos", "Só o nível", "Só um Doce Universal"],
+   "premio": [["doce_universal", 1]]
+  },
+  {
+   "id": "iv", "titulo": "O talento escondido", "sobre": "IV e as ligas de 1.000, 2.000 e sem limite",
+   "falas": ["Todo Místico nasce com três IVs, de 0 a 15: HP, ATK e DEF. Eles dizem até onde ele pode chegar.", "Sem limite de PM, quanto mais IV, melhor: 15/15/15 é o sonho de todo mago.", "Nas ligas com limite é diferente. O ATK pesa muito no PM: com ATK baixo e HP e DEF altos, ele sobe mais níveis antes de bater no teto."],
+   "pergunta": "Na liga de 1.000 de PM, qual IV costuma render mais?",
+   "opcoes": ["0 de ATK, 15 de DEF e 15 de HP", "15 de ATK, 0 de DEF e 0 de HP", "Tanto faz, o limite iguala tudo"],
+   "premio": [["tesouro_bronze", 1]]
+  },
+  {
+   "id": "ovos", "titulo": "Passos que dão vida", "sobre": "Ovos, incubadoras e a Creche",
+   "falas": ["Os totens às vezes guardam um ovo. Ele choca na incubadora conforme você anda.", "As incubadoras coloridas encurtam o caminho: a azul em 20%, a vermelha em 40% e a amarela em 60%.", "Na Creche dos Místicos, no Reino da Floresta, um casal da mesma família bota ovos, e o filhote puxa aos pais."],
+   "pergunta": "O que faz um ovo chocar?",
+   "opcoes": ["Andar jogando", "Deixar a Vigília ligada", "Dormir na cama"],
+   "premio": [["incubadora_azul", 1]]
+  },
+  {
+   "id": "vigilia", "titulo": "Enquanto você descansa", "sobre": "Mina, Oficina e Vigília",
+   "falas": ["O Aço Negro compra quase tudo. Pedras de cor rara rendem mais, e picaretas melhores ficam no Mural da Oficina.", "Na Vigília o seu mago trabalha sozinho, com o jogo aberto ou minimizado: minera ou procura criaturas na grama alta.", "Passe na Rotina todos os dias. Os baús ficam melhores quando você não perde a sequência."],
+   "pergunta": "Você vai sair e quer juntar Aço Negro. O que fazer?",
+   "opcoes": ["Ligar a Vigília na mina e deixar o jogo aberto", "Fechar o jogo dentro da mina", "Deixar o mago na cama"],
+   "premio": [["aco", 500]]
+  }
+ ],
+ "formatura": [["tesouro_ouro", 1], ["selo_ouro", 2]],
+ "enigma": {
+  "acerto": [["tesouro_bronze", 1], ["aco", 300]],
+  "erro": [["aco", 50]],
+  "a_cada": 7,
+  "bonus": [["tesouro_prata", 1]],
+  "perguntas": [
+   {"p": "Qual incubadora mais encurta os passos de um ovo?", "o": ["A amarela", "A vermelha", "A azul"]},
+   {"p": "Quantas incubadoras do mago nunca se gastam?", "o": ["Duas", "Uma", "Quatro"]},
+   {"p": "Até quanto vai cada IV de um Místico?", "o": ["15", "10", "100"]},
+   {"p": "Quantos fragmentos rende um Doce Universal?", "o": ["5", "1", "20"]},
+   {"p": "Quem mora na torre mais alta da Cidade de Ozne?", "o": ["Ozne", "A Diretora Ilvara", "A Comandante Vesper"]},
+   {"p": "Quantos reinos elementais existem além das terras de Ozne?", "o": ["Sete", "Cinco", "Nove"]},
+   {"p": "O que o Santuário de Cura cobra para curar o time?", "o": ["Nada", "10 de Aço Negro", "Uma poção"]},
+   {"p": "Num golpe com vantagem de elemento, o dano fica…", "o": ["Dobrado", "Triplicado", "Igual"]},
+   {"p": "Em qual reino fica a Creche dos Místicos?", "o": ["No da Floresta", "No do Fogo", "No da Neve"]}
+  ]
+ },
+ "livros_premio": [["tesouro_prata", 1]]
+}

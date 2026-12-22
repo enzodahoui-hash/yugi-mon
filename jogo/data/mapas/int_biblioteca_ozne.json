@@ -1,0 +1,175 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
+ "id": "int_biblioteca_ozne",
+ "nome": "Biblioteca Arcana",
+ "largura": 40,
+ "altura": 22,
+ "exterior": false,
+ "tema": "arcano",
+ "casca": "int_biblioteca_arcana",
+ "parede": 4,
+ "cor_tema": "#8a6ad0",
+ "particulas": "po",
+ "escuro": false,
+ "escuridao": 0.0,
+ "legenda": {
+  "#": "parede/borda",
+  ".": "chão",
+  "m": "móvel",
+  "N": "pessoa",
+  "E": "porta",
+  "w": "pedra branca",
+  "v": "pedra verde",
+  "8": "pedra azul",
+  "9": "pedra vermelha",
+  "0": "pedra amarela"
+ },
+ "especies_selvagens": [],
+ "zonas": [],
+ "placas": {},
+ "npcs": {
+  "16,15": {
+   "nome": "Bibliotecária",
+   "sprite": "idosa",
+   "falas": [],
+   "acao": {
+    "tipo": "enigma",
+    "dica": "[E] Enigma do dia"
+   }
+  }
+ },
+ "portas": {
+  "19,21": {
+   "mapa": "reino_inicial",
+   "x": 61,
+   "y": 40
+  },
+  "20,21": {
+   "mapa": "reino_inicial",
+   "x": 61,
+   "y": 40
+  }
+ },
+ "acoes": {
+  "8,15": {
+   "tipo": "livros_reinos",
+   "dica": "[E] Livros dos sete reinos"
+  },
+  "9,15": {
+   "tipo": "livros_reinos",
+   "dica": "[E] Livros dos sete reinos"
+  },
+  "9,18": {
+   "tipo": "livros_reinos",
+   "dica": "[E] Livros dos sete reinos"
+  },
+  "10,18": {
+   "tipo": "livros_reinos",
+   "dica": "[E] Livros dos sete reinos"
+  },
+  "11,18": {
+   "tipo": "livros_reinos",
+   "dica": "[E] Livros dos sete reinos"
+  },
+  "24,15": {
+   "tipo": "globo",
+   "dica": "[E] Globo dos elementos"
+  },
+  "25,15": {
+   "tipo": "globo",
+   "dica": "[E] Globo dos elementos"
+  },
+  "28,15": {
+   "tipo": "ver_cartas",
+   "dica": "[E] Cartas e pergaminhos (mochila)"
+  },
+  "29,15": {
+   "tipo": "ver_cartas",
+   "dica": "[E] Cartas e pergaminhos (mochila)"
+  }
+ },
+ "moveis": [
+  {
+   "s": "obj_int_arcana_estante_rodas",
+   "x": 8,
+   "y": 15,
+   "w": 2
+  },
+  {
+   "s": "obj_int_arcana_mesa_leitura",
+   "x": 9,
+   "y": 18,
+   "w": 3
+  },
+  {
+   "s": "obj_int_arcana_globo",
+   "x": 24,
+   "y": 15,
+   "w": 2,
+   "luz": "#ffd890"
+  },
+  {
+   "s": "obj_int_arcana_vitrine_pergaminho",
+   "x": 28,
+   "y": 15,
+   "w": 2
+  },
+  {
+   "s": "obj_int_arcana_poltrona",
+   "x": 13,
+   "y": 18,
+   "w": 2
+  },
+  {
+   "s": "obj_int_arcana_poltrona",
+   "x": 25,
+   "y": 18,
+   "w": 2
+  },
+  {
+   "s": "obj_int_arcana_lampada_cristal",
+   "x": 15,
+   "y": 18,
+   "w": 1,
+   "luz": "#a0d8ff"
+  },
+  {
+   "s": "obj_int_arcana_lampada_cristal",
+   "x": 28,
+   "y": 18,
+   "w": 1,
+   "luz": "#a0d8ff"
+  },
+  {
+   "s": "obj_int_arcana_pilha_tomos",
+   "x": 30,
+   "y": 18,
+   "w": 2
+  }
+ ],
+ "passeios": [],
+ "grade": [
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "########################################",
+  "#######..........................#######",
+  "######..mm......N.......mm..mm....######",
+  "#####..............................#####",
+  "#####..............................#####",
+  "####.....mmm.mmm..#..#...mm.m.mm....####",
+  "####..............#..#..............####",
+  "###################..###################",
+  "###################EE###################"
+ ]
+}

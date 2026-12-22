@@ -23,7 +23,9 @@ static func tipo_do_interior(mapa_id: String) -> String:
 	if Casa.eh_casa(mapa_id):
 		return "casa"
 	var p := mapa_id.split("_")
-	return p[1] if p.size() >= 2 and p[0] == "int" else ""
+	if p.size() < 2 or p[0] != "int":
+		return ""
+	return "escola" if p[1] == "academia" else p[1]  # a escola da Cidade de Ozne
 
 
 ## [{tipo, nome, faz, portas: Array[Vector2i], interagir, em_breve}], uma entrada por prédio.
@@ -48,7 +50,7 @@ static func da_cidade(m: Mapa) -> Array[Dictionary]:
 			continue
 		var i := info(tipo)
 		var celulas: Array[Vector2i] = [cel]
-		var l := {"tipo": tipo, "nome": String(pt.get("nome", i.get("nome", ""))), "faz": String(i.get("faz", "")),
+		var l := {"tipo": tipo, "nome": String(pt.get("nome", i.get("nome", ""))), "faz": String(pt.get("faz", i.get("faz", ""))),
 			"portas": celulas, "interagir": false, "em_breve": false}
 		if tipo == "covil":
 			l.nome = String(i.get("nome", l.nome))

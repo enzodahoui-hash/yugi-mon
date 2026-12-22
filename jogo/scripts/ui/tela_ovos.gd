@@ -6,6 +6,7 @@ extends Control
 ## "Usar" põe o escolhido naquela incubadora.
 
 signal mudou
+signal abrir_creche
 
 var jogador: Jogador
 var escolhido: Dictionary = {}  # testes: o ovo selecionado
@@ -61,6 +62,14 @@ func atualizar() -> void:
 		escolhido = {}
 	_txt("Ovos", 32, Tema.OURO, Vector2(40, 8), self, 0.0, true)
 	_txt("Eles chocam nas incubadoras enquanto você anda jogando. Na Vigília os passos não contam.", 15, Tema.TEXTO_SUAVE, Vector2(142, 24), self)
+	if bool(Creche.estado(jogador).aberta):  # quem já falou com a Cuidadora abre a Creche daqui
+		var f := Creche.faltam(jogador)
+		var cb := Tema.botao("Creche" if f < 0 else "Creche: ovo em %s" % Rotina.milhar(f), func(): abrir_creche.emit())
+		cb.icon = DesenhoOvo.tex("ovo_comum")
+		cb.add_theme_constant_override("icon_max_width", 24)
+		cb.add_theme_font_size_override("font_size", 14)
+		_botao(cb, Vector2(826, 10), Vector2(198, 38), self)
+		botoes["creche"] = cb
 	var aco := Tema.icone_item("aco_negro", 30)
 	aco.position = Vector2(1040, 14)
 	aco.size = Vector2(30, 30)
@@ -139,7 +148,7 @@ func _cartao_inc(tipo: String, o: Dictionary) -> Control:
 	var cr := Color(String(inf.cor))
 	d.raridade = String(o.r)
 	d.prog = 1.0 - float(o.falta) / maxf(1.0, float(o.total))
-	_txt(String(inf.nome), 16, cr.lightened(0.25), Vector2(0, 152), p, 190, true)
+	_txt(Ovos.nome_de(o), 16, cr.lightened(0.25), Vector2(0, 152), p, 190, true)
 	var barra := ProgressBar.new()
 	barra.show_percentage = false
 	barra.add_theme_stylebox_override("fill", Tema.caixa(cr, 6, Color(0, 0, 0, 0), 0, 0))
@@ -186,7 +195,7 @@ func _montar_guardados() -> void:
 		d.position = Vector2(30, 5)
 		d.size = Vector2(66, 66)
 		p.add_child(d)
-		_txt(String(Ovos.info(String(o.r)).nome).trim_prefix("Ovo "), 13, cor.lightened(0.3), Vector2(0, 68), p, 126, true)
+		_txt(Ovos.nome_de(o).trim_prefix("Ovo ").trim_prefix("de "), 13, cor.lightened(0.3), Vector2(0, 68), p, 126, true)
 		_txt("%s passos" % Rotina.milhar(ceili(float(o.falta))), 11, Tema.TEXTO_SUAVE, Vector2(0, 84), p, 126)
 		_toque(p, o)
 
@@ -242,7 +251,7 @@ func _botao(b: Button, p: Vector2, tam: Vector2, pai: Control) -> void:
 func _usar(tipo: String) -> void:
 	var erro := Ovos.por(jogador, escolhido, tipo)
 	if erro == "":
-		_dizer("%s na %s!" % [Ovos.info(String(escolhido.r)).nome, Ovos.incubadora(tipo).nome], true)
+		_dizer("%s na %s!" % [Ovos.nome_de(escolhido), Ovos.incubadora(tipo).nome], true)
 		Som.efeito("conquista")
 		mudou.emit()
 	else:
@@ -295,9 +304,9 @@ func _montar_detalhe() -> void:
 	var inf := Ovos.info(String(escolhido.r))
 	var cor := Color(String(inf.cor))
 	p.add_theme_stylebox_override("panel", Tema.caixa(Color("#15112a").lerp(cor, 0.12), 14, cor, 2, 0))
-	_txt(String(inf.nome), 20, cor.lightened(0.25), Vector2(16, 6), p, 0.0, true)
+	_txt(Ovos.nome_de(escolhido), 20, cor.lightened(0.25), Vector2(16, 6), p, 0.0, true)
 	# chances por raridade de criatura, e os retratos (quem você nunca pegou fica em silhueta)
-	var ch := Ovos.chances(String(escolhido.r))
+	var ch := Ovos.chances_de(escolhido)
 	var nomes := {"comum": "comum", "incomum": "incomum", "rara": "rara", "epica": "épica", "lendaria": "lendária"}
 	var partes: Array = []
 	for r in ch:
@@ -307,11 +316,14 @@ func _montar_detalhe() -> void:
 	var ordem: Array = ch.keys()
 	ordem.reverse()  # as mais raras primeiro
 	for r in ordem:
-		ids.append_array(Ovos.especies_do_ovo(String(escolhido.r), String(r)).map(func(id): return [id, r]))
-	var ver := Tema.botao("Ver as %d criaturas" % ids.size(), abrir_aba)
+		ids.append_array(Ovos.especies_de(escolhido, String(r)).map(func(id): return [id, r]))
+	var ver := Tema.botao("Ver as %d criaturas" % ids.size() if ids.size() > 1 else "Ver a criatura", abrir_aba)
 	ver.add_theme_font_size_override("font_size", 13)
 	_botao(ver, Vector2(222, 5), Vector2(180, 28), p)
 	botoes["ver"] = ver
+	if Ovos.da_creche(escolhido):
+		_txt("Filhote da Creche: dois dos três IVs", 14, Color("#ffb3d9"), Vector2(80, 84), p)
+		_txt("vieram do pai ou da mãe.", 14, Color("#ffb3d9"), Vector2(80, 104), p)
 	var sc := ScrollContainer.new()
 	sc.position = Vector2(12, 72)
 	sc.size = Vector2(390, 92)
@@ -339,7 +351,7 @@ func _montar_detalhe() -> void:
 		g.add_child(c)
 	if Ovos.em(escolhido) == "":
 		var troca := Ovos.fixo_a_trocar(jogador) if Ovos.fixas_livres(jogador) == 0 else {}
-		var b := Tema.botao("Chocar na Incubadora do Mago" if troca.is_empty() else "Trocar com o %s (faltam %s)" % [Ovos.info(String(troca.r)).nome, Rotina.milhar(Ovos.passos(jogador, troca))], _usar.bind("fixa"))
+		var b := Tema.botao("Chocar na Incubadora do Mago" if troca.is_empty() else "Trocar com o %s (faltam %s)" % [Ovos.nome_de(troca), Rotina.milhar(Ovos.passos(jogador, troca))], _usar.bind("fixa"))
 		b.add_theme_font_size_override("font_size", 14)
 		_botao(b, Vector2(12, 167), Vector2(388, 36), p)
 		botoes["fixa"] = b
@@ -401,21 +413,21 @@ func abrir_aba() -> void:
 	ovo.position = Vector2(20, 8)
 	ovo.size = Vector2(92, 92)
 	p.add_child(ovo)
-	var ch := Ovos.chances(String(escolhido.r))
+	var ch := Ovos.chances_de(escolhido)
 	var ordem: Array = ch.keys()
 	ordem.reverse()  # as mais raras primeiro
 	var total := 0
 	var tenho := 0
 	var grupos: Array = []
 	for r in ordem:
-		var ids := Ovos.especies_do_ovo(String(escolhido.r), String(r))
+		var ids := Ovos.especies_de(escolhido, String(r))
 		var meus := ids.filter(func(id): return ArteCriatura.estado_especie(jogador, id) == "capturada").size()
 		total += ids.size()
 		tenho += meus
 		grupos.append([String(r), ids, meus])
-	_txt("O que pode sair do %s" % inf.nome, 28, cor.lightened(0.3), Vector2(122, 12), p, 0.0, true)
+	_txt("O que pode sair do %s" % Ovos.nome_de(escolhido), 28, cor.lightened(0.3), Vector2(122, 12), p, 0.0, true)
 	var onde := "faltam %s passos" % Rotina.milhar(Ovos.passos(jogador, escolhido)) if Ovos.em(escolhido) != "" else "guardado, %s passos" % Rotina.milhar(ceili(float(escolhido.falta)))
-	_txt("%d criaturas  ·  você já tem %d  ·  %s  ·  +%d fragmentos ao chocar%s" % [total, tenho, onde, int(inf.fragmentos) + 3, "  ·  sempre Cintilante" if bool(inf.get("cintilante", false)) else ""], 15, Tema.TEXTO_SUAVE, Vector2(122, 52), p)
+	_txt("%d criaturas  ·  você já tem %d  ·  %s  ·  +%d fragmentos ao chocar%s" % [total, tenho, onde, Ovos.fragmentos_de(escolhido) + 3, "  ·  sempre Cintilante" if bool(inf.get("cintilante", false)) else ""], 15, Tema.TEXTO_SUAVE, Vector2(122, 52), p)
 	var volta := Tema.botao("Voltar [Esc]", fechar_aba)
 	_botao(volta, Vector2(1010, 18), Vector2(132, 42), p)
 	var sc := ScrollContainer.new()

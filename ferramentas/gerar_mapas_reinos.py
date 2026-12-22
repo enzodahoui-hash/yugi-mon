@@ -678,7 +678,7 @@ def gerar(tema, cfg):
 
     # ---------------------------------------------------- casas do reino e sprites
     # casa_pedra_6 fica de fora: a arte é um quadrado de cânion com fundo, não uma casa recortada
-    casas = sorted(f[:-4] for f in os.listdir(ARTE) if f.startswith("casa_%s_" % tema) and f.endswith(".png") and f != "casa_pedra_6.png")
+    casas = sorted(f[:-4] for f in os.listdir(ARTE) if f.startswith("casa_%s_" % tema) and f.endswith(".png") and not f.endswith("_hd.png") and f != "casa_pedra_6.png")
     escola = "escola_%s" % tema
     if not os.path.exists(os.path.join(ARTE, escola + ".png")):
         escola = "academia_arcana"
@@ -745,13 +745,12 @@ def gerar(tema, cfg):
         "portas": {},
         "loja": {"pocao": 10, "super_pocao": 50, "reviver": 100, "selo_cobre": 8, "selo_prata": 45, "selo_ouro": 120},
         "falas_portas": {
-            "x": ["%s. Lá dentro, alunos treinam com seus Místicos sob o olhar de %s." % (cfg["escola"], nome_prof),
-                  "(Em breve: aulas, quadro de missões e a prova do reino.)"],
+            "x": ["%s. Lá dentro, alunos treinam com seus Místicos sob o olhar de %s." % (cfg["escola"], nome_prof)],
             "d": ["A porta está trancada. Alguém lá dentro diz: \"Volte mais tarde, aprendiz.\""],
             "i": ["Você bate na porta. Ninguém atende."],
             "n": ["Você se senta um pouco e observa o movimento de %s." % cfg["cidade"]],
             **QM.FALAS,
-            "2": ["A boca da mina sopra um ar quente e metálico.", "(Em breve: as galerias profundas de Durmont.)"],
+            "2": ["A boca da mina sopra um ar quente e metálico."],
         },
         "grade": ["".join(l) for l in G.g],
     }

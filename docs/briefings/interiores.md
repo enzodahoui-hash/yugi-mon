@@ -188,5 +188,5 @@ diga o que fez e o que falta antes de seguir para a próxima.
 - Móveis: `obj_int_vento_*` (sino_vento, leque_pena, pipa, almofada_nuvem, cata_vento, telescopio, harpa_vento, gaiola, lanterna_papel) e `obj_int_arcana_*` (mesa_leitura, poltrona, estante_rodas, escada, globo, atril_livro, pilha_tomos, lampada_cristal, vitrine_pergaminho).
 - Ícones em `arte/itens/`: selo_cobre, selo_prata, selo_ouro, pedra_elemento, troca_habilidade, carta_aleatoria, carta_suprema, trevo_dourado, pergaminho_fenda, jabuticaba_runica, pitanga_dourada, caja_gemeo (o desenho das frutas por código pode sair).
 - Mapa: `obj_fenda_raid.png` (4x4 tiles, fenda com pedras e o selo no chão) para trocar o desenho por código de `_desenhar_fendas` no `mundo.gd`.
-- Falta ligar no código: trocar as cascas provisórias no `gerar_interiores.py`, usar os móveis do Vento, abrir a Academia Arcana e a Biblioteca Arcana (com os móveis arcana) e trocar a fenda.
+- Falta ligar no código: trocar as cascas provisórias no `gerar_interiores.py`, usar os móveis do Vento, ~~abrir a Academia Arcana e a Biblioteca Arcana (com os móveis arcana)~~ (feito em 22/12) e trocar a fenda.
 

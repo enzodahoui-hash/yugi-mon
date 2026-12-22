@@ -2143,6 +2143,32 @@
     "nome": "Taverna da Guilda",
     "nivel_min": 10
    },
+   "59,25": {
+    "mapa": "int_academia_ozne",
+    "x": 19,
+    "y": 19,
+    "nome": "Academia Arcana",
+    "faz": "Aulas curtas da Diretora Ilvara, com prêmio na primeira vez."
+   },
+   "60,25": {
+    "mapa": "int_academia_ozne",
+    "x": 20,
+    "y": 19,
+    "nome": "Academia Arcana",
+    "faz": "Aulas curtas da Diretora Ilvara, com prêmio na primeira vez."
+   },
+   "61,39": {
+    "mapa": "int_biblioteca_ozne",
+    "x": 19,
+    "y": 19,
+    "nome": "Biblioteca Arcana"
+   },
+   "62,39": {
+    "mapa": "int_biblioteca_ozne",
+    "x": 20,
+    "y": 19,
+    "nome": "Biblioteca Arcana"
+   },
    "87,39": {
     "mapa": "int_mina_ozne_1",
     "x": 19,

@@ -16,7 +16,7 @@
     {"id": "adepto", "nome": "Adepto", "batalhas": 60, "raids": 3, "carta_a_cada": 2, "limite_nivel": 50, "escolhe_melhor": true, "carta_propria": true, "supremo_raid": false,
      "texto": "Escolhe a carta certa na hora certa. Limite de nível 50. Ganha a carta do próprio elemento."},
     {"id": "mago", "nome": "Mago", "batalhas": 150, "raids": 10, "carta_a_cada": 2, "limite_nivel": 0, "escolhe_melhor": true, "carta_propria": true, "supremo_raid": true,
-     "texto": "Os Místicos emprestados lutam no seu nível. Pode usar um Golpe Supremo de carta 1 vez por raid (raids em breve)."}
+     "texto": "Os Místicos emprestados lutam no seu nível. Pode usar um Golpe Supremo de carta 1 vez por raid."}
   ],
   "diretora": "Diretora Ilvara",
   "candidatos": {

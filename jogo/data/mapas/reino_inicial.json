@@ -402,15 +402,13 @@
  "falas_portas": {
   "u": [
    "O Salão da Guilda dos Magos. Um selo na porta diz: \"Apenas Iniciados e acima.\"",
-   "(Alcance o nível 10 de mago para entrar. Em breve.)"
+   "(Alcance o nível 10 de mago para entrar.)"
   ],
   "z": [
-   "Biblioteca Arcana. Pelas janelas, livros flutuam sozinhos entre as estantes.",
-   "(Em breve: pesquise cartas e a história do mundo.)"
+   "Biblioteca Arcana. Pelas janelas, livros flutuam sozinhos entre as estantes."
   ],
   "a": [
-   "Arena de Duelos. Gritos e luzes mágicas vêm lá de dentro.",
-   "(Em breve: duelos contra magos e rankings.)"
+   "Arena de Duelos. Gritos e luzes mágicas vêm lá de dentro."
   ],
   "d": [
    "A porta está trancada. Alguém lá dentro murmura: \"Volte mais tarde, aprendiz.\""
@@ -433,8 +431,7 @@
    "Você se senta um pouco e observa a cidade."
   ],
   "x": [
-   "Academia Arcana. No salão, alunos praticam feitiços com seus Místicos.",
-   "(Em breve: aulas, quadro de missões e provas de classe.)"
+   "Academia Arcana. No salão, alunos praticam feitiços com seus Místicos."
   ],
   "(": [
    "Uma horta bem cuidada. A terra ainda está úmida."
@@ -452,8 +449,7 @@
    "Um bebedouro de pássaros. A água está limpa e fresca."
   ],
   "2": [
-   "Minas de Aço Negro. Um vento frio sai lá de dentro, com cheiro de metal.",
-   "(Em breve: as galerias profundas, com pedras vermelhas e amarelas.)"
+   "Minas de Aço Negro. Um vento frio sai lá de dentro, com cheiro de metal."
   ],
   "4": [
    "O templo está em silêncio. No altar, um cristal roxo pulsa fraco quando você se aproxima...",

@@ -106,7 +106,8 @@ O mago do jogador cresce conforme sobe de nível. Faixas propostas:
 - O companheiro ganha nível ao acompanhar o jogador e ao batalhar.
 
 ### 4.3.1 Criação (filhotes)
-- No estábulo, as criaturas podem gerar **filhotes** (ver seção 10).
+- Na **Creche dos Místicos** (Raiz do Elo), um macho e uma fêmea da mesma linha botam ovos enquanto o mago anda.
+  O filhote herda 2 dos 3 IVs dos pais (ver seção 10).
 
 ### 4.4 Encontros
 - **Como acontecem:** encontros aleatórios ao andar pelas áreas, como nos RPGs clássicos.

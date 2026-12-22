@@ -76,13 +76,25 @@ func executar(ac: Dictionary, c: Vector2i) -> void:
 		"ver_cartas":
 			m.abrir_mochila()
 		"creche":
-			m._dialogo(["{sorrindo}Cuidadora: \"Aqui os Místicos brincam, comem e dormem quentinhos.\"",
-				"{sorrindo}Cuidadora: \"Trouxe ovos dos totens? Deixe-os numa Incubadora Rúnica e saia para andar: é o balanço do passo que acorda quem está lá dentro.\"",
-				"{sorrindo}Cuidadora: \"As azuis, vermelhas e amarelas são mais quentes. Venha ver os seus!\""])
+			await m._dialogo(["{sorrindo}Cuidadora: \"Aqui os Místicos brincam, comem e dormem quentinhos.\"",
+				"{sorrindo}Cuidadora: \"Deixe um macho e uma fêmea da mesma família e saia para andar. Quando você voltar a olhar, terá um ovo!\"",
+				"{sorrindo}Cuidadora: \"O filhote puxa aos pais: dois dos três IVs vêm deles. Escolha bem o casal, mago.\""] if not Creche.estado(m.jogador).aberta else [
+				"{sorrindo}Cuidadora: \"Voltou! Venha ver como eles estão.\""])
+			Creche.estado(m.jogador)["aberta"] = true
 			m.bloqueado = false
-			m.abrir_ovos()
+			m.abrir_creche()
 		"museu":
 			_museu(String(ac.get("parte", "lendarias")))
+		"academia":
+			await _academia()
+		"enigma":
+			await _enigma()
+		"livros_reinos":
+			await _livros_reinos()
+		"globo":
+			_leitura("Globo dos elementos", ["Quem causa o dobro de dano em quem:"] + Academia.roda_dos_elementos())
+		"rotina":
+			m.abrir_rotina()
 		"observatorio":
 			_observatorio()
 		"rumores":
@@ -155,6 +167,10 @@ func menu(titulo: String, texto: String, opcoes: Array, retrato := "") -> int:
 		if ev is InputEventKey and ev.pressed and ev.physical_keycode == KEY_ESCAPE:
 			_escolheu.emit(-1)
 	raiz.gui_input.connect(esc)
+	var subir := func():  # menu comprido sobe para o Fechar não sair da tela
+		p.position.y = clampf(712.0 - p.size.y, 6.0, 70.0)
+	p.resized.connect(subir)
+	subir.call_deferred()
 	var i: int = await _escolheu
 	raiz.queue_free()
 	m.camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -243,8 +259,8 @@ func _quadro(tema: String) -> void:
 		linhas.append("Prova do reino: abre depois das 3 aulas.")
 	linhas.append("Duelos no pátio: %d vitórias." % Escola.vitorias_alunos(j, tema))
 	linhas.append("")
-	linhas.append("Missões da escola que renovam: em breve.")
-	m._dialogo(["\n".join(linhas)])
+	linhas.append_array(_desafios_de_hoje())
+	_leitura(String(linhas.pop_front()), linhas)
 
 
 func _aulas(tema: String) -> void:
@@ -499,7 +515,7 @@ func _mapa_fendas(portal: bool) -> void:
 
 func _mural() -> void:
 	var j: Jogador = m.jogador
-	var linhas: Array = ["Mural das lendárias — uma silhueta acende para cada lendária que você venceu ou capturou."]
+	var linhas: Array = ["Uma silhueta acende para cada lendária que você venceu ou capturou."]
 	var acesas := 0
 	var total := 0
 	for id in Dados.especies:
@@ -514,7 +530,7 @@ func _mural() -> void:
 	linhas.insert(1, "Acesas: %d de %d" % [acesas, total])
 	if acesas == 0:
 		linhas.append("(Todas as silhuetas ainda estão apagadas.)")
-	m._dialogo(["\n".join(linhas)])
+	_leitura("Mural das lendárias", linhas)
 
 
 # ---------------------------------------------------------------- I5 ferreiro
@@ -524,9 +540,12 @@ func _ferreiro() -> void:
 	var cfg: Dictionary = Interiores.dados().ferreiro
 	var frag := int(cfg.fragmentos_por_troca)
 	var aco := int(cfg.aco_por_troca)
-	var i := await menu("Ferraria", "Troca de minério por Aço Negro. Picaretas melhores: em breve.",
+	var i := await menu("Ferraria", "Troca de minério por Aço Negro. As picaretas melhores são encomendadas no Mural da Oficina.",
 		[{"texto": "Trocar %d fragmentos de minério por %d Aço Negro" % [frag, aco], "sub": "você tem %d fragmentos" % j.inventario.quantidade("fragmento_minerio"),
-		"desabilitado": j.inventario.quantidade("fragmento_minerio") < frag}], "")
+		"desabilitado": j.inventario.quantidade("fragmento_minerio") < frag},
+		{"texto": "Ver as picaretas no Mural da Oficina"}], "")
+	if i == 1:
+		m.abrir_oficina(Oficina.picareta(j))
 	if i == 0 and j.inventario.remover("fragmento_minerio", frag):
 		j.inventario.aco_negro += aco
 		m._toast("+%d Aço Negro" % aco, Tema.BOM)
@@ -541,9 +560,14 @@ func _museu(parte: String) -> void:
 	match parte:
 		"lendarias":
 			linhas.append("Pedestais das lendárias")
+			var vazios := 0
 			for id in Dados.especies:
 				if String(Dados.especies[id].get("raridade", "")) == "lendaria":
-					linhas.append(("🗿 %s" if j.diario.especies_capturadas.has(id) else "· pedestal vazio (%s?)") % (Dados.especies[id].nome if j.diario.especies_capturadas.has(id) else "???"))
+					if j.diario.especies_capturadas.has(id):
+						linhas.append("✦ %s" % Dados.especies[id].nome)
+					else:
+						vazios += 1
+			linhas.append("%d %s à espera de uma lendária sua." % [vazios, "pedestal vazio" if vazios == 1 else "pedestais vazios"] if vazios > 0 else "Todos os pedestais ocupados. O curador chora de alegria.")
 		"cintilantes":
 			linhas.append("Vitrine dos Cintilantes")
 			var cc: Dictionary = j.diario.get("cintilantes_capturados", {})
@@ -565,7 +589,7 @@ func _museu(parte: String) -> void:
 			linhas.append("Espécies vistas: %d · capturadas: %d de %d" % [vistas, capt, Dados.total_bestiario(j.diario.especies_capturadas)])
 			for marco in [10, 25, 50, 100]:
 				linhas.append(("✔ %d espécies capturadas" if capt >= marco else "· %d espécies capturadas") % marco)
-	m._dialogo(["\n".join(linhas)])
+	_leitura(String(linhas.pop_front()), linhas)
 
 
 func _observatorio() -> void:
@@ -584,8 +608,21 @@ func _observatorio() -> void:
 	elif not proximas.is_empty():
 		linhas.append("A próxima fenda deve surgir em %s." % proximas[0][1])
 	linhas.append("Clima: cada reino tem o seu (calor, chuva, floresta viva, nevasca, névoa tóxica, ventania e tempestade de areia) nas provas e na Liga.")
-	linhas.append("Noite cintilante da semana: em breve.")
-	m._dialogo(["\n".join(linhas)])
+	linhas.append(_noite_cintilante())
+	_leitura(String(linhas.pop_front()), linhas)
+
+
+## Quando caem as próximas Noites Cintilantes (evento do fim de semana da Semana dos Reinos).
+func _noite_cintilante() -> String:
+	if Eventos.ativo() == "cintilantes":
+		return "Noites Cintilantes: é agora! Cintilantes aparecem 3 vezes mais, até o fim do domingo."
+	var t := Eventos.agora()
+	for daqui in (Eventos.cfg().rodizio as Array).size() + 1:
+		if Eventos.evento_da_semana(t, daqui) == "cintilantes":
+			var falta := Eventos.inicio_evento(t) + daqui * 7 * 86400 - t
+			if falta > 0:
+				return "Próximas Noites Cintilantes: começam em %s, numa sexta às %dh." % [Eventos.duracao(falta), int(Eventos.cfg().inicio_h)]
+	return "O céu está quieto esta semana."
 
 
 func _rumores() -> void:
@@ -612,8 +649,19 @@ func _missoes() -> void:
 	if linhas.size() == 1:
 		linhas.append("(Nenhuma missão ativa. Converse com o povo das cidades.)")
 	linhas.append("")
-	linhas.append("Missões diárias que renovam: em breve.")
-	m._dialogo(["\n".join(linhas)])
+	linhas.append_array(_desafios_de_hoje())
+	_leitura(String(linhas.pop_front()), linhas)
+
+
+## Os 3 desafios da Rotina, para os quadros da taverna e das escolas.
+func _desafios_de_hoje() -> Array:
+	var t := Rotina.agora()
+	var j: Jogador = m.jogador
+	var linhas: Array = ["Desafios de hoje (o prêmio sai na hora, veja em Rotina):"]
+	for d in Rotina.desafios(j, t):
+		var alvo := int(d.alvo)
+		linhas.append("%s %s  (%d de %d)" % ["✔" if bool(d.get("feito", false)) else "·", Rotina.texto_desafio(d), mini(Rotina.progresso(j, d), alvo), alvo])
+	return linhas
 
 
 func _duelo_rapido() -> void:
@@ -684,4 +732,119 @@ func _covil_chefe() -> void:
 		Colecao.dar_xp_mago(j, int(rec.xp_mago))
 		m._dialogo(["{ferido}Comandante Vesper: \"Impossível… A Ordem não termina aqui. Ozne sabe de tudo, sabia?\"",
 			"+%d Aço Negro, +%d Essência Arcana, +%d XP de mago" % [int(rec.aco_negro), int(rec.essencia), int(rec.xp_mago)]])
+	m._autosalvar()
+
+
+# ---------------------------------------------------------------- Academia e Biblioteca Arcana
+
+## Painel de leitura com rolagem: listas longas não cabem na caixa de fala.
+func _leitura(titulo: String, linhas: Array) -> void:
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.set_meta("leitura", true)
+	var fundo := ColorRect.new()  # primeiro filho ColorRect: o Esc do mundo fecha
+	fundo.color = Color(0, 0, 0, 0.6)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.add_child(fundo)
+	var p := PanelContainer.new()
+	p.position = Vector2(240, 60)
+	p.custom_minimum_size = Vector2(800, 0)
+	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 18, Tema.OURO, 2, 24))
+	raiz.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	p.add_child(v)
+	v.add_child(Tema.label(titulo, 26, Tema.OURO, true))
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(sc)
+	var corpo := VBoxContainer.new()
+	corpo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	corpo.add_theme_constant_override("separation", 7)
+	sc.add_child(corpo)
+	for linha in linhas:
+		var l := Tema.label(String(linha), 17, Tema.TEXTO)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size = Vector2(730, 0)
+		corpo.add_child(l)
+	m._abrir_modal(raiz)
+	await m.get_tree().process_frame
+	if is_instance_valid(sc):
+		sc.custom_minimum_size = Vector2(750, minf(500.0, corpo.get_combined_minimum_size().y + 4.0))
+
+
+func _academia() -> void:
+	var j: Jogador = m.jogador
+	var ops: Array = []
+	var feitas := 0
+	for a in Academia.aulas():
+		var feita := Academia.aula_feita(j, String(a.id))
+		feitas += int(feita)
+		ops.append({"texto": String(a.titulo) + ("  ✓" if feita else ""), "sub": String(a.sobre) + ("" if feita else "  ·  prêmio: " + Rotina.texto_itens(a.premio))})
+	var i := await menu("Aulas da Academia Arcana", "%d de %d aulas. %s" % [feitas, ops.size(), "Você já é formado: pode rever quando quiser." if Academia.estado(j).formado else "Quem termina todas recebe %s." % Rotina.texto_itens(Academia.cfg().formatura)], ops, "Diretora Ilvara")
+	if i < 0:
+		return
+	var a: Dictionary = Academia.aulas()[i]
+	await m._dialogo((a.falas as Array).map(func(f): return "{neutro}Diretora Ilvara: \"%s\"" % f))
+	var q := Academia.embaralhar(a.opcoes, m.rng)
+	var r := await menu(String(a.pergunta), "", (q.opcoes as Array).map(func(o): return {"texto": o}), "Diretora Ilvara")
+	if r < 0:
+		return
+	if r != int(q.certa):
+		await m._dialogo(["{preocupada}Diretora Ilvara: \"Ainda não. O certo era: %s. Reveja a aula e tente de novo.\"" % a.opcoes[0]])
+		return
+	var ganho := Academia.concluir_aula(j, a)
+	m._atualizar_hud()
+	m._autosalvar()
+	if ganho.premio == "":
+		await m._dialogo(["{aprovacao}Diretora Ilvara: \"Isso mesmo. Você não esqueceu.\""])
+		return
+	Som.efeito("conquista")
+	m._toast("Aula concluída: " + ganho.premio, Tema.OURO)
+	await m._dialogo(["{aprovacao}Diretora Ilvara: \"Isso mesmo! Leve isto: vai precisar.\""])
+	if ganho.formatura != "":
+		m._toast("Formatura: " + ganho.formatura, Tema.OURO)
+		await m._dialogo(["{aprovacao}Diretora Ilvara: \"Seis aulas, seis acertos. A Academia Arcana declara você formado, %s.\"" % j.nome])
+
+
+func _enigma() -> void:
+	var j: Jogador = m.jogador
+	var t := Rotina.agora()
+	if not Academia.enigma_disponivel(j, t):
+		await m._dialogo(["{sorrindo}Bibliotecária: \"O enigma de hoje já foi. O próximo aparece em %s.\"" % Eventos.duracao(Rotina.falta_para_amanha(t))])
+		return
+	var q := Academia.enigma(j, t)
+	var c: Dictionary = Academia.cfg().enigma
+	var i := await menu("Enigma do dia", "%s\n\nAcertando: %s. Você só pode responder uma vez por dia." % [q.pergunta, Rotina.texto_itens(c.acerto)], (q.opcoes as Array).map(func(o): return {"texto": o}))
+	if i < 0:
+		return
+	var r := Academia.responder(j, t, i == int(q.certa))
+	if r.is_empty():
+		return
+	m._atualizar_hud()
+	m._autosalvar()
+	Som.efeito("conquista" if r.certo else "ui_erro")
+	m._toast(("Enigma resolvido: " if r.certo else "Consolo: ") + r.premio, Tema.OURO if r.certo else Tema.TEXTO_SUAVE)
+	if r.bonus != "":
+		m._toast("%d acertos seguidos: %s" % [r.seguidos, r.bonus], Tema.OURO)
+	if r.certo:
+		var falta := int(c.a_cada) - int(r.seguidos) % int(c.a_cada)
+		await m._dialogo(["{sorrindo}Bibliotecária: \"Certíssimo! Mais %d %s e os livros soltam um baú melhor.\"" % [falta, "acerto seguido" if falta == 1 else "acertos seguidos"]])
+	else:
+		await m._dialogo(["{sorrindo}Bibliotecária: \"Quase! A resposta era: %s. Amanhã tem outro.\"" % q.opcoes[int(q.certa)]])
+
+
+func _livros_reinos() -> void:
+	var j: Jogador = m.jogador
+	var temas: Array = Dados.reinos.reinos.keys()
+	var ops: Array = temas.map(func(t): return {"texto": String(Dados.reinos.reinos[t].nome) + ("  ✓" if t in Academia.estado(j).livros else "")})
+	var i := await menu("Livros dos sete reinos", "" if Academia.estado(j).livros_pago else "Quem lê os sete ganha %s." % Rotina.texto_itens(Academia.cfg().livros_premio), ops)
+	if i < 0:
+		return
+	await m._dialogo(Interiores.escola(String(temas[i])).get("livros", ["Os livros estão em branco."]))
+	var ganho := Academia.ler_livro(j, String(temas[i]))
+	if ganho != "":
+		Som.efeito("conquista")
+		m._toast("Os sete reinos lidos: " + ganho, Tema.OURO)
+		m._atualizar_hud()
 	m._autosalvar()

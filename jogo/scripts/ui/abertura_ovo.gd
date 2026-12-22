@@ -43,7 +43,7 @@ func _ready() -> void:
 	_ovo.position = C - Vector2(150, 150)
 	_ovo.pivot_offset = Vector2(150, 280)
 	add_child(_ovo)
-	_linha("O %s está chocando!" % Ovos.info(String(resultado.raridade)).nome, 30, _cor.lightened(0.3), 60).set_meta("some", true)
+	_linha("O %s está chocando!" % resultado.get("nome", Ovos.info(String(resultado.raridade)).nome), 30, _cor.lightened(0.3), 60).set_meta("some", true)
 	if _raro >= 3:
 		Som.efeito("suspense", -3.0, clampf(2.6 / _abre, 0.7, 1.5), 0.0)
 

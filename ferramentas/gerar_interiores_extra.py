@@ -119,6 +119,57 @@ def fendas(tema):
     return s
 
 
+# ---------------------------------------------------------------- Cidade de Ozne: Academia e Biblioteca
+
+def academia():
+    s = Sala("int_academia_ozne", "Academia Arcana", 40, 22, "int_academia_saguao", "salao", "arcano")
+    s.bloq(2, 6, 12, 10)       # escada da esquerda
+    s.bloq(27, 6, 37, 10)      # escada da direita
+    s.bloq(16, 6, 23, 9)       # estátua do Primeiro Arquimago
+    for y in range(11, 20):    # as paredes laterais do desenho são inclinadas
+        x = 4 if y < 14 else 3 if y < 17 else 2
+        s.bloq(0, y, x, y)
+        s.bloq(39 - x, y, 39, y)
+    s.bloq(18, 19, 18, 21)
+    s.bloq(21, 19, 21, 21)
+    s.npc(19, 11, "Diretora Ilvara", "diretora_ilvara", [], acao={"tipo": "academia", "dica": "[E] Aulas da Academia"})
+    s.movel("obj_int_escola_3_quadro_missoes", 25, 11, acao={"tipo": "rotina", "dica": "[E] Quadro de desafios do dia"})
+    s.movel("obj_int_escola_3_atril", 13, 12, acao={"tipo": "globo", "dica": "[E] Roda dos elementos"})
+    s.npc(31, 14, "Aluno", "aluno_1", ["{feliz}Aluno: \"Uma partida rápida antes da aula?\""], acao={"tipo": "duelo_rapido", "dica": "[E] Duelo rápido"})
+    s.npc(8, 14, "Aluna", "aluna_1", ["{feliz}Aluna: \"A Diretora explica cada coisa do jogo de mago em três frases. Errou? É só tentar de novo.\""])
+    s.movel("obj_int_escola_1_banco", 5, 17)
+    s.movel("obj_int_escola_1_banco", 32, 17)
+    s.movel("obj_int_escola_1_planta", 5, 12)
+    s.movel("obj_int_escola_1_planta", 34, 12)
+    s.passeio("crianca_menina", [(10, 17), (29, 17), (29, 18), (10, 18)])
+    s.particulas_override = "po"
+    return s
+
+
+def biblioteca_arcana():
+    s = Sala("int_biblioteca_ozne", "Biblioteca Arcana", 40, 22, "int_biblioteca_arcana", "salao", "arcano")
+    s.bloq(0, 6, 39, 13)       # estantes, mezanino e lareira: o piso começa na linha 14
+    for y in range(14, 20):
+        x = 6 if y < 15 else 5 if y < 16 else 4 if y < 18 else 3
+        s.bloq(0, y, x, y)
+        s.bloq(39 - x, y, 39, y)
+    s.bloq(18, 18, 18, 21)
+    s.bloq(21, 18, 21, 21)
+    s.npc(16, 15, "Bibliotecária", "idosa", [], acao={"tipo": "enigma", "dica": "[E] Enigma do dia"})
+    livros = {"tipo": "livros_reinos", "dica": "[E] Livros dos sete reinos"}
+    s.movel("obj_int_arcana_estante_rodas", 8, 15, acao=livros)
+    s.movel("obj_int_arcana_mesa_leitura", 9, 18, acao=livros)
+    s.movel("obj_int_arcana_globo", 24, 15, acao={"tipo": "globo", "dica": "[E] Globo dos elementos"}, luz="#ffd890")
+    s.movel("obj_int_arcana_vitrine_pergaminho", 28, 15, acao={"tipo": "ver_cartas", "dica": "[E] Cartas e pergaminhos (mochila)"})
+    s.movel("obj_int_arcana_poltrona", 13, 18)
+    s.movel("obj_int_arcana_poltrona", 25, 18)
+    s.movel("obj_int_arcana_lampada_cristal", 15, 18, luz="#a0d8ff")
+    s.movel("obj_int_arcana_lampada_cristal", 28, 18, luz="#a0d8ff")
+    s.movel("obj_int_arcana_pilha_tomos", 30, 18)
+    s.particulas_override = "po"
+    return s
+
+
 # ---------------------------------------------------------------- I5 lojas
 
 def loja_sala(tipo, sufixo, tema):
@@ -406,6 +457,11 @@ def montar(todas, entradas, dados):
     tv = especial("taverna", "ozne", "arcano")
     _ligar(tv, oz, [(34, 39), (35, 39)], NOMES["taverna"], entradas, {"nivel_min": 10})
     todas.extend([mu, tv])
+    ac = academia()
+    _ligar(ac, oz, [(59, 25), (60, 25)], "Academia Arcana", entradas, {"faz": "Aulas curtas da Diretora Ilvara, com prêmio na primeira vez."})
+    bb = biblioteca_arcana()
+    _ligar(bb, oz, [(61, 39), (62, 39)], "Biblioteca Arcana", entradas)
+    todas.extend([ac, bb])
     # M1: 2 a 3 casas de moradores por capital abrem por dentro (as outras: "Ninguém atende.")
     for tema in G.TEMAS:
         d = json.load(io.open(os.path.join(G.MAPAS, "reino_%s.json" % tema), encoding="utf-8"))

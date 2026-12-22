@@ -1,0 +1,7 @@
+{
+ "_leia": "Creche dos Místicos: um macho e uma fêmea da mesma linha botam ovos enquanto o mago anda jogando (na Vigília não conta). 'passos' é quanto andar por ovo, pela raridade da forma inicial; 'choca' multiplica os passos do ovo do totem da mesma raridade; 'fragmentos' é a parte dos fragmentos daquele ovo; 'herda' é quantos dos 3 IVs vêm dos pais (o resto é sorteado de 0 a 15). Lendárias, supremas e as da festa não geram filhote.",
+ "passos": {"comum": 250, "incomum": 400, "rara": 700, "epica": 1200},
+ "choca": 0.75,
+ "fragmentos": 0.5,
+ "herda": 2
+}

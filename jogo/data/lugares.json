@@ -69,7 +69,7 @@
   },
   "creche": {
    "nome": "Creche dos Místicos",
-   "faz": "Deixe Místicos aqui enquanto você explora."
+   "faz": "Deixe um casal aqui e ganhe ovos com o IV dos pais."
   },
   "observatorio": {
    "nome": "Observatório",
@@ -105,13 +105,11 @@
   },
   "guilda": {
    "nome": "Salão da Guilda",
-   "faz": "Em breve.",
-   "em_breve": true
+   "faz": "A Taverna da Guilda abre no nível 10 de mago."
   },
   "biblioteca": {
    "nome": "Biblioteca Arcana",
-   "faz": "Em breve.",
-   "em_breve": true
+   "faz": "Enigma do dia, livros dos reinos e a roda dos elementos."
   },
   "portao": {
    "nome": "Portão dos Reinos",

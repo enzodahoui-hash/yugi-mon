@@ -1742,7 +1742,9 @@ func _mostrar_ovo_pronto() -> void:
 	var ch: Dictionary = _ovos_prontos.pop_front()
 	var mo: Mistico = ch.mistico
 	_autosalvar()
-	_toast("O %s chocou: %s%s! +%d fragmentos." % [Ovos.info(String(ch.raridade)).nome, mo.nome, " ★" if mo.cintilante else "", int(ch.fragmentos)], Tema.OURO)
+	_toast("O %s chocou: %s%s! +%d fragmentos." % [ch.get("nome", "ovo"), mo.nome, " ★" if mo.cintilante else "", int(ch.fragmentos)], Tema.OURO)
+	if bool(ch.get("filhote", false)):
+		_toast("Herdou dos pais: HP %d · ATK %d · DEF %d (IV %d%%)." % [mo.iv.hp, mo.iv.atk, mo.iv.def, mo.iv_porcento()], Color("#ffb3d9"))
 	if not bool(Ovos.info(String(ch.raridade)).get("cinema", false)) and not mo.cintilante:
 		Som.efeito("ovo_chocar")
 		Som.voz_de(mo)
@@ -1769,6 +1771,9 @@ func _tentar_passo(c: Vector2i) -> void:
 	jogador.diario["casas_andadas"] = int(jogador.diario.get("casas_andadas", 0)) + 1  # desafio do dia "Ande N passos"
 	if vigilia == null:  # na Vigília os passos não chocam ovos (pedido do dono)
 		_ovos_prontos.append_array(Ovos.andar(jogador, Lar.mult(jogador, "ovos"), rng))
+		var posto := Creche.andar(jogador, Lar.mult(jogador, "ovos"), rng)
+		if not posto.is_empty():
+			_ovo_da_creche(posto)
 	_cooldown_passo = _passo()
 	minerando = Vector2i(-1, -1)
 	_revelar()
@@ -1782,6 +1787,13 @@ func _tentar_passo(c: Vector2i) -> void:
 		if rng.randf() < Campanha.chance_encontro(int(jogador.atributos.percepcao)):
 			caminho.clear()
 			_encontro()
+
+
+func _ovo_da_creche(o: Dictionary) -> void:
+	var cor := Color(String(Ovos.info(String(o.r)).cor))
+	_toast("A Cuidadora mandou avisar: nasceu um %s na Creche!" % Ovos.nome_de(o), Color("#ffb3d9"))
+	_recompensa("ovo_" + String(o.r), Ovos.nome_de(o) + "!", "Já está chocando: ande para abrir." if Ovos.em(o) != "" else "Guardado: ponha numa incubadora [U].", cor)
+	_autosalvar()
 
 
 func _atravessar(porta: Dictionary) -> void:
@@ -2061,7 +2073,7 @@ func interagir(c: Vector2i) -> void:
 			"t":
 				abrir_diario()
 			"k":
-				_dialogo(["Um caldeirão borbulha com uma poção verde que nunca esfria.", "(Em breve: alquimia com as ervas dos arbustos.)"])
+				_dialogo(["Um caldeirão borbulha com uma poção verde que nunca esfria.", "(As ervas dos arbustos viram receitas nos Ofícios da casa, no laboratório das escolas e no Alquimista.)"])
 			"B":
 				_dialogo(["Livros sobre os sete reinos. Um deles tem uma página arrancada… justamente a que falava de quem criou os Místicos."])
 			"c":
@@ -5668,6 +5680,22 @@ func abrir_ovos() -> void:
 	cena.mudou.connect(func():
 		_autosalvar()
 		_atualizar_hud())
+	cena.abrir_creche.connect(func():
+		_fechar_modal(cena)
+		abrir_creche())
+	_abrir_modal(cena)
+
+
+## Creche dos Místicos: abre com a Cuidadora e, depois da primeira conversa, também pela tela de Ovos.
+func abrir_creche() -> void:
+	if bloqueado:
+		return
+	var cena := TelaCreche.new()
+	cena.jogador = jogador
+	cena.mudou.connect(_autosalvar)
+	cena.abrir_ovos.connect(func():
+		_fechar_modal(cena)
+		abrir_ovos())
 	_abrir_modal(cena)
 
 
