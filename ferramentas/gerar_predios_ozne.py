@@ -535,7 +535,7 @@ class Obra:
 
     # ---- fim
 
-    def salvar(self, nome):
+    def salvar(self, nome, cores=120):
         a = self.al.astype(np.float32)
         def reduz(m):
             h, w = m.shape[0] // S, m.shape[1] // S
@@ -546,7 +546,7 @@ class Obra:
         fora = al < 0.5
         x = np.array(im)
         x[fora] = TINTA
-        im = Image.fromarray(x).quantize(120, Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
+        im = Image.fromarray(x).quantize(cores, Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).convert("RGB")
         hd = Image.fromarray(np.dstack([np.array(im), np.where(fora, 0, 255).astype(np.uint8)]), "RGBA")
         hd.save(os.path.join(A, nome + "_hd.png"), optimize=True)
         p = np.array(hd.resize((self.w // 3, self.h // 3), Image.BOX))

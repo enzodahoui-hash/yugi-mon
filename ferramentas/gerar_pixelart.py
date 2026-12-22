@@ -515,25 +515,6 @@ def cerca():
     return im
 
 
-def placa():
-    im = novo(16, 16)
-    ret(im, 7, 8, 8, 15, MADEIRA[1])
-    ret(im, 1, 2, 14, 9, MADEIRA[2]); ret(im, 1, 2, 14, 2, MADEIRA[3]); ret(im, 1, 9, 14, 9, MADEIRA[0])
-    for y in (4, 6):
-        ret(im, 3, y, 12, y, MADEIRA[0])
-    contornar(im)
-    return im
-
-
-def poste():
-    im = novo(16, 32)
-    ret(im, 7, 8, 8, 30, (60, 56, 72)); ret(im, 5, 29, 10, 31, (60, 56, 72))
-    ret(im, 4, 2, 11, 9, (60, 56, 72)); ret(im, 5, 3, 10, 8, (255, 214, 120)); ret(im, 6, 4, 7, 6, (255, 250, 210))
-    ret(im, 3, 1, 12, 1, (60, 56, 72))
-    contornar(im)
-    return im
-
-
 def pilar(quebrado):
     im = novo(16, 32)
     topo = 12 if quebrado else 2
@@ -548,21 +529,6 @@ def pilar(quebrado):
     # musgo
     for (x, y) in ((4, 26), (5, 27), (11, 20), (10, 21)):
         px(im, x, y, GRAMA[1])
-    contornar(im)
-    return im
-
-
-def fonte():
-    im = novo(32, 32)
-    elipse(im, 0, 8, 31, 31, PEDRA[1])
-    elipse(im, 2, 10, 29, 27, PEDRA[3])
-    elipse(im, 4, 12, 27, 26, AGUA[1])
-    elipse(im, 6, 13, 20, 20, AGUA[2])
-    ret(im, 13, 4, 18, 20, PEDRA[2]); ret(im, 13, 4, 13, 20, PEDRA[3])
-    elipse(im, 10, 1, 21, 7, PEDRA[2])
-    # jato d'água mágico
-    for (x, y) in ((15, 0), (16, 0), (14, 1), (17, 1), (12, 3), (19, 3), (11, 6), (20, 6)):
-        px(im, x, y, AGUA[4])
     contornar(im)
     return im
 
@@ -814,11 +780,8 @@ def gerar_objetos():
     salvar(arbusto(1), "arbusto")
     salvar(arbusto(1, frutas=False), "arbusto_vazio")
     salvar(cerca(), "cerca")
-    salvar(placa(), "placa")
-    salvar(poste(), "poste")
     salvar(pilar(False), "pilar")
     salvar(pilar(True), "pilar_quebrado")
-    salvar(fonte(), "fonte")
     salvar(casa((112, 82, 186), runa=True), "casa_jogador")
     salvar(casa((196, 74, 66)), "casa_vermelha")
     salvar(casa((66, 146, 104), chamine=False), "casa_verde")
@@ -999,65 +962,6 @@ def estandarte(im, x, y, cor=(120, 60, 180)):
     px(im, x + 2, y + 5, (250, 220, 120)); px(im, x + 3, y + 5, (250, 220, 120)); px(im, x + 2, y + 6, (250, 220, 120)); px(im, x + 3, y + 7, (250, 220, 120))
 
 
-def barraca(toldo):
-    im = novo(32, 32)
-    a, b = toldo
-    ret(im, 2, 18, 29, 29, MADEIRA[2]); ret(im, 2, 18, 29, 19, MADEIRA[3]); ret(im, 2, 28, 29, 29, MADEIRA[0])
-    ret(im, 3, 6, 4, 29, MADEIRA[1]); ret(im, 27, 6, 28, 29, MADEIRA[1])
-    for i, x in enumerate(range(0, 32, 4)):
-        ret(im, x, 2, x + 3, 10, a if i % 2 == 0 else b)
-        ImageDraw.Draw(im).polygon([(x, 10), (x + 3, 10), (x + 1, 13)], fill=a if i % 2 == 0 else b)
-    ret(im, 0, 1, 31, 2, tuple(max(0, c - 50) for c in a))
-    # mercadorias
-    r = random.Random(sum(a))
-    for x in range(5, 27, 4):
-        c = r.choice([(230, 70, 70), (250, 200, 70), (120, 200, 90), (140, 110, 230), (90, 180, 230)])
-        elipse(im, x, 14, x + 3, 17, c)
-        px(im, x + 1, 14, (255, 255, 255))
-    contornar(im)
-    return im
-
-
-def estatua():
-    im = novo(32, 48)
-    ret(im, 4, 36, 27, 47, PEDRA[1]); ret(im, 4, 36, 27, 37, PEDRA[3]); ret(im, 6, 40, 25, 41, PEDRA[0])
-    # mago de pedra com cajado erguido
-    ImageDraw.Draw(im).polygon([(10, 16), (21, 16), (24, 36), (7, 36)], fill=PEDRA[2])
-    ret(im, 12, 9, 19, 16, PEDRA[2])
-    ImageDraw.Draw(im).polygon([(8, 10), (23, 10), (17, 0), (15, 0)], fill=PEDRA[1])
-    ret(im, 23, 4, 24, 30, PEDRA[1]); elipse(im, 21, 0, 26, 5, (150, 220, 255))
-    ret(im, 10, 17, 11, 35, PEDRA[3])
-    contornar(im)
-    return im
-
-
-def poco():
-    im = novo(16, 24)
-    ret(im, 1, 12, 14, 23, PEDRA[1]); ret(im, 1, 12, 14, 13, PEDRA[3]); ret(im, 3, 14, 12, 16, (40, 70, 140))
-    ret(im, 2, 3, 3, 12, MADEIRA[1]); ret(im, 12, 3, 13, 12, MADEIRA[1])
-    ImageDraw.Draw(im).polygon([(0, 4), (8, 0), (15, 4)], fill=(170, 70, 60))
-    ret(im, 4, 7, 11, 7, MADEIRA[0]); ret(im, 7, 7, 8, 11, (150, 150, 160))
-    contornar(im)
-    return im
-
-
-def barris():
-    im = novo(16, 16)
-    elipse(im, 0, 3, 8, 15, MADEIRA[2]); ret(im, 0, 6, 8, 6, (110, 110, 120)); ret(im, 0, 11, 8, 11, (110, 110, 120))
-    elipse(im, 1, 3, 7, 6, MADEIRA[3])
-    ret(im, 8, 7, 15, 15, MADEIRA[2]); ret(im, 8, 7, 15, 8, MADEIRA[3]); ret(im, 8, 7, 8, 15, MADEIRA[1]); ret(im, 11, 9, 12, 13, MADEIRA[1])
-    contornar(im)
-    return im
-
-
-def banco():
-    im = novo(16, 16)
-    ret(im, 1, 4, 14, 6, MADEIRA[2]); ret(im, 1, 9, 14, 11, MADEIRA[2]); ret(im, 1, 9, 14, 9, MADEIRA[3])
-    ret(im, 2, 11, 3, 15, (70, 66, 80)); ret(im, 12, 11, 13, 15, (70, 66, 80)); ret(im, 2, 6, 3, 9, (70, 66, 80)); ret(im, 12, 6, 13, 9, (70, 66, 80))
-    contornar(im)
-    return im
-
-
 def cerca_viva(seed):
     """Sebe podada com folhas em tufos e florzinhas; encaixa com a vizinha dos dois lados."""
     r = random.Random(seed)
@@ -1108,13 +1012,6 @@ def sobrado(telhado):
 
 
 def gerar_cidade():
-    salvar(barraca(((220, 70, 70), (250, 244, 236))), "barraca_0")
-    salvar(barraca(((60, 110, 210), (250, 244, 236))), "barraca_1")
-    salvar(barraca(((60, 160, 90), (250, 220, 90))), "barraca_2")
-    salvar(estatua(), "estatua")
-    salvar(poco(), "poco")
-    salvar(barris(), "barris")
-    salvar(banco(), "banco")
     for i in range(2):
         salvar(cerca_viva(40 + i), "cerca_viva_%d" % i)
     salvar(sobrado((180, 96, 64)), "sobrado_0")

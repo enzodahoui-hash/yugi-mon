@@ -592,7 +592,10 @@ func _montar_objetos() -> void:
 						# nas capitais o sobrado usa a arte das casas do próprio reino
 						nome = ["sobrado_0", "sobrado_1"][h % 2] if mapa.casas.is_empty() else String(mapa.casas[h % mapa.casas.size()])
 					"K":
-						nome = ["barraca_0", "barraca_1", "barraca_2"][h % 3]
+						nome = "barraca_%d" % ((r.position.x / 2) % 3)  # vizinhas nunca vendem a mesma coisa
+					"U":
+						if nome == "estatua" and (r.position.x / 2) % 2 == 0:
+							nome = "estatua_1"
 				if t in "CIG" and mapa.exterior:
 					var fach := _fachada_loja(r)
 					if fach != "":
@@ -601,6 +604,9 @@ func _montar_objetos() -> void:
 				if mapa.exterior and not _objetos.is_empty() and _objetos[-1].cel == r.position and not _objetos[-1].chao:
 					_objetos[-1]["sombra"] = true
 					_objetos[-1]["area"] = r
+				if nome == "fonte" and not _objetos.is_empty():
+					_objetos[-1]["fonte"] = true
+					_luzes.append({"p": _objetos[-1].rect.position + Vector2(63, 17), "r": T * 1.3, "cor": Color(0.55, 0.85, 1.0, 0.18)})
 				if t in "CI" and mapa.exterior and h % 3 != 0 and not _objetos.is_empty():
 					var rr: Rect2 = _objetos[-1].rect
 					_fumacas.append(rr.position + Vector2(rr.size.x * (0.68 if h % 2 else 0.3), rr.size.y * 0.12))
@@ -611,7 +617,7 @@ func _montar_objetos() -> void:
 				var h2 := absi(hash(c * 31))
 				_add_sprite(lista[h2 % lista.size()], Rect2i(c, Vector2i.ONE), t, c, t == "e" or (mapa.exterior and t in mapa.no_chao))
 				if t == "l":
-					_luzes.append({"p": (Vector2(c) + Vector2(0.5, -0.6)) * T, "r": T * 1.6, "cor": Color(1, 0.85, 0.45, 0.22)})
+					_luzes.append({"p": (Vector2(c) + Vector2(0.5, -0.7)) * T, "r": T * 1.6, "cor": Color(1, 0.85, 0.45, 0.22)})
 				if t == "c":
 					_luzes.append({"p": (Vector2(c) + Vector2(0.5, 0.2)) * T, "r": T * 1.8, "cor": Color(0.7, 0.6, 1.0, 0.25)})
 				var nome_obj: String = lista[h2 % lista.size()]
@@ -4579,6 +4585,8 @@ func _desenhar_mundo() -> void:
 					c.draw_texture_rect(o.tex, Rect2(o.rect.position - camera + Vector2(o.rect.size.x, 0), Vector2(-o.rect.size.x, o.rect.size.y)), false)
 				else:
 					c.draw_texture_rect(o.tex, Rect2(o.rect.position - camera, o.rect.size), false)
+					if o.has("fonte") and not Config.qualidade_baixa():
+						_agua_da_fonte(c, o.rect.position - camera)
 				if o.tipo == "m" and casa_ui and Casa.eh_casa(mapa.id):
 					casa_ui.moveis.sobre(c, o)
 	if casa_ui:
@@ -4925,6 +4933,25 @@ func _desenhar_ar_da_sala(c: Control) -> void:
 		c.draw_rect(Rect2(0, r.position.y, maxf(0.0, r.position.x), r.size.y), negro)
 		c.draw_rect(Rect2(r.end.x, r.position.y, maxf(0.0, size.x - r.end.x), r.size.y), negro)
 		c.draw_circle(centro, raio * 0.3, Color(1, 0.85, 0.5, 0.05))
+
+
+## Gotas claras descendo pelos fios d'água da fonte e anéis onde elas caem (posições em pixels da arte de 126x162).
+const QUEDAS_FONTE := [[52, 38, 63, 2.0], [74, 38, 63, 2.0], [39, 67, 107, 3.0], [87, 67, 107, 3.0], [48, 73, 125, 3.0], [78, 73, 125, 3.0], [63, 74, 128, 3.0]]
+func _agua_da_fonte(c: CanvasItem, o: Vector2) -> void:
+	if o.x < -140 or o.y < -170 or o.x > size.x or o.y > size.y:
+		return
+	for i in QUEDAS_FONTE.size():
+		var q: Array = QUEDAS_FONTE[i]
+		var x: float = o.x + float(q[0])
+		var alt: float = float(q[2]) - float(q[1])
+		for k in 3:
+			var v := fposmod(_t * 1.5 + k / 3.0 + i * 0.29, 1.0)
+			var y: float = o.y + float(q[1]) + alt * v * v
+			c.draw_rect(Rect2(x - 1.0 + (k - 1) * 1.6, y, 2, 5 + 4 * v), Color(1, 1, 1, 0.75 * (1.0 - v * 0.4)))
+		var anel := fposmod(_t * 0.9 + i * 0.37, 1.0)
+		c.draw_set_transform(Vector2(x, o.y + float(q[2]) + 1.0), 0.0, Vector2(1.0, 0.42))
+		c.draw_arc(Vector2.ZERO, float(q[3]) * (1.0 + anel * 2.6), 0, TAU, 20, Color(0.9, 0.98, 1, 0.7 * (1.0 - anel)), 1.5)
+		c.draw_set_transform(Vector2.ZERO)
 
 
 func _desenhar_efeitos() -> void:
