@@ -79,7 +79,8 @@ var nevoa_cv: Control
 var _nevoa_img: Image
 var _nevoa_tex: ImageTexture
 const COR_NEVOA := Color(0.04, 0.03, 0.09)
-var companheiro: ArteCriatura
+var companheiro: Mistico  # quem segue o mago (desenhado junto com o mundo, no tamanho dele)
+var _comp_olha := -1.0
 var _comp_vis := Vector2.INF
 var hud_info: Label
 var hud_moedas: Label
@@ -639,10 +640,6 @@ func _montar() -> void:
 	mundo_cv.gui_input.connect(_clique_mundo)
 	add_child(mundo_cv)
 
-	companheiro = ArteCriatura.new()
-	companheiro.size = Vector2(62, 62)
-	companheiro.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(companheiro)
 
 	nevoa_cv = Control.new()
 	nevoa_cv.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -764,11 +761,22 @@ func _montar() -> void:
 	selo_rotina.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	selo_rotina.add_theme_stylebox_override("normal", Tema.caixa(Color("#e0414f"), 11, Color.WHITE, 2, 0))
 	btn_rotina.add_child(selo_rotina)
-	hb.add_child(_botao_grupo("trevo_dourado", "Criaturas", func(): return [
+	btn_criaturas = _botao_grupo("trevo_dourado", "Criaturas", func(): return [
+		["evolucao_espiral", "Evolução" + ("  (%d prontas!)" % _n_prontas if _n_prontas > 1 else ("  (1 pronta!)" if _n_prontas == 1 else "")), "P", "Quem já evolui, melhor IV e fragmentos", abrir_evolucao],
 		["selo_ouro", "Estábulo", "I", "Todas as criaturas guardadas", abrir_estabulo],
 		["trevo_dourado", "Coleção", "C", "Álbum das espécies e prêmios", abrir_colecao],
 		["flor_visao", "Bestiário", "K", "O que você já viu de cada espécie", abrir_bestiario],
-		["ovo_lendaria", "Ovos", "U", "Ovos dos totens e incubadoras", abrir_ovos]]))
+		["ovo_lendaria", "Ovos", "U", "Ovos dos totens e incubadoras", abrir_ovos]])
+	hb.add_child(btn_criaturas)
+	selo_evolucao = Tema.label("", 15, Color.WHITE, true)  # espécies prontas para evoluir
+	selo_evolucao.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	selo_evolucao.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	selo_evolucao.size = Vector2(22, 22)
+	selo_evolucao.position = Vector2(62, -6)
+	selo_evolucao.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	selo_evolucao.add_theme_stylebox_override("normal", Tema.caixa(Color("#2f9e63"), 11, Color.WHITE, 2, 0))
+	selo_evolucao.visible = false
+	btn_criaturas.add_child(selo_evolucao)
 	btn_mago = _botao_grupo("essencia_mistica", "Mago", func(): return [
 		["ficha_mago", "Ficha do Mago" + ("  (%d pontos!)" % jogador.pontos_livres if jogador.pontos_livres > 0 else ""), "M", "Atributos, conquistas, títulos e números", abrir_ficha],
 		["carta_aleatoria", "Deck", "X", "Cartas que vão para a batalha", abrir_deck],
@@ -1047,10 +1055,7 @@ func ir_para_missao(missao_id := "") -> void:
 
 
 func _atualizar_companheiro() -> void:
-	var c := jogador.buscar(jogador.companheiro_uid)
-	companheiro.visible = c != null
-	if c:
-		companheiro.de_mistico(c)
+	companheiro = jogador.buscar(jogador.companheiro_uid)
 
 
 ## Recompensa em destaque: o ícone aparece grande no meio da tela com brilho, fica um instante e sobe
@@ -1298,6 +1303,10 @@ func _process(dt: float) -> void:
 		if not bloqueado and not _ovos_prontos.is_empty():
 			_mostrar_ovo_pronto()
 		if not bloqueado:  # depois da batalha ou da tela aberta, o prêmio aparece no mundo
+			_ate_prontas -= 1
+			if _ate_prontas <= 0:
+				_ate_prontas = 4
+				_atualizar_prontas()
 			verificar_rotina()
 			_ate_conquistas -= 1
 			if _ate_conquistas <= 0 and _t > 2.0 and _fila_recompensa < Time.get_ticks_msec() / 1000.0:  # um símbolo por vez
@@ -1339,13 +1348,17 @@ func _process(dt: float) -> void:
 	_avancar_fx_mina(dt)
 	_atualizar_camera()
 	# companheiro segue um pouco atrás e de lado, sem cobrir o mago
-	var lado := Vector2(0.8, 0.15) if direcao.y != 0 else Vector2(0, 0.1)
-	var atras := pos_vis - Vector2(direcao) * 0.6 + lado
+	# quanto maior a criatura, mais longe ela anda
+	var meia := 0.0
+	if companheiro:
+		meia = CasaUI.altura_na_casa(companheiro) / T * 0.5
+	var lado := Vector2(maxf(0.8, 0.35 + meia), 0.15) if direcao.y != 0 else Vector2(0, 0.1)
+	var atras := pos_vis - Vector2(direcao) * (0.6 if direcao.y != 0 else maxf(0.6, 0.35 + meia)) + lado
 	if _comp_vis == Vector2.INF:
 		_comp_vis = atras
 	_comp_vis = _comp_vis.lerp(atras, minf(1.0, dt * 7.0))
-	companheiro.position = _comp_vis * T - camera + Vector2(T / 2.0 - 31, T - 58) + Vector2(0, sin(_t * 4) * 2)
-	companheiro.z_index = 0
+	if absf(pos_vis.x - _comp_vis.x) > 0.3:
+		_comp_olha = signf(pos_vis.x - _comp_vis.x)  # olha para o mago
 	_atualizar_dica()
 	mundo_cv.queue_redraw()
 	nevoa_cv.queue_redraw()
@@ -1572,6 +1585,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				abrir_bestiario()
 			KEY_U:
 				abrir_ovos()
+			KEY_P:
+				abrir_evolucao()
 			KEY_L:
 				ir_para_casa()
 			KEY_Y:
@@ -2268,6 +2283,9 @@ func _desafio_arena() -> void:
 	await _dialogo(["{sorrindo}Vela: \"Bem-vindo à Arena! Aqui é %d contra %d, cada um na sua casa: frente, meio e trás.\"" % [time_vivo.size(), time_vivo.size()],
 		"{sorrindo}Vela: \"Corpo a corpo só alcança quem está na frente. Pense na formação!\""])
 	var adv := Modos.adversario("treinadora_vela")
+	var runa := await escolher_runa(String(adv.get("nome", "Vela")), time_vivo)
+	if runa == "":
+		return
 	var modo: Dictionary = Modos.modo(String(adv.get("modo", "mago")))
 	var nivel := maxi(3, _nivel_medio_time() + int(adv.get("nivel_rel", 0)))
 	var especies: Array = adv.get("especies", [])
@@ -2280,6 +2298,10 @@ func _desafio_arena() -> void:
 		ini.sortear_sexo(rng)
 		ini.sortear_golpes(rng)
 		inimigos.append(ini)
+	var alvo := 0
+	if Runas.teto(runa) > 0:  # com runa, os adversários têm PM parecido com o do seu time
+		alvo = Runas.pm_alvo(time_vivo, runa, int(adv.get("nivel_rel", 0)))
+		inimigos = Runas.montar_time(especies, alvo, time_vivo.size(), rng)
 	var aprendiz := await _escolher_reforco()
 	var original: Mistico = null
 	bloqueado = true
@@ -2292,7 +2314,12 @@ func _desafio_arena() -> void:
 		original = Aprendizes.escolher_mistico(jogador, aprendiz)
 		cena.reforco = Aprendizes.mistico_de_batalha(jogador, aprendiz, original)
 		cena.reforco_info = Aprendizes.info_batalha(aprendiz)
-		inimigos.append(Aprendizes.extra_do_adversario(inimigos, especies, rng))  # 4 contra 4
+		if alvo > 0:
+			cena.reforco.por_teto(Runas.teto(runa))
+			inimigos.append_array(Runas.montar_time(especies, alvo, 1, rng))
+		else:
+			inimigos.append(Aprendizes.extra_do_adversario(inimigos, especies, rng))  # 4 contra 4
+	Runas.aplicar(time_vivo, runa)
 	cena.modo = modo
 	cena.nome_adversario = String(adv.get("nome", "Adversário"))
 	cena.deck_inimigo = adv.get("deck", [])
@@ -2303,18 +2330,21 @@ func _desafio_arena() -> void:
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for m in b.time:
 		m.buffs.clear()
+	Runas.soltar(time_vivo)
 	_curar_quem_lutou(b.time)
 	for t in Sequencia.fim_de_batalha(jogador, b, "duelo", b.estado == Batalha.Estado.VITORIA):
 		_toast(t, Tema.OURO if b.estado == Batalha.Estado.VITORIA else Tema.TEXTO_SUAVE)
 	if b.estado == Batalha.Estado.VITORIA:
 		var rec: Dictionary = modo.get("recompensas", {})
-		jogador.inventario.aco_negro += int(rec.get("aco_negro", 0))
+		var aco_v := Runas.aco(runa, int(rec.get("aco_negro", 0)))
+		jogador.inventario.aco_negro += aco_v
+		Runas.vencer(jogador, runa)
 		for m in time_vivo:
 			Colecao.dar_xp_mistico(jogador, m, int(rec.get("xp_misticos", 0)))
 		Colecao.dar_xp_mago(jogador, int(rec.get("xp_mago", 0)))
 		if original:
 			Colecao.dar_xp_mistico(jogador, original, int(rec.get("xp_misticos", 0)))
-		_toast("Vitória na Arena! +%d Aço Negro" % int(rec.get("aco_negro", 0)), Tema.BOM)
+		_toast("Vitória na Arena! +%d Aço Negro" % aco_v, Tema.BOM)
 	else:
 		_toast("A Treinadora Vela venceu desta vez. Seus Místicos foram curados.", Tema.TEXTO_SUAVE)
 	if not aprendiz.is_empty():
@@ -2571,6 +2601,9 @@ func abrir_opcoes() -> void:
 		_atualizar_hud())
 
 
+const TIME_POR_PAGINA := 18
+var _time_pagina := 0
+var _time_busca := ""
 var _time_filtro := ""
 var _time_ordem := "forca"
 
@@ -2680,12 +2713,28 @@ func abrir_time(msg := "") -> void:
 	for o in [["forca", "Força"], ["nivel", "Nível"], ["nome", "Nome"]]:
 		var bo := Tema.botao(o[1], func():
 			_time_ordem = o[0]
+			_time_pagina = 0
 			refazer.call(""))
 		bo.custom_minimum_size = Vector2(0, 36)
 		bo.add_theme_font_size_override("font_size", 14)
 		if _time_ordem == o[0]:
 			bo.add_theme_stylebox_override("normal", Tema.caixa(Color("#7b45d6"), 12, Tema.OURO, 2))
 		barra.add_child(bo)
+	var campo := LineEdit.new()
+	campo.placeholder_text = "Buscar nome e Enter"
+	campo.text = _time_busca
+	campo.clear_button_enabled = true
+	campo.custom_minimum_size = Vector2(230, 36)
+	campo.text_submitted.connect(func(x: String):
+		_time_busca = x.strip_edges()
+		_time_pagina = 0
+		refazer.call(""))
+	campo.text_changed.connect(func(x: String):
+		if x == "" and _time_busca != "":  # o X do campo volta a lista inteira
+			_time_busca = ""
+			_time_pagina = 0
+			refazer.call(""))
+	barra.add_child(campo)
 	var tipos := HBoxContainer.new()
 	tipos.add_theme_constant_override("separation", 5)
 	v.add_child(tipos)
@@ -2698,6 +2747,7 @@ func abrir_time(msg := "") -> void:
 		var nome_e: String = "Todos" if e == "" else Dados.nome_elemento(e)
 		var bt := Tema.botao(nome_e, func():
 			_time_filtro = e
+			_time_pagina = 0
 			refazer.call(""))
 		bt.custom_minimum_size = Vector2(0, 32)
 		bt.add_theme_font_size_override("font_size", 13)
@@ -2715,7 +2765,28 @@ func abrir_time(msg := "") -> void:
 			todos.sort_custom(func(x, y): return x.nome_exibido() < y.nome_exibido())
 		_:
 			todos.sort_custom(func(x, y): return x.pm() > y.pm())
-	v.add_child(Tema.label("Seus Místicos (%d de %d)" % [todos.size(), jogador.estabulo.size()], 19, Tema.OURO, true))
+	if _time_busca != "":
+		todos = todos.filter(func(x): return _time_busca.to_lower() in x.nome_exibido().to_lower() or _time_busca.to_lower() in x.nome.to_lower())
+	# só a página atual vira carta: com 1.500 criaturas a aba abria em 1,8 s
+	var n_pag := maxi(1, ceili(todos.size() / float(TIME_POR_PAGINA)))
+	_time_pagina = clampi(_time_pagina, 0, n_pag - 1)
+	var cab := HBoxContainer.new()
+	cab.add_theme_constant_override("separation", 8)
+	v.add_child(cab)
+	var qtd_l := Tema.label("Seus Místicos (%s de %s)" % [Rotina.milhar(todos.size()), Rotina.milhar(jogador.estabulo.size())], 19, Tema.OURO, true)
+	qtd_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cab.add_child(qtd_l)
+	if n_pag > 1:
+		for passo in [-1, 1]:
+			var bp := Tema.botao("◀" if passo < 0 else "▶", func():
+				_time_pagina += passo
+				refazer.call(""))
+			bp.custom_minimum_size = Vector2(46, 32)
+			bp.add_theme_font_size_override("font_size", 14)
+			bp.disabled = (_time_pagina == 0) if passo < 0 else (_time_pagina >= n_pag - 1)
+			cab.add_child(bp)
+			if passo < 0:
+				cab.add_child(Tema.label("Página %d de %d" % [_time_pagina + 1, n_pag], 14, Tema.TEXTO_SUAVE))
 	var rol := ScrollContainer.new()
 	rol.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	rol.custom_minimum_size = Vector2(0, 200)
@@ -2726,7 +2797,7 @@ func abrir_time(msg := "") -> void:
 	g.add_theme_constant_override("h_separation", 8)
 	g.add_theme_constant_override("v_separation", 8)
 	rol.add_child(g)
-	for m in todos:
+	for m in todos.slice(_time_pagina * TIME_POR_PAGINA, (_time_pagina + 1) * TIME_POR_PAGINA):
 		var no_time: bool = m.uid in jogador.time_ids
 		var ocupado: bool = Aprendizes.com_quem(jogador, m.uid) != "" or String(jogador.expedicao.get("batedor", "")) == m.uid
 		var b := Button.new()
@@ -2773,7 +2844,7 @@ func abrir_time(msg := "") -> void:
 
 
 ## Abre a ficha das criaturas. Com uid, já abre nela; com voltar_time, ao fechar volta para a aba Time.
-func abrir_estabulo(uid := "", voltar_time := false) -> void:
+func abrir_estabulo(uid := "", voltar_time := false, voltar := Callable()) -> void:
 	if bloqueado:
 		return
 	var cena: Control = load("res://scenes/criatura.tscn").instantiate()
@@ -2786,6 +2857,10 @@ func abrir_estabulo(uid := "", voltar_time := false) -> void:
 		cena.tree_exited.connect(func():
 			if is_inside_tree() and not bloqueado:
 				abrir_time.call_deferred())
+	elif voltar.is_valid():
+		cena.tree_exited.connect(func():
+			if is_inside_tree() and not bloqueado:
+				voltar.call_deferred())
 	_abrir_modal(cena)
 
 
@@ -3164,6 +3239,8 @@ func _mostrar_resumo_conquistas(novas: Array, _bonus_antes: float) -> void:
 
 # ================================================================ Rotina do Mago
 
+var btn_criaturas: Button
+var selo_evolucao: Label
 var btn_rotina: Button  # testes
 var selo_rotina: Label
 var ultimo_desafio := ""  # testes
@@ -3581,8 +3658,12 @@ func abrir_mochila() -> void:
 	v.add_child(rol)
 	var ids: Array = jogador.inventario.itens.keys()
 	ids.sort()
+	var n_frag := 0
 	for it in ids:
 		if int(jogador.inventario.itens[it]) <= 0:
+			continue
+		if String(it).begins_with("frag_"):  # pedido do dono: fragmentos ficam na Evolução e na ficha de cada criatura
+			n_frag += int(jogador.inventario.itens[it])
 			continue
 		# cada item é um botão: clicar usa (cura, efeitos de tempo, bússola) ou explica para que serve
 		var slot := Button.new()
@@ -3603,8 +3684,14 @@ func abrir_mochila() -> void:
 		var vv := VBoxContainer.new()
 		vv.add_theme_constant_override("separation", 0)
 		h.add_child(vv)
-		vv.add_child(Tema.label(_nome_item(it), 15))
-		vv.add_child(Tema.label("×%d" % jogador.inventario.itens[it], 15, Tema.OURO))
+		var nome_it := Tema.label(_nome_item(it), 14)  # nome comprido quebra em 2 linhas em vez de vazar
+		nome_it.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		nome_it.custom_minimum_size = Vector2(146, 0)
+		nome_it.max_lines_visible = 2
+		nome_it.add_theme_constant_override("line_spacing", -4)
+		vv.alignment = BoxContainer.ALIGNMENT_CENTER
+		vv.add_child(nome_it)
+		vv.add_child(Tema.label("×%d" % jogador.inventario.itens[it], 14, Tema.OURO))
 		grade.add_child(slot)
 	if grade.get_child_count() == 0:
 		v.add_child(Tema.label("Nenhum item ainda. Gire pontos de coleta e minere na pedreira!", 16, Tema.TEXTO_SUAVE))
@@ -3614,6 +3701,13 @@ func abrir_mochila() -> void:
 		_msg_mochila_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(_msg_mochila_lbl)
 		_msg_mochila = ""
+	if n_frag > 0:
+		var bf := Tema.botao("◆ %s fragmentos de criaturas: ver na aba Evolução" % Rotina.milhar(n_frag), func():
+			_fechar_modal(raiz)
+			abrir_evolucao({"filtro": "todas"}))
+		bf.add_theme_font_size_override("font_size", 14)
+		bf.custom_minimum_size = Vector2(0, 32)
+		v.add_child(bf)
 	# deck
 	var linha_deck := HBoxContainer.new()
 	linha_deck.add_theme_constant_override("separation", 14)
@@ -3979,6 +4073,8 @@ func _desenhar_mundo() -> void:
 		lista.append({"y": (b.y + 1) * T - 2.0, "tipo": "arbusto", "cel": b})
 	for tt in mapa.encontrar("@"):
 		lista.append({"y": (tt.y + 1) * T - 2.0, "tipo": "totem", "cel": tt})
+	if casa_ui and companheiro and _comp_vis != Vector2.INF and not casa_ui.mora_aqui(companheiro.uid):
+		lista.append({"y": (_comp_vis.y + 1) * T - 0.7, "tipo": "seguidor"})
 	if casa_ui and casa_ui.comp_pos.x >= 0:
 		lista.append({"y": (casa_ui.comp_pos.y + 1) * T - 1.5, "tipo": "comp_casa"})
 	if casa_ui and casa_ui.pet_pos.x >= 0:
@@ -3988,6 +4084,8 @@ func _desenhar_mundo() -> void:
 		match o.tipo:
 			"@":
 				_desenhar_jogador(c)
+			"seguidor":
+				casa_ui.desenhar_seguidor(c, companheiro, _comp_vis, _comp_olha, pos_vis.distance_to(Vector2(pos)) > 0.02)
 			"comp_casa":
 				casa_ui.desenhar_companheiro(c)
 			"pet_casa":
@@ -5013,6 +5111,52 @@ func abrir_ovos() -> void:
 		_autosalvar()
 		_atualizar_hud())
 	_abrir_modal(cena)
+
+
+## Aba Evolução. Da ficha de uma criatura, o Fechar volta para cá.
+func abrir_evolucao(estado := {}) -> void:
+	if bloqueado:
+		return
+	var cena := TelaEvolucao.new()
+	cena.jogador = jogador
+	for k in estado:
+		cena.set(k, estado[k])
+	cena.mudou.connect(func():
+		_autosalvar()
+		_atualizar_prontas()
+		_atualizar_hud())
+	cena.ver_ficha.connect(func(uid: String):
+		var volta := {"filtro": cena.filtro, "base": cena.base, "pagina": cena.pagina, "pagina_c": cena.pagina_c, "criterio": cena.criterio}
+		_fechar_modal(cena)
+		abrir_estabulo(uid, false, abrir_evolucao.bind(volta)))
+	_abrir_modal(cena)
+
+
+var _n_prontas := 0
+var _ate_prontas := 0
+
+
+func _atualizar_prontas() -> void:
+	_n_prontas = Avaliacao.total_prontas(jogador)
+	if selo_evolucao:
+		selo_evolucao.visible = _n_prontas > 0
+		selo_evolucao.text = "%d" % _n_prontas if _n_prontas < 100 else "99"
+
+
+## Duelo de magos: escolher a runa (teto de PM). Devolve o id ou "" se o jogador desistiu.
+func escolher_runa(adversario: String, time: Array) -> String:
+	bloqueado = true
+	var tela := TelaRunas.new()
+	tela.jogador = jogador
+	tela.time = time
+	tela.adversario = adversario
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
+	camada_modal.add_child(tela)
+	var id: String = await tela.escolheu
+	tela.queue_free()
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bloqueado = false
+	return id
 
 
 func abrir_rastreio() -> void:

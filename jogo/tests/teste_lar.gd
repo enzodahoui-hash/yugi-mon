@@ -242,6 +242,46 @@ func _mundo_casa() -> void:
 	cena.casa_ui.sair_decorar()
 	await process_frame
 	_checar(not cena.casa_ui.decorando and cena.casa_ui.painel.visible, "sair do Editor volta o painel")
+	# o tamanho do pet segue a altura da criatura
+	var alt_antes := 0.0
+	for id in ["brasalim", "brasarion", "brasoberano", "glaciomar"]:
+		var gp := Mistico.criar(id, 30, rng)
+		gp.altura_m = float(Dados.especies[id].altura_m)
+		j2.adicionar_mistico(gp, "Teste")
+		j2.time_ids.erase(gp.uid)
+		Lar.escolher_pet(j2, gp)
+		cena._ate_conquistas = 99999
+		j2.avisos.clear()
+		cena.casa_ui.pet_pos = Vector2(-1, -1)
+		await _esperar(0.1)
+		cena.casa_ui.pet_pos = Vector2(cena.pos) + Vector2(-2, 0)
+		cena.casa_ui.pet_caminho.clear()
+		cena.casa_ui.pet_dorme = false
+		cena.casa_ui.pet_tempo = 9.0
+		await _esperar(4.2 if id == "brasalim" and DisplayServer.get_name() != "headless" else 0.15)
+		var alt := CasaUI.altura_na_casa(gp)
+		_checar(alt > alt_antes, "%s (%.1f m) é maior que a anterior: %.0f px" % [id, gp.altura_m, alt])
+		_checar(absf(cena.casa_ui._pet_tex.get_height() - alt) < 2.0 or cena.casa_ui._pet_tex.get_width() > alt * 1.3, "%s desenhada nesse tamanho" % id)
+		alt_antes = alt
+		await _print("lar_tamanho_" + id)
+	_checar(alt_antes > 180.0, "lendária de 3,4 m ocupa quase 4 casas de altura")
+	# quem segue o mago também cresce, e não aparece duas vezes em casa
+	var pet_atual := Lar.pet(j2)
+	j2.companheiro_uid = pet_atual.uid
+	cena._atualizar_hud()
+	cena._atualizar_companheiro()
+	_checar(cena.companheiro == pet_atual and cena.casa_ui.mora_aqui(pet_atual.uid), "o pet não aparece de novo atrás do mago")
+	var seg := Mistico.criar("brasoberano", 30, rng)
+	seg.cintilante = true
+	seg.cor_giro = 0.5
+	j2.adicionar_mistico(seg, "Teste")
+	j2.companheiro_uid = seg.uid
+	cena._atualizar_companheiro()
+	_checar(not cena.casa_ui.mora_aqui(seg.uid), "outro companheiro segue o mago dentro de casa")
+	# na frente do mago, o grandão fica transparente
+	cena.casa_ui.pet_pos = Vector2(cena.pos) + Vector2(0, 1)
+	await _esperar(0.1)
+	await _print("lar_tamanho_frente")
 	# tela do pet
 	cena.casa_ui.abrir_pet()
 	await _esperar(0.6)
@@ -255,5 +295,11 @@ func _mundo_casa() -> void:
 	_checar(cena.mapa.id == "reino_inicial" and Vector2i(cena.pos) == de, "[L] em casa volta para onde estava (%s %s)" % [cena.mapa.id, cena.pos])
 	_checar(j2.mundo.get("antes_casa", {}).is_empty(), "esquece o lugar ao voltar")
 	_checar(not cena.casa_ui.painel.visible, "painel some fora de casa")
+	await _esperar(3.5)
+	await _print("mundo_companheiro_grande")
+	j2.companheiro_uid = pet.uid
+	cena._atualizar_companheiro()
+	await _esperar(0.6)
+	await _print("mundo_companheiro_pequeno")
 	cena.queue_free()
 	await process_frame

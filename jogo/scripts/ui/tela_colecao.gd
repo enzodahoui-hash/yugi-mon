@@ -17,6 +17,13 @@ var so_cintilantes := false
 var so_lendarias := false
 var aba := "misticos"  # "misticos" ou "especies"
 
+const POR_PAGINA := 30  # só a página vira nó: com 1.500 criaturas a tela abre na hora
+var pagina := 0
+var _filtro_antes := ""
+var _pag_txt: Label
+var _pag_ant: Button
+var _pag_prox: Button
+var _rolagem: ScrollContainer
 var _grade: GridContainer
 var _contagem: Label
 var _mochila: VBoxContainer
@@ -65,7 +72,7 @@ func _ready() -> void:
 
 	# busca e ordem
 	var linha1 := HBoxContainer.new()
-	linha1.position = Vector2(24, 58)
+	linha1.position = Vector2(24, 52)
 	linha1.add_theme_constant_override("separation", 8)
 	add_child(linha1)
 	var campo := LineEdit.new()
@@ -123,7 +130,8 @@ func _ready() -> void:
 
 	var rolagem := ScrollContainer.new()
 	rolagem.position = Vector2(20, 186)
-	rolagem.size = Vector2(790, 520)
+	rolagem.size = Vector2(790, 474)
+	_rolagem = rolagem
 	rolagem.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(rolagem)
 	_grade = GridContainer.new()
@@ -131,6 +139,19 @@ func _ready() -> void:
 	_grade.add_theme_constant_override("h_separation", 8)
 	_grade.add_theme_constant_override("v_separation", 8)
 	rolagem.add_child(_grade)
+	_pag_ant = Tema.botao("◀", func(): pagina -= 1; atualizar())
+	_pag_ant.position = Vector2(250, 668)
+	add_child(_pag_ant)
+	_pag_txt = Tema.label("", 15, Tema.TEXTO_SUAVE)
+	_pag_txt.position = Vector2(310, 676)
+	_pag_txt.size = Vector2(250, 24)
+	_pag_txt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(_pag_txt)
+	_pag_prox = Tema.botao("▶", func(): pagina += 1; atualizar())
+	_pag_prox.position = Vector2(572, 668)
+	add_child(_pag_prox)
+	for x in [_pag_ant, _pag_prox]:
+		x.custom_minimum_size = Vector2(48, 38)
 
 	# mochila
 	var painel := PanelContainer.new()
@@ -209,15 +230,32 @@ func atualizar() -> void:
 	var total_especies := TelaBestiario.ordem_bestiario().size()
 	var tem := especies_que_tem()
 	_contagem.text = "Místicos %d   ·   Espécies %d/%d" % [jogador.estabulo.size(), tem.size(), total_especies]
+	var filtro := str([aba, busca, ordem, elemento, raridade, so_favoritos, so_cintilantes, so_lendarias])
+	if filtro != _filtro_antes:  # filtro novo começa da primeira página
+		pagina = 0
+		_filtro_antes = filtro
 	if aba == "especies":
 		_montar_especies(tem)
 	else:
-		var lista := filtrados()
+		var lista := _paginar(filtrados())
 		for m in lista:
 			_grade.add_child(_carta(m))
 		if lista.is_empty():
 			_grade.add_child(Tema.label("Nenhum Místico com esses filtros.", 16, Tema.TEXTO_SUAVE))
 	_montar_mochila()
+
+
+## Recorta a página atual e atualiza a barra de páginas.
+func _paginar(lista: Array) -> Array:
+	var n := maxi(1, ceili(lista.size() / float(POR_PAGINA)))
+	pagina = clampi(pagina, 0, n - 1)
+	_pag_txt.text = "Página %d de %d  ·  %d no filtro" % [pagina + 1, n, lista.size()]
+	_pag_ant.disabled = pagina == 0
+	_pag_prox.disabled = pagina >= n - 1
+	for x in [_pag_ant, _pag_prox, _pag_txt]:
+		x.visible = n > 1
+	_rolagem.scroll_vertical = 0
+	return lista.slice(pagina * POR_PAGINA, (pagina + 1) * POR_PAGINA)
 
 
 func especies_que_tem() -> Dictionary:
@@ -295,7 +333,9 @@ func uid_fora(uid: String) -> String:
 
 ## Aba "Espécies": todas, na ordem do Bestiário; as que o jogador não tem ficam em sombra.
 func _montar_especies(tem: Dictionary) -> void:
-	for id in TelaBestiario.ordem_bestiario():
+	var num := TelaBestiario.ordem_bestiario()
+	var passam: Array = []
+	for id in num:
 		var e: Dictionary = Dados.especies[id]
 		if elemento != "" and not elemento in e.elementos:
 			continue
@@ -307,6 +347,10 @@ func _montar_especies(tem: Dictionary) -> void:
 		var nome: String = e.nome if (tem.has(id) or visto) else "???"
 		if busca != "" and not nome.to_lower().contains(busca.to_lower()):
 			continue
+		passam.append([id, nome])
+	for par in _paginar(passam):
+		var id: String = par[0]
+		var nome: String = par[1]
 		var p := PanelContainer.new()
 		p.custom_minimum_size = Vector2(254, 150)
 		p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL_2 if tem.has(id) else Color(Tema.PAINEL, 0.8), 14, Tema.BORDA, 1, 6))
@@ -320,7 +364,7 @@ func _montar_especies(tem: Dictionary) -> void:
 		c.add_child(a)
 		if not tem.has(id):
 			a.sombra = ArteCriatura.sombra_de(jogador, id) if ArteCriatura.estado_especie(jogador, id) != "capturada" else ArteCriatura.Sombra.SOMBRA
-		var n := Tema.label("#%d  %s" % [TelaBestiario.ordem_bestiario().find(id) + 1, nome], 15, Tema.TEXTO if tem.has(id) else Tema.TEXTO_SUAVE, tem.has(id))
+		var n := Tema.label("#%d  %s" % [num.find(id) + 1, nome], 15, Tema.TEXTO if tem.has(id) else Tema.TEXTO_SUAVE, tem.has(id))
 		n.position = Vector2(6, 108)
 		c.add_child(n)
 		_grade.add_child(p)

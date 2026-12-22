@@ -22,6 +22,8 @@ var pet_olha := 1.0
 var pet_dorme := false
 var _pet_tex: Texture2D
 var _pet_uid := ""
+var _pet_busca := ""
+var pet_rect := Rect2()  # onde o pet foi desenhado (para o clique)
 var decorando := false
 var sel := -1             # índice do móvel selecionado em casa.moveis
 var novo := ""            # id do móvel do inventário que está sendo posto
@@ -399,14 +401,14 @@ func entrada(ev: InputEvent) -> bool:
 			alternar_decorar()
 			return true
 		# carinho no pet: E perto dele, ou clique nele
-		if na_casa() and pet_pos.x >= 0 and not m.bloqueado:
+		# (só enquanto ele quer carinho: depois, E e clique voltam a valer para o que está em volta)
+		if na_casa() and pet_pos.x >= 0 and not m.bloqueado and Lar.pode_carinho(m.jogador, int(Time.get_unix_time_from_system())):
 			var perto: bool = Vector2(m.pos).distance_to(pet_pos) < 1.6
 			if ev is InputEventKey and ev.pressed and not ev.echo and ev.physical_keycode in [KEY_E, KEY_SPACE] and perto:
 				carinho_no_pet()
 				return true
 			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
-				var c := Vector2((ev.position + Vector2(m.camera)) / float(m.T)) - Vector2(0.5, 0.5)
-				if c.distance_to(pet_pos) < 0.9:
+				if pet_rect.has_point(ev.position):
 					carinho_no_pet()
 					return true
 		return false
@@ -511,6 +513,83 @@ var _cache_tex := {}
 
 
 ## Arte da criatura reduzida para o tamanho do mapa (evita o quadro branco de uma textura de 512 px desenhada pequena).
+## Altura na tela (px) de uma criatura andando pela casa ou atrás do mago, pela altura dela em metros (varia
+## por indivíduo). A escala é suave: 0,5 m = 67 px, 1 m = 98, 2,3 m = 155 e 3,4 m = 190 (o mago tem 72).
+static func altura_na_casa(mi: Mistico) -> float:
+	var h: float = mi.altura_m if mi.altura_m > 0.0 else float(Dados.especies.get(mi.especie_id, {}).get("altura_m", 1.0))
+	return clampf(98.0 * pow(h, 0.55), 50.0, 190.0)
+
+
+## A arte sem as margens vazias, já no tamanho em que vai ser desenhada (nítida, sem esticar na hora).
+func _tex_na_casa(mi: Mistico) -> Texture2D:
+	var alvo := altura_na_casa(mi)
+	var giro := mi.cor_giro if mi.cintilante else 0.0
+	var chave := "%s@%d@%.3f" % [mi.especie_id, roundi(alvo), giro]
+	if not _cache_tex.has(chave):
+		var caminho := "res://arte/criaturas/%s.png" % mi.especie_id
+		var t: Texture2D = null
+		if ResourceLoader.exists(caminho):
+			var img: Image = (load(caminho) as Texture2D).get_image()
+			if img:
+				if img.is_compressed():
+					img.decompress()
+				img = img.get_region(img.get_used_rect())
+				var s := minf(alvo / img.get_height(), alvo * 1.35 / img.get_width())  # as compridas não viram um trem
+				img.resize(maxi(1, roundi(img.get_width() * s)), maxi(1, roundi(img.get_height() * s)), Image.INTERPOLATE_LANCZOS)
+				if giro > 0.0:
+					_girar_cor(img, giro)
+				t = ImageTexture.create_from_image(img)
+		_cache_tex[chave] = t
+	return _cache_tex[chave]
+
+
+## A cor do Cintilante direto nos pixels (mesma regra de shaders/cintilante.gdshaderinc).
+static func _girar_cor(img: Image, giro: float) -> void:
+	for y in img.get_height():
+		for x in img.get_width():
+			var p := img.get_pixel(x, y)
+			if p.a > 0.02 and p.s > 0.18 and p.v > 0.15:
+				img.set_pixel(x, y, Color.from_hsv(fposmod(p.h + giro, 1.0), p.s, p.v, p.a))
+
+
+## O companheiro que segue o mago (mundo e interiores).
+func desenhar_seguidor(c: Control, mi: Mistico, cel: Vector2, olha: float, andando: bool) -> void:
+	var tex := _tex_na_casa(mi)
+	if tex == null:
+		return
+	var pulo: float = absf(sin(m._t * 9.0)) * 5.0 if andando else 1.0 + sin(m._t * 2.4)
+	var r := _desenhar_na_casa(c, tex, cel, olha, false, pulo)
+	if mi.cintilante:
+		_estrelinhas(c, r)
+
+
+func _estrelinhas(c: Control, r: Rect2) -> void:
+	for k in 4:
+		var f := fposmod(m._t * 0.6 + k * 0.27, 1.0)
+		var p := r.position + Vector2(fposmod(k * 0.37 + floorf(m._t * 0.6 + k * 0.27) * 0.23, 1.0) * r.size.x, (0.15 + 0.2 * k) * r.size.y)
+		var t := sin(f * PI) * 5.0
+		var cor := Color(1.0, 0.9, 0.45, sin(f * PI))
+		c.draw_line(p - Vector2(t, 0), p + Vector2(t, 0), cor, 2.0)
+		c.draw_line(p - Vector2(0, t), p + Vector2(0, t), cor, 2.0)
+
+
+## Desenha uma criatura no chão da casa: sombra, sprite pela base e transparência se tapar o mago. Devolve o retângulo.
+func _desenhar_na_casa(c: Control, tex: Texture2D, cel: Vector2, olha: float, dorme: bool, pulo: float) -> Rect2:
+	var T: float = m.T
+	var tam := tex.get_size() * (Vector2(1.08, 0.87) if dorme else Vector2.ONE)
+	var base: Vector2 = cel * T + Vector2(T / 2.0, T * 0.92) - m.camera
+	c.draw_set_transform(base + Vector2(0, -2), 0.0, Vector2(1.0, 0.42))
+	c.draw_circle(Vector2.ZERO, clampf(tam.x * 0.38, 13.0, 62.0), Color(0, 0, 0, 0.28))
+	c.draw_set_transform(Vector2.ZERO)
+	var r := Rect2(base - Vector2(tam.x / 2.0, tam.y + pulo), tam)
+	var mago := Rect2(Vector2(m.pos_vis) * T - m.camera + Vector2(6, -20), Vector2(T - 12, T + 10))
+	var alfa := 0.55 if cel.y > m.pos_vis.y and tam.y > 90.0 and r.intersects(mago) else 1.0
+	# a arte olha para a esquerda; largura negativa espelha no mesmo lugar (a posição continua a da esquerda)
+	var d := r if olha < 0 else Rect2(r.position, Vector2(-r.size.x, r.size.y))
+	c.draw_texture_rect(tex, d, false, Color(1, 1, 1, alfa))
+	return r
+
+
 func _tex_criatura(especie_id: String) -> Texture2D:
 	if not _cache_tex.has(especie_id):
 		var caminho := "res://arte/criaturas/%s.png" % especie_id
@@ -1002,7 +1081,7 @@ func atualizar_companheiro(dt: float) -> void:
 		return
 	if _comp_uid != mi.uid or _comp_tex == null:
 		_comp_uid = mi.uid
-		_comp_tex = _tex_criatura(mi.especie_id)
+		_comp_tex = _tex_na_casa(mi)
 		comp_pos = Vector2(-1, -1)
 	if comp_pos.x < 0:
 		var ch: Vector2i = m.mapa.chegada if m.mapa.chegada != Vector2i(-1, -1) else m.pos
@@ -1096,19 +1175,12 @@ func _livre_perto(c: Vector2i) -> Vector2i:
 func desenhar_companheiro(c: Control) -> void:
 	if comp_pos.x < 0 or _comp_tex == null or not na_casa():
 		return
-	var T: float = m.T
 	var andando := not comp_caminho.is_empty()
 	var pulo: float = absf(sin(m._t * 9.0)) * 5.0 if andando else sin(m._t * 2.0) * 1.5
 	var dormindo := comp_estado == "dormir" and comp_caminho.is_empty()
-	var tam := Vector2(40, 40) * (Vector2(1.08, 0.9) if dormindo else Vector2.ONE)
-	var base: Vector2 = comp_pos * T + Vector2(T / 2.0, T * 0.92) - m.camera
-	c.draw_circle(base + Vector2(0, -2), 14, Color(0, 0, 0, 0.25))
-	var r := Rect2(base - Vector2(tam.x / 2.0, tam.y + pulo), tam)
-	if comp_olha < 0:
-		r = Rect2(Vector2(r.end.x, r.position.y), Vector2(-r.size.x, r.size.y))
-	c.draw_texture_rect(_comp_tex, r, false)
+	var r := _desenhar_na_casa(c, _comp_tex, comp_pos, comp_olha, dormindo, maxf(0.0, pulo))
 	if comp_balao != "" and comp_caminho.is_empty():
-		var p: Vector2 = base + Vector2(14, -tam.y - 14 + sin(m._t * 3.0) * 2)
+		var p: Vector2 = Vector2(r.get_center().x + 14, r.position.y - 12 + sin(m._t * 3.0) * 2)
 		c.draw_circle(p, 13, Color(1, 1, 1, 0.92))
 		c.draw_string(m.get_theme_default_font(), p + Vector2(-9, 5), comp_balao, HORIZONTAL_ALIGNMENT_CENTER, 18, 13, Color(0.2, 0.1, 0.3))
 
@@ -1270,6 +1342,11 @@ func _montar_editor_topo() -> void:
 
 # ================================================================ pet da casa
 
+## Em casa, a criatura que é pet ou companheiro de casa já anda solta: não aparece de novo atrás do mago.
+func mora_aqui(uid: String) -> bool:
+	return na_casa() and ((pet_pos.x >= 0 and uid == _pet_uid) or (comp_pos.x >= 0 and uid == _comp_uid))
+
+
 func carinho_no_pet() -> void:
 	var t := Lar.carinho(m.jogador, int(Time.get_unix_time_from_system()))
 	if t == "":
@@ -1290,7 +1367,7 @@ func _atualizar_pet(dt: float) -> void:
 		return
 	if _pet_uid != p.uid or _pet_tex == null:
 		_pet_uid = p.uid
-		_pet_tex = _tex_criatura(p.especie_id)
+		_pet_tex = _tex_na_casa(p)
 		pet_pos = Vector2(-1, -1)
 	if pet_pos.x < 0:
 		var ch: Vector2i = m.mapa.chegada if m.mapa.chegada != Vector2i(-1, -1) else m.pos
@@ -1341,18 +1418,13 @@ func _atualizar_pet(dt: float) -> void:
 func desenhar_pet(c: Control) -> void:
 	if pet_pos.x < 0 or _pet_tex == null or not na_casa():
 		return
-	var T: float = m.T
 	var andando := not pet_caminho.is_empty()
 	var pulo: float = absf(sin(m._t * 10.0)) * 6.0 if andando else (0.0 if pet_dorme else sin(m._t * 2.4) * 1.5)
-	var tam := Vector2(38, 38) * (Vector2(1.1, 0.85) if pet_dorme else Vector2.ONE)
-	var base: Vector2 = pet_pos * T + Vector2(T / 2.0, T * 0.92) - m.camera
-	c.draw_circle(base + Vector2(0, -2), 13, Color(0, 0, 0, 0.25))
-	var r := Rect2(base - Vector2(tam.x / 2.0, tam.y + pulo), tam)
-	if pet_olha < 0:
-		r = Rect2(Vector2(r.end.x, r.position.y), Vector2(-r.size.x, r.size.y))
-	c.draw_texture_rect(_pet_tex, r, false)
+	pet_rect = _desenhar_na_casa(c, _pet_tex, pet_pos, pet_olha, pet_dorme, maxf(0.0, pulo))
+	if Lar.pet(m.jogador) and Lar.pet(m.jogador).cintilante:
+		_estrelinhas(c, pet_rect)
 	if pet_balao != "" and not andando:
-		var p: Vector2 = base + Vector2(14, -tam.y - 14 + sin(m._t * 3.0) * 2)
+		var p: Vector2 = Vector2(pet_rect.get_center().x + 14, pet_rect.position.y - 12 + sin(m._t * 3.0) * 2)
 		var cor := Color("#ffd6e8") if pet_balao == "♥" else Color(1, 1, 1, 0.92)
 		c.draw_circle(p, 13, cor)
 		c.draw_string(m.get_theme_default_font(), p + Vector2(-9, 5), pet_balao, HORIZONTAL_ALIGNMENT_CENTER, 18, 13, Color("#c0306a") if pet_balao == "♥" else Color(0.2, 0.1, 0.3))
@@ -1434,6 +1506,20 @@ func _montar_pet(raiz: Control) -> void:
 	var lt := Tema.label("Escolher um pet (criaturas fora do time)", 18, Tema.OURO, true)
 	lt.position = Vector2(430, 110)
 	raiz.add_child(lt)
+	var campo := LineEdit.new()
+	campo.placeholder_text = "Buscar nome e Enter"
+	campo.text = _pet_busca
+	campo.clear_button_enabled = true
+	campo.position = Vector2(990, 102)
+	campo.size = Vector2(250, 36)
+	campo.text_submitted.connect(func(x: String):
+		_pet_busca = x.strip_edges()
+		_montar_pet(raiz))
+	campo.text_changed.connect(func(x: String):
+		if x == "" and _pet_busca != "":
+			_pet_busca = ""
+			_montar_pet(raiz))
+	raiz.add_child(campo)
 	var sc := ScrollContainer.new()
 	sc.position = Vector2(430, 144)
 	sc.size = Vector2(810, 500)
@@ -1445,9 +1531,13 @@ func _montar_pet(raiz: Control) -> void:
 	g.add_theme_constant_override("v_separation", 8)
 	sc.add_child(g)
 	var lista: Array = j.estabulo.filter(func(x): return not x.uid in j.time_ids)
-	lista.sort_custom(func(a, b): return a.pm() > b.pm())
+	var vazia := "Todas as suas criaturas estão no time. Capture mais para ter um pet!"
+	if _pet_busca != "":
+		lista = lista.filter(func(x): return _pet_busca.to_lower() in x.nome_exibido().to_lower() or _pet_busca.to_lower() in x.nome.to_lower())
+		vazia = "Nenhuma criatura com esse nome."
+	lista.sort_custom(func(a, b): return a.favorito if a.favorito != b.favorito else a.pm() > b.pm())  # favoritas na frente
 	if lista.is_empty():
-		var vz := Tema.label("Todas as suas criaturas estão no time. Capture mais para ter um pet!", 15, Tema.TEXTO_SUAVE)
+		var vz := Tema.label(vazia, 15, Tema.TEXTO_SUAVE)
 		g.add_child(vz)
 	for mi in lista.slice(0, 60):
 		var cand: Mistico = mi

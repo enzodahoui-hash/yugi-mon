@@ -51,6 +51,7 @@ Reinos com traçado próprio, mais casas e NPCs, casa do jogador em 5 níveis, b
 Essência Mística, Árvore Arcana (talentos do mago), Espíritos e Bênção da Forja: [docs/briefings/essencia-talentos-espiritos.md](docs/briefings/essencia-talentos-espiritos.md) (Fase N, depois dos trajes).
 Eventos com data, conquistas e títulos, sons e música, ofícios da casa (cozinha, forja, jardim), móveis 2 e celular: [docs/briefings/eventos-conquistas-sons.md](docs/briefings/eventos-conquistas-sons.md) (Fase O, depois da N e da mina).
 Mural da Oficina (árvore de desbloqueios: picaretas por raridade, ferramentas, captura, casa, móveis, ofícios): [docs/briefings/oficina-desbloqueios.md](docs/briefings/oficina-desbloqueios.md) (Fase P, depois da O).
+Online (ginásios, loja, montarias, passe): [docs/briefings/online-loja-passe.md](docs/briefings/online-loja-passe.md). **Só plano: nada disso entra no jogo até o dono dizer "vamos".**
 Criaturas vivas na batalha e arena 2.5D: [docs/briefings/animacao-batalha.md](docs/briefings/animacao-batalha.md) (Fase J).
 Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), depois a Fase I.
 
@@ -59,7 +60,7 @@ Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), 
 |---|---|
 | `jogo/data/*.json` | Conteúdo editável: espécies e golpes, elementos, cartas, itens, mineração, progressão, missões, reinos |
 | `jogo/data/mapas/*.json` | Mapas em grade de caracteres (legenda dentro de cada JSON). **Gerados** por `ferramentas/gerar_mapa*.py`: edite o gerador, não o JSON |
-| `jogo/scripts/core/` | Regras sem tela: `atributos` (pontos da Ficha do Mago), `conquistas` (dados em `data/conquistas.json`), `sequencia` (vitórias seguidas), `tesouros` (Baús do Tesouro, `data/tesouros.json`), `rotina` (presente do dia, trilha e desafios), `ovos` (ovos e Incubadoras Rúnicas, `data/ovos.json`), `batalha`, `mistico`, `progressao`, `campanha`, `missoes`, `mineracao`, `jogador` (save), `inventario`, `mapa`, `dados` (autoload), `config` (opções em `user://config.cfg`, fora do save) |
+| `jogo/scripts/core/` | Regras sem tela: `atributos` (pontos da Ficha do Mago), `conquistas` (dados em `data/conquistas.json`), `sequencia` (vitórias seguidas), `tesouros` (Baús do Tesouro, `data/tesouros.json`), `rotina` (presente do dia, trilha e desafios), `ovos` (ovos e Incubadoras Rúnicas, `data/ovos.json`), `avaliacao` (IV: PM máximo, nota de duelo, prontas para evoluir), `runas` (duelos com teto de PM, `data/runas.json`), `batalha`, `mistico`, `progressao`, `campanha`, `missoes`, `mineracao`, `jogador` (save), `inventario`, `mapa`, `dados` (autoload), `config` (opções em `user://config.cfg`, fora do save) |
 | `jogo/scripts/ui/` | Telas: `menu`, `mundo` (exploração, HUD, diálogos, viagem), `tela_batalha`, `efeitos_batalha` (partículas e efeitos por elemento), `tela_opcoes`, `tela_criatura`, `carta_visual`, `tema` (cores e componentes), `som` (efeitos, gritos, música e vinhetas), `pele` (tom de pele) |
 | `jogo/arte/` | `criaturas/` 512 px, `personagens/` folhas e retratos, `mapa/` tiles e sprites 16 px, `batalha/` fundos, `reinos/` vistas 3D, `cartas/`, `itens/` |
 | `jogo/tests/` | Testes automáticos (cada um imprime `... OK` no fim) e galerias de prints |

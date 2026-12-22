@@ -71,11 +71,7 @@ static func chave_fragmento(especie_id: String) -> String:
 
 ## A espécie que inicia a linha evolutiva (fragmentos são compartilhados pela linha).
 static func especie_base(especie_id: String) -> String:
-	for id in Dados.especies:
-		var ev = Dados.especies[id].get("evolucao")
-		if ev is Dictionary and ev.para == especie_id:
-			return especie_base(id)
-	return especie_id
+	return String(Dados.linha_de(especie_id)[0])  # tabela pronta: rápido mesmo com milhares de criaturas
 
 
 static func fortalecer(m: Mistico, inv: Inventario) -> bool:

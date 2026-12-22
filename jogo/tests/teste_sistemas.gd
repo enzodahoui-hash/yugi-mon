@@ -176,7 +176,7 @@ func _initialize() -> void:
 	_checar(abs(pm_max - 4500) <= 15, "lendária mais forte perto de 4500 (%d)" % pm_max)
 	_checar(abs(pm_normal_max - 3900) <= 15 and pm_normal_min >= 3300, "formas finais entre 3300 e 3900 (%d a %d)" % [pm_normal_min, pm_normal_max])
 	var ivb := Mistico.criar("forjarca", 50, rr, {"hp": 0, "atk": 0, "def": 0}).pm()
-	_checar(ivb < pm_max * 0.75, "IV 0 fica bem abaixo do IV perfeito (%d)" % ivb)
+	_checar(absf(float(ivb) / pm_max - 2500.0 / 3000.0) < 0.01, "IV 0 chega a 2.500 para cada 3.000 do IV perfeito (%d)" % ivb)  # pedido do dono em 22/12
 	var tf: Array[Mistico] = [Mistico.criar("brasalim", 10, rr)]
 	var bf := Batalha.new(tf, Mistico.criar("brasalim", 10, rr), [], 7)
 	var sem := bf.chance_captura("cobre")

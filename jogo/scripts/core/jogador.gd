@@ -173,6 +173,9 @@ func adicionar_mistico(m: Mistico, local := "") -> void:
 	diario.especies_capturadas[base] = diario.especies_capturadas.get(base, 0) + 1
 	if m.cintilante:
 		diario.cintilantes_capturados[m.especie_id] = int(diario.cintilantes_capturados.get(m.especie_id, 0)) + 1
+	var iv_raro := Avaliacao.aviso_nova(self, m)  # IV raro merece festa
+	if not iv_raro.is_empty():
+		avisos.append({"recompensa": iv_raro})
 
 
 ## Místicos do time (até 3), na ordem escolhida.

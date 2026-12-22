@@ -59,7 +59,7 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 - ⬜ Sons e música
 - ⬜ Exportação para PC
 - ⬜ Versão para celular (controles de toque e interface maior)
-- ⬜ Multiplayer (futuro, com servidor)
+- ⬜ Multiplayer (futuro, com servidor): plano em [online-loja-passe.md](briefings/online-loja-passe.md), só começa quando o dono disser "vamos"
 
 ## Plano de aprimoramento completo ([briefing](briefings/aprimoramento-completo.md))
 - ✅ Etapa 1: efeitos visuais nas batalhas (golpe com partículas por elemento, super/pouco efetivo, carta voando, círculo rúnico, dissolução, selo com estrelas, fundo vivo, tela de Opções com efeitos completo/reduzido em `user://config.cfg`; teste `teste_efeitos`)
@@ -116,6 +116,11 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 - ✅ Recompensas do dia e ovos (22/12)
   - ✅ Baús do Tesouro: 7 níveis (Bronze a Grimório) com Aço Negro garantido, Sorte Grande (Aço ×2 a ×10, 1 em 4 baús) e prêmios de comum a lendário; um baú por dia, três no Dia 7, trilha de 28 presentes que não zera ao faltar, um baú por desafio. Um lendário garantido a cada 30 baús. Números em `data/tesouros.json` e `data/rotina.json`; arte por `ferramentas/gerar_baus_tesouro.py`
   - ✅ Incubadoras Rúnicas: o ovo só choca dentro de uma, com os passos dados jogando (a Vigília não conta). 2 fixas do mago; Simples, Azul (−20%), Vermelha (−40%) e Amarela (−60%) chocam 1 ovo cada e custam Aço. Dos ovos que caem, 10% são vermelhos (épicos) e 5% amarelos (35% de sair lendária). Números em `data/ovos.json`; arte por `ferramentas/gerar_ovos_incubadoras.py`
+  - ✅ Aba Evolução (`ui/tela_evolucao.gd`, tecla P): espécies prontas para evoluir primeiro, fragmentos ao lado de cada uma, todas as criaturas da espécie em ordem de IV com a coroa (maior PM no nível 50) e o escudo (melhor de duelo), evoluir dali mesmo e aviso quando outra tem IV melhor. Páginas, busca e filtros: 1.505 criaturas abrem em cerca de 70 ms. Os fragmentos saíram da Mochila
+  - ✅ IV: `iv_peso` de 0,2 para 0,087 (pedido do dono: 3.000 de PM com IV perfeito, 2.500 com IV 0). Nenhuma criatura perdeu PM; as de IV baixo ganharam
+  - ✅ Duelos com Runa (`core/runas.gd`, `data/runas.json`): teto de 700, 1.500 ou 2.500 de PM na Arena, no pátio das escolas, na mesa da Taverna e nas Ligas; "Duelo livre" é o de antes. Com teto o melhor IV é 0/15/15 (em 400 duelos iguais venceu a 15/15/15 em 69% a 1.500 e 64% a 2.500; sem teto venceu só 23%). História, provas, covil, raids e Ozne seguem sem teto. Teste `teste_evolucao`
+  - ✅ Time e Coleção em páginas (18 e 30 cartas) e com busca no Time: com 1.500 criaturas abriam em 1,8 s, agora em menos de 0,2 s
+  - ✅ Tamanho real: pet, companheiro de casa e o companheiro que segue o mago aparecem pela altura da criatura (`CasaUI.altura_na_casa`: 0,5 m = 67 px, 3,4 m = 190 px; o mago tem 72). Olham para onde andam, mantêm a cor de Cintilante, ficam atrás ou na frente das coisas conforme a posição e ficam transparentes se taparem o mago. Teste `teste_lar`
   - 📌 Passe de batalha (ideia do dono, para depois): trilha de temporada que dá, entre outros prêmios, uma multi-incubadora (vários ovos de uma vez). Basta somar em `Ovos.fixas_livres`, que hoje lê `fixas: 2` do JSON
 - ⬜ Fase C: essência geracional (Bestiário, magos NPC, marcos, dicas)
 - ⬜ Fase D: som

@@ -14,6 +14,8 @@ var hp: int
 var atk: int
 var def: int
 var buffs: Dictionary = {}  # nome -> {turnos, valor, ...}
+## Teto de PM do duelo com runa (Runas). Só vale durante o duelo e não vai para o save.
+var teto_pm := 0
 var bonus_esp: Dictionary = {}  # bônus dos Espíritos nesta batalha {atk, def, hp}; não vai para o save
 ## Velocidade (decide a ordem na batalha estratégica). Calculada, não vai no save.
 var vel := 50
@@ -90,7 +92,27 @@ func recalcular(manter_proporcao_hp := true) -> void:
 	atk = roundi(atributo(especie_id, "atk", iv.atk) * f)
 	def = roundi(atributo(especie_id, "def", iv.def) * f)
 	vel = roundi((float(e.get("vel", 50)) + (iv.atk + iv.def) * 0.25) * f)
+	if teto_pm > 0 and pm() > teto_pm:  # duelo com runa: encolhe até caber no teto
+		var div := float(Dados.progressao.mistico.get("poder", {}).get("divisor_pm", 60.0))
+		var a := atributo(especie_id, "atk", iv.atk)
+		var d := atributo(especie_id, "def", iv.def)
+		var h := atributo(especie_id, "hp", iv.hp)
+		f = sqrt(teto_pm * div / (a * sqrt(d * h)))
+		while true:
+			hp_max = roundi(h * f)
+			atk = roundi(a * f)
+			def = roundi(d * f)
+			if pm() <= teto_pm or f < 0.05:
+				break
+			f -= 0.002  # o arredondamento não pode passar do teto
+		vel = roundi((float(e.get("vel", 50)) + (iv.atk + iv.def) * 0.25) * f)
 	hp = roundi(hp_max * prop) if manter_proporcao_hp else hp_max
+
+
+## Põe (ou tira, com 0) o teto de PM do duelo. Mantém a proporção de HP.
+func por_teto(pm_max: int) -> void:
+	teto_pm = pm_max
+	recalcular()
 
 
 ## Elemento que manda nas Convergências: o primeiro que não é neutro (Heptárion, só neutro, fica "neutro").
