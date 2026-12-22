@@ -503,10 +503,10 @@ def pedidos_do_reino(tema, cfg, npcs_pedido, nome_el):
          {"aco_negro": 200, "itens": {"jabuticaba_runica": 2}}),
     ]
     r = {}
-    for i, (pid, nome_npc) in enumerate(npcs_pedido):
+    for i, (pid, nome_npc, pessoa) in enumerate(npcs_pedido):
         obj, texto, fala, rec = modelos[i % len(modelos)]
-        r[pid] = {"titulo": "Pedido: %s de %s" % (nome_npc, cfg["cidade"]),
+        r[pid] = {"titulo": "Pedido: %s" % nome_npc,
                   "giver": "npc_" + pid, "giver_nome": "%s de %s" % (nome_npc, cfg["cidade"]),
-                  "texto": texto, "fala": fala, "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+                  "texto": texto, "fala": pessoa.get("pede", fala), "agradece": pessoa.get("agradece", "Que ajuda boa! Leve isto, é de coração."),
                   "objetivo": obj, "recompensa": dict(rec, xp_mago=150), "proxima": ""}
     return r

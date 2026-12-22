@@ -210,6 +210,9 @@ class Grade:
         return self.dentro(x, y) and self.g[y][x] in chao
 
 
+CONVERSAS = json.load(open(os.path.join(SAIDA, "..", "conversas.json"), encoding="utf-8"))
+
+
 def zonas_com_fase_h(tema, zonas):
     """Acrescenta às 4 zonas do reino as espécies da Fase H do mesmo elemento.
 
@@ -598,6 +601,9 @@ def gerar(tema, cfg):
     PASSA = ".,\"=:_S-"
     ocupado = set()
 
+    def quem(k):
+        return {"nome": CONVERSAS["gente"][tema][k]["nome"], "pessoa": "%s:%s" % (tema, k)}
+
     def perto(p, chao=".,:"):
         """Célula livre mais próxima de p (os bairros mudam de reino para reino)."""
         for raio in range(0, 8):
@@ -610,10 +616,12 @@ def gerar(tema, cfg):
         return None
     for i, (p, fala) in enumerate(zip(pos_aldeoes, cfg["aldeoes"])):
         p = perto(p)
-        npcs[p] = {"nome": fala.split(":")[0], "sprite": TR.SPRITES_FALANTES[tema][i], "falas": [fala], "papel": "morador"}
+        npcs[p] = {"nome": fala.split(":")[0], "sprite": TR.SPRITES_FALANTES[tema][i], "falas": [], "papel": "morador"}
+        npcs[p].update(quem("p%d" % (i + 1)))
     # M2: moradores do reino com papel (falas sorteadas de data/falas_npc.json) e pedidos
     mor = ["morador_%s_%d" % (tema, i) for i in range(1, 7)]
     papeis_m = TR.PAPEIS_MORADORES[tema]
+    gente = CONVERSAS["gente"][tema]   # nome e história de cada um (data/conversas.json)
 
     def sprite_de(papel, k=0):
         cands = [mor[i] for i in range(6) if papeis_m[i] == papel and os.path.exists(os.path.join(ARTE, mor[i] + ".png"))]
@@ -631,6 +639,7 @@ def gerar(tema, cfg):
         if c is None:
             continue
         n = {"nome": nome, "sprite": sprite_de(papel, k), "falas": [], "papel": papel}
+        n.update(quem("p%d" % (k + 5)))
         if papel in ("artesao", "comerciante", "guarda") and len(pedidos) < 3 and (k % 2 == 0):
             n["pedido"] = "p_%s_%d" % (tema, len(pedidos) + 1)
             pedidos.append(n["pedido"])
@@ -645,7 +654,7 @@ def gerar(tema, cfg):
     so_d = [p for p in portas_casas if G.get(*p) == "d"]
     escolha = [so_d[i] for i in sorted({1, len(so_d) // 2, len(so_d) - 2}) if 0 <= i < len(so_d)] if len(so_d) >= 4 else so_d[:2]
     for i, p in enumerate(escolha[:3]):
-        abertas.append({"x": p[0], "y": p[1], "morador": sprite_de("morador", i + 1), "papel": "morador", "i": i + 1})
+        abertas.append({"x": p[0], "y": p[1], "morador": sprite_de("morador", i + 1), "papel": "anfitriao", "i": i + 1, **quem("c%d" % (i + 1))})
     placas = {
         (37, 15): "%s. Bem-vindo à escola do %s." % (cfg["escola"], cfg["nome"]),
         (34, 27): "Praça de %s. Mercado, fonte e a escola logo acima." % cfg["cidade"],
@@ -704,7 +713,17 @@ def gerar(tema, cfg):
         if tr and len(tr) >= 2:
             nome = {"aluno": "Aluno", "crianca": "Criança", "artesao": nome_art}.get(papel, TR.NOMES_PAPEL[papel])
             passeios.append({"sprite": sprite_de(papel, i + 3), "pontos": [list(x) for x in tr], "vaivem": True,
-                             "pausa": 2.5, "papel": papel, "nome": nome})
+                             "pausa": 2.5, "papel": papel, "nome": nome, **quem("a%d" % (i + 1))})
+    # quem se repete na mesma cidade ganha outra roupa (ferramentas/variar_moradores.py)
+    vistos = {}
+    for n in list(npcs.values()) + passeios + abertas:
+        chave = "morador" if "morador" in n else "sprite"
+        s = n[chave]
+        v = vistos[s] = vistos.get(s, -1) + 1
+        while v > 0 and not os.path.exists(os.path.join(ARTE, "%s_v%d.png" % (s, v))):
+            v -= 1
+        if v > 0:
+            n[chave] = "%s_v%d" % (s, v)
 
     # quintais nos terrenos vazios, por último (não mexe em rota, porta nem totem)
     import quintais_mapa as QM
@@ -777,7 +796,7 @@ def main():
         f = dict(TR.FALAS_REINO.get(tema, {}))
         f["dicas"] = TR.dicas_do_reino(cfg, zonas_sel, nome_esp)
         falas[tema] = f
-        quem = [(n["pedido"], n["nome"]) for n in mapa["npcs"].values() if "pedido" in n]
+        quem = [(n["pedido"], n["nome"], CONVERSAS["gente"][tema][n["pessoa"].split(":")[1]]) for n in mapa["npcs"].values() if "pedido" in n]
         pedidos.update(TR.pedidos_do_reino(tema, cfg, quem, nome_el(tema)))
     json.dump(falas, open(os.path.join(SAIDA, "..", "falas_npc.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     json.dump({"_comentario": "GERADO por ferramentas/gerar_mapas_reinos.py. Pedidos dos moradores (M2); o jogo junta com missoes.json.",

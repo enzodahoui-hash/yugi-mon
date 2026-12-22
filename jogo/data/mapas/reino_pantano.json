@@ -97,7 +97,7 @@
  },
  "passeios": [
   {
-   "sprite": "morador_pantano_6",
+   "sprite": "morador_pantano_6_v1",
    "pontos": [
     [
      7,
@@ -139,10 +139,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "morador",
-   "nome": "Morador"
+   "nome": "Vovó Neblina",
+   "pessoa": "pantano:a1"
   },
   {
-   "sprite": "morador_pantano_3",
+   "sprite": "morador_pantano_3_v1",
    "pontos": [
     [
      29,
@@ -200,10 +201,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "crianca",
-   "nome": "Criança"
+   "nome": "Maneco",
+   "pessoa": "pantano:a2"
   },
   {
-   "sprite": "morador_pantano_6",
+   "sprite": "morador_pantano_6_v2",
    "pontos": [
     [
      55,
@@ -229,7 +231,8 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "morador",
-   "nome": "Morador"
+   "nome": "Vovó Umbelina",
+   "pessoa": "pantano:a3"
   },
   {
    "sprite": "aluno_1",
@@ -294,10 +297,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "aluno",
-   "nome": "Aluno"
+   "nome": "Aluno Vicente",
+   "pessoa": "pantano:a4"
   },
   {
-   "sprite": "morador_pantano_4",
+   "sprite": "morador_pantano_4_v1",
    "pontos": [
     [
      42,
@@ -323,10 +327,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "artesao",
-   "nome": "Barqueiro"
+   "nome": "Barqueira Moema",
+   "pessoa": "pantano:a5"
   },
   {
-   "sprite": "morador_pantano_3",
+   "sprite": "morador_pantano_3_v2",
    "pontos": [
     [
      64,
@@ -384,10 +389,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "crianca",
-   "nome": "Criança"
+   "nome": "Tuca",
+   "pessoa": "pantano:a6"
   },
   {
-   "sprite": "lojista",
+   "sprite": "lojista_v2",
    "pontos": [
     [
      22,
@@ -413,10 +419,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "comerciante",
-   "nome": "Comerciante"
+   "nome": "Mercador Silas",
+   "pessoa": "pantano:a7"
   },
   {
-   "sprite": "morador_pantano_6",
+   "sprite": "morador_pantano_6_v3",
    "pontos": [
     [
      49,
@@ -450,30 +457,37 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "morador",
-   "nome": "Morador"
+   "nome": "Vovó Jurema",
+   "pessoa": "pantano:a8"
   }
  ],
  "casas_abertas": [
   {
    "x": 15,
    "y": 43,
-   "morador": "morador_pantano_6",
-   "papel": "morador",
-   "i": 1
+   "morador": "morador_pantano_6_v3",
+   "papel": "anfitriao",
+   "i": 1,
+   "nome": "Vovó Cipoal",
+   "pessoa": "pantano:c1"
   },
   {
    "x": 42,
    "y": 43,
-   "morador": "morador_pantano_6",
-   "papel": "morador",
-   "i": 2
+   "morador": "morador_pantano_6_v3",
+   "papel": "anfitriao",
+   "i": 2,
+   "nome": "Vovó Quitéria",
+   "pessoa": "pantano:c2"
   },
   {
    "x": 55,
    "y": 43,
-   "morador": "morador_pantano_6",
-   "papel": "morador",
-   "i": 3
+   "morador": "morador_pantano_6_v3",
+   "papel": "anfitriao",
+   "i": 3,
+   "nome": "Vovó Sereno",
+   "pessoa": "pantano:c3"
   }
  ],
  "pedidos": [
@@ -697,93 +711,98 @@
    ]
   },
   "27,22": {
-   "nome": "Herborista",
+   "nome": "Herborista Mirtes",
    "sprite": "morador_pantano_2",
-   "falas": [
-    "Herborista: \"Cada caldeirão de Brumávia tem uma receita diferente. O meu cura até tosse de Místico!\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "pantano:p1"
   },
   "44,22": {
-   "nome": "Barqueiro",
+   "nome": "Barqueiro Tião",
    "sprite": "morador_pantano_1",
-   "falas": [
-    "Barqueiro: \"Canoa é o melhor jeito de cruzar os canais. As pontes rangem, mas aguentam.\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "pantano:p2"
   },
   "20,32": {
-   "nome": "Aluna",
+   "nome": "Aluna Nara",
    "sprite": "aluna_1",
-   "falas": [
-    "Aluna: \"Na Escola das Brumas a primeira lição é se perder na névoa... e achar o caminho de volta.\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "pantano:p3"
   },
   "26,45": {
-   "nome": "Mercador",
+   "nome": "Mercador Fausto",
    "sprite": "lojista",
-   "falas": [
-    "Mercador: \"Selos à prova d'água! Indispensáveis no brejo.\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "pantano:p4"
   },
   "12,32": {
-   "nome": "Guarda",
+   "nome": "Guarda Lampião",
    "sprite": "morador_pantano_5",
    "falas": [],
    "papel": "guarda",
+   "pessoa": "pantano:p5",
    "pedido": "p_pantano_1"
   },
   "58,32": {
-   "nome": "Guarda",
+   "nome": "Guarda Bruma",
    "sprite": "guarda",
    "falas": [],
-   "papel": "guarda"
+   "papel": "guarda",
+   "pessoa": "pantano:p6"
   },
   "26,25": {
-   "nome": "Comerciante",
-   "sprite": "morador_pantano_2",
+   "nome": "Ervanária Zulmira",
+   "sprite": "morador_pantano_2_v1",
    "falas": [],
    "papel": "comerciante",
+   "pessoa": "pantano:p7",
    "pedido": "p_pantano_2"
   },
   "44,24": {
-   "nome": "Comerciante",
-   "sprite": "lojista",
+   "nome": "Mercador Adauto",
+   "sprite": "lojista_v1",
    "falas": [],
-   "papel": "comerciante"
+   "papel": "comerciante",
+   "pessoa": "pantano:p8"
   },
   "31,35": {
-   "nome": "Barqueiro",
+   "nome": "Barqueira Iracema",
    "sprite": "morador_pantano_4",
    "falas": [],
    "papel": "artesao",
+   "pessoa": "pantano:p9",
    "pedido": "p_pantano_3"
   },
   "51,35": {
-   "nome": "Barqueiro",
+   "nome": "Barqueira Lurdes",
    "sprite": "ferreira",
    "falas": [],
-   "papel": "artesao"
+   "papel": "artesao",
+   "pessoa": "pantano:p10"
   },
   "41,51": {
-   "nome": "Viajante",
+   "nome": "Viajante Raul",
    "sprite": "explorador",
    "falas": [],
-   "papel": "viajante"
+   "papel": "viajante",
+   "pessoa": "pantano:p11"
   },
   "15,35": {
-   "nome": "Morador",
+   "nome": "Vovó Turva",
    "sprite": "morador_pantano_6",
    "falas": [],
-   "papel": "morador"
+   "papel": "morador",
+   "pessoa": "pantano:p12"
   },
   "47,27": {
-   "nome": "Criança",
+   "nome": "Chico Rã",
    "sprite": "morador_pantano_3",
    "falas": [],
-   "papel": "crianca"
+   "papel": "crianca",
+   "pessoa": "pantano:p13"
   },
   "38,54": {
    "nome": "Guardiã do Portão",

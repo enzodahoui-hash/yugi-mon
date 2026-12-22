@@ -469,7 +469,9 @@ def morada(tema, info):
                 s.movel(sp, x, y)
             except ValueError:
                 pass
-    s.npc(8, 6, "Morador", str(info["morador"]), [])
+    s.npc(8, 6, str(info.get("nome", "Morador")), str(info["morador"]), [])
+    if info.get("pessoa"):
+        s.npcs["8,6"]["pessoa"] = info["pessoa"]
     s.npcs["8,6"]["papel"] = str(info.get("papel", "morador"))
     return s
 

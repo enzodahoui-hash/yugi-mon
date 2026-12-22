@@ -95,7 +95,7 @@
  },
  "passeios": [
   {
-   "sprite": "morador_neve_6",
+   "sprite": "morador_neve_6_v1",
    "pontos": [
     [
      7,
@@ -145,10 +145,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "morador",
-   "nome": "Morador"
+   "nome": "Patinadora Aline",
+   "pessoa": "neve:a1"
   },
   {
-   "sprite": "morador_neve_2",
+   "sprite": "morador_neve_2_v2",
    "pontos": [
     [
      27,
@@ -222,10 +223,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "crianca",
-   "nome": "Criança"
+   "nome": "Beto",
+   "pessoa": "neve:a2"
   },
   {
-   "sprite": "morador_neve_6",
+   "sprite": "morador_neve_6_v2",
    "pontos": [
     [
      50,
@@ -251,10 +253,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "morador",
-   "nome": "Morador"
+   "nome": "Patinadora Selma",
+   "pessoa": "neve:a3"
   },
   {
-   "sprite": "aluno_1",
+   "sprite": "aluno_1_v1",
    "pontos": [
     [
      12,
@@ -304,10 +307,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "aluno",
-   "nome": "Aluno"
+   "nome": "Aluno Renan",
+   "pessoa": "neve:a4"
   },
   {
-   "sprite": "morador_neve_1",
+   "sprite": "morador_neve_1_v4",
    "pontos": [
     [
      31,
@@ -341,10 +345,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "artesao",
-   "nome": "Caçadora"
+   "nome": "Caçadora Astrid",
+   "pessoa": "neve:a5"
   },
   {
-   "sprite": "morador_neve_2",
+   "sprite": "morador_neve_2_v3",
    "pontos": [
     [
      65,
@@ -386,10 +391,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "crianca",
-   "nome": "Criança"
+   "nome": "Tatá",
+   "pessoa": "neve:a6"
   },
   {
-   "sprite": "lojista",
+   "sprite": "lojista_v1",
    "pontos": [
     [
      22,
@@ -415,7 +421,8 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "comerciante",
-   "nome": "Comerciante"
+   "nome": "Mercador Ivan",
+   "pessoa": "neve:a7"
   },
   {
    "sprite": "morador_neve_5",
@@ -444,30 +451,37 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "morador",
-   "nome": "Morador"
+   "nome": "Seu Inverno",
+   "pessoa": "neve:a8"
   }
  ],
  "casas_abertas": [
   {
    "x": 12,
    "y": 41,
-   "morador": "morador_neve_6",
-   "papel": "morador",
-   "i": 1
+   "morador": "morador_neve_6_v2",
+   "papel": "anfitriao",
+   "i": 1,
+   "nome": "Dona Branca",
+   "pessoa": "neve:c1"
   },
   {
    "x": 31,
    "y": 40,
    "morador": "morador_neve_5",
-   "papel": "morador",
-   "i": 2
+   "papel": "anfitriao",
+   "i": 2,
+   "nome": "Seu Floco",
+   "pessoa": "neve:c2"
   },
   {
    "x": 50,
    "y": 41,
-   "morador": "morador_neve_6",
-   "papel": "morador",
-   "i": 3
+   "morador": "morador_neve_6_v2",
+   "papel": "anfitriao",
+   "i": 3,
+   "nome": "Dona Aurora",
+   "pessoa": "neve:c3"
   }
  ],
  "pedidos": [
@@ -689,93 +703,98 @@
    ]
   },
   "27,22": {
-   "nome": "Lenhadora",
+   "nome": "Lenhadora Gisela",
    "sprite": "morador_neve_1",
-   "falas": [
-    "Lenhadora: \"Sem lenha não tem fogueira, e sem fogueira não tem Nevália. Simples assim.\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "neve:p1"
   },
   "44,22": {
-   "nome": "Criança",
+   "nome": "Otávio",
    "sprite": "morador_neve_2",
-   "falas": [
-    "Criança: \"Fiz um boneco de neve tão bonito que um Gelino ficou com ciúmes!\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "neve:p2"
   },
   "20,32": {
-   "nome": "Aluno",
+   "nome": "Aluno Flávio",
    "sprite": "aluno_1",
-   "falas": [
-    "Aluno: \"A Profa. Hela nunca levanta a voz. Ela só olha, e a sala inteira congela.\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "neve:p3"
   },
   "25,44": {
-   "nome": "Mercadora",
+   "nome": "Chazeira Olga",
    "sprite": "morador_neve_4",
-   "falas": [
-    "Mercadora: \"Poções quentinhas! Bebe rápido antes que congelem.\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "neve:p4"
   },
   "12,32": {
-   "nome": "Guarda",
+   "nome": "Guarda Granizo",
    "sprite": "morador_neve_3",
    "falas": [],
    "papel": "guarda",
+   "pessoa": "neve:p5",
    "pedido": "p_neve_1"
   },
   "58,32": {
-   "nome": "Guarda",
+   "nome": "Guarda Nevasca",
    "sprite": "guarda",
    "falas": [],
-   "papel": "guarda"
+   "papel": "guarda",
+   "pessoa": "neve:p6"
   },
   "25,24": {
-   "nome": "Comerciante",
-   "sprite": "morador_neve_4",
+   "nome": "Chazeira Dora",
+   "sprite": "morador_neve_4_v1",
    "falas": [],
    "papel": "comerciante",
+   "pessoa": "neve:p7",
    "pedido": "p_neve_2"
   },
   "45,25": {
-   "nome": "Comerciante",
+   "nome": "Mercador Evaldo",
    "sprite": "lojista",
    "falas": [],
-   "papel": "comerciante"
+   "papel": "comerciante",
+   "pessoa": "neve:p8"
   },
   "31,35": {
-   "nome": "Caçadora",
-   "sprite": "morador_neve_1",
+   "nome": "Caçadora Sigrid",
+   "sprite": "morador_neve_1_v1",
    "falas": [],
    "papel": "artesao",
+   "pessoa": "neve:p9",
    "pedido": "p_neve_3"
   },
   "51,35": {
-   "nome": "Caçadora",
-   "sprite": "morador_neve_1",
+   "nome": "Caçadora Ingrid",
+   "sprite": "morador_neve_1_v2",
    "falas": [],
-   "papel": "artesao"
+   "papel": "artesao",
+   "pessoa": "neve:p10"
   },
   "40,52": {
-   "nome": "Viajante",
-   "sprite": "morador_neve_1",
+   "nome": "Viajante Helga",
+   "sprite": "morador_neve_1_v3",
    "falas": [],
-   "papel": "viajante"
+   "papel": "viajante",
+   "pessoa": "neve:p11"
   },
   "16,36": {
-   "nome": "Morador",
+   "nome": "Patinadora Nina",
    "sprite": "morador_neve_6",
    "falas": [],
-   "papel": "morador"
+   "papel": "morador",
+   "pessoa": "neve:p12"
   },
   "47,27": {
-   "nome": "Criança",
-   "sprite": "morador_neve_2",
+   "nome": "Pingo",
+   "sprite": "morador_neve_2_v1",
    "falas": [],
-   "papel": "crianca"
+   "papel": "crianca",
+   "pessoa": "neve:p13"
   },
   "38,54": {
    "nome": "Guardiã do Portão",

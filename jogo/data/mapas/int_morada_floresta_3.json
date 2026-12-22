@@ -29,10 +29,11 @@
  "placas": {},
  "npcs": {
   "8,6": {
-   "nome": "Morador",
-   "sprite": "morador_floresta_6",
+   "nome": "Mestre Bambu",
+   "sprite": "morador_floresta_6_v2",
    "falas": [],
-   "papel": "morador"
+   "pessoa": "floresta:c3",
+   "papel": "anfitriao"
   }
  },
  "portas": {

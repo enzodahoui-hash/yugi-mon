@@ -105,6 +105,8 @@ var _acoes: AcoesInterior
 var festa_ui: FestaUI  # festa da época: neve, árvore, montes, botão do HUD
 var semana_ui: SemanaUI  # tipo do dia, evento do fim de semana, Pregoeiro
 var guilda_ui: GuildaUI  # Procurados, serviços e posto da Guilda
+var falas_ui: FalasUI  # balões dos moradores por perto
+var _conhecidos_salvos := -1
 var casa_ui: CasaUI  # Fase M: casa do jogador (decorar, armazém, loja de móveis, companheiro)
 ## Fase K: totem girando (animação curta), HUD dos itens de tempo e o retorno da expedição.
 var toque: ControleToque    # joystick e botão de ação (celular)
@@ -128,6 +130,7 @@ func _ready() -> void:
 	festa_ui = FestaUI.new(self)
 	semana_ui = SemanaUI.new(self)
 	guilda_ui = GuildaUI.new(self)
+	falas_ui = FalasUI.new(self)
 	rng.randomize()
 	Dados.garantir()
 	Tema.aplicar(self)
@@ -1602,6 +1605,7 @@ func _process(dt: float) -> void:
 	_processar_vigilia()
 	festa_ui.processar(dt)
 	semana_ui.processar(dt)
+	falas_ui.processar(dt)
 	if not _pular_recarga:
 		for k in pedras:
 			pedras[k].avancar(dt * (1.0 + minf(0.6, Talentos.bonus(jogador, "recarga"))))
@@ -2043,7 +2047,9 @@ func interagir(c: Vector2i) -> void:
 	if ip >= 0:
 		var ps: Dictionary = mapa.passeios[ip]
 		if ps.has("papel"):
-			_dialogo([Falas.sortear(mapa.tema, String(ps.papel), "%s/p%d" % [mapa.id, ip], String(ps.get("nome", "Morador")), rng)])
+			falas_ui.calar()
+			await _dialogo(Falas.conversar(jogador, mapa, ps, "p%d" % ip, rng))
+			_depois_da_conversa()
 			return
 	var fd := _fenda_perto(c)
 	if not fd.is_empty():
@@ -2385,10 +2391,15 @@ func _falar_ozne() -> void:
 		elif Final.liberada(jogador):
 			_dialogo(["{sombrio}Ozne: \"Arquimago… Venha à minha torre. Há uma última lição que só eu posso dar.\""])
 		else:
-			_dialogo(["{serio}Ozne: \"O portão a leste ainda não reconhece sua força. Continue treinando, jovem mago.\""])
+			_dialogo(["{serio}Ozne: \"O portão a leste ainda não reconhece sua força. Continue treinando, jovem mago.\""] + _algo_mais_de_ozne())
 	else:
 		var d := Missoes.def(ativas[0])
-		_dialogo(["Ozne: \"%s\"" % d.texto])
+		_dialogo(["Ozne: \"%s\"" % d.texto] + _algo_mais_de_ozne())
+
+
+func _algo_mais_de_ozne() -> Array:
+	var t := Falas.de_ozne(jogador, rng)
+	return [t] if t != "" else []
 
 
 func _missao_pronta(giver := "ozne") -> bool:
@@ -4500,11 +4511,20 @@ func _falar_npc(c: Vector2i) -> void:
 	if n.has("pedido") and not Missoes.def(String(n.pedido)).is_empty():
 		await _falar_pedido(n)
 		return
-	var falas: Array = n.get("falas", [])
-	if falas.is_empty() and n.has("papel"):
-		_dialogo([Falas.sortear(mapa.tema, String(n.papel), mapa.id + "/" + _k(c), String(n.get("nome", "Morador")), rng)])
+	if (n.get("falas", []) as Array).is_empty() and not n.has("papel"):
+		_dialogo(["..."])
 		return
-	_dialogo(falas if not falas.is_empty() else ["..."])
+	falas_ui.calar()
+	await _dialogo(Falas.conversar(jogador, mapa, n, _k(c), rng))
+	_depois_da_conversa()
+
+
+## Conhecer gente conta para as conquistas e vai para o save.
+func _depois_da_conversa() -> void:
+	var n := Falas.conhecidos(jogador)
+	if n != _conhecidos_salvos:
+		_conhecidos_salvos = n
+		_autosalvar()
 
 
 ## Pequenos pedidos dos moradores: usa o sistema de missões (giver = o morador).
@@ -4524,7 +4544,8 @@ func _falar_pedido(n: Dictionary) -> void:
 		await _dialogo(["%s: \"Ainda conto com você: %s\"" % [nome, String(d.texto).to_lower()],
 			"Progresso: %d / %d" % [int(jogador.missoes[id].progresso), int(d.objetivo.quantidade)]])
 	else:
-		await _dialogo([Falas.sortear(mapa.tema, String(n.get("papel", "morador")), mapa.id + "/" + nome, nome, rng)])
+		await _dialogo(Falas.conversar(jogador, mapa, n, nome, rng))
+		_depois_da_conversa()
 	_atualizar_hud()
 
 
@@ -4644,6 +4665,7 @@ func _desenhar_mundo() -> void:
 			c.draw_texture_rect(frente, Rect2(Vector2(pos) * T - camera, Vector2(T, T)), false)
 	if mapa.exterior:
 		_desenhar_nomes_lugares(c)
+	falas_ui.desenhar(c)
 	# alvo do clique
 	if not caminho.is_empty():
 		var fim: Vector2i = caminho[-1]

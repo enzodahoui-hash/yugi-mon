@@ -29,10 +29,11 @@
  "placas": {},
  "npcs": {
   "8,6": {
-   "nome": "Morador",
-   "sprite": "morador_agua_6",
+   "nome": "Vovó Coralina",
+   "sprite": "morador_agua_6_v3",
    "falas": [],
-   "papel": "morador"
+   "pessoa": "agua:c3",
+   "papel": "anfitriao"
   }
  },
  "portas": {

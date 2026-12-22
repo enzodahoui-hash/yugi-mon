@@ -29,10 +29,11 @@
  "placas": {},
  "npcs": {
   "8,6": {
-   "nome": "Morador",
+   "nome": "Seu Floco",
    "sprite": "morador_neve_5",
    "falas": [],
-   "papel": "morador"
+   "pessoa": "neve:c2",
+   "papel": "anfitriao"
   }
  },
  "portas": {

@@ -29,10 +29,11 @@
  "placas": {},
  "npcs": {
   "8,6": {
-   "nome": "Morador",
-   "sprite": "morador_neve_6",
+   "nome": "Dona Aurora",
+   "sprite": "morador_neve_6_v2",
    "falas": [],
-   "papel": "morador"
+   "pessoa": "neve:c3",
+   "papel": "anfitriao"
   }
  },
  "portas": {

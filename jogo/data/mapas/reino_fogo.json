@@ -91,7 +91,7 @@
  },
  "passeios": [
   {
-   "sprite": "morador_fogo_5",
+   "sprite": "morador_fogo_5_v1",
    "pontos": [
     [
      7,
@@ -141,10 +141,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "morador",
-   "nome": "Morador"
+   "nome": "Seu Cinzento",
+   "pessoa": "fogo:a1"
   },
   {
-   "sprite": "morador_fogo_2",
+   "sprite": "morador_fogo_2_v1",
    "pontos": [
     [
      27,
@@ -198,10 +199,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "crianca",
-   "nome": "Criança"
+   "nome": "Zeca",
+   "pessoa": "fogo:a2"
   },
   {
-   "sprite": "morador_fogo_5",
+   "sprite": "morador_fogo_5_v2",
    "pontos": [
     [
      61,
@@ -227,7 +229,8 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "morador",
-   "nome": "Morador"
+   "nome": "Seu Anselmo",
+   "pessoa": "fogo:a3"
   },
   {
    "sprite": "morador_fogo_6",
@@ -292,10 +295,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "aluno",
-   "nome": "Aluno"
+   "nome": "Aluno Téo",
+   "pessoa": "fogo:a4"
   },
   {
-   "sprite": "ferreira",
+   "sprite": "ferreira_v1",
    "pontos": [
     [
      19,
@@ -329,10 +333,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "artesao",
-   "nome": "Ferreira"
+   "nome": "Ferreira Lica",
+   "pessoa": "fogo:a5"
   },
   {
-   "sprite": "morador_fogo_2",
+   "sprite": "morador_fogo_2_v2",
    "pontos": [
     [
      56,
@@ -390,10 +395,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "crianca",
-   "nome": "Criança"
+   "nome": "Juca",
+   "pessoa": "fogo:a6"
   },
   {
-   "sprite": "lojista",
+   "sprite": "lojista_v2",
    "pontos": [
     [
      20,
@@ -427,10 +433,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "comerciante",
-   "nome": "Comerciante"
+   "nome": "Mercador Olavo",
+   "pessoa": "fogo:a7"
   },
   {
-   "sprite": "morador_fogo_5",
+   "sprite": "morador_fogo_5_v3",
    "pontos": [
     [
      15,
@@ -456,30 +463,37 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "morador",
-   "nome": "Morador"
+   "nome": "Seu Januário",
+   "pessoa": "fogo:a8"
   }
  ],
  "casas_abertas": [
   {
    "x": 15,
    "y": 35,
-   "morador": "morador_fogo_5",
-   "papel": "morador",
-   "i": 1
+   "morador": "morador_fogo_5_v3",
+   "papel": "anfitriao",
+   "i": 1,
+   "nome": "Seu Adroaldo",
+   "pessoa": "fogo:c1"
   },
   {
    "x": 56,
    "y": 35,
-   "morador": "morador_fogo_5",
-   "papel": "morador",
-   "i": 2
+   "morador": "morador_fogo_5_v3",
+   "papel": "anfitriao",
+   "i": 2,
+   "nome": "Seu Brasílio",
+   "pessoa": "fogo:c2"
   },
   {
    "x": 20,
    "y": 43,
-   "morador": "morador_fogo_5",
-   "papel": "morador",
-   "i": 3
+   "morador": "morador_fogo_5_v3",
+   "papel": "anfitriao",
+   "i": 3,
+   "nome": "Seu Calisto",
+   "pessoa": "fogo:c3"
   }
  ],
  "pedidos": [
@@ -698,93 +712,98 @@
    ]
   },
   "27,22": {
-   "nome": "Ferreira",
+   "nome": "Ferreira Dalva",
    "sprite": "morador_fogo_1",
-   "falas": [
-    "Ferreira: \"O Aço Negro daqui sai mais duro: a forja usa o calor do próprio vulcão.\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "fogo:p1"
   },
   "44,22": {
-   "nome": "Vigia",
-   "sprite": "morador_fogo_3",
-   "falas": [
-    "Vigia: \"Não encoste no rio de lava. Os Místicos de Fogo atravessam nadando, nós não!\""
-   ],
-   "papel": "morador"
-  },
-  "20,32": {
-   "nome": "Aluna",
-   "sprite": "aluna_1",
-   "falas": [
-    "Aluna: \"Na Escola da Chama Eterna a primeira prova é acender uma vela só com a vontade.\""
-   ],
-   "papel": "morador"
-  },
-  "25,44": {
-   "nome": "Mercador",
-   "sprite": "lojista",
-   "falas": [
-    "Mercador: \"Selos e poções! Quem vai pros Campos de Brasa precisa de muita cura.\""
-   ],
-   "papel": "morador"
-  },
-  "12,32": {
-   "nome": "Guarda",
+   "nome": "Vigia Rufo",
    "sprite": "morador_fogo_3",
    "falas": [],
+   "papel": "morador",
+   "pessoa": "fogo:p2"
+  },
+  "20,32": {
+   "nome": "Aluna Cora",
+   "sprite": "aluna_1",
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "fogo:p3"
+  },
+  "25,44": {
+   "nome": "Mercador Nilton",
+   "sprite": "lojista",
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "fogo:p4"
+  },
+  "12,32": {
+   "nome": "Guarda Tição",
+   "sprite": "morador_fogo_3_v1",
+   "falas": [],
    "papel": "guarda",
+   "pessoa": "fogo:p5",
    "pedido": "p_fogo_1"
   },
   "58,32": {
-   "nome": "Guarda",
+   "nome": "Guarda Mina",
    "sprite": "guarda",
    "falas": [],
-   "papel": "guarda"
+   "papel": "guarda",
+   "pessoa": "fogo:p6"
   },
   "26,25": {
-   "nome": "Comerciante",
+   "nome": "Dona Pimenta",
    "sprite": "morador_fogo_4",
    "falas": [],
    "papel": "comerciante",
+   "pessoa": "fogo:p7",
    "pedido": "p_fogo_2"
   },
   "44,24": {
-   "nome": "Comerciante",
-   "sprite": "lojista",
+   "nome": "Mercador Basílio",
+   "sprite": "lojista_v1",
    "falas": [],
-   "papel": "comerciante"
+   "papel": "comerciante",
+   "pessoa": "fogo:p8"
   },
   "31,35": {
-   "nome": "Ferreira",
-   "sprite": "morador_fogo_1",
+   "nome": "Ferreira Brígida",
+   "sprite": "morador_fogo_1_v1",
    "falas": [],
    "papel": "artesao",
+   "pessoa": "fogo:p9",
    "pedido": "p_fogo_3"
   },
   "51,35": {
-   "nome": "Ferreira",
+   "nome": "Ferreira Rute",
    "sprite": "ferreira",
    "falas": [],
-   "papel": "artesao"
+   "papel": "artesao",
+   "pessoa": "fogo:p10"
   },
   "39,51": {
-   "nome": "Viajante",
+   "nome": "Viajante Tomé",
    "sprite": "explorador",
    "falas": [],
-   "papel": "viajante"
+   "papel": "viajante",
+   "pessoa": "fogo:p11"
   },
   "13,33": {
-   "nome": "Morador",
+   "nome": "Seu Fagundes",
    "sprite": "morador_fogo_5",
    "falas": [],
-   "papel": "morador"
+   "papel": "morador",
+   "pessoa": "fogo:p12"
   },
   "47,27": {
-   "nome": "Criança",
+   "nome": "Pipo",
    "sprite": "morador_fogo_2",
    "falas": [],
-   "papel": "crianca"
+   "papel": "crianca",
+   "pessoa": "fogo:p13"
   },
   "38,54": {
    "nome": "Guardiã do Portão",

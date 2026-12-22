@@ -95,7 +95,7 @@
  },
  "passeios": [
   {
-   "sprite": "morador_pedra_6",
+   "sprite": "morador_pedra_6_v1",
    "pontos": [
     [
      7,
@@ -137,10 +137,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "morador",
-   "nome": "Morador"
+   "nome": "Vovó Ágata",
+   "pessoa": "pedra:a1"
   },
   {
-   "sprite": "morador_pedra_3",
+   "sprite": "morador_pedra_3_v1",
    "pontos": [
     [
      41,
@@ -190,10 +191,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "crianca",
-   "nome": "Criança"
+   "nome": "Tito",
+   "pessoa": "pedra:a2"
   },
   {
-   "sprite": "morador_pedra_6",
+   "sprite": "morador_pedra_6_v2",
    "pontos": [
     [
      64,
@@ -227,7 +229,8 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "morador",
-   "nome": "Morador"
+   "nome": "Vovó Turmalina",
+   "pessoa": "pedra:a3"
   },
   {
    "sprite": "aluno_1",
@@ -280,10 +283,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "aluno",
-   "nome": "Aluno"
+   "nome": "Aluno Murilo",
+   "pessoa": "pedra:a4"
   },
   {
-   "sprite": "morador_pedra_5",
+   "sprite": "morador_pedra_5_v2",
    "pontos": [
     [
      41,
@@ -317,10 +321,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "artesao",
-   "nome": "Mineiro"
+   "nome": "Mineiro Valter",
+   "pessoa": "pedra:a5"
   },
   {
-   "sprite": "morador_pedra_3",
+   "sprite": "morador_pedra_3_v2",
    "pontos": [
     [
      64,
@@ -386,10 +391,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "crianca",
-   "nome": "Criança"
+   "nome": "Duda",
+   "pessoa": "pedra:a6"
   },
   {
-   "sprite": "lojista",
+   "sprite": "lojista_v2",
    "pontos": [
     [
      7,
@@ -431,10 +437,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "comerciante",
-   "nome": "Comerciante"
+   "nome": "Mercador Leôncio",
+   "pessoa": "pedra:a7"
   },
   {
-   "sprite": "morador_pedra_6",
+   "sprite": "morador_pedra_6_v3",
    "pontos": [
     [
      41,
@@ -460,30 +467,37 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "morador",
-   "nome": "Morador"
+   "nome": "Vovó Pérola",
+   "pessoa": "pedra:a8"
   }
  ],
  "casas_abertas": [
   {
    "x": 17,
    "y": 35,
-   "morador": "morador_pedra_6",
-   "papel": "morador",
-   "i": 1
+   "morador": "morador_pedra_6_v3",
+   "papel": "anfitriao",
+   "i": 1,
+   "nome": "Vovó Quartzo",
+   "pessoa": "pedra:c1"
   },
   {
    "x": 54,
    "y": 36,
-   "morador": "morador_pedra_6",
-   "papel": "morador",
-   "i": 2
+   "morador": "morador_pedra_6_v3",
+   "papel": "anfitriao",
+   "i": 2,
+   "nome": "Vovó Jacinta",
+   "pessoa": "pedra:c2"
   },
   {
    "x": 41,
    "y": 44,
-   "morador": "morador_pedra_6",
-   "papel": "morador",
-   "i": 3
+   "morador": "morador_pedra_6_v3",
+   "papel": "anfitriao",
+   "i": 3,
+   "nome": "Vovó Rubina",
+   "pessoa": "pedra:c3"
   }
  ],
  "pedidos": [
@@ -708,93 +722,98 @@
    ]
   },
   "27,22": {
-   "nome": "Mineiro",
+   "nome": "Mineiro Barroso",
    "sprite": "morador_pedra_1",
-   "falas": [
-    "Mineiro: \"Na Pedreira Funda tem pedra vermelha e até amarela! Leva tempo pra quebrar, mas compensa.\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "pedra:p1"
   },
   "44,22": {
-   "nome": "Ferreiro",
+   "nome": "Ferreiro Anselmo",
    "sprite": "morador_pedra_5",
-   "falas": [
-    "Ferreiro: \"Cada runa da Forja foi gravada por um mestre diferente. Algumas ainda brilham sozinhas.\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "pedra:p2"
   },
   "20,32": {
-   "nome": "Aluna",
+   "nome": "Aluna Petra",
    "sprite": "aluna_1",
-   "falas": [
-    "Aluna: \"O Prof. Dorn quebrou uma rocha com um soco só. Ou foi o Místico dele? Não vi direito.\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "pedra:p3"
   },
   "25,44": {
-   "nome": "Mercador",
+   "nome": "Mercador Jonas",
    "sprite": "lojista",
-   "falas": [
-    "Mercador: \"Picaretas não vendo, mas selos e poções tenho de sobra!\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "pedra:p4"
   },
   "12,32": {
-   "nome": "Guarda",
+   "nome": "Guarda Muralha",
    "sprite": "morador_pedra_4",
    "falas": [],
    "papel": "guarda",
+   "pessoa": "pedra:p5",
    "pedido": "p_pedra_1"
   },
   "58,32": {
-   "nome": "Guarda",
+   "nome": "Guarda Rochedo",
    "sprite": "guarda",
    "falas": [],
-   "papel": "guarda"
+   "papel": "guarda",
+   "pessoa": "pedra:p6"
   },
   "26,25": {
-   "nome": "Comerciante",
+   "nome": "Joalheira Safira",
    "sprite": "morador_pedra_2",
    "falas": [],
    "papel": "comerciante",
+   "pessoa": "pedra:p7",
    "pedido": "p_pedra_2"
   },
   "44,24": {
-   "nome": "Comerciante",
-   "sprite": "lojista",
+   "nome": "Mercador Crispim",
+   "sprite": "lojista_v1",
    "falas": [],
-   "papel": "comerciante"
+   "papel": "comerciante",
+   "pessoa": "pedra:p8"
   },
   "31,35": {
-   "nome": "Mineiro",
-   "sprite": "morador_pedra_5",
+   "nome": "Mineiro Geraldo",
+   "sprite": "morador_pedra_5_v1",
    "falas": [],
    "papel": "artesao",
+   "pessoa": "pedra:p9",
    "pedido": "p_pedra_3"
   },
   "51,35": {
-   "nome": "Mineiro",
+   "nome": "Mineira Consuelo",
    "sprite": "ferreira",
    "falas": [],
-   "papel": "artesao"
+   "papel": "artesao",
+   "pessoa": "pedra:p10"
   },
   "40,52": {
-   "nome": "Viajante",
+   "nome": "Viajante Damião",
    "sprite": "explorador",
    "falas": [],
-   "papel": "viajante"
+   "papel": "viajante",
+   "pessoa": "pedra:p11"
   },
   "14,34": {
-   "nome": "Morador",
+   "nome": "Vovó Esmeralda",
    "sprite": "morador_pedra_6",
    "falas": [],
-   "papel": "morador"
+   "papel": "morador",
+   "pessoa": "pedra:p12"
   },
   "47,27": {
-   "nome": "Criança",
+   "nome": "Nenê",
    "sprite": "morador_pedra_3",
    "falas": [],
-   "papel": "crianca"
+   "papel": "crianca",
+   "pessoa": "pedra:p13"
   },
   "38,54": {
    "nome": "Guardiã do Portão",

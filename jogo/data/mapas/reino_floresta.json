@@ -102,7 +102,7 @@
  },
  "passeios": [
   {
-   "sprite": "morador_floresta_6",
+   "sprite": "morador_floresta_6_v1",
    "pontos": [
     [
      7,
@@ -144,10 +144,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "morador",
-   "nome": "Morador"
+   "nome": "Mestre Ipê",
+   "pessoa": "floresta:a1"
   },
   {
-   "sprite": "morador_floresta_3",
+   "sprite": "morador_floresta_3_v1",
    "pontos": [
     [
      30,
@@ -189,10 +190,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "crianca",
-   "nome": "Criança"
+   "nome": "Nico",
+   "pessoa": "floresta:a2"
   },
   {
-   "sprite": "morador_floresta_6",
+   "sprite": "morador_floresta_6_v2",
    "pontos": [
     [
      7,
@@ -234,7 +236,8 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "morador",
-   "nome": "Morador"
+   "nome": "Mestre Sabugo",
+   "pessoa": "floresta:a3"
   },
   {
    "sprite": "aluno_1",
@@ -287,10 +290,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "aluno",
-   "nome": "Aluno"
+   "nome": "Aluno Bruno",
+   "pessoa": "floresta:a4"
   },
   {
-   "sprite": "ferreira",
+   "sprite": "ferreira_v1",
    "pontos": [
     [
      7,
@@ -316,10 +320,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "artesao",
-   "nome": "Lenhador"
+   "nome": "Lenhadora Jaci",
+   "pessoa": "floresta:a5"
   },
   {
-   "sprite": "morador_floresta_3",
+   "sprite": "morador_floresta_3_v2",
    "pontos": [
     [
      30,
@@ -377,10 +382,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "crianca",
-   "nome": "Criança"
+   "nome": "Lelê",
+   "pessoa": "floresta:a6"
   },
   {
-   "sprite": "lojista",
+   "sprite": "lojista_v2",
    "pontos": [
     [
      7,
@@ -422,10 +428,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "comerciante",
-   "nome": "Comerciante"
+   "nome": "Mercador Osório",
+   "pessoa": "floresta:a7"
   },
   {
-   "sprite": "morador_floresta_2",
+   "sprite": "morador_floresta_2_v1",
    "pontos": [
     [
      30,
@@ -451,30 +458,37 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "morador",
-   "nome": "Morador"
+   "nome": "Dona Violeta",
+   "pessoa": "floresta:a8"
   }
  ],
  "casas_abertas": [
   {
    "x": 18,
    "y": 38,
-   "morador": "morador_floresta_6",
-   "papel": "morador",
-   "i": 1
+   "morador": "morador_floresta_6_v2",
+   "papel": "anfitriao",
+   "i": 1,
+   "nome": "Mestre Figueira",
+   "pessoa": "floresta:c1"
   },
   {
    "x": 30,
    "y": 35,
-   "morador": "morador_floresta_2",
-   "papel": "morador",
-   "i": 2
+   "morador": "morador_floresta_2_v1",
+   "papel": "anfitriao",
+   "i": 2,
+   "nome": "Dona Avenca",
+   "pessoa": "floresta:c2"
   },
   {
    "x": 53,
    "y": 39,
-   "morador": "morador_floresta_6",
-   "papel": "morador",
-   "i": 3
+   "morador": "morador_floresta_6_v2",
+   "papel": "anfitriao",
+   "i": 3,
+   "nome": "Mestre Bambu",
+   "pessoa": "floresta:c3"
   }
  ],
  "pedidos": [
@@ -705,97 +719,102 @@
    ]
   },
   "27,22": {
-   "nome": "Apicultora",
+   "nome": "Apicultora Melina",
    "sprite": "morador_floresta_2",
-   "falas": [
-    "Apicultora: \"As colmeias de Silvânia dão o mel que vira poção de cura. Experimente!\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "floresta:p1"
   },
   "44,22": {
-   "nome": "Lenhador",
+   "nome": "Lenhador Jatobá",
    "sprite": "morador_floresta_1",
-   "falas": [
-    "Lenhador: \"Aqui só se corta tronco caído. As árvores vivas têm nome, sabia?\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "floresta:p2"
   },
   "20,32": {
-   "nome": "Aluna",
+   "nome": "Aluna Íris",
    "sprite": "aluna_1",
-   "falas": [
-    "Aluna: \"No Colégio a gente aprende a falar com os Místicos de Floresta. Eles respondem com folhas!\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "floresta:p3"
   },
   "26,45": {
-   "nome": "Mercador",
+   "nome": "Mercador Hélio",
    "sprite": "lojista",
-   "falas": [
-    "Mercador: \"Selos de captura com cheiro de pinho, só aqui!\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "floresta:p4"
   },
   "12,32": {
-   "nome": "Guarda",
+   "nome": "Guarda Folhagem",
    "sprite": "morador_floresta_5",
    "falas": [],
    "papel": "guarda",
+   "pessoa": "floresta:p5",
    "pedido": "p_floresta_1"
   },
   "58,32": {
-   "nome": "Guarda",
+   "nome": "Guarda Pinho",
    "sprite": "guarda",
    "falas": [],
-   "papel": "guarda"
+   "papel": "guarda",
+   "pessoa": "floresta:p6"
   },
   "26,25": {
-   "nome": "Comerciante",
+   "nome": "Ervanária Salsa",
    "sprite": "morador_floresta_4",
    "falas": [],
    "papel": "comerciante",
+   "pessoa": "floresta:p7",
    "pedido": "p_floresta_2"
   },
   "44,24": {
-   "nome": "Comerciante",
-   "sprite": "lojista",
+   "nome": "Mercador Plínio",
+   "sprite": "lojista_v1",
    "falas": [],
-   "papel": "comerciante"
+   "papel": "comerciante",
+   "pessoa": "floresta:p8"
   },
   "32,34": {
-   "nome": "Lenhador",
-   "sprite": "morador_floresta_1",
+   "nome": "Lenhador Cedro",
+   "sprite": "morador_floresta_1_v1",
    "falas": [],
    "papel": "artesao",
+   "pessoa": "floresta:p9",
    "pedido": "p_floresta_3"
   },
   "52,36": {
-   "nome": "Lenhador",
+   "nome": "Carpinteira Rosa",
    "sprite": "ferreira",
    "falas": [],
-   "papel": "artesao"
+   "papel": "artesao",
+   "pessoa": "floresta:p10"
   },
   "40,52": {
-   "nome": "Viajante",
+   "nome": "Viajante Ícaro",
    "sprite": "explorador",
    "falas": [],
-   "papel": "viajante"
+   "papel": "viajante",
+   "pessoa": "floresta:p11"
   },
   "16,36": {
-   "nome": "Morador",
+   "nome": "Mestre Carvalhal",
    "sprite": "morador_floresta_6",
    "falas": [],
-   "papel": "morador"
+   "papel": "morador",
+   "pessoa": "floresta:p12"
   },
   "47,27": {
-   "nome": "Criança",
+   "nome": "Guga",
    "sprite": "morador_floresta_3",
    "falas": [],
-   "papel": "crianca"
+   "papel": "crianca",
+   "pessoa": "floresta:p13"
   },
   "38,54": {
    "nome": "Guardiã do Portão",
-   "sprite": "morador_floresta_4",
+   "sprite": "morador_floresta_4_v1",
    "falas": [
     "Guardiã do Portão: \"Este é o Portão dos Reinos. Ele leva a todos os reinos que você já tem força para visitar.\"",
     "Guardiã do Portão: \"Fique de frente para o portão e examine-o para viajar.\""

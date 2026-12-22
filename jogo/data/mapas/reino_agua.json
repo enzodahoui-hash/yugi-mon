@@ -94,7 +94,7 @@
  },
  "passeios": [
   {
-   "sprite": "morador_agua_6",
+   "sprite": "morador_agua_6_v1",
    "pontos": [
     [
      28,
@@ -128,10 +128,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "morador",
-   "nome": "Morador"
+   "nome": "Vovó Concha",
+   "pessoa": "agua:a1"
   },
   {
-   "sprite": "morador_agua_2",
+   "sprite": "morador_agua_2_v2",
    "pontos": [
     [
      18,
@@ -205,10 +206,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "crianca",
-   "nome": "Criança"
+   "nome": "Bia",
+   "pessoa": "agua:a2"
   },
   {
-   "sprite": "morador_agua_6",
+   "sprite": "morador_agua_6_v2",
    "pontos": [
     [
      41,
@@ -234,10 +236,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "morador",
-   "nome": "Morador"
+   "nome": "Vovó Salete",
+   "pessoa": "agua:a3"
   },
   {
-   "sprite": "aluno_1",
+   "sprite": "aluno_1_v1",
    "pontos": [
     [
      60,
@@ -295,10 +298,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "aluno",
-   "nome": "Aluno"
+   "nome": "Aluno Davi",
+   "pessoa": "agua:a4"
   },
   {
-   "sprite": "ferreira",
+   "sprite": "ferreira_v1",
    "pontos": [
     [
      8,
@@ -324,10 +328,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "artesao",
-   "nome": "Pescador"
+   "nome": "Pescadora Ivone",
+   "pessoa": "agua:a5"
   },
   {
-   "sprite": "morador_agua_2",
+   "sprite": "morador_agua_2_v3",
    "pontos": [
     [
      28,
@@ -401,10 +406,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "crianca",
-   "nome": "Criança"
+   "nome": "Lulu",
+   "pessoa": "agua:a6"
   },
   {
-   "sprite": "lojista",
+   "sprite": "lojista_v1",
    "pontos": [
     [
      46,
@@ -430,10 +436,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "comerciante",
-   "nome": "Comerciante"
+   "nome": "Mercador Gaspar",
+   "pessoa": "agua:a7"
   },
   {
-   "sprite": "morador_agua_6",
+   "sprite": "morador_agua_6_v3",
    "pontos": [
     [
      65,
@@ -467,30 +474,37 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "morador",
-   "nome": "Morador"
+   "nome": "Vovó Dalila",
+   "pessoa": "agua:a8"
   }
  ],
  "casas_abertas": [
   {
    "x": 8,
    "y": 43,
-   "morador": "morador_agua_6",
-   "papel": "morador",
-   "i": 1
+   "morador": "morador_agua_6_v3",
+   "papel": "anfitriao",
+   "i": 1,
+   "nome": "Vovó Alga",
+   "pessoa": "agua:c1"
   },
   {
    "x": 41,
    "y": 42,
-   "morador": "morador_agua_6",
-   "papel": "morador",
-   "i": 2
+   "morador": "morador_agua_6_v3",
+   "papel": "anfitriao",
+   "i": 2,
+   "nome": "Vovó Perpétua",
+   "pessoa": "agua:c2"
   },
   {
    "x": 60,
    "y": 42,
-   "morador": "morador_agua_6",
-   "papel": "morador",
-   "i": 3
+   "morador": "morador_agua_6_v3",
+   "papel": "anfitriao",
+   "i": 3,
+   "nome": "Vovó Coralina",
+   "pessoa": "agua:c3"
   }
  ],
  "pedidos": [
@@ -721,93 +735,98 @@
    ]
   },
   "27,22": {
-   "nome": "Pescador",
+   "nome": "Pescador Amaro",
    "sprite": "morador_agua_1",
-   "falas": [
-    "Pescador: \"A maré traz de tudo: conchas, Místicos perdidos... e às vezes um selo de captura!\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "agua:p1"
   },
   "44,22": {
-   "nome": "Marinheira",
+   "nome": "Marinheira Jade",
    "sprite": "morador_agua_3",
-   "falas": [
-    "Marinheira: \"Os canais ligam todos os bairros. Em Maréolis quem não tem barco anda pelas pontes.\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "agua:p2"
   },
   "20,32": {
-   "nome": "Aluno",
+   "nome": "Aluno Caio",
    "sprite": "aluno_1",
-   "falas": [
-    "Aluno: \"A Profa. Maré diz que a água sempre encontra um caminho. Eu só encontro o caminho da cantina.\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "agua:p3"
   },
   "26,45": {
-   "nome": "Vendedora",
+   "nome": "Vendedora Luana",
    "sprite": "morador_agua_2",
-   "falas": [
-    "Vendedora: \"Poções fresquinhas, feitas com água do mar encantada!\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "agua:p4"
   },
   "12,32": {
-   "nome": "Guarda",
+   "nome": "Guarda Marujo",
    "sprite": "morador_agua_5",
    "falas": [],
    "papel": "guarda",
+   "pessoa": "agua:p5",
    "pedido": "p_agua_1"
   },
   "58,32": {
-   "nome": "Guarda",
+   "nome": "Guarda Remo",
    "sprite": "guarda",
    "falas": [],
-   "papel": "guarda"
+   "papel": "guarda",
+   "pessoa": "agua:p6"
   },
   "25,24": {
-   "nome": "Comerciante",
+   "nome": "Peixeiro Tonico",
    "sprite": "morador_agua_4",
    "falas": [],
    "papel": "comerciante",
+   "pessoa": "agua:p7",
    "pedido": "p_agua_2"
   },
   "45,25": {
-   "nome": "Comerciante",
+   "nome": "Mercador Valdir",
    "sprite": "lojista",
    "falas": [],
-   "papel": "comerciante"
+   "papel": "comerciante",
+   "pessoa": "agua:p8"
   },
   "31,35": {
-   "nome": "Pescador",
-   "sprite": "morador_agua_1",
+   "nome": "Pescador Zelão",
+   "sprite": "morador_agua_1_v1",
    "falas": [],
    "papel": "artesao",
+   "pessoa": "agua:p9",
    "pedido": "p_agua_3"
   },
   "51,35": {
-   "nome": "Pescador",
+   "nome": "Pescadora Nair",
    "sprite": "ferreira",
    "falas": [],
-   "papel": "artesao"
+   "papel": "artesao",
+   "pessoa": "agua:p10"
   },
   "40,52": {
-   "nome": "Viajante",
-   "sprite": "morador_agua_3",
+   "nome": "Viajante Celina",
+   "sprite": "morador_agua_3_v1",
    "falas": [],
-   "papel": "viajante"
+   "papel": "viajante",
+   "pessoa": "agua:p11"
   },
   "15,35": {
-   "nome": "Morador",
+   "nome": "Vovó Marola",
    "sprite": "morador_agua_6",
    "falas": [],
-   "papel": "morador"
+   "papel": "morador",
+   "pessoa": "agua:p12"
   },
   "47,27": {
-   "nome": "Criança",
-   "sprite": "morador_agua_2",
+   "nome": "Tainá",
+   "sprite": "morador_agua_2_v1",
    "falas": [],
-   "papel": "crianca"
+   "papel": "crianca",
+   "pessoa": "agua:p13"
   },
   "38,54": {
    "nome": "Guardiã do Portão",

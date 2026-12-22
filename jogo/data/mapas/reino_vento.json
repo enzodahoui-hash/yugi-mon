@@ -100,7 +100,7 @@
  },
  "passeios": [
   {
-   "sprite": "morador_vento_6",
+   "sprite": "morador_vento_6_v1",
    "pontos": [
     [
      7,
@@ -134,10 +134,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "morador",
-   "nome": "Morador"
+   "nome": "Seu Zênite",
+   "pessoa": "vento:a1"
   },
   {
-   "sprite": "morador_vento_2",
+   "sprite": "morador_vento_2_v2",
    "pontos": [
     [
      41,
@@ -211,10 +212,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "crianca",
-   "nome": "Criança"
+   "nome": "Belinha",
+   "pessoa": "vento:a2"
   },
   {
-   "sprite": "morador_vento_6",
+   "sprite": "morador_vento_6_v2",
    "pontos": [
     [
      15,
@@ -256,10 +258,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "morador",
-   "nome": "Morador"
+   "nome": "Seu Nimbo",
+   "pessoa": "vento:a3"
   },
   {
-   "sprite": "aluno_1",
+   "sprite": "aluno_1_v1",
    "pontos": [
     [
      57,
@@ -309,10 +312,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "aluno",
-   "nome": "Aluno"
+   "nome": "Aluno Igor",
+   "pessoa": "vento:a4"
   },
   {
-   "sprite": "ferreira",
+   "sprite": "ferreira_v1",
    "pontos": [
     [
      28,
@@ -330,10 +334,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "artesao",
-   "nome": "Moleiro"
+   "nome": "Moleira Sônia",
+   "pessoa": "vento:a5"
   },
   {
-   "sprite": "morador_vento_2",
+   "sprite": "morador_vento_2_v3",
    "pontos": [
     [
      7,
@@ -399,10 +404,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "crianca",
-   "nome": "Criança"
+   "nome": "Mel",
+   "pessoa": "vento:a6"
   },
   {
-   "sprite": "lojista",
+   "sprite": "lojista_v1",
    "pontos": [
     [
      42,
@@ -428,10 +434,11 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "comerciante",
-   "nome": "Comerciante"
+   "nome": "Mercador Otoniel",
+   "pessoa": "vento:a7"
   },
   {
-   "sprite": "morador_vento_6",
+   "sprite": "morador_vento_6_v3",
    "pontos": [
     [
      17,
@@ -457,30 +464,37 @@
    "vaivem": true,
    "pausa": 2.5,
    "papel": "morador",
-   "nome": "Morador"
+   "nome": "Seu Mirante",
+   "pessoa": "vento:a8"
   }
  ],
  "casas_abertas": [
   {
    "x": 28,
    "y": 35,
-   "morador": "morador_vento_6",
-   "papel": "morador",
-   "i": 1
+   "morador": "morador_vento_6_v3",
+   "papel": "anfitriao",
+   "i": 1,
+   "nome": "Seu Bonança",
+   "pessoa": "vento:c1"
   },
   {
    "x": 7,
    "y": 43,
-   "morador": "morador_vento_6",
-   "papel": "morador",
-   "i": 2
+   "morador": "morador_vento_6_v3",
+   "papel": "anfitriao",
+   "i": 2,
+   "nome": "Seu Poente",
+   "pessoa": "vento:c2"
   },
   {
    "x": 42,
    "y": 43,
-   "morador": "morador_vento_6",
-   "papel": "morador",
-   "i": 3
+   "morador": "morador_vento_6_v3",
+   "papel": "anfitriao",
+   "i": 3,
+   "nome": "Seu Alísio",
+   "pessoa": "vento:c3"
   }
  ],
  "pedidos": [
@@ -710,93 +724,98 @@
    ]
   },
   "27,22": {
-   "nome": "Moleira",
+   "nome": "Moleira Joana",
    "sprite": "morador_fogo_4",
-   "falas": [
-    "Moleira: \"Os moinhos de Aerília nunca param. O vento daqui não tira folga!\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "vento:p1"
   },
   "44,22": {
-   "nome": "Balonista",
+   "nome": "Balonista Clara",
    "sprite": "morador_vento_2",
-   "falas": [
-    "Balonista: \"Do alto do balão dá pra ver os sete reinos de uma vez. Um dia eu te levo!\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "vento:p2"
   },
   "20,32": {
-   "nome": "Aluno",
+   "nome": "Aluno Heitor",
    "sprite": "aluno_1",
-   "falas": [
-    "Aluno: \"A Profa. Brisa corre tão rápido que chega na aula antes do sino tocar.\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "vento:p3"
   },
   "26,45": {
-   "nome": "Mercadora",
+   "nome": "Mercadora Samira",
    "sprite": "morador_vento_5",
-   "falas": [
-    "Mercadora: \"Selos leves como pena. Não deixe o vento levar!\""
-   ],
-   "papel": "morador"
+   "falas": [],
+   "papel": "morador",
+   "pessoa": "vento:p4"
   },
   "12,32": {
-   "nome": "Guarda",
+   "nome": "Guarda Rajada",
    "sprite": "morador_vento_3",
    "falas": [],
    "papel": "guarda",
+   "pessoa": "vento:p5",
    "pedido": "p_vento_1"
   },
   "58,32": {
-   "nome": "Guarda",
+   "nome": "Guarda Ventania",
    "sprite": "guarda",
    "falas": [],
-   "papel": "guarda"
+   "papel": "guarda",
+   "pessoa": "vento:p6"
   },
   "25,24": {
-   "nome": "Comerciante",
-   "sprite": "morador_vento_5",
+   "nome": "Tecelã Yasmin",
+   "sprite": "morador_vento_5_v1",
    "falas": [],
    "papel": "comerciante",
+   "pessoa": "vento:p7",
    "pedido": "p_vento_2"
   },
   "45,25": {
-   "nome": "Comerciante",
+   "nome": "Mercador Abílio",
    "sprite": "lojista",
    "falas": [],
-   "papel": "comerciante"
+   "papel": "comerciante",
+   "pessoa": "vento:p8"
   },
   "31,35": {
-   "nome": "Moleiro",
+   "nome": "Padeiro Félix",
    "sprite": "morador_vento_1",
    "falas": [],
    "papel": "artesao",
+   "pessoa": "vento:p9",
    "pedido": "p_vento_3"
   },
   "51,35": {
-   "nome": "Moleiro",
+   "nome": "Moleira Anita",
    "sprite": "ferreira",
    "falas": [],
-   "papel": "artesao"
+   "papel": "artesao",
+   "pessoa": "vento:p10"
   },
   "38,50": {
-   "nome": "Viajante",
+   "nome": "Viajante Leandro",
    "sprite": "morador_vento_4",
    "falas": [],
-   "papel": "viajante"
+   "papel": "viajante",
+   "pessoa": "vento:p11"
   },
   "15,37": {
-   "nome": "Morador",
+   "nome": "Seu Horizonte",
    "sprite": "morador_vento_6",
    "falas": [],
-   "papel": "morador"
+   "papel": "morador",
+   "pessoa": "vento:p12"
   },
   "47,27": {
-   "nome": "Criança",
-   "sprite": "morador_vento_2",
+   "nome": "Lila",
+   "sprite": "morador_vento_2_v1",
    "falas": [],
-   "papel": "crianca"
+   "papel": "crianca",
+   "pessoa": "vento:p13"
   },
   "38,54": {
    "nome": "Guardiã do Portão",

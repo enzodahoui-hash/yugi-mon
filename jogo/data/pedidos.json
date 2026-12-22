@@ -2,12 +2,12 @@
  "_comentario": "GERADO por ferramentas/gerar_mapas_reinos.py. Pedidos dos moradores (M2); o jogo junta com missoes.json.",
  "pedidos": {
   "p_fogo_1": {
-   "titulo": "Pedido: Guarda de Brasária",
+   "titulo": "Pedido: Guarda Tição",
    "giver": "npc_p_fogo_1",
-   "giver_nome": "Guarda de Brasária",
+   "giver_nome": "Guarda Tição de Brasária",
    "texto": "Capture 2 Místicos de Fogo.",
-   "fala": "Queria ver de perto os Místicos de Fogo que vivem fora da cidade. Pode capturar 2 para mim?",
-   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "fala": "Os novatos da guarda nunca viram um Místico de Fogo de perto e estão morrendo de medo. Capture 2 e me mostre como se faz?",
+   "agradece": "Os novatos aplaudiram! Um deles até parou de tremer. Isto é seu.",
    "objetivo": {
     "tipo": "capturar",
     "quantidade": 2,
@@ -23,12 +23,12 @@
    "proxima": ""
   },
   "p_fogo_2": {
-   "titulo": "Pedido: Comerciante de Brasária",
+   "titulo": "Pedido: Dona Pimenta",
    "giver": "npc_p_fogo_2",
-   "giver_nome": "Comerciante de Brasária",
+   "giver_nome": "Dona Pimenta de Brasária",
    "texto": "Vença 5 Místicos selvagens de Fogo.",
-   "fala": "Os selvagens de Fogo andam agitados perto das casas. Vença 5 deles para acalmar a região?",
-   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "fala": "Os selvagens de Fogo andam cozinhando minhas pimentas ainda no pé! Vença 5 deles para eu conseguir colher em paz?",
+   "agradece": "Colheita salva! Leve isto. E uma pimentinha… não, melhor não.",
    "objetivo": {
     "tipo": "vencer",
     "quantidade": 5,
@@ -44,12 +44,12 @@
    "proxima": ""
   },
   "p_fogo_3": {
-   "titulo": "Pedido: Ferreira de Brasária",
+   "titulo": "Pedido: Ferreira Brígida",
    "giver": "npc_p_fogo_3",
-   "giver_nome": "Ferreira de Brasária",
+   "giver_nome": "Ferreira Brígida de Brasária",
    "texto": "Colha 3 vezes nos arbustos de frutas.",
-   "fala": "Os arbustos dos campos estão carregados e minhas costas não ajudam. Colha 3 vezes para mim?",
-   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "fala": "Esqueci de almoçar três dias seguidos por causa da forja. Colhe 3 vezes nos arbustos para mim? Qualquer fruta serve!",
+   "agradece": "Comida! De verdade! Toma, forjei um agradecimento.",
    "objetivo": {
     "tipo": "coletar",
     "quantidade": 3
@@ -64,12 +64,12 @@
    "proxima": ""
   },
   "p_agua_1": {
-   "titulo": "Pedido: Guarda de Maréolis",
+   "titulo": "Pedido: Guarda Marujo",
    "giver": "npc_p_agua_1",
-   "giver_nome": "Guarda de Maréolis",
+   "giver_nome": "Guarda Marujo de Maréolis",
    "texto": "Capture 2 Místicos de Água.",
-   "fala": "Queria ver de perto os Místicos de Água que vivem fora da cidade. Pode capturar 2 para mim?",
-   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "fala": "O farol precisa de companhia nas noites de neblina, e só Místico de Água aguenta a umidade. Capture 2 para eu conhecer?",
+   "agradece": "O faroleiro chorou de alegria! Ou era a maresia. Aqui, com gratidão.",
    "objetivo": {
     "tipo": "capturar",
     "quantidade": 2,
@@ -85,12 +85,12 @@
    "proxima": ""
   },
   "p_agua_2": {
-   "titulo": "Pedido: Comerciante de Maréolis",
+   "titulo": "Pedido: Peixeiro Tonico",
    "giver": "npc_p_agua_2",
-   "giver_nome": "Comerciante de Maréolis",
+   "giver_nome": "Peixeiro Tonico de Maréolis",
    "texto": "Vença 5 Místicos selvagens de Água.",
-   "fala": "Os selvagens de Água andam agitados perto das casas. Vença 5 deles para acalmar a região?",
-   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "fala": "Os selvagens de Água viraram meu barril de iscas três noites seguidas! Vença 5 deles para eles sossegarem?",
+   "agradece": "Barril inteiro, freguesia feliz! Pegue, você merece. O cheiro sai em dois dias.",
    "objetivo": {
     "tipo": "vencer",
     "quantidade": 5,
@@ -106,12 +106,12 @@
    "proxima": ""
   },
   "p_agua_3": {
-   "titulo": "Pedido: Pescador de Maréolis",
+   "titulo": "Pedido: Pescador Zelão",
    "giver": "npc_p_agua_3",
-   "giver_nome": "Pescador de Maréolis",
+   "giver_nome": "Pescador Zelão de Maréolis",
    "texto": "Colha 3 vezes nos arbustos de frutas.",
-   "fala": "Os arbustos dos campos estão carregados e minhas costas não ajudam. Colha 3 vezes para mim?",
-   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "fala": "Minhas costas travaram puxando rede e os arbustos estão carregados. Colhe 3 vezes para mim?",
+   "agradece": "Que beleza! Vou fazer geleia. Pegue isto, e volte quando ela esfriar.",
    "objetivo": {
     "tipo": "coletar",
     "quantidade": 3
@@ -126,12 +126,12 @@
    "proxima": ""
   },
   "p_floresta_1": {
-   "titulo": "Pedido: Guarda de Silvânia",
+   "titulo": "Pedido: Guarda Folhagem",
    "giver": "npc_p_floresta_1",
-   "giver_nome": "Guarda de Silvânia",
+   "giver_nome": "Guarda Folhagem de Silvânia",
    "texto": "Capture 2 Místicos de Floresta.",
-   "fala": "Queria ver de perto os Místicos de Floresta que vivem fora da cidade. Pode capturar 2 para mim?",
-   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "fala": "A patrulha sente falta de Místicos de Floresta para farejar as trilhas novas. Capture 2 e eu aprendo a lidar com eles?",
+   "agradece": "Eles já acharam duas trilhas e o meu sanduíche. Excelente faro! Tome.",
    "objetivo": {
     "tipo": "capturar",
     "quantidade": 2,
@@ -147,12 +147,12 @@
    "proxima": ""
   },
   "p_floresta_2": {
-   "titulo": "Pedido: Comerciante de Silvânia",
+   "titulo": "Pedido: Ervanária Salsa",
    "giver": "npc_p_floresta_2",
-   "giver_nome": "Comerciante de Silvânia",
+   "giver_nome": "Ervanária Salsa de Silvânia",
    "texto": "Vença 5 Místicos selvagens de Floresta.",
-   "fala": "Os selvagens de Floresta andam agitados perto das casas. Vença 5 deles para acalmar a região?",
-   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "fala": "Os selvagens de Floresta pisotearam meu canteiro de hortelã! Vença 5 deles para eles aprenderem o caminho de fora?",
+   "agradece": "A hortelã agradece e eu também. Leve isto, com um raminho no bolso.",
    "objetivo": {
     "tipo": "vencer",
     "quantidade": 5,
@@ -168,12 +168,12 @@
    "proxima": ""
   },
   "p_floresta_3": {
-   "titulo": "Pedido: Lenhador de Silvânia",
+   "titulo": "Pedido: Lenhador Cedro",
    "giver": "npc_p_floresta_3",
-   "giver_nome": "Lenhador de Silvânia",
+   "giver_nome": "Lenhador Cedro de Silvânia",
    "texto": "Colha 3 vezes nos arbustos de frutas.",
-   "fala": "Os arbustos dos campos estão carregados e minhas costas não ajudam. Colha 3 vezes para mim?",
-   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "fala": "Vou passar a noite na mata e não tenho merenda. Colhe 3 vezes nos arbustos para eu levar?",
+   "agradece": "Merenda de rei! Pegue, achei isto num tronco oco. Agora é seu.",
    "objetivo": {
     "tipo": "coletar",
     "quantidade": 3
@@ -188,12 +188,12 @@
    "proxima": ""
   },
   "p_neve_1": {
-   "titulo": "Pedido: Guarda de Nevália",
+   "titulo": "Pedido: Guarda Granizo",
    "giver": "npc_p_neve_1",
-   "giver_nome": "Guarda de Nevália",
+   "giver_nome": "Guarda Granizo de Nevália",
    "texto": "Capture 2 Místicos de Neve.",
-   "fala": "Queria ver de perto os Místicos de Neve que vivem fora da cidade. Pode capturar 2 para mim?",
-   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "fala": "Queremos Místicos de Neve para achar viajantes perdidos na nevasca. Capture 2 para eu ver como eles se comportam?",
+   "agradece": "Já acharam dois viajantes e um trenó do ano passado! Isto é para você.",
    "objetivo": {
     "tipo": "capturar",
     "quantidade": 2,
@@ -209,12 +209,12 @@
    "proxima": ""
   },
   "p_neve_2": {
-   "titulo": "Pedido: Comerciante de Nevália",
+   "titulo": "Pedido: Chazeira Dora",
    "giver": "npc_p_neve_2",
-   "giver_nome": "Comerciante de Nevália",
+   "giver_nome": "Chazeira Dora de Nevália",
    "texto": "Vença 5 Místicos selvagens de Neve.",
-   "fala": "Os selvagens de Neve andam agitados perto das casas. Vença 5 deles para acalmar a região?",
-   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "fala": "Os selvagens de Neve apagam meu fogareiro toda manhã só por diversão! Vença 5 deles para eu servir chá quente?",
+   "agradece": "Fogo aceso e chá servido! Leve isto, e agasalhe esse pescoço.",
    "objetivo": {
     "tipo": "vencer",
     "quantidade": 5,
@@ -230,12 +230,12 @@
    "proxima": ""
   },
   "p_neve_3": {
-   "titulo": "Pedido: Caçadora de Nevália",
+   "titulo": "Pedido: Caçadora Sigrid",
    "giver": "npc_p_neve_3",
-   "giver_nome": "Caçadora de Nevália",
+   "giver_nome": "Caçadora Sigrid de Nevália",
    "texto": "Colha 3 vezes nos arbustos de frutas.",
-   "fala": "Os arbustos dos campos estão carregados e minhas costas não ajudam. Colha 3 vezes para mim?",
-   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "fala": "Vou três dias para o vale e só tenho pão duro. Colhe 3 vezes nos arbustos para mim?",
+   "agradece": "Com isso eu atravesso o vale cantando! Tome, achei nas pegadas de alguém rico.",
    "objetivo": {
     "tipo": "coletar",
     "quantidade": 3
@@ -250,12 +250,12 @@
    "proxima": ""
   },
   "p_pantano_1": {
-   "titulo": "Pedido: Guarda de Brumávia",
+   "titulo": "Pedido: Guarda Lampião",
    "giver": "npc_p_pantano_1",
-   "giver_nome": "Guarda de Brumávia",
+   "giver_nome": "Guarda Lampião de Brumávia",
    "texto": "Capture 2 Místicos de Pântano.",
-   "fala": "Queria ver de perto os Místicos de Pântano que vivem fora da cidade. Pode capturar 2 para mim?",
-   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "fala": "Os Místicos do Pântano enxergam na névoa melhor do que qualquer lanterna. Capture 2 e me ajude a treinar a ronda?",
+   "agradece": "Agora a ronda enxerga até o que não queria ver. Muito obrigado, tome.",
    "objetivo": {
     "tipo": "capturar",
     "quantidade": 2,
@@ -271,12 +271,12 @@
    "proxima": ""
   },
   "p_pantano_2": {
-   "titulo": "Pedido: Comerciante de Brumávia",
+   "titulo": "Pedido: Ervanária Zulmira",
    "giver": "npc_p_pantano_2",
-   "giver_nome": "Comerciante de Brumávia",
+   "giver_nome": "Ervanária Zulmira de Brumávia",
    "texto": "Vença 5 Místicos selvagens de Pântano.",
-   "fala": "Os selvagens de Pântano andam agitados perto das casas. Vença 5 deles para acalmar a região?",
-   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "fala": "Os selvagens do Pântano beberam meu estoque de tônico e agora não dormem! Vença 5 deles para eles cansarem?",
+   "agradece": "Finalmente silêncio no brejo! Leve isto. E não beba o tônico azul.",
    "objetivo": {
     "tipo": "vencer",
     "quantidade": 5,
@@ -292,12 +292,12 @@
    "proxima": ""
   },
   "p_pantano_3": {
-   "titulo": "Pedido: Barqueiro de Brumávia",
+   "titulo": "Pedido: Barqueira Iracema",
    "giver": "npc_p_pantano_3",
-   "giver_nome": "Barqueiro de Brumávia",
+   "giver_nome": "Barqueira Iracema de Brumávia",
    "texto": "Colha 3 vezes nos arbustos de frutas.",
-   "fala": "Os arbustos dos campos estão carregados e minhas costas não ajudam. Colha 3 vezes para mim?",
-   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "fala": "A Fita está de dieta e só aceita fruta fresca. Colhe 3 vezes nos arbustos para ela?",
+   "agradece": "Ela lambeu tudo! Isso é raríssimo. Aqui, ela mesma quis dar.",
    "objetivo": {
     "tipo": "coletar",
     "quantidade": 3
@@ -312,12 +312,12 @@
    "proxima": ""
   },
   "p_vento_1": {
-   "titulo": "Pedido: Guarda de Aerília",
+   "titulo": "Pedido: Guarda Rajada",
    "giver": "npc_p_vento_1",
-   "giver_nome": "Guarda de Aerília",
+   "giver_nome": "Guarda Rajada de Aerília",
    "texto": "Capture 2 Místicos de Vento.",
-   "fala": "Queria ver de perto os Místicos de Vento que vivem fora da cidade. Pode capturar 2 para mim?",
-   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "fala": "Os sentinelas do penhasco querem parceiros que voem. Capture 2 Místicos de Vento para eu ver se é boa ideia?",
+   "agradece": "Os sentinelas estão voando! Era para ser só o Místico, mas tudo bem. Tome!",
    "objetivo": {
     "tipo": "capturar",
     "quantidade": 2,
@@ -333,12 +333,12 @@
    "proxima": ""
   },
   "p_vento_2": {
-   "titulo": "Pedido: Comerciante de Aerília",
+   "titulo": "Pedido: Tecelã Yasmin",
    "giver": "npc_p_vento_2",
-   "giver_nome": "Comerciante de Aerília",
+   "giver_nome": "Tecelã Yasmin de Aerília",
    "texto": "Vença 5 Místicos selvagens de Vento.",
-   "fala": "Os selvagens de Vento andam agitados perto das casas. Vença 5 deles para acalmar a região?",
-   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "fala": "Os selvagens de Vento desfiam meus tecidos para fazer ninho! Vença 5 deles para eles buscarem palha?",
+   "agradece": "Nenhum fio puxado hoje! Leve isto, dobradinho para não voar.",
    "objetivo": {
     "tipo": "vencer",
     "quantidade": 5,
@@ -354,12 +354,12 @@
    "proxima": ""
   },
   "p_vento_3": {
-   "titulo": "Pedido: Moleiro de Aerília",
+   "titulo": "Pedido: Padeiro Félix",
    "giver": "npc_p_vento_3",
-   "giver_nome": "Moleiro de Aerília",
+   "giver_nome": "Padeiro Félix de Aerília",
    "texto": "Colha 3 vezes nos arbustos de frutas.",
-   "fala": "Os arbustos dos campos estão carregados e minhas costas não ajudam. Colha 3 vezes para mim?",
-   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "fala": "Prometi torta de fruta para a praça toda e esqueci da fruta! Colhe 3 vezes nos arbustos para me salvar?",
+   "agradece": "Torta salva! A praça nem desconfiou. Aqui, e guarde o segredo.",
    "objetivo": {
     "tipo": "coletar",
     "quantidade": 3
@@ -374,12 +374,12 @@
    "proxima": ""
   },
   "p_pedra_1": {
-   "titulo": "Pedido: Guarda de Durmont",
+   "titulo": "Pedido: Guarda Muralha",
    "giver": "npc_p_pedra_1",
-   "giver_nome": "Guarda de Durmont",
+   "giver_nome": "Guarda Muralha de Durmont",
    "texto": "Capture 2 Místicos de Pedra.",
-   "fala": "Queria ver de perto os Místicos de Pedra que vivem fora da cidade. Pode capturar 2 para mim?",
-   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "fala": "A mina nova precisa de Místicos de Pedra para escorar o túnel. Capture 2 para eu mostrar aos engenheiros?",
+   "agradece": "O túnel está firme como a sua palavra. Isto é seu, com honra.",
    "objetivo": {
     "tipo": "capturar",
     "quantidade": 2,
@@ -395,12 +395,12 @@
    "proxima": ""
   },
   "p_pedra_2": {
-   "titulo": "Pedido: Comerciante de Durmont",
+   "titulo": "Pedido: Joalheira Safira",
    "giver": "npc_p_pedra_2",
-   "giver_nome": "Comerciante de Durmont",
+   "giver_nome": "Joalheira Safira de Durmont",
    "texto": "Vença 5 Místicos selvagens de Pedra.",
-   "fala": "Os selvagens de Pedra andam agitados perto das casas. Vença 5 deles para acalmar a região?",
-   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "fala": "Os selvagens de Pedra estão comendo minhas ametistas! Comendo! Vença 5 deles antes que cheguem aos rubis?",
+   "agradece": "Os rubis estão a salvo e eu também! Leve isto. Não é ametista, elas acabaram.",
    "objetivo": {
     "tipo": "vencer",
     "quantidade": 5,
@@ -416,12 +416,12 @@
    "proxima": ""
   },
   "p_pedra_3": {
-   "titulo": "Pedido: Mineiro de Durmont",
+   "titulo": "Pedido: Mineiro Geraldo",
    "giver": "npc_p_pedra_3",
-   "giver_nome": "Mineiro de Durmont",
+   "giver_nome": "Mineiro Geraldo de Durmont",
    "texto": "Colha 3 vezes nos arbustos de frutas.",
-   "fala": "Os arbustos dos campos estão carregados e minhas costas não ajudam. Colha 3 vezes para mim?",
-   "agradece": "Muito obrigado, aprendiz! Leve isto, é de coração.",
+   "fala": "Vinte anos comendo merenda de lata na mina! Colhe 3 vezes nos arbustos para eu lembrar o gosto de fruta?",
+   "agradece": "Ah, que gosto de sol! Tome, estava guardado para um dia bom. É hoje.",
    "objetivo": {
     "tipo": "coletar",
     "quantidade": 3

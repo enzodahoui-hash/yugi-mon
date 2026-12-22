@@ -59,6 +59,9 @@ static func boneco(mapa: Mapa, nome: String) -> String:
 	for c in mapa.npcs:
 		if String((mapa.npcs[c] as Dictionary).get("nome", "")) == nome:
 			return String((mapa.npcs[c] as Dictionary).get("sprite", ""))
+	for ps in mapa.passeios:
+		if String((ps as Dictionary).get("nome", "")) == nome:
+			return String((ps as Dictionary).get("sprite", ""))
 	return ""
 
 
@@ -95,7 +98,7 @@ static func para_fala(mapa: Mapa, nome: String, expressao: String) -> Dictionary
 	if t:
 		return {"tex": t, "pixel": false}
 	var b := boneco(mapa, nome)
-	if b in ILUSTRADOS:
+	if b in ILUSTRADOS:  # as variações de roupa (_v1...) ficam com o próprio boneco
 		t = rosto(b, expressao)
 		if t:
 			return {"tex": t, "pixel": false}

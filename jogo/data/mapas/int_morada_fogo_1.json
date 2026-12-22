@@ -29,10 +29,11 @@
  "placas": {},
  "npcs": {
   "8,6": {
-   "nome": "Morador",
-   "sprite": "morador_fogo_5",
+   "nome": "Seu Adroaldo",
+   "sprite": "morador_fogo_5_v3",
    "falas": [],
-   "papel": "morador"
+   "pessoa": "fogo:c1",
+   "papel": "anfitriao"
   }
  },
  "portas": {

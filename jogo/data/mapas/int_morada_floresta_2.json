@@ -29,10 +29,11 @@
  "placas": {},
  "npcs": {
   "8,6": {
-   "nome": "Morador",
-   "sprite": "morador_floresta_2",
+   "nome": "Dona Avenca",
+   "sprite": "morador_floresta_2_v1",
    "falas": [],
-   "papel": "morador"
+   "pessoa": "floresta:c2",
+   "papel": "anfitriao"
   }
  },
  "portas": {

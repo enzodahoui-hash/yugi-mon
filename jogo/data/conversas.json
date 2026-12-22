@@ -1,0 +1,2401 @@
+{
+ "_comentario": "Falas dos moradores (core/falas.gd). gente: <reino> -> p1..p13 (parados), a1..a8 (andam), c1..c3 (em casa); as falas saem em ordem, uma por conversa. Mudou um NOME: rode 'misticos mapas'. fixos: quem já tinha fala no mapa (Cidade de Ozne e professores). reacoes: 'se' são as condições de Falas.fatos; {comp}, {especie}, {tipo}, {cidade}, {alcunha}, {zona}, {seq}, {posto}, {titulo}, {contratos} e {nome} são trocados na hora.",
+ "gente": {
+  "fogo": {
+   "p1": {
+    "nome": "Ferreira Dalva",
+    "falas": [
+     "O Aço Negro daqui sai mais duro: a forja usa o calor do próprio vulcão.",
+     "Meu pai dizia que martelo não se empresta. Emprestei uma vez. Voltou colher.",
+     "Estou fazendo uma peça em segredo. Se der certo é um portão. Se der errado, uma grelha enorme."
+    ]
+   },
+   "p2": {
+    "nome": "Vigia Rufo",
+    "falas": [
+     "Não encoste no rio de lava. Os Místicos de Fogo atravessam nadando, nós não!",
+     "Doze anos vigiando o vulcão. Ele nunca fez nada. Isso é o que me preocupa.",
+     "Ontem ele soltou uma fumacinha em forma de coração. Não contei a ninguém. Só a você."
+    ]
+   },
+   "p3": {
+    "nome": "Aluna Cora",
+    "falas": [
+     "Na Escola da Chama Eterna a primeira prova é acender uma vela só com a vontade.",
+     "Acendi a vela na primeira semana! E a cortina também. A cortina não valia nota.",
+     "O Prof. Brann finge que é bravo. Já vi ele dar pão escondido para os Místicos do pátio."
+    ]
+   },
+   "p4": {
+    "nome": "Mercador Nilton",
+    "falas": [
+     "Selos e poções! Quem vai pros Campos de Brasa precisa de muita cura.",
+     "Vendi um guarda-chuva aqui em Brasária uma vez. Um. Em vinte anos.",
+     "Minha mulher diz que eu falo demais. Discordo, e posso explicar por quê em sete partes."
+    ]
+   },
+   "p5": {
+    "nome": "Guarda Tição",
+    "falas": [
+     "Esta armadura esquenta tanto que faço ovo no ombro. Prático no plantão.",
+     "Meu sonho era ser cozinheiro. Mas o elmo já estava comprado."
+    ],
+    "pede": "Os novatos da guarda nunca viram um Místico de Fogo de perto e estão morrendo de medo. Capture 2 e me mostre como se faz?",
+    "agradece": "Os novatos aplaudiram! Um deles até parou de tremer. Isto é seu."
+   },
+   "p6": {
+    "nome": "Guarda Mina",
+    "falas": [
+     "Vigio este lado porque o outro tem fumaça. Ordem alfabética, me disseram.",
+     "Já prendi um ladrão de brasas. Ele se entregou sozinho: estava queimando a mão."
+    ]
+   },
+   "p7": {
+    "nome": "Dona Pimenta",
+    "falas": [
+     "Esta pimenta aqui se chama Arrependimento. Prove só se tiver água por perto.",
+     "A receita é da minha avó. Ela viveu cem anos. De teimosia, mas a pimenta ajudou."
+    ],
+    "pede": "Os selvagens de Fogo andam cozinhando minhas pimentas ainda no pé! Vença 5 deles para eu conseguir colher em paz?",
+    "agradece": "Colheita salva! Leve isto. E uma pimentinha… não, melhor não."
+   },
+   "p8": {
+    "nome": "Mercador Basílio",
+    "falas": [
+     "Compro barato, vendo justo e durmo tranquilo. Dois de três já está bom.",
+     "Um freguês pagou com uma pedra que canta. Só canta de madrugada. Quer comprar?"
+    ]
+   },
+   "p9": {
+    "nome": "Ferreira Brígida",
+    "falas": [
+     "Sou irmã da Dalva. Ela diz que faz a melhor espada. Eu deixo ela dizer.",
+     "Metal é igual a gente: esquenta, apanha, esfria e sai mais forte."
+    ],
+    "pede": "Esqueci de almoçar três dias seguidos por causa da forja. Colhe 3 vezes nos arbustos para mim? Qualquer fruta serve!",
+    "agradece": "Comida! De verdade! Toma, forjei um agradecimento."
+   },
+   "p10": {
+    "nome": "Ferreira Rute",
+    "falas": [
+     "Ouça a bigorna: tim, tim, tom. Quando fizer tom, está pronto.",
+     "Fiz uma aliança para um casal ontem. Chorei no aço. Dizem que dá sorte."
+    ]
+   },
+   "p11": {
+    "nome": "Viajante Tomé",
+    "falas": [
+     "Vim de Nevália. Lá eu sonhava com calor. Cuidado com o que você sonha.",
+     "Já perdi três mapas neste reino. Dois queimaram. O terceiro eu usei de leque."
+    ]
+   },
+   "p12": {
+    "nome": "Seu Fagundes",
+    "falas": [
+     "Este cachimbo está apagado desde o ano passado. Acendo na cratera quando dá vontade.",
+     "No meu tempo a gente capturava Místico com conversa. Demorava, mas ele vinha rindo.",
+     "Casei em Brasária, criei quatro filhos em Brasária e nunca precisei comprar um cobertor."
+    ]
+   },
+   "p13": {
+    "nome": "Pipo",
+    "falas": [
+     "Levo dois baldes de carvão por dia! Quando crescer vou levar três!",
+     "Um Místico de Fogo lambeu meu balde. Agora ele é o balde da sorte."
+    ]
+   },
+   "a1": {
+    "nome": "Seu Cinzento",
+    "falas": [
+     "Ando devagar porque já cheguei em todos os lugares aonde queria ir.",
+     "A praça tinha uma mangueira. Mangueira de regar, não de dar manga. Faz falta."
+    ]
+   },
+   "a2": {
+    "nome": "Zeca",
+    "falas": [
+     "Estou numa missão secreta. Não posso contar que é buscar pão.",
+     "Pisei só nas pedras escuras desde a minha casa! Se eu errar, tenho que voltar."
+    ]
+   },
+   "a3": {
+    "nome": "Seu Anselmo",
+    "falas": [
+     "Meu médico mandou caminhar. Meu vizinho mandou caminhar para longe. Aqui estou.",
+     "Vê aquela fumaça? Quando sobe reta, faz sol. Quando sobe torta, também."
+    ]
+   },
+   "a4": {
+    "nome": "Aluno Téo",
+    "falas": [
+     "Estes óculos protegem de faísca. E de prova surpresa: ninguém vê que eu estou dormindo.",
+     "Construí uma máquina de acender velas. O Prof. Brann disse que era só um fósforo. Injusto."
+    ]
+   },
+   "a5": {
+    "nome": "Ferreira Lica",
+    "falas": [
+     "Aprendiz de ferreira, terceiro ano. Já queimei onze aventais. A mestra conta.",
+     "Vou entregar este pedido correndo antes que esfrie. É uma dobradiça, mas mesmo assim."
+    ]
+   },
+   "a6": {
+    "nome": "Juca",
+    "falas": [
+     "Se você correr muito rápido na mureta, a sola fica quentinha. Não conta para o Vigia Rufo!",
+     "Eu tinha uma pedra de estimação. Ela derreteu. Era a melhor pedra."
+    ]
+   },
+   "a7": {
+    "nome": "Mercador Olavo",
+    "falas": [
+     "Lenha! Em cidade de vulcão ninguém compra lenha… Preciso repensar a minha vida.",
+     "Hoje vendi um tapete. À prova de fogo, claro. Bom, à prova de bastante fogo."
+    ]
+   },
+   "a8": {
+    "nome": "Seu Januário",
+    "falas": [
+     "Eu era o vigia antes do Rufo. O vulcão gostava mais de mim.",
+     "Toda tarde jogo damas com o Seu Fagundes. Ele rouba. Eu também. É equilibrado."
+    ]
+   },
+   "c1": {
+    "nome": "Seu Adroaldo",
+    "falas": []
+   },
+   "c2": {
+    "nome": "Seu Brasílio",
+    "falas": []
+   },
+   "c3": {
+    "nome": "Seu Calisto",
+    "falas": []
+   }
+  },
+  "agua": {
+   "p1": {
+    "nome": "Pescador Amaro",
+    "falas": [
+     "A maré traz de tudo: conchas, Místicos perdidos... e às vezes um selo de captura!",
+     "O maior peixe que já peguei era deste tamanho. Ninguém viu. Por isso cresce toda vez que eu conto.",
+     "Tem uma sereia na pedra do farol. Ou é uma foca de cabelo comprido. De longe não dá para saber."
+    ]
+   },
+   "p2": {
+    "nome": "Marinheira Jade",
+    "falas": [
+     "Os canais ligam todos os bairros. Em Maréolis quem não tem barco anda pelas pontes.",
+     "Tenho nove anos de mar e enjoo toda manhã. Coragem é isso, viu?",
+     "Vou capitanear um navio chamado Teimosa. Já tenho o nome. Só falta o navio."
+    ]
+   },
+   "p3": {
+    "nome": "Aluno Caio",
+    "falas": [
+     "A Profa. Maré diz que a água sempre encontra um caminho. Eu só encontro o caminho da cantina.",
+     "Hoje fiz a água subir pela parede! Desceu em cima da diretora. Metade da nota.",
+     "Queria um Místico que gostasse de estudar. O meu come os cadernos. Tecnicamente, consome conteúdo."
+    ]
+   },
+   "p4": {
+    "nome": "Vendedora Luana",
+    "falas": [
+     "Poções fresquinhas, feitas com água do mar encantada!",
+     "Se a poção borbulhar, é boa. Se ela perguntar seu nome, devolva.",
+     "Aprendi a receita com a minha tia, que aprendeu com um polvo. Ele não cobrou."
+    ]
+   },
+   "p5": {
+    "nome": "Guarda Marujo",
+    "falas": [
+     "Minha função é impedir que alguém caia no canal. Hoje caíram quatro. Um era eu.",
+     "O apito é de prata. Só uso em emergência e em aniversário."
+    ],
+    "pede": "O farol precisa de companhia nas noites de neblina, e só Místico de Água aguenta a umidade. Capture 2 para eu conhecer?",
+    "agradece": "O faroleiro chorou de alegria! Ou era a maresia. Aqui, com gratidão."
+   },
+   "p6": {
+    "nome": "Guarda Remo",
+    "falas": [
+     "Fui batizado Remo e puseram para guardar as pontes. O destino é um piadista.",
+     "Quem cruza a ponte com o pé direito tem sorte. Com o esquerdo, só chega do outro lado."
+    ]
+   },
+   "p7": {
+    "nome": "Peixeiro Tonico",
+    "falas": [
+     "Este peixe estava nadando hoje cedo! Este outro também, mas de má vontade.",
+     "Falo com os peixes, sim. Eles são ótimos ouvintes. Todos, sem exceção."
+    ],
+    "pede": "Os selvagens de Água viraram meu barril de iscas três noites seguidas! Vença 5 deles para eles sossegarem?",
+    "agradece": "Barril inteiro, freguesia feliz! Pegue, você merece. O cheiro sai em dois dias."
+   },
+   "p8": {
+    "nome": "Mercador Valdir",
+    "falas": [
+     "Vendo bússola que aponta sempre para o almoço. Usada. Muito usada.",
+     "O segredo do comércio é sorrir. O segredo de sorrir é vender. Percebeu o problema?"
+    ]
+   },
+   "p9": {
+    "nome": "Pescador Zelão",
+    "falas": [
+     "Sou primo do Amaro. O peixe dele era deste tamaninho. Eu estava lá.",
+     "Rede remendada pega mais peixe. Os buracos novos enganam os velhos."
+    ],
+    "pede": "Minhas costas travaram puxando rede e os arbustos estão carregados. Colhe 3 vezes para mim?",
+    "agradece": "Que beleza! Vou fazer geleia. Pegue isto, e volte quando ela esfriar."
+   },
+   "p10": {
+    "nome": "Pescadora Nair",
+    "falas": [
+     "Pescadora, sim senhor. O anzol não pergunta quem está segurando.",
+     "Hoje o mar está conversador. Se ficar quieto, você entende uma palavra ou outra."
+    ]
+   },
+   "p11": {
+    "nome": "Viajante Celina",
+    "falas": [
+     "Saí de casa para conhecer o mundo e parei aqui há três anos. O pôr do sol me segurou.",
+     "Guardo um grão de areia de cada praia. A mala pesa mais do que parece."
+    ]
+   },
+   "p12": {
+    "nome": "Vovó Marola",
+    "falas": [
+     "Tricoto rede de pesca e cachecol. Às vezes me confundo. Meu neto pescou com um cachecol ontem.",
+     "Este ponto se chama onda-e-meia. Aprendi com a minha mãe, de frente para este canal.",
+     "Já vi maré alta, maré baixa e maré apaixonada. A última foi a do meu casamento."
+    ]
+   },
+   "p13": {
+    "nome": "Tainá",
+    "falas": [
+     "Peguei onze conchas! Uma tinha morador. Pedi desculpa e devolvi.",
+     "Se você encostar o ouvido na ponte, dá para ouvir os peixes fofocando."
+    ]
+   },
+   "a1": {
+    "nome": "Vovó Concha",
+    "falas": [
+     "Eu atravesso as doze pontes todo dia. Dá azar pular alguma. Pulei uma quando era moça. Nunca mais.",
+     "Meu barco se chama Paciência. Está encalhado desde que comprei."
+    ]
+   },
+   "a2": {
+    "nome": "Bia",
+    "falas": [
+     "Estou seguindo um caranguejo! Ele anda de lado, então eu também!",
+     "Quando chove eu fico na chuva para ver se viro Mística de Água. Ainda não deu."
+    ]
+   },
+   "a3": {
+    "nome": "Vovó Salete",
+    "falas": [
+     "Passeio de manhã por causa do ar, e à tarde por causa das vizinhas.",
+     "Se vir minha irmã, diga que eu passei. Ela é igualzinha a mim, mas errada."
+    ]
+   },
+   "a4": {
+    "nome": "Aluno Davi",
+    "falas": [
+     "Estou atrasado para a aula de nado. Aqui isso também é ir à escola!",
+     "Tirei zero em flutuação. Eu afundei com muita técnica, foi o que ela disse."
+    ]
+   },
+   "a5": {
+    "nome": "Pescadora Ivone",
+    "falas": [
+     "Vou trocar o anzol. O outro virou brinco de um Místico. Ficou bem nele.",
+     "Dia bom de pesca é aquele em que o barco volta com o mesmo número de pessoas."
+    ]
+   },
+   "a6": {
+    "nome": "Lulu",
+    "falas": [
+     "Fiz um barquinho de papel e ele foi embora sem mim. Que barco mal-educado.",
+     "Vou morar embaixo da ponte quando crescer. Tem eco. ECO!"
+    ]
+   },
+   "a7": {
+    "nome": "Mercador Gaspar",
+    "falas": [
+     "Levo pérola, trago farinha. Levo farinha, trago dor nas costas.",
+     "Se eu ganhasse uma moeda por ponte que cruzo, comprava um barco e não cruzava mais."
+    ]
+   },
+   "a8": {
+    "nome": "Vovó Dalila",
+    "falas": [
+     "Aquele guarda caiu no canal de novo. Eu trouxe a toalha. Já ando com ela.",
+     "Sente aqui do lado qualquer hora. A água passa, a gente fica."
+    ]
+   },
+   "c1": {
+    "nome": "Vovó Alga",
+    "falas": []
+   },
+   "c2": {
+    "nome": "Vovó Perpétua",
+    "falas": []
+   },
+   "c3": {
+    "nome": "Vovó Coralina",
+    "falas": []
+   }
+  },
+  "floresta": {
+   "p1": {
+    "nome": "Apicultora Melina",
+    "falas": [
+     "As colmeias de Silvânia dão o mel que vira poção de cura. Experimente!",
+     "Dou bom-dia às abelhas uma por uma. São onze mil. Por isso começo cedo.",
+     "A rainha não gosta de quem anda batendo o pé. Tenho uma lista. Você está bem nela."
+    ]
+   },
+   "p2": {
+    "nome": "Lenhador Jatobá",
+    "falas": [
+     "Aqui só se corta tronco caído. As árvores vivas têm nome, sabia?",
+     "Aquela ali é a Margarida. É um carvalho, mas foi ela quem escolheu.",
+     "Meu machado nunca machucou ninguém. O meu pé não conta, eu estava distraído."
+    ]
+   },
+   "p3": {
+    "nome": "Aluna Íris",
+    "falas": [
+     "No Colégio a gente aprende a falar com os Místicos de Floresta. Eles respondem com folhas!",
+     "Hoje um Místico me deu três folhas e um galho. Acho que foi um elogio. Ou uma bronca.",
+     "O Prof. Silvo passa a lição de casa sussurrando. Metade da turma ainda não sabe qual é."
+    ]
+   },
+   "p4": {
+    "nome": "Mercador Hélio",
+    "falas": [
+     "Selos de captura com cheiro de pinho, só aqui!",
+     "Já tentei vender sombra. A cidade inteira riu. A sombra aqui é de graça.",
+     "Um esquilo me deve quatro moedas. Ele sabe quem ele é."
+    ]
+   },
+   "p5": {
+    "nome": "Guarda Folhagem",
+    "falas": [
+     "Meu capuz é verde para ninguém me ver. Por isso ninguém me convida para nada.",
+     "Sei andar sem pisar em um graveto. Meus filhos odeiam isso."
+    ],
+    "pede": "A patrulha sente falta de Místicos de Floresta para farejar as trilhas novas. Capture 2 e eu aprendo a lidar com eles?",
+    "agradece": "Eles já acharam duas trilhas e o meu sanduíche. Excelente faro! Tome."
+   },
+   "p6": {
+    "nome": "Guarda Pinho",
+    "falas": [
+     "Perdido? Siga o musgo. Ele cresce para o norte, para o sul e em cima de mim.",
+     "A floresta tem ouvidos. Tem mesmo, atrás do colégio. Cogumelos. Muito educados."
+    ]
+   },
+   "p7": {
+    "nome": "Ervanária Salsa",
+    "falas": [
+     "Este chá acalma. Este outro anima. Nunca misture: uma vez dancei dormindo.",
+     "Erva boa se colhe cantando. Eu desafino, então minhas ervas são fortes."
+    ],
+    "pede": "Os selvagens de Floresta pisotearam meu canteiro de hortelã! Vença 5 deles para eles aprenderem o caminho de fora?",
+    "agradece": "A hortelã agradece e eu também. Leve isto, com um raminho no bolso."
+   },
+   "p8": {
+    "nome": "Mercador Plínio",
+    "falas": [
+     "Vendo baú de madeira. A madeira caiu sozinha, eu juro pela Margarida.",
+     "Troco notícias por castanhas. Hoje a notícia é que faltam castanhas."
+    ]
+   },
+   "p9": {
+    "nome": "Lenhador Cedro",
+    "falas": [
+     "Eu e o Jatobá competimos para ver quem carrega mais tronco. A competição é antiga. As costas também.",
+     "Sente num toco e fique quieto cinco minutos. Você vai ver quantos Místicos estavam olhando."
+    ],
+    "pede": "Vou passar a noite na mata e não tenho merenda. Colhe 3 vezes nos arbustos para eu levar?",
+    "agradece": "Merenda de rei! Pegue, achei isto num tronco oco. Agora é seu."
+   },
+   "p10": {
+    "nome": "Carpinteira Rosa",
+    "falas": [
+     "Faço cadeiras. A primeira que eu fiz tinha cinco pernas. Vendeu mais caro.",
+     "A madeira diz o que quer ser. Esta aqui quer ser banco, mas estou tentando convencer."
+    ]
+   },
+   "p11": {
+    "nome": "Viajante Ícaro",
+    "falas": [
+     "Entrei em Silvânia para cortar caminho. Isso foi na primavera.",
+     "O segredo de viajar é levar pouca coisa. Eu levei a sogra. Aprendi."
+    ]
+   },
+   "p12": {
+    "nome": "Mestre Carvalhal",
+    "falas": [
+     "Dizem que este cajado floresce quando eu conto a verdade. Reparou? Nem uma flor.",
+     "Plantei a árvore da praça com esta mão. Com a outra eu segurava o sanduíche.",
+     "Quando eu era novo as árvores eram baixinhas. Agora fico eu olhando para cima."
+    ]
+   },
+   "p13": {
+    "nome": "Guga",
+    "falas": [
+     "Meu estilingue só atira amora! Estilingue de pedra é feio, a Mestra das abelhas falou.",
+     "Tem uma casa na árvore que é só minha. Fica na árvore 2. Shhh."
+    ]
+   },
+   "a1": {
+    "nome": "Mestre Ipê",
+    "falas": [
+     "Caminho para contar as folhas que caíram. Hoje estou em quatro mil e doze… onze… droga.",
+     "A trilha mais curta é a que tem conversa. Obrigado por encurtar a minha."
+    ]
+   },
+   "a2": {
+    "nome": "Nico",
+    "falas": [
+     "Estou procurando meu Místico invisível. Se vir ele, me avisa! Quer dizer… se não vir.",
+     "Já subi em todas as árvores baixas. Agora só faltam as que dão medo."
+    ]
+   },
+   "a3": {
+    "nome": "Mestre Sabugo",
+    "falas": [
+     "Perdi os óculos. Se achar, eles estão no meu rosto. Sempre estão.",
+     "No meu tempo, floresta se atravessava descalço. Também no meu tempo se inventou o sapato. Ufa."
+    ]
+   },
+   "a4": {
+    "nome": "Aluno Bruno",
+    "falas": [
+     "Tenho que abraçar dez árvores para a aula de amanhã. A sétima me abraçou de volta.",
+     "Errei o feitiço de crescer planta e cresceu a minha franja. Ficou bom, né?"
+    ]
+   },
+   "a5": {
+    "nome": "Lenhadora Jaci",
+    "falas": [
+     "Carrego lenha e novidade. A lenha pesa menos.",
+     "Se ouvir um estalo, é galho. Se ouvir dois, é o Jatobá correndo de abelha."
+    ]
+   },
+   "a6": {
+    "nome": "Lelê",
+    "falas": [
+     "O Guga acha que a casa na árvore é secreta. Eu tenho a chave. Shhh.",
+     "Fiz uma coroa de folhas. Agora eu mando no jardim até a hora do banho."
+    ]
+   },
+   "a7": {
+    "nome": "Mercador Osório",
+    "falas": [
+     "Carrego mel, cera e abelhas curiosas. As abelhas não estão à venda. Elas escolheram vir.",
+     "Hoje um cliente pagou com um poema. Rimava. Aceitei."
+    ]
+   },
+   "a8": {
+    "nome": "Dona Violeta",
+    "falas": [
+     "Rego as flores da praça às escondidas. O jardineiro acha que tem mão boa. Deixa ele.",
+     "Uma muda pequena, um pouco de água e ninguém com pressa. Serve para planta e para gente."
+    ]
+   },
+   "c1": {
+    "nome": "Mestre Figueira",
+    "falas": []
+   },
+   "c2": {
+    "nome": "Dona Avenca",
+    "falas": []
+   },
+   "c3": {
+    "nome": "Mestre Bambu",
+    "falas": []
+   }
+  },
+  "neve": {
+   "p1": {
+    "nome": "Lenhadora Gisela",
+    "falas": [
+     "Sem lenha não tem fogueira, e sem fogueira não tem Nevália. Simples assim.",
+     "Congelei a sobrancelha uma vez. Passei a semana com cara de surpresa.",
+     "A primeira nevasca do ano a gente comemora com sopa. A última também. As do meio também."
+    ]
+   },
+   "p2": {
+    "nome": "Otávio",
+    "falas": [
+     "Fiz um boneco de neve tão bonito que um Gelino ficou com ciúmes!",
+     "Dei meu cachecol para o boneco de neve. A mamãe não achou generoso.",
+     "Quando a neve derreter, o boneco vai viajar. Foi o que o papai explicou."
+    ]
+   },
+   "p3": {
+    "nome": "Aluno Flávio",
+    "falas": [
+     "A Profa. Hela nunca levanta a voz. Ela só olha, e a sala inteira congela.",
+     "Aprendi a fazer gelo! Agora a turma toda me pede. Na neve. Não entendi também.",
+     "Dizem que a Profa. Hela sorriu uma vez, há trinta invernos. Tem um quadro sobre isso no corredor."
+    ]
+   },
+   "p4": {
+    "nome": "Chazeira Olga",
+    "falas": [
+     "Poções quentinhas! Bebe rápido antes que congelem.",
+     "Meu bule nunca esvazia. Não é magia, é que eu não sento desde o outono.",
+     "Chá de cristal: dois goles e você enxerga a aurora de olho fechado."
+    ]
+   },
+   "p5": {
+    "nome": "Guarda Granizo",
+    "falas": [
+     "A armadura gruda na língua. Não me pergunte como eu sei.",
+     "Se eu ficar muito tempo parado, as crianças põem uma cenoura no meu elmo."
+    ],
+    "pede": "Queremos Místicos de Neve para achar viajantes perdidos na nevasca. Capture 2 para eu ver como eles se comportam?",
+    "agradece": "Já acharam dois viajantes e um trenó do ano passado! Isto é para você."
+   },
+   "p6": {
+    "nome": "Guarda Nevasca",
+    "falas": [
+     "Meu turno acaba quando o sol se põe. No inverno, isso é logo depois do almoço. Adoro o inverno.",
+     "A muralha tem 412 pedras. Contei. Várias vezes. A noite é longa."
+    ]
+   },
+   "p7": {
+    "nome": "Chazeira Dora",
+    "falas": [
+     "A Olga faz chá forte. Eu faço chá bom. Somos amigas, não espalhe.",
+     "Biscoito de gengibre? O último mordeu de volta, mas estes estão calminhos."
+    ],
+    "pede": "Os selvagens de Neve apagam meu fogareiro toda manhã só por diversão! Vença 5 deles para eu servir chá quente?",
+    "agradece": "Fogo aceso e chá servido! Leve isto, e agasalhe esse pescoço."
+   },
+   "p8": {
+    "nome": "Mercador Evaldo",
+    "falas": [
+     "Vendo gelo. É, eu sei. Mas é gelo de qualidade.",
+     "Comprei mil leques em promoção. Se conhecer alguém em Brasária, me avise."
+    ]
+   },
+   "p9": {
+    "nome": "Caçadora Sigrid",
+    "falas": [
+     "Sigo pegadas. Estas são de um Místico grande. Estas são minhas. Estou andando em círculos.",
+     "Meu arco é só para assustar. A flecha tem um guizo na ponta."
+    ],
+    "pede": "Vou três dias para o vale e só tenho pão duro. Colhe 3 vezes nos arbustos para mim?",
+    "agradece": "Com isso eu atravesso o vale cantando! Tome, achei nas pegadas de alguém rico."
+   },
+   "p10": {
+    "nome": "Caçadora Ingrid",
+    "falas": [
+     "Gêmea da Sigrid, sim. Ela é a que anda em círculos.",
+     "A neve guarda tudo que aconteceu na noite. Só que de manhã ela esquece."
+    ]
+   },
+   "p11": {
+    "nome": "Viajante Helga",
+    "falas": [
+     "Atravessei o passo gelado a pé. Depois me contaram do portão. Prefiro não comentar.",
+     "Todo lugar frio tem gente quente. É a única regra que aprendi viajando."
+    ]
+   },
+   "p12": {
+    "nome": "Patinadora Nina",
+    "falas": [
+     "O segredo da pirueta é não pensar no chão. O chão pensa em você.",
+     "Caí dezesseis vezes hoje. Ontem foram dezessete. Isso é progresso!",
+     "Um dia vou patinar do lago até o portão sem parar. Se a neve deixar. E o guarda."
+    ]
+   },
+   "p13": {
+    "nome": "Pingo",
+    "falas": [
+     "Engoli um floco de neve com seis pontas. Agora eu tenho um desejo!",
+     "Minhas luvas são presas por um cordão. Eu perdi o cordão."
+    ]
+   },
+   "a1": {
+    "nome": "Patinadora Aline",
+    "falas": [
+     "Patins na rua? Aqui a rua é que virou pista. Eu só aproveitei.",
+     "Se me vir caindo, finja que foi coreografia."
+    ]
+   },
+   "a2": {
+    "nome": "Beto",
+    "falas": [
+     "Estou levando esta neve para a minha avó. É longe. Já virou água duas vezes.",
+     "Bati o recorde de bola de neve! Bati nele sem querer. Ele era o guarda."
+    ]
+   },
+   "a3": {
+    "nome": "Patinadora Selma",
+    "falas": [
+     "Faço entregas de patins. Só não sei frear, então jogo o pacote e grito o nome.",
+     "A aurora de ontem estava verde. Quando fica roxa, meu Místico canta."
+    ]
+   },
+   "a4": {
+    "nome": "Aluno Renan",
+    "falas": [
+     "Escrevi a redação na janela embaçada. Aí alguém abriu a janela.",
+     "A prova da Profa. Hela é um silêncio de uma hora. Eu espirrei. Reprovei."
+    ]
+   },
+   "a5": {
+    "nome": "Caçadora Astrid",
+    "falas": [
+     "Levo três casacos e tiro um por reino. Já cheguei em Brasária de camiseta.",
+     "Vi pegadas de lebre-aurora hoje cedo. Quando você chega perto, elas somem de propósito."
+    ]
+   },
+   "a6": {
+    "nome": "Tatá",
+    "falas": [
+     "Meu boneco de neve se chama Seu Gelado. Ele é um ótimo ouvinte.",
+     "Se colar a língua no portão, gruda. Pesquisa minha."
+    ]
+   },
+   "a7": {
+    "nome": "Mercador Ivan",
+    "falas": [
+     "Meias! Luvas! Ceroulas de lã! Rir é de graça, espirrar custa caro.",
+     "Faço o caminho todo dia e a neve apaga. É como se fosse sempre a primeira vez."
+    ]
+   },
+   "a8": {
+    "nome": "Seu Inverno",
+    "falas": [
+     "Meu nome é Inverno mesmo. Nasci em julho. Meu pai tinha pressa.",
+     "Joelho doendo é neve. Joelho cantando é sopa. Hoje ele está indeciso."
+    ]
+   },
+   "c1": {
+    "nome": "Dona Branca",
+    "falas": []
+   },
+   "c2": {
+    "nome": "Seu Floco",
+    "falas": []
+   },
+   "c3": {
+    "nome": "Dona Aurora",
+    "falas": []
+   }
+  },
+  "pantano": {
+   "p1": {
+    "nome": "Herborista Mirtes",
+    "falas": [
+     "Cada caldeirão de Brumávia tem uma receita diferente. O meu cura até tosse de Místico!",
+     "Se a poção ficar verde, está pronta. Se ficar roxa, saia pela janela.",
+     "Conheço trezentas ervas. Duas delas também me conhecem."
+    ]
+   },
+   "p2": {
+    "nome": "Barqueiro Tião",
+    "falas": [
+     "Canoa é o melhor jeito de cruzar os canais. As pontes rangem, mas aguentam.",
+     "Remo há trinta anos e nunca caí na água. A água é que já caiu em mim.",
+     "De noite vejo luzes no brejo. Cumprimento todas. Vai que uma é freguês."
+    ]
+   },
+   "p3": {
+    "nome": "Aluna Nara",
+    "falas": [
+     "Na Escola das Brumas a primeira lição é se perder na névoa... e achar o caminho de volta.",
+     "Passei na prova da névoa! Saí do outro lado do reino, mas saí.",
+     "O Prof. Lodo ri em toda aula. A gente ainda não sabe se é da piada ou da gente."
+    ]
+   },
+   "p4": {
+    "nome": "Mercador Fausto",
+    "falas": [
+     "Selos à prova d'água! Indispensáveis no brejo.",
+     "Galochas! Vendo o pé direito e o esquerdo em separado. O brejo costuma ficar com um só.",
+     "Abri a loja em terra firme. A terra discordou. Agora ela flutua."
+    ]
+   },
+   "p5": {
+    "nome": "Guarda Lampião",
+    "falas": [
+     "Esta lanterna não apaga desde que assumi o posto. Tenho medo de descobrir por quê.",
+     "Se ouvir alguém chamar seu nome na névoa, confira se é gente. Eu confiro."
+    ],
+    "pede": "Os Místicos do Pântano enxergam na névoa melhor do que qualquer lanterna. Capture 2 e me ajude a treinar a ronda?",
+    "agradece": "Agora a ronda enxerga até o que não queria ver. Muito obrigado, tome."
+   },
+   "p6": {
+    "nome": "Guarda Bruma",
+    "falas": [
+     "Ninguém passa sem eu ver. A não ser na névoa. Aqui é sempre névoa.",
+     "Conto os sapos para não dormir. Dormi no sapo quarenta."
+    ]
+   },
+   "p7": {
+    "nome": "Ervanária Zulmira",
+    "falas": [
+     "Lama no rosto rejuvenesce. Tenho duzentos anos. Brincadeira! Tenho cento e noventa.",
+     "Erva-do-riso, folha-de-sono e raiz-de-sogra. Esta última é só para emergências."
+    ],
+    "pede": "Os selvagens do Pântano beberam meu estoque de tônico e agora não dormem! Vença 5 deles para eles cansarem?",
+    "agradece": "Finalmente silêncio no brejo! Leve isto. E não beba o tônico azul."
+   },
+   "p8": {
+    "nome": "Mercador Adauto",
+    "falas": [
+     "Compro e vendo mistérios. Este pote, por exemplo. Eu também não sei o que tem dentro.",
+     "Uma velhinha me pagou com um dente de ouro. Não era dela."
+    ]
+   },
+   "p9": {
+    "nome": "Barqueira Iracema",
+    "falas": [
+     "Esta enguia se chama Fita. Morde só quem mente. Diga alguma coisa.",
+     "Meu barco não tem motor nem remo. Tem a Fita e muita conversa."
+    ],
+    "pede": "A Fita está de dieta e só aceita fruta fresca. Colhe 3 vezes nos arbustos para ela?",
+    "agradece": "Ela lambeu tudo! Isso é raríssimo. Aqui, ela mesma quis dar."
+   },
+   "p10": {
+    "nome": "Barqueira Lurdes",
+    "falas": [
+     "Conserto barco, ponte e coração partido. O barco demora mais.",
+     "Madeira do brejo não apodrece. Ela só fica com personalidade."
+    ]
+   },
+   "p11": {
+    "nome": "Viajante Raul",
+    "falas": [
+     "Meu mapa diz que aqui é terra firme. Meu mapa está lá embaixo agora.",
+     "Já fiz amizade com um jacaré. Bom, ele abriu a boca, eu entendi como sorriso."
+    ]
+   },
+   "p12": {
+    "nome": "Vovó Turva",
+    "falas": [
+     "Leio o futuro na lama. Vejo… vejo… uma bota suja. A sua.",
+     "A névoa guarda as conversas de antigamente. Se prestar atenção, ouve a minha mãe me chamando para jantar.",
+     "Nunca tive medo do escuro. O escuro é que pergunta por mim quando eu viajo."
+    ]
+   },
+   "p13": {
+    "nome": "Chico Rã",
+    "falas": [
+     "O nome do sapo é Doutor. Ele não curou ninguém ainda, mas é cedo.",
+     "Eu e o Doutor vamos ser barqueiros. Ele pula na frente e eu vou atrás."
+    ]
+   },
+   "a1": {
+    "nome": "Vovó Neblina",
+    "falas": [
+     "Ando sem lanterna. Conheço cada tábua desta passarela pelo rangido.",
+     "Aquela tábua ali se chama Geralda. Cuidado com ela."
+    ]
+   },
+   "a2": {
+    "nome": "Maneco",
+    "falas": [
+     "Achei uma bota no brejo! Se achar a outra, ganho um par!",
+     "Aposto que consigo ficar mais sujo do que você. Quer dizer, já ganhei."
+    ]
+   },
+   "a3": {
+    "nome": "Vovó Umbelina",
+    "falas": [
+     "Estou indo visitar a Vovó Turva. Ela já sabe. Ela viu na lama.",
+     "Sopa de brejo leva três dias. Dois são para criar coragem."
+    ]
+   },
+   "a4": {
+    "nome": "Aluno Vicente",
+    "falas": [
+     "O Prof. Lodo escondeu a sala de aula. Achar a sala é a aula.",
+     "Fiz um feitiço de sumir. Funcionou só na minha lição de casa."
+    ]
+   },
+   "a5": {
+    "nome": "Barqueira Moema",
+    "falas": [
+     "Levo gente, leite e recado. O recado às vezes chega azedo.",
+     "Hoje a névoa está fina. Dá para ver quase o próprio pé."
+    ]
+   },
+   "a6": {
+    "nome": "Tuca",
+    "falas": [
+     "O sapo do Chico se chama Doutor. O meu se chama Paciente.",
+     "Se pular três vezes na mesma tábua, ela canta. Escuta! …Era o seu Tião gritando."
+    ]
+   },
+   "a7": {
+    "nome": "Mercador Silas",
+    "falas": [
+     "Passo cedo, antes da névoa. Passo tarde, depois da névoa. Ou seja, não passo.",
+     "Vendi um espelho a um fantasma. Ele não gostou do resultado."
+    ]
+   },
+   "a8": {
+    "nome": "Vovó Jurema",
+    "falas": [
+     "Quem anda no brejo com pressa vira parte do brejo.",
+     "Guardo vaga-lumes num pote aberto. Eles ficam porque gostam da conversa."
+    ]
+   },
+   "c1": {
+    "nome": "Vovó Cipoal",
+    "falas": []
+   },
+   "c2": {
+    "nome": "Vovó Quitéria",
+    "falas": []
+   },
+   "c3": {
+    "nome": "Vovó Sereno",
+    "falas": []
+   }
+  },
+  "vento": {
+   "p1": {
+    "nome": "Moleira Joana",
+    "falas": [
+     "Os moinhos de Aerília nunca param. O vento daqui não tira folga!",
+     "Meu pão é tão leve que preciso vender amarrado.",
+     "Uma vez o vento parou por um minuto inteiro. A cidade toda caiu para o mesmo lado."
+    ]
+   },
+   "p2": {
+    "nome": "Balonista Clara",
+    "falas": [
+     "Do alto do balão dá pra ver os sete reinos de uma vez. Um dia eu te levo!",
+     "Meu balão se chama Suspiro. Porque é o que todo mundo faz quando ele sobe.",
+     "De lá de cima vi um dragão dormindo numa nuvem. Falei baixinho e passei longe."
+    ]
+   },
+   "p3": {
+    "nome": "Aluno Heitor",
+    "falas": [
+     "A Profa. Brisa corre tão rápido que chega na aula antes do sino tocar.",
+     "Hoje aprendi a planar! Plano A: planar. Plano B: arbusto.",
+     "Meu dever de casa voou. Dessa vez é verdade, professora. Todas as vezes foram verdade."
+    ]
+   },
+   "p4": {
+    "nome": "Mercadora Samira",
+    "falas": [
+     "Selos leves como pena. Não deixe o vento levar!",
+     "Este tecido vem das nuvens baixas. O preço vem das altas.",
+     "Amarrei a barraca com sete nós. Um para cada barraca que já perdi."
+    ]
+   },
+   "p5": {
+    "nome": "Guarda Rajada",
+    "falas": [
+     "Minha capa é linda. Também já me levou embora duas vezes.",
+     "O segredo do posto é pedra no bolso. Tenho onze quilos de segredo."
+    ],
+    "pede": "Os sentinelas do penhasco querem parceiros que voem. Capture 2 Místicos de Vento para eu ver se é boa ideia?",
+    "agradece": "Os sentinelas estão voando! Era para ser só o Místico, mas tudo bem. Tome!"
+   },
+   "p6": {
+    "nome": "Guarda Ventania",
+    "falas": [
+     "Quem vem lá? Ah, é você. O vento já tinha me contado.",
+     "Guardei as pontes no dia da grande ventania. Bom, guardei uma delas. A outra foi embora."
+    ]
+   },
+   "p7": {
+    "nome": "Tecelã Yasmin",
+    "falas": [
+     "Tapete voador não vendo mais. O último cliente ainda não voltou para reclamar.",
+     "Teço com o vento a favor. Quando ele muda, a estampa muda também."
+    ],
+    "pede": "Os selvagens de Vento desfiam meus tecidos para fazer ninho! Vença 5 deles para eles buscarem palha?",
+    "agradece": "Nenhum fio puxado hoje! Leve isto, dobradinho para não voar."
+   },
+   "p8": {
+    "nome": "Mercador Abílio",
+    "falas": [
+     "Chapéus! Compre dois: um para você e um para o vento.",
+     "Vendo âncora de bolso. Em Aerília, é o que mais sai."
+    ]
+   },
+   "p9": {
+    "nome": "Padeiro Félix",
+    "falas": [
+     "Farinha, água, sal e vento da manhã. Não digo a medida do vento.",
+     "Acordo às três. Os galos daqui aprenderam comigo."
+    ],
+    "pede": "Prometi torta de fruta para a praça toda e esqueci da fruta! Colhe 3 vezes nos arbustos para me salvar?",
+    "agradece": "Torta salva! A praça nem desconfiou. Aqui, e guarde o segredo."
+   },
+   "p10": {
+    "nome": "Moleira Anita",
+    "falas": [
+     "Subo no moinho para engraxar as pás. A vista vale o susto.",
+     "Cada moinho tem uma voz. Este ronca. Igual ao meu marido, só que trabalha."
+    ]
+   },
+   "p11": {
+    "nome": "Viajante Leandro",
+    "falas": [
+     "Carrego cartas entre os reinos. Nunca li nenhuma. Quase nenhuma. Case com ele, Marta!",
+     "O portão é rápido, mas a pé a gente ouve as histórias."
+    ]
+   },
+   "p12": {
+    "nome": "Seu Horizonte",
+    "falas": [
+     "Com esta luneta vi um navio, duas fendas e a vizinha fazendo careta para mim.",
+     "As estrelas mudam de lugar bem devagar. Eu também. A gente se entende.",
+     "Procuro uma estrela que some quando alguém mente. Ontem à noite ela não apareceu nenhuma vez."
+    ]
+   },
+   "p13": {
+    "nome": "Lila",
+    "falas": [
+     "Minha pipa se chama Fujona. Adivinha por quê.",
+     "Se eu amarrar cem pipas, a casa voa! Já tenho quatro."
+    ]
+   },
+   "a1": {
+    "nome": "Seu Zênite",
+    "falas": [
+     "Subo e desço esta ladeira há sessenta anos. Ela não diminuiu nada.",
+     "Olhe para cima de vez em quando. O céu capricha e ninguém comenta."
+    ]
+   },
+   "a2": {
+    "nome": "Belinha",
+    "falas": [
+     "Estou correndo contra o vento! Ele está ganhando, mas ele começou antes!",
+     "A Fujona e a minha pipa são namoradas. Ficam se enrolando."
+    ]
+   },
+   "a3": {
+    "nome": "Seu Nimbo",
+    "falas": [
+     "Prevejo o tempo há quarenta anos. Hoje vai ventar. Acertei todas.",
+     "Meu chapéu está em Durmont. Recebi carta dele."
+    ]
+   },
+   "a4": {
+    "nome": "Aluno Igor",
+    "falas": [
+     "A aula de hoje é cair com elegância. Tenho talento só para a primeira parte.",
+     "A Profa. Brisa corrigiu a prova antes de eu terminar. Antes de eu começar, quase."
+    ]
+   },
+   "a5": {
+    "nome": "Moleira Sônia",
+    "falas": [
+     "Entrego farinha. Às vezes chega um saco, às vezes chega uma nuvem.",
+     "Quando as pás giram ao contrário, faça um pedido. Já pedi folga. Nada ainda."
+    ]
+   },
+   "a6": {
+    "nome": "Mel",
+    "falas": [
+     "Soltei um dente-de-leão e ele foi parar no nariz do guarda!",
+     "Quando eu falo de frente para o vento, engulo as palavras. Têm gosto de nuvem."
+    ]
+   },
+   "a7": {
+    "nome": "Mercador Otoniel",
+    "falas": [
+     "Minha mercadoria chega voando. O troco também, infelizmente.",
+     "Se vir uma placa escrito Pechincha descendo o penhasco, é minha."
+    ]
+   },
+   "a8": {
+    "nome": "Seu Mirante",
+    "falas": [
+     "Trouxe um banco para ver o pôr do sol. Todo dia trago, todo dia levo. O vento, sabe.",
+     "Quem mora no alto aprende duas coisas: olhar longe e segurar o corrimão."
+    ]
+   },
+   "c1": {
+    "nome": "Seu Bonança",
+    "falas": []
+   },
+   "c2": {
+    "nome": "Seu Poente",
+    "falas": []
+   },
+   "c3": {
+    "nome": "Seu Alísio",
+    "falas": []
+   }
+  },
+  "pedra": {
+   "p1": {
+    "nome": "Mineiro Barroso",
+    "falas": [
+     "Na Pedreira Funda tem pedra vermelha e até amarela! Leva tempo pra quebrar, mas compensa.",
+     "A lanterna do meu capacete já viu mais tesouro do que o cofre da cidade.",
+     "Achei uma pedra em forma de coração. Dei para a minha esposa. Ela mandou eu varrer a casa."
+    ]
+   },
+   "p2": {
+    "nome": "Ferreiro Anselmo",
+    "falas": [
+     "Cada runa da Forja foi gravada por um mestre diferente. Algumas ainda brilham sozinhas.",
+     "A minha runa é aquela torta ali. O mestre disse que tinha caráter.",
+     "Cinquenta anos de martelo. Meu braço direito é meu. O esquerdo ainda está aprendendo."
+    ]
+   },
+   "p3": {
+    "nome": "Aluna Petra",
+    "falas": [
+     "O Prof. Dorn quebrou uma rocha com um soco só. Ou foi o Místico dele? Não vi direito.",
+     "Meu nome é Petra e eu estudo pedra. Minha mãe não gosta de surpresas.",
+     "A gente medita embaixo da montanha. É escuro, então ninguém sabe quem dormiu."
+    ]
+   },
+   "p4": {
+    "nome": "Mercador Jonas",
+    "falas": [
+     "Picaretas não vendo, mas selos e poções tenho de sobra!",
+     "Aqui o eco repete o preço. Ajuda na hora de cobrar.",
+     "Vendi uma pedra comum como se fosse rara. Fiquei com remorso e devolvi o dinheiro. Era rara."
+    ]
+   },
+   "p5": {
+    "nome": "Guarda Muralha",
+    "falas": [
+     "Fico tão parado que já me tiraram o pó. Com espanador.",
+     "Armadura completa: quarenta quilos. Coçar o nariz: impossível."
+    ],
+    "pede": "A mina nova precisa de Místicos de Pedra para escorar o túnel. Capture 2 para eu mostrar aos engenheiros?",
+    "agradece": "O túnel está firme como a sua palavra. Isto é seu, com honra."
+   },
+   "p6": {
+    "nome": "Guarda Rochedo",
+    "falas": [
+     "Ninguém passa! Você pode. E ele também. Na verdade, passa todo mundo.",
+     "Durmont nunca foi invadida. Ninguém achou a porta."
+    ]
+   },
+   "p7": {
+    "nome": "Joalheira Safira",
+    "falas": [
+     "Este monóculo aumenta tudo. Inclusive o meu entusiasmo.",
+     "Joia boa conta uma história. Esta aqui conta duas, e uma delas é mentira."
+    ],
+    "pede": "Os selvagens de Pedra estão comendo minhas ametistas! Comendo! Vença 5 deles antes que cheguem aos rubis?",
+    "agradece": "Os rubis estão a salvo e eu também! Leve isto. Não é ametista, elas acabaram."
+   },
+   "p8": {
+    "nome": "Mercador Crispim",
+    "falas": [
+     "Vendo pá, balde e esperança. A esperança sai mais no começo do mês.",
+     "Troquei minha carroça por um vagonete. É mais rápido, mas só vai aonde quer."
+    ]
+   },
+   "p9": {
+    "nome": "Mineiro Geraldo",
+    "falas": [
+     "Aposentei da mina faz cinco anos. Venho todo dia só para ter certeza.",
+     "Bate, escuta, bate de novo. Pedra gosta de atenção."
+    ],
+    "pede": "Vinte anos comendo merenda de lata na mina! Colhe 3 vezes nos arbustos para eu lembrar o gosto de fruta?",
+    "agradece": "Ah, que gosto de sol! Tome, estava guardado para um dia bom. É hoje."
+   },
+   "p10": {
+    "nome": "Mineira Consuelo",
+    "falas": [
+     "Disseram que mina não era lugar para mim. Hoje eu mando na mina.",
+     "Canto lá embaixo. O eco faz a segunda voz e nunca desafina."
+    ]
+   },
+   "p11": {
+    "nome": "Viajante Damião",
+    "falas": [
+     "Subi os terraços contando degraus. Perdi a conta e o fôlego no mesmo.",
+     "Todo reino tem um som. O de Durmont é um martelo bem longe."
+    ]
+   },
+   "p12": {
+    "nome": "Vovó Esmeralda",
+    "falas": [
+     "Este colar foi do meu avô. Ele usava com muito mais elegância.",
+     "A montanha ronca de madrugada. É ela se ajeitando para dormir.",
+     "Já fui a moça mais rápida do cânion. Descia tudo de vagonete. Sem freio. Com vestido."
+    ]
+   },
+   "p13": {
+    "nome": "Nenê",
+    "falas": [
+     "Minha coleção de pedras tem 63 pedras! 64! Achei uma agora!",
+     "Quando eu crescer vou ser uma montanha. Ou padeiro."
+    ]
+   },
+   "a1": {
+    "nome": "Vovó Ágata",
+    "falas": [
+     "Desço para comprar pão e subo sem lembrar do pão. O exercício eu lembro.",
+     "Cada degrau daqui tem um nome. Este é o Ai, aquele é o Ui."
+    ]
+   },
+   "a2": {
+    "nome": "Tito",
+    "falas": [
+     "Vou pôr meu vagonete na ladeira! Se ouvir um barulho, não fui eu!",
+     "O eco sabe o meu nome! Eu nunca contei para ele!"
+    ]
+   },
+   "a3": {
+    "nome": "Vovó Turmalina",
+    "falas": [
+     "Vou visitar meu neto na mina. Levo sopa e um casaco. Ele tem quarenta e seis anos.",
+     "Pedra rolando não cria limo. Eu sou a favor do limo."
+    ]
+   },
+   "a4": {
+    "nome": "Aluno Murilo",
+    "falas": [
+     "O dever de hoje é carregar esta pedra até ela ficar leve. Estou no terceiro mês.",
+     "Escrevi a prova em pedra. Errei uma letra e tive que começar outra montanha."
+    ]
+   },
+   "a5": {
+    "nome": "Mineiro Valter",
+    "falas": [
+     "Saí para ver o sol. Ele é maior do que eu lembrava.",
+     "Achei uma pedra que brilha quando a gente ri. Está apagada desde segunda-feira."
+    ]
+   },
+   "a6": {
+    "nome": "Duda",
+    "falas": [
+     "Um Místico de Pedra me deixou sentar nele! Ou era só uma pedra. Foi legal igual!",
+     "O Tito disse que não foi ele. Foi ele."
+    ]
+   },
+   "a7": {
+    "nome": "Mercador Leôncio",
+    "falas": [
+     "Cristais! Este traz sorte, este traz paz e este traz pó. Muito pó.",
+     "Carregar mercadoria nesta ladeira devia contar como Liga."
+    ]
+   },
+   "a8": {
+    "nome": "Vovó Pérola",
+    "falas": [
+     "Ensinei metade desta cidade a ler. A outra metade ainda foge de mim.",
+     "Fecho a janela às oito. A montanha gosta de silêncio, e eu gosto da montanha."
+    ]
+   },
+   "c1": {
+    "nome": "Vovó Quartzo",
+    "falas": []
+   },
+   "c2": {
+    "nome": "Vovó Jacinta",
+    "falas": []
+   },
+   "c3": {
+    "nome": "Vovó Rubina",
+    "falas": []
+   }
+  }
+ },
+ "fixos": {
+  "Lia": {
+   "papel": "morador",
+   "falas": [
+    "Já joguei doze moedas na fonte. Pedi doze vezes a mesma coisa. Estou investindo.",
+    "De noite a fonte brilha um tiquinho. O Bento diz que é a lua. O Bento não sabe de nada.",
+    "Queria ser guia da cidade. Ali é a praça! Ali é… a outra parte da praça! Viu? Nasci para isso."
+   ]
+  },
+  "Bento": {
+   "papel": "artesao",
+   "falas": [
+    "Pedra vermelha é difícil, pedra amarela é um milagre. Já vi duas. Uma era queijo.",
+    "A Lia disse que falei mal da fonte. Eu só disse que era a lua. E era.",
+    "O bom da mina é que ninguém pergunta por que você está falando sozinho."
+   ]
+  },
+  "Iara": {
+   "papel": "morador",
+   "falas": [
+    "Meu avô chamava os Místicos assobiando. Eu assobio e vem só o cachorro do vizinho.",
+    "Fruta na hora da captura acalma o bicho. E acalma você também, que eu já vi tremer.",
+    "Se um Místico olhar para você antes de fugir, ele volta. Não é regra. É esperança."
+   ]
+  },
+  "Mercadora": {
+   "papel": "comerciante",
+   "falas": [
+    "Hoje tem promoção: leve um, pague um. Funciona mais do que você imagina.",
+    "Um aprendiz me perguntou se eu vendia coragem. Vendi uma poção e um sorriso. Voltou inteiro.",
+    "Fecho a barraca quando o sininho da torre toca. Ou quando tenho fome. O que vier primeiro."
+   ]
+  },
+  "Guarda": {
+   "papel": "guarda",
+   "falas": [
+    "Meu turno começou ontem. Ninguém veio me render. Começo a desconfiar.",
+    "De noite a torre do Ozne tem uma janela acesa. Sempre a mesma. Ele nunca dorme?",
+    "Se vir uma capa escura rondando, não enfrente sozinho. Chame seu time. Depois me conte tudo."
+   ]
+  },
+  "Caçador": {
+   "papel": "viajante",
+   "falas": [
+    "Vigio a trilha há dez anos e a trilha me vigia de volta. Somos quase amigos.",
+    "Pise leve na grama alta. Não é pelos Místicos, é pelas minhas costas: eu que replanto.",
+    "Perdi meu chapéu para um bicho de Floresta. Ele fica melhor nele, admito."
+   ]
+  },
+  "Pescadora": {
+   "papel": "artesao",
+   "falas": [
+    "Ontem pesquei uma carta dentro de uma garrafa. Só dizia: olhe para trás. Não olhei.",
+    "O lago fica mais fundo quando a lua cresce. Pode medir. Eu medi com um primo.",
+    "Meu reflexo piscou para mim hoje. Eu não tinha piscado. Mas ele é simpático."
+   ]
+  },
+  "Diretora Ilvara": {
+   "papel": "aluno",
+   "falas": [
+    "{orgulhoso}Fui a pior aluna da minha turma no primeiro ano. Guardo o boletim na gaveta, para os dias difíceis.",
+    "{pensativo}Conheço Ozne há muito tempo. Ele era diferente quando ria. Faz anos que ele não ri.",
+    "{aprovacao}A Academia não forma vencedores. Forma quem levanta. Vencer costuma vir depois."
+   ]
+  },
+  "Darian": {
+   "papel": "aluno",
+   "falas": [
+    "{arrogante}Treinei seis horas hoje. Você treinou quantas? Não, não responda, vai me deixar triste.",
+    "{irritado}Meu pai foi campeão três vezes. Ninguém me deixa esquecer. Nem ele.",
+    "{serio}Você não é tão ruim. Se contar a alguém que eu disse isso, eu nego."
+   ]
+  },
+  "Lina": {
+   "papel": "aluno",
+   "falas": [
+    "{feliz}Dei nome a todos os Místicos do jardim da Academia! Eles não atendem, mas ficam contentes!",
+    "{corajosa}Ontem o Tobi enfrentou o Darian! Quer dizer, ele espirrou no Darian. Mas foi com convicção!",
+    "{preocupada}Às vezes sonho com um eclipse. Acordo com o meu Místico deitado em cima de mim. Acho que ele também sonha."
+   ]
+  },
+  "Tobi": {
+   "papel": "aluno",
+   "falas": [
+    "{pensativo}Li que um Místico escolhe o mago tanto quanto o mago escolhe o Místico. Será que o meu se arrependeu?",
+    "{medo}Descobri uma página arrancada na biblioteca. Quem arranca uma página? Quem FAZ isso?",
+    "{feliz}A-acertei a roda inteira sem olhar! Fogo, Floresta, Neve, Pântano, Vento, Água, Pedra! Uau. Eu disse tudo sem gaguejar."
+   ]
+  },
+  "Prof. Brann": {
+   "papel": "aluno",
+   "falas": [
+    "{orgulhoso}Fogo não é raiva. Raiva queima quem segura. Fogo aquece quem chega perto.",
+    "{feliz}Tem pão no meu bolso, sim. É para os Místicos do pátio. Se contar à turma, eu nego e te dou lição dobrada.",
+    "{explicando}Forja quente, cabeça fria. Metade dos duelos se perde por fazer o contrário."
+   ]
+  },
+  "Profa. Maré": {
+   "papel": "aluno",
+   "falas": [
+    "{feliz}Um aluno perguntou por que o mar é salgado. Respondi que é de tanto rir. Ele anotou.",
+    "{pensativo}Já tentei parar uma onda. Aprendi que é melhor perguntar aonde ela vai.",
+    "{explicando}Troque de Místico sem vergonha. Recuar é o que a onda faz antes de voltar maior."
+   ]
+  },
+  "Prof. Silvo": {
+   "papel": "aluno",
+   "falas": [
+    "{pensativo}Shhh. Ouviu? Uma folha caiu. Agora você sabe uma coisa que o resto da cidade não sabe.",
+    "{feliz}O Carvalho Ancestral completou mais um ano. Fizemos bolo. Ele não quis.",
+    "{explicando}Raiz primeiro, galho depois. Um time cresce do mesmo jeito."
+   ]
+  },
+  "Profa. Hela": {
+   "papel": "aluno",
+   "falas": [
+    "{serio}Dizem que eu nunca sorrio. Sorri ontem. Ninguém estava olhando. Foi a melhor parte.",
+    "{pensativo}O silêncio da neve não é vazio. É alguém prestando atenção.",
+    "{explicando}Quem espera um turno para atacar na hora certa ganha dois."
+   ]
+  },
+  "Prof. Lodo": {
+   "papel": "aluno",
+   "falas": [
+    "{feliz}Hehe! Escondi a chave da sala no caldeirão. Agora preciso de um voluntário com mangas curtas.",
+    "{pensativo}Todo mundo tem medo do que não vê. No brejo a gente convida para o chá.",
+    "{explicando}Veneno é paciência em gotas, hehe. Deixe o tempo lutar por você."
+   ]
+  },
+  "Profa. Brisa": {
+   "papel": "aluno",
+   "falas": [
+    "{feliz}Já dei três voltas na cidade enquanto você vinha até aqui! Quatro! Espera… cinco!",
+    "{pensativo}Parar é a coisa mais difícil que já aprendi. Ainda estou aprendendo. Tchau! Não, brincadeira, voltei.",
+    "{explicando}Quem age primeiro escolhe a história. Cuide da velocidade do seu time."
+   ]
+  },
+  "Prof. Dorn": {
+   "papel": "aluno",
+   "falas": [
+    "{serio}Esta runa foi uma derrota. Gravei também. Derrota ensina mais fundo que vitória.",
+    "{feliz}Meus alunos acham que eu quebrei a rocha com um soco. Já estava rachada. Não conte.",
+    "{explicando}Defesa não é medo. É escolher quando a luta termina."
+   ]
+  },
+  "Guardiã do Portão": {
+   "papel": "viajante",
+   "falas": [
+    "O portão canta antes de alguém chegar. Hoje cantou diferente. Devia ser você.",
+    "Já me perguntaram se eu atravesso. Atravesso com os olhos, quando vocês voltam contando.",
+    "Tem uma pedra do arco que é mais nova que as outras. Ninguém lembra de ter trocado."
+   ]
+  }
+ },
+ "ozne": [
+  "{serio}Você dorme bem, aprendiz? Os Místicos sonham o que os seus magos sonham.",
+  "{neutro}Quando encontrei você, chovia. Você não chorou. Achei… curioso.",
+  "{sombrio}Sete reinos, sete chaves. Um dia você vai entender por que eu precisava de alguém como você.",
+  "{serio}Cuide do seu companheiro. O vínculo é a magia mais antiga que existe. E a mais fácil de ferir.",
+  "{neutro}A torre? Só livros velhos e pó. Nada que interesse a um aprendiz. Ainda."
+ ],
+ "papel": {
+  "morador": [
+   "Hoje sonhei que era um Místico. Só dormia e comia. Acordei com inveja.",
+   "Se cansar de andar, deixe um Místico no lar cuidando da casa. O meu cuida do sofá.",
+   "Vizinho bom é aquele que devolve a panela. Tenho três vizinhos e nenhuma panela.",
+   "Meu Místico não gosta de batalha. Gosta de sol na janela. Cada um com o seu talento.",
+   "Já reparou como todo Místico boceja depois que você boceja?",
+   "Ande bastante! Os ovos nas incubadoras gostam de passeio."
+  ],
+  "crianca": [
+   "Você deixa eu fazer carinho no seu Místico? Só um! Só cinco!",
+   "Eu sei imitar um totem girando. Vrrrrrrr! …Não saiu nenhum item. Ainda.",
+   "Minha professora disse que eu falo pelos cotovelos. Meus cotovelos não falam nada!",
+   "Quem chegar por último na fonte é um caldeirão furado!",
+   "Se eu fechar um olho, seu Místico cabe na minha mão!",
+   "Achei um ovo! Era uma pedra. Mas era uma pedra em forma de ovo!"
+  ],
+  "guarda": [
+   "Se o time todo cair, você volta para um lugar seguro. O orgulho demora mais um pouco.",
+   "Fico de pé oito horas por dia. Hoje à noite vou sentar com muita vontade.",
+   "Pela lei, você pode passar. Pela curiosidade, me conte aonde vai.",
+   "Uma noite dessas uma fenda se abriu bem ali. O barulho parece pano rasgando.",
+   "Meu Místico faz a ronda comigo. Ele fareja, eu carrego o lanche."
+  ],
+  "comerciante": [
+   "Pagou em Aço Negro, levou na hora. Fiado só para quem tem mais de cem anos e vem com os pais.",
+   "Leve selos melhores para os bichos raros. Chorar depois não tem na minha tabela.",
+   "Selo dourado eu vejo pouco. Quem tem não larga, e eu entendo.",
+   "Comerciante não mente. Ele arredonda a verdade.",
+   "Fruta é boa para comer e melhor ainda para acalmar Místico na hora da captura."
+  ],
+  "artesao": [
+   "Ferramenta limpa, serviço bonito. Minha mesa é outra conversa.",
+   "Errei a medida e acabei inventando uma coisa nova. Metade do ofício é isso.",
+   "Faço devagar para não fazer duas vezes. Hoje fiz três. Mas devagar.",
+   "A Oficina tem picareta melhor do que essa que você carrega. Vale a visita."
+  ],
+  "aluno": [
+   "Dormi em cima do livro para ver se a matéria entra sozinha. Entrou o desenho da capa.",
+   "A regra da biblioteca é silêncio. A regra do meu Místico é outra.",
+   "Se cair na prova o que eu estudei, vai ser a primeira vez.",
+   "Você já fez as três aulas da escola? Sem elas não tem prova do reino!",
+   "Troco minha merenda pela resposta da questão quatro. É pão com pão."
+  ],
+  "viajante": [
+   "Durmo onde anoitece e acordo onde calha. Hoje calhou bem.",
+   "Minhas botas já viram mais reinos que muito rei.",
+   "Quem viaja leve chega antes. Quem viaja com lanche chega melhor.",
+   "Aprendi a dizer obrigado de sete jeitos, um por reino. Em todos eles se sorri.",
+   "O segredo de não se perder é não ter pressa de se achar."
+  ],
+  "anfitriao": [
+   "Entre, entre! Só não repare na bagunça. Ela mora aqui há mais tempo do que eu.",
+   "Visita! Que alegria! Sente onde o gato deixar.",
+   "Fiz bolo. Está um pouco torto, mas o gosto não sabe disso.",
+   "A casa é pequena, mas a conversa é comprida.",
+   "Esse tapete tem história. A história é que derrubaram sopa nele.",
+   "Pode olhar tudo. Se achar a minha outra meia, avise.",
+   "Quando os meus filhos eram pequenos, a sala parecia uma fenda aberta. Tenho saudade.",
+   "Você chegou bem na hora do chá. Aqui toda hora é hora do chá."
+  ]
+ },
+ "dicas": [
+  "Quando a captura aperta, jogue uma fruta antes do selo. Funciona com Místico e com gente.",
+  "Fogo vence Floresta e Neve. Perde para Água e Pedra. Decorei com uma musiquinha horrível.",
+  "Um Místico do elemento certo vale mais do que um nível a mais.",
+  "Dê uma olhada na aba Evolução de vez em quando. Pode ter alguém pronto e você nem viu.",
+  "Nas ligas com limite de PM, defesa e vida rendem mais que ataque. Parece errado, mas fiz as contas.",
+  "O Pregoeiro da praça sabe o que vai acontecer no fim de semana. Ele não guarda segredo, é o emprego dele.",
+  "Com o mapa de Lugares você acha qualquer loja. Eu moro aqui e ainda uso.",
+  "Dá para deixar o boneco minerando a noite inteira na Vigília. Eu queria uma dessas para lavar a louça.",
+  "Arbusto vazio enche de novo. É só passear e voltar mais tarde."
+ ],
+ "reacoes": [
+  {
+   "se": {
+    "contrato_aqui": true
+   },
+   "peso": 4,
+   "falas": [
+    "Procurando {alcunha}? Vi rastros em {zona}. Ande pela grama alta até ele perder a paciência.",
+    "{alcunha}! Nem fale esse nome. Roubou minha torta e fugiu para {zona}."
+   ]
+  },
+  {
+   "se": {
+    "fenda_aqui": true
+   },
+   "peso": 3,
+   "falas": [
+    "O céu rachou aqui perto! Tem uma fenda aberta neste reino. Olhe o Santuário das Fendas antes de entrar.",
+    "Ouviu esse barulho de pano rasgando? É uma fenda. Eu é que não chego perto."
+   ]
+  },
+  {
+   "se": {
+    "ferido": true
+   },
+   "peso": 4,
+   "falas": [
+    "Seu time está machucado! Passe no Santuário de Cura. É de graça e ninguém faz perguntas.",
+    "Ei, tem Místico seu que mal para em pé. Cure o coitado antes de sair da cidade."
+   ]
+  },
+  {
+   "se": {
+    "sem_selo": true
+   },
+   "peso": 4,
+   "falas": [
+    "Você está sem nenhum selo! Vai capturar Místico como, pedindo com jeitinho? Gire os totens ou passe no Mercado."
+   ]
+  },
+  {
+   "se": {
+    "ovo_quase": true
+   },
+   "peso": 3,
+   "falas": [
+    "Seu ovo está mexendo! Dê mais uma volta pela cidade que ele choca.",
+    "Ouvi um toc-toc vindo da sua mochila. Ou é o ovo, ou é a hora de ir embora."
+   ]
+  },
+  {
+   "se": {
+    "ovo": true
+   },
+   "peso": 1,
+   "falas": [
+    "Tem ovo na incubadora? Então ande! Ovo gosta de estrada, não de sofá.",
+    "Minha tia chocou um ovo sentada nele. Não recomendo. Caminhar é melhor."
+   ]
+  },
+  {
+   "se": {
+    "comp": true
+   },
+   "peso": 1,
+   "falas": [
+    "Que beleza de {especie}! Posso fazer carinho? …Me olhou feio. Fica para a próxima.",
+    "{comp} anda igualzinho a você. Já reparou?",
+    "O seu {especie} cheirou a minha mão e sorriu. Místico sorri, sim. Eu vi.",
+    "Dá para ver que {comp} confia em você. Isso não se compra no Mercado."
+   ]
+  },
+  {
+   "se": {
+    "comp": true,
+    "papeis": [
+     "crianca"
+    ]
+   },
+   "peso": 1,
+   "falas": [
+    "{comp}! {comp}! Olhou para mim! Sabe o próprio nome!",
+    "Troco o meu irmão por {comp}. O meu irmão come pouco."
+   ]
+  },
+  {
+   "se": {
+    "comp_cintilante": true
+   },
+   "peso": 3,
+   "falas": [
+    "Espere. {especie} assim, brilhando? É Cintilante! Minha avó não era louca!",
+    "Nunca vi {especie} dessa cor. Tem gente que pararia a cidade para olhar."
+   ]
+  },
+  {
+   "se": {
+    "comp_elem": "fogo"
+   },
+   "peso": 1,
+   "falas": [
+    "Com um Místico de Fogo do lado você não precisa de casaco. Chega mais perto, está frio aqui."
+   ]
+  },
+  {
+   "se": {
+    "comp_elem": "agua"
+   },
+   "peso": 1,
+   "falas": [
+    "Seu Místico deixou pegadas molhadas pela praça toda. Achei simpático. O varredor, nem tanto."
+   ]
+  },
+  {
+   "se": {
+    "comp_elem": "floresta"
+   },
+   "peso": 1,
+   "falas": [
+    "Nasceu uma florzinha onde o seu Místico pisou. Vou regar."
+   ]
+  },
+  {
+   "se": {
+    "comp_elem": "neve"
+   },
+   "peso": 1,
+   "falas": [
+    "Seu Místico deu bom-dia e a minha sopa congelou. Mas foi um bom-dia educado."
+   ]
+  },
+  {
+   "se": {
+    "comp_elem": "pantano"
+   },
+   "peso": 1,
+   "falas": [
+    "Seu Místico tem cheiro de chuva na terra. Eu gosto. Diga a ele que eu gosto."
+   ]
+  },
+  {
+   "se": {
+    "comp_elem": "vento"
+   },
+   "peso": 1,
+   "falas": [
+    "Quando o seu Místico passa, todas as janelas abrem. Bom para arejar."
+   ]
+  },
+  {
+   "se": {
+    "comp_elem": "pedra"
+   },
+   "peso": 1,
+   "falas": [
+    "Seu Místico sentou no banco da praça. Era um bom banco."
+   ]
+  },
+  {
+   "se": {
+    "comp_elem": "eletrico"
+   },
+   "peso": 1,
+   "falas": [
+    "Cheguei perto do seu Místico e o meu cabelo ficou em pé. Ainda está."
+   ]
+  },
+  {
+   "se": {
+    "comp_elem": "metal"
+   },
+   "peso": 1,
+   "falas": [
+    "Seu Místico faz tique-taque! Ajustei o relógio da sala por ele."
+   ]
+  },
+  {
+   "se": {
+    "noite": true
+   },
+   "peso": 1,
+   "falas": [
+    "Tarde para andar por aí, hein? A lua faz companhia, mas não segura a sua mão.",
+    "De noite os totens parecem mais bonitos. Ou sou eu que estou com sono.",
+    "Não consigo dormir. Contei Místicos e um deles respondeu."
+   ]
+  },
+  {
+   "se": {
+    "noite": true,
+    "papeis": [
+     "crianca"
+    ]
+   },
+   "peso": 1,
+   "falas": [
+    "Era para eu estar na cama. Você não me viu. Eu não vi você. Fechado?"
+   ]
+  },
+  {
+   "se": {
+    "manha": true
+   },
+   "peso": 1,
+   "falas": [
+    "Bom dia! O pão ainda está quente e o dia ainda não deu errado. Aproveite.",
+    "Você acorda cedo! Místico raro também. Coincidência? Acho que não."
+   ]
+  },
+  {
+   "se": {
+    "festa": true
+   },
+   "peso": 2,
+   "falas": [
+    "Já acendeu a sua estrela na árvore da praça? Todo dia tem presente!",
+    "Neve nos sete reinos! Até em Brasária! O vulcão está ofendidíssimo.",
+    "Cavei um monte de neve e achei uma Ficha da festa. Cavei o seguinte e achei uma pá. A minha.",
+    "Feliz Inverno Estrelado! Fiz biscoito. Comi biscoito. Vou fazer mais biscoito."
+   ]
+  },
+  {
+   "se": {
+    "tipo_dia": true
+   },
+   "peso": 1,
+   "falas": [
+    "Hoje é dia de {tipo}! Esses Místicos aparecem muito mais. Vá para a grama alta!",
+    "Sentiu o ar diferente? É dia de {tipo}. Quem caça hoje volta com história."
+   ]
+  },
+  {
+   "se": {
+    "evento": "cintilantes"
+   },
+   "peso": 1,
+   "falas": [
+    "São as Noites Cintilantes! Olho aberto na grama: qualquer brilho estranho pode ser o seu dia."
+   ]
+  },
+  {
+   "se": {
+    "evento": "aco",
+    "papeis": [
+     "morador",
+     "guarda",
+     "comerciante",
+     "artesao",
+     "viajante"
+    ]
+   },
+   "peso": 1,
+   "falas": [
+    "Febre do Aço! Até a minha sogra pegou uma picareta. Ela já achou mais do que eu."
+   ]
+  },
+  {
+   "se": {
+    "evento": "fendas"
+   },
+   "peso": 1,
+   "falas": [
+    "Fendas em Fúria neste fim de semana. Dormi de capacete."
+   ]
+  },
+  {
+   "se": {
+    "evento": "totens"
+   },
+   "peso": 1,
+   "falas": [
+    "Festival dos Totens! Girei tanto que a cidade ainda está rodando."
+   ]
+  },
+  {
+   "se": {
+    "evento": "torneio"
+   },
+   "peso": 1,
+   "falas": [
+    "Torneio da Escola! Ouvi os alunos treinando o grito de vitória. Só o grito, por enquanto."
+   ]
+  },
+  {
+   "se": {
+    "evento": "cacada"
+   },
+   "peso": 1,
+   "falas": [
+    "É fim de semana de Caçada Elemental! Tem aluno faltando à aula com atestado de coragem."
+   ]
+  },
+  {
+   "se": {
+    "nivel_max": 4
+   },
+   "peso": 2,
+   "falas": [
+    "Primeira vez na cidade grande? Todo mundo aqui já foi aprendiz. Alguns ainda são.",
+    "Dica de quem já errou muito: gire todo totem que encontrar. Selo nunca sobra.",
+    "Você tem cara de quem acabou de ganhar o primeiro Místico. É a melhor cara que existe."
+   ]
+  },
+  {
+   "se": {
+    "nivel_min": 20
+   },
+   "peso": 1,
+   "falas": [
+    "Olha só essa capa! Você já não tem cara de aprendiz. Tem cara de quem ensina.",
+    "Ouvi seu nome no Mercado. Falaram bem! Quase todos."
+   ]
+  },
+  {
+   "se": {
+    "nivel_min": 40,
+    "papeis": [
+     "morador",
+     "guarda",
+     "comerciante",
+     "artesao",
+     "viajante"
+    ]
+   },
+   "peso": 1,
+   "falas": [
+    "Minha filha fez um desenho seu. Você tem três metros e solta raio pelo chapéu.",
+    "Quando você passa, os guardas endireitam as costas. Reparou?"
+   ]
+  },
+  {
+   "se": {
+    "insignia_aqui": true,
+    "papeis": [
+     "morador",
+     "guarda",
+     "comerciante",
+     "artesao",
+     "viajante"
+    ]
+   },
+   "peso": 1,
+   "falas": [
+    "Você tem a Insígnia de {cidade}! Aqui você não paga o cafezinho. Bom, paga, mas com respeito.",
+    "Eu vi a sua prova! Quer dizer, ouvi. Quer dizer, me contaram. Parabéns!"
+   ]
+  },
+  {
+   "se": {
+    "sem_insignia_aqui": true,
+    "nivel_min": 8,
+    "papeis": [
+     "morador",
+     "guarda",
+     "comerciante",
+     "artesao",
+     "viajante"
+    ]
+   },
+   "peso": 1,
+   "falas": [
+    "Ainda não fez a prova do reino? São três aulas na escola e depois o gabinete. Vai lá, eu torço."
+   ]
+  },
+  {
+   "se": {
+    "liga_aqui": true,
+    "papeis": [
+     "morador",
+     "guarda",
+     "comerciante",
+     "artesao",
+     "viajante"
+    ]
+   },
+   "peso": 2,
+   "falas": [
+    "Cinco duelos seguidos sem curar! A Liga de {cidade} ainda fala de você. O Mestre finge que não.",
+    "Meu filho quer ser campeão da Liga por sua causa. Valeu. Eu acho."
+   ]
+  },
+  {
+   "se": {
+    "sequencia": 5
+   },
+   "peso": 2,
+   "falas": [
+    "{seq} vitórias seguidas! Não pare para conversar comigo, vá, vá!",
+    "Dizem que você não perde há um bom tempo. Bata na madeira. Ali tem uma árvore."
+   ]
+  },
+  {
+   "se": {
+    "lendaria": true
+   },
+   "peso": 2,
+   "falas": [
+    "É verdade que você capturou uma lendária? Como ela é de perto? Ela… ronca?",
+    "Meu avô passou a vida procurando uma lendária. Você achou. Vou contar a ele hoje à noite, olhando para o céu."
+   ]
+  },
+  {
+   "se": {
+    "cintilante": true
+   },
+   "peso": 1,
+   "falas": [
+    "Soube que você tem um Cintilante. Posso ver? De longe? De muito longe?"
+   ]
+  },
+  {
+   "se": {
+    "posto_min": 1,
+    "papeis": [
+     "morador",
+     "guarda",
+     "comerciante",
+     "artesao",
+     "viajante"
+    ]
+   },
+   "peso": 1,
+   "falas": [
+    "{posto} da Guilda! Minha rua dorme melhor quando você está por perto.",
+    "Vi seu nome no mural da Guilda. Escreveram certo e tudo."
+   ]
+  },
+  {
+   "se": {
+    "final": true
+   },
+   "peso": 2,
+   "falas": [
+    "Você venceu o Ozne. O OZNE. E está aqui falando comigo. Desculpe, preciso sentar.",
+    "Desde aquele dia na torre, o céu parece mais alto. Valeu mesmo, viu?"
+   ]
+  },
+  {
+   "se": {
+    "aprendiz": true
+   },
+   "peso": 1,
+   "falas": [
+    "Você já tem aprendiz! Ontem era você correndo atrás de mestre. O tempo passa bonito."
+   ]
+  },
+  {
+   "se": {
+    "casa_min": 3,
+    "papeis": [
+     "morador",
+     "guarda",
+     "comerciante",
+     "artesao",
+     "viajante"
+    ]
+   },
+   "peso": 1,
+   "falas": [
+    "Vi a sua casa nova! Se precisar de alguém para testar o sofá, tenho experiência."
+   ]
+  },
+  {
+   "se": {
+    "capturas_min": 50,
+    "papeis": [
+     "morador",
+     "guarda",
+     "comerciante",
+     "artesao",
+     "viajante"
+    ]
+   },
+   "peso": 1,
+   "falas": [
+    "Mais de cinquenta Místicos! Como você lembra o nome de todos? Eu confundo os meus três filhos."
+   ]
+  },
+  {
+   "se": {
+    "titulo": true
+   },
+   "peso": 1,
+   "falas": [
+    "{titulo}! É assim que devo chamar você agora? Combina."
+   ]
+  },
+  {
+   "se": {
+    "procurado_feito": true,
+    "papeis": [
+     "guarda",
+     "comerciante",
+     "morador"
+    ]
+   },
+   "peso": 1,
+   "falas": [
+    "Já são {contratos} Procurados que você mandou sossegar. A cidade tranca menos a porta agora."
+   ]
+  },
+  {
+   "se": {
+    "ferido": true,
+    "papeis": [
+     "crianca"
+    ]
+   },
+   "peso": 4,
+   "falas": [
+    "Seu Místico está com dodói! Leva no Santuário! Lá eles dão carinho de graça!"
+   ]
+  },
+  {
+   "se": {
+    "festa": true,
+    "papeis": [
+     "crianca"
+    ]
+   },
+   "peso": 2,
+   "falas": [
+    "Tem presente na árvore da praça! Todo dia! Eu já contei quantos dias faltam. Muitos!",
+    "Fiz um anjo na neve. Depois fiz um Místico na neve. Depois fiquei sem neve."
+   ]
+  },
+  {
+   "se": {
+    "comp_cintilante": true,
+    "papeis": [
+     "crianca"
+    ]
+   },
+   "peso": 3,
+   "falas": [
+    "SEU MÍSTICO BRILHA! ELE BRILHA! MÃE! MÃÃÃE!"
+   ]
+  },
+  {
+   "se": {
+    "lendaria": true,
+    "papeis": [
+     "crianca"
+    ]
+   },
+   "peso": 2,
+   "falas": [
+    "Você tem uma LENDÁRIA? De verdade verdadeira? Jura de mindinho?"
+   ]
+  },
+  {
+   "se": {
+    "final": true,
+    "papeis": [
+     "crianca"
+    ]
+   },
+   "peso": 2,
+   "falas": [
+    "Quando a gente brinca de mago, todo mundo quer ser você. Eu fui você ontem! Foi legal!"
+   ]
+  },
+  {
+   "se": {
+    "nivel_min": 20,
+    "papeis": [
+     "crianca"
+    ]
+   },
+   "peso": 1,
+   "falas": [
+    "Você é famoso? Minha mãe disse que sim. Você conhece outra pessoa famosa?"
+   ]
+  },
+  {
+   "se": {
+    "ovo": true,
+    "papeis": [
+     "crianca"
+    ]
+   },
+   "peso": 1,
+   "falas": [
+    "Tem um ovo aí? Posso ouvir? …Ele disse oi!"
+   ]
+  },
+  {
+   "se": {
+    "tipo_dia": true,
+    "papeis": [
+     "crianca"
+    ]
+   },
+   "peso": 1,
+   "falas": [
+    "Hoje é dia de {tipo}! A professora contou! Eu nem estava prestando atenção e aprendi!"
+   ]
+  },
+  {
+   "se": {
+    "final": true,
+    "quem": [
+     "Darian"
+    ]
+   },
+   "peso": 3,
+   "falas": [
+    "{surpreso}Você venceu o Ozne. Eu… eu nem teria subido a torre. Não ria. Estou elogiando."
+   ]
+  },
+  {
+   "se": {
+    "nivel_min": 20,
+    "quem": [
+     "Darian"
+    ]
+   },
+   "peso": 2,
+   "falas": [
+    "{irritado}Nível {nivel}? Está de brincadeira. Amanhã eu acordo às quatro. Às três!"
+   ]
+  },
+  {
+   "se": {
+    "sequencia": 5,
+    "quem": [
+     "Darian"
+    ]
+   },
+   "peso": 2,
+   "falas": [
+    "{serio}{seq} vitórias seguidas. Contei. Não porque eu me importe. Eu só gosto de números."
+   ]
+  },
+  {
+   "se": {
+    "comp": true,
+    "quem": [
+     "Darian"
+    ]
+   },
+   "peso": 2,
+   "falas": [
+    "{arrogante}{comp}, é esse o nome? Hum. Tem postura. Pena o mago. …Brincadeira. Um pouco."
+   ]
+  },
+  {
+   "se": {
+    "comp": true,
+    "quem": [
+     "Lina"
+    ]
+   },
+   "peso": 2,
+   "falas": [
+    "{feliz}{COMP}! Que saudade! Oi para você também. Mas principalmente: {COMP}!"
+   ]
+  },
+  {
+   "se": {
+    "final": true,
+    "quem": [
+     "Lina"
+    ]
+   },
+   "peso": 3,
+   "falas": [
+    "{feliz}A gente conseguiu! Quer dizer, você conseguiu! Mas eu torci TANTO que estou rouca até hoje!"
+   ]
+  },
+  {
+   "se": {
+    "festa": true,
+    "quem": [
+     "Lina"
+    ]
+   },
+   "peso": 2,
+   "falas": [
+    "{feliz}Fiz cachecol para a turma toda! O do Darian ficou rosa. Ele está usando. Não comente!"
+   ]
+  },
+  {
+   "se": {
+    "ovo": true,
+    "quem": [
+     "Lina"
+    ]
+   },
+   "peso": 2,
+   "falas": [
+    "{feliz}Você tem um OVO? Já escolheu o nome? Posso escolher? Já escolhi: Bolota!"
+   ]
+  },
+  {
+   "se": {
+    "tipo_dia": true,
+    "quem": [
+     "Tobi"
+    ]
+   },
+   "peso": 2,
+   "falas": [
+    "{pensativo}H-hoje é dia de {tipo}. Fiz um gráfico. Fiz três, na verdade. Um é só para ficar bonito."
+   ]
+  },
+  {
+   "se": {
+    "lendaria": true,
+    "quem": [
+     "Tobi"
+    ]
+   },
+   "peso": 2,
+   "falas": [
+    "{surpreso}V-você viu uma lendária de perto?! Quantas patas? Cheirava a quê? Desculpe, trouxe um questionário."
+   ]
+  },
+  {
+   "se": {
+    "final": true,
+    "quem": [
+     "Tobi"
+    ]
+   },
+   "peso": 3,
+   "falas": [
+    "{feliz}Encontrei a página que faltava na biblioteca. Falava de você. Q-quer dizer, de alguém como você."
+   ]
+  },
+  {
+   "se": {
+    "ferido": true,
+    "quem": [
+     "Tobi"
+    ]
+   },
+   "peso": 4,
+   "falas": [
+    "{preocupada}Seu t-time está machucado! O Santuário cura de graça. Eu vou junto se você tiver medo. Eu tenho."
+   ]
+  },
+  {
+   "se": {
+    "final": true,
+    "quem": [
+     "Diretora Ilvara"
+    ]
+   },
+   "peso": 3,
+   "falas": [
+    "{orgulhoso}Eu devia ter desconfiado de Ozne antes. Você fez o que nós, adultos, não tivemos coragem de fazer."
+   ]
+  },
+  {
+   "se": {
+    "nivel_min": 20,
+    "quem": [
+     "Diretora Ilvara"
+    ]
+   },
+   "peso": 2,
+   "falas": [
+    "{aprovacao}Os professores brigam na sala de reunião para dizer que você foi aluno deles. Eu deixo. É divertido."
+   ]
+  },
+  {
+   "se": {
+    "insignia_aqui": true,
+    "quem": [
+     "Prof. Brann",
+     "Profa. Maré",
+     "Prof. Silvo",
+     "Profa. Hela",
+     "Prof. Lodo",
+     "Profa. Brisa",
+     "Prof. Dorn"
+    ]
+   },
+   "peso": 2,
+   "falas": [
+    "{orgulhoso}Você passou na minha prova. Eu conto essa história para as turmas novas. Exagero um pouco.",
+    "{feliz}Insígnia merecida. Agora é a sua vez de ensinar alguém."
+   ]
+  },
+  {
+   "se": {
+    "sem_insignia_aqui": true,
+    "quem": [
+     "Prof. Brann",
+     "Profa. Maré",
+     "Prof. Silvo",
+     "Profa. Hela",
+     "Prof. Lodo",
+     "Profa. Brisa",
+     "Prof. Dorn"
+    ]
+   },
+   "peso": 2,
+   "falas": [
+    "{explicando}Faltou a prova do reino. Três aulas, depois o meu gabinete. Venha com o time descansado."
+   ]
+  },
+  {
+   "se": {
+    "ferido": true,
+    "quem": [
+     "Prof. Brann",
+     "Profa. Maré",
+     "Prof. Silvo",
+     "Profa. Hela",
+     "Prof. Lodo",
+     "Profa. Brisa",
+     "Prof. Dorn"
+    ]
+   },
+   "peso": 4,
+   "falas": [
+    "{preocupada}Seu time está machucado. Lição número zero: cure primeiro, converse depois. Santuário, já."
+   ]
+  },
+  {
+   "se": {
+    "fenda_aqui": true,
+    "quem": [
+     "Guardiã do Portão"
+    ]
+   },
+   "peso": 3,
+   "falas": [
+    "Tem uma fenda aberta neste reino. O portão treme quando isso acontece. Tome cuidado lá fora."
+   ]
+  },
+  {
+   "se": {
+    "nivel_min": 20,
+    "quem": [
+     "Guardiã do Portão"
+    ]
+   },
+   "peso": 2,
+   "falas": [
+    "O arco se acende sozinho quando você chega perto. Faz tempo que ele não gosta de ninguém assim."
+   ]
+  }
+ ],
+ "baloes": {
+  "morador": [
+   "Que dia!",
+   "Onde deixei a chave?",
+   "Hum, cheiro de pão…",
+   "Bom te ver!",
+   "Ai, meu joelho.",
+   "Será que chove?"
+  ],
+  "crianca": [
+   "Pega-pega!",
+   "Vrrrrum!",
+   "Olha, olha, olha!",
+   "Não pisei na linha!",
+   "Um Místico!",
+   "Tô com fome!"
+  ],
+  "guarda": [
+   "Tudo em ordem.",
+   "Circulando!",
+   "Hum. Nada suspeito.",
+   "Faltam seis horas…",
+   "De olho aberto."
+  ],
+  "comerciante": [
+   "Olha a promoção!",
+   "Fresquinho, hoje!",
+   "Preço de amigo!",
+   "Quem dá mais?",
+   "Só hoje! E amanhã."
+  ],
+  "artesao": [
+   "Quase pronto…",
+   "Um, dois e… já!",
+   "Bom trabalho.",
+   "Cadê meu martelo?",
+   "Mais uma e paro."
+  ],
+  "aluno": [
+   "A prova é HOJE?",
+   "Fogo vence… vence…",
+   "Só mais um capítulo.",
+   "Esqueci o caderno!",
+   "Cola não, revisão."
+  ],
+  "viajante": [
+   "Que lugar bonito!",
+   "Norte é para lá?",
+   "Mais um reino!",
+   "Preciso de um banco."
+  ],
+  "noite": [
+   "Que lua!",
+   "Boa noite!",
+   "*bocejo*",
+   "Shhh, tem gente dormindo."
+  ],
+  "festa": [
+   "Feliz Inverno!",
+   "Neve! Neve!",
+   "Já abriu o presente?",
+   "Que árvore linda!",
+   "Brrr!"
+  ],
+  "comp": [
+   "Que Místico lindo!",
+   "Ele morde?",
+   "Oi, {comp}!",
+   "Fofo demais!"
+  ],
+  "famoso": [
+   "Olha quem chegou!",
+   "Eu conheço esse rosto!",
+   "Me dá um autógrafo?",
+   "{nome}! Aqui!"
+  ],
+  "fogo": [
+   "Que calor!",
+   "A forja canta hoje.",
+   "Olha a brasa!"
+  ],
+  "agua": [
+   "Maré boa!",
+   "Cuidado, ponte molhada!",
+   "Que brisa salgada."
+  ],
+  "floresta": [
+   "Ouviu o passarinho?",
+   "Shhh, as árvores.",
+   "Cheiro de pinho!"
+  ],
+  "neve": [
+   "Brrrr!",
+   "Chá, preciso de chá.",
+   "Cuidado, escorrega!"
+  ],
+  "pantano": [
+   "Quem está aí?",
+   "Croac?",
+   "Que névoa!"
+  ],
+  "vento": [
+   "Meu chapéu!",
+   "Segura firme!",
+   "Uuuuh, que vento!"
+  ],
+  "pedra": [
+   "Eco! Eco…",
+   "Mais degraus…",
+   "Ouviu o martelo?"
+  ]
+ }
+}
