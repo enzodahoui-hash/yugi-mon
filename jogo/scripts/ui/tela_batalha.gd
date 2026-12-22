@@ -600,7 +600,8 @@ func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
 	if jogador:
 		for m in t:
 			m.bonus_esp = Espiritos.bonus_criatura(jogador, m)
-		batalha.bonus_captura = Espiritos.bonus(jogador, "captura")
+		batalha.bonus_captura = Captura.bonus_do_mago(jogador)
+		Atributos.aplicar_batalha(jogador, batalha)
 		batalha.talentos_jog = Talentos.efeitos_batalha(jogador)
 	if guiada:
 		batalha.guiada = true
@@ -1397,9 +1398,10 @@ func _atualizar() -> void:
 
 	for c in mana_orbes.get_children():
 		c.queue_free()
+	var lado_orbe := minf(13.0, (127.0 - 3.0 * (batalha.mana_max - 1)) / batalha.mana_max)  # com Arcano, mais orbes no mesmo espaço
 	for i in batalha.mana_max:
 		var o := Panel.new()
-		o.custom_minimum_size = Vector2(13, 13)
+		o.custom_minimum_size = Vector2(lado_orbe, lado_orbe)
 		o.add_theme_stylebox_override("panel", Tema.caixa(Tema.MANA if i < batalha.mana else Color(1, 1, 1, 0.1), 7, Color(1, 1, 1, 0.3), 1, 0))
 		mana_orbes.add_child(o)
 
@@ -1747,6 +1749,7 @@ func _tentar(sid: String) -> void:
 	if jogador and batalha.fruta_captura != "":
 		if jogador.inventario.remover(batalha.fruta_captura):
 			fruta_usada = batalha.fruta_captura
+			jogador.diario["frutas_usadas"] = int(jogador.diario.get("frutas_usadas", 0)) + 1
 			_adicionar_log("Você ofereceu %s." % String(Dados.itens.get(fruta_usada, {}).get("nome", fruta_usada)), "sistema")
 		else:
 			batalha.fruta_captura = ""

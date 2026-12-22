@@ -28,5 +28,20 @@
   "completo": [["bau_espiritual", 1]],
   "completo_sem_bau": [["doce_universal", 1], ["selo_ouro", 1]]
  },
- "primeira_vitoria": {"mult": 2.0}
+ "primeira_vitoria": {"mult": 2.0},
+ "_sequencia_vitorias": "Cada vitória seguida soma 'por_vitoria' em Pó, Aço e XP das próximas, até 'teto'. Derrota zera. Os marcos dão prêmio na hora; depois do último, repete a cada 'repete.cada'.",
+ "sequencia_vitorias": {
+  "por_vitoria": 0.02,
+  "teto": 0.5,
+  "marcos": [
+   {"vitorias": 5, "itens": [["selo_prata", 2]]},
+   {"vitorias": 10, "itens": [["selo_ouro", 1], ["po_arcano", 200]]},
+   {"vitorias": 15, "itens": [["essencia", 3]]},
+   {"vitorias": 20, "itens": [["doce_universal", 1]]},
+   {"vitorias": 30, "itens": [["bau_espiritual", 1]]},
+   {"vitorias": 50, "itens": [["bau_espiritual_dourado", 1]]}
+  ],
+  "repete": {"cada": 25, "itens": [["bau_espiritual", 1]]},
+  "sem_bau": [["selo_ouro", 2]]
+ }
 }

@@ -670,6 +670,9 @@ func _montar() -> void:
 	p.add_child(v)
 	hud_info = Tema.label("", 18, Tema.TEXTO, true)
 	v.add_child(hud_info)
+	hud_titulo = Tema.label("", 14, Tema.OURO)  # título escolhido na Ficha do Mago
+	hud_titulo.visible = false
+	v.add_child(hud_titulo)
 	hud_xp = ProgressBar.new()
 	hud_xp.custom_minimum_size = Vector2(0, 8)
 	hud_xp.show_percentage = false
@@ -682,6 +685,21 @@ func _montar() -> void:
 	hud_efeitos = HBoxContainer.new()
 	hud_efeitos.add_theme_constant_override("separation", 10)
 	v.add_child(hud_efeitos)
+
+	# sequência de vitórias: chama com o número e o bônus da próxima vitória
+	hud_seq = PanelContainer.new()
+	hud_seq.add_theme_stylebox_override("panel", Tema.caixa(Color("#2a1630", 0.92), 14, Color("#ff9a3c"), 2, 5))
+	hud_seq.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud_seq.visible = false
+	add_child(hud_seq)
+	var hs := HBoxContainer.new()
+	hs.add_theme_constant_override("separation", 6)
+	hs.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud_seq.add_child(hs)
+	hs.add_child(Tema.icone_item("chama_sequencia", 28))
+	hud_seq_lbl = Tema.label("", 14, Color("#ffcf7a"), true)
+	hs.add_child(hud_seq_lbl)
+	_hud_painel = p
 
 	# missão atual (superior direito)
 	var pm := PanelContainer.new()
@@ -751,12 +769,22 @@ func _montar() -> void:
 		["trevo_dourado", "Coleção", "C", "Álbum das espécies e prêmios", abrir_colecao],
 		["flor_visao", "Bestiário", "K", "O que você já viu de cada espécie", abrir_bestiario],
 		["ovo_criatura" if ResourceLoader.exists("res://arte/itens/ovo_criatura.png") else "selo_ouro", "Ovos", "U", "Ovos dos totens chocando enquanto você anda", abrir_ovos]]))
-	hb.add_child(_botao_grupo("essencia_mistica", "Mago", func(): return [
+	btn_mago = _botao_grupo("essencia_mistica", "Mago", func(): return [
+		["ficha_mago", "Ficha do Mago" + ("  (%d pontos!)" % jogador.pontos_livres if jogador.pontos_livres > 0 else ""), "M", "Atributos, conquistas, títulos e números", abrir_ficha],
 		["carta_aleatoria", "Deck", "X", "Cartas que vão para a batalha", abrir_deck],
 		["po_espiritual", "Espíritos", "G", "Espíritos e relíquias equipados", abrir_espiritos],
 		["essencia_mistica", "Árvore Arcana", "H", "Talentos com Essência Mística", abrir_arvore],
 		["ramo_picaretas", "Oficina", "O", "Picaretas e desbloqueios", abrir_oficina],
-		["✦", "Trajes", "V", "Roupas do mago", abrir_trajes]]))
+		["✦", "Trajes", "V", "Roupas do mago", abrir_trajes]])
+	hb.add_child(btn_mago)
+	selo_mago = Tema.label("!", 15, Color.WHITE, true)  # pontos de atributo esperando
+	selo_mago.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	selo_mago.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	selo_mago.size = Vector2(22, 22)
+	selo_mago.position = Vector2(62, -6)
+	selo_mago.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	selo_mago.add_theme_stylebox_override("normal", Tema.caixa(Color("#e0414f"), 11, Color.WHITE, 2, 0))
+	btn_mago.add_child(selo_mago)
 	hb.add_child(_botao_grupo("⚙", "Menu", func():
 		var itens: Array = [["pergaminho", "Diário", "J", "Missões e anotações", abrir_diario],
 			["vigilia" if ResourceLoader.exists("res://arte/itens/vigilia.png") else "lanterna_mineiro", "Vigília", "N", "O mago minera ou caça sozinho (pode minimizar)", alternar_vigilia]]
@@ -870,6 +898,12 @@ func _atualizar_hud() -> void:
 	Missoes.avisos.clear()
 	var cl := jogador.classe()
 	hud_info.text = "%s  ·  %s  ·  Nv %d" % [jogador.nome, cl.get("nome", ""), jogador.nivel]
+	var tit := Conquistas.titulo(jogador)
+	hud_titulo.text = "“%s”" % tit
+	hud_titulo.visible = tit != ""
+	if selo_mago:
+		selo_mago.visible = jogador.pontos_livres > 0
+	_atualizar_sequencia()
 	hud_xp.max_value = Progressao.xp_para_nivel_mago(jogador.nivel)
 	hud_xp.value = jogador.xp
 	var inv := jogador.inventario
@@ -1092,6 +1126,7 @@ func _recompensa(icone: String, titulo: String, sub := "", cor := Tema.OURO) -> 
 
 # ---------------------------------------------------------------- subir de nível
 
+var _ate_conquistas := 0  # segundos até a próxima conferida das conquistas
 var _aco_visto := -1
 var _festa_nivel: Control
 
@@ -1260,6 +1295,13 @@ func _process(dt: float) -> void:
 		_atualizar_efeitos_hud()
 		if not bloqueado:  # depois da batalha ou da tela aberta, o prêmio aparece no mundo
 			verificar_rotina()
+			_ate_conquistas -= 1
+			if _ate_conquistas <= 0 and _t > 2.0 and _fila_recompensa < Time.get_ticks_msec() / 1000.0:  # um símbolo por vez
+				_ate_conquistas = 3
+				verificar_conquistas()
+	jogador.diario.tempo_jogo_s = float(jogador.diario.get("tempo_jogo_s", 0.0)) + dt
+	if hud_seq and hud_seq.visible:  # logo abaixo do painel do mago, que muda de altura
+		hud_seq.position = Vector2(20, _hud_painel.position.y + _hud_painel.size.y + 6)
 	for k in _giros_totem.keys():
 		_giros_totem[k] -= dt
 		if _giros_totem[k] <= 0.0:
@@ -1496,6 +1538,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				abrir_trajes()
 			KEY_G:
 				abrir_espiritos()
+			KEY_M:
+				abrir_ficha()
 			KEY_H:
 				abrir_arvore()
 			KEY_O:
@@ -1748,6 +1792,8 @@ func _aplicar_batida(p: PedraMineracao, cel: Vector2i, visual := true) -> bool:
 	jogador.inventario.aco_negro += int(r.aco)
 	jogador.diario.aco_total += int(r.aco)
 	jogador.diario.batidas_mineracao += 1
+	if String(p.tipo) == "amarela":
+		jogador.diario["batidas_amarelas"] = int(jogador.diario.get("batidas_amarelas", 0)) + 1
 	if vigilia:
 		vigilia.somar_batida(r)
 	if String(p.tipo) in ["azul", "vermelha", "amarela"]:
@@ -2234,6 +2280,8 @@ func _desafio_arena() -> void:
 	for m in b.time:
 		m.buffs.clear()
 	_curar_quem_lutou(b.time)
+	for t in Sequencia.fim_de_batalha(jogador, b, "duelo", b.estado == Batalha.Estado.VITORIA):
+		_toast(t, Tema.OURO if b.estado == Batalha.Estado.VITORIA else Tema.TEXTO_SUAVE)
 	if b.estado == Batalha.Estado.VITORIA:
 		var rec: Dictionary = modo.get("recompensas", {})
 		jogador.inventario.aco_negro += int(rec.get("aco_negro", 0))
@@ -2943,6 +2991,141 @@ func _abrir_grupo(botao: Button, itens: Array) -> void:
 	p.reset_size()
 	var alto := itens.size() * 56 + 18
 	p.position = Vector2(clampf(botao.global_position.x, 8, 1280 - 320), botao.global_position.y - alto - 6)
+
+
+# ================================================================ Ficha do Mago, conquistas e sequência
+
+var btn_mago: Button  # testes
+var selo_mago: Label
+var hud_titulo: Label
+var hud_seq: PanelContainer
+var hud_seq_lbl: Label
+var _hud_painel: PanelContainer
+var ultimas_conquistas: Array = []  # testes: ids da última entrega
+var _resumo_conquistas: Control
+
+
+func abrir_ficha(aba := "atributos") -> void:
+	if bloqueado:
+		return
+	var t := TelaFicha.new()
+	t.jogador = jogador
+	t.aba = aba if jogador.pontos_livres > 0 or aba != "atributos" else "conquistas"
+	t.mudou.connect(func():
+		_aplicar_espiritos()  # Liderança muda a vida das criaturas
+		_autosalvar()
+		_atualizar_hud())
+	_abrir_modal(t)
+
+
+func _atualizar_sequencia() -> void:
+	if hud_seq == null:
+		return
+	var n := Sequencia.atual(jogador)
+	hud_seq.visible = n >= 2
+	if n < 2:
+		return
+	var pr := Sequencia.proximo_marco(jogador)
+	hud_seq_lbl.text = "%d vitórias seguidas  ·  +%d%%  ·  prêmio em %d" % [n, roundi(Sequencia.bonus(jogador) * 100), int(pr.vitorias) - n]
+
+
+## Confere as conquistas (o mundo chama de tempos em tempos). Poucas: medalha no centro da tela, uma por vez.
+## Muitas de uma vez (save que já tinha história): um resumo só, com o total de medalhas e prêmios.
+func verificar_conquistas() -> void:
+	var bonus_antes := Conquistas.bonus(jogador)
+	var novas := Conquistas.verificar(jogador)
+	if novas.is_empty():
+		return
+	ultimas_conquistas = novas.map(func(c): return String(c.id))
+	if novas.size() > 4:
+		_mostrar_resumo_conquistas(novas, bonus_antes)
+	else:
+		for c in novas:
+			var md: Dictionary = Conquistas.medalha(String(c.id))
+			var sub := "Conquista: %s  ·  +%s" % [String(c.texto), Rotina.texto_itens(Conquistas.premio(jogador, String(c.id)))]
+			if c.has("titulo"):
+				sub += "  ·  novo título!"
+			_recompensa(String(md.icone), String(c.nome), sub, Color(String(md.cor)))
+	_autosalvar()
+	_atualizar_hud()
+
+
+func _mostrar_resumo_conquistas(novas: Array, _bonus_antes: float) -> void:
+	if is_instance_valid(_resumo_conquistas):
+		_resumo_conquistas.queue_free()
+	Som.jingle("conquista_jingle")
+	var soma := {}
+	var cont := {}
+	var n_tit := 0
+	for c in novas:
+		cont[String(c.medalha)] = int(cont.get(String(c.medalha), 0)) + 1
+		if c.has("titulo"):
+			n_tit += 1
+		for it in Conquistas.premio(jogador, String(c.id)):
+			soma[String(it[0])] = int(soma.get(String(it[0]), 0)) + int(it[1])
+	var raiz := Control.new()
+	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
+	raiz.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	raiz.z_index = 55
+	add_child(raiz)
+	_resumo_conquistas = raiz
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", Tema.caixa(Color(0.08, 0.06, 0.16, 0.97), 20, Tema.OURO, 3, 22))
+	p.position = Vector2(350, 130)
+	p.custom_minimum_size = Vector2(580, 0)
+	raiz.add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	p.add_child(v)
+	var t := Tema.label("%d conquistas de uma vez!" % novas.size(), 32, Tema.OURO, true)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(t)
+	var s := Tema.label("Tudo o que você já fez no jogo agora vale medalha, prêmio e força para as suas criaturas.", 16, Tema.TEXTO)
+	s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	s.autowrap_mode = TextServer.AUTOWRAP_WORD
+	s.custom_minimum_size = Vector2(530, 0)
+	v.add_child(s)
+	var h := HBoxContainer.new()
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_theme_constant_override("separation", 26)
+	v.add_child(h)
+	for m in Conquistas.MEDALHAS:
+		if int(cont.get(m, 0)) == 0:
+			continue
+		var inf: Dictionary = Conquistas.cfg().medalhas[m]
+		var mv := VBoxContainer.new()
+		mv.add_child(Tema.icone_item(String(inf.icone), 84))
+		var ml := Tema.label("%d× %s" % [int(cont[m]), inf.nome], 16, Color(String(inf.cor)), true)
+		ml.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		mv.add_child(ml)
+		h.add_child(mv)
+	var itens: Array = []
+	for k in soma:
+		itens.append([k, soma[k]])
+	for linha in [["Prêmios: +" + Rotina.texto_itens(itens), Tema.TEXTO],
+		["Bônus das medalhas: +%s%% de ataque, defesa e vida para todas" % TelaFicha._num(Conquistas.bonus(jogador) * 100.0), Tema.BOM],
+		["%d título%s para usar embaixo do nome" % [n_tit, "" if n_tit == 1 else "s"] if n_tit > 0 else "", Tema.OURO]]:
+		if String(linha[0]) == "":
+			continue
+		var l := Tema.label(String(linha[0]), 16, linha[1])
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD
+		l.custom_minimum_size = Vector2(530, 0)
+		v.add_child(l)
+	var bs := HBoxContainer.new()
+	bs.alignment = BoxContainer.ALIGNMENT_CENTER
+	bs.add_theme_constant_override("separation", 12)
+	v.add_child(bs)
+	var fechar := func():
+		if is_instance_valid(raiz):
+			raiz.queue_free()
+	bs.add_child(Tema.botao("Ver as conquistas", func():
+		fechar.call()
+		abrir_ficha("conquistas"), true))
+	bs.add_child(Tema.botao("Continuar", fechar))
+	p.pivot_offset = Vector2(290, 180)
+	p.scale = Vector2(0.7, 0.7)
+	create_tween().tween_property(p, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 # ================================================================ Rotina do Mago

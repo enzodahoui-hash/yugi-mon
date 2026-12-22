@@ -239,6 +239,7 @@ static func verificar(j: Jogador, t: int) -> Array:
 	for d in lista:
 		if not bool(d.feito) and progresso(j, d) >= int(d.alvo):
 			d.feito = true
+			j.diario["desafios_feitos"] = int(j.diario.get("desafios_feitos", 0)) + 1
 			var p := premio_desafio(d)
 			for it in p:
 				dar(j, String(it[0]), int(it[1]))

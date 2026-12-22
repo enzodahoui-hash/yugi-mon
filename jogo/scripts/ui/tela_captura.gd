@@ -44,6 +44,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	Som.entrar(self, "batalha_raid" if not usa_selos_do_jogador else "batalha_selvagem")
 	Som.voz_de(sessao.mistico)
+	sessao.bonus_captura = Captura.bonus_do_mago(jogador)
 	_arte = ArteCriatura.new()
 	_arte.de_mistico(sessao.mistico)
 	_arte.size = Vector2(280, 280)
@@ -224,9 +225,12 @@ func arremessar_para(ponto: Vector2, curva := false) -> void:
 	if usa_selos_do_jogador:
 		jogador.inventario.remover("selo_" + selo)
 		sessao.selo_mult = float(Dados.config_cartas.selos[selo].multiplicador)
+		sessao.selo_usado = selo
 	var f := fruta
 	if f != "" and jogador and not jogador.inventario.remover(f):
 		f = ""
+	if f != "":
+		jogador.diario["frutas_usadas"] = int(jogador.diario.get("frutas_usadas", 0)) + 1
 	fruta = ""
 	_montar_lado()
 	Som.efeito("arremesso")

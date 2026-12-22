@@ -111,6 +111,8 @@ func _ready() -> void:
 		batalha = BatalhaFinal.new(time_jogador, time_inimigo, final_supremo, modo, -1, jogador.deck if jogador else [], deck_inimigo)
 	else:
 		batalha = BatalhaEstrategica.new(time_jogador, time_inimigo, modo, -1, jogador.deck if jogador else [], deck_inimigo)
+	if jogador:
+		Atributos.aplicar_batalha(jogador, batalha)
 	batalha.nome_adversario = nome_adversario
 	batalha.nome_jogador = jogador.nome if jogador else "Você"
 	if reforco:
@@ -308,7 +310,8 @@ func _montar_topo() -> void:
 	fd.size = Vector2(1280, 56)
 	fd.color = Color(0.03, 0.02, 0.08, 0.75)
 	faixa.add_child(fd)
-	var esq := Tema.label(batalha.nome_jogador, 26, AZUL, true)
+	var tit := Conquistas.titulo(jogador) if jogador else ""
+	var esq := Tema.label(batalha.nome_jogador + (",  %s" % tit if tit != "" else ""), 26, AZUL, true)
 	esq.position = Vector2(24, 10)
 	esq.size = Vector2(500, 36)
 	esq.add_theme_constant_override("outline_size", 6)

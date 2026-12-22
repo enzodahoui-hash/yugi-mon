@@ -21,14 +21,24 @@
       {"id": "grao_mago",  "nome": "Grão-Mago",  "nivel_min": 65, "deck_max": 22, "moldura": "#9fe3ff"},
       {"id": "lenda_arcana", "nome": "Lenda Arcana", "nivel_min": 80, "deck_max": 25, "moldura": "#f2c14e"}
     ],
+    "_atributos": "Ficha do Mago: por_ponto soma por ponto; a_cada N dá +1 a cada N pontos. A regra (core/atributos.gd) e o texto da tela leem os mesmos números.",
+    "atributo_teto": 40,
+    "atributo_refazer_aco": 2000,
     "atributos": {
-      "percepcao":  {"nome": "Percepção",  "texto": "Mais encontros, encontros mais fortes e raros; vê coletas escondidas."},
-      "arcano":     {"nome": "Arcano",     "texto": "Mais mana máxima e mais mana por turno."},
-      "sabedoria":  {"nome": "Sabedoria",  "texto": "Deck maior e mais descartes por batalha."},
-      "vinculo":    {"nome": "Vínculo",    "texto": "Mais chance de captura, XP do companheiro e filhotes."},
-      "vigor":      {"nome": "Vigor",      "texto": "Minera e anda mais rápido."},
-      "fortuna":    {"nome": "Fortuna",    "texto": "Mais itens raros em mineração e coleta."},
-      "lideranca":  {"nome": "Liderança",  "texto": "Pequeno bônus de atributos para os Místicos em batalha."}
+      "percepcao": {"nome": "Percepção", "icone": "atr_percepcao", "cor": "#9fe3ff", "texto": "Encontra mais criaturas, mais raras e de nível mais alto.",
+        "efeitos": {"raras": {"por_ponto": 0.011, "texto": "criaturas raras %s%% mais frequentes"}, "visao": {"a_cada": 5, "texto": "+%d de visão no mapa"}, "nivel": {"a_cada": 10, "texto": "encontros até +%d nível"}}},
+      "arcano": {"nome": "Arcano", "icone": "atr_arcano", "cor": "#6f9bff", "texto": "Mais mana para jogar cartas em qualquer batalha.",
+        "efeitos": {"mana_max": {"a_cada": 10, "texto": "+%d de mana máxima"}, "mana_inicial": {"a_cada": 12, "texto": "+%d de mana no começo"}, "mana_turno": {"a_cada": 25, "texto": "+%d de mana por turno"}}},
+      "sabedoria": {"nome": "Sabedoria", "icone": "atr_sabedoria", "cor": "#c08cff", "texto": "Deck maior e mais trocas de carta por batalha.",
+        "efeitos": {"deck": {"a_cada": 5, "texto": "+%d no tamanho do deck"}, "descartes": {"a_cada": 15, "texto": "+%d descarte por batalha"}}},
+      "vinculo": {"nome": "Vínculo", "icone": "atr_vinculo", "cor": "#ff7fb0", "texto": "As criaturas confiam em você: captura e treino melhores.",
+        "efeitos": {"captura": {"por_ponto": 0.005, "texto": "+%s%% de chance de captura"}, "xp": {"por_ponto": 0.01, "texto": "+%s%% de XP das criaturas"}}},
+      "vigor": {"nome": "Vigor", "icone": "atr_vigor", "cor": "#ff9a3c", "texto": "Anda e minera mais rápido.",
+        "efeitos": {"velocidade": {"por_ponto": 0.01, "texto": "+%s%% de velocidade ao andar"}, "batida": {"por_ponto": 0.01, "texto": "−%s%% no tempo de cada batida"}}},
+      "fortuna": {"nome": "Fortuna", "icone": "atr_fortuna", "cor": "#6bd66b", "texto": "Mais itens raros nas pedras e nas coletas.",
+        "efeitos": {"itens": {"por_ponto": 0.02, "texto": "+%s%% de chance de item raro"}}},
+      "lideranca": {"nome": "Liderança", "icone": "atr_lideranca", "cor": "#ffcc33", "texto": "Todas as suas criaturas lutam melhor.",
+        "efeitos": {"criaturas": {"por_ponto": 0.0015, "texto": "+%s%% de ataque, defesa e vida"}}}
     }
   },
   "_recompensa_5_niveis": "K9: depois do nível 50, a cada 5 níveis de mago o jogador ganha estes itens (simbólico).",

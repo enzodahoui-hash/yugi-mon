@@ -250,9 +250,12 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 		j.diario.cintilantes_vistos[ini.especie_id] = int(j.diario.cintilantes_vistos.get(ini.especie_id, 0)) + 1
 	for m in b.time:
 		m.estatisticas.batalhas += 1
+	resumo.texto.append_array(Sequencia.fim_de_batalha(j, b, "selvagem", venceu))
 	if venceu:
 		j.diario.vitorias += 1
-		var xp := 20 + ini.nivel * 6
+		j.diario["derrotas_seguidas"] = 0
+		var mult_seq := Sequencia.mult_anterior(j)  # o bônus que esta vitória já tinha
+		var xp := roundi((20 + ini.nivel * 6) * mult_seq)
 		for m in b.time:
 			if not m.caido():
 				m.estatisticas.vitorias += 1
@@ -264,10 +267,10 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 					resumo.texto.append("%s subiu para o nível %d!" % [m.nome_exibido(), m.nivel])
 		var dobro := Rotina.usar_vitoria(j, Rotina.agora())  # primeira vitória do dia: Pó e Aço em dobro
 		var mult_v := float(Rotina.cfg().primeira_vitoria.mult) if dobro else 1.0
-		var po := roundi((60 + ini.nivel * 5) * Lar.mult(j, "po") * mult_v)  # pet de floresta/pântano em casa
+		var po := roundi((60 + ini.nivel * 5) * Lar.mult(j, "po") * mult_v * mult_seq)  # pet de floresta/pântano em casa
 		j.inventario.adicionar("po_arcano", po)
 		j.inventario.adicionar(Progressao.chave_fragmento(ini.especie_id), 1)
-		var aco := roundi((5 + ini.nivel) * Lar.mult(j, "aco") * mult_v)
+		var aco := roundi((5 + ini.nivel) * Lar.mult(j, "aco") * mult_v * mult_seq)
 		j.inventario.aco_negro += aco
 		j.diario.aco_total += aco
 		resumo.texto.append("+%d XP para o time, +%d Pó Arcano, +%d Aço Negro" % [xp, po, aco])
@@ -287,9 +290,16 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 		resumo.missoes_prontas.append_array(Missoes.registrar(j, "nivel_mago"))
 	else:
 		j.diario.derrotas += 1
+		var mesma: bool = String(j.diario.get("derrota_para", "")) == base
+		j.diario["derrotas_seguidas"] = int(j.diario.get("derrotas_seguidas", 0)) + 1 if mesma else 1
+		j.diario["derrota_para"] = base
+		if int(j.diario.derrotas_seguidas) >= 3:
+			j.diario["rival_3"] = 1
 		for m in b.time:
 			m.estatisticas.derrotas += 1
 	if b.estado == Batalha.Estado.CAPTURADO:
+		if b.selo_captura != "":
+			Captura.contar(j, ini, b.falhas_captura == 0, b.selo_captura)
 		ini.hp = ini.hp_max
 		ini.buffs.clear()
 		ini.recalcular(false)  # remove o bônus de selvagem: volta aos atributos normais da espécie

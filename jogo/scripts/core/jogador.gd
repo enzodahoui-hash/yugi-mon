@@ -25,6 +25,9 @@ var xp := 0
 var elemento_inicial := ""
 var atributos := {"percepcao": 0, "arcano": 0, "sabedoria": 0, "vinculo": 0, "vigor": 0, "fortuna": 0, "lideranca": 0}
 var pontos_livres := 0
+var recomecos_atributos := 0  # o 1º recomeço dos atributos é grátis (Atributos)
+var conquistas: Dictionary = {}  # id -> hora unix em que foi feita (Conquistas)
+var titulo_ativo := ""  # id do título em uso ("" ou "nenhum" = sem título)
 var inventario := Inventario.new()
 var estabulo: Array[Mistico] = []
 var time_ids: Array = []  # uids dos Místicos no time
@@ -118,7 +121,7 @@ const DECK_MIN := 3
 
 
 func deck_max() -> int:
-	return int(classe().get("deck_max", 10))
+	return int(classe().get("deck_max", 10)) + Atributos.deck_extra(self)
 
 
 ## Quantas cópias da carta estão fora do deck (na coleção).
@@ -396,7 +399,7 @@ func to_dict() -> Dictionary:
 		est.append(m.to_dict())
 	return {
 		"versao": VERSAO_SAVE, "nome": nome, "genero": genero, "tom_pele": tom_pele, "traje": traje, "trajes": trajes, "espiritos": espiritos, "espiritos_equipados": espiritos_equipados, "reliquias": reliquias, "talentos": talentos, "recomecos_usados": recomecos_usados, "oficina": oficina, "picareta_equipada": picareta_equipada, "nivel": nivel, "xp": xp, "elemento_inicial": elemento_inicial,
-		"atributos": atributos, "pontos_livres": pontos_livres, "inventario": inventario.to_dict(),
+		"atributos": atributos, "pontos_livres": pontos_livres, "recomecos_atributos": recomecos_atributos, "conquistas": conquistas, "titulo_ativo": titulo_ativo, "inventario": inventario.to_dict(),
 		"estabulo": est, "time_ids": time_ids, "companheiro_uid": companheiro_uid, "deck": deck,
 		"reinos_conquistados": reinos_conquistados, "missoes": missoes, "diario": diario, "mundo": mundo,
 		"aprendizes": aprendizes, "aprendizes_candidatos": aprendizes_candidatos, "emprestimo_espera": emprestimo_espera, "raid": raid,
@@ -436,6 +439,9 @@ static func from_dict(d: Dictionary) -> Jogador:
 	for k in d.atributos:
 		j.atributos[k] = int(d.atributos[k])
 	j.pontos_livres = int(d.get("pontos_livres", 0))
+	j.recomecos_atributos = int(d.get("recomecos_atributos", 0))
+	j.conquistas = (d.get("conquistas", {}) as Dictionary).duplicate()
+	j.titulo_ativo = String(d.get("titulo_ativo", ""))
 	j.inventario = Inventario.from_dict(d.inventario)
 	for md in d.estabulo:
 		j.estabulo.append(Mistico.from_dict(md))

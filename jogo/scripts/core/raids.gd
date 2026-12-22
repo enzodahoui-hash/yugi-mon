@@ -199,6 +199,7 @@ static func aplicar_resultado(j: Jogador, f: Dictionary, b: BatalhaRaid, aprendi
 	j.raid.feitas = int(j.raid.get("feitas", 0)) + 1
 	j.raid.perfeitos = int(j.raid.get("perfeitos", 0)) + b.desvios_perfeitos
 	var est := int(f.estrelas)
+	txt.append_array(Sequencia.fim_de_batalha(j, b, "raid", venceu))
 	if venceu:
 		j.raid.vencidas = int(j.raid.get("vencidas", 0)) + 1
 		# mural das lendárias no Santuário das Fendas (I4): lendárias vencidas em raid (ausente = vazio)

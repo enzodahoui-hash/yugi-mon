@@ -32,6 +32,7 @@ func executar(ac: Dictionary, c: Vector2i) -> void:
 	match String(ac.get("tipo", "")):
 		"cama":
 			m.jogador.curar_time()
+			m.jogador.diario["sonecas"] = int(m.jogador.diario.get("sonecas", 0)) + 1
 			m.salvar()
 			m._dialogo(["Você descansa um pouco. Seus Místicos recuperaram toda a energia.", "(Jogo salvo.)"])
 		"falar":
@@ -204,8 +205,10 @@ func duelo(cfg: Dictionary) -> bool:
 		x.buffs.clear()
 	m._curar_quem_lutou(b.time)  # fora das raids ninguém sai ferido
 	var venceu := b.estado == Batalha.Estado.VITORIA
+	for t in Sequencia.fim_de_batalha(m.jogador, b, "duelo", venceu):
+		m._toast(t, Tema.OURO if venceu else Tema.TEXTO_SUAVE)
 	if venceu:
-		var xp := int(cfg.get("xp_misticos", 40))
+		var xp := roundi(int(cfg.get("xp_misticos", 40)) * Sequencia.mult_anterior(m.jogador))
 		for x in time_vivo:
 			Colecao.dar_xp_mistico(m.jogador, x, xp)
 	if cfg.get("curar", true):

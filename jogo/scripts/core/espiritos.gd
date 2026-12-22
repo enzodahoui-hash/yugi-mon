@@ -241,7 +241,7 @@ static func bonus_criatura(j: Jogador, m: Mistico) -> Dictionary:
 			if t in tipos:
 				melhor = maxf(melhor, float(rb.tipos[t]))
 		r.atk += melhor
-	var bp := bonus_poder(j)
+	var bp := bonus_poder(j) + Conquistas.bonus(j) + Atributos.bonus_criaturas(j)  # medalhas e Liderança
 	for k in r:
 		r[k] = minf(float(r[k]) + bp, float(cfg().tetos[k]))
 	return r

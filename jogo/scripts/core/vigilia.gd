@@ -79,6 +79,7 @@ static func tem_selo(j: Jogador) -> bool:
 ## Retorna {resultado, selos, textos}. Sem selo nenhum: ele foge sem gastar nada.
 static func tentar_captura(j: Jogador, m: Mistico, local: String, rng: RandomNumberGenerator) -> Dictionary:
 	var s := Captura.new(m, int(Dados.config_cartas.captura_max_tentativas), 1.0, rng.randi() & 0x7fffffff)
+	s.bonus_captura = Captura.bonus_do_mago(j)
 	var gastos := 0
 	while not s.acabou():
 		var selo := Colecao._selo_para_expedicao(j)

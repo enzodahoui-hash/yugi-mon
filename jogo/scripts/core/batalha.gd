@@ -38,6 +38,7 @@ var carta_usada_no_turno := false
 var descartes := 2
 var aprisionado := false
 var falhas_captura := 0
+var selo_captura := ""  # selo da captura clássica ("" se foi no arremesso)
 var bonus_captura := 0.0  # Espíritos: soma na chance de captura (fração)
 var talentos_jog: Dictionary = {}  # Árvore Arcana do jogador: dano_<tipo>, afinidade, pele_elemental, mestre_elementos, ultimo_folego
 var _ultimo_folego_usado := false
@@ -1096,6 +1097,7 @@ func chance_captura(selo_id: String) -> float:
 func tentar_captura(selo_id: String) -> String:
 	if estado != Estado.CAPTURA:
 		return ""
+	selo_captura = selo_id
 	var selo: Dictionary = Dados.config_cartas.selos[selo_id]
 	if rng.randf() < chance_captura(selo_id):
 		_emitir("O %s brilhou… %s foi capturado!" % [selo.nome, inimigo.nome], "sistema")

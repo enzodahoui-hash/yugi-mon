@@ -177,6 +177,7 @@ func acao_movel(ac: Dictionary, c: Vector2i) -> void:
 	match String(d.get("acao", "")):
 		"cama":
 			j.curar_time()
+			j.diario["sonecas"] = int(j.diario.get("sonecas", 0)) + 1
 			m.salvar()
 			m._dialogo(["Você dorme profundamente. Seus Místicos recuperaram toda a energia.", "(Jogo salvo.)"])
 		"bau":

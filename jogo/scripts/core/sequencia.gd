@@ -1,0 +1,108 @@
+class_name Sequencia
+extends RefCounted
+## Sequência de vitórias: cada batalha vencida seguida aumenta o prêmio das próximas (Pó, Aço e XP).
+## Uma derrota apaga a chama. Sair correndo e raids perdidas não apagam (raid é desafio, não rotina).
+## Também é aqui que as batalhas contam para as conquistas (duelos, vitórias perfeitas, supremos...).
+## Save: Jogador.diario (seq_vitorias, seq_recorde e os contadores abaixo). Números em rotina.json.
+
+
+static func cfg() -> Dictionary:
+	return Rotina.cfg().sequencia_vitorias
+
+
+static func atual(j: Jogador) -> int:
+	return int(j.diario.get("seq_vitorias", 0))
+
+
+static func recorde(j: Jogador) -> int:
+	return int(j.diario.get("seq_recorde", 0))
+
+
+## Bônus da próxima vitória (0.0 a teto). A primeira vitória da chama ainda não dá nada.
+static func bonus(j: Jogador) -> float:
+	return minf(float(cfg().teto), atual(j) * float(cfg().por_vitoria))
+
+
+static func mult(j: Jogador) -> float:
+	return 1.0 + bonus(j)
+
+
+## O bônus que valia para a vitória que acabou de ser somada (uma a menos).
+static func mult_anterior(j: Jogador) -> float:
+	return 1.0 + minf(float(cfg().teto), maxi(0, atual(j) - 1) * float(cfg().por_vitoria))
+
+
+## Próximo marco com prêmio: {vitorias, itens}. Depois do último da lista, repete a cada `repete`.
+static func proximo_marco(j: Jogador) -> Dictionary:
+	for m in cfg().marcos:
+		if int(m.vitorias) > atual(j):
+			return {"vitorias": int(m.vitorias), "itens": m.itens}
+	var r: Dictionary = cfg().repete
+	return {"vitorias": (atual(j) / int(r.cada) + 1) * int(r.cada), "itens": r.itens}
+
+
+static func _itens_do_marco(n: int) -> Array:
+	for m in cfg().marcos:
+		if int(m.vitorias) == n:
+			return m.itens
+	var ultimo := int(cfg().marcos[-1].vitorias)
+	var r: Dictionary = cfg().repete
+	return r.itens if n > ultimo and n % int(r.cada) == 0 else []
+
+
+static func _mais(j: Jogador, chave: String, n := 1) -> void:
+	j.diario[chave] = int(j.diario.get(chave, 0)) + n
+
+
+## Soma uma vitória. Retorna os textos (o prêmio do marco também vira símbolo na tela).
+static func vencer(j: Jogador) -> Array:
+	var txt: Array = []
+	_mais(j, "seq_vitorias")
+	var n := atual(j)
+	j.diario["seq_recorde"] = maxi(recorde(j), n)
+	var itens := _itens_do_marco(n)
+	if not itens.is_empty():
+		itens = itens.filter(func(it): return not String(it[0]).begins_with("bau_espiritual") or Rotina.tem_bau(j))
+		if itens.is_empty():
+			itens = cfg().sem_bau
+		for it in itens:
+			Rotina.dar(j, String(it[0]), int(it[1]))
+		txt.append("%d vitórias seguidas! +%s" % [n, Rotina.texto_itens(itens)])
+		j.avisos.append({"recompensa": ["chama_sequencia", "%d vitórias seguidas!" % n, "+" + Rotina.texto_itens(itens), "#ff9a3c"]})
+	elif n >= 2:
+		txt.append("Sequência: %d vitórias (próxima com +%d%% nos prêmios)" % [n, roundi(bonus(j) * 100)])
+	return txt
+
+
+static func perder(j: Jogador) -> Array:
+	var n := atual(j)
+	j.diario["seq_vitorias"] = 0
+	return ["A sequência de %d vitórias acabou. Recorde: %d." % [n, recorde(j)]] if n >= 2 else []
+
+
+## Fim de qualquer batalha com o time do jogador. tipo: "selvagem", "duelo", "raid" ou "final".
+## Soma os contadores das conquistas e mexe na sequência. Retorna textos.
+static func fim_de_batalha(j: Jogador, b: Batalha, tipo: String, venceu: bool) -> Array:
+	if b.supremo_usado:
+		_mais(j, "supremos_usados")
+	if tipo in ["duelo", "final"]:
+		_mais(j, "duelos_vencidos" if venceu else "duelos_perdidos")
+	if not venceu:
+		return perder(j) if tipo != "raid" else []
+	if Time.get_datetime_dict_from_system().hour in [2, 3, 4]:
+		_mais(j, "vitorias_madrugada")
+	var de_pe: Array = []
+	for m in b.time:
+		if not m.caido():
+			de_pe.append(m)
+	if de_pe.size() == b.time.size() and b.time.size() >= 2:
+		_mais(j, "vitorias_perfeitas")
+	if de_pe.size() == 1 and b.time.size() >= 2 and de_pe[0].hp <= de_pe[0].hp_max * 0.1:
+		_mais(j, "vitorias_por_um_fio")
+	if b.time.size() == 3:
+		var base := {}
+		for m in b.time:
+			base[Progressao.especie_base(m.especie_id)] = true
+		if base.size() == 1:
+			_mais(j, "vitorias_time_gemeo")
+	return vencer(j)

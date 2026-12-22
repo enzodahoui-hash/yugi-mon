@@ -72,6 +72,7 @@ static func aplicar_resultado(j: Jogador, b: BatalhaFinal, time_usado: Array, rn
 	var r := {"texto": [], "grimorix": null, "primeira": false}
 	for m in b.time:
 		m.buffs.clear()
+	r.texto.append_array(Sequencia.fim_de_batalha(j, b, "final", b.estado == Batalha.Estado.VITORIA))
 	if b.estado != Batalha.Estado.VITORIA:
 		j.diario.derrotas += 1
 		return r
