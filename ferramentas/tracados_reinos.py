@@ -25,6 +25,16 @@ PAPEIS_MORADORES = {
     "vento": ["artesao", "crianca", "guarda", "viajante", "comerciante", "morador"],
     "pedra": ["artesao", "comerciante", "crianca", "guarda", "artesao", "morador"],
 }
+# quem fala em cada reino (na ordem de cfg["aldeoes"])
+SPRITES_FALANTES = {
+    "fogo": ["morador_fogo_1", "morador_fogo_3", "aluna_1", "lojista"],
+    "agua": ["morador_agua_1", "morador_agua_3", "aluno_1", "morador_agua_2"],
+    "floresta": ["morador_floresta_2", "morador_floresta_1", "aluna_1", "lojista"],
+    "neve": ["morador_neve_1", "morador_neve_2", "aluno_1", "morador_neve_4"],
+    "pantano": ["morador_pantano_2", "morador_pantano_1", "aluna_1", "lojista"],
+    "vento": ["morador_fogo_4", "morador_vento_2", "aluno_1", "morador_vento_5"],
+    "pedra": ["morador_pedra_1", "morador_pedra_5", "aluna_1", "lojista"],
+}
 NOMES_PAPEL = {"artesao": "Artesã", "crianca": "Criança", "guarda": "Guarda", "comerciante": "Comerciante",
                "morador": "Morador", "aluno": "Aluno", "viajante": "Viajante"}
 NOME_ARTESAO = {"fogo": "Ferreira", "agua": "Pescador", "floresta": "Lenhador", "neve": "Caçadora",

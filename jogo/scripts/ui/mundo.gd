@@ -26,6 +26,7 @@ const AUTOSALVAR_A_CADA := 120.0  # segundos explorando
 var _tempo_autosave := 0.0
 var aviso_salvando: Label
 var painel_minimapa: PanelContainer
+var btn_lugares: Button
 ## Os testes com janela desligam o teclado e o mouse reais (o dono pode estar usando o PC).
 var entrada_real := true
 ## Mineração: 3 golpes de picareta por batida; impacto solta faíscas, lascas e poeira.
@@ -70,6 +71,8 @@ var _minimapa_img: Image
 var _minimapa_tex: ImageTexture
 var _cores_mini := {}
 var _mini_chao: Image
+var lugares: Array[Dictionary] = []  # lugares da cidade (Lugares.da_cidade), com o ponto da faixa do nome
+var _agua_viva: Texture2D  # brilhos e espuma da água, 4 quadros numa folha 2x2 (chão pintado)
 
 # interface
 var mundo_cv: Control
@@ -407,6 +410,8 @@ func _montar_chao() -> void:
 		_chao.append(tex)
 		_mini_chao = Image.create(mapa.largura, mapa.altura, false, Image.FORMAT_RGBA8)
 		return
+	if _chao_pintado():
+		return
 	var info = JSON.parse_string(FileAccess.get_file_as_string(ARTE + "chao.json"))
 	var arq := ARTE + "chao.png"
 	if mapa.tema != "" and ResourceLoader.exists(ARTE + "chao_%s.png" % mapa.tema):
@@ -429,6 +434,27 @@ func _montar_chao() -> void:
 			# cores do minimapa: a média de cada tile do chão do próprio reino
 			_mini_chao = img.duplicate()
 			_mini_chao.resize(mapa.largura, mapa.altura, Image.INTERPOLATE_LANCZOS)
+
+
+## Chão pintado por inteiro (ferramentas/gerar_chao_pintado.py): uma imagem por mapa e, à parte, só o que se mexe
+## na água. Vale enquanto a grade for a mesma de quando ele foi pintado; se o mapa mudou, monta por tiles.
+func _chao_pintado() -> bool:
+	_agua_viva = null
+	var base := ARTE + "chao/" + mapa.id
+	if not mapa.exterior or not ResourceLoader.exists(base + ".png"):
+		return false
+	var indice = JSON.parse_string(FileAccess.get_file_as_string(ARTE + "chao/indice.json"))
+	if not indice is Dictionary or String(indice.get(mapa.id, "")) != mapa.digital:
+		return false
+	_chao.clear()
+	_chao.append(load(base + ".png"))
+	_chao.append(_chao[0])
+	_agua_viva = load(base + "_agua.png")
+	_mini_chao = (load(base + "_mini.png") as Texture2D).get_image().duplicate()
+	if _mini_chao.is_compressed():
+		_mini_chao.decompress()
+	_mini_chao.convert(Image.FORMAT_RGBA8)
+	return true
 
 
 func _mascara(c: Vector2i, iguais: String) -> int:
@@ -563,7 +589,8 @@ func _montar_objetos() -> void:
 						var lista_casas: Array = mapa.casas if not mapa.casas.is_empty() else ["casa_vermelha", "casa_verde", "casa_azul"]
 						nome = lista_casas[(r.position.x * 7 + r.position.y * 13) % lista_casas.size()]
 					"I":
-						nome = ["sobrado_0", "sobrado_1"][h % 2]
+						# nas capitais o sobrado usa a arte das casas do próprio reino
+						nome = ["sobrado_0", "sobrado_1"][h % 2] if mapa.casas.is_empty() else String(mapa.casas[h % mapa.casas.size()])
 					"K":
 						nome = ["barraca_0", "barraca_1", "barraca_2"][h % 3]
 				if t in "CIG" and mapa.exterior:
@@ -571,6 +598,9 @@ func _montar_objetos() -> void:
 					if fach != "":
 						nome = fach
 				_add_sprite(nome, r, t, r.position, t in mapa.no_chao)
+				if mapa.exterior and not _objetos.is_empty() and _objetos[-1].cel == r.position and not _objetos[-1].chao:
+					_objetos[-1]["sombra"] = true
+					_objetos[-1]["area"] = r
 				if t in "CI" and mapa.exterior and h % 3 != 0 and not _objetos.is_empty():
 					var rr: Rect2 = _objetos[-1].rect
 					_fumacas.append(rr.position + Vector2(rr.size.x * (0.68 if h % 2 else 0.3), rr.size.y * 0.12))
@@ -604,6 +634,7 @@ func _montar_objetos() -> void:
 			_objetos[-1]["tex"] = Decoracao.pintado(_objetos[-1].tex, nome_mv, String(mv.tinta))
 		if mv.has("luz"):
 			_luzes.append({"p": (Vector2(cel_mv) + Vector2(larg / 2.0, -0.4)) * T, "r": T * 2.0, "cor": Color(String(mv.luz), 0.22)})
+	_montar_lugares()
 	# borboletas e vaga-lumes
 	_borboletas.clear()
 	if mapa.exterior:
@@ -611,6 +642,32 @@ func _montar_objetos() -> void:
 			var c := Vector2i(rng.randi_range(0, mapa.largura - 1), rng.randi_range(0, mapa.altura - 1))
 			if mapa.tile(c) in ",.\"":
 				_borboletas.append({"o": Vector2(c) * T, "f": rng.randf() * TAU, "cor": [Color("#ffd1e8"), Color("#fff3a0"), Color("#c6e2ff"), Color("#ffffff")][i % 4]})
+
+
+## Letreiro com o símbolo do lugar ao lado de cada porta, e o ponto onde a faixa com o nome aparece.
+func _montar_lugares() -> void:
+	lugares = Lugares.da_cidade(mapa)
+	for l in lugares:
+		var esq: Vector2i = l.portas[0]
+		var dir_x := esq.x
+		for p in l.portas:
+			if p.y == esq.y:
+				dir_x = maxi(dir_x, p.x)
+				esq.x = mini(esq.x, p.x)
+		var topo := float(esq.y - 3) * T
+		var fim := Vector2(dir_x + 1, esq.y + 1) * T
+		for o in _objetos:
+			if o.has("area") and (o.area as Rect2i).grow(1).has_point(esq):
+				topo = o.rect.position.y
+				fim.y = maxf(fim.y, o.rect.end.y)
+				break
+		l["centro"] = Vector2((esq.x + dir_x + 1) * T / 2.0, topo)
+		if l.tipo == "morada" or _textura("letreiro_" + String(l.tipo)) == null:
+			continue
+		var tex := _textura("letreiro_" + String(l.tipo))
+		var tam := Vector2(tex.get_size()) * ESC
+		_objetos.append({"y": fim.y + 1.0, "tex": tex, "rect": Rect2(Vector2(fim.x + 4, fim.y - tam.y + 6), tam), "cel": Vector2i(-9, -9),
+			"tipo": "letreiro", "chao": false})
 
 
 func _regiao(inicio: Vector2i, t: String, visto: Dictionary) -> Array[Vector2i]:
@@ -818,6 +875,13 @@ func _montar() -> void:
 			var c := Vector2i((ev.position / minimapa.size * Vector2(mapa.largura, mapa.altura)).floor())
 			andar_ate(c))
 	pmini.add_child(minimapa)
+	btn_lugares = Tema.botao("Lugares  [Tab]", abrir_cidade)
+	btn_lugares.focus_mode = Control.FOCUS_NONE
+	btn_lugares.add_theme_font_size_override("font_size", 14)
+	btn_lugares.position = Vector2(0, -48)  # à esquerda: no celular o botão Agir fica do outro lado
+	btn_lugares.size = Vector2(140, 30)
+	btn_lugares.tooltip_text = "Todos os lugares da cidade, com botão de ir até lá"
+	minimapa.add_child(btn_lugares)
 
 	# barra de botões (inferior esquerdo): ícone, nome e tecla
 	var hb := HBoxContainer.new()
@@ -976,13 +1040,18 @@ func _desenhar_marcador_mini() -> void:
 		return
 	var esc := minimapa.size / Vector2(mapa.largura, mapa.altura)
 	var p := (pos_vis + Vector2(0.5, 0.5)) * esc
-	minimapa.draw_circle(p, 3.5 + sin(_t * 5) * 0.8, Color.WHITE)
-	minimapa.draw_circle(p, 2.2, Color("#ff5a7a"))
-	for k in mapa.npcs:
-		pass
 	var oz: Array[Vector2i] = mapa.encontrar("O")
 	for c in oz:
 		minimapa.draw_circle((Vector2(c) + Vector2(0.5, 0.5)) * esc, 2.0, Color("#c9a6ff"))
+	for l in lugares:  # símbolo de cada lugar já visto
+		var cel: Vector2i = l.portas[0]
+		if l.tipo == "morada" or not revelado[cel.y * mapa.largura + cel.x]:
+			continue
+		var tex := _textura("lugar_" + String(l.tipo))
+		if tex:
+			minimapa.draw_texture_rect(tex, Rect2(((Vector2(cel) + Vector2(0.5, 0.0)) * esc - Vector2(6, 9)).round(), Vector2(12, 12)), false)
+	minimapa.draw_circle(p, 3.5 + sin(_t * 5) * 0.8, Color.WHITE)
+	minimapa.draw_circle(p, 2.2, Color("#ff5a7a"))
 
 
 ## Tamanho da interface (Opções): 1, 1,25 ou 1,5. Dentro de casa o painel já ocupa a altura toda, então fica 1.
@@ -1185,6 +1254,54 @@ func ir_ate_alvos(a: Dictionary) -> bool:
 		_toast("Indo até %s…" % a.onde, Tema.OURO)
 		return true
 	return false
+
+
+## Painel da Cidade [Tab].
+func abrir_cidade() -> void:
+	if bloqueado:
+		return
+	if not mapa.exterior:
+		_toast("Saia para a cidade para ver os lugares.", Tema.TEXTO_SUAVE)
+		return
+	var cena := TelaCidade.new()
+	cena.mundo = self
+	cena.jogador = jogador
+	_abrir_modal(cena)
+
+
+## Lugares da cidade (sem as casas de moradores) e, no fim, o totem aceso e a grama alta mais perto.
+func lugares_do_painel() -> Array[Dictionary]:
+	var r: Array[Dictionary] = []
+	for l in lugares:
+		if l.tipo != "morada":
+			r.append(l.duplicate())
+	var totens: Array[Vector2i] = []
+	for c in mapa.encontrar("@"):
+		if Colecao.totem_pronto(jogador, _ks(c)):
+			totens.append(c)
+	for par in [["totem", totens, true], ["grama", mapa.encontrar("\""), false]]:
+		var cels: Array[Vector2i] = par[1]
+		if cels.is_empty():
+			continue
+		var i := Lugares.info(par[0])
+		r.append({"tipo": par[0], "nome": String(i.nome), "faz": String(i.faz), "portas": cels, "interagir": par[2], "em_breve": false})
+	for l in r:
+		var menor := 99999.0
+		for c in l.portas:
+			menor = minf(menor, Vector2(c - pos).length())
+		l["passos"] = roundi(menor)
+	return r
+
+
+func ir_ao_lugar(l: Dictionary, tela: Control = null) -> bool:
+	if tela:
+		_fechar_modal(tela)
+	if vigilia:
+		parar_vigilia("Você saiu andando.")
+	var foi := ir_ate_alvos({"celulas": l.portas, "interagir": l.interagir, "onde": String(l.nome)})
+	if not foi:
+		_toast("Não achei caminho até %s daqui." % l.nome, Tema.TEXTO_SUAVE)
+	return foi
 
 
 func _atualizar_companheiro() -> void:
@@ -1734,6 +1851,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				interagir(pos + direcao)
 			KEY_N:
 				alternar_vigilia()
+			KEY_TAB:
+				abrir_cidade()
 			KEY_I:
 				abrir_estabulo()
 			KEY_J:
@@ -1877,6 +1996,10 @@ func _atualizar_dica() -> void:
 	if minerando != Vector2i(-1, -1):
 		txt = ""
 	dica.text = txt.trim_prefix("[E] ") if ControleToque.ativo else txt
+	var tl := "Lugares" if ControleToque.ativo else "Lugares  [Tab]"
+	if btn_lugares.text != tl:
+		btn_lugares.text = tl
+		btn_lugares.set_deferred("size", Vector2(100 if ControleToque.ativo else 140, 30))
 
 
 # ================================================================ interações
@@ -4363,13 +4486,19 @@ func _desenhar_mundo() -> void:
 	# chão (2 quadros para a água)
 	var q := int(_t * 1.6) % 2
 	c.draw_texture_rect(_chao[q], Rect2(-camera, Vector2(mapa.largura, mapa.altura) * T), false)
+	if _agua_viva:
+		var tq := Vector2(mapa.largura, mapa.altura) * 16.0
+		var qa := int(_t * 2.6) % 4
+		c.draw_texture_rect_region(_agua_viva, Rect2(-camera, tq * ESC), Rect2(Vector2(qa % 2, qa / 2) * tq, tq))
 	if festa_ui.chao_neve:
 		c.draw_texture_rect(festa_ui.chao_neve, Rect2(-camera, Vector2(mapa.largura, mapa.altura) * T), false)
 	# decalques no chão (tapete, capacho)
 	for o in _objetos:
 		if o.chao:
 			c.draw_texture_rect(o.tex, Rect2(o.rect.position - camera, o.rect.size), false)
-	_desenhar_portas_nomeadas(c)
+	_desenhar_sombras(c, area)
+	if not mapa.exterior:
+		_desenhar_portas_nomeadas(c)
 	# lista de desenho ordenada por profundidade
 	var lista: Array = []
 	for o in _objetos:
@@ -4461,6 +4590,8 @@ func _desenhar_mundo() -> void:
 			frente = _textura("grama_alta_frente")
 		if frente:
 			c.draw_texture_rect(frente, Rect2(Vector2(pos) * T - camera, Vector2(T, T)), false)
+	if mapa.exterior:
+		_desenhar_nomes_lugares(c)
 	# alvo do clique
 	if not caminho.is_empty():
 		var fim: Vector2i = caminho[-1]
@@ -4502,8 +4633,21 @@ func _pos_passeio(ps: Dictionary, i: int, dt := 0.0) -> Vector2:
 	return Vector2(pts[0][0], pts[0][1])
 
 
-## Portas com nome: no mundo, uma plaquinha sobre a porta (prédios sem fachada própria ainda);
-## dentro, a porta para outra sala desenhada na parede com o nome em cima.
+## Sombra dos prédios: a própria silhueta deitada para a direita (sol da esquerda) e um contato ao pé da parede.
+func _desenhar_sombras(c: Control, area: Rect2) -> void:
+	for o in _objetos:
+		if not o.get("sombra", false) or not area.intersects(o.rect):
+			continue
+		var pe: Vector2 = Vector2(o.rect.position.x, o.rect.end.y) - camera
+		var caixa := Rect2(0, -o.rect.size.y, o.rect.size.x, o.rect.size.y)
+		c.draw_set_transform_matrix(Transform2D(Vector2(1, 0), Vector2(-0.34, 0.42), pe + Vector2(0, -3)))
+		c.draw_texture_rect(o.tex, caixa, false, Color(0.05, 0.02, 0.16, 0.30))
+		c.draw_set_transform_matrix(Transform2D(Vector2(1, 0), Vector2(0, 0.10), pe + Vector2(3, 6)))
+		c.draw_texture_rect(o.tex, caixa, false, Color(0.05, 0.02, 0.16, 0.30))
+	c.draw_set_transform_matrix(Transform2D.IDENTITY)
+
+
+## Portas com nome dentro dos prédios: a porta para outra sala desenhada na parede com o nome em cima.
 func _desenhar_portas_nomeadas(c: Control) -> void:
 	var fonte := get_theme_default_font()
 	for k in mapa.portas:
@@ -4516,36 +4660,49 @@ func _desenhar_portas_nomeadas(c: Control) -> void:
 		var p := Vector2(cel) * T - camera
 		if p.x < -200 or p.y < -200 or p.x > size.x + 200 or p.y > size.y + 200:
 			continue
-		if not mapa.exterior and pt.has("rotulo"):
+		if pt.has("rotulo"):
 			# vão da porta na parede: moldura, fundo escuro e um brilho no chão
 			var lateral := cel.x <= 1 or cel.x >= mapa.largura - 2
 			var r := Rect2(p + Vector2(4, -T * 0.9), Vector2(T - 8, T * 1.9)) if not lateral else Rect2(p + Vector2(8, -T * 0.6), Vector2(T - 16, T * 1.6))
 			c.draw_rect(r.grow(5), Color(0.25, 0.18, 0.1))
 			c.draw_rect(r, Color(0.05, 0.03, 0.08))
 			c.draw_rect(Rect2(r.position + Vector2(0, r.size.y - 6), Vector2(r.size.x, 6)), Color(1, 0.85, 0.5, 0.25 + 0.1 * sin(_t * 2.0)))
-		if mapa.exterior and not pt.has("nome"):
-			continue
-		if mapa.exterior and String(k) != _primeira_porta_com_nome(String(pt.get("nome", ""))):
-			continue
 		var tam := fonte.get_string_size(rot, HORIZONTAL_ALIGNMENT_LEFT, -1, 13)
-		var centro := p + Vector2(T / 2.0 + (T / 2.0 if mapa.exterior and _porta_dupla(cel) else 0.0), -T * (1.25 if mapa.exterior else 1.2))
+		var centro := p + Vector2(T / 2.0, -T * 1.2)
 		var caixa := Rect2(centro - Vector2(tam.x / 2 + 8, 12), Vector2(tam.x + 16, 22))
 		c.draw_rect(caixa, Color(0.12, 0.08, 0.2, 0.88))
 		c.draw_rect(caixa, Color(Tema.OURO, 0.85), false, 2.0)
 		c.draw_string(fonte, caixa.position + Vector2(8, 16), rot, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE)
 
 
-func _primeira_porta_com_nome(nome: String) -> String:
-	var melhor := ""
-	for k in mapa.portas:
-		if String(mapa.portas[k].get("nome", "")) == nome and (melhor == "" or String(k) < melhor):
-			melhor = String(k)
-	return melhor
-
-
-func _porta_dupla(cel: Vector2i) -> bool:
-	var vizinha := mapa.porta_em(cel + Vector2i.RIGHT)
-	return not vizinha.is_empty() and vizinha.get("nome", "") == mapa.porta_em(cel).get("nome", "-")
+## Nome do lugar numa faixa acima do prédio, só quando o mago está perto (fica por cima de tudo).
+func _desenhar_nomes_lugares(c: Control) -> void:
+	var fonte := get_theme_default_font()
+	var paineis: Array = [_hud_painel, painel_missao, semana_ui.botao if semana_ui else null, festa_ui.botao if festa_ui else null]
+	for l in lugares:
+		var perto := 99.0
+		for p in l.portas:
+			perto = minf(perto, Vector2(p).distance_to(pos_vis))
+		var a := clampf((7.0 - perto) / 2.0, 0.0, 1.0)
+		if a <= 0.0:
+			continue
+		var tex := _textura("lugar_" + String(l.tipo))
+		var tam := fonte.get_string_size(String(l.nome), HORIZONTAL_ALIGNMENT_LEFT, -1, 16)
+		var larg := tam.x + (48.0 if tex else 22.0)
+		var centro: Vector2 = l.centro - camera
+		var caixa := Rect2(roundf(centro.x - larg / 2.0), roundf(maxf(centro.y - 26.0, 108.0)), larg, 30)
+		for pn in paineis:  # não some embaixo dos painéis de cima
+			if pn == null or not (pn as Control).is_visible_in_tree():
+				continue
+			var rp: Rect2 = (pn as Control).get_global_rect()
+			if rp.intersects(caixa):
+				caixa.position.y = rp.end.y + 6.0
+		c.draw_rect(Rect2(caixa.position + Vector2(0, 3), caixa.size), Color(0, 0, 0, 0.35 * a))
+		c.draw_rect(caixa, Color(0.10, 0.07, 0.18, 0.93 * a))
+		c.draw_rect(caixa, Color(Tema.OURO, a), false, 2.0)
+		if tex:
+			c.draw_texture_rect(tex, Rect2(caixa.position + Vector2(8, 3), Vector2(24, 24)), false, Color(1, 1, 1, a))
+		c.draw_string(fonte, caixa.position + Vector2(38 if tex else 11, 21), String(l.nome), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color(1, 1, 1, a))
 
 
 func _olhar_npc(cel: Vector2i, fixo := -1) -> int:

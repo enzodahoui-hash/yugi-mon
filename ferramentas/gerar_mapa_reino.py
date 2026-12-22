@@ -297,13 +297,13 @@ area(44, 12, 49, 12, "=")
 # cantinho da Pescadora, na beira do rio
 put(71, 33, "5"); put(69, 35, "6"); put(68, 34, "7")
 NPCS = {
-    (48, 48): {"nome": "Lia", "sprite": "aldeao_2", "falas": ["Lia: \"A fonte da praça nunca congela, nem no inverno. Dizem que foi Ozne quem a encantou.\""]},
-    (54, 54): {"nome": "Bento", "sprite": "aldeao_0", "falas": ["Bento: \"Fui minerar na pedreira e voltei com Aço Negro no bolso. Cada batida rende sempre a mesma coisa... mas às vezes cai algo raro!\""]},
-    (63, 45): {"nome": "Iara", "sprite": "aldeao_1", "falas": ["Iara: \"Na grama alta os Místicos sentem a sua presença. Quanto maior sua Percepção, mais deles aparecem.\"", "Iara: \"Se o seu time cair, o Santuário de Cura ou a sua cama resolvem.\""]},
-    (51, 49): {"nome": "Mercadora", "sprite": "aldeao_2", "falas": ["Mercadora: \"As barracas aceitam Aço Negro! Selos, poções e reviver para a sua jornada.\""]},
-    (38, 41): {"nome": "Guarda", "sprite": "aldeao_0", "falas": ["Guarda: \"O Salão da Guilda só abre as portas para magos de classe Iniciado ou acima.\""]},
-    (20, 46): {"nome": "Caçador", "sprite": "aldeao_0", "falas": ["Caçador: \"Esta floresta sussurra à noite. Os Místicos de Floresta e Pântano adoram a umidade daqui.\""]},
-    (70, 34): {"nome": "Pescadora", "sprite": "aldeao_2", "falas": ["Pescadora: \"O Lago Espelhado reflete o céu de um jeito estranho... como se houvesse outro mundo embaixo.\""]},
+    (48, 48): {"nome": "Lia", "sprite": "morador_neve_6", "falas": ["Lia: \"A fonte da praça nunca congela, nem no inverno. Dizem que foi Ozne quem a encantou.\""]},
+    (54, 54): {"nome": "Bento", "sprite": "morador_pedra_1", "falas": ["Bento: \"Fui minerar na pedreira e voltei com Aço Negro no bolso. Cada batida rende sempre a mesma coisa... mas às vezes cai algo raro!\""]},
+    (63, 45): {"nome": "Iara", "sprite": "morador_pantano_2", "falas": ["Iara: \"Na grama alta os Místicos sentem a sua presença. Quanto maior sua Percepção, mais deles aparecem.\"", "Iara: \"Se o seu time cair, o Santuário de Cura ou a sua cama resolvem.\""]},
+    (51, 49): {"nome": "Mercadora", "sprite": "morador_fogo_4", "falas": ["Mercadora: \"As barracas aceitam Aço Negro! Selos, poções e reviver para a sua jornada.\""]},
+    (38, 41): {"nome": "Guarda", "sprite": "guarda", "falas": ["Guarda: \"O Salão da Guilda só abre as portas para magos de classe Iniciado ou acima.\""]},
+    (20, 46): {"nome": "Caçador", "sprite": "explorador", "falas": ["Caçador: \"Esta floresta sussurra à noite. Os Místicos de Floresta e Pântano adoram a umidade daqui.\""]},
+    (70, 34): {"nome": "Pescadora", "sprite": "morador_agua_2", "falas": ["Pescadora: \"O Lago Espelhado reflete o céu de um jeito estranho... como se houvesse outro mundo embaixo.\""]},
     # personagens da história (arte em jogo/arte/mapa e retratos em jogo/arte/personagens)
     (62, 26): {"nome": "Diretora Ilvara", "sprite": "diretora_ilvara", "falas": [
         "{neutro}Diretora Ilvara: \"Então você é o novo aprendiz de Ozne. Sou Ilvara, diretora da Academia Arcana.\"",
@@ -421,6 +421,15 @@ for _y in range(29, 40):
             g[_y][_x] = "."
 LEGENDA["@"] = "Totem Rúnico (coleta: gira a cada 3 min)"
 
+# quintais nos terrenos vazios da cidade, por último (não mexe em rota, porta nem totem)
+import quintais_mapa as QM
+reservado = QM.reservas("reino_inicial") | {(64, 34)}       # (64, 34): arbusto secreto da campanha
+reservado |= {(x, y) for y in range(28, 41) for x in range(38, 51)}   # terreno da casa do jogador (cresce)
+QM.colocar_quintais(g, [[30, 40, 69, 62], [51, 30, 70, 41]], (45, 41),
+                    "@#~^TPYrfslRQbwvHCMFXONGuZzJjVaKUnqkhIidmWBtcApLEx1234567890", 77, reservado,
+                    evitar=[[44, 41, 58, 51]])
+LEGENDA.update(QM.NOMES)
+
 grade = ["".join(l) for l in g]
 k = lambda t: "%d,%d" % t
 mapa = {
@@ -449,12 +458,14 @@ mapa = {
         "q": ["Um poço antigo. Lá no fundo, algo brilha por um instante."],
         "n": ["Você se senta um pouco e observa a cidade."],
         "x": ["Academia Arcana. No salão, alunos praticam feitiços com seus Místicos.", "(Em breve: aulas, quadro de missões e provas de classe.)"],
+        **QM.FALAS,
         "2": ["Minas de Aço Negro. Um vento frio sai lá de dentro, com cheiro de metal.", "(Em breve: as galerias profundas, com pedras vermelhas e amarelas.)"],
         "4": ["O templo está em silêncio. No altar, um cristal roxo pulsa fraco quando você se aproxima...", "Por um instante, você jura ouvir a voz de Ozne."]
     },
     "casas_trancadas": "A porta está trancada. Alguém lá dentro murmura: \"Volte mais tarde, aprendiz.\"",
     # objetos da área de mineração (letra -> sprites); trilhos e cristais ficam no chão
-    "sprites": {"o": ["mina_trilho_v"], "y": ["mina_trilho_h"], "W": ["mina_vagonete"], "p": ["mina_lanterna"],
+    "bloqueia": QM.LETRAS,
+    "sprites": {**QM.sprites(""), "o": ["mina_trilho_v"], "y": ["mina_trilho_h"], "W": ["mina_vagonete"], "p": ["mina_lanterna"],
                 "B": ["mina_caixote"], "A": ["mina_pilha"], "e": ["mina_cristal_0", "mina_cristal_1", "mina_cristal_2"]},
     "no_chao": "goye",
     "grade": grade,

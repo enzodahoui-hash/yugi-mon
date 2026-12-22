@@ -85,7 +85,7 @@ nitidez sofre. Itens, em ordem:
    desenhar num SubViewport em resolução inteira e ampliar com shader de escala "sharp bilinear"
    (pixel nítido sem serrilhado), ou escala inteira com bordas decoradas; escolha o melhor nos
    prints em 1280x720, 1920x1080 e 2560x1440. Câmera alinhada ao pixel da arte (múltiplo de 3).
-2. Troca de mapa sem travar: o chão é montado tile a tile em `_montar_chao` (80–210 ms). Pré-asse o
+2. **[feito 22/12]** Troca de mapa sem travar: o chão é montado tile a tile em `_montar_chao` (80–210 ms). Pré-asse o
    chão de cada mapa em PNG pelo gerador Python (`misticos mapas`), com cache por hash do mapa, e
    só carregue no jogo; ou monte em thread por trás da transição.
 3. Nada de varrer o mapa todo a cada quadro: `mapa.encontrar("O")` e `("b")` e o `split` das
@@ -95,7 +95,7 @@ nitidez sofre. Itens, em ordem:
    aplicado só nos tiles de água; lava com o mesmo esquema em Brasária.
 5. Névoa macia: máscara `revelado` numa imagem pequena (1 px por tile) ampliada com filtro linear
    + shader de borda suave, em vez de quadrados pretos.
-6. Chão rico: mais variações por tile (3–4 de grama, pedra, terra), decalques aleatórios mas
+6. **[feito 22/12]** Chão rico: mais variações por tile (3–4 de grama, pedra, terra), decalques aleatórios mas
    determinísticos (flores, pedrinhas, rachaduras, poças, folhas), transições suaves entre tipos,
    sombra de contato sob prédios, árvores e personagens.
 7. Luz: ciclo de dia e noite leve (CanvasModulate) com as luzes já existentes acendendo à noite

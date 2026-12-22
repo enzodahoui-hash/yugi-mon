@@ -108,6 +108,7 @@ PERFIS = [
     ("marco_", 0.045, 0.55, 0.0), ("barraca", 0.09, 0.3, 0.0), ("fonte", 0.10, 0.4, 0.0), ("estatua", 0.12, 0.7, 0.0),
     ("poste", 0.22, 0.4, 0.0), ("placa", 0.18, 0.5, 0.0), ("banco", 0.14, 0.5, 0.0), ("barris", 0.18, 0.5, 0.0), ("poco", 0.16, 0.5, 0.0),
     ("cerca", 0.16, 0.6, 0.0), ("pilar", 0.16, 0.5, 0.0), ("portao", 0.05, 0.4, 0.0),
+    ("quintal_varal", 0.10, 0.2, 0.0), ("quintal_", 0.15, 0.45, 0.12), ("letreiro_", 0.13, 0.3, 0.0),
 ]
 FORA = ("obj_int_", "obj_neve_", "casa_neve", "escola_neve", "marco_neve", "mina_trilho", "obj_fenda", "obj_fogo_fenda", "obj_fogo_braseiro",
         "obj_pantano_caldeirao", "obj_pantano_vitoria", "obj_pantano_lotus", "obj_agua_chafariz", "arvore_festa")

@@ -16,6 +16,7 @@ var largura: int
 var altura: int
 var exterior := true
 var grade: Array[String] = []
+var digital := ""  # md5 da grade como veio do arquivo (a casa do jogador muda a grade depois)
 var especies_selvagens: Array = []
 var zonas: Array = []
 var placas: Dictionary = {}
@@ -96,6 +97,7 @@ static func carregar(p_id: String) -> Mapa:
 	m.passeios = d.get("passeios", [])
 	m.escuro = bool(d.get("escuro", false))
 	m.escuridao = float(d.get("escuridao", 0.6)) if float(d.get("escuridao", 0.0)) > 0.0 else 0.6
+	m.digital = "".join(m.grade).md5_text()
 	# portas para os interiores (data/interiores.json): somam-se às do mapa sem editar o mapa gerado
 	var ent: Dictionary = Interiores.entradas(m.id)
 	for k in ent:

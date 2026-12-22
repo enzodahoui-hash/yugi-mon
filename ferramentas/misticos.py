@@ -47,7 +47,7 @@ WINDOWS = os.name == "nt"
 
 # ordem: rápidos primeiro
 TESTES = ["teste_sistemas", "teste_batalha", "teste_estrategica", "teste_reinos", "teste_mundo", "teste_tela",
-          "teste_tela_criatura", "teste_menu", "teste_efeitos", "teste_especies", "teste_cintilantes", "teste_golpes_expansao", "teste_duplas", "teste_aprendizes", "teste_raids", "teste_captura", "teste_final", "teste_animacao", "teste_interiores", "teste_totens", "teste_expedicao", "teste_rastreio", "teste_casa", "teste_espiritos", "teste_talentos", "teste_oficina", "teste_vigilia", "teste_simbolos", "teste_fruta_captura", "teste_ovos", "teste_veterano", "teste_baus", "teste_lar", "teste_rotina", "teste_som", "teste_conquistas", "teste_tesouros", "teste_evolucao", "teste_festa", "teste_oficios", "teste_semana", "teste_moveis_vivos", "teste_decoracao", "teste_toque"]
+          "teste_tela_criatura", "teste_menu", "teste_efeitos", "teste_especies", "teste_cintilantes", "teste_golpes_expansao", "teste_duplas", "teste_aprendizes", "teste_raids", "teste_captura", "teste_final", "teste_animacao", "teste_interiores", "teste_totens", "teste_expedicao", "teste_rastreio", "teste_casa", "teste_espiritos", "teste_talentos", "teste_oficina", "teste_vigilia", "teste_simbolos", "teste_fruta_captura", "teste_ovos", "teste_veterano", "teste_baus", "teste_lar", "teste_rotina", "teste_som", "teste_conquistas", "teste_tesouros", "teste_evolucao", "teste_festa", "teste_oficios", "teste_semana", "teste_moveis_vivos", "teste_decoracao", "teste_toque", "teste_cidade"]
 GALERIAS = ["galeria", "galeria_cartas", "galeria_evolucoes"]
 FERRAMENTAS = {
     "cenario": "processar_cenario.py", "personagem": "processar_personagem.py", "sprite": "preparar_sprite.py",
@@ -275,7 +275,8 @@ def cmd_exportar(_):
 
 
 def cmd_mapas(_):
-    for f in ["gerar_mapa_reino.py", "gerar_mapas_reinos.py", "gerar_moveis.py", "gerar_casa.py"]:
+    # o chão pintado sai da grade dos mapas: tem de vir depois deles (precisa de numpy e scipy)
+    for f in ["gerar_mapa_reino.py", "gerar_mapas_reinos.py", "gerar_moveis.py", "gerar_casa.py", "gerar_chao_pintado.py"]:
         print(cor("→ " + f, "info"))
         if python_ferramenta(f, []) != 0:
             return 1
@@ -289,7 +290,7 @@ def cmd_sala(_):
 
 
 def cmd_pixelart(_):
-    for f in ["gerar_pixelart.py", "gerar_chao_reinos.py", "gerar_efeitos.py"]:
+    for f in ["gerar_pixelart.py", "gerar_chao_reinos.py", "gerar_efeitos.py", "gerar_letreiros.py", "gerar_quintais.py", "gerar_escola_brasaria.py"]:
         print(cor("→ " + f, "info"))
         if python_ferramenta(f, []) != 0:
             return 1

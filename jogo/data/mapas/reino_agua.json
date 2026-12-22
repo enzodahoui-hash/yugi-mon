@@ -56,6 +56,35 @@
   ],
   ";": [
    "obj_agua_redes"
+  ],
+  "(": [
+   "quintal_horta_agua_0",
+   "quintal_horta_agua_1"
+  ],
+  "[": [
+   "quintal_canteiro_agua_0",
+   "quintal_canteiro_agua_1"
+  ],
+  "{": [
+   "quintal_varal_0",
+   "quintal_varal_1",
+   "quintal_varal_2",
+   "quintal_varal_3"
+  ],
+  "]": [
+   "quintal_correio"
+  ],
+  "}": [
+   "quintal_lenha"
+  ],
+  ">": [
+   "quintal_colmeia"
+  ],
+  "/": [
+   "quintal_carrinho"
+  ],
+  ")": [
+   "quintal_bebedouro"
   ]
  },
  "predios": {
@@ -178,7 +207,7 @@
    "nome": "Criança"
   },
   {
-   "sprite": "aldeao_2",
+   "sprite": "morador_agua_6",
    "pontos": [
     [
      41,
@@ -403,7 +432,7 @@
    "nome": "Comerciante"
   },
   {
-   "sprite": "aldeao_0",
+   "sprite": "morador_agua_6",
    "pontos": [
     [
      65,
@@ -444,14 +473,14 @@
   {
    "x": 8,
    "y": 43,
-   "morador": "aldeao_0",
+   "morador": "morador_agua_6",
    "papel": "morador",
    "i": 1
   },
   {
    "x": 41,
    "y": 42,
-   "morador": "aldeao_2",
+   "morador": "morador_agua_6",
    "papel": "morador",
    "i": 2
   },
@@ -468,7 +497,7 @@
   "p_agua_2",
   "p_agua_3"
  ],
- "bloqueia": "!$%&*+?|;",
+ "bloqueia": "!$%&*+?|;([{]}<>/')",
  "sobre_agua": "|567",
  "legenda": {
   "E": "Academia das Marés",
@@ -490,7 +519,17 @@
   "+": "objeto: vaso",
   "?": "objeto: vaso_2",
   "|": "objeto: barco",
-  ";": "objeto: redes"
+  ";": "objeto: redes",
+  "(": "horta",
+  "[": "canteiro de flores",
+  "{": "varal",
+  "]": "caixa de correio",
+  "}": "lenha empilhada",
+  "<": "espantalho",
+  ">": "colmeia",
+  "/": "carrinho de mão",
+  "'": "vaso",
+  ")": "bebedouro de pássaros"
  },
  "especies_selvagens": [
   "abissalena",
@@ -682,7 +721,7 @@
   },
   "27,22": {
    "nome": "Pescador",
-   "sprite": "aldeao_0",
+   "sprite": "morador_agua_1",
    "falas": [
     "Pescador: \"A maré traz de tudo: conchas, Místicos perdidos... e às vezes um selo de captura!\""
    ],
@@ -690,7 +729,7 @@
   },
   "44,22": {
    "nome": "Marinheira",
-   "sprite": "aldeao_1",
+   "sprite": "morador_agua_3",
    "falas": [
     "Marinheira: \"Os canais ligam todos os bairros. Em Maréolis quem não tem barco anda pelas pontes.\""
    ],
@@ -698,7 +737,7 @@
   },
   "20,32": {
    "nome": "Aluno",
-   "sprite": "aldeao_2",
+   "sprite": "aluno_1",
    "falas": [
     "Aluno: \"A Profa. Maré diz que a água sempre encontra um caminho. Eu só encontro o caminho da cantina.\""
    ],
@@ -706,7 +745,7 @@
   },
   "26,45": {
    "nome": "Vendedora",
-   "sprite": "aldeao_0",
+   "sprite": "morador_agua_2",
    "falas": [
     "Vendedora: \"Poções fresquinhas, feitas com água do mar encantada!\""
    ],
@@ -759,7 +798,7 @@
   },
   "15,35": {
    "nome": "Morador",
-   "sprite": "aldeao_0",
+   "sprite": "morador_agua_6",
    "falas": [],
    "papel": "morador"
   },
@@ -771,7 +810,7 @@
   },
   "38,54": {
    "nome": "Guardiã do Portão",
-   "sprite": "aldeao_2",
+   "sprite": "morador_floresta_4",
    "falas": [
     "Guardiã do Portão: \"Este é o Portão dos Reinos. Ele leva a todos os reinos que você já tem força para visitar.\"",
     "Guardiã do Portão: \"Fique de frente para o portão e examine-o para viajar.\""
@@ -796,10 +835,25 @@
    "A porta está trancada. Alguém lá dentro diz: \"Volte mais tarde, aprendiz.\""
   ],
   "i": [
-   "Você bate na porta do sobrado. Ninguém atende."
+   "Você bate na porta. Ninguém atende."
   ],
   "n": [
    "Você se senta um pouco e observa o movimento de Maréolis."
+  ],
+  "(": [
+   "Uma horta bem cuidada. A terra ainda está úmida."
+  ],
+  "]": [
+   "Uma caixa de correio. As cartas não são para você."
+  ],
+  "<": [
+   "Um espantalho de camisa florida. Os passarinhos já fizeram amizade com ele."
+  ],
+  ">": [
+   "As abelhas zumbem sem parar. Melhor não encostar."
+  ],
+  ")": [
+   "Um bebedouro de pássaros. A água está limpa e fresca."
   ],
   "2": [
    "A boca da mina sopra um ar quente e metálico.",
@@ -814,9 +868,9 @@
   "~~~\"\"\"\"T\"\"\"\"%\"\"\"...TTT.......EEEEEEEEEEEEEE.T.~...TT.T....T.......\"\"\"~~~",
   "~~~\"\"T\"\"\"\"T\"\"....T.........T.EEEEEEEEEEEEEE.T...........T.......\"\"\"\"\"~~~",
   "~~~\"\"\"\"\"\"\"....T.T..9.........EEEEEEEEEEEEEE.T.......0...T.T..\"\"\"\"\"\"\"%~~~",
-  "~~~\"\"\"\"\"\"..T...T.T.........T.EEEEEEEEEEEEEE.T.........T.....\"\"\"\"\"\"\"\"\"~~~",
-  "~~~\"\"\"\"\"\".TT.......\"\"......T.EEEEEEEEEEEEEE.T.........T..T.\"\"\"\"\"\"\"\"\"\"~~~",
-  "~~~\"\"\"TT...TT.T.T..%\"......T.EEEEEEEEEEEEEE.T..........T...\"\"\"\"\"\"\"\"\"\"~~~",
+  "~~~\"\"\"\"\"\"..T...T.T....T.T.TT.EEEEEEEEEEEEEE.T[.).[....T.....\"\"\"\"\"\"\"\"\"~~~",
+  "~~~\"\"\"\"\"\".TT.......\"\"......T.EEEEEEEEEEEEEE.T[n.n[....T..T.\"\"\"\"\"\"\"\"\"\"~~~",
+  "~~~\"\"\"TT...TT.T.T..%\".T.T.TT.EEEEEEEEEEEEEE.T..........T...\"\"\"\"\"\"\"\"\"\"~~~",
   "~~~%\"\"..TT.....TT.\"\"\".,,,,.T.EEEEEEEEEEEEEE........\"T....\"T\"\"\"T\"\"\"\"\"%~~~",
   "~~~.%......T....T.\"\"\".,,,,...EEEEEEEEEEEEEE.T.....TT\"\"\"\"\"\"\"\"\"\"\"...\"..~~~",
   "~~~TT...b.%....\"T\"\"\"T.,,,,...EEEEEEEEEEEEEE........\"\"\"\"\"\"\"\"\"\"\"\".b....~~~",
@@ -837,28 +891,28 @@
   "~~~~~~................=...........s==..........N=...............,,~~~~~~",
   "~~~~~~................=..........T.==.T.........=...............,,~~~~~~",
   "~~~~~~.CCCC.CCCC.CCCC.=CCCC.CCCC...==..CCCC.CCCC=CCCC..CCCC.CCCC,,~~~~~~",
-  "~~~....CCdC.CCdC.CCdC.=CCdC;CCdC.!;==..CCdC.CCdC=CCdC..CCdC;CCdC+.~~~~~~",
-  "~~~.================================================================.~~~",
-  "~~~%........N.......N.~~..........@==............~~.......N..........~~~",
-  "~~~...................5~...........==............~~..................~~~",
-  "~~~...................~~..CCCC.....==............~~..................~~~",
-  "~~~............N......~~.nCCdC.N...==...........@~~N.................~~~",
-  "~~~.==================__=========================__================..~~~",
+  "~~~.../CCdC/CCdC.CCdC.=CCdC;CCdC.!;==..CCdC]CCdC=CCdC..CCdC;CCdC+.~~~~~~",
+  "~~~)================================================================n~~~",
+  "~~~%........N..>.>..N.~~..........@==............~~.......N..........~~~",
+  "~~~.ffffff.....[.[....5~...........==.ffffff.....~~...........ffffff.~~~",
+  "~~~.f(((.f............~~..CCCC.....==.f(((.f.....~~....[.).[..f(((.f.~~~",
+  "~~~.ffff.f.....N......~~.nCCdC.N...==.ffff.f....@~~N...[n.n[..ffff.f.~~~",
+  "~~~.==================__=========================__================n.~~~",
   "~~~~~~~|~~~_~~~~~~~~~~~~~~||~~~~~~~__~~~~~~~|~~~~~~~~~~~~~~_~~~~|~~~|~~|",
   "~~~~~~~~~~~_~~|~|~~~~~~~~~~~~~~~~~~__~~~~~~~~~~~|~~~~~~~~~~_~~~~~~~~~~~~",
-  "~~~........=..........~~...........==............~~........=.........~~~",
+  "~~~...T.T.T=..{.{.}...~~...........==............~~........=...T.T.T.~~~",
   "~~~........=..........~5...........==............~~........=.........~~~",
   "~~~........=..........~~..CCCC.....==..CCCC.CCCC.~5.......CCCC.......~~~",
-  "~~~...CCCC.CCCC.CCCC..~~.;CCdCIIII.==..CCdCkCCdCq~~..CCCC.CCdC?CCCC..~~~",
-  "~~~%.hCCdCkCCdC+CCdC..~~....=.IIiI?==....=....=..~~.nCCdC...=..CCdCf.~~~",
-  "~~~.==================__=========================__================..~~~",
-  "~~~...................~~..N.......s==@...........~~..................~~~",
+  "~~~...CCCC.CCCC.CCCC..~~.;CCdCIIII.==..CCdCkCCdCq~~..CCCC/CCdC?CCCC..~~~",
+  "~~~%.[CCdCkCCdC+CCdC..~~...[=.IIiI?==....=....=..~~.nCCdC...=..CCdCf.~~~",
+  "~~~n==================__=========================__================n.~~~",
+  "~~~..............T.T.T~~..N.......s==@..{.{.}....~~.........{.{.}....~~~",
   "~~~T.......,\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"....==...%%...T....~~~|~~..\"\"\"%\"\"\"\"\"~~~~~",
   "~~~..~..,,,\"\"\"\"\"\"\"\"\"...\"\"\"\"\"\"\"%....==..........T.~~~~~~~~~~\"\"\"\"\"\"\"~~~~~~",
   "~~~.~~.,,,,\"\"\"\"\"\"\"\"\".b.\"\"\"...\"%..&.==.&........~~~~~~~~~~~~~~|\"\"\"\"~~~~~~",
-  "~~~~~~.,,\"\"\"\"\"\"\"\"\"\"\"...\"\"\".8.\"\"....==..%.%.....~~~~~~~~~~~~~~|~\"\"\"~~~~~~",
+  "~~~~~~.,,\"\"\"\"\"\"\"\"\"\"\"...\"\"\".8.\"\".T.T==..%.%.....~~~~~~~~~~~~~~|~\"\"\"~~~~~~",
   "~~~~~~w.\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"...\"\"....==.........~5~~~~~~~~~~~~~~~\"\"\"~~~~~~",
-  "~~~~~~..\"\"\"\"\"\"...\"\"\"\"\"\"\"\"\"\"\"\"\"\"....==.....%...~~~~~~~~~~~~~~~~~~\"\"~~~~~~",
+  "~~~~~~..\"\"\"\"\"\"...\"\"\"\"\"\"\"\"\"\"\"\"\"\".T.T==.....%...~~~~~~~~~~~~~~~~~~\"\"~~~~~~",
   "~~~~~~\"\"...\"\"\".b.\"\"\"%\"\"\"\"\"\"\"\"\"\"%.T.==.T.N......~~~~~~~~~~~~~~~~|\"\"~~~~~~",
   "~~~~~~\"\".v.\"\"\"....\"\"\"\"\"\"\"\"\"\"\"....s.S=.........\"\"~~~~~~~~~~~~~~~5\"\"~~~~~~",
   "~~~~~~~~~~~~~~~~~~~~\"\"\"\"\"\"\"\"\".w....==.N.%.....\"\"\"~~~~~~~~~~~~~~~~~~~~~~~",

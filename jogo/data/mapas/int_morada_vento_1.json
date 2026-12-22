@@ -30,7 +30,7 @@
  "npcs": {
   "8,6": {
    "nome": "Morador",
-   "sprite": "aldeao_0",
+   "sprite": "morador_vento_6",
    "falas": [],
    "papel": "morador"
   }

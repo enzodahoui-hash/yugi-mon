@@ -610,7 +610,7 @@ def gerar(tema, cfg):
         return None
     for i, (p, fala) in enumerate(zip(pos_aldeoes, cfg["aldeoes"])):
         p = perto(p)
-        npcs[p] = {"nome": fala.split(":")[0], "sprite": "aldeao_%d" % (i % 3), "falas": [fala], "papel": "morador"}
+        npcs[p] = {"nome": fala.split(":")[0], "sprite": TR.SPRITES_FALANTES[tema][i], "falas": [fala], "papel": "morador"}
     # M2: moradores do reino com papel (falas sorteadas de data/falas_npc.json) e pedidos
     mor = ["morador_%s_%d" % (tema, i) for i in range(1, 7)]
     papeis_m = TR.PAPEIS_MORADORES[tema]
@@ -618,8 +618,8 @@ def gerar(tema, cfg):
     def sprite_de(papel, k=0):
         cands = [mor[i] for i in range(6) if papeis_m[i] == papel and os.path.exists(os.path.join(ARTE, mor[i] + ".png"))]
         extra = {"guarda": ["guarda"], "comerciante": ["lojista"], "aluno": ["aluno_1", "aluna_1"], "viajante": ["explorador"],
-                 "crianca": ["aldeao_1"], "artesao": ["ferreira"], "morador": ["aldeao_0", "aldeao_2"]}[papel]
-        lista = cands + extra
+                 "crianca": [], "artesao": ["morador_neve_1" if tema == "neve" else "ferreira"], "morador": []}[papel]
+        lista = cands + extra or mor
         return lista[k % len(lista)]
     nome_art = TR.NOME_ARTESAO[tema]
     fixos = [("guarda", (12, 32), "Guarda"), ("guarda", (58, 32), "Guarda"), ("comerciante", (26, 25), "Comerciante"),
@@ -635,7 +635,7 @@ def gerar(tema, cfg):
             n["pedido"] = "p_%s_%d" % (tema, len(pedidos) + 1)
             pedidos.append(n["pedido"])
         npcs[c] = n
-    npcs[(38, 54)] = {"nome": "Guardiã do Portão", "sprite": "aldeao_2", "falas": [
+    npcs[(38, 54)] = {"nome": "Guardiã do Portão", "sprite": "morador_floresta_4", "falas": [
         "Guardiã do Portão: \"Este é o Portão dos Reinos. Ele leva a todos os reinos que você já tem força para visitar.\"",
         "Guardiã do Portão: \"Fique de frente para o portão e examine-o para viajar.\""]}
     for p in npcs:
@@ -677,7 +677,8 @@ def gerar(tema, cfg):
                     G.put(x, y, ".")
 
     # ---------------------------------------------------- casas do reino e sprites
-    casas = sorted(f[:-4] for f in os.listdir(ARTE) if f.startswith("casa_%s_" % tema) and f.endswith(".png"))
+    # casa_pedra_6 fica de fora: a arte é um quadrado de cânion com fundo, não uma casa recortada
+    casas = sorted(f[:-4] for f in os.listdir(ARTE) if f.startswith("casa_%s_" % tema) and f.endswith(".png") and f != "casa_pedra_6.png")
     escola = "escola_%s" % tema
     if not os.path.exists(os.path.join(ARTE, escola + ".png")):
         escola = "academia_arcana"
@@ -705,6 +706,14 @@ def gerar(tema, cfg):
             passeios.append({"sprite": sprite_de(papel, i + 3), "pontos": [list(x) for x in tr], "vaivem": True,
                              "pausa": 2.5, "papel": papel, "nome": nome})
 
+    # quintais nos terrenos vazios, por último (não mexe em rota, porta nem totem)
+    import quintais_mapa as QM
+    mid = "reino_%s" % tema
+    reservado = QM.reservas(mid, passeios) | {(x, y) for x in AV for y in range(27, 58)}
+    parados = "@#~^TPYrfslRQbwvHCMFXONGuZzJjVaKUnqkhIidmWBtcApLEx1234567890" + "".join(LETRAS)
+    QM.colocar_quintais(G.g, [[4, 27, 67, 45], [31, 46, 40, 53, ["jardim", "pomar"]], [22, 3, 49, 13, ["jardim", "pomar"]]], chegada, parados, G.semente + 7, reservado, tema=tema)
+    sprites.update({l: s for l, s in QM.sprites(tema).items() if any(l in linha for linha in G.g)})
+
     k = lambda t: "%d,%d" % t
     especies = sorted({e for _, lista in zn for e in lista})
     return {
@@ -723,12 +732,12 @@ def gerar(tema, cfg):
         "passeios": passeios,
         "casas_abertas": abertas,
         "pedidos": pedidos,
-        "bloqueia": "".join(LETRAS),
+        "bloqueia": "".join(LETRAS) + QM.LETRAS,
         "sobre_agua": sobre_agua,
         "legenda": {"E": cfg["escola"], "x": "porta da escola", "X": "Portão dos Reinos", "C": "casa", "d": "porta",
                     "K": "barraca do mercado", "F": "fonte", "@": "Totem Rúnico (coleta: gira a cada 3 min)", "8": "pedra de mineração (melhora com a campanha)",
                     "9": "pedra de mineração (melhora com a campanha)", "0": "pedra de mineração (melhora com a campanha)",
-                    **{l: "objeto: %s" % n for n, l in letra.items()}},
+                    **{l: "objeto: %s" % n for n, l in letra.items()}, **QM.NOMES},
         "especies_selvagens": especies,
         "zonas": zonas,
         "placas": {k(p): t for p, t in placas.items()},
@@ -739,8 +748,9 @@ def gerar(tema, cfg):
             "x": ["%s. Lá dentro, alunos treinam com seus Místicos sob o olhar de %s." % (cfg["escola"], nome_prof),
                   "(Em breve: aulas, quadro de missões e a prova do reino.)"],
             "d": ["A porta está trancada. Alguém lá dentro diz: \"Volte mais tarde, aprendiz.\""],
-            "i": ["Você bate na porta do sobrado. Ninguém atende."],
+            "i": ["Você bate na porta. Ninguém atende."],
             "n": ["Você se senta um pouco e observa o movimento de %s." % cfg["cidade"]],
+            **QM.FALAS,
             "2": ["A boca da mina sopra um ar quente e metálico.", "(Em breve: as galerias profundas de Durmont.)"],
         },
         "grade": ["".join(l) for l in G.g],

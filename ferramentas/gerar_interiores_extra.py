@@ -134,7 +134,7 @@ def loja_sala(tipo, sufixo, tema):
         s.movel("obj_int_mercado_saco_sementes", 6, 10)
         s.movel("obj_int_mercado_cesta_penas", 17, 10)
         if sufixo == "ozne":  # M6: um mascate de móveis em Ozne (a loja grande fica no Reino do Vento)
-            s.npc(17, 7, "Mascate de Móveis", "aldeao_2", [], acao={"tipo": "loja_moveis", "dica": "[E] Móveis para a casa"})
+            s.npc(17, 7, "Mascate de Móveis", "morador_vento_5", [], acao={"tipo": "loja_moveis", "dica": "[E] Móveis para a casa"})
     elif tipo == "ferreiro":
         s.movel("obj_int_ferreiro_bancada", 10, 7)
         s.npc(12, 6, "Ferreira", "ferreira", [], acao={"tipo": "ferreiro", "dica": "[E] Falar com a Ferreira"})

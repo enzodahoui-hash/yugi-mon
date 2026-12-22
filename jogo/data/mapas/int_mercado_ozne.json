@@ -40,7 +40,7 @@
   },
   "17,7": {
    "nome": "Mascate de Móveis",
-   "sprite": "aldeao_2",
+   "sprite": "morador_vento_5",
    "falas": [],
    "acao": {
     "tipo": "loja_moveis",
