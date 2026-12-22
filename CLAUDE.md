@@ -74,6 +74,8 @@ Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), 
 - Chão pintado: `arte/mapa/chao/<mapa>.png` sai da grade por `gerar_chao_pintado.py`. Se a grade mudar sem repintar, o jogo volta
   sozinho aos tiles (compara o md5 em `chao/indice.json`) e o `teste_cidade` acusa. Mapa mudou = rodar `misticos mapas` inteiro.
 - Quintais (`quintais_mapa.py`, letras `([{]}<>/')`) entram por último nos geradores e nunca fecham rota, porta ou caminho.
+- Prédio grande nítido: `<nome>_hd.png` tem o triplo do detalhe e `<nome>.png` (1/3) define o espaço que ocupa. Para desenhar um
+  prédio novo, use as peças de `gerar_predios_ozne.py` (parede, telhas, janela, porta, coluna, estandarte...).
 - Desenho: textura usada em `_draw` vem de `_textura()` ou de uma variável do nó; `load()` local vira quadrado branco.
 - Arte nova: o dono gera no Google Flow/ChatGPT com fundo verde `#00FF00` (cenário e personagens)
   ou branco (criaturas e itens); a ferramenta certa converte e salva no lugar certo; depois `misticos importar`.

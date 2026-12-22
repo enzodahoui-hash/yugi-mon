@@ -62,8 +62,8 @@ Acrescentar, sem mudar nenhuma regra:
 - **Feito em 22/12/2026:** chão pintado por inteiro nos 8 mapas (`gerar_chao_pintado.py`), sombra dos prédios pela
   silhueta, letreiro com símbolo em cada lugar, nome ao chegar perto, símbolos no minimapa e Painel da Cidade
   (Tab) que leva até a porta; quintais nos terrenos vazios, escola própria em Brasária e moradores do reino no
-  lugar dos aldeões antigos. Falta: refazer em arte pintada os prédios de Ozne que ainda são de `gerar_pixelart.py`
-  (Guilda, Biblioteca, Santuário, Arena e Torre).
+  lugar dos aldeões antigos. Os cinco prédios próprios de Ozne (Guilda, Biblioteca, Santuário,
+  Arena e Torre) foram refeitos em versão nítida por `gerar_predios_ozne.py`.
 
 ## Etapa 4 — Casa do jogador aprimorada (`data/mapas/casa_jogador.json`)
 - Interior mais aconchegante: móveis em pixel art (cama, baú, mesa, estante, tapete, lareira acesa,

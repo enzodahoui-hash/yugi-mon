@@ -290,7 +290,7 @@ def cmd_sala(_):
 
 
 def cmd_pixelart(_):
-    for f in ["gerar_pixelart.py", "gerar_chao_reinos.py", "gerar_efeitos.py", "gerar_letreiros.py", "gerar_quintais.py", "gerar_escola_brasaria.py"]:
+    for f in ["gerar_pixelart.py", "gerar_chao_reinos.py", "gerar_efeitos.py", "gerar_letreiros.py", "gerar_quintais.py", "gerar_escola_brasaria.py", "gerar_predios_ozne.py"]:
         print(cor("→ " + f, "info"))
         if python_ferramenta(f, []) != 0:
             return 1

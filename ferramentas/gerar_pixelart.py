@@ -609,32 +609,6 @@ def casa(telhado, largura=64, altura=60, runa=False, chamine=True):
     return im
 
 
-def torre():
-    im = novo(48, 96)
-    # corpo de pedra
-    ret(im, 8, 34, 39, 95, PEDRA[2])
-    ret(im, 8, 34, 11, 95, PEDRA[3]); ret(im, 36, 34, 39, 95, PEDRA[1])
-    for y in range(38, 94, 6):
-        ret(im, 8, y, 39, y, PEDRA[1])
-        for x in range(12 + (y // 6 % 2) * 4, 36, 8):
-            ret(im, x, y + 1, x, y + 5, PEDRA[1])
-    # telhado cônico violeta
-    ImageDraw.Draw(im).polygon([(24, 0), (2, 38), (45, 38)], fill=(104, 64, 170))
-    ImageDraw.Draw(im).polygon([(24, 0), (12, 38), (24, 38)], fill=(140, 100, 210))
-    ret(im, 2, 36, 45, 39, (72, 44, 124))
-    for (x, y) in ((24, 14), (18, 26), (30, 22)):
-        px(im, x, y, (255, 236, 150))
-    # janelas com luz mágica
-    for y in (46, 62):
-        ret(im, 20, y, 27, y + 9, (60, 40, 80)); ret(im, 21, y + 1, 26, y + 9, (150, 230, 255)); ret(im, 21, y + 1, 22, y + 3, (230, 250, 255))
-    # porta em arco
-    elipse(im, 17, 76, 30, 88, (70, 48, 60))
-    ret(im, 17, 82, 30, 95, (70, 48, 60)); ret(im, 19, 82, 28, 95, (126, 82, 160))
-    px(im, 26, 88, (255, 220, 120))
-    contornar(im)
-    return im
-
-
 def portao():
     im = novo(32, 48)
     ret(im, 0, 6, 5, 47, PEDRA[1]); ret(im, 26, 6, 31, 47, PEDRA[1])
@@ -849,7 +823,6 @@ def gerar_objetos():
     salvar(casa((196, 74, 66)), "casa_vermelha")
     salvar(casa((66, 146, 104), chamine=False), "casa_verde")
     salvar(casa((70, 112, 196)), "casa_azul")
-    salvar(torre(), "torre")
     salvar(portao(), "portao")
     salvar(ruina_arco(), "ruina_arco")
     salvar(estante(), "estante")
@@ -1026,125 +999,6 @@ def estandarte(im, x, y, cor=(120, 60, 180)):
     px(im, x + 2, y + 5, (250, 220, 120)); px(im, x + 3, y + 5, (250, 220, 120)); px(im, x + 2, y + 6, (250, 220, 120)); px(im, x + 3, y + 7, (250, 220, 120))
 
 
-def salao_guilda():
-    W_, H_ = 128, 112
-    im = novo(W_, H_)
-    corpo_y = 52
-    # torres laterais
-    for tx in (2, W_ - 26):
-        parede_pedra(im, tx, 30, tx + 23, H_ - 1)
-        ImageDraw.Draw(im).polygon([(tx - 2, 32), (tx + 11, 2), (tx + 12, 2), (tx + 25, 32)], fill=(64, 82, 150))
-        ImageDraw.Draw(im).polygon([(tx + 11, 4), (tx + 2, 31), (tx + 11, 31)], fill=(92, 112, 186))
-        ret(im, tx - 2, 31, tx + 25, 33, (44, 56, 110))
-        ret(im, tx + 11, 0, tx + 12, 3, (200, 170, 80))
-        janela_arco(im, tx + 8, 44, 8, 12)
-        janela_arco(im, tx + 8, 72, 8, 12)
-    # corpo central
-    parede_pedra(im, 24, corpo_y, W_ - 25, H_ - 1)
-    telhado_telhas(im, 20, 24, W_ - 21, corpo_y, (70, 90, 160))
-    ImageDraw.Draw(im).polygon([(20, corpo_y), (28, 24), (W_ - 29, 24), (W_ - 21, corpo_y)], outline=(44, 56, 110))
-    # frontão com emblema
-    ImageDraw.Draw(im).polygon([(46, corpo_y + 2), (64, 34), (82, corpo_y + 2)], fill=(196, 188, 206))
-    elipse(im, 58, 40, 70, 52, (90, 60, 150)); elipse(im, 61, 43, 67, 49, (250, 220, 120)); px(im, 64, 46, (255, 255, 230))
-    ret(im, 20, corpo_y, W_ - 21, corpo_y + 2, (110, 104, 124))
-    # janelas e porta
-    for x in (34, 48, 74, 88):
-        janela_arco(im, x, corpo_y + 10, 8, 12, vidro=(250, 214, 130))
-    porta_dupla(im, 64, H_ - 4, w=18, h=26)
-    estandarte(im, 50, corpo_y + 24)
-    estandarte(im, 72, corpo_y + 24)
-    # degraus
-    ret(im, 50, H_ - 4, 77, H_ - 3, (200, 196, 210)); ret(im, 48, H_ - 2, 79, H_ - 1, (170, 166, 182))
-    contornar(im)
-    return im
-
-
-def biblioteca():
-    W_, H_ = 96, 96
-    im = novo(W_, H_)
-    parede_pedra(im, 6, 40, W_ - 7, H_ - 1, base=[(150, 128, 110), (186, 164, 140), (214, 196, 172)])
-    telhado_telhas(im, 2, 14, W_ - 3, 40, (40, 130, 130))
-    ImageDraw.Draw(im).polygon([(2, 40), (14, 14), (W_ - 15, 14), (W_ - 3, 40)], outline=(20, 80, 80))
-    # cúpula com luneta
-    elipse(im, 34, 0, 61, 24, (60, 160, 160)); elipse(im, 38, 2, 50, 12, (110, 200, 196))
-    ret(im, 56, 2, 66, 5, (120, 110, 130)); ret(im, 64, 1, 67, 6, (180, 170, 190))
-    # rosácea
-    elipse(im, 38, 44, 57, 63, (80, 60, 70))
-    elipse(im, 40, 46, 55, 61, (120, 170, 240))
-    for (dx, dy) in ((0, -5), (0, 5), (-5, 0), (5, 0)):
-        elipse(im, 46 + dx, 52 + dy, 49 + dx, 55 + dy, (240, 200, 120))
-    px(im, 47, 53, (255, 255, 230))
-    # colunas e porta
-    for x in (18, 30, 62, 74):
-        ret(im, x, 66, x + 4, H_ - 3, (226, 220, 232)); ret(im, x, 66, x, H_ - 3, (255, 255, 255)); ret(im, x - 1, 64, x + 5, 66, (200, 196, 210))
-    ret(im, 14, 62, W_ - 15, 64, (200, 196, 210))
-    porta_dupla(im, 48, H_ - 3, w=16, h=24, cor=(60, 110, 120))
-    ret(im, 36, H_ - 3, 59, H_ - 1, (200, 196, 210))
-    # placa com livro
-    ret(im, 8, 70, 15, 77, (110, 70, 50)); ret(im, 9, 71, 14, 76, (200, 60, 70)); ret(im, 11, 71, 12, 76, (240, 230, 200))
-    contornar(im)
-    return im
-
-
-def santuario():
-    W_, H_ = 96, 80
-    im = novo(W_, H_)
-    ret(im, 6, 34, W_ - 7, H_ - 1, (244, 240, 236))
-    for x in range(6, W_ - 6, 8):
-        ret(im, x, 36, x, H_ - 2, (220, 214, 212))
-    ret(im, 6, H_ - 3, W_ - 7, H_ - 1, (210, 200, 200))
-    telhado_telhas(im, 2, 10, W_ - 3, 34, (222, 108, 112))
-    ImageDraw.Draw(im).polygon([(2, 34), (14, 10), (W_ - 15, 10), (W_ - 3, 34)], outline=(160, 60, 70))
-    # emblema: folha luminosa dentro de círculo
-    elipse(im, 38, 0, 57, 19, (255, 255, 255)); elipse(im, 40, 2, 55, 17, (120, 210, 150))
-    ImageDraw.Draw(im).polygon([(47, 4), (52, 10), (47, 16), (42, 10)], fill=(230, 255, 230))
-    ret(im, 47, 6, 47, 14, (80, 170, 110))
-    # janelas e porta de vidro
-    for x in (14, 28, 60, 74):
-        janela(im, x, 44, 8, 8)
-    ret(im, 38, 50, 57, H_ - 1, (90, 70, 80)); ret(im, 40, 52, 55, H_ - 1, (150, 220, 230))
-    ret(im, 47, 52, 48, H_ - 1, (90, 70, 80)); ret(im, 41, 53, 43, 58, (220, 250, 255))
-    ret(im, 36, 46, 59, 48, (222, 108, 112))
-    # canteiros
-    for x in (10, 70):
-        ret(im, x, H_ - 6, x + 15, H_ - 1, (130, 90, 60))
-        for k in range(4):
-            px(im, x + 2 + k * 4, H_ - 7, FLORES[k % len(FLORES)]); px(im, x + 3 + k * 4, H_ - 6, GRAMA[1])
-    contornar(im)
-    return im
-
-
-def arena():
-    W_, H_ = 160, 112
-    im = novo(W_, H_)
-    # muralha oval
-    elipse(im, 0, 8, W_ - 1, H_ + 40, (150, 120, 96))
-    elipse(im, 8, 14, W_ - 9, H_ + 26, (196, 164, 126))
-    elipse(im, 18, 22, W_ - 19, 70, (220, 196, 150))   # areia vista por cima
-    elipse(im, 26, 28, W_ - 27, 64, (232, 212, 168))
-    # arquibancada (anel)
-    for r_ in range(3):
-        ImageDraw.Draw(im).arc([10 + r_ * 4, 16 + r_ * 3, W_ - 11 - r_ * 4, 76 - r_ * 2], 180, 360, fill=(170, 136, 104), width=2)
-    # frente da muralha com arcos
-    ret(im, 0, 64, W_ - 1, H_ - 1, (168, 136, 106))
-    ret(im, 0, 64, W_ - 1, 66, (206, 174, 134))
-    for x in range(8, W_ - 8, 16):
-        if abs(x + 4 - W_ // 2) < 14:
-            continue
-        elipse(im, x, 74, x + 9, 83, (70, 52, 46)); ret(im, x, 79, x + 9, 96, (70, 52, 46))
-    for y in range(70, H_, 8):
-        ret(im, 0, y, W_ - 1, y, (140, 110, 86))
-    # portão principal
-    porta_dupla(im, W_ // 2, H_ - 1, w=22, h=34, cor=(140, 40, 50))
-    # bandeiras
-    for x in (14, 44, 112, 142):
-        ret(im, x, 0, x, 18, (90, 70, 60))
-        ImageDraw.Draw(im).polygon([(x + 1, 1), (x + 11, 5), (x + 1, 9)], fill=(200, 60, 70) if x < 80 else (60, 100, 200))
-    estandarte(im, W_ // 2 - 22, 70, cor=(170, 40, 50)); estandarte(im, W_ // 2 + 16, 70, cor=(170, 40, 50))
-    contornar(im)
-    return im
-
-
 def barraca(toldo):
     im = novo(32, 32)
     a, b = toldo
@@ -1205,12 +1059,25 @@ def banco():
 
 
 def cerca_viva(seed):
+    """Sebe podada com folhas em tufos e florzinhas; encaixa com a vizinha dos dois lados."""
     r = random.Random(seed)
-    im = novo(16, 16)
-    ret(im, 0, 4, 15, 15, COPA[1]); ret(im, 0, 4, 15, 7, COPA[2]); ret(im, 0, 4, 15, 4, COPA[3])
-    for _ in range(8):
-        px(im, r.randrange(16), r.randrange(6, 15), COPA[r.choice([0, 2])])
-    ret(im, 0, 14, 15, 15, COPA[0])
+    im = novo(16, 18)
+    tinta, tons = (24, 58, 34), [(34, 84, 44), (52, 118, 54), (80, 152, 62), (126, 194, 84)]
+    topo = [2, 1, 1, 0, 0, 1, 2, 2, 1, 0, 0, 0, 1, 1, 2, 2]
+    for x in range(16):
+        px(im, x, topo[x], tinta)
+        for y in range(topo[x] + 1, 17):
+            px(im, x, y, tons[2] if y < 6 else tons[1] if y < 12 else tons[0])
+        px(im, x, 17, tinta)
+    for k in range(17):          # tufos: luz em cima à esquerda, sombra embaixo
+        x, y = (k * 5 + r.randrange(2)) % 16, 3 + (k * 7) % 12
+        t = 3 if y < 6 else 2 if y < 11 else 1
+        for dx, dy, c in ((0, 0, tons[t]), (1, 0, tons[t]), (0, 1, tons[t]), (2, 1, tons[max(0, t - 2)]), (1, 2, tons[max(0, t - 2)]), (2, 2, tinta)):
+            if topo[(x + dx) % 16] < y + dy < 17:
+                px(im, (x + dx) % 16, y + dy, c)
+    for k in range(3):
+        x, y = (seed * 3 + k * 6 + r.randrange(2)) % 16, r.choice((4, 7, 10))
+        px(im, x, y, (255, 214, 226)); px(im, (x + 1) % 16, y, (240, 130, 160))
     return im
 
 
@@ -1241,10 +1108,6 @@ def sobrado(telhado):
 
 
 def gerar_cidade():
-    salvar(salao_guilda(), "salao_guilda")
-    salvar(biblioteca(), "biblioteca")
-    salvar(santuario(), "santuario")
-    salvar(arena(), "arena")
     salvar(barraca(((220, 70, 70), (250, 244, 236))), "barraca_0")
     salvar(barraca(((60, 110, 210), (250, 244, 236))), "barraca_1")
     salvar(barraca(((60, 160, 90), (250, 220, 90))), "barraca_2")
