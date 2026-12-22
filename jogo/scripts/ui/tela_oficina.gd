@@ -218,13 +218,13 @@ func _montar_ficha() -> void:
 				eq.disabled = jogador.picareta_equipada == sel
 				v.add_child(eq)
 		elif est == "breve":
-			v.add_child(Tema.label("Em breve: chega com os Ofícios e a mina nova.", 15, Tema.TEXTO_SUAVE))
+			v.add_child(Tema.label("Em breve.", 15, Tema.TEXTO_SUAVE))
 		else:
 			var m := Oficina.motivo(jogador, sel)
 			if m == "":
 				v.add_child(Tema.botao("Comprar", func():
 					var r := Oficina.comprar(jogador, sel)
-					msg = "Desbloqueado: %s!" % d.nome if r == "" else r
+					msg = ("Desbloqueado: %s! %s" % [d.nome, Oficina.recado]).strip_edges() if r == "" else r
 					if r == "":
 						Som.efeito("conquista")
 						mudou.emit()

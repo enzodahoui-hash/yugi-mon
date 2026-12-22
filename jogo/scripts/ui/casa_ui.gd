@@ -195,7 +195,14 @@ func acao_movel(ac: Dictionary, c: Vector2i) -> void:
 		"cartas":
 			m.abrir_mochila()
 		"horta":
-			horta(c)
+			if Oficios.aberto(j, "jardim"):
+				m.abrir_oficios("jardim")
+			else:
+				horta(c)
+		"cozinha":
+			m.abrir_oficios("cozinha")
+		"forja":
+			m.abrir_oficios("forja")
 		"trofeus":
 			_trofeus()
 		"vitrine":
@@ -810,8 +817,9 @@ func _montar_loja(raiz: Control) -> void:
 	sc.add_child(grade)
 	var ids: Array = []
 	for id in Casa.catalogo().moveis:
-		if String(Casa.movel(id).categoria) == cat and (not Casa.movel(id).has("festa") or Casa.conhece(m.jogador, id)):
-			ids.append(id)  # móvel de festa só aparece para quem já trocou por ele
+		if String(Casa.movel(id).categoria) == cat and (not Casa.movel(id).has("festa") or Casa.conhece(m.jogador, id)) \
+				and (not Casa.movel(id).has("oficio") or Oficios.aberto(m.jogador, String(Casa.movel(id).oficio))):
+			ids.append(id)  # móvel de festa só aparece para quem já trocou por ele; o de ofício, para quem abriu o ofício
 	ids.sort_custom(func(a, b): return int(Casa.movel(a).preco) < int(Casa.movel(b).preco))
 	for id in ids:
 		grade.add_child(_cartao_movel(raiz, String(id)))
@@ -861,8 +869,8 @@ func _cartao_movel(raiz: Control, id: String) -> Control:
 		m._toast(mot if mot != "" else "Comprou: %s (Decorar [F] em casa)." % d.nome, Tema.RUIM if mot != "" else Tema.BOM)
 		m._autosalvar()
 		_montar_loja(raiz))
-	comprar.disabled = j.inventario.aco_negro < int(d.preco) or not Oficina.movel_liberado(j, int(d.preco))
-	if not Oficina.movel_liberado(j, int(d.preco)):
+	comprar.disabled = j.inventario.aco_negro < int(d.preco) or not (d.has("oficio") or Oficina.movel_liberado(j, int(d.preco)))
+	if not d.has("oficio") and not Oficina.movel_liberado(j, int(d.preco)):
 		comprar.text = "🔒 Mural"
 		comprar.tooltip_text = "Desbloqueie esta faixa de móveis no Mural da Oficina."
 	if d.has("festa"):
@@ -1251,6 +1259,13 @@ func atualizar_painel() -> void:
 			["trevo_dourado", "Companheiro", abrir_companheiro], ["clima_casa", "Clima", _ciclar_clima]]:
 		g.add_child(_botao_icone(b[0], b[1], b[2]))
 	_painel_v.add_child(g)
+	var of := _botao_icone("cozinha_arcana", "Ofícios: cozinhar, forjar e plantar", func(): m.abrir_oficios())
+	of.custom_minimum_size = Vector2(236, 40)
+	of.add_theme_font_size_override("font_size", 13)
+	var colher := Oficios.avisos(j, int(Time.get_unix_time_from_system()))
+	if colher > 0:
+		of.text = "Ofícios: %d para colher!" % colher
+	_painel_v.add_child(of)
 	var sair := Tema.botao("Sair de casa  [L]", func(): m.ir_para_casa())
 	sair.custom_minimum_size = Vector2(236, 36)
 	sair.add_theme_font_size_override("font_size", 14)

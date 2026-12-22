@@ -286,6 +286,54 @@
       1
      ]
     ]
+   },
+   {
+    "id": "cozinhar",
+    "chave": "pratos_cozidos",
+    "texto": "Cozinhe %d pratos",
+    "alvo": [
+     2,
+     3
+    ],
+    "premio": [
+     [
+      "tesouro_bronze",
+      1
+     ],
+     [
+      "aco",
+      500
+     ],
+     [
+      "po_arcano",
+      200
+     ]
+    ],
+    "precisa": "cozinha"
+   },
+   {
+    "id": "colher",
+    "chave": "colheitas",
+    "texto": "Colha %d canteiros",
+    "alvo": [
+     2,
+     4
+    ],
+    "premio": [
+     [
+      "tesouro_bronze",
+      1
+     ],
+     [
+      "aco",
+      450
+     ],
+     [
+      "selo_prata",
+      3
+     ]
+    ],
+    "precisa": "jardim"
    }
   ],
   "completo": [

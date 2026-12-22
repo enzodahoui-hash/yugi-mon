@@ -431,6 +431,25 @@
    "w": 2,
    "acao": "alquimia"
   },
+  "fogao_arcano": {
+   "nome": "Fogão Arcano",
+   "sprite": "obj_int_casa_fogao_arcano",
+   "categoria": "cozinha",
+   "preco": 1800,
+   "w": 2,
+   "acao": "cozinha",
+   "oficio": "cozinha",
+   "luz": "#ffb060"
+  },
+  "bigorna_runica": {
+   "nome": "Bigorna Rúnica",
+   "sprite": "obj_int_casa_bigorna_runica",
+   "categoria": "cozinha",
+   "preco": 2200,
+   "w": 2,
+   "acao": "forja",
+   "oficio": "forja"
+  },
   "caldeirao": {
    "nome": "Caldeirão",
    "sprite": "obj_int_alquimista_caldeirao",

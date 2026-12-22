@@ -143,7 +143,7 @@ static func essencia_captura(j: Jogador, m: Mistico, primeira: bool) -> int:
 
 
 static func mult_essencia(j: Jogador) -> float:
-	return 1.0 + bonus(j, "essencia_mistica")
+	return 1.0 + bonus(j, "essencia_mistica") + Cozinha.bonus(j, "essencia")
 
 
 static func _estagio(especie_id: String) -> int:

@@ -373,10 +373,9 @@
      "aco": 4000,
      "essencia": 250,
      "nivel": 12,
-     "efeito": "O Místico companheiro passa a andar pela casa.",
+     "efeito": "O Pet da Casa dá ×1,5 de bônus e o companheiro anda pela casa.",
      "icone": "cama_pet",
-     "valores": {},
-     "em_breve": true
+     "valores": {}
     },
     {
      "id": "casa_3",
@@ -582,10 +581,9 @@
      "aco": 3000,
      "essencia": 150,
      "nivel": 10,
-     "efeito": "Libera o fogão e as receitas ★ (Fase O).",
+     "efeito": "Traz o Fogão Arcano: cozinhe pratos que dão bônus por um tempo.",
      "icone": "cozinha_arcana",
-     "valores": {},
-     "em_breve": true
+     "valores": {}
     },
     {
      "id": "jardim",
@@ -595,10 +593,9 @@
      "aco": 4000,
      "essencia": 200,
      "nivel": 12,
-     "efeito": "Libera a horta de frutas e ervas (Fase O).",
+     "efeito": "Traz o Canteiro: plante sementes que crescem até com o jogo fechado.",
      "icone": "jardim",
-     "valores": {},
-     "em_breve": true
+     "valores": {}
     },
     {
      "id": "fornalha_1",
@@ -608,10 +605,9 @@
      "aco": 5000,
      "essencia": 0,
      "nivel": 15,
-     "efeito": "Forja Rúnica: relíquias comuns e raras.",
+     "efeito": "Traz a Bigorna Rúnica: forje e funda relíquias comuns e raras.",
      "icone": "fornalha_1",
-     "valores": {},
-     "em_breve": true
+     "valores": {}
     },
     {
      "id": "fogao_pedra",
@@ -623,10 +619,9 @@
      "aco": 12000,
      "essencia": 800,
      "nivel": 25,
-     "efeito": "Receitas ★★★ e 2 pratos por vez na panela.",
+     "efeito": "Pratos ★★★ (50% mais fortes) e 2 porções por vez.",
      "icone": "fogao_pedra",
-     "valores": {},
-     "em_breve": true
+     "valores": {}
     },
     {
      "id": "estufa",
@@ -640,8 +635,7 @@
      "nivel": 30,
      "efeito": "As plantas crescem 25% mais rápido.",
      "icone": "estufa",
-     "valores": {},
-     "em_breve": true
+     "valores": {}
     },
     {
      "id": "fornalha_2",
@@ -655,8 +649,7 @@
      "nivel": 30,
      "efeito": "Forja relíquias épicas.",
      "icone": "fornalha_2",
-     "valores": {},
-     "em_breve": true
+     "valores": {}
     },
     {
      "id": "fornalha_3",
@@ -670,8 +663,7 @@
      "nivel": 45,
      "efeito": "Forja relíquias lendárias.",
      "icone": "fornalha_3",
-     "valores": {},
-     "em_breve": true
+     "valores": {}
     }
    ]
   }

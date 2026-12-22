@@ -86,7 +86,12 @@ static func motivo(j: Jogador, id: String) -> String:
 	return ""
 
 
+## O que chegou junto com a última compra (móvel e kit dos Ofícios), para a tela mostrar.
+static var recado := ""
+
+
 static func comprar(j: Jogador, id: String) -> String:
+	recado = ""
 	var m := motivo(j, id)
 	if m != "":
 		return m
@@ -99,6 +104,7 @@ static func comprar(j: Jogador, id: String) -> String:
 	j.inventario.essencia_mistica -= int(no(id).essencia)
 	if id in PICARETAS:
 		j.picareta_equipada = id  # a melhor comprada entra sozinha
+	recado = Oficios.ao_comprar(j, id)
 	return ""
 
 

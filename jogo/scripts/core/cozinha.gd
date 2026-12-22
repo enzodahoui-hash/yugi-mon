@@ -15,6 +15,11 @@ static func receita(id: String) -> Dictionary:
 	return Oficios.dados().receitas.get(id, {})
 
 
+## Desenho do prato (a torta e a sopa usam arte com outro nome).
+static func icone(id: String) -> String:
+	return String({"torta_bosque": "torta_frutas", "sopa": "sopa_misteriosa"}.get(id, id))
+
+
 static func agora() -> int:
 	return int(Time.get_unix_time_from_system())
 

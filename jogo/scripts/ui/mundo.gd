@@ -789,6 +789,8 @@ func _montar() -> void:
 	selo_evolucao.add_theme_stylebox_override("normal", Tema.caixa(Color("#2f9e63"), 11, Color.WHITE, 2, 0))
 	selo_evolucao.visible = false
 	btn_criaturas.add_child(selo_evolucao)
+	selo_casa = selo_evolucao.duplicate()
+	btn_casa.add_child(selo_casa)
 	btn_mago = _botao_grupo("essencia_mistica", "Mago", func(): return [
 		["ficha_mago", "Ficha do Mago" + ("  (%d pontos!)" % jogador.pontos_livres if jogador.pontos_livres > 0 else ""), "M", "Atributos, conquistas, títulos e números", abrir_ficha],
 		["carta_aleatoria", "Deck", "X", "Cartas que vão para a batalha", abrir_deck],
@@ -1321,6 +1323,10 @@ func _process(dt: float) -> void:
 	if _tempo_hud_efeitos >= 1.0:
 		_tempo_hud_efeitos = 0.0
 		_atualizar_efeitos_hud()
+		var acabou := Cozinha.conferir_fim(jogador)
+		if acabou != "":
+			_toast("O efeito de %s acabou." % acabou, Tema.TEXTO_SUAVE)
+			_aplicar_espiritos()
 		if not bloqueado and not _ovos_prontos.is_empty():
 			_mostrar_ovo_pronto()
 		if not bloqueado:  # depois da batalha ou da tela aberta, o prêmio aparece no mundo
@@ -1845,7 +1851,7 @@ func _aplicar_batida(p: PedraMineracao, cel: Vector2i, visual := true) -> bool:
 	if r.is_empty():
 		minerando = Vector2i(-1, -1)
 		return false
-	r.aco = roundi(int(r.aco) * (Espiritos.mult(jogador, "aco") + Oficina.bonus_aco(jogador)))
+	r.aco = roundi(int(r.aco) * (Espiritos.mult(jogador, "aco") + Oficina.bonus_aco(jogador) + Cozinha.bonus(jogador, "aco")))
 	var gl := Oficina.golpe_lendario(jogador)
 	if gl > 0 and (int(jogador.diario.batidas_mineracao) + 1) % gl == 0:
 		r.aco = int(r.aco) * 5
@@ -2026,7 +2032,7 @@ func _nome_item(id: String) -> String:
 		return "Pedra de " + Dados.nome_elemento(id.substr(6))
 	if id.begins_with("frag_"):
 		return "Fragmento de " + Dados.especies[id.substr(5)].nome
-	return id
+	return Oficios.nome(id)
 
 
 # ================================================================ Ozne e diálogos
@@ -2286,6 +2292,8 @@ func _encontro(forcar_especie := "") -> void:
 	for t in res.texto + extras:
 		_toast(t, Tema.BOM)
 	festa_ui.depois_da_batalha(ini.especie_id, b.estado == Batalha.Estado.VITORIA or b.estado == Batalha.Estado.CAPTURADO)
+	if b.estado == Batalha.Estado.VITORIA or b.estado == Batalha.Estado.CAPTURADO:
+		_achados(Oficios.drop_batalha(jogador, ini.elementos, rng))
 	if res.get("doce", false):
 		_recompensa("doce_universal", "Doce Universal!", "Vale %d fragmentos da espécie que você escolher." % Progressao.fragmentos_por_doce(), Color("#c58cff"))
 	for idm in res.missoes_prontas:
@@ -3276,6 +3284,8 @@ func _mostrar_resumo_conquistas(novas: Array, _bonus_antes: float) -> void:
 
 var btn_criaturas: Button
 var selo_evolucao: Label
+var selo_casa: Label  # canteiros prontos para colher
+var _n_colher := 0
 var btn_rotina: Button  # testes
 var selo_rotina: Label
 var ultimo_desafio := ""  # testes
@@ -3450,6 +3460,30 @@ func abrir_oficina(foco := "") -> void:
 	t.mudou.connect(func():
 		_aplicar_espiritos()
 		_autosalvar())
+	_abrir_modal(t)
+
+
+## Ofícios da casa: Cozinha, Forja e Jardim (abre na aba pedida, ou na primeira aberta).
+func abrir_oficios(aba := "") -> void:
+	if bloqueado:
+		return
+	var t := TelaOficios.new()
+	t.jogador = jogador
+	if aba == "":
+		aba = "jardim" if Oficios.avisos(jogador, int(Time.get_unix_time_from_system())) > 0 else "cozinha"
+		for o in Oficios.TODOS:
+			if Oficios.aberto(jogador, aba):
+				break
+			aba = o
+	t.aba_atual = aba
+	t.mudou.connect(func():
+		_aplicar_espiritos()  # o prato pode mexer na chance de cintilante
+		_atualizar_efeitos_hud()
+		_atualizar_prontas()
+		_autosalvar())
+	t.abrir_mural.connect(func(no_id):
+		_fechar_modal(t)
+		abrir_oficina(no_id))
 	_abrir_modal(t)
 
 
@@ -3729,6 +3763,23 @@ func abrir_mochila() -> void:
 		vv.add_child(nome_it)
 		vv.add_child(Tema.label("×%d" % jogador.inventario.itens[it], 14, Tema.OURO))
 		grade.add_child(slot)
+	for pr in Cozinha.pratos(jogador) if not jogador.oficios.is_empty() else []:
+		var bp := Tema.botao("%s %s  ×%d" % [Cozinha.receita(pr.id).nome, "★".repeat(pr.q), pr.qtd], func():
+			var ruim := Cozinha.comer(jogador, pr.chave)
+			_msg_mochila = ruim if ruim != "" else "%s: %s por %s." % [Cozinha.receita(pr.id).nome, Cozinha.texto_efeito(pr.id, pr.q), Cozinha.texto_duracao(pr.id, pr.q)]
+			_aplicar_espiritos()
+			_atualizar_efeitos_hud()
+			_autosalvar()
+			_fechar_modal(raiz)
+			abrir_mochila())
+		bp.icon = load("res://arte/itens/%s.png" % Cozinha.icone(pr.id))
+		bp.add_theme_constant_override("icon_max_width", 42)
+		bp.add_theme_font_size_override("font_size", 13)
+		bp.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		bp.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		bp.custom_minimum_size = Vector2(218, 64)
+		bp.tooltip_text = "Comer: %s por %s." % [Cozinha.texto_efeito(pr.id, pr.q), Cozinha.texto_duracao(pr.id, pr.q)]
+		grade.add_child(bp)
 	if grade.get_child_count() == 0:
 		v.add_child(Tema.label("Nenhum item ainda. Gire pontos de coleta e minere na pedreira!", 16, Tema.TEXTO_SUAVE))
 	else:
@@ -3834,7 +3885,44 @@ func abrir_loja(titulo := "Mercado da Praça") -> void:
 				_toast("Essência Arcana insuficiente (missões e provas dão Essência)." if em_essencia else "Aço Negro insuficiente. Visite a Pedreira!", Tema.RUIM), true)
 		h.add_child(b)
 		lista.add_child(h)
+	var feira := Oficios.mercado(jogador, mapa.id)
+	if not feira.is_empty():
+		rolagem.custom_minimum_size.y = 400
+		lista.add_child(Tema.label("Para os Ofícios da casa", 19, Tema.OURO, true))
+	for it in feira:
+		_linha_feira(lista, String(it), int(feira[it]), atualizar)
 	_abrir_modal(raiz)
+
+
+## Uma linha do mercado com ingrediente ou semente dos Ofícios: compra 1 ou 5.
+func _linha_feira(lista: Control, id: String, preco: int, atualizar: Callable) -> void:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 14)
+	h.add_child(Tema.icone_item(id, 44))
+	var nome := Tema.label(_nome_item(id), 16)
+	nome.custom_minimum_size = Vector2(236, 0)
+	nome.clip_text = true
+	h.add_child(nome)
+	var tem := func() -> String:
+		return "tem ×%d" % (int(Oficios.estado(jogador).sementes.get(id.substr(8), 0)) if id.begins_with("semente_") else Oficios.quantidade(jogador, id))
+	var desc := Tema.label(tem.call(), 15, Tema.TEXTO_SUAVE)
+	desc.custom_minimum_size = Vector2(66, 0)
+	h.add_child(desc)
+	var pl := Tema.label("%d Aço" % preco, 16, Color("#9fe3ff"))
+	pl.custom_minimum_size = Vector2(70, 0)
+	h.add_child(pl)
+	for n in [1, 5]:
+		var b := Tema.botao("×%d" % n, func():
+			if jogador.inventario.gastar_aco(preco * n):
+				Oficios.guardar(jogador, id, n)
+				desc.text = tem.call()
+				atualizar.call()
+				_toast("Comprou: %d× %s" % [n, _nome_item(id)], Tema.BOM)
+			else:
+				_toast("Aço Negro insuficiente. Visite a Pedreira!", Tema.RUIM), n == 1)
+		b.custom_minimum_size = Vector2(66, 0)
+		h.add_child(b)
+	lista.add_child(h)
 
 
 # ================================================================ viagem entre reinos
@@ -4735,6 +4823,7 @@ func girar_totem(c: Vector2i) -> void:
 		i += 1
 	_toast("Totem: " + ", ".join(partes), Tema.BOM)
 	_toast("+%d XP de mago%s" % [r.xp, " (1º giro do dia!)" if r.primeiro_do_dia else ""], Tema.OURO)
+	_achados(Oficios.drop_totem(jogador, rng))
 	if String(r.get("espirito", "")) != "":
 		_toast(String(r.espirito), Tema.OURO)
 	if String(r.get("ovo", "")) != "":
@@ -4743,6 +4832,12 @@ func girar_totem(c: Vector2i) -> void:
 		var no_ninho := Ovos.em(Ovos.lista(jogador)[-1]) != ""
 		_recompensa("ovo_" + String(r.ovo), "%s!" % oi.nome, "Já está chocando: ande para abrir." if no_ninho else "Guardado: ponha numa incubadora [U].", Color(String(oi.cor)))
 	_atualizar_hud()
+
+
+## Ingredientes e sementes dos Ofícios que caíram agora (já estão na despensa).
+func _achados(ids: Array) -> void:
+	for id in ids:
+		_toast("+1 %s (despensa de casa)" % Oficios.nome(String(id)), Color("#ffd98a"))
 
 
 func _desenhar_totem(c: Control, cel: Vector2i) -> void:
@@ -4785,6 +4880,17 @@ func _atualizar_efeitos_hud() -> void:
 		h.add_child(Tema.icone_item(id, 26))
 		h.add_child(Tema.label("%d:%02d" % [int(s) / 60, int(s) % 60], 15, Color("#d6b8ff") if id == "vela_laco" else Color("#9fffb8")))
 		hud_efeitos.add_child(h)
+	if casa_ui and casa_ui.painel:  # com efeito ativo o HUD ganha uma linha: o painel da casa desce junto
+		casa_ui.painel.position.y = 104.0 if Cozinha.ativo(jogador).is_empty() and Colecao.efeito_restante(jogador, "vela_laco") <= 0.0 and Colecao.efeito_restante(jogador, "cha_estudo") <= 0.0 else 136.0
+	var prato := Cozinha.ativo(jogador)
+	if not prato.is_empty():
+		var s := Cozinha.restante_s(jogador)
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 4)
+		h.tooltip_text = "%s: %s" % [Cozinha.receita(String(prato.id)).nome, Cozinha.texto_efeito(String(prato.id), int(prato.q))]
+		h.add_child(Tema.icone_item(Cozinha.icone(String(prato.id)), 26))
+		h.add_child(Tema.label("%d:%02d" % [s / 60, s % 60], 15, Color("#ffd98a")))
+		hud_efeitos.add_child(h)
 
 
 ## K4: captura direta da Vela do Laço (a tela de arremesso da H7, sem batalha).
@@ -4806,6 +4912,7 @@ func captura_rapida(ini: Mistico) -> void:
 	var txt := tc.sessao.aplicar(jogador, _zona_atual)
 	festa_ui.depois_da_batalha(ini.especie_id, tc.sessao.resultado == "capturado")
 	if tc.sessao.resultado == "capturado":
+		_achados(Oficios.drop_batalha(jogador, ini.elementos, rng))
 		for idm in Missoes.registrar(jogador, "capturar", 1, Dados.especies[ini.especie_id].elementos):
 			_toast("Missão pronta: %s. Fale com %s!" % [Missoes.def(idm).titulo, Missoes.nome_giver(idm)], Tema.BOM)
 	tc.queue_free()
@@ -5184,6 +5291,13 @@ var _ate_prontas := 0
 
 
 func _atualizar_prontas() -> void:
+	var colher := Oficios.avisos(jogador, int(Time.get_unix_time_from_system()))
+	if selo_casa:
+		selo_casa.visible = colher > 0
+		selo_casa.text = "%d" % colher
+	if colher > _n_colher:
+		_toast("Colheita pronta no Jardim de casa!" if colher == 1 else "%d colheitas prontas no Jardim de casa!" % colher, Tema.BOM)
+	_n_colher = colher
 	_n_prontas = Avaliacao.total_prontas(jogador)
 	if selo_evolucao:
 		selo_evolucao.visible = _n_prontas > 0

@@ -119,6 +119,10 @@ static func valor(j: Jogador, c: Dictionary, ret: Dictionary) -> int:
 			return melhor
 		"insignias":
 			return j.insignias.size()
+		"oficio":
+			return Oficios.nivel(j, arg)
+		"receitas":
+			return Oficios.estado(j).receitas.size()
 		"ligas":
 			var n := 0
 			for t in j.liga:

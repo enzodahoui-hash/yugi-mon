@@ -5,6 +5,7 @@ sprite). 10 categorias, preço de 30 a 40.000 Aço Negro (vender devolve 50%). C
   nome, sprite, categoria, preco, w (largura em tiles), acao (o que acontece ao interagir), bau (capacidade do
   armazém), chao (tapete: fica por baixo e não bloqueia), parede (só na faixa da parede do fundo), conjunto
   (5 do mesmo conjunto em casa dão um título), elemento (o companheiro prefere os do seu elemento),
+  oficio (móvel de um Ofício da casa: chega com o nó do Mural e só depois aparece na loja),
   companheiro (móvel do Místico companheiro), bonus (móveis de luxo; descrição em "bonus_texto").
 
 Uso: python ferramentas/gerar_moveis.py
@@ -76,6 +77,8 @@ M = {
     "prateleira_potes": ("casa_prateleira_potes", "Prateleira de potes", "cozinha", 160, {"parede": True, "conjunto": "cabana"}),
     "barril_agua": ("casa_barril_agua", "Barril de água", "cozinha", 70, {"conjunto": "cabana"}),
     "bancada_alquimia": ("casa_bancada_alquimia", "Bancada de alquimia", "cozinha", 2500, {"acao": "alquimia"}),
+    "fogao_arcano": ("casa_fogao_arcano", "Fogão Arcano", "cozinha", 1800, {"acao": "cozinha", "oficio": "cozinha", "luz": "#ffb060"}),
+    "bigorna_runica": ("casa_bigorna_runica", "Bigorna Rúnica", "cozinha", 2200, {"acao": "forja", "oficio": "forja"}),
     "caldeirao": ("alquimista_caldeirao", "Caldeirão", "cozinha", 900, {"acao": "alquimia"}),
     "alambique": ("alquimista_alambique", "Alambique", "cozinha", 1200, {}),
     "estante_pocoes": ("alquimista_estante_pocoes", "Estante de poções", "cozinha", 800, {}),

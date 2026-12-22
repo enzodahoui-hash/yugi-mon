@@ -217,6 +217,8 @@ static func desafios(j: Jogador, t: int) -> Array:
 	for d in cfg().desafios.lista:
 		if String(d.get("precisa", "")) == "ovos" and Ovos.lista(j).is_empty():
 			continue  # sem ovo na chocadeira não dá para chocar hoje
+		if String(d.get("precisa", "")) in Oficios.TODOS and not Oficios.aberto(j, String(d.precisa)):
+			continue  # desafio de um ofício que ainda não abriu
 		pool.append(d)
 	var lista: Array = []
 	for i in mini(int(cfg().desafios.por_dia), pool.size()):

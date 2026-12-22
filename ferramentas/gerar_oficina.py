@@ -64,7 +64,7 @@ RAMOS = [
     ]),
     ("casa", "Casa", "dir", [
         ("casa_2", "Casinha", "comum", [], 1500, 0, 10, "Nível 2 da casa (Fase M): sala e quarto, +1 baú.", "bau_madeira"),
-        ("cama_pet", "Cama do Companheiro", "comum", ["casa_2"], 4000, 250, 12, "O Místico companheiro passa a andar pela casa.", "cama_pet"),
+        ("cama_pet", "Cama do Companheiro", "comum", ["casa_2"], 4000, 250, 12, "O Pet da Casa dá ×1,5 de bônus e o companheiro anda pela casa.", "cama_pet"),
         ("casa_3", "Casa", "verde", ["casa_2"], 5000, 0, 20, "Nível 3: cozinha e jardim, +2 baús, vitrine de 3 Místicos.", "bau_reforcado"),
         ("bau_extra_1", "Baú Extra I", "verde", ["casa_3"], 6000, 300, 15, "+100 espaços no armazém da casa.", "bau_reforcado"),
         ("casa_4", "Sobrado", "azul", ["casa_3"], 15000, 0, 35, "Nível 4: 2 andares, oficina e sala de troféus, +2 baús.", "bau_arcano"),
@@ -82,10 +82,10 @@ RAMOS = [
          "Libera todos os móveis, até os mais caros.", "moveis_amarelos"),
     ]),
     ("oficios", "Ofícios", "dir", [
-        ("cozinha_arcana", "Cozinha Arcana", "comum", [], 3000, 150, 10, "Libera o fogão e as receitas ★ (Fase O).", "cozinha_arcana"),
-        ("jardim", "Jardim", "comum", [], 4000, 200, 12, "Libera a horta de frutas e ervas (Fase O).", "jardim"),
-        ("fornalha_1", "Fornalha de Pedra", "verde", [], 5000, 0, 15, "Forja Rúnica: relíquias comuns e raras.", "fornalha_1"),
-        ("fogao_pedra", "Fogão de Pedra", "azul", ["cozinha_arcana"], 12000, 800, 25, "Receitas ★★★ e 2 pratos por vez na panela.", "fogao_pedra"),
+        ("cozinha_arcana", "Cozinha Arcana", "comum", [], 3000, 150, 10, "Traz o Fogão Arcano: cozinhe pratos que dão bônus por um tempo.", "cozinha_arcana"),
+        ("jardim", "Jardim", "comum", [], 4000, 200, 12, "Traz o Canteiro: plante sementes que crescem até com o jogo fechado.", "jardim"),
+        ("fornalha_1", "Fornalha de Pedra", "verde", [], 5000, 0, 15, "Traz a Bigorna Rúnica: forje e funda relíquias comuns e raras.", "fornalha_1"),
+        ("fogao_pedra", "Fogão de Pedra", "azul", ["cozinha_arcana"], 12000, 800, 25, "Pratos ★★★ (50% mais fortes) e 2 porções por vez.", "fogao_pedra"),
         ("estufa", "Estufa", "azul", ["jardim"], 18000, 1000, 30, "As plantas crescem 25% mais rápido.", "estufa"),
         ("fornalha_2", "Fornalha de Ferro", "vermelha", ["fornalha_1"], 15000, 0, 30, "Forja relíquias épicas.", "fornalha_2"),
         ("fornalha_3", "Fornalha Arcana", "amarela", ["fornalha_2"], 40000, 0, 45, "Forja relíquias lendárias.", "fornalha_3"),
@@ -93,8 +93,7 @@ RAMOS = [
 ]
 
 # nós cujo sistema ainda não existe: aparecem no mural com "Em breve" e não se compram (regra 4 do CLAUDE.md)
-EM_BREVE = {"lanterna_mineiro", "bussola_veios", "lanterna_cristal", "isca_aromatica", "cama_pet", "modo_foto", "papeis_pisos",
-            "cozinha_arcana", "jardim", "fornalha_1", "fogao_pedra", "estufa", "fornalha_2", "fornalha_3"}
+EM_BREVE = {"lanterna_mineiro", "bussola_veios", "lanterna_cristal", "isca_aromatica", "modo_foto", "papeis_pisos"}
 
 # números que o jogo usa (oficina.gd): batida base da picareta (s), desconto na batida (s), +% de Aço, etc.
 VALORES = {

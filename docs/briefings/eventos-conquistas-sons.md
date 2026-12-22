@@ -210,6 +210,17 @@ Ficam na casa: o Fogão e a Bigorna são móveis com função. Sem eles, a casa 
   - a forja gasta o Aço;
   - o jardim cresce com o tempo, inclusive com o jogo fechado.
 
+**Feito em 22/12: os três ofícios.** O que entrou e onde:
+- Dados em `jogo/data/oficios.json`; regras em `core/oficios.gd` (níveis, despensa, drops, mercado), `core/cozinha.gd`,
+  `core/forja.gd` e `core/jardim.gd`; tela em `ui/tela_oficios.gd`. Save: `oficios` (vazio nos saves antigos).
+- Cada ofício abre com um nó do Mural da Oficina, que entrega o móvel e um kit. Abre pelo móvel ou pelo painel da Casa.
+- Cozinha: 16 receitas (uma só da festa), improviso com 3 ingredientes, panela no ponto certo (★ a ★★★), pratos na tela e
+  na Mochila, um efeito por vez com contagem no HUD, e um prato por dia para o companheiro.
+- Forja: relíquia de um conjunto que o mago já achou, 3 fornalhas, 3 marteladas (até 10% de subir a raridade) e fundir 3 em 1.
+- Jardim: 3 a 6 canteiros em tempo real, inclusive com o jogo fechado; aviso no botão Casa quando algo fica pronto.
+- Ingredientes caem de criaturas e totens e são vendidos no mercado de cada reino. Conquistas, títulos e 2 desafios do dia.
+- Ícones por `ferramentas/gerar_icones_oficios.py`. Teste: `teste_oficios`.
+
 ## 6. Celular (otimizar)
 O jogo continua sendo feito para PC, mas tudo novo já nasce pronto para o celular.
 - **Toque:**
