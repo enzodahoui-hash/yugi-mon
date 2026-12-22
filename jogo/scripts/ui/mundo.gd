@@ -103,6 +103,13 @@ var festa_ui: FestaUI  # festa da época: neve, árvore, montes, botão do HUD
 var semana_ui: SemanaUI  # tipo do dia, evento do fim de semana, Pregoeiro
 var casa_ui: CasaUI  # Fase M: casa do jogador (decorar, armazém, loja de móveis, companheiro)
 ## Fase K: totem girando (animação curta), HUD dos itens de tempo e o retorno da expedição.
+var toque: ControleToque    # joystick e botão de ação (celular)
+var painel_missao: PanelContainer
+var barra_hud: HBoxContainer
+var _escala_feita := 1.0
+var foto_ativa := false       # Modo Foto (ui/modo_foto.gd): câmera solta e aproximação
+var foto_zoom := 1.0
+var foto_desvio := Vector2.ZERO
 var _giros_totem := {}  # "x,y" -> tempo restante da animação
 var hud_efeitos: HBoxContainer
 var _tempo_hud_efeitos := 0.0
@@ -136,6 +143,7 @@ func _ready() -> void:
 		jogador.avisos.append({"bau": b})
 	_aplicar_espiritos()
 	_montar()
+	_ligar_salvar_ao_sair()
 	casa_ui.montar()
 	festa_ui.montar()
 	semana_ui.montar()
@@ -293,12 +301,54 @@ func _autosalvar() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		_autosalvar()
+	elif what == NOTIFICATION_APPLICATION_PAUSED:  # o celular pode fechar o jogo que ficou para trás
+		_autosalvar()
 	# Vigília com a janela minimizada ou atrás de outra: menos quadros, mesmo ritmo (conta pelo relógio)
 	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT and vigilia and _fps_antes < 0:
 		_fps_antes = Engine.max_fps
 		Engine.max_fps = int(Vigilia.cfg().get("fps_minimizado", 10))
 	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
 		_restaurar_fps()
+
+
+## No navegador, trocar de aba, bloquear a tela ou fechar salva na hora: depois disso a página pode não rodar mais.
+var _js_sumiu: JavaScriptObject
+
+
+func _ligar_salvar_ao_sair() -> void:
+	if not OS.has_feature("web") or _js_sumiu != null:
+		return
+	_js_sumiu = JavaScriptBridge.create_callback(_pagina_sumiu)
+	JavaScriptBridge.get_interface("document").addEventListener("visibilitychange", _js_sumiu)
+
+
+func _pagina_sumiu(_args: Array) -> void:
+	if not is_inside_tree() or String(JavaScriptBridge.eval("document.visibilityState")) != "hidden":
+		return
+	_autosalvar()
+	# o Godot só passa o arquivo para o navegador no quadro seguinte, e página escondida não tem mais quadros:
+	# o save vai direto para o mesmo lugar (o IndexedDB que o motor usa como disco)
+	var texto := FileAccess.get_file_as_string(Jogador.caminho_save)
+	if texto == "":
+		return
+	JavaScriptBridge.eval("""(function(k, t) {
+		var q = indexedDB.open('/userfs');
+		q.onsuccess = function() {
+			var s = q.result.transaction('FILE_DATA', 'readwrite').objectStore('FILE_DATA'), g = s.get(k);
+			g.onsuccess = function() {
+				var v = g.result || {mode: 33206};
+				v.timestamp = new Date();
+				v.contents = new TextEncoder().encode(t);
+				s.put(v, k);
+			};
+		};
+	})(%s, %s)""" % [JSON.stringify(ProjectSettings.globalize_path(Jogador.caminho_save)), JSON.stringify(texto)])
+
+
+func _exit_tree() -> void:
+	if _js_sumiu != null:
+		JavaScriptBridge.get_interface("document").removeEventListener("visibilitychange", _js_sumiu)
+		_js_sumiu = null
 
 
 func _restaurar_fps() -> void:
@@ -350,6 +400,8 @@ func _textura(nome: String) -> Texture2D:
 func _montar_chao() -> void:
 	if not mapa.exterior and mapa.casca != "":  # Fase I: a sala inteira é uma imagem (ou a casca provisória)
 		var tex := Interiores.textura_casca(mapa)
+		if Casa.eh_casa(mapa.id) and Decoracao.aceita(mapa.casca):  # piso e parede escolhidos pelo jogador
+			tex = Decoracao.sala_do(jogador, mapa.id, mapa.casca)
 		_chao.clear()
 		_chao.append(tex)
 		_chao.append(tex)
@@ -548,6 +600,8 @@ func _montar_objetos() -> void:
 		_add_sprite(nome_mv, Rect2i(cel_mv, Vector2i(larg, 1)), "m", cel_mv, bool(mv.get("chao", false)))
 		if int(mv.get("giro", 0)) == 1 and not _objetos.is_empty():  # Modo Decorar: R espelha o móvel
 			_objetos[-1]["espelho"] = true
+		if mv.has("tinta") and not _objetos.is_empty():
+			_objetos[-1]["tex"] = Decoracao.pintado(_objetos[-1].tex, nome_mv, String(mv.tinta))
 		if mv.has("luz"):
 			_luzes.append({"p": (Vector2(cel_mv) + Vector2(larg / 2.0, -0.4)) * T, "r": T * 2.0, "cor": Color(String(mv.luz), 0.22)})
 	# borboletas e vaga-lumes
@@ -723,10 +777,11 @@ func _montar() -> void:
 
 	# missão atual (superior direito)
 	var pm := PanelContainer.new()
-	pm.position = Vector2(866, 12)
+	pm.position = Vector2(860, 12)  # o pergaminho tem 416 px: em 866 passava 2 px da borda
 	pm.custom_minimum_size = Vector2(400, 0)
 	pm.add_theme_stylebox_override("panel", Tema.moldura_ui("hud_pergaminho"))
 	add_child(pm)
+	painel_missao = pm
 	hud_missao = RichTextLabel.new()
 	hud_missao.bbcode_enabled = true
 	hud_missao.fit_content = true
@@ -767,6 +822,7 @@ func _montar() -> void:
 	# barra de botões (inferior esquerdo): ícone, nome e tecla
 	var hb := HBoxContainer.new()
 	hb.position = Vector2(12, 638)
+	barra_hud = hb
 	hb.add_theme_constant_override("separation", 6)
 	add_child(hb)
 	# 5 botões: Time e Mochila diretos; Criaturas, Mago e Menu abrem um menu pequeno (as teclas seguem valendo)
@@ -824,6 +880,7 @@ func _montar() -> void:
 			["vigilia" if ResourceLoader.exists("res://arte/itens/vigilia.png") else "lanterna_mineiro", "Vigília", "N", "O mago minera ou caça sozinho (pode minimizar)", alternar_vigilia]]
 		if Rastreio.desbloqueado(jogador):
 			itens.append(["bussola_rastreio", "Rastreio", "R", "Mapa de rastreio de criaturas", abrir_rastreio])
+		itens.append(["modo_foto", "Modo Foto", "Z", "Sem painéis, com zoom, filtros e moldura", abrir_foto])
 		itens.append(["cristal_reaprender", "Salvar", "", "Guarda o jogo agora", salvar])
 		itens.append(["⚙", "Opções", "", "Som, tela e controles", abrir_opcoes])
 		return itens))
@@ -892,16 +949,20 @@ func _montar() -> void:
 	toasts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(toasts)
 
-	camada_modal = Control.new()
-	camada_modal.set_anchors_preset(Control.PRESET_FULL_RECT)
-	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(camada_modal)
-
 	aviso_salvando = Tema.label("salvando…", 14, Tema.TEXTO_SUAVE)
 	aviso_salvando.position = Vector2(1052, 512)
 	aviso_salvando.modulate.a = 0.0
 	aviso_salvando.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(aviso_salvando)
+
+	toque = ControleToque.new()
+	toque.mundo = self
+	add_child(toque)
+
+	camada_modal = Control.new()
+	camada_modal.set_anchors_preset(Control.PRESET_FULL_RECT)
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(camada_modal)
 
 	veu = ColorRect.new()
 	veu.color = Color(0, 0, 0, 0)
@@ -922,6 +983,41 @@ func _desenhar_marcador_mini() -> void:
 	var oz: Array[Vector2i] = mapa.encontrar("O")
 	for c in oz:
 		minimapa.draw_circle((Vector2(c) + Vector2(0.5, 0.5)) * esc, 2.0, Color("#c9a6ff"))
+
+
+## Tamanho da interface (Opções): 1, 1,25 ou 1,5. Dentro de casa o painel já ocupa a altura toda, então fica 1.
+func escala_hud() -> float:
+	return 1.0 if mapa and Casa.eh_casa(mapa.id) else Config.escala_ui() / 100.0
+
+
+func topo_da_barra() -> float:
+	return barra_hud.position.y
+
+
+## Aumenta cada painel do HUD a partir do canto em que ele mora. Em 100% nada muda de lugar.
+func _arrumar_hud() -> void:
+	var s := escala_hud()
+	if s == 1.0 and _escala_feita == 1.0:
+		return
+	var trocou := s != _escala_feita
+	_escala_feita = s
+	if trocou:
+		_atualizar_hud()
+		for p in [_hud_painel, painel_missao]:
+			p.reset_size()
+	var e := Vector2(s, s)
+	for p in [_hud_painel, painel_missao, painel_minimapa, barra_hud, dica, painel_mina, painel_vigilia, toasts, semana_ui.botao, festa_ui.botao, hud_seq]:
+		if p:
+			p.scale = e
+	painel_missao.position.x = 1266.0 - painel_missao.size.x * s
+	painel_minimapa.position = Vector2(1032, 528) - painel_minimapa.size * (s - 1.0)
+	barra_hud.position.y = 638.0 - barra_hud.size.y * (s - 1.0)
+	var sobe := 638.0 - barra_hud.position.y  # o que fica acima da barra sobe junto com ela
+	for par in [[dica, 604.0], [painel_mina, 540.0], [painel_vigilia, 436.0]]:
+		var n: Control = par[0]
+		n.position = Vector2(640.0 - n.size.x * s / 2.0, par[1] - sobe - n.size.y * (s - 1.0))
+	faixa_zona.position.y = 588.0 - sobe
+	toasts.position = Vector2(1266.0 - 400.0 * s, maxf(150.0, painel_missao.position.y + painel_missao.size.y * s + 12.0) if s > 1.0 else 150.0)
 
 
 func _atualizar_hud() -> void:
@@ -947,7 +1043,7 @@ func _atualizar_hud() -> void:
 	hud_xp.max_value = Progressao.xp_para_nivel_mago(jogador.nivel)
 	hud_xp.value = jogador.xp
 	var inv := jogador.inventario
-	hud_moedas.text = "Aço Negro %d   ·   Essência %d   ·   Mística %d   ·   Selos %d   ·   Time %d/3" % [inv.aco_negro, inv.essencia_arcana, inv.essencia_mistica, inv.quantidade("selo_cobre") + inv.quantidade("selo_prata") + inv.quantidade("selo_ouro"), jogador.time().size()]
+	hud_moedas.text = "Aço %s  ·  Selos %d  ·  Time %d/3" % [Tema.curto(inv.aco_negro), inv.quantidade("selo_cobre") + inv.quantidade("selo_prata") + inv.quantidade("selo_ouro"), jogador.time().size()] if escala_hud() > 1.0 else "Aço Negro %d   ·   Essência %d   ·   Mística %d   ·   Selos %d   ·   Time %d/3" % [inv.aco_negro, inv.essencia_arcana, inv.essencia_mistica, inv.quantidade("selo_cobre") + inv.quantidade("selo_prata") + inv.quantidade("selo_ouro"), jogador.time().size()]
 	var linhas: Array = []
 	for id in jogador.missoes:
 		var st: Dictionary = jogador.missoes[id]
@@ -968,7 +1064,7 @@ func _atualizar_hud() -> void:
 		# sem missão: guia até o Portão dos Reinos (clicar leva até ele)
 		var abertos := _destinos_viagem().filter(func(d): return d.aberto and d.id != mapa.id).size()
 		linhas.append("[color=#7a2a1a][b]Próximo passo[/b][/color]\n[color=#4a3620]Use o Portão dos Reinos para viajar (%d reino%s aberto%s).[/color]\n[color=#2f7a3a]Clique aqui para ir até o portão.[/color]" % [abertos, "" if abertos == 1 else "s", "" if abertos == 1 else "s"])
-	hud_missao.text = "\n\n".join(linhas)
+	hud_missao.text = "\n\n".join(linhas.slice(0, 1) if escala_hud() > 1.0 else linhas)  # HUD grande: só a primeira
 	_atualizar_companheiro()
 	if painel_minimapa and mapa:
 		painel_minimapa.visible = Config.minimapa() and mapa.exterior
@@ -1355,7 +1451,12 @@ func _process(dt: float) -> void:
 				_ate_conquistas = 3
 				verificar_conquistas()
 	jogador.diario.tempo_jogo_s = float(jogador.diario.get("tempo_jogo_s", 0.0)) + dt
-	var livre := semana_ui.posicionar(_hud_painel.position.y + _hud_painel.size.y + 8)
+	_arrumar_hud()
+	var livre := semana_ui.posicionar(_hud_painel.position.y + _hud_painel.size.y * _hud_painel.scale.y + 8)
+	if festa_ui.botao:  # HUD grande: o painel do mago cresce e a festa desce para a coluna da esquerda
+		var tem_semana: bool = semana_ui.botao != null and semana_ui.botao.visible
+		var baixo: float = livre.y - 5 + (semana_ui.botao.size.y * _escala_feita + 8 if tem_semana else 0.0)
+		festa_ui.botao.position = Vector2(604, 14) if _escala_feita == 1.0 else Vector2(16, baixo)
 	if hud_seq and hud_seq.visible:  # logo abaixo do painel do mago, que muda de altura
 		hud_seq.position = livre
 	for k in _giros_totem.keys():
@@ -1411,6 +1512,21 @@ func _process(dt: float) -> void:
 	minimapa.queue_redraw()
 
 
+## Modo Foto: a câmera anda solta, sem mostrar o vazio fora do mapa. Com zoom só o miolo da tela aparece.
+func _camera_da_foto(alvo: Vector2, tela: Vector2, mundo_px: Vector2) -> void:
+	var borda := (tela - tela / foto_zoom) / 2.0
+	for eixo in 2:
+		if mundo_px[eixo] <= tela[eixo] / foto_zoom:
+			alvo[eixo] = (mundo_px[eixo] - tela[eixo]) / 2.0
+			foto_desvio[eixo] = 0.0
+			continue
+		var quer := alvo[eixo] + foto_desvio[eixo]
+		var fica := clampf(quer, -borda[eixo], mundo_px[eixo] - tela[eixo] + borda[eixo])
+		foto_desvio[eixo] += fica - quer  # na borda o desvio não acumula
+		alvo[eixo] = fica
+	camera = alvo.round()
+
+
 func _atualizar_camera() -> void:
 	# usa o tamanho de referência enquanto o Control ainda não tem tamanho (evita tela cinza no 1º quadro)
 	var tela := size if size.x > 0 and size.y > 0 else Vector2(1280, 720)
@@ -1433,6 +1549,9 @@ func _atualizar_camera() -> void:
 	if absf(_cam_sobe - quer) < 0.5:
 		_cam_sobe = quer
 	alvo.y -= _cam_sobe
+	if foto_ativa:
+		_camera_da_foto(alvo, tela, mundo_px)
+		return
 	for eixo in 2:
 		if mundo_px[eixo] <= tela[eixo]:
 			alvo[eixo] = (mundo_px[eixo] - tela[eixo]) / 2.0
@@ -1458,6 +1577,8 @@ func _processar_movimento(dt: float) -> void:
 		d = Vector2i.RIGHT
 	if not entrada_real:
 		d = Vector2i.ZERO
+	if d == Vector2i.ZERO and toque:
+		d = toque.direcao
 	if d != Vector2i.ZERO:
 		if vigilia:
 			parar_vigilia("Você saiu andando.")
@@ -1576,6 +1697,7 @@ func _desenhar_nevoa() -> void:
 		return
 	# cada pixel fica no centro do seu tile; a borda do mapa repete a última linha (sem faixa clara)
 	var r := Rect2(-camera, Vector2(mapa.largura, mapa.altura) * T)
+	(nevoa_cv.material as ShaderMaterial).set_shader_parameter("leve", Config.qualidade_baixa())
 	nevoa_cv.draw_texture_rect(_nevoa_tex, r, false)
 
 
@@ -1618,6 +1740,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				abrir_diario()
 			KEY_V:
 				abrir_trajes()
+			KEY_Z:
+				abrir_foto()
 			KEY_G:
 				abrir_espiritos()
 			KEY_M:
@@ -1752,7 +1876,7 @@ func _atualizar_dica() -> void:
 		txt = "Entrar: %s" % String(porta_f.get("nome", porta_f.get("rotulo", ""))) if porta_f.has("nome") or porta_f.has("rotulo") else ("Sair" if Casa.eh_casa(mapa.id) and not Casa.eh_casa(String(porta_f.get("mapa", ""))) else "Entrar")
 	if minerando != Vector2i(-1, -1):
 		txt = ""
-	dica.text = txt
+	dica.text = txt.trim_prefix("[E] ") if ControleToque.ativo else txt
 
 
 # ================================================================ interações
@@ -2135,13 +2259,17 @@ func _dialogo(linhas: Array) -> void:
 	var v := VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(v)
-	var quem := Tema.label("", 17, Tema.OURO, true)
+	var s := Config.escala_ui() / 100.0
+	var quem := Tema.label("", int(17 * s), Tema.OURO, true)
 	v.add_child(quem)
-	var l := Tema.label("", 19)
+	var l := Tema.label("", int(19 * s))
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD
-	l.custom_minimum_size = Vector2(820, 64)
+	l.custom_minimum_size = Vector2(820, 64 * s)
 	v.add_child(l)
-	var seg := Tema.label("[clique ou E para continuar]", 13, Tema.TEXTO_SUAVE)
+	if s > 1.0:  # fala grande: a caixa sobe e ocupa a largura toda
+		p.position.y = 650.0 - 150.0 * s
+		p.size = Vector2(1232, 150 * s)
+	var seg := Tema.label("toque para continuar" if ControleToque.ativo else "[clique ou E para continuar]", int(13 * s), Tema.TEXTO_SUAVE)
 	seg.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	v.add_child(seg)
 	for linha in linhas:
@@ -2651,6 +2779,16 @@ func _fechar_modal(cena: Control) -> void:
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bloqueado = false
 	_atualizar_hud()
+
+
+func abrir_foto() -> void:
+	if bloqueado:
+		return
+	if casa_ui and casa_ui.decorando:
+		casa_ui.sair_decorar()
+	var f := ModoFoto.new()
+	f.mundo = self
+	_abrir_modal(f)
 
 
 func abrir_opcoes() -> void:
@@ -3164,7 +3302,9 @@ func _abrir_grupo(botao: Button, itens: Array) -> void:
 		v.add_child(b)
 	p.reset_size()
 	var alto := itens.size() * 56 + 18
-	p.position = Vector2(clampf(botao.global_position.x, 8, 1280 - 320), botao.global_position.y - alto - 6)
+	var s := minf(escala_hud(), (botao.global_position.y - 14.0) / alto)
+	p.scale = Vector2(s, s)
+	p.position = Vector2(clampf(botao.global_position.x, 8, 1280 - 320 * s), botao.global_position.y - alto * s - 6)
 
 
 # ================================================================ Ficha do Mago, conquistas e sequência
@@ -4632,8 +4772,9 @@ func _desenhar_ar_da_sala(c: Control) -> void:
 
 func _desenhar_efeitos() -> void:
 	var c := efeitos_cv
+	var leve := Config.qualidade_baixa()  # sem luzes, fumaça, borboletas e brilhos na água
 	# luzes quentes (postes, janelas, cristais)
-	for l in _luzes:
+	for l in ([] if leve else _luzes):
 		var p: Vector2 = l.p - camera
 		if p.x < -200 or p.y < -200 or p.x > size.x + 200 or p.y > size.y + 200:
 			continue
@@ -4645,7 +4786,7 @@ func _desenhar_efeitos() -> void:
 		for i in 4:
 			c.draw_circle(p, l.r * pulso * (1.0 - i * 0.22), Color(l.cor, l.cor.a * 0.45))
 	# fumaça subindo dos telhados (bolinhas que crescem e somem, levadas pelo vento)
-	for i in _fumacas.size():
+	for i in (0 if leve else _fumacas.size()):
 		var f: Vector2 = _fumacas[i]
 		var fp := f - camera
 		if fp.x < -60 or fp.y < -120 or fp.x > size.x + 60 or fp.y > size.y + 40:
@@ -4681,7 +4822,7 @@ func _desenhar_efeitos() -> void:
 	_desenhar_seta_rastreio(c)
 	if mapa.exterior:
 		# borboletas
-		for b in _borboletas:
+		for b in ([] if leve else _borboletas):
 			var bp: Vector2 = b.o + Vector2(sin(_t * 0.7 + b.f) * 60, cos(_t * 0.9 + b.f * 1.3) * 30) - camera
 			if bp.x < -20 or bp.y < -20 or bp.x > size.x + 20 or bp.y > size.y + 20:
 				continue
@@ -4693,7 +4834,7 @@ func _desenhar_efeitos() -> void:
 		var y0 := maxi(0, int(camera.y / T))
 		var x1 := mini(mapa.largura - 1, int((camera.x + size.x) / T) + 1)
 		var y1 := mini(mapa.altura - 1, int((camera.y + size.y) / T) + 1)
-		for y in range(y0, y1 + 1):
+		for y in range(y0, y0 if leve else y1 + 1):
 			for x in range(x0, x1 + 1):
 				var cel := Vector2i(x, y)
 				var h := absi(hash(cel * 13))

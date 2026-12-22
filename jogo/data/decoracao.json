@@ -1,0 +1,165 @@
+{
+ "_comentario": "GERADO por ferramentas/gerar_decoracao.py. cor = tom médio (pinta as paredes de lado).",
+ "pisos": {
+  "carvalho": {
+   "nome": "Tábuas de carvalho",
+   "preco": 600,
+   "cor": "#c89b60"
+  },
+  "nogueira": {
+   "nome": "Tábuas de nogueira",
+   "preco": 600,
+   "cor": "#68402d"
+  },
+  "palha": {
+   "nome": "Esteira de palha",
+   "preco": 800,
+   "cor": "#c3b26c"
+  },
+  "pedra": {
+   "nome": "Lajes de pedra",
+   "preco": 900,
+   "cor": "#8e8b99"
+  },
+  "xadrez": {
+   "nome": "Ladrilho xadrez",
+   "preco": 1200,
+   "cor": "#948c8b"
+  },
+  "areia": {
+   "nome": "Areia do Fundo do Mar",
+   "preco": 1800,
+   "cor": "#e6d09f"
+  },
+  "relva": {
+   "nome": "Relva encantada",
+   "preco": 1800,
+   "cor": "#5fa254"
+  },
+  "gelo": {
+   "nome": "Gelo de Nevália",
+   "preco": 2400,
+   "cor": "#b5ddf0"
+  },
+  "basalto": {
+   "nome": "Basalto com brasa",
+   "preco": 2600,
+   "cor": "#634644"
+  },
+  "runas": {
+   "nome": "Chão de runas",
+   "preco": 3500,
+   "cor": "#4a3b74"
+  },
+  "nuvens": {
+   "nome": "Chão de nuvens",
+   "preco": 4200,
+   "cor": "#e1f1ff"
+  },
+  "marmore": {
+   "nome": "Mármore com ouro",
+   "preco": 6000,
+   "cor": "#ebe1d1"
+  }
+ },
+ "paredes": {
+  "creme": {
+   "nome": "Creme liso",
+   "preco": 500,
+   "cor": "#f1e4c8"
+  },
+  "listras": {
+   "nome": "Listras azuis",
+   "preco": 700,
+   "cor": "#acc1df"
+  },
+  "tijolo": {
+   "nome": "Tijolinho",
+   "preco": 800,
+   "cor": "#cd8770"
+  },
+  "florido": {
+   "nome": "Papel florido",
+   "preco": 1000,
+   "cor": "#dae6c5"
+  },
+  "algodao": {
+   "nome": "Listras de algodão-doce",
+   "preco": 1200,
+   "cor": "#ffcbdd"
+  },
+  "folhagem": {
+   "nome": "Parede de folhas",
+   "preco": 1800,
+   "cor": "#316e46"
+  },
+  "mar": {
+   "nome": "Peixinhos",
+   "preco": 1800,
+   "cor": "#3a87ac"
+  },
+  "vulcao": {
+   "nome": "Rocha vulcânica",
+   "preco": 2400,
+   "cor": "#523e44"
+  },
+  "cristal": {
+   "nome": "Cristal de gelo",
+   "preco": 2400,
+   "cor": "#a7d5ee"
+  },
+  "estrelas": {
+   "nome": "Noite estrelada",
+   "preco": 3000,
+   "cor": "#2a305f"
+  },
+  "arcana": {
+   "nome": "Runas arcanas",
+   "preco": 3800,
+   "cor": "#3e306b"
+  },
+  "damasco": {
+   "nome": "Damasco real",
+   "preco": 6000,
+   "cor": "#8e2635"
+  }
+ },
+ "tintas": {
+  "original": {
+   "nome": "Original",
+   "preco": 0
+  },
+  "clara": {
+   "nome": "Madeira clara",
+   "preco": 150
+  },
+  "escura": {
+   "nome": "Madeira escura",
+   "preco": 150
+  },
+  "branca": {
+   "nome": "Branca",
+   "preco": 250
+  },
+  "rubi": {
+   "nome": "Rubi",
+   "preco": 300
+  },
+  "esmeralda": {
+   "nome": "Esmeralda",
+   "preco": 300
+  },
+  "safira": {
+   "nome": "Safira",
+   "preco": 300
+  },
+  "ametista": {
+   "nome": "Ametista",
+   "preco": 300
+  },
+  "ouro": {
+   "nome": "Dourada",
+   "preco": 900
+  }
+ }
+}

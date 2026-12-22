@@ -21,6 +21,12 @@ static var _captura_auto := false  # desligada: a janela deixa escolher fruta e 
 static var _tela_cheia := false
 static var _vsync := true
 static var _minimapa := true
+## Celular (Fase O, seção 6): controles na tela, tamanho do HUD e dos diálogos (%) e qualidade.
+const ESCALAS := [100, 125, 150]
+const QUALIDADES := ["alta", "media", "baixa"]
+static var _toque := "auto"
+static var _escala_ui := 100
+static var _qualidade := "alta"
 ## Som: volume de cada canal (0 a 100) e o botão de calar tudo.
 const VOLUMES := {"Musica": 60, "Efeitos": 80, "Vozes": 70, "Interface": 60}
 static var _volumes := VOLUMES.duplicate()
@@ -44,6 +50,12 @@ static func _garantir() -> void:
 		_tela_cheia = bool(cf.get_value("video", "tela_cheia", false))
 		_vsync = bool(cf.get_value("video", "vsync", true))
 		_minimapa = bool(cf.get_value("interface", "minimapa", true))
+		var tq := String(cf.get_value("interface", "toque", "auto"))
+		_toque = tq if tq in ["auto", "sempre", "nunca"] else "auto"
+		var es := int(cf.get_value("interface", "escala", 100))
+		_escala_ui = es if es in ESCALAS else 100
+		var ql := String(cf.get_value("video", "qualidade", "alta"))
+		_qualidade = ql if ql in QUALIDADES else "alta"
 		for c in VOLUMES:
 			_volumes[c] = clampi(int(cf.get_value("audio", String(c).to_lower(), VOLUMES[c])), 0, 100)
 		_mudo = bool(cf.get_value("audio", "mudo", false))
@@ -165,6 +177,56 @@ static func definir_minimapa(v: bool) -> void:
 	_gravar("interface", "minimapa", v)
 
 
+static func toque() -> String:
+	_garantir()
+	return _toque
+
+
+static func definir_toque(v: String) -> void:
+	_garantir()
+	_toque = v if v in ["auto", "sempre", "nunca"] else "auto"
+	_gravar("interface", "toque", _toque)
+
+
+static func escala_ui() -> int:
+	_garantir()
+	return _escala_ui
+
+
+static func definir_escala_ui(v: int) -> void:
+	_garantir()
+	_escala_ui = v if v in ESCALAS else 100
+	_gravar("interface", "escala", _escala_ui)
+
+
+static func qualidade() -> String:
+	_garantir()
+	return _qualidade
+
+
+static func qualidade_baixa() -> bool:
+	return qualidade() == "baixa"
+
+
+## A qualidade arruma de uma vez os efeitos e as animações da batalha (que continuam com o próprio botão).
+static func definir_qualidade(v: String) -> void:
+	_garantir()
+	_qualidade = v if v in QUALIDADES else "alta"
+	_gravar("video", "qualidade", _qualidade)
+	definir_efeitos("reduzido" if _qualidade == "baixa" else "completo")
+	definir_animacoes("completas" if _qualidade == "alta" else "reduzidas")
+	aplicar_quadros()
+
+
+## Baixa: 30 quadros por segundo e o desenho feito em 1280x720 e depois ampliado (tela de celular tem muito mais
+## pontos do que isso, e é o que mais pesa). Nas outras, sem limite e na resolução da tela.
+static func aplicar_quadros() -> void:
+	Engine.max_fps = 30 if qualidade_baixa() else 0
+	var arvore := Engine.get_main_loop() as SceneTree
+	if arvore and arvore.root:
+		arvore.root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT if qualidade_baixa() else Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+
+
 static func volume(canal: String) -> int:
 	_garantir()
 	return int(_volumes.get(canal, 100))
@@ -190,10 +252,13 @@ static func definir_mudo(v: bool) -> void:
 ## Aplica tela cheia e V-Sync na janela (sem efeito nos testes sem janela).
 static func aplicar_video() -> void:
 	_garantir()
+	aplicar_quadros()
 	if DisplayServer.get_name() == "headless":
 		return
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if _tela_cheia else DisplayServer.WINDOW_MODE_WINDOWED)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if _vsync else DisplayServer.VSYNC_DISABLED)
+	if OS.has_feature("web") and _tela_cheia:  # celular: em tela cheia o jogo fica deitado
+		JavaScriptBridge.eval("setTimeout(function(){try{screen.orientation.lock('landscape').catch(function(){})}catch(e){}},400)")
 
 
 ## Esquece o que está na memória (o próximo acesso relê o arquivo).
@@ -207,5 +272,8 @@ static func recarregar() -> void:
 	_tela_cheia = false
 	_vsync = true
 	_minimapa = true
+	_toque = "auto"
+	_escala_ui = 100
+	_qualidade = "alta"
 	_volumes = VOLUMES.duplicate()
 	_mudo = false

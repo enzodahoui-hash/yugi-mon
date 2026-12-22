@@ -94,6 +94,14 @@ func _trocar_aba(id: String) -> void:
 			_titulo("Interface")
 			_alternar_simples(func(): return "Minimapa no canto da tela: " + _lig(Config.minimapa()),
 				func(): Config.definir_minimapa(not Config.minimapa()))
+			_alternar_simples(func(): return "Tamanho da interface: %d%%  ·  trocar" % Config.escala_ui(), func():
+				var es := Config.ESCALAS
+				Config.definir_escala_ui(es[(es.find(Config.escala_ui()) + 1) % es.size()]))
+			_nota("Aumenta os painéis do mapa e as falas. As outras telas já ocupam a tela inteira.")
+			_alternar_simples(func(): return "Controles na tela: %s  ·  trocar" % {"auto": "automático (aparecem ao tocar)", "sempre": "sempre", "nunca": "nunca"}[Config.toque()], func():
+				var ts := ["auto", "sempre", "nunca"]
+				Config.definir_toque(ts[(ts.find(Config.toque()) + 1) % ts.size()])
+				ControleToque.conferir())
 			_nota("O jogo salva sozinho ao trocar de mapa, de tempos em tempos e ao fechar a janela. O botão Salvar da barra salva na hora.")
 		"batalha":
 			_titulo("Efeitos de batalha")
@@ -116,6 +124,21 @@ func _trocar_aba(id: String) -> void:
 			_titulo("Raids")
 			_btn_janela = _alternar("", func(): Config.definir_janela_maior(not Config.janela_maior()))
 		"video":
+			_titulo("Qualidade")
+			var hq := HBoxContainer.new()
+			hq.add_theme_constant_override("separation", 10)
+			_conteudo.add_child(hq)
+			for q in [["alta", "Alta"], ["media", "Média"], ["baixa", "Baixa"]]:
+				var idq := String(q[0])
+				var bq := Tema.botao(String(q[1]), func():
+					Config.definir_qualidade(idq)
+					_trocar_aba("video"))
+				bq.custom_minimum_size = Vector2(200, 46)
+				bq.toggle_mode = true
+				bq.button_pressed = Config.qualidade() == idq
+				hq.add_child(bq)
+			_nota({"alta": "Tudo ligado.", "media": "Batalha sem balanço de câmera nem fundo em camadas.",
+				"baixa": "Para celular e PC fraco: 30 quadros por segundo, imagem mais simples, sem luzes, fumaça e borboletas no mapa, batalha com efeitos simples."}[Config.qualidade()])
 			_titulo("Janela")
 			_alternar_simples(func(): return "Tela cheia: " + _lig(Config.tela_cheia()),
 				func(): Config.definir_tela_cheia(not Config.tela_cheia()))
@@ -135,7 +158,8 @@ func _trocar_aba(id: String) -> void:
 			_titulo("Teclado e mouse")
 			for par in [["W A S D / setas", "andar"], ["Clique no mapa", "andar até lá"], ["E / Espaço", "interagir e avançar diálogo"],
 					["T", "Time"], ["I", "Estábulo"], ["B", "Mochila"], ["X", "Deck"], ["C", "Coleção"], ["K", "Bestiário"],
-					["J", "Diário"], ["R", "Rastreio (nível 30)"], ["Esc", "fechar janelas"], ["Clique na missão", "ir até ela"]]:
+					["J", "Diário"], ["R", "Rastreio (nível 30)"], ["Z", "Modo Foto"], ["Esc", "fechar janelas"], ["Clique na missão", "ir até ela"],
+					["Celular", "joystick à esquerda, Agir à direita; tocar no mapa também anda"]]:
 				var l := HBoxContainer.new()
 				var k := Tema.label(par[0], 16, Tema.OURO, true)
 				k.custom_minimum_size = Vector2(220, 0)

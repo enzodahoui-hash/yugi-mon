@@ -2,6 +2,7 @@
 // e recortada por um ruído que anda devagar, para a borda parecer nuvem e não degraus.
 shader_type canvas_item;
 
+uniform bool leve = false;  // qualidade Baixa: um ruído só, sem camadas
 uniform vec4 cor : source_color = vec4(0.04, 0.03, 0.09, 1.0);
 
 float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -33,9 +34,14 @@ void fragment() {
 		}
 	}
 	a /= 9.0;
+	if (a <= 0.002) {
+		COLOR = vec4(0.0);  // já revelado: aqui a névoa sempre dá transparente, então nem calcula o ruído
+	} else {
 	vec2 w = UV / px;  // posição em tiles
-	float n = fbm(w * 0.35 + vec2(TIME * 0.05, TIME * 0.03));
+	vec2 q = w * 0.35 + vec2(TIME * 0.05, TIME * 0.03);
+	float n = leve ? vn(q * 1.6) * 0.94 : fbm(q);
 	float al = smoothstep(0.22, 0.78, a + (n - 0.5) * 0.5);
-	float lum = fbm(w * 0.6 - vec2(TIME * 0.04, TIME * 0.01));
+	float lum = leve ? n : fbm(w * 0.6 - vec2(TIME * 0.04, TIME * 0.01));
 	COLOR = vec4(cor.rgb * (0.75 + 0.7 * lum) + vec3(0.03, 0.02, 0.07) * lum, al * 0.97);
+	}
 }

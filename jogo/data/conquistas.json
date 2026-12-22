@@ -144,6 +144,8 @@
   {"id": "baus_100", "cat": "espiritos", "nome": "Cem Tampas", "texto": "Abra 100 Baús Espirituais", "tipo": "diario", "arg": "baus_abertos", "meta": 100, "medalha": "ouro"},
   {"id": "reliquias_10", "cat": "espiritos", "nome": "Cofre de Relíquias", "texto": "Tenha 10 relíquias", "tipo": "reliquias", "meta": 10, "medalha": "bronze"},
   {"id": "reliquia_7", "cat": "espiritos", "nome": "Mão da Forja", "texto": "Leve uma relíquia a +7", "tipo": "reliquia_nivel", "meta": 7, "medalha": "ouro", "titulo": ["Mão da Forja", "Mão da Forja"]},
+  {"id": "fotos_1", "cat": "exploracao", "nome": "Olha o Passarinho", "texto": "Tire a primeira foto no Modo Foto [Z]", "tipo": "diario", "arg": "fotos", "meta": 1, "medalha": "bronze"},
+  {"id": "fotos_25", "cat": "exploracao", "nome": "Álbum de Viagem", "texto": "Tire 25 fotos", "tipo": "diario", "arg": "fotos", "meta": 25, "medalha": "prata"},
   {"id": "casa_2", "cat": "casa", "nome": "Mais um Quarto", "texto": "Amplie a casa até o nível 2", "tipo": "casa_nivel", "meta": 2, "medalha": "bronze"},
   {"id": "casa_3", "cat": "casa", "nome": "Casa de Verdade", "texto": "Amplie a casa até o nível 3", "tipo": "casa_nivel", "meta": 3, "medalha": "prata"},
   {"id": "casa_4", "cat": "casa", "nome": "Dois Andares", "texto": "Amplie a casa até o nível 4", "tipo": "casa_nivel", "meta": 4, "medalha": "ouro"},

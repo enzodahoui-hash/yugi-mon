@@ -359,12 +359,21 @@ func _montar_barra() -> void:
 	ob.item_selected.connect(func(i): _cat = "" if i == 0 else String(Casa.catalogo().categorias[i - 1][0]); _atualizar_inv())
 	v.add_child(ob)
 	var sc := ScrollContainer.new()
-	sc.custom_minimum_size = Vector2(290, 320)
+	sc.custom_minimum_size = Vector2(290, 230)
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(sc)
 	_lista_inv = VBoxContainer.new()
 	_lista_inv.custom_minimum_size = Vector2(276, 0)
 	sc.add_child(_lista_inv)
+	var hm := HBoxContainer.new()
+	hm.add_theme_constant_override("separation", 6)
+	for a in [["Girar", "girar"], ["Pintar", "pintar"], ["Guardar", "guardar"]]:
+		var bm := Tema.botao(a[0], no_movel.bind(a[1]))
+		bm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		bm.focus_mode = Control.FOCUS_NONE
+		bm.add_theme_font_size_override("font_size", 14)
+		hm.add_child(bm)
+	v.add_child(hm)
 	v.add_child(Tema.botao("Sair do Editor [F]", sair_decorar))
 	_atualizar_inv()
 
@@ -427,20 +436,13 @@ func entrada(ev: InputEvent) -> bool:
 				sair_decorar()
 				return true
 			KEY_R:
-				if sel >= 0:
-					Casa.girar(m.jogador, sel)
-					reaplicar()
+				no_movel("girar")
+				return true
+			KEY_T:
+				no_movel("pintar")
 				return true
 			KEY_DELETE, KEY_BACKSPACE:
-				if sel >= 0:
-					var mot := Casa.guardar(m.jogador, sel)
-					if mot != "":
-						_avisar(mot, Tema.RUIM)
-					else:
-						sel = -1
-						reaplicar()
-						_atualizar_inv()
-						_avisar("Guardado no inventário de móveis.")
+				no_movel("guardar")
 				return true
 	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 		var c := Vector2i(((ev.position + Vector2(m.camera)) / float(m.T)).floor())
@@ -453,6 +455,28 @@ func entrada(ev: InputEvent) -> bool:
 		m.mundo_cv.queue_redraw()
 		return true
 	return false
+
+
+## Teclas R, T e Del e os botões do Editor: girar, pintar ou guardar o móvel escolhido.
+func no_movel(o_que: String) -> void:
+	if sel < 0:
+		_avisar("Escolha um móvel da sala primeiro.", Tema.RUIM)
+		return
+	match o_que:
+		"girar":
+			Casa.girar(m.jogador, sel)
+			reaplicar()
+		"pintar":
+			abrir_tinta(sel)
+		"guardar":
+			var mot := Casa.guardar(m.jogador, sel)
+			if mot != "":
+				_avisar(mot, Tema.RUIM)
+				return
+			sel = -1
+			reaplicar()
+			_atualizar_inv()
+			_avisar("Guardado no inventário de móveis.")
 
 
 ## Clique numa célula: pega um móvel, solta o selecionado ou põe o novo.
@@ -487,7 +511,7 @@ func clicar(c: Vector2i) -> String:
 	var idx := movel_em(c)
 	if idx >= 0:
 		sel = idx
-		_avisar("Pegou: %s. Clique no destino · R gira · Del guarda" % Casa.movel(String(Casa.estado(j).moveis[idx].id)).get("nome", ""))
+		_avisar("Pegou: %s. Clique no destino · R gira · T pinta · Del guarda" % Casa.movel(String(Casa.estado(j).moveis[idx].id)).get("nome", ""))
 	m.mundo_cv.queue_redraw()
 	return ""
 
@@ -1257,7 +1281,8 @@ func atualizar_painel() -> void:
 	g.add_theme_constant_override("v_separation", 6)
 	for b in [["movel_editor", "Editor [F]", alternar_decorar], ["bau_madeira", "Armazém", abrir_armazem],
 			["cama_pet", "Pet da Casa", abrir_pet], ["ramo_casa", "Ampliar", abrir_ampliar],
-			["trevo_dourado", "Companheiro", abrir_companheiro], ["clima_casa", "Clima", _ciclar_clima]]:
+			["trevo_dourado", "Companheiro", abrir_companheiro], ["clima_casa", "Clima", _ciclar_clima],
+			["piso_parede", "Piso/Parede", abrir_decoracao], ["modo_foto", "Foto [Z]", func(): m.abrir_foto()]]:
 		g.add_child(_botao_icone(b[0], b[1], b[2]))
 	_painel_v.add_child(g)
 	var of := _botao_icone("cozinha_arcana", "Ofícios: cozinhar, forjar e plantar", func(): m.abrir_oficios())
@@ -1275,7 +1300,7 @@ func atualizar_painel() -> void:
 
 func _botao_icone(icone: String, texto: String, f: Callable) -> Button:
 	var b := Tema.botao(texto, f)
-	b.custom_minimum_size = Vector2(115, 40)
+	b.custom_minimum_size = Vector2(115, 36)
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	b.add_theme_font_size_override("font_size", 14)
 	var p := "res://arte/itens/%s.png" % icone
@@ -1310,6 +1335,35 @@ func _ciclar_clima() -> void:
 	m._autosalvar()
 
 
+func abrir_decoracao() -> void:
+	if m.bloqueado or not Decoracao.aceita(m.mapa.casca):
+		return
+	var t := TelaDecoracao.new()
+	t.jogador = m.jogador
+	t.comodo = m.mapa.id
+	t.casca = m.mapa.casca
+	t.mudou.connect(func():
+		m._montar_chao()
+		m.mundo_cv.queue_redraw()
+		m._autosalvar())
+	m._abrir_modal(t)
+
+
+func abrir_tinta(idx: int) -> void:
+	if m.bloqueado:
+		return
+	var t := TelaTinta.new()
+	t.jogador = m.jogador
+	t.idx = idx
+	t.pintou.connect(func(tinta: String):
+		var mot := Decoracao.pintar(m.jogador, idx, tinta)
+		m._fechar_modal(t)
+		reaplicar()
+		_avisar(mot if mot != "" else "Pintado!", Tema.RUIM if mot != "" else Tema.OURO)
+		m._autosalvar())
+	m._abrir_modal(t)
+
+
 func _atualizar_luz_jogador() -> void:
 	if _luz_jogador and _luz_jogador.visible:
 		var centro: Vector2 = Vector2(m.pos) * m.T + Vector2(m.T, m.T) * 0.5 - m.camera
@@ -1337,12 +1391,16 @@ func _montar_editor_topo() -> void:
 	var t := Tema.label("✎  EDITOR DA CASA", 18, Color("#d7c2ff"), true)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(t)
-	var dica := Tema.label("Clique: pegar / soltar  ·  R: girar  ·  Del: guardar  ·  F ou Esc: sair", 12, Tema.TEXTO_SUAVE)
+	var dica := Tema.label("Clique: pegar / soltar  ·  R: girar  ·  T: pintar  ·  Del: guardar  ·  F ou Esc: sair", 12, Tema.TEXTO_SUAVE)
 	dica.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(dica)
 	var h := HBoxContainer.new()
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
 	h.add_theme_constant_override("separation", 6)
+	var pp := Tema.botao("Piso e parede", abrir_decoracao)
+	pp.custom_minimum_size = Vector2(0, 28)
+	pp.add_theme_font_size_override("font_size", 11)
+	h.add_child(pp)
 	h.add_child(Tema.label("Clima:", 13, Tema.TEXTO))
 	for id in Lar.cfg().climas:
 		var cid := String(id)

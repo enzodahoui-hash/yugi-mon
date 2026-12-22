@@ -92,7 +92,7 @@ func posicionar(y: float) -> Vector2:
 	if botao == null or not botao.visible:
 		return Vector2(20, y)
 	botao.position = Vector2(16, y)
-	return Vector2(botao.position.x + botao.size.x + 10, y + 5)
+	return Vector2(botao.position.x + botao.size.x * botao.scale.x + 10, y + 5)
 
 
 func processar(dt: float) -> void:

@@ -167,7 +167,17 @@ mostra o ícone do tipo do dia.
   Parede de Troféus, Estante dos Espíritos, Mesa de Duelo (time novo por dia, baú na primeira vitória), Telescópio e Luneta
   (abrem a Semana dos Reinos), Espelho Mágico (corpo, tom de pele e trajes), Relógio Arcano (o que está pronto no dia),
   Tapete Voador (viaja da casa para qualquer reino aberto), Mesa de alquimia e Baú de Viagem (150 lugares).
-- Teste: `teste_moveis_vivos`. Ainda faltam desta seção: papel de parede e piso, girar móvel, trocar a cor e modo foto.
+- Teste: `teste_moveis_vivos`.
+
+**Feito em 22/12: decoração da casa e Modo Foto.** O que entrou e onde:
+- Piso e papel de parede por cômodo: 12 de cada, comprados uma vez com Aço e usados em qualquer cômodo. Regras em
+  `core/decoracao.gd`, dados em `data/decoracao.json`, estampas e máscaras em `ferramentas/gerar_decoracao.py`
+  (`arte/decor/`). Tela com a prévia da sala pronta: `ui/tela_decoracao.gd` (painel da casa e Editor).
+- Tinta dos móveis: 8 cores (tecla T no Editor), `ui/tela_tinta.gd`. O móvel guardado continua pintado. R espelha.
+- Modo Foto (tecla Z, em qualquer lugar): `ui/modo_foto.gd`. Câmera solta, 4 zooms, 5 filtros e moldura. No PC salva em
+  Imagens/Misticos; no navegador baixa a imagem. Duas conquistas novas.
+- Save: `casa.decor`, `casa.decor_tem`, `casa.tintas_guardadas` e `tinta` em cada móvel. Teste: `teste_decoracao`.
+- Ainda faltam desta seção: os móveis só têm uma vista (girar 4 lados pede arte nova) e luminária que acende à noite.
 
 ## 5. Ofícios da casa (a ideia completa)
 Três ofícios, cada um com **nível de 1 a 20**. Sobem com XP de ofício, e cada nível abre receitas novas.
@@ -267,6 +277,19 @@ O jogo continua sendo feito para PC, mas tudo novo já nasce pronto para o celul
   - prints na resolução de celular (2400x1080 reduzida);
   - teste que confere botões de no mínimo 64 px nas telas principais;
   - medir FPS com a qualidade Baixa.
+
+**Feito em 22/12: celular pelo navegador.** O que entrou e onde:
+- Joystick e botão Agir: `ui/controle_toque.gd`. Aparecem no primeiro toque (ou já de início no celular) e somem quando
+  alguém anda pelo teclado. Opções > Jogo > "Controles na tela": automático, sempre ou nunca. Tocar no mapa também anda.
+- "Tamanho da interface" 100, 125 e 150% (`mundo._arrumar_hud`): painéis do mapa, menus da barra e falas. Dentro de casa
+  fica em 100%, porque o painel da casa já ocupa a altura toda. As outras telas não mudam.
+- "Qualidade" Alta, Média e Baixa (`Config.definir_qualidade`). Baixa: 30 quadros, desenho em 1280x720 ampliado, sem luzes,
+  fumaça, borboletas e brilho na água, batalha simples. Medido em 1920x1080 com desenho por software: 12,6 para 22,8 quadros.
+- Navegador: salva ao trocar de aba ou bloquear a tela (`mundo._pagina_sumiu`), teclado do celular para digitar o nome,
+  aviso para virar o celular, atalho na tela inicial em tela cheia (`ferramentas/web/`) e ícone próprio (`gerar_icone.py`).
+- Editor da casa: botões Girar, Pintar e Guardar, para quem não tem teclado. Teste: `teste_toque`.
+- Testado num celular emulado no Chromium, não num aparelho de verdade. Ainda faltam: textos de no mínimo 18 px em todas as
+  telas, texturas menores para celular e o `misticos android` (.apk; por enquanto o atalho do navegador faz esse papel).
 
 ## 7. Ordem
 O1 Sons e música (sistema e arquivos gerados) → O2 Conquistas e títulos → O3 Login diário e eventos (semanal, tipo

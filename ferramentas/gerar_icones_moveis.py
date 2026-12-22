@@ -1,4 +1,4 @@
-"""Ícones dos móveis com função: o descanso da Lareira (HUD) e o banho de espuma (Relógio Arcano). Vetor próprio.
+"""Ícones da casa: descanso da Lareira (HUD), banho de espuma (Relógio Arcano), piso e parede, Modo Foto. Vetor próprio.
 
 Precisa do Chromium do Playwright (node). Uso: python3 ferramentas/gerar_icones_moveis.py
 """
@@ -25,7 +25,24 @@ def banho():
     return s
 
 
-lista = [(os.path.join(ITENS, n + ".png"), 128, 128, s, 4) for n, s in (("descanso_lareira", lareira()), ("banho_espuma", banho()))]
+def piso_parede():
+    s = p("M12 14 L116 14 L116 68 L12 68 Z", "#6f94c8", w=6)
+    for x in (24, 52, 80):
+        s += f("M%d 17 L%d 17 L%d 65 L%d 65 Z" % (x, x + 14, x + 14, x), "#e9eef6")
+    s += p("M12 68 L116 68 L122 116 L6 116 Z", "#efe6d2", w=6)
+    for d in ("M12 71 L38 71 L36 92 L9 92 Z", "M64 71 L90 71 L93 92 L64 92 Z", "M36 92 L64 92 L64 113 L34 113 Z", "M93 92 L119 92 L121 113 L95 113 Z"):
+        s += f(d, "#3a3346")
+    return s + p("M8 68 L120 68", "none", K, 13) + p("M8 68 L120 68", "none", "#c98a4a", 6)
+
+
+def modo_foto():
+    s = p("M44 30 L52 16 L78 16 L86 30 Z", "#4a3a78", w=6) + p("M14 30 L114 30 C120 30 122 34 122 40 L122 98 C122 106 118 110 110 110 L18 110 C10 110 6 106 6 98 L6 40 C6 34 8 30 14 30 Z", "#6a4fb0", w=6)
+    s += f("M10 78 L118 78 L118 98 C118 104 116 106 110 106 L18 106 C12 106 10 104 10 98 Z", "#533d92") + el(64, 70, 31, 31, "#e8b84a", 6) + el(64, 70, 22, 22, "#1c2c52", 5)
+    s += el(64, 70, 14, 14, "#4a9ad8") + el(57, 62, 6, 5, "#e9faff") + el(103, 46, 6, 6, "#ffe27a", 4) + p("M18 24 L34 24 L34 30 L18 30 Z", "#e0414f", w=5)
+    return s
+
+
+lista = [(os.path.join(ITENS, n + ".png"), 128, 128, s, 4) for n, s in (("descanso_lareira", lareira()), ("banho_espuma", banho()), ("piso_parede", piso_parede()), ("modo_foto", modo_foto()))]
 desenhar(lista)
 for a, *_ in lista:
     pixelar(a, 64, 64)

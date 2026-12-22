@@ -133,6 +133,13 @@ static func label(t: String, tam := 17, cor := TEXTO, sombra := false) -> Label:
 	return l
 
 
+## Número curto para painéis apertados: 950, 80,7 mil, 1,2 mi.
+static func curto(n: int) -> String:
+	if n < 10000:
+		return str(n)
+	return (("%.1f mil" % (n / 1000.0)) if n < 1000000 else ("%.1f mi" % (n / 1000000.0))).replace(".", ",")
+
+
 static func botao(t: String, acao: Callable, destaque := false) -> Button:
 	var b := Button.new()
 	b.text = t

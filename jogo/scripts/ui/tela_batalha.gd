@@ -1485,7 +1485,7 @@ func _atualizar() -> void:
 	for i in batalha.time.size():
 		var m: Mistico = batalha.time[i]
 		var b := Tema.botao("%s%s  %s" % [m.nome_exibido(), m.marcas(), "caído" if m.caido() else "PM %d · %d/%d" % [m.pm(), m.hp, m.hp_max]], func(): _agir(func(): batalha.jogador_trocar(i)))
-		b.custom_minimum_size = Vector2(0, 30)
+		b.custom_minimum_size = Vector2(0, 40 if ControleToque.ativo else 30)  # no dedo precisa ser maior
 		b.add_theme_font_size_override("font_size", 14)
 		# o texto longo (nome, PM e HP) empurrava a lista para fora da janela: corta com "…" e mostra tudo na dica
 		b.clip_text = true

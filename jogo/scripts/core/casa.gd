@@ -153,6 +153,8 @@ static func aplicar_moveis(j: Jogador, m: Mapa) -> void:
 			item["chao"] = true
 		if d.has("luz"):
 			item["luz"] = d.luz
+		if Decoracao.tinta_de(j, i) != "":
+			item["tinta"] = Decoracao.tinta_de(j, i)
 		m.moveis.append(item)
 		for k in w:
 			var cel := Vector2i(int(mv.x) + k, int(mv.y))
@@ -314,7 +316,11 @@ static func colocar(j: Jogador, comodo: String, id: String, x: int, y: int) -> S
 	if motivo != "":
 		return motivo
 	_inv_mais(c, id, -1)
-	c.moveis.append({"id": id, "comodo": comodo, "x": x, "y": y, "giro": 0})
+	var novo := {"id": id, "comodo": comodo, "x": x, "y": y, "giro": 0}
+	var latas: Array = c.get("tintas_guardadas", {}).get(id, [])  # móvel guardado pintado volta pintado
+	if not latas.is_empty():
+		novo["tinta"] = String(latas.pop_back())
+	c.moveis.append(novo)
 	return ""
 
 
@@ -361,6 +367,13 @@ static func guardar(j: Jogador, idx: int) -> String:
 	if d.has("bau") and itens_no_bau(j) > capacidade(j) - int(d.bau):
 		return "Esvazie um pouco o armazém antes: sem este baú as coisas não cabem."
 	_inv_mais(c, String(c.moveis[idx].id), 1)
+	var tinta := Decoracao.tinta_de(j, idx)
+	if tinta != "":
+		if not c.has("tintas_guardadas"):
+			c["tintas_guardadas"] = {}
+		if not c.tintas_guardadas.has(String(c.moveis[idx].id)):
+			c.tintas_guardadas[String(c.moveis[idx].id)] = []
+		c.tintas_guardadas[String(c.moveis[idx].id)].append(tinta)
 	c.moveis.remove_at(idx)
 	return ""
 
