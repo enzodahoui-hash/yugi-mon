@@ -48,17 +48,48 @@
   }
  },
  "acoes": {},
- "moveis": [],
+ "moveis": [
+  {
+   "s": "obj_int_casa_cama_simples",
+   "x": 7,
+   "y": 3,
+   "w": 3
+  },
+  {
+   "s": "obj_int_pantano_cadeira_raiz",
+   "x": 10,
+   "y": 5,
+   "w": 1
+  },
+  {
+   "s": "obj_int_casa_prateleira_potes",
+   "x": 1,
+   "y": 3,
+   "w": 3
+  },
+  {
+   "s": "obj_int_pantano_jarro_enguias",
+   "x": 10,
+   "y": 7,
+   "w": 1
+  },
+  {
+   "s": "obj_int_casa_guarda_roupa",
+   "x": 1,
+   "y": 7,
+   "w": 2
+  }
+ ],
  "passeios": [],
  "grade": [
   "############",
   "############",
   "############",
+  "#mmm...mmm.#",
   "#..........#",
-  "#..........#",
-  "#..........#",
+  "#.........m#",
   "#.......N..#",
-  "#..........#",
+  "#mm.......m#",
   "#####EE#####"
  ]
 }

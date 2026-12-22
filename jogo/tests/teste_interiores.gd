@@ -181,7 +181,7 @@ func _prints() -> void:
 	j.nivel = 20
 	j.mundo.tutorial_visto = true
 	var salas: Array = [["int_escola_fogo_saguao", Vector2i(19, 14), "interior_escola_saguao"], ["int_escola_fogo_sala", Vector2i(12, 8), "interior_escola_sala"],
-		["int_escola_fogo_patio", Vector2i(19, 15), "interior_escola_patio"], ["int_escola_neve_sala", Vector2i(12, 9), "interior_casca_provisoria"]]
+		["int_escola_fogo_patio", Vector2i(19, 15), "interior_escola_patio"], ["int_escola_neve_sala", Vector2i(12, 9), "interior_escola_neve_sala"]]
 	if has_method("_salas_print"):
 		salas.append_array(call("_salas_print"))
 	for s in salas:

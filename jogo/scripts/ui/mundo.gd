@@ -1981,7 +1981,8 @@ func _texto_dica(f: Vector2i) -> String:
 				return "[E] Examinar o caldeirão"
 			"B", "c":
 				return "[E] Examinar"
-		return ""
+		var peca := Curiosidades.em(mapa, f)
+		return Curiosidades.dica(jogador, peca) if peca != "" else ""
 	match t:
 		"w", "v", "8", "9", "0":
 			var p: PedraMineracao = pedras.get(_k(f))
@@ -2062,6 +2063,10 @@ func interagir(c: Vector2i) -> void:
 			else:
 				minerando = c
 				_progresso_batida = 0.0
+			return
+		var peca := Curiosidades.em(mapa, c)
+		if peca != "":
+			_dialogo(Curiosidades.examinar(jogador, peca))
 			return
 		match t:
 			"L":

@@ -281,9 +281,7 @@
     "As marés do Reino da Água obedecem a uma lua que só aparece para quem tem paciência.",
     "Os botos guardiões levam os náufragos de volta à praia. Ninguém sabe quem os ensinou."
    ],
-   "casca_provisoria": {
-    "arena": "int_neve_arena"
-   }
+   "casca_provisoria": {}
   },
   "floresta": {
    "nome": "Colégio do Carvalho Ancestral",
@@ -569,9 +567,7 @@
     "No Reino da Neve, o gelo conta histórias: quem sabe ouvir escuta o passado estalando.",
     "A aurora que pinta o céu do norte é o rastro de uma lendária que nunca foi vista de perto."
    ],
-   "casca_provisoria": {
-    "sala": "int_agua_sala"
-   }
+   "casca_provisoria": {}
   },
   "pantano": {
    "nome": "Escola das Brumas",
@@ -715,9 +711,7 @@
     "O Pântano não é sujo: é paciente. Tudo que cai nele vira vida nova.",
     "Os vaga-lumes do brejo guiam os perdidos… ou os levam para longe. Depende de quem pergunta."
    ],
-   "casca_provisoria": {
-    "sala": "int_floresta_sala"
-   }
+   "casca_provisoria": {}
   },
   "vento": {
    "nome": "Academia dos Ventos Altos",

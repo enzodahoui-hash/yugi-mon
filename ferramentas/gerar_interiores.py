@@ -34,10 +34,10 @@ CLIMA = {"fogo": "calor", "agua": "chuva", "floresta": "floresta_viva", "neve": 
 PROF = {"fogo": ("Prof. Brann", "prof_brann"), "agua": ("Profa. Maré", "profa_mare"), "floresta": ("Prof. Silvo", "prof_silvo"),
         "neve": ("Profa. Hela", "profa_hela"), "pantano": ("Prof. Lodo", "prof_lodo"), "vento": ("Profa. Brisa", "profa_brisa"),
         "pedra": ("Prof. Dorn", "prof_dorn")}
-# móveis do tema: o Vento ainda não tem folha própria (usa os da Neve, mais claros)
-MOVEIS_TEMA = {"vento": "neve"}
-# cascas que faltam: a de outra escola, provisória
-CASCA_FALTA = {("neve", "sala"): "int_agua_sala", ("pantano", "sala"): "int_floresta_sala", ("agua", "arena"): "int_neve_arena"}
+# tema sem folha própria de móveis usa a de outro: {"vento": "neve"}. Hoje todos têm a sua
+MOVEIS_TEMA = {}
+# casca que ainda não chegou usa a de outra escola: {("neve", "sala"): "int_agua_sala"}. Hoje não falta nenhuma
+CASCA_FALTA = {}
 
 
 def nome_escola(tema):
@@ -178,7 +178,7 @@ TEMA_DECOR = {  # 4 peças do tema para enfeitar as salas (as primeiras luminosa
     "floresta": ["abajur_cogumelo", "vaso_flores", "muda_vaso", "pedra_musgo"],
     "neve": ["braseiro_azul", "lampada_cristal", "estante_gelo", "boneco_neve"],
     "pantano": ["lanterna_corda", "planta_carnivora", "pedra_nenufar", "estatua_sapo"],
-    "vento": ["braseiro_azul", "lampada_cristal", "estante_gelo", "barril"],
+    "vento": ["lanterna_papel", "sino_vento", "cata_vento", "pipa"],
     "pedra": ["lampiao", "cristal_ambar", "estatua_golem", "tabua_runas"],
 }
 LUZ = {"fogo": "#ffb060", "agua": "#9fe0ff", "floresta": "#c8ff9a", "neve": "#bfe8ff", "pantano": "#d8ff8a",
@@ -460,6 +460,8 @@ def main():
     except ImportError as e:
         if "gerar_interiores_extra" not in str(e):
             raise
+    import mobiliar_salas
+    mobiliar_salas.mobiliar_todas(todas)   # sempre por último: enche o chão que sobrou
     escrever(todas)
     with io.open(os.path.join(JOGO, "data", "interiores.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(dados, f, ensure_ascii=False, indent=1)

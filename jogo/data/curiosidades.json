@@ -1,0 +1,814 @@
+{
+ "_comentario": "Uma frase por móvel das salas (chave: nome da arte sem obj_int_). Examinar pela primeira vez dá Aço Negro e conta no Caderno de Curiosidades.",
+ "aco": 10,
+ "objetos": {
+  "agua_ancora": [
+   "Âncora antiga",
+   "Ainda cheira a maresia. Alguém riscou nela: \"voltei\"."
+  ],
+  "agua_aquario": [
+   "Aquário",
+   "Um peixinho prateado acompanha seu dedo pelo vidro."
+  ],
+  "agua_barril_chuva": [
+   "Barril de chuva",
+   "Água da última tempestade. Dizem que rega qualquer coisa duas vezes mais rápido."
+  ],
+  "agua_estante_barco": [
+   "Estante-barco",
+   "Era o barco de uma pescadora. Hoje navega cheio de livros."
+  ],
+  "agua_fonte": [
+   "Fonte",
+   "A água sobe em vez de descer. Ninguém reclama."
+  ],
+  "agua_jarro": [
+   "Jarro pintado",
+   "As ondas do desenho mudam de lugar quando você pisca."
+  ],
+  "agua_lampada_cristal": [
+   "Lâmpada de cristal",
+   "A luz balança como se estivesse debaixo d'água."
+  ],
+  "agua_poltrona_concha": [
+   "Poltrona de concha",
+   "Encoste o ouvido no espaldar: dá para ouvir o mar."
+  ],
+  "agua_vaso_coral": [
+   "Vaso de coral",
+   "O coral cresce um dedo por ano. Este tem mais de cem."
+  ],
+  "alquimista_alambique": [
+   "Alambique",
+   "Borbulha baixinho. Está destilando orvalho desde ontem."
+  ],
+  "alquimista_cesta_frutas": [
+   "Cesta de frutas",
+   "Maduras no ponto. Uma delas está mordida."
+  ],
+  "alquimista_estante_pocoes": [
+   "Estante de poções",
+   "Cada rótulo tem um aviso, e cada aviso tem três pontos de exclamação."
+  ],
+  "alquimista_jarro_olho": [
+   "Jarro com um olho",
+   "Ele piscou. Você tem certeza de que ele piscou."
+  ],
+  "alquimista_suporte_frascos": [
+   "Suporte de frascos",
+   "O frasco do meio brilha quando alguém mente por perto."
+  ],
+  "alquimista_tapete_runas": [
+   "Tapete de runas",
+   "As runas formam uma receita. De bolo, pelo visto."
+  ],
+  "arcana_escada": [
+   "Escada da biblioteca",
+   "Desliza sozinha até o livro que você procura. Ou até o que ela quer que você leia."
+  ],
+  "arcana_lampada_cristal": [
+   "Lâmpada arcana",
+   "Nunca foi acesa. Também nunca se apagou."
+  ],
+  "arcana_pilha_tomos": [
+   "Pilha de tomos",
+   "O de baixo se chama \"Como tirar o livro de baixo de uma pilha\"."
+  ],
+  "arcana_poltrona": [
+   "Poltrona arcana",
+   "Quem senta aqui sempre lembra onde parou a leitura."
+  ],
+  "cartas_abajur": [
+   "Abajur",
+   "Luz baixa, boa para blefar."
+  ],
+  "cartas_balcao_caixa": [
+   "Balcão do caixa",
+   "Tem um pote escrito \"cartas repetidas, pegue uma\". Está vazio."
+  ],
+  "cartas_bau_envelopes": [
+   "Baú de envelopes",
+   "Centenas de envelopes lacrados. Um deles se mexeu."
+  ],
+  "cartas_embaralhador": [
+   "Embaralhador",
+   "Gira a manivela e as cartas saem em ordem de coragem."
+  ],
+  "cartas_poltrona": [
+   "Poltrona do duelista",
+   "O braço está gasto de tanto alguém tamborilar os dedos."
+  ],
+  "cartas_trofeu_carta": [
+   "Troféu da Carta de Ouro",
+   "\"Ao mago que venceu com a última carta da mão.\""
+  ],
+  "cartas_vitrine_cartas": [
+   "Vitrine de cartas",
+   "A do centro muda de figura quando ninguém olha."
+  ],
+  "casa_barril_agua": [
+   "Barril de água",
+   "Água fresca, com uma caneca pendurada."
+  ],
+  "casa_cama_simples": [
+   "Cama arrumada",
+   "A colcha é feita de retalhos de capas de mago."
+  ],
+  "casa_fogao": [
+   "Fogão a lenha",
+   "Tem sopa no fogo. O cheiro é ótimo."
+  ],
+  "casa_guarda_roupa": [
+   "Guarda-roupa",
+   "Espiar o armário dos outros é feio. Você espia mesmo assim: só casacos."
+  ],
+  "casa_lareira_pequena": [
+   "Lareira",
+   "O calor faz seus dedos formigarem."
+  ],
+  "casa_mesa_redonda": [
+   "Mesa redonda",
+   "Alguém gravou as iniciais de toda a família na madeira."
+  ],
+  "casa_poltrona": [
+   "Poltrona",
+   "Tem pelo de Místico no estofado inteiro."
+  ],
+  "casa_vasos_flores": [
+   "Vasos de flores",
+   "Regados hoje de manhã."
+  ],
+  "casa_bau_madeira": [
+   "Baú de madeira",
+   "Trancado. Na tampa: \"nada de interessante aqui\". Suspeito."
+  ],
+  "casa_prateleira_potes": [
+   "Prateleira de potes",
+   "Geleia de amora, sal grosso e um pote só de botões."
+  ],
+  "creche_bau_brinquedos": [
+   "Baú de brinquedos",
+   "Metade foi mordida. A outra metade está sendo procurada."
+  ],
+  "creche_bola": [
+   "Bola",
+   "Marcas de dentinhos por todo lado."
+  ],
+  "creche_cadeira_balanco": [
+   "Cadeira de balanço",
+   "Balança devagar, como se alguém tivesse acabado de levantar."
+  ],
+  "creche_caminha": [
+   "Caminha",
+   "Ainda está quentinha."
+  ],
+  "creche_chocadeira": [
+   "Chocadeira",
+   "Mantém o calor de uma mãe Mística. O ponteiro nem treme."
+  ],
+  "creche_cocho": [
+   "Cocho",
+   "Ração fresca com frutinhas por cima."
+  ],
+  "creche_estante_frascos": [
+   "Estante de frascos",
+   "Mamadeiras, xaropes e um frasco escrito \"só para dias de birra\"."
+  ],
+  "creche_ninho": [
+   "Ninho",
+   "Palha macia e uma pena brilhante esquecida."
+  ],
+  "cura_almofada_meditacao": [
+   "Almofada de meditação",
+   "Você respira fundo. Seu Místico respira junto."
+  ],
+  "cura_armario_remedios": [
+   "Armário de remédios",
+   "Tudo em ordem alfabética, menos o xarope, que vazou."
+  ],
+  "cura_canteiro_ervas": [
+   "Canteiro de ervas",
+   "Hortelã, arruda e uma folha que cura saudade."
+  ],
+  "cura_estante_bandagens": [
+   "Estante de bandagens",
+   "Tem de todos os tamanhos: de grilo a dragão."
+  ],
+  "cura_fonte_cristal": [
+   "Fonte de cristal",
+   "A água toca uma nota só, e ela acalma."
+  ],
+  "cura_mesa_curandeiro": [
+   "Mesa do curandeiro",
+   "Um almofariz, uma pena e um bilhete: \"beber água também é remédio\"."
+  ],
+  "cura_pia_bencao": [
+   "Pia da bênção",
+   "Você molha a ponta dos dedos. A testa do seu Místico brilha por um instante."
+  ],
+  "cura_vaso_penas": [
+   "Vaso de penas",
+   "Cada Místico curado aqui deixou uma."
+  ],
+  "eclipse_altar": [
+   "Altar do Eclipse",
+   "A pedra é fria demais. Melhor não encostar de novo."
+  ],
+  "eclipse_caixa_selos": [
+   "Caixa de selos",
+   "Selos quebrados de quem não quis ser capturado."
+  ],
+  "eclipse_cristal_sombrio": [
+   "Cristal sombrio",
+   "Seu reflexo demora um pouco para copiar você."
+  ],
+  "eclipse_estandarte_eclipse": [
+   "Estandarte do Eclipse",
+   "Um sol coberto. O tecido parece pesar mais que ferro."
+  ],
+  "eclipse_jaula": [
+   "Jaula vazia",
+   "A porta foi arrombada por dentro. Que bom."
+  ],
+  "eclipse_poste_correntes": [
+   "Poste com correntes",
+   "Alguém cerrou um dos elos. Falta pouco para soltar."
+  ],
+  "eclipse_suporte_cajados": [
+   "Suporte de cajados",
+   "Cinco cajados e seis encaixes. Um está em uso agora."
+  ],
+  "eclipse_trono_sombrio": [
+   "Trono sombrio",
+   "O assento tem uma almofada. Até vilão tem dor nas costas."
+  ],
+  "escola_1_banco": [
+   "Banco",
+   "Embaixo dele tem um bilhete colado: \"a prova é na sexta\"."
+  ],
+  "escola_1_cadeira": [
+   "Cadeira",
+   "Range na hora mais silenciosa da aula. Sempre."
+  ],
+  "escola_1_carteira": [
+   "Carteira",
+   "Um aluno desenhou o professor montado num Místico."
+  ],
+  "escola_1_estante": [
+   "Estante de livros",
+   "\"Mil e um selos e onde eu os perdi\", volume 7."
+  ],
+  "escola_1_estante_baixa": [
+   "Estante baixa",
+   "Pergaminhos enrolados e tinta seca. Cheiro de véspera de prova."
+  ],
+  "escola_1_globo": [
+   "Globo dos reinos",
+   "Os sete reinos giram devagar. Tem um ponto sem nome no meio do mar."
+  ],
+  "escola_1_mesa_professor": [
+   "Mesa do professor",
+   "Uma maçã, uma pilha de provas e um suspiro."
+  ],
+  "escola_1_planta": [
+   "Planta",
+   "Ela se inclina na direção de quem estuda mais."
+  ],
+  "escola_1_quadro": [
+   "Quadro-negro",
+   "\"Não apagar!\", diz o canto. Alguém apagou a metade."
+  ],
+  "escola_2_armario": [
+   "Armário",
+   "Trancado com três cadeados e um pedido de desculpas."
+  ],
+  "escola_2_barris": [
+   "Barris e caixotes",
+   "Suprimentos para o ano letivo, e um gorro perdido."
+  ],
+  "escola_2_cristal": [
+   "Cristal de estudo",
+   "Fica mais claro quando alguém entende a matéria."
+  ],
+  "escola_2_prateleira_pocoes": [
+   "Prateleira de poções",
+   "A verde é para dor de cabeça. A roxa é o motivo dela."
+  ],
+  "escola_2_tapete": [
+   "Tapete redondo",
+   "Bom para sentar em roda e contar histórias."
+  ],
+  "escola_2_varal_ervas": [
+   "Varal de ervas",
+   "Secando à sombra, como mandam os livros antigos."
+  ],
+  "escola_3_boneco_treino": [
+   "Boneco de treino",
+   "Já apanhou de três gerações de aprendizes e continua sorrindo."
+  ],
+  "escola_3_esfera_armilar": [
+   "Esfera armilar",
+   "Os anéis marcam a hora exata em que você nasceu."
+  ],
+  "escola_3_poste_lampiao": [
+   "Poste com lampião",
+   "Os vaga-lumes lá dentro trabalham por turno."
+  ],
+  "escola_3_trofeus": [
+   "Troféus",
+   "O mais antigo é de \"melhor desculpa por chegar atrasado\"."
+  ],
+  "escola_3_varinhas": [
+   "Suporte de varinhas",
+   "Uma delas solta uma faísca, como quem diz oi."
+  ],
+  "fendas_atril_runas": [
+   "Atril de runas",
+   "As letras mudam de lugar até você parar de tentar ler."
+  ],
+  "fendas_banco": [
+   "Banco do santuário",
+   "Daqui dá para sentir a Fenda respirando."
+  ],
+  "fendas_bau_dourado": [
+   "Baú dourado",
+   "Só abre para quem vencer uma raid."
+  ],
+  "fendas_boneco_treino": [
+   "Boneco de treino",
+   "Tem marcas de garra bem maiores que a sua mão."
+  ],
+  "fendas_braseiro_cristal": [
+   "Braseiro de cristal",
+   "O fogo é frio e a sombra dele é quente."
+  ],
+  "fendas_suporte_selos": [
+   "Suporte de selos",
+   "Selos deixados por magos que atravessaram a Fenda e voltaram."
+  ],
+  "ferreiro_armadura": [
+   "Armadura",
+   "Tamanho grande. Tem um ninho de passarinho no elmo."
+  ],
+  "ferreiro_bancada": [
+   "Bancada",
+   "Martelo, pregos e uma caneca de chá frio."
+  ],
+  "ferreiro_barril_agua": [
+   "Barril de têmpera",
+   "Ainda chia da última espada."
+  ],
+  "ferreiro_bau_lingotes": [
+   "Baú de lingotes",
+   "Aço Negro refinado. Pesado até de olhar."
+  ],
+  "ferreiro_bigorna": [
+   "Bigorna",
+   "Bata uma vez para dar sorte. Tim!"
+  ],
+  "ferreiro_carrinho_forja": [
+   "Forja de carrinho",
+   "Para consertar picaretas em qualquer lugar."
+  ],
+  "ferreiro_pedra_amolar": [
+   "Pedra de amolar",
+   "Gira tão rápido que assobia."
+  ],
+  "ferreiro_suporte_picaretas": [
+   "Suporte de picaretas",
+   "Cada uma tem o nome do dono gravado no cabo."
+  ],
+  "floresta_abajur_cogumelo": [
+   "Abajur-cogumelo",
+   "Acende quando alguém boceja."
+  ],
+  "floresta_arco_cipo": [
+   "Arco de cipó",
+   "Passe por baixo e faça um pedido. Regra da casa."
+  ],
+  "floresta_casa_passaro": [
+   "Casa de passarinho",
+   "Tem gente! Um biquinho aparece e some."
+  ],
+  "floresta_cesta_frutas": [
+   "Cesta de frutas silvestres",
+   "Colhidas antes do sol nascer, quando são mais doces."
+  ],
+  "floresta_estatua_coruja": [
+   "Estátua de coruja",
+   "A cabeça virou desde a última vez que você olhou."
+  ],
+  "floresta_muda_vaso": [
+   "Muda em vaso",
+   "Uma árvore antiga em começo de carreira."
+  ],
+  "floresta_pedra_musgo": [
+   "Pedra com musgo",
+   "Macia como travesseiro. Alguém já cochilou aqui."
+  ],
+  "floresta_tronco_assento": [
+   "Tronco-assento",
+   "Conte os anéis: tem mais de duzentos anos."
+  ],
+  "floresta_vaso_flores": [
+   "Vaso de flores",
+   "Abrem de manhã, fecham de tarde e cochicham de noite."
+  ],
+  "fogo_bigorna": [
+   "Bigorna de Brasária",
+   "Foi forjada na boca do vulcão. Ainda está morna."
+  ],
+  "fogo_braseiro": [
+   "Braseiro",
+   "O fogo dança para o lado de quem tem coragem."
+  ],
+  "fogo_cadeira_vermelha": [
+   "Cadeira vermelha",
+   "Aquecida o ano inteiro. Disputadíssima."
+  ],
+  "fogo_candelabro": [
+   "Candelabro",
+   "A cera escorre para cima."
+  ],
+  "fogo_cesto_cristais": [
+   "Cesto de cristais",
+   "Brasas que esfriaram e viraram joia."
+  ],
+  "fogo_estandarte": [
+   "Estandarte do Fogo",
+   "A chama bordada parece tremular sem vento."
+  ],
+  "fogo_estatua_dragao": [
+   "Estátua de dragão",
+   "De vez em quando sai um fiapo de fumaça das narinas."
+  ],
+  "fogo_fonte_lava": [
+   "Fonte de lava",
+   "Bonita, brilhante e absolutamente proibida para banho."
+  ],
+  "fogo_lanterna": [
+   "Lanterna de Brasária",
+   "A fagulha lá dentro tem nome: Tita."
+  ],
+  "joalheria_almofada_gema": [
+   "Gema na almofada",
+   "\"Não toque.\" Você quase tocou."
+  ],
+  "joalheria_arvore_cristal": [
+   "Árvore de cristal",
+   "Dá uma folha por ano. Cada folha paga uma casa."
+  ],
+  "joalheria_balanca": [
+   "Balança de ourives",
+   "Tão sensível que pesa segredos."
+  ],
+  "joalheria_bancada_lupa": [
+   "Bancada com lupa",
+   "Pela lente, um grão de areia parece um castelo."
+  ],
+  "joalheria_bau_pedras": [
+   "Baú de pedras brutas",
+   "Por fora, cascalho. Por dentro, quem sabe."
+  ],
+  "joalheria_cofre": [
+   "Cofre",
+   "O segredo tem doze números, e a joalheira só lembra de onze."
+  ],
+  "joalheria_expositor_aneis": [
+   "Expositor de anéis",
+   "Um deles serve certinho em você. Coincidência?"
+  ],
+  "joalheria_pedestal_cristal": [
+   "Cristal no pedestal",
+   "Reflete a cor do tipo do seu primeiro Místico."
+  ],
+  "joalheria_vitrine_gemas": [
+   "Vitrine de gemas",
+   "Uma pedra para cada reino, e um espaço vazio no meio."
+  ],
+  "mercado_balcao_balanca": [
+   "Balcão com balança",
+   "Peso honesto. O dedo do mercador, nem tanto."
+  ],
+  "mercado_barril_pocoes": [
+   "Barril de poções",
+   "\"Leve três, pague três\", diz a placa. Honesto."
+  ],
+  "mercado_caixa_frutas": [
+   "Caixa de frutas",
+   "Fresquinhas. Seu Místico está de olho."
+  ],
+  "mercado_cesta_penas": [
+   "Cesta de penas",
+   "Para escrever, para travesseiro e para fazer cócegas."
+  ],
+  "mercado_cofre": [
+   "Cofrinho do mercado",
+   "Tilinta quando você passa perto."
+  ],
+  "mercado_placa_suspensa": [
+   "Placa pendurada",
+   "Range com o vento e chama freguês sozinha."
+  ],
+  "mercado_prateleira_selos": [
+   "Prateleira de selos",
+   "Cobre embaixo, prata no meio e ouro bem longe das crianças."
+  ],
+  "mercado_saco_sementes": [
+   "Saco de sementes",
+   "A etiqueta diz \"surpresa\". Você gosta de surpresa."
+  ],
+  "mercado_vitrine": [
+   "Vitrine",
+   "Seu reflexo fica ótimo ao lado daquele anel."
+  ],
+  "mina_entulho": [
+   "Entulho",
+   "Pedra comum. A joia sempre está do outro lado."
+  ],
+  "mina_poste_lanterna": [
+   "Lanterna da mina",
+   "Se a chama ficar azul, corra. Hoje está amarela."
+  ],
+  "mina_vagonete": [
+   "Vagonete",
+   "Os trilhos levam mais fundo do que o mapa mostra."
+  ],
+  "moveis_aquario": [
+   "Aquário à venda",
+   "Peixes não incluídos. Bolhas, sim."
+  ],
+  "moveis_cama_dossel": [
+   "Cama com dossel",
+   "Você só vai testar por um minutinho."
+  ],
+  "moveis_candelabro": [
+   "Candelabro",
+   "Combina com castelo. E com quem quer um castelo."
+  ],
+  "moveis_estante_livros": [
+   "Estante",
+   "Os livros são de mentira, menos um."
+  ],
+  "moveis_estante_trofeus": [
+   "Estante de troféus",
+   "Tem uma prateleira vazia. Parece até um convite."
+  ],
+  "moveis_poltrona": [
+   "Poltrona macia",
+   "Cinco segundos sentado e você já esqueceu a missão."
+  ],
+  "moveis_relogio": [
+   "Relógio de chão",
+   "Atrasado três minutos desde que o inventaram."
+  ],
+  "moveis_rolos_tapete": [
+   "Rolos de tapete",
+   "Um deles tenta decolar quando ninguém segura."
+  ],
+  "museu_banco": [
+   "Banco do museu",
+   "Para descansar os pés e admirar os séculos."
+  ],
+  "museu_cordao": [
+   "Cordão de isolamento",
+   "Um metro de distância e uma vontade enorme de passar por baixo."
+  ],
+  "museu_quadro_dragao": [
+   "Quadro do dragão",
+   "Os olhos seguem você até a saída."
+  ],
+  "museu_redoma_miniatura": [
+   "Miniatura na redoma",
+   "A Cidade de Ozne em miniatura. Tem um você pequenininho na praça."
+  ],
+  "neve_bau_gelo": [
+   "Baú de gelo",
+   "Só abre na primavera."
+  ],
+  "neve_boneco_neve": [
+   "Boneco de neve",
+   "Mora dentro de casa e não derrete. Não pergunte."
+  ],
+  "neve_braseiro_azul": [
+   "Braseiro azul",
+   "O fogo gelado aquece do mesmo jeito."
+  ],
+  "neve_estante_gelo": [
+   "Estante de gelo",
+   "Os livros daqui contam histórias de verão."
+  ],
+  "neve_estatua_coruja": [
+   "Coruja de gelo",
+   "Esculpida em uma noite só, por mãos que ninguém viu."
+  ],
+  "neve_lampada_cristal": [
+   "Lâmpada de gelo",
+   "Guarda um pedacinho da aurora."
+  ],
+  "neve_poltrona_pele": [
+   "Poltrona de lã",
+   "Você afunda e não quer mais sair."
+  ],
+  "neve_treno": [
+   "Trenó",
+   "Pronto para descer a montanha. Os freios são opcionais."
+  ],
+  "observatorio_banqueta": [
+   "Banqueta",
+   "Gira, gira e gira. Os astrônomos também se divertem."
+  ],
+  "observatorio_bola_cristal": [
+   "Bola de cristal",
+   "Mostra você olhando para uma bola de cristal."
+  ],
+  "observatorio_bussola_cristal": [
+   "Bússola de cristal",
+   "Não aponta para o norte. Aponta para onde você deveria ir."
+  ],
+  "observatorio_esfera_armilar": [
+   "Esfera armilar",
+   "Um anel gira ao contrário e ninguém sabe por quê."
+  ],
+  "observatorio_estante_mapas": [
+   "Estante de mapas",
+   "Mapas do céu, com uma mancha de chá na constelação do Lobo."
+  ],
+  "observatorio_mesa_astrolabio": [
+   "Mesa do astrolábio",
+   "Marca a próxima noite de estrelas cadentes. Falta pouco."
+  ],
+  "observatorio_mesa_cartas_celestes": [
+   "Cartas celestes",
+   "Alguém ligou os pontos e desenhou um Místico."
+  ],
+  "observatorio_relogio_lunar": [
+   "Relógio lunar",
+   "Só acerta as horas de noite."
+  ],
+  "pantano_banco_barco": [
+   "Banco-barco",
+   "Foi canoa por trinta anos. Merece o descanso."
+  ],
+  "pantano_cadeira_raiz": [
+   "Cadeira de raiz",
+   "Cresceu nesse formato. O pântano é gentil com quem cansa."
+  ],
+  "pantano_caldeirao_verde": [
+   "Caldeirão verde",
+   "Blup. Blup. Alguma coisa lá dentro concordou com você."
+  ],
+  "pantano_cesta_cogumelos": [
+   "Cesta de cogumelos",
+   "Os vermelhos são lindos. Os marrons são os que se comem."
+  ],
+  "pantano_estatua_sapo": [
+   "Estátua de sapo",
+   "Coaxa quando vai chover."
+  ],
+  "pantano_jarro_enguias": [
+   "Jarro de enguias",
+   "Se juntar três, dá para acender uma lâmpada."
+  ],
+  "pantano_lanterna_corda": [
+   "Lanterna de corda",
+   "Os vaga-lumes entram e saem quando querem."
+  ],
+  "pantano_pedra_nenufar": [
+   "Pedra com nenúfar",
+   "A flor abre um tiquinho quando você chega."
+  ],
+  "pantano_planta_carnivora": [
+   "Planta carnívora",
+   "Vegetariana às terças. Que dia é hoje?"
+  ],
+  "pedra_bau_gemas": [
+   "Baú de gemas",
+   "Brilha tanto que faz sombra ao contrário."
+  ],
+  "pedra_cristal_ambar": [
+   "Cristal de âmbar",
+   "Tem uma folha presa ali dentro há mil anos, ainda verde."
+  ],
+  "pedra_estatua_golem": [
+   "Estátua de golem",
+   "Você acha que ele estava com o outro braço levantado."
+  ],
+  "pedra_lampiao": [
+   "Lampião de pedra",
+   "Esculpido num bloco só. A chama também parece de pedra."
+  ],
+  "pedra_mesa_pedra": [
+   "Mesa de pedra",
+   "Foi preciso doze pessoas para trazer. Ninguém quer levar de volta."
+  ],
+  "pedra_suporte_picaretas": [
+   "Picaretas na parede",
+   "A mais gasta é a mais respeitada."
+  ],
+  "pedra_tabua_runas": [
+   "Tábua de runas",
+   "\"Aqui dormiu um golem. Não acorde. Assinado: o golem.\""
+  ],
+  "pedra_vagonete": [
+   "Vagonete de ouro",
+   "É pirita. Quase tudo. Quase."
+  ],
+  "taverna_alaude": [
+   "Alaúde",
+   "Você arranha uma corda. Alguém no fundo pede para parar."
+  ],
+  "taverna_balcao": [
+   "Balcão",
+   "Marcas redondas de mil canecas."
+  ],
+  "taverna_banquinho": [
+   "Banquinho",
+   "Uma perna é mais curta. É a graça dele."
+  ],
+  "taverna_barril_torneira": [
+   "Barril com torneira",
+   "Suco de amora da casa. Pinga sem parar."
+  ],
+  "taverna_caixote_suprimentos": [
+   "Caixote de suprimentos",
+   "Queijo, pão e um baralho faltando o ás."
+  ],
+  "taverna_lampiao_pendente": [
+   "Lampião",
+   "Já ouviu mais histórias que qualquer livro."
+  ],
+  "taverna_mesa_redonda": [
+   "Mesa redonda",
+   "Alguém deixou um mapa rabiscado no guardanapo."
+  ],
+  "torre_ozne_ampulheta": [
+   "Ampulheta de Ozne",
+   "A areia parou no meio do caminho e não cai."
+  ],
+  "torre_ozne_anel_runas": [
+   "Anel de runas",
+   "O chão vibra debaixo dos seus pés."
+  ],
+  "torre_ozne_braseiro_violeta": [
+   "Braseiro violeta",
+   "A mesma cor dos olhos de Ozne quando ele mente."
+  ],
+  "torre_ozne_coluna_quebrada": [
+   "Coluna quebrada",
+   "Partida por dentro, como se algo tivesse crescido ali."
+  ],
+  "torre_ozne_estrela_cristal": [
+   "Estrela de cristal",
+   "Caiu do céu na noite em que você nasceu."
+  ],
+  "torre_ozne_grimorio_flutuante": [
+   "Grimório flutuante",
+   "Vira a página sozinho. Seu nome está escrito ali."
+  ],
+  "torre_ozne_pedestal_livro_selado": [
+   "Livro selado",
+   "As correntes ficaram mornas quando você chegou perto."
+  ],
+  "torre_ozne_suporte_cetro": [
+   "Cetro no suporte",
+   "A gema bate devagar, como um coração."
+  ],
+  "torre_ozne_trono_ozne": [
+   "Trono de Ozne",
+   "Vazio. O assento ainda está quente."
+  ],
+  "vento_almofada_nuvem": [
+   "Almofada de nuvem",
+   "Você aperta e chove um pouquinho."
+  ],
+  "vento_cata_vento": [
+   "Cata-vento",
+   "Aponta para dentro da sala. Nunca se enganou."
+  ],
+  "vento_gaiola": [
+   "Gaiola aberta",
+   "A porta fica sempre aberta: em Ventária, ninguém prende asas."
+  ],
+  "vento_harpa_vento": [
+   "Harpa do vento",
+   "Toca sozinha quando alguém tem saudade."
+  ],
+  "vento_lanterna_papel": [
+   "Lanterna de papel",
+   "Leve como um sopro. Só o fio a segura no chão."
+  ],
+  "vento_leque_pena": [
+   "Leque de penas",
+   "Um abano e todos os papéis da sala voam. Ops."
+  ],
+  "vento_pipa": [
+   "Pipa",
+   "A linha está enrolada, pronta para o próximo vento bom."
+  ],
+  "vento_sino_vento": [
+   "Sino do vento",
+   "Plim. Plim. Cada nota é um recado de longe."
+  ]
+ }
+}
