@@ -10,6 +10,7 @@ var cena: Control
 
 func _initialize() -> void:
 	Jogador.caminho_save = "user://teste_save_teste_reinos.json"  # nunca toca no save real
+	Festas.desligada = true  # os reinos como são, em qualquer data (com neve: teste_festa)
 	Dados.garantir()
 	Engine.time_scale = 4.0
 	# 1) checagens dos mapas, sem tela

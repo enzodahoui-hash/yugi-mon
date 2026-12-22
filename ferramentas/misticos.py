@@ -34,8 +34,10 @@ Godot_v4*), depois a pasta "godot" do projeto, a Área de Trabalho e Downloads.
 import glob
 import os
 import shutil
+import signal
 import subprocess
 import sys
+import threading
 import time
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -45,7 +47,7 @@ WINDOWS = os.name == "nt"
 
 # ordem: rápidos primeiro
 TESTES = ["teste_sistemas", "teste_batalha", "teste_estrategica", "teste_reinos", "teste_mundo", "teste_tela",
-          "teste_tela_criatura", "teste_menu", "teste_efeitos", "teste_especies", "teste_cintilantes", "teste_golpes_expansao", "teste_duplas", "teste_aprendizes", "teste_raids", "teste_captura", "teste_final", "teste_animacao", "teste_interiores", "teste_totens", "teste_expedicao", "teste_rastreio", "teste_casa", "teste_espiritos", "teste_talentos", "teste_oficina", "teste_vigilia", "teste_simbolos", "teste_fruta_captura", "teste_ovos", "teste_veterano", "teste_baus", "teste_lar", "teste_rotina", "teste_som", "teste_conquistas", "teste_tesouros", "teste_evolucao"]
+          "teste_tela_criatura", "teste_menu", "teste_efeitos", "teste_especies", "teste_cintilantes", "teste_golpes_expansao", "teste_duplas", "teste_aprendizes", "teste_raids", "teste_captura", "teste_final", "teste_animacao", "teste_interiores", "teste_totens", "teste_expedicao", "teste_rastreio", "teste_casa", "teste_espiritos", "teste_talentos", "teste_oficina", "teste_vigilia", "teste_simbolos", "teste_fruta_captura", "teste_ovos", "teste_veterano", "teste_baus", "teste_lar", "teste_rotina", "teste_som", "teste_conquistas", "teste_tesouros", "teste_evolucao", "teste_festa"]
 GALERIAS = ["galeria", "galeria_cartas", "galeria_evolucoes"]
 FERRAMENTAS = {
     "cenario": "processar_cenario.py", "personagem": "processar_personagem.py", "sprite": "preparar_sprite.py",
@@ -189,6 +191,35 @@ def cmd_importar(_):
     return 1 if erros else 0
 
 
+def _rodar_teste(cmd, limite=600, graca=10):
+    """Roda um teste e devolve (código, saída). Um assert que falha dentro de uma função com await deixa o
+    Godot aberto para sempre: depois do primeiro erro de script, o teste tem `graca` segundos para terminar."""
+    p = subprocess.Popen(cmd, cwd=RAIZ, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
+                         text=True, encoding="utf-8", errors="replace", start_new_session=not WINDOWS)
+    linhas, erro = [], []
+
+    def ler():
+        for l in p.stdout:
+            linhas.append(l)
+            if "SCRIPT ERROR" in l and not erro:
+                erro.append(time.time())
+
+    leitor = threading.Thread(target=ler, daemon=True)
+    leitor.start()
+    t0, parado = time.time(), False
+    while p.poll() is None:
+        time.sleep(0.1)
+        if time.time() - t0 > limite or (erro and time.time() - erro[0] > graca):
+            parado = True
+            if WINDOWS:  # o _console.exe abre outro processo: encerra os dois
+                subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            else:
+                os.killpg(p.pid, signal.SIGKILL)
+            p.wait()
+    leitor.join(5)
+    return (124 if parado and not erro else p.returncode), "".join(linhas)
+
+
 def _rodar_testes(nomes, com_janela):
     g = godot_ou_sair()
     falhas = 0
@@ -204,9 +235,8 @@ def _rodar_testes(nomes, com_janela):
         elif not WINDOWS and not os.environ.get("DISPLAY") and shutil.which("xvfb-run"):
             cmd = ["xvfb-run", "-a", "-s", "-screen 0 1280x720x24"] + cmd + ["--rendering-driver", "opengl3"]
         t0 = time.time()
-        r = rodar(cmd, tempo=600, capturar=True)
-        saida = (r.stdout or "") + (r.stderr or "")
-        passou = r.returncode == 0 and any(l.strip().endswith("OK") for l in saida.splitlines()) \
+        codigo, saida = _rodar_teste(cmd)
+        passou = codigo == 0 and any(l.strip().endswith("OK") for l in saida.splitlines()) \
             and "SCRIPT ERROR" not in saida and "Parse Error" not in saida
         print("%-22s %s  (%.0fs)" % (n, cor("OK", "ok") if passou else cor("FALHOU", "erro"), time.time() - t0))
         if not passou:
@@ -215,7 +245,7 @@ def _rodar_testes(nomes, com_janela):
             importantes = [l for l in linhas if any(k in l for k in ("ERROR", "Assert", "at:", "FALHA", "TRAVOU"))]
             for l in (importantes or linhas)[-14:]:
                 print("    " + l)
-            if r.returncode == 124:
+            if codigo == 124:
                 print(cor("    (passou do tempo limite de 10 minutos)", "aviso"))
     print(cor("Tudo certo." if not falhas else "%d com problema." % falhas, "ok" if not falhas else "erro"))
     return 1 if falhas else 0

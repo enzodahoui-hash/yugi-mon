@@ -140,6 +140,7 @@ func _marcos() -> void:
 
 func _jogo() -> void:
 	Jogador.caminho_save = "user://save_teste_som.json"
+	Festas.desligada = true  # a música do reino, em qualquer data (a da festa é conferida em teste_festa)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
 	var j := Jogador.novo("Teste", "agua", rng)
