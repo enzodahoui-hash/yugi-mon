@@ -15,6 +15,7 @@ OVOS = {  # base, luz, sombra, runa
     'rara': ('#4b8df0', '#b4e0ff', '#2a4fa8', '#e0f6ff'),
     'epica': ('#e2413f', '#ffb08a', '#8c1b3a', '#ffe2a8'),
     'lendaria': ('#ffc021', '#fff3a6', '#c2701a', '#ffffff'),
+    'inverno': ('#8fd0f5', '#ffffff', '#4a78bd', '#ffffff'),  # da Festa do Inverno
     'cintilante': ('#d9a8ff', '#ffffff', '#6a6fe0', '#ffffff'),  # a base gira pelo arco-íris
 }
 INCUB = {  # pedra, luz, sombra, brilho

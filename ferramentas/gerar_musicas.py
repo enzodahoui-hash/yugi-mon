@@ -256,6 +256,10 @@ FAIXAS = {
     "reino_neve": dict(tom=59, escala="menor", bpm=72, tempos=4, a=[0, 5, 3, 6, 0, 2, 5, 4], b=[5, 6, 2, 0, 3, 5, 6, 6],
         motivo=[(1, 7), (1, 4), (1.5, 5), (0.5, 4), (2, 2), (1, 3), (1, 1)], solo="caixinha", solo_b="sino", arpejo="sino", arp=[0, None, 4, None, 7, None, 4, None],
         fundo="coro", baixo="longo", bateria={"s": "o...o...o...o..."}, eco=3.0),
+    # Festa do Inverno Estrelado: caixinha de música e sinos sobre um balanço de valsa (melodia original)
+    "festa_inverno": dict(tom=65, escala="maior", bpm=132, tempos=3, a=[0, 3, 4, 0, 5, 3, 4, 0], b=[3, 4, 2, 5, 3, 1, 4, 4],
+        motivo=[(1, 4), (0.5, 5), (0.5, 7), (1, 4), (1.5, 2), (0.5, 3), (1, 1)], solo="caixinha", solo_b="flauta", arpejo="sino",
+        arp=[0, None, 4, 2, 4, None], fundo="cordas", baixo="longo", bateria={"s": "o.o.o.o.o.o."}, eco=2.4),
     "reino_pantano": dict(tom=60, escala="dorico", bpm=86, tempos=4, a=[0, 0, 3, 0, 0, 6, 3, 0], b=[5, 5, 3, 3, 6, 6, 4, 4],
         motivo=[(0.5, 0), (0.5, None), (0.5, 2), (0.5, 3), (1, 4), (1, 2), (0.75, 1), (0.25, 2), (1, 0), (1, None), (1, -1)], solo="clarone", solo_b="marimba", arpejo="marimba",
         arp=[0, None, 4, 2, None, 4, 7, None], fundo="almofada", baixo="ritmo", bateria={"b": "x.....x...x.....", "m": "...o..o....o..o.", "s": "o..oo..oo..oo..o"}, eco=1.6, solo_oit=-1),
