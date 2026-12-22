@@ -875,8 +875,8 @@ func _cartao_movel(raiz: Control, id: String) -> Control:
 		comprar.tooltip_text = "Desbloqueie esta faixa de móveis no Mural da Oficina."
 	if d.has("festa"):
 		comprar.disabled = true
-		comprar.text = "Da festa"
-		comprar.tooltip_text = "Só se troca por Fichas, na Festa do Inverno Estrelado."
+		comprar.text = "Do Torneio" if String(d.festa) == "torneio" else "Da festa"
+		comprar.tooltip_text = "Só se troca por Medalhas do Torneio, na Semana dos Reinos [Q]." if String(d.festa) == "torneio" else "Só se troca por Fichas, na Festa do Inverno Estrelado."
 	hb.add_child(comprar)
 	if tem > 0:
 		hb.add_child(Tema.botao("Vender (%d)" % Casa.preco_venda(id), func():

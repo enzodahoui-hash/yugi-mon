@@ -121,6 +121,8 @@ static func valor(j: Jogador, c: Dictionary, ret: Dictionary) -> int:
 			return j.insignias.size()
 		"oficio":
 			return Oficios.nivel(j, arg)
+		"semana":
+			return int(Eventos.estado(j).get(arg, 0))
 		"receitas":
 			return Oficios.estado(j).receitas.size()
 		"ligas":

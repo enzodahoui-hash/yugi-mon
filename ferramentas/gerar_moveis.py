@@ -166,6 +166,11 @@ M = {
     "inverno_boneco": ("inverno_boneco", "Boneco de neve que não derrete", "decoracao", 900, {"conjunto": "inverno", "festa": "inverno", "elemento": "neve"}),
     "inverno_lanterna": ("inverno_lanterna", "Lanterna de gelo", "luzes", 700, {"conjunto": "inverno", "festa": "inverno", "luz": "#ffe6a0", "elemento": "neve"}),
     "inverno_guirlanda": ("inverno_guirlanda", "Guirlanda de pinho", "decoracao", 800, {"conjunto": "inverno", "festa": "inverno", "parede": True}),
+    # Torneio da Escola: só se troca por Medalhas do Torneio (data/semana.json); o preço é o da venda (metade)
+    "torneio_taca": ("torneio_taca", "Taça do Torneio", "decoracao", 1500, {"festa": "torneio"}),
+    "torneio_vitrine": ("torneio_vitrine", "Vitrine de Medalhas", "decoracao", 1900, {"festa": "torneio"}),
+    "torneio_estandarte": ("torneio_estandarte", "Estandarte do Campeão", "decoracao", 900, {"festa": "torneio", "parede": True}),
+    "torneio_boneco": ("torneio_boneco", "Boneco de treino", "decoracao", 1100, {"festa": "torneio"}),
 }
 
 CONJUNTOS = {"cabana": "Aconchego da Cabana", "arcano": "Arcano Clássico", "biblioteca": "Biblioteca Arcana",

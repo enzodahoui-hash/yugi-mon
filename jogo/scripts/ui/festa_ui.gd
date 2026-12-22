@@ -34,8 +34,8 @@ func _init(mundo) -> void:
 
 func montar() -> void:
 	botao = Button.new()
-	botao.position = Vector2(566, 14)
-	botao.custom_minimum_size = Vector2(286, 58)
+	botao.position = Vector2(604, 14)  # à direita do painel do mago, que chega a 595 px com números grandes
+	botao.custom_minimum_size = Vector2(254, 58)
 	botao.focus_mode = Control.FOCUS_NONE
 	botao.add_theme_stylebox_override("normal", Tema.caixa(Color("#1d2f66", 0.94), 29, Color("#8fd8ff"), 2, 6))
 	botao.add_theme_stylebox_override("hover", Tema.caixa(Color("#2a4288", 0.97), 29, Color.WHITE, 2, 6))
@@ -57,7 +57,7 @@ func montar() -> void:
 	selo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	selo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	selo.size = Vector2(24, 24)
-	selo.position = Vector2(264, -6)
+	selo.position = Vector2(232, -6)
 	selo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	selo.add_theme_stylebox_override("normal", Tema.caixa(Color("#e0414f"), 12, Color.WHITE, 2, 0))
 	botao.add_child(selo)

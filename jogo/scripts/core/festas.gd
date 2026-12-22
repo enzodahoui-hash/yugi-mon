@@ -355,7 +355,7 @@ static func montes(j: Jogador, m: Mapa) -> Array[Vector2i]:
 	while escolhidos.size() < int(cv.por_reino) and tentativas < 1500:
 		tentativas += 1
 		var c := Vector2i(rng.randi_range(2, m.largura - 3), rng.randi_range(2, m.altura - 3))
-		if not m.tile(c) in ".," or not alcance.has(c) or not _folgado(m, c) \
+		if not m.tile(c) in ".," or Rect2i(Eventos.celula_pregoeiro(m.id), Vector2i(2, 1)).has_point(c) or not alcance.has(c) or not _folgado(m, c) \
 				or escolhidos.any(func(o): return Vector2(o - c).length() < float(cv.distancia)):
 			continue
 		escolhidos.append(c)

@@ -54,11 +54,11 @@ static func atualizar_fendas(j: Jogador, mapa: Mapa, rng: RandomNumberGenerator,
 	var antes: Array = j.raid.fendas.get(mapa.id, [])
 	var abertas := fendas_de(j, mapa.id, t)
 	var mudou := abertas.size() != antes.size()
-	if j.nivel >= int(dados().nivel_min) and abertas.size() < int(dados().max_por_reino) and t >= int(j.raid.proxima.get(mapa.id, 0)):
+	if j.nivel >= int(dados().nivel_min) and abertas.size() < Eventos.max_fendas(int(dados().max_por_reino)) and t >= int(j.raid.proxima.get(mapa.id, 0)):
 		var f := nova_fenda(j, mapa, abertas, rng, t)
 		if not f.is_empty():
 			abertas.append(f)
-			j.raid.proxima[mapa.id] = t + int(dados().intervalo_s)
+			j.raid.proxima[mapa.id] = t + Eventos.intervalo_fendas(int(dados().intervalo_s))
 			mudou = true
 	j.raid.fendas[mapa.id] = abertas
 	return mudou
@@ -233,6 +233,10 @@ static func aplicar_resultado(j: Jogador, f: Dictionary, b: BatalhaRaid, aprendi
 			String(crel.conjunto_por_elemento.get(String(f.get("elemento", "")), "")), "raid5" if est >= 5 else "normal")
 		if t_rel != "":
 			txt.append(t_rel)
+		var bau := Eventos.bau_da_fenda(est)
+		if bau != "":
+			Rotina.dar(j, bau, 1)
+			txt.append("Fendas em Fúria: +1 %s (abra na Rotina)" % Rotina.nome_item(bau))
 		j.inventario.adicionar("po_espiritual", 2 * est)
 		txt.append("+%d Pó Espiritual" % (2 * est))
 		var xp := 40 * est

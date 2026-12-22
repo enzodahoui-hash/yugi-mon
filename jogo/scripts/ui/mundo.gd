@@ -100,6 +100,7 @@ var veu: ColorRect
 
 var _acoes: AcoesInterior
 var festa_ui: FestaUI  # festa da época: neve, árvore, montes, botão do HUD
+var semana_ui: SemanaUI  # tipo do dia, evento do fim de semana, Pregoeiro
 var casa_ui: CasaUI  # Fase M: casa do jogador (decorar, armazém, loja de móveis, companheiro)
 ## Fase K: totem girando (animação curta), HUD dos itens de tempo e o retorno da expedição.
 var _giros_totem := {}  # "x,y" -> tempo restante da animação
@@ -114,6 +115,7 @@ func _ready() -> void:
 	_acoes = AcoesInterior.new(self)
 	casa_ui = CasaUI.new(self)
 	festa_ui = FestaUI.new(self)
+	semana_ui = SemanaUI.new(self)
 	rng.randomize()
 	Dados.garantir()
 	Tema.aplicar(self)
@@ -136,6 +138,7 @@ func _ready() -> void:
 	_montar()
 	casa_ui.montar()
 	festa_ui.montar()
+	semana_ui.montar()
 	_entrar_mapa(String(jogador.mundo.get("mapa", "reino_inicial")), Vector2i(int(jogador.mundo.x), int(jogador.mundo.y)))
 	_atualizar_hud()
 	festa_ui.conferir_fim()
@@ -176,6 +179,7 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 		Casa.aplicar_moveis(jogador, mapa)
 	Casa.aplicar_exterior(jogador, mapa)
 	festa_ui.ao_entrar()  # antes do chão e dos objetos: a neve entra na arte deles
+	semana_ui.ao_entrar()  # depois da festa, que limpa os extras do mapa
 	Companheiro.ao_visitar_reino(jogador, mapa.id)
 	jogador.mundo.mapa = mapa.id
 	Rastreio.registrar_visita(jogador, mapa.id, int(Time.get_unix_time_from_system()))
@@ -809,6 +813,7 @@ func _montar() -> void:
 	btn_mago.add_child(selo_mago)
 	hb.add_child(_botao_grupo("⚙", "Menu", func():
 		var itens: Array = [["pergaminho", "Diário", "J", "Missões e anotações", abrir_diario],
+			["calendario_rotina", "Semana dos Reinos", "Q", "Tipo do dia, eventos e Torneio", semana_ui.abrir],
 			["vigilia" if ResourceLoader.exists("res://arte/itens/vigilia.png") else "lanterna_mineiro", "Vigília", "N", "O mago minera ou caça sozinho (pode minimizar)", alternar_vigilia]]
 		if Rastreio.desbloqueado(jogador):
 			itens.append(["bussola_rastreio", "Rastreio", "R", "Mapa de rastreio de criaturas", abrir_rastreio])
@@ -915,6 +920,8 @@ func _desenhar_marcador_mini() -> void:
 func _atualizar_hud() -> void:
 	if festa_ui:
 		festa_ui.atualizar()
+	if semana_ui:
+		semana_ui.atualizar()
 	if selo_rotina:
 		var n_baus := Tesouros.total(jogador)  # baús esperando para abrir aparecem com o número
 		selo_rotina.visible = Rotina.presente_disponivel(jogador, Rotina.agora()) or n_baus > 0
@@ -1341,14 +1348,16 @@ func _process(dt: float) -> void:
 				_ate_conquistas = 3
 				verificar_conquistas()
 	jogador.diario.tempo_jogo_s = float(jogador.diario.get("tempo_jogo_s", 0.0)) + dt
+	var livre := semana_ui.posicionar(_hud_painel.position.y + _hud_painel.size.y + 8)
 	if hud_seq and hud_seq.visible:  # logo abaixo do painel do mago, que muda de altura
-		hud_seq.position = Vector2(20, _hud_painel.position.y + _hud_painel.size.y + 6)
+		hud_seq.position = livre
 	for k in _giros_totem.keys():
 		_giros_totem[k] -= dt
 		if _giros_totem[k] <= 0.0:
 			_giros_totem.erase(k)
 	_processar_vigilia()
 	festa_ui.processar(dt)
+	semana_ui.processar(dt)
 	if not _pular_recarga:
 		for k in pedras:
 			pedras[k].avancar(dt * (1.0 + minf(0.6, Talentos.bonus(jogador, "recarga"))))
@@ -1622,6 +1631,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				abrir_rotina()
 			KEY_F:
 				festa_ui.abrir()
+			KEY_Q:
+				semana_ui.abrir()
 			KEY_B:
 				abrir_mochila()
 			KEY_C:
@@ -1671,7 +1682,8 @@ func _texto_dica(f: Vector2i) -> String:
 	if not fd.is_empty():
 		return "[E] Fenda de raid %s" % "★".repeat(int(fd.estrelas))
 	if mapa.extras.has(f):
-		return festa_ui.dica(String(mapa.extras[f]))
+		var ex := String(mapa.extras[f])
+		return semana_ui.dica(ex) if semana_ui.eh(ex) else festa_ui.dica(ex)
 	var t := mapa.tile(f) if mapa.dentro(f) else ""
 	if not mapa.exterior:
 		var ac: Dictionary = AcoesInterior.acao_em(mapa, f)
@@ -1750,7 +1762,10 @@ func interagir(c: Vector2i) -> void:
 		abrir_fenda(fd)
 		return
 	if mapa.extras.has(c):
-		festa_ui.interagir(c)
+		if semana_ui.eh(String(mapa.extras[c])):
+			semana_ui.interagir(c)
+		else:
+			festa_ui.interagir(c)
 		return
 	var t := mapa.tile(c)
 	if not mapa.exterior:
@@ -1839,7 +1854,7 @@ func _processar_mineracao(dt: float) -> void:
 		_impacto_mina(minerando, p.tipo)
 	_fase_golpe_ant = fase
 	barra_mina.value = _progresso_batida
-	barra_mina_lbl.text = "Minerando %s… %d s   (%d/%d)   ·   ande para parar" % [p.dados().nome, ceili((1.0 - _progresso_batida) * dur), p.batidas_restantes, int(p.dados().batidas)]
+	barra_mina_lbl.text = "Minerando %s%s… %d s   (%d/%d)   ·   ande para parar" % [p.dados().nome, " (Febre do Aço ×2)" if Eventos.ativo() == "aco" else "", ceili((1.0 - _progresso_batida) * dur), p.batidas_restantes, int(p.dados().batidas)]
 	if _progresso_batida >= 1.0:
 		_progresso_batida = 0.0
 		_aplicar_batida(p, minerando)
@@ -1851,7 +1866,7 @@ func _aplicar_batida(p: PedraMineracao, cel: Vector2i, visual := true) -> bool:
 	if r.is_empty():
 		minerando = Vector2i(-1, -1)
 		return false
-	r.aco = roundi(int(r.aco) * (Espiritos.mult(jogador, "aco") + Oficina.bonus_aco(jogador) + Cozinha.bonus(jogador, "aco")))
+	r.aco = roundi(int(r.aco) * Eventos.mult_aco(Espiritos.mult(jogador, "aco") + Oficina.bonus_aco(jogador) + Cozinha.bonus(jogador, "aco")))
 	var gl := Oficina.golpe_lendario(jogador)
 	if gl > 0 and (int(jogador.diario.batidas_mineracao) + 1) % gl == 0:
 		r.aco = int(r.aco) * 5
@@ -2234,7 +2249,7 @@ func _encontro(forcar_especie := "") -> void:
 		return
 	var area_lut := Campanha.area_de_lutadores(mapa.id, String(mapa.zona_em(pos).get("nome", "")))
 	var area := Rastreio.com_isca(jogador, mapa.id, String(mapa.zona_em(pos).get("nome", "")), mapa.especies_em(pos))
-	var id := Campanha.sortear_encontro(area, jogador.nivel, int(jogador.atributos.percepcao), rng, area_lut, Campanha.elemento_do_mapa(mapa.id)) \
+	var id := Eventos.sortear_encontro(area, jogador.nivel, int(jogador.atributos.percepcao), rng, area_lut, Campanha.elemento_do_mapa(mapa.id), area != mapa.especies_em(pos)) \
 		if forcar_especie == "" else forcar_especie
 	if forcar_especie == "" and int(jogador.diario.get("batalhas", 0)) > 0:
 		var da_festa := Festas.encontro(rng)  # na festa, às vezes é uma criatura da época que sai da grama
@@ -3527,7 +3542,10 @@ func abrir_trajes(msg := "", erro := false) -> void:
 	var refazer := func(m: String, e: bool):
 		_fechar_modal(raiz)
 		abrir_trajes(m, e)
-	var cats: Dictionary = {"basicos": "Básicos", "mago": "Trajes de mago", "armaduras": "Armaduras", "bichos": "Fantasias de bicho"}
+	var cats: Dictionary = {"basicos": "Básicos", "mago": "Trajes de mago", "armaduras": "Armaduras", "bichos": "Fantasias de bicho", "festa": "Festas e Torneio"}
+	for tid in Dados.trajes:  # categoria nova nunca fica escondida
+		if not cats.has(String(Dados.trajes[tid].categoria)):
+			cats[String(Dados.trajes[tid].categoria)] = String(Dados.trajes[tid].categoria).capitalize()
 	for cat in cats:
 		lista.add_child(Tema.label(cats[cat], 20, Tema.OURO, true))
 		var g := GridContainer.new()
@@ -4183,6 +4201,7 @@ func _desenhar_mundo() -> void:
 		lista.append(o)
 	lista.append({"y": (pos_vis.y + 1) * T - 0.5, "tipo": "@"})
 	lista.append_array(festa_ui.lista())
+	lista.append_array(semana_ui.lista())
 	for k in mapa.npcs:
 		var p: PackedStringArray = String(k).split(",")
 		var cel := Vector2i(int(p[0]), int(p[1]))
@@ -4213,6 +4232,8 @@ func _desenhar_mundo() -> void:
 				_desenhar_jogador(c)
 			"festa":
 				festa_ui.desenhar(c, o)
+			"semana":
+				semana_ui.desenhar(c, o)
 			"seguidor":
 				casa_ui.desenhar_seguidor(c, companheiro, _comp_vis, _comp_olha, pos_vis.distance_to(Vector2(pos)) > 0.02)
 			"comp_casa":
@@ -5153,8 +5174,8 @@ func _vigilia_encontro(mostrar: bool) -> bool:
 		return false
 	var zona := String(mapa.zona_em(pos).get("nome", ""))
 	var area := Rastreio.com_isca(jogador, mapa.id, zona, mapa.especies_em(pos))
-	var id := Campanha.sortear_encontro(area, jogador.nivel, int(jogador.atributos.percepcao), rng,
-		Campanha.area_de_lutadores(mapa.id, zona), Campanha.elemento_do_mapa(mapa.id))
+	var id := Eventos.sortear_encontro(area, jogador.nivel, int(jogador.atributos.percepcao), rng,
+		Campanha.area_de_lutadores(mapa.id, zona), Campanha.elemento_do_mapa(mapa.id), area != mapa.especies_em(pos))
 	if id == "" or not Dados.especies.has(id):
 		return true
 	var nivel := Campanha.nivel_encontro(maxi(3, _nivel_medio_time()), int(jogador.atributos.percepcao), rng)

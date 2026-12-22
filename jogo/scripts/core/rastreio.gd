@@ -82,8 +82,8 @@ static func zonas_da_especie(id: String, nivel: int, percepcao := 0) -> Array:
 				continue
 			var total := 0.0
 			for e in lista:
-				total += Campanha._peso(e, pesos, nivel)
-			var p := Campanha._peso(id, pesos, nivel)
+				total += Campanha._peso(e, pesos, nivel) * Eventos.peso(e)
+			var p := Campanha._peso(id, pesos, nivel) * Eventos.peso(id)
 			r.append({"mapa": mid, "reino": nome_reino(mid), "zona": String(z.nome),
 				"chance": resto * p / total if total > 0.0 else 0.0})
 	r.sort_custom(func(a, b): return float(a.chance) > float(b.chance))

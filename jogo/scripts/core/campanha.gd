@@ -50,6 +50,7 @@ static func sortear_especie(especies_area: Array, nivel_jogador: int, percepcao:
 		var p := _peso(id, pesos, nivel_jogador)
 		if pref_elemento != "" and pref_elemento in Dados.especies[id].elementos:
 			p *= pref
+		p *= Eventos.peso(id)  # tipo do dia: 3× mais comum
 		ps.append(p)
 		total += p
 	if total <= 0.0:

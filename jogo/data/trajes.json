@@ -143,6 +143,12 @@
    "categoria": "festa",
    "preco": -1,
    "origem": "Prêmio da Festa do Inverno Estrelado: 10 estrelas acesas na árvore."
+  },
+  "campeao_torneio": {
+   "nome": "Campeão do Torneio",
+   "categoria": "festa",
+   "preco": -1,
+   "origem": "Troca-se por 60 Medalhas do Torneio da Escola, na Semana dos Reinos [Q]."
   }
  }
 }

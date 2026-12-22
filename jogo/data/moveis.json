@@ -1111,6 +1111,39 @@
    "conjunto": "inverno",
    "festa": "inverno",
    "parede": true
+  },
+  "torneio_taca": {
+   "nome": "Taça do Torneio",
+   "sprite": "obj_int_torneio_taca",
+   "categoria": "decoracao",
+   "preco": 1500,
+   "w": 1,
+   "festa": "torneio"
+  },
+  "torneio_vitrine": {
+   "nome": "Vitrine de Medalhas",
+   "sprite": "obj_int_torneio_vitrine",
+   "categoria": "decoracao",
+   "preco": 1900,
+   "w": 2,
+   "festa": "torneio"
+  },
+  "torneio_estandarte": {
+   "nome": "Estandarte do Campeão",
+   "sprite": "obj_int_torneio_estandarte",
+   "categoria": "decoracao",
+   "preco": 900,
+   "w": 1,
+   "festa": "torneio",
+   "parede": true
+  },
+  "torneio_boneco": {
+   "nome": "Boneco de treino",
+   "sprite": "obj_int_torneio_boneco",
+   "categoria": "decoracao",
+   "preco": 1100,
+   "w": 1,
+   "festa": "torneio"
   }
  }
 }

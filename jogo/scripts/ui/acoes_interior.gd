@@ -315,6 +315,9 @@ func _duelo_aluno(tema: String, aluno: String) -> void:
 		var aco := Runas.aco(runa, int(rec.get("aco_negro", 20)))
 		m.jogador.inventario.aco_negro += aco
 		m._toast("Vitória contra %s! +%d Aço Negro" % [al.nome, aco], Tema.BOM)
+		var med := Eventos.vitoria_aluno(m.jogador, tema, aluno, float(Runas.info(runa).mult_aco))
+		if med > 0:
+			m._recompensa("medalha_torneio", "+%d Medalhas do Torneio" % med, "Você tem %d. Troque com o Pregoeiro ou na tecla [Q]." % Eventos.medalhas(m.jogador), Color("#ffcf4a"))
 	else:
 		m._toast("%s venceu desta vez." % al.nome, Tema.TEXTO_SUAVE)
 

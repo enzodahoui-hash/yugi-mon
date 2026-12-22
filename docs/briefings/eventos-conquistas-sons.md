@@ -33,6 +33,17 @@ Cada dia útil tem um **tipo do dia**: as criaturas desse tipo aparecem 3× mais
 +25% de essência. Ordem fixa e sorteada por semana, com semente da data, para ninguém precisar de internet. O HUD
 mostra o ícone do tipo do dia.
 
+**Feito em 22/12: Semana dos Reinos (1.2 e 1.3).** O que entrou e onde:
+- Dados em `jogo/data/semana.json`, regras em `core/eventos.gd`, mundo em `ui/semana_ui.gd`, tela em `ui/tela_semana.gd` [Q].
+  Save: `semana` (vazio nos saves antigos).
+- Segunda a quinta: 4 dos 9 tipos, em ordem que muda toda semana. O tipo do dia pesa 3x nos encontros, dá +25% de Essência e
+  às vezes (10%) traz um filhote desse tipo a um lugar onde ele não mora.
+- Sexta 18h a domingo 23h59, em rodízio de 6: Noites Cintilantes, Febre do Aço, Fendas em Fúria, Caçada Elemental, Festival
+  dos Totens e Torneio da Escola. No Aço, o evento soma à Bênção em vez de multiplicar (teto de 5x).
+- O Pregoeiro e o quadro de avisos ficam em cada praça: dão a carta da semana (uma por semana) e trocam Medalhas do Torneio.
+- Voltar o relógio não paga carta nem bônus duas vezes. Arte por `gerar_arte_semana.py`; `conferir_festa.py` confere os lugares.
+- Teste: `teste_semana`. Nos outros testes o calendário fica desligado, para o resultado não depender do dia em que rodam.
+
 ### 1.4 Festas sazonais (2 semanas cada, pelo calendário)
 
 | Festa (nome nosso) | Data | Destaques |

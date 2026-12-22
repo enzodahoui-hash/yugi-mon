@@ -62,6 +62,7 @@ var recompensas_nivel: Array = []
 ## montado: {comodo: true}, ...}) e o Místico companheiro ({uid, amizade: {uid: pontos}, diario: {uid: {...}}}).
 ## Ausentes = Cabana com o baú vazio (os móveis padrão entram na primeira visita).
 var casa: Dictionary = {}
+var semana: Dictionary = {}  # Eventos (scripts/core/eventos.gd): carta da semana, Medalhas do Torneio
 var festa: Dictionary = {}  # Festas (scripts/core/festas.gd): fichas, estrelas, missões, compras
 var oficios: Dictionary = {}  # Ofícios da casa (scripts/core/oficios.gd): níveis, despensa, sementes, pratos, canteiros
 var rotina: Dictionary = {}  # Rotina do Mago: presente do dia, sequência, desafios do dia (scripts/core/rotina.gd)
@@ -409,7 +410,7 @@ func to_dict() -> Dictionary:
 		"reinos_conquistados": reinos_conquistados, "missoes": missoes, "diario": diario, "mundo": mundo,
 		"aprendizes": aprendizes, "aprendizes_candidatos": aprendizes_candidatos, "emprestimo_espera": emprestimo_espera, "raid": raid,
 		"insignias": insignias, "aulas_feitas": aulas_feitas, "duelos_escola": duelos_escola, "liga": liga, "museu": museu,
-		"efeitos": efeitos, "selo_padrao": selo_padrao, "expedicao": expedicao, "recompensas_nivel": recompensas_nivel, "casa": casa, "rotina": rotina, "festa": festa, "oficios": oficios, "companheiro": companheiro,
+		"efeitos": efeitos, "selo_padrao": selo_padrao, "expedicao": expedicao, "recompensas_nivel": recompensas_nivel, "casa": casa, "rotina": rotina, "festa": festa, "semana": semana, "oficios": oficios, "companheiro": companheiro,
 	}
 
 
@@ -484,6 +485,7 @@ static func from_dict(d: Dictionary) -> Jogador:
 	j.casa = (d.get("casa", {}) as Dictionary).duplicate(true)
 	j.rotina = (d.get("rotina", {}) as Dictionary).duplicate(true)
 	j.festa = (d.get("festa", {}) as Dictionary).duplicate(true)
+	j.semana = (d.get("semana", {}) as Dictionary).duplicate(true)
 	j.oficios = (d.get("oficios", {}) as Dictionary).duplicate(true)
 	j.companheiro = (d.get("companheiro", {}) as Dictionary).duplicate(true)
 	for uid in d.get("emprestimo_espera", {}):

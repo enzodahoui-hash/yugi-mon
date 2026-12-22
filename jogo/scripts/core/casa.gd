@@ -376,7 +376,7 @@ static func comprar(j: Jogador, id: String) -> String:
 	if d.is_empty():
 		return "Móvel desconhecido."
 	if d.has("festa"):
-		return "Este móvel só se troca por Fichas, na festa dele."
+		return "Este móvel só se troca por Medalhas do Torneio, na Semana dos Reinos [Q]." if String(d.festa) == "torneio" else "Este móvel só se troca por Fichas, na festa dele."
 	if d.has("oficio") and not Oficios.aberto(j, String(d.oficio)):
 		return "Este móvel vem com a %s, no Mural da Oficina." % String(Oficios.info(String(d.oficio)).nome)
 	if not d.has("oficio") and not Oficina.movel_liberado(j, int(d.preco)):

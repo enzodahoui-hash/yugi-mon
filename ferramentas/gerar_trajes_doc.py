@@ -86,11 +86,14 @@ TRAJES = {
     "festa": ("Trajes de festa (prêmios)", "#8FD8FF", [
         ("inverno_estrelado", "Inverno Estrelado", -1, "casaco azul-noite com barra de pele branca, gorro de lã azul com "
          "uma estrela dourada no lugar do pompom, cachecol vermelho", "azul #324CAB, branco #FBFEFF, dourado #FFD24A"),
+        ("campeao_torneio", "Campeão do Torneio", -1, "armadura dourada polida com saiote e pano cor de vinho, elmo dourado aberto "
+         "no rosto, cinto de couro", "dourado #DC9F34, dourado claro #FFD35C, vinho #A42C4A"),
     ]),
 }
 
 # trajes que não se compram: de onde vêm (sem isto, preço -1 = recompensa de raid)
-ORIGEM = {"inverno_estrelado": "Prêmio da Festa do Inverno Estrelado: 10 estrelas acesas na árvore."}
+ORIGEM = {"inverno_estrelado": "Prêmio da Festa do Inverno Estrelado: 10 estrelas acesas na árvore.",
+          "campeao_torneio": "Troca-se por 60 Medalhas do Torneio da Escola, na Semana dos Reinos [Q]."}
 
 COMO_USAR = [
     "Use o ChatGPT (ou o Gemini) e ANEXE a folha de referência do protagonista adolescente do mesmo gênero, para manter o rosto e o cabelo.",

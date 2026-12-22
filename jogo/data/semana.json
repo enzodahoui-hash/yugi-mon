@@ -1,0 +1,28 @@
+{
+ "_comentario": "Semana temática (Fase O 1.2 e 1.3), lida por scripts/core/eventos.gd. De segunda a quinta há um tipo do dia; de sexta (inicio_h) a domingo 23h59, o evento da semana, em rodízio. Tudo sai da data do computador, sem internet, e nada disso é prêmio parado: são multiplicadores, então voltar a data não paga de novo. 'peso' do tipo do dia: quanto as criaturas dele pesam no sorteio; 'visitante': chance de um encontro trazer um filhote desse tipo num lugar onde ele não mora. 'pregoeiro': [x, y] dele em cada praça (o quadro de avisos fica na célula à direita), conferido por ferramentas/conferir_festa.py. 'teto_aco': a Febre do Aço dobra, mas o multiplicador total da batida não passa disso.",
+ "tipos": ["fogo", "agua", "floresta", "pedra", "vento", "neve", "pantano", "metal", "eletrico"],
+ "tipo_do_dia": {"peso": 3.0, "essencia": 0.25, "visitante": 0.1},
+ "inicio_h": 18,
+ "deslocamento": 3,
+ "rodizio": ["cintilantes", "aco", "fendas", "cacada", "totens", "torneio"],
+ "eventos": {
+  "cintilantes": {"nome": "Noites Cintilantes", "icone": "ev_cintilantes", "cor": "#ffd86a", "curto": "Cintilantes ×3", "texto": "A chance de achar uma criatura Cintilante fica 3 vezes maior, em qualquer reino.", "dica": "Ande muito na grama alta. A Vigília também conta.", "mult": 3.0},
+  "aco": {"nome": "Febre do Aço", "icone": "ev_aco", "cor": "#7fd4ff", "curto": "Aço Negro ×2 na mina", "texto": "Cada batida na mina rende o dobro de Aço Negro. Soma com pratos, Espíritos e a Bênção da Forja, até ×5.", "dica": "Deixe o mago minerando a noite toda com a Vigília.", "mult": 2.0, "teto_aco": 5.0},
+  "fendas": {"nome": "Fendas em Fúria", "icone": "ev_fendas", "cor": "#c58aff", "curto": "2× mais raids e +1 baú", "texto": "As fendas abrem na metade do tempo, cabem o dobro em cada reino e toda raid vencida dá um baú a mais.", "dica": "Fendas pedem mago de nível 30.", "baus": {"1": "tesouro_prata", "2": "tesouro_prata", "3": "tesouro_ouro", "4": "tesouro_runico", "5": "tesouro_cristal"}},
+  "cacada": {"nome": "Caçada Elemental", "icone": "ev_cacada", "cor": "#ff9a5a", "curto": "Só um tipo no mato", "texto": "Só criaturas de um tipo saem da grama alta, em todos os reinos, e capturá-las dá 50% mais Essência Mística.", "dica": "Bom fim de semana para juntar fragmentos de uma espécie.", "essencia": 0.5},
+  "totens": {"nome": "Festival dos Totens", "icone": "ev_totens", "cor": "#8ff0b0", "curto": "Totens em 1 min, frutas ×2", "texto": "Os Totens Rúnicos voltam a brilhar em 1 minuto e dão o dobro de frutas.", "dica": "Mais giros também são mais chances de ovo.", "recarga_s": 60, "mult_fruta": 2},
+  "torneio": {"nome": "Torneio da Escola", "icone": "ev_torneio", "cor": "#ff7a8a", "curto": "Duelos valem Medalhas", "texto": "Vencer os alunos no pátio das escolas dá Medalhas do Torneio, que o Pregoeiro troca por traje, móveis e baús.", "dica": "A 1ª vitória do dia contra cada aluno dá 2 medalhas a mais.", "por_vitoria": 2, "primeira_do_dia": 2}
+ },
+ "carta": {"itens": [["tesouro_prata", 1], ["selo_prata", 5], ["caja_gemeo", 2]]},
+ "loja": [
+  {"traje": "campeao_torneio", "preco": 60, "limite": 1},
+  {"movel": "torneio_taca", "preco": 24, "limite": 0},
+  {"movel": "torneio_vitrine", "preco": 30, "limite": 0},
+  {"movel": "torneio_estandarte", "preco": 14, "limite": 0},
+  {"movel": "torneio_boneco", "preco": 18, "limite": 0},
+  {"item": "tesouro_ouro", "preco": 12, "limite": 0},
+  {"item": "tesouro_runico", "preco": 26, "limite": 0},
+  {"item": "doce_universal", "preco": 6, "limite": 0}
+ ],
+ "pregoeiro": {"reino_inicial": [56, 45], "reino_fogo": [22, 51], "reino_agua": [31, 53], "reino_floresta": [43, 52], "reino_pedra": [23, 53], "reino_vento": [26, 53], "reino_neve": [31, 53], "reino_pantano": [27, 51]}
+}

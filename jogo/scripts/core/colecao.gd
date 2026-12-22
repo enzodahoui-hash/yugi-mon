@@ -115,7 +115,7 @@ static func girar_totem(j: Jogador, chave: String, rng: RandomNumberGenerator, a
 		return {"ok": false, "motivo": "Mochila cheia (%d/%d). Use ou descarte itens na Coleção." % [itens_na_mochila(j), limite_mochila()]}
 	if not j.mundo.has("totens"):
 		j.mundo["totens"] = {}
-	j.mundo.totens[chave] = agora + float(d.recarga_s)
+	j.mundo.totens[chave] = agora + Eventos.recarga_totem(float(d.recarga_s))
 	var itens := {}
 	var n := rng.randi_range(int(d.itens_por_giro[0]), int(d.itens_por_giro[1]))
 	var tabela: Array = (d.tabela as Array).filter(func(e): return j.nivel >= int(e.get("nivel_min", 0)))
@@ -136,6 +136,7 @@ static func girar_totem(j: Jogador, chave: String, rng: RandomNumberGenerator, a
 	if rng.randf() < 0.3:
 		itens["po_espiritual"] = int(itens.get("po_espiritual", 0)) + 1
 	for id in itens:
+		itens[id] = int(itens[id]) * Eventos.mult_do_totem(String(id))  # Festival dos Totens: frutas em dobro
 		j.inventario.adicionar(id, itens[id])
 	var t_esp := Espiritos.tentar_drop(j, float(Espiritos.cfg().chances.totem), "incomum", rng)
 	var t_rel := Reliquias.tentar_drop(j, float(Reliquias.cfg().chances.totem), rng, "cacador")
@@ -240,8 +241,11 @@ static func ao_capturar(j: Jogador, m: Mistico, primeira: bool, excelente := fal
 		xp += int(c.get("cintilante", 0))
 		partes.append("Cintilante")
 	var txt: Array = []
-	var ess := Talentos.ganhar_essencia(j, Talentos.essencia_captura(j, m, primeira))
-	txt.append("+%d Essência Mística" % ess)
+	var do_dia := Eventos.bonus_essencia(m.especie_id)
+	var ess := Talentos.ganhar_essencia(j, roundi(Talentos.essencia_captura(j, m, primeira) * (1.0 + do_dia)))
+	if do_dia > 0.0:
+		Eventos.estado(j).capturas_tipo = int(Eventos.estado(j).capturas_tipo) + 1
+	txt.append("+%d Essência Mística%s" % [ess, "" if do_dia <= 0.0 else " (%s: +%d%%)" % ["Caçada Elemental" if Eventos.ativo() == "cacada" else "tipo do dia", roundi(do_dia * 100)]])
 	var subiu := dar_xp_mago(j, xp)
 	txt.append("+%d XP de mago pela captura%s" % [xp * mult_xp(j), (" (" + ", ".join(partes) + ")") if not partes.is_empty() else ""])
 	if subiu > 0:

@@ -303,7 +303,7 @@ func sortear_individuo(rng: RandomNumberGenerator, percepcao := 0, pode_cintilar
 		var lo := int(cfg.get("talentoso_iv_min", 12))
 		iv = {"hp": rng.randi_range(lo, 15), "atk": rng.randi_range(lo, 15), "def": rng.randi_range(lo, 15)}
 		recalcular(false)
-	if pode_cintilar and rng.randf() < Mistico.chance_cintilante(percepcao) * mult_cintilante:
+	if pode_cintilar and rng.randf() < Mistico.chance_cintilante(percepcao) * mult_cintilante * Eventos.mult_cintilante():
 		virar_cintilante(rng)
 
 
