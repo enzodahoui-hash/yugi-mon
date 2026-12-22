@@ -38,6 +38,18 @@ func _montar() -> void:
 	fundo.color = Tema.FUNDO
 	fundo.size = Vector2(1280, 720)
 	add_child(fundo)
+	if ResourceLoader.exists("res://arte/reinos/arvore_fundo.png"):
+		var f := TextureRect.new()
+		f.texture = load("res://arte/reinos/arvore_fundo.png")
+		f.size = Vector2(1280, 720)
+		f.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		f.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		f.modulate = Color(0.5, 0.48, 0.62)  # escuro o bastante para ler os talentos por cima
+		add_child(f)
+		var topo := ColorRect.new()
+		topo.color = Color(Tema.FUNDO, 0.72)
+		topo.size = Vector2(1280, 108)
+		add_child(topo)
 	var cab := Tema.label("Árvore Arcana", 30, Tema.OURO, true)
 	cab.position = Vector2(24, 12)
 	add_child(cab)
@@ -73,6 +85,14 @@ func _montar() -> void:
 ## Ramo comum: 3 camadas de 4 talentos, cada uma com o seu marco em cima.
 func _montar_ramo() -> void:
 	var ids := Talentos.nos_do_ramo(ramo)
+	for c in [1, 2, 3]:  # os galhos ficam atrás dos botões
+		var base: float = 604.0 - 184.0 * (c - 1)
+		var marco: String = "%s_m%d" % [ramo, c]
+		var da_camada: Array = ids.filter(func(i): return int(Talentos.no(i).camada) == c and not Talentos.no(i).get("marco", false))
+		for k in da_camada.size():
+			_galho(Vector2(132 + k * 200, base + 4), Vector2(432, base - 24), Talentos.tem(jogador, da_camada[k]))
+			if c < 3:
+				_galho(Vector2(432, base - 88), Vector2(132 + k * 200, base - 118), Talentos.tem(jogador, marco))
 	var y := 604.0
 	for c in [1, 2, 3]:
 		var nos: Array = ids.filter(func(i): return int(Talentos.no(i).camada) == c and not Talentos.no(i).get("marco", false))
@@ -94,6 +114,24 @@ func _montar_elemental() -> void:
 		y -= 116
 		_botao_no("elemental_m%d" % c, Vector2(240, y), Vector2(384, 52))
 		y -= 64
+
+
+## Galho curvo entre um talento e o marco: aceso quando a seiva já passou por ali.
+func _galho(de: Vector2, ate: Vector2, aceso: bool) -> void:
+	var meio := (de.y + ate.y) / 2.0
+	var pontos := PackedVector2Array()
+	for i in 13:
+		pontos.append(de.bezier_interpolate(Vector2(de.x, meio), Vector2(ate.x, meio), ate, i / 12.0))
+	for camada in ([[12.0, Color(Tema.OURO, 0.22)], [4.0, Tema.OURO]] if aceso else [[4.0, Color(0.62, 0.55, 0.78, 0.55)]]):
+		var l := Line2D.new()
+		l.points = pontos
+		l.width = float(camada[0])
+		l.default_color = camada[1]
+		l.joint_mode = Line2D.LINE_JOINT_ROUND
+		l.begin_cap_mode = Line2D.LINE_CAP_ROUND
+		l.end_cap_mode = Line2D.LINE_CAP_ROUND
+		l.antialiased = true
+		add_child(l)
 
 
 func _estado(id: String) -> String:
@@ -125,7 +163,7 @@ func _botao_no(id: String, pos: Vector2, tam: Vector2) -> void:
 		"falta":
 			cor = Color("#2a2450")
 		_:
-			cor = Color(Tema.PAINEL, 0.55)
+			cor = Color(Tema.PAINEL, 0.86)
 	if marco and est != "tem":
 		borda = Tema.OURO if est == "pode" else Color(Tema.OURO, 0.45)
 	var b := Button.new()
