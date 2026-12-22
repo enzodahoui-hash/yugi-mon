@@ -77,8 +77,10 @@ func executar(ac: Dictionary, c: Vector2i) -> void:
 			m.abrir_mochila()
 		"creche":
 			m._dialogo(["{sorrindo}Cuidadora: \"Aqui os Místicos brincam, comem e dormem quentinhos.\"",
-				"{sorrindo}Cuidadora: \"Deixar um casal para chocar ovos? Ainda estamos arrumando as chocadeiras.\"",
-				"(Creche e ovos: em breve.)"])
+				"{sorrindo}Cuidadora: \"Trouxe ovos dos totens? Deixe-os numa Incubadora Rúnica e saia para andar: é o balanço do passo que acorda quem está lá dentro.\"",
+				"{sorrindo}Cuidadora: \"As azuis, vermelhas e amarelas são mais quentes. Venha ver os seus!\""])
+			m.bloqueado = false
+			m.abrir_ovos()
 		"museu":
 			_museu(String(ac.get("parte", "lendarias")))
 		"observatorio":

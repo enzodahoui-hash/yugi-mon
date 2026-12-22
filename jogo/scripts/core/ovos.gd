@@ -1,9 +1,13 @@
 class_name Ovos
-## Ovos dos totens: o totem às vezes dá um ovo; todos os ovos guardados chocam juntos, sozinhos,
-## conforme a distância que o mago anda (casas do mapa). Ao chocar: criatura nova (IV mínimo bom)
-## e bastante fragmento da linha dela. Fica no save em `jogador.mundo.ovos` (lista; padrão vazia).
+## Ovos e Incubadoras Rúnicas (data/ovos.json). O totem às vezes dá um ovo, e ele só choca dentro de uma
+## incubadora, conforme a distância que o mago anda (na Vigília não conta). O mago tem 2 incubadoras fixas,
+## que se enchem sozinhas com o ovo mais antigo; as outras chocam um ovo cada, compradas com Aço Negro ou
+## ganhas em baús, e as coloridas cortam os passos (azul 20%, vermelha 40%, amarela 60%).
+## Ao chocar: criatura nova (IV mínimo bom) e bastante fragmento da linha dela.
+## Save: jogador.mundo.ovos = [{r, falta, total, inc}]; sem "inc" o ovo está guardado (saves antigos também).
 
-const ORDEM := ["comum", "incomum", "rara", "epica"]
+const ORDEM := ["comum", "incomum", "rara", "epica", "cintilante", "lendaria"]  # o cintilante só vem de prêmio (peso 0)
+const INCUBADORAS := ["normal", "azul", "vermelha", "amarela"]  # as que se compram e gastam
 static var _cfg := {}
 
 
@@ -36,17 +40,19 @@ static func sortear_raridade(rng: RandomNumberGenerator) -> String:
 	var x := rng.randf() * total
 	for r in ORDEM:
 		x -= float(info(r).get("peso", 0))
-		if x <= 0.0:
+		if x < 0.0:
 			return r
 	return "comum"
 
 
-## Põe um ovo na chocadeira. Retorna a raridade, ou "" se está cheia.
-static func adicionar(j: Jogador, raridade: String) -> String:
-	if cheio(j) or info(raridade).is_empty():
+## Guarda um ovo (e já põe numa incubadora fixa livre). Retorna a raridade, ou "" se não cabe mais
+## (prêmios entram mesmo assim).
+static func adicionar(j: Jogador, raridade: String, premio := false) -> String:
+	if (cheio(j) and not premio) or info(raridade).is_empty():
 		return ""
 	var d := float(info(raridade).distancia)
 	lista(j).append({"r": raridade, "falta": d, "total": d})
+	preencher(j)
 	return raridade
 
 
@@ -57,8 +63,101 @@ static func tentar_do_totem(j: Jogador, rng: RandomNumberGenerator) -> String:
 	return adicionar(j, sortear_raridade(rng))
 
 
-## Espécies que podem sair de um ovo: da raridade do ovo, de preferência início de linha (ninguém
-## evolui para ela), sem lendárias e só com arte pronta.
+# ---------------------------------------------------------------- incubadoras
+
+static func incubadora(tipo: String) -> Dictionary:
+	return cfg().get("incubadoras", {}).get(tipo, {})
+
+
+static func item(tipo: String) -> String:
+	return "incubadora_" + tipo
+
+
+static func em(o: Dictionary) -> String:
+	return String(o.get("inc", ""))
+
+
+static func chocando(j: Jogador) -> Array:
+	return lista(j).filter(func(o): return em(o) != "")
+
+
+static func guardados(j: Jogador) -> Array:
+	return lista(j).filter(func(o): return em(o) == "")
+
+
+static func fixas_livres(j: Jogador) -> int:
+	return maxi(0, int(cfg().get("fixas", 2)) - lista(j).filter(func(o): return em(o) == "fixa").size())
+
+
+## Põe os ovos mais antigos nas incubadoras fixas livres (são do mago, não custam nada).
+static func preencher(j: Jogador) -> void:
+	var livres := fixas_livres(j)
+	if livres == 0:
+		return
+	for o in lista(j):
+		if em(o) == "":
+			o["inc"] = "fixa"
+			livres -= 1
+			if livres == 0:
+				return
+
+
+## Quantos passos faltam de verdade, com o corte da incubadora e o bônus do pet de casa.
+## `tipo` responde "e se eu puser naquela?".
+static func passos(j: Jogador, o: Dictionary, tipo := "") -> int:
+	var t := tipo if tipo != "" else em(o)
+	return ceili(float(o.falta) * (1.0 - float(incubadora(t).get("reduz", 0.0))) / Lar.mult(j, "ovos") - 0.001)
+
+
+## O ovo da incubadora fixa que sai se outro precisar do lugar: o que andou menos até agora.
+static func fixo_a_trocar(j: Jogador) -> Dictionary:
+	var pior := {}
+	for o in lista(j):
+		if em(o) == "fixa" and (pior.is_empty() or 1.0 - float(o.falta) / float(o.total) < 1.0 - float(pior.falta) / float(pior.total)):
+			pior = o
+	return pior
+
+
+## Põe um ovo numa incubadora. Retorna "" ou o motivo de não dar. O que já andou continua valendo.
+## Na fixa, sem lugar livre, troca com o ovo que andou menos. Numa comprada, gasta uma da mochila.
+static func por(j: Jogador, o: Dictionary, tipo: String) -> String:
+	var atual := em(o)
+	if incubadora(tipo).is_empty():
+		return "Incubadora desconhecida."
+	if tipo == "fixa":
+		if atual != "":
+			return "Este ovo já está chocando."
+		if fixas_livres(j) == 0:
+			var sai := fixo_a_trocar(j)
+			if not sai.is_empty():
+				sai.erase("inc")
+		o["inc"] = "fixa"
+		return ""
+	if atual != "" and atual != "fixa":
+		return "Este ovo já está numa incubadora comprada."
+	if atual == "fixa" and float(incubadora(tipo).reduz) <= 0.0 and guardados(j).is_empty():
+		return "Não há outro ovo esperando: guarde esta para depois."
+	if not j.inventario.remover(item(tipo)):
+		return "Você não tem essa incubadora."
+	o["inc"] = tipo
+	preencher(j)  # se saiu da fixa, o próximo da fila entra
+	return ""
+
+
+static func comprar(j: Jogador, tipo: String) -> String:
+	var preco := int(incubadora(tipo).get("preco", 0))
+	if preco <= 0:
+		return "Esta não está à venda."
+	if j.inventario.aco_negro < preco:
+		return "Faltam %s de Aço Negro." % Rotina.milhar(preco - j.inventario.aco_negro)
+	j.inventario.aco_negro -= preco
+	j.inventario.adicionar(item(tipo), 1)
+	return ""
+
+
+# ---------------------------------------------------------------- o que sai
+
+## Espécies de uma raridade: de preferência início de linha (ninguém evolui para ela) e só com arte pronta.
 static func especies_possiveis(raridade: String) -> Array:
 	Dados.garantir()
 	var alvos := {}
@@ -83,42 +182,62 @@ static func especies_possiveis(raridade: String) -> Array:
 	return r
 
 
-## O mago andou `casas`: desconta de todos os ovos. Devolve os ovos que chocaram:
-## [{raridade, mistico, fragmentos}]. Os chocados já vão para o estábulo.
+## Chance de cada raridade de criatura num ovo: {"epica": 0.65, "lendaria": 0.35}.
+static func chances(raridade: String) -> Dictionary:
+	return info(raridade).get("de", {raridade: 1.0})
+
+
+## O mago andou `casas`: desconta dos ovos que estão em incubadoras. Devolve os que chocaram:
+## [{raridade, mistico, fragmentos, nova}]. Os chocados já vão para o estábulo.
 static func andar(j: Jogador, casas: float, rng: RandomNumberGenerator) -> Array:
 	var ovos := lista(j)
 	if ovos.is_empty():
 		return []
+	preencher(j)
 	var chocados: Array = []
 	for o in ovos:
-		o.falta = maxf(0.0, float(o.falta) - casas)
+		if em(o) != "":
+			o.falta = maxf(0.0, float(o.falta) - casas / (1.0 - float(incubadora(em(o)).get("reduz", 0.0))))
 	for i in range(ovos.size() - 1, -1, -1):
-		if float(ovos[i].falta) <= 0.0:
+		if float(ovos[i].falta) <= 0.001:
 			var r := String(ovos[i].r)
 			ovos.remove_at(i)
 			var res := chocar(j, r, rng)
 			if not res.is_empty():
 				chocados.append(res)
+	if not chocados.is_empty():
+		preencher(j)
 	return chocados
 
 
 static func chocar(j: Jogador, raridade: String, rng: RandomNumberGenerator) -> Dictionary:
-	var possiveis := especies_possiveis(raridade)
+	var inf := info(raridade)
+	var sai := raridade
+	var x := rng.randf()
+	for r in chances(raridade):
+		x -= float(chances(raridade)[r])
+		if x < 0.0:
+			sai = String(r)
+			break
+	var possiveis := especies_possiveis(sai)
 	if possiveis.is_empty():
 		possiveis = especies_possiveis("comum")
 	if possiveis.is_empty():
 		return {}
 	var id: String = possiveis[rng.randi_range(0, possiveis.size() - 1)]
-	var lo := int(cfg().get("iv_min", 8))
+	var lo := int(inf.get("iv_min", cfg().get("iv_min", 8)))
 	var iv := {"hp": rng.randi_range(lo, 15), "atk": rng.randi_range(lo, 15), "def": rng.randi_range(lo, 15)}
 	var nv := clampi(j.nivel, 3, 50)
 	var m := Mistico.criar(id, nv, rng, iv)
 	m.sortear_golpes(rng)
 	m.sortear_sexo(rng)
-	if rng.randf() < Mistico.chance_cintilante(int(j.atributos.get("percepcao", 0))) * 2.0:
+	if bool(inf.get("cintilante", false)) or rng.randf() < Mistico.chance_cintilante(int(j.atributos.get("percepcao", 0))) * 2.0:
 		m.virar_cintilante(rng)
+	var nova := ArteCriatura.estado_especie(j, id) != "capturada"
 	j.adicionar_mistico(m, "Ovo")
 	var frag := int(info(raridade).get("fragmentos", 20))
 	j.inventario.adicionar(Progressao.chave_fragmento(id), frag)
 	j.diario["ovos_chocados"] = int(j.diario.get("ovos_chocados", 0)) + 1
-	return {"raridade": raridade, "mistico": m, "fragmentos": frag + 3}
+	if raridade == "lendaria":
+		j.diario["ovos_lendarios"] = int(j.diario.get("ovos_lendarios", 0)) + 1
+	return {"raridade": raridade, "mistico": m, "fragmentos": frag + 3, "nova": nova}

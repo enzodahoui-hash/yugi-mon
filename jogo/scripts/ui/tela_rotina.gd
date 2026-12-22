@@ -1,19 +1,19 @@
 class_name TelaRotina
 extends Control
-## Rotina do Mago: o calendário do Presente do Dia (7 casas, a sétima é o baú), a sequência de dias,
-## os 3 Desafios do Dia com barra de progresso e o Baú do Dia, e a Primeira Vitória do Dia.
-## Ao resgatar o presente, uma festa no centro da tela mostra o que veio.
+## Rotina do Mago: o calendário de 7 dias com um Baú do Tesouro por dia (o sétimo é o do Grimório, com mais
+## baús junto), a trilha dos 28 presentes, os 3 Desafios do Dia, o Baú do Dia e a Primeira Vitória do Dia.
+## Resgatar já abre os baús (AberturaTesouro). Os baús ganhos jogando esperam no botão "Abrir baús".
 
 signal mudou
 
 var jogador: Jogador
 var t_agora := -1  # testes fixam a hora; -1 = relógio do computador
 var btn_resgatar: Button  # testes
+var btn_abrir: Button  # testes
+var abertura: AberturaTesouro  # testes
 var _tempo := 0.0
-var _cartao_hoje: Control
-var _festa: Control
-var _festa_t := -1.0
-var _festa_dados := {}
+var _vivos: Array = []  # desenhos que mudam a cada quadro (brilhos dos cartões)
+var _rng := RandomNumberGenerator.new()
 var _lbl_relogio: Label
 var _ceu: Control
 
@@ -30,18 +30,13 @@ func _ready() -> void:
 
 func _process(dt: float) -> void:
 	_tempo += dt
-	if is_instance_valid(_cartao_hoje):
-		_cartao_hoje.queue_redraw()
+	for v in _vivos:
+		if is_instance_valid(v):
+			v.queue_redraw()
 	if is_instance_valid(_ceu):
 		_ceu.queue_redraw()
 	if is_instance_valid(_lbl_relogio) and int(_tempo * 2) % 2 == 0:
 		_lbl_relogio.text = "Novos desafios e presente em %s" % _relogio(Rotina.falta_para_amanha(agora()))
-	if _festa_t >= 0.0:
-		_festa_t += dt
-		if is_instance_valid(_festa):
-			_festa.queue_redraw()
-		if _festa_t > 3.4:
-			_fechar_festa()
 
 
 static func _relogio(s: int) -> String:
@@ -55,6 +50,9 @@ func _montar() -> void:
 		if not c.has_meta("fechar_modal"):  # o "Fechar [Esc]" do mundo fica
 			c.queue_free()
 	call_deferred("_fechar_na_frente")
+	_vivos = []
+	btn_resgatar = null
+	btn_abrir = null
 	var fundo := ColorRect.new()
 	fundo.color = Tema.FUNDO
 	fundo.size = Vector2(1280, 720)
@@ -73,6 +71,7 @@ func _montar() -> void:
 	_ceu = ceu
 	_montar_topo()
 	_montar_calendario()
+	_montar_trilha()
 	_montar_desafios()
 	_montar_vitoria()
 
@@ -87,19 +86,34 @@ func _fechar_na_frente() -> void:
 
 func _montar_topo() -> void:
 	var h := HBoxContainer.new()
-	h.position = Vector2(40, 22)
+	h.position = Vector2(40, 14)
 	h.add_theme_constant_override("separation", 14)
 	add_child(h)
-	h.add_child(Tema.icone_item("calendario_rotina", 60))
+	h.add_child(Tema.icone_item("calendario_rotina", 56))
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 0)
 	h.add_child(v)
 	v.add_child(Tema.label("Rotina do Mago", 34, Tema.OURO, true))
-	v.add_child(Tema.label("Volte todo dia: o presente cresce com a sequência e os desafios mudam à meia-noite.", 15, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.label("Um baú por dia, cada vez maior. No Dia 7, três de uma vez.", 15, Tema.TEXTO_SUAVE))
+	# baús guardados (dos desafios, da sequência de vitórias, das conquistas...)
+	var n := Tesouros.total(jogador)
+	btn_abrir = Tema.botao("Abrir baús  ×%d" % n if n > 0 else "Nenhum baú guardado", abrir_guardados, n > 0)
+	btn_abrir.disabled = n == 0
+	btn_abrir.position = Vector2(620, 26)
+	btn_abrir.custom_minimum_size = Vector2(290, 52)
+	add_child(btn_abrir)
+	if n > 0:
+		var lista := Tesouros.guardados(jogador)
+		for i in lista.size():
+			var ic := Tema.icone_item(String(lista[i][0]), 34)
+			ic.position = Vector2(6 + i * 13, 9) if lista.size() > 3 else Vector2(8 + i * 24, 9)
+			ic.size = Vector2(34, 34)
+			btn_abrir.add_child(ic)
+		btn_abrir.alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	# sequência à direita
 	var seq := Rotina.sequencia(jogador, agora())
 	var p := PanelContainer.new()
-	p.position = Vector2(930, 20)
+	p.position = Vector2(930, 14)
 	p.custom_minimum_size = Vector2(310, 0)
 	p.add_theme_stylebox_override("panel", Tema.caixa(Color("#2a1630", 0.95), 14, Color("#ff9a3c"), 2, 8))
 	add_child(p)
@@ -117,15 +131,12 @@ func _montar_topo() -> void:
 	vs.add_child(Tema.label("Recorde %d  ·  1 dia de folga não quebra" % int(Rotina.estado(jogador).recorde), 12, Tema.TEXTO_SUAVE))
 	var sem := Rotina.semanas(jogador, agora())
 	if sem > 0:
-		vs.add_child(Tema.label("Semana %d: +%d%% nos presentes" % [sem + 1, roundi((Rotina.mult_semana(jogador, agora()) - 1.0) * 100)], 12, Tema.BOM))
+		vs.add_child(Tema.label("Semana %d: +%d%% de Aço em todo baú" % [sem + 1, roundi((Rotina.mult_semana(jogador, agora()) - 1.0) * 100)], 12, Tema.BOM))
 
 
 # ---------------------------------------------------------------- calendário
 
 func _montar_calendario() -> void:
-	var t := Tema.label("Presente do Dia", 22, Tema.TEXTO, true)
-	t.position = Vector2(40, 104)
-	add_child(t)
 	var hoje := Rotina.casa_hoje(jogador, agora())
 	var pode := Rotina.presente_disponivel(jogador, agora())
 	for i in 7:
@@ -137,267 +148,343 @@ func _montar_calendario() -> void:
 		elif i == hoje + 1 and not pode:
 			estado = "amanha"
 		var c := _cartao(i, estado)
-		c.position = Vector2(40 + i * 172, 140)
+		c.position = Vector2(40 + i * 148, 98)
 		add_child(c)
+
+
+## O Baú do Tesouro mais valioso de uma lista de prêmios.
+static func _melhor_bau(itens: Array) -> String:
+	var melhor := ""
+	for it in itens:
+		if Tesouros.eh(String(it[0])) and Tesouros.ORDEM.find(String(it[0])) > Tesouros.ORDEM.find(melhor):
+			melhor = String(it[0])
+	return melhor
 
 
 func _cartao(i: int, estado: String) -> Control:
 	var grande := bool(Rotina.cfg().presente[i].get("grande", false))
-	var raiz := Control.new()
-	raiz.size = Vector2(160, 196)
-	var cor_borda := Tema.BORDA
-	var cor_fundo := Tema.PAINEL
-	if estado == "hoje":
-		cor_borda = Tema.OURO
-		cor_fundo = Color("#3a2c12")
-	elif estado == "pego":
-		cor_fundo = Color("#18142c")
-	elif grande:
-		cor_borda = Color("#b58cff")
-		cor_fundo = Color("#2a1f4a")
-	if estado == "hoje":
-		_cartao_hoje = raiz
-		raiz.draw.connect(func():  # brilho pulsando em volta do cartão de hoje
-			var a := 0.35 + 0.25 * sin(_tempo * 4.0)
-			for k in 4:
-				raiz.draw_rect(Rect2(Vector2(-4 - k * 3, -4 - k * 3), raiz.size + Vector2(8 + k * 6, 8 + k * 6)), Color(Tema.OURO, a * (0.5 - k * 0.11)), false, 3.0))
-	var p := PanelContainer.new()
-	p.size = raiz.size
-	p.add_theme_stylebox_override("panel", Tema.caixa(cor_fundo, 14, cor_borda, 3 if estado == "hoje" or grande else 2, 8))
-	raiz.add_child(p)
-	var v := VBoxContainer.new()
-	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_theme_constant_override("separation", 4)
-	p.add_child(v)
-	var dia := Tema.label("DIA %d" % (i + 1), 15, Tema.OURO if estado == "hoje" else Tema.TEXTO_SUAVE, true)
-	dia.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(dia)
 	var itens := Rotina.itens_da_casa(jogador, i, agora())
-	var hi := HBoxContainer.new()
-	hi.alignment = BoxContainer.ALIGNMENT_CENTER
-	hi.add_theme_constant_override("separation", 2)
+	var melhor := _melhor_bau(itens)
+	var cor := Color(String(Tesouros.info(melhor).get("cor", "#b58cff")))
+	var raiz := Control.new()
+	raiz.size = Vector2(312 if grande else 140, 232)
+	var p := Panel.new()
+	p.size = raiz.size
+	p.add_theme_stylebox_override("panel", Tema.caixa(Color("#15112a").lerp(cor, 0.05 if estado == "pego" else 0.16), 14,
+		Tema.OURO if estado == "hoje" else (Color(cor, 0.35) if estado == "pego" else cor), 4 if estado == "hoje" else 2, 0))
+	raiz.add_child(p)
+	var meio := Vector2(raiz.size.x * 0.5, (86 if estado == "hoje" else 92) if grande else 84)
+	if estado != "pego":  # raios e faíscas atrás do baú: mais fortes no de hoje e no Dia 7
+		var luz := Control.new()
+		luz.size = raiz.size
+		luz.clip_contents = true
+		luz.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var forca := 1.0 if estado == "hoje" or grande else 0.45
+		luz.draw.connect(func():
+			for k in 10:
+				var a := _tempo * 0.35 * forca + TAU * k / 10.0
+				luz.draw_colored_polygon(PackedVector2Array([meio, meio + Vector2.from_angle(a - 0.12) * 240, meio + Vector2.from_angle(a + 0.12) * 240]), Color(cor, 0.09 * forca))
+			for k in 4:
+				luz.draw_circle(meio, (54.0 + (16.0 if grande else 0.0)) * (1.0 - k * 0.2) * (1.0 + 0.06 * sin(_tempo * 3.0)), Color(cor, 0.09 * forca))
+			var rr := RandomNumberGenerator.new()
+			rr.seed = i + 11
+			for k in (22 if grande else 9):  # faíscas que sobem
+				var vel := 0.25 + rr.randf() * 0.4
+				var fase := fposmod(_tempo * vel + rr.randf(), 1.0)
+				luz.draw_circle(Vector2(raiz.size.x * rr.randf(), 172 - 160 * fase), 1.2 + rr.randf() * 1.8, Color(cor.lerp(Color.WHITE, 0.5), sin(fase * PI) * 0.9 * forca)))
+		raiz.add_child(luz)
+		_vivos.append(luz)
+	if estado == "hoje":
+		var halo := Control.new()
+		halo.size = raiz.size
+		halo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		halo.draw.connect(func():
+			var a := 0.4 + 0.3 * sin(_tempo * 4.0)
+			for k in 4:
+				halo.draw_rect(Rect2(Vector2(-3 - k * 3, -3 - k * 3), raiz.size + Vector2(6 + k * 6, 6 + k * 6)), Color(Tema.OURO, a * (0.6 - k * 0.14)), false, 3.0))
+		raiz.add_child(halo)
+		_vivos.append(halo)
+	var dia := _linha("DIA %d" % (i + 1) if not grande else "DIA 7  ·  MEGA BAÚ", 15 if not grande else 18, Tema.OURO if estado == "hoje" or grande else Tema.TEXTO, 6, raiz)
+	# os baús: o melhor no centro e na frente, os outros dos lados
+	var baus: Array = []
+	var outros: Array = []
 	for it in itens:
-		hi.add_child(Tema.icone_item(Rotina.icone_item(String(it[0])), 64 if itens.size() == 1 else 46))
-	v.add_child(hi)
-	var txt := Tema.label(Rotina.texto_itens(itens), 12, Tema.TEXTO)
-	txt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	txt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	txt.custom_minimum_size = Vector2(136, 34)
-	v.add_child(txt)
+		if Tesouros.eh(String(it[0])):
+			baus.append(String(it[0]))
+		else:
+			outros.append(it)
+	var lado := [84, 88, 94, 98, 102, 104, 150][i] as int
+	var lugares := [Vector2.ZERO, Vector2(-96, 14), Vector2(96, 14)] if grande else [Vector2.ZERO, Vector2(38, 24)]
+	for k in range(baus.size() - 1, -1, -1):
+		var l := lado if k == 0 else roundi(lado * (0.62 if grande else 0.52))
+		var ic := Tema.icone_item(String(baus[k]), l)
+		ic.size = Vector2(l, l)
+		ic.position = meio + lugares[mini(k, lugares.size() - 1)] - ic.size * 0.5
+		if baus.size() > 1 and not grande and k == 0:
+			ic.position.x -= 8
+		if estado == "pego":
+			ic.modulate = Color(0.45, 0.45, 0.55, 0.7)
+		raiz.add_child(ic)
+	for k in outros.size():
+		var ic := Tema.icone_item(Rotina.icone_item(String(outros[k][0])), 40 if grande else 34)
+		var ls := 40.0 if grande else 34.0
+		ic.size = Vector2(ls, ls)
+		ic.position = Vector2(raiz.size.x - ls - 8 - k * (ls + 2), (116 if estado == "hoje" else 128) if grande else 26)
+		if estado == "pego":
+			ic.modulate = Color(0.45, 0.45, 0.55, 0.7)
+		raiz.add_child(ic)
+	# o Aço garantido em destaque
+	var fraco := estado == "pego"
+	_linha("+%s Aço" % Rotina.milhar(Tesouros.aco_minimo(jogador, itens, agora())), 26 if grande else 18, Color("#6d8a96") if fraco else Color("#a8ecff"), (150 if estado == "hoje" else 162) if grande else 136, raiz)
+	if not grande:
+		var n := 0
+		for b in baus:
+			n += int(Tesouros.info(b).premios)
+		_linha("ou mais, e %d prêmio%s" % [n, "" if n == 1 else "s"], 11, Tema.TEXTO_SUAVE, 159, raiz)
 	match estado:
 		"hoje":
-			btn_resgatar = Tema.botao("Resgatar!", _resgatar, true)
-			btn_resgatar.custom_minimum_size = Vector2(0, 34)
-			v.add_child(btn_resgatar)
+			btn_resgatar = Tema.botao("ABRIR!", _resgatar, true)
+			btn_resgatar.size = Vector2(raiz.size.x - 20, 42)
+			btn_resgatar.custom_minimum_size = btn_resgatar.size
+			btn_resgatar.position = Vector2(10, 183)
+			raiz.add_child(btn_resgatar)
 		"pego":
-			var ok := Tema.label("✓  Pego", 15, Tema.BOM, true)
-			ok.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			v.add_child(ok)
-			hi.modulate = Color(1, 1, 1, 0.45)
-			txt.modulate = Color(1, 1, 1, 0.5)
+			_linha("✓  Pego", 16, Tema.BOM, 190, raiz)
 		"amanha":
-			var am := Tema.label("Amanhã", 14, Tema.OURO)
-			am.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			v.add_child(am)
+			_linha("Amanhã!", 16, Tema.OURO, 190, raiz)
 		_:
-			var fu := Tema.label("Baú!" if grande else " ", 14, Color("#d7c2ff"), true)
-			fu.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			v.add_child(fu)
+			_linha("3 baús, 1 Ovo Épico e sorte de lendário" if grande else String(Tesouros.info(melhor).get("nome", "")), 13, cor.lightened(0.35), 194, raiz)
+	dia.move_to_front()
 	return raiz
+
+
+func _linha(s: String, tam: int, c: Color, y: float, pai: Control) -> Label:
+	var l := Tema.label(s, tam, c, true)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.position = Vector2(2, y)
+	l.size = Vector2(pai.size.x - 4, tam + 8)
+	l.set_deferred("size", l.custom_minimum_size + Vector2(pai.size.x - 4, tam + 8))  # letra menor só reduz o mínimo no quadro seguinte
+	l.add_theme_constant_override("outline_size", 5)
+	l.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.12))
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pai.add_child(l)
+	return l
 
 
 func _resgatar() -> void:
 	var r := Rotina.resgatar_presente(jogador, agora())
 	if r.is_empty():
 		return
-	mudou.emit()
-	_festa_dados = r
-	_montar()
-	_abrir_festa()
-	Som.jingle("conquista_jingle")
+	var tit := "Presente do Dia %d  ·  sequência de %d dia%s" % [int(r.casa) + 1, int(r.sequencia), "" if int(r.sequencia) == 1 else "s"]
+	if bool(r.recorde) and int(r.sequencia) > 1:
+		tit += "  ·  novo recorde!"
+	var itens: Array = r.itens.duplicate()
+	if not (r.trilha as Dictionary).is_empty():
+		tit += "  ·  trilha: presente %d!" % int(r.trilha.dia)
+		itens.append_array(r.trilha.itens)
+	_abrir(itens, tit)
 
 
-# ---------------------------------------------------------------- festa do presente
+## Abre tudo o que está guardado na mochila.
+func abrir_guardados() -> void:
+	_abrir(Tesouros.guardados(jogador), "Baús guardados")
 
-func _abrir_festa() -> void:
-	var fe := Control.new()
-	_festa = fe
-	fe.size = Vector2(1280, 720)
-	fe.mouse_filter = Control.MOUSE_FILTER_STOP
-	fe.gui_input.connect(func(ev: InputEvent):
-		if ev is InputEventMouseButton and ev.pressed and _festa_t > 0.6:
-			_fechar_festa())
-	add_child(fe)
-	_festa_t = 0.0
-	var itens: Array = _festa_dados.itens
-	fe.draw.connect(func():
-		var t := maxf(_festa_t, 0.0) if _festa_t >= 0.0 else 3.4
-		var c := Vector2(640, 300)
-		fe.draw_rect(Rect2(0, 0, 1280, 720), Color(0.03, 0.02, 0.08, minf(t * 3.0, 0.82)))
-		for k in 14:  # raios girando
-			var a := t * 0.6 + TAU * k / 14.0
-			var r := 520.0 * minf(t * 2.5, 1.0)
-			fe.draw_colored_polygon(PackedVector2Array([c, c + Vector2.from_angle(a - 0.07) * r, c + Vector2.from_angle(a + 0.07) * r]), Color(1.0, 0.8, 0.3, 0.12))
-		fe.draw_circle(c, 110.0 * minf(t * 3.0, 1.0), Color(1.0, 0.85, 0.4, 0.18))
-		var rr := RandomNumberGenerator.new()
-		rr.seed = 7
-		for k in 40:  # faíscas que saem do centro
-			var a := rr.randf() * TAU
-			var vel := 160.0 + rr.randf() * 260.0
-			var d := vel * minf(t, 1.6)
-			var al := clampf(1.6 - t, 0.0, 1.0)
-			fe.draw_circle(c + Vector2.from_angle(a) * d + Vector2(0, 60 * t * t), 2.0 + rr.randf() * 2.5, Color(1.0, 0.9 - rr.randf() * 0.3, 0.4, al)))
-	var v := VBoxContainer.new()
-	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_theme_constant_override("separation", 8)
-	v.size = Vector2(1280, 360)
-	v.position = Vector2(0, 150)
-	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	fe.add_child(v)
-	var hi := HBoxContainer.new()
-	hi.alignment = BoxContainer.ALIGNMENT_CENTER
-	hi.add_theme_constant_override("separation", 24)
+
+## Abre os Baús do Tesouro de uma lista [[item, qtd]] (o resto entra no resumo) e mostra a animação.
+func _abrir(itens: Array, tit: String) -> void:
+	if is_instance_valid(abertura):
+		return
+	_rng.randomize()
+	var fila: Array = []
+	var extras: Array = []
 	for it in itens:
-		hi.add_child(Tema.icone_item(Rotina.icone_item(String(it[0])), 120))
-	hi.pivot_offset = Vector2(640, 60)
-	v.add_child(hi)
-	var tit := Tema.label("Presente do Dia %d!" % (int(_festa_dados.casa) + 1), 34, Tema.OURO, true)
-	tit.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(tit)
-	var sub := Tema.label("+ " + Rotina.texto_itens(itens), 20, Tema.TEXTO, true)
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(sub)
-	var s := int(_festa_dados.sequencia)
-	var txt_seq := "Sequência de %d dia%s!" % [s, "" if s == 1 else "s"]
-	if bool(_festa_dados.get("recorde", false)) and s > 1:
-		txt_seq += "  Novo recorde!"
-	var seq := Tema.label(txt_seq, 20, Color("#ffb066"), true)
-	seq.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(seq)
-	hi.scale = Vector2(0.2, 0.2)
-	v.modulate.a = 0.0
-	var tw := create_tween().set_parallel()
-	tw.tween_property(v, "modulate:a", 1.0, 0.3)
-	tw.tween_property(hi, "scale", Vector2.ONE, 0.55).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		if Tesouros.eh(String(it[0])):
+			for k in int(it[1]):
+				var r := Tesouros.abrir(jogador, String(it[0]), _rng, agora())
+				if not r.is_empty():
+					fila.append(r)
+		else:
+			extras.append(it)
+	fila.sort_custom(func(a, b): return Tesouros.ORDEM.find(a.tipo) < Tesouros.ORDEM.find(b.tipo))  # o melhor por último
+	if fila.is_empty() and extras.is_empty():
+		return
+	mudou.emit()  # salva já: o que saiu não se perde se o jogo fechar na animação
+	mostrar_abertura(fila, extras, tit)
 
 
-func _fechar_festa() -> void:
-	_festa_t = -1.0
-	if is_instance_valid(_festa):
-		var f := _festa
-		var tw := create_tween()
-		tw.tween_property(f, "modulate:a", 0.0, 0.3)
-		tw.tween_callback(f.queue_free)
-	_festa = null
+func mostrar_abertura(fila: Array, extras: Array, tit: String) -> void:
+	abertura = AberturaTesouro.new()
+	abertura.fila = fila
+	abertura.extras = extras
+	abertura.titulo = tit
+	add_child(abertura)
+	abertura.terminou.connect(func():
+		abertura.queue_free()
+		_montar())
+
+
+# ---------------------------------------------------------------- trilha dos 28 presentes
+
+func _montar_trilha() -> void:
+	var pos := Rotina.trilha_pos(jogador)
+	var t := Tema.label("Trilha dos 28 presentes", 17, Tema.TEXTO, true)
+	t.position = Vector2(40, 340)
+	add_child(t)
+	var s := Tema.label("%d de 28  ·  faltar um dia não apaga" % pos, 13, Tema.TEXTO_SUAVE)
+	s.position = Vector2(258, 344)
+	add_child(s)
+	var trilha := Control.new()
+	trilha.position = Vector2(40, 366)
+	trilha.size = Vector2(1200, 74)
+	trilha.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	trilha.draw.connect(func():
+		var w := 1200.0
+		trilha.draw_style_box(Tema.caixa(Color("#0d0a1c"), 7, Tema.BORDA, 1, 0), Rect2(0, 30, w, 14))
+		if pos > 0:
+			trilha.draw_style_box(Tema.caixa(Tema.OURO, 6, Color(0, 0, 0, 0), 0, 0), Rect2(1, 31, w * pos / 28.0, 12))
+			var x := w * pos / 28.0
+			trilha.draw_circle(Vector2(x, 37), 9.0 + 2.0 * sin(_tempo * 4.0), Color(1, 0.95, 0.6, 0.5))
+			trilha.draw_circle(Vector2(x, 37), 5.0, Color.WHITE)
+		for k in range(1, 28):
+			if k % 7 != 0:
+				trilha.draw_circle(Vector2(w * k / 28.0, 37), 2.0, Color(0, 0, 0, 0.5) if k <= pos else Color(1, 1, 1, 0.25)))
+	add_child(trilha)
+	_vivos.append(trilha)
+	for m in Rotina.cfg().trilha:
+		var itens: Array = m.itens
+		var cor := Color(String(Tesouros.info(_melhor_bau(itens)).get("cor", "#b58cff")))
+		var larg := 58.0 + (itens.size() - 1) * 40.0
+		var p := Panel.new()
+		p.size = Vector2(larg, 62)
+		p.position = Vector2(minf(1200.0 * int(m.dia) / 28.0 - larg * 0.5, 1200.0 - larg), 6)
+		p.tooltip_text = "Presente %d: %s" % [int(m.dia), Rotina.texto_itens(itens)]
+		p.add_theme_stylebox_override("panel", Tema.caixa(Color("#15112a").lerp(cor, 0.2), 12, cor, 2, 0))
+		trilha.add_child(p)
+		for k in itens.size():
+			var ic := Tema.icone_item(Rotina.icone_item(String(itens[k][0])), 46)
+			ic.size = Vector2(46, 46)
+			ic.position = Vector2(6 + k * 40, 3)
+			ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			p.add_child(ic)
+			if int(itens[k][1]) > 1:
+				var q := Tema.label("×%d" % int(itens[k][1]), 13, Tema.OURO, true)
+				q.position = Vector2(30 + k * 40, 26)
+				q.add_theme_constant_override("outline_size", 5)
+				q.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.12))
+				p.add_child(q)
+		var n := Tema.label("%d" % int(m.dia), 12, cor.lightened(0.4), true)
+		n.position = Vector2(0, 43)
+		n.size = Vector2(larg, 18)
+		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		p.add_child(n)
 
 
 # ---------------------------------------------------------------- desafios
 
 func _montar_desafios() -> void:
-	var t := Tema.label("Desafios de hoje", 22, Tema.TEXTO, true)
-	t.position = Vector2(40, 352)
+	var t := Tema.label("Desafios de hoje", 20, Tema.TEXTO, true)
+	t.position = Vector2(40, 446)
 	add_child(t)
 	_lbl_relogio = Tema.label("", 14, Tema.TEXTO_SUAVE)
-	_lbl_relogio.position = Vector2(290, 358)
+	_lbl_relogio.position = Vector2(214, 451)
 	add_child(_lbl_relogio)
 	var lista := Rotina.desafios(jogador, agora())
 	for i in lista.size():
 		var d: Dictionary = lista[i]
 		var feito := bool(d.feito)
-		var p := PanelContainer.new()
-		p.position = Vector2(40, 390 + i * 82)
-		p.custom_minimum_size = Vector2(800, 72)
-		p.add_theme_stylebox_override("panel", Tema.caixa(Color("#16261c") if feito else Tema.PAINEL, 12, Tema.BOM if feito else Tema.BORDA, 2, 8))
+		var p := Panel.new()
+		p.position = Vector2(40 + i * 296, 478)
+		p.size = Vector2(286, 140)
+		p.add_theme_stylebox_override("panel", Tema.caixa(Color("#16261c") if feito else Tema.PAINEL, 12, Tema.BOM if feito else Tema.BORDA, 2, 0))
 		add_child(p)
-		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", 14)
-		p.add_child(h)
-		h.add_child(Tema.icone_item("desafio_diario", 48))
-		var vv := VBoxContainer.new()
-		vv.add_theme_constant_override("separation", 4)
-		vv.custom_minimum_size = Vector2(420, 0)
-		h.add_child(vv)
+		var tx := Tema.label(Rotina.texto_desafio(d), 17, Tema.TEXTO, true)
+		tx.position = Vector2(14, 8)
+		tx.size = Vector2(260, 24)
+		p.add_child(tx)
 		var prog := Rotina.progresso(jogador, d)
-		vv.add_child(Tema.label(Rotina.texto_desafio(d), 18, Tema.TEXTO, true))
-		var hb := HBoxContainer.new()
-		hb.add_theme_constant_override("separation", 10)
-		vv.add_child(hb)
 		var barra := ProgressBar.new()
-		barra.custom_minimum_size = Vector2(320, 14)
 		barra.show_percentage = false
-		barra.max_value = int(d.alvo)
-		barra.value = prog
 		barra.add_theme_stylebox_override("background", Tema.caixa(Color("#0d0a1c"), 6, Tema.BORDA, 1, 0))
 		barra.add_theme_stylebox_override("fill", Tema.caixa(Tema.BOM if feito else Tema.OURO, 6, Color(0, 0, 0, 0), 0, 0))
-		hb.add_child(barra)
-		hb.add_child(Tema.label("%d / %d" % [prog, int(d.alvo)], 14, Tema.BOM if feito else Tema.TEXTO_SUAVE))
-		var hp := HBoxContainer.new()
-		hp.add_theme_constant_override("separation", 6)
-		hp.custom_minimum_size = Vector2(250, 0)
-		h.add_child(hp)
+		barra.max_value = int(d.alvo)
+		barra.value = prog
+		barra.position = Vector2(14, 42)
+		barra.custom_minimum_size = Vector2(176, 14)
+		barra.set_deferred("size", Vector2(176, 14))
+		p.add_child(barra)
+		var q := Tema.label("%d / %d" % [prog, int(d.alvo)] if not feito else "Feito! ✓", 14, Tema.BOM if feito else Tema.TEXTO_SUAVE)
+		q.position = Vector2(198, 37)
+		p.add_child(q)
+		var x := 12.0
 		for it in Rotina.premio_desafio(d):
-			hp.add_child(Tema.icone_item(Rotina.icone_item(String(it[0])), 34))
-			hp.add_child(Tema.label("%d" % int(it[1]), 15, Tema.OURO))
-		if feito:
-			hp.add_child(Tema.label("  ✓", 24, Tema.BOM, true))
+			var bau := Tesouros.eh(String(it[0]))
+			var l := 56.0 if bau else 34.0
+			var ic := Tema.icone_item(Rotina.icone_item(String(it[0])), int(l))
+			ic.size = Vector2(l, l)
+			ic.position = Vector2(x, 96 - l * 0.5)
+			if feito:
+				ic.modulate = Color(1, 1, 1, 0.5)
+			p.add_child(ic)
+			x += l + 3
+			if not bau:
+				var n := Tema.label("%s" % Rotina.milhar(int(it[1])), 17, Tema.OURO, true)
+				n.position = Vector2(x, 84)
+				p.add_child(n)
+				x += 22.0 + 10.0 * maxi(1, str(int(it[1])).length())
+			else:
+				x += 8
 	# Baú do Dia
 	var feitos := Rotina.feitos(jogador, agora())
 	var total := lista.size()
 	var completo := bool(Rotina.estado(jogador).desafios.get("completo", false))
-	var pb := PanelContainer.new()
-	pb.position = Vector2(864, 390)
-	pb.custom_minimum_size = Vector2(376, 236)
-	pb.add_theme_stylebox_override("panel", Tema.caixa(Color("#241a40"), 14, Tema.OURO if completo else Color("#b58cff"), 2, 10))
+	var premio := Rotina.premio_completo(jogador, agora())
+	var cor := Color(String(Tesouros.info(_melhor_bau(premio)).get("cor", "#b58cff")))
+	var pb := Panel.new()
+	pb.position = Vector2(928, 450)
+	pb.size = Vector2(312, 200)
+	pb.add_theme_stylebox_override("panel", Tema.caixa(Color("#15112a").lerp(cor, 0.16), 14, Tema.OURO if completo else cor, 2, 0))
 	add_child(pb)
-	var vb := VBoxContainer.new()
-	vb.alignment = BoxContainer.ALIGNMENT_CENTER
-	vb.add_theme_constant_override("separation", 6)
-	pb.add_child(vb)
-	var tb := Tema.label("Baú do Dia", 22, Tema.OURO, true)
-	tb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	vb.add_child(tb)
-	var premio := Rotina.premio_completo(jogador)
-	var hi := HBoxContainer.new()
-	hi.alignment = BoxContainer.ALIGNMENT_CENTER
-	for it in premio:
-		var ic := Tema.icone_item(Rotina.icone_item(String(it[0])), 76)
+	_linha("Baú do Dia", 20, Tema.OURO, 6, pb)
+	var larg := 0.0
+	for k in premio.size():
+		larg += 96.0 if k == 0 else 66.0
+	var x := (312.0 - larg) * 0.5
+	for k in premio.size():
+		var l := 96.0 if k == 0 else 66.0
+		var ic := Tema.icone_item(Rotina.icone_item(String(premio[k][0])), int(l))
+		ic.size = Vector2(l, l)
+		ic.position = Vector2(x, 84 - l * 0.5 + (10 if k > 0 else 0))
 		if completo:
-			ic.modulate = Color(1, 1, 1, 0.5)
-		hi.add_child(ic)
-	vb.add_child(hi)
-	var tp := Tema.label(Rotina.texto_itens(premio), 14, Tema.TEXTO)
-	tp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	vb.add_child(tp)
-	var pontos := HBoxContainer.new()
-	pontos.alignment = BoxContainer.ALIGNMENT_CENTER
-	pontos.add_theme_constant_override("separation", 10)
+			ic.modulate = Color(1, 1, 1, 0.45)
+		pb.add_child(ic)
+		x += l
+	_linha("+%s Aço ou mais" % Rotina.milhar(Tesouros.aco_minimo(jogador, premio, agora())), 16, Color("#a8ecff"), 130, pb)
+	var bolas := ""
 	for k in total:
-		var bolinha := Tema.label("●" if k < feitos else "○", 22, Tema.BOM if k < feitos else Tema.TEXTO_SUAVE, true)
-		pontos.add_child(bolinha)
-	vb.add_child(pontos)
-	var est := Tema.label("Ganho hoje! ✓" if completo else "Complete os %d desafios (%d / %d)" % [total, feitos, total], 15, Tema.BOM if completo else Tema.TEXTO_SUAVE)
-	est.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	vb.add_child(est)
+		bolas += ("●" if k < feitos else "○") + (" " if k < total - 1 else "")
+	_linha("Ganho hoje! ✓" if completo else "%s   faça os %d desafios" % [bolas, total], 15, Tema.BOM if completo else Tema.TEXTO_SUAVE, 162, pb)
 
 
 # ---------------------------------------------------------------- primeira vitória
 
 func _montar_vitoria() -> void:
 	var livre := Rotina.vitoria_disponivel(jogador, agora())
+	var pv: Dictionary = Rotina.cfg().primeira_vitoria
 	var p := PanelContainer.new()
-	p.position = Vector2(40, 640)
-	p.custom_minimum_size = Vector2(800, 56)
-	p.add_theme_stylebox_override("panel", Tema.caixa(Color("#2a2210") if livre else Tema.PAINEL, 12, Tema.OURO if livre else Tema.BORDA, 2, 6))
+	p.position = Vector2(40, 628)
+	p.custom_minimum_size = Vector2(878, 64)
+	p.add_theme_stylebox_override("panel", Tema.caixa(Color("#2a2210") if livre else Tema.PAINEL, 12, Tema.OURO if livre else Tema.BORDA, 2, 8))
 	add_child(p)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 12)
 	p.add_child(h)
-	var ic := Tema.icone_item("vitoria_dia", 42)
-	if not livre:
-		ic.modulate = Color(0.5, 0.5, 0.55)
-	h.add_child(ic)
+	for id in ["vitoria_dia"] + pv.get("itens", []).map(func(it): return Rotina.icone_item(String(it[0]))):
+		var ic := Tema.icone_item(id, 46)
+		if not livre:
+			ic.modulate = Color(0.5, 0.5, 0.55)
+		h.add_child(ic)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", -2)
 	h.add_child(v)
 	v.add_child(Tema.label("Primeira vitória do dia", 17, Tema.OURO if livre else Tema.TEXTO_SUAVE, true))
-	v.add_child(Tema.label("Disponível: a próxima vitória dá Pó Arcano e Aço Negro em dobro!" if livre else "Já usada hoje. Volta amanhã.", 13, Tema.TEXTO if livre else Tema.TEXTO_SUAVE))
+	v.add_child(Tema.label("A próxima vitória dá Pó Arcano e Aço Negro ×%d, e mais %s!" % [int(pv.mult), Rotina.texto_itens(pv.get("itens", []))] if livre else "Já usada hoje. Volta amanhã.", 14, Tema.TEXTO if livre else Tema.TEXTO_SUAVE))

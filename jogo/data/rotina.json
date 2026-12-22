@@ -1,47 +1,482 @@
 {
- "_comentario": "Rotina do Mago: presente do dia num calendário de 7 dias (a sequência cresce a cada dia seguido; 1 dia de folga não quebra; cada semana completa aumenta as quantidades), 3 desafios por dia medidos pelo Diário do Mago (o progresso conta a partir da hora em que o desafio apareceu) e a primeira vitória do dia com Pó e Aço em dobro. O dia vira à meia-noite do horário do computador.",
+ "_comentario": "Rotina do Mago: presente do dia num calendário de 7 dias, um Baú do Tesouro por dia (data/tesouros.json) e três no Dia 7; 1 dia de folga não quebra a sequência; cada semana completa aumenta o Aço dos baús. 'com_nivel' soma os Baús Espirituais do nível 20 em diante. A 'trilha' conta os presentes pegos (não zera quando se falta) e recomeça a cada 28. 3 desafios por dia medidos pelo Diário do Mago e a primeira vitória do dia multiplicada. O dia vira à meia-noite do horário do computador.",
  "folga_dias": 1,
  "bonus_semana": 0.25,
  "bonus_semana_max": 1.0,
  "nivel_bau": 20,
  "presente": [
-  {"itens": [["po_arcano", 150]]},
-  {"itens": [["selo_prata", 3]]},
-  {"itens": [["aco", 250]]},
-  {"itens": [["pitanga_dourada", 1], ["jabuticaba_runica", 1]]},
-  {"itens": [["essencia", 3], ["po_arcano", 200]]},
-  {"itens": [["doce_universal", 1], ["selo_ouro", 1]]},
-  {"itens": [["bau_espiritual_dourado", 1]], "sem_bau": [["selo_ouro", 3], ["aco", 500]], "grande": true}
+  {
+   "itens": [
+    [
+     "tesouro_bronze",
+     1
+    ]
+   ]
+  },
+  {
+   "itens": [
+    [
+     "tesouro_prata",
+     1
+    ],
+    [
+     "incubadora_azul",
+     1
+    ]
+   ]
+  },
+  {
+   "itens": [
+    [
+     "tesouro_ouro",
+     1
+    ]
+   ]
+  },
+  {
+   "itens": [
+    [
+     "tesouro_runico",
+     1
+    ]
+   ],
+   "com_nivel": [
+    [
+     "bau_espiritual",
+     1
+    ]
+   ]
+  },
+  {
+   "itens": [
+    [
+     "tesouro_cristal",
+     1
+    ],
+    [
+     "incubadora_vermelha",
+     1
+    ]
+   ]
+  },
+  {
+   "itens": [
+    [
+     "tesouro_estelar",
+     1
+    ],
+    [
+     "tesouro_prata",
+     1
+    ]
+   ]
+  },
+  {
+   "itens": [
+    [
+     "tesouro_grimorio",
+     1
+    ],
+    [
+     "tesouro_estelar",
+     1
+    ],
+    [
+     "tesouro_ouro",
+     1
+    ],
+    [
+     "ovo_epica",
+     1
+    ],
+    [
+     "incubadora_amarela",
+     1
+    ]
+   ],
+   "com_nivel": [
+    [
+     "bau_espiritual_dourado",
+     1
+    ]
+   ],
+   "grande": true
+  }
  ],
  "desafios": {
   "por_dia": 3,
   "lista": [
-   {"id": "vitorias", "chave": "vitorias", "texto": "Vença %d batalhas", "alvo": [4, 8], "premio": [["po_arcano", 90], ["aco", 70]]},
-   {"id": "capturas", "chave": "capturas", "texto": "Capture %d criaturas", "alvo": [2, 4], "premio": [["selo_prata", 2], ["po_arcano", 60]]},
-   {"id": "mina", "chave": "batidas_mineracao", "texto": "Dê %d batidas na mina", "alvo": [15, 30], "premio": [["aco", 160]]},
-   {"id": "aco", "chave": "aco_total", "texto": "Junte %d de Aço Negro", "alvo": [150, 350], "premio": [["po_arcano", 110]]},
-   {"id": "totens", "chave": "totens_girados", "texto": "Gire %d totens", "alvo": [2, 4], "premio": [["selo_prata", 2], ["aco", 50]]},
-   {"id": "andar", "chave": "casas_andadas", "texto": "Ande %d passos", "alvo": [400, 900], "premio": [["po_arcano", 70], ["selo_cobre", 4]]},
-   {"id": "ovos", "chave": "ovos_chocados", "texto": "Choque %d ovo", "alvo": [1, 1], "premio": [["po_arcano", 120], ["aco", 80]], "precisa": "ovos"},
-   {"id": "missao", "chave": "missoes_concluidas", "texto": "Conclua %d missão", "alvo": [1, 1], "premio": [["aco", 130], ["selo_prata", 1]]}
+   {
+    "id": "vitorias",
+    "chave": "vitorias",
+    "texto": "Vença %d batalhas",
+    "alvo": [
+     4,
+     8
+    ],
+    "premio": [
+     [
+      "tesouro_bronze",
+      1
+     ],
+     [
+      "aco",
+      400
+     ],
+     [
+      "po_arcano",
+      200
+     ]
+    ]
+   },
+   {
+    "id": "capturas",
+    "chave": "capturas",
+    "texto": "Capture %d criaturas",
+    "alvo": [
+     2,
+     4
+    ],
+    "premio": [
+     [
+      "tesouro_bronze",
+      1
+     ],
+     [
+      "aco",
+      300
+     ],
+     [
+      "selo_prata",
+      3
+     ]
+    ]
+   },
+   {
+    "id": "mina",
+    "chave": "batidas_mineracao",
+    "texto": "Dê %d batidas na mina",
+    "alvo": [
+     15,
+     30
+    ],
+    "premio": [
+     [
+      "tesouro_bronze",
+      1
+     ],
+     [
+      "aco",
+      700
+     ]
+    ]
+   },
+   {
+    "id": "aco",
+    "chave": "aco_total",
+    "texto": "Junte %d de Aço Negro",
+    "alvo": [
+     150,
+     350
+    ],
+    "premio": [
+     [
+      "tesouro_bronze",
+      1
+     ],
+     [
+      "aco",
+      300
+     ],
+     [
+      "po_arcano",
+      300
+     ]
+    ]
+   },
+   {
+    "id": "totens",
+    "chave": "totens_girados",
+    "texto": "Gire %d totens",
+    "alvo": [
+     2,
+     4
+    ],
+    "premio": [
+     [
+      "tesouro_bronze",
+      1
+     ],
+     [
+      "aco",
+      350
+     ],
+     [
+      "selo_prata",
+      3
+     ]
+    ]
+   },
+   {
+    "id": "andar",
+    "chave": "casas_andadas",
+    "texto": "Ande %d passos",
+    "alvo": [
+     400,
+     900
+    ],
+    "premio": [
+     [
+      "tesouro_bronze",
+      1
+     ],
+     [
+      "aco",
+      350
+     ],
+     [
+      "incubadora_azul",
+      1
+     ]
+    ]
+   },
+   {
+    "id": "ovos",
+    "chave": "ovos_chocados",
+    "texto": "Choque %d ovo",
+    "alvo": [
+     1,
+     1
+    ],
+    "premio": [
+     [
+      "tesouro_bronze",
+      1
+     ],
+     [
+      "aco",
+      500
+     ],
+     [
+      "incubadora_azul",
+      1
+     ]
+    ],
+    "precisa": "ovos"
+   },
+   {
+    "id": "missao",
+    "chave": "missoes_concluidas",
+    "texto": "Conclua %d missão",
+    "alvo": [
+     1,
+     1
+    ],
+    "premio": [
+     [
+      "tesouro_bronze",
+      1
+     ],
+     [
+      "aco",
+      600
+     ],
+     [
+      "selo_ouro",
+      1
+     ]
+    ]
+   }
   ],
-  "completo": [["bau_espiritual", 1]],
-  "completo_sem_bau": [["doce_universal", 1], ["selo_ouro", 1]]
+  "completo": [
+   [
+    "tesouro_ouro",
+    1
+   ],
+   [
+    "bau_espiritual",
+    1
+   ]
+  ],
+  "completo_sem_bau": [
+   [
+    "tesouro_ouro",
+    1
+   ]
+  ],
+  "_completo_semana": "Da semana N da sequência em diante, o Baú do Tesouro do dia melhora.",
+  "completo_semana": [
+   [
+    1,
+    "tesouro_runico"
+   ],
+   [
+    3,
+    "tesouro_cristal"
+   ]
+  ]
  },
- "primeira_vitoria": {"mult": 2.0},
+ "primeira_vitoria": {
+  "mult": 3.0,
+  "itens": [
+   [
+    "tesouro_prata",
+    1
+   ]
+  ]
+ },
  "_sequencia_vitorias": "Cada vitória seguida soma 'por_vitoria' em Pó, Aço e XP das próximas, até 'teto'. Derrota zera. Os marcos dão prêmio na hora; depois do último, repete a cada 'repete.cada'.",
  "sequencia_vitorias": {
   "por_vitoria": 0.02,
   "teto": 0.5,
   "marcos": [
-   {"vitorias": 5, "itens": [["selo_prata", 2]]},
-   {"vitorias": 10, "itens": [["selo_ouro", 1], ["po_arcano", 200]]},
-   {"vitorias": 15, "itens": [["essencia", 3]]},
-   {"vitorias": 20, "itens": [["doce_universal", 1]]},
-   {"vitorias": 30, "itens": [["bau_espiritual", 1]]},
-   {"vitorias": 50, "itens": [["bau_espiritual_dourado", 1]]}
+   {
+    "vitorias": 5,
+    "itens": [
+     [
+      "tesouro_bronze",
+      1
+     ]
+    ]
+   },
+   {
+    "vitorias": 10,
+    "itens": [
+     [
+      "tesouro_prata",
+      1
+     ],
+     [
+      "selo_ouro",
+      1
+     ]
+    ]
+   },
+   {
+    "vitorias": 15,
+    "itens": [
+     [
+      "tesouro_ouro",
+      1
+     ]
+    ]
+   },
+   {
+    "vitorias": 20,
+    "itens": [
+     [
+      "tesouro_runico",
+      1
+     ]
+    ]
+   },
+   {
+    "vitorias": 30,
+    "itens": [
+     [
+      "tesouro_cristal",
+      1
+     ],
+     [
+      "bau_espiritual",
+      1
+     ]
+    ]
+   },
+   {
+    "vitorias": 50,
+    "itens": [
+     [
+      "tesouro_estelar",
+      1
+     ],
+     [
+      "bau_espiritual_dourado",
+      1
+     ]
+    ]
+   }
   ],
-  "repete": {"cada": 25, "itens": [["bau_espiritual", 1]]},
-  "sem_bau": [["selo_ouro", 2]]
- }
+  "repete": {
+   "cada": 25,
+   "itens": [
+    [
+     "tesouro_cristal",
+     1
+    ],
+    [
+     "bau_espiritual",
+     1
+    ]
+   ]
+  },
+  "sem_bau": [
+   [
+    "selo_ouro",
+    2
+   ]
+  ]
+ },
+ "trilha": [
+  {
+   "dia": 7,
+   "itens": [
+    [
+     "tesouro_runico",
+     1
+    ],
+    [
+     "ovo_rara",
+     1
+    ],
+    [
+     "incubadora_vermelha",
+     2
+    ]
+   ]
+  },
+  {
+   "dia": 14,
+   "itens": [
+    [
+     "tesouro_estelar",
+     1
+    ],
+    [
+     "doce_universal",
+     5
+    ]
+   ]
+  },
+  {
+   "dia": 21,
+   "itens": [
+    [
+     "tesouro_estelar",
+     2
+    ],
+    [
+     "ovo_lendaria",
+     1
+    ],
+    [
+     "incubadora_amarela",
+     1
+    ]
+   ]
+  },
+  {
+   "dia": 28,
+   "itens": [
+    [
+     "tesouro_grimorio",
+     3
+    ],
+    [
+     "ovo_cintilante",
+     1
+    ]
+   ]
+  }
+ ]
 }

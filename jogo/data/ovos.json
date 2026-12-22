@@ -1,12 +1,113 @@
 {
- "_leia": "Ovos dos totens. Chocam sozinhos pela distância que o mago anda (em casas do mapa). Os mais raros demoram mais e dão criaturas mais raras e mais fragmentos. Todos chocam ao mesmo tempo.",
+ "_leia": "Ovos dos totens e Incubadoras Rúnicas (pedido do dono, 22/12). O ovo só choca dentro de uma incubadora, pela distância que o mago anda jogando (casas do mapa; na Vigília não conta). 'peso' é a chance em % entre os ovos que caem; 'de' é a chance de cada raridade de criatura sair; 'cinema' liga a cena do ovo chocando. Incubadoras: as 'fixas' são do mago para sempre; as outras chocam 1 ovo e 'reduz' é o quanto cortam dos passos que faltam.",
  "chance_totem": 0.3,
  "max_ovos": 9,
  "iv_min": 8,
  "raridades": {
-  "comum":   {"nome": "Ovo Comum",   "peso": 50, "distancia": 200,  "fragmentos": 20, "cor": "#cfd6e4"},
-  "incomum": {"nome": "Ovo Incomum", "peso": 30, "distancia": 400,  "fragmentos": 35, "cor": "#7fd08a"},
-  "rara":    {"nome": "Ovo Raro",    "peso": 15, "distancia": 800,  "fragmentos": 60, "cor": "#6fb6ff"},
-  "epica":   {"nome": "Ovo Épico",   "peso": 5,  "distancia": 1500, "fragmentos": 100, "cor": "#c58cff"}
+  "comum": {
+   "nome": "Ovo Comum",
+   "cor_nome": "branco",
+   "peso": 42,
+   "distancia": 200,
+   "fragmentos": 20,
+   "cor": "#cfd6e4"
+  },
+  "incomum": {
+   "nome": "Ovo Incomum",
+   "cor_nome": "verde",
+   "peso": 27,
+   "distancia": 400,
+   "fragmentos": 35,
+   "cor": "#6fdc8c"
+  },
+  "rara": {
+   "nome": "Ovo Raro",
+   "cor_nome": "azul",
+   "peso": 16,
+   "distancia": 900,
+   "fragmentos": 60,
+   "cor": "#5a9dff",
+   "cinema": true,
+   "de": {
+    "rara": 0.93,
+    "epica": 0.07
+   }
+  },
+  "epica": {
+   "nome": "Ovo Épico",
+   "cor_nome": "vermelho",
+   "peso": 10,
+   "distancia": 2200,
+   "fragmentos": 100,
+   "cor": "#ff5a55",
+   "cinema": true,
+   "iv_min": 9,
+   "de": {
+    "epica": 0.95,
+    "lendaria": 0.05
+   }
+  },
+  "cintilante": {
+   "nome": "Ovo Cintilante",
+   "cor_nome": "arco-íris",
+   "peso": 0,
+   "distancia": 3000,
+   "fragmentos": 150,
+   "cor": "#e9b8ff",
+   "cinema": true,
+   "iv_min": 10,
+   "cintilante": true,
+   "de": {
+    "rara": 0.5,
+    "epica": 0.42,
+    "lendaria": 0.08
+   }
+  },
+  "lendaria": {
+   "nome": "Ovo Lendário",
+   "cor_nome": "amarelo",
+   "peso": 5,
+   "distancia": 6000,
+   "fragmentos": 150,
+   "cor": "#ffc83d",
+   "cinema": true,
+   "iv_min": 11,
+   "de": {
+    "epica": 0.65,
+    "lendaria": 0.35
+   }
+  }
+ },
+ "fixas": 2,
+ "incubadoras": {
+  "fixa": {
+   "nome": "Incubadora do Mago",
+   "reduz": 0.0,
+   "cor": "#c9a5ff"
+  },
+  "normal": {
+   "nome": "Incubadora Simples",
+   "reduz": 0.0,
+   "preco": 300,
+   "cor": "#c4c9d6"
+  },
+  "azul": {
+   "nome": "Incubadora Azul",
+   "reduz": 0.2,
+   "preco": 700,
+   "cor": "#7fc0ff"
+  },
+  "vermelha": {
+   "nome": "Incubadora Vermelha",
+   "reduz": 0.4,
+   "preco": 1500,
+   "cor": "#ff8a6a"
+  },
+  "amarela": {
+   "nome": "Incubadora Amarela",
+   "reduz": 0.6,
+   "preco": 3000,
+   "cor": "#ffd95a"
+  }
  }
 }

@@ -56,6 +56,9 @@ static func dar(j: Jogador, item: String, qtd: int) -> void:
 		j.inventario.aco_negro += qtd
 	elif item == "essencia":
 		j.inventario.essencia_arcana += qtd
+	elif item.begins_with("ovo_"):  # vai direto para a chocadeira, mesmo cheia (prêmio não se perde)
+		for i in qtd:
+			Ovos.adicionar(j, item.trim_prefix("ovo_"), true)
 	else:
 		j.inventario.adicionar(item, qtd)
 
@@ -65,6 +68,8 @@ static func nome_item(item: String) -> String:
 		return "Aço Negro"
 	if item == "essencia":
 		return "Essência Arcana"
+	if item.begins_with("ovo_"):
+		return String(Ovos.info(item.trim_prefix("ovo_")).get("nome", "Ovo"))
 	return String(Dados.itens.get(item, {}).get("nome", item))
 
 
@@ -73,21 +78,37 @@ static func icone_item(item: String) -> String:
 		return "aco_negro"
 	if item == "essencia":
 		return "essencia_mistica"
+	if item.begins_with("ovo_"):
+		return item
 	return item
 
 
 static func texto_itens(itens: Array) -> String:
 	var p: Array = []
 	for it in itens:
-		p.append("%d %s" % [int(it[1]), plural(nome_item(String(it[0])), int(it[1]))])
+		p.append("%s %s" % [milhar(int(it[1])), plural(nome_item(String(it[0])), int(it[1]))])
 	return ", ".join(p)
+
+
+## 1234567 → "1.234.567".
+static func milhar(n: int) -> String:
+	var s := str(absi(n))
+	var r := ""
+	for i in s.length():
+		if i > 0 and (s.length() - i) % 3 == 0:
+			r += "."
+		r += s[i]
+	return ("-" if n < 0 else "") + r
 
 
 ## "Selo de Prata" → "Selos de Prata", "Baú Espiritual" → "Baús Espirituais" (só os nomes da Rotina).
 static func plural(nome: String, qtd: int) -> String:
 	if qtd <= 1:
 		return nome
-	for par in [["Selo ", "Selos "], ["Doce ", "Doces "], ["Baú Espiritual", "Baús Espirituais"], ["Pitanga ", "Pitangas "], ["Jabuticaba ", "Jabuticabas "]]:
+	for par in [["Selo ", "Selos "], ["Baú Espiritual Dourado", "Baús Espirituais Dourados"], ["Baú Espiritual", "Baús Espirituais"], ["Baú Rúnico", "Baús Rúnicos"], ["Baú Estelar", "Baús Estelares"],
+			["Baú ", "Baús "], ["Ovo ", "Ovos "], ["Incubadora ", "Incubadoras "], ["Envelope ", "Envelopes "], ["Pedra Universal", "Pedras Universais"], ["Cajá Gêmeo", "Cajás Gêmeos"],
+			["Pergaminho ", "Pergaminhos "], ["Vela ", "Velas "], ["Chá ", "Chás "], ["Cristal ", "Cristais "], ["Super Poção", "Super Poções"],
+			["Pitanga Dourada", "Pitangas Douradas"], ["Jabuticaba Rúnica", "Jabuticabas Rúnicas"], ["Doce Universal", "Doces Universais"]]:
 		if nome.begins_with(par[0]):
 			return par[1] + nome.substr(String(par[0]).length())
 	return nome
@@ -138,19 +159,25 @@ static func mult_semana(j: Jogador, t: int) -> float:
 static func itens_da_casa(j: Jogador, casa: int, t: int) -> Array:
 	var d: Dictionary = cfg().presente[casa]
 	var lista: Array = d.itens
-	if d.has("sem_bau") and not tem_bau(j):
-		lista = d.sem_bau
+	if d.has("com_nivel") and tem_bau(j):
+		lista = lista + d.com_nivel
 	var mult := mult_semana(j, t)
 	var r: Array = []
 	for it in lista:
 		var q := int(it[1])
-		if q > 1 or String(it[0]) in ["aco", "po_arcano"]:
+		if String(it[0]) in ["aco", "po_arcano"]:  # nos baús a semana aumenta o Aço de dentro
 			q = roundi(q * mult)
 		r.append([String(it[0]), q])
 	return r
 
 
-## Pega o presente de hoje. Retorna {casa, sequencia, itens, semana, recorde} ou {} se já pegou.
+## A trilha dos 28 presentes: quantos já foram pegos nesta volta (0 a 27; faltar não apaga).
+static func trilha_pos(j: Jogador) -> int:
+	return int(estado(j).presentes) % 28
+
+
+## Pega o presente de hoje. Retorna {casa, sequencia, itens, semana, recorde, trilha} ou {} se já pegou.
+## 'trilha' é o prêmio extra dos presentes 7, 14, 21 e 28: {dia, itens} ou {}.
 static func resgatar_presente(j: Jogador, t: int) -> Dictionary:
 	if not presente_disponivel(j, t):
 		return {}
@@ -166,7 +193,14 @@ static func resgatar_presente(j: Jogador, t: int) -> Dictionary:
 	r.recorde = maxi(int(r.recorde), nova)
 	for it in itens:
 		dar(j, String(it[0]), int(it[1]))
-	return {"casa": casa, "sequencia": nova, "itens": itens, "semana": semana, "recorde": recorde}
+	var trilha := {}
+	var n := (int(r.presentes) - 1) % 28 + 1
+	for m in cfg().get("trilha", []):
+		if int(m.dia) == n:
+			trilha = {"dia": n, "itens": m.itens}
+			for it in m.itens:
+				dar(j, String(it[0]), int(it[1]))
+	return {"casa": casa, "sequencia": nova, "itens": itens, "semana": semana, "recorde": recorde, "trilha": trilha}
 
 
 # ================================================================ desafios do dia
@@ -219,8 +253,14 @@ static func premio_desafio(d: Dictionary) -> Array:
 	return info_desafio(String(d.id)).get("premio", [])
 
 
-static func premio_completo(j: Jogador) -> Array:
-	return cfg().desafios.completo if tem_bau(j) else cfg().desafios.completo_sem_bau
+## O Baú do Dia. Com semanas completas na sequência, o Baú do Tesouro melhora.
+static func premio_completo(j: Jogador, t := -1) -> Array:
+	var r: Array = (cfg().desafios.completo if tem_bau(j) else cfg().desafios.completo_sem_bau).duplicate(true)
+	var sem := semanas(j, agora() if t < 0 else t)
+	for m in cfg().desafios.get("completo_semana", []):
+		if sem >= int(m[0]):
+			r[0][0] = String(m[1])
+	return r
 
 
 static func feitos(j: Jogador, t: int) -> int:
@@ -247,7 +287,7 @@ static func verificar(j: Jogador, t: int) -> Array:
 	var dz: Dictionary = estado(j).desafios
 	if not bool(dz.completo) and not lista.is_empty() and feitos(j, t) == lista.size():
 		dz.completo = true
-		var p := premio_completo(j)
+		var p := premio_completo(j, t)
 		for it in p:
 			dar(j, String(it[0]), int(it[1]))
 		novos.append({"texto": "Os %d desafios do dia!" % lista.size(), "itens": p, "completo": true})
@@ -266,6 +306,14 @@ static func usar_vitoria(j: Jogador, t: int) -> bool:
 		return false
 	estado(j).vitoria_dia = dia(t)
 	return true
+
+
+## Prêmio extra da primeira vitória do dia (entrega e devolve os itens).
+static func premio_vitoria(j: Jogador) -> Array:
+	var itens: Array = cfg().primeira_vitoria.get("itens", [])
+	for it in itens:
+		dar(j, String(it[0]), int(it[1]))
+	return itens
 
 
 ## Há algo para pegar ou fazer hoje (bolinha no botão).

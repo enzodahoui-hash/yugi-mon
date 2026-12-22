@@ -37,7 +37,8 @@ func _initialize() -> void:
 	_conquistas()
 	_sequencia()
 	await _telas()
-	print("teste_conquistas OK (%d checagens)" % ok)
+	print("CONQUISTAS OK")
+	print("  %d checagens" % ok)
 	quit()
 
 
@@ -129,7 +130,7 @@ func _conquistas() -> void:
 	j.diario.capturas = 10
 	var aco := j.inventario.aco_negro
 	var n := Conquistas.verificar(j)
-	_checar(n.size() == 1 and n[0].id == "capturas_10" and j.inventario.aco_negro == aco + 60, "10 capturas dão bronze e prêmio")
+	_checar(n.size() == 1 and n[0].id == "capturas_10" and j.inventario.aco_negro == aco + 250, "10 capturas dão bronze e prêmio")
 	_checar(is_equal_approx(Conquistas.bonus(j), 0.002), "2 bronzes = +0,2%")
 	_checar(Conquistas.titulo(j) == "" and Conquistas.titulos(j).is_empty(), "sem título ainda")
 	j.diario["seq_recorde"] = 30
@@ -187,7 +188,7 @@ func _sequencia() -> void:
 	_checar(Sequencia.bonus(j) == 0.0, "começa sem bônus")
 	for i in 5:
 		Sequencia.fim_de_batalha(j, b, "selvagem", true)
-	_checar(Sequencia.atual(j) == 5 and j.inventario.quantidade("selo_prata") == 2, "5 seguidas dão 2 Selos de Prata")
+	_checar(Sequencia.atual(j) == 5 and j.inventario.quantidade("tesouro_bronze") == 1, "5 seguidas dão um Baú de Bronze")
 	_checar(is_equal_approx(Sequencia.bonus(j), 0.10) and is_equal_approx(Sequencia.mult_anterior(j), 1.08), "bônus de 10%")
 	_checar(int(Sequencia.proximo_marco(j).vitorias) == 10, "próximo marco: 10")
 	Sequencia.fim_de_batalha(j, b, "raid", false)
@@ -203,7 +204,7 @@ func _sequencia() -> void:
 	var k := _novo(5)
 	for i in 30:
 		Sequencia.vencer(k)
-	_checar(k.inventario.quantidade("bau_espiritual") == 0 and k.inventario.quantidade("selo_ouro") >= 3, "sem baú antes do 20")
+	_checar(k.inventario.quantidade("bau_espiritual") == 0 and k.inventario.quantidade("tesouro_cristal") == 1, "antes do 20 só os Baús do Tesouro")
 	# batalha de verdade: Campanha soma tudo
 	var q := _novo(25)
 	var alvo := Mistico.criar("marevoa", 10, rng)

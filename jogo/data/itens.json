@@ -174,6 +174,72 @@
       "raridade": "épica",
       "uso": "bau",
       "texto": "Ganho a cada 5 níveis do mago a partir do 20. Mais recompensas e mais chance de espírito raro. Abra na tela de Espíritos."
+    },
+    "tesouro_bronze": {
+      "nome": "Baú de Bronze",
+      "raridade": "comum",
+      "uso": "tesouro",
+      "texto": "Baú do Tesouro: muito Aço Negro e 1 prêmio. Abra na Rotina do Mago [Y] ou clicando aqui."
+    },
+    "tesouro_prata": {
+      "nome": "Baú de Prata",
+      "raridade": "incomum",
+      "uso": "tesouro",
+      "texto": "Baú do Tesouro: muito Aço Negro e 2 prêmios. Abra na Rotina do Mago [Y] ou clicando aqui."
+    },
+    "tesouro_ouro": {
+      "nome": "Baú de Ouro",
+      "raridade": "rara",
+      "uso": "tesouro",
+      "texto": "Baú do Tesouro: muito Aço Negro e 2 prêmios. Abra na Rotina do Mago [Y] ou clicando aqui."
+    },
+    "tesouro_runico": {
+      "nome": "Baú Rúnico",
+      "raridade": "rara",
+      "uso": "tesouro",
+      "texto": "Baú do Tesouro: muito Aço Negro e 3 prêmios. Abra na Rotina do Mago [Y] ou clicando aqui."
+    },
+    "tesouro_cristal": {
+      "nome": "Baú de Cristal",
+      "raridade": "épica",
+      "uso": "tesouro",
+      "texto": "Baú do Tesouro: muito Aço Negro e 3 prêmios. Abra na Rotina do Mago [Y] ou clicando aqui."
+    },
+    "tesouro_estelar": {
+      "nome": "Baú Estelar",
+      "raridade": "épica",
+      "uso": "tesouro",
+      "texto": "Baú do Tesouro: muito Aço Negro e 4 prêmios. Abra na Rotina do Mago [Y] ou clicando aqui."
+    },
+    "tesouro_grimorio": {
+      "nome": "Baú do Grimório",
+      "raridade": "lendaria",
+      "uso": "tesouro",
+      "texto": "Baú do Tesouro: muito Aço Negro e 5 prêmios. Abra na Rotina do Mago [Y] ou clicando aqui."
+    },
+    "incubadora_normal": {
+      "nome": "Incubadora Simples",
+      "raridade": "comum",
+      "uso": "ovo",
+      "texto": "Choca 1 ovo a mais ao mesmo tempo. Use na tela de Ovos [U]."
+    },
+    "incubadora_azul": {
+      "nome": "Incubadora Azul",
+      "raridade": "incomum",
+      "uso": "ovo",
+      "texto": "Choca 1 ovo, com 20% menos passos. Use na tela de Ovos [U]."
+    },
+    "incubadora_vermelha": {
+      "nome": "Incubadora Vermelha",
+      "raridade": "rara",
+      "uso": "ovo",
+      "texto": "Choca 1 ovo, com 40% menos passos. Use na tela de Ovos [U]."
+    },
+    "incubadora_amarela": {
+      "nome": "Incubadora Amarela",
+      "raridade": "épica",
+      "uso": "ovo",
+      "texto": "Choca 1 ovo, com 60% menos passos. Use na tela de Ovos [U]."
     }
   }
 }

@@ -768,7 +768,7 @@ func _montar() -> void:
 		["selo_ouro", "Estábulo", "I", "Todas as criaturas guardadas", abrir_estabulo],
 		["trevo_dourado", "Coleção", "C", "Álbum das espécies e prêmios", abrir_colecao],
 		["flor_visao", "Bestiário", "K", "O que você já viu de cada espécie", abrir_bestiario],
-		["ovo_criatura" if ResourceLoader.exists("res://arte/itens/ovo_criatura.png") else "selo_ouro", "Ovos", "U", "Ovos dos totens chocando enquanto você anda", abrir_ovos]]))
+		["ovo_lendaria", "Ovos", "U", "Ovos dos totens e incubadoras", abrir_ovos]]))
 	btn_mago = _botao_grupo("essencia_mistica", "Mago", func(): return [
 		["ficha_mago", "Ficha do Mago" + ("  (%d pontos!)" % jogador.pontos_livres if jogador.pontos_livres > 0 else ""), "M", "Atributos, conquistas, títulos e números", abrir_ficha],
 		["carta_aleatoria", "Deck", "X", "Cartas que vão para a batalha", abrir_deck],
@@ -892,7 +892,9 @@ func _desenhar_marcador_mini() -> void:
 
 func _atualizar_hud() -> void:
 	if selo_rotina:
-		selo_rotina.visible = Rotina.presente_disponivel(jogador, Rotina.agora())
+		var n_baus := Tesouros.total(jogador)  # baús esperando para abrir aparecem com o número
+		selo_rotina.visible = Rotina.presente_disponivel(jogador, Rotina.agora()) or n_baus > 0
+		selo_rotina.text = str(mini(n_baus, 99)) if n_baus > 0 else "!"
 	for aviso in Missoes.avisos:
 		_toast(aviso, Tema.OURO)
 	Missoes.avisos.clear()
@@ -1293,6 +1295,8 @@ func _process(dt: float) -> void:
 	if _tempo_hud_efeitos >= 1.0:
 		_tempo_hud_efeitos = 0.0
 		_atualizar_efeitos_hud()
+		if not bloqueado and not _ovos_prontos.is_empty():
+			_mostrar_ovo_pronto()
 		if not bloqueado:  # depois da batalha ou da tela aberta, o prêmio aparece no mundo
 			verificar_rotina()
 			_ate_conquistas -= 1
@@ -1420,6 +1424,30 @@ func _passo() -> float:
 	return PASSO / Oficina.mult_velocidade(jogador)
 
 
+var _ovos_prontos: Array = []  # chocados esperando a vez de aparecer
+var cena_ovo: AberturaOvo  # testes
+
+
+## Mostra o próximo ovo chocado: os raros para cima ganham a cena; os outros, o símbolo no centro da tela.
+func _mostrar_ovo_pronto() -> void:
+	var ch: Dictionary = _ovos_prontos.pop_front()
+	var mo: Mistico = ch.mistico
+	_autosalvar()
+	_toast("O %s chocou: %s%s! +%d fragmentos." % [Ovos.info(String(ch.raridade)).nome, mo.nome, " ★" if mo.cintilante else "", int(ch.fragmentos)], Tema.OURO)
+	if not bool(Ovos.info(String(ch.raridade)).get("cinema", false)) and not mo.cintilante:
+		Som.efeito("ovo_chocar")
+		Som.voz_de(mo)
+		_recompensa_criatura(mo, "Chocou: %s!" % mo.nome, "+%d fragmentos" % int(ch.fragmentos))
+		return
+	cena_ovo = AberturaOvo.new()
+	cena_ovo.resultado = ch
+	bloqueado = true
+	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
+	camada_modal.add_child(cena_ovo)
+	var c := cena_ovo
+	c.terminou.connect(func(): _fechar_modal(c))
+
+
 func _tentar_passo(c: Vector2i) -> void:
 	if not mapa.passavel(c):
 		_cooldown_passo = _passo() * 0.5
@@ -1430,12 +1458,8 @@ func _tentar_passo(c: Vector2i) -> void:
 		Som.efeito("passo", 0.0, 1.0 if mapa.exterior else 1.25, 0.12)
 	Companheiro.ao_andar(jogador, _passos)
 	jogador.diario["casas_andadas"] = int(jogador.diario.get("casas_andadas", 0)) + 1  # desafio do dia "Ande N passos"
-	for ch in Ovos.andar(jogador, Lar.mult(jogador, "ovos"), rng):  # ovos chocam com a distância andada
-		var mo: Mistico = ch.mistico
-		Som.efeito("ovo_chocar")
-		Som.voz_de(mo)
-		_toast("O %s chocou: %s%s! +%d fragmentos." % [Ovos.info(String(ch.raridade)).nome, mo.nome, " ★" if mo.cintilante else "", int(ch.fragmentos)], Tema.OURO)
-		_recompensa_criatura(mo, "Chocou: %s!" % mo.nome, "+%d fragmentos" % int(ch.fragmentos))
+	if vigilia == null:  # na Vigília os passos não chocam ovos (pedido do dono)
+		_ovos_prontos.append_array(Ovos.andar(jogador, Lar.mult(jogador, "ovos"), rng))
 	_cooldown_passo = _passo()
 	minerando = Vector2i(-1, -1)
 	_revelar()
@@ -2833,6 +2857,16 @@ func _clicar_item_mochila(it: String, raiz: Control) -> void:
 		_reabrir_mochila(raiz, erro if erro != "" else "%s ativado!" % _nome_item(it))
 		if erro == "":
 			_atualizar_hud()
+	elif Tesouros.eh(it):  # a Rotina abre os baús com a animação
+		_fechar_modal(raiz)
+		abrir_rotina()
+		tela_rotina.abrir_guardados()
+	elif it.begins_with("incubadora_"):
+		_fechar_modal(raiz)
+		abrir_ovos()
+	elif it.begins_with("bau_espiritual"):
+		_fechar_modal(raiz)
+		abrir_espiritos()
 	elif it == "bussola_rastreio":
 		_fechar_modal(raiz)
 		abrir_rastreio()
@@ -3135,10 +3169,14 @@ var selo_rotina: Label
 var ultimo_desafio := ""  # testes
 
 
+var tela_rotina: TelaRotina  # a última aberta
+
+
 func abrir_rotina() -> void:
 	if bloqueado:
 		return
 	var t := TelaRotina.new()
+	tela_rotina = t
 	t.jogador = jogador
 	t.mudou.connect(func():
 		_autosalvar()
@@ -3154,7 +3192,7 @@ func verificar_rotina() -> void:
 		var ic := Rotina.icone_item(String(itens[0][0])) if not itens.is_empty() else "desafio_diario"
 		if bool(n.completo):
 			ultimo_desafio = "completo"
-			_recompensa(ic, "Desafios do dia completos!", "Baú do Dia: " + Rotina.texto_itens(itens), Color("#b58cff"))
+			_recompensa(ic, "Desafios do dia completos!", "Baú do Dia: " + Rotina.texto_itens(itens) + ". Abra na Rotina [Y].", Color("#b58cff"))
 		else:
 			ultimo_desafio = String(n.texto)
 			_toast("Desafio do dia: %s ✓" % n.texto, Tema.BOM)
@@ -3536,7 +3574,11 @@ func abrir_mochila() -> void:
 	grade.columns = 4
 	grade.add_theme_constant_override("h_separation", 10)
 	grade.add_theme_constant_override("v_separation", 10)
-	v.add_child(grade)
+	var rol := ScrollContainer.new()  # muitos itens: a grade rola em vez de sair da tela
+	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	rol.custom_minimum_size = Vector2(0, 300)
+	rol.add_child(grade)
+	v.add_child(rol)
 	var ids: Array = jogador.inventario.itens.keys()
 	ids.sort()
 	for it in ids:
@@ -3828,6 +3870,9 @@ func _shortcut_input(ev: InputEvent) -> void:
 		return
 	if ev is InputEventKey and ev.pressed and ev.physical_keycode == KEY_ESCAPE:
 		for c in camada_modal.get_children():
+			if c.has_method("fechar_aba") and c.fechar_aba():  # a aba aberta dentro da tela fecha primeiro
+				get_viewport().set_input_as_handled()
+				return
 			if c.has_method("_atual") or c.get_child_count() > 0 and c.get_child(0) is ColorRect:
 				_fechar_modal(c)
 				return
@@ -4551,7 +4596,8 @@ func girar_totem(c: Vector2i) -> void:
 	if String(r.get("ovo", "")) != "":
 		var oi := Ovos.info(String(r.ovo))
 		_toast("Você ganhou um %s! Ande para chocar (%d passos). Veja em Criaturas › Ovos [U]." % [oi.nome, int(oi.distancia)], Color(String(oi.cor)))
-		_recompensa("ovo_criatura", "%s!" % oi.nome, "Choca sozinho enquanto você anda.", Color(String(oi.cor)))
+		var no_ninho := Ovos.em(Ovos.lista(jogador)[-1]) != ""
+		_recompensa("ovo_" + String(r.ovo), "%s!" % oi.nome, "Já está chocando: ande para abrir." if no_ninho else "Guardado: ponha numa incubadora [U].", Color(String(oi.cor)))
 	_atualizar_hud()
 
 
@@ -4963,6 +5009,9 @@ func abrir_ovos() -> void:
 		return
 	var cena := TelaOvos.new()
 	cena.jogador = jogador
+	cena.mudou.connect(func():
+		_autosalvar()
+		_atualizar_hud())
 	_abrir_modal(cena)
 
 

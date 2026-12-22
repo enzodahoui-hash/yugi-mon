@@ -1,0 +1,391 @@
+{
+ "_comentario": "Baús do Tesouro (pedido do dono, 22/12): vêm da Rotina do Mago e abrem em qualquer nível. 'aco' é a faixa de Aço Negro garantida, multiplicada pelo nível do mago (mult_nivel: base + nível × por_nivel) e pelo bônus da semana. 'sorte' é a Sorte Grande: a chance de o Aço sair multiplicado. 'premios' é quantos prêmios saem além do Aço, sorteados pelas 'chances' de raridade; 'garante' põe pelo menos um dessa raridade para cima. Depois de 'lendario_garantido' baús sem lendário, o próximo traz um.",
+ "mult_nivel": {
+  "base": 0.6,
+  "por_nivel": 0.02
+ },
+ "lendario_garantido": 30,
+ "raridades": {
+  "comum": {
+   "nome": "Comum",
+   "cor": "#b9c4d8"
+  },
+  "incomum": {
+   "nome": "Incomum",
+   "cor": "#6fdc8c"
+  },
+  "raro": {
+   "nome": "Raro",
+   "cor": "#5ab4ff"
+  },
+  "epico": {
+   "nome": "Épico",
+   "cor": "#c07cff"
+  },
+  "lendario": {
+   "nome": "Lendário",
+   "cor": "#ffc83d"
+  }
+ },
+ "sorte": [
+  [
+   10,
+   0.005
+  ],
+  [
+   5,
+   0.025
+  ],
+  [
+   3,
+   0.07
+  ],
+  [
+   2,
+   0.15
+  ]
+ ],
+ "baus": {
+  "tesouro_bronze": {
+   "nome": "Baú de Bronze",
+   "cor": "#e08a4a",
+   "aco": [
+    800,
+    1200
+   ],
+   "premios": 1,
+   "chances": {
+    "incomum": 0.24,
+    "raro": 0.05,
+    "epico": 0.008,
+    "lendario": 0.002
+   }
+  },
+  "tesouro_prata": {
+   "nome": "Baú de Prata",
+   "cor": "#b8d0f0",
+   "aco": [
+    1300,
+    1800
+   ],
+   "premios": 2,
+   "chances": {
+    "incomum": 0.32,
+    "raro": 0.09,
+    "epico": 0.015,
+    "lendario": 0.004
+   }
+  },
+  "tesouro_ouro": {
+   "nome": "Baú de Ouro",
+   "cor": "#ffc53a",
+   "aco": [
+    2200,
+    3000
+   ],
+   "premios": 2,
+   "garante": "incomum",
+   "chances": {
+    "incomum": 0.42,
+    "raro": 0.16,
+    "epico": 0.03,
+    "lendario": 0.006
+   }
+  },
+  "tesouro_runico": {
+   "nome": "Baú Rúnico",
+   "cor": "#4dffab",
+   "aco": [
+    3200,
+    4500
+   ],
+   "premios": 3,
+   "garante": "raro",
+   "chances": {
+    "incomum": 0.42,
+    "raro": 0.22,
+    "epico": 0.05,
+    "lendario": 0.01
+   }
+  },
+  "tesouro_cristal": {
+   "nome": "Baú de Cristal",
+   "cor": "#8cecff",
+   "aco": [
+    4500,
+    6500
+   ],
+   "premios": 3,
+   "garante": "raro",
+   "chances": {
+    "incomum": 0.4,
+    "raro": 0.3,
+    "epico": 0.09,
+    "lendario": 0.015
+   }
+  },
+  "tesouro_estelar": {
+   "nome": "Baú Estelar",
+   "cor": "#b79cff",
+   "aco": [
+    7000,
+    10000
+   ],
+   "premios": 4,
+   "garante": "raro",
+   "chances": {
+    "incomum": 0.35,
+    "raro": 0.38,
+    "epico": 0.16,
+    "lendario": 0.025
+   }
+  },
+  "tesouro_grimorio": {
+   "nome": "Baú do Grimório",
+   "cor": "#ff5a7a",
+   "aco": [
+    15000,
+    22000
+   ],
+   "premios": 5,
+   "garante": "epico",
+   "chances": {
+    "incomum": 0.2,
+    "raro": 0.45,
+    "epico": 0.27,
+    "lendario": 0.05
+   }
+  }
+ },
+ "premios": {
+  "comum": [
+   [
+    "po_arcano",
+    250,
+    450,
+    10
+   ],
+   [
+    "selo_prata",
+    3,
+    5,
+    8
+   ],
+   [
+    "essencia",
+    3,
+    6,
+    7
+   ],
+   [
+    "super_pocao",
+    2,
+    4,
+    4
+   ],
+   [
+    "reviver",
+    1,
+    3,
+    4
+   ],
+   [
+    "jabuticaba_runica",
+    1,
+    3,
+    6
+   ],
+   [
+    "incubadora_azul",
+    1,
+    2,
+    5
+   ]
+  ],
+  "incomum": [
+   [
+    "selo_ouro",
+    2,
+    3,
+    8
+   ],
+   [
+    "caja_gemeo",
+    1,
+    3,
+    6
+   ],
+   [
+    "po_arcano",
+    700,
+    1100,
+    6
+   ],
+   [
+    "cha_estudo",
+    1,
+    2,
+    5
+   ],
+   [
+    "vela_laco",
+    1,
+    2,
+    4
+   ],
+   [
+    "ovo_incomum",
+    1,
+    1,
+    5
+   ],
+   [
+    "pergaminho_fenda",
+    1,
+    1,
+    4
+   ],
+   [
+    "incubadora_vermelha",
+    1,
+    2,
+    6
+   ]
+  ],
+  "raro": [
+   [
+    "doce_universal",
+    1,
+    2,
+    8
+   ],
+   [
+    "pitanga_dourada",
+    1,
+    2,
+    6
+   ],
+   [
+    "ovo_rara",
+    1,
+    1,
+    6
+   ],
+   [
+    "carta_aleatoria",
+    1,
+    2,
+    5
+   ],
+   [
+    "essencia",
+    15,
+    25,
+    5
+   ],
+   [
+    "cristal_reaprender",
+    1,
+    2,
+    3
+   ],
+   [
+    "pedra_universal",
+    1,
+    1,
+    4
+   ],
+   [
+    "bau_espiritual",
+    1,
+    1,
+    6,
+    20
+   ],
+   [
+    "incubadora_amarela",
+    1,
+    2,
+    6
+   ]
+  ],
+  "epico": [
+   [
+    "ovo_epica",
+    1,
+    1,
+    7
+   ],
+   [
+    "doce_universal",
+    4,
+    6,
+    6
+   ],
+   [
+    "carta_suprema",
+    1,
+    1,
+    4
+   ],
+   [
+    "po_arcano",
+    5000,
+    8000,
+    4
+   ],
+   [
+    "pitanga_dourada",
+    5,
+    8,
+    4
+   ],
+   [
+    "bau_espiritual_dourado",
+    1,
+    1,
+    6,
+    20
+   ],
+   [
+    "incubadora_amarela",
+    4,
+    5,
+    4
+   ]
+  ],
+  "lendario": [
+   [
+    "ovo_cintilante",
+    1,
+    1,
+    6
+   ],
+   [
+    "aco",
+    40000,
+    60000,
+    4
+   ],
+   [
+    "doce_universal",
+    15,
+    20,
+    3
+   ],
+   [
+    "bau_espiritual_dourado",
+    3,
+    3,
+    3,
+    20
+   ],
+   [
+    "ovo_lendaria",
+    1,
+    1,
+    5
+   ]
+  ]
+ }
+}

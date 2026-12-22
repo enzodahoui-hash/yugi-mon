@@ -42,14 +42,18 @@ func _itens_existem() -> void:
 	var todos: Array = []
 	for d in Rotina.cfg().presente:
 		todos.append_array(d.itens)
-		todos.append_array(d.get("sem_bau", []))
+		todos.append_array(d.get("com_nivel", []))
+		_checar(d.itens.any(func(it): return Tesouros.eh(String(it[0]))), "todo dia tem Baú do Tesouro")
+	for m in Rotina.cfg().trilha:
+		todos.append_array(m.itens)
+	todos.append_array(Rotina.cfg().primeira_vitoria.itens)
 	for d in Rotina.cfg().desafios.lista:
 		todos.append_array(d.premio)
 	todos.append_array(Rotina.cfg().desafios.completo)
 	todos.append_array(Rotina.cfg().desafios.completo_sem_bau)
 	for it in todos:
 		var id := String(it[0])
-		_checar(id in ["aco", "essencia"] or Dados.itens.has(id), "item da Rotina existe: %s" % id)
+		_checar(id in ["aco", "essencia"] or Dados.itens.has(id) or not Ovos.info(id.trim_prefix("ovo_")).is_empty(), "item da Rotina existe: %s" % id)
 		_checar(ResourceLoader.exists("res://arte/itens/%s.png" % Rotina.icone_item(id)) or id in ["pitanga_dourada", "jabuticaba_runica", "caja_gemeo"], "ícone de %s" % id)
 	_checar(Rotina.cfg().presente.size() == 7, "calendário de 7 dias")
 
@@ -67,26 +71,28 @@ func _save_antigo() -> void:
 
 func _presente() -> void:
 	var j := _novo()
-	var po0 := j.inventario.quantidade("po_arcano")
 	var r := Rotina.resgatar_presente(j, T0)
 	_checar(not r.is_empty() and int(r.casa) == 0 and int(r.sequencia) == 1, "Dia 1 resgatado (%s)" % str(r))
-	_checar(j.inventario.quantidade("po_arcano") == po0 + 150, "Dia 1 dá 150 Pó Arcano")
+	_checar(j.inventario.quantidade("tesouro_bronze") == 1, "Dia 1 dá um Baú de Bronze")
 	_checar(Rotina.resgatar_presente(j, T0 + 3600).is_empty(), "um presente por dia")
 	_checar(not Rotina.presente_disponivel(j, T0 + 3600) and Rotina.casa_hoje(j, T0 + 3600) == 0, "depois de pegar, hoje mostra o Dia 1 pego")
-	var sel0 := j.inventario.quantidade("selo_prata")
 	var r2 := Rotina.resgatar_presente(j, T0 + DIA)
-	_checar(int(r2.casa) == 1 and int(r2.sequencia) == 2 and j.inventario.quantidade("selo_prata") == sel0 + 3, "Dia 2: 3 Selos de Prata, sequência 2")
+	_checar(int(r2.casa) == 1 and int(r2.sequencia) == 2 and j.inventario.quantidade("tesouro_prata") == 1, "Dia 2: Baú de Prata, sequência 2")
 	var volta := Jogador.from_dict(j.to_dict())
 	_checar(Rotina.sequencia(volta, T0 + DIA) == 2 and not Rotina.presente_disponivel(volta, T0 + DIA), "rotina vai e volta no save")
-	# Dia 7: Baú Dourado com nível 20+, senão selos e aço
+	# Dia 7: três Baús do Tesouro, Ovo Épico e, com nível 20+, o Baú Espiritual Dourado
 	for k in range(2, 6):
 		Rotina.resgatar_presente(j, T0 + DIA * k)
 	var baus0 := j.inventario.quantidade("bau_espiritual_dourado")
 	j.nivel = 25
 	var r7 := Rotina.resgatar_presente(j, T0 + DIA * 6)
 	_checar(int(r7.casa) == 6 and j.inventario.quantidade("bau_espiritual_dourado") == baus0 + 1, "Dia 7 dá o Baú Espiritual Dourado")
+	_checar(j.inventario.quantidade("tesouro_grimorio") == 1 and j.inventario.quantidade("tesouro_estelar") == 2, "Dia 7: Baú do Grimório e mais")
+	_checar(Ovos.lista(j).size() == 2, "Dia 7: Ovo Épico, e o Ovo Raro da trilha")
+	_checar(int(r7.trilha.dia) == 7 and j.inventario.quantidade("tesouro_runico") == 2, "trilha: o 7º presente dá prêmio extra")
 	var jb := _novo(5)
-	_checar(String(Rotina.itens_da_casa(jb, 6, T0)[0][0]) == "selo_ouro", "Dia 7 antes do nível 20: selos de ouro e aço")
+	_checar(not Rotina.itens_da_casa(jb, 6, T0).any(func(it): return String(it[0]).begins_with("bau_")), "antes do nível 20 não há Baú Espiritual")
+	_checar(String(Rotina.itens_da_casa(jb, 6, T0)[0][0]) == "tesouro_grimorio", "o Baú do Grimório sai em qualquer nível")
 
 
 func _folga_e_quebra() -> void:
@@ -108,9 +114,18 @@ func _semana() -> void:
 	for k in 7:
 		Rotina.resgatar_presente(j, T0 + DIA * k)
 	_checar(Rotina.casa_hoje(j, T0 + DIA * 7) == 0 and Rotina.semanas(j, T0 + DIA * 7) == 1, "depois do Dia 7 volta ao Dia 1 da semana 2")
-	var po0 := j.inventario.quantidade("po_arcano")
 	Rotina.resgatar_presente(j, T0 + DIA * 7)
-	_checar(j.inventario.quantidade("po_arcano") == po0 + roundi(150 * 1.25), "semana 2: +25%% (%d)" % (j.inventario.quantidade("po_arcano") - po0))
+	var s1 := Tesouros.mult(_novo(), T0)
+	_checar(is_equal_approx(Tesouros.mult(j, T0 + DIA * 7), s1 * 1.25), "semana 2: +25% de Aço nos baús")
+	# a trilha não zera quando se falta, e recomeça depois do 28
+	var k := _novo()
+	var ganhos: Array = []
+	for i in 29:
+		var rr := Rotina.resgatar_presente(k, T0 + DIA * i * 4)
+		if not (rr.trilha as Dictionary).is_empty():
+			ganhos.append(int(rr.trilha.dia))
+	_checar(ganhos == [7, 14, 21, 28] and Rotina.trilha_pos(k) == 1, "trilha de 28 presentes mesmo faltando (%s)" % str(ganhos))
+	_checar(Ovos.lista(k).any(func(o): return String(o.r) == "cintilante"), "o presente 28 dá o Ovo Cintilante")
 
 
 func _desafios() -> void:
@@ -143,7 +158,11 @@ func _desafios() -> void:
 	j.nivel = 20
 	var fim := Rotina.verificar(j, T0)
 	_checar(fim.size() == 3 and bool(fim[2].completo), "os 3 feitos dão o Baú do Dia (%d novos)" % fim.size())
-	_checar(j.inventario.quantidade("bau_espiritual") == baus0 + 1, "Baú Espiritual do dia")
+	_checar(j.inventario.quantidade("bau_espiritual") == baus0 + 1 and j.inventario.quantidade("tesouro_ouro") == 1, "Baú do Dia: Ouro e Espiritual")
+	_checar(j.inventario.quantidade("tesouro_bronze") == 3, "cada desafio dá um Baú de Bronze")
+	Rotina.estado(j).sequencia = 8
+	Rotina.estado(j).dia_presente = Rotina.dia(T0)
+	_checar(String(Rotina.premio_completo(j, T0)[0][0]) == "tesouro_runico", "na 2ª semana o Baú do Dia vira Rúnico")
 	# no dia seguinte, desafios novos com a base de hoje
 	var amanha := Rotina.desafios(j, T0 + DIA)
 	_checar(amanha.size() == 3 and Rotina.feitos(j, T0 + DIA) == 0, "desafios novos no dia seguinte")
@@ -212,10 +231,23 @@ func _mundo() -> void:
 	await _print("rotina_tela")
 	tela.btn_resgatar.pressed.emit()
 	_checar(not Rotina.presente_disponivel(j, hoje) and Rotina.sequencia(j, hoje) == 5, "resgatar pela tela (sequência 5)")
-	await _esperar(0.7)
+	_checar(is_instance_valid(tela.abertura), "resgatar já abre o baú")
+	await _esperar(0.9)
 	await _print("rotina_festa")
-	await _esperar(3.2)
+	tela.abertura.acelerar()
+	_checar(tela.abertura.revelado, "clique revela tudo")
+	await _esperar(0.5)
+	tela.abertura.terminou.emit()
+	await _esperar(0.2)
 	await _print("rotina_depois")
+	_checar(Tesouros.total(j) > 0 and tela.btn_abrir != null and not tela.btn_abrir.disabled, "baús dos dias anteriores esperando")
+	tela.btn_abrir.pressed.emit()
+	_checar(Tesouros.total(j) == 0 and is_instance_valid(tela.abertura), "abre todos os guardados")
+	tela.abertura.mostrar_resumo()
+	await _esperar(1.6)
+	await _print("rotina_resumo")
+	tela.abertura.terminou.emit()
+	await _esperar(0.1)
 	cena._fechar_modal(tela)
 	await process_frame
 	_checar(not cena.selo_rotina.visible, "selo some depois de pegar")

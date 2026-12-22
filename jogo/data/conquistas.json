@@ -2,10 +2,10 @@
  "_comentario": "Fase O: conquistas e títulos. tipo+arg dizem de onde vem o número (core/conquistas.gd, func valor); meta é o alvo; medalha dá prêmio e bônus fixo; titulo = [menino, menina]; secreta aparece como ??? até ser feita. O bônus soma em ataque, defesa e vida de todas as criaturas, até o teto.",
  "teto_bonus": 0.10,
  "medalhas": {
-  "bronze": {"nome": "Bronze", "icone": "medalha_bronze", "cor": "#d08a4e", "bonus": 0.001, "premio": [["aco", 60], ["po_arcano", 50]]},
-  "prata": {"nome": "Prata", "icone": "medalha_prata", "cor": "#c9d3e6", "bonus": 0.002, "premio": [["aco", 150], ["essencia", 2]]},
-  "ouro": {"nome": "Ouro", "icone": "medalha_ouro", "cor": "#ffcc33", "bonus": 0.004, "premio": [["aco", 400], ["essencia", 5], ["doce_universal", 1]]},
-  "platina": {"nome": "Platina", "icone": "medalha_platina", "cor": "#8ff0ff", "bonus": 0.01, "premio": [["aco", 1000], ["essencia", 10], ["bau_espiritual_dourado", 1]]}
+  "bronze": {"nome": "Bronze", "icone": "medalha_bronze", "cor": "#d08a4e", "bonus": 0.001, "premio": [["aco", 250], ["po_arcano", 50]]},
+  "prata": {"nome": "Prata", "icone": "medalha_prata", "cor": "#c9d3e6", "bonus": 0.002, "premio": [["tesouro_prata", 1], ["essencia", 2]]},
+  "ouro": {"nome": "Ouro", "icone": "medalha_ouro", "cor": "#ffcc33", "bonus": 0.004, "premio": [["tesouro_ouro", 1], ["essencia", 5], ["doce_universal", 1]]},
+  "platina": {"nome": "Platina", "icone": "medalha_platina", "cor": "#8ff0ff", "bonus": 0.01, "premio": [["tesouro_estelar", 1], ["essencia", 10], ["bau_espiritual_dourado", 1]]}
  },
  "categorias": [
   {"id": "captura", "nome": "Captura", "icone": "selo_ouro"},
@@ -37,6 +37,7 @@
   {"id": "ovos_5", "cat": "captura", "nome": "Ninho Quente", "texto": "Choque 5 ovos", "tipo": "diario", "arg": "ovos_chocados", "meta": 5, "medalha": "bronze"},
   {"id": "ovos_25", "cat": "captura", "nome": "Casca Partida", "texto": "Choque 25 ovos", "tipo": "diario", "arg": "ovos_chocados", "meta": 25, "medalha": "prata"},
   {"id": "ovos_100", "cat": "captura", "nome": "Guardião dos Ninhos", "texto": "Choque 100 ovos", "tipo": "diario", "arg": "ovos_chocados", "meta": 100, "medalha": "ouro", "titulo": ["Guardião dos Ninhos", "Guardiã dos Ninhos"]},
+  {"id": "ovo_lendario", "cat": "captura", "nome": "Casca de Ouro", "texto": "Choque um Ovo Lendário", "tipo": "diario", "arg": "ovos_lendarios", "meta": 1, "medalha": "ouro"},
   {"id": "bestiario_10", "cat": "colecao", "nome": "Página Um", "texto": "Tenha 10% do Bestiário capturado", "tipo": "bestiario", "meta": 10, "medalha": "bronze"},
   {"id": "bestiario_25", "cat": "colecao", "nome": "Caderno de Campo", "texto": "Tenha 25% do Bestiário capturado", "tipo": "bestiario", "meta": 25, "medalha": "bronze"},
   {"id": "bestiario_50", "cat": "colecao", "nome": "Meio Bestiário", "texto": "Tenha 50% do Bestiário capturado", "tipo": "bestiario", "meta": 50, "medalha": "ouro", "titulo": ["Estudioso dos Místicos", "Estudiosa dos Místicos"]},
