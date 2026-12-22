@@ -170,6 +170,13 @@
     "É por isso que eu gosto deste trabalho!"
    ]
   },
+  "eclipse_fogo": {"titulo": "O que não aquece · Ordem do Eclipse", "entrada": ["Tudo vira cinza. Você também.", "Sente frio? Eu sinto."], "venceu": ["Apagou.", "Silêncio, enfim."], "perdeu": ["Está… quente.", "Então ainda dá para acender."]},
+  "eclipse_agua": {"titulo": "A maré que não volta · Ordem do Eclipse", "entrada": ["Eu avisei para não chegar perto.", "Lute de verdade. Por favor."], "venceu": ["Afunda quem vem me buscar.", "A maré leva tudo."], "perdeu": ["Você veio mesmo.", "Pronto. Pode tocar o sino."]},
+  "eclipse_floresta": {"titulo": "Ferro na raiz · Ordem do Eclipse", "entrada": ["Árvore não grita. Você grita?", "Cada estaca no lugar certo."], "venceu": ["Galho fino quebra fácil.", "Uma testemunha a menos."], "perdeu": ["Isso não estava no plano.", "Um esquilo. Perdi para um esquilo."]},
+  "eclipse_neve": {"titulo": "Neve do esquecimento · Ordem do Eclipse", "entrada": ["Quer esquecer que isto aconteceu?", "Lembrar dói. Eu resolvo."], "venceu": ["Durma na neve.", "Amanhã você nem lembra."], "perdeu": ["Parou de nevar…", "Agora eu lembro de tudo."]},
+  "eclipse_pantano": {"titulo": "Voz de ninguém · Ordem do Eclipse", "entrada": ["Eu sei a voz de quem você perdeu.", "Shhh. Escute."], "venceu": ["Boa noite, aprendiz.", "Mais um que me ouviu."], "perdeu": ["Esta voz… é a minha.", "Não me imite."]},
+  "eclipse_vento": {"titulo": "O ladrão de vento · Ordem do Eclipse", "entrada": ["Se eu não subo, ninguém sobe!", "Cuidado com o saco! É sério!"], "venceu": ["E sem tirar o pé do chão!", "Ha! Ventou para o meu lado."], "perdeu": ["Fui eu que voei?", "Tá. Pode soltar o vento."]},
+  "eclipse_pedra": {"titulo": "O que ninguém respondeu · Ordem do Eclipse", "entrada": ["Fala baixo.", "Grite. Ninguém vem."], "venceu": ["Silêncio.", "Nem o eco ficou."], "perdeu": ["Você… respondeu.", "Ouvi alguma coisa. Foi você?"]},
   "eclipse_soldado": {
    "titulo": "Ordem do Eclipse",
    "entrada": [

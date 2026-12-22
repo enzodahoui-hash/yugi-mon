@@ -1,8 +1,10 @@
 {
-  "_comentario": "Missões. 'objetivo.tipo': capturar | vencer | minerar_batidas | coletar | falar. 'proxima' encadeia a história.",
+  "_comentario": "Missões. 'objetivo.tipo': capturar | vencer | minerar_batidas | coletar | falar. 'proxima' encadeia a história. 'fala' e 'agradece' são o que Ozne diz ao pedir e ao receber.",
   "missoes": {
     "m01_primeira_captura": {
       "titulo": "O primeiro vínculo",
+      "fala": "Um selo não prende. Ele pergunta. Vá até a grama alta, encontre um Místico e veja o que ele responde.",
+      "agradece": "{explicando}Ele disse sim. Você viu os olhos dele? Guarde esse instante. Nenhum outro vai ser o primeiro.",
       "giver": "ozne",
       "texto": "Ozne quer ver você capturar seu primeiro Místico selvagem na grama alta.",
       "objetivo": {"tipo": "capturar", "quantidade": 1},
@@ -11,14 +13,18 @@
     },
     "m02_aco_negro": {
       "titulo": "O brilho do Aço Negro",
+      "fala": "Há pedras a leste que dormem há mil anos. Bata vinte vezes e escute. O Aço Negro só sai para quem insiste.",
+      "agradece": "{serio}Sinta o peso. As espadas dos reis antigos eram deste metal. As correntes também.",
       "giver": "ozne",
-      "texto": "Vá até as minas a nordeste e minere 20 vezes as pedras brancas ou verdes.",
+      "texto": "Vá até a Pedreira do Aço Negro, a leste da cidade, e minere 20 vezes as pedras brancas ou verdes.",
       "objetivo": {"tipo": "minerar_batidas", "quantidade": 20},
       "recompensa": {"aco_negro": 80, "itens": {"pocao": 3, "reviver": 1}, "cartas": {"reforco": 1}, "xp_mago": 150},
       "proxima": "m03_time_completo"
     },
     "m03_time_completo": {
       "titulo": "Três contra o mundo",
+      "fala": "Um mago sozinho é um alvo. Dois são uma conversa. Três são um time. Reúna três e vença cinco batalhas.",
+      "agradece": "Cinco vitórias, e nenhum deles olhou para trás para ver se você ainda estava lá. Eles já sabiam.",
       "giver": "ozne",
       "texto": "Um mago precisa de um time. Tenha 3 Místicos e vença 5 batalhas.",
       "objetivo": {"tipo": "vencer", "quantidade": 5},
@@ -27,6 +33,8 @@
     },
     "m04_coleta": {
       "titulo": "Ervas do bosque",
+      "fala": "Os arbustos do bosque escondem ervas. Colha seis vezes. Quem só sabe ferir não vai longe.",
+      "agradece": "{explicando}Mãos de quem cura. Eu tive um aprendiz com mãos assim. Hoje ela dirige uma escola.",
       "giver": "ozne",
       "texto": "Colete 6 vezes nos arbustos do bosque. Alquimia será importante.",
       "objetivo": {"tipo": "coletar", "quantidade": 6},
@@ -35,6 +43,8 @@
     },
     "m05_portao": {
       "titulo": "O portão selado",
+      "fala": "O portão a leste não tem fechadura. Ele mede você. Volte quando for um mago de nível cinco.",
+      "agradece": "{sombrio}Ele se abriu. Sete reinos, sete chaves… Quer dizer: sete caminhos. Escolha por onde começar.",
       "giver": "ozne",
       "texto": "Chegue ao nível de mago 5. Dizem que o portão a leste reage à força dos magos…",
       "objetivo": {"tipo": "nivel_mago", "quantidade": 5},
@@ -43,6 +53,8 @@
     },
     "m_lar": {
       "titulo": "Um lar para alguém",
+      "fala": "Até o mais forte dos Místicos quer uma tigela com o nome dele. Dê um lar a um dos seus.",
+      "agradece": "{triste}Uma casa com alguém dentro. Cuide para que continue assim.",
       "giver": "ozne",
       "texto": "Escolha um Místico companheiro para morar na casa, ponha a caminha e o comedouro e dê a primeira fruta.",
       "objetivo": {"tipo": "lar", "quantidade": 3},

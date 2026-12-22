@@ -1,0 +1,2572 @@
+{
+ "_comentario": "Crônica: a história principal em capítulos ('cronica', um por reino, em qualquer ordem) e as histórias curtas dos moradores ('lado'). Regras em core/cronica.gd, telas em ui/cronica_ui.gd e ui/tela_missoes.gd. Fala: [quem, expressão, texto] ou só texto (narração); 'EU' é o mago; {nome} vira o nome dele. Quem: 'p1'..'p13' (moradores do reino em conversas.json) ou o nome. Onde: '@tipo' (porta de um lugar, data/lugares.json), '#Zona do mapa', 'p7' ou 'n:Nome' (perto da pessoa). Passos: falar, pistas, perseguir, duelo, fazer, entregar, enigma. 'paginas': saem na ordem em que o jogador termina os capítulos dos reinos.",
+ "paginas": [
+  "Era uma vez, antes dos sete reinos, um menino que ninguém veio buscar. Ele morava numa torre cheia de livros, e nos livros todo mundo tinha alguém.",
+  "Uma noite ele pegou um caderno em branco e desenhou um amigo. Desenhou com tanto cuidado, e com tanta vontade, que o amigo piscou. Foi o primeiro Místico.",
+  "Vieram outros. Centenas. E eles fizeram uma coisa que o menino não esperava: saíram do caderno e foram procurar outras crianças. Escolhiam sempre as que estavam sozinhas.",
+  "É por isso que todo mago é órfão. Não é a magia que leva os pais embora. São os Místicos que encontram, primeiro, quem mais precisa deles.",
+  "O menino ficou velho. Olhou em volta e a torre estava vazia de novo. Todos os seus amigos tinham virado amigos de outra pessoa. E ele teve medo. E o medo virou uma Ordem.",
+  "Para fechar o caderno e trazer todos de volta, ele precisa de sete chaves, uma de cada reino, trazidas por alguém que os Místicos amem de verdade. Alguém como você.",
+  "Se você está lendo isto, então juntou tudo. Eu mesmo rasguei esta página, e eu mesmo a espalhei onde pudesse ser achada. Não tive coragem de queimar. Espero que alguém me impeça."
+ ],
+ "historias": [
+  {
+   "id": "cap_ozne",
+   "tipo": "cronica",
+   "reino": "inicial",
+   "nome": "A Página Arrancada",
+   "sub": "Alguém não quer que você leia o começo desta história.",
+   "resumo": "Tobi achou um livro com uma página arrancada na Biblioteca Arcana. Era a página que contava quem criou os Místicos.",
+   "premio": {
+    "aco": 400,
+    "aco_nivel": 20,
+    "xp_mago": 200,
+    "itens": [
+     [
+      "tesouro_prata",
+      1
+     ],
+     [
+      "selo_prata",
+      3
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "Tobi",
+     "texto": "Fale com Tobi, perto da praça da Cidade de Ozne.",
+     "falas": [
+      [
+       "Tobi",
+       "medo",
+       "{nome}! Q-que bom que é você. Promete não rir?"
+      ],
+      [
+       "Tobi",
+       "serio",
+       "Lembra do livro da página arrancada? Eu medi o rasgo. É de hoje. Alguém entrou na biblioteca esta noite."
+      ],
+      [
+       "Tobi",
+       "medo",
+       "A página contava quem criou os Místicos. Quem rouba isso?! Ninguém rouba uma resposta. A não ser que ela seja perigosa."
+      ],
+      [
+       "EU",
+       "determinado",
+       "Então vamos procurar. Quem foge com pressa sempre deixa alguma coisa para trás."
+      ]
+     ]
+    },
+    {
+     "tipo": "pistas",
+     "texto": "Procure 3 pistas do ladrão pela Cidade de Ozne.",
+     "pistas": [
+      {
+       "onde": "@biblioteca",
+       "icone": "pista",
+       "fala": [
+        "Um fiapo de tecido preto, preso no batente. A costura é vermelha.",
+        "O tecido está frio. Frio demais para um dia como este."
+       ]
+      },
+      {
+       "onde": "n:Lia",
+       "icone": "pista",
+       "fala": [
+        "Pegadas molhadas saindo da fonte. Quem passou aqui lavou as mãos… e a água ficou escura por um instante."
+       ]
+      },
+      {
+       "onde": "@mercado",
+       "icone": "pista",
+       "fala": [
+        "Um botão de metal. Gravado nele, um círculo negro sobre um anel dourado.",
+        "Um eclipse."
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "perseguir",
+     "quem": "Capa Escura",
+     "texto": "Uma capa escura está espiando você! Alcance quem é.",
+     "pontos": [
+      "n:Guarda",
+      "@arena",
+      "#Rota do Norte"
+     ],
+     "gritos": [
+      "Rápido demais, aprendiz.",
+      "Você não devia estar olhando para isso.",
+      "…Tá bom. Chega de correr."
+     ],
+     "falas": [
+      [
+       "Capa Escura",
+       "rindo",
+       "Persistente. O mestre avisou que você era assim."
+      ],
+      [
+       "EU",
+       "determinado",
+       "Que mestre? Devolva a página!"
+      ]
+     ]
+    },
+    {
+     "tipo": "duelo",
+     "quem": "Soldado do Eclipse",
+     "onde": "#Rota do Norte",
+     "texto": "Vença o Soldado do Eclipse e recupere a página.",
+     "falas": [
+      [
+       "Soldado do Eclipse",
+       "atacando",
+       "Quer a página? Tire da minha mão."
+      ]
+     ],
+     "vitoria": [
+      [
+       "Soldado do Eclipse",
+       "derrotado",
+       "Pode ficar com esse pedaço. O resto já está longe: sete pedaços, sete reinos, sete de nós."
+      ],
+      "O soldado some numa fumaça escura. No chão fica um canto de papel com duas palavras: “Era uma vez”."
+     ],
+     "derrota": [
+      [
+       "Soldado do Eclipse",
+       "rindo",
+       "Volte quando a sua sombra crescer."
+      ]
+     ],
+     "nivel_rel": -2,
+     "n": 1,
+     "piso": 3
+    },
+    {
+     "tipo": "falar",
+     "quem": "Diretora Ilvara",
+     "texto": "Mostre o pedaço da página à Diretora Ilvara.",
+     "falas": [
+      [
+       "Diretora Ilvara",
+       "preocupada",
+       "A Ordem do Eclipse, dentro da minha cidade…"
+      ],
+      [
+       "Diretora Ilvara",
+       "serio",
+       "Eles repartiram a página para que ninguém juntasse a história. Então é exatamente isso que nós vamos fazer."
+      ],
+      [
+       "Diretora Ilvara",
+       "serio",
+       "Você vai viajar pelos sete reinos de qualquer jeito, {nome}. Fique de olho no que estiver… errado. A Ordem sempre deixa um lugar mais triste do que encontrou."
+      ],
+      [
+       "EU",
+       "determinado",
+       "Sete reinos, sete pedaços. Eu trago todos."
+      ]
+     ]
+    }
+   ],
+   "abre": {
+    "missao": "m01_primeira_captura"
+   },
+   "pagina": false
+  },
+  {
+   "id": "cap_fogo",
+   "tipo": "cronica",
+   "reino": "fogo",
+   "nome": "O Fogo Que Não Aquece",
+   "sub": "As forjas de Brasária acordaram frias.",
+   "resumo": "Numa cidade construída em volta de um vulcão, ninguém consegue acender uma vela. Alguém levou a Brasa-Mãe das forjas.",
+   "premio": {
+    "aco": 600,
+    "aco_nivel": 30,
+    "xp_mago": 400,
+    "itens": [
+     [
+      "tesouro_ouro",
+      1
+     ],
+     [
+      "ovo_rara",
+      1
+     ],
+     [
+      "selo_ouro",
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "p1",
+     "texto": "Fale com a Ferreira Dalva, em Brasária.",
+     "falas": [
+      [
+       "Ferreira Dalva",
+       "neutro",
+       "Encoste a mão na forja. Pode encostar. …Viu? Gelada."
+      ],
+      [
+       "Ferreira Dalva",
+       "neutro",
+       "A Brasa-Mãe arde aqui desde a minha bisavó. Todas as forjas da cidade foram acesas com ela. Hoje cedo o braseiro estava vazio."
+      ],
+      [
+       "Ferreira Dalva",
+       "neutro",
+       "Fogo eu acendo outro. Mas ele não aquece. É como abraçar alguém que está pensando em outra coisa."
+      ],
+      [
+       "EU",
+       "determinado",
+       "Alguém deixou rastro. Brasa quente não se carrega no bolso."
+      ]
+     ]
+    },
+    {
+     "tipo": "pistas",
+     "texto": "Siga o rastro de cinzas na Encosta de Cinzas (3 pistas).",
+     "pistas": [
+      {
+       "onde": "#Encosta de Cinzas",
+       "icone": "pista",
+       "fala": [
+        "Cinza branca, em linha reta. Quem carregava a brasa não estava correndo. Estava passeando."
+       ]
+      },
+      {
+       "onde": "#Encosta de Cinzas",
+       "icone": "pista",
+       "fala": [
+        "Um punhado de fósforos partidos ao meio. Todos apagados antes de queimar."
+       ]
+      },
+      {
+       "onde": "#Encosta de Cinzas",
+       "icone": "pista",
+       "fala": [
+        "Uma luva preta, chamuscada só na palma. No punho está bordado um nome: Cinza."
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fazer",
+     "texto": "Os Místicos de Fogo sentem falta da Brasa-Mãe e estão agitados. Acalme 4 deles em batalha.",
+     "objetivo": {
+      "tipo": "vencer",
+      "quantidade": 4,
+      "elemento": "fogo"
+     }
+    },
+    {
+     "tipo": "enigma",
+     "quem": "p2",
+     "texto": "Pergunte ao Vigia Rufo o que ele viu lá de cima.",
+     "falas": [
+      [
+       "Vigia Rufo",
+       "neutro",
+       "Doze anos olhando fumaça, eu conheço todas. Ontem à noite vi três: uma branca, uma preta e uma que descia."
+      ],
+      [
+       "Vigia Rufo",
+       "neutro",
+       "A branca era a padaria. A preta, meu jantar. E a que descia… ora, fumaça quente sobe. Sempre."
+      ]
+     ],
+     "pergunta": "O que era a fumaça que descia?",
+     "opcoes": [
+      "Alguém carregando algo muito quente",
+      "Uma fumaça fria, feita por magia",
+      "O vulcão respirando"
+     ],
+     "certa": 1,
+     "erro": "Hum, não. Se fosse quente, subia. Pense de novo.",
+     "acerto": [
+      [
+       "Vigia Rufo",
+       "neutro",
+       "Fria! Foi o que eu pensei e tive vergonha de dizer. Ela desceu no Bosque Chamuscado, atrás das árvores mortas."
+      ],
+      [
+       "Vigia Rufo",
+       "neutro",
+       "Vá com cuidado. Eu fico aqui. Alguém tem que vigiar o vulcão. É a minha desculpa oficial."
+      ]
+     ]
+    },
+    {
+     "tipo": "duelo",
+     "quem": "Cinza",
+     "onde": "#Bosque Chamuscado",
+     "texto": "Encontre Cinza no Bosque Chamuscado e recupere a Brasa-Mãe.",
+     "falas": [
+      [
+       "Cinza",
+       "neutro",
+       "Sabe o que sobra depois que tudo queima? Silêncio. Eu gosto de silêncio."
+      ],
+      [
+       "EU",
+       "determinado",
+       "Tem gente com frio por sua causa."
+      ],
+      [
+       "Cinza",
+       "atacando",
+       "Eu tive frio a vida inteira. Ninguém devolveu nada para mim."
+      ]
+     ],
+     "vitoria": [
+      [
+       "Cinza",
+       "derrotado",
+       "Ela… está quente. Eu não sentia isso desde criança."
+      ],
+      [
+       "Cinza",
+       "derrotado",
+       "Leve a brasa. E leve isto. O mestre disse que a página não valia nada. Mentiu. Ele sempre fala baixo quando mente."
+      ]
+     ],
+     "derrota": [
+      [
+       "Cinza",
+       "rindo",
+       "Viu? No fim, tudo vira eu."
+      ]
+     ]
+    },
+    {
+     "tipo": "falar",
+     "quem": "p1",
+     "texto": "Devolva a Brasa-Mãe à Ferreira Dalva.",
+     "falas": [
+      "A brasa pula da sua mão para o braseiro como quem volta para casa. Uma a uma, todas as forjas da rua se acendem.",
+      [
+       "Ferreira Dalva",
+       "neutro",
+       "Olha aí… Olha aí! Ouça! Tim, tim, tom!"
+      ],
+      [
+       "Ferreira Dalva",
+       "neutro",
+       "Minha bisavó dizia que a brasa escolhe quem carrega ela. Escolheu bem."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cap_agua",
+   "tipo": "cronica",
+   "reino": "agua",
+   "nome": "A Maré Que Esqueceu de Voltar",
+   "sub": "O mar foi embora ontem à noite. Não disse quando volta.",
+   "resumo": "Em Maréolis a água dos canais baixa mais a cada dia. Os pescadores encontram garrafas com recados pela metade.",
+   "premio": {
+    "aco": 600,
+    "aco_nivel": 30,
+    "xp_mago": 400,
+    "itens": [
+     [
+      "tesouro_ouro",
+      1
+     ],
+     [
+      "ovo_rara",
+      1
+     ],
+     [
+      "selo_ouro",
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "p1",
+     "texto": "Fale com o Pescador Amaro, em Maréolis.",
+     "falas": [
+      [
+       "Pescador Amaro",
+       "neutro",
+       "Quarenta anos de mar. Ele sempre foi, ele sempre voltou. Ontem ele só foi."
+      ],
+      [
+       "Pescador Amaro",
+       "neutro",
+       "E olhe isto: garrafa. Chegaram três na Praia Oeste. Mensagem dentro. Eu não abri. Garrafa fechada é assunto dos outros."
+      ],
+      [
+       "EU",
+       "determinado",
+       "Se o mar deixou para trás, talvez seja para alguém achar."
+      ]
+     ]
+    },
+    {
+     "tipo": "pistas",
+     "texto": "Abra as 3 garrafas na Praia Oeste.",
+     "pistas": [
+      {
+       "onde": "#Praia Oeste",
+       "icone": "garrafa",
+       "fala": [
+        "Primeira garrafa: “…e a lua não puxa mais a água. Quem puxa sou eu.”"
+       ]
+      },
+      {
+       "onde": "#Praia Oeste",
+       "icone": "garrafa",
+       "fala": [
+        "Segunda garrafa: “Prendi a maré num sino. Enquanto ele não tocar, ela não volta.”"
+       ]
+      },
+      {
+       "onde": "#Praia Oeste",
+       "icone": "garrafa",
+       "fala": [
+        "Terceira garrafa, com a letra tremida: “Alguém, por favor, toque o sino.”",
+        "As três têm a mesma letra."
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "enigma",
+     "quem": "p12",
+     "texto": "Mostre os recados à Vovó Marola.",
+     "falas": [
+      [
+       "Vovó Marola",
+       "neutro",
+       "Deixe ver, que eu tricoto e leio ao mesmo tempo."
+      ],
+      [
+       "Vovó Marola",
+       "neutro",
+       "Hum. Quem se gaba na primeira e pede socorro na terceira é a mesma pessoa. Já criei filho assim."
+      ]
+     ],
+     "pergunta": "O que a pessoa das garrafas quer de verdade?",
+     "opcoes": [
+      "Que ninguém descubra o plano",
+      "Que alguém a impeça",
+      "Vender o sino"
+     ],
+     "certa": 1,
+     "erro": "Leia a terceira de novo, meu bem. Com calma. A verdade costuma vir por último.",
+     "acerto": [
+      [
+       "Vovó Marola",
+       "neutro",
+       "Isso. Ela quer que alguém pare tudo, e não sabe pedir. O nome dela é Ressaca. Brincava nesta ponte."
+      ],
+      [
+       "Vovó Marola",
+       "neutro",
+       "Se for atrás, corra. Aquela menina sempre foi rápida."
+      ]
+     ]
+    },
+    {
+     "tipo": "perseguir",
+     "quem": "Ressaca",
+     "texto": "Ressaca está fugindo pelas pontes! Vá atrás dela.",
+     "pontos": [
+      "p7",
+      "@cura",
+      "p6",
+      "#Recife Leste"
+     ],
+     "gritos": [
+      "Não chegue perto!",
+      "Eu mandei recado para ninguém. Ninguém!",
+      "Por que você ainda está vindo?",
+      "…Você leu a terceira."
+     ],
+     "falas": [
+      [
+       "Ressaca",
+       "neutro",
+       "Você leu a terceira garrafa."
+      ],
+      [
+       "EU",
+       "determinado",
+       "Li. Onde está o sino?"
+      ]
+     ]
+    },
+    {
+     "tipo": "duelo",
+     "quem": "Ressaca",
+     "onde": "#Recife Leste",
+     "texto": "Vença Ressaca no Recife Leste e toque o sino.",
+     "falas": [
+      [
+       "Ressaca",
+       "atacando",
+       "Não posso só entregar. Eles saberiam. Então lute comigo. Lute de verdade."
+      ]
+     ],
+     "vitoria": [
+      [
+       "Ressaca",
+       "derrotado",
+       "Obrigada. Diga à Marola… não, não diga nada. Ela já sabe, não é?"
+      ],
+      "Você toca o sino. Longe, muito longe, alguma coisa enorme se vira na cama e resolve voltar para casa.",
+      [
+       "Ressaca",
+       "derrotado",
+       "Tome. É o pedaço que me deram para guardar. Nunca tive coragem de ler."
+      ]
+     ],
+     "derrota": [
+      [
+       "Ressaca",
+       "neutro",
+       "Tente de novo. Por favor."
+      ]
+     ]
+    },
+    {
+     "tipo": "falar",
+     "quem": "p1",
+     "texto": "Conte ao Pescador Amaro que a maré voltou.",
+     "falas": [
+      "A água sobe pelos canais devagarinho, como quem entra em casa tarde e não quer acordar ninguém.",
+      [
+       "Pescador Amaro",
+       "neutro",
+       "Voltou! Olhe os barcos! Olhe o meu barco! Ele está… indo embora sem mim! EI!"
+      ],
+      [
+       "Pescador Amaro",
+       "neutro",
+       "Este mar é igual a gente boa. Às vezes some. Mas avisa pela garrafa."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cap_floresta",
+   "tipo": "cronica",
+   "reino": "floresta",
+   "nome": "O Carvalho Que Parou de Falar",
+   "sub": "As folhas de Silvânia estão caindo sem fazer barulho.",
+   "resumo": "O Carvalho Ancestral sempre respondeu aos alunos do Colégio. Há três dias ele não diz nada, e a mata inteira prende a respiração.",
+   "premio": {
+    "aco": 600,
+    "aco_nivel": 30,
+    "xp_mago": 400,
+    "itens": [
+     [
+      "tesouro_ouro",
+      1
+     ],
+     [
+      "ovo_rara",
+      1
+     ],
+     [
+      "selo_ouro",
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "p3",
+     "texto": "Fale com a Aluna Íris, em Silvânia.",
+     "falas": [
+      [
+       "Aluna Íris",
+       "neutro",
+       "Shh! …Ouviu? Pois é. Nada! Aqui sempre tem alguma coisa para ouvir!"
+      ],
+      [
+       "Aluna Íris",
+       "neutro",
+       "O Carvalho Ancestral me dava bom-dia. Três folhas no meu ombro. Faz três dias que não cai nenhuma."
+      ],
+      [
+       "Aluna Íris",
+       "neutro",
+       "O Prof. Silvo falou que ele está com dor. Árvore não grita. Ela só para de conversar."
+      ]
+     ]
+    },
+    {
+     "tipo": "entregar",
+     "quem": "p7",
+     "itens": {
+      "erva_cura": 3
+     },
+     "texto": "Leve 3 Ervas de Cura à Ervanária Salsa (dos arbustos).",
+     "falta": "Para um chá de raiz eu preciso de três Ervas de Cura. Os arbustos têm. Os meus acabaram: a árvore pediu por eles.",
+     "falas": [
+      [
+       "Ervanária Salsa",
+       "neutro",
+       "Boas, cheirosas. Vou fazer um chá do tamanho de um lago."
+      ],
+      [
+       "Ervanária Salsa",
+       "neutro",
+       "Isto alivia a dor, mas não tira o espinho. Alguém fincou alguma coisa nas raízes, lá no Bosque Antigo. Procure ferro onde só devia ter terra."
+      ]
+     ]
+    },
+    {
+     "tipo": "pistas",
+     "texto": "Arranque as 4 estacas de ferro do Bosque Antigo.",
+     "pistas": [
+      {
+       "onde": "#Bosque Antigo",
+       "icone": "estaca",
+       "fala": [
+        "Uma estaca de ferro, fria, com um eclipse gravado. Você puxa. A terra suspira."
+       ]
+      },
+      {
+       "onde": "#Bosque Antigo",
+       "icone": "estaca",
+       "fala": [
+        "Esta estava mais funda. Em volta dela não crescia nem musgo."
+       ]
+      },
+      {
+       "onde": "#Bosque Antigo",
+       "icone": "estaca",
+       "fala": [
+        "Um esquilo olhava para a estaca com cara de quem já tentou. Vocês puxam juntos."
+       ]
+      },
+      {
+       "onde": "#Bosque Antigo",
+       "icone": "estaca",
+       "fala": [
+        "A última. Quando ela sai, uma folha cai no seu ombro. Só uma. Mas é um começo."
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "duelo",
+     "quem": "Espinho",
+     "onde": "#Trilha dos Cogumelos",
+     "texto": "Encontre Espinho na Trilha dos Cogumelos.",
+     "falas": [
+      [
+       "Espinho",
+       "neutro",
+       "Eu pus quatro estacas. Você tirou quatro estacas. Sabe quanto tempo levou para achar o ponto certo de cada uma?"
+      ],
+      [
+       "EU",
+       "surpreso",
+       "Por que machucar uma árvore?"
+      ],
+      [
+       "Espinho",
+       "serio",
+       "Porque ela lembra. Tudo que já aconteceu está nos anéis dela. O mestre não gosta de testemunhas."
+      ]
+     ],
+     "vitoria": [
+      [
+       "Espinho",
+       "surpreso",
+       "Perdi para um aprendiz e um esquilo. Isso não vai para o relatório."
+      ],
+      [
+       "Espinho",
+       "serio",
+       "Fique com a página. Ela fala de solidão, e eu já tenho a minha."
+      ]
+     ],
+     "derrota": [
+      [
+       "Espinho",
+       "feliz",
+       "Galho fino quebra fácil."
+      ]
+     ]
+    },
+    {
+     "tipo": "falar",
+     "quem": "n:Prof. Silvo",
+     "texto": "Conte ao Prof. Silvo que o Carvalho está livre.",
+     "falas": [
+      [
+       "Prof. Silvo",
+       "pensativo",
+       "Shhh."
+      ],
+      "Um vento passa. Folhas caem, uma, dez, cem, e cada uma toca alguém: a menina, o lenhador, o guarda que ninguém vê.",
+      [
+       "Prof. Silvo",
+       "feliz",
+       "Ele está dando bom-dia a todo mundo. Tinha três dias de atraso."
+      ],
+      [
+       "Prof. Silvo",
+       "orgulhoso",
+       "E disse uma coisa sobre você. Mas falou baixinho. Um dia você vai ouvir."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cap_neve",
+   "tipo": "cronica",
+   "reino": "neve",
+   "nome": "O Inverno Dentro do Inverno",
+   "sub": "Em Nevália está nevando esquecimento.",
+   "resumo": "Cai uma neve cinzenta em Nevália, e quem fica muito tempo nela perde uma lembrança. A caçadora Sigrid esqueceu a própria irmã.",
+   "premio": {
+    "aco": 600,
+    "aco_nivel": 30,
+    "xp_mago": 400,
+    "itens": [
+     [
+      "tesouro_ouro",
+      1
+     ],
+     [
+      "ovo_rara",
+      1
+     ],
+     [
+      "selo_ouro",
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "p10",
+     "texto": "Fale com a Caçadora Ingrid, em Nevália.",
+     "falas": [
+      [
+       "Caçadora Ingrid",
+       "neutro",
+       "Vou falar rápido, antes que eu também esqueça. Minha irmã passou por mim hoje e disse: “bom dia, moça”."
+      ],
+      [
+       "Caçadora Ingrid",
+       "neutro",
+       "Moça. Nós somos gêmeas. Ela olhou para o próprio rosto e não reconheceu."
+      ],
+      [
+       "Caçadora Ingrid",
+       "neutro",
+       "É a neve cinza. Ela cai na Encosta da Aurora e as pessoas voltam de lá… mais leves. Vazias."
+      ]
+     ]
+    },
+    {
+     "tipo": "falar",
+     "quem": "p9",
+     "texto": "Converse com a Caçadora Sigrid.",
+     "falas": [
+      [
+       "Caçadora Sigrid",
+       "neutro",
+       "Oi! Eu te conheço? Desculpe, hoje eu não conheço ninguém. É até tranquilo."
+      ],
+      [
+       "Caçadora Sigrid",
+       "neutro",
+       "Só uma coisa me incomoda. Meu arco faz “tlim” quando eu ando… quer dizer, fazia. Alguma coisa pequena está faltando. Parece uma palavra na ponta da língua."
+      ]
+     ]
+    },
+    {
+     "tipo": "pistas",
+     "texto": "Procure lembranças congeladas na Encosta da Aurora (3).",
+     "pistas": [
+      {
+       "onde": "#Encosta da Aurora",
+       "icone": "gelo",
+       "fala": [
+        "Dentro do gelo, uma luva de criança com um cordão. Não é de Sigrid. Mas alguém está sentindo falta."
+       ]
+      },
+      {
+       "onde": "#Encosta da Aurora",
+       "icone": "gelo",
+       "fala": [
+        "Dentro do gelo, um guizo pequeno, de ponta de flecha."
+       ]
+      },
+      {
+       "onde": "#Encosta da Aurora",
+       "icone": "gelo",
+       "fala": [
+        "Dentro do gelo, uma colher de pau com cheiro de sopa. Quem perde uma lembrança dessas?"
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "enigma",
+     "quem": "p9",
+     "texto": "Devolva a lembrança certa à Caçadora Sigrid.",
+     "falas": [
+      [
+       "Caçadora Sigrid",
+       "neutro",
+       "Três pedaços de gelo? Que presente estranho. Um deles é meu?"
+      ]
+     ],
+     "pergunta": "Qual dessas lembranças é da Sigrid?",
+     "opcoes": [
+      "A luva com cordão",
+      "O guizo da flecha",
+      "A colher de sopa"
+     ],
+     "certa": 1,
+     "erro": "Bonito… mas não me diz nada. Será que é este mesmo?",
+     "acerto": [
+      "Tlim.",
+      [
+       "Caçadora Sigrid",
+       "neutro",
+       "…O guizo. Eu pus na flecha para nunca machucar ninguém. Foi ideia da… da…"
+      ],
+      [
+       "Caçadora Sigrid",
+       "neutro",
+       "INGRID! Onde está a minha irmã?! Eu chamei ela de MOÇA?!"
+      ]
+     ]
+    },
+    {
+     "tipo": "duelo",
+     "quem": "Geada",
+     "onde": "#Planície Gelada",
+     "texto": "Enfrente Geada, que faz a neve cinza cair na Planície Gelada.",
+     "falas": [
+      [
+       "Geada",
+       "neutro",
+       "Eu dou um presente a eles. Você sabe quanto pesa uma lembrança?"
+      ],
+      [
+       "EU",
+       "determinado",
+       "Sei. E mesmo assim não quero perder nenhuma."
+      ],
+      [
+       "Geada",
+       "atacando",
+       "…Então você nunca perdeu ninguém. Ou perdeu, e é mais forte do que eu."
+      ]
+     ],
+     "vitoria": [
+      [
+       "Geada",
+       "derrotado",
+       "Parou de nevar. Que barulho o silêncio faz."
+      ],
+      [
+       "Geada",
+       "derrotado",
+       "Eu guardei a minha página dentro do gelo para esquecer o que li. Não funcionou. Leve. Que alguém se lembre por mim."
+      ]
+     ],
+     "derrota": [
+      [
+       "Geada",
+       "rindo",
+       "Deite um pouco na neve. Passa."
+      ]
+     ]
+    },
+    {
+     "tipo": "falar",
+     "quem": "p10",
+     "texto": "Volte à Caçadora Ingrid.",
+     "falas": [
+      [
+       "Caçadora Ingrid",
+       "neutro",
+       "Ela me abraçou tão forte que eu ouvi um estalo. Acho que foi o arco. Ou uma costela. Valeu a pena."
+      ],
+      [
+       "Caçadora Ingrid",
+       "neutro",
+       "Pendurei um guizo no meu também. Agora, se uma de nós se perder, a outra escuta."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cap_pantano",
+   "tipo": "cronica",
+   "reino": "pantano",
+   "nome": "As Vozes da Névoa",
+   "sub": "Se ouvir seu nome na névoa, não responda.",
+   "resumo": "A névoa de Brumávia está chamando as pessoas pelo nome, com a voz de quem elas mais sentem falta. Quem segue a voz demora a voltar.",
+   "premio": {
+    "aco": 600,
+    "aco_nivel": 30,
+    "xp_mago": 400,
+    "itens": [
+     [
+      "tesouro_ouro",
+      1
+     ],
+     [
+      "ovo_rara",
+      1
+     ],
+     [
+      "selo_ouro",
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "p12",
+     "texto": "Fale com a Vovó Turva, em Brumávia.",
+     "falas": [
+      [
+       "Vovó Turva",
+       "neutro",
+       "A névoa sempre guardou a voz da minha mãe, me chamando para jantar. Setenta anos e eu ainda sorrio."
+      ],
+      [
+       "Vovó Turva",
+       "neutro",
+       "Esta semana a voz mudou. Ela diz “venha”. Minha mãe nunca disse “venha”. Ela dizia “já para dentro!”"
+      ],
+      [
+       "Vovó Turva",
+       "neutro",
+       "Tem alguém lá fora usando a minha mãe como isca, criança. E isso eu não perdoo."
+      ]
+     ]
+    },
+    {
+     "tipo": "perseguir",
+     "quem": "Voz na névoa",
+     "texto": "Siga a luz que chama o seu nome na névoa.",
+     "pontos": [
+      "p5",
+      "p6",
+      "#Mangue das Névoas"
+     ],
+     "gritos": [
+      "{nome}… por aqui…",
+      "{nome}… estava com saudade…",
+      "{nome}… chegou…"
+     ],
+     "falas": [
+      "A luz para. Não é uma pessoa: é um caco de concha pendurado num fio, tremendo com uma voz que não é dele.",
+      [
+       "EU",
+       "determinado",
+       "Tem mais desses por aqui. Alguém espalhou de propósito."
+      ]
+     ],
+     "figura": "luz"
+    },
+    {
+     "tipo": "pistas",
+     "texto": "Recolha as 3 conchas que falam no Mangue das Névoas.",
+     "pistas": [
+      {
+       "onde": "#Mangue das Névoas",
+       "icone": "concha",
+       "fala": [
+        "A concha diz, com voz de menino: “Pai, já consertei a canoa. Vem ver!”",
+        "O barqueiro Tião mencionou um filho, uma vez. Só uma."
+       ]
+      },
+      {
+       "onde": "#Mangue das Névoas",
+       "icone": "concha",
+       "fala": [
+        "A concha ri. É só isso. Uma risada boa, que alguém guardou com carinho e outra pessoa roubou."
+       ]
+      },
+      {
+       "onde": "#Mangue das Névoas",
+       "icone": "concha",
+       "fala": [
+        "A concha diz o seu nome. Você não conhece a voz. Mas os seus olhos ardem, e você não sabe por quê."
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "enigma",
+     "quem": "p12",
+     "texto": "Leve as conchas à Vovó Turva: uma delas mente.",
+     "falas": [
+      [
+       "Vovó Turva",
+       "neutro",
+       "Ponha na mesa. Vou escutar três frases da minha mãe. Duas são dela. Uma é isca."
+      ],
+      "Primeira: “A sopa esfriou, menina!”  Segunda: “Venha sozinha, não conte a ninguém.”  Terceira: “Leve o casaco, vai chover.”"
+     ],
+     "pergunta": "Qual das três é a isca?",
+     "opcoes": [
+      "“A sopa esfriou, menina!”",
+      "“Venha sozinha, não conte a ninguém.”",
+      "“Leve o casaco, vai chover.”"
+     ],
+     "certa": 1,
+     "erro": "Essa não. Essa é tão dela que até senti o cheiro da panela.",
+     "acerto": [
+      [
+       "Vovó Turva",
+       "neutro",
+       "Quem ama a gente nunca pede segredo nem pressa. Guarde isso, vale para a vida."
+      ],
+      [
+       "Vovó Turva",
+       "neutro",
+       "A voz falsa vem do Charco Leste. Chama-se Sussurro. Vá. E leve o casaco."
+      ]
+     ]
+    },
+    {
+     "tipo": "duelo",
+     "quem": "Sussurro",
+     "onde": "#Charco Leste",
+     "texto": "Cale a voz falsa: enfrente Sussurro no Charco Leste.",
+     "falas": [
+      [
+       "Sussurro",
+       "feliz",
+       "Eu sei imitar qualquer voz, {nome}. Quer ouvir a dos seus pais?"
+      ],
+      [
+       "EU",
+       "determinado",
+       "Você não sabe como era. Ninguém sabe. E eu não aceito uma falsa."
+      ],
+      [
+       "Sussurro",
+       "serio",
+       "…Que resposta incômoda."
+      ]
+     ],
+     "vitoria": [
+      [
+       "Sussurro",
+       "surpreso",
+       "Perdi a voz. Que ironia. Esta aqui, rouca e feia, é a minha. Fazia tempo."
+      ],
+      [
+       "Sussurro",
+       "serio",
+       "A concha que disse o seu nome não era minha. Já estava na névoa quando cheguei. Achei que você ia querer saber."
+      ],
+      [
+       "Sussurro",
+       "serio",
+       "Tome a página. Fala de medo. Eu entendo do assunto."
+      ]
+     ],
+     "derrota": [
+      [
+       "Sussurro",
+       "feliz",
+       "Durma, {nome}. Alguém canta para você."
+      ]
+     ]
+    },
+    {
+     "tipo": "falar",
+     "quem": "p12",
+     "texto": "Conte à Vovó Turva que a névoa está em paz.",
+     "falas": [
+      "Lá do fundo da névoa, baixinho, uma voz brava e carinhosa grita: “JÁ PARA DENTRO!”",
+      [
+       "Vovó Turva",
+       "neutro",
+       "Ha! Ouviu? Já vou, mãe! Já vou…"
+      ],
+      [
+       "Vovó Turva",
+       "neutro",
+       "A que chamou o seu nome também é de verdade, criança. A névoa não inventa. Ela só guarda."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cap_vento",
+   "tipo": "cronica",
+   "reino": "vento",
+   "nome": "O Dia Sem Vento",
+   "sub": "Em Aerília, as pipas caíram todas ao mesmo tempo.",
+   "resumo": "Os moinhos pararam, os balões murcharam e a cidade inteira se desequilibrou. Alguém deu um nó no vento.",
+   "premio": {
+    "aco": 600,
+    "aco_nivel": 30,
+    "xp_mago": 400,
+    "itens": [
+     [
+      "tesouro_ouro",
+      1
+     ],
+     [
+      "ovo_rara",
+      1
+     ],
+     [
+      "selo_ouro",
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "p1",
+     "texto": "Fale com a Moleira Joana, em Aerília.",
+     "falas": [
+      [
+       "Moleira Joana",
+       "neutro",
+       "Escute! …Isso. Isso que você não está ouvindo. O vento parou!"
+      ],
+      [
+       "Moleira Joana",
+       "neutro",
+       "Sem vento não tem moinho, sem moinho não tem farinha, sem farinha não tem pão, e sem pão o Félix fica INSUPORTÁVEL."
+      ],
+      [
+       "Moleira Joana",
+       "neutro",
+       "O Seu Nimbo previu vento para hoje. Quarenta anos de acerto. O pobre está sentado na praça, olhando para o nada."
+      ]
+     ]
+    },
+    {
+     "tipo": "pistas",
+     "texto": "Desfaça os 3 nós de vento nos Campos de Moinhos.",
+     "pistas": [
+      {
+       "onde": "#Campos de Moinhos",
+       "icone": "no",
+       "fala": [
+        "Uma corda amarrada em… nada. Você puxa a ponta e uma brisa sai correndo, aliviada."
+       ]
+      },
+      {
+       "onde": "#Campos de Moinhos",
+       "icone": "no",
+       "fala": [
+        "Este nó é de marinheiro. Dentro dele tinha um cheiro de chuva e três notas de uma música."
+       ]
+      },
+      {
+       "onde": "#Campos de Moinhos",
+       "icone": "no",
+       "fala": [
+        "O último nó solta de uma vez. Seu cabelo nunca mais será o mesmo."
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "falar",
+     "quem": "p2",
+     "texto": "Pergunte à Balonista Clara o que ela vê do alto.",
+     "falas": [
+      [
+       "Balonista Clara",
+       "neutro",
+       "Três brisas já voltaram! Dá para subir um pouquinho. Segure a corda!"
+      ],
+      [
+       "Balonista Clara",
+       "neutro",
+       "Estou vendo… uma capa preta… com um saco enorme nas costas. O saco está se mexendo. Ele guardou o vento inteiro num SACO?!"
+      ],
+      [
+       "Balonista Clara",
+       "neutro",
+       "Está indo na direção da padaria! Corre!"
+      ]
+     ]
+    },
+    {
+     "tipo": "perseguir",
+     "quem": "Vendaval",
+     "texto": "Corra atrás de Vendaval pela cidade inteira!",
+     "pontos": [
+      "p9",
+      "@observatorio",
+      "p6",
+      "p2",
+      "#Prados Ventosos"
+     ],
+     "gritos": [
+      "Ha! Devagar!",
+      "Eu corro mais que a Brisa!",
+      "Este saco é pesado, tá?!",
+      "Ufa… Você não cansa?",
+      "…Preciso… sentar…"
+     ],
+     "falas": [
+      [
+       "Vendaval",
+       "surpreso",
+       "Tempo… me dê um tempo… Você sabe quanto pesa um VENTO?!"
+      ]
+     ]
+    },
+    {
+     "tipo": "duelo",
+     "quem": "Vendaval",
+     "onde": "#Prados Ventosos",
+     "texto": "Vença Vendaval nos Prados Ventosos e solte o vento.",
+     "falas": [
+      [
+       "Vendaval",
+       "serio",
+       "Todo mundo aqui voa. Balão, pipa, pão. Eu nasci com medo de altura, em AERÍLIA. Sabe o que é isso?"
+      ],
+      [
+       "Vendaval",
+       "feliz",
+       "Então, se eu não subo, ninguém sobe!"
+      ]
+     ],
+     "vitoria": [
+      [
+       "Vendaval",
+       "surpreso",
+       "Tá. Tá bom. Abre o saco. Fica longe da boca dele."
+      ],
+      "Você solta o cordão. O vento sai rindo, dá três voltas na cidade e devolve sete chapéus.",
+      [
+       "Vendaval",
+       "feliz",
+       "…Ele me levantou um pouquinho. Viu? Um palmo. E eu não morri."
+      ],
+      [
+       "Vendaval",
+       "serio",
+       "Leva a página. Ela é leve. Quer dizer, é papel. Mas o que está escrito não é."
+      ]
+     ],
+     "derrota": [
+      [
+       "Vendaval",
+       "feliz",
+       "Ganhei! E sem tirar o pé do chão!"
+      ]
+     ]
+    },
+    {
+     "tipo": "falar",
+     "quem": "p1",
+     "texto": "Volte à Moleira Joana.",
+     "falas": [
+      "Os moinhos rangem, reclamam e giram. Lá na praça, um senhor de chapéu grita: “EU DISSE! EU DISSE QUE IA VENTAR!”",
+      [
+       "Moleira Joana",
+       "neutro",
+       "Quarenta anos e um dia de acerto! Tome um pão. Segure firme."
+      ],
+      [
+       "Moleira Joana",
+       "neutro",
+       "E aquele rapaz da capa preta está ali no banco, olhando os balões. A Clara ofereceu uma carona. Bem baixinha."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cap_pedra",
+   "tipo": "cronica",
+   "reino": "pedra",
+   "nome": "O Martelo Sem Eco",
+   "sub": "Em Durmont, a montanha parou de responder.",
+   "resumo": "O eco sumiu da Pedreira Funda. Sem ele os mineiros não sabem onde a pedra é oca, e a montanha ficou perigosa.",
+   "premio": {
+    "aco": 600,
+    "aco_nivel": 30,
+    "xp_mago": 400,
+    "itens": [
+     [
+      "tesouro_ouro",
+      1
+     ],
+     [
+      "ovo_rara",
+      1
+     ],
+     [
+      "selo_ouro",
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "p10",
+     "texto": "Fale com a Mineira Consuelo, em Durmont.",
+     "falas": [
+      [
+       "Mineira Consuelo",
+       "neutro",
+       "Cante alguma coisa. Vá, qualquer coisa. …Viu? Nada volta."
+      ],
+      [
+       "Mineira Consuelo",
+       "neutro",
+       "O eco não é enfeite. É assim que a gente sabe se a parede está firme. Sem ele, cada martelada é um palpite."
+      ],
+      [
+       "Mineira Consuelo",
+       "neutro",
+       "Fechei a galeria. Quarenta mineiros sentados, comendo sanduíche e chorando. Dois só pelo sanduíche."
+      ]
+     ]
+    },
+    {
+     "tipo": "fazer",
+     "texto": "Bata nas pedras de Aço Negro e escute (15 batidas).",
+     "objetivo": {
+      "tipo": "minerar_batidas",
+      "quantidade": 15
+     }
+    },
+    {
+     "tipo": "pistas",
+     "texto": "Encontre as 3 runas apagadas na Pedreira Funda.",
+     "pistas": [
+      {
+       "onde": "#Pedreira Funda",
+       "icone": "runa",
+       "fala": [
+        "Uma runa em forma de montanha. Alguém raspou o brilho dela com uma faca."
+       ]
+      },
+      {
+       "onde": "#Pedreira Funda",
+       "icone": "runa",
+       "fala": [
+        "Uma runa em forma de ouvido. Está coberta com cera, como quem não quer que ela escute."
+       ]
+      },
+      {
+       "onde": "#Pedreira Funda",
+       "icone": "runa",
+       "fala": [
+        "Uma runa em forma de boca. Um risco atravessado por cima."
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "enigma",
+     "quem": "p2",
+     "texto": "Leve o desenho das runas ao Ferreiro Anselmo.",
+     "falas": [
+      [
+       "Ferreiro Anselmo",
+       "neutro",
+       "A runa do Eco! Três partes. Quem gravou foi o meu mestre. Para acender de novo tem que ser na ordem certa."
+      ],
+      [
+       "Ferreiro Anselmo",
+       "neutro",
+       "Pense no que acontece quando você grita para a montanha. O que vem primeiro, o que vem depois?"
+      ]
+     ],
+     "pergunta": "Em que ordem as runas se acendem?",
+     "opcoes": [
+      "Boca, montanha, ouvido",
+      "Ouvido, boca, montanha",
+      "Montanha, ouvido, boca"
+     ],
+     "certa": 0,
+     "erro": "Não, não. Grite na sua cabeça. Quem fala? Onde bate? Quem escuta?",
+     "acerto": [
+      [
+       "Ferreiro Anselmo",
+       "neutro",
+       "Boca que grita, montanha que responde, ouvido que recebe! O mestre ficaria orgulhoso. De você. De mim, ele diria que demorei."
+      ],
+      [
+       "Ferreiro Anselmo",
+       "neutro",
+       "Acenda as três. Mas quem apagou ainda está lá, no Desfiladeiro Leste."
+      ]
+     ]
+    },
+    {
+     "tipo": "duelo",
+     "quem": "Cascalho",
+     "onde": "#Desfiladeiro Leste",
+     "texto": "Enfrente Cascalho no Desfiladeiro Leste.",
+     "falas": [
+      [
+       "Cascalho",
+       "neutro",
+       "Fala baixo."
+      ],
+      [
+       "EU",
+       "determinado",
+       "Foi você que apagou o eco?"
+      ],
+      [
+       "Cascalho",
+       "atacando",
+       "Eu gritei nesta montanha quando era pequeno. Gritei pedindo ajuda. Só o eco respondeu. Só. O. ECO."
+      ]
+     ],
+     "vitoria": [
+      [
+       "Cascalho",
+       "derrotado",
+       "…Você respondeu. Podia ter ido embora, e respondeu."
+      ],
+      [
+       "Cascalho",
+       "derrotado",
+       "Essa página é a mais pesada. Fala do que ele precisa para terminar. Leia sentado."
+      ]
+     ],
+     "derrota": [
+      [
+       "Cascalho",
+       "rindo",
+       "Silêncio, enfim."
+      ]
+     ]
+    },
+    {
+     "tipo": "falar",
+     "quem": "p10",
+     "texto": "Volte à Mineira Consuelo.",
+     "falas": [
+      "Consuelo canta uma nota só. A montanha inteira canta de volta, em segunda voz, e não desafina.",
+      [
+       "Mineira Consuelo",
+       "neutro",
+       "Aí está ela! Bom dia, grandona! Todo mundo para dentro, acabou o sanduíche!"
+      ],
+      [
+       "Mineira Consuelo",
+       "neutro",
+       "Tem um rapaz novo na galeria. Calado. Disse que sabe escutar pedra. Dei um capacete para ele."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cap_final",
+   "tipo": "cronica",
+   "reino": "inicial",
+   "nome": "A Última Assinatura",
+   "sub": "Sete pedaços. Uma letra que você conhece.",
+   "resumo": "Os sete pedaços da página estão com você. Falta juntar tudo e ler o nome de quem assinou.",
+   "premio": {
+    "aco": 3000,
+    "aco_nivel": 60,
+    "xp_mago": 1500,
+    "itens": [
+     [
+      "tesouro_grimorio",
+      1
+     ],
+     [
+      "ovo_lendaria",
+      1
+     ],
+     [
+      "carta_suprema",
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "Tobi",
+     "texto": "Leve os sete pedaços a Tobi, na Cidade de Ozne.",
+     "falas": [
+      [
+       "Tobi",
+       "feliz",
+       "Sete! Você trouxe os SETE! Espera, espera, eu trouxe cola. Trouxe três tipos de cola."
+      ],
+      "Os rasgos se encaixam como se nunca tivessem se separado. No pé da página há uma assinatura.",
+      [
+       "Tobi",
+       "medo",
+       "E-está escrito… não. Não, não, não. Eu devo ter colado errado."
+      ],
+      [
+       "EU",
+       "neutro",
+       "Você não colou errado, Tobi."
+      ],
+      "Ozne."
+     ]
+    },
+    {
+     "tipo": "falar",
+     "quem": "Diretora Ilvara",
+     "texto": "Mostre a página inteira à Diretora Ilvara.",
+     "falas": [
+      [
+       "Diretora Ilvara",
+       "triste",
+       "Eu conheço essa letra. Ele corrigia as minhas provas com ela."
+      ],
+      [
+       "Diretora Ilvara",
+       "triste",
+       "Ozne foi o meu professor, {nome}. Foi quem me encontrou na chuva quando eu tinha a sua idade. E, um dia, simplesmente parou de rir."
+      ],
+      [
+       "Diretora Ilvara",
+       "serio",
+       "Ele comanda a Ordem que nós combatemos. E foi ele quem ensinou você a combater. Por quê? Só ele pode responder."
+      ]
+     ]
+    },
+    {
+     "tipo": "duelo",
+     "quem": "Darian",
+     "onde": "n:Darian",
+     "texto": "Darian quer falar com você. Do jeito dele.",
+     "falas": [
+      [
+       "Darian",
+       "serio",
+       "A Lina me contou. Você vai mesmo subir aquela torre?"
+      ],
+      [
+       "EU",
+       "determinado",
+       "Vou."
+      ],
+      [
+       "Darian",
+       "irritado",
+       "Então passe por mim. Se não conseguir me vencer, não vai durar um minuto lá em cima. E eu… não quero ter que ir buscar você."
+      ]
+     ],
+     "vitoria": [
+      [
+       "Darian",
+       "orgulhoso",
+       "Bom. Ótimo. Agora vá e ganhe. Se perder, eu nunca mais falo com você."
+      ],
+      [
+       "Darian",
+       "serio",
+       "…É mentira. Eu falaria. Só volte."
+      ]
+     ],
+     "derrota": [
+      [
+       "Darian",
+       "serio",
+       "Ainda não. De novo. Quantas vezes precisar."
+      ]
+     ],
+     "nivel_rel": 1
+    },
+    {
+     "tipo": "falar",
+     "quem": "Ozne",
+     "texto": "Pergunte a Ozne. Cara a cara.",
+     "falas": [
+      [
+       "Ozne",
+       "sombrio",
+       "Você juntou a página. Demorou menos do que eu previ."
+      ],
+      [
+       "EU",
+       "determinado",
+       "Foi você. A Ordem, os sete, tudo. Por que me ajudou esse tempo todo?"
+      ],
+      [
+       "Ozne",
+       "serio",
+       "Porque o livro só se fecha pela mão de alguém que os Místicos amem de verdade. Eu precisava de você forte."
+      ],
+      [
+       "EU",
+       "determinado",
+       "E o recado no pé da página? “Espero que alguém me impeça.” Também é seu."
+      ],
+      [
+       "Ozne",
+       "neutro",
+       "…"
+      ],
+      [
+       "Ozne",
+       "sombrio",
+       "Suba a torre quando for Arquimago. Um de nós dois vai ter razão. E confesso que já não sei por qual dos dois estou torcendo."
+      ]
+     ]
+    },
+    {
+     "tipo": "fazer",
+     "texto": "Vença Ozne no topo da Torre de Ozne (nível 50 de mago).",
+     "objetivo": {
+      "tipo": "final",
+      "quantidade": 1
+     }
+    },
+    {
+     "tipo": "falar",
+     "quem": "Lina",
+     "texto": "Conte tudo a Lina.",
+     "falas": [
+      [
+       "Lina",
+       "feliz",
+       "VOCÊ VOLTOU! Ele voltou? Você está bem? Está machucado? Quer suco? Eu trouxe suco para todo mundo!"
+      ],
+      [
+       "Lina",
+       "triste",
+       "Então ele criou os Místicos porque estava sozinho… e eles escolheram a gente porque a gente também estava."
+      ],
+      [
+       "Lina",
+       "feliz",
+       "Sabe o que eu acho? Que ninguém aqui está sozinho faz muito tempo. Nem você. Nem ele, se quiser vir."
+      ],
+      [
+       "EU",
+       "feliz",
+       "Guarda um suco para ele."
+      ]
+     ]
+    }
+   ],
+   "abre": {
+    "paginas": 7
+   },
+   "pagina": false
+  },
+  {
+   "id": "lado_chapeu",
+   "tipo": "lado",
+   "reino": "inicial",
+   "nome": "O Chapéu do Caçador",
+   "quem": "Caçador",
+   "resumo": "Um bicho de Floresta levou o chapéu do Caçador. De novo.",
+   "premio": {
+    "aco": 150,
+    "aco_nivel": 12,
+    "xp_mago": 120,
+    "itens": [
+     [
+      "tesouro_prata",
+      1
+     ],
+     [
+      "jabuticaba_runica",
+      2
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "Caçador",
+     "texto": "Fale com o Caçador, na trilha.",
+     "falas": [
+      [
+       "Caçador",
+       "neutro",
+       "Meu chapéu. Foi hoje cedo. Um bicho pequeno, rápido e sem nenhum respeito."
+      ],
+      [
+       "Caçador",
+       "neutro",
+       "Dez anos de trilha e eu não consigo achar um chapéu. Se contar na cidade, eu nego. Ajuda?"
+      ]
+     ]
+    },
+    {
+     "tipo": "pistas",
+     "texto": "Procure o chapéu na Floresta Sussurrante (3 pistas).",
+     "pistas": [
+      {
+       "onde": "#Floresta Sussurrante",
+       "icone": "pista",
+       "fala": [
+        "Pegadas pequenas. Do lado delas, a marca de uma aba arrastando no chão."
+       ]
+      },
+      {
+       "onde": "#Floresta Sussurrante",
+       "icone": "pista",
+       "fala": [
+        "A fita do chapéu, amarrada num galho com um laço. Um laço bem-feito."
+       ]
+      },
+      {
+       "onde": "#Floresta Sussurrante",
+       "icone": "pista",
+       "fala": [
+        "O chapéu! De cabeça para baixo, forrado de folhas. Dentro dele dormem três filhotes.",
+        "Você decide não mexer em nada."
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "falar",
+     "quem": "Caçador",
+     "texto": "Conte ao Caçador onde está o chapéu.",
+     "falas": [
+      [
+       "Caçador",
+       "neutro",
+       "Três filhotes? Dormindo? No meu chapéu?"
+      ],
+      [
+       "Caçador",
+       "neutro",
+       "…Está frio à noite. Deixe lá. Diga a todo mundo que eu perdi numa luta com um urso."
+      ],
+      [
+       "Caçador",
+       "neutro",
+       "Tome. E se passar por lá, leve esta manta. Pequena. Por acaso eu tinha uma."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lado_fonte",
+   "tipo": "lado",
+   "reino": "inicial",
+   "nome": "O Brilho da Fonte",
+   "quem": "Lia",
+   "resumo": "Lia jura que a fonte brilha à noite. Bento jura que é a lua. Alguém precisa resolver isso.",
+   "premio": {
+    "aco": 150,
+    "aco_nivel": 12,
+    "xp_mago": 120,
+    "itens": [
+     [
+      "tesouro_prata",
+      1
+     ],
+     [
+      "pitanga_dourada",
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "Lia",
+     "texto": "Fale com Lia, na praça.",
+     "falas": [
+      [
+       "Lia",
+       "neutro",
+       "A fonte brilha SIM. O Bento diz que é a lua. Ontem não tinha lua!"
+      ],
+      [
+       "Lia",
+       "neutro",
+       "Alguém joga uma moeda diferente todo dia, eu vi. Me ajuda a achar as moedas? Elas rolam quando chove."
+      ]
+     ]
+    },
+    {
+     "tipo": "pistas",
+     "texto": "Ache 3 moedas que brilham pela cidade.",
+     "pistas": [
+      {
+       "onde": "n:Lia",
+       "icone": "moeda",
+       "fala": [
+        "Uma moeda amarela, morna. Não é moeda: é pedra polida, redondinha."
+       ]
+      },
+      {
+       "onde": "n:Mercadora",
+       "icone": "moeda",
+       "fala": [
+        "Outra. De um lado tem um risco. Do outro, a letra L, meio torta."
+       ]
+      },
+      {
+       "onde": "@casa",
+       "icone": "moeda",
+       "fala": [
+        "A terceira tem uma marca de picareta na borda. Só uma pessoa aqui trabalha com pedra amarela."
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "falar",
+     "quem": "Bento",
+     "texto": "Mostre as moedas a Bento.",
+     "falas": [
+      [
+       "Bento",
+       "neutro",
+       "Ah. Você achou."
+      ],
+      [
+       "Bento",
+       "neutro",
+       "A Lia joga moeda pedindo sempre a mesma coisa. Uma cidade que brilhe. Aí eu lasco um pedacinho da pedra amarela no fim do turno e… bom."
+      ],
+      [
+       "Bento",
+       "neutro",
+       "Não conte que fui eu. Diga que é a lua."
+      ]
+     ]
+    },
+    {
+     "tipo": "falar",
+     "quem": "Lia",
+     "texto": "Volte a falar com Lia.",
+     "falas": [
+      [
+       "EU",
+       "feliz",
+       "É a lua."
+      ],
+      [
+       "Lia",
+       "neutro",
+       "…A lua assina com L e tem picareta?"
+      ],
+      [
+       "Lia",
+       "neutro",
+       "Tudo bem. Eu também não vou contar que sei. Ele fica tão contente achando que é segredo."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lado_damas",
+   "tipo": "lado",
+   "reino": "fogo",
+   "nome": "Damas na Cratera",
+   "quem": "p12",
+   "resumo": "Seu Fagundes e Seu Januário jogam damas toda tarde. Hoje sumiram três peças.",
+   "premio": {
+    "aco": 200,
+    "aco_nivel": 15,
+    "xp_mago": 160,
+    "itens": [
+     [
+      "tesouro_prata",
+      1
+     ],
+     [
+      "super_pocao",
+      3
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "p12",
+     "texto": "Fale com Seu Fagundes, em Brasária.",
+     "falas": [
+      [
+       "Seu Fagundes",
+       "neutro",
+       "O Januário escondeu minhas peças. Três! Bem quando eu ia ganhar. Trinta anos esperando esta partida."
+      ],
+      [
+       "Seu Fagundes",
+       "neutro",
+       "Ele passeia pelos Campos de Brasa de manhã. Deve ter jogado por lá, o pilantra."
+      ]
+     ]
+    },
+    {
+     "tipo": "pistas",
+     "texto": "Procure as 3 peças nos Campos de Brasa.",
+     "pistas": [
+      {
+       "onde": "#Campos de Brasa",
+       "icone": "moeda",
+       "fala": [
+        "Uma peça preta de damas, embaixo de uma pedra. Tem um bilhete: “Bem feito. J.”"
+       ]
+      },
+      {
+       "onde": "#Campos de Brasa",
+       "icone": "moeda",
+       "fala": [
+        "Outra peça. Outro bilhete, com outra letra: “Bem feito. F.”"
+       ]
+      },
+      {
+       "onde": "#Campos de Brasa",
+       "icone": "moeda",
+       "fala": [
+        "A terceira estava dentro de uma meia. A meia tem os dois nomes bordados."
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "enigma",
+     "quem": "p12",
+     "texto": "Devolva as peças a Seu Fagundes.",
+     "falas": [
+      [
+       "Seu Fagundes",
+       "neutro",
+       "Achou! E aí? Agora diga: quem escondeu as peças?"
+      ]
+     ],
+     "pergunta": "Quem escondeu as peças?",
+     "opcoes": [
+      "Seu Januário",
+      "Seu Fagundes",
+      "Os dois"
+     ],
+     "certa": 2,
+     "erro": "Hum. Pense bem. Quantas letras diferentes tinha nesses bilhetes?",
+     "acerto": [
+      [
+       "Seu Fagundes",
+       "neutro",
+       "…Os dois. Está certo. Eu escondi uma dele, ele escondeu uma minha, e a da meia ninguém lembra."
+      ],
+      [
+       "Seu Fagundes",
+       "neutro",
+       "Se um de nós ganhar, a partida acaba, entende? E aí a gente vai fazer o que amanhã à tarde?"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lado_teimosa",
+   "tipo": "lado",
+   "reino": "agua",
+   "nome": "Um Navio Chamado Teimosa",
+   "quem": "p2",
+   "resumo": "A Marinheira Jade vai ser capitã. Só precisa parar de enjoar.",
+   "premio": {
+    "aco": 200,
+    "aco_nivel": 15,
+    "xp_mago": 160,
+    "itens": [
+     [
+      "tesouro_prata",
+      1
+     ],
+     [
+      "selo_prata",
+      4
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "p2",
+     "texto": "Fale com a Marinheira Jade, em Maréolis.",
+     "falas": [
+      [
+       "Marinheira Jade",
+       "neutro",
+       "Hoje a Guarda dos Portos escolhe quem vai comandar o navio novo. E eu estou… verde. Literalmente. Olhe a minha cara."
+      ],
+      [
+       "Marinheira Jade",
+       "neutro",
+       "A Vendedora Luana faz um chá que segura até tempestade. Só que ela está sem ervas. Você consegue?"
+      ]
+     ]
+    },
+    {
+     "tipo": "entregar",
+     "quem": "p4",
+     "itens": {
+      "erva_cura": 2
+     },
+     "texto": "Leve 2 Ervas de Cura à Vendedora Luana.",
+     "falta": "Chá contra enjoo? Faço em dois minutos, mas preciso de duas Ervas de Cura. Os arbustos da região têm.",
+     "falas": [
+      [
+       "Vendedora Luana",
+       "neutro",
+       "Perfeitas! Pronto, chá da minha tia. Do polvo, na verdade."
+      ],
+      [
+       "Vendedora Luana",
+       "neutro",
+       "Diga à Jade para beber de um gole e não perguntar o que é a parte roxa."
+      ]
+     ]
+    },
+    {
+     "tipo": "falar",
+     "quem": "p2",
+     "texto": "Leve o chá à Marinheira Jade.",
+     "falas": [
+      [
+       "Marinheira Jade",
+       "neutro",
+       "Glup. …O que era a parte roxa?"
+      ],
+      "Um guarda dos portos chega correndo com um papel na mão.",
+      [
+       "Marinheira Jade",
+       "neutro",
+       "ME DERAM O NAVIO! Perguntaram se eu enjoo. Eu disse: toda manhã, há nove anos, e nunca faltei um dia. Aí me deram o navio!"
+      ],
+      [
+       "Marinheira Jade",
+       "neutro",
+       "Ele já veio com nome. Mandei apagar. Agora é Teimosa."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lado_esquilo",
+   "tipo": "lado",
+   "reino": "floresta",
+   "nome": "As Quatro Moedas do Esquilo",
+   "quem": "p4",
+   "resumo": "Um esquilo deve quatro moedas ao Mercador Hélio. Ele sabe quem ele é.",
+   "premio": {
+    "aco": 200,
+    "aco_nivel": 15,
+    "xp_mago": 160,
+    "itens": [
+     [
+      "tesouro_prata",
+      1
+     ],
+     [
+      "caja_gemeo",
+      2
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "p4",
+     "texto": "Fale com o Mercador Hélio, em Silvânia.",
+     "falas": [
+      [
+       "Mercador Hélio",
+       "neutro",
+       "Quatro moedas! Levou, olhou para mim e comeu uma castanha devagar. Foi provocação."
+      ],
+      [
+       "Mercador Hélio",
+       "neutro",
+       "Eu não corro mais. Meu joelho é de outra década. Você corre?"
+      ]
+     ]
+    },
+    {
+     "tipo": "perseguir",
+     "quem": "Galhito",
+     "texto": "Pegue o Galhito que levou as moedas!",
+     "pontos": [
+      "p8",
+      "p10",
+      "p13",
+      "#Clareira do Sul"
+     ],
+     "gritos": [
+      "Skrii!",
+      "Skrii skrii!",
+      "(ele mostra a língua)",
+      "(ele para, na frente de um toco)"
+     ],
+     "falas": [
+      "Em cima do toco estão quatro moedas, em fila. Do lado, uma placa de folha com um desenho: um sol, uma árvore e uma sombra embaixo dela.",
+      "O Galhito empurra as moedas na sua direção e aponta para o desenho. Ele quer comprar uma sombra."
+     ],
+     "figura": "criatura:galhito"
+    },
+    {
+     "tipo": "falar",
+     "quem": "p4",
+     "texto": "Conte ao Mercador Hélio o que o Galhito queria.",
+     "falas": [
+      [
+       "Mercador Hélio",
+       "neutro",
+       "Ele quer comprar SOMBRA? De mim?!"
+      ],
+      [
+       "Mercador Hélio",
+       "neutro",
+       "Vinte anos. Vinte anos dizendo que um dia alguém ia comprar. A cidade riu! QUEM ESTÁ RINDO AGORA?!"
+      ],
+      [
+       "Mercador Hélio",
+       "neutro",
+       "Diga ao meu cliente que a da mangueira é a melhor. E que ele tem conta aberta."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lado_boneco",
+   "tipo": "lado",
+   "reino": "neve",
+   "nome": "A Viagem do Boneco de Neve",
+   "quem": "p2",
+   "resumo": "O boneco de neve do Otávio sumiu durante a noite. Deixou pegadas.",
+   "premio": {
+    "aco": 200,
+    "aco_nivel": 15,
+    "xp_mago": 160,
+    "itens": [
+     [
+      "tesouro_prata",
+      1
+     ],
+     [
+      "trevo_dourado",
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "p2",
+     "texto": "Fale com Otávio, em Nevália.",
+     "falas": [
+      [
+       "Otávio",
+       "neutro",
+       "Ele foi viajar! O papai disse que ele ia quando a neve derretesse, mas a neve não derreteu e ele foi MESMO ASSIM!"
+      ],
+      [
+       "Otávio",
+       "neutro",
+       "Ele não levou nem lanche. Você acha ele? Ele é branco e redondo. E está de cachecol."
+      ]
+     ]
+    },
+    {
+     "tipo": "pistas",
+     "texto": "Siga o rastro do boneco pela Planície Gelada (3 pistas).",
+     "pistas": [
+      {
+       "onde": "#Planície Gelada",
+       "icone": "pista",
+       "fala": [
+        "Uma cenoura com uma mordida bem pequena. Algum Místico experimentou o nariz e desistiu."
+       ]
+      },
+      {
+       "onde": "#Planície Gelada",
+       "icone": "pista",
+       "fala": [
+        "O cachecol, dobrado com cuidado em cima de uma pedra."
+       ]
+      },
+      {
+       "onde": "#Planície Gelada",
+       "icone": "pista",
+       "fala": [
+        "Um bilhete: “Fui conhecer o mar. Obrigado pelo cachecol, mas lá é quente. Cuide dele para mim. B. N.”",
+        "A letra é grande e caprichada. Letra de gente viajada."
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "falar",
+     "quem": "p11",
+     "texto": "Pergunte à Viajante Helga sobre o bilhete.",
+     "falas": [
+      [
+       "Viajante Helga",
+       "neutro",
+       "Letra? Que letra? Nunca vi. …Está bem, está bem."
+      ],
+      [
+       "Viajante Helga",
+       "neutro",
+       "O vento derrubou o boneco de madrugada. Eu estava acordada. O menino ia achar um monte de neve de manhã, e eu pensei: melhor uma viagem do que um monte."
+      ],
+      [
+       "Viajante Helga",
+       "neutro",
+       "Você não vai contar, vai?"
+      ]
+     ]
+    },
+    {
+     "tipo": "falar",
+     "quem": "p2",
+     "texto": "Entregue o cachecol e o bilhete a Otávio.",
+     "falas": [
+      [
+       "Otávio",
+       "neutro",
+       "“Fui conhecer o mar.” Uau. UAU! Ele nem sabe nadar!"
+      ],
+      [
+       "Otávio",
+       "neutro",
+       "Vou guardar o cachecol. E vou fazer uma irmã para ele, para esperar junto comigo."
+      ],
+      [
+       "Otávio",
+       "neutro",
+       "Se você for a Maréolis, procura ele? Fala que está tudo bem. Que eu não fiquei triste. Só um pouquinho."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lado_dente",
+   "tipo": "lado",
+   "reino": "pantano",
+   "nome": "O Dente de Ouro",
+   "quem": "p8",
+   "resumo": "O Mercador Adauto recebeu um dente de ouro como pagamento. O dono quer de volta.",
+   "premio": {
+    "aco": 200,
+    "aco_nivel": 15,
+    "xp_mago": 160,
+    "itens": [
+     [
+      "tesouro_prata",
+      1
+     ],
+     [
+      "carta_aleatoria",
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "p8",
+     "texto": "Fale com o Mercador Adauto, em Brumávia.",
+     "falas": [
+      [
+       "Mercador Adauto",
+       "neutro",
+       "Lembra do dente de ouro? Pois é. Toda noite ele range. Sozinho. Dentro da gaveta."
+      ],
+      [
+       "Mercador Adauto",
+       "neutro",
+       "Leve daqui, pelo amor da lama. Pergunte à Vovó Turva de quem é. Ela vê essas coisas."
+      ]
+     ]
+    },
+    {
+     "tipo": "enigma",
+     "quem": "p12",
+     "texto": "Pergunte à Vovó Turva de quem é o dente.",
+     "falas": [
+      [
+       "Vovó Turva",
+       "neutro",
+       "Me dê cá. Hum. A lama está dizendo três coisas sobre o dono."
+      ],
+      [
+       "Vovó Turva",
+       "neutro",
+       "Ele abre a boca, e o povo acha que é um sorriso. Ele mora na água, mas toma sol. E ele não está bravo: está é com fome, porque mastiga de um lado só."
+      ]
+     ],
+     "pergunta": "De quem é o dente de ouro?",
+     "opcoes": [
+      "De um sapo",
+      "De um jacaré",
+      "De um barqueiro"
+     ],
+     "certa": 1,
+     "erro": "Sapo não tem dente, barqueiro não mora na água. Quem sobra?",
+     "acerto": [
+      [
+       "Vovó Turva",
+       "neutro",
+       "O jacaré velho! Foi o dentista de Durmont que pôs, faz uns quarenta anos. Deixe na margem que ele vem buscar."
+      ],
+      "Você deixa o dente na beira da água. Duas bolhas. Um sorriso enorme e dourado. E some."
+     ]
+    },
+    {
+     "tipo": "falar",
+     "quem": "p11",
+     "texto": "O Viajante Raul viu o jacaré. Fale com ele.",
+     "falas": [
+      [
+       "Viajante Raul",
+       "neutro",
+       "VOCÊ VIU?! Ele SORRIU para mim! Eu disse que era sorriso! Ninguém acreditou!"
+      ],
+      [
+       "Viajante Raul",
+       "neutro",
+       "E deixou isto na minha canoa. Acho que é para você. Está um pouco mastigado de um lado só."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lado_marta",
+   "tipo": "lado",
+   "reino": "vento",
+   "nome": "Case Com Ele, Marta!",
+   "quem": "p11",
+   "resumo": "O vento levou a única carta que o Viajante Leandro leu escondido. Ela precisa chegar hoje.",
+   "premio": {
+    "aco": 200,
+    "aco_nivel": 15,
+    "xp_mago": 160,
+    "itens": [
+     [
+      "tesouro_prata",
+      1
+     ],
+     [
+      "pitanga_dourada",
+      1
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "p11",
+     "texto": "Fale com o Viajante Leandro, em Aerília.",
+     "falas": [
+      [
+       "Viajante Leandro",
+       "neutro",
+       "Eu carrego carta há onze anos e nunca perdi uma. Até hoje. O vento abriu a minha bolsa!"
+      ],
+      [
+       "Viajante Leandro",
+       "neutro",
+       "E tinha que ser JUSTO essa. É um pedido de casamento. Eu não li! …Li. Case com ele, Marta!"
+      ],
+      [
+       "Viajante Leandro",
+       "neutro",
+       "A carta está voando pela cidade. Pega ela para mim!"
+      ]
+     ]
+    },
+    {
+     "tipo": "perseguir",
+     "quem": "Carta voadora",
+     "texto": "Pegue a carta que o vento levou!",
+     "pontos": [
+      "p8",
+      "p9",
+      "p10",
+      "#Prados Ventosos"
+     ],
+     "gritos": [
+      "(a carta faz uma pirueta)",
+      "(a carta passa por baixo da sua mão)",
+      "(a carta para para descansar… e vai de novo)",
+      "(a carta prende num arbusto)"
+     ],
+     "falas": [
+      "Peguei! No envelope está escrito: “Para Marta, que guarda a ponte.”"
+     ],
+     "figura": "item:pergaminho"
+    },
+    {
+     "tipo": "falar",
+     "quem": "p6",
+     "texto": "Entregue a carta a quem guarda a ponte.",
+     "falas": [
+      [
+       "Guarda Ventania",
+       "neutro",
+       "Marta? Ninguém me chama assim há anos. Só… me dê isso aqui."
+      ],
+      "Ela lê. O vento, pela primeira vez no dia, espera quieto.",
+      [
+       "Guarda Ventania",
+       "neutro",
+       "“Naquela ventania eu fui embora com a outra ponte. Levei dois anos para voltar andando. Ainda dá tempo?”"
+      ],
+      [
+       "Guarda Ventania",
+       "neutro",
+       "Dá. DÁ! Segura a minha lança. SEGURA A MINHA LANÇA!"
+      ]
+     ]
+    },
+    {
+     "tipo": "falar",
+     "quem": "p11",
+     "texto": "Conte ao Viajante Leandro a resposta.",
+     "falas": [
+      [
+       "Viajante Leandro",
+       "neutro",
+       "ELA DISSE SIM?! EU SABIA! Quer dizer… que bom. Para eles. Que eu não conheço."
+      ],
+      [
+       "Viajante Leandro",
+       "neutro",
+       "Vou ser padrinho. Ninguém me convidou ainda, mas vou."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lado_colecao",
+   "tipo": "lado",
+   "reino": "pedra",
+   "nome": "A Coleção do Nenê",
+   "quem": "p13",
+   "resumo": "A coleção de 64 pedras do Nenê caiu da carroça. Faltam três.",
+   "premio": {
+    "aco": 200,
+    "aco_nivel": 15,
+    "xp_mago": 160,
+    "itens": [
+     [
+      "tesouro_prata",
+      1
+     ],
+     [
+      "fragmento_minerio",
+      4
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "p13",
+     "texto": "Fale com Nenê, em Durmont.",
+     "falas": [
+      [
+       "Nenê",
+       "neutro",
+       "A minha coleção caiu! Eu achei 61! Faltam a Redonda, a Pontuda e a Primeira!"
+      ],
+      [
+       "Nenê",
+       "neutro",
+       "A Primeira é a mais importante. É a minha primeira. Elas rolaram para o Planalto do Sul. Eu não posso ir lá, é longe."
+      ]
+     ]
+    },
+    {
+     "tipo": "pistas",
+     "texto": "Procure as 3 pedras no Planalto do Sul.",
+     "pistas": [
+      {
+       "onde": "#Planalto do Sul",
+       "icone": "pedra",
+       "fala": [
+        "Uma pedra perfeitamente redonda. Alguém pintou dois olhos nela. É a Redonda."
+       ]
+      },
+      {
+       "onde": "#Planalto do Sul",
+       "icone": "pedra",
+       "fala": [
+        "Uma pedra pontuda, com um curativo na ponta. É a Pontuda."
+       ]
+      },
+      {
+       "onde": "#Planalto do Sul",
+       "icone": "pedra",
+       "fala": [
+        "Uma pedra cinza, comum, igual a todas as outras. Embaixo está escrito a lápis: “do vovô”.",
+        "É a Primeira."
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "falar",
+     "quem": "p13",
+     "texto": "Devolva as pedras ao Nenê.",
+     "falas": [
+      [
+       "Nenê",
+       "neutro",
+       "REDONDA! PONTUDA! PRIMEIRA! Sessenta e quatro!"
+      ],
+      [
+       "Nenê",
+       "neutro",
+       "Toma. Esta é para você. É a número sessenta e cinco. Agora a sua coleção tem uma."
+      ],
+      "É uma pedra cinza, comum, igual a todas as outras. Você guarda no bolso de dentro."
+     ]
+    }
+   ]
+  }
+ ]
+}

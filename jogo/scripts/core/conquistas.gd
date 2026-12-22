@@ -119,6 +119,8 @@ static func valor(j: Jogador, c: Dictionary, ret: Dictionary) -> int:
 			return melhor
 		"insignias":
 			return j.insignias.size()
+		"cronica":  # "paginas" ou o tipo de história concluída ("cronica", "lado")
+			return Cronica.paginas(j).size() if arg == "paginas" else Cronica.quantas(j, arg)
 		"conhecidos":
 			return Falas.conhecidos(j)
 		"oficio":

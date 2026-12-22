@@ -6,7 +6,10 @@ extends RefCounted
 ## 2) sem ilustração, o próprio boneco do mapa, ampliado sem borrar.
 
 const PASTA := "res://arte/personagens/"
-const APELIDOS := {"???": "ozne", "soldado_do_eclipse": "eclipse_soldado", "elite_do_eclipse": "eclipse_elite"}
+const APELIDOS := {"???": "ozne", "soldado_do_eclipse": "eclipse_soldado", "elite_do_eclipse": "eclipse_elite", "capa_escura": "eclipse_soldado",
+	# os sete agentes da Crônica (ferramentas/gerar_agentes_eclipse.py)
+	"cinza": "eclipse_fogo", "ressaca": "eclipse_agua", "geada": "eclipse_neve", "cascalho": "eclipse_pedra",
+	"espinho": "eclipse_floresta", "sussurro": "eclipse_pantano", "vendaval": "eclipse_vento"}
 ## Bonecos que têm ilustração própria e servem a mais de um nome (Taberneira, Mercador...).
 const ILUSTRADOS := ["lojista", "curandeira", "ferreira", "eclipse_soldado", "eclipse_elite"]
 const PARECIDAS := {

@@ -104,6 +104,7 @@ var veu: ColorRect
 var _acoes: AcoesInterior
 var festa_ui: FestaUI  # festa da época: neve, árvore, montes, botão do HUD
 var semana_ui: SemanaUI  # tipo do dia, evento do fim de semana, Pregoeiro
+var cronica_ui: CronicaUI  # a história: pistas, perseguições, agentes do Eclipse, balões de quem tem missão
 var guilda_ui: GuildaUI  # Procurados, serviços e posto da Guilda
 var falas_ui: FalasUI  # balões dos moradores por perto
 var _conhecidos_salvos := -1
@@ -129,6 +130,7 @@ func _ready() -> void:
 	casa_ui = CasaUI.new(self)
 	festa_ui = FestaUI.new(self)
 	semana_ui = SemanaUI.new(self)
+	cronica_ui = CronicaUI.new(self)
 	guilda_ui = GuildaUI.new(self)
 	falas_ui = FalasUI.new(self)
 	rng.randomize()
@@ -217,6 +219,7 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 		onde = s[0] if not s.is_empty() else Vector2i(mapa.largura / 2, mapa.altura / 2)
 	pos = onde
 	pos_vis = Vector2(pos)
+	cronica_ui.ao_entrar()
 	caminho.clear()
 	minerando = Vector2i(-1, -1)
 	_zona_atual = ""
@@ -958,7 +961,7 @@ func _montar() -> void:
 	selo_mago.add_theme_stylebox_override("normal", Tema.caixa(Color("#e0414f"), 11, Color.WHITE, 2, 0))
 	btn_mago.add_child(selo_mago)
 	hb.add_child(_botao_grupo("⚙", "Menu", func():
-		var itens: Array = [["pergaminho", "Diário", "J", "Missões e anotações", abrir_diario],
+		var itens: Array = [["pergaminho", "Livro de Missões", "J", "A Crônica, as histórias dos moradores e as missões", abrir_diario],
 			["calendario_rotina", "Semana dos Reinos", "Q", "Tipo do dia, eventos e Torneio", semana_ui.abrir],
 			["vigilia" if ResourceLoader.exists("res://arte/itens/vigilia.png") else "lanterna_mineiro", "Vigília", "N", "O mago minera ou caça sozinho (pode minimizar)", alternar_vigilia]]
 		if Rastreio.desbloqueado(jogador):
@@ -1071,6 +1074,7 @@ func _desenhar_marcador_mini() -> void:
 		var tex := _textura("lugar_" + String(l.tipo))
 		if tex:
 			minimapa.draw_texture_rect(tex, Rect2(((Vector2(cel) + Vector2(0.5, 0.0)) * esc - Vector2(6, 9)).round(), Vector2(12, 12)), false)
+	cronica_ui.desenhar_mini(minimapa, esc)
 	minimapa.draw_circle(p, 3.5 + sin(_t * 5) * 0.8, Color.WHITE)
 	minimapa.draw_circle(p, 2.2, Color("#ff5a7a"))
 
@@ -1134,27 +1138,9 @@ func _atualizar_hud() -> void:
 	hud_xp.value = jogador.xp
 	var inv := jogador.inventario
 	hud_moedas.text = "Aço %s  ·  Selos %d  ·  Time %d/3" % [Tema.curto(inv.aco_negro), inv.quantidade("selo_cobre") + inv.quantidade("selo_prata") + inv.quantidade("selo_ouro"), jogador.time().size()] if escala_hud() > 1.0 else "Aço Negro %d   ·   Essência %d   ·   Mística %d   ·   Selos %d   ·   Time %d/3" % [inv.aco_negro, inv.essencia_arcana, inv.essencia_mistica, inv.quantidade("selo_cobre") + inv.quantidade("selo_prata") + inv.quantidade("selo_ouro"), jogador.time().size()]
-	var linhas: Array = []
-	for id in jogador.missoes:
-		var st: Dictionary = jogador.missoes[id]
-		if st.estado == "concluida":
-			continue
-		var d := Missoes.def(id)
-		var pronta: bool = st.estado == "pronta"
-		if d.has("reino"):
-			var trava := ""
-			if String(d.objetivo.tipo) == "visitar_reino":
-				for dest in _destinos_viagem():
-					if dest.get("tema", "") == d.reino and not dest.aberto:
-						trava = "\n[color=#a33a20]Abre no nível de mago %d.[/color]" % dest.nivel
-			linhas.append("[color=#1f5a8a][b]Jornada · %s[/b][/color]\n[color=#4a3620]%s[/color]%s\nProgresso: %d / %d   [color=#2f7a3a](clique para ir)[/color]" % [d.titulo, d.texto, trava, st.progresso, d.objetivo.quantidade])
-			continue
-		linhas.append("[color=#7a2a1a][b]%s[/b][/color]\n[color=#4a3620]%s[/color]\n%s" % [d.titulo, d.texto, "[color=#2f7a3a]Pronta! Fale com %s.[/color]" % Missoes.nome_giver(id) if pronta else "Progresso: %d / %d" % [st.progresso, d.objetivo.quantidade]])
-	if linhas.is_empty():
-		# sem missão: guia até o Portão dos Reinos (clicar leva até ele)
-		var abertos := _destinos_viagem().filter(func(d): return d.aberto and d.id != mapa.id).size()
-		linhas.append("[color=#7a2a1a][b]Próximo passo[/b][/color]\n[color=#4a3620]Use o Portão dos Reinos para viajar (%d reino%s aberto%s).[/color]\n[color=#2f7a3a]Clique aqui para ir até o portão.[/color]" % [abertos, "" if abertos == 1 else "s", "" if abertos == 1 else "s"])
-	hud_missao.text = "\n\n".join(linhas.slice(0, 1) if escala_hud() > 1.0 else linhas)  # HUD grande: só a primeira
+	if cronica_ui:
+		cronica_ui.atualizar()
+	hud_missao.text = _texto_da_missao()
 	_atualizar_companheiro()
 	if painel_minimapa and mapa:
 		painel_minimapa.visible = Config.minimapa() and mapa.exterior
@@ -1162,26 +1148,89 @@ func _atualizar_hud() -> void:
 		btn_rastreio.visible = Rastreio.desbloqueado(jogador)
 
 
-## Primeira missão em aberto (as prontas vêm antes: é só falar com quem deu).
-func _missao_em_aberto() -> String:
-	var aberta := ""
+## O pergaminho do HUD: a missão que o mago segue, por inteiro, e quantas outras esperam no Livro.
+func _texto_da_missao() -> String:
+	var id := _missao_em_aberto()
+	if id == "":  # sem missão: guia até o Portão dos Reinos (clicar leva até ele)
+		var abertos := _destinos_viagem().filter(func(d): return d.aberto and d.id != mapa.id).size()
+		return "[color=#7a2a1a][b]Próximo passo[/b][/color]\n[color=#4a3620]Use o Portão dos Reinos para viajar (%d reino%s aberto%s).[/color]\n[color=#2f7a3a]Clique aqui para ir até o portão.[/color]" % [abertos, "" if abertos == 1 else "s", "" if abertos == 1 else "s"]
+	var r := TelaMissoes.resumo(jogador, id)
+	var d := Missoes.def(id)
+	var t := "[color=%s][b]%s[/b][/color]\n[color=#4a3620]%s[/color]" % ["#5a2a7a" if r.historia else ("#1f5a8a" if d.has("reino") else "#7a2a1a"),
+		(("Jornada · " if d.has("reino") else "") + String(r.titulo)), r.texto]
+	if d.has("reino") and String(d.objetivo.tipo) == "visitar_reino":
+		for dest in _destinos_viagem():
+			if dest.get("tema", "") == d.reino and not dest.aberto:
+				t += "\n[color=#a33a20]Abre no nível de mago %d.[/color]" % dest.nivel
+	if r.historia and mapa.id != Cronica.mapa_de(id.trim_prefix(Cronica.PREFIXO)) and mapa.exterior:
+		t += "\n[color=#a33a20]Em %s: viaje pelo Portão dos Reinos.[/color]" % Cronica.nome_reino(id.trim_prefix(Cronica.PREFIXO))
+	if r.pronta:
+		t += "\n[color=#2f7a3a]Pronta! Fale com %s.[/color]" % Missoes.nome_giver(id)
+	var outras := _missoes_abertas().size() - 1
+	return t + "\n" + ("%d / %d   ·   " % [r.feito, r.total] if int(r.total) > 0 and not r.pronta else "") + "[color=#2f7a3a]Clique para ir[/color]" + ("[color=#7a5a38]   ·   +%d [lb]J[rb][/color]" % outras if outras > 0 else "")
+
+
+## Tudo que está em aberto: histórias ("cron:<id>") e missões.
+func _missoes_abertas() -> Array:
+	var r: Array = Cronica.ativas(jogador).map(func(x): return Cronica.PREFIXO + String(x))
 	for id in jogador.missoes:
-		var st: Dictionary = jogador.missoes[id]
-		if st.estado == "pronta":
+		if String(jogador.missoes[id].estado) != "concluida" and not Missoes.def(id).is_empty():
+			r.append(id)
+	return r
+
+
+## A missão do HUD: a escolhida no Livro; senão uma pronta, a história deste mapa, a primeira missão ou outra história.
+func _missao_em_aberto() -> String:
+	var abertas := _missoes_abertas()
+	var seg := String(jogador.mundo.get("missao_seguida", ""))
+	if seg in abertas:
+		return seg
+	for id in abertas:
+		if jogador.missoes.has(id) and String(jogador.missoes[id].estado) == "pronta":
 			return id
-		if st.estado != "concluida" and aberta == "":
-			aberta = id
-	return aberta
+	for id in abertas:
+		if String(id).begins_with(Cronica.PREFIXO) and mapa and Cronica.mapa_de(String(id).trim_prefix(Cronica.PREFIXO)) == mapa.id:
+			return id
+	for id in abertas:
+		if jogador.missoes.has(id):
+			return id
+	return String(abertas[0]) if not abertas.is_empty() else ""
+
+
+## Portas desta sala que dão para a rua (ou, se nenhuma dá, todas).
+func saidas_da_sala() -> Array:
+	var rua: Array = []
+	var todas: Array = []
+	for k in mapa.portas:
+		var p: PackedStringArray = String(k).split(",")
+		var c := Vector2i(int(p[0]), int(p[1]))
+		todas.append(c)
+		if String(mapa.portas[k].get("mapa", "")).begins_with("reino_"):
+			rua.append(c)
+	return todas if rua.is_empty() else rua
 
 
 ## Onde a missão se resolve neste mapa: lista de células candidatas e se é para interagir ao chegar.
 func _alvos_missao(id: String) -> Dictionary:
+	var pedido := Missoes.giver(id).begins_with("npc_")
 	if jogador.missoes[id].estado == "pronta":
+		if pedido:  # quem pediu está na capital do reino, não é o Ozne
+			for k in mapa.npcs:
+				if String(mapa.npcs[k].get("pedido", "")) == id:
+					var q: PackedStringArray = String(k).split(",")
+					return {"celulas": [Vector2i(int(q[0]), int(q[1]))], "interagir": true, "onde": Missoes.nome_giver(id)}
+			if not mapa.exterior:
+				return {"celulas": saidas_da_sala(), "interagir": false, "onde": "a saída"}
+			return {"celulas": mapa.encontrar("X"), "interagir": true, "onde": "o Portão dos Reinos (fale com %s)" % Missoes.nome_giver(id)}
 		return {"celulas": mapa.encontrar("O"), "interagir": true, "onde": "falar com " + Missoes.nome_giver(id)}
 	var obj: Dictionary = Missoes.def(id).objetivo
-	# missão de um reino (Jornada): se não está nele, o caminho é o Portão dos Reinos
-	if obj.has("elemento") and Missoes.def(id).has("reino") and mapa.id != "reino_" + String(obj.elemento):
+	# missão de um reino (Jornada ou pedido): se não está nele, o caminho é o Portão dos Reinos
+	if obj.has("elemento") and (pedido or Missoes.def(id).has("reino")) and mapa.id != "reino_" + String(obj.elemento):
 		return {"celulas": mapa.encontrar("X"), "interagir": true, "onde": "o Portão dos Reinos (destino: %s)" % Dados.reinos.reinos[obj.elemento].nome}
+	return alvos_do_objetivo(obj)
+
+
+func alvos_do_objetivo(obj: Dictionary) -> Dictionary:
 	match String(obj.tipo):
 		"visitar_escola":
 			var portas_escola: Array[Vector2i] = []
@@ -1242,6 +1291,9 @@ func ir_para_missao(missao_id := "") -> void:
 	if bloqueado:
 		return
 	var id := missao_id if missao_id != "" else _missao_em_aberto()
+	if id.begins_with(Cronica.PREFIXO):
+		cronica_ui.ir_para(id.trim_prefix(Cronica.PREFIXO))
+		return
 	var a: Dictionary
 	if id == "":
 		a = {"celulas": mapa.encontrar("X"), "interagir": true, "onde": "o Portão dos Reinos"}
@@ -1605,6 +1657,7 @@ func _process(dt: float) -> void:
 	_processar_vigilia()
 	festa_ui.processar(dt)
 	semana_ui.processar(dt)
+	cronica_ui.processar(dt)
 	falas_ui.processar(dt)
 	if not _pular_recarga:
 		for k in pedras:
@@ -1970,6 +2023,8 @@ func _texto_dica(f: Vector2i) -> String:
 		return "[E] Fenda de raid %s" % "★".repeat(int(fd.estrelas))
 	if mapa.extras.has(f):
 		var ex := String(mapa.extras[f])
+		if cronica_ui.eh(ex):
+			return cronica_ui.dica(ex)
 		return semana_ui.dica(ex) if semana_ui.eh(ex) else festa_ui.dica(ex)
 	var t := mapa.tile(f) if mapa.dentro(f) else ""
 	if not mapa.exterior:
@@ -2048,6 +2103,8 @@ func interagir(c: Vector2i) -> void:
 		var ps: Dictionary = mapa.passeios[ip]
 		if ps.has("papel"):
 			falas_ui.calar()
+			if await cronica_ui.falar_com(String(ps.get("nome", ""))):
+				return
 			await _dialogo(Falas.conversar(jogador, mapa, ps, "p%d" % ip, rng))
 			_depois_da_conversa()
 			return
@@ -2056,7 +2113,9 @@ func interagir(c: Vector2i) -> void:
 		abrir_fenda(fd)
 		return
 	if mapa.extras.has(c):
-		if semana_ui.eh(String(mapa.extras[c])):
+		if cronica_ui.eh(String(mapa.extras[c])):
+			cronica_ui.interagir(c)
+		elif semana_ui.eh(String(mapa.extras[c])):
 			semana_ui.interagir(c)
 		else:
 			festa_ui.interagir(c)
@@ -2370,15 +2429,18 @@ func _dialogo_ozne_intro() -> void:
 
 
 func _falar_ozne() -> void:
+	if await cronica_ui.falar_com("Ozne"):
+		return
 	for id in jogador.missoes.keys():
 		if jogador.missoes[id].estado == "pronta" and Missoes.giver(id) == "ozne":
 			var d := Missoes.def(id)
 			var rec := Missoes.entregar(jogador, id)
 			Som.jingle("conquista_jingle")
-			var linhas := ["Ozne: \"%s… muito bem. Você aprende rápido.\"" % d.titulo, "Recompensa: " + rec]
-			for nova in Missoes.ativas(jogador):
-				if not nova == id:
-					linhas.append("Nova missão: %s. %s" % [Missoes.def(nova).titulo, Missoes.def(nova).texto])
+			var linhas := [Falas.montar("Ozne", String(d.get("agradece", d.titulo + "… muito bem. Você aprende rápido."))), "Recompensa: " + rec]
+			var nova := String(d.get("proxima", ""))
+			if nova != "" and jogador.missoes.has(nova):
+				linhas.append(Falas.montar("Ozne", String(Missoes.def(nova).get("fala", Missoes.def(nova).texto))))
+				linhas.append("Nova missão: %s. %s" % [Missoes.def(nova).titulo, Missoes.def(nova).texto])
 			if id == "m03_time_completo" or Missoes.ativas(jogador).is_empty():
 				linhas.append("{sombrio}Ozne: \"Às vezes me pergunto se você entende o que está despertando…\" (ele sorri de um jeito estranho)")
 			await _dialogo(linhas)
@@ -2394,7 +2456,7 @@ func _falar_ozne() -> void:
 			_dialogo(["{serio}Ozne: \"O portão a leste ainda não reconhece sua força. Continue treinando, jovem mago.\""] + _algo_mais_de_ozne())
 	else:
 		var d := Missoes.def(ativas[0])
-		_dialogo(["Ozne: \"%s\"" % d.texto] + _algo_mais_de_ozne())
+		_dialogo([Falas.montar("Ozne", String(d.get("fala", d.texto))), "%s: %s (%d de %d)" % [d.titulo, d.texto, int(jogador.missoes[ativas[0]].progresso), int(d.objetivo.quantidade)]] + _algo_mais_de_ozne())
 
 
 func _algo_mais_de_ozne() -> Array:
@@ -2476,6 +2538,8 @@ static func _partes_fala(linha: String) -> Dictionary:
 	if linha.begins_with("{") and linha.find("}") > 0:
 		exp = linha.substr(1, linha.find("}") - 1)
 		linha = linha.substr(linha.find("}") + 1)
+	if exp == "narra":  # narração da Crônica: "Primeira garrafa: …" não é o nome de ninguém
+		return {"nome": "", "texto": linha, "expressao": ""}
 	var dois := linha.find(": ")
 	if dois > 0 and dois <= 24 and not linha.substr(0, dois).contains("\""):
 		return {"nome": linha.substr(0, dois), "texto": linha.substr(dois + 2), "expressao": exp}
@@ -3251,43 +3315,27 @@ func abrir_estabulo(uid := "", voltar_time := false, voltar := Callable()) -> vo
 	_abrir_modal(cena)
 
 
-func abrir_diario() -> void:
+## Livro de Missões [J]: missões, Crônica, histórias dos moradores, a página e os números do Diário.
+func abrir_diario(aba := "andamento") -> void:
 	if bloqueado:
 		return
 	var d := jogador.diario
-	var cena := _painel_texto("Diário do Mago", [
-		"Batalhas: %d   ·   Vitórias: %d   ·   Derrotas: %d" % [d.batalhas, d.vitorias, d.derrotas],
-		"Capturas: %d   ·   Fugas: %d" % [d.capturas, d.fugas],
-		"Espécies vistas: %d   ·   Espécies capturadas: %d" % [d.especies_vistas.size(), d.especies_capturadas.size()],
-		"Cintilantes vistos: %d   ·   Cintilantes capturados: %d" % [_soma(d.get("cintilantes_vistos", {})), _soma(d.get("cintilantes_capturados", {}))],
-		"Batidas de mineração: %d   ·   Aço Negro obtido: %d" % [d.batidas_mineracao, d.aco_total],
-		"Missões concluídas: %d" % d.missoes_concluidas,
-		"Estábulo: %d Místicos" % jogador.estabulo.size(),
-	])
-	# missões em aberto, cada uma com "Ir até lá" (o mago sai andando até o lugar)
-	var v: VBoxContainer = cena.get_child(1).get_child(0)
-	v.add_child(Tema.label("Missões em andamento", 22, Tema.OURO, true))
-	var tem := false
-	for id in jogador.missoes:
-		var st: Dictionary = jogador.missoes[id]
-		if st.estado == "concluida":
-			continue
-		tem = true
-		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", 10)
-		var def: Dictionary = Missoes.def(id)
-		var t := Tema.label("%s%s" % [String(def.get("titulo", id)), "  (pronta: fale com quem deu)" if st.estado == "pronta" else ""], 16)
-		t.custom_minimum_size = Vector2(560, 0)
-		t.autowrap_mode = TextServer.AUTOWRAP_WORD
-		h.add_child(t)
-		var mid: String = id
-		var b := Tema.botao("Ir até lá", func():
-			_fechar_modal(cena)
-			ir_para_missao(mid))
-		h.add_child(b)
-		v.add_child(h)
-	if not tem:
-		v.add_child(Tema.label("Nenhuma missão em aberto agora.", 16, Tema.TEXTO_SUAVE))
+	var cena := TelaMissoes.new()
+	cena.jogador = jogador
+	cena.aba = aba
+	cena.seguida = _missao_em_aberto()
+	cena.numeros = [["Batalhas", str(d.batalhas)], ["Vitórias e derrotas", "%d e %d" % [d.vitorias, d.derrotas]], ["Capturas", str(d.capturas)],
+		["Criaturas que escaparam", str(d.fugas)], ["Espécies vistas", str(d.especies_vistas.size())], ["Espécies capturadas", str(d.especies_capturadas.size())],
+		["Cintilantes vistos", str(_soma(d.get("cintilantes_vistos", {})))], ["Cintilantes capturados", str(_soma(d.get("cintilantes_capturados", {})))],
+		["Batidas de mineração", Rotina.milhar(int(d.batidas_mineracao))], ["Aço Negro minerado", Rotina.milhar(int(d.aco_total))],
+		["Missões concluídas", str(d.missoes_concluidas)], ["Místicos guardados", str(jogador.estabulo.size())]]
+	cena.ir.connect(func(id: String):
+		_fechar_modal(cena)
+		ir_para_missao(id))
+	cena.seguir.connect(func(id: String):
+		jogador.mundo["missao_seguida"] = id
+		_atualizar_hud()
+		_autosalvar())
 	_abrir_modal(cena)
 
 
@@ -4508,6 +4556,8 @@ func _pos_vaivem(ps: Dictionary, i: int, dt: float) -> Vector2:
 ## Moradores parados: pedido (M2), falas fixas ou sorteadas pelo papel.
 func _falar_npc(c: Vector2i) -> void:
 	var n: Dictionary = mapa.npcs.get(_k(c), {})
+	if await cronica_ui.falar_com(String(n.get("nome", ""))):
+		return
 	if n.has("pedido") and not Missoes.def(String(n.pedido)).is_empty():
 		await _falar_pedido(n)
 		return
@@ -4579,6 +4629,7 @@ func _desenhar_mundo() -> void:
 	lista.append({"y": (pos_vis.y + 1) * T - 0.5, "tipo": "@"})
 	lista.append_array(festa_ui.lista())
 	lista.append_array(semana_ui.lista())
+	lista.append_array(cronica_ui.lista())
 	for k in mapa.npcs:
 		var p: PackedStringArray = String(k).split(",")
 		var cel := Vector2i(int(p[0]), int(p[1]))
@@ -4611,6 +4662,8 @@ func _desenhar_mundo() -> void:
 				festa_ui.desenhar(c, o)
 			"semana":
 				semana_ui.desenhar(c, o)
+			"cron":
+				cronica_ui.desenhar(c, o)
 			"seguidor":
 				casa_ui.desenhar_seguidor(c, companheiro, _comp_vis, _comp_olha, pos_vis.distance_to(Vector2(pos)) > 0.02)
 			"comp_casa":
@@ -4621,10 +4674,11 @@ func _desenhar_mundo() -> void:
 				var n: Dictionary = mapa.npcs.get(_k(o.cel), {})
 				_desenhar_pessoa(c, String(n.get("sprite", "aldeao_0")), Vector2(o.cel), _olhar_npc(o.cel, int(n.get("olha", -1))), 0, false,
 					Vector2.ZERO, _respiro(o.cel))
+				cronica_ui.desenhar_marca(c, String(n.get("nome", "")), Vector2(o.cel))
 			"O":
 				_desenhar_pessoa(c, "ozne", Vector2(o.cel), 0, 0, false, Vector2.ZERO, _respiro(o.cel))
 				var topo := Vector2(o.cel) * T - camera + Vector2(T / 2.0, -T * 0.55 + sin(_t * 3) * 3)
-				if _missao_pronta():
+				if _missao_pronta() or cronica_ui.marca("Ozne") != "":
 					_balao(c, topo, "!")
 			"passeio":
 				var ps: Dictionary = mapa.passeios[o.i]
@@ -4634,6 +4688,7 @@ func _desenhar_mundo() -> void:
 				# as folhas dos moradores têm uma pose por direção: um leve sobe e desce no passo dá vida
 				var pulo := 0.0 if parado else absf(sin(_t * 11.0 + o.i)) * 0.06
 				_desenhar_pessoa(c, String(ps.sprite), o.p - Vector2(0, pulo), lin, 0 if parado else int(_t * 6.0) % 3, false)
+				cronica_ui.desenhar_marca(c, String(ps.get("nome", "")), o.p)
 			"pedra":
 				_desenhar_pedra(c, o.cel)
 			"arbusto":
@@ -5074,6 +5129,7 @@ func _desenhar_efeitos() -> void:
 	festa_ui.efeitos(c)
 	_desenhar_fx_mina(c)
 	_desenhar_seta_rastreio(c)
+	cronica_ui.desenhar_seta(c)
 	if mapa.exterior:
 		# borboletas
 		for b in ([] if leve else _borboletas):
@@ -5870,10 +5926,13 @@ func _seta_para_zona(c: Control, zona: String, cor: Color) -> void:
 	if String(mapa.zona_em(pos).get("nome", "")) == zona:
 		return
 	var alvo := Rastreio.centro_da_zona(mapa, zona)
-	if alvo == Vector2i(-1, -1):
-		return
+	if alvo != Vector2i(-1, -1):
+		_seta_para_celula(c, Vector2(alvo), zona, cor)
+
+
+func _seta_para_celula(c: Control, alvo: Vector2, rotulo: String, cor: Color) -> void:
 	var centro := pos_vis * T + Vector2(T / 2.0, T / 2.0) - camera
-	var dir := (Vector2(alvo) - pos_vis).normalized()
+	var dir := (alvo - pos_vis).normalized()
 	if dir == Vector2.ZERO:
 		return
 	var ponta := centro + dir * (T * 1.45 + sin(_t * 4.0) * 4.0)
@@ -5881,4 +5940,4 @@ func _seta_para_zona(c: Control, zona: String, cor: Color) -> void:
 	var base := ponta - dir * 22.0
 	c.draw_colored_polygon(PackedVector2Array([ponta, base + lado, base - lado]), Color(cor, 0.95))
 	c.draw_polyline(PackedVector2Array([ponta, base + lado, base - lado, ponta]), Color(0, 0, 0, 0.7), 2.0)
-	c.draw_string(get_theme_default_font(), ponta + dir * 8 + Vector2(-60, -10), zona, HORIZONTAL_ALIGNMENT_CENTER, 120, 13, cor)
+	c.draw_string(get_theme_default_font(), ponta + dir * 8 + Vector2(-60, -10), rotulo, HORIZONTAL_ALIGNMENT_CENTER, 120, 13, cor)

@@ -30,7 +30,7 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 - 🔨 Estábulo e coleção (tela da criatura pronta; faltam filtros por elemento, PM e IV)
 - ✅ Montagem de deck e álbum de cartas
 - 🔨 Bestiário (tela com todas as espécies pronta na H1; faltam marcos e dicas da Fase C)
-- 🔨 Diário do Mago (estatísticas básicas na mesa da casa)
+- ✅ Diário do Mago (aba do Livro de Missões [J], também na mesa da casa)
 - ✅ Menu principal, novo jogo, escolha da criatura inicial
 
 ## Fase 3: mundo
@@ -52,7 +52,7 @@ Legenda: ✅ pronto · 🔨 em andamento · ⬜ a fazer
 - ✅ 7 capitais de reino jogáveis (72x60): escola no alto, praça com fonte e mercado, 20 casas do reino, objetos, canais/lago/pedreira, 4 áreas selvagens, pedras que melhoram com a campanha (ferramentas/gerar_mapas_reinos.py)
 - ✅ Portão dos Reinos: viagem na ordem da campanha, abertura por nível de mago, tela de chegada com a vista 3D
 - ✅ Interior das escolas, aulas e prova de cada reino
-- ⬜ Guardiões e a Ordem do Eclipse
+- ✅ Guardiões e a Ordem do Eclipse: a **Crônica** (22/12). Prólogo, um capítulo por reino e o final (`data/cronica.json`), 9 histórias de moradores, 7 agentes do Eclipse, a página arrancada em 7 pedaços e o Livro de Missões [J] no lugar do Diário
 - ⬜ Campanha completa e confronto com Ozne
 
 ## Fase 5: polimento e plataformas

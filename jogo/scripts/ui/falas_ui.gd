@@ -27,6 +27,13 @@ func calar() -> void:
 	_espera = m.rng.randf_range(5.0, 9.0)
 
 
+## Alguém da história fala em cima da célula `cel` (a fuga da Crônica).
+func dizer(t: String, cel: Vector2i) -> void:
+	texto = t
+	_quem = {"cel": cel}
+	_t = 0.0
+
+
 func processar(dt: float) -> void:
 	if texto != "":
 		_t += dt

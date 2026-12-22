@@ -128,6 +128,7 @@ static func registrar(j: Jogador, tipo: String, qtd := 1, elementos: Array = [])
 			j.missoes[id].progresso = int(obj.quantidade)
 			j.missoes[id].estado = "pronta"
 			prontas.append(id)
+	Cronica.registrar(j, tipo, qtd, elementos)  # a história também anda com capturas, vitórias, coletas e batidas
 	# as da Jornada se entregam sozinhas e já ligam a próxima
 	var auto: Array = prontas.filter(func(x): return bool(def(x).get("auto", false)))
 	for id in auto:
