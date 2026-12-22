@@ -1,51 +1,40 @@
 {
- "_sobre": "Duelos com Runa (scripts/core/runas.gd): a runa põe um teto de PM no duelo de magos. Quem passa do teto entra com o poder reduzido até caber (só naquele duelo). Como o ATQ encarece o PM mais que DEF e HP, com teto quem rende mais é ATQ baixo e DEF e HP altos (0/15/15); no duelo livre continua sendo 15/15/15. 'mult_aco' multiplica o Aço Negro da vitória; 'bau' sai na 1ª vitória do dia em cada runa.",
+ "_sobre": "Ligas dos duelos contra magos (scripts/core/runas.gd), pedido do dono em 22/12: 1.000, 2.000 e sem limite. Só valem nesses duelos (e no PvP do futuro); mato, raids e chefes não têm teto. Quem passa do teto entra com o poder reduzido até caber, só naquele duelo. PM = ATQ × raiz(DEF × HP): o ATQ é o que mais encarece, então com teto rende mais 0/15/15 e na Liga Aberta rende mais 15/15/15. 'mult_aco' multiplica o Aço Negro da vitória; 'bau' sai na 1ª vitória do dia em cada liga.",
  "ordem": [
-  "nova",
   "crescente",
   "plena",
   "livre"
  ],
  "runas": {
-  "nova": {
-   "nome": "Runa da Lua Nova",
-   "curto": "Lua Nova",
-   "teto": 700,
-   "mult_aco": 1.25,
-   "bau": "tesouro_bronze",
-   "icone": "runa_nova",
-   "cor": "#a59bf0",
-   "texto": "Para times pequenos: até as formas iniciais brigam de igual."
-  },
   "crescente": {
-   "nome": "Runa da Lua Crescente",
-   "curto": "Lua Crescente",
-   "teto": 1500,
+   "nome": "Liga Crescente",
+   "curto": "Crescente",
+   "teto": 1000,
    "mult_aco": 1.5,
    "bau": "tesouro_prata",
    "icone": "runa_crescente",
    "cor": "#78c8ff",
-   "texto": "O duelo clássico: IV certo vale mais que raridade."
+   "texto": "Até formas do meio brigam de igual. IV certo vale mais que raridade."
   },
   "plena": {
-   "nome": "Runa da Lua Cheia",
-   "curto": "Lua Cheia",
-   "teto": 2500,
+   "nome": "Liga Plena",
+   "curto": "Plena",
+   "teto": 2000,
    "mult_aco": 2.0,
    "bau": "tesouro_ouro",
    "icone": "runa_plena",
    "cor": "#ffd660",
-   "texto": "Para veteranos: lendárias entram, mas sem vantagem de número."
+   "texto": "Para times evoluídos: lendárias entram, mas sem vantagem de número."
   },
   "livre": {
-   "nome": "Duelo livre",
-   "curto": "Livre",
+   "nome": "Liga Aberta",
+   "curto": "Aberta",
    "teto": 0,
    "mult_aco": 1.0,
    "bau": "",
    "icone": "runa_livre",
    "cor": "#ff844a",
-   "texto": "Sem teto: vence quem tem mais poder. IV 15/15/15 é o melhor."
+   "texto": "Sem limite: vence quem tem mais poder. Aqui o melhor é IV 15/15/15."
   }
  }
 }

@@ -11,15 +11,15 @@ limite por dia; passe pago que aumenta os limites e acelera o jogo. O resto são
 ## 1. A ideia em uma frase
 
 Você **domina ginásios** para ganhar **Lumes**, gasta os Lumes em **visual e montarias**, e o **passe** acelera
-quem quer ir mais rápido, **sem comprar vitória**: nos duelos entre jogadores o teto de PM das runas iguala todo mundo.
+quem quer ir mais rápido, **sem comprar vitória**: nos duelos entre jogadores as ligas de 1.000 e 2.000 de PM igualam todo mundo.
 
 ## 2. Ginásios dominados
 
-Usa o que já existe: os 7 ginásios dos reinos e os Duelos com Runa (`core/runas.gd`).
+Usa o que já existe: os 7 ginásios dos reinos e as três ligas de duelo: 1.000, 2.000 e sem limite de PM (`core/runas.gd`).
 
 - **Ordens.** No nível 10 o jogador escolhe uma de três: **Aurora**, **Maré** ou **Crepúsculo**. O ginásio pertence a uma Ordem.
 - **Guardiãs.** Cada ginásio tem 5 vagas. O jogador deixa 1 criatura por ginásio, em até 5 ginásios ao mesmo tempo. Ela fica fora do time enquanto defende.
-- **Runa da semana.** Cada semana o ginásio usa um teto (700, 1.500 ou 2.500). É aqui que o IV 0/15/15 vira ouro.
+- **Liga da semana.** Cada semana o ginásio usa uma liga (1.000, 2.000 ou sem limite de PM). É aqui que o IV 0/15/15 vira ouro.
 - **Ânimo.** A guardiã começa com 100 e perde 4 por hora, mais 25 a cada derrota. Com 0 ela volta para casa. Aliados dão frutas para recuperar.
 - **Várias arenas por ginásio.** Com muitos jogadores, 7 ginásios não bastam. Cada um terá salas de até 50 jogadores ativos.
 
@@ -113,7 +113,7 @@ Em ordem de efeito por esforço:
 1. **Fendas em grupo.** As raids já existem com aprendizes; trocar aprendizes por amigos é a maior diversão pelo menor trabalho.
 2. **Guerra dos Reinos.** A Ordem que terminar a semana com mais ginásios num reino dá a todos os membros +10% do elemento dele.
 3. **Trocas entre amigos.** O IV é sorteado de novo na troca, para ninguém vender criatura perfeita. Limite por dia.
-4. **Duelos ranqueados com runa.** Temporadas por teto, com título e moldura.
+4. **Duelos ranqueados por liga.** Temporadas em 1.000, 2.000 e sem limite, com título e moldura.
 5. **Visitar casas.** A casa já é editável; visitantes deixam curtidas e um presente por dia.
 6. **Chefe do mundo.** Uma vez por semana, com a vida somada do servidor inteiro.
 7. **Guildas.** Salão decorado em conjunto, missões semanais e uma fenda só delas.
@@ -135,7 +135,7 @@ IV, prêmios, Lumes e compras são sorteados e gravados **no servidor**.
 | `criaturas` | id, dono, espécie, IV, nível, origem, onde está |
 | `carteira` | conta, saldo de Lumes, Lumes de hoje, dia |
 | `extrato` | toda entrada e saída de Lumes, com motivo; nunca se apaga |
-| `ginasios` | id, reino, canal, ordem dona, runa da semana |
+| `ginasios` | id, reino, canal, ordem dona, liga da semana |
 | `guardias` | ginásio, criatura, ânimo, desde quando |
 | `posses` | conta, item da loja, comprado em |
 | `passes` | conta, temporada, página, pago ou não |

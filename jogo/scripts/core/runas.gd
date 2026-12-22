@@ -1,6 +1,7 @@
 class_name Runas
 extends RefCounted
-## Duelos com Runa: um teto de PM nos duelos contra magos (data/runas.json).
+## Ligas dos duelos contra magos: 1.000, 2.000 e sem limite de PM (data/runas.json). No código, "runa" é a liga.
+## Só esses duelos têm teto; mato, raids e chefes não.
 ## Por que existe: PM = ATQ × √(DEF × HP), então o ATQ é o que mais encarece o número. Com teto, quem
 ## tem ATQ baixo e DEF e HP altos cabe com nível maior e aguenta mais; sem teto, IV 15/15/15 ganha sempre.
 ## Save: Jogador.diario.runas_dia {runa: dia do último baú} e runas_vencidas {runa: vitórias}.

@@ -2334,7 +2334,7 @@ func _desafio_arena() -> void:
 		ini.sortear_golpes(rng)
 		inimigos.append(ini)
 	var alvo := 0
-	if Runas.teto(runa) > 0:  # com runa, os adversários têm PM parecido com o do seu time
+	if Runas.teto(runa) > 0:  # com limite, os adversários têm PM parecido com o do seu time
 		alvo = Runas.pm_alvo(time_vivo, runa, int(adv.get("nivel_rel", 0)))
 		inimigos = Runas.montar_time(especies, alvo, time_vivo.size(), rng)
 	var aprendiz := await _escolher_reforco()
@@ -5190,7 +5190,7 @@ func _atualizar_prontas() -> void:
 		selo_evolucao.text = "%d" % _n_prontas if _n_prontas < 100 else "99"
 
 
-## Duelo de magos: escolher a runa (teto de PM). Devolve o id ou "" se o jogador desistiu.
+## Duelo de magos: escolher a liga (1.000, 2.000 ou sem limite de PM). Devolve o id ou "" se o jogador desistiu.
 func escolher_runa(adversario: String, time: Array) -> String:
 	bloqueado = true
 	var tela := TelaRunas.new()

@@ -360,8 +360,8 @@ func _atualizar() -> void:
 	var pct := m.iv_porcento()
 	var nota := "Perfeito!" if pct == 100 else ("Excelente" if pct >= 82 else ("Bom" if pct >= 67 else ("Razoável" if pct >= 51 else "Fraco")))
 	iv_caixa.add_child(Tema.label("Avaliação de IV  ·  %d%%  ·  %s  ·  chega a %s de PM" % [pct, nota, Rotina.milhar(Avaliacao.pm_maximo(m))], 14, SUAVE))
-	iv_caixa.tooltip_text = "No nível %d, na forma final: %s de PM (a perfeita chega a %s).\nNota nos duelos com runa: %d/100 até 1.500 de PM, %d/100 até 2.500.\nCompare todas em Criaturas ▸ Evolução." % [Avaliacao.nivel_max(),
-		Rotina.milhar(Avaliacao.pm_maximo(m)), Rotina.milhar(Avaliacao.pm_perfeito(m.especie_id)), Avaliacao.nota_duelo(m, 1500), Avaliacao.nota_duelo(m, 2500)]
+	iv_caixa.tooltip_text = "No nível %d, na forma final: %s de PM (a perfeita chega a %s).\nNota de duelo: %d/100 na liga de 1.000 de PM, %d/100 na de 2.000.\nCompare todas em Criaturas ▸ Evolução." % [Avaliacao.nivel_max(),
+		Rotina.milhar(Avaliacao.pm_maximo(m)), Rotina.milhar(Avaliacao.pm_perfeito(m.especie_id)), Avaliacao.nota_duelo(m, Runas.teto("crescente")), Avaliacao.nota_duelo(m, Runas.teto("plena"))]
 	for k in ["hp", "atk", "def"]:
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 10)

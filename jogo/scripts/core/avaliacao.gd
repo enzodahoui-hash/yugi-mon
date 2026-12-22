@@ -1,7 +1,7 @@
 class_name Avaliacao
 extends RefCounted
 ## Avaliação de IV: até onde a criatura chega (PM no nível máximo, na forma final) e quanto ela rende
-## nos Duelos com Runa (teto de PM). Usada na aba Evolução e na ficha da criatura.
+## nas ligas com teto de PM. Usada na aba Evolução e na ficha da criatura.
 ##
 ## Duelo: o dano é ATQ ÷ DEF e a resistência é DEF × HP, então a força real é ATQ × DEF × HP.
 ## Com o PM preso num teto, a melhor é a de ATQ baixo e DEF e HP altos.
@@ -59,6 +59,19 @@ static func _forca(a: float, d: float, h: float, teto: int) -> float:
 	if teto > 0:
 		f = minf(f, sqrt(teto * div / (a * sqrt(d * h))))
 	return a * d * h * f * f * f
+
+
+## Como estes IVs entram num duelo com teto (0 = sem limite), no nível máximo: {nivel, atk, def, hp, pm}.
+## `nivel` é até onde ela sobe antes de bater no teto. É a conta que a tela do 0/15/15 mostra.
+static func no_teto(id: String, iv: Dictionary, teto: int) -> Dictionary:
+	var a := Mistico.atributo(id, "atk", int(iv.atk))
+	var d := Mistico.atributo(id, "def", int(iv.def))
+	var h := Mistico.atributo(id, "hp", int(iv.hp))
+	var div := float(Dados.progressao.mistico.get("poder", {}).get("divisor_pm", 60.0))
+	var f := _fator(nivel_max())
+	if teto > 0:
+		f = minf(f, sqrt(teto * div / (a * sqrt(d * h))))
+	return {"nivel": 10.0 + (f - 1.0) / 0.03, "atk": a * f, "def": d * f, "hp": h * f, "pm": roundi(a * sqrt(d * h) * f * f / div)}
 
 
 static func _tabela(id: String, teto: int) -> PackedFloat32Array:

@@ -2,7 +2,7 @@ class_name TelaEvolucao
 extends Control
 ## Aba Evolução: à esquerda, as espécies que você tem (as prontas para evoluir primeiro) com os fragmentos;
 ## à direita, todas as suas criaturas daquela espécie em ordem de IV, com a coroa em quem chega ao maior PM e
-## o escudo em quem rende mais nos Duelos com Runa. Dá para evoluir daqui mesmo.
+## o escudo em quem rende mais nas ligas com limite de PM (1.000 e 2.000). Dá para evoluir daqui mesmo.
 ## Feita para estábulos enormes: só monta o que cabe na página, e as contas são feitas uma vez por abertura.
 
 signal mudou
@@ -10,7 +10,7 @@ signal ver_ficha(uid: String)
 
 const LINHAS_PAG := 7
 const CRIATURAS_PAG := 5
-const CRITERIOS := ["poder", "nova", "crescente", "plena"]
+const CRITERIOS := ["poder", "crescente", "plena"]
 
 var jogador: Jogador
 var filtro := "prontas"  # prontas | repetidas | todas
@@ -25,7 +25,7 @@ var aba: Control  # confirmação ou animação por cima (o Esc fecha primeiro)
 var _travada := false  # durante a animação o Esc não fecha
 var _linhas := {}
 var _prontas := {}
-var _melhores := {}  # base -> {"poder": uid, "nova": uid...}
+var _melhores := {}  # base -> {"poder": uid, "crescente": uid...}
 var _corpo: Control
 var _lista_vis: Array = []
 
@@ -339,16 +339,18 @@ func _montar_linha() -> void:
 	var bx := 118.0
 	for c in CRITERIOS:
 		var inf := Runas.info(c)
-		var b := _bt("Poder máximo" if c == "poder" else "Duelo %s" % Rotina.milhar(int(inf.teto)), func():
+		var b := _bt("Poder máximo" if c == "poder" else "Liga %s" % Rotina.milhar(int(inf.teto)), func():
 			criterio = c
 			pagina_c = 0
 			atualizar(), Vector2(bx, 98), Vector2(158, 34), p, 14, criterio == c)
 		b.icon = load("res://arte/itens/%s.png" % ("coroa_iv" if c == "poder" else String(inf.icone)))
 		b.add_theme_constant_override("icon_max_width", 22)
-		b.tooltip_text = "Quem chega ao maior PM. Bom para raids, chefes e duelo livre: o ideal é IV 15/15/15." if c == "poder" \
-			else "Duelo de magos com a %s (teto de %s PM). O ideal é ATQ 0, DEF 15 e HP 15." % [inf.nome, Rotina.milhar(int(inf.teto))]
+		b.tooltip_text = "Quem chega ao maior PM. Bom para raids, chefes e a Liga Aberta (sem limite): o ideal é IV 15/15/15." if c == "poder" \
+			else "Duelo de magos na %s (limite de %s PM). O ideal é ATQ 0, DEF 15 e HP 15." % [inf.nome, Rotina.milhar(int(inf.teto))]
 		botoes["criterio_" + c] = b
 		bx += 164
+	botoes["guia"] = _bt("Por que ATQ 0?", abrir_guia, Vector2(bx, 98), Vector2(160, 34), p, 14)
+	botoes.guia.tooltip_text = "A conta do PM explicada com uma criatura sua."
 	var ord := Avaliacao.ordenar(lista, _teto(criterio))
 	var total := ceili(ord.size() / float(CRIATURAS_PAG))
 	pagina_c = clampi(pagina_c, 0, total - 1)
@@ -461,6 +463,19 @@ func _nova_aba(escuro := 0.8) -> Control:
 	aba.add_child(f)
 	add_child(aba)
 	return aba
+
+
+## A explicação do 0/15/15, com as melhores desta linha no exemplo.
+func abrir_guia() -> void:
+	fechar_aba()
+	var g := TelaGuiaIV.new()
+	g.jogador = jogador
+	g.liga = "crescente" if criterio == "poder" else criterio
+	g.lista = Avaliacao.ordenar(_linhas.get(base, []), _teto(criterio)).slice(0, 3)
+	g.z_index = 20
+	g.fechou.connect(fechar_aba)
+	aba = g
+	add_child(aba)
 
 
 ## Troca de Doces Universais por fragmentos da linha escolhida.

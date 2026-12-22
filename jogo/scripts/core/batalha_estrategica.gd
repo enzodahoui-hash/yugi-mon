@@ -573,7 +573,9 @@ func _nova_rodada() -> void:
 	ordem.sort_custom(func(a: Mistico, b: Mistico) -> bool:
 		var va := vel_efetiva(a) + (1000 if a.buffs.has("primeiro") else 0)
 		var vb := vel_efetiva(b) + (1000 if b.buffs.has("primeiro") else 0)
-		return va > vb if va != vb else sorteio[a] > sorteio[b])
+		if va != vb:
+			return va > vb
+		return a.atk > b.atk if a.atk != b.atk else sorteio[a] > sorteio[b])  # empate de velocidade: quem tem mais ATQ
 	_ajustar_ordem()
 	ordem_rodada = ordem.duplicate()
 	rodada_mudou.emit(rodada)

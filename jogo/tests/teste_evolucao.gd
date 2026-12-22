@@ -1,5 +1,5 @@
 extends SceneTree
-## Aba Evolução, avaliação de IV e Duelos com Runa: peso do IV (3.000 x 2.500), quem é a melhor em cada
+## Aba Evolução, avaliação de IV e ligas de duelo (1.000, 2.000 e sem limite): peso do IV (3.000 x 2.500), quem é a melhor em cada
 ## critério, teto de PM só durante o duelo, baú do dia, evoluir pela aba, Mochila sem fragmentos e o tempo
 ## de abertura com 1.500 criaturas.
 
@@ -51,12 +51,38 @@ func _regras(rng: RandomNumberGenerator) -> void:
 	var torta := Mistico.criar("brasalim", 5, rng, _iv(15, 0, 0))
 	var lista := [torta, joia, perfeita]
 	_checar(Avaliacao.ordenar(lista)[0] == perfeita, "poder máximo: 15/15/15")
-	for t in [700, 1500, 2500]:
+	for t in [1000, 2000]:
 		var o := Avaliacao.ordenar(lista, t)
 		_checar(o[0] == joia and o[2] == torta, "teto %d: 0/15/15 na frente e 15/0/0 atrás" % t)
 		_checar(Avaliacao.posicao(joia, t) == 1 and Avaliacao.nota_duelo(joia, t) == 100, "teto %d: 0/15/15 é a 1ª de 4.096" % t)
 		_checar(Avaliacao.nota_duelo(torta, t) == 0, "teto %d: 15/0/0 tem nota 0" % t)
 	_checar(Avaliacao.selo(perfeita).nome == "IV perfeito" and Avaliacao.selo(joia).nome == "Joia de duelo" and Avaliacao.selo(torta).is_empty(), "selos de IV raro")
+	# as três ligas do pedido, e a melhor combinação de IV em todas as linhas do jogo
+	_checar(Runas.ordem().map(func(l): return Runas.teto(l)) == [1000, 2000, 0], "ligas de 1.000, 2.000 e sem limite")
+	var vistas := {}
+	for id in Dados.especies:
+		vistas[Avaliacao.forma_final(id)] = true
+	for id in vistas:
+		var tudo := Mistico.criar(id, 5, rng, _iv(15, 15, 15))
+		var zero := Mistico.criar(id, 5, rng, _iv(0, 15, 15))
+		_checar(Avaliacao.posicao(zero, 1000) == 1 and Avaliacao.posicao(zero, 2000) == 1 and Avaliacao.posicao(tudo, 0) == 1, "%s: 0/15/15 com limite, 15/15/15 sem" % id)
+	# o porquê: com limite, a de ATQ 0 sobe mais de nível e aguenta mais; sem limite, só perde ataque
+	for t in [1000, 2000]:
+		var z := Avaliacao.no_teto("brasoberano", _iv(0, 15, 15), t)
+		var q := Avaliacao.no_teto("brasoberano", _iv(15, 15, 15), t)
+		_checar(z.nivel >= q.nivel and z.atk < q.atk and z.def * z.hp > q.def * q.hp and absi(z.pm - q.pm) <= 1, "teto %d: nível %.1f x %.1f" % [t, z.nivel, q.nivel])
+	var zl := Avaliacao.no_teto("brasoberano", _iv(0, 15, 15), 0)
+	var ql := Avaliacao.no_teto("brasoberano", _iv(15, 15, 15), 0)
+	_checar(is_equal_approx(zl.def, ql.def) and is_equal_approx(zl.nivel, 50.0) and zl.atk < ql.atk, "sem limite: mesma DEF, menos ATQ")
+	# empate de velocidade: age antes quem tem mais ATQ
+	for i in 12:
+		var a1 := Mistico.criar("brasalim", 20, rng, _iv(4, 8, 8))
+		var a2 := Mistico.criar("brasalim", 20, rng, _iv(12, 8, 8))
+		a1.vel = 60
+		a2.vel = 60
+		var be := BatalhaEstrategica.new([a1] as Array[Mistico], [a2] as Array[Mistico], Modos.modo("mago").merged({"cartas": false}, true), i)
+		be.comecar()
+		_checar(be.ordem_rodada[0] == a2, "empate de velocidade: o de mais ATQ age antes")
 	# teto de PM: só no duelo, e desfaz por completo
 	var forte := Mistico.criar("brasarion", 45, rng, _iv(7, 9, 12))
 	var antes := [forte.atk, forte.def, forte.hp_max, forte.vel, forte.pm()]
@@ -82,7 +108,7 @@ func _regras(rng: RandomNumberGenerator) -> void:
 	_checar(Runas.vencer(j, "livre", t0).is_empty() and Runas.aco("plena", 40) == 80, "livre sem baú; Lua Cheia dobra o Aço")
 	# adversários com PM parecido
 	var time := [Mistico.criar("brasarion", 40, rng), Mistico.criar("marevoa", 12, rng)]
-	for r in ["nova", "crescente", "plena"]:
+	for r in ["crescente", "plena"]:
 		var alvo := Runas.pm_alvo(time, r, -1)
 		for ini in Runas.montar_time(Dados.especies.keys(), alvo, 3, rng):
 			_checar(ini.pm() <= alvo and ini.pm() > alvo * 0.8, "%s: adversário com %d para o alvo %d" % [r, ini.pm(), alvo])
@@ -91,7 +117,7 @@ func _regras(rng: RandomNumberGenerator) -> void:
 ## A prova: mesmo time dos dois lados, só o IV muda.
 func _duelos(rng: RandomNumberGenerator) -> void:
 	var finais: Array = Dados.especies.keys().filter(func(id): return Avaliacao.forma_final(id) == id and not String(Dados.especies[id].raridade) in ["lendaria", "suprema"])
-	for caso in [[1500, true], [0, false]]:
+	for caso in [[1000, true], [2000, true], [0, false]]:
 		var v := 0
 		var n := 120
 		for i in n:
@@ -112,7 +138,7 @@ func _duelos(rng: RandomNumberGenerator) -> void:
 				g += 1
 			if (b.estado == Batalha.Estado.VITORIA) == (i % 2 == 0):
 				v += 1
-		print("  0/15/15 contra 15/15/15, %s: %d%% de vitórias" % ["teto de 1.500" if caso[0] > 0 else "sem teto", v * 100 / n])
+		print("  0/15/15 contra 15/15/15, %s: %d%% de vitórias" % ["liga de %d" % caso[0] if caso[0] > 0 else "sem limite", v * 100 / n])
 		_checar((v > n * 0.52) == caso[1], "0/15/15 %s" % ("ganha com teto" if caso[1] else "perde sem teto"))
 
 
@@ -185,6 +211,17 @@ func _tela(rng: RandomNumberGenerator) -> void:
 	await process_frame
 	_checar(t._melhor("brasalim", "crescente") != topo.uid, "o escudo é de outra no duelo")
 	await _print("evolucao_duelo")
+	t.botoes.guia.pressed.emit()
+	await create_timer(0.8).timeout
+	var guia: TelaGuiaIV = t.aba
+	_checar(guia.liga == "crescente" and guia.botoes.has("liga_plena") and guia.lista.size() == 3, "a explicação usa as criaturas da linha")
+	await _print("guia_iv")
+	guia.botoes.liga_livre.pressed.emit()
+	await create_timer(0.8).timeout
+	_checar(guia.liga == "livre", "troca de liga no exemplo")
+	await _print("guia_iv_livre")
+	_checar(t.fechar_aba(), "o Esc fecha a explicação e deixa a aba aberta")
+	await process_frame
 	t.criterio = "poder"
 	t.filtro = "todas"
 	t.busca = ""
@@ -266,11 +303,20 @@ func _tela(rng: RandomNumberGenerator) -> void:
 	await process_frame
 	await _print("runas")
 	var tr: TelaRunas = mundo.camada_modal.find_children("*", "TelaRunas", true, false)[0]
-	_checar(tr.botoes.size() == 4, "4 opções de duelo")
+	_checar(Runas.ordem().all(func(l): return tr.botoes.has(l)) and Runas.ordem().size() == 3, "3 ligas")
+	tr.botoes.guia.pressed.emit()
+	await process_frame
+	_checar(tr.guia != null and tr.guia.lista.size() == 2, "a explicação abre com o time")
+	var esc := InputEventKey.new()
+	esc.physical_keycode = KEY_ESCAPE
+	esc.pressed = true
+	tr._input(esc)
+	await process_frame
+	_checar(tr.guia == null and resposta.is_empty(), "o Esc fecha só a explicação")
 	tr.botoes.crescente.pressed.emit()
 	await process_frame
 	_checar(resposta == ["crescente"] and not mundo.bloqueado, "devolve a runa escolhida")
-	# duelo até 700 de PM, jogado inteiro no automático
+	# duelo até 1.000 de PM, jogado inteiro no automático
 	var forte := Mistico.criar("brasarion", 45, rng, _iv(0, 15, 15))
 	j.adicionar_mistico(forte)
 	var par := Mistico.criar("marevoa", 45, rng, _iv(0, 15, 15))
@@ -279,14 +325,14 @@ func _tela(rng: RandomNumberGenerator) -> void:
 	var pm_antes := [forte.pm(), par.pm()]
 	var acoes: AcoesInterior = mundo._acoes
 	var fim := []
-	var lutar := func(): fim.append(await acoes.duelo({"nome": "Lina", "especies": ["brasalim", "marevoa", "micofolha"], "n": 2, "nivel_rel": -1, "runa": "nova"}))
+	var lutar := func(): fim.append(await acoes.duelo({"nome": "Lina", "especies": ["brasalim", "marevoa", "micofolha"], "n": 2, "nivel_rel": -1, "runa": "crescente"}))
 	lutar.call()
 	await process_frame
 	await process_frame
 	var luta: TelaEstrategica = mundo.camada_modal.find_children("*", "TelaEstrategica", true, false)[0]
-	_checar(forte.pm() <= 700 and forte.pm() > 680 and par.pm() <= 700, "entram com 700 de PM (%d e %d)" % [forte.pm(), par.pm()])
+	_checar(forte.pm() <= 1000 and forte.pm() > 975 and par.pm() <= 1000, "entram com 1.000 de PM (%d e %d)" % [forte.pm(), par.pm()])
 	for ini in luta.time_inimigo:
-		_checar(ini.pm() <= 700, "adversário dentro do teto")
+		_checar(ini.pm() <= 1000, "adversário dentro do teto")
 	await _print("runa_duelo")
 	var g := 0
 	while luta.batalha.pode_agir() and g < 700:
@@ -298,6 +344,6 @@ func _tela(rng: RandomNumberGenerator) -> void:
 	_checar(fim.size() == 1 and not mundo.bloqueado, "o duelo termina e devolve o mundo")
 	_checar(forte.teto_pm == 0 and forte.pm() >= pm_antes[0] and par.pm() >= pm_antes[1], "o poder volta depois do duelo")
 	_checar(forte.hp == forte.hp_max, "ninguém sai ferido")
-	_checar(Runas.vitorias(j, "nova") == (1 if fim[0] else 0), "vitória contada só se venceu")
+	_checar(Runas.vitorias(j, "crescente") == (1 if fim[0] else 0), "vitória contada só se venceu")
 	mundo.queue_free()
 	await process_frame
