@@ -76,6 +76,32 @@
     "epica": 0.65,
     "lendaria": 0.35
    }
+  },
+  "inverno": {
+   "nome": "Ovo do Inverno",
+   "cor_nome": "gelo",
+   "peso": 0,
+   "distancia": 1500,
+   "fragmentos": 80,
+   "cor": "#a9e4ff",
+   "cinema": true,
+   "iv_min": 9,
+   "de": {
+    "incomum": 0.45,
+    "rara": 0.35,
+    "epica": 0.2
+   },
+   "especies": {
+    "incomum": [
+     "pinguisino"
+    ],
+    "rara": [
+     "urso_biscoito"
+    ],
+    "epica": [
+     "renacristal"
+    ]
+   }
   }
  },
  "fixas": 2,

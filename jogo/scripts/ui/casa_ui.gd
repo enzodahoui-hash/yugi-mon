@@ -279,7 +279,7 @@ static func especie_rara_do_dia(agora: int) -> String:
 	var raras: Array = []
 	for id in Dados.especies:
 		var e: Dictionary = Dados.especies[id]
-		if String(e.raridade) == "rara" and e.get("na_natureza", true) != false and String(e.get("classe", "")) != "lutador":
+		if String(e.raridade) == "rara" and not e.has("festa") and e.get("na_natureza", true) != false and String(e.get("classe", "")) != "lutador":
 			raras.append(id)
 	raras.sort()
 	return raras[Casa.dia(agora) % raras.size()] if not raras.is_empty() else "brasalim"
@@ -810,8 +810,8 @@ func _montar_loja(raiz: Control) -> void:
 	sc.add_child(grade)
 	var ids: Array = []
 	for id in Casa.catalogo().moveis:
-		if String(Casa.movel(id).categoria) == cat:
-			ids.append(id)
+		if String(Casa.movel(id).categoria) == cat and (not Casa.movel(id).has("festa") or Casa.conhece(m.jogador, id)):
+			ids.append(id)  # móvel de festa só aparece para quem já trocou por ele
 	ids.sort_custom(func(a, b): return int(Casa.movel(a).preco) < int(Casa.movel(b).preco))
 	for id in ids:
 		grade.add_child(_cartao_movel(raiz, String(id)))
@@ -865,6 +865,10 @@ func _cartao_movel(raiz: Control, id: String) -> Control:
 	if not Oficina.movel_liberado(j, int(d.preco)):
 		comprar.text = "🔒 Mural"
 		comprar.tooltip_text = "Desbloqueie esta faixa de móveis no Mural da Oficina."
+	if d.has("festa"):
+		comprar.disabled = true
+		comprar.text = "Da festa"
+		comprar.tooltip_text = "Só se troca por Fichas, na Festa do Inverno Estrelado."
 	hb.add_child(comprar)
 	if tem > 0:
 		hb.add_child(Tema.botao("Vender (%d)" % Casa.preco_venda(id), func():

@@ -240,6 +240,12 @@
       "raridade": "épica",
       "uso": "ovo",
       "texto": "Choca 1 ovo, com 60% menos passos. Use na tela de Ovos [U]."
+    },
+    "ficha_festa": {
+      "nome": "Ficha da Festa",
+      "raridade": "incomum",
+      "uso": "festa",
+      "texto": "Troque com a Nívea, ao lado da árvore. O que sobrar vira Aço Negro no fim da festa."
     }
   }
 }

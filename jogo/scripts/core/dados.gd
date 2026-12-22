@@ -143,6 +143,17 @@ static func _calibrar_poder() -> void:
 		e["poder"] = {"hp": float(e.hp) + 15.0, "atk": (float(e.atk) + 15.0) * s, "def": (float(e.def) + 15.0) * s}
 
 
+## Quantas espécies contam para completar o Bestiário: todas, menos as de festa que o mago ainda não pegou
+## (elas só aparecem numa época do ano e não podem travar os 100%). `tem`: lista ou dicionário de ids.
+static func total_bestiario(tem) -> int:
+	garantir()
+	var n := 0
+	for id in especies:
+		if not especies[id].has("festa") or tem.has(id):
+			n += 1
+	return n
+
+
 ## Todas as formas da linha evolutiva da espécie (da 1ª à final).
 static func linha_de(id: String) -> Array:
 	garantir()

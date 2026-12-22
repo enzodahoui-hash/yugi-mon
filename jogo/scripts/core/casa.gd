@@ -361,6 +361,8 @@ static func comprar(j: Jogador, id: String) -> String:
 	var d := movel(id)
 	if d.is_empty():
 		return "Móvel desconhecido."
+	if d.has("festa"):
+		return "Este móvel só se troca por Fichas, na festa dele."
 	if not Oficina.movel_liberado(j, int(d.preco)):
 		return "Desbloqueie no Mural da Oficina (móveis até %d Aço liberados)." % Oficina.moveis_ate(j)
 	if j.inventario.aco_negro < int(d.preco):

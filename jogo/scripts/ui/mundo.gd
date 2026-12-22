@@ -99,6 +99,7 @@ var veu: ColorRect
 
 
 var _acoes: AcoesInterior
+var festa_ui: FestaUI  # festa da época: neve, árvore, montes, botão do HUD
 var casa_ui: CasaUI  # Fase M: casa do jogador (decorar, armazém, loja de móveis, companheiro)
 ## Fase K: totem girando (animação curta), HUD dos itens de tempo e o retorno da expedição.
 var _giros_totem := {}  # "x,y" -> tempo restante da animação
@@ -112,6 +113,7 @@ var _tex_lanterna: GradientTexture2D
 func _ready() -> void:
 	_acoes = AcoesInterior.new(self)
 	casa_ui = CasaUI.new(self)
+	festa_ui = FestaUI.new(self)
 	rng.randomize()
 	Dados.garantir()
 	Tema.aplicar(self)
@@ -133,8 +135,10 @@ func _ready() -> void:
 	_aplicar_espiritos()
 	_montar()
 	casa_ui.montar()
+	festa_ui.montar()
 	_entrar_mapa(String(jogador.mundo.get("mapa", "reino_inicial")), Vector2i(int(jogador.mundo.x), int(jogador.mundo.y)))
 	_atualizar_hud()
+	festa_ui.conferir_fim()
 	# entrada com fade: cobre a montagem do mapa (nada de quadro cinza)
 	veu.color.a = 1.0
 	create_tween().tween_property(veu, "color:a", 0.0, 0.35)
@@ -171,6 +175,7 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 		Casa.montar(jogador, mapa.id)
 		Casa.aplicar_moveis(jogador, mapa)
 	Casa.aplicar_exterior(jogador, mapa)
+	festa_ui.ao_entrar()  # antes do chão e dos objetos: a neve entra na arte deles
 	Companheiro.ao_visitar_reino(jogador, mapa.id)
 	jogador.mundo.mapa = mapa.id
 	Rastreio.registrar_visita(jogador, mapa.id, int(Time.get_unix_time_from_system()))
@@ -322,6 +327,9 @@ func _tipo_pedra(letra: String) -> String:
 # ================================================================ arte: chão
 
 func _textura(nome: String) -> Texture2D:
+	var com_neve: Texture2D = festa_ui.textura(nome) if festa_ui else null
+	if com_neve:
+		return com_neve
 	if not _tex.has(nome):
 		var p := ARTE + nome + ".png"
 		_tex[nome] = load(p) if ResourceLoader.exists(p) else null
@@ -620,6 +628,10 @@ func _pintar_mini(c: Vector2i) -> void:
 		cor = _cores_mini.get(mapa.chao_de(c), Color("#6fbf62"))
 	if PEDRA_LETRA.has(t):
 		cor = Color("#e8f4ff")
+	elif festa_ui and mapa.passavel(c):
+		cor = festa_ui.cor_mini(c, cor)
+	if mapa.extras.get(c, "") == "arvore":
+		cor = Color("#1f9a6c")
 	_minimapa_img.set_pixelv(c, cor)
 
 
@@ -899,6 +911,8 @@ func _desenhar_marcador_mini() -> void:
 
 
 func _atualizar_hud() -> void:
+	if festa_ui:
+		festa_ui.atualizar()
 	if selo_rotina:
 		var n_baus := Tesouros.total(jogador)  # baús esperando para abrir aparecem com o número
 		selo_rotina.visible = Rotina.presente_disponivel(jogador, Rotina.agora()) or n_baus > 0
@@ -1034,12 +1048,22 @@ func ir_para_missao(missao_id := "") -> void:
 			return
 	else:
 		a = _alvos_missao(id)
+	if ir_ate_alvos(a):
+		return
+	if id == "":
+		_toast("Não achei caminho até o Portão dos Reinos daqui.", Tema.TEXTO_SUAVE)
+	else:
+		_toast("%s: não dá para chegar daqui. %s" % [Missoes.def(id).titulo, Missoes.def(id).texto], Tema.TEXTO_SUAVE)
+
+
+## Sai andando até a célula mais perto entre as de `a` ({celulas, interagir, onde}). false = nenhuma tem caminho.
+func ir_ate_alvos(a: Dictionary) -> bool:
 	var cs: Array = a.celulas.duplicate()
 	cs.sort_custom(func(x, y): return (x - pos).length_squared() < (y - pos).length_squared())
 	for c in cs.slice(0, 12):  # tenta os mais perto até achar um caminho
 		if c == pos:
 			_toast("Você já está aqui: %s." % a.onde, Tema.TEXTO_SUAVE)
-			return
+			return true
 		var rota := mapa.caminho(pos, c)
 		if rota.is_empty() and (c - pos).length() > 1.01:
 			continue
@@ -1047,11 +1071,8 @@ func ir_para_missao(missao_id := "") -> void:
 		_alvo_interacao = c if a.interagir else Vector2i(-1, -1)
 		minerando = Vector2i(-1, -1)
 		_toast("Indo até %s…" % a.onde, Tema.OURO)
-		return
-	if id == "":
-		_toast("Não achei caminho até o Portão dos Reinos daqui.", Tema.TEXTO_SUAVE)
-	else:
-		_toast("%s: não dá para chegar daqui. %s" % [Missoes.def(id).titulo, Missoes.def(id).texto], Tema.TEXTO_SUAVE)
+		return true
+	return false
 
 
 func _atualizar_companheiro() -> void:
@@ -1308,6 +1329,7 @@ func _process(dt: float) -> void:
 				_ate_prontas = 4
 				_atualizar_prontas()
 			verificar_rotina()
+			festa_ui.verificar()
 			_ate_conquistas -= 1
 			if _ate_conquistas <= 0 and _t > 2.0 and _fila_recompensa < Time.get_ticks_msec() / 1000.0:  # um símbolo por vez
 				_ate_conquistas = 3
@@ -1320,6 +1342,7 @@ func _process(dt: float) -> void:
 		if _giros_totem[k] <= 0.0:
 			_giros_totem.erase(k)
 	_processar_vigilia()
+	festa_ui.processar(dt)
 	if not _pular_recarga:
 		for k in pedras:
 			pedras[k].avancar(dt * (1.0 + minf(0.6, Talentos.bonus(jogador, "recarga"))))
@@ -1591,6 +1614,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				ir_para_casa()
 			KEY_Y:
 				abrir_rotina()
+			KEY_F:
+				festa_ui.abrir()
 			KEY_B:
 				abrir_mochila()
 			KEY_C:
@@ -1639,6 +1664,8 @@ func _texto_dica(f: Vector2i) -> String:
 	var fd := _fenda_perto(f)
 	if not fd.is_empty():
 		return "[E] Fenda de raid %s" % "★".repeat(int(fd.estrelas))
+	if mapa.extras.has(f):
+		return festa_ui.dica(String(mapa.extras[f]))
 	var t := mapa.tile(f) if mapa.dentro(f) else ""
 	if not mapa.exterior:
 		var ac: Dictionary = AcoesInterior.acao_em(mapa, f)
@@ -1715,6 +1742,9 @@ func interagir(c: Vector2i) -> void:
 	var fd := _fenda_perto(c)
 	if not fd.is_empty():
 		abrir_fenda(fd)
+		return
+	if mapa.extras.has(c):
+		festa_ui.interagir(c)
 		return
 	var t := mapa.tile(c)
 	if not mapa.exterior:
@@ -2200,6 +2230,10 @@ func _encontro(forcar_especie := "") -> void:
 	var area := Rastreio.com_isca(jogador, mapa.id, String(mapa.zona_em(pos).get("nome", "")), mapa.especies_em(pos))
 	var id := Campanha.sortear_encontro(area, jogador.nivel, int(jogador.atributos.percepcao), rng, area_lut, Campanha.elemento_do_mapa(mapa.id)) \
 		if forcar_especie == "" else forcar_especie
+	if forcar_especie == "" and int(jogador.diario.get("batalhas", 0)) > 0:
+		var da_festa := Festas.encontro(rng)  # na festa, às vezes é uma criatura da época que sai da grama
+		if da_festa != "":
+			id = da_festa
 	var nivel := Campanha.nivel_encontro(maxi(3, _nivel_medio_time()), int(jogador.atributos.percepcao), rng)
 	var ini := Campanha.criar_selvagem(id, nivel, time_vivo.size(), rng)
 	# a primeira batalha do jogo é guiada: selvagem de nível baixo, sem o bônus "3 contra 1"
@@ -2251,6 +2285,7 @@ func _encontro(forcar_especie := "") -> void:
 		extras.append(t_comp)
 	for t in res.texto + extras:
 		_toast(t, Tema.BOM)
+	festa_ui.depois_da_batalha(ini.especie_id, b.estado == Batalha.Estado.VITORIA or b.estado == Batalha.Estado.CAPTURADO)
 	if res.get("doce", false):
 		_recompensa("doce_universal", "Doce Universal!", "Vale %d fragmentos da espécie que você escolher." % Progressao.fragmentos_por_doce(), Color("#c58cff"))
 	for idm in res.missoes_prontas:
@@ -3521,7 +3556,8 @@ func _cartao_traje(tid: String, td: Dictionary, refazer: Callable) -> Control:
 			jogador.salvar()
 			refazer.call(e if e != "" else "Você vestiu: %s." % td.nome, e != ""))
 	elif preco < 0:
-		b = Tema.botao("Recompensa de raid", func(): pass)
+		b = Tema.botao("Prêmio de festa" if td.has("origem") else "Recompensa de raid", func(): pass)
+		b.tooltip_text = String(td.get("origem", ""))
 		b.disabled = true
 	else:
 		b = Tema.botao("Comprar · %d Aço" % preco, func():
@@ -4044,6 +4080,8 @@ func _desenhar_mundo() -> void:
 	# chão (2 quadros para a água)
 	var q := int(_t * 1.6) % 2
 	c.draw_texture_rect(_chao[q], Rect2(-camera, Vector2(mapa.largura, mapa.altura) * T), false)
+	if festa_ui.chao_neve:
+		c.draw_texture_rect(festa_ui.chao_neve, Rect2(-camera, Vector2(mapa.largura, mapa.altura) * T), false)
 	# decalques no chão (tapete, capacho)
 	for o in _objetos:
 		if o.chao:
@@ -4056,6 +4094,7 @@ func _desenhar_mundo() -> void:
 			continue
 		lista.append(o)
 	lista.append({"y": (pos_vis.y + 1) * T - 0.5, "tipo": "@"})
+	lista.append_array(festa_ui.lista())
 	for k in mapa.npcs:
 		var p: PackedStringArray = String(k).split(",")
 		var cel := Vector2i(int(p[0]), int(p[1]))
@@ -4084,6 +4123,8 @@ func _desenhar_mundo() -> void:
 		match o.tipo:
 			"@":
 				_desenhar_jogador(c)
+			"festa":
+				festa_ui.desenhar(c, o)
 			"seguidor":
 				casa_ui.desenhar_seguidor(c, companheiro, _comp_vis, _comp_olha, pos_vis.distance_to(Vector2(pos)) > 0.02)
 			"comp_casa":
@@ -4384,7 +4425,9 @@ const AR_LIVRE := {"": "folha", "floresta": "folha", "vento": "pena", "neve": "f
 func _desenhar_ar_da_sala(c: Control) -> void:
 	var tipo := mapa.particulas
 	var fora := mapa.exterior
-	if fora and tipo == "":
+	if fora and festa_ui.nevando:
+		tipo = ""  # a neve da festa cai no lugar das folhas (festa_ui.efeitos)
+	elif fora and tipo == "":
 		tipo = String(AR_LIVRE.get(mapa.tema, ""))
 	if tipo != "" and COR_PARTICULA.has(tipo):
 		var cor: Color = COR_PARTICULA[tipo]
@@ -4473,6 +4516,8 @@ func _desenhar_efeitos() -> void:
 		if pd.tipo in ["branca", "verde"] or pd.esgotada():
 			continue
 		var pk: PackedStringArray = String(k).split(",")
+		if mapa.exterior and not revelado.is_empty() and revelado[int(pk[1]) * mapa.largura + int(pk[0])] == 0:
+			continue  # ainda na névoa: não entrega onde está
 		var pc := Vector2(int(pk[0]), int(pk[1])) * T + Vector2(T / 2.0, T * 0.4) - camera
 		if pc.x < -80 or pc.y < -80 or pc.x > size.x + 80 or pc.y > size.y + 80:
 			continue
@@ -4483,6 +4528,7 @@ func _desenhar_efeitos() -> void:
 		var cint := pc + Vector2(sin(_t * 1.7 + pc.y) * 12, -10 + cos(_t * 2.1) * 6)
 		c.draw_rect(Rect2(cint - Vector2(5, 1), Vector2(10, 2)), Color(1, 1, 1, 0.8 * pulso_p))
 		c.draw_rect(Rect2(cint - Vector2(1, 5), Vector2(2, 10)), Color(1, 1, 1, 0.8 * pulso_p))
+	festa_ui.efeitos(c)
 	_desenhar_fx_mina(c)
 	_desenhar_seta_rastreio(c)
 	if mapa.exterior:
@@ -4758,6 +4804,7 @@ func captura_rapida(ini: Mistico) -> void:
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	await tc.terminou
 	var txt := tc.sessao.aplicar(jogador, _zona_atual)
+	festa_ui.depois_da_batalha(ini.especie_id, tc.sessao.resultado == "capturado")
 	if tc.sessao.resultado == "capturado":
 		for idm in Missoes.registrar(jogador, "capturar", 1, Dados.especies[ini.especie_id].elementos):
 			_toast("Missão pronta: %s. Fale com %s!" % [Missoes.def(idm).titulo, Missoes.nome_giver(idm)], Tema.BOM)

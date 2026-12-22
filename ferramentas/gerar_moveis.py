@@ -154,11 +154,20 @@ M = {
                            "bonus_texto": "Mostra 1 espécie rara do dia e onde rastreá-la."}),
     "ovo_dragao": ("museu_ovo_lendario", "Ovo de Dragão", "luxo", 40000, {"bonus": "",
                    "bonus_texto": "Enfeite raro (também vem de raids 5★). Sem bônus."}),
+    # Festa do Inverno Estrelado: só se troca por Fichas da Festa (data/eventos.json); o preço é o da venda (metade)
+    "inverno_arvorezinha": ("inverno_arvorezinha", "Arvorezinha enfeitada", "decoracao", 1600, {"conjunto": "inverno", "festa": "inverno", "luz": "#ffd98a", "elemento": "neve"}),
+    "inverno_globo": ("inverno_globo", "Globo de neve", "decoracao", 1400, {"conjunto": "inverno", "festa": "inverno", "elemento": "neve"}),
+    "inverno_presentes": ("inverno_presentes", "Pilha de presentes", "decoracao", 900, {"conjunto": "inverno", "festa": "inverno"}),
+    "inverno_poltrona": ("inverno_poltrona", "Poltrona da Nevasca", "mesas", 1300, {"conjunto": "inverno", "festa": "inverno", "elemento": "neve"}),
+    "inverno_tapete": ("inverno_tapete", "Tapete das Estrelas", "decoracao", 1100, {"conjunto": "inverno", "festa": "inverno", "chao": True}),
+    "inverno_boneco": ("inverno_boneco", "Boneco de neve que não derrete", "decoracao", 900, {"conjunto": "inverno", "festa": "inverno", "elemento": "neve"}),
+    "inverno_lanterna": ("inverno_lanterna", "Lanterna de gelo", "luzes", 700, {"conjunto": "inverno", "festa": "inverno", "luz": "#ffe6a0", "elemento": "neve"}),
+    "inverno_guirlanda": ("inverno_guirlanda", "Guirlanda de pinho", "decoracao", 800, {"conjunto": "inverno", "festa": "inverno", "parede": True}),
 }
 
 CONJUNTOS = {"cabana": "Aconchego da Cabana", "arcano": "Arcano Clássico", "biblioteca": "Biblioteca Arcana",
              "estelar": "Gabinete Estelar", "fornalha": "Fornalha", "gelo": "Gelo Eterno", "mares": "Sete Mares",
-             "bosque": "Bosque Vivo", "brejo": "Brejo Encantado", "rocha": "Coração da Rocha"}
+             "inverno": "Inverno Estrelado", "bosque": "Bosque Vivo", "brejo": "Brejo Encantado", "rocha": "Coração da Rocha"}
 
 
 def largura(sprite):

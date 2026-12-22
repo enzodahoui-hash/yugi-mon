@@ -50,6 +50,7 @@
   "fornalha": "Fornalha",
   "gelo": "Gelo Eterno",
   "mares": "Sete Mares",
+  "inverno": "Inverno Estrelado",
   "bosque": "Bosque Vivo",
   "brejo": "Brejo Encantado",
   "rocha": "Coração da Rocha"
@@ -1010,6 +1011,87 @@
    "w": 2,
    "bonus": "",
    "bonus_texto": "Enfeite raro (também vem de raids 5★). Sem bônus."
+  },
+  "inverno_arvorezinha": {
+   "nome": "Arvorezinha enfeitada",
+   "sprite": "obj_int_inverno_arvorezinha",
+   "categoria": "decoracao",
+   "preco": 1600,
+   "w": 1,
+   "conjunto": "inverno",
+   "festa": "inverno",
+   "luz": "#ffd98a",
+   "elemento": "neve"
+  },
+  "inverno_globo": {
+   "nome": "Globo de neve",
+   "sprite": "obj_int_inverno_globo",
+   "categoria": "decoracao",
+   "preco": 1400,
+   "w": 1,
+   "conjunto": "inverno",
+   "festa": "inverno",
+   "elemento": "neve"
+  },
+  "inverno_presentes": {
+   "nome": "Pilha de presentes",
+   "sprite": "obj_int_inverno_presentes",
+   "categoria": "decoracao",
+   "preco": 900,
+   "w": 1,
+   "conjunto": "inverno",
+   "festa": "inverno"
+  },
+  "inverno_poltrona": {
+   "nome": "Poltrona da Nevasca",
+   "sprite": "obj_int_inverno_poltrona",
+   "categoria": "mesas",
+   "preco": 1300,
+   "w": 2,
+   "conjunto": "inverno",
+   "festa": "inverno",
+   "elemento": "neve"
+  },
+  "inverno_tapete": {
+   "nome": "Tapete das Estrelas",
+   "sprite": "obj_int_inverno_tapete",
+   "categoria": "decoracao",
+   "preco": 1100,
+   "w": 3,
+   "conjunto": "inverno",
+   "festa": "inverno",
+   "chao": true
+  },
+  "inverno_boneco": {
+   "nome": "Boneco de neve que não derrete",
+   "sprite": "obj_int_inverno_boneco",
+   "categoria": "decoracao",
+   "preco": 900,
+   "w": 1,
+   "conjunto": "inverno",
+   "festa": "inverno",
+   "elemento": "neve"
+  },
+  "inverno_lanterna": {
+   "nome": "Lanterna de gelo",
+   "sprite": "obj_int_inverno_lanterna",
+   "categoria": "luzes",
+   "preco": 700,
+   "w": 1,
+   "conjunto": "inverno",
+   "festa": "inverno",
+   "luz": "#ffe6a0",
+   "elemento": "neve"
+  },
+  "inverno_guirlanda": {
+   "nome": "Guirlanda de pinho",
+   "sprite": "obj_int_inverno_guirlanda",
+   "categoria": "decoracao",
+   "preco": 800,
+   "w": 1,
+   "conjunto": "inverno",
+   "festa": "inverno",
+   "parede": true
   }
  }
 }

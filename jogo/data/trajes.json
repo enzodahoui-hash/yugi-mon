@@ -4,7 +4,8 @@
   "basicos": "Básicos (menu de criação, grátis)",
   "mago": "Trajes de mago (loja)",
   "armaduras": "Armaduras (loja)",
-  "bichos": "Fantasias de bicho (loja)"
+  "bichos": "Fantasias de bicho (loja)",
+  "festa": "Trajes de festa (prêmios)"
  },
  "trajes": {
   "aprendiz": {
@@ -136,6 +137,12 @@
    "nome": "Fantasia de Dragãozinho",
    "categoria": "bichos",
    "preco": 5000
+  },
+  "inverno_estrelado": {
+   "nome": "Inverno Estrelado",
+   "categoria": "festa",
+   "preco": -1,
+   "origem": "Prêmio da Festa do Inverno Estrelado: 10 estrelas acesas na árvore."
   }
  }
 }

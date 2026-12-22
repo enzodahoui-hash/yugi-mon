@@ -559,7 +559,7 @@ func _museu(parte: String) -> void:
 			linhas.append("Marcos do Bestiário")
 			var vistas: int = j.diario.especies_vistas.size()
 			var capt: int = j.diario.especies_capturadas.size()
-			linhas.append("Espécies vistas: %d · capturadas: %d de %d" % [vistas, capt, Dados.especies.size()])
+			linhas.append("Espécies vistas: %d · capturadas: %d de %d" % [vistas, capt, Dados.total_bestiario(j.diario.especies_capturadas)])
 			for marco in [10, 25, 50, 100]:
 				linhas.append(("✔ %d espécies capturadas" if capt >= marco else "· %d espécies capturadas") % marco)
 	m._dialogo(["\n".join(linhas)])
@@ -617,7 +617,7 @@ func _duelo_rapido() -> void:
 	var i := await menu("Duelo rápido", "Um duelo amistoso na mesa de cartas, com Místicos do seu nível. Vale um pouco de Aço Negro.", [{"texto": "Duelar"}], "")
 	if i < 0:
 		return
-	var todas: Array = Dados.especies.keys().filter(func(id): return String(Dados.especies[id].get("raridade", "")) in ["comum", "incomum"])
+	var todas: Array = Dados.especies.keys().filter(func(id): return String(Dados.especies[id].get("raridade", "")) in ["comum", "incomum"] and not Dados.especies[id].has("festa"))
 	todas.sort()
 	var runa: String = await m.escolher_runa("um jogador de cartas", m.jogador.time())
 	if runa == "":

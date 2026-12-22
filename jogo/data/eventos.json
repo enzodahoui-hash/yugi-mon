@@ -1,0 +1,92 @@
+{
+ "_comentario": "Festas com data (Fase O, parte 1.4). O relógio é o do computador; voltar a data não paga duas vezes. Cada festa: 'de' e 'ate' [mês, dia] (pode virar o ano); 'praca' é onde fica a árvore em cada reino [x, y, largura, altura] da base, conferido por ferramentas/conferir_festa.py. As Fichas que sobram viram Aço Negro no fim ('aco_por_ficha').",
+ "festas": {
+  "inverno": {
+   "nome": "Festa do Inverno Estrelado",
+   "de": [12, 15],
+   "ate": [1, 6],
+   "cor": "#8fd8ff",
+   "aco_por_ficha": 40,
+   "boas_vindas": {"base": 60, "por_dia_perdido": 20, "max_dias": 10},
+   "presentes": [
+    [["ficha_festa", 30], ["tesouro_prata", 1]],
+    [["ficha_festa", 30], ["doce_universal", 2], ["selo_ouro", 2]],
+    [["ficha_festa", 40], ["tesouro_ouro", 1]],
+    [["ficha_festa", 30], ["incubadora_azul", 1], ["ovo_inverno", 1]],
+    [["ficha_festa", 40], ["tesouro_ouro", 1], ["caja_gemeo", 2]],
+    [["ficha_festa", 40], ["doce_universal", 3], ["pitanga_dourada", 3]],
+    [["ficha_festa", 60], ["tesouro_runico", 1], ["ovo_inverno", 1]]
+   ],
+   "_especiais": "Somam-se ao presente normal desse dia.",
+   "especiais": {
+    "12-24": {"nome": "Véspera da Estrela Maior", "itens": [["ficha_festa", 60], ["tesouro_runico", 1]]},
+    "12-25": {"nome": "Dia da Estrela Maior", "itens": [["ficha_festa", 150], ["tesouro_estelar", 1], ["ovo_inverno", 1]]},
+    "12-31": {"nome": "Última Noite do Ano", "itens": [["ficha_festa", 80], ["tesouro_cristal", 1]], "fogos": true},
+    "1-1": {"nome": "Primeiro Amanhecer", "itens": [["ficha_festa", 150], ["tesouro_estelar", 1], ["incubadora_amarela", 1]], "fogos": true},
+    "1-6": {"nome": "Despedida da Neve", "itens": [["ficha_festa", 100], ["tesouro_cristal", 1]], "fogos": true}
+   },
+   "_estrelas": "Cada presente, cada missão e cada dia com as 3 missões acende 1 estrela na árvore. Dá até 5 por dia.",
+   "marcos": [
+    {"estrelas": 5, "itens": [["tesouro_ouro", 1], ["ficha_festa", 40]]},
+    {"estrelas": 10, "traje": "inverno_estrelado", "itens": [["ficha_festa", 40]]},
+    {"estrelas": 18, "itens": [["tesouro_cristal", 1], ["doce_universal", 5]]},
+    {"estrelas": 28, "itens": [["tesouro_estelar", 1], ["ovo_inverno", 1], ["incubadora_amarela", 1]]},
+    {"estrelas": 40, "itens": [["tesouro_grimorio", 1], ["ovo_cintilante", 1], ["ficha_festa", 200]]}
+   ],
+   "missoes": {
+    "por_dia": 3,
+    "premio": [["ficha_festa", 30]],
+    "completo": [["ficha_festa", 50], ["tesouro_prata", 1]],
+    "lista": [
+     {"id": "montes", "chave": "festa_montes", "texto": "Cave %d montes de neve", "alvo": [3, 5], "icone": "monte_neve", "dica": "Brilham na neve: 5 por reino, por dia."},
+     {"id": "guerra", "chave": "festa_pontos_guerra", "texto": "Faça %d pontos na Guerra de Neve", "alvo": [250, 400], "icone": "bola_neve", "dica": "Fale com o Téo, ao lado da árvore."},
+     {"id": "criaturas", "chave": "festa_criaturas", "texto": "Enfrente %d criaturas da festa", "alvo": [2, 3], "icone": "floco_estrela", "dica": "Na grama alta e nos montes de neve."},
+     {"id": "capturas", "chave": "capturas", "texto": "Capture %d criaturas", "alvo": [2, 4], "icone": "selo_ouro", "dica": "Qualquer uma vale."},
+     {"id": "vitorias", "chave": "vitorias", "texto": "Vença %d batalhas", "alvo": [3, 6], "icone": "chama_sequencia", "dica": "Na grama alta de qualquer reino."},
+     {"id": "totens", "chave": "totens_girados", "texto": "Gire %d totens", "alvo": [2, 4], "icone": "ovo_comum", "dica": "Os acesos dão itens e, às vezes, ovos."},
+     {"id": "andar", "chave": "casas_andadas", "texto": "Ande %d passos na neve", "alvo": [300, 600], "icone": "botas_trilha", "dica": "Andar também choca os ovos."}
+    ]
+   },
+   "_montes": "Por reino, novos todo dia. 'premios': [peso, itens] ou [peso, \"criatura\"].",
+   "montes": {
+    "por_reino": 5,
+    "distancia": 9,
+    "premios": [
+     [46, [["ficha_festa", [4, 9]]]],
+     [16, [["ficha_festa", [3, 5]], ["aco", [120, 320]]]],
+     [10, [["ficha_festa", [3, 5]], ["selo_prata", [1, 3]]]],
+     [8, [["ficha_festa", [3, 5]], ["doce_universal", 1]]],
+     [6, [["ficha_festa", [3, 5]], ["tesouro_bronze", 1]]],
+     [2, [["ficha_festa", 25], ["tesouro_ouro", 1]]],
+     [12, "criatura"]
+    ]
+   },
+   "vitoria": {"chance": 0.4, "fichas": [4, 8], "criatura_da_festa": 15},
+   "guerra": {"por_dia": 3, "segundos": 35, "pontos_por_ficha": 12, "max_fichas": 40},
+   "criaturas": {"chance": 0.16, "especies": [["pinguisino", 45], ["urso_biscoito", 35], ["renacristal", 20]]},
+   "loja": [
+    {"item": "ovo_inverno", "preco": 180, "limite": 4},
+    {"item": "tesouro_prata", "preco": 50, "limite": 10},
+    {"item": "tesouro_runico", "preco": 180, "limite": 5},
+    {"item": "tesouro_estelar", "preco": 480, "limite": 2},
+    {"item": "doce_universal", "preco": 30, "limite": 20},
+    {"item": "selo_ouro", "preco": 15, "limite": 20},
+    {"item": "caja_gemeo", "preco": 20, "limite": 10},
+    {"item": "incubadora_vermelha", "preco": 90, "limite": 3},
+    {"movel": "inverno_arvorezinha", "preco": 160, "limite": 2},
+    {"movel": "inverno_globo", "preco": 140, "limite": 2},
+    {"movel": "inverno_presentes", "preco": 90, "limite": 3},
+    {"movel": "inverno_poltrona", "preco": 130, "limite": 2},
+    {"movel": "inverno_tapete", "preco": 110, "limite": 2},
+    {"movel": "inverno_boneco", "preco": 90, "limite": 3},
+    {"movel": "inverno_lanterna", "preco": 70, "limite": 4},
+    {"movel": "inverno_guirlanda", "preco": 80, "limite": 3}
+   ],
+   "guardia": {"nome": "Nívea", "sprite": "guardia_estrela"},
+   "praca": {
+    "reino_inicial": [50, 44, 2, 2], "reino_fogo": [29, 51, 3, 2], "reino_agua": [25, 51, 3, 2], "reino_floresta": [38, 50, 3, 2],
+    "reino_pedra": [28, 54, 3, 2], "reino_vento": [21, 52, 3, 2], "reino_neve": [25, 51, 3, 2], "reino_pantano": [21, 52, 3, 2]
+   }
+  }
+ }
+}

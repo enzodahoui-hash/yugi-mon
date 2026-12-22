@@ -19,7 +19,7 @@ var _botoes_filtro := {}
 const FILTROS := [
 	["todos", "Todos"], ["fogo", "Fogo"], ["agua", "Água"], ["floresta", "Floresta"], ["pedra", "Pedra"],
 	["vento", "Vento"], ["neve", "Neve"], ["pantano", "Pântano"], ["dragao", "Dragões"],
-	["lutador", "Lutadores"], ["inseto", "Insetos"], ["lendaria", "Lendárias"],
+	["lutador", "Lutadores"], ["inseto", "Insetos"], ["lendaria", "Lendárias"], ["festa", "Festas"],
 ]
 const NOME_CLASSE := {"dragao": "Dragão", "lutador": "Lutador", "inseto": "Inseto"}
 const NOME_RARIDADE := {"comum": "Comum", "incomum": "Incomum", "rara": "Rara", "epica": "Épica",
@@ -109,6 +109,8 @@ static func passa_filtro(id: String, f: String) -> bool:
 			return true
 		"dragao", "lutador", "inseto":
 			return String(e.get("classe", "")) == f
+		"festa":
+			return e.has("festa")
 		"lendaria":
 			return e.raridade in ["lendaria", "suprema"]
 		_:
@@ -246,7 +248,7 @@ func mostrar(id: String) -> void:
 	_detalhe.add_child(arte)
 	arte.sombra = ArteCriatura.sombra_de(_quem(), id)
 	if est == "nunca":
-		var l0 := Tema.label("Você ainda não viu esta criatura. Explore os reinos para descobrir quem se esconde nesta sombra.", 15, Tema.TEXTO_SUAVE)
+		var l0 := Tema.label("Você ainda não viu esta criatura. Ela só aparece na Festa do Inverno Estrelado, de 15/12 a 6/01." if Dados.especies[id].has("festa") else "Você ainda não viu esta criatura. Explore os reinos para descobrir quem se esconde nesta sombra.", 15, Tema.TEXTO_SUAVE)
 		l0.autowrap_mode = TextServer.AUTOWRAP_WORD
 		l0.custom_minimum_size = Vector2(390, 0)
 		_detalhe.add_child(l0)

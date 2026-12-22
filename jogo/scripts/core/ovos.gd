@@ -169,7 +169,7 @@ static func especies_possiveis(raridade: String) -> Array:
 	var todas: Array = []  # se a raridade não tem início de linha (as épicas são evoluções), vale qualquer uma dela
 	for id in Dados.especies:
 		var e: Dictionary = Dados.especies[id]
-		if String(e.get("raridade", "")) != raridade:
+		if String(e.get("raridade", "")) != raridade or e.has("festa"):  # as da festa só saem do ovo dela
 			continue
 		if not ResourceLoader.exists("res://arte/criaturas/%s.png" % id):
 			continue
@@ -180,6 +180,12 @@ static func especies_possiveis(raridade: String) -> Array:
 		r = todas
 	r.sort()
 	return r
+
+
+## Quem pode sair de um ovo: a lista própria dele (ovo de festa) ou as espécies da raridade sorteada.
+static func especies_do_ovo(ovo: String, raridade: String) -> Array:
+	var proprias: Array = (info(ovo).get("especies", {}) as Dictionary).get(raridade, [])
+	return proprias.duplicate() if not proprias.is_empty() else especies_possiveis(raridade)
 
 
 ## Chance de cada raridade de criatura num ovo: {"epica": 0.65, "lendaria": 0.35}.
@@ -219,7 +225,7 @@ static func chocar(j: Jogador, raridade: String, rng: RandomNumberGenerator) -> 
 		if x < 0.0:
 			sai = String(r)
 			break
-	var possiveis := especies_possiveis(sai)
+	var possiveis := especies_do_ovo(raridade, sai)
 	if possiveis.is_empty():
 		possiveis = especies_possiveis("comum")
 	if possiveis.is_empty():

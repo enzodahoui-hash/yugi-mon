@@ -78,6 +78,8 @@ static func _do_tipo(tipo: String) -> Array:
 	var l: Array = []
 	for id in Dados.especies:
 		var e: Dictionary = Dados.especies[id]
+		if e.has("festa"):  # quem só aparece numa época não trava as conquistas de tipo
+			continue
 		if tipo in e.get("elementos", []) or String(e.get("classe", "")) == tipo:
 			l.append(id)
 	return l
@@ -94,7 +96,7 @@ static func valor(j: Jogador, c: Dictionary, ret: Dictionary) -> int:
 		"horas":
 			return int(float(j.diario.get("tempo_jogo_s", 0.0)) / 3600.0)
 		"bestiario":
-			return int(100.0 * ret.formas.size() / maxi(1, Dados.especies.size()))
+			return int(100.0 * ret.formas.size() / maxi(1, Dados.total_bestiario(ret.formas)))
 		"raridade":
 			return int(ret.raridade.get(arg, 0))
 		"tipo_pct":

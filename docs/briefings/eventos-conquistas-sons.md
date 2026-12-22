@@ -47,6 +47,18 @@ mostra o ícone do tipo do dia.
 - A festa troca o chão, a música e alguns objetos do mapa (o `mundo.gd` lê `eventos.json`).
 - Loja da festa com uma moeda própria (**Fichas da Festa**), que vem de missões da festa e some no fim (vira Aço).
 
+**Feito em 22/12: Festa do Inverno Estrelado.** O que entrou e onde:
+- Dados em `jogo/data/eventos.json` (`festas.inverno`), regras em `core/festas.gd`, mundo em `ui/festa_ui.gd`, tela em
+  `ui/tela_festa.gd` [F], minijogo em `ui/tela_guerra_neve.gd`. Save: `festa` (vazio nos saves antigos).
+- Árvore em cada praça com a Nívea (presente e loja) e o Téo (Guerra de Neve). Presente do dia, 3 missões por dia e o
+  prêmio das 3 acendem estrelas (até 5 por dia); marcos em 5, 10, 18, 28 e 40 estrelas (o de 10 é o traje).
+- 5 montes de neve por reino, por dia. Criaturas Pinguisino, Urso-Biscoito e Renacristal na grama alta (16%), nos montes e
+  no Ovo do Inverno. Quem ainda não pegou nenhuma não perde os 100% do Bestiário.
+- 8 móveis só da festa, música própria perto da árvore, fogos em 31/12, 1/01 e 6/01.
+- Arte e neve geradas por `gerar_criaturas_festa.py`, `gerar_arte_festa.py` e `gerar_neve_festa.py` (numpy e scipy; rode de
+  novo se o mapa de um reino mudar). `conferir_festa.py` garante que a árvore não fecha caminho.
+- No fim, cada Ficha vira 40 de Aço Negro. Para outra festa: uma entrada nova em `festas` e a arte dela.
+
 ### 1.5 Dados e testes
 - `jogo/data/eventos.json`: `login` (28 dias), `semanais` (lista e rodízio), `tipo_do_dia`, `festas` (datas,
   criaturas, trajes, móveis, loja).

@@ -227,8 +227,8 @@ func filtrados() -> Array:
 func atualizar() -> void:
 	for c in _grade.get_children():
 		c.queue_free()
-	var total_especies := TelaBestiario.ordem_bestiario().size()
 	var tem := especies_que_tem()
+	var total_especies := Dados.total_bestiario(tem)
 	_contagem.text = "Místicos %d   ·   Espécies %d/%d" % [jogador.estabulo.size(), tem.size(), total_especies]
 	var filtro := str([aba, busca, ordem, elemento, raridade, so_favoritos, so_cintilantes, so_lendarias])
 	if filtro != _filtro_antes:  # filtro novo começa da primeira página

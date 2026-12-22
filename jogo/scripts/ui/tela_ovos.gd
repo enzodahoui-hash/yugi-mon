@@ -307,7 +307,7 @@ func _montar_detalhe() -> void:
 	var ordem: Array = ch.keys()
 	ordem.reverse()  # as mais raras primeiro
 	for r in ordem:
-		ids.append_array(Ovos.especies_possiveis(String(r)).map(func(id): return [id, r]))
+		ids.append_array(Ovos.especies_do_ovo(String(escolhido.r), String(r)).map(func(id): return [id, r]))
 	var ver := Tema.botao("Ver as %d criaturas" % ids.size(), abrir_aba)
 	ver.add_theme_font_size_override("font_size", 13)
 	_botao(ver, Vector2(222, 5), Vector2(180, 28), p)
@@ -408,7 +408,7 @@ func abrir_aba() -> void:
 	var tenho := 0
 	var grupos: Array = []
 	for r in ordem:
-		var ids := Ovos.especies_possiveis(String(r))
+		var ids := Ovos.especies_do_ovo(String(escolhido.r), String(r))
 		var meus := ids.filter(func(id): return ArteCriatura.estado_especie(jogador, id) == "capturada").size()
 		total += ids.size()
 		tenho += meus

@@ -83,7 +83,14 @@ TRAJES = {
         ("fantasia_dragao", "Fantasia de Dragãozinho", 5000, "macacão de dragão roxo com asinhas nas costas, chifres "
          "macios no capuz e rabo de pontas", "roxo #6A4AB8, lilás #B89AE8, amarelo #F2D03A"),
     ]),
+    "festa": ("Trajes de festa (prêmios)", "#8FD8FF", [
+        ("inverno_estrelado", "Inverno Estrelado", -1, "casaco azul-noite com barra de pele branca, gorro de lã azul com "
+         "uma estrela dourada no lugar do pompom, cachecol vermelho", "azul #324CAB, branco #FBFEFF, dourado #FFD24A"),
+    ]),
 }
+
+# trajes que não se compram: de onde vêm (sem isto, preço -1 = recompensa de raid)
+ORIGEM = {"inverno_estrelado": "Prêmio da Festa do Inverno Estrelado: 10 estrelas acesas na árvore."}
 
 COMO_USAR = [
     "Use o ChatGPT (ou o Gemini) e ANEXE a folha de referência do protagonista adolescente do mesmo gênero, para manter o rosto e o cabelo.",
@@ -130,6 +137,8 @@ def main():
     for cat_id, (_nome, _cor, lista) in TRAJES.items():
         for id_, nome, preco, _roupa, _paleta in lista:
             cat["trajes"][id_] = {"nome": nome, "categoria": cat_id, "preco": preco}
+            if id_ in ORIGEM:
+                cat["trajes"][id_]["origem"] = ORIGEM[id_]
     raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     open(os.path.join(raiz, "jogo", "data", "trajes.json"), "w", encoding="utf-8", newline="\n").write(
         json.dumps(cat, ensure_ascii=False, indent=1) + "\n")

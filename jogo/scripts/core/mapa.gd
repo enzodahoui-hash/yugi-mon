@@ -50,6 +50,9 @@ var acoes: Dictionary = {}
 var particulas := ""
 var passeios: Array = []
 var escuro := false
+## Coisas de festa postas por cima do mapa (Festas.aplicar): célula -> "arvore", "guardia", "teo" ou "monte". Bloqueiam.
+var extras: Dictionary = {}
+var festa_area := Rect2i()  # base da árvore da festa (vazio = sem festa aqui)
 var escuridao := 0.6  # 0..1: quanto a escuridão fora da lanterna cobre (mais fundo = mais escuro)
 
 
@@ -109,7 +112,7 @@ func tile(c: Vector2i) -> String:
 
 
 func passavel(c: Vector2i) -> bool:
-	if not dentro(c):
+	if not dentro(c) or extras.has(c):
 		return false
 	if portas.has("%d,%d" % [c.x, c.y]):
 		return true

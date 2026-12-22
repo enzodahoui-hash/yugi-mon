@@ -511,7 +511,7 @@ func _montar_numeros() -> void:
 			["Duelos vencidos", str(int(d.get("duelos_vencidos", 0)))], ["Raids vencidas", str(int(j.raid.get("vencidas", 0)))]]],
 		["Criaturas", "trevo_dourado", [
 			["Capturas", milhar(int(d.capturas))], ["Escaparam", milhar(int(d.fugas))],
-			["Bestiário", "%d de %d" % [_ret.formas.size(), Dados.especies.size()]], ["Cintilantes", str(Conquistas.contador(j, "cintilantes_capturados"))],
+			["Bestiário", "%d de %d" % [_ret.formas.size(), Dados.total_bestiario(_ret.formas)]], ["Cintilantes", str(Conquistas.contador(j, "cintilantes_capturados"))],
 			["Evoluções", str(Conquistas.contador(j, "evolucoes"))], ["Ovos chocados", str(int(d.get("ovos_chocados", 0)))]]],
 		["Mundo", "botas_trilha", [
 			["Passos", milhar(int(d.get("casas_andadas", 0)))], ["Totens girados", milhar(int(d.get("totens_girados", 0)))],

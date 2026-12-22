@@ -5479,6 +5479,75 @@
       "descricao": "Carrega viajantes pelas montanhas.",
       "inspiracao": "iaque",
       "anim": "anda"
+    },
+    "pinguisino": {
+      "nome": "Pinguisino",
+      "elementos": [
+        "neve",
+        "agua"
+      ],
+      "raridade": "incomum",
+      "hp": 128,
+      "atk": 80,
+      "def": 88,
+      "vel": 72,
+      "golpes": [
+        "sopro_gelido",
+        "investida"
+      ],
+      "peso_kg": 14.0,
+      "altura_m": 0.7,
+      "inspiracao": "pinguim e sino",
+      "anim": "pesado",
+      "descricao": "O corpo dele é um sino de verdade: quando corre, a festa inteira escuta.",
+      "na_natureza": false,
+      "festa": "inverno"
+    },
+    "urso_biscoito": {
+      "nome": "Urso-Biscoito",
+      "elementos": [
+        "neutro",
+        "neve"
+      ],
+      "raridade": "rara",
+      "hp": 156,
+      "atk": 90,
+      "def": 92,
+      "vel": 70,
+      "golpes": [
+        "sopro_gelido",
+        "investida"
+      ],
+      "peso_kg": 9.0,
+      "altura_m": 0.6,
+      "inspiracao": "biscoito assado",
+      "anim": "anda",
+      "descricao": "Saiu do forno e decidiu passear. Guarda a primeira mordida como lembrança.",
+      "na_natureza": false,
+      "festa": "inverno"
+    },
+    "renacristal": {
+      "nome": "Renacristal",
+      "elementos": [
+        "neve",
+        "vento"
+      ],
+      "raridade": "epica",
+      "hp": 150,
+      "atk": 104,
+      "def": 84,
+      "vel": 104,
+      "golpes": [
+        "sopro_gelido",
+        "investida"
+      ],
+      "peso_kg": 62.0,
+      "altura_m": 1.5,
+      "inspiracao": "rena com chifres de gelo",
+      "anim": "anda",
+      "descricao": "Os chifres de gelo tocam uma nota diferente a cada floco que cai neles.",
+      "na_natureza": false,
+      "festa": "inverno"
     }
   },
   "golpes": {

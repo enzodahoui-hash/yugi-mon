@@ -62,6 +62,7 @@ var recompensas_nivel: Array = []
 ## montado: {comodo: true}, ...}) e o Místico companheiro ({uid, amizade: {uid: pontos}, diario: {uid: {...}}}).
 ## Ausentes = Cabana com o baú vazio (os móveis padrão entram na primeira visita).
 var casa: Dictionary = {}
+var festa: Dictionary = {}  # Festas (scripts/core/festas.gd): fichas, estrelas, missões, compras
 var rotina: Dictionary = {}  # Rotina do Mago: presente do dia, sequência, desafios do dia (scripts/core/rotina.gd)
 var companheiro: Dictionary = {}
 var mundo := {"mapa": "reino_inicial", "x": -1, "y": -1, "revelado": "", "pedras": {}, "arbustos": {}, "tutorial_visto": false, "batalha_guiada_feita": false}
@@ -343,7 +344,7 @@ func comprar_traje(id: String) -> String:
 		return "Você já tem este traje."
 	var preco := int(t.preco)
 	if preco < 0:
-		return "Este traje só vem como recompensa de raid."
+		return String(t.get("origem", "Este traje só vem como recompensa de raid."))
 	if not traje_tem_arte(id, genero):
 		return "Em breve: a arte deste traje ainda está sendo desenhada."
 	if not inventario.gastar_aco(preco):
@@ -407,7 +408,7 @@ func to_dict() -> Dictionary:
 		"reinos_conquistados": reinos_conquistados, "missoes": missoes, "diario": diario, "mundo": mundo,
 		"aprendizes": aprendizes, "aprendizes_candidatos": aprendizes_candidatos, "emprestimo_espera": emprestimo_espera, "raid": raid,
 		"insignias": insignias, "aulas_feitas": aulas_feitas, "duelos_escola": duelos_escola, "liga": liga, "museu": museu,
-		"efeitos": efeitos, "selo_padrao": selo_padrao, "expedicao": expedicao, "recompensas_nivel": recompensas_nivel, "casa": casa, "rotina": rotina, "companheiro": companheiro,
+		"efeitos": efeitos, "selo_padrao": selo_padrao, "expedicao": expedicao, "recompensas_nivel": recompensas_nivel, "casa": casa, "rotina": rotina, "festa": festa, "companheiro": companheiro,
 	}
 
 
@@ -481,6 +482,7 @@ static func from_dict(d: Dictionary) -> Jogador:
 		j.recompensas_nivel.append(int(n))
 	j.casa = (d.get("casa", {}) as Dictionary).duplicate(true)
 	j.rotina = (d.get("rotina", {}) as Dictionary).duplicate(true)
+	j.festa = (d.get("festa", {}) as Dictionary).duplicate(true)
 	j.companheiro = (d.get("companheiro", {}) as Dictionary).duplicate(true)
 	for uid in d.get("emprestimo_espera", {}):
 		j.emprestimo_espera[uid] = int(d.emprestimo_espera[uid])
