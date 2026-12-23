@@ -301,6 +301,6 @@ func _telas() -> void:
 	# depois da festa: nada de neve
 	Festas.t_teste = _t(2027, 1, 8)
 	w._entrar_mapa("reino_fogo", w.pos)
-	_ok(not w.festa_ui.nevando and not w.festa_ui.botao.visible and w.mapa.extras.is_empty() and w.festa_ui.textura("casa_vermelha") == null, "depois do dia 6 o mundo volta ao normal")
+	_ok(not w.festa_ui.nevando and not w.festa_ui.botao.visible and w.mapa.extras.values().all(func(e): return String(e).begins_with("torre|")) and w.festa_ui.textura("casa_vermelha") == null, "depois do dia 6 o mundo volta ao normal")
 	w.queue_free()
 	await process_frame

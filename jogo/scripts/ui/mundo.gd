@@ -106,6 +106,8 @@ var festa_ui: FestaUI  # festa da época: neve, árvore, montes, botão do HUD
 var semana_ui: SemanaUI  # tipo do dia, evento do fim de semana, Pregoeiro
 var cronica_ui: CronicaUI  # a história: pistas, perseguições, agentes do Eclipse, balões de quem tem missão
 var guilda_ui: GuildaUI  # Procurados, serviços e posto da Guilda
+var montarias_ui: MontariasUI
+var btn_montar: Button
 var ginasios_ui: GinasiosUI  # Torres (ginásios de rua) e raids em cima delas
 var falas_ui: FalasUI  # balões dos moradores por perto
 var _conhecidos_salvos := -1
@@ -134,6 +136,7 @@ func _ready() -> void:
 	cronica_ui = CronicaUI.new(self)
 	guilda_ui = GuildaUI.new(self)
 	ginasios_ui = GinasiosUI.new(self)
+	montarias_ui = MontariasUI.new(self)
 	falas_ui = FalasUI.new(self)
 	rng.randomize()
 	Dados.garantir()
@@ -217,7 +220,7 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 		Missoes.registrar(jogador, "visitar_escola", 1, [mapa.id.trim_prefix("int_escola_").trim_suffix("_saguao")])
 	if na_chegada and mapa.chegada != Vector2i(-1, -1):
 		onde = mapa.chegada
-	if not mapa.passavel(onde):
+	if not (mapa.passavel_voando(onde) if Montarias.flutua(jogador, mapa) else mapa.passavel(onde)):
 		var s: Array[Vector2i] = mapa.encontrar("S")
 		onde = s[0] if not s.is_empty() else Vector2i(mapa.largura / 2, mapa.altura / 2)
 	pos = onde
@@ -953,6 +956,7 @@ func _montar() -> void:
 		["po_espiritual", "Espíritos", "G", "Espíritos e relíquias equipados", abrir_espiritos],
 		["essencia_mistica", "Árvore Arcana", "H", "Talentos com Essência Mística", abrir_arvore],
 		["ramo_picaretas", "Oficina", "O", "Picaretas e desbloqueios", abrir_oficina],
+		["montaria_vassoura", "Montarias", "Shift", "Compradas com Lumes dos ginásios", montarias_ui.abrir_loja],
 		["✦", "Trajes", "V", "Roupas do mago", abrir_trajes]])
 	hb.add_child(btn_mago)
 	selo_mago = Tema.label("!", 15, Color.WHITE, true)  # pontos de atributo esperando
@@ -976,6 +980,10 @@ func _montar() -> void:
 		itens.append(["cristal_reaprender", "Salvar", "", "Guarda o jogo agora", salvar])
 		itens.append(["⚙", "Opções", "", "Som, tela e controles", abrir_opcoes])
 		return itens))
+
+	btn_montar = Tema.botao_dock("montaria_cervo", "Montar", "⇧", montarias_ui.alternar)
+	btn_montar.visible = false
+	hb.add_child(btn_montar)
 
 	dica = Tema.label("", 16, Tema.OURO, true)
 	dica.position = Vector2(390, 604)
@@ -1281,7 +1289,7 @@ func andar_ate(alvo: Vector2i) -> bool:
 			break
 	if melhor.x < 0 or melhor == pos:
 		return false
-	var rota := mapa.caminho(pos, melhor)
+	var rota := mapa.caminho(pos, melhor, Montarias.flutua(jogador, mapa))
 	if rota.is_empty():
 		_toast("Não dá para chegar lá daqui.", Tema.TEXTO_SUAVE)
 		return false
@@ -1323,7 +1331,7 @@ func ir_ate_alvos(a: Dictionary) -> bool:
 		if c == pos:
 			_toast("Você já está aqui: %s." % a.onde, Tema.TEXTO_SUAVE)
 			return true
-		var rota := mapa.caminho(pos, c)
+		var rota := mapa.caminho(pos, c, Montarias.flutua(jogador, mapa))
 		if rota.is_empty() and (c - pos).length() > 1.01:
 			continue
 		caminho = rota
@@ -1666,6 +1674,8 @@ func _process(dt: float) -> void:
 	festa_ui.processar(dt)
 	semana_ui.processar(dt)
 	ginasios_ui.processar(dt)
+	montarias_ui.processar(dt)
+	btn_montar.visible = mapa.exterior and not Montarias.estado(jogador).tem.is_empty()
 	cronica_ui.processar(dt)
 	falas_ui.processar(dt)
 	if not _pular_recarga:
@@ -1699,7 +1709,7 @@ func _process(dt: float) -> void:
 	# quanto maior a criatura, mais longe ela anda
 	var meia := 0.0
 	if companheiro:
-		meia = CasaUI.altura_na_casa(companheiro) / T * 0.5
+		meia = CasaUI.altura_na_casa(companheiro) / T * 0.5 + (0.8 if montarias_ui.ativa() != "" else 0.0)
 	var lado := Vector2(maxf(0.8, 0.35 + meia), 0.15) if direcao.y != 0 else Vector2(0, 0.1)
 	var atras := pos_vis - Vector2(direcao) * (0.6 if direcao.y != 0 else maxf(0.6, 0.35 + meia)) + lado
 	if _comp_vis == Vector2.INF:
@@ -1802,7 +1812,7 @@ func _processar_movimento(dt: float) -> void:
 
 ## Tempo de um passo: as botas do Mural da Oficina deixam o mago mais rápido.
 func _passo() -> float:
-	return PASSO / Oficina.mult_velocidade(jogador)
+	return PASSO / Oficina.mult_velocidade(jogador) / Montarias.velocidade(jogador, mapa)
 
 
 var _ovos_prontos: Array = []  # chocados esperando a vez de aparecer
@@ -1832,18 +1842,19 @@ func _mostrar_ovo_pronto() -> void:
 
 
 func _tentar_passo(c: Vector2i) -> void:
-	if not mapa.passavel(c):
+	var voa := Montarias.flutua(jogador, mapa)
+	if not (mapa.passavel_voando(c) if voa else mapa.passavel(c)):
 		_cooldown_passo = _passo() * 0.5
 		return
 	pos = c
 	_passos += 1
-	if _passos % 2 == 0:
+	if _passos % 2 == 0 and not voa:
 		Som.efeito("passo", 0.0, 1.0 if mapa.exterior else 1.25, 0.12)
 	Companheiro.ao_andar(jogador, _passos)
 	jogador.diario["casas_andadas"] = int(jogador.diario.get("casas_andadas", 0)) + 1  # desafio do dia "Ande N passos"
 	if vigilia == null:  # na Vigília os passos não chocam ovos (pedido do dono)
-		_ovos_prontos.append_array(Ovos.andar(jogador, Lar.mult(jogador, "ovos"), rng))
-		var posto := Creche.andar(jogador, Lar.mult(jogador, "ovos"), rng)
+		_ovos_prontos.append_array(Ovos.andar(jogador, Lar.mult(jogador, "ovos") * Montarias.peso_ovo(jogador, mapa), rng))
+		var posto := Creche.andar(jogador, Lar.mult(jogador, "ovos") * Montarias.peso_ovo(jogador, mapa), rng)
 		if not posto.is_empty():
 			_ovo_da_creche(posto)
 	_cooldown_passo = _passo()
@@ -1855,7 +1866,7 @@ func _tentar_passo(c: Vector2i) -> void:
 		caminho.clear()
 		_atravessar(porta)
 		return
-	if mapa.exterior and mapa.tile(pos) == "\"":
+	if mapa.exterior and mapa.tile(pos) == "\"" and not voa:  # quem flutua não acorda a grama
 		if vigilia == null and guilda_ui.pisou_grama():  # o Procurado do contrato apareceu
 			return
 		if rng.randf() < Campanha.chance_encontro(int(jogador.atributos.percepcao)):
@@ -1950,6 +1961,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				interagir(pos + direcao)
 			KEY_N:
 				alternar_vigilia()
+			KEY_SHIFT:
+				montarias_ui.alternar()
 			KEY_TAB:
 				abrir_cidade()
 			KEY_I:
@@ -2015,10 +2028,10 @@ func _clique_mundo(ev: InputEvent) -> void:
 				direcao = c - pos if c != pos else direcao
 				interagir(c)
 				return
-			caminho = mapa.caminho(pos, c)
+			caminho = mapa.caminho(pos, c, Montarias.flutua(jogador, mapa))
 			_alvo_interacao = c
 		else:
-			caminho = mapa.caminho(pos, c)
+			caminho = mapa.caminho(pos, c, Montarias.flutua(jogador, mapa))
 			_alvo_interacao = Vector2i(-1, -1)
 
 
@@ -4947,6 +4960,8 @@ func _desenhar_jogador(c: Control) -> void:
 	var chave := "%s#%d" % [spr, jogador.tom_pele]
 	if not _tex.has(chave):
 		_tex[chave] = Pele.textura(ARTE + spr + ".png", jogador.tom_pele)
+	if montarias_ui.desenhar(c, chave if _tex[chave] else "mago", linha):
+		return
 	if minerando == Vector2i(-1, -1):
 		_desenhar_pessoa(c, chave if _tex[chave] else "mago", pos_vis, linha, quadro)
 		return
@@ -5652,7 +5667,7 @@ func _vigilia_proxima_pedra() -> void:
 			return
 		for viz in [c + Vector2i.DOWN, c + Vector2i.LEFT, c + Vector2i.RIGHT, c + Vector2i.UP]:
 			if mapa.dentro(viz) and mapa.passavel(viz):
-				var rota := mapa.caminho(pos, viz)
+				var rota := mapa.caminho(pos, viz, Montarias.flutua(jogador, mapa))
 				if not rota.is_empty():
 					caminho = rota
 					_alvo_interacao = c

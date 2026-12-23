@@ -183,14 +183,20 @@ func chao_de(c: Vector2i) -> String:
 	return "."
 
 
+## Quem flutua (tapete e vassoura) também passa sobre água, lava e canteiros.
+func passavel_voando(c: Vector2i) -> bool:
+	return passavel(c) or (exterior and dentro(c) and not extras.has(c) and tile(c) in Montarias.FLUTUA)
+
+
 ## Caminho mais curto (4 direções). Se o destino bloqueia, vai até um vizinho dele.
-func caminho(de: Vector2i, para: Vector2i) -> Array[Vector2i]:
+func caminho(de: Vector2i, para: Vector2i, voa := false) -> Array[Vector2i]:
+	var livre: Callable = passavel_voando if voa else passavel
 	var alvos: Array[Vector2i] = []
-	if passavel(para):
+	if livre.call(para):
 		alvos.append(para)
 	else:
 		for d in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
-			if passavel(para + d):
+			if livre.call(para + d):
 				alvos.append(para + d)
 	if alvos.is_empty():
 		return []
@@ -204,7 +210,7 @@ func caminho(de: Vector2i, para: Vector2i) -> Array[Vector2i]:
 			break
 		for d in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
 			var n: Vector2i = c + d
-			if passavel(n) and not veio.has(n):
+			if livre.call(n) and not veio.has(n):
 				veio[n] = c
 				fila.append(n)
 	if achou == Vector2i(-1, -1):

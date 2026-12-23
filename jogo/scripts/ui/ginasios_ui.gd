@@ -282,6 +282,9 @@ func abrir_painel() -> void:
 	p.ir_ate.connect(func(id):
 		m._fechar_modal(p)
 		ir_ate(id))
+	p.montarias.connect(func():
+		m._fechar_modal(p)
+		m.montarias_ui.abrir_loja())
 	m._abrir_modal(p)
 
 
