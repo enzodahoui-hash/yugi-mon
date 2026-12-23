@@ -92,6 +92,7 @@ Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), 
   Folha com uma pose só por direção (3 colunas iguais): `python3 ferramentas/dar_passos.py <id>` cria os dois passos.
 - Salas: `gerar_interiores.py` põe os móveis com função e `mobiliar_salas.py` enche o resto com as peças do tema, sem fechar caminho. Móvel novo
   (quadro na parede do fundo: `na_parede`) precisa de uma frase em `data/curiosidades.json` (o `teste_salas` acusa) e de entrar em `TIPO` ou `TEMA`.
+- Mural da Oficina: nó novo sem sistema entra em `EM_BREVE` do `gerar_oficina.py`; hoje nenhum está lá, e o `teste_desbloqueios` acusa "em breve" nos dados. Item de tempo novo entra em `Colecao.INCENSOS` e em `totens.json` → `efeitos`.
 - Desenho: textura usada em `_draw` vem de `_textura()` ou de uma variável do nó; `load()` local vira quadrado branco.
 - Arte nova: o dono gera no Google Flow/ChatGPT com fundo verde `#00FF00` (cenário e personagens)
   ou branco (criaturas e itens); a ferramenta certa converte e salva no lugar certo; depois `misticos importar`.

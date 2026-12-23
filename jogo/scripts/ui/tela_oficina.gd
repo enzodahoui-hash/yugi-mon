@@ -49,9 +49,9 @@ func _montar() -> void:
 	saldo.add_theme_constant_override("separation", 8)
 	add_child(saldo)
 	saldo.add_child(Tema.icone_item("aco_negro", 28))
-	saldo.add_child(Tema.label("%d Aço Negro" % jogador.inventario.aco_negro, 17))
+	saldo.add_child(Tema.label("%s Aço Negro" % Rotina.milhar(jogador.inventario.aco_negro), 17))
 	saldo.add_child(Tema.icone_item("essencia_mistica", 28))
-	saldo.add_child(Tema.label("%d Essência Mística" % jogador.inventario.essencia_mistica, 17))
+	saldo.add_child(Tema.label("%s Essência Mística" % Rotina.milhar(jogador.inventario.essencia_mistica), 17))
 	var linhas := Control.new()
 	linhas.size = Vector2(1280, 720)
 	linhas.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -123,7 +123,7 @@ func _cartao(id: String, pos: Vector2) -> void:
 	add_child(b)
 	_centros[id] = pos + Vector2(0, CARTAO.y / 2)
 	var h := HBoxContainer.new()
-	h.position = Vector2(5, 8)
+	h.position = Vector2(5, 6)
 	h.add_theme_constant_override("separation", 4)
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(h)
@@ -135,12 +135,24 @@ func _cartao(id: String, pos: Vector2) -> void:
 	var sub := "✓" if est == "tem" else ("Em breve" if est == "breve" else "%s Aço" % _curto(Oficina.preco_aco(id)))
 	if id == jogador.picareta_equipada:
 		sub = "✓ equipada"
-	var l := Tema.label("%s\n%s" % [d.nome, sub], 12, Tema.TEXTO if est != "trancado" else Tema.TEXTO_SUAVE)
-	l.custom_minimum_size = Vector2(102, 40)
-	l.add_theme_font_size_override("font_size", 11 if String(d.nome).length() > 16 else 12)
-	l.clip_text = true
+	var v := VBoxContainer.new()  # nome em até duas linhas e o preço embaixo: nada fica cortado
+	v.add_theme_constant_override("separation", -2)
+	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.custom_minimum_size = Vector2(94, 40)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(v)
+	var cor_txt: Color = Tema.TEXTO if est != "trancado" else Tema.TEXTO_SUAVE
+	var fonte := get_theme_default_font()
+	var cabe: bool = fonte.get_string_size(String(d.nome), HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x <= 94.0
+	var l := Tema.label(String(d.nome), 12 if cabe else 11, cor_txt)
+	l.custom_minimum_size = Vector2(94, 0)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_constant_override("line_spacing", -4)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	h.add_child(l)
+	v.add_child(l)
+	var ls := Tema.label(sub, 12 if cabe else 11, Tema.BOM if est == "tem" else (Color("#9fe3ff") if est == "pode" else cor_txt))
+	ls.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(ls)
 
 
 func _curto(n: int) -> String:

@@ -432,6 +432,7 @@ RECEITAS = [
     {"resultado": "super_pocao", "qtd": 1, "ingredientes": {"erva_cura": 4, "flor_visao": 1}},
     {"resultado": "reviver", "qtd": 1, "ingredientes": {"erva_cura": 4, "trevo_dourado": 1}},
     {"resultado": "jabuticaba_runica", "qtd": 1, "ingredientes": {"flor_visao": 2, "trevo_dourado": 1}},
+    {"resultado": "isca_aromatica", "qtd": 1, "ingredientes": {"erva_cura": 2, "flor_visao": 1}, "no": "isca_aromatica"},
     {"resultado": "po_arcano", "qtd": 50, "ingredientes": {"fragmento_minerio": 2}},
 ]
 

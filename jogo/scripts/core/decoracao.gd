@@ -47,7 +47,7 @@ static func aplicar(j: Jogador, comodo: String, grupo: String, id: String) -> St
 		return "Essa estampa não existe."
 	var c := Casa.estado(j)
 	if not tem(j, grupo, id):
-		var preco := int(cfg()[grupo][id].preco)
+		var preco := Oficina.preco_decoracao(j, int(cfg()[grupo][id].preco))
 		if j.inventario.aco_negro < preco:
 			return "Faltam %d de Aço Negro." % (preco - j.inventario.aco_negro)
 		j.inventario.aco_negro -= preco
@@ -129,7 +129,7 @@ static func pintar(j: Jogador, idx: int, tinta: String) -> String:
 	if tinta != "":
 		if not cfg().tintas.has(tinta):
 			return "Essa tinta não existe."
-		var preco := int(cfg().tintas[tinta].preco)
+		var preco := Oficina.preco_decoracao(j, int(cfg().tintas[tinta].preco))
 		if j.inventario.aco_negro < preco:
 			return "Faltam %d de Aço Negro." % (preco - j.inventario.aco_negro)
 		j.inventario.aco_negro -= preco

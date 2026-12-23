@@ -105,6 +105,10 @@ static func comprar(j: Jogador, id: String) -> String:
 	if id in PICARETAS:
 		j.picareta_equipada = id  # a melhor comprada entra sozinha
 	recado = Oficios.ao_comprar(j, id)
+	var kit := int(no(id).valores.get("kit_isca", 0))
+	if kit > 0:
+		j.inventario.adicionar("isca_aromatica", kit)
+		recado = "%d iscas foram para a mochila. A receita está na Alquimia." % kit
 	return ""
 
 
@@ -158,6 +162,29 @@ static func bonus_excelente(j: Jogador) -> float:
 
 static func mult_cintilante(j: Jogador) -> float:
 	return maxf(1.0, maior(j, "cintilante")) * (1.0 + Cozinha.bonus(j, "cintilante"))
+
+
+## Alcance da luz do mago nos lugares escuros (a Lanterna de Cristal substitui a de Mineiro).
+static func mult_luz(j: Jogador) -> float:
+	return 1.0 + maior(j, "luz")
+
+
+## Bússola de Veios: o minimapa mostra as pedras e aparece também na mina.
+static func ve_veios(j: Jogador) -> bool:
+	return maior(j, "ver_veios") > 0.0
+
+
+## Lanterna de Cristal: raridade e batidas em cima de cada pedra.
+static func ve_pedras(j: Jogador) -> bool:
+	return maior(j, "ver_pedras") > 0.0
+
+
+static func foto_extra(j: Jogador) -> bool:
+	return maior(j, "foto_extra") > 0.0
+
+
+static func preco_decoracao(j: Jogador, preco: int) -> int:
+	return roundi(preco * (1.0 - maior(j, "desconto_decoracao")))
 
 
 static func preco_loja(j: Jogador, item: String, preco: int) -> int:

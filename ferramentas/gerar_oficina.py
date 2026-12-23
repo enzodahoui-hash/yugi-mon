@@ -46,17 +46,17 @@ RAMOS = [
          "Batida 5,2 s, +30% de Aço e o Golpe Lendário: a cada 25 batidas, uma vale ×5 com faíscas douradas.", "picareta_amarela"),
     ]),
     ("ferramentas", "Ferramentas", "esq", [
-        ("lanterna_mineiro", "Lanterna de Mineiro", "comum", [], 10000, 200, 8, "A mina fica 25% mais clara em volta do mago.", "lanterna_mineiro"),
+        ("lanterna_mineiro", "Lanterna de Mineiro", "comum", [], 10000, 200, 8, "A luz em volta do mago alcança 25% mais longe na mina e no covil.", "lanterna_mineiro"),
         ("botas_trilha", "Botas de Trilha", "verde", [], 20000, 300, 12, "Anda 5% mais rápido no mapa.", "botas_trilha"),
-        ("bussola_veios", "Bússola de Veios", "azul", ["lanterna_mineiro"], 70000, 800, 22, "As pedras de Aço aparecem no minimapa.", "bussola_veios"),
+        ("bussola_veios", "Bússola de Veios", "azul", ["lanterna_mineiro"], 70000, 800, 22, "O minimapa mostra todas as pedras de Aço, na cor de cada uma, até onde você ainda não andou. E passa a funcionar dentro da mina.", "bussola_veios"),
         ("botas_vento", "Botas do Vento", "azul", ["botas_trilha"], 150000, 1200, 30, "Anda 10% mais rápido (substitui as de Trilha).", "botas_vento"),
         ("lanterna_cristal", "Lanterna de Cristal", "vermelha", ["bussola_veios"], 350000, 2500, 45,
-         "Mostra a raridade e as batidas restantes das pedras de longe.", "lanterna_cristal"),
+         "Mostra em cima de cada pedra a raridade, as batidas que restam e em quanto tempo ela volta. A luz alcança 50% mais longe (substitui a de Mineiro).", "lanterna_cristal"),
     ]),
     ("captura", "Captura", "esq", [
         ("sacola_selos", "Sacola de Selos", "comum", [], 12000, 250, 10, "Selos de Cobre custam 10% menos.", "sacola_selos"),
         ("isca_aromatica", "Isca Aromática", "verde", [], 8000, 150, 8,
-         "Libera a receita da isca: por 5 minutos, criaturas do reino aparecem mais perto.", "isca_aromatica"),
+         "Libera a receita da Isca Aromática na Alquimia e já vem com 2. Por 5 minutos, a grama alta tem o dobro de encontros, só com criaturas do reino.", "isca_aromatica"),
         ("luvas_arremesso", "Luvas de Arremesso", "verde", [], 30000, 400, 15, "A faixa de 'Excelente' no arremesso fica 10% maior.", "luvas_arremesso"),
         ("rede_expedicao", "Rede de Expedição", "azul", [], 100000, 1000, 25, "+1 criatura trazida por expedição.", "rede_expedicao"),
         ("luvas_mestre", "Luvas do Mestre", "azul", ["luvas_arremesso"], 180000, 1600, 32, "A faixa de 'Excelente' fica 20% maior (substitui).", "luvas_mestre"),
@@ -75,8 +75,8 @@ RAMOS = [
     ]),
     ("moveis", "Móveis", "dir", [
         ("moveis_comuns", "Móveis Comuns", "comum", [], 0, 0, 1, "Móveis até 1.500 Aço na Loja de Móveis. Já vem com o mago.", "moveis_comuns"),
-        ("modo_foto", "Modo Foto", "comum", ["moveis_comuns"], 6000, 100, 8, "Tira foto da casa sem o HUD.", "modo_foto"),
-        ("papeis_pisos", "Papéis e Pisos", "verde", ["moveis_comuns"], 10000, 150, 10, "Troca o papel de parede e o piso de cada cômodo.", "papeis_pisos"),
+        ("modo_foto", "Modo Foto", "comum", ["moveis_comuns"], 6000, 100, 8, "O Modo Foto [Z] já é seu. Este desbloqueio soma 4 filtros (Aurora, Brasa, Fundo do Mar e Retrô) e 3 molduras (Dourada, Cinema e Arcana).", "modo_foto"),
+        ("papeis_pisos", "Papéis e Pisos", "verde", ["moveis_comuns"], 10000, 150, 10, "Trocar piso e papel de parede já é seu. Com a oficina ajudando, pisos, papéis e tintas custam 25% menos.", "papeis_pisos"),
         ("moveis_verdes", "Móveis Incomuns", "verde", ["moveis_comuns"], 20000, 200, 12, "Libera na Loja de Móveis os móveis de até 6.000 Aço.", "moveis_verdes"),
         ("moveis_azuis", "Móveis Raros", "azul", ["moveis_verdes"], 90000, 700, 22, "Libera os móveis de até 30.000 Aço.", "moveis_azuis"),
         ("moveis_vermelhos", "Móveis Épicos", "vermelha", ["moveis_azuis"], 280000, 2000, 35, "Libera os móveis de até 160.000 Aço.", "moveis_vermelhos"),
@@ -94,8 +94,8 @@ RAMOS = [
     ]),
 ]
 
-# nós cujo sistema ainda não existe: aparecem no mural com "Em breve" e não se compram (regra 4 do CLAUDE.md)
-EM_BREVE = {"lanterna_mineiro", "bussola_veios", "lanterna_cristal", "isca_aromatica", "modo_foto", "papeis_pisos"}
+# nó novo cujo sistema ainda não existe entra aqui: aparece no mural com "Em breve" e não se compra (regra 4 do CLAUDE.md)
+EM_BREVE = set()
 
 # números que o jogo usa (oficina.gd): batida base da picareta (s), desconto na batida (s), +% de Aço, etc.
 VALORES = {
@@ -104,6 +104,8 @@ VALORES = {
     "picareta_azul": {"batida": 6.2, "aco": 0.10}, "gema_foco": {"itens_pedra": 0.20},
     "picareta_vermelha": {"batida": 5.7, "aco": 0.18}, "empunhadura_runica": {"menos_batida": 0.2},
     "picareta_amarela": {"batida": 5.2, "aco": 0.30, "golpe_lendario": 25},
+    "lanterna_mineiro": {"luz": 0.25}, "lanterna_cristal": {"luz": 0.50, "ver_pedras": 1}, "bussola_veios": {"ver_veios": 1},
+    "isca_aromatica": {"kit_isca": 2}, "modo_foto": {"foto_extra": 1}, "papeis_pisos": {"desconto_decoracao": 0.25},
     "botas_trilha": {"velocidade": 0.05}, "botas_vento": {"velocidade": 0.10},
     "sacola_selos": {"desconto_cobre": 0.10}, "selos_nobres": {"desconto_nobre": 0.10},
     "luvas_arremesso": {"excelente": 0.10}, "luvas_mestre": {"excelente": 0.20},

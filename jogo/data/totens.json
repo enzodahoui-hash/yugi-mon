@@ -28,7 +28,8 @@
   "efeitos": {
     "_sobre": "Itens de tempo (K4 e K5): minutos de jogo por uso e o máximo acumulado.",
     "vela_laco": {"nome": "Vela do Laço", "min": 30, "max_min": 60},
-    "cha_estudo": {"nome": "Chá do Estudo", "min": 30, "max_min": 60}
+    "cha_estudo": {"nome": "Chá do Estudo", "min": 30, "max_min": 60},
+    "isca_aromatica": {"nome": "Isca Aromática", "min": 5, "max_min": 15, "mult_encontro": 2.0, "chance_max": 0.5}
   },
   "expedicao": {
     "_sobre": "K7: a cada 'intervalo_min' minutos com o jogo fechado, 1 encontro (comum ou incomum do reino). No máximo 'max_horas'. Cintilante 1 em 'cintilante_1_em'. Sem XP.",

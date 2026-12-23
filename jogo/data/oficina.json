@@ -168,10 +168,11 @@
      "aco": 10000,
      "essencia": 200,
      "nivel": 8,
-     "efeito": "A mina fica 25% mais clara em volta do mago.",
+     "efeito": "A luz em volta do mago alcança 25% mais longe na mina e no covil.",
      "icone": "lanterna_mineiro",
-     "valores": {},
-     "em_breve": true
+     "valores": {
+      "luz": 0.25
+     }
     },
     {
      "id": "botas_trilha",
@@ -197,10 +198,11 @@
      "aco": 70000,
      "essencia": 800,
      "nivel": 22,
-     "efeito": "As pedras de Aço aparecem no minimapa.",
+     "efeito": "O minimapa mostra todas as pedras de Aço, na cor de cada uma, até onde você ainda não andou. E passa a funcionar dentro da mina.",
      "icone": "bussola_veios",
-     "valores": {},
-     "em_breve": true
+     "valores": {
+      "ver_veios": 1
+     }
     },
     {
      "id": "botas_vento",
@@ -228,10 +230,12 @@
      "aco": 350000,
      "essencia": 2500,
      "nivel": 45,
-     "efeito": "Mostra a raridade e as batidas restantes das pedras de longe.",
+     "efeito": "Mostra em cima de cada pedra a raridade, as batidas que restam e em quanto tempo ela volta. A luz alcança 50% mais longe (substitui a de Mineiro).",
      "icone": "lanterna_cristal",
-     "valores": {},
-     "em_breve": true
+     "valores": {
+      "luz": 0.5,
+      "ver_pedras": 1
+     }
     }
    ]
   },
@@ -262,10 +266,11 @@
      "aco": 8000,
      "essencia": 150,
      "nivel": 8,
-     "efeito": "Libera a receita da isca: por 5 minutos, criaturas do reino aparecem mais perto.",
+     "efeito": "Libera a receita da Isca Aromática na Alquimia e já vem com 2. Por 5 minutos, a grama alta tem o dobro de encontros, só com criaturas do reino.",
      "icone": "isca_aromatica",
-     "valores": {},
-     "em_breve": true
+     "valores": {
+      "kit_isca": 2
+     }
     },
     {
      "id": "luvas_arremesso",
@@ -482,10 +487,11 @@
      "aco": 6000,
      "essencia": 100,
      "nivel": 8,
-     "efeito": "Tira foto da casa sem o HUD.",
+     "efeito": "O Modo Foto [Z] já é seu. Este desbloqueio soma 4 filtros (Aurora, Brasa, Fundo do Mar e Retrô) e 3 molduras (Dourada, Cinema e Arcana).",
      "icone": "modo_foto",
-     "valores": {},
-     "em_breve": true
+     "valores": {
+      "foto_extra": 1
+     }
     },
     {
      "id": "papeis_pisos",
@@ -497,10 +503,11 @@
      "aco": 10000,
      "essencia": 150,
      "nivel": 10,
-     "efeito": "Troca o papel de parede e o piso de cada cômodo.",
+     "efeito": "Trocar piso e papel de parede já é seu. Com a oficina ajudando, pisos, papéis e tintas custam 25% menos.",
      "icone": "papeis_pisos",
-     "valores": {},
-     "em_breve": true
+     "valores": {
+      "desconto_decoracao": 0.25
+     }
     },
     {
      "id": "moveis_verdes",

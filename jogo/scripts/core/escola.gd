@@ -134,7 +134,14 @@ static func ranking(j: Jogador, tema: String) -> Array:
 
 # ---------------------------------------------------------------- alquimia (laboratório e alquimista)
 
+## Receita que depende de um desbloqueio do Mural da Oficina ("no").
+static func receita_aberta(j: Jogador, receita: Dictionary) -> bool:
+	return not receita.has("no") or Oficina.tem(j, String(receita.no))
+
+
 static func pode_fazer(j: Jogador, receita: Dictionary) -> bool:
+	if not receita_aberta(j, receita):
+		return false
 	for it in receita.ingredientes:
 		if j.inventario.quantidade(String(it)) < int(receita.ingredientes[it]):
 			return false

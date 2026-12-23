@@ -4,7 +4,10 @@ extends Control
 ## No PC a foto vai para Imagens/Misticos; no navegador ela é baixada.
 
 const ZOOMS := [1.0, 4.0 / 3.0, 5.0 / 3.0, 2.0]  # 3, 4, 5 e 6 px por pixel da arte: sempre inteiro, nada borra
-const FILTROS := ["Sem filtro", "Pôr do sol", "Luar", "Sépia", "Preto e branco", "Sonho"]
+const FILTROS := ["Sem filtro", "Pôr do sol", "Luar", "Sépia", "Preto e branco", "Sonho", "Aurora", "Brasa", "Fundo do Mar", "Retrô"]
+const FILTROS_LIVRES := 6  # os outros vêm com o desbloqueio Modo Foto do Mural da Oficina
+const MOLDURAS := ["Sem moldura", "Moldura de papel", "Moldura dourada", "Moldura de cinema", "Moldura arcana"]
+const MOLDURAS_LIVRES := 2
 const SHADER := """shader_type canvas_item;
 uniform sampler2D tela : hint_screen_texture, repeat_disable, filter_nearest;
 uniform int modo = 0;
@@ -17,6 +20,10 @@ void fragment() {
 	else if (modo == 3) { c = vec3(l) * vec3(1.12, 0.93, 0.68) + vec3(0.05, 0.03, 0.0); c *= 1.0 - d * d * 0.7; }
 	else if (modo == 4) { c = vec3(smoothstep(0.02, 0.96, l)); }
 	else if (modo == 5) { c = mix(c, vec3(l), -0.28) + vec3(0.07, 0.03, 0.09); c = mix(c, vec3(1.0, 0.86, 0.95), smoothstep(0.34, 0.74, d) * 0.62); }
+	else if (modo == 6) { c += mix(vec3(0.02, 0.34, 0.22), vec3(0.34, 0.06, 0.42), SCREEN_UV.x) * (1.0 - SCREEN_UV.y * 0.8) * (0.75 + 0.25 * sin(SCREEN_UV.x * 14.0)) - vec3(0.10, 0.12, 0.04); }
+	else if (modo == 7) { c = mix(vec3(l), c, 0.55) * vec3(1.25, 0.82, 0.62) + vec3(0.10, 0.02, 0.0) * smoothstep(0.2, 0.9, SCREEN_UV.y); c *= 1.0 - d * d * 0.9; }
+	else if (modo == 8) { c = mix(vec3(l), c, 0.6) * vec3(0.42, 0.80, 0.94) + vec3(0.0, 0.04, 0.09); c += vec3(0.05, 0.09, 0.09) * smoothstep(0.86, 1.0, sin(SCREEN_UV.x * 9.0 + SCREEN_UV.y * 5.0)) * (1.0 - SCREEN_UV.y); }
+	else if (modo == 9) { vec3 a = vec3(0.13, 0.11, 0.22), b = vec3(0.36, 0.30, 0.48), e = vec3(0.72, 0.62, 0.56), f = vec3(0.98, 0.93, 0.78); c = l < 0.25 ? a : (l < 0.48 ? b : (l < 0.72 ? e : f)); }
 	COLOR = vec4(clamp(c, 0.0, 1.0), 1.0);
 }"""
 
@@ -26,7 +33,7 @@ var _escondidos: Array = []
 var _camadas: Array = []
 var _z := 0
 var _modo := 0
-var _moldura := true
+var _moldura := 1
 var _filtro: ColorRect
 var _quadro: Control
 var _barra: Control
@@ -102,13 +109,14 @@ func trocar_zoom() -> void:
 
 
 func trocar_filtro() -> void:
-	_modo = (_modo + 1) % FILTROS.size()
+	_modo = (_modo + 1) % (FILTROS.size() if Oficina.foto_extra(mundo.jogador) else FILTROS_LIVRES)
 	_aviso.text = FILTROS[_modo]
 	_aplicar()
 
 
 func trocar_moldura() -> void:
-	_moldura = not _moldura
+	_moldura = (_moldura + 1) % (MOLDURAS.size() if Oficina.foto_extra(mundo.jogador) else MOLDURAS_LIVRES)
+	_aviso.text = MOLDURAS[_moldura]
 	_aplicar()
 
 
@@ -154,7 +162,9 @@ func _input(ev: InputEvent) -> void:
 
 
 func _desenhar_quadro() -> void:
-	if _moldura:
+	if _moldura >= 2:
+		_moldura_extra()
+	elif _moldura == 1:
 		var papel := Color("#f7f0df")
 		for r in [Rect2(0, 0, 1280, 22), Rect2(0, 0, 22, 720), Rect2(1258, 0, 22, 720), Rect2(0, 648, 1280, 72)]:
 			_quadro.draw_rect(r, papel)
@@ -165,6 +175,51 @@ func _desenhar_quadro() -> void:
 		_quadro.draw_string(f, Vector2(740, 694), "%s · %02d/%02d/%d" % [mundo.jogador.nome, hoje.day, hoje.month, hoje.year], HORIZONTAL_ALIGNMENT_RIGHT, 500, 20, Color("#8a7390"))
 	if _flash > 0.0:
 		_quadro.draw_rect(Rect2(0, 0, 1280, 720), Color(1, 1, 1, _flash))
+
+
+## Molduras do Mural da Oficina: 2 dourada, 3 cinema, 4 arcana.
+func _moldura_extra() -> void:
+	var f := get_theme_default_font()
+	var hoje := Time.get_datetime_dict_from_system()
+	var lugar := String(mundo.mapa.nome)
+	var data := "%s · %02d/%02d/%d" % [mundo.jogador.nome, hoje.day, hoje.month, hoje.year]
+	if _moldura == 3:
+		for r in [Rect2(0, 0, 1280, 84), Rect2(0, 636, 1280, 84)]:
+			_quadro.draw_rect(r, Color("#08070c"))
+		_quadro.draw_string(f, Vector2(0, 686), lugar, HORIZONTAL_ALIGNMENT_CENTER, 1280, 24, Color("#f2ead6"))
+		_quadro.draw_string(f, Vector2(0, 708), data, HORIZONTAL_ALIGNMENT_CENTER, 1280, 14, Color("#a59c88"))
+		return
+	var larg := 30.0
+	var claro := Color("#ffe39a") if _moldura == 2 else Color("#b79bff")
+	var medio := Color("#c8922e") if _moldura == 2 else Color("#4a3488")
+	var escuro := Color("#6e4513") if _moldura == 2 else Color("#1d1440")
+	for i in int(larg / 3.0):  # degraus de 3 px, como o resto da pixel art
+		var t := i / (larg / 3.0 - 1.0)
+		var cor := escuro.lerp(medio, t * 2.0) if t < 0.5 else medio.lerp(claro, (t - 0.5) * 1.2)
+		_quadro.draw_rect(Rect2(i * 3 + 1.5, i * 3 + 1.5, 1280 - i * 6 - 3, 720 - i * 6 - 3), cor, false, 3.0)
+	_quadro.draw_rect(Rect2(larg + 1, larg + 1, 1278 - larg * 2, 718 - larg * 2), escuro, false, 2.0)
+	for cx in [larg / 2.0, 640.0, 1280.0 - larg / 2.0]:
+		for cy in [larg / 2.0, 720.0 - larg / 2.0]:
+			var o := Vector2(cx, cy)
+			_quadro.draw_colored_polygon(PackedVector2Array([o + Vector2(0, -21), o + Vector2(21, 0), o + Vector2(0, 21), o + Vector2(-21, 0)]), escuro)
+			_quadro.draw_colored_polygon(PackedVector2Array([o + Vector2(0, -16), o + Vector2(16, 0), o + Vector2(0, 16), o + Vector2(-16, 0)]), claro)
+			_quadro.draw_colored_polygon(PackedVector2Array([o + Vector2(0, -9), o + Vector2(9, 0), o + Vector2(0, 9), o + Vector2(-9, 0)]), Color("#d8433f") if _moldura == 2 else Color("#7fe6ff"))
+	if _moldura == 4:  # runas pequenas correndo pela borda
+		for i in 16:
+			for lado in 2:
+				var o := Vector2(100 + i * 72, 15 if lado == 0 else 705)
+				if absf(o.x - 640) < 40:
+					continue
+				_quadro.draw_line(o + Vector2(0, -7), o + Vector2(0, 7), Color("#7fe6ff"), 2.0)
+				_quadro.draw_line(o + Vector2(0, -7), o + Vector2(5 if i % 2 else -5, -1), Color("#7fe6ff"), 2.0)
+				if i % 3:
+					_quadro.draw_line(o + Vector2(0, 1), o + Vector2(-5 if i % 2 else 5, 7), Color("#7fe6ff"), 2.0)
+	var w := maxf(f.get_string_size(lugar, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x, f.get_string_size(data, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x) + 56.0
+	var placa := Rect2((640 - w / 2.0), 632, w, 56)
+	_quadro.draw_rect(placa, escuro)
+	_quadro.draw_rect(placa.grow(-3), claro, false, 2.0)
+	_quadro.draw_string(f, Vector2(placa.position.x, 658), lugar, HORIZONTAL_ALIGNMENT_CENTER, w, 22, Color("#fff4d6"))
+	_quadro.draw_string(f, Vector2(placa.position.x, 678), data, HORIZONTAL_ALIGNMENT_CENTER, w, 14, claro)
 
 
 ## Tira os botões da frente por um quadro, guarda a imagem e avisa onde ela ficou.

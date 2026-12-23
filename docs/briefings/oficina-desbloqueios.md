@@ -21,7 +21,7 @@ Esta é a **Fase P**, depois da Fase O. Não muda batalha nem captura além do q
   Expedição, Amuleto Cintilante, casa (é o mesmo ampliar do construtor, com o preço de `casa.json`), Baús Extra
   (+100 e +200 no armazém) e as faixas de móveis por preço (comum até 500, verde até 1.500, azul até 5.000, vermelha
   até 20.000, amarela todos). Save antigo: os móveis que o mago já tinha liberam a faixa deles.
-- "Em breve" (sem sistema ainda): lanternas, bússola, isca, cama do companheiro, modo foto, papéis e pisos e todos os Ofícios.
+- Nada mais está "Em breve" (23/12): lanternas (luz da mina), Bússola de Veios (pedras no minimapa, também na mina), Lanterna de Cristal (raridade, batidas e volta em cima de cada pedra), Isca Aromática (receita na Alquimia, 5 min), Modo Foto (4 filtros e 3 molduras a mais; o básico é de todos) e Papéis e Pisos (25% de desconto; trocar é de todos).
 
 ## 1. Regras
 1. Para comprar um nó: todos os **pais** comprados, o **nível do mago** e o preço. Comprou, é para sempre.

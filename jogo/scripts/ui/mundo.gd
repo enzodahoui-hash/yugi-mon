@@ -238,7 +238,8 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 	_checar_zona()
 	Som.base(musica_daqui())
 	_atualizar_fendas()
-	minimapa.get_parent().visible = mapa.exterior and Config.minimapa()
+	minimapa.get_parent().visible = _minimapa_visivel()
+	btn_lugares.visible = mapa.exterior
 	_atualizar_camera()
 	if casa_ui:
 		casa_ui.ao_entrar()
@@ -776,7 +777,11 @@ func _pintar_mini(c: Vector2i) -> void:
 			cor = cor.darkened(0.35)
 	else:
 		cor = _cores_mini.get(mapa.chao_de(c), Color("#6fbf62"))
-	if PEDRA_LETRA.has(t):
+	if not mapa.exterior:  # mina: chão de terra, parede escura e as passagens claras
+		cor = Color("#7d685c") if mapa.passavel(c) or PEDRA_LETRA.has(t) else Color("#2b2233")
+		if mapa.portas.has(_k(c)):
+			cor = Color("#ffd98a")
+	elif PEDRA_LETRA.has(t):
 		cor = Color("#e8f4ff")
 	elif festa_ui and mapa.passavel(c):
 		cor = festa_ui.cor_mini(c, cor)
@@ -1071,6 +1076,64 @@ func _montar() -> void:
 	add_child(veu)
 
 
+## O minimapa vale para os reinos; com a Bússola de Veios, também para a mina.
+func _minimapa_visivel() -> bool:
+	return Config.minimapa() and (mapa.exterior or (not pedras.is_empty() and Oficina.ve_veios(jogador)))
+
+
+## Bússola de Veios: um losango na cor de cada pedra (apagado enquanto ela está esgotada).
+func _desenhar_veios_mini(esc: Vector2) -> void:
+	for k in pedras:
+		var pk: PackedStringArray = String(k).split(",")
+		var pd: PedraMineracao = pedras[k]
+		var o := (Vector2(int(pk[0]), int(pk[1])) + Vector2(0.5, 0.5)) * esc
+		var cor: Color = COR_PEDRA.get(pd.tipo, Color.WHITE)
+		if pd.esgotada():
+			minimapa.draw_colored_polygon(_losango(o, 2.5), Color(cor.darkened(0.55), 0.8))
+		else:
+			minimapa.draw_colored_polygon(_losango(o, 5.0), Color(0.05, 0.03, 0.1, 0.9))
+			minimapa.draw_colored_polygon(_losango(o, 3.5), cor)
+
+
+static func _losango(o: Vector2, r: float) -> PackedVector2Array:
+	return PackedVector2Array([o + Vector2(0, -r), o + Vector2(r, 0), o + Vector2(0, r), o + Vector2(-r, 0)])
+
+
+## Lanterna de Cristal: etiqueta em cima de cada pedra, legível mesmo no escuro.
+func _desenhar_etiquetas_pedra(c: CanvasItem) -> void:
+	if pedras.is_empty() or not Oficina.ve_pedras(jogador):
+		return
+	var fonte := get_theme_default_font()
+	for k in pedras:
+		var pk: PackedStringArray = String(k).split(",")
+		var cel := Vector2i(int(pk[0]), int(pk[1]))
+		if mapa.exterior and revelado[cel.y * mapa.largura + cel.x] == 0:
+			continue
+		var o := Vector2(cel) * T + Vector2(T / 2.0, -T * 0.42) - camera
+		if o.x < -60 or o.y < -20 or o.x > size.x + 60 or o.y > size.y + 40:
+			continue
+		var pd: PedraMineracao = pedras[k]
+		var cor: Color = COR_PEDRA.get(pd.tipo, Color.WHITE)
+		var txt := "%d/%d" % [pd.batidas_restantes, int(pd.dados().batidas)]
+		if pd.esgotada():
+			var s := ceili(pd.recarga_restante)
+			txt = "volta em %d:%02d" % [s / 60, s % 60]
+			cor = cor.darkened(0.35)
+		var w := fonte.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+		var r := Rect2((o - Vector2((w + 24) / 2.0, 10)).round(), Vector2(w + 24, 20))
+		c.draw_style_box(_caixa_etiqueta(pd.tipo, cor), r)
+		c.draw_colored_polygon(_losango(r.position + Vector2(10, 10), 4.5), cor)
+		c.draw_string(fonte, r.position + Vector2(18, 15), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE if not pd.esgotada() else Color("#b9b3cc"))
+
+
+var _caixas_etiqueta := {}
+func _caixa_etiqueta(tipo: String, cor: Color) -> StyleBox:
+	var ch := tipo + cor.to_html()
+	if not _caixas_etiqueta.has(ch):
+		_caixas_etiqueta[ch] = Tema.caixa(Color(0.07, 0.05, 0.13, 0.88), 7, cor, 1, 0)
+	return _caixas_etiqueta[ch]
+
+
 func _desenhar_marcador_mini() -> void:
 	if mapa == null:
 		return
@@ -1086,6 +1149,8 @@ func _desenhar_marcador_mini() -> void:
 		var tex := _textura("lugar_" + String(l.tipo))
 		if tex:
 			minimapa.draw_texture_rect(tex, Rect2(((Vector2(cel) + Vector2(0.5, 0.0)) * esc - Vector2(6, 9)).round(), Vector2(12, 12)), false)
+	if Oficina.ve_veios(jogador):
+		_desenhar_veios_mini(esc)
 	ginasios_ui.desenhar_mini(minimapa, esc)
 	cronica_ui.desenhar_mini(minimapa, esc)
 	minimapa.draw_circle(p, 3.5 + sin(_t * 5) * 0.8, Color.WHITE)
@@ -1156,7 +1221,7 @@ func _atualizar_hud() -> void:
 	hud_missao.text = _texto_da_missao()
 	_atualizar_companheiro()
 	if painel_minimapa and mapa:
-		painel_minimapa.visible = Config.minimapa() and mapa.exterior
+		painel_minimapa.visible = _minimapa_visivel()
 	if btn_rastreio:
 		btn_rastreio.visible = Rastreio.desbloqueado(jogador)
 
@@ -1869,7 +1934,7 @@ func _tentar_passo(c: Vector2i) -> void:
 	if mapa.exterior and mapa.tile(pos) == "\"" and not voa:  # quem flutua não acorda a grama
 		if vigilia == null and guilda_ui.pisou_grama():  # o Procurado do contrato apareceu
 			return
-		if rng.randf() < Campanha.chance_encontro(int(jogador.atributos.percepcao)):
+		if rng.randf() < Colecao.chance_encontro(jogador, Campanha.chance_encontro(int(jogador.atributos.percepcao))):
 			caminho.clear()
 			_encontro()
 
@@ -2649,7 +2714,11 @@ func _encontro(forcar_especie := "", procurado := {}) -> void:
 		return
 	var area_lut := Campanha.area_de_lutadores(mapa.id, String(mapa.zona_em(pos).get("nome", "")))
 	var area := Rastreio.com_isca(jogador, mapa.id, String(mapa.zona_em(pos).get("nome", "")), mapa.especies_em(pos))
-	var id := Eventos.sortear_encontro(area, jogador.nivel, int(jogador.atributos.percepcao), rng, area_lut, Campanha.elemento_do_mapa(mapa.id), area != mapa.especies_em(pos)) \
+	var iscado := area != mapa.especies_em(pos)
+	if not iscado and Colecao.efeito_ativo(jogador, "isca_aromatica"):
+		area = Colecao.area_da_isca(jogador, area, Campanha.elemento_do_mapa(mapa.id))
+		iscado = true  # sem visitantes de fora enquanto a isca queima
+	var id := Eventos.sortear_encontro(area, jogador.nivel, int(jogador.atributos.percepcao), rng, area_lut, Campanha.elemento_do_mapa(mapa.id), iscado) \
 		if forcar_especie == "" else forcar_especie
 	if forcar_especie == "" and int(jogador.diario.get("batalhas", 0)) > 0:
 		var da_festa := Festas.encontro(rng)  # na festa, às vezes é uma criatura da época que sai da grama
@@ -3392,7 +3461,7 @@ var _msg_mochila_lbl: Label
 func _clicar_item_mochila(it: String, raiz: Control) -> void:
 	if it in Jogador.CURA_ITENS or it == "reviver":
 		_escolher_alvo_cura(it, raiz)
-	elif it in ["vela_laco", "cha_estudo"]:
+	elif it in Colecao.INCENSOS:
 		var erro := Colecao.usar_efeito(jogador, it)
 		_reabrir_mochila(raiz, erro if erro != "" else "%s ativado!" % _nome_item(it))
 		if erro == "":
@@ -3939,7 +4008,7 @@ func abrir_trajes(msg := "", erro := false) -> void:
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	topo.add_child(t)
 	topo.add_child(Tema.label("Aço Negro: %s" % Rotina.milhar(jogador.inventario.aco_negro), 19, Tema.OURO))
-	v.add_child(Tema.label(msg if msg != "" else "Clique para vestir. Os trajes da loja custam Aço Negro; os de raid vêm como recompensa.", 15,
+	v.add_child(Tema.label(msg if msg != "" else "Clique para vestir. Os trajes da loja custam Aço Negro; os de festa e do Torneio vêm como prêmio.", 15,
 		(Tema.RUIM if erro else Tema.BOM) if msg != "" else Tema.TEXTO_SUAVE))
 	var rol := ScrollContainer.new()
 	rol.custom_minimum_size = Vector2(1150, 520)
@@ -3956,6 +4025,8 @@ func abrir_trajes(msg := "", erro := false) -> void:
 		if not cats.has(String(Dados.trajes[tid].categoria)):
 			cats[String(Dados.trajes[tid].categoria)] = String(Dados.trajes[tid].categoria).capitalize()
 	for cat in cats:
+		if not Dados.trajes.keys().any(func(t2): return String(Dados.trajes[t2].categoria) == cat and Jogador.traje_tem_arte(t2, jogador.genero)):
+			continue  # categoria em que nenhum traje tem desenho ainda
 		lista.add_child(Tema.label(cats[cat], 20, Tema.OURO, true))
 		var g := GridContainer.new()
 		g.columns = 6
@@ -3966,6 +4037,8 @@ func abrir_trajes(msg := "", erro := false) -> void:
 			var td: Dictionary = Dados.trajes[tid]
 			if String(td.categoria) != cat:
 				continue
+			if not Jogador.traje_tem_arte(tid, jogador.genero):
+				continue  # traje sem desenho aprovado não aparece na loja
 			g.add_child(_cartao_traje(tid, td, refazer))
 	_abrir_modal(raiz)
 
@@ -3977,27 +4050,19 @@ func _cartao_traje(tid: String, td: Dictionary, refazer: Callable) -> Control:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 4)
 	c.add_child(v)
-	var tem_arte := Jogador.traje_tem_arte(tid, jogador.genero)
 	var img := TextureRect.new()
 	img.custom_minimum_size = Vector2(150, 150)
 	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	img.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	if tem_arte:
-		var folha := Jogador.id_arte(jogador.genero, jogador.fase_vida()) if tid == "aprendiz" else "traje_%s_%s" % [tid, jogador.genero]
-		var tex := Pele.textura(ARTE + folha + ".png", jogador.tom_pele)
-		if tex:
-			var at := AtlasTexture.new()
-			at.atlas = tex
-			at.region = Rect2(0, 0, tex.get_width() / 3.0, tex.get_height() / 4.0)
-			img.texture = at
+	var folha := Jogador.id_arte(jogador.genero, jogador.fase_vida()) if tid == "aprendiz" else "traje_%s_%s" % [tid, jogador.genero]
+	var tex := Pele.textura(ARTE + folha + ".png", jogador.tom_pele)
+	if tex:
+		var at := AtlasTexture.new()
+		at.atlas = tex
+		at.region = Rect2(0, 0, tex.get_width() / 3.0, tex.get_height() / 4.0)
+		img.texture = at
 	v.add_child(img)
-	if not tem_arte:
-		var aviso := Tema.label("?\nArte a caminho", 16, Tema.TEXTO_SUAVE, true)
-		aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		aviso.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		aviso.set_anchors_preset(Control.PRESET_FULL_RECT)
-		img.add_child(aviso)
 	var nome := Tema.label(String(td.nome), 14, Tema.TEXTO)
 	nome.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nome.custom_minimum_size = Vector2(150, 40)
@@ -4005,10 +4070,7 @@ func _cartao_traje(tid: String, td: Dictionary, refazer: Callable) -> Control:
 	v.add_child(nome)
 	var preco := int(td.preco)
 	var b: Button
-	if not tem_arte:
-		b = Tema.botao("Em breve", func(): pass)
-		b.disabled = true
-	elif vestido:
+	if vestido:
 		b = Tema.botao("Vestindo", func(): pass)
 		b.disabled = true
 	elif jogador.possui_traje(tid):
@@ -4140,7 +4202,7 @@ func abrir_mochila() -> void:
 	titulo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	topo.add_child(titulo)
 	topo.add_child(Tema.icone_item("aco_negro", 32))
-	topo.add_child(Tema.label("%d" % jogador.inventario.aco_negro, 20, Color("#9fe3ff")))
+	topo.add_child(Tema.label(Rotina.milhar(jogador.inventario.aco_negro), 20, Color("#9fe3ff")))
 	topo.add_child(Tema.icone_item("po_arcano", 32))
 	topo.add_child(Tema.label("Essência %d" % jogador.inventario.essencia_arcana, 20, Color("#d6b8ff")))
 	# itens em grade
@@ -5072,7 +5134,7 @@ func _desenhar_ar_da_sala(c: Control) -> void:
 	if mapa.escuro:
 		# lanterna: um círculo de luz em volta do jogador; o resto fica escuro (mais fundo = mais escuro)
 		var centro := pos_vis * T + Vector2(T, T) / 2 - camera
-		var raio := T * 5.0
+		var raio := T * 5.0 * Oficina.mult_luz(jogador)
 		var esc_a := clampf(mapa.escuridao, 0.2, 0.97)
 		if _tex_lanterna == null:
 			var g := Gradient.new()
@@ -5092,7 +5154,9 @@ func _desenhar_ar_da_sala(c: Control) -> void:
 		c.draw_rect(Rect2(0, r.end.y, size.x, maxf(0.0, size.y - r.end.y)), negro)
 		c.draw_rect(Rect2(0, r.position.y, maxf(0.0, r.position.x), r.size.y), negro)
 		c.draw_rect(Rect2(r.end.x, r.position.y, maxf(0.0, size.x - r.end.x), r.size.y), negro)
-		c.draw_circle(centro, raio * 0.3, Color(1, 0.85, 0.5, 0.05))
+		for i in 6:  # brilho quente da lanterna, sem borda dura
+			c.draw_circle(centro, raio * (0.42 - i * 0.06), Color(1, 0.85, 0.5, 0.014))
+	_desenhar_etiquetas_pedra(c)  # por cima do escuro
 
 
 ## Gotas claras descendo pelos fios d'água da fonte e anéis onde elas caem (posições em pixels da arte de 126x162).
@@ -5420,17 +5484,17 @@ func _atualizar_efeitos_hud() -> void:
 		return
 	for ch in hud_efeitos.get_children():
 		ch.queue_free()
-	for id in ["vela_laco", "cha_estudo"]:
+	for id in Colecao.INCENSOS:
 		var s := Colecao.efeito_restante(jogador, id)
 		if s <= 0.0:
 			continue
 		var h := HBoxContainer.new()
 		h.add_theme_constant_override("separation", 4)
 		h.add_child(Tema.icone_item(id, 26))
-		h.add_child(Tema.label("%d:%02d" % [int(s) / 60, int(s) % 60], 15, Color("#d6b8ff") if id == "vela_laco" else Color("#9fffb8")))
+		h.add_child(Tema.label("%d:%02d" % [int(s) / 60, int(s) % 60], 15, {"vela_laco": Color("#d6b8ff"), "isca_aromatica": Color("#ffd08a")}.get(id, Color("#9fffb8"))))
 		hud_efeitos.add_child(h)
 	if casa_ui and casa_ui.painel:  # com efeito ativo o HUD ganha uma linha: o painel da casa desce junto
-		casa_ui.painel.position.y = 104.0 if Cozinha.ativo(jogador).is_empty() and Colecao.efeito_restante(jogador, "vela_laco") <= 0.0 and Colecao.efeito_restante(jogador, "cha_estudo") <= 0.0 and MoveisVivos.descanso_s(jogador) <= 0 else 136.0
+		casa_ui.painel.position.y = 104.0 if Cozinha.ativo(jogador).is_empty() and not Colecao.INCENSOS.any(func(i): return Colecao.efeito_ativo(jogador, i)) and MoveisVivos.descanso_s(jogador) <= 0 else 136.0
 	var desc := MoveisVivos.descanso_s(jogador)
 	if desc > 0:
 		var h := HBoxContainer.new()
@@ -5713,8 +5777,12 @@ func _vigilia_encontro(mostrar: bool) -> bool:
 		return false
 	var zona := String(mapa.zona_em(pos).get("nome", ""))
 	var area := Rastreio.com_isca(jogador, mapa.id, zona, mapa.especies_em(pos))
+	var iscado := area != mapa.especies_em(pos)
+	if not iscado and Colecao.efeito_ativo(jogador, "isca_aromatica"):
+		area = Colecao.area_da_isca(jogador, area, Campanha.elemento_do_mapa(mapa.id))
+		iscado = true  # sem visitantes de fora enquanto a isca queima
 	var id := Eventos.sortear_encontro(area, jogador.nivel, int(jogador.atributos.percepcao), rng,
-		Campanha.area_de_lutadores(mapa.id, zona), Campanha.elemento_do_mapa(mapa.id), area != mapa.especies_em(pos))
+		Campanha.area_de_lutadores(mapa.id, zona), Campanha.elemento_do_mapa(mapa.id), iscado)
 	if id == "" or not Dados.especies.has(id):
 		return true
 	var nivel := Campanha.nivel_encontro(maxi(3, _nivel_medio_time()), int(jogador.atributos.percepcao), rng)

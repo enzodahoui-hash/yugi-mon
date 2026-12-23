@@ -365,7 +365,7 @@ func comprar_traje(id: String) -> String:
 	if preco < 0:
 		return String(t.get("origem", "Este traje só vem como recompensa de raid."))
 	if not traje_tem_arte(id, genero):
-		return "Em breve: a arte deste traje ainda está sendo desenhada."
+		return "Este traje ainda não tem desenho para %s." % genero
 	if not inventario.gastar_aco(preco):
 		return "Faltam %d de Aço Negro." % (preco - inventario.aco_negro)
 	trajes.append(id)
@@ -384,7 +384,7 @@ func vestir_traje(id: String) -> String:
 	if not possui_traje(id):
 		return "Você ainda não tem este traje."
 	if not traje_tem_arte(id, genero):
-		return "Em breve: a arte deste traje ainda está sendo desenhada."
+		return "Este traje ainda não tem desenho para %s." % genero
 	traje = id
 	return ""
 

@@ -39,7 +39,11 @@ func _initialize() -> void:
 	j.inventario.essencia_mistica = 80
 	_checar(Oficina.comprar(j, "cabo_freixo") == "" and j.inventario.aco_negro == 0 and j.inventario.essencia_mistica == 0, "compra e desconta certo")
 	_checar(is_equal_approx(Oficina.duracao_batida(j), 6.9), "cabo tira 0,1 s")
-	_checar(Oficina.motivo(j, "lanterna_mineiro") == "Em breve.", "nó sem sistema fica Em breve")
+	for r in Oficina.ramos():
+		for no in r.nos:
+			_checar(not no.get("em_breve", false), "%s já funciona (nada em breve no mural)" % no.id)
+			_checar(int(no.aco) == 0 or String(no.id).begins_with("casa_") or String(no.id).begins_with("fornalha") or not (no.valores as Dictionary).is_empty()
+				or Oficios.TODOS.any(func(o): return String(Oficios.info(o).no) == String(no.id)) or String(no.id) in ["cama_pet", "fogao_pedra", "estufa"], "%s tem efeito nos dados" % no.id)
 	# todas as picaretas
 	j.inventario.aco_negro = 10000000
 	j.inventario.essencia_mistica = 1000000

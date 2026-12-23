@@ -316,7 +316,7 @@ func mostrar(id: String) -> void:
 	if e.get("unico_por_save", false):
 		extra.append("Única: só ao vencer Ozne")
 	if ArteCriatura.falta_arte(id):
-		extra.append("Arte em breve")
+		extra.append("Ainda sem retrato no Bestiário")
 	if not extra.is_empty():
 		var x := Tema.label(" · ".join(extra), 13, Tema.OURO)
 		x.autowrap_mode = TextServer.AUTOWRAP_WORD

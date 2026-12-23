@@ -1699,6 +1699,15 @@
    }
   },
   {
+   "resultado": "isca_aromatica",
+   "qtd": 1,
+   "ingredientes": {
+    "erva_cura": 2,
+    "flor_visao": 1
+   },
+   "no": "isca_aromatica"
+  },
+  {
    "resultado": "po_arcano",
    "qtd": 50,
    "ingredientes": {

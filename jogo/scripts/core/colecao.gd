@@ -5,6 +5,7 @@ extends RefCounted
 ## Regras sem tela: o mundo e as telas chamam estas funções. Números em data/totens.json e
 ## data/progressao.json (xp_colecao, recompensa_5_niveis).
 
+const INCENSOS := ["vela_laco", "cha_estudo", "isca_aromatica"]  # itens de tempo usados pela mochila
 static var _dados: Dictionary = {}
 
 ## Categorias da mochila (tela de coleção e limite). Itens fora daqui caem em "materiais".
@@ -12,7 +13,7 @@ const CATEGORIAS := {
 	"cura": ["pocao", "super_pocao", "reviver"],
 	"selos": ["selo_cobre", "selo_prata", "selo_ouro"],
 	"frutas": ["jabuticaba_runica", "pitanga_dourada", "caja_gemeo"],
-	"incensos": ["vela_laco", "cha_estudo"],
+	"incensos": ["vela_laco", "cha_estudo", "isca_aromatica"],
 }
 const NOME_CATEGORIA := {"cura": "Cura", "selos": "Selos", "frutas": "Frutas", "incensos": "Vela e Chá",
 	"cartas": "Cartas", "materiais": "Materiais"}
@@ -199,6 +200,22 @@ static func avancar_efeitos(j: Jogador, dt: float) -> Array:
 		else:
 			j.efeitos[id] = depois
 	return acabou
+
+
+## Isca Aromática: chance de encontro por passo na grama alta.
+static func chance_encontro(j: Jogador, base: float) -> float:
+	if not efeito_ativo(j, "isca_aromatica"):
+		return base
+	var e: Dictionary = dados().efeitos.isca_aromatica
+	return maxf(base, minf(float(e.chance_max), base * float(e.mult_encontro)))
+
+
+## Isca Aromática: na área, só quem é do elemento do reino (sem nenhum, fica a área toda).
+static func area_da_isca(j: Jogador, area: Array, elemento: String) -> Array:
+	if elemento == "" or not efeito_ativo(j, "isca_aromatica"):
+		return area
+	var r := area.filter(func(id): return elemento in Dados.especies[id].elementos)
+	return area if r.is_empty() else r
 
 
 ## Chá do Estudo: XP do mago e dos Místicos em dobro.

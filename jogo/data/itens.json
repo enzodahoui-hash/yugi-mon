@@ -139,6 +139,12 @@
       "uso": "fora_batalha",
       "texto": "Por 30 min de jogo: XP do mago e dos Místicos em dobro (até 60 min acumulados)."
     },
+    "isca_aromatica": {
+      "nome": "Isca Aromática",
+      "raridade": "incomum",
+      "uso": "fora_batalha",
+      "texto": "Por 5 min de jogo: o dobro de encontros na grama alta, só com criaturas do reino (até 15 min acumulados)."
+    },
     "pergaminho_fenda": {
       "nome": "Pergaminho de Fenda",
       "raridade": "rara",

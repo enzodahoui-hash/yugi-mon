@@ -112,7 +112,7 @@ func executar(ac: Dictionary, c: Vector2i) -> void:
 		"torre":
 			m._porta_torre()
 		_:
-			m._dialogo(["(Em breve.)"])
+			m._dialogo(["(Nada para fazer aqui agora.)"])
 
 
 # ---------------------------------------------------------------- menu genérico
@@ -382,10 +382,10 @@ func _ranking(tema: String) -> void:
 func abrir_loja(id: String) -> void:
 	var lj := Interiores.loja(id)
 	if lj.is_empty():
-		m._dialogo(["(Em breve.)"])
+		m._dialogo(["(A loja está fechada.)"])
 		return
 	if (lj.get("itens", {}) as Dictionary).is_empty():
-		m._dialogo(lj.get("vazia", ["(Em breve.)"]))
+		m._dialogo(lj.get("vazia", ["(A loja está sem mercadoria hoje.)"]))
 		return
 	var antes: Dictionary = m.mapa.loja
 	m.mapa.loja = lj.itens  # a loja do mundo lê os preços ao montar a lista
@@ -403,7 +403,7 @@ func _alquimia() -> void:
 			for it in r.ingredientes:
 				partes.append("%d %s (tem %d)" % [int(r.ingredientes[it]), m._nome_item(String(it)), j.inventario.quantidade(String(it))])
 			ops.append({"texto": "%s%s" % [m._nome_item(String(r.resultado)), (" ×%d" % int(r.qtd)) if int(r.get("qtd", 1)) > 1 else ""],
-				"sub": " + ".join(partes), "desabilitado": not Escola.pode_fazer(j, r)})
+				"sub": " + ".join(partes) if Escola.receita_aberta(j, r) else "Desbloqueie no Mural da Oficina [O]", "desabilitado": not Escola.pode_fazer(j, r)})
 		var i := await menu("Alquimia", "Junte ingredientes dos arbustos e faça poções, reviver e frutas de captura.", ops)
 		if i < 0:
 			return

@@ -40,7 +40,7 @@ func _ready() -> void:
 		b.custom_minimum_size = Vector2(252, 158)
 		for est in ["normal", "hover", "pressed", "focus", "disabled"]:
 			b.add_theme_stylebox_override(est, Tema.caixa(Tema.PAINEL_2 if est == "hover" else Color("#171029"), 12, Tema.OURO if atual else Color("#43386e"), 3 if atual else 1, 0))
-		b.disabled = not atual and int(t.preco) > jogador.inventario.aco_negro
+		b.disabled = not atual and Oficina.preco_decoracao(jogador, int(t.preco)) > jogador.inventario.aco_negro
 		b.pressed.connect(func(): pintou.emit(tinta))
 		var im := TextureRect.new()
 		im.texture = Decoracao.pintado(tex, String(d.sprite), tinta)
@@ -56,7 +56,7 @@ func _ready() -> void:
 		n.position = Vector2(12, 116)
 		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(n)
-		var pr := Tema.label("em uso" if atual else ("grátis" if int(t.preco) == 0 else "%d de Aço" % int(t.preco)), 13, Tema.BOM if atual else (Tema.RUIM if b.disabled else Color("#ffd98a")))
+		var pr := Tema.label("em uso" if atual else ("grátis" if int(t.preco) == 0 else "%d de Aço" % Oficina.preco_decoracao(jogador, int(t.preco))), 13, Tema.BOM if atual else (Tema.RUIM if b.disabled else Color("#ffd98a")))
 		pr.position = Vector2(12, 135)
 		pr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(pr)

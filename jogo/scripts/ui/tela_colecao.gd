@@ -426,7 +426,7 @@ func _linha_item(id: String) -> Control:
 	nome.clip_text = true
 	h.add_child(nome)
 	h.add_child(Tema.label("×%d" % jogador.inventario.quantidade(id), 15, Tema.OURO))
-	if id in ["vela_laco", "cha_estudo"]:
+	if id in Colecao.INCENSOS:
 		var restante := Colecao.efeito_restante(jogador, id)
 		var b := Tema.botao("Usar" if restante <= 0 else "+30 min", func(): usar(id))
 		b.tooltip_text = "Acesa: %d min restantes" % ceili(restante / 60.0) if restante > 0 else ""
