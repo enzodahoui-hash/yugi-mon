@@ -37,7 +37,8 @@ var premio := {}  ## o que a vitória dá de verdade: {aco, xp}. Vazio = as reco
 var entrada_animada := true
 ## Resolve os desvios sozinho com este resultado (prints e testes); vazio = o jogador desliza.
 var auto_desvio := ""
-const ESC_CHEFE := 2.2  # o chefe gigante: ~2,4x um Místico na linha do meio
+const ESC_CHEFE := 2.0  # o chefe gigante: ~2,7x um Místico na linha do meio da raid
+const PE_CHEFE := Vector2(1052, 498)  # o chefe luta sozinho: fica na direita e o time usa o resto da arena
 var barra_chefe: Control
 var _escudo_vis := [0, 0]
 var _fase_vis := 1
@@ -209,14 +210,14 @@ func eh_chefe(m: Mistico) -> bool:
 
 ## Escala da arte: a da casa, e o chefe da raid bem maior.
 func _escala(m: Mistico) -> float:
-	return escala_casa(batalha.casa[m]) * (ESC_CHEFE if eh_chefe(m) else 1.0)
+	return ESC_CHEFE if eh_chefe(m) else escala_casa(batalha.casa[m])
 
 
 ## Barra grande do chefe no alto: estrelas, nome, fase, vida e escudo.
 func _montar_barra_chefe() -> void:
 	barra_chefe = Control.new()
-	barra_chefe.position = Vector2(700, 104)
-	barra_chefe.size = Vector2(540, 56)
+	barra_chefe.position = Vector2(776, 118)
+	barra_chefe.size = Vector2(480, 56)
 	barra_chefe.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	barra_chefe.draw.connect(func():
 		var b := barra_chefe
@@ -226,12 +227,12 @@ func _montar_barra_chefe() -> void:
 		var t := "%s  %s%s" % ["★".repeat(int(raid_info.get("estrelas", 1))), raid_chefe.nome, ("  ·  Fase %d/%d" % [_fase_vis, int(raid_info.fases)]) if int(raid_info.get("fases", 1)) > 1 else ""]
 		b.draw_string_outline(f, Vector2(0, 16), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, 5, Color(0, 0, 0, 0.9))
 		b.draw_string(f, Vector2(0, 16), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Tema.OURO)
-		b.draw_rect(Rect2(0, 24, 540, 16), Color(0, 0, 0, 0.75))
-		b.draw_rect(Rect2(2, 26, 536 * fr, 12), Color("#ff5a5a"))
+		b.draw_rect(Rect2(0, 24, 480, 16), Color(0, 0, 0, 0.75))
+		b.draw_rect(Rect2(2, 26, 476 * fr, 12), Color("#ff5a5a"))
 		var txt := "%d / %d" % [int(hv[0]), int(hv[1])]
 		if int(_escudo_vis[0]) > 0:
 			var fe := clampf(float(_escudo_vis[0]) / maxf(1.0, float(_escudo_vis[1])), 0.0, 1.0)
-			b.draw_rect(Rect2(2, 42, 536 * fe, 8), Color("#7fd0ff"))
+			b.draw_rect(Rect2(2, 42, 476 * fe, 8), Color("#7fd0ff"))
 			txt += "   ·   escudo %d" % int(_escudo_vis[0])
 		b.draw_string_outline(f, Vector2(8, 37), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.9))
 		b.draw_string(f, Vector2(8, 37), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE))
@@ -343,7 +344,7 @@ func _montar() -> void:
 	log_lbl = RichTextLabel.new()
 	log_lbl.bbcode_enabled = true
 	log_lbl.position = Vector2(16, 120)
-	log_lbl.size = Vector2(380, 110)
+	log_lbl.size = Vector2(196, 250) if raid_chefe else Vector2(380, 110)  # na raid o time ocupa o centro
 	log_lbl.scroll_following = true
 	log_lbl.scroll_active = false
 	log_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -448,6 +449,9 @@ func _montar_topo() -> void:
 	faixa_ordem = HBoxContainer.new()
 	faixa_ordem.position = Vector2(440, 78)
 	faixa_ordem.size = Vector2(400, 40)
+	if raid_chefe:  # 9 Místicos e as ações do chefe: a fila cresce para os dois lados
+		faixa_ordem.position.x = 310
+		faixa_ordem.size.x = 660
 	faixa_ordem.alignment = BoxContainer.ALIGNMENT_CENTER
 	faixa_ordem.add_theme_constant_override("separation", 6)
 	faixa.add_child(faixa_ordem)
@@ -553,6 +557,10 @@ func pos_casa(do_jogador: bool, c: Vector2i) -> Vector2:
 ## J3: chão em perspectiva (trapézio). Linha de trás (y = 0) mais alta, menor e mais junta;
 ## a da frente (y = 2) maior e mais aberta. Aceita frações para desenhar a grade do chão.
 func _pos_f(do_jogador: bool, fx: float, fy: float) -> Vector2:
+	if raid_chefe:
+		# raid: até 9 de um lado só. A linha do meio avança meia casa, como tijolos: ninguém fica atrás de ninguém
+		var meia := 1.0 - absf(fy - 1.0)
+		return Vector2(664.0 + 92.0 * meia - fx * 184.0, 266.0 + fy * 120.0)
 	# colunas afastadas e linhas em diagonal (a de baixo mais para o centro): ninguém tampa ninguém
 	var dx := (142.0 + fx * 186.0) * _esc_f(fy) + (1.0 - fy) * 22.0
 	var y := 318.0 + fy * 96.0
@@ -560,6 +568,8 @@ func _pos_f(do_jogador: bool, fx: float, fy: float) -> Vector2:
 
 
 func _esc_f(fy: float) -> float:
+	if raid_chefe:
+		return 0.68 + fy * 0.05
 	return 0.82 + fy * 0.09
 
 
@@ -590,13 +600,13 @@ func _colocar(m: Mistico, animar: bool, dur := 0.35) -> void:
 	var jog := not batalha._eh_ini(m)
 	var c: Vector2i = batalha.casa[m]
 	var s := _escala(m)
-	var pe := pos_casa(jog, c) + (Vector2(150, 70) if eh_chefe(m) else Vector2.ZERO)
+	var pe := _pe(m)
 	var alvo := pe - Vector2(TAM * s * 0.5, TAM * s * 0.92)
 	var esc := Vector2(s, s)
 	if jog:  # o time do jogador olha para a direita
 		esc.x = -s
 		alvo.x += TAM * s
-	a.z_index = c.y
+	a.z_index = 2 if eh_chefe(m) else c.y
 	if animar:
 		var tw := create_tween().set_parallel()
 		tw.tween_property(a, "position", alvo, dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
@@ -609,7 +619,7 @@ func _colocar(m: Mistico, animar: bool, dur := 0.35) -> void:
 func _centro(m: Mistico) -> Vector2:
 	var c: Vector2i = batalha.casa[m]
 	if eh_chefe(m):
-		return pos_casa(false, c) + Vector2(150, 70) - Vector2(0, TAM * _escala(m) * 0.42)
+		return PE_CHEFE - Vector2(0, TAM * ESC_CHEFE * 0.42)
 	return pos_casa(not batalha._eh_ini(m), c) - Vector2(0, TAM * escala_casa(c) * 0.42)
 
 
@@ -644,7 +654,7 @@ func _desenhar_chao() -> void:
 	if _golpe_escolhido >= 0 and batalha.pode_agir():
 		alvos = batalha.alvos_validos(batalha.atual, _gid_escolhido())
 	# J3: grade do chão em trapézio (as linhas fogem para o fundo) e a luz de quem age
-	for jog in [true, false]:
+	for jog in ([] if raid_chefe else [true, false]):  # na raid as casas são desencontradas: só os círculos
 		var cor_g := Color(1, 1, 1, 0.07)
 		for k in 4:
 			var fy := k - 0.5
@@ -652,13 +662,22 @@ func _desenhar_chao() -> void:
 			var fx := k - 0.5
 			camada_chao.draw_line(_pos_f(jog, fx, -0.5), _pos_f(jog, fx, 2.5), cor_g, 1.5, true)
 	if batalha.atual and batalha.casa.has(batalha.atual) and not _formacao and batalha.atual.hp > 0:
-		var pa := pos_casa(not batalha._eh_ini(batalha.atual), batalha.casa[batalha.atual])
+		var pa := _pe(batalha.atual)
 		var ce := Tema.cor_elemento(String(batalha.atual.elementos[0]))
-		var sa := escala_casa(batalha.casa[batalha.atual])
+		var sa := _escala(batalha.atual)
 		for i in 5:
 			var k := 1.0 - i / 5.0
 			_elipse_cheia(pa, Vector2(110, 34) * sa * (0.5 + k * 0.7), Color(ce, 0.05 + 0.03 * sin(_t * 3.0)))
-	for jog in [true, false]:
+	if raid_chefe and not raid_chefe.caido():  # o chefe tem um círculo só, do tamanho dele
+		var cc := Color(Tema.cor_elemento(String(raid_chefe.elementos[0])), 0.55)
+		if raid_chefe in alvos:
+			cc = Color(Tema.OURO, 0.6 + 0.35 * sin(_t * 6.0))
+		_elipse(PE_CHEFE, Vector2(190, 44), cc, 4.0)
+		_elipse(PE_CHEFE, Vector2(150, 33), Color(cc, cc.a * 0.6), 2.0)
+		for i in 10:
+			var an := -_t * 0.3 + TAU * i / 10.0
+			camada_chao.draw_circle(PE_CHEFE + Vector2(cos(an) * 170.0, sin(an) * 38.5), 4.0, Color(cc, cc.a * 0.9))
+	for jog in ([true] if raid_chefe else [true, false]):
 		var lado: Array[Mistico] = time_jogador if jog else time_inimigo
 		for x in 3:
 			for y in 3:
@@ -736,7 +755,7 @@ func _mostrar_formacao() -> void:
 			_colocar(m, true), false)
 	inv.custom_minimum_size = Vector2(220, 52)
 	h.add_child(inv)
-	dica_lbl.text = "Prepare a formação"
+	dica_lbl.text = "" if raid_chefe else "Prepare a formação"  # na raid ela taparia as casas de baixo
 
 
 ## Troca a casa de um Místico na formação (o que estiver lá vai para a casa antiga).
@@ -763,12 +782,16 @@ func _casa_sob(pos: Vector2, jog: bool) -> Vector2i:
 
 
 func _criatura_sob(pos: Vector2, lado: Array[Mistico]) -> Mistico:
+	var melhor: Mistico = null
+	var menor := INF
 	for m in lado:
 		if m.caido():
 			continue
-		if pos.distance_to(_centro(m)) < (200.0 if eh_chefe(m) else 80.0):
-			return m
-	return null
+		var d := pos.distance_to(_centro(m))
+		if d < (200.0 if eh_chefe(m) else 80.0) and d < menor:  # a mais perto do toque, não a primeira da lista
+			menor = d
+			melhor = m
+	return melhor
 
 
 func _input(ev: InputEvent) -> void:
@@ -1550,6 +1573,8 @@ func _desenhar_clima() -> void:
 
 
 func _pe(m: Mistico) -> Vector2:
+	if eh_chefe(m):
+		return PE_CHEFE
 	return pos_casa(not batalha._eh_ini(m), batalha.casa[m])
 
 
@@ -1810,6 +1835,8 @@ func _mostrar_efetividade() -> void:
 		l.size = Vector2(200, 24 * linhas)
 		l.add_theme_constant_override("line_spacing", -2)
 		l.position = _centro(m) + Vector2(-100, -TAM * _escala(m) * 0.62 - 6 - 23 * linhas)
+		if eh_chefe(m):  # o chefe é tão alto que o texto subiria para cima do nome: fica logo abaixo da barra dele
+			l.position.y = maxf(l.position.y, 172.0)
 		l.z_index = 2
 		camada_ui.add_child(l)
 		_rotulos_alvo.append(l)
@@ -1904,8 +1931,8 @@ func _mostrar_resumo(venceu: bool) -> void:
 	var px := PanelContainer.new()
 	px.name = "Resumo"
 	px.add_theme_stylebox_override("panel", Tema.caixa(Color(0.07, 0.05, 0.15, 0.93), 16, Tema.OURO if venceu else Color("#6a58b0"), 2, 12))
-	px.add_child(PainelResumo.criar(resumo, batalha.time, "%d rodada%s" % [batalha.rodada, "" if batalha.rodada == 1 else "s"], 460.0))
-	px.position = Vector2(760 if venceu else 28, 224)
+	px.add_child(PainelResumo.criar(resumo, batalha.time, "%d rodada%s" % [batalha.rodada, "" if batalha.rodada == 1 else "s"], 390.0 if raid_chefe else 460.0))
+	px.position = Vector2((834 if raid_chefe else 760) if venceu else 28, 224)  # na raid o time vai até o meio da tela
 	camada_ui.add_child(px)
 	px.modulate.a = 0.0
 	var tw := create_tween()
