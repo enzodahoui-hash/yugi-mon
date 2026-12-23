@@ -506,3 +506,24 @@ static func fim_da_luta(j: Jogador, id: String, caidas: Array, time: Array, venc
 	j.inventario.adicionar("doce_animo", doces)
 	textos.append("+%d Doce%s de Ânimo" % [doces, "s" if doces > 1 else ""])
 	return {"tomou": tomou, "textos": textos}
+
+
+## Uma guardiã vencida pode querer vir com você (null = nenhuma). Mesma espécie e mesmo nível que ela tinha na torre,
+## mas outro indivíduo: o IV é sorteado de novo (e muda o PM), com 100% raro e chance maior de vir Cintilante.
+static func sortear_captura(caidas: Array, tomou: bool, rng: RandomNumberGenerator) -> Mistico:
+	var c: Dictionary = cfg().captura
+	var ops := caidas.filter(func(g): return String(g.uid) == "")
+	if ops.is_empty() or rng.randf() >= float(c.chance_conquista if tomou else c.chance):
+		return null
+	return guardia_capturavel(ops[rng.randi() % ops.size()], rng)
+
+
+static func guardia_capturavel(g: Dictionary, rng: RandomNumberGenerator) -> Mistico:
+	var c: Dictionary = cfg().captura
+	var lo := 15 if rng.randf() < float(c.chance_perfeito) else int(c.iv_min)
+	var m := Mistico.criar(String(g.sp), int(g.nivel), rng, {"hp": rng.randi_range(lo, 15), "atk": rng.randi_range(lo, 15), "def": rng.randi_range(lo, 15)})
+	m.sortear_sexo(rng)
+	if rng.randf() < float(c.cintilante) * Mistico.mult_cintilante * Eventos.mult_cintilante():
+		m.virar_cintilante(rng)
+	m.sortear_golpes(rng)
+	return m

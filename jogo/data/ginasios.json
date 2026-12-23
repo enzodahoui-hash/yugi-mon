@@ -82,6 +82,14 @@
   "doces": [1, 2],
   "doces_conquista": 2
  },
+ "captura": {
+  "chance": 0.4,
+  "chance_conquista": 0.7,
+  "cintilante": 0.02,
+  "iv_min": 9,
+  "chance_perfeito": 0.02,
+  "selos": 6
+ },
  "totem_doce": 0.2,
  "batalha": {
   "time_max": 6,

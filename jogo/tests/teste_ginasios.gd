@@ -61,7 +61,10 @@ func _initialize() -> void:
 	_tomar()
 	_ocupada()
 	_luta()
+	_captura()
+	_camadas()
 	if DisplayServer.get_name() != "headless":
+		await _galeria()
 		await _prints()
 	if FileAccess.file_exists(Jogador.caminho_save):
 		DirAccess.remove_absolute(Jogador.caminho_save)
@@ -232,6 +235,69 @@ func _luta() -> void:
 	_ok(d.estado == BatalhaGinasio.Estado.DERROTA, "sair conta como derrota")
 
 
+## A guardiã vencida que vem com você: mesma espécie e nível, IV novo que pesa no PM, e chance de Cintilante.
+func _captura() -> void:
+	var g := {"sp": "fumarel", "nivel": 34, "uid": "", "semente": 1, "animo": 0.0}
+	var c: Dictionary = Ginasios.cfg().captura
+	var veio := 0
+	var tomada := 0
+	var brilha := 0
+	var perfeitas := 0
+	var pior := 99999
+	var melhor := 0
+	var r := _semente(77)
+	for i in 4000:
+		if Ginasios.sortear_captura([g], false, r):
+			veio += 1
+		if Ginasios.sortear_captura([g], true, r):
+			tomada += 1
+		var m := Ginasios.guardia_capturavel(g, r)
+		if m.especie_id != "fumarel" or m.nivel != 34 or mini(m.iv.hp, mini(m.iv.atk, m.iv.def)) < int(c.iv_min):
+			_ok(false, "espécie, nível e IV mínimo da guardiã")
+			break
+		brilha += int(m.cintilante)
+		if m.iv_porcento() == 100:
+			perfeitas += 1
+			_ok(m.pm() >= melhor, "nenhuma passa do PM da de IV 100")
+		pior = mini(pior, m.pm())
+		melhor = maxi(melhor, m.pm())
+	_ok(absf(veio / 4000.0 - float(c.chance)) < 0.04 and absf(tomada / 4000.0 - float(c.chance_conquista)) < 0.04, "chance de vir (%d e %d em 4000)" % [veio, tomada])
+	_ok(brilha > 30 and brilha < 200, "Cintilantes: %d em 4000" % brilha)
+	_ok(perfeitas > 40 and perfeitas < 240, "IV 100 é raro: %d em 4000" % perfeitas)
+	_ok(melhor - pior > 60, "o IV muda o PM: de %d a %d" % [pior, melhor])
+	_ok(Ginasios.sortear_captura([{"sp": "fumarel", "nivel": 34, "uid": "x"}], true, r) == null, "criatura do jogador nunca é oferecida")
+
+
+## As oito torres têm todas as camadas do desenho vivo.
+func _camadas() -> void:
+	for o in Ginasios.ordens() + ["livre"]:
+		for parte in ["_corpo_hd", "_nucleo_hd", "_pano_hd", "_luz_hd", "_hd", ""]:
+			_ok(ResourceLoader.exists("res://arte/mapa/torre_%s%s.png" % [o, parte]), "camada torre_%s%s" % [o, parte])
+
+
+## Prints: as oito torres lado a lado e a transformação passo a passo.
+func _galeria() -> void:
+	var f := ColorRect.new()
+	f.color = Color("#5d8a4a")
+	f.size = Vector2(1280, 720)
+	root.add_child(f)
+	var todas: Array = Ginasios.ordens() + ["livre"]
+	for i in todas.size():
+		var tv := PecasGinasio.torre_viva(f, todas[i], Vector2(170 + (i % 4) * 310, 330 + (i / 4) * 345), 1.35)
+		tv.guardas = 0 if todas[i] == "livre" else 1 + i % 5
+		tv._t = i * 1.7
+	await _foto("ginasio_torres")
+	for x in f.get_children():
+		x.queue_free()
+	f.draw.connect(func():
+		var ps := [0.4, 0.85, 0.98, 1.2, 1.8]
+		for k in 5:
+			TorreViva.desenhar_virada(f, Vector2(150 + k * 245, 520), 1.0, "pantano", "fogo", ps[k], 3.0, 1))
+	f.queue_redraw()
+	await _foto("ginasio_torre_virada")
+	f.queue_free()
+
+
 func _semente(s: int) -> RandomNumberGenerator:
 	var r := RandomNumberGenerator.new()
 	r.seed = s
@@ -275,6 +341,9 @@ func _prints() -> void:
 	await _foto("ginasio_torre_rival")
 	var g3 := _dominar(j, "fogo_3", _livre(j), agora - 3 * 3600)
 	g3.guardas[0].animo = 88.0
+	await create_timer(1.0).timeout
+	await _foto("ginasio_torre_virando")
+	await create_timer(2.0).timeout
 	await _foto("ginasio_torre_minha")
 	var f := {"x": 52, "y": 26, "torre": "fogo_3", "estrelas": 4, "elemento": "fogo", "chefe": Raids.escolher_chefe(4, "fogo", rng), "abre": agora + 272, "expira": agora + 3872}
 	j.raid.fendas["reino_fogo"] = [f]
@@ -339,7 +408,28 @@ func _prints() -> void:
 		tb.fechou.emit()
 		await process_frame
 		await process_frame
+		if m.ginasios_ui.tela_captura:  # a sorte trouxe uma guardiã
+			m.ginasios_ui.tela_captura.sessao.desistir()
+			m.ginasios_ui.tela_captura.terminou.emit("desistiu")
+			await process_frame
+			await process_frame
 		_ok(m.ginasios_ui.tela != null, "volta para a torre")
+		m._fechar_modal(m.ginasios_ui.tela)
+		await process_frame
+		# a guardiã vencida, Cintilante, na tela de captura
+		var alvo := Ginasios.guardia_capturavel({"sp": "fumarel", "nivel": 34, "uid": ""}, rng)
+		alvo.virar_cintilante(rng)
+		var antes := j.estabulo.size()
+		m.ginasios_ui._capturar("fogo_1", alvo)
+		await _foto("ginasio_captura")
+		var tc: TelaCaptura = m.ginasios_ui.tela_captura
+		_ok(tc.size == Vector2(1280, 720), "a captura cobre a tela e recebe o arrasto (%s)" % tc.size)
+		tc.sessao.resultado = "capturado"
+		tc.terminou.emit("capturado")
+		await process_frame
+		await process_frame
+		_ok(j.estabulo.size() == antes + 1 and alvo in j.estabulo, "a guardiã foi para o estábulo")
+		_ok(m.ginasios_ui.tela_captura == null, "a tela de captura fecha")
 	m.queue_free()
 	await process_frame
 	# quem tem save antigo escolhe a cor na primeira torre

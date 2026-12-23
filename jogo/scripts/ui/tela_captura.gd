@@ -40,7 +40,7 @@ var ultimo: Dictionary = {}
 func _ready() -> void:
 	Dados.garantir()
 	Tema.aplicar(self)
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)  # só as âncoras deixavam a tela com tamanho zero no mundo: sem fundo e sem arrasto
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	Som.entrar(self, "batalha_raid" if not usa_selos_do_jogador else "batalha_selvagem")
 	Som.voz_de(sessao.mistico)

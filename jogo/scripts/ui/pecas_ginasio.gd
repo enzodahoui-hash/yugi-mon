@@ -109,11 +109,25 @@ static func barra(pai: Control, r: Rect2, fracao: float, cor: Color) -> Panel:
 	return painel(pai, Rect2(r.position, Vector2(maxf(r.size.y, r.size.x * clampf(fracao, 0.0, 1.0)), r.size.y)), cor, Color(1, 1, 1, 0.25), 1, int(r.size.y / 2.0))
 
 
+static func torre_viva(pai: Control, o: String, base: Vector2, escala := 1.0) -> TorreViva:
+	var tv := TorreViva.new()
+	tv.ordem = o
+	tv.escala = escala
+	tv.position = base
+	pai.add_child(tv)
+	return tv
+
+
 ## A torre grande com a guardiã de destaque em cima (telas).
-static func torre(pai: Control, j: Jogador, tr: Dictionary, base: Vector2, escala := 2.0) -> void:
+## `antes` diferente do dono atual faz a torre se transformar na tela.
+static func torre(pai: Control, j: Jogador, tr: Dictionary, base: Vector2, escala := 2.0, antes := "-") -> void:
 	var o := String(tr.ordem)
-	var tam := Vector2(144, 216) * escala
-	figura(pai, "res://arte/mapa/torre_%s_hd.png" % (o if o != "" else "livre"), Rect2(base - Vector2(tam.x / 2.0, tam.y), tam))
+	var tam := TorreViva.TAM * escala
+	var tv := torre_viva(pai, o, base, escala)
+	tv.guardas = tr.guardas.size()
+	if antes != "-" and antes != o:
+		tv.de = antes
+		tv.virando = true
 	var g := Ginasios.destaque(j, tr)
 	if g.is_empty():
 		return

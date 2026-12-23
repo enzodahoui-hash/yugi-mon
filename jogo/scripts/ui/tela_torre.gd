@@ -39,6 +39,9 @@ func _process(dt: float) -> void:
 		_montar()
 
 
+var _ordem_vista := "-"  # para a torre se transformar quando a cor muda com a tela aberta
+
+
 func _montar() -> void:
 	for c in get_children():
 		if not c.has_meta("fechar_modal"):
@@ -57,7 +60,10 @@ func _montar() -> void:
 	PecasGinasio.texto(faixa, Ginasios.nome_ordem(o) + ("  (a sua)" if o == minha and o != "" else ""), 17, Color.WHITE, Rect2(44, 5, 250, 26), 0, true)
 	var f := Raids.na_torre(jogador, mapa_id, id)
 	_raid_aberta = not f.is_empty() and Raids.aberta(f)
-	PecasGinasio.torre(self, jogador, tr, Vector2(230, 668), 2.0)
+	PecasGinasio.torre(self, jogador, tr, Vector2(230, 668), 2.0, _ordem_vista)
+	if _ordem_vista != "-" and _ordem_vista != o:
+		Som.efeito("conquista" if o == minha else "veio_quebra")
+	_ordem_vista = o
 	_guardas(tr, minha)
 	if not f.is_empty():
 		_raid(f)
@@ -151,7 +157,7 @@ func _acoes(tr: Dictionary, minha: String) -> void:
 		return
 	if String(tr.ordem) != "" and String(tr.ordem) != minha:
 		botoes["lutar"] = PecasGinasio.botao(self, "Lutar contra as guardiãs", Rect2(470, y, 340, 60), escolher_time, true, 20)
-		PecasGinasio.texto(self, "Uma por uma, em tempo real. Cada derrota tira %d de ânimo; quando todas ficam sem, a torre é sua." % int(Ginasios.cfg().animo.por_derrota), 15, Tema.TEXTO_SUAVE, Rect2(826, y + 2, 424, 60))
+		PecasGinasio.texto(self, "Cada derrota tira %d de ânimo; quando todas ficam sem, a torre é sua. Vencendo, uma delas pode querer vir com você." % int(Ginasios.cfg().animo.por_derrota), 15, Tema.TEXTO_SUAVE, Rect2(826, y + 2, 424, 60))
 		return
 	var porque := Ginasios.motivo_torre(jogador, id)
 	if porque == "":

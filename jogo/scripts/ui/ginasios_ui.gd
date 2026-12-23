@@ -3,12 +3,14 @@ extends RefCounted
 ## As Torres (ginásios de rua) no mundo: ocupam 3 casas, mostram a cor de quem domina, a guardiã mais forte em cima e,
 ## quando há raid, o casulo com a contagem ou o chefe com o tempo que resta. Regras em core/ginasios.gd e core/raids.gd.
 
-const TAM := Vector2(144, 216)
+const TAM := TorreViva.TAM
 const ALTAR := 48.0  # altura do tampo dentro da arte da torre
 
 var m  # o mundo (scripts/ui/mundo.gd)
 var tela: TelaTorre
 var _t_confere := 3.0
+var _vistas := {}  # a forma de cada torre que está na tela: quando o dono muda, ela se transforma
+var _viradas := {}  # id da torre: {de, t0}
 var _fechados := {}  # casulos que o jogador viu fechados: avisa quando abrirem
 
 
@@ -26,6 +28,8 @@ static func casulo_de(estrelas: int) -> int:
 func ao_entrar() -> void:
 	Ginasios.avancar(m.jogador)
 	_fechados = {}
+	_vistas = {}
+	_viradas = {}
 	if not m.mapa.exterior:
 		return
 	for t in Ginasios.torres_do_mapa(m.mapa.id):
@@ -75,12 +79,14 @@ func desenhar(c: Control, o: Dictionary) -> void:
 	var tr := Ginasios.torre(m.jogador, String(t.id))
 	var ordem := String(tr.ordem)
 	var cor := Ginasios.cor(ordem)
-	c.draw_set_transform(base - Vector2(0, 12), 0.0, Vector2(1.0, 0.34))
-	c.draw_circle(Vector2(6, 6), 76, Color(0, 0, 0, 0.26))
-	c.draw_set_transform(Vector2.ZERO)
-	var tex: Texture2D = m._textura("torre_%s_hd" % (ordem if ordem != "" else "livre"))
-	if tex:
-		c.draw_texture_rect(tex, Rect2((base - Vector2(TAM.x / 2.0, TAM.y)).round(), TAM), false)
+	var relogio: float = m._t + int(t.x)
+	var v := _virada(String(t.id), ordem)
+	if v.has("p"):
+		TorreViva.desenhar_virada(c, base.round(), 1.0, String(v.de), ordem, float(v.p), relogio, tr.guardas.size())
+		if float(v.p) < TorreViva.TROCA + 0.5:
+			return
+	else:
+		TorreViva.desenhar(c, base.round(), 1.0, String(v.de), relogio, tr.guardas.size())
 	var altar := base + Vector2(0, ALTAR - TAM.y)
 	var pulso := 0.5 + 0.5 * sin(m._t * 2.2 + int(t.x))
 	var f := Raids.na_torre(m.jogador, m.mapa.id, String(t.id))
@@ -102,6 +108,29 @@ func desenhar(c: Control, o: Dictionary) -> void:
 		var resp: float = 1.0 + sin(m._t * 2.4 + int(t.y)) * 0.018
 		var r := Rect2(altar + Vector2(-tam.x / 2.0, 6 - tam.y * resp), Vector2(tam.x, tam.y * resp))
 		c.draw_texture_rect(ct, r, false, Color(0.62, 0.6, 0.72).lerp(Color.WHITE, clampf(a * 1.6, 0.0, 1.0)))
+
+
+## Que forma desenhar: {de} parada ou {de, p} se transformando há `p` segundos. Com uma tela aberta por cima, espera:
+## o jogador vê a mudança quando volta ao mapa.
+func _virada(id: String, ordem: String) -> Dictionary:
+	if not _vistas.has(id):
+		_vistas[id] = ordem
+	if _viradas.has(id):
+		var p: float = m._t - float(_viradas[id].t0)
+		if p < TorreViva.VIRADA:
+			if p >= TorreViva.TROCA and not _viradas[id].has("som"):
+				_viradas[id]["som"] = true
+				Som.efeito("conquista" if ordem != "" and ordem == Ginasios.ordem(m.jogador) else "veio_quebra")
+			return {"de": _viradas[id].de, "p": p}
+		_viradas.erase(id)
+	if _vistas[id] != ordem:
+		if m.bloqueado:
+			return {"de": _vistas[id]}
+		_viradas[id] = {"de": _vistas[id], "t0": m._t}
+		_vistas[id] = ordem
+		Som.efeito("totem_girar")
+		return {"de": _viradas[id].de, "p": 0.0}
+	return {"de": ordem}
 
 
 func _desenhar_raid(c: Control, f: Dictionary, altar: Vector2, pulso: float) -> void:
@@ -163,12 +192,8 @@ func desenhar_etiquetas(c: Control) -> void:
 			continue
 		var tr := Ginasios.torre(m.jogador, String(t.id))
 		var g := Ginasios.destaque(m.jogador, tr)
-		var cor := Ginasios.cor(String(tr.ordem)).darkened(0.3)
-		if g.is_empty():
-			_etiqueta(c, Vector2(base.x, altar.y - 30), "Sem dono", cor, Color("#d8d2e6"), 15)
-		else:
-			var minha: bool = not Ginasios.minha_guarda(tr).is_empty()
-			_etiqueta(c, Vector2(base.x, altar.y - 108), "PM %d%s" % [Ginasios.pm_agora(m.jogador, tr, g), "  ·  você" if minha else ""], cor, Tema.OURO if minha else Color(1, 1, 1, 0.75), 15)
+		if g.is_empty():  # com guardiã, só a criatura aparece: o PM fica na tela da torre
+			_etiqueta(c, Vector2(base.x, altar.y - 30), "Sem dono", Ginasios.cor(String(tr.ordem)).darkened(0.3), Color("#d8d2e6"), 15)
 
 
 func desenhar_mini(mini: Control, esc: Vector2) -> void:
@@ -320,11 +345,45 @@ func lutar(id: String, uids: Array) -> void:
 	var venceu := b.estado == BatalhaGinasio.Estado.VITORIA
 	var r := Ginasios.fim_da_luta(j, id, b.caidas, time, venceu, m.rng)
 	m._autosalvar()
+	var alvo: Mistico = Ginasios.sortear_captura(b.caidas, r.tomou, m.rng) if venceu else null
+	if alvo:
+		r.textos.push_front("%s%s gostou de você: dá para capturar!" % ["★ " if alvo.cintilante else "", alvo.nome])
 	cena.resultado(venceu, r.tomou, r.textos)
 	await cena.fechou
+	if alvo:
+		await _capturar(id, alvo)
 	cena.queue_free()
 	m.camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	m.bloqueado = false
 	m._atualizar_hud()
 	if venceu:
 		abrir(id)
+
+
+var tela_captura: TelaCaptura  # testes
+
+
+## A guardiã vencida que quis vir: a tela de arremesso, com os selos que a torre dá.
+func _capturar(id: String, alvo: Mistico) -> void:
+	var j: Jogador = m.jogador
+	var local := "Torre %s" % Ginasios.info(id).nome
+	var base := Progressao.especie_base(alvo.especie_id)
+	j.diario.especies_vistas[base] = int(j.diario.especies_vistas.get(base, 0)) + 1
+	if alvo.cintilante:
+		j.diario.cintilantes_vistos[alvo.especie_id] = int(j.diario.cintilantes_vistos.get(alvo.especie_id, 0)) + 1
+	tela_captura = TelaCaptura.new()
+	tela_captura.jogador = j
+	tela_captura.sessao = Captura.new(alvo, int(Ginasios.cfg().captura.selos))
+	tela_captura.titulo = "%s%s  ·  Nv %d  ·  PM %d" % ["★ " if alvo.cintilante else "", alvo.nome, alvo.nivel, alvo.pm()]
+	tela_captura.local = local
+	m.camada_modal.add_child(tela_captura)
+	await tela_captura.terminou
+	var txt := tela_captura.sessao.aplicar(j, local)
+	if tela_captura.sessao.resultado == "capturado":
+		for idm in Missoes.registrar(j, "capturar", 1, Dados.especies[alvo.especie_id].elementos):
+			txt.append("Missão pronta: %s. Fale com %s!" % [Missoes.def(idm).titulo, Missoes.nome_giver(idm)])
+	tela_captura.queue_free()
+	tela_captura = null
+	for t in txt:
+		m._toast(t, Tema.BOM)
+	m._autosalvar()

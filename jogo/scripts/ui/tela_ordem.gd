@@ -41,7 +41,7 @@ func _montar() -> void:
 			Som.efeito("ui_clique")
 			_montar.call_deferred())
 		add_child(b)
-		PecasGinasio.figura(b, "res://arte/mapa/torre_%s_hd.png" % o, Rect2(10, 80, 144, 216))
+		PecasGinasio.torre_viva(b, o, Vector2(82, 296))
 		PecasGinasio.criatura(b, Mistico.criar(String(Dados.reinos.reinos[o].inicial), 5, RandomNumberGenerator.new()), Rect2(36, 34, 92, 92))
 		PecasGinasio.texto(b, Ginasios.nome_ordem(o), 17, Color.WHITE, Rect2(4, 304, 156, 26), 1, true)
 		i += 1
