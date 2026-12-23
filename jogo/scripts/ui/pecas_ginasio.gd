@@ -149,3 +149,39 @@ static func relogio(s: int) -> String:
 
 static func horas(s: int) -> String:
 	return "%d h %02d min" % [s / 3600, s / 60 % 60] if s >= 3600 else "%d min" % maxi(1, s / 60)
+
+
+static var _topos := {}
+
+
+## Altura da cabeça (px a partir do alto da arte) de uma criatura desenhada pela ArteCriatura num quadrado de `lado` px.
+static func topo(m: Mistico, lado: float) -> float:
+	if not _topos.has(m.especie_id):
+		var vazio := 0.12
+		var arq := "res://arte/criaturas/%s.png" % m.especie_id
+		if ResourceLoader.exists(arq):
+			var img: Image = (load(arq) as Texture2D).get_image().duplicate()
+			if img.is_compressed():
+				img.decompress()
+			vazio = float(img.get_used_rect().position.y) / img.get_height()
+		_topos[m.especie_id] = vazio
+	var estagio: float = [0.68, 0.86, 1.04][clampi(Dados.estagio(m.especie_id), 0, 2)]  # o mesmo de ArteCriatura
+	return lado * (0.94 - (0.62 + estagio * 0.36) * (1.0 - float(_topos[m.especie_id])))
+
+
+## Coração do ânimo: enche de baixo para cima e muda de cor quando está acabando.
+static func coracao(c: CanvasItem, p: Vector2, tam: float, fracao: float) -> void:
+	var pts := PackedVector2Array()
+	for i in 40:
+		var a := TAU * i / 40.0
+		pts.append(Vector2(16.0 * pow(sin(a), 3.0), -(13.0 * cos(a) - 5.0 * cos(2.0 * a) - 2.0 * cos(3.0 * a) - cos(4.0 * a))) / 16.0 * tam)
+	var m := func(q: PackedVector2Array, e: float) -> PackedVector2Array:
+		return Transform2D(0.0, Vector2(e, e), 0.0, p) * q
+	c.draw_colored_polygon(m.call(pts, 1.24), Color.WHITE)
+	c.draw_colored_polygon(m.call(pts, 1.08), Color("#3a1a34"))
+	var y := lerpf(tam * 1.08, -tam * 0.82, clampf(fracao, 0.0, 1.0))
+	var cor := Color("#ff4f7a") if fracao > 0.6 else (Color("#ffa23c") if fracao > 0.3 else Color("#c4566a"))
+	var ret := PackedVector2Array([Vector2(-tam * 2, y), Vector2(tam * 2, y), Vector2(tam * 2, tam * 2), Vector2(-tam * 2, tam * 2)])
+	for q in Geometry2D.intersect_polygons(pts, ret):
+		c.draw_colored_polygon(m.call(q, 1.0), cor)
+	c.draw_circle(p + Vector2(-tam * 0.45, -tam * 0.35), tam * 0.16, Color(1, 1, 1, 0.65))

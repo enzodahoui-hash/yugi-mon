@@ -367,7 +367,26 @@ func _prints() -> void:
 	await process_frame
 	m.ginasios_ui.abrir("fogo_1")
 	await _foto("ginasio_tela_rival")
-	_ok(not _textos(m.ginasios_ui.tela).any(func(x): return x.begins_with("PM ")), "PM da rival só no encontro")
+	_ok(_textos(m.ginasios_ui.tela).any(func(x): return x.begins_with("PM ")), "dentro da torre cada guardiã mostra o PM")
+	_ok(m.ginasios_ui.tela.botoes.has("guarda_0"), "dá para tocar numa guardiã")
+	m.ginasios_ui.tela.botoes["guarda_0"].pressed.emit()
+	await _foto("ginasio_ficha_rival")
+	# torre cheia: as cinco cabem na arena, cada uma com o seu PM
+	var tr1 := Ginasios.torre(j, "fogo_1")
+	var eram: Array = tr1.guardas.duplicate(true)
+	var molde: Dictionary = eram[0]
+	for sp in ["guarabraseiro", "tatubrasa", "noctivento"]:
+		if tr1.guardas.size() < 5:
+			var g: Dictionary = molde.duplicate(true)
+			g.sp = sp
+			g.animo = 25.0 + 30.0 * tr1.guardas.size()
+			tr1.guardas.append(g)
+	m.ginasios_ui.tela._montar()
+	await _foto("ginasio_torre_cheia")
+	_ok(m.ginasios_ui.tela.botoes.has("guarda_4"), "as cinco guardiãs aparecem")
+	var pms: int = _textos(m.ginasios_ui.tela).filter(func(x): return x.begins_with("PM ") and not " de " in x).size()
+	_ok(pms == 5, "cinco PM na arena (%d)" % pms)
+	tr1.guardas = eram
 	var e: EscolhaMisticos = m.ginasios_ui.tela.escolher_time()
 	_ok(e.escolhidos.size() == 6, "o grupo já vem montado com 6")
 	await _foto("ginasio_escolher_time")

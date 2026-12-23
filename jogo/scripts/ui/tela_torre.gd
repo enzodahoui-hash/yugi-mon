@@ -1,7 +1,18 @@
 class_name TelaTorre
 extends Control
-## Uma Torre (ginásio de rua): quem domina, as guardiãs com o PM e o ânimo de agora, a raid que estiver em cima, e os
-## botões de lutar, deixar criatura, dar doce e chamar de volta. Regras em core/ginasios.gd.
+## Dentro de uma Torre (ginásio de rua): as guardiãs de pé na arena, cada uma com o PM e o coração do ânimo em cima, a
+## torre de quem domina no fundo e a raid, se houver. Tocar numa guardiã abre a ficha dela (doce, chamar de volta).
+## Regras em core/ginasios.gd.
+
+## Onde cada guardiã pisa, por quantidade: [x, y do pé, lado da arte], da mais forte para a mais fraca.
+const LUGARES := {
+	1: [[640, 624, 270]],
+	2: [[450, 606, 250], [830, 606, 250]],
+	3: [[640, 632, 250], [360, 594, 235], [920, 594, 235]],
+	4: [[500, 628, 240], [780, 628, 240], [236, 576, 215], [1044, 576, 215]],
+	5: [[640, 636, 240], [416, 612, 230], [864, 612, 230], [196, 560, 205], [1084, 560, 205]],
+}
+
 
 signal mudou
 signal lutar(uids: Array)
@@ -14,6 +25,7 @@ var botoes := {}  # testes
 var _msg := ""
 var _ruim := false
 var _doces_para := -1
+var _escolhida := -1  # guardiã com a ficha aberta (-1 = a sua, se estiver aqui)
 var _ate := 1.0
 var _relogios: Array = []  # [Label, Callable -> String]
 var _raid_aberta := false
@@ -53,23 +65,29 @@ func _montar() -> void:
 	var minha := Ginasios.ordem(jogador)
 	var cor := Ginasios.cor(o)
 	PecasGinasio.fundo(self, cor)
-	PecasGinasio.texto(self, "Torre %s" % Ginasios.info(id).nome, 32, Tema.OURO, Rect2(30, 18, 460, 44), 0, true)
-	var faixa := PecasGinasio.painel(self, Rect2(30, 66, 300, 36), Color("#1d1430").lerp(cor, 0.45), cor, 2, 18)
-	if o != "":
-		PecasGinasio.figura(faixa, "res://arte/itens/tipo_%s.png" % o, Rect2(6, 3, 30, 30), false)
-	PecasGinasio.texto(faixa, Ginasios.nome_ordem(o) + ("  (a sua)" if o == minha and o != "" else ""), 17, Color.WHITE, Rect2(44, 5, 250, 26), 0, true)
+	ArenaGinasio.criar(self, Campanha.elemento_do_mapa(mapa_id), cor if o != "" else Color("#8d86a0"))
 	var f := Raids.na_torre(jogador, mapa_id, id)
 	_raid_aberta = not f.is_empty() and Raids.aberta(f)
-	PecasGinasio.torre(self, jogador, tr, Vector2(230, 668), 2.0, _ordem_vista)
+	var tv := PecasGinasio.torre_viva(self, o, Vector2(640, 412), 1.15)
 	if _ordem_vista != "-" and _ordem_vista != o:
+		tv.de = _ordem_vista
+		tv.virando = true
 		Som.efeito("conquista" if o == minha else "veio_quebra")
 	_ordem_vista = o
-	_guardas(tr, minha)
+	_guardas(tr)
+	var topo := PecasGinasio.painel(self, Rect2(16, 12, 410, 88), Color("#150e26", 0.86), cor, 2)
+	PecasGinasio.texto(topo, "Torre %s" % Ginasios.info(id).nome, 26, Tema.OURO, Rect2(16, 6, 384, 38), 0, true)
+	if o != "":
+		PecasGinasio.figura(topo, "res://arte/itens/tipo_%s.png" % o, Rect2(16, 48, 30, 30), false)
+	PecasGinasio.texto(topo, Ginasios.nome_ordem(o) + ("  (a sua)" if o == minha and o != "" else ""), 17, Color.WHITE, Rect2(54 if o != "" else 16, 50, 230, 26), 0, true)
+	PecasGinasio.texto(topo, "%d de %d guardiãs" % [tr.guardas.size(), int(Ginasios.cfg().vagas)], 15, Tema.TEXTO_SUAVE, Rect2(250, 52, 146, 24), 2)
+	_ficha(tr, minha)
 	if not f.is_empty():
 		_raid(f)
 	_acoes(tr, minha)
 	if _msg != "":
-		PecasGinasio.texto(self, _msg, 17, Color("#ffb0a8") if _ruim else Color("#b8ffb0"), Rect2(470, 676, 640, 28), 1, true)
+		var pm := PecasGinasio.painel(self, Rect2(340, 118, 600, 38), Color("#150e26", 0.9), Color("#ff8a7a") if _ruim else Color("#7de08a"), 2)
+		PecasGinasio.texto(pm, _msg, 17, Color("#ffb0a8") if _ruim else Color("#b8ffb0"), Rect2(8, 6, 584, 26), 1, true)
 	if _doces_para >= 0 and _doces_para < tr.guardas.size():
 		_janela_doces(tr, tr.guardas[_doces_para])
 	for n in get_children():
@@ -85,48 +103,109 @@ func _avisar(t: String, ruim := false) -> void:
 	_montar.call_deferred()
 
 
-func _guardas(tr: Dictionary, minha: String) -> void:
-	PecasGinasio.texto(self, "Guardiãs  %d/%d" % [tr.guardas.size(), int(Ginasios.cfg().vagas)], 20, Tema.TEXTO, Rect2(470, 22, 400, 28), 0, true)
-	for i in int(Ginasios.cfg().vagas):
-		var r := Rect2(470, 56 + i * 90, 780, 82)
-		if i >= tr.guardas.size():
-			var v := PecasGinasio.painel(self, r, Color(1, 1, 1, 0.04), Color(1, 1, 1, 0.14), 1)
-			PecasGinasio.texto(v, "Vaga livre", 16, Color(1, 1, 1, 0.35), Rect2(0, 28, 780, 26), 1)
-			continue
+## As guardiãs na arena. A mais forte fica no meio; quem está mais longe é desenhado antes.
+func _guardas(tr: Dictionary) -> void:
+	var n: int = mini(tr.guardas.size(), 5)
+	if n == 0:
+		var v := PecasGinasio.painel(self, Rect2(440, 520, 400, 44), Color("#150e26", 0.8), Color(1, 1, 1, 0.25), 2)
+		PecasGinasio.texto(v, "Ninguém defende esta torre", 18, Tema.TEXTO, Rect2(0, 8, 400, 28), 1, true)
+		return
+	var ordem: Array = range(n)
+	ordem.sort_custom(func(a, b): return Ginasios.pm_agora(jogador, tr, tr.guardas[a]) > Ginasios.pm_agora(jogador, tr, tr.guardas[b]))
+	var postos: Array = []
+	for k in n:
+		postos.append([LUGARES[n][k], ordem[k]])
+	postos.sort_custom(func(a, b): return a[0][1] < b[0][1])
+	for posto in postos:
+		var i: int = posto[1]
 		var g: Dictionary = tr.guardas[i]
 		var m := Ginasios.mistico_de(jogador, g)
 		if m == null:
 			continue
+		var lado: float = posto[0][2]
 		var eh_minha := String(g.uid) != ""
-		var c := Ginasios.cor(String(tr.ordem))
-		var p := PecasGinasio.painel(self, r, Color("#1d1430").lerp(c, 0.22 if eh_minha else 0.10), Tema.OURO if eh_minha else c, 3 if eh_minha else 1)
-		PecasGinasio.criatura(p, m, Rect2(8, 4, 74, 74))
-		PecasGinasio.texto(p, m.nome_exibido(), 18, Color.WHITE, Rect2(92, 8, 230, 26), 0, true)
-		PecasGinasio.texto(p, "Sua guardiã" if eh_minha else "de %s" % g.mago, 14, Tema.OURO if eh_minha else Tema.TEXTO_SUAVE, Rect2(92, 32, 200, 22))
-		for k in m.elementos.size():
-			PecasGinasio.figura(p, "res://arte/itens/tipo_%s.png" % m.elementos[k], Rect2(92 + k * 26, 54, 22, 22), false)
-		PecasGinasio.texto(p, "Nv %d" % m.nivel, 14, Tema.TEXTO_SUAVE, Rect2(150, 55, 70, 20))
-		var a := Ginasios.animo_agora(tr, g)
-		var pm := Ginasios.pm_agora(jogador, tr, g)
-		var rival := String(tr.ordem) != minha  # o PM de quem você vai enfrentar não aparece antes (pedido do dono)
-		if not rival:
-			PecasGinasio.texto(p, "PM %d" % pm, 22, Color.WHITE, Rect2(330, 8, 130, 30), 0, true)
-		if not rival and pm < m.pm():
-			PecasGinasio.texto(p, "cheia: %d" % m.pm(), 13, Tema.TEXTO_SUAVE, Rect2(462, 16, 110, 20))
-		PecasGinasio.barra(p, Rect2(330, 44 - (14 if rival else 0), 210, 14), a / 100.0, PecasGinasio.cor_animo(a))
-		PecasGinasio.texto(p, "Ânimo %d%%" % roundi(a), 13, Tema.TEXTO_SUAVE, Rect2(330, 59 - (14 if rival else 0), 210, 20))
-		if String(tr.ordem) == minha:
-			var b := PecasGinasio.botao(p, "Doce", Rect2(556, 8, 100, 40), func():
-				_doces_para = i
-				_montar.call_deferred(), false, 16)
-			botoes["doce_%d" % i] = b
-		if eh_minha:
-			botoes["voltar"] = PecasGinasio.botao(p, "Chamar", Rect2(664, 8, 106, 40), func():
-				Ginasios.recolher(jogador, id)
-				mudou.emit()
-				_avisar("%s voltou para casa." % m.nome_exibido()), false, 16)
-			var l := PecasGinasio.texto(p, _falta(g), 13, Color("#ffe27a"), Rect2(556, 54, 218, 22))
-			_relogios.append([l, _falta.bind(g)])
+		var b := Button.new()
+		b.flat = true
+		b.focus_mode = Control.FOCUS_NONE
+		for s in ["normal", "hover", "pressed", "focus"]:
+			b.add_theme_stylebox_override(s, StyleBoxEmpty.new())
+		b.position = Vector2(posto[0][0] - lado / 2.0, posto[0][1] - lado * 0.94)
+		b.size = Vector2(lado, lado)
+		b.pressed.connect(func():
+			_escolhida = i
+			Som.efeito("ui_clique")
+			_montar.call_deferred())
+		add_child(b)
+		botoes["guarda_%d" % i] = b
+		if _aberta(tr) == i:
+			var anel := Control.new()
+			anel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			anel.draw.connect(func():
+				anel.draw_set_transform(Vector2(lado / 2.0, lado * 0.92), 0.0, Vector2(1.0, 0.3))
+				anel.draw_arc(Vector2.ZERO, lado * 0.42, 0, TAU, 48, Tema.OURO, 6.0))
+			b.add_child(anel)
+		PecasGinasio.criatura(b, m, Rect2(0, 0, lado, lado), true)
+		var topo := PecasGinasio.topo(m, lado)
+		var animo := Ginasios.animo_agora(tr, g) / 100.0
+		var cr := Control.new()
+		cr.position = Vector2(lado / 2.0, topo - 26)
+		cr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cr.draw.connect(func(): PecasGinasio.coracao(cr, Vector2.ZERO, 17.0, animo))
+		b.add_child(cr)
+		PecasGinasio.painel(b, Rect2(lado / 2.0 - 66, topo - 83, 132, 34), Color("#150e26", 0.72), Color(1, 1, 1, 0.0), 0, 17).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var l := PecasGinasio.texto(b, "PM %d" % Ginasios.pm_agora(jogador, tr, g), 25, Tema.OURO if eh_minha else Color.WHITE, Rect2(lado / 2.0 - 100, topo - 84, 200, 34), 1)
+		l.add_theme_constant_override("outline_size", 8)
+		l.add_theme_color_override("font_outline_color", Color(0.08, 0.04, 0.14, 0.9))
+
+
+func _aberta(tr: Dictionary) -> int:
+	if _escolhida >= 0 and _escolhida < tr.guardas.size():
+		return _escolhida
+	for i in tr.guardas.size():
+		if String(tr.guardas[i].uid) != "":
+			return i
+	return -1
+
+
+## Ficha da guardiã tocada: de quem é, tipos, nível, ânimo e, se for da sua Ordem, os botões.
+func _ficha(tr: Dictionary, minha: String) -> void:
+	var i := _aberta(tr)
+	if i < 0:
+		if not tr.guardas.is_empty():
+			var d := PecasGinasio.painel(self, Rect2(16, 108, 300, 32), Color("#150e26", 0.72), Color(1, 1, 1, 0.16), 1)
+			PecasGinasio.texto(d, "Toque numa guardiã para ver a ficha", 15, Tema.TEXTO_SUAVE, Rect2(0, 5, 300, 22), 1)
+		return
+	var g: Dictionary = tr.guardas[i]
+	var m := Ginasios.mistico_de(jogador, g)
+	if m == null:
+		return
+	var eh_minha := String(g.uid) != ""
+	var aliada := String(tr.ordem) == minha
+	var p := PecasGinasio.painel(self, Rect2(16, 108, 310, 150 if aliada else 104), Color("#150e26", 0.9), Tema.OURO if eh_minha else Ginasios.cor(String(tr.ordem)), 2)
+	PecasGinasio.texto(p, m.nome_exibido(), 18, Color.WHITE, Rect2(14, 6, 200, 26), 0, true)
+	PecasGinasio.texto(p, "Nv %d" % m.nivel, 15, Tema.TEXTO_SUAVE, Rect2(226, 9, 70, 22), 2)
+	PecasGinasio.texto(p, "Sua guardiã" if eh_minha else "de %s" % g.mago, 14, Tema.OURO if eh_minha else Tema.TEXTO_SUAVE, Rect2(14, 32, 180, 22))
+	for k in m.elementos.size():
+		PecasGinasio.figura(p, "res://arte/itens/tipo_%s.png" % m.elementos[k], Rect2(272 - k * 26, 33, 22, 22), false)
+	var a := Ginasios.animo_agora(tr, g)
+	PecasGinasio.barra(p, Rect2(14, 60, 282, 14), a / 100.0, PecasGinasio.cor_animo(a))
+	PecasGinasio.texto(p, "Ânimo %d%%" % roundi(a), 13, Tema.TEXTO_SUAVE, Rect2(14, 76, 90, 20))
+	var pm := Ginasios.pm_agora(jogador, tr, g)
+	if eh_minha:
+		var l := PecasGinasio.texto(p, _falta(g), 13, Color("#ffe27a"), Rect2(104, 76, 192, 20), 2)
+		_relogios.append([l, _falta.bind(g)])
+	elif pm < m.pm():
+		PecasGinasio.texto(p, "PM %d de %d" % [pm, m.pm()], 13, Tema.TEXTO_SUAVE, Rect2(124, 76, 172, 20), 2)
+	if aliada:
+		botoes["doce_%d" % i] = PecasGinasio.botao(p, "Dar doce", Rect2(14, 102, 136, 40), func():
+			_doces_para = i
+			_montar.call_deferred(), false, 16)
+	if eh_minha:
+		botoes["voltar"] = PecasGinasio.botao(p, "Chamar", Rect2(160, 102, 136, 40), func():
+			Ginasios.recolher(jogador, id)
+			mudou.emit()
+			_escolhida = -1
+			_avisar("%s voltou para casa." % m.nome_exibido()), false, 16)
 
 
 func _falta(g: Dictionary) -> String:
@@ -137,36 +216,37 @@ func _falta(g: Dictionary) -> String:
 func _raid(f: Dictionary) -> void:
 	var est := int(f.estrelas)
 	var aberta := Raids.aberta(f)
-	var p := PecasGinasio.painel(self, Rect2(470, 512, 780, 82), Color("#3a1030") if aberta else Color("#2a1548"), Color("#ff8a4a") if aberta else Color("#ff6fae"), 3)
+	var p := PecasGinasio.painel(self, Rect2(834, 12, 430, 88), Color("#3a1030", 0.92) if aberta else Color("#2a1548", 0.92), Color("#ff8a4a") if aberta else Color("#ff6fae"), 3)
 	if aberta:
 		var m := Mistico.criar(String(f.chefe), 30, RandomNumberGenerator.new())
-		PecasGinasio.criatura(p, m, Rect2(8, 4, 74, 74))
+		PecasGinasio.criatura(p, m, Rect2(8, 7, 74, 74))
 	else:
-		PecasGinasio.figura(p, "res://arte/mapa/casulo_%d_hd.png" % GinasiosUI.casulo_de(est), Rect2(8, 4, 74, 74))
-	PecasGinasio.texto(p, "Raid %s" % "★".repeat(est), 20, Tema.OURO, Rect2(92, 8, 300, 28), 0, true)
-	PecasGinasio.texto(p, "%s gigante" % Dados.especies[f.chefe].nome if aberta else "O chefe ainda está no casulo", 16, Color.WHITE, Rect2(92, 34, 330, 24))
+		PecasGinasio.figura(p, "res://arte/mapa/casulo_%d_hd.png" % GinasiosUI.casulo_de(est), Rect2(8, 7, 74, 74))
+	PecasGinasio.texto(p, "Raid %s" % "★".repeat(est), 20, Tema.OURO, Rect2(92, 8, 200, 28), 0, true)
+	PecasGinasio.texto(p, "%s gigante" % Dados.especies[f.chefe].nome if aberta else "O chefe ainda está no casulo", 16, Color.WHITE, Rect2(92, 35, 330 if not aberta else 200, 24))
 	var t := func() -> String:
 		return "Vai embora em %s" % PecasGinasio.relogio(maxi(0, int(f.expira) - Raids.agora())) if aberta else "Abre em %s" % PecasGinasio.relogio(maxi(0, int(f.abre) - Raids.agora()))
-	_relogios.append([PecasGinasio.texto(p, t.call(), 15, Color("#ffc08a") if aberta else Color("#ffb0d4"), Rect2(92, 56, 330, 22)), t])
+	_relogios.append([PecasGinasio.texto(p, t.call(), 15, Color("#ffc08a") if aberta else Color("#ffb0d4"), Rect2(92, 58, 220, 22)), t])
 	if aberta:
-		botoes["raid"] = PecasGinasio.botao(p, "Enfrentar o chefe", Rect2(540, 16, 226, 50), func(): enfrentar_raid.emit(f), true, 18)
+		botoes["raid"] = PecasGinasio.botao(p, "Enfrentar", Rect2(298, 19, 120, 50), func(): enfrentar_raid.emit(f), true, 18)
 
 
 func _acoes(tr: Dictionary, minha: String) -> void:
-	var y := 606.0
+	var r := Rect2(470, 652, 340, 58)
+	var dica := ""
 	if not Ginasios.liberado(jogador):
-		PecasGinasio.texto(self, "Os ginásios abrem no nível de mago %d. Você está no %d." % [int(Ginasios.cfg().nivel_min), jogador.nivel], 18, Tema.TEXTO, Rect2(470, y + 14, 780, 30), 1)
-		return
-	if String(tr.ordem) != "" and String(tr.ordem) != minha:
-		botoes["lutar"] = PecasGinasio.botao(self, "Lutar contra as guardiãs", Rect2(470, y, 340, 60), escolher_time, true, 20)
-		PecasGinasio.texto(self, "Cada derrota tira %d de ânimo; sem ânimo, a torre cai. Vencendo, uma delas pode vir com você." % int(Ginasios.cfg().animo.por_derrota), 15, Tema.TEXTO_SUAVE, Rect2(826, y + 2, 424, 60))
-		return
-	var porque := Ginasios.motivo_torre(jogador, id)
-	if porque == "":
-		botoes["deixar"] = PecasGinasio.botao(self, "Deixar uma criatura", Rect2(470, y, 340, 60), escolher_guarda, true, 20)
-		PecasGinasio.texto(self, "Ela fica aqui defendendo. Com %d horas de guarda sai a recompensa do dia: %d Lumes e doces." % [int(Ginasios.cfg().lumes.horas), int(Ginasios.cfg().lumes.diaria)], 15, Tema.TEXTO_SUAVE, Rect2(826, y + 2, 424, 60))
+		dica = "Os ginásios abrem no nível de mago %d. Você está no %d." % [int(Ginasios.cfg().nivel_min), jogador.nivel]
+	elif String(tr.ordem) != "" and String(tr.ordem) != minha:
+		botoes["lutar"] = PecasGinasio.botao(self, "Lutar contra as guardiãs", r, escolher_time, true, 20)
+		dica = "Cada derrota tira %d de ânimo; sem ânimo, a torre cai. Vencendo, uma delas pode vir com você." % int(Ginasios.cfg().animo.por_derrota)
 	else:
-		PecasGinasio.texto(self, porque, 18, Tema.TEXTO, Rect2(470, y + 14, 780, 30), 1)
+		dica = Ginasios.motivo_torre(jogador, id)
+		if dica == "":
+			botoes["deixar"] = PecasGinasio.botao(self, "Deixar uma criatura", r, escolher_guarda, true, 20)
+			dica = "Com %d horas de guarda sai a recompensa do dia: %d Lumes e doces." % [int(Ginasios.cfg().lumes.horas), int(Ginasios.cfg().lumes.diaria)]
+	var so_texto := not (botoes.has("lutar") or botoes.has("deixar"))
+	var p := PecasGinasio.painel(self, Rect2(340, 660, 600, 42) if so_texto else Rect2(16, 652, 440, 58), Color("#150e26", 0.8), Color(1, 1, 1, 0.16), 1)
+	PecasGinasio.texto(p, dica, 17 if so_texto else 15, Tema.TEXTO, Rect2(12, 8 if so_texto else 6, p.size.x - 24, 26 if so_texto else 48), 1 if so_texto else 0)
 
 
 func _janela_doces(tr: Dictionary, g: Dictionary) -> void:

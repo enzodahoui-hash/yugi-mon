@@ -7,10 +7,11 @@ extends Control
 signal terminou(b: BatalhaGinasio)
 signal fechou
 
-const MEU := Vector2(330, 520)   # onde ficam os pés
-const DELA := Vector2(900, 372)
-const LADO_MEU := 330.0
-const LADO_DELA := 270.0
+## A minha criatura fica grande, bem na frente; a guardiã, do outro lado da arena.
+const MEU := Vector2(280, 690)   # onde ficam os pés
+const DELA := Vector2(850, 500)
+const LADO_MEU := 500.0
+const LADO_DELA := 340.0
 
 var time: Array = []     # Mistico
 var guardas: Array = []  # [{m, fator, guarda}]
@@ -22,6 +23,7 @@ var semente := -1
 var pausada := false  # prints e testes
 
 var b: BatalhaGinasio
+var _arena: ArenaGinasio
 var _arte: ArteCriatura
 var _arte_ini: ArteCriatura
 var _fx: Control
@@ -54,15 +56,7 @@ func _ready() -> void:
 		if ResourceLoader.exists(ic):
 			_tipos[el] = load(ic)
 	Som.entrar(self, "batalha_ginasio")
-	var arq := "res://arte/batalha/%s.png" % reino
-	var bg := TextureRect.new()
-	bg.texture = load(arq if ResourceLoader.exists(arq) else "res://arte/batalha/inicial.png")
-	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	bg.position = Vector2(-16, -10)
-	bg.size = size + Vector2(32, 20)
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(bg)
+	_arena = ArenaGinasio.criar(self, reino, Ginasios.cor(ordem_rival))
 	var chao := Control.new()
 	chao.size = size
 	chao.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -110,7 +104,7 @@ func _por(a: ArteCriatura, m: Mistico) -> void:
 
 func _montar_botoes() -> void:
 	_btn_carga = Button.new()
-	_btn_carga.position = Vector2(1066, 500)
+	_btn_carga.position = Vector2(552, 536)
 	_btn_carga.size = Vector2(176, 176)
 	_btn_carga.focus_mode = Control.FOCUS_NONE
 	_btn_carga.flat = true
@@ -120,23 +114,23 @@ func _montar_botoes() -> void:
 	_btn_carga.button_down.connect(func(): carregar())
 	add_child(_btn_carga)
 	for s in [-1, 1]:
-		var e := PecasGinasio.botao(self, "◀" if s < 0 else "▶", Rect2(24 if s < 0 else 130, 560, 98, 98), func(): pass, false, 34)
+		var e := PecasGinasio.botao(self, "◀" if s < 0 else "▶", Rect2(456 if s < 0 else 740, 612, 84, 84), func(): pass, false, 34)
 		e.tooltip_text = "Esquivar (deslize na arena ou use as setas)"
 		e.button_down.connect(esquivar.bind(s))
-	PecasGinasio.botao(self, "Sair", Rect2(1150, 14, 114, 42), pedir_saida, false, 16)
-	_btn_auto = PecasGinasio.botao(self, "", Rect2(960, 14, 180, 42), func():
+	PecasGinasio.botao(self, "Sair", Rect2(16, 84, 96, 40), pedir_saida, false, 16)
+	_btn_auto = PecasGinasio.botao(self, "", Rect2(1090, 84, 174, 40), func():
 		_auto = not _auto
 		_rotulo_auto(), false, 15)
 	_btn_auto.tooltip_text = "Os golpes rápidos saem sozinhos; esquivar e carregar continuam com você"
 	_rotulo_auto()
 	for i in time.size():
 		var t := Button.new()
-		t.position = Vector2(262 + i * 128, 606)
-		t.size = Vector2(120, 100)
+		t.position = Vector2(1172, 136 + i * 84)
+		t.size = Vector2(92, 78)
 		t.focus_mode = Control.FOCUS_NONE
 		t.pressed.connect(trocar.bind(i))
 		add_child(t)
-		PecasGinasio.criatura(t, time[i], Rect2(24, 2, 72, 72))
+		PecasGinasio.criatura(t, time[i], Rect2(18, 0, 58, 58))
 		_tiras.append(t)
 	_atualizar_tiras()
 
@@ -281,6 +275,8 @@ func _mostrar(ev: Dictionary) -> void:
 				EfeitosBatalha.impacto(_fx, alvo, el, 1.8, _centro(de))
 				Som.golpe(el)
 				_tremor = 9.0
+				_arena.vibrar(0.8)
+				_usou((b.eu() if not meu else b.ini()).m, ev.golpe)
 			else:
 				_risco(_centro(de), alvo, Tema.cor_elemento(el), 1.0)
 				EfeitosBatalha.clarao(_fx, alvo + Vector2(randf_range(-24, 24), randf_range(-30, 30)), Tema.cor_elemento(el).lightened(0.3), 46.0, 0.18)
@@ -303,7 +299,7 @@ func _mostrar(ev: Dictionary) -> void:
 				Som.efeito("suspense", -6.0)
 		"carregando":
 			EfeitosBatalha.aura(_fx, MEU, _centro(_arte), String(ev.golpe.elemento), float(b._c.carregado_s))
-			_numero(_centro(_arte) + Vector2(0, -120), String(ev.golpe.nome) + "!", Tema.OURO, 26)
+			_numero(_centro(_arte) + Vector2(0, -150), String(ev.golpe.nome) + "!", Tema.OURO, 26)
 			Som.voz_de(b.eu().m)
 		"esquiva":
 			var tw := _arte.create_tween()
@@ -321,6 +317,7 @@ func _mostrar(ev: Dictionary) -> void:
 		"caiu":
 			var a := _arte if ev.quem == "eu" else _arte_ini
 			Som.efeito("desmaio")
+			_arena.vibrar(1.6)
 			_numero(_centro(a) + Vector2(0, -60), "Caiu!", Color("#ff8a7a") if ev.quem == "eu" else Color("#9dff9a"), 34)
 			AnimAcao.desmaiar(a)
 		"proxima":
@@ -337,6 +334,7 @@ func _mostrar(ev: Dictionary) -> void:
 			_segurando = false
 			if ev.venceu:
 				AnimAcao.vitoria(_arte)
+				_arena.vibrar(4.0)
 			Som.jingle("vitoria" if ev.venceu else "derrota")
 			await get_tree().create_timer(1.1).timeout
 			if is_inside_tree():
@@ -400,86 +398,128 @@ func _aviso(txt: String, cor: Color, tam: int) -> void:
 	tw.tween_callback(n.queue_free)
 
 
+## "Fulano usou tal golpe", do lado de quem olha, por um instante.
+func _usou(m: Mistico, golpe: Dictionary) -> void:
+	var p := PecasGinasio.painel(_fx, Rect2(836, 556, 324, 36), Color("#150e26", 0.88), Tema.cor_elemento(String(golpe.elemento)), 2, 10)
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	PecasGinasio.texto(p, "%s usou %s!" % [m.nome_exibido(), golpe.nome], 15, Color.WHITE, Rect2(6, 6, 312, 24), 1, true)
+	var tw := p.create_tween()
+	tw.tween_interval(1.5)
+	tw.tween_property(p, "modulate:a", 0.0, 0.3)
+	tw.tween_callback(p.queue_free)
+
+
 # ================================================================ desenho
 
+## Um aro na cor de cada lado, no piso.
 func _desenhar_chao(c: Control) -> void:
-	c.draw_rect(Rect2(0, 0, 1280, 720), Color(0.05, 0.02, 0.1, 0.12))
-	for i in 5:
-		c.draw_rect(Rect2(0, 560 + i * 34, 1280, 170 - i * 34), Color(0.04, 0.02, 0.08, 0.16))
-	for par in [[MEU, 150.0, minha_ordem], [DELA, 122.0, ordem_rival]]:  # um disco de pedra na cor de cada lado
+	for par in [[MEU - Vector2(0, LADO_MEU * 0.08), 190.0, minha_ordem], [DELA - Vector2(0, LADO_DELA * 0.08), 140.0, ordem_rival]]:
 		var cor: Color = Ginasios.cor(String(par[2]))
 		var raio: float = par[1]
-		c.draw_set_transform(par[0] - Vector2(0, 8), 0.0, Vector2(1.0, 0.32))
-		c.draw_circle(Vector2(0, 16), raio + 10, Color(0.08, 0.05, 0.14, 0.55))
-		c.draw_circle(Vector2.ZERO, raio + 8, Color("#3c3350", 0.92))
-		c.draw_circle(Vector2.ZERO, raio, Color("#5c5174", 0.95))
-		c.draw_arc(Vector2.ZERO, raio - 12, 0, TAU, 64, Color(cor, 0.95), 8.0)
-		c.draw_arc(Vector2.ZERO, raio - 34, 0, TAU, 64, Color(cor, 0.45), 4.0)
+		c.draw_set_transform(par[0], 0.0, Vector2(1.0, 0.3))
+		c.draw_circle(Vector2.ZERO, raio, Color(0.06, 0.03, 0.12, 0.35))
+		c.draw_arc(Vector2.ZERO, raio, 0, TAU, 64, Color(0.06, 0.03, 0.12, 0.8), 13.0)
+		c.draw_arc(Vector2.ZERO, raio, 0, TAU, 64, cor.lightened(0.2), 7.0)
 		c.draw_set_transform(Vector2.ZERO)
 
 
-func _placa(p: Vector2, l: BatalhaGinasio.Lutador, vis: float, cor: Color, rival: bool) -> void:
+## Nome, PM e tipos no canto. A vida fica em cima de cada criatura.
+func _placa(p: Vector2, l: BatalhaGinasio.Lutador, cor: Color, rival: bool) -> void:
 	var f := get_theme_default_font()
-	_hud.draw_style_box(Tema.caixa(Color("#150e26", 0.88), 14, cor, 2, 0), Rect2(p, Vector2(400, 84)))
-	_hud.draw_string(f, p + Vector2(16, 28), l.m.nome_exibido(), HORIZONTAL_ALIGNMENT_LEFT, 236, 20, Color.WHITE)
+	_hud.draw_style_box(Tema.caixa(Color("#150e26", 0.88), 14, cor, 2, 0), Rect2(p, Vector2(360, 64)))
+	var al := HORIZONTAL_ALIGNMENT_RIGHT if rival else HORIZONTAL_ALIGNMENT_LEFT
 	var pm := roundi(l.m.pm() * (Ginasios.fator(100.0) if not rival else float(guardas[b.ini_atual].fator)))
-	_hud.draw_string(f, p + Vector2(250, 28), "PM %d" % pm, HORIZONTAL_ALIGNMENT_RIGHT, 134, 18, Tema.OURO)
-	var r := Rect2(p + Vector2(16, 40), Vector2(368, 18))
-	var frac := l.hp / l.hp_max
-	_hud.draw_rect(r, Color(0, 0, 0, 0.6))
-	_hud.draw_rect(Rect2(r.position, Vector2(r.size.x * vis, r.size.y)), Color("#fff2b0"))
-	_hud.draw_rect(Rect2(r.position, Vector2(r.size.x * minf(vis, frac), r.size.y)), Color("#4fd06a") if frac > 0.5 else (Color("#f2c14e") if frac > 0.2 else Color("#f0604a")))
-	_hud.draw_rect(Rect2(r.position, Vector2(r.size.x * minf(vis, frac), 6)), Color(1, 1, 1, 0.25))
-	_hud.draw_rect(r, Color(1, 1, 1, 0.5), false, 1.5)
-	_hud.draw_string(f, p + Vector2(16, 76), "%d / %d" % [ceili(l.hp), ceili(l.hp_max)], HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Tema.TEXTO_SUAVE)
+	_hud.draw_string(f, p + Vector2(16, 25), l.m.nome_exibido(), al, 328, 18, Color.WHITE)
+	_hud.draw_string(f, p + Vector2(16, 54), "PM %d" % pm, al, 328, 26, Tema.OURO)
 	for k in l.m.elementos.size():
 		var tex: Texture2D = _tipos.get(l.m.elementos[k])
 		if tex:
-			_hud.draw_texture_rect(tex, Rect2(p + Vector2(362 - k * 26, 60), Vector2(22, 22)), false)
+			_hud.draw_texture_rect(tex, Rect2(p + Vector2(18 + k * 34 if rival else 314 - k * 34, 18), Vector2(28, 28)), false)
+
+
+## A barra de vida em cima da cabeça.
+func _vida(a: ArteCriatura, l: BatalhaGinasio.Lutador, vis: float, larg: float) -> void:
+	if l.caiu():
+		return
+	var f := get_theme_default_font()
+	var y := maxf(a.position.y + PecasGinasio.topo(l.m, a.size.y) - 30.0, 150.0)
+	var r := Rect2(a.position.x + a.size.x / 2.0 - larg / 2.0, y, larg, 18)
+	var frac := l.hp / l.hp_max
+	_hud.draw_rect(r.grow(4), Color(0.08, 0.04, 0.14, 0.9))
+	_hud.draw_rect(r.grow(2), Color.WHITE)
+	_hud.draw_rect(r, Color("#2a2138"))
+	_hud.draw_rect(Rect2(r.position, Vector2(larg * vis, 18)), Color("#fff2b0"))
+	_hud.draw_rect(Rect2(r.position, Vector2(larg * minf(vis, frac), 18)), Color("#35c65a") if frac > 0.5 else (Color("#f2b53a") if frac > 0.2 else Color("#f0504a")))
+	_hud.draw_rect(Rect2(r.position, Vector2(larg * minf(vis, frac), 6)), Color(1, 1, 1, 0.28))
+	var txt := "%d / %d" % [ceili(l.hp), ceili(l.hp_max)]
+	_hud.draw_string_outline(f, r.position + Vector2(0, 14), txt, HORIZONTAL_ALIGNMENT_CENTER, larg, 13, 5, Color(0, 0, 0, 0.85))
+	_hud.draw_string(f, r.position + Vector2(0, 14), txt, HORIZONTAL_ALIGNMENT_CENTER, larg, 13, Color.WHITE)
+
+
+## Relógio redondo: a fatia mostra quanto tempo resta.
+func _relogio(c: Vector2, raio: float) -> void:
+	var f := get_theme_default_font()
+	var pouco := b.restante < 30.0
+	var fr := clampf(b.restante / float(b._c.tempo_max), 0.0, 1.0)
+	_hud.draw_circle(c, raio + 5, Color(0.08, 0.04, 0.14, 0.9))
+	_hud.draw_circle(c, raio + 2, Color("#ff8a4a") if pouco else Color.WHITE)
+	_hud.draw_circle(c, raio - 1, Color("#3b3154"))
+	if fr > 0.01:
+		var pts := PackedVector2Array([c])
+		for i in 49:
+			var a := -PI / 2.0 - TAU * fr * i / 48.0
+			pts.append(c + Vector2(cos(a), sin(a)) * (raio - 1))
+		if fr > 0.995:
+			_hud.draw_circle(c, raio - 1, Color("#7d5fe0"))
+		else:
+			_hud.draw_colored_polygon(pts, Color("#d8482f") if pouco else Color("#7d5fe0"))
+	var txt := str(ceili(b.restante))
+	_hud.draw_string_outline(f, c + Vector2(-60, 12), txt, HORIZONTAL_ALIGNMENT_CENTER, 120, 34, 8, Color(0.08, 0.04, 0.14, 0.9))
+	_hud.draw_string(f, c + Vector2(-60, 12), txt, HORIZONTAL_ALIGNMENT_CENTER, 120, 34, Color.WHITE)
 
 
 func _desenhar_hud() -> void:
 	var f := get_theme_default_font()
-	_placa(Vector2(24, 72), b.eu(), _vis_hp, Ginasios.cor(minha_ordem), false)
-	_placa(Vector2(856, 72), b.ini(), _vis_ini, Ginasios.cor(ordem_rival), true)
-	# topo: torre, relógio e quantas guardiãs faltam
-	_hud.draw_string_outline(f, Vector2(24, 44), "Torre %s" % nome_torre, HORIZONTAL_ALIGNMENT_LEFT, 380, 22, 6, Color(0, 0, 0, 0.8))
-	_hud.draw_string(f, Vector2(24, 44), "Torre %s" % nome_torre, HORIZONTAL_ALIGNMENT_LEFT, 380, 22, Tema.OURO)
-	var rel := PecasGinasio.relogio(ceili(b.restante))
-	_hud.draw_style_box(Tema.caixa(Color("#150e26", 0.88), 20, Color("#ff8a4a") if b.restante < 30.0 else Color("#57447c"), 2, 0), Rect2(580, 14, 120, 42))
-	_hud.draw_string(f, Vector2(580, 43), rel, HORIZONTAL_ALIGNMENT_CENTER, 120, 24, Color("#ffb08a") if b.restante < 30.0 else Color.WHITE)
-	for i in b.guardas.size():
-		var p := Vector2(640 - (b.guardas.size() - 1) * 16 + i * 32, 82)
+	_placa(Vector2(16, 12), b.eu(), Ginasios.cor(minha_ordem), false)
+	_placa(Vector2(904, 12), b.ini(), Ginasios.cor(ordem_rival), true)
+	_vida(_arte_ini, b.ini(), _vis_ini, 220.0)
+	_vida(_arte, b.eu(), _vis_hp, 250.0)
+	_relogio(Vector2(640, 56), 42.0)
+	_hud.draw_string_outline(f, Vector2(440, 146), "Torre %s" % nome_torre, HORIZONTAL_ALIGNMENT_CENTER, 400, 16, 6, Color(0, 0, 0, 0.85))
+	_hud.draw_string(f, Vector2(440, 146), "Torre %s" % nome_torre, HORIZONTAL_ALIGNMENT_CENTER, 400, 16, Tema.OURO)
+	for i in b.guardas.size():  # quantas guardiãs faltam
+		var p := Vector2(640 - (b.guardas.size() - 1) * 14 + i * 28, 117)
 		var viva := not b.guardas[i].caiu()
-		var pts := PackedVector2Array([p + Vector2(0, -12), p + Vector2(10, 0), p + Vector2(0, 12), p + Vector2(-10, 0)])
+		var pts := PackedVector2Array([p + Vector2(0, -11), p + Vector2(9, 0), p + Vector2(0, 11), p + Vector2(-9, 0)])
 		_hud.draw_colored_polygon(pts, Ginasios.cor(ordem_rival) if viva else Color(0.2, 0.18, 0.26, 0.9))
 		pts.append(pts[0])
 		_hud.draw_polyline(pts, Color.WHITE if i == b.ini_atual else Color(0, 0, 0, 0.8), 2.5)
 	# vida das outras criaturas, nas tiras de baixo
 	for i in _tiras.size():
 		var l: BatalhaGinasio.Lutador = b.time[i]
-		var r := Rect2(_tiras[i].position + Vector2(12, 78), Vector2(96, 9))
+		var r := Rect2(_tiras[i].position + Vector2(10, 59), Vector2(72, 8))
 		_hud.draw_rect(r, Color(0, 0, 0, 0.65))
-		_hud.draw_rect(Rect2(r.position, Vector2(96.0 * l.hp / l.hp_max, 9)), Color("#4fd06a") if l.hp > l.hp_max * 0.4 else Color("#f0604a"))
-		_hud.draw_rect(Rect2(r.position + Vector2(0, 10), Vector2(96.0 * l.energia / 100.0, 4)), Color("#6ac8ff"))
-		_hud.draw_string_outline(f, _tiras[i].position + Vector2(8, 20), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 4, Color(0, 0, 0, 0.8))
-		_hud.draw_string(f, _tiras[i].position + Vector2(8, 20), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Tema.TEXTO_SUAVE)
+		_hud.draw_rect(Rect2(r.position, Vector2(72.0 * l.hp / l.hp_max, 8)), Color("#4fd06a") if l.hp > l.hp_max * 0.4 else Color("#f0604a"))
+		_hud.draw_rect(Rect2(r.position + Vector2(0, 9), Vector2(72.0 * l.energia / 100.0, 4)), Color("#6ac8ff"))
+		_hud.draw_string_outline(f, _tiras[i].position + Vector2(7, 18), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 4, Color(0, 0, 0, 0.8))
+		_hud.draw_string(f, _tiras[i].position + Vector2(7, 18), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Tema.TEXTO_SUAVE)
 	# anel do desvio: fecha em cima da minha criatura na hora do golpe
 	if b.ini_aviso > 0.0:
 		var c := _centro(_arte)
 		var fr := b.ini_aviso / b.ini_aviso_total
 		var ja := b.ini_aviso <= float(b._c.esquiva_s) * 0.85
 		var cor := Color("#7dffa0") if ja else Color("#ff9a5a")
-		_hud.draw_arc(c, 96.0, 0, TAU, 64, Color(1, 1, 1, 0.55), 3.0)
-		_hud.draw_arc(c, 96.0 + 150.0 * fr, 0, TAU, 64, cor, 9.0 if b.ini_forte else 5.0)
+		_hud.draw_arc(c, 130.0, 0, TAU, 64, Color(1, 1, 1, 0.55), 3.0)
+		_hud.draw_arc(c, 130.0 + 170.0 * fr, 0, TAU, 64, cor, 9.0 if b.ini_forte else 5.0)
 		var txt := "Desvie agora!" if ja else "Prepare-se"
 		if b.ini_forte or ja:
-			_hud.draw_string_outline(f, c + Vector2(-120, -150), txt, HORIZONTAL_ALIGNMENT_CENTER, 240, 24, 7, Color(0, 0, 0, 0.9))
-			_hud.draw_string(f, c + Vector2(-120, -150), txt, HORIZONTAL_ALIGNMENT_CENTER, 240, 24, cor)
+			_hud.draw_string_outline(f, c + Vector2(-120, -194), txt, HORIZONTAL_ALIGNMENT_CENTER, 240, 24, 7, Color(0, 0, 0, 0.9))
+			_hud.draw_string(f, c + Vector2(-120, -194), txt, HORIZONTAL_ALIGNMENT_CENTER, 240, 24, cor)
 	if _t < 6.0:
-		var dica := "Toque na arena para atacar (segure para repetir)  ·  deslize para esquivar"
-		_hud.draw_string_outline(f, Vector2(240, 590), dica, HORIZONTAL_ALIGNMENT_CENTER, 800, 17, 6, Color(0, 0, 0, 0.85))
-		_hud.draw_string(f, Vector2(240, 590), dica, HORIZONTAL_ALIGNMENT_CENTER, 800, 17, Color(1, 1, 1, clampf(6.0 - _t, 0.0, 1.0)))
+		_hud.draw_style_box(Tema.caixa(Color("#150e26", 0.8 * clampf(6.0 - _t, 0.0, 1.0)), 10, Color(0, 0, 0, 0), 0, 0), Rect2(836, 632, 324, 64))
+		var linhas := ["Toque para atacar (segure para repetir)", "Deslize para o lado para esquivar"]
+		for i in 2:
+			_hud.draw_string(f, Vector2(836, 658 + i * 25), linhas[i], HORIZONTAL_ALIGNMENT_CENTER, 324, 15, Color(1, 1, 1, clampf(6.0 - _t, 0.0, 1.0)))
 
 
 ## O botão do golpe carregado enche de baixo para cima na cor do golpe.
