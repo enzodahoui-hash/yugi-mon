@@ -124,6 +124,10 @@ static func texto_efeito(id: String) -> String:
 
 # ================================================================ Essência Mística
 
+## Parte da Essência que a captura dá agora (a Vigília baixa isto enquanto é ela que captura).
+static var parte_captura := 1.0
+
+
 ## Essência por uma captura (já com primeira, cintilante, estágio e talentos). Também dá a primeira do dia.
 static func essencia_captura(j: Jogador, m: Mistico, primeira: bool) -> int:
 	var e: Dictionary = cfg().essencia
@@ -139,7 +143,55 @@ static func essencia_captura(j: Jogador, m: Mistico, primeira: bool) -> int:
 	if String(j.diario.get("essencia_dia", "")) != hoje:
 		j.diario["essencia_dia"] = hoje
 		v += float(e.primeira_do_dia)
-	return roundi(v * mult_essencia(j))
+	return maxi(1, roundi(v * mult_essencia(j) * parte_captura))
+
+
+## Essência por luta vencida. tipo: "selvagem", "duelo" ou "guardia" (cada guardiã de torre); nivel = o do rival.
+static func essencia_vitoria(j: Jogador, tipo: String, nivel: int) -> int:
+	var v: Array = cfg().essencia.vitoria[tipo]
+	return roundi((int(v[0]) + nivel / int(v[1])) * mult_essencia(j))
+
+
+## Dá a Essência de uma batalha vencida pelo time (selvagem, duelo, raid ou a final) e devolve quanto foi.
+static func premiar_batalha(j: Jogador, b: Batalha, tipo: String) -> int:
+	var e: Dictionary = cfg().essencia
+	var q := 0
+	match tipo:
+		"raid":
+			q = roundi(int(e.raid_por_estrela) * (b as BatalhaRaid).estrelas * mult_essencia(j)) if b is BatalhaRaid else 0
+		"final":
+			q = roundi(int(e.final_revanche if bool(j.mundo.get("ozne_vencido", false)) else e.final) * mult_essencia(j))
+		"duelo":
+			var nv := 1
+			if b is BatalhaEstrategica:
+				for m in (b as BatalhaEstrategica).inimigos:
+					nv = maxi(nv, m.nivel)
+			q = essencia_vitoria(j, "duelo", nv)
+		_:
+			q = essencia_vitoria(j, "selvagem", b.inimigo.nivel if b.inimigo else 1)
+	return ganhar_essencia(j, q)
+
+
+## Prêmio fixo dos dados ("torre", "missao", "capitulo"), já com os bônus do mago.
+static func premiar(j: Jogador, chave: String) -> int:
+	return ganhar_essencia(j, roundi(int(cfg().essencia[chave]) * mult_essencia(j)))
+
+
+## De onde vem a Essência Mística, com os números deste mago: [[o que fazer, quanto rende]].
+static func como_ganhar(j: Jogador) -> Array:
+	var e: Dictionary = cfg().essencia
+	var k := mult_essencia(j)
+	var nv := mini(50, Ginasios.nivel_base(j))
+	return [
+		["Raid vencida", "+%d por estrela" % roundi(int(e.raid_por_estrela) * k)],
+		["Tomar uma torre", "+%d" % roundi(int(e.torre) * k)],
+		["Guardiã derrotada", "+%d" % essencia_vitoria(j, "guardia", nv)],
+		["Duelo contra mago", "+%d" % essencia_vitoria(j, "duelo", nv)],
+		["Batalha no mapa", "+%d" % essencia_vitoria(j, "selvagem", nv)],
+		["Captura", "+%d a +%d" % [roundi(int(e.captura.comum) * k), roundi(int(e.captura.lendaria) * k)]],
+		["Espécie nova", "×%d na captura" % int(e.primeira_mult)],
+		["Missão / capítulo", "+%d / +%d" % [roundi(int(e.missao) * k), roundi(int(e.capitulo) * k)]],
+	]
 
 
 static func mult_essencia(j: Jogador) -> float:

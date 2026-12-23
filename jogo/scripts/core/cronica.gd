@@ -212,6 +212,7 @@ static func avancar(j: Jogador, id: String) -> Dictionary:
 		r.aco = int(pr.aco) + int(pr.aco_nivel) * j.nivel
 		r.xp = int(pr.xp_mago)
 		r.itens = pr.itens
+		r["mistica"] = Talentos.premiar(j, "capitulo" if String(h.tipo) == "cronica" else "missao")
 		j.diario.missoes_concluidas += 1
 		if bool(h.get("pagina", String(h.tipo) == "cronica")):
 			paginas(j).append(id)

@@ -42,6 +42,7 @@ func _comprar(j: Jogador, id: String) -> void:
 
 func _initialize() -> void:
 	Jogador.caminho_save = "user://teste_oficios.json"
+	Oficina.sem_provas = true  # as provas têm teste próprio (teste_desafio)
 	Config.caminho = "user://teste_oficios.cfg"
 	Dados.garantir()
 	Festas.desligada = true

@@ -58,6 +58,31 @@ static func preco_aco(id: String) -> int:
 	return int(no(id).get("aco", 0))
 
 
+## Só para testes que não são sobre as provas.
+static var sem_provas := false
+
+
+## Feitos que o nó pede além do preço: [{texto, tem, meta, ok}]. Contam desde sempre (os mesmos números das conquistas).
+static func provas(j: Jogador, id: String) -> Array:
+	var r: Array = []
+	if sem_provas:
+		return r
+	var ret := {}
+	for p in no(id).get("provas", []):
+		if ret.is_empty() and String(p.tipo) in ["mistico", "bestiario", "raridade"]:
+			ret = Conquistas.retrato(j)
+		var v := Conquistas.valor(j, p, ret)
+		r.append({"texto": String(p.texto), "tem": mini(v, int(p.meta)), "meta": int(p.meta), "ok": v >= int(p.meta)})
+	return r
+
+
+## "" = provas feitas; senão "Provas: 1 de 3 feitas."
+static func falta_provas(j: Jogador, id: String) -> String:
+	var l := provas(j, id)
+	var ok := l.filter(func(p): return p.ok).size()
+	return "" if ok == l.size() else "Provas: %d de %d feitas." % [ok, l.size()]
+
+
 ## "" se pode comprar, senão o que falta.
 static func motivo(j: Jogador, id: String) -> String:
 	var d := no(id)
@@ -79,6 +104,9 @@ static func motivo(j: Jogador, id: String) -> String:
 		falta.append("nível %d" % nv)
 	if not falta.is_empty():
 		return "Precisa: " + ", ".join(falta) + "."
+	var fp := falta_provas(j, id)
+	if fp != "":
+		return fp
 	if j.inventario.aco_negro < preco_aco(id):
 		return "Falta Aço Negro (%s de %s)." % [Rotina.milhar(j.inventario.aco_negro), Rotina.milhar(preco_aco(id))]
 	if j.inventario.essencia_mistica < int(d.essencia):

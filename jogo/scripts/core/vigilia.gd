@@ -71,18 +71,51 @@ func somar_batida(r: Dictionary) -> void:
 		itens[it] = int(itens.get(it, 0)) + int(r.itens[it])
 
 
+const SELOS := ["cobre", "prata", "ouro"]
+
+
+## Quais selos a vigília pode gastar e quantos de cada ficam guardados (pedido do dono: ela quase zerou os selos dele).
+## Sem escolha feita: só Cobre, guardando 10. {usar: [ids], reserva: n}
+static func escolha(j: Jogador) -> Dictionary:
+	var e: Dictionary = j.vigilia_selos
+	var usar: Array = SELOS.filter(func(s): return s in e.get("usar", ["cobre"]))
+	return {"usar": usar, "reserva": maxi(0, int(e.get("reserva", 10)))}
+
+
+static func definir(j: Jogador, usar: Array, reserva: int) -> void:
+	j.vigilia_selos = {"usar": SELOS.filter(func(s): return s in usar), "reserva": maxi(0, reserva)}
+
+
+## O próximo selo a gastar: o mais barato dos marcados que ainda passa da reserva ("" = nenhum).
+static func selo_da_vez(j: Jogador) -> String:
+	var e := escolha(j)
+	for s in e.usar:
+		if j.inventario.quantidade("selo_" + String(s)) > int(e.reserva):
+			return String(s)
+	return ""
+
+
+## Quantos selos ela ainda pode gastar.
+static func selos_livres(j: Jogador) -> int:
+	var e := escolha(j)
+	var n := 0
+	for s in e.usar:
+		n += maxi(0, j.inventario.quantidade("selo_" + String(s)) - int(e.reserva))
+	return n
+
+
 static func tem_selo(j: Jogador) -> bool:
-	return Colecao._selo_para_expedicao(j) != ""
+	return selo_da_vez(j) != ""
 
 
-## Arremessos automáticos num Místico encontrado: selo padrão (ou o mais barato), mira média, sem curva.
+## Arremessos automáticos num Místico encontrado: selo dos marcados (o mais barato primeiro), mira média, sem curva.
 ## Retorna {resultado, selos, textos}. Sem selo nenhum: ele foge sem gastar nada.
 static func tentar_captura(j: Jogador, m: Mistico, local: String, rng: RandomNumberGenerator) -> Dictionary:
 	var s := Captura.new(m, int(Dados.config_cartas.captura_max_tentativas), 1.0, rng.randi() & 0x7fffffff)
 	s.bonus_captura = Captura.bonus_do_mago(j)
 	var gastos := 0
 	while not s.acabou():
-		var selo := Colecao._selo_para_expedicao(j)
+		var selo := selo_da_vez(j)
 		if selo == "":
 			s.desistir()
 			break
@@ -91,7 +124,9 @@ static func tentar_captura(j: Jogador, m: Mistico, local: String, rng: RandomNum
 		s.selo_mult = float(Dados.config_cartas.selos[selo].multiplicador)
 		var anel := rng.randf_range(float(cfg().get("anel_min", 0.45)), 1.0)
 		s.arremessar(rng.randf() < float(cfg().get("pontaria", 0.85)), anel, false)
+	Talentos.parte_captura = float(cfg().get("mistica", 0.25))
 	var txt := s.aplicar(j, local)
+	Talentos.parte_captura = 1.0
 	return {"resultado": s.resultado, "selos": gastos, "textos": txt}
 
 

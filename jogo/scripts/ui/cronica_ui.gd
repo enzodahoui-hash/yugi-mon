@@ -596,7 +596,7 @@ func _terminou_passo(id: String) -> void:
 		m.bloqueado = false
 	else:
 		Som.jingle("conquista_jingle")
-		m._recompensa("pergaminho", String(h.nome), "+%d Aço Negro, +%d XP, %s" % [r.aco, r.xp, Rotina.texto_itens(r.itens)], COR)
+		m._recompensa("pergaminho", String(h.nome), "+%d Aço Negro, +%d Essência Mística, +%d XP, %s" % [r.aco, int(r.get("mistica", 0)), r.xp, Rotina.texto_itens(r.itens)], COR)
 	for it in r.itens:
 		if String(it[0]).begins_with("tesouro_"):
 			m._toast("O baú está na Rotina [Y].", Tema.OURO)

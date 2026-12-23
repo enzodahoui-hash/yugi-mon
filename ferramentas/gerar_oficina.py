@@ -30,7 +30,8 @@ ITENS = os.path.join(RAIZ, "jogo", "arte", "itens")
 COR = {"comum": "#b9bccb", "verde": "#4fc27a", "azul": "#4f8cf0", "vermelha": "#e5505c", "amarela": "#f2c13a"}
 
 # Preços em Aço (pedido do dono, 23/12): a pedra amarela rende perto de 20 mil por hora, e uma noite de Vigília, 160 mil.
-# Nível 10 = até uma hora de mina; nível 20 = de 3 a 4 horas; nível 35 = quase duas noites; nível 50 = de 5 a 6 noites.
+# Nível 10 = até uma hora de mina; nível 20 = de 5 a 6 horas; nível 35 = quase três noites; nível 50 = de 10 a 11 noites.
+# Aço sozinho não basta (segundo pedido do mesmo dia): do verde em diante o nó também pede PROVAS, feitos no jogo.
 # (id, nome, raridade, pais, aço, essência, nível do mago, efeito, ícone)
 RAMOS = [
     ("picaretas", "Picaretas", "esq", [
@@ -38,19 +39,19 @@ RAMOS = [
         ("cabo_freixo", "Cabo de Freixo", "comum", ["picareta_comum"], 3000, 80, 5, "Batida −0,1 s.", "cabo_freixo"),
         ("picareta_verde", "Picareta Verde", "verde", ["cabo_freixo"], 15000, 300, 10, "Batida 6,6 s e +5% de Aço por batida.", "picareta_verde"),
         ("lamina_temperada", "Lâmina Temperada", "verde", ["picareta_verde"], 35000, 500, 15, "+3% de Aço por batida.", "lamina_temperada"),
-        ("picareta_azul", "Picareta Azul", "azul", ["lamina_temperada"], 80000, 1000, 20, "Batida 6,2 s e +10% de Aço por batida.", "picareta_azul"),
-        ("gema_foco", "Gema de Foco", "azul", ["picareta_azul"], 150000, 1800, 28, "+20% na chance dos itens que caem da pedra.", "gema_foco"),
-        ("picareta_vermelha", "Picareta Vermelha", "vermelha", ["gema_foco"], 280000, 3000, 35, "Batida 5,7 s e +18% de Aço por batida.", "picareta_vermelha"),
-        ("empunhadura_runica", "Empunhadura Rúnica", "vermelha", ["picareta_vermelha"], 450000, 5500, 42, "Batida −0,2 s.", "empunhadura_runica"),
-        ("picareta_amarela", "Picareta Lendária", "amarela", ["empunhadura_runica"], 900000, 9000, 50,
+        ("picareta_azul", "Picareta Azul", "azul", ["lamina_temperada"], 110000, 1000, 20, "Batida 6,2 s e +10% de Aço por batida.", "picareta_azul"),
+        ("gema_foco", "Gema de Foco", "azul", ["picareta_azul"], 210000, 1800, 28, "+20% na chance dos itens que caem da pedra.", "gema_foco"),
+        ("picareta_vermelha", "Picareta Vermelha", "vermelha", ["gema_foco"], 450000, 3000, 35, "Batida 5,7 s e +18% de Aço por batida.", "picareta_vermelha"),
+        ("empunhadura_runica", "Empunhadura Rúnica", "vermelha", ["picareta_vermelha"], 720000, 5500, 42, "Batida −0,2 s.", "empunhadura_runica"),
+        ("picareta_amarela", "Picareta Lendária", "amarela", ["empunhadura_runica"], 1800000, 9000, 50,
          "Batida 5,2 s, +30% de Aço e o Golpe Lendário: a cada 25 batidas, uma vale ×5 com faíscas douradas.", "picareta_amarela"),
     ]),
     ("ferramentas", "Ferramentas", "esq", [
         ("lanterna_mineiro", "Lanterna de Mineiro", "comum", [], 10000, 200, 8, "A luz em volta do mago alcança 25% mais longe na mina e no covil.", "lanterna_mineiro"),
         ("botas_trilha", "Botas de Trilha", "verde", [], 20000, 300, 12, "Anda 5% mais rápido no mapa.", "botas_trilha"),
-        ("bussola_veios", "Bússola de Veios", "azul", ["lanterna_mineiro"], 70000, 800, 22, "O minimapa mostra todas as pedras de Aço, na cor de cada uma, até onde você ainda não andou. E passa a funcionar dentro da mina.", "bussola_veios"),
-        ("botas_vento", "Botas do Vento", "azul", ["botas_trilha"], 150000, 1200, 30, "Anda 10% mais rápido (substitui as de Trilha).", "botas_vento"),
-        ("lanterna_cristal", "Lanterna de Cristal", "vermelha", ["bussola_veios"], 350000, 2500, 45,
+        ("bussola_veios", "Bússola de Veios", "azul", ["lanterna_mineiro"], 100000, 800, 22, "O minimapa mostra todas as pedras de Aço, na cor de cada uma, até onde você ainda não andou. E passa a funcionar dentro da mina.", "bussola_veios"),
+        ("botas_vento", "Botas do Vento", "azul", ["botas_trilha"], 210000, 1200, 30, "Anda 10% mais rápido (substitui as de Trilha).", "botas_vento"),
+        ("lanterna_cristal", "Lanterna de Cristal", "vermelha", ["bussola_veios"], 560000, 2500, 45,
          "Mostra em cima de cada pedra a raridade, as batidas que restam e em quanto tempo ela volta. A luz alcança 50% mais longe (substitui a de Mineiro).", "lanterna_cristal"),
     ]),
     ("captura", "Captura", "esq", [
@@ -58,10 +59,10 @@ RAMOS = [
         ("isca_aromatica", "Isca Aromática", "verde", [], 8000, 150, 8,
          "Libera a receita da Isca Aromática na Alquimia e já vem com 2. Por 5 minutos, a grama alta tem o dobro de encontros, só com criaturas do reino.", "isca_aromatica"),
         ("luvas_arremesso", "Luvas de Arremesso", "verde", [], 30000, 400, 15, "A faixa de 'Excelente' no arremesso fica 10% maior.", "luvas_arremesso"),
-        ("rede_expedicao", "Rede de Expedição", "azul", [], 100000, 1000, 25, "+1 criatura trazida por expedição.", "rede_expedicao"),
-        ("luvas_mestre", "Luvas do Mestre", "azul", ["luvas_arremesso"], 180000, 1600, 32, "A faixa de 'Excelente' fica 20% maior (substitui).", "luvas_mestre"),
-        ("selos_nobres", "Cofre de Selos", "vermelha", ["sacola_selos"], 250000, 2000, 38, "Selos de Prata e Ouro custam 10% menos.", "selos_nobres"),
-        ("amuleto_cintilante", "Amuleto Cintilante", "amarela", ["rede_expedicao", "luvas_mestre"], 800000, 7000, 50,
+        ("rede_expedicao", "Rede de Expedição", "azul", [], 140000, 1000, 25, "+1 criatura trazida por expedição.", "rede_expedicao"),
+        ("luvas_mestre", "Luvas do Mestre", "azul", ["luvas_arremesso"], 250000, 1600, 32, "A faixa de 'Excelente' fica 20% maior (substitui).", "luvas_mestre"),
+        ("selos_nobres", "Cofre de Selos", "vermelha", ["sacola_selos"], 400000, 2000, 38, "Selos de Prata e Ouro custam 10% menos.", "selos_nobres"),
+        ("amuleto_cintilante", "Amuleto Cintilante", "amarela", ["rede_expedicao", "luvas_mestre"], 1600000, 7000, 50,
          "Chance de criatura cintilante ×1,25.", "amuleto_cintilante"),
     ]),
     ("casa", "Casa", "dir", [
@@ -69,30 +70,67 @@ RAMOS = [
         ("cama_pet", "Cama do Companheiro", "comum", ["casa_2"], 18000, 250, 12, "O Pet da Casa dá ×1,5 de bônus e o companheiro anda pela casa.", "cama_pet"),
         ("casa_3", "Casa", "verde", ["casa_2"], 60000, 0, 20, "Nível 3: cozinha e jardim, +2 baús, vitrine de 3 Místicos.", "bau_reforcado"),
         ("bau_extra_1", "Baú Extra I", "verde", ["casa_3"], 30000, 300, 15, "+100 espaços no armazém da casa.", "bau_reforcado"),
-        ("casa_4", "Sobrado", "azul", ["casa_3"], 250000, 0, 35, "Nível 4: 2 andares, oficina e sala de troféus, +2 baús.", "bau_arcano"),
-        ("bau_extra_2", "Baú Extra II", "azul", ["casa_4"], 120000, 900, 30, "+200 espaços no armazém da casa.", "bau_arcano"),
-        ("casa_5", "Mansão Arcana", "amarela", ["casa_4"], 900000, 0, 50, "Nível 5: torre, biblioteca e sala dos lendários, +3 baús.", "bau_arcano"),
+        ("casa_4", "Sobrado", "azul", ["casa_3"], 400000, 0, 35, "Nível 4: 2 andares, oficina e sala de troféus, +2 baús.", "bau_arcano"),
+        ("bau_extra_2", "Baú Extra II", "azul", ["casa_4"], 170000, 900, 30, "+200 espaços no armazém da casa.", "bau_arcano"),
+        ("casa_5", "Mansão Arcana", "amarela", ["casa_4"], 1800000, 0, 50, "Nível 5: torre, biblioteca e sala dos lendários, +3 baús.", "bau_arcano"),
     ]),
     ("moveis", "Móveis", "dir", [
         ("moveis_comuns", "Móveis Comuns", "comum", [], 0, 0, 1, "Móveis até 1.500 Aço na Loja de Móveis. Já vem com o mago.", "moveis_comuns"),
         ("modo_foto", "Modo Foto", "comum", ["moveis_comuns"], 6000, 100, 8, "O Modo Foto [Z] já é seu. Este desbloqueio soma 4 filtros (Aurora, Brasa, Fundo do Mar e Retrô) e 3 molduras (Dourada, Cinema e Arcana).", "modo_foto"),
         ("papeis_pisos", "Papéis e Pisos", "verde", ["moveis_comuns"], 10000, 150, 10, "Trocar piso e papel de parede já é seu. Com a oficina ajudando, pisos, papéis e tintas custam 25% menos.", "papeis_pisos"),
         ("moveis_verdes", "Móveis Incomuns", "verde", ["moveis_comuns"], 20000, 200, 12, "Libera na Loja de Móveis os móveis de até 6.000 Aço.", "moveis_verdes"),
-        ("moveis_azuis", "Móveis Raros", "azul", ["moveis_verdes"], 90000, 700, 22, "Libera os móveis de até 30.000 Aço.", "moveis_azuis"),
-        ("moveis_vermelhos", "Móveis Épicos", "vermelha", ["moveis_azuis"], 280000, 2000, 35, "Libera os móveis de até 160.000 Aço.", "moveis_vermelhos"),
-        ("moveis_amarelos", "Móveis Lendários", "amarela", ["moveis_vermelhos"], 750000, 6000, 50,
+        ("moveis_azuis", "Móveis Raros", "azul", ["moveis_verdes"], 125000, 700, 22, "Libera os móveis de até 30.000 Aço.", "moveis_azuis"),
+        ("moveis_vermelhos", "Móveis Épicos", "vermelha", ["moveis_azuis"], 450000, 2000, 35, "Libera os móveis de até 160.000 Aço.", "moveis_vermelhos"),
+        ("moveis_amarelos", "Móveis Lendários", "amarela", ["moveis_vermelhos"], 1500000, 6000, 50,
          "Libera todos os móveis, até os mais caros.", "moveis_amarelos"),
     ]),
     ("oficios", "Ofícios", "dir", [
         ("cozinha_arcana", "Cozinha Arcana", "comum", [], 10000, 150, 10, "Traz o Fogão Arcano: cozinhe pratos que dão bônus por um tempo.", "cozinha_arcana"),
         ("jardim", "Jardim", "comum", [], 15000, 200, 12, "Traz o Canteiro: plante sementes que crescem até com o jogo fechado.", "jardim"),
         ("fornalha_1", "Fornalha de Pedra", "verde", [], 30000, 0, 15, "Traz a Bigorna Rúnica: forje e funda relíquias comuns e raras.", "fornalha_1"),
-        ("fogao_pedra", "Fogão de Pedra", "azul", ["cozinha_arcana"], 90000, 800, 25, "Pratos ★★★ (50% mais fortes) e 2 porções por vez.", "fogao_pedra"),
-        ("estufa", "Estufa", "azul", ["jardim"], 140000, 1000, 30, "As plantas crescem 25% mais rápido.", "estufa"),
-        ("fornalha_2", "Fornalha de Ferro", "vermelha", ["fornalha_1"], 160000, 0, 30, "Forja relíquias épicas.", "fornalha_2"),
-        ("fornalha_3", "Fornalha Arcana", "amarela", ["fornalha_2"], 450000, 0, 45, "Forja relíquias lendárias.", "fornalha_3"),
+        ("fogao_pedra", "Fogão de Pedra", "azul", ["cozinha_arcana"], 125000, 800, 25, "Pratos ★★★ (50% mais fortes) e 2 porções por vez.", "fogao_pedra"),
+        ("estufa", "Estufa", "azul", ["jardim"], 200000, 1000, 30, "As plantas crescem 25% mais rápido.", "estufa"),
+        ("fornalha_2", "Fornalha de Ferro", "vermelha", ["fornalha_1"], 260000, 1500, 30, "Forja relíquias épicas.", "fornalha_2"),
+        ("fornalha_3", "Fornalha Arcana", "amarela", ["fornalha_2"], 900000, 5000, 45, "Forja relíquias lendárias.", "fornalha_3"),
     ]),
 ]
+
+# Provas (pedido do dono, 23/12: "quero desafio de verdade para ter as melhores coisas do jogo"): feitos que a mina não dá.
+# (tipo, arg, meta, texto): tipo e arg são os de Conquistas.valor, então o que já foi feito no save conta.
+PROVAS = {
+    "picareta_verde": [("diario", "vitorias", 40, "Vencer 40 batalhas")],
+    "lamina_temperada": [("diario", "duelos_vencidos", 5, "Vencer 5 duelos contra magos")],
+    "picareta_azul": [("raid", "vencidas", 3, "Vencer 3 raids"), ("torres", "", 2, "Tomar 2 torres")],
+    "gema_foco": [("diario", "vitorias_perfeitas", 40, "40 vitórias sem ninguém cair"), ("diario", "contratos_guilda", 8, "8 contratos da Guilda")],
+    "picareta_vermelha": [("raid", "vencidas", 12, "Vencer 12 raids"), ("torres_reinos", "", 3, "Tomar torre em 3 reinos"),
+                          ("mistico", "nivel", 40, "Uma criatura no nível 40")],
+    "empunhadura_runica": [("diario", "duelos_vencidos", 40, "Vencer 40 duelos contra magos"), ("diario", "seq_recorde", 20, "20 vitórias seguidas")],
+    "picareta_amarela": [("raid", "vencidas", 40, "Vencer 40 raids"), ("torres_reinos", "", 8, "Tomar torre nos 8 reinos"),
+                         ("mistico", "pm", 3500, "Uma criatura com 3.500 de PM"), ("insignias", "", 7, "As 7 insígnias")],
+    "botas_trilha": [("diario", "totens_girados", 40, "Girar 40 totens")],
+    "bussola_veios": [("raid", "vencidas", 2, "Vencer 2 raids"), ("insignias", "", 2, "2 insígnias")],
+    "botas_vento": [("diario", "ovos_chocados", 15, "Chocar 15 ovos"), ("torres", "", 4, "Tomar 4 torres")],
+    "lanterna_cristal": [("raid", "vencidas", 20, "Vencer 20 raids"), ("ligas", "", 3, "Vencer a liga de 3 reinos")],
+    "sacola_selos": [("diario", "capturas", 40, "Capturar 40 criaturas")],
+    "luvas_arremesso": [("diario", "arremessos_excelentes", 25, "25 arremessos Excelentes")],
+    "rede_expedicao": [("bestiario", "", 25, "25% do Bestiário")],
+    "luvas_mestre": [("diario", "arremessos_excelentes", 120, "120 arremessos Excelentes"), ("diario", "capturas_de_primeira", 40, "40 capturas de primeira")],
+    "selos_nobres": [("diario", "capturas", 300, "Capturar 300 criaturas"), ("diario", "contratos_guilda", 15, "15 contratos da Guilda")],
+    "amuleto_cintilante": [("diario", "cintilantes_capturados", 10, "Capturar 10 cintilantes"), ("bestiario", "", 60, "60% do Bestiário"),
+                           ("raridade", "lendaria", 3, "Ter 3 espécies lendárias")],
+    "casa_3": [("diario", "missoes_concluidas", 10, "Concluir 10 missões")],
+    "casa_4": [("insignias", "", 4, "4 insígnias"), ("diario", "duelos_vencidos", 25, "Vencer 25 duelos contra magos")],
+    "casa_5": [("mundo", "ozne_vencido", 1, "Vencer Ozne"), ("raid", "vencidas", 30, "Vencer 30 raids"), ("torres_reinos", "", 8, "Tomar torre nos 8 reinos")],
+    "bau_extra_2": [("diario", "vitorias", 200, "Vencer 200 batalhas")],
+    "moveis_azuis": [("diario", "moveis_comprados", 15, "Comprar 15 móveis")],
+    "moveis_vermelhos": [("diario", "moveis_comprados", 40, "Comprar 40 móveis"), ("diario", "servicos_guilda", 15, "15 serviços da Guilda")],
+    "moveis_amarelos": [("diario", "duelos_vencidos", 60, "Vencer 60 duelos contra magos"), ("raid", "vencidas", 30, "Vencer 30 raids")],
+    "fogao_pedra": [("diario", "pratos_cozidos", 20, "Cozinhar 20 pratos")],
+    "estufa": [("diario", "colheitas", 40, "Fazer 40 colheitas")],
+    "fornalha_2": [("diario", "reliquias_forjadas", 10, "Forjar 10 relíquias"), ("raid", "vencidas", 8, "Vencer 8 raids")],
+    "fornalha_3": [("diario", "reliquias_forjadas", 35, "Forjar 35 relíquias"), ("raid", "vencidas", 25, "Vencer 25 raids"),
+                   ("torres_reinos", "", 5, "Tomar torre em 5 reinos")],
+}
 
 # nó novo cujo sistema ainda não existe entra aqui: aparece no mural com "Em breve" e não se compra (regra 4 do CLAUDE.md)
 EM_BREVE = set()
@@ -242,7 +280,7 @@ def html(dados, pedidos_itens):
                 pais = ", ".join(nos[p]["nome"] for p in n["pais"])
                 custo = (f'{fmt(n["aco"])} Aço' if n["aco"] else "grátis") + (f' · {fmt(n["essencia"])} Ess.' if n["essencia"] else "")
                 cards.append(f'''<button class="no" style="--c:{COR[n["raridade"]]}" data-id="{n["id"]}"
- data-info="{n["nome"]}|{n["efeito"]}|{custo}|Nível {n["nivel"]}|{('Pede: ' + pais) if pais else 'Sem pré-requisito'}">
+ data-info="{n["nome"]}|{n["efeito"]}|{custo}|Nível {n["nivel"]}|{('Pede: ' + pais) if pais else 'Sem pré-requisito'}{' · Provas: ' + ', '.join(x['texto'] for x in n['provas']) if n.get('provas') else ''}">
  {icone_html(n["icone"])}<small>{fmt(n["aco"]) if n["aco"] else "—"}</small></button>''')
             cols.append(f'<div class="col">{"".join(cards)}</div>')
         total_a = sum(n["aco"] for n in ramo["nos"])
@@ -299,7 +337,7 @@ button.copiar{{background:#f2c13a;border:0;padding:6px 12px;font-weight:600;curs
 </style></head><body>
 <header><h1>Mural da Oficina</h1>
 <p>A árvore de desbloqueios do mago. A Ferreira fica no centro; cada ramo começa num cartão e abre para fora, do mais barato ao mais caro.
-Para comprar um nó é preciso o anterior, o nível do mago e o preço em <b>Aço Negro</b> e <b>Essência Mística</b>.
+Para comprar um nó é preciso o anterior, o nível do mago, as provas (batalhas, raids, torres...) e o preço em <b>Aço Negro</b> e <b>Essência Mística</b>.
 A cor da borda é a raridade, a mesma das pedras de Aço: quanto mais rara, mais cara. Clique num nó para ver a ficha.</p>
 <div class="legenda">{"".join(f'<span style="--c:{c}">{k}</span>' for k, c in COR.items())}</div></header>
 <main class="mural">
@@ -333,11 +371,13 @@ def main():
     for rid, nome, lado, nos in RAMOS:
         dados["ramos"].append({"id": rid, "nome": nome, "lado": lado, "nos": [
             dict({"id": i, "nome": n, "raridade": r, "pais": p, "aco": a, "essencia": e, "nivel": lv, "efeito": ef, "icone": ic,
-                  "valores": VALORES.get(i, {})}, **({"em_breve": True} if i in EM_BREVE else {}))
+                  "valores": VALORES.get(i, {})}, **({"em_breve": True} if i in EM_BREVE else {}),
+                 **({"provas": [{"tipo": t, "arg": g, "meta": m, "texto": x} for t, g, m, x in PROVAS[i]]} if i in PROVAS else {}))
             for i, n, r, p, a, e, lv, ef, ic in nos]})
     todos = [n for r in dados["ramos"] for n in r["nos"]]
     ids = {n["id"] for n in todos}
     assert len(ids) == len(todos), "id repetido"
+    assert not set(PROVAS) - ids, set(PROVAS) - ids
     for n in todos:
         for p in n["pais"]:
             assert p in ids, (n["id"], p)

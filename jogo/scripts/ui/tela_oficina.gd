@@ -133,6 +133,9 @@ func _cartao(id: String, pos: Vector2) -> void:
 		ic.modulate = Color(0.35, 0.35, 0.4) if est != "falta" else Color(0.75, 0.75, 0.8)
 	h.add_child(ic)
 	var sub := "✓" if est == "tem" else ("Em breve" if est == "breve" else "%s Aço" % _curto(Oficina.preco_aco(id)))
+	var pv := Oficina.provas(jogador, id) if est == "trancado" else []
+	if not pv.is_empty() and Oficina.motivo(jogador, id).begins_with("Provas"):  # só falta provar: o cartão conta quantas
+		sub = "Provas %d/%d" % [pv.filter(func(p): return p.ok).size(), pv.size()]
 	if id == jogador.picareta_equipada:
 		sub = "✓ equipada"
 	var v := VBoxContainer.new()  # nome em até duas linhas e o preço embaixo: nada fica cortado
@@ -156,7 +159,7 @@ func _cartao(id: String, pos: Vector2) -> void:
 
 
 func _curto(n: int) -> String:
-	return "%dk" % (n / 1000) if n >= 10000 else str(n)
+	return Tema.curto(n) if n >= 1000000 else ("%dk" % (n / 1000) if n >= 10000 else str(n))
 
 
 func _desenhar_linhas(c: Control) -> void:
@@ -206,6 +209,7 @@ func _montar_ficha() -> void:
 		v.add_child(dica)
 		v.add_child(Tema.label("Picareta: %s" % Oficina.no(Oficina.picareta(jogador)).nome, 15, Tema.OURO))
 		v.add_child(Tema.label("Batida: %.1f s   ·   Aço +%d%%" % [Oficina.duracao_batida(jogador), roundi(Oficina.bonus_aco(jogador) * 100)], 15, Tema.TEXTO_SUAVE))
+		_mostrar_fontes(v)
 	else:
 		var d := Oficina.no(sel)
 		v.add_child(Tema.label(String(d.nome), 21, COR.get(String(d.raridade), Tema.OURO), true))
@@ -215,9 +219,10 @@ func _montar_ficha() -> void:
 		v.add_child(ef)
 		var preco := "%s Aço Negro" % Rotina.milhar(Oficina.preco_aco(sel))
 		if int(d.essencia) > 0:
-			preco += " + %s Essência Mística" % Rotina.milhar(int(d.essencia))
+			preco += "\n%s Essência Mística" % Rotina.milhar(int(d.essencia))
 		if Oficina.preco_aco(sel) > 0 or int(d.essencia) > 0:
 			v.add_child(Tema.label(preco, 15, Color("#9fe3ff")))
+		_mostrar_provas(v)
 		var est := _estado(sel)
 		if est == "tem":
 			v.add_child(Tema.label("✓ Desbloqueado", 17, Tema.BOM))
@@ -246,11 +251,44 @@ func _montar_ficha() -> void:
 				lm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				lm.custom_minimum_size = Vector2(300, 0)
 				v.add_child(lm)
+				if m.begins_with("Falta Essência"):
+					_mostrar_fontes(v)
 	if msg != "":
 		var lm := Tema.label(msg, 16, Tema.OURO, true)
 		lm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		lm.custom_minimum_size = Vector2(300, 0)
 		v.add_child(lm)
+
+
+## Feitos que o nó escolhido pede, um por linha, com o quanto já andou.
+func _mostrar_provas(v: VBoxContainer) -> void:
+	var l := Oficina.provas(jogador, sel)
+	if l.is_empty() or Oficina.tem(jogador, sel):
+		return
+	v.add_child(Tema.label("Provas", 15, Tema.OURO))
+	for p in l:
+		var h := HBoxContainer.new()
+		h.custom_minimum_size = Vector2(300, 0)
+		v.add_child(h)
+		var t := Tema.label(("✓ " if p.ok else "• ") + String(p.texto), 14, Tema.BOM if p.ok else Tema.TEXTO)
+		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		h.add_child(t)
+		h.add_child(Tema.label("%s/%s" % [Rotina.milhar(p.tem), Rotina.milhar(p.meta)], 14, Tema.BOM if p.ok else Tema.TEXTO_SUAVE))
+
+
+## De onde vem a Essência Mística, com os números deste mago.
+func _mostrar_fontes(v: VBoxContainer) -> void:
+	v.add_child(HSeparator.new())
+	v.add_child(Tema.label("Como ganhar Essência Mística", 15, Tema.OURO))
+	for f in Talentos.como_ganhar(jogador):
+		var h := HBoxContainer.new()
+		h.custom_minimum_size = Vector2(300, 0)
+		v.add_child(h)
+		var t := Tema.label(String(f[0]), 13, Tema.TEXTO)
+		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		h.add_child(t)
+		h.add_child(Tema.label(String(f[1]), 13, Color("#c9b2ff")))
 
 
 ## O botão "Fechar [Esc]" do mundo volta para a frente depois de remontar a tela.

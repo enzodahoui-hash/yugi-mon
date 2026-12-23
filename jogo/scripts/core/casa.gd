@@ -90,6 +90,9 @@ static func pode_ampliar(j: Jogador) -> String:
 		return "A sua casa já é a Mansão Arcana."
 	if j.nivel < int(prox.nivel_mago):
 		return "%s: precisa do nível %d de mago." % [prox.nome, int(prox.nivel_mago)]
+	var falta: Array = Oficina.provas(j, "casa_%d" % int(prox.nivel)).filter(func(p): return not p.ok)
+	if not falta.is_empty():
+		return "%s, provas que faltam: %s." % [prox.nome, ", ".join(falta.map(func(p): return "%s (%d de %d)" % [String(p.texto), p.tem, p.meta]))]
 	if j.inventario.aco_negro < int(prox.custo):
 		return "%s: custa %s Aço Negro (você tem %s)." % [prox.nome, Rotina.milhar(int(prox.custo)), Rotina.milhar(j.inventario.aco_negro)]
 	return ""

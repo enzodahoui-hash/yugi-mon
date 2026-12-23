@@ -45,6 +45,7 @@ var vigilia: Vigilia = null
 var painel_vigilia: PanelContainer
 var _vig_titulo: Label
 var _vig_info: Label
+var _vig_selos: Button  # troca os selos com a vigília rodando (só na grama)
 var _avisos_vigilia: Array = []
 var _vig_salvar := 0.0
 var _vig_busca := 0.0
@@ -1032,6 +1033,10 @@ func _montar() -> void:
 	_vig_info = Tema.label("", 14, Tema.TEXTO)
 	_vig_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vv.add_child(_vig_info)
+	_vig_selos = Tema.botao("Selos", func(): abrir_selos_vigilia())
+	_vig_selos.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_vig_selos.focus_mode = Control.FOCUS_NONE
+	hv.add_child(_vig_selos)
 	var bp := Tema.botao("Parar", func(): parar_vigilia("Você encerrou a vigília."))
 	bp.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	bp.focus_mode = Control.FOCUS_NONE
@@ -5612,8 +5617,27 @@ func mostrar_retorno_expedicao(res: Array) -> void:
 func alternar_vigilia() -> void:
 	if vigilia:
 		parar_vigilia("Você encerrou a vigília.")
+	elif mapa != null and mapa.exterior and mapa.tile(pos) == "\"":
+		abrir_selos_vigilia()  # na grama ela gasta selos: primeiro o jogador diz quais
 	else:
 		iniciar_vigilia()
+
+
+## Quais selos a vigília na grama pode gastar. Com ela já rodando, só muda a escolha.
+func abrir_selos_vigilia() -> TelaSelosVigilia:
+	if bloqueado:
+		return null
+	var t := TelaSelosVigilia.new()
+	t.jogador = jogador
+	t.andando = vigilia != null
+	t.confirmou.connect(func():
+		_fechar_modal(t)
+		if vigilia == null:
+			iniciar_vigilia()
+		else:
+			_atualizar_painel_vigilia())
+	_abrir_modal(t)
+	return t
 
 
 ## Na mina: bate nas pedras e vai de veio em veio. Na grama alta: procura Místicos e arremessa selos.
@@ -5623,7 +5647,7 @@ func iniciar_vigilia(agora := -1.0) -> bool:
 	var modo := ""
 	if mapa.exterior and mapa.tile(pos) == "\"":
 		if not Vigilia.tem_selo(jogador):
-			_toast("Sem selos na mochila: a vigília na grama alta precisa deles.", Tema.RUIM)
+			_toast("Nenhum selo liberado para a vigília: marque outro tipo ou guarde menos.", Tema.RUIM)
 			return false
 		modo = "grama"
 	elif not pedras.is_empty():
@@ -5639,6 +5663,7 @@ func iniciar_vigilia(agora := -1.0) -> bool:
 	_alvo_interacao = Vector2i(-1, -1)
 	DisplayServer.screen_set_keep_on(true)
 	painel_vigilia.visible = true
+	_vig_selos.visible = modo == "grama"
 	_atualizar_painel_vigilia()
 	_toast("Vigília: %s. Pode minimizar o jogo." % ("o mago vai minerando de pedra em pedra" if modo == "mina" else "o mago procura Místicos na grama alta"), Tema.OURO)
 	return true
@@ -5773,7 +5798,8 @@ func _vigilia_alcancar_mina(segundos: float) -> void:
 ## Um encontro na grama alta: sorteia como o encontro normal e arremessa selos sozinho.
 func _vigilia_encontro(mostrar: bool) -> bool:
 	if not Vigilia.tem_selo(jogador):
-		vigilia.fim = "Acabaram os selos."
+		var res_v := int(Vigilia.escolha(jogador).reserva)
+		vigilia.fim = "Acabaram os selos que você liberou." + (" A reserva de %d ficou guardada." % res_v if res_v > 0 else "")
 		return false
 	var zona := String(mapa.zona_em(pos).get("nome", ""))
 	var area := Rastreio.com_isca(jogador, mapa.id, zona, mapa.especies_em(pos))
@@ -5817,11 +5843,9 @@ func _atualizar_painel_vigilia() -> void:
 			itens += int(v.itens[it])
 		_vig_info.text = "Aço Negro +%d   ·   Batidas %d   ·   Itens %d\nPode minimizar o jogo. Andar ou Parar encerra." % [v.aco, v.batidas, itens]
 	else:
-		var selos := 0
-		for sid in ["cobre", "prata", "ouro"]:
-			selos += jogador.inventario.quantidade("selo_" + sid)
+		var selos := Vigilia.selos_livres(jogador)
 		_vig_titulo.text = "Vigília na grama alta  ·  %s" % Vigilia.tempo_txt(v.duracao())
-		_vig_info.text = "Encontros %d   ·   Capturados %d   ·   Escaparam %d   ·   Selos %d\nPode minimizar o jogo. Andar ou Parar encerra." % [v.encontros, v.capturas.size(), v.fugiram, selos]
+		_vig_info.text = "Encontros %d   ·   Capturados %d   ·   Escaparam %d   ·   Selos para gastar %d\nPode minimizar o jogo. Andar ou Parar encerra." % [v.encontros, v.capturas.size(), v.fugiram, selos]
 
 
 func _mostrar_resumo_vigilia(v: Vigilia) -> void:

@@ -35,7 +35,7 @@ func _initialize() -> void:
 			for p in n.pais:
 				if String(n.id) != "bau_extra_2":  # o Baú Extra II é um extra do Sobrado, mais barato que a casa
 					_checar(Oficina.preco_aco(n.id) > Oficina.preco_aco(String(p)) or String(n.id) in ["bau_extra_1", "cama_pet"], "%s custa mais que %s" % [n.id, p])
-			var teto: float = 1.0 if int(n.nivel) <= 10 else (2.0 if int(n.nivel) <= 15 else (5.0 if int(n.nivel) <= 25 else 50.0))
+			var teto: float = 1.0 if int(n.nivel) <= 10 else (2.0 if int(n.nivel) <= 15 else (7.5 if int(n.nivel) <= 25 else 95.0))
 			_checar(horas <= teto, "%s (nível %d) pede %.1f h de mina" % [n.id, int(n.nivel), horas])
 	for id in ["casa_2", "casa_3", "casa_4", "casa_5"]:
 		_checar(Oficina.preco_aco(id) == int(Oficina.no(id).aco), "o Mural e a casa dizem o mesmo preço: " + id)

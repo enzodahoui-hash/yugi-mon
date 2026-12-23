@@ -56,6 +56,8 @@ var museu: Dictionary = {}
 var efeitos: Dictionary = {}
 var selo_padrao := "cobre"
 var expedicao: Dictionary = {}
+## Selos que a Vigília pode gastar: {usar: [ids], reserva: n}. Vazio = só Cobre, guardando 10 (ver Vigilia.escolha).
+var vigilia_selos: Dictionary = {}
 ## Recompensas de nível já entregues depois do 50 (K9), para não dar duas vezes.
 var recompensas_nivel: Array = []
 ## Fase M: a casa ({nivel, bau: {item: qtd}, moveis: [{id, comodo, x, y, giro}], inventario_moveis: {id: qtd},
@@ -435,7 +437,7 @@ func to_dict() -> Dictionary:
 		"reinos_conquistados": reinos_conquistados, "missoes": missoes, "diario": diario, "mundo": mundo,
 		"aprendizes": aprendizes, "aprendizes_candidatos": aprendizes_candidatos, "emprestimo_espera": emprestimo_espera, "raid": raid,
 		"insignias": insignias, "aulas_feitas": aulas_feitas, "duelos_escola": duelos_escola, "liga": liga, "museu": museu,
-		"efeitos": efeitos, "selo_padrao": selo_padrao, "expedicao": expedicao, "recompensas_nivel": recompensas_nivel, "casa": casa, "rotina": rotina, "festa": festa, "semana": semana, "oficios": oficios, "companheiro": companheiro,
+		"efeitos": efeitos, "selo_padrao": selo_padrao, "expedicao": expedicao, "vigilia_selos": vigilia_selos, "recompensas_nivel": recompensas_nivel, "casa": casa, "rotina": rotina, "festa": festa, "semana": semana, "oficios": oficios, "companheiro": companheiro,
 	}
 
 
@@ -505,6 +507,7 @@ static func from_dict(d: Dictionary) -> Jogador:
 	if not j.selo_padrao in ["cobre", "prata", "ouro"]:
 		j.selo_padrao = "cobre"
 	j.expedicao = (d.get("expedicao", {}) as Dictionary).duplicate()
+	j.vigilia_selos = (d.get("vigilia_selos", {}) as Dictionary).duplicate(true)
 	for n in d.get("recompensas_nivel", []):
 		j.recompensas_nivel.append(int(n))
 	j.casa = (d.get("casa", {}) as Dictionary).duplicate(true)

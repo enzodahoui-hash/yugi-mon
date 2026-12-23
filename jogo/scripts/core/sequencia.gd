@@ -105,4 +105,8 @@ static func fim_de_batalha(j: Jogador, b: Batalha, tipo: String, venceu: bool) -
 			base[Progressao.especie_base(m.especie_id)] = true
 		if base.size() == 1:
 			_mais(j, "vitorias_time_gemeo")
-	return vencer(j)
+	var ess := Talentos.premiar_batalha(j, b, tipo)
+	var txt := vencer(j)
+	if ess > 0:
+		txt.push_front("+%d Essência Mística" % ess)
+	return txt

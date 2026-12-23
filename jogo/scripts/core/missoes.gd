@@ -155,6 +155,7 @@ static func entregar(j: Jogador, id: String) -> String:
 		var aco := roundi(int(r.aco_negro) * Espiritos.mult(j, "missao"))
 		j.inventario.aco_negro += aco
 		partes.append("%d Aço Negro" % aco)
+	partes.append("%d Essência Mística" % Talentos.premiar(j, "missao"))
 	if r.has("essencia_arcana"):
 		var ess := roundi(int(r.essencia_arcana) * (Espiritos.mult(j, "missao") + Espiritos.bonus(j, "essencia")))
 		j.inventario.essencia_arcana += ess

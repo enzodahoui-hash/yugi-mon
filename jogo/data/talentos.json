@@ -18,7 +18,15 @@
    1.0
   ],
   "evoluir": 10,
-  "primeira_do_dia": 15
+  "primeira_do_dia": 15,
+  "_vitoria": "Mística ganha lutando (pedido do dono, 23/12): [base, mais 1 a cada N níveis do rival]. A Vigília não luta, então não dá. raid é por estrela; torre é o extra de quem toma a torre.",
+  "vitoria": {"selvagem": [1, 15], "duelo": [6, 5], "guardia": [4, 10]},
+  "torre": 30,
+  "raid_por_estrela": 20,
+  "final": 400,
+  "final_revanche": 60,
+  "missao": 20,
+  "capitulo": 50
  },
  "ramos": {
   "domador": {

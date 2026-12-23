@@ -28,6 +28,25 @@ func _initialize() -> void:
 	for sid in ["cobre", "prata", "ouro"]:
 		j.inventario.remover("selo_" + sid, j.inventario.quantidade("selo_" + sid))
 	j.inventario.adicionar("selo_cobre", 40)
+	# escolha dos selos: padrão só Cobre com 10 guardados; o que não foi marcado nunca é gasto
+	_checar(Vigilia.selos_livres(j) == 30 and Vigilia.selo_da_vez(j) == "cobre", "sem escolher: só Cobre, guardando 10")
+	j.inventario.adicionar("selo_prata", 15)
+	Vigilia.definir(j, ["prata"], 5)
+	_checar(Vigilia.selo_da_vez(j) == "prata" and Vigilia.selos_livres(j) == 10, "só Prata, guardando 5")
+	for i in 30:
+		Vigilia.tentar_captura(j, Mistico.criar("brasalho" if Dados.especies.has("brasalho") else Dados.especies.keys()[0], 5, rng), "Teste", rng)
+	_checar(j.inventario.quantidade("selo_prata") == 5 and j.inventario.quantidade("selo_cobre") == 40, "gasta a Prata até a reserva e não toca no Cobre")
+	_checar(not Vigilia.tem_selo(j), "na reserva ela para")
+	Vigilia.definir(j, ["ouro", "cobre", "prata"], 0)
+	_checar(Vigilia.selo_da_vez(j) == "cobre", "com vários marcados, o mais barato primeiro")
+	Vigilia.definir(j, [], 0)
+	_checar(Vigilia.selo_da_vez(j) == "", "nenhum marcado: não gasta nada")
+	Vigilia.definir(j, ["cobre"], 0)
+	var copia := Jogador.from_dict(JSON.parse_string(JSON.stringify(j.to_dict())))
+	_checar(Vigilia.escolha(copia) == {"usar": ["cobre"], "reserva": 0}, "a escolha fica no save")
+	var velho := j.to_dict()
+	velho.erase("vigilia_selos")
+	_checar(int(Vigilia.escolha(Jogador.from_dict(velho)).reserva) == 10, "save antigo abre com o padrão")
 	var capt := 0
 	var gastos := 0
 	for i in 12:
@@ -38,6 +57,12 @@ func _initialize() -> void:
 		_checar(r.resultado in ["capturado", "fugiu", "desistiu"], "resultado conhecido: %s" % r.resultado)
 	_checar(j.inventario.quantidade("selo_cobre") == 40 - gastos, "cada arremesso gasta um selo")
 	_checar(capt > 0, "a vigília captura alguém")
+	var alvo_m := Mistico.criar("brasalho" if Dados.especies.has("brasalho") else Dados.especies.keys()[0], 5, rng)
+	Talentos.essencia_captura(j, alvo_m, false)  # gasta o bônus da primeira do dia
+	var cheia := Talentos.essencia_captura(j, alvo_m, true)
+	Talentos.parte_captura = 0.25
+	_checar(Talentos.essencia_captura(j, alvo_m, true) <= ceili(cheia * 0.25) + 1, "na Vigília a captura rende um quarto da Mística")
+	Talentos.parte_captura = 1.0
 	# ---------------------------------------------------------------- botão Fugir da batalha
 	var jb := Jogador.novo("Teste", "fogo", rng)
 	var tb: Array[Mistico] = []
@@ -104,6 +129,25 @@ func _initialize() -> void:
 		jg.inventario.remover("selo_" + sid, jg.inventario.quantidade("selo_" + sid))
 	_checar(not cena.iniciar_vigilia(), "sem selos a vigília na grama não começa")
 	jg.inventario.adicionar("selo_cobre", 400)
+	# o botão da Vigília pergunta os selos antes
+	jg.inventario.adicionar("selo_prata", 30)
+	jg.inventario.adicionar("selo_ouro", 8)
+	cena.alternar_vigilia()
+	for i in 6: await process_frame
+	var ts: TelaSelosVigilia = null
+	for c in cena.camada_modal.get_children():
+		if c is TelaSelosVigilia:
+			ts = c
+	_checar(ts != null and cena.vigilia == null, "na grama, a Vigília pergunta os selos antes de começar")
+	await _print("vigilia_selos")
+	ts.botoes["cobre"].pressed.emit()
+	_checar(ts.botoes["comecar"].disabled, "nenhum selo marcado: não começa")
+	ts.botoes["cobre"].pressed.emit()
+	ts.botoes["reserva_0"].pressed.emit()
+	ts.botoes["comecar"].pressed.emit()
+	for i in 3: await process_frame
+	_checar(cena.vigilia != null and not cena.bloqueado and cena._vig_selos.visible, "Começar fecha a tela e a vigília roda")
+	cena.vigilia = null
 	t0 = Time.get_unix_time_from_system()
 	_checar(cena.iniciar_vigilia(t0), "começa a vigília na grama alta")
 	cena._processar_vigilia(t0 + 3600.0)
@@ -111,6 +155,7 @@ func _initialize() -> void:
 	_checar(vg != null and vg.encontros == 120, "uma hora: 120 encontros (%d)" % (vg.encontros if vg else -1))
 	_checar(vg.capturas.size() > 0 and vg.selos_gastos > 0, "captura e gasta selos")
 	_checar(jg.inventario.quantidade("selo_cobre") == 400 - vg.selos_gastos, "selos descontados")
+	_checar(jg.inventario.quantidade("selo_prata") >= 30 and jg.inventario.quantidade("selo_ouro") >= 8, "Prata e Ouro intactos")
 	for i in 10: await process_frame
 	await _print("vigilia_grama")
 	cena.parar_vigilia("Teste encerrou.")

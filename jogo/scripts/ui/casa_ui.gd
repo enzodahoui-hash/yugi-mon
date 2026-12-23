@@ -932,7 +932,7 @@ func _montar_ampliar(raiz: Control) -> void:
 	var nv := Casa.nivel(j)
 	var v := VBoxContainer.new()
 	v.set_meta("amp", true)
-	v.position = Vector2(24, 14)
+	v.position = Vector2(8, 14)  # os 5 cartões juntos têm 1.260 px
 	v.add_theme_constant_override("separation", 8)
 	raiz.add_child(v)
 	v.add_child(Tema.label("Casa: %s" % Casa.info_nivel(nv).nome, 30, Tema.OURO, true))

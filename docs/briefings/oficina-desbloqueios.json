@@ -51,7 +51,15 @@
      "valores": {
       "batida": 6.6,
       "aco": 0.05
-     }
+     },
+     "provas": [
+      {
+       "tipo": "diario",
+       "arg": "vitorias",
+       "meta": 40,
+       "texto": "Vencer 40 batalhas"
+      }
+     ]
     },
     {
      "id": "lamina_temperada",
@@ -67,7 +75,15 @@
      "icone": "lamina_temperada",
      "valores": {
       "aco": 0.03
-     }
+     },
+     "provas": [
+      {
+       "tipo": "diario",
+       "arg": "duelos_vencidos",
+       "meta": 5,
+       "texto": "Vencer 5 duelos contra magos"
+      }
+     ]
     },
     {
      "id": "picareta_azul",
@@ -76,7 +92,7 @@
      "pais": [
       "lamina_temperada"
      ],
-     "aco": 80000,
+     "aco": 110000,
      "essencia": 1000,
      "nivel": 20,
      "efeito": "Batida 6,2 s e +10% de Aço por batida.",
@@ -84,7 +100,21 @@
      "valores": {
       "batida": 6.2,
       "aco": 0.1
-     }
+     },
+     "provas": [
+      {
+       "tipo": "raid",
+       "arg": "vencidas",
+       "meta": 3,
+       "texto": "Vencer 3 raids"
+      },
+      {
+       "tipo": "torres",
+       "arg": "",
+       "meta": 2,
+       "texto": "Tomar 2 torres"
+      }
+     ]
     },
     {
      "id": "gema_foco",
@@ -93,14 +123,28 @@
      "pais": [
       "picareta_azul"
      ],
-     "aco": 150000,
+     "aco": 210000,
      "essencia": 1800,
      "nivel": 28,
      "efeito": "+20% na chance dos itens que caem da pedra.",
      "icone": "gema_foco",
      "valores": {
       "itens_pedra": 0.2
-     }
+     },
+     "provas": [
+      {
+       "tipo": "diario",
+       "arg": "vitorias_perfeitas",
+       "meta": 40,
+       "texto": "40 vitórias sem ninguém cair"
+      },
+      {
+       "tipo": "diario",
+       "arg": "contratos_guilda",
+       "meta": 8,
+       "texto": "8 contratos da Guilda"
+      }
+     ]
     },
     {
      "id": "picareta_vermelha",
@@ -109,7 +153,7 @@
      "pais": [
       "gema_foco"
      ],
-     "aco": 280000,
+     "aco": 450000,
      "essencia": 3000,
      "nivel": 35,
      "efeito": "Batida 5,7 s e +18% de Aço por batida.",
@@ -117,7 +161,27 @@
      "valores": {
       "batida": 5.7,
       "aco": 0.18
-     }
+     },
+     "provas": [
+      {
+       "tipo": "raid",
+       "arg": "vencidas",
+       "meta": 12,
+       "texto": "Vencer 12 raids"
+      },
+      {
+       "tipo": "torres_reinos",
+       "arg": "",
+       "meta": 3,
+       "texto": "Tomar torre em 3 reinos"
+      },
+      {
+       "tipo": "mistico",
+       "arg": "nivel",
+       "meta": 40,
+       "texto": "Uma criatura no nível 40"
+      }
+     ]
     },
     {
      "id": "empunhadura_runica",
@@ -126,14 +190,28 @@
      "pais": [
       "picareta_vermelha"
      ],
-     "aco": 450000,
+     "aco": 720000,
      "essencia": 5500,
      "nivel": 42,
      "efeito": "Batida −0,2 s.",
      "icone": "empunhadura_runica",
      "valores": {
       "menos_batida": 0.2
-     }
+     },
+     "provas": [
+      {
+       "tipo": "diario",
+       "arg": "duelos_vencidos",
+       "meta": 40,
+       "texto": "Vencer 40 duelos contra magos"
+      },
+      {
+       "tipo": "diario",
+       "arg": "seq_recorde",
+       "meta": 20,
+       "texto": "20 vitórias seguidas"
+      }
+     ]
     },
     {
      "id": "picareta_amarela",
@@ -142,7 +220,7 @@
      "pais": [
       "empunhadura_runica"
      ],
-     "aco": 900000,
+     "aco": 1800000,
      "essencia": 9000,
      "nivel": 50,
      "efeito": "Batida 5,2 s, +30% de Aço e o Golpe Lendário: a cada 25 batidas, uma vale ×5 com faíscas douradas.",
@@ -151,7 +229,33 @@
       "batida": 5.2,
       "aco": 0.3,
       "golpe_lendario": 25
-     }
+     },
+     "provas": [
+      {
+       "tipo": "raid",
+       "arg": "vencidas",
+       "meta": 40,
+       "texto": "Vencer 40 raids"
+      },
+      {
+       "tipo": "torres_reinos",
+       "arg": "",
+       "meta": 8,
+       "texto": "Tomar torre nos 8 reinos"
+      },
+      {
+       "tipo": "mistico",
+       "arg": "pm",
+       "meta": 3500,
+       "texto": "Uma criatura com 3.500 de PM"
+      },
+      {
+       "tipo": "insignias",
+       "arg": "",
+       "meta": 7,
+       "texto": "As 7 insígnias"
+      }
+     ]
     }
    ]
   },
@@ -186,7 +290,15 @@
      "icone": "botas_trilha",
      "valores": {
       "velocidade": 0.05
-     }
+     },
+     "provas": [
+      {
+       "tipo": "diario",
+       "arg": "totens_girados",
+       "meta": 40,
+       "texto": "Girar 40 totens"
+      }
+     ]
     },
     {
      "id": "bussola_veios",
@@ -195,14 +307,28 @@
      "pais": [
       "lanterna_mineiro"
      ],
-     "aco": 70000,
+     "aco": 100000,
      "essencia": 800,
      "nivel": 22,
      "efeito": "O minimapa mostra todas as pedras de Aço, na cor de cada uma, até onde você ainda não andou. E passa a funcionar dentro da mina.",
      "icone": "bussola_veios",
      "valores": {
       "ver_veios": 1
-     }
+     },
+     "provas": [
+      {
+       "tipo": "raid",
+       "arg": "vencidas",
+       "meta": 2,
+       "texto": "Vencer 2 raids"
+      },
+      {
+       "tipo": "insignias",
+       "arg": "",
+       "meta": 2,
+       "texto": "2 insígnias"
+      }
+     ]
     },
     {
      "id": "botas_vento",
@@ -211,14 +337,28 @@
      "pais": [
       "botas_trilha"
      ],
-     "aco": 150000,
+     "aco": 210000,
      "essencia": 1200,
      "nivel": 30,
      "efeito": "Anda 10% mais rápido (substitui as de Trilha).",
      "icone": "botas_vento",
      "valores": {
       "velocidade": 0.1
-     }
+     },
+     "provas": [
+      {
+       "tipo": "diario",
+       "arg": "ovos_chocados",
+       "meta": 15,
+       "texto": "Chocar 15 ovos"
+      },
+      {
+       "tipo": "torres",
+       "arg": "",
+       "meta": 4,
+       "texto": "Tomar 4 torres"
+      }
+     ]
     },
     {
      "id": "lanterna_cristal",
@@ -227,7 +367,7 @@
      "pais": [
       "bussola_veios"
      ],
-     "aco": 350000,
+     "aco": 560000,
      "essencia": 2500,
      "nivel": 45,
      "efeito": "Mostra em cima de cada pedra a raridade, as batidas que restam e em quanto tempo ela volta. A luz alcança 50% mais longe (substitui a de Mineiro).",
@@ -235,7 +375,21 @@
      "valores": {
       "luz": 0.5,
       "ver_pedras": 1
-     }
+     },
+     "provas": [
+      {
+       "tipo": "raid",
+       "arg": "vencidas",
+       "meta": 20,
+       "texto": "Vencer 20 raids"
+      },
+      {
+       "tipo": "ligas",
+       "arg": "",
+       "meta": 3,
+       "texto": "Vencer a liga de 3 reinos"
+      }
+     ]
     }
    ]
   },
@@ -256,7 +410,15 @@
      "icone": "sacola_selos",
      "valores": {
       "desconto_cobre": 0.1
-     }
+     },
+     "provas": [
+      {
+       "tipo": "diario",
+       "arg": "capturas",
+       "meta": 40,
+       "texto": "Capturar 40 criaturas"
+      }
+     ]
     },
     {
      "id": "isca_aromatica",
@@ -284,21 +446,37 @@
      "icone": "luvas_arremesso",
      "valores": {
       "excelente": 0.1
-     }
+     },
+     "provas": [
+      {
+       "tipo": "diario",
+       "arg": "arremessos_excelentes",
+       "meta": 25,
+       "texto": "25 arremessos Excelentes"
+      }
+     ]
     },
     {
      "id": "rede_expedicao",
      "nome": "Rede de Expedição",
      "raridade": "azul",
      "pais": [],
-     "aco": 100000,
+     "aco": 140000,
      "essencia": 1000,
      "nivel": 25,
      "efeito": "+1 criatura trazida por expedição.",
      "icone": "rede_expedicao",
      "valores": {
       "expedicao_extra": 1
-     }
+     },
+     "provas": [
+      {
+       "tipo": "bestiario",
+       "arg": "",
+       "meta": 25,
+       "texto": "25% do Bestiário"
+      }
+     ]
     },
     {
      "id": "luvas_mestre",
@@ -307,14 +485,28 @@
      "pais": [
       "luvas_arremesso"
      ],
-     "aco": 180000,
+     "aco": 250000,
      "essencia": 1600,
      "nivel": 32,
      "efeito": "A faixa de 'Excelente' fica 20% maior (substitui).",
      "icone": "luvas_mestre",
      "valores": {
       "excelente": 0.2
-     }
+     },
+     "provas": [
+      {
+       "tipo": "diario",
+       "arg": "arremessos_excelentes",
+       "meta": 120,
+       "texto": "120 arremessos Excelentes"
+      },
+      {
+       "tipo": "diario",
+       "arg": "capturas_de_primeira",
+       "meta": 40,
+       "texto": "40 capturas de primeira"
+      }
+     ]
     },
     {
      "id": "selos_nobres",
@@ -323,14 +515,28 @@
      "pais": [
       "sacola_selos"
      ],
-     "aco": 250000,
+     "aco": 400000,
      "essencia": 2000,
      "nivel": 38,
      "efeito": "Selos de Prata e Ouro custam 10% menos.",
      "icone": "selos_nobres",
      "valores": {
       "desconto_nobre": 0.1
-     }
+     },
+     "provas": [
+      {
+       "tipo": "diario",
+       "arg": "capturas",
+       "meta": 300,
+       "texto": "Capturar 300 criaturas"
+      },
+      {
+       "tipo": "diario",
+       "arg": "contratos_guilda",
+       "meta": 15,
+       "texto": "15 contratos da Guilda"
+      }
+     ]
     },
     {
      "id": "amuleto_cintilante",
@@ -340,14 +546,34 @@
       "rede_expedicao",
       "luvas_mestre"
      ],
-     "aco": 800000,
+     "aco": 1600000,
      "essencia": 7000,
      "nivel": 50,
      "efeito": "Chance de criatura cintilante ×1,25.",
      "icone": "amuleto_cintilante",
      "valores": {
       "cintilante": 1.25
-     }
+     },
+     "provas": [
+      {
+       "tipo": "diario",
+       "arg": "cintilantes_capturados",
+       "meta": 10,
+       "texto": "Capturar 10 cintilantes"
+      },
+      {
+       "tipo": "bestiario",
+       "arg": "",
+       "meta": 60,
+       "texto": "60% do Bestiário"
+      },
+      {
+       "tipo": "raridade",
+       "arg": "lendaria",
+       "meta": 3,
+       "texto": "Ter 3 espécies lendárias"
+      }
+     ]
     }
    ]
   },
@@ -394,7 +620,15 @@
      "nivel": 20,
      "efeito": "Nível 3: cozinha e jardim, +2 baús, vitrine de 3 Místicos.",
      "icone": "bau_reforcado",
-     "valores": {}
+     "valores": {},
+     "provas": [
+      {
+       "tipo": "diario",
+       "arg": "missoes_concluidas",
+       "meta": 10,
+       "texto": "Concluir 10 missões"
+      }
+     ]
     },
     {
      "id": "bau_extra_1",
@@ -419,12 +653,26 @@
      "pais": [
       "casa_3"
      ],
-     "aco": 250000,
+     "aco": 400000,
      "essencia": 0,
      "nivel": 35,
      "efeito": "Nível 4: 2 andares, oficina e sala de troféus, +2 baús.",
      "icone": "bau_arcano",
-     "valores": {}
+     "valores": {},
+     "provas": [
+      {
+       "tipo": "insignias",
+       "arg": "",
+       "meta": 4,
+       "texto": "4 insígnias"
+      },
+      {
+       "tipo": "diario",
+       "arg": "duelos_vencidos",
+       "meta": 25,
+       "texto": "Vencer 25 duelos contra magos"
+      }
+     ]
     },
     {
      "id": "bau_extra_2",
@@ -433,14 +681,22 @@
      "pais": [
       "casa_4"
      ],
-     "aco": 120000,
+     "aco": 170000,
      "essencia": 900,
      "nivel": 30,
      "efeito": "+200 espaços no armazém da casa.",
      "icone": "bau_arcano",
      "valores": {
       "armazem": 200
-     }
+     },
+     "provas": [
+      {
+       "tipo": "diario",
+       "arg": "vitorias",
+       "meta": 200,
+       "texto": "Vencer 200 batalhas"
+      }
+     ]
     },
     {
      "id": "casa_5",
@@ -449,12 +705,32 @@
      "pais": [
       "casa_4"
      ],
-     "aco": 900000,
+     "aco": 1800000,
      "essencia": 0,
      "nivel": 50,
      "efeito": "Nível 5: torre, biblioteca e sala dos lendários, +3 baús.",
      "icone": "bau_arcano",
-     "valores": {}
+     "valores": {},
+     "provas": [
+      {
+       "tipo": "mundo",
+       "arg": "ozne_vencido",
+       "meta": 1,
+       "texto": "Vencer Ozne"
+      },
+      {
+       "tipo": "raid",
+       "arg": "vencidas",
+       "meta": 30,
+       "texto": "Vencer 30 raids"
+      },
+      {
+       "tipo": "torres_reinos",
+       "arg": "",
+       "meta": 8,
+       "texto": "Tomar torre nos 8 reinos"
+      }
+     ]
     }
    ]
   },
@@ -532,14 +808,22 @@
      "pais": [
       "moveis_verdes"
      ],
-     "aco": 90000,
+     "aco": 125000,
      "essencia": 700,
      "nivel": 22,
      "efeito": "Libera os móveis de até 30.000 Aço.",
      "icone": "moveis_azuis",
      "valores": {
       "moveis_ate": 30000
-     }
+     },
+     "provas": [
+      {
+       "tipo": "diario",
+       "arg": "moveis_comprados",
+       "meta": 15,
+       "texto": "Comprar 15 móveis"
+      }
+     ]
     },
     {
      "id": "moveis_vermelhos",
@@ -548,14 +832,28 @@
      "pais": [
       "moveis_azuis"
      ],
-     "aco": 280000,
+     "aco": 450000,
      "essencia": 2000,
      "nivel": 35,
      "efeito": "Libera os móveis de até 160.000 Aço.",
      "icone": "moveis_vermelhos",
      "valores": {
       "moveis_ate": 160000
-     }
+     },
+     "provas": [
+      {
+       "tipo": "diario",
+       "arg": "moveis_comprados",
+       "meta": 40,
+       "texto": "Comprar 40 móveis"
+      },
+      {
+       "tipo": "diario",
+       "arg": "servicos_guilda",
+       "meta": 15,
+       "texto": "15 serviços da Guilda"
+      }
+     ]
     },
     {
      "id": "moveis_amarelos",
@@ -564,14 +862,28 @@
      "pais": [
       "moveis_vermelhos"
      ],
-     "aco": 750000,
+     "aco": 1500000,
      "essencia": 6000,
      "nivel": 50,
      "efeito": "Libera todos os móveis, até os mais caros.",
      "icone": "moveis_amarelos",
      "valores": {
       "moveis_ate": 999999
-     }
+     },
+     "provas": [
+      {
+       "tipo": "diario",
+       "arg": "duelos_vencidos",
+       "meta": 60,
+       "texto": "Vencer 60 duelos contra magos"
+      },
+      {
+       "tipo": "raid",
+       "arg": "vencidas",
+       "meta": 30,
+       "texto": "Vencer 30 raids"
+      }
+     ]
     }
    ]
   },
@@ -623,12 +935,20 @@
      "pais": [
       "cozinha_arcana"
      ],
-     "aco": 90000,
+     "aco": 125000,
      "essencia": 800,
      "nivel": 25,
      "efeito": "Pratos ★★★ (50% mais fortes) e 2 porções por vez.",
      "icone": "fogao_pedra",
-     "valores": {}
+     "valores": {},
+     "provas": [
+      {
+       "tipo": "diario",
+       "arg": "pratos_cozidos",
+       "meta": 20,
+       "texto": "Cozinhar 20 pratos"
+      }
+     ]
     },
     {
      "id": "estufa",
@@ -637,12 +957,20 @@
      "pais": [
       "jardim"
      ],
-     "aco": 140000,
+     "aco": 200000,
      "essencia": 1000,
      "nivel": 30,
      "efeito": "As plantas crescem 25% mais rápido.",
      "icone": "estufa",
-     "valores": {}
+     "valores": {},
+     "provas": [
+      {
+       "tipo": "diario",
+       "arg": "colheitas",
+       "meta": 40,
+       "texto": "Fazer 40 colheitas"
+      }
+     ]
     },
     {
      "id": "fornalha_2",
@@ -651,12 +979,26 @@
      "pais": [
       "fornalha_1"
      ],
-     "aco": 160000,
-     "essencia": 0,
+     "aco": 260000,
+     "essencia": 1500,
      "nivel": 30,
      "efeito": "Forja relíquias épicas.",
      "icone": "fornalha_2",
-     "valores": {}
+     "valores": {},
+     "provas": [
+      {
+       "tipo": "diario",
+       "arg": "reliquias_forjadas",
+       "meta": 10,
+       "texto": "Forjar 10 relíquias"
+      },
+      {
+       "tipo": "raid",
+       "arg": "vencidas",
+       "meta": 8,
+       "texto": "Vencer 8 raids"
+      }
+     ]
     },
     {
      "id": "fornalha_3",
@@ -665,16 +1007,36 @@
      "pais": [
       "fornalha_2"
      ],
-     "aco": 450000,
-     "essencia": 0,
+     "aco": 900000,
+     "essencia": 5000,
      "nivel": 45,
      "efeito": "Forja relíquias lendárias.",
      "icone": "fornalha_3",
-     "valores": {}
+     "valores": {},
+     "provas": [
+      {
+       "tipo": "diario",
+       "arg": "reliquias_forjadas",
+       "meta": 35,
+       "texto": "Forjar 35 relíquias"
+      },
+      {
+       "tipo": "raid",
+       "arg": "vencidas",
+       "meta": 25,
+       "texto": "Vencer 25 raids"
+      },
+      {
+       "tipo": "torres_reinos",
+       "arg": "",
+       "meta": 5,
+       "texto": "Tomar torre em 5 reinos"
+      }
+     ]
     }
    ]
   }
  ],
- "total_aco": 7328000,
- "total_essencia": 51330
+ "total_aco": 12818000,
+ "total_essencia": 57830
 }

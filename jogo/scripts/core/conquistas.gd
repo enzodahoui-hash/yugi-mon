@@ -112,6 +112,10 @@ static func valor(j: Jogador, c: Dictionary, ret: Dictionary) -> int:
 			return int(ret.no_topo)
 		"raid":
 			return int(j.raid.get(arg, 0))
+		"torres":  # ginásios de rua tomados (a mesma torre conta de novo)
+			return int(Ginasios.estado(j).conquistas)
+		"torres_reinos":
+			return Ginasios.estado(j).mapas_tomados.size()
 		"amizade":
 			var melhor := 0
 			for uid in Companheiro.estado(j).pontos:

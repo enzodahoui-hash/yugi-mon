@@ -227,9 +227,9 @@ NIVEIS = [
      "libera": "Sala e quarto, +1 baú, lugar para mais móveis."},
     {"nivel": 3, "nome": "Casa", "nivel_mago": 20, "custo": 60000, "baus": 4, "moveis": 26,
      "libera": "Cozinha e horta de frutas de captura, +2 baús, vitrine de Místicos."},
-    {"nivel": 4, "nome": "Sobrado", "nivel_mago": 35, "custo": 250000, "baus": 6, "moveis": 36,
+    {"nivel": 4, "nome": "Sobrado", "nivel_mago": 35, "custo": 400000, "baus": 6, "moveis": 36,
      "libera": "Oficina com bancada de alquimia, sala de troféus, +2 baús."},
-    {"nivel": 5, "nome": "Mansão Arcana", "nivel_mago": 50, "custo": 900000, "baus": 12, "moveis": 120,
+    {"nivel": 5, "nome": "Mansão Arcana", "nivel_mago": 50, "custo": 1800000, "baus": 12, "moveis": 120,
      "libera": "7 cômodos: Grande Salão, quarto, biblioteca da torre, Galeria dos Lendários, Cofre (8 baús), estufa e sala do companheiro."},
 ]
 

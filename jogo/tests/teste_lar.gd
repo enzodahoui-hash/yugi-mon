@@ -15,6 +15,7 @@ func _checar(ok: bool, nome: String) -> void:
 
 func _initialize() -> void:
 	Jogador.caminho_save = "user://teste_save_teste_lar.json"  # nunca toca no save real
+	Oficina.sem_provas = true  # as provas têm teste próprio (teste_desafio)
 	Dados.garantir()
 	rng.seed = 7171
 	_save_antigo()

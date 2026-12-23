@@ -85,7 +85,11 @@ Temporada de 6 semanas, 50 páginas. A trilha grátis existe e é boa; a paga ve
 - +25% de XP do mago e das criaturas.
 - Encontros raros: chance de Cintilante ×1,5 e rara ou épica ×1,25, só no mundo.
 - Limite de Lumes de 60 para 100 por dia.
-- Vigília mais longa e uma busca extra no Rastreio por dia.
+- **A Vigília é o carro-chefe do passe** (ideia do dono, 23/12: "um diferencial terrível"), junto com as skins. Sugestão: 1 a 2 horas por
+  dia de graça, para todo mundo provar; a noite inteira (até 12 horas) só com o passe. Os limites que já existem continuam valendo para os dois:
+  captura da Vigília rende 1/4 da Essência Mística, ovo não choca e ela não vence batalha. Assim quem paga poupa tempo, mas não pula as provas.
+  Hoje, no jogo do dono, ela segue liberada por inteiro.
+- Uma busca extra no Rastreio por dia.
 - Um traje que evolui nas páginas 1, 20 e 50, e 1.000 Lumes ao longo da trilha.
 
 **A paga não dá:** criatura exclusiva, IV maior, PM extra, vantagem em duelo entre jogadores.

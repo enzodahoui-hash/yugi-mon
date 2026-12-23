@@ -13,6 +13,7 @@ func _checar(c: bool, msg: String) -> void:
 func _initialize() -> void:
 	Dados.garantir()
 	Jogador.caminho_save = "user://teste_oficina.json"
+	Oficina.sem_provas = true  # as provas têm teste próprio (teste_desafio)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 5
 	var j := Jogador.novo("Teste", "pedra", rng)

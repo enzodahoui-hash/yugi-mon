@@ -488,8 +488,11 @@ static func fim_da_luta(j: Jogador, id: String, caidas: Array, time: Array, venc
 		return {"tomou": false, "textos": textos}
 	j.diario.vitorias += 1
 	var nv := 0
+	var ess := 0
 	for g in caidas:
 		nv = maxi(nv, int(g.nivel))
+		ess += Talentos.essencia_vitoria(j, "guardia", int(g.nivel))
+	Talentos.ganhar_essencia(j, ess)
 	if Colecao.dar_xp_mago(j, 20 + nv * 3) > 0:
 		textos.append("Você subiu para o nível de mago %d!" % j.nivel)
 	var doces := rng.randi_range(int(cfg().vitoria.doces[0]), int(cfg().vitoria.doces[1]))
@@ -498,13 +501,14 @@ static func fim_da_luta(j: Jogador, id: String, caidas: Array, time: Array, venc
 		tr.ordem = ""
 		tr.visto = t
 		doces += int(cfg().vitoria.doces_conquista)
+		ess += Talentos.premiar(j, "torre")
 		estado(j).conquistas = int(estado(j).conquistas) + 1
 		var mapa_id := String(info(id).get("mapa", ""))
 		if mapa_id != "" and not mapa_id in estado(j).mapas_tomados:
 			estado(j).mapas_tomados.append(mapa_id)
 		textos.push_front("A torre ficou sem dono! " + texto_lumes(ganhar_lumes(j, int(cfg().lumes.conquista), t)))
 	j.inventario.adicionar("doce_animo", doces)
-	textos.append("+%d Doce%s de Ânimo" % [doces, "s" if doces > 1 else ""])
+	textos.append("+%d Doce%s de Ânimo, +%d Essência Mística" % [doces, "s" if doces > 1 else "", ess])
 	return {"tomou": tomou, "textos": textos}
 
 

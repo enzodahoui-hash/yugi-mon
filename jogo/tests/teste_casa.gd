@@ -63,7 +63,7 @@ func _dados() -> void:
 	_checar(niveis.size() == 5, "5 níveis de casa")
 	var custos := niveis.map(func(n): return int(n.custo))
 	var baus := niveis.map(func(n): return int(n.baus))
-	_checar(custos == [0, 6000, 60000, 250000, 900000], "custos %s" % [custos])
+	_checar(custos == [0, 6000, 60000, 400000, 1800000], "custos %s" % [custos])
 	_checar(baus == [1, 2, 4, 6, 12], "baús por nível %s" % [baus])
 	var cat := Casa.catalogo()
 	_checar((cat.moveis as Dictionary).size() >= 100, "100+ móveis (%d)" % (cat.moveis as Dictionary).size())
@@ -186,7 +186,8 @@ func _ampliar() -> void:
 	_checar(depois < guardados, "a Casinha usa primeiro os móveis guardados (%d → %d)" % [guardados, depois])
 	_checar(Casa.capacidade(j) >= 100, "Casinha com 2 baús")
 	j.nivel = 50
-	j.inventario.aco_negro = 60000 + 250000 + 900000
+	j.inventario.aco_negro = 60000 + 400000 + 1800000
+	Oficina.sem_provas = true  # aqui o assunto é a obra; as provas são do teste_desafio
 	Casa.ampliar(j)
 	Casa.ampliar(j)
 	Casa.ampliar(j)
