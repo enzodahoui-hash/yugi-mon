@@ -41,16 +41,13 @@ func _montar() -> void:
 		var p := PecasGinasio.painel(self, Rect2(40 + i * 303, 112, 291, 500), Color("#1d1430").lerp(cor, 0.16 if usa else 0.04), Tema.OURO if usa else (Color("#8d7ab8") if tem else Color("#4a3a6e")), 4 if usa else 2, 18)
 		var f := PecasGinasio.painel(p, Rect2(16, 16, 259, 190), Color("#2c2046"), Color(1, 1, 1, 0.12), 1)
 		var lenda: bool = inf.get("lendaria", false)
-		if inf.flutua:  # as que voam aparecem voando
-			var v := Vitrine.new()
-			v.size = f.size
-			v.arte = "vassoura_%d" if lenda else "tapete_lado_%d"
-			v.raios = lenda
-			v.clip_contents = true
-			f.add_child(v)
-			f.move_child(v, 0)
-		else:
-			PecasGinasio.figura(f, "res://arte/itens/montaria_%s.png" % id, Rect2(45, 10, 170, 170), false)
+		var v := Vitrine.new()  # todas aparecem em movimento
+		v.size = f.size
+		v.arte = {"vassoura": "vassoura_%d", "tapete": "tapete_lado_%d"}.get(id, id + "_lado")
+		v.raios = lenda
+		v.voa = inf.flutua
+		v.clip_contents = true
+		f.add_child(v)
 		PecasGinasio.texto(p, String(inf.nome), 22, Tema.OURO if usa else Color.WHITE, Rect2(8, 214, 275, 32), 1, true)
 		PecasGinasio.texto(p, "Velocidade ×%s%s" % [str(inf.vel).replace(".", ","), "  ·  flutua" if inf.flutua else ""], 16, Color("#8fe3ff"), Rect2(8, 246, 275, 26), 1)
 		PecasGinasio.texto(p, String(inf.texto), 15, Tema.TEXTO, Rect2(18, 268 if lenda else 280, 255, 110), 1)
@@ -141,14 +138,23 @@ class Vitrine extends Control:
 	var esc := 1.0
 	var arte := "vassoura_%d"
 	var raios := true
+	var voa := true
 	var entrada := 1.0  # 0 = ainda fora da tela
 	var _t := 0.0
 	var _q: Array[Texture2D] = []
 
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		for i in 4:
-			_q.append(load("res://arte/mapa/montaria_%s.png" % (arte % i)))
+		if "%d" in arte:
+			for i in 4:
+				_q.append(load("res://arte/mapa/montaria_%s.png" % (arte % i)))
+			return
+		var folha: Texture2D = load("res://arte/mapa/montaria_%s.png" % arte)
+		for i in range(4, 10):  # os quadros da corrida
+			var a := AtlasTexture.new()
+			a.atlas = folha
+			a.region = Rect2(i * folha.get_width() / 10.0, 0, folha.get_width() / 10.0, folha.get_height())
+			_q.append(a)
 
 	func _process(dt: float) -> void:
 		_t += dt
@@ -168,9 +174,9 @@ class Vitrine extends Control:
 			draw_line(Vector2(x, y), Vector2(x + v * 0.16 * esc, y), Color(0.75, 0.9, 1.0, 0.25 + 0.35 * absf(sin(_t * 2.0 + i))), 1.0 * esc)
 		var tam := _q[0].get_size() * esc
 		var e := 1.0 - pow(1.0 - entrada, 3.0)
-		var p := c + Vector2(lerpf(size.x, 0.0, e), sin(_t * 2.2) * 5.0 * esc)
-		draw_set_transform(p, -0.10 + sin(_t * 1.4) * 0.03)
-		draw_texture_rect(_q[int(_t * 9.0) % 4], Rect2(-tam / 2.0, tam), false)
+		var p := c + Vector2(lerpf(size.x, 0.0, e), sin(_t * 2.2) * 5.0 * esc if voa else 14.0)
+		draw_set_transform(p, -0.10 + sin(_t * 1.4) * 0.03 if voa else 0.0)
+		draw_texture_rect(_q[int(_t * (9.0 if voa else 12.0)) % _q.size()], Rect2(-tam / 2.0, tam), false)
 		draw_set_transform(Vector2.ZERO)
 		if entrada < 1.0:
 			draw_rect(Rect2(Vector2.ZERO, size), Color(0.8, 0.95, 1.0, 0.5 * sin(entrada * PI)))

@@ -2,8 +2,8 @@
  "_comentario": "Montarias compradas com Lumes (ginásios). exige = provas além do preço (tipo: ver Montarias.provas); vel = quanto o mago anda mais rápido; ovo = quanto cada casa conta para chocar ovos (quem corre chega antes, mas nunca passa de +50% por minuto: vel x ovo <= 1.5); flutua = passa sobre água, lava e canteiros e não acorda a grama alta; sela = [x, altura] do assento na arte, com x de 0 (frente) a 1 (cauda) e altura em px acima do chão.",
  "ordem": ["cervo", "guara", "tapete", "vassoura"],
  "tipos": {
-  "cervo": {"nome": "Cervo Rúnico", "preco": 300, "vel": 1.4, "ovo": 0.9, "flutua": false, "sela": [0.62, 60], "texto": "Pisa tão leve que nem amassa a grama. Anda 40% mais rápido."},
-  "guara": {"nome": "Guará Rúnico", "preco": 800, "vel": 1.7, "ovo": 0.8, "flutua": false, "sela": [0.55, 58], "texto": "Corre com fogo azul na crina. Anda 70% mais rápido."},
+  "cervo": {"nome": "Cervo Rúnico", "preco": 300, "vel": 1.4, "ovo": 0.9, "flutua": false, "sela": [0.578, 61], "texto": "Pisa tão leve que nem amassa a grama. Anda 40% mais rápido."},
+  "guara": {"nome": "Guará Rúnico", "preco": 800, "vel": 1.7, "ovo": 0.8, "flutua": false, "sela": [0.539, 59], "texto": "Corre com fogo azul na crina. Anda 70% mais rápido."},
   "tapete": {"nome": "Tapete de Névoa", "preco": 1600, "vel": 2.0, "ovo": 0.7, "flutua": true, "sela": [0.5, 34], "texto": "Flutua: passa sobre água, lava e canteiros, e os selvagens da grama não percebem. O dobro da velocidade."},
   "vassoura": {"nome": "Vassoura Cometa", "preco": 9000, "lendaria": true, "exige": [["nivel", 40], ["montarias", 3], ["torres_reinos", 8], ["raids", 15]], "vel": 2.5, "ovo": 0.6, "flutua": true, "sela": [0.42, 40], "texto": "Forjada com a cauda de um cometa. Voa sobre água e lava e deixa um rastro de luz."}
  }

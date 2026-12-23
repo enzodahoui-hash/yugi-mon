@@ -1,7 +1,7 @@
 """Montarias do mago (jogo/arte/mapa/montaria_*.png e ícones em arte/itens/).
-As duas de carne e osso saem das artes do próprio jogo (Galhadeiro e Guarabraseiro), recoloridas e reduzidas.
+O Cervo e o Guará (que correm) saem de gerar_montarias_vivas.py; aqui ficam só as cores deles.
 O tapete e a Vassoura Cometa são desenhados aqui, em 4x, e reduzidos ao tamanho do jogo. Rode: python ferramentas/gerar_montarias.py"""
-import colorsys, math, os
+import math, os
 from PIL import Image, ImageDraw, ImageFilter
 
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "jogo", "arte")
@@ -11,24 +11,6 @@ ITENS = os.path.join(RAIZ, "itens")
 
 def salvar(im, nome):
     im.save(os.path.join(MAPA, "montaria_%s.png" % nome), optimize=True)
-
-
-def criatura(origem, nome, alt, cor):
-    """Recorta, recolore pixel a pixel (h, s, v -> h, s, v) e reduz para `alt` px."""
-    im = Image.open(os.path.join(RAIZ, "criaturas", origem + ".png")).convert("RGBA")
-    im = im.crop(im.getbbox())
-    im = im.resize((round(im.width * 2 * alt / im.height), 2 * alt), Image.LANCZOS)
-    px = im.load()
-    for y in range(im.height):
-        for x in range(im.width):
-            r, g, b, a = px[x, y]
-            if a:
-                h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
-                h, s, v = cor(h, s, v)
-                px[x, y] = tuple(round(c * 255) for c in colorsys.hsv_to_rgb(h % 1, min(1, s), min(1, v))) + (a,)
-    im = im.resize((im.width // 2, alt), Image.LANCZOS)
-    salvar(im, nome)
-    return im
 
 
 def cervo(h, s, v):  # pelagem creme e musgo azulado nos chifres
@@ -385,8 +367,6 @@ def icone(im, nome):
 
 
 if __name__ == "__main__":
-    icone(criatura("galhadeiro", "cervo", 126, cervo), "cervo")
-    icone(criatura("guarabraseiro", "guara", 104, guara), "guara")
     for i in range(4):
         for vista in ("lado", "frente", "costas"):
             salvar(pano(i * math.pi / 2, vista), "tapete_%s_%d" % (vista, i))
