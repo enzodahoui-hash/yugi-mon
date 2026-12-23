@@ -1,11 +1,12 @@
 class_name TelaMontarias
 extends Control
-## Estábulo de montarias: comprar com Lumes e escolher qual usar.
+## Estábulo de montarias: comprar com Lumes, escolher qual usar ou montar nas próprias criaturas (segunda aba).
 
 signal mudou
 
 var jogador: Jogador
-var em_terra := true  # sobre a água não dá para trocar por uma que não flutua
+var aba := 0  # 0 = compradas, 1 = minhas criaturas
+var pagina := 0
 var botoes := {}  # testes
 var _msg := ""
 var _festa: Control = null  # a cena de quando a lendária é comprada
@@ -27,11 +28,88 @@ func _montar() -> void:
 	var cor := Color("#dca23a")
 	PecasGinasio.fundo(self, cor)
 	PecasGinasio.texto(self, "Montarias", 36, Tema.OURO, Rect2(40, 20, 600, 48), 0, true)
+	var minhas := Montarias.misticos(jogador)
+	for k in 2:
+		var b := PecasGinasio.botao(self, ["Compradas", "Minhas criaturas (%d)" % minhas.size()][k], Rect2([330, 510][k], 22, [168, 270][k], 44), _trocar_aba.bind(k), aba == k, 17)
+		botoes["aba%d" % k] = b
 	PecasGinasio.texto(self, "Valem ao ar livre. Monte e desça com o botão Montar ou a tecla Shift.", 17, Tema.TEXTO_SUAVE, Rect2(42, 70, 760, 28))
 	var pl := PecasGinasio.painel(self, Rect2(880, 22, 360, 66), Color("#1d1430"), cor, 2)
 	PecasGinasio.figura(pl, "res://arte/itens/lume.png", Rect2(12, 5, 56, 56))
 	PecasGinasio.texto(pl, "%d Lumes" % Ginasios.lumes(jogador), 24, Color("#ffe27a"), Rect2(80, 6, 270, 32), 0, true)
 	PecasGinasio.texto(pl, "Ganhe defendendo torres", 15, Tema.TEXTO_SUAVE, Rect2(80, 38, 270, 22))
+	if aba == 1:
+		_criaturas(minhas)
+	else:
+		_compradas(cor)
+	PecasGinasio.texto(self, _msg if _msg != "" else ["Montado, cada casa conta um pouco menos para os ovos, mas você anda bem mais: no fim eles chocam antes.",
+		"Quanto mais rara, mais rápida. Enquanto ela leva você, o companheiro descansa."][aba], 16, (Color("#ffb0a8") if _ruim else Color("#b8ffb0")) if _msg != "" else Tema.TEXTO_SUAVE, Rect2(40, 630, 1050, 50))
+	if _festa:
+		move_child(_festa, -1)
+	for n in get_children():
+		if n.has_meta("fechar_modal"):
+			move_child(n, -1)
+			break
+
+
+func _trocar_aba(k: int) -> void:
+	aba = k
+	pagina = 0
+	_msg = ""
+	Som.efeito("ui_clique")
+	_montar.call_deferred()
+
+
+## As criaturas que levam o mago, dez por página.
+func _criaturas(minhas: Array) -> void:
+	if minhas.is_empty():
+		PecasGinasio.texto(self, "Nenhuma criatura sua consegue levar você ainda.", 26, Color.WHITE, Rect2(140, 270, 1000, 40), 1, true)
+		PecasGinasio.texto(self, "Procure lendárias, raras e formas finais grandes de 4 patas. Quando uma serve, a ficha dela mostra o botão Montar.", 18, Tema.TEXTO_SUAVE, Rect2(240, 320, 800, 70), 1)
+		return
+	var paginas := ceili(minhas.size() / 10.0)
+	pagina = clampi(pagina, 0, paginas - 1)
+	for i in mini(10, minhas.size() - pagina * 10):
+		var mi: Mistico = minhas[pagina * 10 + i]
+		var nela: bool = Montarias.estado(jogador).montado and Montarias.escolhida(jogador) == mi
+		var el := Tema.cor_elemento(mi.elementos[0])
+		var p := PecasGinasio.painel(self, Rect2(40 + (i % 5) * 242, 108 + floori(i / 5.0) * 254, 232, 246), Color("#1d1430").lerp(el, 0.22), Tema.OURO if nela else el.darkened(0.2), 4 if nela else 2, 16)
+		PecasGinasio.criatura(p, mi, Rect2(46, 8, 140, 122), nela)
+		PecasGinasio.texto(p, mi.nome_exibido(), 18, Tema.OURO if nela else Color.WHITE, Rect2(6, 132, 220, 26), 1, true)
+		PecasGinasio.texto(p, "Velocidade ×%s  ·  PM %d" % [str(Montarias.vel_mistico(mi)).replace(".", ","), mi.pm()], 14, Color("#8fe3ff"), Rect2(6, 158, 220, 22), 1)
+		var fora := Montarias.motivo_mistico(jogador, mi)
+		var b := PecasGinasio.botao(p, "Descer" if nela else ("Montar" if fora == "" else "Ocupada"), Rect2(36, 190, 160, 42), _acao_mistico.bind(mi), not nela and fora == "", 17)
+		b.disabled = fora != ""
+		b.tooltip_text = fora
+		botoes[mi.uid] = b
+	if paginas > 1:
+		PecasGinasio.botao(self, "◀", Rect2(900, 664, 52, 44), _virar.bind(-1)).disabled = pagina == 0
+		PecasGinasio.texto(self, "%d / %d" % [pagina + 1, paginas], 18, Color.WHITE, Rect2(956, 672, 70, 28), 1)
+		PecasGinasio.botao(self, "▶", Rect2(1030, 664, 52, 44), _virar.bind(1)).disabled = pagina == paginas - 1
+
+
+func _virar(passo: int) -> void:
+	pagina += passo
+	_montar.call_deferred()
+
+
+func _acao_mistico(mi: Mistico) -> void:
+	var e := Montarias.estado(jogador)
+	_ruim = false
+	if e.montado and Montarias.escolhida(jogador) == mi:
+		e.montado = false
+		_msg = "Você desceu de %s." % mi.nome_exibido()
+	else:
+		var r := Montarias.montar_mistico(jogador, mi)
+		_ruim = r != ""
+		_msg = r if _ruim else "%s vai levar você!" % mi.nome_exibido()
+	if _ruim:
+		Som.efeito("ui_erro")
+	else:
+		Som.voz_de(mi)
+		mudou.emit()
+	_montar.call_deferred()
+
+
+func _compradas(cor: Color) -> void:
 	var e := Montarias.estado(jogador)
 	var i := 0
 	for id in Montarias.cfg().ordem:
@@ -71,20 +149,13 @@ func _montar() -> void:
 			b.text = "Faltam provas"
 		botoes[id] = b
 		i += 1
-	PecasGinasio.texto(self, _msg if _msg != "" else "Montado, cada casa conta um pouco menos para os ovos, mas você anda bem mais: no fim eles chocam antes.", 16, (Color("#ffb0a8") if _ruim else Color("#b8ffb0")) if _msg != "" else Tema.TEXTO_SUAVE, Rect2(40, 630, 1050, 50))
-	if _festa:
-		move_child(_festa, -1)
-	for n in get_children():
-		if n.has_meta("fechar_modal"):
-			move_child(n, -1)
-			break
 
 
 func _acao(id: String) -> void:
 	var e := Montarias.estado(jogador)
 	var inf := Montarias.info(id)
 	_ruim = false
-	if not em_terra and (e.usa == id and e.montado or not inf.flutua):
+	if not Montarias.em_terra and (e.usa == id and e.montado or not inf.flutua):
 		_msg = "Vá até terra firme primeiro."
 		_ruim = true
 	elif not Montarias.tem(jogador, id):

@@ -6,5 +6,22 @@
   "guara": {"nome": "Guará Rúnico", "preco": 800, "vel": 1.7, "ovo": 0.8, "flutua": false, "sela": [0.539, 59], "texto": "Corre com fogo azul na crina. Anda 70% mais rápido."},
   "tapete": {"nome": "Tapete de Névoa", "preco": 1600, "vel": 2.0, "ovo": 0.7, "flutua": true, "sela": [0.5, 34], "texto": "Flutua: passa sobre água, lava e canteiros, e os selvagens da grama não percebem. O dobro da velocidade."},
   "vassoura": {"nome": "Vassoura Cometa", "preco": 9000, "lendaria": true, "exige": [["nivel", 40], ["montarias", 3], ["torres_reinos", 8], ["raids", 15]], "vel": 2.5, "ovo": 0.6, "flutua": true, "sela": [0.42, 40], "texto": "Forjada com a cauda de um cometa. Voa sobre água e lava e deixa um rastro de luz."}
+ },
+ "misticos": {
+  "_comentario": "Criaturas do jogador que levam o mago: lendárias, raras e formas finais grandes de 4 patas. sela = [x, y] do assento na arte sem margens (0 a 1, de cima para baixo); o terceiro número 1 = a arte olha para a direita. escala = quem precisa crescer para caber o mago (galhada larga, corpo curto).",
+  "escala": {"cervarboreo": 1.4, "renacristal": 1.2, "poravolt": 1.15, "martelaco": 1.15},
+  "vel": {"comum": 1.2, "incomum": 1.2, "rara": 1.3, "epica": 1.5, "lendaria": 1.8, "suprema": 2.1},
+  "ovo": {"comum": 0.95, "incomum": 0.95, "rara": 0.95, "epica": 0.9, "lendaria": 0.8, "suprema": 0.7},
+  "sela": {
+   "brasoberano": [0.52, 0.42], "glaciomar": [0.52, 0.42], "silvanteon": [0.58, 0.55], "fornatatu": [0.58, 0.17], "guarabraseiro": [0.53, 0.41],
+   "asavulpe": [0.45, 0.5], "musgareu": [0.42, 0.3], "lebrevasta": [0.66, 0.38], "jabutita": [0.52, 0.12], "tamandurocha": [0.5, 0.13],
+   "jaguaraz": [0.58, 0.42], "tempestauro": [0.62, 0.28], "cervarvore": [0.68, 0.46], "capidraco": [0.5, 0.5], "bimoreia": [0.66, 0.58],
+   "martelaco": [0.62, 0.38], "jacarirrei": [0.45, 0.35], "teiurax": [0.55, 0.52], "poravolt": [0.6, 0.5], "geodraco": [0.55, 0.5],
+   "abissomante": [0.5, 0.3], "templodraco": [0.45, 0.22], "penumbral": [0.42, 0.45], "cronocasco": [0.66, 0.44, 1], "constelobo": [0.58, 0.38],
+   "grimorix": [0.62, 0.5], "mastiferio": [0.58, 0.36], "locomotouro": [0.62, 0.12], "forjarca": [0.48, 0.38], "trovascao": [0.58, 0.45],
+   "tigrovolt": [0.62, 0.36], "solionte": [0.58, 0.5], "nevoanter": [0.5, 0.22], "cervarboreo": [0.7, 0.53], "quatimato": [0.48, 0.35],
+   "rinotita": [0.55, 0.06], "pangolasca": [0.45, 0.1], "capriforte": [0.62, 0.36], "matamatao": [0.58, 0.17], "glacivulpe": [0.5, 0.5],
+   "ursoglacial": [0.6, 0.2], "iaquemonte": [0.48, 0.12], "renacristal": [0.66, 0.5]
+  }
  }
 }

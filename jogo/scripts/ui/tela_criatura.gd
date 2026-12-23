@@ -35,6 +35,7 @@ var tela_doces: TrocaDoce
 var _uid_ouvido := ""
 var evol_lbl: Label
 var btn_companheiro: Button
+var btn_montar: Button
 var btn_aprendizes: Button
 var _tela_aprendizes: Control
 var stats_lbl: Label
@@ -133,6 +134,13 @@ func _montar() -> void:
 		jogador.salvar()
 		_atualizar())
 	add_child(estrela)
+
+	# só aparece em quem consegue levar o mago nas costas
+	btn_montar = Tema.botao("", _montar_nela)
+	btn_montar.position = Vector2(946, 26)
+	btn_montar.size = Vector2(220, 48)
+	btn_montar.add_theme_font_size_override("font_size", 17)
+	add_child(btn_montar)
 	contador_lbl = Tema.label("", 16, Color(1, 1, 1, 0.8), true)
 	contador_lbl.position = Vector2(30, 24)
 	add_child(contador_lbl)
@@ -321,6 +329,12 @@ func _atualizar() -> void:
 	_cor2 = Color(Dados.elementos[m.elementos[-1]].cor)
 	arte.de_mistico(m)
 	pm_lbl.text = "PM %d" % m.pm()
+	btn_montar.visible = Montarias.leva(m.especie_id)
+	if btn_montar.visible:
+		var nela := _montado_em(m)
+		btn_montar.text = "Descer" if nela else "Montar  ·  ×%s" % str(Montarias.vel_mistico(m)).replace(".", ",")
+		btn_montar.disabled = Montarias.motivo_mistico(jogador, m) != ""
+		btn_montar.tooltip_text = Montarias.motivo_mistico(jogador, m) if btn_montar.disabled else "Ela leva você pelo mapa, no lugar do companheiro"
 	estrela.text = "★" if m.favorito else "☆"
 	estrela.add_theme_color_override("font_color", Tema.OURO if m.favorito else Color.WHITE)
 	contador_lbl.text = "Estábulo  %d / %d" % [indice + 1, jogador.estabulo.size()]
@@ -738,6 +752,22 @@ func _requisitos_evolucao(m: Mistico) -> String:
 		var f := inv.quantidade(Progressao.chave_fragmento(m.especie_id))
 		partes.append("Fragmentos %d / %d %s" % [f, int(ev.fragmentos), _ok(f >= int(ev.fragmentos))])
 	return "   ·   ".join(partes)
+
+
+func _montado_em(m: Mistico) -> bool:
+	return bool(Montarias.estado(jogador).montado) and Montarias.escolhida(jogador) == m
+
+
+func _montar_nela() -> void:
+	var m := _atual()
+	if _montado_em(m):
+		Montarias.estado(jogador).montado = false
+		msg_lbl.text = "Você desceu de %s." % m.nome_exibido()
+	else:
+		var r := Montarias.montar_mistico(jogador, m)
+		msg_lbl.text = r if r != "" else "%s vai levar você pelo mapa! Tecla Shift monta e desce." % m.nome_exibido()
+	jogador.salvar()
+	_atualizar()
 
 
 func _curar() -> void:

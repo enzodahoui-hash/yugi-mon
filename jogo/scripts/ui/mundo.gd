@@ -956,7 +956,7 @@ func _montar() -> void:
 		["po_espiritual", "Espíritos", "G", "Espíritos e relíquias equipados", abrir_espiritos],
 		["essencia_mistica", "Árvore Arcana", "H", "Talentos com Essência Mística", abrir_arvore],
 		["ramo_picaretas", "Oficina", "O", "Picaretas e desbloqueios", abrir_oficina],
-		["montaria_vassoura", "Montarias", "Shift", "Compradas com Lumes dos ginásios", montarias_ui.abrir_loja],
+		["montaria_vassoura", "Montarias", "Shift", "Compradas com Lumes ou as suas criaturas", montarias_ui.abrir_loja],
 		["✦", "Trajes", "V", "Roupas do mago", abrir_trajes]])
 	hb.add_child(btn_mago)
 	selo_mago = Tema.label("!", 15, Color.WHITE, true)  # pontos de atributo esperando
@@ -1675,7 +1675,7 @@ func _process(dt: float) -> void:
 	semana_ui.processar(dt)
 	ginasios_ui.processar(dt)
 	montarias_ui.processar(dt)
-	btn_montar.visible = mapa.exterior and not Montarias.estado(jogador).tem.is_empty()
+	btn_montar.visible = mapa.exterior and Montarias.pronta(jogador) != ""
 	cronica_ui.processar(dt)
 	falas_ui.processar(dt)
 	if not _pular_recarga:
@@ -4678,7 +4678,7 @@ func _desenhar_mundo() -> void:
 		lista.append({"y": (b.y + 1) * T - 2.0, "tipo": "arbusto", "cel": b})
 	for tt in mapa.encontrar("@"):
 		lista.append({"y": (tt.y + 1) * T - 2.0, "tipo": "totem", "cel": tt})
-	if casa_ui and companheiro and _comp_vis != Vector2.INF and not casa_ui.mora_aqui(companheiro.uid):
+	if casa_ui and companheiro and _comp_vis != Vector2.INF and not casa_ui.mora_aqui(companheiro.uid) and montarias_ui.mistico() == null:
 		lista.append({"y": (_comp_vis.y + 1) * T - 0.7, "tipo": "seguidor"})
 	if casa_ui and casa_ui.comp_pos.x >= 0:
 		lista.append({"y": (casa_ui.comp_pos.y + 1) * T - 1.5, "tipo": "comp_casa"})

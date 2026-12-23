@@ -550,8 +550,8 @@ static func altura_na_casa(mi: Mistico) -> float:
 
 
 ## A arte sem as margens vazias, já no tamanho em que vai ser desenhada (nítida, sem esticar na hora).
-func _tex_na_casa(mi: Mistico) -> Texture2D:
-	var alvo := altura_na_casa(mi)
+func _tex_na_casa(mi: Mistico, altura := 0.0) -> Texture2D:
+	var alvo := altura if altura > 0.0 else altura_na_casa(mi)
 	var giro := mi.cor_giro if mi.cintilante else 0.0
 	var chave := "%s@%d@%.3f" % [mi.especie_id, roundi(alvo), giro]
 	if not _cache_tex.has(chave):

@@ -70,6 +70,7 @@ func _initialize() -> void:
 	for id in ["guara", "tapete", "vassoura"]:
 		_ok(Montarias.comprar(j, id) == "", "compra " + id)
 	_ok(Montarias.alternar(j, fora, na_agua) != "" and Montarias.flutua(j, fora), "não desce no meio da água")
+	_misticos(j, fora, dentro, na_agua, rng)
 	# save
 	j.salvar()
 	var k := Jogador.carregar()
@@ -138,6 +139,7 @@ func _initialize() -> void:
 	_ok(m.pos == beira, "a pé, a água barra")
 	if DisplayServer.get_name() != "headless":
 		await _folha(m)
+	await _nas_criaturas(m, rng)
 	m.montarias_ui.abrir_loja()
 	Ginasios.estado(j).lumes = 420
 	Montarias.estado(j).tem = ["cervo"]
@@ -158,6 +160,100 @@ func _initialize() -> void:
 	DirAccess.remove_absolute(Jogador.caminho_save)
 	print("teste_montarias OK" if falhas == 0 else "teste_montarias: %d FALHAS" % falhas)
 	quit(1 if falhas else 0)
+
+
+## Montar nas próprias criaturas: quem serve, quem está ocupada, velocidade e a volta para as compradas.
+func _misticos(j: Jogador, fora: Mapa, dentro: Mapa, na_agua: Vector2i, rng: RandomNumberGenerator) -> void:
+	var c: Dictionary = Montarias.cfg().misticos
+	for id in c.sela:
+		var esp: Dictionary = Dados.especies.get(id, {})
+		_ok(not esp.is_empty() and ResourceLoader.exists("res://arte/criaturas/%s.png" % id), "espécie de montar existe: " + id)
+		_ok(esp.altura_m >= 1.2 and (esp.raridade not in ["comum", "incomum"] or not esp.has("evolucao")), "%s é grande e rara ou forma final" % id)
+	for r in c.vel:
+		_ok(float(c.vel[r]) * float(c.ovo[r]) <= 1.501, "ovos sem exagero com criatura " + r)
+	var lobo := Mistico.criar("constelobo", 30, rng)
+	var pequena := Mistico.criar("brasalim", 5, rng)
+	j.estabulo.append_array([lobo, pequena])
+	_ok(Montarias.montar_mistico(j, pequena) != "", "criatura pequena não leva ninguém")
+	_ok(Montarias.montar_mistico(j, lobo) == "" and Montarias.escolhida(j) == lobo, "monta na lendária")
+	_ok(Montarias.velocidade(j, fora) == 1.8 and Montarias.velocidade(j, dentro) == 1.0 and not Montarias.flutua(j, fora), "lendária é 80% mais rápida e só ao ar livre")
+	_ok(Ginasios.motivo_guarda(j, lobo) != "", "quem leva você não vai para a torre")
+	Montarias.em_terra = false
+	_ok(Montarias.montar_mistico(j, lobo) != "", "no meio da água não troca")
+	Montarias.em_terra = true
+	j.expedicao["batedor"] = lobo.uid
+	_ok(Montarias.ativa(j, fora) == "" and Montarias.montar_mistico(j, lobo) != "", "criatura ocupada deixa você a pé")
+	j.expedicao.erase("batedor")
+	var novo := Jogador.novo("N", "fogo", rng)
+	_ok(Montarias.pronta(novo) == "", "companheiro pequeno: sem botão Montar")
+	var leao := Mistico.criar("solionte", 30, rng)
+	novo.estabulo.append(leao)
+	novo.companheiro_uid = leao.uid
+	_ok(Montarias.alternar(novo, fora, fora.chegada) == "" and Montarias.escolhida(novo) == leao, "Shift monta no companheiro grande")
+	_ok(Montarias.alternar(novo, fora, fora.chegada) == "" and Montarias.ativa(novo, fora) == "", "Shift de novo desce")
+	Montarias.escolher(j, "vassoura")
+
+
+## No mundo: cada espécie com o mago em cima (parada e no galope), a aba da loja e a ficha.
+func _nas_criaturas(m, rng: RandomNumberGenerator) -> void:
+	var j: Jogador = m.jogador
+	m.pos = m.mapa.chegada
+	m.pos_vis = Vector2(m.pos)
+	var ids: Array = Montarias.cfg().misticos.sela.keys()
+	var img := Image.create(11 * 230, 8 * 230, false, Image.FORMAT_RGBA8)
+	var i := 0
+	for id in ids:
+		var mi := Mistico.criar(id, 30, rng)
+		j.estabulo.append(mi)
+		_ok(Montarias.montar_mistico(j, mi) == "" and m.montarias_ui.mistico() == mi, "monta em " + id)
+		if DisplayServer.get_name() != "headless":
+			for passo in 2:
+				m.direcao = [Vector2i.LEFT, Vector2i.RIGHT][passo]
+				m.pos_vis = Vector2(m.pos) - Vector2(m.direcao) * (0.9 if passo else 0.0)
+				await process_frame
+				await RenderingServer.frame_post_draw
+				var t := root.get_texture().get_image()
+				t.convert(Image.FORMAT_RGBA8)
+				var c: Vector2 = m.pos_vis * m.T - m.camera + Vector2(24, -45)
+				img.blit_rect(t, Rect2i(Vector2i(c) - Vector2i(115, 135), Vector2i(230, 230)), Vector2i((i % 11) * 230, (floori(i / 11.0) * 2 + passo) * 230))
+		i += 1
+	if DisplayServer.get_name() != "headless":
+		img.save_png("res://prints/montar_criaturas.png")
+	# a lendária correndo, com o companheiro guardado
+	for mi in j.estabulo:
+		if mi.especie_id == "tigrovolt":
+			Montarias.montar_mistico(j, mi)
+	m.direcao = Vector2i.RIGHT
+	for k in 10:
+		m._cooldown_passo = 0.0
+		if m.mapa.passavel(m.pos + m.direcao):
+			m._tentar_passo(m.pos + m.direcao)
+		else:
+			m.direcao = -m.direcao
+		await create_timer(0.09).timeout
+	if DisplayServer.get_name() != "headless":
+		root.get_texture().get_image().save_png("res://prints/montar_galope.png")
+	m.montarias_ui.abrir_loja()
+	for c in m.camada_modal.get_children():
+		if c is TelaMontarias:
+			c._trocar_aba(1)
+			await process_frame
+			await process_frame
+			_ok(c.botoes.has("aba1") and c.botoes.size() == 12, "dez criaturas por página")
+			await _foto("montar_loja")
+			c.queue_free()
+	m.bloqueado = false
+	var ficha: Control = load("res://scenes/criatura.tscn").instantiate()
+	ficha.jogador = j
+	ficha.indice = j.estabulo.find(Montarias.escolhida(j))
+	m.camada_modal.add_child(ficha)
+	await process_frame
+	_ok(ficha.btn_montar.visible and ficha.btn_montar.text == "Descer", "a ficha mostra Descer")
+	ficha._montar_nela()
+	_ok(Montarias.ativa(j, m.mapa) == "" and ficha.btn_montar.text.begins_with("Montar"), "desce pela ficha")
+	await _foto("montar_ficha")
+	ficha.queue_free()
+	await process_frame
 
 
 func _espera(m) -> bool:

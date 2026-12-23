@@ -3,6 +3,7 @@ extends RefCounted
 ## O mago montado no mapa: a montaria, o mago sentado nela, o balanço do passo e o rastro. Regras em core/montarias.gd.
 
 const RASTRO := 34
+const MALHA := Vector2i(10, 7)
 const DURA := 0.9  # segundos que o rastro do cometa leva para sumir
 
 var m  # o mundo
@@ -17,6 +18,11 @@ func _init(mundo) -> void:
 
 func ativa() -> String:
 	return "" if m.vigilia or m.minerando != Vector2i(-1, -1) else Montarias.ativa(m.jogador, m.mapa)
+
+
+## A criatura que está levando o mago agora (null = a pé ou em montaria comprada).
+func mistico() -> Mistico:
+	return Montarias.escolhida(m.jogador) if ativa().begins_with("m:") else null
 
 
 ## Quantas casas a mais o companheiro se afasta (a cauda da vassoura é comprida).
@@ -42,7 +48,6 @@ func abrir_loja() -> void:
 		return
 	var t := TelaMontarias.new()
 	t.jogador = m.jogador
-	t.em_terra = m.mapa.passavel(m.pos)
 	t.mudou.connect(func():
 		m._autosalvar()
 		m._atualizar_hud())
@@ -50,6 +55,7 @@ func abrir_loja() -> void:
 
 
 func processar(dt: float) -> void:
+	Montarias.em_terra = m.mapa.passavel(m.pos)
 	for r in _rastro:
 		r[1] += dt
 	_rastro = _rastro.filter(func(r): return r[1] < DURA)
@@ -67,7 +73,8 @@ func desenhar(c: Control, chave: String, linha: int) -> bool:
 	var id := ativa()
 	if id == "":
 		return false
-	var inf := Montarias.info(id)
+	var mi := mistico()
+	var inf := Montarias.info(id) if mi == null else {"flutua": false}
 	var andando: bool = m.pos_vis.distance_to(Vector2(m.pos)) > 0.02
 	if m.direcao.x != 0:
 		_olha = float(m.direcao.x)
@@ -77,17 +84,19 @@ func desenhar(c: Control, chave: String, linha: int) -> bool:
 	var incl: float = 0.07 * _olha if flutua and andando and m.direcao.x != 0 else 0.0
 	# sombra (menor quando está mais alto)
 	c.draw_set_transform(pe, 0.0, Vector2(1.0, 0.32))
-	c.draw_circle(Vector2.ZERO, 42.0 - sobe * 0.5, Color(0, 0, 0, 0.28))
+	c.draw_circle(Vector2.ZERO, 42.0 - sobe * 0.5 if mi == null else clampf(CasaUI.altura_na_casa(mi) * 0.42, 40.0, 76.0), Color(0, 0, 0, 0.28))
 	c.draw_set_transform(Vector2.ZERO)
 	if id == "vassoura":
 		_cometa(c)
 	elif id == "tapete":
 		_bruma(c)
 	else:
-		_poeira(c, id)
+		_poeira(c, _cor_brasa(id, mi))
 	var base := pe - Vector2(0, sobe)
 	c.draw_set_transform(base, incl, Vector2.ONE)
-	match id:
+	match id if mi == null else "mistico":
+		"mistico":
+			_criatura(c, mi, chave, andando)
 		"tapete":
 			_tapete(c, chave, linha, float(inf.sela[1]))
 		"vassoura":
@@ -149,6 +158,59 @@ func _animal(c: Control, id: String, chave: String, linha: int, inf: Dictionary,
 		_quadro(c, "montaria_%s_frente" % id, q)
 
 
+## Uma criatura do jogador levando o mago: a pintura dela numa malha que galopa (as patas da frente e de trás
+## abrem e fecham, o corpo embala) e o mago sentado no lugar da sela.
+func _criatura(c: Control, mi: Mistico, chave: String, andando: bool) -> void:
+	var t: Texture2D = m.casa_ui._tex_na_casa(mi, maxf(142.0, CasaUI.altura_na_casa(mi)) * float(Montarias.cfg().misticos.escala.get(mi.especie_id, 1.0)))
+	if t == null:
+		return
+	var sela: Array = Montarias.cfg().misticos.sela[mi.especie_id]
+	var frente := 1.0 if sela.size() > 2 else -1.0  # para que lado a arte olha
+	var vira := -1.0 if _olha != frente else 1.0
+	var pesada: bool = Dados.especies[mi.especie_id].get("anim", "") == "pesado"
+	var fase: float = m._t * (9.5 if pesada else 13.0)
+	var forca: float = (0.65 if pesada else 1.0) if andando else 0.0
+	var tam := t.get_size()
+	var pts := PackedVector2Array()
+	var uvs := PackedVector2Array()
+	var ind := PackedInt32Array()
+	for y in MALHA.y + 1:
+		for x in MALHA.x + 1:
+			var uv := Vector2(float(x) / MALHA.x, float(y) / MALHA.y)
+			uvs.append(uv)
+			pts.append(_galope(uv, tam, fase, forca, frente) * Vector2(vira, 1.0))
+			if x < MALHA.x and y < MALHA.y:
+				var i: int = y * (MALHA.x + 1) + x
+				ind.append_array([i, i + 1, i + MALHA.x + 1, i + 1, i + MALHA.x + 2, i + MALHA.x + 1])
+	RenderingServer.canvas_item_add_triangle_array(c.get_canvas_item(), ind, pts, PackedColorArray([Color.WHITE]), uvs, PackedInt32Array(), PackedFloat32Array(), t.get_rid())
+	var p := _galope(Vector2(sela[0], sela[1]), tam, fase, forca, frente) * Vector2(vira, 1.0)
+	_mago(c, chave, 2 if _olha > 0.0 else 1, p, 0.74)
+	_sela(c, p)
+	if mi.cintilante:
+		m.casa_ui._estrelinhas(c, Rect2(-tam.x / 2.0, -tam.y, tam.x, tam.y))
+
+
+## Onde fica cada ponto da pintura (0 a 1) neste instante do galope, com os pés na origem.
+func _galope(uv: Vector2, tam: Vector2, fase: float, forca: float, frente: float) -> Vector2:
+	var p := Vector2((uv.x - 0.5) * tam.x, (uv.y - 1.0) * tam.y)
+	if forca == 0.0:  # parada, só respira
+		return p + Vector2(0, (uv.y - 1.0) * 1.6 * (1.0 + sin(m._t * 2.4)))
+	var lado := clampf((uv.x - 0.5) * 2.6 * frente, -1.0, 1.0)  # 1 = patas da frente, -1 = de trás
+	var pata := smoothstep(0.55, 1.0, uv.y)
+	p.x += frente * lado * pata * sin(fase) * tam.x * 0.085 * forca
+	p.y -= pata * absf(lado) * maxf(0.0, cos(fase + (0.0 if lado > 0.0 else PI))) * tam.y * 0.07 * forca
+	p.y -= lado * sin(fase + 0.9) * tam.x * 0.028 * forca  # embala
+	p.y -= maxf(0.0, sin(fase)) * 6.0 * forca  # salta
+	return p
+
+
+## Cor das brasas que saem do chão no galope (transparente = só poeira).
+func _cor_brasa(id: String, mi: Mistico) -> Color:
+	if mi == null:
+		return Color("#5aa8ff") if id == "guara" else Color(0, 0, 0, 0)
+	return Tema.cor_elemento(mi.elementos[0]) if Montarias.vel_mistico(mi) >= 1.5 else Color(0, 0, 0, 0)
+
+
 ## Desenha um quadro da folha com os pés na origem. Devolve o tamanho dele.
 func _quadro(c: Control, nome: String, q: int, espelha := false) -> Vector2:
 	var t: Texture2D = m._textura(nome)
@@ -157,8 +219,8 @@ func _quadro(c: Control, nome: String, q: int, espelha := false) -> Vector2:
 	return tam
 
 
-## O que o galope levanta: poeira clara e, no Guará, brasas azuis.
-func _poeira(c: Control, id: String) -> void:
+## O que o galope levanta: poeira clara e, no Guará e nas criaturas épicas ou lendárias, brasas da cor do elemento.
+func _poeira(c: Control, brasa: Color) -> void:
 	var t: Texture2D = m._textura("montaria_nevoa")
 	for i in _rastro.size():
 		var r: Array = _rastro[i]
@@ -167,8 +229,8 @@ func _poeira(c: Control, id: String) -> void:
 		if i % 2 == 0:
 			var tam := t.get_size() * (0.85 - 0.45 * f)
 			c.draw_texture_rect(t, Rect2(chao - tam / 2.0, tam), false, Color(0.93, 0.86, 0.72, 0.6 * f))
-		elif id == "guara":
-			_faisca(c, chao - Vector2(0, 26.0 * (1.0 - f)), 2.0 + 5.0 * f, Color(Color("#5aa8ff").lerp(Color("#d8fbff"), f), f))
+		elif brasa.a > 0.0:
+			_faisca(c, chao - Vector2(0, 26.0 * (1.0 - f)), 2.0 + 5.0 * f, Color(brasa.lerp(Color.WHITE, 0.75 * f), f))
 
 
 func _faisca(c: Control, q: Vector2, l: float, cor: Color) -> void:

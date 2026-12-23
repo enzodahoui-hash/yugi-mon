@@ -1,11 +1,13 @@
 class_name Montarias
 extends RefCounted
-## Montarias do mago: compradas com Lumes, valem só ao ar livre. Dados em data/montarias.json.
-## No save: Jogador.mundo.montarias = {tem: [ids], usa: id, montado: bool}.
+## Montarias do mago: compradas com Lumes ou as próprias criaturas grandes de 4 patas. Valem só ao ar livre.
+## Dados em data/montarias.json. No save: Jogador.mundo.montarias = {tem: [ids], usa: id, montado: bool}.
+## O id de uma criatura é "m:" + uid dela.
 
 const FLUTUA := "~([{'"  # água, lava, hortas, canteiros, varal baixo e vasos: quem flutua passa por cima
 
 static var _dados: Dictionary = {}
+static var em_terra := true  # o mundo atualiza: sobre a água não dá para trocar nem descer
 
 
 static func cfg() -> Dictionary:
@@ -80,36 +82,116 @@ static func escolher(j: Jogador, id: String) -> void:
 		estado(j).montado = true
 
 
+# ================================================================ montar nas próprias criaturas
+
+static func leva(especie: String) -> bool:
+	return cfg().misticos.sela.has(especie)
+
+
+## Por que esta criatura não pode levar o mago agora ("" = pode).
+static func motivo_mistico(j: Jogador, mi: Mistico) -> String:
+	if mi == null:
+		return "Escolha uma criatura."
+	if not leva(mi.especie_id):
+		return "%s não consegue levar ninguém nas costas." % mi.nome_exibido()
+	var fora := j.onde_esta(mi.uid)
+	if fora != "":
+		return "%s: %s." % [mi.nome_exibido(), fora.to_lower()]
+	if j.mundo.get("creche", null) is Dictionary and mi.uid in j.mundo.creche.get("pais", []):
+		return "%s está na Creche." % mi.nome_exibido()
+	return ""
+
+
+## Monta na criatura. "" = feito.
+static func montar_mistico(j: Jogador, mi: Mistico) -> String:
+	var r := motivo_mistico(j, mi)
+	if r != "":
+		return r
+	if not em_terra:
+		return "Vá até terra firme primeiro."
+	estado(j).usa = "m:" + mi.uid
+	estado(j).montado = true
+	return ""
+
+
+## Todas as criaturas que levam o mago: as livres primeiro, depois as mais rápidas e as mais fortes.
+static func misticos(j: Jogador) -> Array:
+	var r: Array = []
+	for mi in j.estabulo:
+		if leva(mi.especie_id):
+			r.append([motivo_mistico(j, mi) == "", vel_mistico(mi), mi.pm(), mi])
+	r.sort_custom(func(a, b): return a[0] and not b[0] if a[0] != b[0] else (a[1] > b[1] if a[1] != b[1] else a[2] > b[2]))
+	return r.map(func(x): return x[3])
+
+
+static func vel_mistico(mi: Mistico) -> float:
+	return float(cfg().misticos.vel[Dados.especies[mi.especie_id].raridade])
+
+
+## A criatura escolhida como montaria, ou null.
+static func escolhida(j: Jogador) -> Mistico:
+	var id := String(estado(j).usa)
+	return j.buscar(id.substr(2)) if id.begins_with("m:") else null
+
+
+static func _vale(j: Jogador, id: String) -> bool:
+	return motivo_mistico(j, j.buscar(id.substr(2))) == "" if id.begins_with("m:") else id in estado(j).tem
+
+
+## A montaria que o botão Montar usa: a última escolhida, uma comprada ou a companheira ("" = nenhuma).
+static func pronta(j: Jogador) -> String:
+	var e := estado(j)
+	if e.usa != "" and _vale(j, e.usa):
+		return e.usa
+	if not e.tem.is_empty():
+		return e.tem[0]
+	var comp := j.buscar(j.companheiro_uid)
+	return "m:" + comp.uid if comp and motivo_mistico(j, comp) == "" else ""
+
+
+# ================================================================ em uso
+
 ## A montaria em uso agora ("" = a pé). Dentro de casa e das lojas é sempre a pé.
 static func ativa(j: Jogador, mapa: Mapa) -> String:
 	if mapa == null or not mapa.exterior or not (j.mundo.get("montarias", null) is Dictionary):
 		return ""
 	var e := estado(j)
-	return String(e.usa) if e.montado and e.usa in e.tem else ""
+	return String(e.usa) if e.montado and e.usa != "" and _vale(j, e.usa) else ""
+
+
+## Velocidade, ovos e se flutua, da montaria em uso (comprada ou criatura).
+static func _em_uso(j: Jogador, mapa: Mapa) -> Dictionary:
+	var id := ativa(j, mapa)
+	if not id.begins_with("m:"):
+		return info(id)
+	var c: Dictionary = cfg().misticos
+	var rar: String = Dados.especies[escolhida(j).especie_id].raridade
+	return {"vel": c.vel[rar], "ovo": c.ovo[rar], "flutua": false}
 
 
 static func velocidade(j: Jogador, mapa: Mapa) -> float:
-	return float(info(ativa(j, mapa)).get("vel", 1.0))
+	return float(_em_uso(j, mapa).get("vel", 1.0))
 
 
 static func peso_ovo(j: Jogador, mapa: Mapa) -> float:
-	return float(info(ativa(j, mapa)).get("ovo", 1.0))
+	return float(_em_uso(j, mapa).get("ovo", 1.0))
 
 
 static func flutua(j: Jogador, mapa: Mapa) -> bool:
-	return bool(info(ativa(j, mapa)).get("flutua", false))
+	return bool(_em_uso(j, mapa).get("flutua", false))
 
 
 ## Monta ou desce. Devolve o motivo quando não dá ("" = feito).
 static func alternar(j: Jogador, mapa: Mapa, pos: Vector2i) -> String:
 	var e := estado(j)
-	if e.tem.is_empty():
-		return "Você ainda não tem montaria. Compre com Lumes em Mago > Montarias."
+	var qual := pronta(j)
+	if qual == "":
+		return "Você ainda não tem montaria. Compre com Lumes ou monte numa criatura grande de 4 patas."
 	if not mapa.exterior:
 		return "Montaria só ao ar livre."
-	if e.montado and not mapa.passavel(pos):
+	var montado := ativa(j, mapa) != ""
+	if montado and not mapa.passavel(pos):
 		return "Vá até terra firme para descer."
-	if not e.usa in e.tem:
-		e.usa = e.tem[0]
-	e.montado = not e.montado
+	e.usa = qual
+	e.montado = not montado
 	return ""

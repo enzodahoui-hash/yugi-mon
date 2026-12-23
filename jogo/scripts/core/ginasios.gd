@@ -382,6 +382,8 @@ static func motivo_guarda(j: Jogador, m: Mistico) -> String:
 		return "Escolha uma criatura."
 	if m.uid == j.companheiro_uid:
 		return "%s é sua companheira de passeio." % m.nome_exibido()
+	if Montarias.estado(j).montado and Montarias.escolhida(j) == m:
+		return "%s está levando você." % m.nome_exibido()
 	return Guilda.motivo_criatura(j, m)
 
 
