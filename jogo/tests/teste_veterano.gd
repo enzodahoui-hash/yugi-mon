@@ -33,14 +33,22 @@ func _initialize() -> void:
 	# vitória com ela no time dá Marca
 	for i in 3:
 		Colecao.dar_xp_mistico(j, m, 500)
+	_checar(int(c.essencia) == 60, "nível 40 pede 60 de Essência Mística")
+	_checar(not Progressao.fortalecer(m, j.inventario) and m.marcas_batalha == 3 and m.nivel == 40, "sem Essência Mística não sobe e não perde as Marcas")
+	j.inventario.essencia_mistica = 100
 	_checar(m.marcas_batalha == 3, "3 vitórias = 3 Marcas (tem %d)" % m.marcas_batalha)
-	_checar(Progressao.fortalecer(m, j.inventario) and m.nivel == 41 and m.marcas_batalha == 0, "com 3 Marcas sobe para 41 e gasta")
+	_checar(Progressao.fortalecer(m, j.inventario) and m.nivel == 41 and m.marcas_batalha == 0 and j.inventario.essencia_mistica == 40, "com 3 Marcas e a Essência sobe para 41 e gasta as duas")
+	_checar(int(Progressao.custo_fortalecer(m).essencia) == 90, "cada nível sai mais caro")
+	for i in 9:
+		Colecao.dar_xp_mistico(j, m, 1)
+	_checar(m.marcas_batalha == 9, "as Marcas acumulam além do que o nível pede")
 	_checar(int(Progressao.custo_fortalecer(m).marcas) == 4, "nível 41 pede 4 Marcas")
 	# abaixo do 40 não junta Marcas
 	var novo := Mistico.criar(m.especie_id, 10, rng)
 	Colecao.dar_xp_mistico(j, novo, 10)
 	_checar(novo.marcas_batalha == 0, "abaixo do 40 não ganha Marca")
 	_checar(int(Progressao.custo_fortalecer(novo).marcas) == 0, "abaixo do 40 não pede Marca")
+	_checar(int(Progressao.custo_fortalecer(novo).essencia) == 0, "abaixo do 40 não pede Essência")
 	# no 50 não junta mais
 	var top := Mistico.criar(m.especie_id, 50, rng)
 	_checar(not Progressao.ganhar_marca(top), "no 50 não ganha Marca")

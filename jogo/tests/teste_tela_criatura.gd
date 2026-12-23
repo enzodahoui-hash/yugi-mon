@@ -65,6 +65,18 @@ func _initialize() -> void:
 	assert(cena.btn_fortalecer.disabled and cena.btn_fortalecer.text.contains("2 Marcas"), "botão diz quantas Marcas faltam")
 	await create_timer(1.0).timeout  # espera a entrada da arte terminar
 	await _print("criatura_marcas")
+	# com Marcas de sobra, o que segura é a Essência Mística
+	fav.marcas_batalha = 9
+	cena.jogador.inventario.essencia_mistica = 20
+	cena.jogador.inventario.itens["po_arcano"] = 99999
+	cena._atualizar()
+	assert(cena.btn_fortalecer.disabled and cena.btn_fortalecer.text.contains("40 de Essência Mística"), "botão diz quanta Essência falta")
+	cena.jogador.inventario.essencia_mistica = 500
+	cena._atualizar()
+	assert(not cena.btn_fortalecer.disabled, "com tudo, o botão libera")
+	await _print("criatura_essencia")
+	cena._fortalecer()
+	assert(fav.nivel == 41 and cena.jogador.inventario.essencia_mistica == 440 and fav.marcas_batalha == 6, "gasta Marcas e Essência")
 	print("TELA CRIATURA OK")
 	quit()
 

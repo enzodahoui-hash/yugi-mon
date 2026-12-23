@@ -45,7 +45,15 @@ static func marcas_para_subir(m: Mistico) -> int:
 	return int(v.get("marcas_base", 3)) + (m.nivel - nivel_veterano()) * int(v.get("marcas_por_nivel", 1))
 
 
-## Vitória com a criatura no time: ganha 1 Marca se estiver entre o 40 e o 50. Retorna se ganhou.
+## Essência Mística para subir do nível atual (0 abaixo do 40). Cada nível sai mais caro que o anterior.
+static func essencia_para_subir(m: Mistico) -> int:
+	var v: Dictionary = Dados.progressao.mistico.get("veterano", {})
+	if m.nivel < nivel_veterano():
+		return 0
+	return int(v.get("essencia_base", 60)) + (m.nivel - nivel_veterano()) * int(v.get("essencia_por_nivel", 30))
+
+
+## Vitória com a criatura no time: ganha 1 Marca se estiver entre o 40 e o 50. Acumulam sem limite. Retorna se ganhou.
 static func ganhar_marca(m: Mistico) -> bool:
 	if m.nivel < nivel_veterano() or m.nivel >= int(Dados.progressao.mistico.nivel_max):
 		return false
@@ -53,14 +61,15 @@ static func ganhar_marca(m: Mistico) -> bool:
 	return true
 
 
-## Custo para fortalecer (subir 1 nível). Pedido do dono: só Pó Arcano; os fragmentos
-## ficam só para evoluir (a chave "fragmentos" continua, sempre 0).
+## Custo para fortalecer (subir 1 nível). Pedido do dono: até o 40, só Pó Arcano; do 40 ao 50, também Marcas de
+## Batalha e Essência Mística. Os fragmentos ficam só para evoluir (a chave "fragmentos" continua, sempre 0).
 static func custo_fortalecer(m: Mistico) -> Dictionary:
 	var c: Dictionary = Dados.progressao.mistico.fortalecer
 	return {
 		"po_arcano": roundi(c.po_por_nivel * pow(c.po_crescimento, m.nivel - 1)),
 		"fragmentos": 0,
 		"marcas": marcas_para_subir(m),
+		"essencia": essencia_para_subir(m),
 	}
 
 
@@ -79,9 +88,11 @@ static func fortalecer(m: Mistico, inv: Inventario) -> bool:
 		return false
 	var c := custo_fortalecer(m)
 	var fk := chave_fragmento(m.especie_id)
-	if inv.quantidade("po_arcano") < c.po_arcano or inv.quantidade(fk) < c.fragmentos or m.marcas_batalha < c.marcas:
+	if inv.quantidade("po_arcano") < c.po_arcano or inv.quantidade(fk) < c.fragmentos or m.marcas_batalha < c.marcas \
+			or inv.essencia_mistica < c.essencia:
 		return false
 	m.marcas_batalha -= c.marcas
+	inv.essencia_mistica -= c.essencia
 	inv.remover("po_arcano", c.po_arcano)
 	inv.remover(fk, c.fragmentos)
 	m.nivel += 1

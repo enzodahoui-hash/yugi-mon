@@ -425,22 +425,31 @@ func _atualizar() -> void:
 	# "tem / precisa" de cada recurso, para saber na hora o que falta
 	var tem_po := jogador.inventario.quantidade("po_arcano")
 	var tem_fr := jogador.inventario.quantidade(fk)
-	recursos_lbl.text = "Fortalecer:  ✧ Pó Arcano %d / %d %s       ◆ Fragmentos de %s: %d (para evoluir)" % [
-		tem_po, c.po_arcano, _ok(tem_po >= c.po_arcano), base_nome, tem_fr]
-	var marcas_ok: bool = m.marcas_batalha >= int(c.marcas)
-	if int(c.marcas) > 0:
-		recursos_lbl.text += "\n⚔ Marcas de Batalha %d / %d %s  (do nível %d em diante ela não ganha XP: vença batalhas com ela no time)" % [
-			m.marcas_batalha, c.marcas, _ok(marcas_ok), Progressao.nivel_veterano()]
-	btn_fortalecer.disabled = tem_po < c.po_arcano or tem_fr < c.fragmentos or not marcas_ok
-	if not marcas_ok and tem_po >= c.po_arcano:
-		var f: int = int(c.marcas) - m.marcas_batalha
-		btn_fortalecer.text = "FORTALECER   falta%s ⚔ %d Marca%s de Batalha" % ["" if f == 1 else "m", f, "" if f == 1 else "s"]
-	elif not btn_fortalecer.disabled:
-		btn_fortalecer.text = "FORTALECER   (gasta ✧ %d)" % c.po_arcano
+	recursos_lbl.text = "Fortalecer:  ✧ Pó Arcano %d / %d %s       ◆ Fragmentos: %d" % [tem_po, c.po_arcano, _ok(tem_po >= c.po_arcano), tem_fr]
+	var tem_ess := jogador.inventario.essencia_mistica
+	var veterana: bool = int(c.marcas) > 0
+	if veterana and m.nivel < int(Dados.progressao.mistico.nivel_max):
+		recursos_lbl.text += "\n⚔ Marcas de Batalha %d / %d %s       ✦ Essência Mística %d / %d %s" % [
+			m.marcas_batalha, c.marcas, _ok(m.marcas_batalha >= int(c.marcas)), tem_ess, c.essencia, _ok(tem_ess >= int(c.essencia))]
+	recursos_lbl.tooltip_text = "Fragmentos de %s servem para evoluir." % base_nome + ("\nDo nível %d em diante ela não ganha XP. Cada vitória com ela no time dá 1 Marca de Batalha, e as Marcas acumulam. A Essência Mística vem das capturas e é a mesma da Árvore Arcana: escolha bem em quem gastar." % Progressao.nivel_veterano() if veterana else "")
+	recursos_lbl.mouse_filter = Control.MOUSE_FILTER_STOP
+	# o que falta, do mais demorado para o mais fácil de juntar
+	var f_marcas := maxi(0, int(c.marcas) - m.marcas_batalha)
+	var f_ess := maxi(0, int(c.essencia) - tem_ess)
+	btn_fortalecer.disabled = f_marcas > 0 or f_ess > 0 or tem_po < c.po_arcano
+	if m.nivel >= int(Dados.progressao.mistico.nivel_max):
+		btn_fortalecer.disabled = true
+		btn_fortalecer.text = "Nível máximo"
+	elif f_marcas > 0:
+		btn_fortalecer.text = "FORTALECER   falta%s ⚔ %d Marca%s de Batalha" % ["" if f_marcas == 1 else "m", f_marcas, "" if f_marcas == 1 else "s"]
+	elif f_ess > 0:
+		btn_fortalecer.text = "FORTALECER   falta%s ✦ %d de Essência Mística" % ["" if f_ess == 1 else "m", f_ess]
 	elif tem_po < c.po_arcano:
 		btn_fortalecer.text = "FORTALECER   faltam ✧ %d de Pó Arcano" % (c.po_arcano - tem_po)
+	elif veterana:
+		btn_fortalecer.text = "FORTALECER   (✧ %d  ·  ⚔ %d  ·  ✦ %d)" % [c.po_arcano, c.marcas, c.essencia]
 	else:
-		btn_fortalecer.text = "FORTALECER   falta%s ◆ %d fragmento%s" % ["" if c.fragmentos - tem_fr == 1 else "m", c.fragmentos - tem_fr, "" if c.fragmentos - tem_fr == 1 else "s"]
+		btn_fortalecer.text = "FORTALECER   (gasta ✧ %d)" % c.po_arcano
 
 	_montar_linha(m)
 	var ev := Progressao.checar_evolucao(m, jogador.inventario)

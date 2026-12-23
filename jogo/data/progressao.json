@@ -8,7 +8,9 @@
     "xp_base": 30, "xp_expoente": 1.6,
     "_poder": "PM no nível máximo com IV perfeito (15/15/15). A forma final de cada linha é colocada numa faixa: lendárias e supremas em 'alvo_lendaria', as outras em 'alvo_normal', na ordem da força original da espécie. Só ATQ e DEF sobem (o HP fica), para as batalhas não ficarem mais longas. iv_peso: quanto o IV pesa em cada atributo. 0,087 é o pedido do dono: uma criatura que chega a 3.000 com IV perfeito chega a 2.500 com IV 0.",
     "poder": {"alvo_normal": [3350, 3900], "alvo_lendaria": [4200, 4500], "divisor_pm": 29.4, "iv_peso": 0.087, "talentoso_chance": 0.1, "talentoso_iv_min": 12},
-    "veterano": {"_comentario": "Do nível 40 ao 50 a criatura não ganha XP: cada nível pede Marcas de Batalha, que ela só ganha vencendo batalhas no time (monstros do mapa, magos, raids).", "nivel_inicio": 40, "marcas_base": 3, "marcas_por_nivel": 1}, "fortalecer": {"po_por_nivel": 60, "po_crescimento": 1.07, "fragmentos_por_nivel": 1, "niveis_por_uso": 1}
+    "veterano": {"_comentario": "Do nível 40 ao 50 a criatura não ganha XP: cada nível pede Marcas de Batalha, que ela só ganha vencendo batalhas no time (monstros do mapa, magos, raids) e que acumulam sem limite, mais Essência Mística: 60 no 40, +30 a cada nível (1.950 até o 50). A Essência é a mesma da Árvore Arcana, para o jogador ter de escolher em quem gasta.", "nivel_inicio": 40, "marcas_base": 3, "marcas_por_nivel": 1,
+      "essencia_base": 60,
+      "essencia_por_nivel": 30}, "fortalecer": {"po_por_nivel": 60, "po_crescimento": 1.07, "fragmentos_por_nivel": 1, "niveis_por_uso": 1}
   },
   "mago": {
     "nivel_max": 80,
