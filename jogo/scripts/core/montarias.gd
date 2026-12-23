@@ -7,6 +7,7 @@ extends RefCounted
 const FLUTUA := "~([{'"  # água, lava, hortas, canteiros, varal baixo e vasos: quem flutua passa por cima
 
 static var _dados: Dictionary = {}
+static var _lugar := 0  # onde estava, no estábulo, a última criatura procurada
 static var em_terra := true  # o mundo atualiza: sobre a água não dá para trocar nem descer
 
 
@@ -131,11 +132,22 @@ static func vel_mistico(mi: Mistico) -> float:
 ## A criatura escolhida como montaria, ou null.
 static func escolhida(j: Jogador) -> Mistico:
 	var id := String(estado(j).usa)
-	return j.buscar(id.substr(2)) if id.begins_with("m:") else null
+	return _achar(j, id.substr(2)) if id.begins_with("m:") else null
+
+
+## Igual a Jogador.buscar, mas lembra a posição: isto roda várias vezes por quadro e o estábulo pode ter centenas.
+static func _achar(j: Jogador, uid: String) -> Mistico:
+	if _lugar < j.estabulo.size() and j.estabulo[_lugar].uid == uid:
+		return j.estabulo[_lugar]
+	for i in j.estabulo.size():
+		if j.estabulo[i].uid == uid:
+			_lugar = i
+			return j.estabulo[i]
+	return null
 
 
 static func _vale(j: Jogador, id: String) -> bool:
-	return motivo_mistico(j, j.buscar(id.substr(2))) == "" if id.begins_with("m:") else id in estado(j).tem
+	return motivo_mistico(j, _achar(j, id.substr(2))) == "" if id.begins_with("m:") else id in estado(j).tem
 
 
 ## A montaria que o botão Montar usa: a última escolhida, uma comprada ou a companheira ("" = nenhuma).
@@ -145,7 +157,7 @@ static func pronta(j: Jogador) -> String:
 		return e.usa
 	if not e.tem.is_empty():
 		return e.tem[0]
-	var comp := j.buscar(j.companheiro_uid)
+	var comp := _achar(j, j.companheiro_uid)
 	return "m:" + comp.uid if comp and motivo_mistico(j, comp) == "" else ""
 
 

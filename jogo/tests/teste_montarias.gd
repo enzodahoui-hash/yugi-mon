@@ -199,6 +199,8 @@ func _nas_criaturas(m, rng: RandomNumberGenerator) -> void:
 	var j: Jogador = m.jogador
 	m.pos = m.mapa.chegada
 	m.pos_vis = Vector2(m.pos)
+	await process_frame
+	await process_frame  # o mundo percebe que o mago está em terra firme
 	var ids: Array = Montarias.cfg().misticos.sela.keys()
 	var img := Image.create(11 * 230, 8 * 230, false, Image.FORMAT_RGBA8)
 	var i := 0
