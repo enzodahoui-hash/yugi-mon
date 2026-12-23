@@ -72,7 +72,7 @@ func _initialize() -> void:
 	_checar(Talentos.custo_recomeco(j) == 0, "primeiro Recomeço é grátis")
 	_checar(Talentos.recomecar(j) == "", "Recomeço")
 	_checar(j.talentos.is_empty() and j.inventario.essencia_mistica == antes + gasta, "Recomeço devolve toda a Essência")
-	_checar(Talentos.custo_recomeco(j) == 2000, "segundo Recomeço custa 2000 Aço")
+	_checar(Talentos.custo_recomeco(j) == 15000, "segundo Recomeço custa 15.000 Aço")
 	j.inventario.aco_negro = 0
 	Talentos.comprar(j, "domador_1_1")
 	_checar(Talentos.recomecar(j) != "", "sem Aço não recomeça")

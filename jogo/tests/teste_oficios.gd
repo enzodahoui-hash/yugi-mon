@@ -158,7 +158,7 @@ func _forja() -> void:
 	_ok(Forja.motivo(j, 2, "brasa", "anel") != "", "Fornalha Arcana fechada")
 	var aco := j.inventario.aco_negro
 	var r := Forja.forjar(j, 0, "brasa", "anel", 3, rng)
-	_ok(r.ok and j.inventario.aco_negro == aco - 5000 and j.inventario.quantidade("fragmento_minerio") == 397, "forjar cobra Aço e minério")
+	_ok(r.ok and j.inventario.aco_negro == aco - 12000 and j.inventario.quantidade("fragmento_minerio") == 397, "forjar cobra Aço e minério")
 	_ok(String(Reliquias.peca(r.id).conjunto) == "brasa" and String(Reliquias.peca(r.id).peca) == "anel", "sai a peça pedida")
 	# fundir
 	while Forja.soltas(j, "comum").size() < 3:
@@ -174,12 +174,12 @@ func _forja() -> void:
 	# chances da Fornalha de Pedra
 	var raras := 0
 	for i in 2000:
-		j.inventario.aco_negro = 9000
+		j.inventario.aco_negro = 20000
 		j.inventario.adicionar("fragmento_minerio", 3)
 		if Forja.forjar(j, 0, "brasa", "anel", 0, rng).raridade == "rara":
 			raras += 1
 	_ok(absf(raras / 2000.0 - 0.38) < 0.04, "rara em 38%% das vezes (deu %.1f%%)" % (raras / 20.0))
-	_ok(Oficios.nivel(j, "forja") == 20 and Forja.custo(j, 0) == 4050, "nível 20 desconta 19%")
+	_ok(Oficios.nivel(j, "forja") == 20 and Forja.custo(j, 0) == 9720, "nível 20 desconta 19%")
 
 
 func _jardim() -> void:

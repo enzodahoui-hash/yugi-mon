@@ -106,20 +106,20 @@ func _initialize() -> void:
 	# nível
 	j.inventario.aco_negro = 100000
 	var r1 := Reliquias.buscar(j, u1)
-	_checar(Reliquias.custo_nivel(r1) == 300, "nível 2 da comum custa 300")
+	_checar(Reliquias.custo_nivel(r1) == 1000, "nível 2 da comum custa 1.000")
 	_checar(Reliquias.fortalecer(j, u1) == "" and int(r1.nivel) == 2 and is_equal_approx(Reliquias.valor(r1), 0.022), "nível 2 = +10% do valor")
 	var lend := {"uid": "x", "id": "anel_rede", "raridade": "lendaria", "nivel": 1}
 	var tot := 0
 	while Reliquias.custo_nivel(lend) > 0:
 		tot += Reliquias.custo_nivel(lend)
 		lend.nivel = int(lend.nivel) + 1
-	_checar(tot == 32400, "lendária até o nível 10 custa 32.400 de Aço (%d)" % tot)
+	_checar(tot == 108000, "lendária até o nível 10 custa 108.000 de Aço (%d)" % tot)
 	# trocar destrói, tirar devolve
 	Reliquias.ganhar(j, "amuleto_geada", "comum")
 	var u4 := String(j.reliquias[-1].uid)
 	_checar(Reliquias.por(j, "forjador", 0, u4) == "" and Reliquias.buscar(j, u1).is_empty(), "pôr por cima destrói a antiga")
 	var aco0 := j.inventario.aco_negro
-	_checar(Reliquias.tirar(j, "forjador", 0) == "" and j.inventario.aco_negro == aco0 - 1000 and not Reliquias.buscar(j, u4).is_empty(), "Pinça tira inteira por 1.000 Aço")
+	_checar(Reliquias.tirar(j, "forjador", 0) == "" and j.inventario.aco_negro == aco0 - 3000 and not Reliquias.buscar(j, u4).is_empty(), "Pinça tira inteira por 3.000 Aço")
 	_checar(Reliquias.desmontar(j, u2) != "" and not Reliquias.buscar(j, u2).is_empty(), "não desmonta presa")
 	var po1 := j.inventario.quantidade("po_espiritual")
 	Reliquias.desmontar(j, u3)
