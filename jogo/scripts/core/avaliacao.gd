@@ -10,21 +10,18 @@ const COMBOS := 4096  # 16 × 16 × 16 IVs possíveis
 static var _rank := {}  # "espécie|teto" -> força de todas as combinações, em ordem crescente
 
 
-static func nivel_max() -> int:
-	return int(Dados.progressao.mistico.nivel_max)
+## Nível máximo da espécie (50, ou 55 nas linhas de super raras e lendárias).
+static func nivel_max(id: String) -> int:
+	return Progressao.nivel_max_de(id)
 
 
 static func forma_final(id: String) -> String:
 	return String(Dados.linha_de(id).back())
 
 
-static func _fator(nivel: float) -> float:
-	return 1.0 + (nivel - 10.0) * 0.03
-
-
 ## PM de uma espécie com estes IVs num nível.
 static func pm_em(id: String, iv: Dictionary, nivel: int) -> int:
-	return maxi(10, roundi(_pm_base(id, iv) * pow(_fator(nivel), 2.0)))
+	return maxi(10, roundi(_pm_base(id, iv) * pow(Mistico.fator(id, nivel), 2.0)))
 
 
 static func _pm_base(id: String, iv: Dictionary) -> float:
@@ -34,12 +31,12 @@ static func _pm_base(id: String, iv: Dictionary) -> float:
 
 ## O maior PM que ela pode ter na vida: forma final, nível máximo.
 static func pm_maximo(m: Mistico) -> int:
-	return pm_em(forma_final(m.especie_id), m.iv, nivel_max())
+	return pm_em(forma_final(m.especie_id), m.iv, nivel_max(m.especie_id))
 
 
 ## O maior PM possível da espécie (IV perfeito).
 static func pm_perfeito(id: String) -> int:
-	return pm_em(forma_final(id), {"hp": 15, "atk": 15, "def": 15}, nivel_max())
+	return pm_em(forma_final(id), {"hp": 15, "atk": 15, "def": 15}, nivel_max(id))
 
 
 ## PM logo depois de evoluir, no nível de agora.
@@ -53,9 +50,14 @@ static func forca(id: String, iv: Dictionary, teto: int) -> float:
 	return _forca(Mistico.atributo(id, "atk", int(iv.atk)), Mistico.atributo(id, "def", int(iv.def)), Mistico.atributo(id, "hp", int(iv.hp)), teto)
 
 
+## O fator no nível máximo é o mesmo para todas (50 comum = 55 super rara).
+static func _fator_topo() -> float:
+	return 1.0 + (float(Dados.progressao.mistico.nivel_max) - 10.0) * 0.03
+
+
 static func _forca(a: float, d: float, h: float, teto: int) -> float:
 	var div := float(Dados.progressao.mistico.get("poder", {}).get("divisor_pm", 60.0))
-	var f := _fator(nivel_max())
+	var f := _fator_topo()
 	if teto > 0:
 		f = minf(f, sqrt(teto * div / (a * sqrt(d * h))))
 	return a * d * h * f * f * f
@@ -68,10 +70,10 @@ static func no_teto(id: String, iv: Dictionary, teto: int) -> Dictionary:
 	var d := Mistico.atributo(id, "def", int(iv.def))
 	var h := Mistico.atributo(id, "hp", int(iv.hp))
 	var div := float(Dados.progressao.mistico.get("poder", {}).get("divisor_pm", 60.0))
-	var f := _fator(nivel_max())
+	var f := _fator_topo()
 	if teto > 0:
 		f = minf(f, sqrt(teto * div / (a * sqrt(d * h))))
-	return {"nivel": 10.0 + (f - 1.0) / 0.03, "atk": a * f, "def": d * f, "hp": h * f, "pm": roundi(a * sqrt(d * h) * f * f / div)}
+	return {"nivel": Mistico.nivel_do_fator(id, f), "atk": a * f, "def": d * f, "hp": h * f, "pm": roundi(a * sqrt(d * h) * f * f / div)}
 
 
 static func _tabela(id: String, teto: int) -> PackedFloat32Array:

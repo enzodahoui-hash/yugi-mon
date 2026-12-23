@@ -40,7 +40,7 @@ func _initialize() -> void:
 func _regras(rng: RandomNumberGenerator) -> void:
 	# pedido do dono: perfeita 3.000, IV 0 = 2.500
 	for id in ["brasalim", "marevoa", "grilhorn"]:
-		var razao := float(Avaliacao.pm_em(Avaliacao.forma_final(id), _iv(0, 0, 0), 50)) / Avaliacao.pm_perfeito(id)
+		var razao := float(Avaliacao.pm_em(Avaliacao.forma_final(id), _iv(0, 0, 0), Avaliacao.nivel_max(id))) / Avaliacao.pm_perfeito(id)
 		_checar(absf(razao - 2500.0 / 3000.0) < 0.004, "%s: IV 0 chega a %.3f da perfeita" % [id, razao])
 	var m := Mistico.criar("brasalim", 20, rng, _iv(3, 14, 9))
 	_checar(Avaliacao.pm_em("brasalim", m.iv, 20) - m.pm() in range(-6, 7), "a conta da avaliação bate com o PM da criatura")

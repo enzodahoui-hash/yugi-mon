@@ -52,6 +52,33 @@ func _initialize() -> void:
 	# no 50 não junta mais
 	var top := Mistico.criar(m.especie_id, 50, rng)
 	_checar(not Progressao.ganhar_marca(top), "no 50 não ganha Marca")
+	# super raras (épicas) e lendárias: até o 55, com o mesmo teto de PM
+	var lend: String = "jaguaraz"
+	var epica: String = "rubrinho"  # a linha termina em Rubroclavo, épica
+	_checar(Progressao.nivel_max_de(m.especie_id) == 50 and Progressao.nivel_max_de(lend) == 55 and Progressao.nivel_max_de(epica) == 55, "50 comum, 55 super rara e lendária")
+	var perfeito := {"hp": 15, "atk": 15, "def": 15}
+	var maior := 0
+	for id in Dados.especies:
+		var topo := Progressao.nivel_max_de(id)
+		maior = maxi(maior, Mistico.criar(id, topo, rng, perfeito).pm())
+		_checar(is_equal_approx(Mistico.fator(id, topo), 2.2), "%s chega ao teto só no nível máximo" % id)
+		_checar(is_equal_approx(Mistico.fator(id, 40), 1.9), "%s: até o 40 nada muda" % id)
+		for nv in range(1, topo):
+			if Mistico.fator(id, nv + 1) <= Mistico.fator(id, nv):
+				_checar(false, "%s perde força do %d para o %d" % [id, nv, nv + 1])
+			if absf(Mistico.nivel_do_fator(id, Mistico.fator(id, nv)) - nv) > 0.01:
+				_checar(false, "%s: conta de volta do nível %d" % [id, nv])
+	_checar(maior >= 4480 and maior <= 4502, "a mais forte continua chegando a 4.500 (chegou a %d)" % maior)
+	var l := Mistico.criar(lend, 50, rng, perfeito)
+	_checar(Progressao.ganhar_marca(l), "lendária no 50 ainda ganha Marca")
+	j.inventario.essencia_mistica = 5000
+	l.marcas_batalha = 200
+	var antes := l.pm()
+	while Progressao.fortalecer(l, j.inventario):
+		pass
+	_checar(l.nivel == 55 and l.pm() > antes and not Progressao.ganhar_marca(l), "sobe do 50 ao 55 e para (%d)" % l.nivel)
+	_checar(j.inventario.essencia_mistica == 2900 and l.marcas_batalha == 125, "do 50 ao 55: 2.100 de Essência e 75 Marcas (sobrou %d e %d)" % [j.inventario.essencia_mistica, l.marcas_batalha])
+	_checar(Mistico.from_dict(l.to_dict()).nivel == 55 and Mistico.from_dict(l.to_dict()).pm() == l.pm(), "o nível 55 fica no save")
 	# save
 	m.marcas_batalha = 7
 	var d := m.to_dict()

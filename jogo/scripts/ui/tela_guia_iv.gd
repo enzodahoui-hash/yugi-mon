@@ -143,7 +143,7 @@ func _exemplo() -> void:
 	im.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	p.add_child(im)
 	_txt(String(Dados.especies[id].nome), 19, Tema.TEXTO, Vector2(6, 218), 190, true, p)
-	_txt("forma final, nível máximo %d" % Avaliacao.nivel_max(), 12, Tema.TEXTO_SUAVE, Vector2(6, 244), 190, false, p)
+	_txt("forma final, nível máximo %d" % Avaliacao.nivel_max(id), 12, Tema.TEXTO_SUAVE, Vector2(6, 244), 190, false, p)
 	if lista.size() > 1:
 		var b := Tema.botao("Outra criatura", func():
 			indice += 1

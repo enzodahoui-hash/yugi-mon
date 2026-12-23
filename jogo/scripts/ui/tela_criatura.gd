@@ -350,7 +350,7 @@ func _atualizar() -> void:
 	hp_barra.max_value = m.hp_max
 	hp_barra.value = m.hp
 	hp_barra.add_theme_stylebox_override("fill", Tema.caixa(Color("#4fcf8e") if m.hp > m.hp_max * 0.3 else Tema.RUIM, 6, Color(0, 0, 0, 0), 0, 0))
-	hp_lbl.text = "HP %d / %d      Nível %d      ATK %d   ·   DEF %d" % [m.hp, m.hp_max, m.nivel, m.atk, m.def]
+	hp_lbl.text = "HP %d / %d      Nível %d de %d      ATK %d   ·   DEF %d" % [m.hp, m.hp_max, m.nivel, Progressao.nivel_max_de(m.especie_id), m.atk, m.def]
 	var cura := jogador.melhor_cura(m)
 	btn_curar.disabled = cura == ""
 	if cura != "":
@@ -374,7 +374,7 @@ func _atualizar() -> void:
 	var pct := m.iv_porcento()
 	var nota := "Perfeito!" if pct == 100 else ("Excelente" if pct >= 82 else ("Bom" if pct >= 67 else ("Razoável" if pct >= 51 else "Fraco")))
 	iv_caixa.add_child(Tema.label("Avaliação de IV  ·  %d%%  ·  %s  ·  chega a %s de PM" % [pct, nota, Rotina.milhar(Avaliacao.pm_maximo(m))], 14, SUAVE))
-	iv_caixa.tooltip_text = "No nível %d, na forma final: %s de PM (a perfeita chega a %s).\nNota de duelo: %d/100 na liga de 1.000 de PM, %d/100 na de 2.000.\nCompare todas em Criaturas ▸ Evolução." % [Avaliacao.nivel_max(),
+	iv_caixa.tooltip_text = "No nível %d, na forma final: %s de PM (a perfeita chega a %s).\nNota de duelo: %d/100 na liga de 1.000 de PM, %d/100 na de 2.000.\nCompare todas em Criaturas ▸ Evolução." % [Avaliacao.nivel_max(m.especie_id),
 		Rotina.milhar(Avaliacao.pm_maximo(m)), Rotina.milhar(Avaliacao.pm_perfeito(m.especie_id)), Avaliacao.nota_duelo(m, Runas.teto("crescente")), Avaliacao.nota_duelo(m, Runas.teto("plena"))]
 	for k in ["hp", "atk", "def"]:
 		var h := HBoxContainer.new()
@@ -428,7 +428,7 @@ func _atualizar() -> void:
 	recursos_lbl.text = "Fortalecer:  ✧ Pó Arcano %d / %d %s       ◆ Fragmentos: %d" % [tem_po, c.po_arcano, _ok(tem_po >= c.po_arcano), tem_fr]
 	var tem_ess := jogador.inventario.essencia_mistica
 	var veterana: bool = int(c.marcas) > 0
-	if veterana and m.nivel < int(Dados.progressao.mistico.nivel_max):
+	if veterana and m.nivel < Progressao.nivel_max_de(m.especie_id):
 		recursos_lbl.text += "\n⚔ Marcas de Batalha %d / %d %s       ✦ Essência Mística %d / %d %s" % [
 			m.marcas_batalha, c.marcas, _ok(m.marcas_batalha >= int(c.marcas)), tem_ess, c.essencia, _ok(tem_ess >= int(c.essencia))]
 	recursos_lbl.tooltip_text = "Fragmentos de %s servem para evoluir." % base_nome + ("\nDo nível %d em diante ela não ganha XP. Cada vitória com ela no time dá 1 Marca de Batalha, e as Marcas acumulam. A Essência Mística vem das capturas e é a mesma da Árvore Arcana: escolha bem em quem gastar." % Progressao.nivel_veterano() if veterana else "")
@@ -437,7 +437,7 @@ func _atualizar() -> void:
 	var f_marcas := maxi(0, int(c.marcas) - m.marcas_batalha)
 	var f_ess := maxi(0, int(c.essencia) - tem_ess)
 	btn_fortalecer.disabled = f_marcas > 0 or f_ess > 0 or tem_po < c.po_arcano
-	if m.nivel >= int(Dados.progressao.mistico.nivel_max):
+	if m.nivel >= Progressao.nivel_max_de(m.especie_id):
 		btn_fortalecer.disabled = true
 		btn_fortalecer.text = "Nível máximo"
 	elif f_marcas > 0:
@@ -507,7 +507,7 @@ func _desenhar_arco() -> void:
 	var centro := Vector2(250, 250)
 	var raio := 215.0
 	arco.draw_arc(centro, raio, PI, TAU, 64, Color(1, 1, 1, 0.3), 5.0, true)
-	var maximo := float(Dados.progressao.mistico.nivel_max)
+	var maximo := float(Progressao.nivel_max_de(m.especie_id))
 	var t := clampf(float(m.nivel) / maximo, 0.0, 1.0)
 	var ang := PI + PI * t
 	arco.draw_arc(centro, raio, PI, ang, 64, Color.WHITE, 5.0, true)

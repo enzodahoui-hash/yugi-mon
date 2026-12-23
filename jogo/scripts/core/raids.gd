@@ -174,16 +174,17 @@ static func gastar_pergaminho(j: Jogador, dia := "") -> bool:
 static func criar_chefe(f: Dictionary, nivel_grupo: int, lutadores: int, rng: RandomNumberGenerator) -> Mistico:
 	var e := estrela(int(f.estrelas))
 	var escala := pow(float(lutadores) / float(dados().grupo_referencia), float(dados().expoente_grupo))
-	var nv := clampi(nivel_grupo + int(e.nivel_rel), 1, int(Dados.progressao.mistico.nivel_max))
+	var nv := clampi(nivel_grupo + int(e.nivel_rel), 1, Progressao.nivel_max_de(String(f.chefe)))
 	var m := Mistico.criar(String(f.chefe), nv, rng, null, float(e.mult_hp) * escala, float(e.mult_atk))
 	m.sortear_golpes(rng)
 	m.ajustar_sexo()
 	return m
 
 
-## O chefe vencido, já do tamanho normal, para a tela de captura (mesma espécie e nível).
+## O chefe vencido, já do tamanho normal, para a tela de captura: mesma espécie e nível, mas nunca acima do 50 (do 50
+## ao 55 só com Marcas de Batalha e Essência).
 static func capturavel(chefe: Mistico, rng: RandomNumberGenerator, percepcao := 0) -> Mistico:
-	var m := Mistico.criar(chefe.especie_id, chefe.nivel, rng)
+	var m := Mistico.criar(chefe.especie_id, mini(chefe.nivel, int(Dados.progressao.mistico.nivel_max)), rng)
 	m.sortear_individuo(rng, percepcao)
 	m.sortear_golpes(rng)
 	return m

@@ -31,7 +31,7 @@ var apelido := ""
 var xp := 0
 var favorito := false
 var plano := ""  # ataques automáticos: id do golpe que ela usa sempre; "" = um golpe em cada vez
-var marcas_batalha := 0  # do nível 40 ao 50: só vencendo batalhas com ela no time
+var marcas_batalha := 0  # do nível 40 em diante: só vencendo batalhas com ela no time
 var peso_kg := 0.0
 var altura_m := 0.0
 var estatisticas := {"batalhas": 0, "vitorias": 0, "derrotas": 0}
@@ -59,7 +59,7 @@ static func criar(id: String, nv: int, rng: RandomNumberGenerator, iv_fixo = nul
 		m.iv = iv_fixo.duplicate()
 	else:
 		m.iv = {"hp": rng.randi_range(0, 15), "atk": rng.randi_range(0, 15), "def": rng.randi_range(0, 15)}
-	var f := 1.0 + (nv - 10) * 0.03
+	var f := fator(id, nv)
 	m.hp_max = roundi(atributo(id, "hp", m.iv.hp) * f * mult_hp)
 	m.atk = roundi(atributo(id, "atk", m.iv.atk) * f * mult_atk)
 	m.def = roundi(atributo(id, "def", m.iv.def) * f)
@@ -72,6 +72,28 @@ static func criar(id: String, nv: int, rng: RandomNumberGenerator, iv_fixo = nul
 	m.altura_m = snappedf(float(e.get("altura_m", 1.0)) * t, 0.01)
 	m.ajustar_sexo()  # sem sorteio aqui (não mexe no rng das simulações): quem cria um indivíduo de verdade chama sortear_individuo/sortear_sexo
 	return m
+
+
+## Quanto o nível multiplica os atributos: +3% por nível. Quem vai até o 55 cresce menos do 40 em diante, para chegar
+## ao teto de PM da espécie só no 55 (do 40 para baixo, igual a todo mundo).
+static func fator(id: String, nv: float) -> float:
+	var comum := float(Dados.progressao.mistico.nivel_max)
+	var topo := float(Progressao.nivel_max_de(id))
+	var ini := float(Progressao.nivel_veterano())
+	if topo > comum and nv > ini:
+		nv = lerpf(ini, comum, (nv - ini) / (topo - ini)) if nv < topo else comum + nv - topo
+	return 1.0 + (nv - 10.0) * 0.03
+
+
+## O contrário: em que nível a espécie tem este fator.
+static func nivel_do_fator(id: String, f: float) -> float:
+	var nv := 10.0 + (f - 1.0) / 0.03
+	var comum := float(Dados.progressao.mistico.nivel_max)
+	var topo := float(Progressao.nivel_max_de(id))
+	var ini := float(Progressao.nivel_veterano())
+	if topo > comum and nv > ini:
+		return lerpf(ini, topo, (nv - ini) / (comum - ini)) if nv < comum else topo + nv - comum
+	return nv
 
 
 ## Atributo base da espécie (sem o nível) para um IV de 0 a 15: o IV perfeito dá 100%, o IV 0 dá (1 − iv_peso).
@@ -88,7 +110,7 @@ static func atributo(id: String, chave: String, valor_iv: int) -> float:
 func recalcular(manter_proporcao_hp := true) -> void:
 	var e: Dictionary = Dados.especies[especie_id]
 	var prop := float(hp) / maxf(1.0, float(hp_max))
-	var f := 1.0 + (nivel - 10) * 0.03
+	var f := fator(especie_id, nivel)
 	hp_max = roundi(atributo(especie_id, "hp", iv.hp) * f)
 	atk = roundi(atributo(especie_id, "atk", iv.atk) * f)
 	def = roundi(atributo(especie_id, "def", iv.def) * f)

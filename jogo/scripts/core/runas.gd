@@ -52,7 +52,7 @@ static func pm_alvo(time: Array, id: String, nivel_rel: int) -> int:
 static func montar_time(especies: Array, alvo: int, n: int, rng: RandomNumberGenerator) -> Array[Mistico]:
 	var t: Array[Mistico] = []
 	var validas := especies.filter(func(id): return Dados.especies.has(id))
-	var cabem := validas.filter(func(id): return Avaliacao.pm_em(id, {"hp": 0, "atk": 0, "def": 0}, Avaliacao.nivel_max()) >= alvo)
+	var cabem := validas.filter(func(id): return Avaliacao.pm_em(id, {"hp": 0, "atk": 0, "def": 0}, Avaliacao.nivel_max(id)) >= alvo)
 	var usar: Array = cabem if cabem.size() >= mini(n, 2) else validas
 	if usar.is_empty():
 		return t
@@ -62,7 +62,7 @@ static func montar_time(especies: Array, alvo: int, n: int, rng: RandomNumberGen
 			saco = usar.duplicate()
 		var id := String(saco.pop_at(rng.randi_range(0, saco.size() - 1)))
 		var m := Mistico.criar(id, 2, rng)
-		while m.nivel < Avaliacao.nivel_max() and m.pm() < alvo:
+		while m.nivel < Avaliacao.nivel_max(id) and m.pm() < alvo:
 			m.nivel += 1
 			m.recalcular(false)
 		m.por_teto(alvo)

@@ -418,7 +418,7 @@ func _cartao_criatura(m: Mistico, i: int, r: Rect2, pai: Control) -> void:
 	# até onde chega
 	if criterio == "poder":
 		_txt(Rotina.milhar(Avaliacao.pm_maximo(m)), 22, Tema.OURO if lider else Tema.TEXTO, Vector2(500, 9), p, 104, true)
-		_txt("PM no nível %d" % Avaliacao.nivel_max(), 12, Tema.TEXTO_SUAVE, Vector2(500, 40), p, 104)
+		_txt("PM no nível %d" % Avaliacao.nivel_max(m.especie_id), 12, Tema.TEXTO_SUAVE, Vector2(500, 40), p, 104)
 	else:
 		_txt("%d" % Avaliacao.nota_duelo(m, _teto(criterio)), 22, Color("#8fd0ff"), Vector2(500, 9), p, 104, true)
 		_txt("nota de duelo", 12, Tema.TEXTO_SUAVE, Vector2(500, 36), p, 104)
@@ -581,7 +581,7 @@ func evoluir(m: Mistico) -> bool:
 		titulo.text = "%s evoluiu para %s!" % [nome_antes, m.nome]
 		titulo.add_theme_color_override("font_color", Tema.OURO)
 		_txt("PM %s  →  %s" % [Rotina.milhar(pm_antes), Rotina.milhar(m.pm())], 30, Tema.TEXTO, Vector2(0, 480), a, 1280, true)
-		_txt("Chega a %s de PM no nível %d" % [Rotina.milhar(Avaliacao.pm_maximo(m)), Avaliacao.nivel_max()], 17, cor.lightened(0.45), Vector2(0, 526), a, 1280)
+		_txt("Chega a %s de PM no nível %d" % [Rotina.milhar(Avaliacao.pm_maximo(m)), Avaliacao.nivel_max(m.especie_id)], 17, cor.lightened(0.45), Vector2(0, 526), a, 1280)
 		_txt("  ·  ".join(xp_txt), 15, Tema.TEXTO_SUAVE, Vector2(0, 556), a, 1280)
 		botoes["continuar"] = _bt("Continuar", func():
 			_travada = false

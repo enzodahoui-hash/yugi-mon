@@ -15,6 +15,20 @@ static func xp_para_nivel_mago(nivel: int) -> int:
 	return roundi(c.xp_base * pow(nivel, c.xp_expoente))
 
 
+static var _max := {}  # espécie -> nível máximo (perguntado o tempo todo)
+
+
+## Até que nível a criatura chega: 55 nas linhas que terminam em super rara (épica), lendária ou suprema; 50 nas outras.
+static func nivel_max_de(especie_id: String) -> int:
+	if not _max.has(especie_id):
+		Dados.garantir()
+		var c: Dictionary = Dados.progressao.mistico
+		var final_id := String(Dados.linha_de(especie_id).back())
+		var super_rara: bool = String(Dados.especies[final_id].raridade) in c.get("raridades_super", [])
+		_max[especie_id] = int(c.get("nivel_max_super", c.nivel_max)) if super_rara else int(c.nivel_max)
+	return _max[especie_id]
+
+
 ## Dá XP a um Místico. Retorna quantos níveis subiu.
 static func dar_xp(m: Mistico, quantidade: int) -> int:
 	var maximo: int = mini(int(Dados.progressao.mistico.nivel_max), nivel_veterano())
@@ -53,15 +67,15 @@ static func essencia_para_subir(m: Mistico) -> int:
 	return int(v.get("essencia_base", 60)) + (m.nivel - nivel_veterano()) * int(v.get("essencia_por_nivel", 30))
 
 
-## Vitória com a criatura no time: ganha 1 Marca se estiver entre o 40 e o 50. Acumulam sem limite. Retorna se ganhou.
+## Vitória com a criatura no time: ganha 1 Marca se estiver entre o 40 e o nível máximo dela. Acumulam sem limite. Retorna se ganhou.
 static func ganhar_marca(m: Mistico) -> bool:
-	if m.nivel < nivel_veterano() or m.nivel >= int(Dados.progressao.mistico.nivel_max):
+	if m.nivel < nivel_veterano() or m.nivel >= nivel_max_de(m.especie_id):
 		return false
 	m.marcas_batalha += 1
 	return true
 
 
-## Custo para fortalecer (subir 1 nível). Pedido do dono: até o 40, só Pó Arcano; do 40 ao 50, também Marcas de
+## Custo para fortalecer (subir 1 nível). Pedido do dono: até o 40, só Pó Arcano; do 40 em diante, também Marcas de
 ## Batalha e Essência Mística. Os fragmentos ficam só para evoluir (a chave "fragmentos" continua, sempre 0).
 static func custo_fortalecer(m: Mistico) -> Dictionary:
 	var c: Dictionary = Dados.progressao.mistico.fortalecer
@@ -84,7 +98,7 @@ static func especie_base(especie_id: String) -> String:
 
 
 static func fortalecer(m: Mistico, inv: Inventario) -> bool:
-	if m.nivel >= int(Dados.progressao.mistico.nivel_max):
+	if m.nivel >= nivel_max_de(m.especie_id):
 		return false
 	var c := custo_fortalecer(m)
 	var fk := chave_fragmento(m.especie_id)

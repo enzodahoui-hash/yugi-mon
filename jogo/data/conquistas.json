@@ -93,6 +93,7 @@
   {"id": "nivel_20", "cat": "treino", "nome": "Bem Alimentado", "texto": "Leve uma criatura ao nível 20", "tipo": "mistico", "arg": "nivel", "meta": 20, "medalha": "bronze"},
   {"id": "nivel_40", "cat": "treino", "nome": "Veterano de Campo", "texto": "Leve uma criatura ao nível 40", "tipo": "mistico", "arg": "nivel", "meta": 40, "medalha": "prata"},
   {"id": "nivel_50", "cat": "treino", "nome": "No Topo", "texto": "Leve uma criatura ao nível 50", "tipo": "mistico", "arg": "nivel", "meta": 50, "medalha": "ouro"},
+  {"id": "nivel_55", "cat": "treino", "nome": "Além do Topo", "texto": "Leve uma super rara ou lendária ao nível 55", "tipo": "mistico", "arg": "nivel", "meta": 55, "medalha": "platina"},
   {"id": "topo_6", "cat": "treino", "nome": "Time dos Sonhos", "texto": "Tenha 6 criaturas no nível 50", "tipo": "misticos_no_topo", "meta": 6, "medalha": "platina", "titulo": ["Mentor de Lendas", "Mentora de Lendas"]},
   {"id": "evolucoes_1", "cat": "treino", "nome": "Nova Forma", "texto": "Evolua 1 criatura", "tipo": "diario", "arg": "evolucoes", "meta": 1, "medalha": "bronze"},
   {"id": "evolucoes_10", "cat": "treino", "nome": "Dez Formas", "texto": "Evolua 10 criaturas", "tipo": "diario", "arg": "evolucoes", "meta": 10, "medalha": "bronze"},

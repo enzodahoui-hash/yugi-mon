@@ -77,6 +77,19 @@ func _initialize() -> void:
 	await _print("criatura_essencia")
 	cena._fortalecer()
 	assert(fav.nivel == 41 and cena.jogador.inventario.essencia_mistica == 440 and fav.marcas_batalha == 6, "gasta Marcas e Essência")
+	# lendária: a ficha mostra que ela vai até o 55, e no 55 para
+	var l: Mistico = Mistico.criar("jaguaraz", 52, RandomNumberGenerator.new())
+	cena.jogador.adicionar_mistico(l)
+	cena.indice = cena.jogador.estabulo.find(l)
+	l.marcas_batalha = 6
+	cena._atualizar()
+	assert(cena.hp_lbl.text.contains("Nível 52 de 55") and cena.recursos_lbl.text.contains("6 / 15"), "vai até o 55")
+	await create_timer(1.0).timeout
+	await _print("criatura_nivel_55")
+	l.nivel = 55
+	l.recalcular()
+	cena._atualizar()
+	assert(cena.btn_fortalecer.disabled and cena.btn_fortalecer.text == "Nível máximo", "no 55 acabou")
 	print("TELA CRIATURA OK")
 	quit()
 

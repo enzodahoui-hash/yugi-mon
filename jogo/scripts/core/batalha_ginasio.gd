@@ -104,7 +104,7 @@ func vivos() -> int:
 func _dano(a: Lutador, d: Lutador, g: Dictionary, poder: float) -> Array:
 	var mult := Dados.multiplicador(String(g.elemento), d.m.elementos)
 	var stab := 1.2 if g.elemento in a.m.elementos else 1.0
-	var nivel := 1.0 + (a.m.nivel - 10) * 0.03  # a vida cresce com o nível: o dano acompanha, e a luta dura igual do 5 ao 50
+	var nivel := Mistico.fator(a.m.especie_id, a.m.nivel)  # a vida cresce com o nível: o dano acompanha, e a luta dura igual do 5 ao 50
 	return [maxf(1.0, roundf(poder * nivel * (a.atk / d.def) * mult * stab * rng.randf_range(0.92, 1.08) * float(_c.mult_dano))), mult]
 
 
