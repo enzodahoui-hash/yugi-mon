@@ -177,7 +177,7 @@ static func tirar(j: Jogador, sid: String, i: int) -> String:
 		return "Encaixe vazio."
 	var c := int(cfg().custo_tirar_aco)
 	if j.inventario.aco_negro < c:
-		return "A Pinça Arcana custa %d Aço Negro." % c
+		return "A Pinça Arcana custa %s Aço Negro." % Rotina.milhar(c)
 	j.inventario.aco_negro -= c
 	j.espiritos[sid].reliquias[i] = ""
 	return ""

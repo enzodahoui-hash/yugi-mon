@@ -231,7 +231,8 @@ func _montar_incubadoras() -> void:
 		usar.add_theme_font_size_override("font_size", 14)
 		_botao(usar, Vector2(10, 152), Vector2(168, 42), p)
 		botoes["usar_" + tipo] = usar
-		var compra := Tema.botao("Comprar %s" % Rotina.milhar(int(inc.preco)), _comprar.bind(tipo))
+		var compra := Tema.botao(Rotina.milhar(int(inc.preco)), _comprar.bind(tipo))
+		compra.tooltip_text = "Comprar por %s de Aço Negro" % Rotina.milhar(int(inc.preco))
 		compra.icon = DesenhoOvo.tex("aco_negro")
 		compra.add_theme_constant_override("icon_max_width", 22)
 		compra.add_theme_font_size_override("font_size", 14)

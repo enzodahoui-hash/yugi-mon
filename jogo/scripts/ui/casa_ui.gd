@@ -812,7 +812,7 @@ func _montar_loja(raiz: Control) -> void:
 	topo.position = Vector2(24, 12)
 	raiz.add_child(topo)
 	topo.add_child(Tema.label(String(raiz.get_meta("titulo")), 30, Tema.OURO, true))
-	topo.add_child(Tema.label("Aço Negro: %d · O que você nunca teve aparece em sombra. Vender devolve 50%%." % j.inventario.aco_negro, 15, Tema.TEXTO_SUAVE))
+	topo.add_child(Tema.label("Aço Negro: %s · O que você nunca teve aparece em sombra. O botão Vender diz quanto a loja paga de volta." % Rotina.milhar(j.inventario.aco_negro), 15, Tema.TEXTO_SUAVE))
 	var hc := GridContainer.new()
 	hc.columns = 7
 	hc.add_theme_constant_override("h_separation", 6)
@@ -936,7 +936,7 @@ func _montar_ampliar(raiz: Control) -> void:
 	v.add_theme_constant_override("separation", 8)
 	raiz.add_child(v)
 	v.add_child(Tema.label("Casa: %s" % Casa.info_nivel(nv).nome, 30, Tema.OURO, true))
-	var sub := "Ao ampliar, os móveis que você pôs vão para o inventário de móveis; a casa nova já vem com o básico. Aço Negro: %d" % j.inventario.aco_negro
+	var sub := "Ao ampliar, os móveis que você pôs vão para o inventário de móveis; a casa nova já vem com o básico. Aço Negro: %s" % Rotina.milhar(j.inventario.aco_negro)
 	var titulos := Casa.titulos(j)
 	if not titulos.is_empty():
 		sub += "\nTítulos: " + ", ".join(titulos)

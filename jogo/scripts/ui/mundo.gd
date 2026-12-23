@@ -1150,7 +1150,7 @@ func _atualizar_hud() -> void:
 	hud_xp.max_value = Progressao.xp_para_nivel_mago(jogador.nivel)
 	hud_xp.value = jogador.xp
 	var inv := jogador.inventario
-	hud_moedas.text = "Aço %s  ·  Selos %d  ·  Time %d/3" % [Tema.curto(inv.aco_negro), inv.quantidade("selo_cobre") + inv.quantidade("selo_prata") + inv.quantidade("selo_ouro"), jogador.time().size()] if escala_hud() > 1.0 else "Aço Negro %d   ·   Essência %d   ·   Mística %d   ·   Selos %d   ·   Time %d/3" % [inv.aco_negro, inv.essencia_arcana, inv.essencia_mistica, inv.quantidade("selo_cobre") + inv.quantidade("selo_prata") + inv.quantidade("selo_ouro"), jogador.time().size()]
+	hud_moedas.text = "Aço %s  ·  Selos %d  ·  Time %d/3" % [Tema.curto(inv.aco_negro), inv.quantidade("selo_cobre") + inv.quantidade("selo_prata") + inv.quantidade("selo_ouro"), jogador.time().size()] if escala_hud() > 1.0 else "Aço Negro %s   ·   Essência %d   ·   Mística %d   ·   Selos %d   ·   Time %d/3" % [Rotina.milhar(inv.aco_negro), inv.essencia_arcana, inv.essencia_mistica, inv.quantidade("selo_cobre") + inv.quantidade("selo_prata") + inv.quantidade("selo_ouro"), jogador.time().size()]
 	if cronica_ui:
 		cronica_ui.atualizar()
 	hud_missao.text = _texto_da_missao()
@@ -3938,7 +3938,7 @@ func abrir_trajes(msg := "", erro := false) -> void:
 	var t := Tema.label("Trajes · Ateliê Arcano", 28, Tema.OURO, true)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	topo.add_child(t)
-	topo.add_child(Tema.label("Aço Negro: %d" % jogador.inventario.aco_negro, 19, Tema.OURO))
+	topo.add_child(Tema.label("Aço Negro: %s" % Rotina.milhar(jogador.inventario.aco_negro), 19, Tema.OURO))
 	v.add_child(Tema.label(msg if msg != "" else "Clique para vestir. Os trajes da loja custam Aço Negro; os de raid vêm como recompensa.", 15,
 		(Tema.RUIM if erro else Tema.BOM) if msg != "" else Tema.TEXTO_SUAVE))
 	var rol := ScrollContainer.new()
@@ -4278,7 +4278,7 @@ func abrir_loja(titulo := "Mercado da Praça") -> void:
 	v.add_child(hs)
 	hs.add_child(Tema.icone_item("aco_negro", 30))
 	saldo.reparent(hs)
-	var atualizar := func(): saldo.text = "Seu Aço Negro: %d   ·   Essência Arcana: %d" % [jogador.inventario.aco_negro, jogador.inventario.essencia_arcana]
+	var atualizar := func(): saldo.text = "Seu Aço Negro: %s   ·   Essência Arcana: %d" % [Rotina.milhar(jogador.inventario.aco_negro), jogador.inventario.essencia_arcana]
 	atualizar.call()
 	for it in mapa.loja:
 		var em_essencia: bool = mapa.loja[it] is Dictionary

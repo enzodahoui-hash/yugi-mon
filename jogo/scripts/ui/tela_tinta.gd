@@ -25,7 +25,7 @@ func _ready() -> void:
 	v.add_theme_constant_override("separation", 8)
 	p.add_child(v)
 	v.add_child(Tema.label("Pintar: %s" % String(d.nome), 25, Color("#d7c2ff"), true))
-	v.add_child(Tema.label("Aço Negro: %d. A cor original é sempre grátis." % jogador.inventario.aco_negro, 15, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.label("Aço Negro: %s. A cor original é sempre grátis." % Rotina.milhar(jogador.inventario.aco_negro), 15, Tema.TEXTO_SUAVE))
 	var g := GridContainer.new()
 	g.columns = 3
 	g.add_theme_constant_override("h_separation", 12)

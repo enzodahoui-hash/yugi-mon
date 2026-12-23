@@ -91,7 +91,7 @@ static func pode_ampliar(j: Jogador) -> String:
 	if j.nivel < int(prox.nivel_mago):
 		return "%s: precisa do nível %d de mago." % [prox.nome, int(prox.nivel_mago)]
 	if j.inventario.aco_negro < int(prox.custo):
-		return "%s: custa %d Aço Negro (você tem %d)." % [prox.nome, int(prox.custo), j.inventario.aco_negro]
+		return "%s: custa %s Aço Negro (você tem %s)." % [prox.nome, Rotina.milhar(int(prox.custo)), Rotina.milhar(j.inventario.aco_negro)]
 	return ""
 
 

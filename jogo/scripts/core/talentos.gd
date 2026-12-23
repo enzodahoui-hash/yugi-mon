@@ -101,7 +101,7 @@ static func recomecar(j: Jogador) -> String:
 		return "Nenhum talento para devolver."
 	var c := custo_recomeco(j)
 	if j.inventario.aco_negro < c:
-		return "O Pergaminho do Recomeço custa %d Aço Negro." % c
+		return "O Pergaminho do Recomeço custa %s Aço Negro." % Rotina.milhar(c)
 	j.inventario.aco_negro -= c
 	j.inventario.essencia_mistica += essencia_gasta(j)
 	j.talentos.clear()

@@ -78,7 +78,7 @@ func _atualizar() -> void:
 	var k := minf(636.0 / tam.x, 424.0 / tam.y)
 	_sala.size = tam * (floorf(k * 2.0) / 2.0 if k >= 1.0 else k)  # de meio em meio: sala grande sem borrar
 	_sala.position = (Vector2(372, 320) - _sala.size / 2.0).round()
-	_aco.text = "Aço Negro: %d" % jogador.inventario.aco_negro
+	_aco.text = "Aço Negro: %s" % Rotina.milhar(jogador.inventario.aco_negro)
 	for id in _abas:
 		var ativa: bool = id == _aba
 		_abas[id].add_theme_stylebox_override("normal", Tema.caixa(Tema.PAINEL_2 if ativa else Tema.PAINEL, 12, Tema.OURO if ativa else Tema.BORDA, 3 if ativa else 2))
