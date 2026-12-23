@@ -8,6 +8,8 @@ const MAPAS := ["reino_inicial", "reino_fogo", "reino_agua", "reino_floresta", "
 func _arte_nitida() -> void:
 	var n := 0
 	for arq in ResourceLoader.list_directory("res://arte/mapa/"):
+		if arq.begins_with("torre_") and arq.get_slice("_", 2) in ["corpo", "nucleo", "pano", "luz", "pas"]:
+			continue  # camadas da torre viva: só existem nítidas (o teste_ginasios confere)
 		if arq.ends_with("_hd.png"):
 			var hd: Texture2D = load("res://arte/mapa/" + arq)
 			var base: Texture2D = load("res://arte/mapa/" + arq.replace("_hd.png", ".png"))
