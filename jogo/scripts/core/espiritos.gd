@@ -1,7 +1,8 @@
 class_name Espiritos
 extends RefCounted
 ## Espíritos (Fase N): companheiros que dão bônus passivos. Dados em data/espiritos.json.
-## Save: Jogador.espiritos {id: {estrelas}} e Jogador.espiritos_equipados [ids].
+## Save: Jogador.espiritos {id: {estrelas, copias}} e Jogador.espiritos_equipados [ids].
+## Espírito repetido vira cópia guardada: 4 do mesmo grau vão para a Fusão (`fundir`) e podem virar um mais raro.
 ## Bônus somam entre si (não multiplicam) e respeitam os tetos do JSON.
 ## Chaves de efeito: atk, def, hp (todas as criaturas), atk_tipo/def_tipo (só dos tipos do espírito),
 ## aco (Aço Negro da mineração), captura, xp (mago e criaturas), totem (itens extras), essencia,
@@ -84,16 +85,15 @@ static func textos_efeitos(id: String, est: int) -> Array:
 
 # ================================================================ ganhar
 
-## Dá um espírito. Se já tem, vira Pó Espiritual. Retorna o texto do que aconteceu.
+## Dá um espírito. Se já tem, fica guardado para a Fusão. Retorna o texto do que aconteceu.
 static func ganhar(j: Jogador, id: String) -> String:
 	var d := dados(id)
 	if d.is_empty():
 		return ""
 	if j.espiritos.has(id):
-		var po := int(raridade(id).get("duplicata_po", 10))
-		j.inventario.adicionar("po_espiritual", po)
-		return "Espírito repetido: %s virou %d de Pó Espiritual." % [d.nome, po]
-	j.espiritos[id] = {"estrelas": 1, "reliquias": []}
+		j.espiritos[id]["copias"] = copias(j, id) + 1
+		return "+1 %s (%s ×%d para a Fusão)" % [d.nome, raridade(id).nome, total_copias(j, String(d.raridade))]
+	j.espiritos[id] = {"estrelas": 1, "copias": 0, "reliquias": []}
 	if j.espiritos_equipados.size() < espacos(j) and pode_equipar(j, id) == "":
 		j.espiritos_equipados.append(id)
 	return "Novo espírito: %s (%s)!" % [d.nome, raridade(id).nome]
@@ -105,6 +105,137 @@ static func sortear(raridade_id: String, rng: RandomNumberGenerator) -> String:
 	if l.is_empty():
 		return ""
 	return String(l[rng.randi_range(0, l.size() - 1)].id)
+
+
+## Dá `n` espíritos sorteados de uma raridade. Retorna {id: quantos}.
+static func ganhar_varios(j: Jogador, raridade_id: String, n: int, rng: RandomNumberGenerator) -> Dictionary:
+	var r := {}
+	for i in n:
+		var id := sortear(raridade_id, rng)
+		if id != "":
+			ganhar(j, id)
+			r[id] = int(r.get(id, 0)) + 1
+	return r
+
+
+static func liberados(j: Jogador) -> bool:
+	return j.nivel >= int(cfg().espacos_por_nivel[0])
+
+
+## Sorteia os espíritos que uma atividade dá (espiritos.json → ganhos). Retorna o texto ou "".
+## `mult` baixa a chance (a Vigília rende 1/4).
+static func achar(j: Jogador, fonte: String, rng: RandomNumberGenerator, mult_chance := 1.0) -> String:
+	if not liberados(j):
+		return ""
+	var textos: Array = []
+	for g in cfg().ganhos.get(fonte, []):  # [raridade, chance, mínimo, máximo]
+		if rng.randf() >= float(g[1]) * mult_chance:
+			continue
+		var veio := ganhar_varios(j, String(g[0]), rng.randi_range(int(g[2]), int(g[3])), rng)
+		for id in veio:
+			textos.append("+%d %s (espírito %s)" % [veio[id], dados(id).nome, String(raridade(id).nome).to_lower()])
+	return ", ".join(textos)
+
+
+# ================================================================ fusão
+
+static func copias(j: Jogador, id: String) -> int:
+	return int(j.espiritos.get(id, {}).get("copias", 0))
+
+
+static func total_copias(j: Jogador, raridade_id: String) -> int:
+	var n := 0
+	for id in j.espiritos:
+		if String(dados(id).get("raridade", "")) == raridade_id:
+			n += copias(j, id)
+	return n
+
+
+## Receita da raridade: {usa, vira, chance, promessa}.
+static func receita(raridade_id: String) -> Dictionary:
+	return cfg().fusao.get(raridade_id, {})
+
+
+## Quantas fusões dá para fazer já.
+static func fusoes_prontas(j: Jogador, raridade_id := "") -> int:
+	var n := 0
+	for r in ([raridade_id] if raridade_id != "" else ORDEM):
+		n += total_copias(j, r) / maxi(1, int(receita(r).get("usa", 4)))
+	return n
+
+
+## Falhas seguidas que ainda faltam para a próxima fusão ser garantida (0 = a próxima é certa).
+static func falta_promessa(j: Jogador, raridade_id: String) -> int:
+	return maxi(0, int(receita(raridade_id).promessa) - int(j.mundo.get("promessa_fusao", {}).get(raridade_id, 0)))
+
+
+## Escolhe as cópias sozinho: começa pelas que mais sobram.
+static func escolher_copias(j: Jogador, raridade_id: String, ja: Array = []) -> Array:
+	var r := ja.duplicate()
+	var sobra := {}
+	for id in j.espiritos:
+		if String(dados(id).get("raridade", "")) == raridade_id:
+			sobra[id] = copias(j, id) - ja.count(id)
+	while r.size() < int(receita(raridade_id).usa):
+		var melhor := ""
+		for id in sobra:
+			if int(sobra[id]) > 0 and (melhor == "" or int(sobra[id]) > int(sobra[melhor])):
+				melhor = id
+		if melhor == "":
+			break
+		r.append(melhor)
+		sobra[melhor] = int(sobra[melhor]) - 1
+	return r
+
+
+## Consome as cópias e tenta um espírito do grau acima. Falhou: volta 1 do mesmo grau.
+## Retorna {} se não pode, ou {sucesso, garantido, id, novo, raridade}.
+static func fundir(j: Jogador, raridade_id: String, ids: Array, rng: RandomNumberGenerator) -> Dictionary:
+	var rc := receita(raridade_id)
+	if rc.is_empty() or ids.size() != int(rc.usa):
+		return {}
+	for id in ids:
+		if String(dados(String(id)).get("raridade", "")) != raridade_id or copias(j, String(id)) < ids.count(id):
+			return {}
+	for id in ids:
+		j.espiritos[id]["copias"] = copias(j, id) - 1
+	if not j.mundo.has("promessa_fusao"):
+		j.mundo["promessa_fusao"] = {}
+	var garantido := falta_promessa(j, raridade_id) == 0
+	var deu := garantido or rng.randf() < float(rc.chance)
+	j.mundo.promessa_fusao[raridade_id] = 0 if deu else int(j.mundo.promessa_fusao.get(raridade_id, 0)) + 1
+	var rar := String(rc.vira) if deu else raridade_id
+	var id := ""
+	if bool(rc.get("novo", false)):  # lendários repetidos chamam um que ainda falta
+		var faltam := lista().filter(func(e): return String(e.raridade) == rar and not j.espiritos.has(String(e.id)))
+		if not faltam.is_empty():
+			id = String(faltam[rng.randi_range(0, faltam.size() - 1)].id)
+	if id == "":
+		id = sortear(rar, rng)
+	var novo := not j.espiritos.has(id)
+	ganhar(j, id)
+	j.diario["fusoes"] = int(j.diario.get("fusoes", 0)) + 1
+	return {"sucesso": deu, "garantido": garantido and float(rc.chance) < 1.0, "id": id, "novo": novo, "raridade": rar}
+
+
+## Funde enquanto houver cópias da raridade. Retorna a lista de resultados.
+static func fundir_tudo(j: Jogador, raridade_id: String, rng: RandomNumberGenerator, limite := 500) -> Array:
+	var r: Array = []
+	while r.size() < limite and total_copias(j, raridade_id) >= int(receita(raridade_id).usa):
+		r.append(fundir(j, raridade_id, escolher_copias(j, raridade_id), rng))
+	return r
+
+
+## Desfaz cópias em Pó Espiritual (para subir estrelas). Retorna quanto Pó deu.
+static func desfazer(j: Jogador, ids: Array) -> int:
+	var po := 0
+	for id in ids:
+		if copias(j, id) > 0:
+			j.espiritos[id]["copias"] = copias(j, id) - 1
+			po += int(raridade(id).get("duplicata_po", 2))
+	if po > 0:
+		j.inventario.adicionar("po_espiritual", po)
+	return po
 
 
 ## Presente do Ozne no nível 15: o básico do elemento inicial. Retorna o texto (vazio se nada mudou).
@@ -148,6 +279,25 @@ static func equipar(j: Jogador, id: String) -> String:
 	if e == "":
 		j.espiritos_equipados.append(id)
 	return e
+
+
+## Quem pode sair para `id` entrar com os espaços cheios (lendário só troca com o lendário em uso).
+static func podem_sair(j: Jogador, id: String) -> Array:
+	if not j.espiritos.has(id) or id in j.espiritos_equipados:
+		return []
+	if String(dados(id).raridade) == "lendario":
+		for o in j.espiritos_equipados:
+			if String(dados(o).get("raridade", "")) == "lendario":
+				return [o]
+	return j.espiritos_equipados.duplicate() if j.espiritos_equipados.size() >= espacos(j) else []
+
+
+## Troca direta: `entra` toma o espaço de `sai`. As relíquias ficam com cada espírito.
+static func trocar(j: Jogador, entra: String, sai: String) -> bool:
+	if not sai in podem_sair(j, entra):
+		return false
+	j.espiritos_equipados[j.espiritos_equipados.find(sai)] = entra
+	return true
 
 
 static func remover(j: Jogador, id: String) -> void:

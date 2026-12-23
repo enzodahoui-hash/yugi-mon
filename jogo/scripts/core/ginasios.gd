@@ -509,6 +509,9 @@ static func fim_da_luta(j: Jogador, id: String, caidas: Array, time: Array, venc
 		textos.push_front("A torre ficou sem dono! " + texto_lumes(ganhar_lumes(j, int(cfg().lumes.conquista), t)))
 	j.inventario.adicionar("doce_animo", doces)
 	textos.append("+%d Doce%s de Ânimo, +%d Essência Mística" % [doces, "s" if doces > 1 else "", ess])
+	var esp := Espiritos.achar(j, "ginasio", rng)
+	if esp != "":
+		textos.append(esp)
 	return {"tomou": tomou, "textos": textos}
 
 

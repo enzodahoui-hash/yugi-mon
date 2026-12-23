@@ -1,7 +1,7 @@
 class_name BausEspirito
 extends RefCounted
 ## Baús Espirituais (data/baus_espirito.json): ganhos ao passar de nível do 20 em diante,
-## dão Essência Arcana, Pó Espiritual, Aço Negro e, com sorte, um espírito.
+## dão vários espíritos incomuns, Essência Arcana, Pó Espiritual, Aço Negro e, com sorte, um espírito mais raro.
 
 const ORDEM := ["bau_espiritual_dourado", "bau_espiritual"]
 static var _cfg: Dictionary = {}
@@ -59,7 +59,7 @@ static func sortear_raridade(tipo: String, rng: RandomNumberGenerator) -> String
 	return ""
 
 
-## Abre um baú. Retorna {tipo, essencia, po, aco, espirito, raridade, novo, texto} ou {} se não tem.
+## Abre um baú. Retorna {tipo, verdes: {id: n}, essencia, po, aco, espirito, raridade, novo, texto} ou {} se não tem.
 static func abrir(j: Jogador, tipo: String, rng: RandomNumberGenerator) -> Dictionary:
 	var inf := info(tipo)
 	if inf.is_empty() or not j.inventario.remover(tipo):
@@ -72,6 +72,7 @@ static func abrir(j: Jogador, tipo: String, rng: RandomNumberGenerator) -> Dicti
 	j.inventario.adicionar("po_espiritual", r.po)
 	j.inventario.aco_negro += r.aco
 	j.diario.aco_total = int(j.diario.get("aco_total", 0)) + r.aco
+	r.verdes = Espiritos.ganhar_varios(j, "incomum", rng.randi_range(int(inf.verdes[0]), int(inf.verdes[1])), rng)
 	var rar := sortear_raridade(tipo, rng)
 	if rar != "":
 		var id := Espiritos.sortear(rar, rng)

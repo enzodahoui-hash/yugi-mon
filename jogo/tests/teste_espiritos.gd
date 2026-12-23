@@ -58,10 +58,11 @@ func _initialize() -> void:
 	for i in 3:
 		Espiritos.fortalecer(j, "forjador")
 	_checar(Espiritos.estrelas(j, "forjador") == 5 and Espiritos.fortalecer(j, "forjador") != "", "máximo 5 estrelas")
-	# duplicata vira pó
+	# repetido fica guardado para a Fusão; desfazer dá Pó
 	var po0 := j.inventario.quantidade("po_espiritual")
 	Espiritos.ganhar(j, "forjador")
-	_checar(j.inventario.quantidade("po_espiritual") == po0 + 25, "raro repetido vira 25 de pó")
+	_checar(Espiritos.copias(j, "forjador") == 1 and j.inventario.quantidade("po_espiritual") == po0, "raro repetido vira cópia, não Pó")
+	_checar(Espiritos.desfazer(j, ["forjador"]) == 12 and Espiritos.copias(j, "forjador") == 0 and j.inventario.quantidade("po_espiritual") == po0 + 12, "desfazer um raro dá 12 de Pó")
 	# teto
 	for id in ["tesoureiro", "lanterneiro"]:
 		Espiritos.ganhar(j, id)

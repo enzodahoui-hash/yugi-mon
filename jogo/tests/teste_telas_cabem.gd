@@ -35,6 +35,15 @@ func _initialize() -> void:
 		m.bloqueado = false
 		par[1].call()
 		await _conferir(m, par[0])
+	# a Fusão de Espíritos, com milhares de cópias
+	for id in Espiritos.lista():
+		Espiritos.ganhar(m.jogador, String(id.id))
+		m.jogador.espiritos[String(id.id)]["copias"] = 9999
+	m.bloqueado = false
+	m.abrir_espiritos()
+	m.camada_modal.get_child(-1).abrir_fusao()
+	m.camada_modal.get_child(-1).fusao._preencher()
+	await _conferir(m, "fusao de espiritos")
 	# a Mochila com o maior deck possível e com o menor
 	for n in [3, 12, 28]:
 		m.jogador.deck.clear()

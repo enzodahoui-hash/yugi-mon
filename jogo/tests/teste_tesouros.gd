@@ -56,7 +56,7 @@ func _dados() -> void:
 	for q in Tesouros.RARIDADES:
 		for p in Tesouros.cfg().premios[q]:
 			var id := String(p[0])
-			_checar(id == "aco" or id == "essencia" or Dados.itens.has(id) or not Ovos.info(id.trim_prefix("ovo_")).is_empty(), "prêmio existe: " + id)
+			_checar(Espiritos.ORDEM.has(String(p[0]).trim_prefix("espirito_")) or id == "aco" or id == "essencia" or Dados.itens.has(id) or not Ovos.info(id.trim_prefix("ovo_")).is_empty(), "prêmio existe: " + id)
 			_checar(int(p[1]) >= 1 and int(p[2]) >= int(p[1]), "quantidade de " + id)
 			_checar(ResourceLoader.exists("res://arte/itens/%s.png" % Rotina.icone_item(id)) or id in ["pitanga_dourada", "jabuticaba_runica", "caja_gemeo"], "ícone de " + id)
 	_checar(Rotina.texto_itens([["tesouro_runico", 2], ["ovo_epica", 1], ["aco", 15000]]) == "2 Baús Rúnicos, 1 Ovo Épico, 15.000 Aço Negro", Rotina.texto_itens([["tesouro_runico", 2], ["ovo_epica", 1], ["aco", 15000]]))

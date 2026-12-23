@@ -5,19 +5,19 @@
    "nome": "Incomum",
    "cor": "#5fcf6a",
    "poder": 100,
-   "duplicata_po": 10
+   "duplicata_po": 2
   },
   "raro": {
    "nome": "Raro",
    "cor": "#4f9dff",
    "poder": 250,
-   "duplicata_po": 25
+   "duplicata_po": 12
   },
   "epico": {
    "nome": "Épico",
    "cor": "#ff5a5a",
    "poder": 600,
-   "duplicata_po": 60
+   "duplicata_po": 50
   },
   "lendario": {
    "nome": "Lendário",
@@ -63,24 +63,26 @@
  "poder_por_milhar": 0.01,
  "poder_teto": 0.25,
  "chances": {
-  "totem": 0.01,
-  "mineracao_azul_ou_mais": 0.003,
-  "vitoria_selvagem": 0.004,
   "po_vitoria": 0.25,
-  "raid": {
-   "3": [
-    "raro",
-    0.02
-   ],
-   "4": [
-    "epico",
-    0.015
-   ],
-   "5": [
-    "lendario",
-    0.01
-   ]
-  }
+  "vigilia": 0.25,
+  "raid": {"3": ["raro", 0.25], "4": ["epico", 0.06], "5": ["lendario", 0.01]}
+ },
+ "_ganhos": "Espíritos que cada atividade dá: [raridade, chance, mínimo, máximo]. Na Vigília a chance é multiplicada por chances.vigilia. Raid dá também 2 incomuns por estrela.",
+ "ganhos": {
+  "selvagem": [["incomum", 0.5, 1, 2], ["raro", 0.01, 1, 1]],
+  "captura": [["incomum", 0.4, 1, 1]],
+  "duelo": [["incomum", 1.0, 2, 3], ["raro", 0.08, 1, 1]],
+  "final": [["incomum", 1.0, 8, 10], ["raro", 1.0, 2, 2]],
+  "ginasio": [["incomum", 1.0, 2, 4], ["raro", 0.1, 1, 1], ["epico", 0.01, 1, 1]],
+  "totem": [["incomum", 0.6, 1, 2], ["raro", 0.015, 1, 1]],
+  "mina": [["incomum", 0.012, 1, 1]]
+ },
+ "_fusao": "Junta 'usa' cópias da raridade e tenta 1 do grau 'vira'. Falhou: volta 1 do mesmo grau. Depois de 'promessa' falhas seguidas, a próxima é garantida. 'novo': chama primeiro um que ainda falta. Em 1 a 2 horas por dia, dá um épico a cada um ou dois dias e um lendário em 5 a 7 semanas.",
+ "fusao": {
+  "incomum": {"usa": 4, "vira": "raro", "chance": 0.25, "promessa": 6},
+  "raro": {"usa": 4, "vira": "epico", "chance": 0.15, "promessa": 10},
+  "epico": {"usa": 4, "vira": "lendario", "chance": 0.08, "promessa": 15},
+  "lendario": {"usa": 3, "vira": "lendario", "chance": 1.0, "promessa": 0, "novo": true}
  },
  "espiritos": [
   {

@@ -452,7 +452,7 @@ static func from_dict(d: Dictionary) -> Jogador:
 		var rl: Array = []
 		for u in d.espiritos[k].get("reliquias", []):
 			rl.append(String(u))
-		j.espiritos[String(k)] = {"estrelas": clampi(int(d.espiritos[k].get("estrelas", 1)), 1, 5), "reliquias": rl}
+		j.espiritos[String(k)] = {"estrelas": clampi(int(d.espiritos[k].get("estrelas", 1)), 1, 5), "copias": maxi(0, int(d.espiritos[k].get("copias", 0))), "reliquias": rl}
 	for k in d.get("talentos", {}):
 		if bool(d.talentos[k]):
 			j.talentos[String(k)] = true

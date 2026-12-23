@@ -217,6 +217,11 @@ func aplicar_extras(j: Jogador) -> Array:
 	excelentes = 0
 	if resultado == "capturado" and arremessos > 0:
 		Captura.contar(j, mistico, arremessos == 1, selo_usado)
+		var dado := RandomNumberGenerator.new()
+		dado.randomize()
+		var esp := Espiritos.achar(j, "captura", dado, Talentos.parte_captura)
+		if esp != "":
+			txt.append(esp)
 	if resultado == "capturado" and fragmentos_x > 1:
 		j.inventario.adicionar(Progressao.chave_fragmento(mistico.especie_id), 3 * (fragmentos_x - 1))
 		txt.append("Cajá Gêmeo: fragmentos em dobro!")

@@ -53,7 +53,7 @@ func _itens_existem() -> void:
 	todos.append_array(Rotina.cfg().desafios.completo_sem_bau)
 	for it in todos:
 		var id := String(it[0])
-		_checar(id in ["aco", "essencia"] or Dados.itens.has(id) or not Ovos.info(id.trim_prefix("ovo_")).is_empty(), "item da Rotina existe: %s" % id)
+		_checar(id in ["aco", "essencia"] or Espiritos.ORDEM.has(id.trim_prefix("espirito_")) or Dados.itens.has(id) or not Ovos.info(id.trim_prefix("ovo_")).is_empty(), "item da Rotina existe: %s" % id)
 		_checar(ResourceLoader.exists("res://arte/itens/%s.png" % Rotina.icone_item(id)) or id in ["pitanga_dourada", "jabuticaba_runica", "caja_gemeo"], "ícone de %s" % id)
 	_checar(Rotina.cfg().presente.size() == 7, "calendário de 7 dias")
 

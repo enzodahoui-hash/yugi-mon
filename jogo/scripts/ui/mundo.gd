@@ -2340,7 +2340,7 @@ func _aplicar_batida(p: PedraMineracao, cel: Vector2i, visual := true) -> bool:
 	if vigilia:
 		vigilia.somar_batida(r)
 	if String(p.tipo) in ["azul", "vermelha", "amarela"]:
-		var t_esp := Espiritos.tentar_drop(jogador, float(Espiritos.cfg().chances.mineracao_azul_ou_mais), "incomum", rng)
+		var t_esp := Espiritos.achar(jogador, "mina", rng, float(Espiritos.cfg().chances.vigilia) if vigilia else 1.0)
 		if t_esp != "":
 			_aviso_mina(visual, t_esp, Tema.OURO)
 	if String(p.tipo) in ["vermelha", "amarela"]:

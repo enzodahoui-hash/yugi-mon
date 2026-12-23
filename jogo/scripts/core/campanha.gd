@@ -286,9 +286,6 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 		if j.nivel >= 15 and b.rng.randf() < float(ch.po_vitoria):
 			j.inventario.adicionar("po_espiritual", 1)
 			resumo.texto.append("+1 Pó Espiritual")
-		var t_esp := Espiritos.tentar_drop(j, float(ch.vitoria_selvagem), "incomum", b.rng)
-		if t_esp != "":
-			resumo.texto.append(t_esp)
 		resumo.missoes_prontas.append_array(Missoes.registrar(j, "vencer", 1, Dados.especies[ini.especie_id].elementos))
 		resumo.missoes_prontas.append_array(Missoes.registrar(j, "nivel_mago"))
 	else:

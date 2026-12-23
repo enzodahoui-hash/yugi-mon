@@ -73,6 +73,7 @@ func _regras() -> void:
 		if String(rr.espirito) != "":
 			achou = true
 			_checar(e.espiritos.has(String(rr.espirito)), "o espírito entra na coleção")
+			_checar(not rr.verdes.is_empty() and Espiritos.total_copias(e, "incomum") > 0, "o baú sempre traz espíritos incomuns")
 			break
 	_checar(achou, "algum espírito em 300 Dourados")
 	# save guarda a contagem
@@ -101,7 +102,7 @@ func _prints() -> void:
 	await _print("baus_tela")
 	for caso in [["lendario", "bau_espiritual_dourado"], ["epico", "bau_espiritual_dourado"], ["", "bau_espiritual"]]:
 		var id := _esp(caso[0]) if caso[0] != "" else ""
-		var res := {"tipo": caso[1], "essencia": 9, "po": 40, "aco": 220, "espirito": id, "raridade": caso[0] if id != "" else "", "novo": true, "texto": ""}
+		var res := {"tipo": caso[1], "essencia": 9, "po": 40, "aco": 220, "espirito": id, "raridade": caso[0] if id != "" else "", "novo": true, "texto": "", "verdes": {"gotelim": 4, "seixim": 3}}
 		tela.mostrar_abertura(res)
 		var a: AberturaBau = tela.abertura
 		var nome: String = "baus_" + (caso[0] if caso[0] != "" else "sem")

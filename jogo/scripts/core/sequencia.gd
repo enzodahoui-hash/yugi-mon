@@ -62,7 +62,7 @@ static func vencer(j: Jogador) -> Array:
 	j.diario["seq_recorde"] = maxi(recorde(j), n)
 	var itens := _itens_do_marco(n)
 	if not itens.is_empty():
-		itens = itens.filter(func(it): return not String(it[0]).begins_with("bau_espiritual") or Rotina.tem_bau(j))
+		itens = itens.filter(func(it): return not (String(it[0]).begins_with("bau_espiritual") or String(it[0]).begins_with("espirito_")) or Rotina.tem_bau(j))
 		if itens.is_empty():
 			itens = cfg().sem_bau
 		for it in itens:
@@ -109,4 +109,7 @@ static func fim_de_batalha(j: Jogador, b: Batalha, tipo: String, venceu: bool) -
 	var txt := vencer(j)
 	if ess > 0:
 		txt.push_front("+%d Essência Mística" % ess)
+	var esp := Espiritos.achar(j, tipo, b.rng)
+	if esp != "":
+		txt.append(esp)
 	return txt

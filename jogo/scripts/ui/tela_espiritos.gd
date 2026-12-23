@@ -9,6 +9,8 @@ var jogador: Jogador
 var sel := ""
 var filtro := ""  # "" = todos, ou uma raridade
 var aba := "espiritos"  # "espiritos" ou "reliquias"
+var saindo := false  # escolhendo qual espírito equipado sai para o sel entrar
+var fusao: TelaFusao  # testes
 var encaixe := -1  # encaixe de relíquia escolhido no espírito sel (-1 = nenhum)
 var _confirmar := ""  # uid que vai destruir a relíquia do encaixe ao ser posto (2º clique confirma)
 var msg := ""
@@ -80,7 +82,7 @@ func _montar() -> void:
 		_montar_lista(v)
 	if msg != "":
 		var m := Tema.label(msg, 15, Tema.OURO, true)
-		m.position = Vector2(300, 676)
+		m.position = Vector2(300, 692)
 		m.size = Vector2(540, 24)
 		m.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		add_child(m)
@@ -106,10 +108,25 @@ func _montar_topo() -> void:
 	bb.tooltip_text = "Do nível 20 do mago em diante, cada nível dá um Baú Espiritual; a cada 5 níveis, um Dourado."
 	btn_bau = bb
 	add_child(bb)
-	if n <= 0:
-		var dica := Tema.label("Baús: 1 por nível do mago a partir do %d (Dourado a cada 5)." % int(BausEspirito.cfg().get("nivel_min", 20)), 13, Tema.TEXTO_SUAVE, true)
-		dica.position = Vector2(30, 622)
-		add_child(dica)
+	var prontas := Espiritos.fusoes_prontas(jogador)
+	var bfu := Tema.botao("Fusão de Espíritos" + ("  (%d)" % prontas if prontas > 0 else ""), abrir_fusao, prontas > 0)
+	bfu.position = Vector2(28, 590)
+	bfu.size = Vector2(290, 48)
+	bfu.tooltip_text = "Junte espíritos repetidos para tentar um mais raro."
+	add_child(bfu)
+
+
+## Abre a Fusão por cima desta tela.
+func abrir_fusao() -> void:
+	if is_instance_valid(fusao):
+		return
+	fusao = TelaFusao.new()
+	fusao.jogador = jogador
+	add_child(fusao)
+	fusao.mudou.connect(func(): mudou.emit())
+	fusao.fechou.connect(func():
+		fusao.queue_free()
+		_montar())
 
 
 func _abrir_bau() -> void:
@@ -127,13 +144,18 @@ func _abrir_bau() -> void:
 func mostrar_abertura(res: Dictionary) -> void:
 	abertura = AberturaBau.new()
 	abertura.resultado = res
+	abertura.restam = BausEspirito.total(jogador)
 	add_child(abertura)
 	mudou.emit()  # salva já: o que saiu do baú não se perde se o jogo fechar na animação
-	abertura.terminou.connect(func():
-		abertura.queue_free()
+	var fechar := func():
+		abertura.free()
 		if String(res.espirito) != "":
 			sel = String(res.espirito)
-		_montar())
+		_montar()
+	abertura.terminou.connect(fechar, CONNECT_DEFERRED)
+	abertura.outro.connect(func():
+		fechar.call()
+		_abrir_bau(), CONNECT_DEFERRED)
 
 
 func _milhar(n: int) -> String:
@@ -199,16 +221,14 @@ func _montar_pedestal() -> void:
 			l.custom_minimum_size = Vector2(310, 0)
 			v.add_child(l)
 	if not tem:
-		var o := Tema.label("Ainda não encontrado. Básicos: totens, vitórias e mineração (Pedra Azul ou acima). Raros, épicos e lendários: raids de 3, 4 e 5 estrelas.", 14, Tema.TEXTO_SUAVE)
+		var o := Tema.label("Ainda não encontrado. Os incomuns caem em quase tudo: batalhas, capturas, totens, torres, mina e baús. Os mais raros saem da Fusão, das raids e dos baús.", 14, Tema.TEXTO_SUAVE)
 		o.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		o.custom_minimum_size = Vector2(310, 0)
 		v.add_child(o)
-	# botões embaixo do pedestal
+	# botões embaixo do pedestal: em cima as estrelas, embaixo equipar, trocar ou tirar
 	if tem:
-		var hb := HBoxContainer.new()
-		hb.add_theme_constant_override("separation", 10)
-		hb.position = Vector2(330, 596)
-		add_child(hb)
+		var hb := _linha_botoes(596)
+		var hq := _linha_botoes(642)
 		var c := Espiritos.custo_estrela(jogador, sel)
 		var bf: Button
 		if c.is_empty():
@@ -232,43 +252,65 @@ func _montar_pedestal() -> void:
 				add_child(fl)
 		hb.add_child(bf)
 		if sel in jogador.espiritos_equipados:
-			hb.add_child(Tema.botao("Remover", func(): _remover()))
+			hq.add_child(Tema.botao("Tirar do espaço", func(): _remover()))
 		else:
-			var be := Tema.botao("Equipar", func(): _equipar(), true)
-			var motivo := Espiritos.pode_equipar(jogador, sel)
-			be.disabled = motivo != ""
-			be.tooltip_text = motivo
-			hb.add_child(be)
-			if motivo != "":
-				var av := Tema.label(motivo, 14, Tema.RUIM)
-				av.position = Vector2(330, 644)
-				add_child(av)
+			var troca := Espiritos.podem_sair(jogador, sel)
+			var be: Button
+			if troca.size() == 1:  # um só pode sair: troca na hora
+				be = Tema.botao("Trocar por %s" % String(Espiritos.dados(String(troca[0])).nome).get_slice(",", 0), func(): _trocar(String(troca[0])), true)
+			elif troca.size() > 1:
+				be = Tema.botao("Cancelar a troca" if saindo else "Equipar: escolher quem sai", func():
+					saindo = not saindo
+					_montar(), not saindo)
+			else:
+				be = Tema.botao("Equipar", func(): _equipar(), true)
+				var motivo := Espiritos.pode_equipar(jogador, sel)
+				be.disabled = motivo != ""
+				be.tooltip_text = motivo
+			hq.add_child(be)
+
+
+func _linha_botoes(y: float) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_theme_constant_override("separation", 10)
+	h.position = Vector2(374, y)
+	h.size = Vector2(464, 42)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(h)
+	return h
 
 
 func _montar_lista(v: VBoxContainer) -> void:
-	v.add_child(Tema.label("Equipados (%d de %d espaços)" % [jogador.espiritos_equipados.size(), Espiritos.espacos(jogador)], 16, Tema.OURO, true))
+	v.add_child(Tema.label("Toque no que vai sair:" if saindo else "Equipados (%d de %d espaços)" % [jogador.espiritos_equipados.size(), Espiritos.espacos(jogador)], 16, Tema.BOM if saindo else Tema.OURO, true))
 	var slots := HBoxContainer.new()
 	slots.add_theme_constant_override("separation", 6)
 	v.add_child(slots)
 	var total := maxi(6, Espiritos.espacos(jogador))  # o marco Quarto Espírito da Árvore Arcana dá um 7º
 	for i in total:
 		var s := PanelContainer.new()
+		s.pivot_offset = Vector2(29, 29)
 		s.custom_minimum_size = Vector2(58, 58) if total <= 6 else Vector2(50, 50)
 		var aberto := i < Espiritos.espacos(jogador)
 		var id := String(jogador.espiritos_equipados[i]) if i < jogador.espiritos_equipados.size() else ""
-		s.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL_2, 29, Espiritos.cor(id) if id != "" else Tema.BORDA, 2, 2))
+		s.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL_2, 29, (Tema.OURO if saindo else Espiritos.cor(id)) if id != "" else Tema.BORDA, 4 if saindo and id != "" else 2, 2))
 		if id != "":
 			var tr := TextureRect.new()
 			tr.texture = arte(id)
 			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			s.add_child(tr)
+			s.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			s.gui_input.connect(func(ev: InputEvent):
+				if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+					tocar_espaco(id))
 		else:
 			var l := Tema.label("" if aberto else "🔒%d" % Espiritos.nivel_do_espaco(i), 12, Tema.TEXTO_SUAVE)
 			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			s.add_child(l)
-		s.tooltip_text = "Abre no nível %d do mago" % Espiritos.nivel_do_espaco(i) if not aberto else ""
+		s.tooltip_text = "Abre no nível %d do mago" % Espiritos.nivel_do_espaco(i) if not aberto else (("Trocar " if saindo else "Ver ") + String(Espiritos.dados(id).nome) if id != "" else "Espaço livre")
 		slots.add_child(s)
 	var filtros := HBoxContainer.new()
 	filtros.add_theme_constant_override("separation", 4)
@@ -316,6 +358,7 @@ func _carta(id: String) -> Control:
 	b.add_theme_stylebox_override("pressed", Tema.caixa(Color("#16122a"), 10, Tema.OURO, 2, 4))
 	b.pressed.connect(func():
 		sel = id
+		saindo = false
 		encaixe = -1
 		msg = ""
 		_montar())
@@ -336,8 +379,38 @@ func _carta(id: String) -> Control:
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(l)
+	var cop := Espiritos.copias(jogador, id)
+	if cop > 0:  # repetidos guardados para a Fusão
+		var lc := Tema.label("×%d" % cop, 14, Tema.OURO, true)
+		lc.add_theme_constant_override("outline_size", 5)
+		lc.add_theme_color_override("font_outline_color", Color("#120c26"))
+		lc.position = Vector2(44, 2)
+		lc.size = Vector2(42, 20)
+		lc.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		lc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(lc)
 	b.tooltip_text = String(Espiritos.dados(id).nome) if tem else "Ainda não encontrado"
 	return b
+
+
+## Toque num espaço equipado: na troca, é ele quem sai; fora dela, mostra o espírito (com "Tirar do espaço").
+func tocar_espaco(id: String) -> void:
+	if saindo:
+		_trocar(id)
+		return
+	sel = id
+	encaixe = -1
+	msg = ""
+	_montar()
+
+
+func _trocar(sai: String) -> void:
+	saindo = false
+	if Espiritos.trocar(jogador, sel, sai):
+		msg = "%s entrou no lugar de %s." % [Espiritos.dados(sel).nome, Espiritos.dados(sai).nome]
+		Som.efeito("bonus")
+		mudou.emit()
+	_montar()
 
 
 func _fortalecer() -> void:

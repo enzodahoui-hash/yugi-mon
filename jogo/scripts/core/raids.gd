@@ -239,6 +239,9 @@ static func aplicar_resultado(j: Jogador, f: Dictionary, b: BatalhaRaid, aprendi
 			var t_esp := Espiritos.tentar_drop(j, float(dr[str(est)][1]), String(dr[str(est)][0]), rng)
 			if t_esp != "":
 				txt.append(t_esp)
+		if Espiritos.liberados(j):
+			Espiritos.ganhar_varios(j, "incomum", 2 * est, rng)
+			txt.append("+%d Espíritos Incomuns" % (2 * est))
 		var crel: Dictionary = Reliquias.cfg()
 		var t_rel := Reliquias.tentar_drop(j, float(crel.chances.raid.get(str(est), 0.0)), rng,
 			String(crel.conjunto_por_elemento.get(String(f.get("elemento", "")), "")), "raid5" if est >= 5 else "normal")

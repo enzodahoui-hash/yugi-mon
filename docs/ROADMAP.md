@@ -244,6 +244,10 @@ Escolhas feitas sozinho durante a maratona (docs/briefings/MARATONA.md). Cada um
 - **Retratos (22/12):** `ui/retratos.gd` acha a expressão mais parecida (os professores só faziam cara neutra), conserta a Profa. Maré e os soldados do Eclipse, que nunca mostravam retrato, e usa o boneco do mapa para quem não tem ilustração. Os 35 magos das Ligas têm boneco do próprio reino e o campeão fica no ginásio. Teste `teste_apresentacao`.
 - **Mochila inteira na tela (23/12, print do dono):** com 12 cartas no deck o painel passava da borda. Agora o tamanho é fixo e as cartas encolhem ou quebram em duas fileiras.
   O `teste_telas_cabem` abre 29 telas com o save cheio. No embalo: ícone das 7 pedras de elemento e da Coleira Estelar, abas da Árvore Arcana e nomes dos selos na Coleção.
+- **Fusão de Espíritos e baús refeitos (23/12, pedido do dono: dinâmica parecida com a do MIR4, sem fragmentos):** os espíritos incomuns caem aos montes
+  (batalha, captura, duelo, torre, raid, totem, mina, presente do dia e baús); o repetido fica guardado (`copias`) e 4 do mesmo grau tentam 1 acima:
+  25% / 15% / 8%, garantido após 6 / 10 / 15 falhas seguidas; falhou, volta 1. 3 lendários repetidos chamam um que ainda falta. Conta simulada para 1 a 2 h por dia:
+  um épico a cada 1 ou 2 dias, um lendário em 5 a 7 semanas. O espírito equipado agora troca direto. Baús Espirituais com arte própria, abertura nova e "Abrir outro".
 - **Pendente do dono:** arte nova de Capriforte, Glacivulpe, Saguitrão, Trovascão e Voltaguaçu (prompts em `docs/arte/faltam-5-criaturas.md`).
 - **Desafio de verdade na Oficina (23/12, pedido do dono: "em pouco tempo consegui 30000 de Aço Negro"):** 28 nós pedem **provas** além do preço
   (raids, torres, duelos, insígnias, capturas...; `PROVAS` em `gerar_oficina.py`, contadas por `Conquistas.valor`, então o save antigo aproveita o que já fez);

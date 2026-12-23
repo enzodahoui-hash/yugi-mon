@@ -59,6 +59,10 @@ static func dar(j: Jogador, item: String, qtd: int) -> void:
 	elif item.begins_with("ovo_"):  # vai direto para a chocadeira, mesmo cheia (prêmio não se perde)
 		for i in qtd:
 			Ovos.adicionar(j, item.trim_prefix("ovo_"), true)
+	elif item.begins_with("espirito_"):  # espíritos sorteados da raridade, direto na coleção
+		var rng := RandomNumberGenerator.new()
+		rng.randomize()
+		Espiritos.ganhar_varios(j, item.trim_prefix("espirito_"), qtd, rng)
 	else:
 		j.inventario.adicionar(item, qtd)
 
@@ -70,6 +74,8 @@ static func nome_item(item: String) -> String:
 		return "Essência Arcana"
 	if item.begins_with("ovo_"):
 		return String(Ovos.info(item.trim_prefix("ovo_")).get("nome", "Ovo"))
+	if item.begins_with("espirito_"):
+		return "Espírito " + String(Espiritos.cfg().raridades.get(item.trim_prefix("espirito_"), {}).get("nome", ""))
 	return String(Dados.itens.get(item, {}).get("nome", item))
 
 
@@ -77,7 +83,7 @@ static func icone_item(item: String) -> String:
 	if item == "aco":
 		return "aco_negro"
 	if item == "essencia":
-		return "essencia_mistica"
+		return "essencia_arcana"
 	if item.begins_with("ovo_"):
 		return item
 	return item
@@ -105,7 +111,7 @@ static func milhar(n: int) -> String:
 static func plural(nome: String, qtd: int) -> String:
 	if qtd <= 1:
 		return nome
-	for par in [["Selo ", "Selos "], ["Baú Espiritual Dourado", "Baús Espirituais Dourados"], ["Baú Espiritual", "Baús Espirituais"], ["Baú Rúnico", "Baús Rúnicos"], ["Baú Estelar", "Baús Estelares"],
+	for par in [["Espírito Incomum", "Espíritos Incomuns"], ["Espírito Raro", "Espíritos Raros"], ["Espírito Épico", "Espíritos Épicos"], ["Espírito Lendário", "Espíritos Lendários"], ["Selo ", "Selos "], ["Baú Espiritual Dourado", "Baús Espirituais Dourados"], ["Baú Espiritual", "Baús Espirituais"], ["Baú Rúnico", "Baús Rúnicos"], ["Baú Estelar", "Baús Estelares"],
 			["Baú ", "Baús "], ["Ovo ", "Ovos "], ["Incubadora ", "Incubadoras "], ["Envelope ", "Envelopes "], ["Pedra Universal", "Pedras Universais"], ["Cajá Gêmeo", "Cajás Gêmeos"],
 			["Pergaminho ", "Pergaminhos "], ["Vela ", "Velas "], ["Chá ", "Chás "], ["Cristal ", "Cristais "], ["Super Poção", "Super Poções"],
 			["Pitanga Dourada", "Pitangas Douradas"], ["Jabuticaba Rúnica", "Jabuticabas Rúnicas"], ["Doce Universal", "Doces Universais"]]:
