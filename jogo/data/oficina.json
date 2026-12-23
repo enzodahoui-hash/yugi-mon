@@ -474,7 +474,7 @@
     },
     {
      "id": "modo_foto",
-     "nome": "Modo Foto",
+     "nome": "Lentes de Foto",
      "raridade": "comum",
      "pais": [
       "moveis_comuns"
@@ -482,10 +482,11 @@
      "aco": 6000,
      "essencia": 100,
      "nivel": 8,
-     "efeito": "Tira foto da casa sem o HUD.",
+     "efeito": "4 filtros a mais no Modo Foto [Z]: Aurora, Brasa, Fundo do mar e Gravura.",
      "icone": "modo_foto",
-     "valores": {},
-     "em_breve": true
+     "valores": {
+      "filtros_foto": 4
+     }
     },
     {
      "id": "papeis_pisos",
@@ -497,10 +498,11 @@
      "aco": 10000,
      "essencia": 150,
      "nivel": 10,
-     "efeito": "Troca o papel de parede e o piso de cada cômodo.",
+     "efeito": "Pisos, papéis de parede e tintas de móveis custam 20% menos.",
      "icone": "papeis_pisos",
-     "valores": {},
-     "em_breve": true
+     "valores": {
+      "desconto_decoracao": 0.2
+     }
     },
     {
      "id": "moveis_verdes",

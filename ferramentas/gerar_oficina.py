@@ -75,8 +75,9 @@ RAMOS = [
     ]),
     ("moveis", "Móveis", "dir", [
         ("moveis_comuns", "Móveis Comuns", "comum", [], 0, 0, 1, "Móveis até 1.500 Aço na Loja de Móveis. Já vem com o mago.", "moveis_comuns"),
-        ("modo_foto", "Modo Foto", "comum", ["moveis_comuns"], 6000, 100, 8, "Tira foto da casa sem o HUD.", "modo_foto"),
-        ("papeis_pisos", "Papéis e Pisos", "verde", ["moveis_comuns"], 10000, 150, 10, "Troca o papel de parede e o piso de cada cômodo.", "papeis_pisos"),
+        ("modo_foto", "Lentes de Foto", "comum", ["moveis_comuns"], 6000, 100, 8,
+         "4 filtros a mais no Modo Foto [Z]: Aurora, Brasa, Fundo do mar e Gravura.", "modo_foto"),
+        ("papeis_pisos", "Papéis e Pisos", "verde", ["moveis_comuns"], 10000, 150, 10, "Pisos, papéis de parede e tintas de móveis custam 20% menos.", "papeis_pisos"),
         ("moveis_verdes", "Móveis Incomuns", "verde", ["moveis_comuns"], 20000, 200, 12, "Libera na Loja de Móveis os móveis de até 6.000 Aço.", "moveis_verdes"),
         ("moveis_azuis", "Móveis Raros", "azul", ["moveis_verdes"], 90000, 700, 22, "Libera os móveis de até 30.000 Aço.", "moveis_azuis"),
         ("moveis_vermelhos", "Móveis Épicos", "vermelha", ["moveis_azuis"], 280000, 2000, 35, "Libera os móveis de até 160.000 Aço.", "moveis_vermelhos"),
@@ -94,8 +95,9 @@ RAMOS = [
     ]),
 ]
 
+# O Modo Foto e a Decoração são abertos a todos: os nós modo_foto e papeis_pisos só somam um extra, nunca trancam.
 # nós cujo sistema ainda não existe: aparecem no mural com "Em breve" e não se compram (regra 4 do CLAUDE.md)
-EM_BREVE = {"lanterna_mineiro", "bussola_veios", "lanterna_cristal", "isca_aromatica", "modo_foto", "papeis_pisos"}
+EM_BREVE = {"lanterna_mineiro", "bussola_veios", "lanterna_cristal", "isca_aromatica"}
 
 # números que o jogo usa (oficina.gd): batida base da picareta (s), desconto na batida (s), +% de Aço, etc.
 VALORES = {
@@ -109,6 +111,7 @@ VALORES = {
     "luvas_arremesso": {"excelente": 0.10}, "luvas_mestre": {"excelente": 0.20},
     "rede_expedicao": {"expedicao_extra": 1}, "amuleto_cintilante": {"cintilante": 1.25},
     "bau_extra_1": {"armazem": 100}, "bau_extra_2": {"armazem": 200},
+    "modo_foto": {"filtros_foto": 4}, "papeis_pisos": {"desconto_decoracao": 0.20},
     "moveis_comuns": {"moveis_ate": 1500}, "moveis_verdes": {"moveis_ate": 6000}, "moveis_azuis": {"moveis_ate": 30000},
     "moveis_vermelhos": {"moveis_ate": 160000}, "moveis_amarelos": {"moveis_ate": 999999},
 }

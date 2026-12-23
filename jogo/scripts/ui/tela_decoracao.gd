@@ -85,20 +85,21 @@ func _atualizar() -> void:
 	for f in _grade.get_children():
 		_grade.remove_child(f)
 		f.queue_free()
-	_grade.add_child(_cartao("", {"nome": "Original", "preco": 0}, campo))
+	_grade.add_child(_cartao("", {"nome": "Original"}, campo))
 	for id in Decoracao.cfg()[_aba]:
 		_grade.add_child(_cartao(id, Decoracao.cfg()[_aba][id], campo))
 	var id_v := String(_ver[campo])
-	var d: Dictionary = Decoracao.cfg()[_aba].get(id_v, {"nome": "Original", "preco": 0})
+	var d: Dictionary = Decoracao.cfg()[_aba].get(id_v, {"nome": "Original"})
 	_info.text = String(d.nome)
 	var em_uso: bool = Decoracao.usando(jogador, comodo)[campo] == id_v
-	var falta := int(d.preco) - jogador.inventario.aco_negro
+	var preco := Decoracao.preco(jogador, _aba, id_v)
+	var falta := preco - jogador.inventario.aco_negro
 	if em_uso:
 		_botao.text = "Já está na sala"
 	elif Decoracao.tem(jogador, _aba, id_v):
 		_botao.text = "Usar nesta sala"
 	else:
-		_botao.text = "Comprar por %s de Aço" % Rotina.milhar(int(d.preco)) if falta <= 0 else "Faltam %s de Aço" % Rotina.milhar(falta)
+		_botao.text = "Comprar por %s de Aço" % Rotina.milhar(preco) if falta <= 0 else "Faltam %s de Aço" % Rotina.milhar(falta)
 	_botao.disabled = em_uso or (not Decoracao.tem(jogador, _aba, id_v) and falta > 0)
 
 
@@ -132,7 +133,7 @@ func _cartao(id: String, d: Dictionary, campo: String) -> Button:
 	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(n)
 	var em_uso: bool = Decoracao.usando(jogador, comodo)[campo] == id
-	var pr := Tema.label("em uso" if em_uso else ("sua" if Decoracao.tem(jogador, _aba, id) else "%s Aço" % Rotina.milhar(int(d.preco))), 12, Tema.BOM if em_uso else (Color("#ffd98a") if not Decoracao.tem(jogador, _aba, id) else Tema.TEXTO_SUAVE))
+	var pr := Tema.label("em uso" if em_uso else ("sua" if Decoracao.tem(jogador, _aba, id) else "%s Aço" % Rotina.milhar(Decoracao.preco(jogador, _aba, id))), 12, Tema.BOM if em_uso else (Color("#ffd98a") if not Decoracao.tem(jogador, _aba, id) else Tema.TEXTO_SUAVE))
 	pr.position = Vector2(8, 73)
 	pr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(pr)

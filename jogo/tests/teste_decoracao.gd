@@ -21,6 +21,7 @@ func _initialize() -> void:
 	_dados()
 	_estampas()
 	_tintas()
+	_extras_da_oficina()
 	await _no_mundo()
 	print("teste_decoracao: %s" % ("tudo certo, OK" if falhas == 0 else "%d FALHAS" % falhas))
 	quit(1 if falhas > 0 else 0)
@@ -86,6 +87,25 @@ func _tintas() -> void:
 	_ok(Decoracao.cor_pintada(Color(0.05, 0.03, 0.05), "ouro").is_equal_approx(Color(0.05, 0.03, 0.05)), "o contorno escuro não muda")
 
 
+## Os nós do Mural da Oficina só somam: sem eles, tudo continua aberto pelo preço cheio e com os filtros de sempre.
+func _extras_da_oficina() -> void:
+	var j := _novo(3000)
+	_ok(Decoracao.preco(j, "pisos", "carvalho") == 2400 and Decoracao.preco(j, "tintas", "rubi") == 1200, "sem o nó, preço cheio")
+	_ok(Decoracao.preco(j, "pisos", "") == 0 and Decoracao.preco(j, "tintas", "") == 0, "o original é grátis")
+	_ok(ModoFoto.filtros(j).size() == 6, "sem o nó, os 6 filtros de sempre")
+	j.oficina.append("papeis_pisos")
+	_ok(Decoracao.preco(j, "pisos", "carvalho") == 1920 and Decoracao.preco(j, "paredes", "creme") == 1600 and Decoracao.preco(j, "tintas", "rubi") == 960, "com o nó, 20% a menos")
+	_ok(Decoracao.aplicar(j, "casa_jogador_1", "pisos", "carvalho") == "" and j.inventario.aco_negro == 1080, "a estampa cobra com desconto")
+	Casa.estado(j).moveis = [{"id": "rustico_sofa", "comodo": "casa_jogador_1", "x": 4, "y": 4, "giro": 0}]
+	_ok(Decoracao.pintar(j, 0, "rubi") == "" and j.inventario.aco_negro == 120, "a tinta cobra com desconto")
+	_ok(Decoracao.aplicar(j, "casa_jogador_1", "paredes", "creme") == "Faltam 1480 de Aço Negro.", "o que falta conta o desconto")
+	j.oficina.append("modo_foto")
+	var f := ModoFoto.filtros(j)
+	_ok(f.size() == 10 and f.slice(0, 6) == ModoFoto.FILTROS, "com as Lentes, 4 filtros a mais no fim da lista")
+	for i in range(1, f.size()):
+		_ok(ModoFoto.SHADER.contains("modo == %d)" % i), "o filtro %s tem efeito" % f[i])
+
+
 func _no_mundo() -> void:
 	var j := _novo(90000)
 	j.nivel = 30
@@ -116,6 +136,10 @@ func _no_mundo() -> void:
 	tela._atualizar()
 	await _foto("decor_piso")
 	_ok(tela._botao.text.contains("24.000") and not tela._botao.disabled, "o botão diz o preço")
+	j.oficina.append("papeis_pisos")
+	tela._atualizar()
+	_ok(tela._botao.text.contains("19.200"), "o botão mostra o preço com desconto: " + tela._botao.text)
+	await _foto("decor_piso_desconto")
 	tela._aplicar()
 	_ok(tela._botao.disabled and Decoracao.usando(j, "casa_jogador_4").piso == "marmore", "comprou pelo botão")
 	tela._aba = "paredes"
@@ -184,6 +208,20 @@ func _no_mundo() -> void:
 	for i in 4:
 		await process_frame
 	await _foto("decor_foto_mundo")
+	f.trocar_filtro()
+	f.trocar_filtro()
+	_ok(f._modo == 0 and f._aviso.text.contains("Mural da Oficina"), "sem as Lentes a volta tem 6 filtros e diz onde há mais")
+	j.oficina.append("modo_foto")
+	for i in 5:
+		f.trocar_filtro()
+	for i in ModoFoto.FILTROS_LENTES.size():
+		f.trocar_filtro()
+		_ok(f._aviso.text == ModoFoto.FILTROS_LENTES[i], "filtro novo %s" % f._aviso.text)
+		for q in 3:
+			await process_frame
+		await _foto("decor_lente_%d" % (i + 1))
+	f.trocar_filtro()
+	_ok(f._modo == 0 and f._aviso.text == "Sem filtro", "com as Lentes a volta tem 10 filtros")
 	mundo.queue_free()
 	await process_frame
 

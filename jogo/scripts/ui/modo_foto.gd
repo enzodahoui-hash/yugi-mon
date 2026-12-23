@@ -5,6 +5,7 @@ extends Control
 
 const ZOOMS := [1.0, 4.0 / 3.0, 5.0 / 3.0, 2.0]  # 3, 4, 5 e 6 px por pixel da arte: sempre inteiro, nada borra
 const FILTROS := ["Sem filtro", "Pôr do sol", "Luar", "Sépia", "Preto e branco", "Sonho"]
+const FILTROS_LENTES := ["Aurora", "Brasa", "Fundo do mar", "Gravura"]  # extra das Lentes de Foto (Mural da Oficina)
 const SHADER := """shader_type canvas_item;
 uniform sampler2D tela : hint_screen_texture, repeat_disable, filter_nearest;
 uniform int modo = 0;
@@ -17,6 +18,10 @@ void fragment() {
 	else if (modo == 3) { c = vec3(l) * vec3(1.12, 0.93, 0.68) + vec3(0.05, 0.03, 0.0); c *= 1.0 - d * d * 0.7; }
 	else if (modo == 4) { c = vec3(smoothstep(0.02, 0.96, l)); }
 	else if (modo == 5) { c = mix(c, vec3(l), -0.28) + vec3(0.07, 0.03, 0.09); c = mix(c, vec3(1.0, 0.86, 0.95), smoothstep(0.34, 0.74, d) * 0.62); }
+	else if (modo == 6) { vec3 ceu = mix(vec3(0.42, 0.86, 0.80), vec3(0.70, 0.52, 1.0), smoothstep(0.1, 0.9, SCREEN_UV.x + sin(SCREEN_UV.y * 5.0) * 0.12)); c = mix(mix(vec3(l), c, 0.7) * 0.9, c * ceu * 1.25, 0.55) + ceu * 0.20 * (1.0 - smoothstep(0.0, 0.6, SCREEN_UV.y)); }
+	else if (modo == 7) { vec3 b = mix(vec3(0.13, 0.03, 0.08), vec3(0.88, 0.27, 0.12), smoothstep(0.08, 0.6, l)); c = mix(mix(b, vec3(1.0, 0.9, 0.6), smoothstep(0.55, 0.95, l)), c, 0.22); }
+	else if (modo == 8) { float onda = sin(SCREEN_UV.x * 26.0 + sin(SCREEN_UV.y * 14.0) * 2.0) * sin(SCREEN_UV.y * 20.0 + SCREEN_UV.x * 9.0); c = mix(vec3(l), c, 0.55) * vec3(0.42, 0.95, 1.08) + vec3(0.0, 0.05, 0.09) + vec3(0.10, 0.16, 0.15) * smoothstep(0.55, 1.0, onda); c *= 1.0 - d * d * 0.7; }
+	else if (modo == 9) { vec2 px = 3.0 * SCREEN_PIXEL_SIZE; float dx = dot(texture(tela, SCREEN_UV + vec2(px.x, 0.0)).rgb, vec3(0.299, 0.587, 0.114)) - l; float dy = dot(texture(tela, SCREEN_UV + vec2(0.0, px.y)).rgb, vec3(0.299, 0.587, 0.114)) - l; float tinta = max(smoothstep(0.12, 0.32, abs(dx) + abs(dy)), 1.0 - smoothstep(0.1, 0.34, l)); c = mix(vec3(0.96, 0.91, 0.79) * mix(0.8, 1.0, floor(l * 4.0) / 3.0), vec3(0.2, 0.13, 0.17), tinta * 0.9); }
 	COLOR = vec4(clamp(c, 0.0, 1.0), 1.0);
 }"""
 
@@ -101,9 +106,17 @@ func trocar_zoom() -> void:
 	_aplicar()
 
 
+## Os filtros deste mago: os de sempre são de todos; as Lentes de Foto somam os outros no fim.
+static func filtros(j: Jogador) -> Array:
+	return FILTROS + FILTROS_LENTES.slice(0, int(Oficina.valor(j, "filtros_foto")))
+
+
 func trocar_filtro() -> void:
-	_modo = (_modo + 1) % FILTROS.size()
-	_aviso.text = FILTROS[_modo]
+	var lista := filtros(mundo.jogador)
+	_modo = (_modo + 1) % lista.size()
+	_aviso.text = lista[_modo]
+	if _modo == 0 and lista.size() == FILTROS.size():
+		_aviso.text += "  ·  Lentes de Foto, no Mural da Oficina [O], dão mais %d filtros" % FILTROS_LENTES.size()
 	_aplicar()
 
 

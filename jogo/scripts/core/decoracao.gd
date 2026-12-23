@@ -41,16 +41,22 @@ static func tem(j: Jogador, grupo: String, id: String) -> bool:
 	return id == "" or ("%s:%s" % [grupo, id]) in Casa.estado(j).get("decor_tem", [])
 
 
+## Preço para este mago, em "pisos", "paredes" ou "tintas" (Papéis e Pisos, do Mural da Oficina, dá desconto). Original = 0.
+static func preco(j: Jogador, grupo: String, id: String) -> int:
+	var cheio := int(cfg().get(grupo, {}).get(id, {}).get("preco", 0))
+	return roundi(cheio * (1.0 - Oficina.valor(j, "desconto_decoracao")))
+
+
 ## Compra (uma vez só; depois vale para todos os cômodos) e aplica. Devolve "" ou o motivo.
 static func aplicar(j: Jogador, comodo: String, grupo: String, id: String) -> String:
 	if not GRUPOS.has(grupo) or (id != "" and not cfg().get(grupo, {}).has(id)):
 		return "Essa estampa não existe."
 	var c := Casa.estado(j)
 	if not tem(j, grupo, id):
-		var preco := int(cfg()[grupo][id].preco)
-		if j.inventario.aco_negro < preco:
-			return "Faltam %d de Aço Negro." % (preco - j.inventario.aco_negro)
-		j.inventario.aco_negro -= preco
+		var custo := preco(j, grupo, id)
+		if j.inventario.aco_negro < custo:
+			return "Faltam %d de Aço Negro." % (custo - j.inventario.aco_negro)
+		j.inventario.aco_negro -= custo
 		if not c.has("decor_tem"):
 			c["decor_tem"] = []
 		c.decor_tem.append("%s:%s" % [grupo, id])
@@ -129,10 +135,10 @@ static func pintar(j: Jogador, idx: int, tinta: String) -> String:
 	if tinta != "":
 		if not cfg().tintas.has(tinta):
 			return "Essa tinta não existe."
-		var preco := int(cfg().tintas[tinta].preco)
-		if j.inventario.aco_negro < preco:
-			return "Faltam %d de Aço Negro." % (preco - j.inventario.aco_negro)
-		j.inventario.aco_negro -= preco
+		var custo := preco(j, "tintas", tinta)
+		if j.inventario.aco_negro < custo:
+			return "Faltam %d de Aço Negro." % (custo - j.inventario.aco_negro)
+		j.inventario.aco_negro -= custo
 	ms[idx]["tinta"] = tinta
 	return ""
 

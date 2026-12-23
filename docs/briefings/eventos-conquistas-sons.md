@@ -180,7 +180,7 @@ vão a arte nova do Pinguisino e as evoluções dele (Imperissino) e do Fumarel 
   `core/decoracao.gd`, dados em `data/decoracao.json`, estampas e máscaras em `ferramentas/gerar_decoracao.py`
   (`arte/decor/`). Tela com a prévia da sala pronta: `ui/tela_decoracao.gd` (painel da casa e Editor).
 - Tinta dos móveis: 8 cores (tecla T no Editor), `ui/tela_tinta.gd`. O móvel guardado continua pintado. R espelha.
-- Modo Foto (tecla Z, em qualquer lugar): `ui/modo_foto.gd`. Câmera solta, 4 zooms, 5 filtros e moldura. No PC salva em
+- Modo Foto (tecla Z, em qualquer lugar): `ui/modo_foto.gd`. Câmera solta, 4 zooms, 5 filtros (mais 4 com as Lentes de Foto, do Mural da Oficina) e moldura. No PC salva em
   Imagens/Misticos; no navegador baixa a imagem. Duas conquistas novas.
 - Save: `casa.decor`, `casa.decor_tem`, `casa.tintas_guardadas` e `tinta` em cada móvel. Teste: `teste_decoracao`.
 - Ainda faltam desta seção: os móveis só têm uma vista (girar 4 lados pede arte nova) e luminária que acende à noite.

@@ -24,6 +24,13 @@ func _initialize() -> void:
 			for p in no.pais:
 				_checar(not Oficina.no(String(p)).is_empty(), "pai existe: %s" % p)
 	_checar(Oficina.ramos().size() == 6 and n == 42, "6 ramos e 42 nós")
+	var breve: Array = []
+	for r in Oficina.ramos():
+		for no in r.nos:
+			if no.get("em_breve", false):
+				breve.append(String(no.id))
+	breve.sort()
+	_checar(breve == ["bussola_veios", "isca_aromatica", "lanterna_cristal", "lanterna_mineiro"], "Em breve só nos nós sem sistema: %s" % [breve])
 	_checar(Oficina.tem(j, "picareta_comum") and Oficina.tem(j, "moveis_comuns"), "começa com a picareta comum e os móveis comuns")
 	_checar(is_equal_approx(Oficina.duracao_batida(j), 7.0), "batida da picareta comum 7,0 s")
 	# regras de compra
@@ -72,6 +79,10 @@ func _initialize() -> void:
 	for id in ["moveis_verdes", "moveis_azuis"]:
 		Oficina.comprar(j, id)
 	_checar(Casa.comprar(j, "cama_dossel") == "", "com os móveis raros compra a cama de dossel")
+	# Lentes de Foto e Papéis e Pisos: um extra em cima do que já é aberto a todos
+	_checar(Oficina.valor(j, "filtros_foto") == 0.0 and Oficina.valor(j, "desconto_decoracao") == 0.0, "sem os nós, nenhum extra")
+	_checar(Oficina.comprar(j, "modo_foto") == "" and Oficina.valor(j, "filtros_foto") == 4.0, "Lentes de Foto: 4 filtros a mais")
+	_checar(Oficina.comprar(j, "papeis_pisos") == "" and is_equal_approx(Oficina.valor(j, "desconto_decoracao"), 0.20), "Papéis e Pisos: 20% de desconto")
 	# casa: o mesmo ampliar do construtor
 	_checar(not Oficina.tem(j, "casa_2"), "casa nível 1")
 	var aco := j.inventario.aco_negro

@@ -21,7 +21,9 @@ Esta é a **Fase P**, depois da Fase O. Não muda batalha nem captura além do q
   Expedição, Amuleto Cintilante, casa (é o mesmo ampliar do construtor, com o preço de `casa.json`), Baús Extra
   (+100 e +200 no armazém) e as faixas de móveis por preço (comum até 500, verde até 1.500, azul até 5.000, vermelha
   até 20.000, amarela todos). Save antigo: os móveis que o mago já tinha liberam a faixa deles.
-- "Em breve" (sem sistema ainda): lanternas, bússola, isca, cama do companheiro, modo foto, papéis e pisos e todos os Ofícios.
+- "Em breve" (sem sistema ainda, conferido em 23/12): Lanterna de Mineiro, Bússola de Veios, Lanterna de Cristal e Isca Aromática.
+- O Modo Foto e a Decoração são abertos a todos. Os nós deles só somam um extra (23/12): **Lentes de Foto** (`modo_foto`) dá
+  4 filtros a mais e **Papéis e Pisos** (`papeis_pisos`) dá 20% de desconto em pisos, papéis de parede e tintas de móveis.
 
 ## 1. Regras
 1. Para comprar um nó: todos os **pais** comprados, o **nível do mago** e o preço. Comprou, é para sempre.
@@ -126,8 +128,8 @@ ramos → P5 ícones do Flow.
 | Nó | Raridade | Pede | Aço | Essência | Nível | Efeito |
 |---|---|---|---|---|---|---|
 | Móveis Comuns | comum | — | 1.000 | — | 3 | Libera na Loja de Móveis os conjuntos comuns. |
-| Modo Foto | comum | Móveis Comuns | 2.000 | 100 | 8 | Tira foto da casa sem o HUD. |
-| Papéis e Pisos | verde | Móveis Comuns | 3.000 | 150 | 10 | Troca o papel de parede e o piso de cada cômodo. |
+| Lentes de Foto | comum | Móveis Comuns | 6.000 | 100 | 8 | 4 filtros a mais no Modo Foto [Z]: Aurora, Brasa, Fundo do mar e Gravura. |
+| Papéis e Pisos | verde | Móveis Comuns | 10.000 | 150 | 10 | Pisos, papéis de parede e tintas de móveis custam 20% menos. |
 | Móveis Incomuns | verde | Móveis Comuns | 5.000 | 200 | 12 | Libera os conjuntos incomuns (verde). |
 | Móveis Raros | azul | Móveis Incomuns | 15.000 | 700 | 22 | Libera os conjuntos raros (azul). |
 | Móveis Épicos | vermelha | Móveis Raros | 40.000 | 2.000 | 35 | Libera os conjuntos épicos (vermelho). |
