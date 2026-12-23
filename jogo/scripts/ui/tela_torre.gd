@@ -108,11 +108,13 @@ func _guardas(tr: Dictionary, minha: String) -> void:
 		PecasGinasio.texto(p, "Nv %d" % m.nivel, 14, Tema.TEXTO_SUAVE, Rect2(150, 55, 70, 20))
 		var a := Ginasios.animo_agora(tr, g)
 		var pm := Ginasios.pm_agora(jogador, tr, g)
-		PecasGinasio.texto(p, "PM %d" % pm, 22, Color.WHITE, Rect2(330, 8, 130, 30), 0, true)
-		if pm < m.pm():
+		var rival := String(tr.ordem) != minha  # o PM de quem você vai enfrentar não aparece antes (pedido do dono)
+		if not rival:
+			PecasGinasio.texto(p, "PM %d" % pm, 22, Color.WHITE, Rect2(330, 8, 130, 30), 0, true)
+		if not rival and pm < m.pm():
 			PecasGinasio.texto(p, "cheia: %d" % m.pm(), 13, Tema.TEXTO_SUAVE, Rect2(462, 16, 110, 20))
-		PecasGinasio.barra(p, Rect2(330, 44, 210, 14), a / 100.0, PecasGinasio.cor_animo(a))
-		PecasGinasio.texto(p, "Ânimo %d%%" % roundi(a), 13, Tema.TEXTO_SUAVE, Rect2(330, 59, 210, 20))
+		PecasGinasio.barra(p, Rect2(330, 44 - (14 if rival else 0), 210, 14), a / 100.0, PecasGinasio.cor_animo(a))
+		PecasGinasio.texto(p, "Ânimo %d%%" % roundi(a), 13, Tema.TEXTO_SUAVE, Rect2(330, 59 - (14 if rival else 0), 210, 20))
 		if String(tr.ordem) == minha:
 			var b := PecasGinasio.botao(p, "Doce", Rect2(556, 8, 100, 40), func():
 				_doces_para = i
@@ -157,7 +159,7 @@ func _acoes(tr: Dictionary, minha: String) -> void:
 		return
 	if String(tr.ordem) != "" and String(tr.ordem) != minha:
 		botoes["lutar"] = PecasGinasio.botao(self, "Lutar contra as guardiãs", Rect2(470, y, 340, 60), escolher_time, true, 20)
-		PecasGinasio.texto(self, "Cada derrota tira %d de ânimo; quando todas ficam sem, a torre é sua. Vencendo, uma delas pode querer vir com você." % int(Ginasios.cfg().animo.por_derrota), 15, Tema.TEXTO_SUAVE, Rect2(826, y + 2, 424, 60))
+		PecasGinasio.texto(self, "Cada derrota tira %d de ânimo; sem ânimo, a torre cai. Vencendo, uma delas pode vir com você." % int(Ginasios.cfg().animo.por_derrota), 15, Tema.TEXTO_SUAVE, Rect2(826, y + 2, 424, 60))
 		return
 	var porque := Ginasios.motivo_torre(jogador, id)
 	if porque == "":

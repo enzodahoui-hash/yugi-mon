@@ -374,7 +374,7 @@ func _capturar(id: String, alvo: Mistico) -> void:
 	tela_captura = TelaCaptura.new()
 	tela_captura.jogador = j
 	tela_captura.sessao = Captura.new(alvo, int(Ginasios.cfg().captura.selos))
-	tela_captura.titulo = "%s%s  ·  Nv %d  ·  PM %d" % ["★ " if alvo.cintilante else "", alvo.nome, alvo.nivel, alvo.pm()]
+	tela_captura.titulo = "%s%s  ·  Nv %d  ·  PM %d" % ["★ " if alvo.cintilante else "", alvo.nome, alvo.nivel, alvo.pm()]  # o PM só aparece aqui, no encontro
 	tela_captura.local = local
 	m.camada_modal.add_child(tela_captura)
 	await tela_captura.terminou

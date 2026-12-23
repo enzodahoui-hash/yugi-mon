@@ -298,6 +298,13 @@ func _galeria() -> void:
 	f.queue_free()
 
 
+func _textos(n: Node) -> Array:
+	var r: Array = [n.text] if n is Label else []
+	for c in n.get_children():
+		r.append_array(_textos(c))
+	return r
+
+
 func _semente(s: int) -> RandomNumberGenerator:
 	var r := RandomNumberGenerator.new()
 	r.seed = s
@@ -354,11 +361,13 @@ func _prints() -> void:
 	# telas
 	m.ginasios_ui.abrir("fogo_3")
 	await _foto("ginasio_tela_minha")
+	_ok(_textos(m.ginasios_ui.tela).any(func(x): return x.begins_with("PM ")), "PM da própria guardiã aparece")
 	_ok(m.ginasios_ui.tela.botoes.has("voltar") and m.ginasios_ui.tela.botoes.has("raid"), "chamar de volta e enfrentar a raid")
 	m._fechar_modal(m.ginasios_ui.tela)
 	await process_frame
 	m.ginasios_ui.abrir("fogo_1")
 	await _foto("ginasio_tela_rival")
+	_ok(not _textos(m.ginasios_ui.tela).any(func(x): return x.begins_with("PM ")), "PM da rival só no encontro")
 	var e: EscolhaMisticos = m.ginasios_ui.tela.escolher_time()
 	_ok(e.escolhidos.size() == 6, "o grupo já vem montado com 6")
 	await _foto("ginasio_escolher_time")
