@@ -298,6 +298,16 @@ func _telas() -> void:
 	_ok(gn.pontos == 0 and int(gn.resultado.fichas) == 0 and perfeito > 0, "quem não atira não ganha Fichas")
 	w._fechar_modal(gn)
 	await process_frame
+	# nenhum monte cai em cima de uma torre de ginásio, em nenhum dia da festa
+	for el in ["inicial"] + Ginasios.ordens():
+		var mt := Mapa.carregar("reino_" + el)
+		Festas.t_teste = _t(2026, 12, 25)
+		Festas.aplicar(w.jogador, mt)
+		_ok(not mt.extras.keys().any(func(c): return Ginasios.ocupa(mt.id, c)), "a árvore da festa não cai em cima de uma torre em " + mt.id)
+		for d in 13:
+			Festas.t_teste = _t(2026, 12, 25) + d * 86400
+			for c in Festas.montes(w.jogador, mt):
+				_ok(not Ginasios.ocupa(mt.id, c), "monte longe das torres em " + mt.id)
 	# depois da festa: nada de neve
 	Festas.t_teste = _t(2027, 1, 8)
 	w._entrar_mapa("reino_fogo", w.pos)

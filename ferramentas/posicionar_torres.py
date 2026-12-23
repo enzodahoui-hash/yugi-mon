@@ -53,6 +53,20 @@ def da_cronica(o, mid):
     return r
 
 
+def arvore_da_festa(o, mid):
+    """[x, y, larg, alt] da árvore (e das pessoas ao lado dela) nas festas com data."""
+    r = []
+    if isinstance(o, dict):
+        if isinstance(o.get("praca"), dict) and mid in o["praca"]:
+            r.append(o["praca"][mid])
+        for v in o.values():
+            r += arvore_da_festa(v, mid)
+    elif isinstance(o, list):
+        for v in o:
+            r += arvore_da_festa(v, mid)
+    return r
+
+
 def regioes(mapa_id, zonas):
     """[(nome, retângulo, ponto preferido)]"""
     r = []
@@ -73,6 +87,7 @@ def regioes(mapa_id, zonas):
 def main():
     semana = ler("semana.json")["pregoeiro"]
     cronica = ler("cronica.json")
+    eventos = ler("eventos.json")
     saida = {"_comentario": "Gerado por ferramentas/posicionar_torres.py: não edite à mão. x, y = casa do meio da base (a torre ocupa x-1 a x+1).", "torres": {}}
     for mid in REINOS:
         m = ler("mapas/%s.json" % mid)
@@ -80,6 +95,7 @@ def main():
         proibe = set(da_cronica(cronica, mid)) | set(pares([m.get("npcs", {}), m.get("portas", {}), m.get("passeios", []), m.get("placas", {}), m.get("chegada", [])], []))
         if mid in semana:
             proibe.add(tuple(semana[mid]))
+        festa = arvore_da_festa(eventos, mid)
         bloq = BLOQUEIA + m.get("bloqueia", "")
         t = lambda x, y: g[y][x] if 0 <= x < larg and 0 <= y < alt else "#"
         lista, feitas = [], []
@@ -103,6 +119,8 @@ def main():
                         continue  # em cima da rua, não
                     if any(abs(a - x) <= 3 and -1 <= b - y <= 2 or abs(a - x) <= 2 and -3 <= b - y <= 0 for a, b in proibe):
                         continue
+                    if any(fx - 4 <= x <= fx + fl + 3 and fy - 3 <= y <= fy + fa + 3 for fx, fy, fl, fa in festa):
+                        continue  # a árvore da festa é alta e larga
                     if any(abs(a - x) + abs(b - y) < 14 for a, b in feitas):
                         continue
                     if any(t(x + i, y + j) in "HD@" for i in range(-5, 6) for j in range(-5, 6)):
@@ -111,6 +129,8 @@ def main():
                     # atrás dela, prédio ou árvore atrapalha a leitura; na frente, árvore tampa a base
                     atras = sum(t(x + i, y - j) in ALTAS for i in range(-2, 3) for j in range(1, 5))
                     frente = sum(t(x + i, y + j) in ALTAS for i in range(-2, 3) for j in range(1, 5))
+                    if frente > 8:
+                        continue  # base escondida atrás das árvores
                     nota = rua * 2.5 + atras * 1.5 + frente * 6 + max(0, 5 - min(x, larg - 1 - x, alt - 1 - y)) * 2 + 0.35 * (abs(x - px) + abs(y - py))
                     if melhor is None or nota < melhor[0]:
                         melhor = (nota, x, y, rua, atras, frente)

@@ -96,6 +96,9 @@ func _ordens() -> void:
 		_ok(tr.ordem != "fogo" and tr.guardas.size() in range(2, 5), "torre nova é de outra Ordem, com 2 a 4 guardiãs")
 	var novo := Jogador.novo("N", "agua", rng)
 	_ok(not Ginasios.liberado(novo) and Ginasios.motivo_torre(novo, "agua_1") != "", "abre no nível 5")
+	Ginasios.estado(j).torres["sumiu_9"] = {"ordem": "fogo", "visto": T0, "guardas": []}
+	Ginasios.avancar(j, T0)
+	_ok(not Ginasios.estado(j).torres.has("sumiu_9"), "torre que saiu do mapa é esquecida")
 	# save antigo e ida e volta pelo disco
 	var d: Dictionary = j.to_dict().duplicate(true)
 	d.mundo.erase("ginasios")

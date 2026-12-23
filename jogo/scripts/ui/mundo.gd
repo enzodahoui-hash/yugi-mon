@@ -981,7 +981,7 @@ func _montar() -> void:
 		itens.append(["⚙", "Opções", "", "Som, tela e controles", abrir_opcoes])
 		return itens))
 
-	btn_montar = Tema.botao_dock("montaria_cervo", "Montar", "⇧", montarias_ui.alternar)
+	btn_montar = Tema.botao_dock("montaria_cervo", "Montar", "Shift", montarias_ui.alternar)
 	btn_montar.visible = false
 	hb.add_child(btn_montar)
 

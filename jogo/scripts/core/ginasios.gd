@@ -43,6 +43,11 @@ static func celula(id: String) -> Vector2i:
 	return Vector2i(int(i.x), int(i.y))
 
 
+## Esta célula é base de uma torre? (quem espalha coisas pelo mapa pergunta aqui)
+static func ocupa(mapa_id: String, c: Vector2i) -> bool:
+	return torres_do_mapa(mapa_id).any(func(t): return int(t.y) == c.y and absi(int(t.x) - c.x) <= 1)
+
+
 static func agora() -> int:
 	return int(Time.get_unix_time_from_system())
 
@@ -235,7 +240,10 @@ static func destaque(j: Jogador, tr: Dictionary) -> Dictionary:
 static func avancar(j: Jogador, t := -1) -> void:
 	if t < 0:
 		t = agora()
-	for id in estado(j).torres:
+	for id in estado(j).torres.keys():
+		if info(id).is_empty():  # a torre saiu do mapa numa versão nova: a guardiã fica livre
+			estado(j).torres.erase(id)
+			continue
 		_avancar_torre(j, id, estado(j).torres[id], t)
 
 

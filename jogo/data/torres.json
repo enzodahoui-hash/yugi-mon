@@ -54,12 +54,6 @@
    },
    {
     "id": "fogo_4",
-    "nome": "Campos de Brasa",
-    "x": 29,
-    "y": 51
-   },
-   {
-    "id": "fogo_5",
     "nome": "Margem do Rio de Lava",
     "x": 57,
     "y": 46
@@ -115,12 +109,6 @@
     "nome": "Clareira do Sul",
     "x": 29,
     "y": 47
-   },
-   {
-    "id": "floresta_5",
-    "nome": "Lago das Raízes",
-    "x": 41,
-    "y": 49
    }
   ],
   "reino_pedra": [

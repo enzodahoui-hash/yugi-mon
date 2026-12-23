@@ -374,7 +374,7 @@ static func _folgado(m: Mapa, c: Vector2i) -> bool:
 	for dy in range(-1, 2):
 		for dx in range(-1, 2):
 			var n := c + Vector2i(dx, dy)
-			if not m.passavel(n) or not m.porta_em(n).is_empty():
+			if not m.passavel(n) or not m.porta_em(n).is_empty() or Ginasios.ocupa(m.id, n):
 				return false
 	return true
 
