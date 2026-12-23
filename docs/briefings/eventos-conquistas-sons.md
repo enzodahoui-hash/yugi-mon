@@ -54,6 +54,12 @@ mostra o ícone do tipo do dia.
 | Festa da Colheita | junho | fogueira, bandeirinhas, frutas em dobro; criaturas de milho e espantalho; trajes caipiras |
 | Aniversário do Grimório | dia em que o jogo foi criado | bolo na escola, 1 Pedra de Espírito vermelha de presente |
 
+**Calendário do ano (23/12):** 8 eventos, com ideia, datas e 3 criaturas cada, em `docs/arte/eventos-ano.md` (prompts por
+`ferramentas/gerar_eventos_ano_doc.py`): Maré das Pérolas (janeiro), Festa das Fitas (carnaval), Noite dos Ovos Pintados (Páscoa),
+Festa da Colheita (junho), Chuva de Estrelas (agosto), Despertar das Flores (setembro), Noite das Lanternas Ocas (outubro) e a
+Festa do Inverno Estrelado. Combinado com o dono: ele gera as artes, e o evento é montado quando elas chegam. No mesmo pacote
+vão a arte nova do Pinguisino e as evoluções dele (Imperissino) e do Fumarel (Fumaréu e Tornalha).
+
 - As criaturas sazonais **só aparecem na festa**, voltam todo ano e contam no Bestiário (página "Festas").
 - A festa troca o chão, a música e alguns objetos do mapa (o `mundo.gd` lê `eventos.json`).
 - Loja da festa com uma moeda própria (**Fichas da Festa**), que vem de missões da festa e some no fim (vira Aço).
