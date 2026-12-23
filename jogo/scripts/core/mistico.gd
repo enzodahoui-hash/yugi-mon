@@ -30,6 +30,7 @@ var uid := ""
 var apelido := ""
 var xp := 0
 var favorito := false
+var plano := ""  # ataques automáticos: id do golpe que ela usa sempre; "" = um golpe em cada vez
 var marcas_batalha := 0  # do nível 40 ao 50: só vencendo batalhas com ela no time
 var peso_kg := 0.0
 var altura_m := 0.0
@@ -130,7 +131,7 @@ func nome_exibido() -> String:
 func to_dict() -> Dictionary:
 	return {
 		"uid": uid, "especie": especie_id, "nivel": nivel, "xp": xp, "iv": iv, "hp": hp,
-		"apelido": apelido, "favorito": favorito, "marcas_batalha": marcas_batalha, "peso_kg": peso_kg, "altura_m": altura_m,
+		"apelido": apelido, "favorito": favorito, "plano": plano, "marcas_batalha": marcas_batalha, "peso_kg": peso_kg, "altura_m": altura_m,
 		"golpes": golpes, "estatisticas": estatisticas, "capturado_em": capturado_em,
 		"golpes_ensinados": golpes_ensinados, "golpes_vistos_nivel": golpes_vistos_nivel,
 		"ensinados_novos": ensinados_novos,
@@ -237,6 +238,7 @@ static func from_dict(d: Dictionary) -> Mistico:
 	m.uid = d.get("uid", "")
 	m.apelido = d.get("apelido", "")
 	m.favorito = d.get("favorito", false)
+	m.plano = String(d.get("plano", ""))
 	m.marcas_batalha = int(d.get("marcas_batalha", 0))
 	m.peso_kg = d.get("peso_kg", 0.0)
 	m.altura_m = d.get("altura_m", 0.0)

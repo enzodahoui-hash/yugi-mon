@@ -67,7 +67,8 @@ var _golpe_escolhido := -1
 var _modo_mover := false
 var _velocidade := 1.0
 var resumo: ResumoBatalha
-var automatico := false  # botão Auto: joga por você até desligar (o desvio das raids continua seu)
+var automatico := false  # botão Auto: as suas criaturas atacam sozinhas pelo plano de cada uma (o desvio das raids continua seu)
+var painel_plano: PainelPlano
 var btn_auto: Button
 var _t := 0.0
 
@@ -368,7 +369,8 @@ func _montar() -> void:
 	btn_auto = _botao_redondo("Auto", _alternar_auto)
 	btn_auto.position = Vector2(1044, 602)
 	btn_auto.add_theme_font_size_override("font_size", 16)
-	btn_auto.tooltip_text = "O jogo joga por você até desligar (tecla R)"
+	btn_auto.tooltip_text = "Ataques automáticos: cada criatura usa o golpe do plano dela em quem está de frente (tecla R liga e desliga)"
+	_pintar_auto()
 	camada_ui.add_child(btn_auto)
 	# botão redondo das cartas (abre a carta da mão)
 	btn_carta = _botao_redondo("Carta", _alternar_carta)
@@ -722,18 +724,21 @@ func _elipse(c: Vector2, r: Vector2, cor: Color, larg: float) -> void:
 
 func _mostrar_formacao() -> void:
 	_formacao = true
-	painel.position.y = 540 if reforco == null else 512  # a linha do reforço precisa de espaço
+	painel.position.y = (540 if reforco == null else 512) - (22 if automatico else 0)  # o reforço e o plano precisam de espaço
 	dica_lbl.position.y = painel.position.y - 40
 	lbl_rodada.text = "Formação"
 	_limpar_painel()
-	painel_v.add_child(Tema.label("Arraste seus Místicos para as casas. Frente: +10% corpo a corpo e é quem apanha primeiro. Trás: −10% de dano recebido.", 15, Tema.TEXTO_SUAVE))
+	if automatico:
+		painel_v.add_child(Tema.label(("Todas atacam o chefe." if raid_chefe else "Arraste para escolher quem cada uma enfrenta.") + " Toque no botão dela para trocar o golpe: elas atacam sozinhas.", 15, Tema.TEXTO_SUAVE))
+	else:
+		painel_v.add_child(Tema.label("Arraste seus Místicos para as casas. Frente: +10% corpo a corpo e é quem apanha primeiro. Trás: −10% de dano recebido.", 15, Tema.TEXTO_SUAVE))
 	if reforco:
 		painel_v.add_child(Tema.label("Reforço: %s (%s) luta com %s, nível %d. Ele age sozinho e usa as próprias cartas." % [
 			reforco_info.get("nome", "Aprendiz"), reforco_info.get("posto", ""), reforco.nome_exibido(), reforco.nivel], 15, Tema.OURO))
 	var partes: Array = []
-	var max_sg := 5  # com 7 a 9 Místicos (raid) a lista inteira empurraria os botões para fora da tela
+	var max_sg := 2 if automatico else 5  # com o plano na tela só cabe uma linha; com 7 a 9 Místicos (raid) a lista inteira empurraria os botões para fora da tela
 	for sg in batalha.sinergias_jogador.slice(0, max_sg):
-		partes.append("[color=#ffd76a]%s[/color] (%s%s)" % [sg.nome, BatalhaEstrategica.texto_sinergia(sg), ("; combo " + String(sg.combo)) if sg.has("combo") else ""])
+		partes.append("[color=#ffd76a]%s[/color] (%s%s)" % [sg.nome, BatalhaEstrategica.texto_sinergia(sg), ("; combo " + String(sg.combo)) if sg.has("combo") and not automatico else ""])
 	var rt := RichTextLabel.new()
 	rt.bbcode_enabled = true
 	rt.fit_content = true
@@ -743,17 +748,22 @@ func _mostrar_formacao() -> void:
 		partes.append("[color=#b8b0d8]e mais %d[/color]" % (batalha.sinergias_jogador.size() - max_sg))
 	rt.text = ("Sinergias do seu time: " + " · ".join(partes)) if not partes.is_empty() else "[color=#b8b0d8]Sem sinergia: misture Místicos de elementos que combinam (por exemplo Fogo + Vento) para ganhar bônus.[/color]"
 	painel_v.add_child(rt)
+	if automatico:  # o golpe de cada uma é escolhido antes da luta
+		painel_plano = PainelPlano.criar(batalha, batalha.proprios(), 62)
+		painel_v.add_child(painel_plano)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 12)
 	painel_v.add_child(h)
 	var b := Tema.botao("Lutar!", comecar_luta, true)
-	b.custom_minimum_size = Vector2(220, 52)
+	b.custom_minimum_size = Vector2(220, 46 if automatico else 52)
 	h.add_child(b)
 	var inv := Tema.botao("Formação padrão", func():
 		batalha.formacao_padrao(time_jogador)
 		for m in time_jogador:
-			_colocar(m, true), false)
-	inv.custom_minimum_size = Vector2(220, 52)
+			_colocar(m, true)
+		if is_instance_valid(painel_plano):
+			painel_plano.atualizar(), false)
+	inv.custom_minimum_size = Vector2(220, 46 if automatico else 52)
 	h.add_child(inv)
 	dica_lbl.text = "" if raid_chefe else "Prepare a formação"  # na raid ela taparia as casas de baixo
 
@@ -767,6 +777,8 @@ func mover_na_formacao(m: Mistico, para: Vector2i) -> void:
 		batalha.casa[outro] = de
 		_colocar(outro, true)
 	_colocar(m, true)
+	if is_instance_valid(painel_plano):
+		painel_plano.atualizar()  # mudou quem está de frente
 
 
 func _casa_sob(pos: Vector2, jog: bool) -> Vector2i:
@@ -849,6 +861,7 @@ func comecar_luta() -> void:
 	if not _formacao:
 		return
 	_formacao = false
+	painel_plano = null  # o da formação é mais baixo; a luta monta o dela
 	painel.position.y = PAINEL_Y
 	painel.size.y = 144
 	dica_lbl.position.y = PAINEL_Y - 36
@@ -876,6 +889,7 @@ func comecar_luta() -> void:
 		br.escudo_mudou.connect(func(v, mx): _fila.append({"tipo": "escudo", "v": v, "max": mx}))
 		br.fase_mudou.connect(func(f): _fila.append({"tipo": "fase", "f": f}))
 		_escudo_vis = [br.escudo_chefe, br.escudo_max]
+	_rival_pelo_plano()
 	batalha.comecar()
 	_tocar_fila()
 
@@ -895,13 +909,28 @@ func jogar_automatico() -> void:
 
 func _alternar_auto() -> void:
 	automatico = not automatico
+	Config.definir_batalha_automatica(automatico)
 	Som.efeito("ui_clique")
+	_pintar_auto()
+	if _formacao:
+		_mostrar_formacao()
+		return
+	_rival_pelo_plano()
+	_atualizar_painel()
+	if not tocando:
+		_passo_auto()
+
+
+## Com os ataques automáticos o mago rival segue a mesma regra que você; o chefe da raid e Ozne continuam jogando como sempre.
+func _rival_pelo_plano() -> void:
+	batalha.rival_pelo_plano = automatico and raid_chefe == null and final_supremo == null
+
+
+func _pintar_auto() -> void:
 	btn_auto.text = "Auto\nligado" if automatico else "Auto"
 	btn_auto.add_theme_font_size_override("font_size", 13 if automatico else 16)
 	btn_auto.add_theme_color_override("font_color", Tema.OURO if automatico else Color.WHITE)
 	btn_auto.add_theme_stylebox_override("normal", Tema.caixa(Color("#8a5a00") if automatico else Color("#2b1f55"), 37, Tema.OURO, 3, 2))
-	if not _formacao and not tocando:
-		_passo_auto()
 
 
 ## Auto ligado: um respiro (dá tempo de desligar) e a próxima jogada.
@@ -915,7 +944,7 @@ func _passo_auto() -> void:
 		_carta_mirando = false
 		if painel_carta and is_instance_valid(painel_carta):
 			_alternar_carta()
-		jogar_automatico()
+		_agir(func(): batalha.acao_do_plano())
 
 
 func _trocar_velocidade() -> void:
@@ -1714,16 +1743,34 @@ func _destacar_ordem(atual: Mistico) -> void:
 
 
 func _limpar_painel() -> void:
+	painel_plano = null
 	for c in painel_v.get_children():
+		c.visible = false  # sai da conta da altura já, e não só no próximo quadro
 		c.queue_free()
+	painel.set_deferred("size", Vector2(1000, 144))  # encolhe; cresce sozinho se o conteúdo pedir
 	for r in _rotulos_alvo:
 		if is_instance_valid(r):
 			r.queue_free()
 	_rotulos_alvo.clear()
 
 
+## Ataques automáticos ligados: o painel mostra o plano de cada criatura e dá para trocar a qualquer hora, até no
+## meio de uma animação (por isso os botões ficam de pé e só se atualizam).
+func _painel_automatico() -> void:
+	dica_lbl.text = ""
+	if not is_instance_valid(painel_plano):
+		_limpar_painel()
+		painel_v.add_child(Tema.label("Elas atacam sozinhas. Toque numa para trocar o golpe; o botão Auto devolve o controle a você.", 15, Tema.TEXTO_SUAVE))
+		painel_plano = PainelPlano.criar(batalha, batalha.proprios(), 84)
+		painel_v.add_child(painel_plano)
+	painel_plano.atualizar()
+
+
 func _atualizar_painel() -> void:
 	if _formacao or batalha == null:
+		return
+	if automatico and not batalha.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA]:
+		_painel_automatico()
 		return
 	_limpar_painel()
 	if btn_carta:

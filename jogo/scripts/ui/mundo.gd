@@ -2746,6 +2746,7 @@ func _desafio_arena() -> void:
 	bloqueado = true
 	minerando = Vector2i(-1, -1)
 	var cena := TelaEstrategica.new()
+	cena.automatico = Config.batalha_automatica()
 	cena.jogador = jogador
 	cena.time_jogador = time_vivo.duplicate()  # o reforço entra nesta cópia, não no seu time
 	cena.time_inimigo = inimigos
@@ -2954,6 +2955,7 @@ func _raid(f: Dictionary, uids: Array, mapa_da_fenda := "") -> void:
 	bloqueado = true
 	minerando = Vector2i(-1, -1)
 	var cena := TelaEstrategica.new()
+	cena.automatico = Config.batalha_automatica()
 	cena.jogador = jogador
 	cena.time_jogador = time_raid
 	cena.raid_chefe = chefe
@@ -5245,6 +5247,7 @@ func abrir_final(time_vivo: Array[Mistico]) -> void:
 	minerando = Vector2i(-1, -1)
 	var nivel := Final.nivel_ozne(_nivel_medio_time())
 	var cena := TelaEstrategica.new()
+	cena.automatico = Config.batalha_automatica()
 	cena.jogador = jogador
 	cena.time_jogador = time_vivo.duplicate()
 	cena.time_inimigo = Final.time_ozne(nivel, rng)

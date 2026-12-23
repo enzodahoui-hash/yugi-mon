@@ -32,6 +32,7 @@ const VOLUMES := {"Musica": 60, "Efeitos": 80, "Vozes": 70, "Interface": 60}
 static var _volumes := VOLUMES.duplicate()
 static var _mudo := false
 ## Velocidade das animações de batalha (×1, ×2 ou ×3), a mesma na batalha comum e nos duelos.
+static var _batalha_auto := true
 static var _velocidade := 1
 
 
@@ -60,6 +61,7 @@ static func _garantir() -> void:
 		_qualidade = ql if ql in QUALIDADES else "alta"
 		for c in VOLUMES:
 			_volumes[c] = clampi(int(cf.get_value("audio", String(c).to_lower(), VOLUMES[c])), 0, 100)
+		_batalha_auto = bool(cf.get_value("jogo", "batalha_automatica", true))
 		_velocidade = clampi(int(cf.get_value("jogo", "velocidade_batalha", 1)), 1, 3)
 		_mudo = bool(cf.get_value("audio", "mudo", false))
 
@@ -94,6 +96,18 @@ static func definir_velocidade_batalha(v: int) -> void:
 	cf.load(caminho)
 	cf.set_value("jogo", "velocidade_batalha", _velocidade)
 	cf.save(caminho)
+
+
+## Duelos e raids: as suas criaturas atacam sozinhas, pelo plano de cada uma (padrão) ou você escolhe a cada vez.
+static func batalha_automatica() -> bool:
+	_garantir()
+	return _batalha_auto
+
+
+static func definir_batalha_automatica(v: bool) -> void:
+	_garantir()
+	_batalha_auto = v
+	_gravar("jogo", "batalha_automatica", v)
 
 
 static func janela_maior() -> bool:
@@ -281,6 +295,7 @@ static func aplicar_video() -> void:
 ## Esquece o que está na memória (o próximo acesso relê o arquivo).
 static func recarregar() -> void:
 	_carregado = false
+	_batalha_auto = true
 	_efeitos = "completo"
 	_janela_maior = false
 	_captura = "classica"

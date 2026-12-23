@@ -196,6 +196,7 @@ func _tela_comum() -> void:
 	_ok(not FichaBatalha.aberta(cena.tela), "ficha fecha no segundo toque")
 	Config.definir_velocidade_batalha(3)
 	cena._pintar_controles()
+	ini.atk = roundi(ini.atk * 0.4)  # a luta é sorteada: sem isto o automático perde 7 em cada 100
 	cena._alternar_auto()
 	var viu_rapido := false
 	for i in 6000:

@@ -214,6 +214,7 @@ func duelo(cfg: Dictionary) -> bool:
 	m.minerando = Vector2i(-1, -1)
 	Runas.aplicar(time_vivo, runa)
 	var cena := TelaEstrategica.new()
+	cena.automatico = Config.batalha_automatica()
 	cena.jogador = m.jogador
 	cena.time_jogador = time_vivo
 	cena.time_inimigo = inimigos

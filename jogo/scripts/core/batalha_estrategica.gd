@@ -79,6 +79,9 @@ var _reservas := {}
 var _supremo_aprendiz := {}  # id do aprendiz -> já usou o Supremo nesta raid
 ## id do aprendiz -> uid do Místico que ele mais usou nesta batalha (para o favorito).
 var usado_por := {}
+## Nos ataques automáticos o mago rival joga pela mesma regra (cada um em quem está de frente). Nas raids, não.
+var rival_pelo_plano := false
+var _vez_do_plano := {}  # Mistico -> posição do próximo golpe de quem alterna
 signal reforco_entrou(novo: Mistico, antigo: Mistico)
 
 
@@ -832,9 +835,94 @@ func acao_automatica() -> void:
 		_proxima_vez()
 
 
+# ---------------------------------------------------------------- ataques automáticos pelo plano
+
+## Quem está de frente: o inimigo na mesma casa do outro lado. Caiu ou a casa está vazia: o mais perto dela
+## (primeiro na mesma linha). null se não há ninguém de pé.
+func alvo_de_frente(m: Mistico) -> Mistico:
+	var melhor: Mistico = null
+	var menor := INF
+	var c: Vector2i = casa.get(m, Vector2i(0, 1))
+	for a in vivos(oponentes(m)):
+		var ca: Vector2i = casa[a]
+		var d := absf(ca.y - c.y) * 3.0 + absf(ca.x - c.x) + ca.x * 0.1
+		if d < menor:
+			menor = d
+			melhor = a
+	return melhor
+
+
+## O golpe do plano para agora: o escolhido ou, sem escolha, o próximo da fila (1º, 2º, 1º…). Golpe em recarga
+## ou que não faria nada passa a vez para o outro. "" se nenhum serve.
+func golpe_do_plano(m: Mistico) -> String:
+	if m.buffs.has("carga"):
+		return String(m.buffs.carga.golpe)
+	var alvo := _alvo_do_plano(m)
+	if alvo == null or m.golpes.is_empty():
+		return ""
+	var i0: int = m.golpes.find(m.plano) if m.plano in m.golpes else int(_vez_do_plano.get(m, 0)) % m.golpes.size()
+	var reserva := ""
+	for k in m.golpes.size():
+		var gid: String = m.golpes[(i0 + k) % m.golpes.size()]
+		if not golpe_usavel(m, gid, alvo):
+			continue
+		if valor_ia(m, alvo, gid, float(dano_estimado(m, alvo, gid))) > 0.0:
+			return gid
+		if reserva == "":
+			reserva = gid
+	return reserva
+
+
+func _alvo_do_plano(m: Mistico) -> Mistico:
+	if m.buffs.has("provocado"):  # Provocado: só ataca quem o provocou
+		var por = m.buffs.provocado.get("por")
+		if por is Mistico and not por.caido():
+			return por
+	return alvo_de_frente(m)
+
+
+## Joga a vez do Místico do jogador pelo plano dele: o golpe escolhido (ou alternando) em quem está de frente,
+## mesmo que esteja atrás da linha da frente. A carta da mão, a Convergência cheia e, para quem alterna, o golpe em
+## dupla que compensa saem sozinhos.
+func acao_do_plano() -> void:
+	if not pode_agir():
+		return
+	_agir_pelo_plano(atual, true)
+	_proxima_vez()
+
+
+func _agir_pelo_plano(m: Mistico, do_jogador: bool) -> void:
+	_ia_carta(m, do_jogador)
+	if _verificar():
+		return
+	if pode_convergir(_eh_ini(m)) and not m.buffs.has("carga"):
+		_convergir(_eh_ini(m))
+		return
+	var gid := golpe_do_plano(m)
+	var alvo := _alvo_do_plano(m)
+	if alvo == null:
+		return
+	if gid == "":
+		if not sem_golpe_usavel(m):
+			_emitir("%s espera a recarga." % m.nome, "info")
+			return
+		gid = GOLPE_IMPROVISO
+	if m.plano == "" and not m.buffs.has("carga"):
+		var dp := _ia_dupla(m, float(dano_estimado(m, alvo, gid)))
+		if not dp.is_empty():
+			_fazer_dupla(m, dp.parceiro, String(dp.golpe), do_jogador)
+			return
+	if not m.buffs.has("carga") and gid in m.golpes:
+		_vez_do_plano[m] = m.golpes.find(gid) + 1  # a próxima vez começa pelo golpe seguinte
+	_usar_golpe(m, alvo, gid, do_jogador)
+
+
 ## IA: escolhe golpe e alvo pelo dano esperado (prefere derrubar alguém), com um pouco de variação.
 func _acao_ia(m: Mistico, do_jogador: bool) -> void:
 	var ref := m in reforcos
+	if rival_pelo_plano and not ref and _eh_ini(m):
+		_agir_pelo_plano(m, do_jogador)
+		return
 	if ref:
 		_carta_reforco(m)
 	else:
