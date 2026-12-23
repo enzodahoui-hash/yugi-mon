@@ -3,6 +3,8 @@
 Rode:  python ferramentas/cadastrar_festa.py   (depois: python ferramentas/gerar_golpes.py)
 As criaturas têm "festa": "inverno" e na_natureza false: só aparecem na festa, nos montes de neve e no ovo dela,
 e não entram na conta de quem quer completar o Bestiário fora de época. Sem evolução: já nascem na forma final.
+"arte_pendente": o dono não aprovou o desenho (feito por código). Enquanto estiver ligado, a criatura não sai em
+lugar nenhum; quem já tem uma continua com ela. Arte aprovada: ponha o id em APROVADAS, no ovo e em eventos.json.
 """
 import io
 import json
@@ -21,13 +23,14 @@ ESPECIES = {
                     "golpes": ["sopro_gelido", "investida"], "peso_kg": 62.0, "altura_m": 1.5, "inspiracao": "rena com chifres de gelo", "anim": "anda",
                     "descricao": "Os chifres de gelo tocam uma nota diferente a cada floco que cai neles."},
 }
+APROVADAS = []
 ITENS = {
     "ficha_festa": {"nome": "Ficha da Festa", "raridade": "incomum", "uso": "festa",
                     "texto": "Troque com a Nívea, ao lado da árvore. O que sobrar vira Aço Negro no fim da festa."},
 }
-OVO = {"nome": "Ovo do Inverno", "cor_nome": "gelo", "peso": 0, "distancia": 1500, "fragmentos": 80, "cor": "#a9e4ff", "cinema": True, "iv_min": 9,
+OVO = {"nome": "Ovo do Inverno", "cor_nome": "gelo", "peso": 0, "distancia": 1500, "fragmentos": 22, "cor": "#a9e4ff", "cinema": True, "iv_min": 9,
        "de": {"incomum": 0.45, "rara": 0.35, "epica": 0.2},
-       "especies": {"incomum": ["pinguisino"], "rara": ["urso_biscoito"], "epica": ["renacristal"]}}
+       "especies": {"incomum": ["gelirao", "nevulpe", "ursoglacial", "iaquemonte"], "rara": ["corujaurora", "morsaglacio", "lebrevasta"], "epica": ["gelochute"]}}
 
 
 def ler(n):
@@ -50,6 +53,8 @@ def main():
     i = recuo("especies.json")
     for k, v in ESPECIES.items():
         e["especies"][k] = dict(v, na_natureza=False, festa="inverno")
+        if k not in APROVADAS:
+            e["especies"][k]["arte_pendente"] = True
     gravar("especies.json", e, i)
     it, i = ler("itens.json"), recuo("itens.json")
     it.get("itens", it).update(ITENS)

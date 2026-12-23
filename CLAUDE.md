@@ -17,7 +17,9 @@ arquitetura, pipeline de arte e backlog) está em [docs/PACOTE_COMPLETO.md](docs
 3. Não quebrar o formato do save (`user://save.json`); campos novos sempre com valor padrão.
 4. Não criar botões ou interações falsas: se ainda não existe, o texto diz "Em breve".
 5. Pixel art nítida (filtro *nearest*), resolução de referência **1280x720**, tile 16 px desenhado em escala 3 (48 px).
-6. Antes de dizer que terminou: rodar os testes e olhar os prints (veja abaixo).
+6. **Nenhuma criatura ou personagem novo entra no jogo sem o dono aprovar a arte antes** (pedido de 23/12). Não desenhe criatura por código:
+   mande o prompt, espere a arte dele e mostre antes de cadastrar. Espécie com `"arte_pendente": true` não sai em lugar nenhum; quem já tem uma continua com ela.
+7. Antes de dizer que terminou: rodar os testes e olhar os prints (veja abaixo).
 
 ## Comandos (Windows cmd, na raiz do projeto)
 ```

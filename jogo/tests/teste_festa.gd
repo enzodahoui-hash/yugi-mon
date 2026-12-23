@@ -136,20 +136,25 @@ func _especies() -> void:
 		if id != "":
 			n += 1
 			cont[id] = int(cont.get(id, 0)) + 1
-	_ok(n > 520 and n < 760 and cont.size() == 3, "chance de criatura da festa (%d em 4000)" % n)
+	_ok(n > 520 and n < 760 and cont.size() == Festas.info().criaturas.especies.size(), "chance de criatura da festa (%d em 4000)" % n)
 	for id in cont:
 		var e: Dictionary = Dados.especies[id]
 		_ok(ResourceLoader.exists("res://arte/criaturas/%s.png" % id) and ResourceLoader.exists("res://audio/vozes/%s.wav" % id), "arte e voz de " + id)
-		_ok(e.na_natureza == false, id + " não aparece fora da festa")
-		for r in Ovos.ORDEM:
-			_ok(not id in Ovos.especies_possiveis(r), id + " fora dos ovos comuns")
-	# o Ovo do Inverno só choca as três
+		_ok(not e.has("arte_pendente"), id + " tem arte aprovada")
+	# desenho sem aprovação do dono não sai em lugar nenhum: nem na natureza, nem em ovo, nem na festa
+	for id in Dados.especies:
+		if Dados.especies[id].has("arte_pendente"):
+			_ok(Dados.especies[id].get("na_natureza", true) == false and not cont.has(id), id + " fora dos encontros")
+			for r in Ovos.ORDEM + ["inverno"]:
+				for q in ["comum", "incomum", "rara", "epica", "lendaria"]:
+					_ok(not id in Ovos.especies_do_ovo(r, q), "%s fora do ovo %s" % [id, r])
+	# o Ovo do Inverno só choca criaturas de neve
 	var saiu := {}
 	for i in 60:
 		var j := _novo()
 		var r := Ovos.chocar(j, "inverno", rng)
 		saiu[String(r.mistico.especie_id)] = true
-	_ok(saiu.size() == 3 and saiu.keys().all(func(x): return Festas.eh_da_festa(x)), "Ovo do Inverno: %s" % [saiu.keys()])
+	_ok(saiu.size() >= 5 and saiu.keys().all(func(x): return "neve" in Dados.especies[x].elementos), "Ovo do Inverno: %s" % [saiu.keys()])
 	_ok(Dados.total_bestiario([]) == Dados.especies.size() - 3 and Dados.total_bestiario(["pinguisino"]) == Dados.especies.size() - 2, "criatura da festa não trava os 100%")
 
 

@@ -69,7 +69,7 @@ vão a arte nova do Pinguisino e as evoluções dele (Imperissino) e do Fumarel 
   `ui/tela_festa.gd` [F], minijogo em `ui/tela_guerra_neve.gd`. Save: `festa` (vazio nos saves antigos).
 - Árvore em cada praça com a Nívea (presente e loja) e o Téo (Guerra de Neve). Presente do dia, 3 missões por dia e o
   prêmio das 3 acendem estrelas (até 5 por dia); marcos em 5, 10, 18, 28 e 40 estrelas (o de 10 é o traje).
-- 5 montes de neve por reino, por dia. Criaturas Pinguisino, Urso-Biscoito e Renacristal na grama alta (16%), nos montes e
+- 5 montes de neve por reino, por dia. Criaturas de neve (Pinguisino, Urso-Biscoito e Renacristal voltam quando o dono aprovar a arte) na grama alta (16%), nos montes e
   no Ovo do Inverno. Quem ainda não pegou nenhuma não perde os 100% do Bestiário.
 - 8 móveis só da festa, música própria perto da árvore, fogos em 31/12, 1/01 e 6/01.
 - Arte e neve geradas por `gerar_criaturas_festa.py`, `gerar_arte_festa.py` e `gerar_neve_festa.py` (numpy e scipy; rode de

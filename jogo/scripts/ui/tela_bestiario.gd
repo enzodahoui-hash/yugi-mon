@@ -34,7 +34,8 @@ func _ready() -> void:
 	fundo.color = Color(Tema.FUNDO, 0.97)
 	fundo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(fundo)
-	_ordem = ordem_bestiario()
+	# desenho ainda não aprovado pelo dono: só aparece para quem já tem a criatura
+	_ordem = ordem_bestiario().filter(func(id): return not Dados.especies[id].has("arte_pendente") or ArteCriatura.estado_especie(_quem(), id) != "nunca")
 
 	var titulo := Tema.label("Bestiário", 32, Tema.OURO, true)
 	titulo.position = Vector2(24, 12)
@@ -110,7 +111,7 @@ static func passa_filtro(id: String, f: String) -> bool:
 		"dragao", "lutador", "inseto":
 			return String(e.get("classe", "")) == f
 		"festa":
-			return e.has("festa")
+			return Festas.eh_da_festa(id)
 		"lendaria":
 			return e.raridade in ["lendaria", "suprema"]
 		_:

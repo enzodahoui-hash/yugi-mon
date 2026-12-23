@@ -9,7 +9,7 @@
    "cor_nome": "branco",
    "peso": 42,
    "distancia": 200,
-   "fragmentos": 20,
+   "fragmentos": 6,
    "cor": "#cfd6e4"
   },
   "incomum": {
@@ -17,7 +17,7 @@
    "cor_nome": "verde",
    "peso": 27,
    "distancia": 400,
-   "fragmentos": 35,
+   "fragmentos": 10,
    "cor": "#6fdc8c"
   },
   "rara": {
@@ -25,7 +25,7 @@
    "cor_nome": "azul",
    "peso": 16,
    "distancia": 900,
-   "fragmentos": 60,
+   "fragmentos": 16,
    "cor": "#5a9dff",
    "cinema": true,
    "de": {
@@ -38,7 +38,7 @@
    "cor_nome": "vermelho",
    "peso": 10,
    "distancia": 2200,
-   "fragmentos": 100,
+   "fragmentos": 25,
    "cor": "#ff5a55",
    "cinema": true,
    "iv_min": 9,
@@ -52,7 +52,7 @@
    "cor_nome": "arco-íris",
    "peso": 0,
    "distancia": 3000,
-   "fragmentos": 150,
+   "fragmentos": 35,
    "cor": "#e9b8ff",
    "cinema": true,
    "iv_min": 10,
@@ -68,7 +68,7 @@
    "cor_nome": "amarelo",
    "peso": 5,
    "distancia": 6000,
-   "fragmentos": 150,
+   "fragmentos": 35,
    "cor": "#ffc83d",
    "cinema": true,
    "iv_min": 11,
@@ -82,7 +82,7 @@
    "cor_nome": "gelo",
    "peso": 0,
    "distancia": 1500,
-   "fragmentos": 80,
+   "fragmentos": 22,
    "cor": "#a9e4ff",
    "cinema": true,
    "iv_min": 9,
@@ -93,13 +93,18 @@
    },
    "especies": {
     "incomum": [
-     "pinguisino"
+     "gelirao",
+     "nevulpe",
+     "ursoglacial",
+     "iaquemonte"
     ],
     "rara": [
-     "urso_biscoito"
+     "corujaurora",
+     "morsaglacio",
+     "lebrevasta"
     ],
     "epica": [
-     "renacristal"
+     "gelochute"
     ]
    }
   }

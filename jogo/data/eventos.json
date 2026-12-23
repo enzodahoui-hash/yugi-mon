@@ -63,7 +63,7 @@
    },
    "vitoria": {"chance": 0.4, "fichas": [4, 8], "criatura_da_festa": 15},
    "guerra": {"por_dia": 3, "segundos": 35, "pontos_por_ficha": 12, "max_fichas": 40},
-   "criaturas": {"chance": 0.16, "especies": [["pinguisino", 45], ["urso_biscoito", 35], ["renacristal", 20]]},
+   "criaturas": {"chance": 0.16, "especies": [["gelursinho", 18], ["iaquito", 16], ["gelirao", 14], ["nevulpe", 14], ["ursoglacial", 12], ["corujaurora", 10], ["morsaglacio", 10], ["gelochute", 6]]},
    "loja": [
     {"item": "ovo_inverno", "preco": 180, "limite": 4},
     {"item": "tesouro_prata", "preco": 50, "limite": 10},

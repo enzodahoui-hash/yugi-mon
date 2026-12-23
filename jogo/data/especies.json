@@ -5501,7 +5501,8 @@
       "anim": "pesado",
       "descricao": "O corpo dele é um sino de verdade: quando corre, a festa inteira escuta.",
       "na_natureza": false,
-      "festa": "inverno"
+      "festa": "inverno",
+      "arte_pendente": true
     },
     "urso_biscoito": {
       "nome": "Urso-Biscoito",
@@ -5524,7 +5525,8 @@
       "anim": "anda",
       "descricao": "Saiu do forno e decidiu passear. Guarda a primeira mordida como lembrança.",
       "na_natureza": false,
-      "festa": "inverno"
+      "festa": "inverno",
+      "arte_pendente": true
     },
     "renacristal": {
       "nome": "Renacristal",
@@ -5547,7 +5549,8 @@
       "anim": "anda",
       "descricao": "Os chifres de gelo tocam uma nota diferente a cada floco que cai neles.",
       "na_natureza": false,
-      "festa": "inverno"
+      "festa": "inverno",
+      "arte_pendente": true
     }
   },
   "golpes": {

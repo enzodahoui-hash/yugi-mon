@@ -409,7 +409,7 @@ func interagir(c: Vector2i) -> void:
 			if not await _boas_vindas():
 				var falas := ["Cada estrela acesa é um dia que você passou com a gente. Quero ver a do topo brilhar!",
 					"Os montes de neve mudam de lugar toda noite. Cave antes que derretam!",
-					"A Renacristal só desce das nuvens nesta época. Procure na grama alta.",
+					"Com esta neve, as criaturas do gelo descem para todos os reinos. Procure na grama alta.",
 					"Suas Fichas só valem até o dia 6. O que sobrar eu troco por Aço Negro, combinado?"]
 				await m._dialogo(["{sorrindo}Nívea: \"%s\"" % falas[m.rng.randi_range(0, falas.size() - 1)]])
 			abrir("loja")

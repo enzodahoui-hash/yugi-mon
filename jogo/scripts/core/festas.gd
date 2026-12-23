@@ -429,7 +429,7 @@ static func cavar(j: Jogador, mapa_id: String, c: Vector2i, rng: RandomNumberGen
 # ================================================================ criaturas da festa
 
 static func eh_da_festa(especie_id: String) -> bool:
-	return String(Dados.especies.get(especie_id, {}).get("festa", "")) != ""
+	return Dados.especies.get(especie_id, {}).has("festa") or info().get("criaturas", {}).get("especies", []).any(func(p): return String(p[0]) == especie_id)
 
 
 static func sortear_criatura(rng: RandomNumberGenerator) -> String:
