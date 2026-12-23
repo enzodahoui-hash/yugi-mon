@@ -106,8 +106,8 @@ EVENTOS = [
           "a small round purple bat with a lit candle flame on its head, wax drips like a little hat, warm-yellow belly, wings open", "bat"),
          ("gatombra", "Gatombra", ["pantano"], "Épica", "Gato feito de sombra: só os olhos nunca somem.",
           "a tall slim elegant black cat made of soft layered shadow shapes, violet glowing eyes, a tail ending in a golden crescent moon, thin violet rune markings on the legs", "black cat")]),
-    ("Festa do Inverno Estrelado", "15 de dezembro a 6 de janeiro, no ar agora", "#2f6fb0", "#fff", "Já está no jogo. Estas duas criaturas também foram desenhadas "
-     "por código e podem ganhar uma arte melhor.", [
+    ("Festa do Inverno Estrelado", "15 de dezembro a 6 de janeiro, no ar agora", "#2f6fb0", "#fff", "A festa está no jogo, mas estas duas criaturas e o Pinguisino saíram "
+     "até você aprovar uma arte para elas.", [
          ("urso_biscoito", "Urso-Biscoito", ["neutro", "neve"], "Rara", "Saiu do forno e decidiu passear.",
           "a chubby bear cub made of baked gingerbread cookie, warm brown body with white icing lines on the paws and ears, three colorful candy buttons on the belly, a small bite missing from one ear, sweet smile", "bear cub"),
          ("renacristal", "Renacristal", ["neve", "vento"], "Épica", "Os chifres de gelo tocam uma nota a cada floco. Dá para montar.",

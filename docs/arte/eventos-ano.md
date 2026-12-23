@@ -294,7 +294,7 @@ Art style (follow strictly): original 2D creature for a fantasy creature-collect
 
 ## Festa do Inverno Estrelado
 
-15 de dezembro a 6 de janeiro, no ar agora. Já está no jogo. Estas duas criaturas também foram desenhadas por código e podem ganhar uma arte melhor.
+15 de dezembro a 6 de janeiro, no ar agora. A festa está no jogo, mas estas duas criaturas e o Pinguisino saíram até você aprovar uma arte para elas.
 
 ### Urso-Biscoito (Neutro e Neve, rara)
 
