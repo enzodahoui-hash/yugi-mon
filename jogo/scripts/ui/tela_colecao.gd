@@ -406,7 +406,7 @@ func _montar_mochila() -> void:
 	for cat in ["cura", "selos", "frutas", "incensos", "cartas", "materiais"]:
 		if not por_cat.has(cat):
 			continue
-		_mochila.add_child(Tema.label(Colecao.NOME_CATEGORIA[cat], 17, Tema.OURO, true))
+		_mochila.add_child(Tema.label(Colecao.NOME_CATEGORIA[cat] + ("  (★ = padrão)" if cat == "selos" else ""), 17, Tema.OURO, true))
 		for id in por_cat[cat]:
 			_mochila.add_child(_linha_item(id))
 	var frags := 0
@@ -434,7 +434,10 @@ func _linha_item(id: String) -> Control:
 	if id.begins_with("selo_"):
 		var s := id.substr(5)
 		var b2 := Button.new()
-		b2.text = "Padrão" if jogador.selo_padrao == s else "Usar como padrão"
+		b2.text = "★" if jogador.selo_padrao == s else "☆"  # a frase inteira espremia o nome do selo
+		b2.tooltip_text = "Este é o selo padrão" if jogador.selo_padrao == s else "Usar como selo padrão"
+		b2.custom_minimum_size = Vector2(44, 0)
+		b2.add_theme_color_override("font_disabled_color", Tema.OURO)
 		b2.disabled = jogador.selo_padrao == s
 		b2.add_theme_font_size_override("font_size", 13)
 		b2.pressed.connect(func(): jogador.selo_padrao = s; _msg.text = "Selo padrão: %s." % _nome_item(id); atualizar())

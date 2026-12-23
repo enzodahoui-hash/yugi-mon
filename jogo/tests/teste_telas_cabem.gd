@@ -1,0 +1,112 @@
+extends SceneTree
+## Toda tela do mundo cabe em 1280x720 mesmo com o save cheio (pedido do dono, 23/12: a Mochila dele, com 12 cartas, saía da tela).
+## O save do teste exagera de propósito: todos os itens, deck no limite, dinheiro de sete dígitos e centenas de criaturas.
+
+const FOLGA := 3.0
+var falhas := 0
+
+
+func _checar(ok: bool, nome: String) -> void:
+	if not ok:
+		falhas += 1
+		print("FALHOU: ", nome)
+
+
+func _initialize() -> void:
+	Jogador.caminho_save = "user://teste_save_telas.json"
+	Dados.garantir()
+	seed(5)
+	var m = load("res://scenes/mundo.tscn").instantiate()
+	m.jogador = _cheio()
+	m.entrada_real = false
+	m._vaga_apresentada = true
+	root.add_child(m)
+	m._ate_conquistas = 99999
+	for i in 6:
+		await process_frame
+	m.jogador.mundo["intro_feita"] = true
+	for nome in ["mochila", "deck", "time", "estabulo", "diario", "bestiario", "espiritos", "arvore", "ficha", "rotina", "oficina", "oficios",
+			"trajes", "colecao", "selos_vigilia", "ovos", "creche", "evolucao", "rastreio", "opcoes", "cidade", "aprendizes", "viagem", "loja"]:
+		m.bloqueado = false
+		m.call("abrir_" + nome)
+		await _conferir(m, nome)
+	for par in [["casa: loja", m.casa_ui.abrir_loja], ["casa: ampliar", m.casa_ui.abrir_ampliar],
+			["montarias", m.montarias_ui.abrir_loja], ["ginasios", m.ginasios_ui.abrir_painel]]:
+		m.bloqueado = false
+		par[1].call()
+		await _conferir(m, par[0])
+	# a Mochila com o maior deck possível e com o menor
+	for n in [3, 12, 28]:
+		m.jogador.deck.clear()
+		for i in n:
+			m.jogador.deck.append(Dados.cartas.keys()[i % Dados.cartas.size()])
+		m.bloqueado = false
+		m.abrir_mochila()
+		await _conferir(m, "mochila com %d cartas" % n)
+	for it in Dados.itens:
+		_checar(ResourceLoader.exists("res://arte/itens/%s.png" % it) or String(it).begins_with("pergaminho_"), "item sem ícone: %s" % it)
+	for el in Dados.reinos.reinos:
+		_checar(ResourceLoader.exists("res://arte/itens/pedra_%s.png" % el), "pedra sem ícone: %s" % el)
+	print("TELAS CABEM OK" if falhas == 0 else "TELAS: %d problema(s)" % falhas)
+	m.queue_free()
+	await process_frame
+	quit(1 if falhas > 0 else 0)
+
+
+func _cheio() -> Jogador:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	var j := Jogador.novo("Aprendiz das Estrelas", "fogo", rng)
+	j.nivel = 50
+	j.mundo["intro_feita"] = true
+	j.mundo["rastreio_entregue"] = true
+	j.inventario.aco_negro = 1234567
+	j.inventario.essencia_arcana = 98765
+	for it in Dados.itens:
+		if it != "aco_negro":
+			j.inventario.itens[it] = 9999
+	for el in Dados.reinos.reinos:
+		j.inventario.itens["pedra_" + String(el)] = 9999
+	var ids: Array = Dados.especies.keys()
+	for i in 240:
+		var c := Mistico.criar(ids[i % ids.size()], 5 + i % 46, rng)
+		j.estabulo.append(c)
+		j.registrar_captura(c.especie_id) if j.has_method("registrar_captura") else null
+	j.deck.clear()
+	for i in j.deck_max():
+		j.deck.append(Dados.cartas.keys()[i % Dados.cartas.size()])
+	return j
+
+
+func _conferir(m: Control, nome: String) -> void:
+	for i in 5:
+		await process_frame
+	if m.camada_modal.get_child_count() == 0:
+		_checar(false, "%s não abriu" % nome)
+		return
+	var tela: Control = m.camada_modal.get_child(-1)
+	var ruins: Array[String] = []
+	for c in tela.find_children("*", "Control", true, false):
+		if not (c is Label or c is BaseButton or c is PanelContainer or c is Panel) or not c.is_visible_in_tree():
+			continue
+		var r: Rect2 = c.get_global_rect()
+		var pai: Node = c.get_parent()
+		var visivel := true
+		while pai is Control and pai != tela:  # o corte da camada inteira não conta: é justamente o que se procura
+			if pai.clip_contents or pai is ScrollContainer:
+				r = r.intersection(pai.get_global_rect())
+				if r.size.x <= 0.0 or r.size.y <= 0.0:
+					visivel = false
+					break
+			pai = pai.get_parent()
+		if visivel and r.has_area() and (r.position.x < -FOLGA or r.position.y < -FOLGA or r.end.x > 1280.0 + FOLGA or r.end.y > 720.0 + FOLGA):
+			ruins.append("%s %s %s" % [c.get_class(), Rect2i(r), String(c.get("text")).left(30) if c.get("text") != null else ""])
+	_checar(ruins.is_empty(), "%s passa da tela: %s" % [nome, "; ".join(ruins.slice(0, 4))])
+	if DisplayServer.get_name() != "headless" and (nome.begins_with("mochila com") or OS.has_environment("TODAS")):
+		await create_timer(0.35).timeout
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("res://prints/cabe_%s.png" % nome.replace(": ", "_").replace(" ", "_"))
+	while m.camada_modal.get_child_count() > 0:
+		m._fechar_modal(m.camada_modal.get_child(-1))
+		await process_frame
+		await process_frame

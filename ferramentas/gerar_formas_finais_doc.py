@@ -1,4 +1,4 @@
-"""Página e documento com a prévia e os pedidos de arte pintada das 5 formas finais.
+"""Página e documento com os prompts para refazer as 5 formas finais que nasceram por código.
 
 Gera docs/arte/formas-finais-flow.html (página com as imagens dentro) e docs/arte/faltam-5-criaturas.md.
 Uso: python3 ferramentas/gerar_formas_finais_doc.py
@@ -15,57 +15,68 @@ ARTE = os.path.join(RAIZ, "jogo", "arte", "criaturas")
 DOCS = os.path.join(RAIZ, "docs", "arte")
 
 ESTILO = (
-    "Two images are ATTACHED. Image 1 is the previous stage of this creature: keep its face, colors and markings. "
-    "Image 2 is a rough sketch of the final stage: keep its pose, silhouette and new body parts, but redraw everything "
-    "as one clean finished illustration, with natural joins between the parts and no repeated or pasted pieces.\n\n"
-    "Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, clean cel shading (flat "
-    "colors, 1 base + at most 2 shadow tones + 1 highlight per area), thick uniform dark outline (dark brown or dark navy, "
-    "never pure black), limited palette of 12-16 colors, big simple readable shapes, big expressive eyes with one white "
-    "highlight, clear silhouette that still reads at 128x128 pixels. Elemental effects attached to the body, no loose "
-    "particles. Square 1:1 image, full body inside the frame, centered, filling about 85% of the image, 3/4 view turned to "
-    "the LEFT, all feet visible. Plain flat pure WHITE background, no ground, no shadow, no scenery, no text, no frame, no "
-    "signature. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL, not resembling any "
-    "existing game or show.")
+    "The ATTACHED image is the previous stage of this creature. Use it as the reference for the drawing style, the species, "
+    "the face and the base colors, so both look like the same family drawn by the same artist. Do NOT copy its pose and do "
+    "NOT simply enlarge it: this is the FINAL form, older, bigger, with a new silhouette.\n\n"
+    "Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork "
+    "quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown "
+    "or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with "
+    "believable weight, big expressive eyes with one white highlight. Rich detail in 2 or 3 focal areas only and calm surfaces "
+    "elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no "
+    "pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.\n\n"
+    "Framing: square 1:1 image, one single creature, full body inside the frame with a small margin on every side (horns, "
+    "tails and fins complete), centered, filling about 85% of the image, 3/4 view turned to the LEFT. Plain flat pure WHITE "
+    "background, no ground, no cast shadow, no scenery, no loose particles, no text, no frame, no signature. Forbidden: "
+    "photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL, not resembling any existing game or show.")
 
-# id, nome, id anterior, nome anterior, elementos, cor do painel, o que mudou, pedido, opção do comando
+# id, nome, id anterior, nome anterior, elementos, cor do painel, a ideia em português, pedido
 FORMAS = [
     ("trovascao", "Trovascão", "faiscao", "Faiscão", "Elétrico e Pedra", "#e3b01c",
-     "Juba tripla de tempestade, duas caudas de para-raios, armadura de pedra viva com cristais e a cicatriz de guardião.",
-     "Creature design: Trovascão, an ELECTRIC and STONE creature, final stage of 3, inspired by the bush dog. A powerful "
-     "adult beast on four strong legs: dark russet fur, tan muzzle and paws, small round ears with blue insides, bright blue "
-     "eyes, a scar crossing one eyebrow. A huge storm mane in three layers of spikes with yellow and electric-blue tips. Two "
-     "long thick tails, each ending in a big jagged yellow and blue bolt shape. Slate-grey rock armor over the shoulder, back "
-     "and hip with yellow crystals growing out of it, and a small rock plate with one blue crystal on the forehead. Calm "
-     "guardian pose.", "--buracos-abaixo=0.6"),
+     "O cão-montanha que segura a tempestade: a juba virou nuvem carregada e a pedra nasce do próprio corpo, como serra.",
+     "Creature design: Trovascão, an ELECTRIC and STONE creature, final stage of 3, inspired by the Brazilian bush dog. A "
+     "massive, low and heavy guardian dog, broad chest, thick neck, short strong legs planted wide apart, big paws with stone "
+     "claws. Dark russet fur, tan muzzle and paws, small round ears, bright blue eyes, an old scar crossing one eyebrow. Its "
+     "mane is a rolling storm cloud of charcoal and russet fur, swept backwards, with jagged yellow and electric-blue streaks "
+     "running through the locks. Slate rock grows out of its shoulders and spine like a small mountain ridge, embedded in the "
+     "fur, with yellow quartz veins that look like lightning frozen in stone. One single thick tail, ending in a forked "
+     "lightning-rod shape of yellow quartz. Pose: standing on guard, head low and forward, calm and unshakable."),
     ("voltaguacu", "Voltaguaçu", "poraquel", "Poraquel", "Elétrico e Água", "#1686d9",
-     "Nadadeiras abertas em leque como asas, crista de elmo, chifres de raio e couraça dourada no peito.",
-     "Creature design: Voltaguaçu, an ELECTRIC and WATER creature, final stage of 3, inspired by the electric eel. A "
-     "majestic river serpent rising in an S shape on its coiled tail: deep blue body, cream belly, stern eyes. A tall crest "
-     "like a helmet with three layers of cyan and yellow blades, two yellow zigzag horns on the forehead, two big fans of "
-     "blue fins with yellow tips opened to the sides like wings, a golden chest armor of three V-shaped plates with one cyan "
-     "crystal, a cyan ribbed fin running down the back. Proud commanding pose.", "--buracos-abaixo=0.6"),
+     "O senhor do rio: um poraquê gigante, com uma nadadeira contínua que acende como a correnteza à noite.",
+     "Creature design: Voltaguaçu, an ELECTRIC and WATER creature, final stage of 3, inspired by the Amazonian electric eel. A "
+     "colossal river serpent with a long, thick, muscular body making one wide loop and rising in an S, broad flat head with a "
+     "heavy jaw and stern eyes. Deep blue back, cream belly with wide plates. One continuous ribbon fin runs from the forehead "
+     "to the tip of the tail, tall like a sail behind the head, cyan with yellow edges and clear ribs. Along each side of the "
+     "body, a row of round electric organs in golden yellow, from big near the neck to small at the tail, joined by a thin "
+     "zigzag line. Two pairs of short strong side fins with yellow tips, held half open. Two long whiskers curling like water. "
+     "A natural golden bone ridge on the brow, shaped like a simple crown. Pose: body coiled, head raised and looking down, "
+     "majestic and dangerous."),
     ("saguitrao", "Saguitrão", "saguim", "Saguim", "Elétrico e Floresta", "#3f9d54",
-     "Orelhas enormes, crista de raios, três caudas listradas, colar e braceletes de folhas.",
-     "Creature design: Saguitrão, an ELECTRIC and FOREST creature, final stage of 2, inspired by the marmoset. A bigger, "
-     "longer-legged marmoset on four legs: grey fur, lighter face mask, big bright eyes, small yellow bolt marks on the "
-     "cheeks. Very large ears with fluffy white tufts and a yellow zigzag tip on each one, a crest of three zigzag spikes "
-     "(one yellow in the middle, two blue) on the head. Three long fluffy tails ringed in grey, navy and blue, opened like a "
-     "fan. A collar of green leaves with one yellow crystal, and small leaf bracelets on the legs. Playful, quick pose.",
-     "--buracos-abaixo=0.6"),
+     "O sagui adulto e acrobata: corpo comprido, uma cauda enorme em espiral de mola e folhas vivas no pelo.",
+     "Creature design: Saguitrão, an ELECTRIC and FOREST creature, final stage of 2, inspired by the Brazilian marmoset. An "
+     "agile adult monkey with long arms, long legs and clever hands, much taller and leaner than the previous stage. Grey fur "
+     "with a lighter face mask, huge bright eyes, a mischievous half smile, small yellow bolt marks on the cheeks. Big white "
+     "fan-shaped ear tufts with zigzag yellow tips, a swept-back crest of navy and blue fur. ONE enormous tail, thicker than "
+     "its body, ringed in grey, navy and electric blue, coiled in a spiral like a charged spring behind it. A mantle of living "
+     "green leaves grows from its shoulders and forearms like feathers, with one small yellow flower bud on the chest. Pose: "
+     "crouched on feet and one hand, the other hand raised with open fingers, body twisted, ready to leap."),
     ("capriforte", "Capriforte", "caprocha", "Caprocha", "Pedra e Vento", "#8a6a4e",
-     "Chifres de granito gigantes, placas de rocha no corpo, cristais de vento nas costas e barba de pedra.",
-     "Creature design: Capriforte, a STONE and WIND creature, final stage of 3, inspired by the mountain goat. A massive "
-     "goat on four strong legs: shaggy cream-white coat, amber eyes, stern look, grey split hooves. Gigantic spiral horns "
-     "made of segmented granite, bigger than the head. Granite plates over the shoulders, back and hip, three tall teal wind "
-     "crystals growing along the spine, one small teal crystal on the forehead, a long pointed beard made of rock. Immovable "
-     "mountain-guardian pose.", ""),
+     "A cabra que virou montanha: chifres de granito esculpidos pelo vento e a pelagem soprada para um lado só.",
+     "Creature design: Capriforte, a STONE and WIND creature, final stage of 3, inspired by the mountain goat. A towering, "
+     "powerful ibex with a deep chest, arched neck and strong legs on split stone hooves. Two gigantic horns of layered "
+     "granite sweep up and back in a wide open curve, carved by the wind with spiral grooves and one natural hole through each "
+     "horn. Long shaggy cream-white coat blown to one side as if a gale never stops, ending in curled wind-shaped tips with "
+     "pale teal shadows. Granite plates cover the brow, shoulders and knees like worn cliff rock, with a few small teal "
+     "crystals in the cracks. A long braided beard of fur ending in a grey stone. Amber eyes, wise and stern. Pose: front "
+     "hooves up on one small rock that is part of the creature's own stone, chest out, head high, looking over a valley."),
     ("glacivulpe", "Glacivulpe", "nevulpe", "Nevulpe", "Neve", "#5d8fc4",
-     "Coroa e ombreira de gelo, espinhos no lombo, três caudas de neve e uma joia violeta na testa.",
-     "Creature design: Glacivulpe, a SNOW creature, final stage of 3, inspired by the arctic fox. A tall elegant fox on four "
-     "long slender legs: pure white fur with pale blue shadows, steel-blue lower legs, dark calm eyes, a swirling collar of "
-     "snow around the neck. A crown of tall ice crystals behind the ears, a small violet gem on the forehead, an ice shoulder "
-     "guard with hanging crystals, short ice spikes along the back, three huge flowing white tails with feathery ice-blue "
-     "tips opened like a fan. Serene noble pose.", ""),
+     "A raposa duelista do inverno: uma cauda única em meia-lua de geleira e um manto de neve jogado no ombro.",
+     "Creature design: Glacivulpe, a SNOW creature, final stage of 3, inspired by the arctic fox. A tall, slender, noble fox "
+     "with long legs and a proud neck, like a winter duelist. White fur with pale blue shadows, steel-blue lower legs like "
+     "boots, narrow calm eyes in deep violet, thin blue frost markings on the face. A heavy asymmetrical mantle of snow-white "
+     "fur is thrown over one shoulder and falls in thick pointed locks, held by one curved clasp of clear ice. ONE huge tail "
+     "that rises behind the body in a crescent-moon shape: soft fur at the base turning into layered glacier ice at the outer "
+     "edge, with clean facets in three blues. Ears long and pointed with ice tips. No crown, no gems. Pose: one front paw "
+     "lifted, chin up, head slightly turned, serene and unbeaten."),
 ]
 
 
@@ -79,23 +90,17 @@ def imagem(nome, lado):
 def pagina():
     e = html.escape
     fotos = {x: imagem(x, 512) for f in FORMAS for x in (f[0], f[2])}
-    vitrine = "".join(
-        f'<a href="#{i}" style="background:{c}"><img src="{fotos[i]}" alt="{e(n)}"><b>{e(n)}</b><span>{e(el)}</span></a>'
-        for i, n, _a, _an, el, c, *_ in FORMAS)
     cartoes = ""
-    for i, n, a, an, el, c, mudou, pedido, op in FORMAS:
-        arq = i + "_pintado.png"
-        cmd = f"misticos sprite {arq} {i} {op}".strip()
+    for i, n, a, an, el, c, mudou, pedido in FORMAS:
         cartoes += f'''<article id="{i}"><div class="par" style="background:{c}">
-<figure><img src="{fotos[a]}" alt="{e(an)}"><figcaption>Imagem 1: {e(an)}<code>{a}.png</code></figcaption></figure>
-<figure><img src="{fotos[i]}" alt="{e(n)}"><figcaption>Imagem 2: {e(n)} hoje no jogo<code>{i}.png</code></figcaption></figure></div>
+<figure><img src="{fotos[a]}" alt="{e(an)}"><figcaption>Anexe esta: {e(an)}</figcaption><code>{a}.png</code></figure>
+<figure><img class="hoje" src="{fotos[i]}" alt="{e(n)}"><figcaption>Hoje no jogo: vai sair</figcaption></figure></div>
 <div class="txt"><h2>{e(n)}</h2><p>{e(mudou)}</p>
-<div class="rot"><span>Pedido para o Flow</span><button data-alvo="p-{i}">Copiar pedido</button></div><pre id="p-{i}">{e(pedido + chr(10) * 2 + ESTILO)}</pre>
-<div class="rot"><span>Salve como <code>{arq}</code> e rode</span><button data-alvo="c-{i}">Copiar comando</button></div><pre id="c-{i}">{e(cmd)}</pre></div></article>'''
+<div class="rot"><span>Prompt</span><button data-alvo="p-{i}">Copiar prompt</button></div><pre id="p-{i}">{e(pedido + chr(10) * 2 + ESTILO)}</pre></div></article>'''
     return f'''<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Formas finais: prévia e pedidos</title>
-<meta name="claude:search" content="Prévia de cinco criaturas originais em forma final para um RPG de fantasia e os pedidos de arte prontos para copiar no Google Flow. Cada criatura mostra a forma anterior, o desenho atual, o texto do pedido e o comando que põe a imagem no jogo. Painéis coloridos por elemento sobre violeta escuro.">
+<title>Formas finais: prompts novos</title>
+<meta name="claude:search" content="Cinco prompts novos, prontos para copiar no Google Flow ou no ChatGPT, para refazer as formas finais de cinco criaturas originais de um RPG de fantasia. Cada uma traz a imagem da forma anterior para anexar, o desenho atual que vai sair e o texto do pedido. Painéis coloridos por elemento sobre violeta escuro.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{{color-scheme:light dark;--bg:light-dark(#fff8ea,#17112e);--ink:light-dark(#22183a,#f1ebff);--mut:light-dark(#5a4f70,#bdb2da);--pre:light-dark(#f3e8cf,#0f0a22);--lin:light-dark(#dccba4,#40336f)}}
@@ -107,40 +112,33 @@ body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans
 h1,h2{{font-family:"Baloo 2",system-ui,sans-serif;line-height:1.05;margin:0}}
 h1{{font-size:clamp(34px,6vw,52px);color:#ffd66b}}
 .topo p{{max-width:66ch;margin:12px 0 0;color:#d9d0f3}}
-.vit{{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}}
-.vit a{{color:#fff;text-decoration:none;text-align:center;padding:14px 8px 16px;display:flex;flex-direction:column;align-items:center;text-shadow:0 1px 3px #0009}}
-.vit img{{width:min(100%,250px);height:auto;transition:transform .2s}}.vit a:hover img{{transform:translateY(-6px)}}
-.vit b{{font:700 23px "Baloo 2",system-ui,sans-serif}}.vit span{{font-size:15px}}
 main{{padding:30px 16px 56px}}
 ol{{margin:0 0 30px;padding-left:22px;max-width:70ch}}li{{margin:5px 0}}
 article{{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px;padding:28px 0;border-top:2px solid var(--lin);align-items:start}}
 .par{{display:grid;grid-template-columns:1fr 1fr;border-radius:14px;padding:16px 10px;color:#fff}}
 figure{{margin:0;text-align:center}}figure img{{width:100%;height:auto}}
-figcaption{{font-size:14px;font-weight:700;text-shadow:0 1px 3px #000a}}figcaption code{{display:block;font-weight:400}}
+figcaption{{font-size:14px;font-weight:700;text-shadow:0 1px 3px #000a}}.hoje{{opacity:.55}}figure code{{font-size:14px}}
 h2{{font-size:32px}}.txt p{{margin:8px 0 6px;max-width:68ch}}
 .rot{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:12px 0 6px;color:var(--mut);font-size:15px}}
 pre{{margin:0;background:var(--pre);border-radius:10px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Consolas,monospace}}
 button{{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#4a2f9c;color:#fff;font:700 15px "Nunito Sans",sans-serif;cursor:pointer}}
 button:hover{{background:#5d3fbd}}button:focus-visible,a:focus-visible{{outline:3px solid #ffd66b;outline-offset:2px}}code{{overflow-wrap:anywhere}}
 @media(max-width:860px){{article{{grid-template-columns:minmax(0,1fr);gap:16px}}}}
-@media(max-width:620px){{.vit{{grid-template-columns:repeat(6,minmax(0,1fr))}}.vit a{{grid-column:span 2}}.vit a:nth-child(-n+2){{grid-column:span 3}}.vit b{{font-size:19px}}}}
-@media(prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}}.vit img{{transition:none}}}}
+@media(prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}}}}
 </style></head><body>
-<header class="topo"><div><h1>As cinco formas finais</h1><p>Elas apareciam em sombra com um “?” porque não tinham desenho. Já têm: é assim que estão no jogo agora, montadas a partir da arte da forma anterior. Se quiser uma versão pintada, os pedidos estão prontos embaixo.</p></div></header>
-<section class="vit">{vitrine}</section>
-<main><ol><li>No Flow, anexe as duas imagens do cartão. Elas estão no seu PC, em <code>jogo\\arte\\criaturas</code>.</li><li>Cole o pedido e gere em formato quadrado, com fundo branco.</li><li>Me mande a imagem aqui, ou salve na pasta do projeto, rode o comando e depois <code>misticos importar</code>.</li></ol>
+<header class="topo"><div><h1>As cinco formas finais, refeitas</h1><p>As que estão no jogo hoje foram montadas por código com pedaços da forma anterior, e dá para ver a colagem. Estes prompts são novos: cada criatura ganhou uma ideia própria e outra silhueta.</p></div></header>
+<main><ol><li>Anexe no Flow ou no ChatGPT a imagem da forma anterior. Ela está na conversa e no seu PC, em <code>jogo\\arte\\criaturas</code>. Não anexe o desenho de hoje.</li><li>Copie o prompt e gere em formato quadrado, com fundo branco. Vale gerar três ou quatro e ficar com a melhor.</li><li>Mande a escolhida na conversa. Eu recorto, mostro como fica no jogo e só troco depois do seu ok.</li></ol>
 {cartoes}</main>
 <script>{{for(const b of document.querySelectorAll('button[data-alvo]'))b.addEventListener('click',async()=>{{const p=document.getElementById(b.dataset.alvo),t=b.textContent;try{{await navigator.clipboard.writeText(p.textContent);b.textContent='Copiado!'}}catch{{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selecionado: Ctrl+C'}}setTimeout(()=>b.textContent=t,1600)}})}}</script>
 </body></html>'''
 
 
 def documento():
-    s = ("# Formas finais: pedidos de arte pintada\n\nDesde 22/12 as 5 já têm desenho no jogo (antes apareciam em sombra com um \"?\"), montado por\n"
-         "`ferramentas/gerar_formas_finais.py` a partir da arte da forma anterior. Estes pedidos servem para trocar por uma arte\n"
-         "pintada. Anexe as duas imagens indicadas (`jogo/arte/criaturas/`), gere quadrado com fundo BRANCO e mande aqui.\n"
-         "A página com a prévia é `docs/arte/formas-finais-flow.html`.\n")
-    for i, n, a, an, el, _c, _m, pedido, op in FORMAS:
-        s += f"\n## {n} ({el})\n\nAnexar: `{a}.png` ({an}) e `{i}.png`. Comando: `{f'misticos sprite {i}_pintado.png {i} {op}'.strip()}`\n\n```\n{pedido}\n\n{ESTILO}\n```\n"
+    s = ("# Formas finais: prompts para refazer as 5\n\nPedido do dono em 23/12: as cinco foram montadas por `ferramentas/gerar_formas_finais.py` com pedaços da\n"
+         "forma anterior e vão ser trocadas. Anexe só a forma anterior (`jogo/arte/criaturas/`), gere quadrado com fundo BRANCO e\n"
+         "mande na conversa; a arte só entra depois do ok dele. Página: `docs/arte/formas-finais-flow.html`.\n")
+    for i, n, a, an, el, _c, ideia, pedido in FORMAS:
+        s += f"\n## {n} ({el})\n\n{ideia}\n\nAnexar: `{a}.png` ({an}). Para converter: `misticos sprite <arquivo> {i}`\n\n```\n{pedido}\n\n{ESTILO}\n```\n"
     return s
 
 

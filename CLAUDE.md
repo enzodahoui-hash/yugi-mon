@@ -94,6 +94,7 @@ Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), 
 - Salas: `gerar_interiores.py` põe os móveis com função e `mobiliar_salas.py` enche o resto com as peças do tema, sem fechar caminho. Móvel novo
   (quadro na parede do fundo: `na_parede`) precisa de uma frase em `data/curiosidades.json` (o `teste_salas` acusa) e de entrar em `TIPO` ou `TEMA`.
 - Mural da Oficina: nó novo sem sistema entra em `EM_BREVE` do `gerar_oficina.py`; hoje nenhum está lá, e o `teste_desbloqueios` acusa "em breve" nos dados. Item de tempo novo entra em `Colecao.INCENSOS` e em `totens.json` → `efeitos`.
+- Tela nova do mundo: cabe em 1280x720 com o save cheio (deck de 25 cartas, dinheiro de sete dígitos). Entre com ela no `teste_telas_cabem`, que abre todas e acusa o que passa da borda e item sem ícone.
 - Desenho: textura usada em `_draw` vem de `_textura()` ou de uma variável do nó; `load()` local vira quadrado branco.
 - Arte nova: o dono gera no Google Flow/ChatGPT com fundo verde `#00FF00` (cenário e personagens)
   ou branco (criaturas e itens); a ferramenta certa converte e salva no lugar certo; depois `misticos importar`.

@@ -4193,8 +4193,9 @@ func abrir_mochila() -> void:
 	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
 	raiz.add_child(fundo)
 	var p := PanelContainer.new()
-	p.position = Vector2(160, 60)
-	p.size = Vector2(960, 600)
+	# O tamanho é fixo e o conteúdo se ajusta a ele: com o deck cheio o painel crescia para fora da tela (23/12)
+	p.position = Vector2(60, 22)
+	p.size = Vector2(1160, 634)
 	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 18, Tema.OURO, 2, 22))
 	raiz.add_child(p)
 	var v := VBoxContainer.new()
@@ -4209,15 +4210,16 @@ func abrir_mochila() -> void:
 	topo.add_child(Tema.icone_item("aco_negro", 32))
 	topo.add_child(Tema.label(Rotina.milhar(jogador.inventario.aco_negro), 20, Color("#9fe3ff")))
 	topo.add_child(Tema.icone_item("po_arcano", 32))
-	topo.add_child(Tema.label("Essência %d" % jogador.inventario.essencia_arcana, 20, Color("#d6b8ff")))
+	topo.add_child(Tema.label("Essência %s" % Rotina.milhar(jogador.inventario.essencia_arcana), 20, Color("#d6b8ff")))
 	# itens em grade
 	var grade := GridContainer.new()
-	grade.columns = 4
+	grade.columns = 5
 	grade.add_theme_constant_override("h_separation", 10)
 	grade.add_theme_constant_override("v_separation", 10)
 	var rol := ScrollContainer.new()  # muitos itens: a grade rola em vez de sair da tela
 	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	rol.custom_minimum_size = Vector2(0, 300)
+	rol.custom_minimum_size = Vector2(0, 148)
+	rol.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	rol.add_child(grade)
 	v.add_child(rol)
 	var ids: Array = jogador.inventario.itens.keys()
@@ -4231,7 +4233,7 @@ func abrir_mochila() -> void:
 			continue
 		# cada item é um botão: clicar usa (cura, efeitos de tempo, bússola) ou explica para que serve
 		var slot := Button.new()
-		slot.custom_minimum_size = Vector2(218, 64)
+		slot.custom_minimum_size = Vector2(212, 64)
 		slot.add_theme_stylebox_override("normal", Tema.caixa(Tema.PAINEL_2, 12, Tema.BORDA, 1, 8))
 		slot.add_theme_stylebox_override("hover", Tema.caixa(Tema.PAINEL_2.lightened(0.12), 12, Tema.OURO, 2, 8))
 		slot.add_theme_stylebox_override("pressed", Tema.caixa(Tema.PAINEL_2.darkened(0.1), 12, Tema.OURO, 2, 8))
@@ -4250,7 +4252,7 @@ func abrir_mochila() -> void:
 		h.add_child(vv)
 		var nome_it := Tema.label(_nome_item(it), 14)  # nome comprido quebra em 2 linhas em vez de vazar
 		nome_it.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		nome_it.custom_minimum_size = Vector2(146, 0)
+		nome_it.custom_minimum_size = Vector2(140, 0)
 		nome_it.max_lines_visible = 2
 		nome_it.add_theme_constant_override("line_spacing", -4)
 		vv.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -4271,7 +4273,7 @@ func abrir_mochila() -> void:
 		bp.add_theme_font_size_override("font_size", 13)
 		bp.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		bp.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		bp.custom_minimum_size = Vector2(218, 64)
+		bp.custom_minimum_size = Vector2(212, 64)
 		bp.tooltip_text = "Comer: %s por %s." % [Cozinha.texto_efeito(pr.id, pr.q), Cozinha.texto_duracao(pr.id, pr.q)]
 		grade.add_child(bp)
 	if grade.get_child_count() == 0:
@@ -4282,13 +4284,6 @@ func abrir_mochila() -> void:
 		_msg_mochila_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(_msg_mochila_lbl)
 		_msg_mochila = ""
-	if n_frag > 0:
-		var bf := Tema.botao("◆ %s fragmentos de criaturas: ver na aba Evolução" % Rotina.milhar(n_frag), func():
-			_fechar_modal(raiz)
-			abrir_evolucao({"filtro": "todas"}))
-		bf.add_theme_font_size_override("font_size", 14)
-		bf.custom_minimum_size = Vector2(0, 32)
-		v.add_child(bf)
 	# deck
 	var linha_deck := HBoxContainer.new()
 	linha_deck.add_theme_constant_override("separation", 14)
@@ -4299,14 +4294,31 @@ func abrir_mochila() -> void:
 		abrir_deck())
 	montar.custom_minimum_size = Vector2(160, 34)
 	linha_deck.add_child(montar)
-	var cartas := HBoxContainer.new()
-	cartas.add_theme_constant_override("separation", 8)
+	if n_frag > 0:
+		var meio := Control.new()
+		meio.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		linha_deck.add_child(meio)
+		var bf := Tema.botao("◆ %s fragmentos: ver na Evolução" % Rotina.milhar(n_frag), func():
+			_fechar_modal(raiz)
+			abrir_evolucao({"filtro": "todas"}))
+		bf.add_theme_font_size_override("font_size", 14)
+		bf.custom_minimum_size = Vector2(0, 34)
+		linha_deck.add_child(bf)
+	var cartas := GridContainer.new()
+	cartas.add_theme_constant_override("h_separation", 8)
+	cartas.add_theme_constant_override("v_separation", 8)
 	v.add_child(cartas)
+	# as cartas encolhem para o deck inteiro caber: uma fileira até 16 cartas, duas daí em diante (o maior deck tem 25)
+	var filas := 1 if jogador.deck.size() <= 16 else 2
+	var por_fila := maxi(1, ceili(jogador.deck.size() / float(filas)))
+	cartas.columns = por_fila
+	var larg_c := minf(100.0 if filas == 1 else 70.0, floorf((1110.0 - 8.0 * (por_fila - 1)) / por_fila))
+	var tam_c := Vector2(larg_c, roundf(larg_c * 1.5))
 	for cid in jogador.deck:
 		var sup := Control.new()
-		sup.custom_minimum_size = Vector2(100, 150)
+		sup.custom_minimum_size = tam_c
 		var cv := CartaVisual.new()
-		cv.size = Vector2(100, 150)
+		cv.size = tam_c
 		cv.carta_id = cid
 		cv.tooltip_text = "%s (%d de mana)\n%s" % [Dados.cartas[cid].nome, Dados.cartas[cid].custo, Dados.cartas[cid].texto]
 		sup.add_child(cv)

@@ -242,6 +242,9 @@ Escolhas feitas sozinho durante a maratona (docs/briefings/MARATONA.md). Cada um
 - **Pacote do navegador (22/12):** `misticos web` (`ferramentas/exportar_web.py`) comprime a pintura só nessa versão: de 95,8 para 68,6 MB. O limite do GitHub é 100 MB.
 - **Apresentação dos duelos (22/12):** toda batalha contra mago abre com a tela rachada na diagonal (`ui/apresentacao_duelo.gd`): você e o rival de corpo inteiro, título, fala e time; no fim o rival reage com rosto e frase (`data/falas_duelo.json`). Usa a arte de corpo inteiro e as expressões que estavam paradas. A tela de vitória mostra o prêmio de verdade de cada duelo.
 - **Retratos (22/12):** `ui/retratos.gd` acha a expressão mais parecida (os professores só faziam cara neutra), conserta a Profa. Maré e os soldados do Eclipse, que nunca mostravam retrato, e usa o boneco do mapa para quem não tem ilustração. Os 35 magos das Ligas têm boneco do próprio reino e o campeão fica no ginásio. Teste `teste_apresentacao`.
+- **Mochila inteira na tela (23/12, print do dono):** com 12 cartas no deck o painel passava da borda. Agora o tamanho é fixo e as cartas encolhem ou quebram em duas fileiras.
+  O `teste_telas_cabem` abre 29 telas com o save cheio. No embalo: ícone das 7 pedras de elemento e da Coleira Estelar, abas da Árvore Arcana e nomes dos selos na Coleção.
+- **Pendente do dono:** arte nova de Capriforte, Glacivulpe, Saguitrão, Trovascão e Voltaguaçu (prompts em `docs/arte/faltam-5-criaturas.md`).
 - **Desafio de verdade na Oficina (23/12, pedido do dono: "em pouco tempo consegui 30000 de Aço Negro"):** 28 nós pedem **provas** além do preço
   (raids, torres, duelos, insígnias, capturas...; `PROVAS` em `gerar_oficina.py`, contadas por `Conquistas.valor`, então o save antigo aproveita o que já fez);
   a casa pede as mesmas no construtor. Nós azuis, vermelhos e amarelos subiram até o dobro (Picareta Lendária: 1,8 milhão de Aço, 9.000 de Mística e 4 provas).

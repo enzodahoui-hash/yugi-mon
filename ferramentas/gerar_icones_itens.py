@@ -50,7 +50,71 @@ def pergaminho():
     ampliar(img, "pergaminho")
 
 
+def pedras_de_elemento():
+    """Pedra de Fogo, de Água...: o cristal da Pedra Elemental (arte do dono) na cor de cada elemento."""
+    import json
+    with open(os.path.join(SAIDA, "..", "..", "data", "elementos.json"), encoding="utf-8") as f:
+        elementos = json.load(f)["elementos"]
+    base = Image.open(os.path.join(SAIDA, "pedra_elemento.png")).convert("RGBA")
+    for el in ("fogo", "agua", "floresta", "pedra", "vento", "neve", "pantano"):
+        h = elementos[el]["cor"].lstrip("#")
+        cor = [int(h[k:k + 2], 16) for k in (0, 2, 4)]
+        img = base.copy()
+        px = img.load()
+        for y in range(img.height):
+            for x in range(img.width):
+                r, g, b, a = px[x, y]
+                if not a:
+                    continue
+                luz = (r * 3 + g * 5 + b * 2) / 2550  # escuro -> cor funda; meio -> a cor; claro -> brilho
+                if luz < 0.62:
+                    k = 0.25 + 0.75 * luz / 0.62
+                    nova = [c * k for c in cor]
+                else:
+                    k = min(1.0, (luz - 0.62) / 0.38) * 0.8
+                    nova = [c + (255 - c) * k for c in cor]
+                px[x, y] = tuple(round(v) for v in nova) + (a,)
+        img.save(os.path.join(SAIDA, "pedra_%s.png" % el))
+
+
+def coleira():
+    """Coleira Estelar: couro azul com tachas e um pingente de estrela."""
+    import math
+    z = 4
+    img = Image.new("RGBA", (128 * z, 128 * z), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+
+    def anel(cx, cy, rx, ry, larg, cor):
+        d.ellipse([(cx - rx) * z, (cy - ry) * z, (cx + rx) * z, (cy + ry) * z], outline=cor, width=larg * z)
+
+    anel(64, 46, 54, 36, 20, CONTORNO)
+    anel(64, 46, 51, 33, 14, (58, 72, 168, 255))
+    anel(64, 45, 49, 31, 4, (112, 132, 232, 255))
+    for g in range(20, 161, 28):  # tachas douradas na frente
+        a = math.radians(g)
+        x, y = 64 + 44 * math.cos(a), 46 + 26 * math.sin(a)
+        d.ellipse([(x - 5) * z, (y - 5) * z, (x + 5) * z, (y + 5) * z], fill=CONTORNO)
+        d.ellipse([(x - 3.4) * z, (y - 3.4) * z, (x + 3.4) * z, (y + 3.4) * z], fill=(255, 214, 92, 255))
+    anel(64, 80, 8, 8, 5, CONTORNO)
+    anel(64, 80, 7, 7, 3, (255, 214, 92, 255))
+
+    def estrela(r, cor):
+        pts = []
+        for k in range(10):
+            a = -math.pi / 2 + k * math.pi / 5
+            q = r if k % 2 == 0 else r * 0.5
+            pts.append(((64 + q * math.cos(a)) * z, (100 + q * math.sin(a)) * z))
+        d.polygon(pts, fill=cor)
+
+    estrela(27, CONTORNO)
+    estrela(21, (236, 160, 40, 255))
+    estrela(16, (255, 226, 120, 255))
+    img.resize((128, 128), Image.LANCZOS).save(os.path.join(SAIDA, "coleira_estelar.png"))
+
+
 if __name__ == "__main__":
     cristal()
     pergaminho()
+    pedras_de_elemento()
+    coleira()
     print("ok: ícones em", os.path.normpath(SAIDA))

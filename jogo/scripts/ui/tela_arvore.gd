@@ -73,7 +73,8 @@ func _montar() -> void:
 			sel = ""
 			msg = ""
 			_montar(), ramo == r)
-		b.custom_minimum_size = Vector2(156, 40)
+		b.custom_minimum_size = Vector2(146, 40)
+		b.add_theme_font_size_override("font_size", 14)  # as 5 abas cabem antes do painel da direita
 		abas.add_child(b)
 	if ramo == "elemental":
 		_montar_elemental()
