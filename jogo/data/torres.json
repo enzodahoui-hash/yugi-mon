@@ -1,0 +1,243 @@
+{
+ "_comentario": "Gerado por ferramentas/posicionar_torres.py: não edite à mão. x, y = casa do meio da base (a torre ocupa x-1 a x+1).",
+ "torres": {
+  "reino_inicial": [
+   {
+    "id": "inicial_1",
+    "nome": "Cidade de Ozne",
+    "x": 56,
+    "y": 58
+   },
+   {
+    "id": "inicial_2",
+    "nome": "Rota do Norte",
+    "x": 48,
+    "y": 29
+   },
+   {
+    "id": "inicial_3",
+    "nome": "Floresta Sussurrante",
+    "x": 10,
+    "y": 45
+   },
+   {
+    "id": "inicial_4",
+    "nome": "Campo das Flores",
+    "x": 15,
+    "y": 60
+   },
+   {
+    "id": "inicial_5",
+    "nome": "Lago Espelhado",
+    "x": 78,
+    "y": 28
+   }
+  ],
+  "reino_fogo": [
+   {
+    "id": "fogo_1",
+    "nome": "Brasária",
+    "x": 10,
+    "y": 44
+   },
+   {
+    "id": "fogo_2",
+    "nome": "Encosta de Cinzas",
+    "x": 15,
+    "y": 19
+   },
+   {
+    "id": "fogo_3",
+    "nome": "Bosque Chamuscado",
+    "x": 52,
+    "y": 26
+   },
+   {
+    "id": "fogo_4",
+    "nome": "Campos de Brasa",
+    "x": 29,
+    "y": 51
+   },
+   {
+    "id": "fogo_5",
+    "nome": "Margem do Rio de Lava",
+    "x": 57,
+    "y": 46
+   }
+  ],
+  "reino_agua": [
+   {
+    "id": "agua_1",
+    "nome": "Maréolis",
+    "x": 14,
+    "y": 45
+   },
+   {
+    "id": "agua_2",
+    "nome": "Praia Oeste",
+    "x": 10,
+    "y": 26
+   },
+   {
+    "id": "agua_3",
+    "nome": "Recife Leste",
+    "x": 61,
+    "y": 5
+   },
+   {
+    "id": "agua_4",
+    "nome": "Margem dos Canais",
+    "x": 44,
+    "y": 48
+   }
+  ],
+  "reino_floresta": [
+   {
+    "id": "floresta_1",
+    "nome": "Silvânia",
+    "x": 21,
+    "y": 40
+   },
+   {
+    "id": "floresta_2",
+    "nome": "Bosque Antigo",
+    "x": 9,
+    "y": 26
+   },
+   {
+    "id": "floresta_3",
+    "nome": "Trilha dos Cogumelos",
+    "x": 58,
+    "y": 14
+   },
+   {
+    "id": "floresta_4",
+    "nome": "Clareira do Sul",
+    "x": 29,
+    "y": 47
+   },
+   {
+    "id": "floresta_5",
+    "nome": "Lago das Raízes",
+    "x": 41,
+    "y": 49
+   }
+  ],
+  "reino_pedra": [
+   {
+    "id": "pedra_1",
+    "nome": "Durmont",
+    "x": 14,
+    "y": 44
+   },
+   {
+    "id": "pedra_2",
+    "nome": "Encosta Rúnica",
+    "x": 5,
+    "y": 26
+   },
+   {
+    "id": "pedra_3",
+    "nome": "Desfiladeiro Leste",
+    "x": 60,
+    "y": 23
+   },
+   {
+    "id": "pedra_4",
+    "nome": "Planalto do Sul",
+    "x": 5,
+    "y": 50
+   },
+   {
+    "id": "pedra_5",
+    "nome": "Pedreira Funda",
+    "x": 49,
+    "y": 48
+   }
+  ],
+  "reino_vento": [
+   {
+    "id": "vento_1",
+    "nome": "Aerília",
+    "x": 50,
+    "y": 32
+   },
+   {
+    "id": "vento_2",
+    "nome": "Penhascos do Oeste",
+    "x": 9,
+    "y": 24
+   },
+   {
+    "id": "vento_3",
+    "nome": "Campos de Moinhos",
+    "x": 15,
+    "y": 48
+   },
+   {
+    "id": "vento_4",
+    "nome": "Margem do Lago do Céu",
+    "x": 65,
+    "y": 46
+   }
+  ],
+  "reino_neve": [
+   {
+    "id": "neve_1",
+    "nome": "Nevália",
+    "x": 54,
+    "y": 43
+   },
+   {
+    "id": "neve_2",
+    "nome": "Pinheiral Branco",
+    "x": 13,
+    "y": 23
+   },
+   {
+    "id": "neve_3",
+    "nome": "Planície Gelada",
+    "x": 14,
+    "y": 47
+   },
+   {
+    "id": "neve_4",
+    "nome": "Margem do Lago Congelado",
+    "x": 66,
+    "y": 47
+   }
+  ],
+  "reino_pantano": [
+   {
+    "id": "pantano_1",
+    "nome": "Brumávia",
+    "x": 31,
+    "y": 32
+   },
+   {
+    "id": "pantano_2",
+    "nome": "Mangue das Névoas",
+    "x": 20,
+    "y": 26
+   },
+   {
+    "id": "pantano_3",
+    "nome": "Charco Leste",
+    "x": 52,
+    "y": 23
+   },
+   {
+    "id": "pantano_4",
+    "nome": "Brejo do Sul",
+    "x": 8,
+    "y": 47
+   },
+   {
+    "id": "pantano_5",
+    "nome": "Margem dos Canais",
+    "x": 58,
+    "y": 50
+   }
+  ]
+ }
+}

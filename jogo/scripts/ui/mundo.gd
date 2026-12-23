@@ -106,6 +106,7 @@ var festa_ui: FestaUI  # festa da época: neve, árvore, montes, botão do HUD
 var semana_ui: SemanaUI  # tipo do dia, evento do fim de semana, Pregoeiro
 var cronica_ui: CronicaUI  # a história: pistas, perseguições, agentes do Eclipse, balões de quem tem missão
 var guilda_ui: GuildaUI  # Procurados, serviços e posto da Guilda
+var ginasios_ui: GinasiosUI  # Torres (ginásios de rua) e raids em cima delas
 var falas_ui: FalasUI  # balões dos moradores por perto
 var _conhecidos_salvos := -1
 var casa_ui: CasaUI  # Fase M: casa do jogador (decorar, armazém, loja de móveis, companheiro)
@@ -132,6 +133,7 @@ func _ready() -> void:
 	semana_ui = SemanaUI.new(self)
 	cronica_ui = CronicaUI.new(self)
 	guilda_ui = GuildaUI.new(self)
+	ginasios_ui = GinasiosUI.new(self)
 	falas_ui = FalasUI.new(self)
 	rng.randomize()
 	Dados.garantir()
@@ -205,6 +207,7 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 	Casa.aplicar_exterior(jogador, mapa)
 	festa_ui.ao_entrar()  # antes do chão e dos objetos: a neve entra na arte deles
 	semana_ui.ao_entrar()  # depois da festa, que limpa os extras do mapa
+	ginasios_ui.ao_entrar()
 	Companheiro.ao_visitar_reino(jogador, mapa.id)
 	jogador.mundo.mapa = mapa.id
 	Rastreio.registrar_visita(jogador, mapa.id, int(Time.get_unix_time_from_system()))
@@ -968,6 +971,7 @@ func _montar() -> void:
 			itens.append(["bussola_rastreio", "Rastreio", "R", "Mapa de rastreio de criaturas", abrir_rastreio])
 		if Guilda.estado(jogador).aberta:
 			itens.append(["contrato_guilda", "Guilda", "", "Procurados, serviços, posto e Brasões", guilda_ui.abrir])
+		itens.append(["ginasio", "Ginásios", "", "Suas torres, guardiãs e Lumes", ginasios_ui.abrir_painel])
 		itens.append(["modo_foto", "Modo Foto", "Z", "Sem painéis, com zoom, filtros e moldura", abrir_foto])
 		itens.append(["cristal_reaprender", "Salvar", "", "Guarda o jogo agora", salvar])
 		itens.append(["⚙", "Opções", "", "Som, tela e controles", abrir_opcoes])
@@ -1074,6 +1078,7 @@ func _desenhar_marcador_mini() -> void:
 		var tex := _textura("lugar_" + String(l.tipo))
 		if tex:
 			minimapa.draw_texture_rect(tex, Rect2(((Vector2(cel) + Vector2(0.5, 0.0)) * esc - Vector2(6, 9)).round(), Vector2(12, 12)), false)
+	ginasios_ui.desenhar_mini(minimapa, esc)
 	cronica_ui.desenhar_mini(minimapa, esc)
 	minimapa.draw_circle(p, 3.5 + sin(_t * 5) * 0.8, Color.WHITE)
 	minimapa.draw_circle(p, 2.2, Color("#ff5a7a"))
@@ -1352,7 +1357,10 @@ func lugares_do_painel() -> Array[Dictionary]:
 	for c in mapa.encontrar("@"):
 		if Colecao.totem_pronto(jogador, _ks(c)):
 			totens.append(c)
-	for par in [["totem", totens, true], ["grama", mapa.encontrar("\""), false]]:
+	var torres: Array[Vector2i] = []
+	for tr in (Ginasios.torres_do_mapa(mapa.id) if mapa.exterior else []):
+		torres.append(Vector2i(int(tr.x), int(tr.y)))
+	for par in [["dominio", torres, true], ["totem", totens, true], ["grama", mapa.encontrar("\""), false]]:
 		var cels: Array[Vector2i] = par[1]
 		if cels.is_empty():
 			continue
@@ -1657,6 +1665,7 @@ func _process(dt: float) -> void:
 	_processar_vigilia()
 	festa_ui.processar(dt)
 	semana_ui.processar(dt)
+	ginasios_ui.processar(dt)
 	cronica_ui.processar(dt)
 	falas_ui.processar(dt)
 	if not _pular_recarga:
@@ -2025,6 +2034,8 @@ func _texto_dica(f: Vector2i) -> String:
 		var ex := String(mapa.extras[f])
 		if cronica_ui.eh(ex):
 			return cronica_ui.dica(ex)
+		if ginasios_ui.eh(ex):
+			return ginasios_ui.dica(ex)
 		return semana_ui.dica(ex) if semana_ui.eh(ex) else festa_ui.dica(ex)
 	var t := mapa.tile(f) if mapa.dentro(f) else ""
 	if not mapa.exterior:
@@ -2115,6 +2126,8 @@ func interagir(c: Vector2i) -> void:
 	if mapa.extras.has(c):
 		if cronica_ui.eh(String(mapa.extras[c])):
 			cronica_ui.interagir(c)
+		elif ginasios_ui.eh(String(mapa.extras[c])):
+			ginasios_ui.interagir(String(mapa.extras[c]))
 		elif semana_ui.eh(String(mapa.extras[c])):
 			semana_ui.interagir(c)
 		else:
@@ -2873,11 +2886,13 @@ func _atualizar_fendas() -> void:
 	var antes := Raids.fendas_de(jogador, mapa.id).size()
 	if Raids.atualizar_fendas(jogador, mapa, rng) and Raids.fendas_de(jogador, mapa.id).size() > antes:
 		var nova: Dictionary = Raids.fendas_de(jogador, mapa.id)[-1]
-		_toast("Uma fenda de raid %s se abriu neste reino!" % "★".repeat(int(nova.estrelas)), Tema.OURO)
+		_toast("Um casulo de raid %s apareceu na Torre %s! Abre em %d min." % ["★".repeat(int(nova.estrelas)), Ginasios.info(String(nova.torre)).nome, ceili((int(nova.abre) - Raids.agora()) / 60.0)], Tema.OURO)
 
 
 ## Fenda na célula olhada ou na que o mago pisa.
 func _fenda_perto(c: Vector2i) -> Dictionary:
+	if mapa.extras.has(c):
+		return {}  # raid em cima de uma torre: quem cuida é ginasios_ui
 	var f := Raids.fenda_em(jogador, mapa.id, c)
 	return f if not f.is_empty() else Raids.fenda_em(jogador, mapa.id, pos)
 
@@ -2885,7 +2900,7 @@ func _fenda_perto(c: Vector2i) -> Dictionary:
 ## Portal violeta rachado no chão, com lascas flutuando e as estrelas em cima.
 func _desenhar_fendas(c: Control) -> void:
 	var fonte := get_theme_default_font()
-	for f in Raids.fendas_de(jogador, mapa.id):
+	for f in Raids.fendas_de(jogador, mapa.id).filter(func(x): return not x.has("torre")):  # só as de saves antigos
 		var p := Vector2(int(f.x), int(f.y)) * T + Vector2(T / 2.0, T * 0.62) - camera
 		if p.x < -120 or p.y < -120 or p.x > size.x + 120 or p.y > size.y + 120:
 			continue
@@ -4632,6 +4647,7 @@ func _desenhar_mundo() -> void:
 	lista.append_array(festa_ui.lista())
 	lista.append_array(semana_ui.lista())
 	lista.append_array(cronica_ui.lista())
+	lista.append_array(ginasios_ui.lista())
 	for k in mapa.npcs:
 		var p: PackedStringArray = String(k).split(",")
 		var cel := Vector2i(int(p[0]), int(p[1]))
@@ -4666,6 +4682,8 @@ func _desenhar_mundo() -> void:
 				semana_ui.desenhar(c, o)
 			"cron":
 				cronica_ui.desenhar(c, o)
+			"torre":
+				ginasios_ui.desenhar(c, o)
 			"seguidor":
 				casa_ui.desenhar_seguidor(c, companheiro, _comp_vis, _comp_olha, pos_vis.distance_to(Vector2(pos)) > 0.02)
 			"comp_casa":
@@ -5155,6 +5173,7 @@ func _desenhar_efeitos() -> void:
 					c.draw_line(sp - Vector2(5, 0), sp + Vector2(5, 0), Color(1, 1, 1, 0.8), 2)
 					c.draw_line(sp - Vector2(0, 4), sp + Vector2(0, 4), Color(1, 1, 1, 0.8), 2)
 		_desenhar_fendas(c)
+		ginasios_ui.desenhar_etiquetas(c)
 		_desenhar_ar_da_sala(c)
 		# luz do dia: leve tom quente
 		c.draw_rect(Rect2(Vector2.ZERO, size), Color(1.0, 0.92, 0.75, 0.05))

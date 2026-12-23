@@ -199,6 +199,8 @@ func onde_esta(uid: String) -> String:
 		return "Em expedição"
 	if Guilda.em_servico(self, uid):
 		return "Em serviço da Guilda"
+	if Ginasios.defendendo(self, uid):
+		return "Defendendo um ginásio"
 	return ""
 
 
@@ -218,6 +220,8 @@ func alternar_time(uid: String) -> String:
 		return "%s está em expedição." % m.nome_exibido()
 	if Guilda.em_servico(self, uid):
 		return "%s está num serviço da Guilda." % m.nome_exibido()
+	if Ginasios.defendendo(self, uid):
+		return "%s está defendendo um ginásio." % m.nome_exibido()
 	if time_ids.size() >= 3:
 		return "Time cheio: tire alguém antes."
 	time_ids.append(uid)

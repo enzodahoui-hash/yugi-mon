@@ -56,7 +56,9 @@ func _fendas() -> void:
 	var fs := Raids.fendas_de(j, mapa.id, t)
 	_checar(fs.size() == 1, "1 fenda")
 	var f: Dictionary = fs[0]
-	_checar(mapa.tile(Vector2i(int(f.x), int(f.y))) == "\"", "na grama alta")
+	_checar(Ginasios.celula(String(f.torre)) == Vector2i(int(f.x), int(f.y)), "em cima de uma torre")
+	_checar(not Raids.aberta(f, t) and Raids.aberta(f, t + 300), "5 minutos no casulo antes de abrir")
+	_checar(Raids.aberta({"x": 1, "y": 1, "expira": t + 9}, t), "fenda de save antigo já nasce aberta")
 	_checar(int(f.estrelas) in [1, 2, 4], "no nível 30 só 1, 2 ou 4 estrelas (%d)" % int(f.estrelas))
 	_checar(Dados.especies.has(f.chefe), "chefe existe")
 	_checar(not Raids.atualizar_fendas(j, mapa, rng, t + 60), "a próxima espera o intervalo")
@@ -66,7 +68,7 @@ func _fendas() -> void:
 	_checar(Raids.fendas_de(j, mapa.id, t + 2400).size() == 2, "nunca mais de 2 por reino")
 	var a: Dictionary = Raids.fendas_de(j, mapa.id, t + 2400)[0]
 	_checar(not Raids.fenda_em(j, mapa.id, Vector2i(int(a.x), int(a.y)), t + 2400).is_empty(), "acha a fenda na célula")
-	_checar(Raids.fendas_de(j, mapa.id, t + 3601).size() == 1, "some depois de 1 hora")
+	_checar(Raids.fendas_de(j, mapa.id, t + 3901).size() == 1, "some depois de 1 hora aberta")
 	Raids.remover_fenda(j, mapa.id, a)
 	_checar(Raids.fenda_em(j, mapa.id, Vector2i(int(a.x), int(a.y)), t + 2400).is_empty(), "removida ao entrar")
 	var casa := Mapa.carregar("reino_inicial")

@@ -241,6 +241,12 @@
       "uso": "ovo",
       "texto": "Choca 1 ovo, com 60% menos passos. Use na tela de Ovos [U]."
     },
+    "doce_animo": {
+      "nome": "Doce de Ânimo",
+      "raridade": "comum",
+      "uso": "ginasio",
+      "texto": "Dê a uma guardiã sua ou da sua cor numa Torre: +20 de ânimo, e o PM dela volta a subir. Sai de vitórias nos ginásios e de Totens Rúnicos."
+    },
     "ficha_festa": {
       "nome": "Ficha da Festa",
       "raridade": "incomum",

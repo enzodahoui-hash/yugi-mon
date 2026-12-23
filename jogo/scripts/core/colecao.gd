@@ -138,6 +138,9 @@ static func girar_totem(j: Jogador, chave: String, rng: RandomNumberGenerator, a
 	for id in itens:
 		itens[id] = int(itens[id]) * Eventos.mult_do_totem(String(id))  # Festival dos Totens: frutas em dobro
 		j.inventario.adicionar(id, itens[id])
+	if Ginasios.liberado(j) and rng.randf() < float(Ginasios.cfg().totem_doce):  # doce para as guardiãs dos ginásios
+		itens["doce_animo"] = 1
+		j.inventario.adicionar("doce_animo", 1)
 	var t_esp := Espiritos.tentar_drop(j, float(Espiritos.cfg().chances.totem), "incomum", rng)
 	var t_rel := Reliquias.tentar_drop(j, float(Reliquias.cfg().chances.totem), rng, "cacador")
 	if t_rel != "":
@@ -291,6 +294,8 @@ static func iniciar_expedicao(j: Jogador, uid: String, reino: String, agora := -
 		return "Este Místico está emprestado a um aprendiz."
 	if Guilda.em_servico(j, uid):
 		return "Este Místico está num serviço da Guilda."
+	if Ginasios.defendendo(j, uid):
+		return "Este Místico está defendendo um ginásio."
 	if uid in j.time_ids and j.time_ids.size() <= 1:
 		return "Ele é o único do seu time."
 	j.time_ids.erase(uid)

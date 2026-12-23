@@ -1,7 +1,8 @@
 {
-  "_sobre": "Raids lendárias (Fase H6, docs/briefings/raids-aprendizes-captura.md §2). Lido por scripts/core/raids.gd e scripts/core/batalha_raid.gd. Fendas: até 'max_por_reino' por mapa de reino, duram 'duracao_s' (tempo real); uma nova aparece 'intervalo_s' depois da última. Estrelas: nível mínimo do mago, tipo do chefe (final, dragao, lendaria), níveis acima da média do grupo, vida (× a vida normal, para 9 lutadores; escala com o tamanho do grupo pelo expoente), ataque, ações por rodada e fases. Escudo: fração da vida máxima que aparece em cada limiar. Desvio: janela do perfeito (total, em segundos) e da margem de cada lado; 'janela_maior' é a opção de acessibilidade.",
+  "_sobre": "Raids lendárias (Fase H6, docs/briefings/raids-aprendizes-captura.md §2). Lido por scripts/core/raids.gd e scripts/core/batalha_raid.gd. Fendas: até 'max_por_reino' por mapa de reino, em cima de uma torre: 'casulo_s' fechadas e depois 'duracao_s' abertas (tempo real); uma nova aparece 'intervalo_s' depois da última. Estrelas: nível mínimo do mago, tipo do chefe (final, dragao, lendaria), níveis acima da média do grupo, vida (× a vida normal, para 9 lutadores; escala com o tamanho do grupo pelo expoente), ataque, ações por rodada e fases. Escudo: fração da vida máxima que aparece em cada limiar. Desvio: janela do perfeito (total, em segundos) e da margem de cada lado; 'janela_maior' é a opção de acessibilidade.",
   "nivel_min": 30,
   "max_por_reino": 2,
+  "casulo_s": 300,
   "duracao_s": 3600,
   "intervalo_s": 1200,
   "limite_rodadas": 30,

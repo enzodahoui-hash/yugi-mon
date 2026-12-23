@@ -538,7 +538,7 @@ func abrir_expedicao() -> void:
 		var lista := jogador.estabulo.duplicate()
 		lista.sort_custom(func(a, b): return a.pm() > b.pm())
 		for m in lista:
-			if Aprendizes.com_quem(jogador, m.uid) != "" or Guilda.em_servico(jogador, m.uid):
+			if Aprendizes.com_quem(jogador, m.uid) != "" or Guilda.em_servico(jogador, m.uid) or Ginasios.defendendo(jogador, m.uid):
 				continue
 			uids.append(m.uid)
 			ob.add_item("%s  ·  Nv %d%s" % [m.nome_exibido(), m.nivel, "  (time)" if m.uid in jogador.time_ids else ""])

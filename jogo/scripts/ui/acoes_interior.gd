@@ -510,7 +510,7 @@ func _liga_trofeus(tema: String) -> void:
 func fendas_abertas() -> Array:
 	var r: Array = []
 	for tema in ["fogo", "agua", "floresta", "neve", "pantano", "vento", "pedra"]:
-		for f in Raids.fendas_de(m.jogador, "reino_" + tema):
+		for f in Raids.fendas_de(m.jogador, "reino_" + tema).filter(func(x): return Raids.aberta(x)):
 			r.append({"f": f, "mapa": "reino_" + tema, "reino": String(Dados.reinos.reinos[tema].nome)})
 	return r
 
@@ -527,7 +527,7 @@ func _mapa_fendas(portal: bool) -> void:
 			"sub": "fecha em %d min · %s" % [resta / 60, "entrar pelo portal" if portal else "ir até a fenda"]})
 	var txt := ("O portal leva direto a uma raid aberta e gasta um Pergaminho de Fenda (você tem %d)." % Raids.pergaminhos(j)) if portal else "O mapa rúnico mostra as fendas abertas nos 7 reinos."
 	if abertas.is_empty():
-		txt += "\nNenhuma fenda aberta agora. Elas surgem na grama alta dos reinos a partir do nível %d." % int(Raids.dados().get("nivel_min", 30))
+		txt += "\nNenhuma fenda aberta agora. Elas surgem nas torres dos reinos a partir do nível %d." % int(Raids.dados().get("nivel_min", 30))
 	var i := await menu("Portal das Fendas" if portal else "Mapa rúnico", txt, ops)
 	if i < 0:
 		return

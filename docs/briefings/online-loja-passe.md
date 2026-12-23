@@ -1,8 +1,10 @@
 # Místicos Online: ginásios, loja, montarias e passe
 
-> **Situação: só plano. Nada disto entra no jogo ainda.**
-> O dono pediu para deixar a estrutura pensada e só começar quando tudo estiver pronto **e ele disser "vamos"**.
-> Não crie botão, moeda, tela nem campo de save desta lista antes disso.
+> **Situação: servidor, passe e loja de skins são só plano**, até o dono dizer "vamos com o online".
+> Não crie botão, tela nem campo de save dessas partes antes disso.
+> **Já no jogo, sem internet (pedido do dono, dezembro de 2026):** ginásios de rua (as Torres), as cores, o ânimo, os Lumes e a
+> batalha em tempo real, contra magos do próprio jogo. O que vale é o que está em `jogo/data/ginasios.json` e
+> `jogo/scripts/core/ginasios.gd`: **7 Ordens**, uma por inicial, escolhidas ao começar (as 3 Ordens do texto abaixo foram trocadas).
 
 Ideias do dono: servidor com vários jogadores; loja de skins (mago, criaturas, casa, móveis); montarias que
 aumentam muito a velocidade, com uma vassoura que plana como a mais cara; moeda ganha dominando ginásios, com

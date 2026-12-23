@@ -46,6 +46,8 @@ static func motivo(j: Jogador, m: Mistico) -> String:
 		return "%s está em expedição." % m.nome_exibido()
 	if Guilda.em_servico(j, m.uid):
 		return "%s está num serviço da Guilda." % m.nome_exibido()
+	if Ginasios.defendendo(j, m.uid):
+		return "%s está defendendo um ginásio." % m.nome_exibido()
 	return ""
 
 

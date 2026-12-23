@@ -378,6 +378,33 @@ func _desenhar_prev_mapa() -> void:
 
 # ================================================================ escolha inicial
 
+var _cor := ""  # a Ordem: cor das torres que o jogador dominar
+var _faixa_cores: Control
+
+
+func _montar_cores() -> void:
+	for c in _faixa_cores.get_children():
+		c.queue_free()
+	PecasGinasio.texto(_faixa_cores, "Sua cor nos ginásios:", 15, Tema.TEXTO_SUAVE, Rect2(0, 0, 160, 22))
+	PecasGinasio.texto(_faixa_cores, Ginasios.nome_ordem(_cor), 16, Ginasios.cor_clara(_cor), Rect2(164, 0, 206, 22), 0, true)
+	var i := 0
+	for o in Ginasios.ordens():
+		var b := Button.new()
+		b.position = Vector2(i * 53, 28)
+		b.size = Vector2(48, 48)
+		b.focus_mode = Control.FOCUS_NONE
+		b.tooltip_text = Ginasios.nome_ordem(o)
+		for s in ["normal", "hover", "pressed"]:
+			b.add_theme_stylebox_override(s, Tema.caixa(Ginasios.cor(o).darkened(0.25), 12, Tema.OURO if o == _cor else (Color.WHITE if s == "hover" else Color(0, 0, 0, 0.5)), 4 if o == _cor else 2, 0))
+		b.pressed.connect(func():
+			_cor = o
+			Som.efeito("ui_clique")
+			_montar_cores.call_deferred())
+		PecasGinasio.figura(b, "res://arte/itens/tipo_%s.png" % o, Rect2(8, 8, 32, 32), false)
+		_faixa_cores.add_child(b)
+		i += 1
+
+
 func _abrir_escolha() -> void:
 	_tela_inicio.visible = false
 	_tela_criacao.visible = false
@@ -452,6 +479,9 @@ func _montar_escolha() -> void:
 		aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		aviso.custom_minimum_size = Vector2(370, 0)
 		lado.add_child(aviso)
+	_faixa_cores = Control.new()
+	_faixa_cores.custom_minimum_size = Vector2(370, 80)
+	lado.add_child(_faixa_cores)
 	_confirmar = Tema.botao("Começar a jornada", _comecar, true)
 	_confirmar.custom_minimum_size = Vector2(370, 58)
 	lado.add_child(_confirmar)
@@ -463,6 +493,8 @@ func _montar_escolha() -> void:
 func _selecionar(id: String) -> void:
 	Som.voz(id)
 	_escolhido = id
+	_cor = String(Dados.especies[id].elementos[0])  # sugestão: a cor do inicial
+	_montar_cores()
 	for k in _cartoes:
 		var b: Button = _cartoes[k]
 		var sel: bool = k == id
@@ -517,5 +549,6 @@ func _comecar() -> void:
 	j.genero = _genero
 	j.tom_pele = _tom
 	j.traje = _traje
+	Ginasios.escolher_ordem(j, _cor)
 	j.salvar()
 	get_tree().change_scene_to_file(CENA_MUNDO)

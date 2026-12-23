@@ -1,0 +1,269 @@
+class_name BatalhaGinasio
+extends RefCounted
+## Luta de ginásio em tempo real, um contra um: tocar dá o golpe rápido e enche a energia, a energia solta o golpe
+## carregado e esquivar na hora do aviso quase zera o dano. Vence quem derrubar todas as guardiãs antes do tempo.
+## Só regras: a tela chama `tick(dt)` e as ações, e lê o que aconteceu em `eventos` (e limpa).
+## Números em data/ginasios.json ("batalha"). Tipos e afinidade são os mesmos das outras batalhas.
+
+class Lutador:
+	extends RefCounted
+	var m: Mistico
+	var hp := 1.0
+	var hp_max := 1.0
+	var atk := 1.0
+	var def := 1.0
+	var energia := 0.0
+	var guarda: Dictionary = {}  # só nas guardiãs
+	var rapido: Dictionary = {}
+	var carregado: Dictionary = {}
+
+	func caiu() -> bool:
+		return hp <= 0.0
+
+enum Estado { LUTANDO, VITORIA, DERROTA }
+
+var time: Array[Lutador] = []
+var guardas: Array[Lutador] = []
+var atual := 0
+var ini_atual := 0
+var estado := Estado.LUTANDO
+var restante := 240.0
+var eventos: Array = []
+var caidas: Array = []  # guardiãs derrotadas (os dicionários da torre)
+var rng := RandomNumberGenerator.new()
+var esquivas := 0
+
+var _c: Dictionary
+var _ocupado := 0.0       # não pode agir
+var _carga := -1.0        # golpe carregado do jogador saindo
+var _quer_carga := false  # pedido no meio de um golpe rápido: sai assim que der
+var _esquiva := 0.0       # janela em que o dano quase não passa
+var _espera_esquiva := 0.0
+var _pausa := 0.8         # troca de guardiã / de criatura
+var _ini_t := 1.6         # até o próximo aviso do rival
+var ini_aviso := -1.0     # > 0: o golpe vai cair em X s
+var ini_aviso_total := 1.0
+var ini_forte := false
+
+
+func _init(p_time: Array, p_guardas: Array, semente := -1) -> void:
+	_c = Ginasios.cfg().batalha
+	if semente >= 0:
+		rng.seed = semente
+	else:
+		rng.randomize()
+	restante = float(_c.tempo_max)
+	for m in p_time:
+		time.append(_lutador(m, 1.0, 1.0))
+	for g in p_guardas:  # [{m, fator, guarda}]
+		var l := _lutador(g.m, float(g.fator), float(_c.ini_hp))
+		l.guarda = g.get("guarda", {})
+		guardas.append(l)
+
+
+## `f` é quanto sobra do PM pelo ânimo: o PM é ataque × √defesa × √vida, então cada atributo leva a raiz de f.
+func _lutador(m: Mistico, f: float, mult_hp: float) -> Lutador:
+	var l := Lutador.new()
+	var r := sqrt(f)
+	l.m = m
+	l.hp_max = maxf(1.0, m.hp_max * r * mult_hp)
+	l.hp = l.hp_max
+	l.atk = m.atk * r
+	l.def = maxf(1.0, m.def * r)
+	var gs := golpes_de(m)
+	l.rapido = gs[0]
+	l.carregado = gs[1]
+	return l
+
+
+## [rápido, carregado]: entre os golpes que ela sabe, o de dano mais fraco e o mais forte.
+static func golpes_de(m: Mistico) -> Array:
+	var gs: Array = []
+	for id in m.golpes:
+		var g: Dictionary = Dados.golpes.get(id, {})
+		if float(g.get("poder", 0)) > 0.0:
+			gs.append(g)
+	if gs.is_empty():
+		gs.append(Dados.golpes.investida)
+	gs.sort_custom(func(a, b): return float(a.poder) < float(b.poder))
+	return [gs[0], gs[-1]]
+
+
+func eu() -> Lutador:
+	return time[atual]
+
+
+func ini() -> Lutador:
+	return guardas[ini_atual]
+
+
+func vivos() -> int:
+	return time.filter(func(l): return not l.caiu()).size()
+
+
+func _dano(a: Lutador, d: Lutador, g: Dictionary, poder: float) -> Array:
+	var mult := Dados.multiplicador(String(g.elemento), d.m.elementos)
+	var stab := 1.2 if g.elemento in a.m.elementos else 1.0
+	var nivel := 1.0 + (a.m.nivel - 10) * 0.03  # a vida cresce com o nível: o dano acompanha, e a luta dura igual do 5 ao 50
+	return [maxf(1.0, roundf(poder * nivel * (a.atk / d.def) * mult * stab * rng.randf_range(0.92, 1.08) * float(_c.mult_dano))), mult]
+
+
+func _poder_carregado(g: Dictionary) -> float:
+	return clampf(float(g.poder), float(_c.carregado_min), float(_c.carregado_max))
+
+
+# ================================================================ ações do jogador
+
+func livre() -> bool:
+	return estado == Estado.LUTANDO and _pausa <= 0.0 and _ocupado <= 0.0 and _carga < 0.0 and not eu().caiu()
+
+
+func tocar() -> bool:
+	if not livre() or _quer_carga:
+		return false
+	_ocupado = float(_c.rapido_s)
+	var r := _dano(eu(), ini(), eu().rapido, float(_c.poder_rapido))
+	eu().energia = minf(100.0, eu().energia + float(_c.energia_rapido))
+	_ferir_guarda(r, false)
+	return true
+
+
+func pode_carregar() -> bool:
+	return eu().energia >= 100.0 and not eu().caiu()
+
+
+func carregar() -> bool:
+	if estado != Estado.LUTANDO or not pode_carregar() or _carga >= 0.0:
+		return false
+	if not livre():
+		_quer_carga = true
+		return true
+	_quer_carga = false
+	eu().energia = 0.0
+	_carga = float(_c.carregado_s)
+	eventos.append({"tipo": "carregando", "golpe": eu().carregado})
+	return true
+
+
+## Esquivar vale para qualquer lado. Só não dá no meio do próprio golpe carregado.
+func esquivar(lado := 1) -> bool:
+	if estado != Estado.LUTANDO or _espera_esquiva > 0.0 or _carga >= 0.0 or eu().caiu():
+		return false
+	_esquiva = float(_c.esquiva_s)
+	_espera_esquiva = float(_c.esquiva_espera)
+	_ocupado = maxf(_ocupado, 0.3)
+	eventos.append({"tipo": "esquiva", "lado": lado})
+	return true
+
+
+func pode_trocar(i: int) -> bool:
+	return estado == Estado.LUTANDO and i != atual and i >= 0 and i < time.size() and not time[i].caiu() and _carga < 0.0 and _pausa <= 0.0
+
+
+func trocar(i: int) -> bool:
+	if not pode_trocar(i):
+		return false
+	atual = i
+	_quer_carga = false
+	_ocupado = float(_c.troca_s)
+	eventos.append({"tipo": "troca", "i": i})
+	return true
+
+
+func desistir() -> void:
+	if estado == Estado.LUTANDO:
+		_acabar(false)
+
+
+# ================================================================ o tempo
+
+func tick(dt: float) -> void:
+	if estado != Estado.LUTANDO:
+		return
+	restante -= dt
+	_espera_esquiva = maxf(0.0, _espera_esquiva - dt)
+	if restante <= 0.0:
+		restante = 0.0
+		eventos.append({"tipo": "tempo"})
+		_acabar(false)
+		return
+	if _pausa > 0.0:
+		_pausa -= dt
+		return
+	_ocupado = maxf(0.0, _ocupado - dt)
+	if _quer_carga and livre():
+		carregar()
+	if _carga >= 0.0:
+		_carga -= dt
+		if _carga < 0.0:
+			_carga = -1.0
+			_ferir_guarda(_dano(eu(), ini(), eu().carregado, _poder_carregado(eu().carregado) * 3.0), true)
+			if estado != Estado.LUTANDO or _pausa > 0.0:
+				return
+	if ini_aviso > 0.0:
+		ini_aviso -= dt
+		if ini_aviso <= 0.0:
+			_golpe_da_guarda()
+	else:
+		_ini_t -= dt
+		if _ini_t <= 0.0:
+			ini_forte = ini().energia >= 100.0
+			ini_aviso_total = float(_c.ini_carga_s if ini_forte else _c.ini_aviso_s)
+			ini_aviso = ini_aviso_total
+			eventos.append({"tipo": "aviso", "forte": ini_forte, "s": ini_aviso_total, "golpe": ini().carregado if ini_forte else ini().rapido})
+	_esquiva = maxf(0.0, _esquiva - dt)
+
+
+func _golpe_da_guarda() -> void:
+	ini_aviso = -1.0
+	_ini_t = rng.randf_range(float(_c.ini_ritmo[0]), float(_c.ini_ritmo[1]))
+	var l := ini()
+	var g: Dictionary = l.carregado if ini_forte else l.rapido
+	var r := _dano(l, eu(), g, _poder_carregado(g) * 1.6 if ini_forte else float(_c.ini_poder_rapido))
+	var esquivou := _esquiva > 0.0
+	if esquivou:
+		r[0] = maxf(1.0, roundf(float(r[0]) * (1.0 - float(_c.esquiva_reduz))))
+		esquivas += 1
+		eu().energia = minf(100.0, eu().energia + 8.0)  # esquivar na hora também enche a energia
+	l.energia = 0.0 if ini_forte else minf(100.0, l.energia + float(_c.ini_energia))
+	eu().hp = maxf(0.0, eu().hp - float(r[0]))
+	eu().energia = minf(100.0, eu().energia + float(_c.energia_sofrer))
+	eventos.append({"tipo": "dano", "em": "eu", "dano": int(r[0]), "mult": r[1], "forte": ini_forte, "esquivou": esquivou, "golpe": g})
+	ini_forte = false
+	if eu().caiu():
+		_carga = -1.0
+		_quer_carga = false
+		eventos.append({"tipo": "caiu", "quem": "eu", "i": atual})
+		for i in time.size():
+			var k := (atual + 1 + i) % time.size()
+			if not time[k].caiu():
+				atual = k
+				_pausa = 0.9
+				_ini_t = maxf(_ini_t, 1.2)
+				eventos.append({"tipo": "troca", "i": k})
+				return
+		_acabar(false)
+
+
+func _ferir_guarda(r: Array, forte: bool) -> void:
+	var l := ini()
+	l.hp = maxf(0.0, l.hp - float(r[0]))
+	eventos.append({"tipo": "dano", "em": "ini", "dano": int(r[0]), "mult": r[1], "forte": forte, "esquivou": false, "golpe": eu().carregado if forte else eu().rapido})
+	if not l.caiu():
+		return
+	caidas.append(l.guarda)
+	ini_aviso = -1.0
+	ini_forte = false
+	eventos.append({"tipo": "caiu", "quem": "ini", "i": ini_atual})
+	if ini_atual + 1 >= guardas.size():
+		_acabar(true)
+		return
+	ini_atual += 1
+	_pausa = 1.0
+	_ini_t = 1.6
+	eventos.append({"tipo": "proxima", "i": ini_atual})
+
+
+func _acabar(venceu: bool) -> void:
+	estado = Estado.VITORIA if venceu else Estado.DERROTA
+	eventos.append({"tipo": "fim", "venceu": venceu})

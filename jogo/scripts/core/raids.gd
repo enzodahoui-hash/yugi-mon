@@ -4,7 +4,8 @@ extends RefCounted
 ## reino por 1 hora (até 2 por reino), Pergaminho de Fenda para entrar (1 grátis por dia), chefe gigante
 ## por estrelas e recompensas. A batalha está em batalha_raid.gd. Números em data/raids.json.
 ## No save: Jogador.raid = {fendas: {mapa: [fenda]}, proxima: {mapa: hora}, gratis_dia, feitas, vencidas, perfeitos}.
-## Uma fenda: {x, y, estrelas, chefe, elemento, expira}.
+## Uma fenda: {x, y, torre, estrelas, chefe, elemento, abre, expira}. Ela nasce em cima de uma Torre (data/torres.json):
+## até `abre` é um casulo com contagem; depois o chefe fica no altar por 1 hora. Fenda de save antigo não tem `abre`.
 
 static var _dados: Dictionary = {}
 
@@ -37,6 +38,19 @@ static func fendas_de(j: Jogador, mapa_id: String, t := -1) -> Array:
 	return (j.raid.fendas.get(mapa_id, []) as Array).filter(func(f): return int(f.expira) > t)
 
 
+## O casulo já se abriu? (o chefe está no altar)
+static func aberta(f: Dictionary, t := -1) -> bool:
+	return int(f.get("abre", 0)) <= (t if t >= 0 else agora())
+
+
+## A fenda que está nesta torre ({} = nenhuma).
+static func na_torre(j: Jogador, mapa_id: String, torre: String, t := -1) -> Dictionary:
+	for f in fendas_de(j, mapa_id, t):
+		if String(f.get("torre", "")) == torre:
+			return f
+	return {}
+
+
 static func fenda_em(j: Jogador, mapa_id: String, c: Vector2i, t := -1) -> Dictionary:
 	for f in fendas_de(j, mapa_id, t):
 		if int(f.x) == c.x and int(f.y) == c.y:
@@ -44,7 +58,7 @@ static func fenda_em(j: Jogador, mapa_id: String, c: Vector2i, t := -1) -> Dicti
 	return {}
 
 
-## Tira as expiradas e, se for a hora, abre uma fenda nova na grama alta do reino.
+## Tira as expiradas e, se for a hora, põe um casulo novo numa torre livre do reino.
 ## Retorna true se alguma fenda apareceu ou sumiu.
 static func atualizar_fendas(j: Jogador, mapa: Mapa, rng: RandomNumberGenerator, t := -1) -> bool:
 	if t < 0:
@@ -65,18 +79,14 @@ static func atualizar_fendas(j: Jogador, mapa: Mapa, rng: RandomNumberGenerator,
 
 
 static func nova_fenda(j: Jogador, mapa: Mapa, abertas: Array, rng: RandomNumberGenerator, t: int) -> Dictionary:
-	var livres: Array[Vector2i] = mapa.encontrar("\"")  # grama alta: onde os Místicos vivem
-	livres = livres.filter(func(c: Vector2i) -> bool:
-		for f in abertas:
-			if Vector2i(int(f.x), int(f.y)).distance_to(c) < 8.0:
-				return false
-		return true)
+	var livres := Ginasios.torres_do_mapa(mapa.id).filter(func(tr): return not abertas.any(func(f): return String(f.get("torre", "")) == String(tr.id)))
 	if livres.is_empty():
 		return {}
-	var c: Vector2i = livres[rng.randi_range(0, livres.size() - 1)]
+	var c: Dictionary = livres[rng.randi_range(0, livres.size() - 1)]
+	var abre := t + int(dados().casulo_s)
 	var est := sortear_estrelas(j.nivel, rng)
-	return {"x": c.x, "y": c.y, "estrelas": est, "elemento": mapa.reino,
-		"chefe": escolher_chefe(est, mapa.reino, rng), "expira": t + int(dados().duracao_s)}
+	return {"x": int(c.x), "y": int(c.y), "torre": String(c.id), "estrelas": est, "elemento": mapa.reino,
+		"chefe": escolher_chefe(est, mapa.reino, rng), "abre": abre, "expira": abre + int(dados().duracao_s)}
 
 
 static func remover_fenda(j: Jogador, mapa_id: String, f: Dictionary) -> void:

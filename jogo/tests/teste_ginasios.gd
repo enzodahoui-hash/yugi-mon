@@ -1,0 +1,366 @@
+extends SceneTree
+## Ginásios de rua (Torres): posições, regras do tempo e dos Lumes, a luta em tempo real, raids em cima e os prints.
+
+const T0 := 1800000000
+
+var falhas := 0
+var rng := RandomNumberGenerator.new()
+
+
+func _ok(c: bool, t: String) -> void:
+	if not c:
+		falhas += 1
+		print("  FALHOU: ", t)
+
+
+func _foto(nome: String) -> void:
+	for i in 4:
+		await process_frame
+	await create_timer(0.4).timeout
+	if DisplayServer.get_name() != "headless":
+		root.get_texture().get_image().save_png("res://prints/%s.png" % nome)
+
+
+func _jogador(nivel := 24) -> Jogador:
+	rng.seed = 5
+	var j := Jogador.novo("Teste", "fogo", rng)
+	j.nivel = nivel
+	Ginasios.escolher_ordem(j, "fogo")
+	var ids: Array = ["marejax", "brasalim", "folhito", "ondasa", "vulkrano", "penumbro"].filter(func(s): return Dados.especies.has(s))
+	var raras: Array = Dados.especies.keys().filter(func(id): return String(Dados.especies[id].raridade) in ["rara", "epica"] and not Dados.especies[id].has("festa") and Dados.estagio(id) >= 1)
+	for i in 10:
+		ids.append(raras[i * 11 % raras.size()])
+	for i in ids.size():
+		var m := Mistico.criar(String(ids[i]), 24 + i % 5, rng)
+		j.estabulo.append(m)
+	return j
+
+
+## Torre do jogador com esta criatura de guarda desde T0.
+func _dominar(j: Jogador, id: String, m: Mistico, t := T0) -> Dictionary:
+	var tr := Ginasios.torre(j, id, t)
+	tr.guardas.clear()
+	tr.ordem = ""
+	_ok(Ginasios.colocar(j, id, m, t) == "", "coloca %s em %s: %s" % [m.nome_exibido(), id, Ginasios.motivo_guarda(j, m)])
+	return tr
+
+
+func _livre(j: Jogador, i := 0) -> Mistico:
+	return Ginasios.candidatas(j)[i]
+
+
+func _initialize() -> void:
+	Jogador.caminho_save = "user://teste_ginasios.json"
+	Config.caminho = "user://teste_ginasios.cfg"
+	Rotina.fuso_s = 0
+	Dados.garantir()
+	_posicoes()
+	_ordens()
+	_tempo()
+	_doces()
+	_tomar()
+	_ocupada()
+	_luta()
+	if DisplayServer.get_name() != "headless":
+		await _prints()
+	if FileAccess.file_exists(Jogador.caminho_save):
+		DirAccess.remove_absolute(Jogador.caminho_save)
+	print("teste_ginasios OK" if falhas == 0 else "teste_ginasios: %d FALHAS" % falhas)
+	quit(1 if falhas else 0)
+
+
+func _posicoes() -> void:
+	var ids := {}
+	for el in ["inicial"] + Ginasios.ordens():
+		var mapa := Mapa.carregar("reino_" + el)
+		var ts := Ginasios.torres_do_mapa(mapa.id)
+		_ok(ts.size() >= 4, "%s tem 4 torres ou mais" % mapa.id)
+		for t in ts:
+			_ok(not ids.has(t.id), "id único %s" % t.id)
+			ids[t.id] = true
+			for i in [-1, 0, 1]:
+				var c := Vector2i(int(t.x) + i, int(t.y))
+				_ok(mapa.passavel(c) and not mapa.portas.has("%d,%d" % [c.x, c.y]) and not mapa.extras.has(c), "%s em chão livre" % t.id)
+			for o in ts:
+				if o.id != t.id:
+					_ok(Vector2(int(t.x), int(t.y)).distance_to(Vector2(int(o.x), int(o.y))) >= 8.0, "%s longe de %s" % [t.id, o.id])
+
+
+func _ordens() -> void:
+	var j := _jogador()
+	_ok(Ginasios.ordens().size() == 7, "7 cores, uma por inicial")
+	Ginasios.escolher_ordem(j, "nada")
+	_ok(Ginasios.ordem(j) == "fogo", "cor que não existe é ignorada")
+	for id in ["fogo_1", "agua_2", "inicial_1"]:
+		var tr := Ginasios.torre(j, id, T0)
+		_ok(tr.ordem != "fogo" and tr.guardas.size() in range(2, 5), "torre nova é de outra Ordem, com 2 a 4 guardiãs")
+	var novo := Jogador.novo("N", "agua", rng)
+	_ok(not Ginasios.liberado(novo) and Ginasios.motivo_torre(novo, "agua_1") != "", "abre no nível 5")
+	# save antigo e ida e volta pelo disco
+	var d: Dictionary = j.to_dict().duplicate(true)
+	d.mundo.erase("ginasios")
+	var velho := Jogador.from_dict(JSON.parse_string(JSON.stringify(d)))
+	_ok(Ginasios.ordem(velho) == "" and Ginasios.minhas(velho).is_empty(), "save antigo abre sem cor")
+	_dominar(j, "fogo_1", _livre(j))
+	j.salvar()
+	var c := Jogador.carregar()
+	_ok(Ginasios.ordem(c) == "fogo" and Ginasios.minhas(c).size() == 1, "cor e guardiã no save")
+
+
+func _tempo() -> void:
+	var j := _jogador()
+	var m := _livre(j)
+	var tr := _dominar(j, "fogo_1", m)
+	var g := Ginasios.minha_guarda(tr)
+	var cheio := Ginasios.pm_agora(j, tr, g, T0)
+	_ok(cheio == m.pm(), "descansada: PM inteiro")
+	_ok(Ginasios.pm_agora(j, tr, g, T0 + 1800) < cheio, "o PM já cai na primeira meia hora")
+	Ginasios.avancar(j, T0 + 4 * 3600)
+	_ok(Ginasios.lumes(j) == 0, "4 horas: ainda sem recompensa")
+	Ginasios.avancar(j, T0 + 5 * 3600)
+	_ok(Ginasios.lumes(j) == 40 and j.inventario.quantidade("doce_animo") >= 2, "5 horas: 40 Lumes e doces (%d)" % Ginasios.lumes(j))
+	_ok(not Ginasios.estado(j).noticias.is_empty(), "a recompensa vira aviso")
+	Ginasios.avancar(j, T0 + 6 * 3600)
+	_ok(Ginasios.lumes(j) == 40, "uma recompensa por dia")
+	# de uma vez ou aos poucos dá no mesmo
+	var a := _jogador()
+	var b := _jogador()
+	for x in [a, b]:
+		Ginasios.estado(x).semente = 77
+		_dominar(x, "fogo_1", _livre(x))
+	Ginasios.avancar(a, T0 + 12 * 3600)
+	for h in 12:
+		Ginasios.avancar(b, T0 + (h + 1) * 3600)
+	_ok(JSON.stringify(Ginasios.torre(a, "fogo_1").ordem) == JSON.stringify(Ginasios.torre(b, "fogo_1").ordem) and Ginasios.lumes(a) == Ginasios.lumes(b), "fechar o jogo não muda o resultado")
+	# sem doce, ninguém fica para sempre, e a criatura sempre volta
+	Ginasios.avancar(j, T0 + 72 * 3600)
+	_ok(Ginasios.minhas(j).is_empty() and j.buscar(m.uid) != null and not Ginasios.defendendo(j, m.uid), "sem doces ela volta para casa")
+	# limite do dia: o que passa vira Aço
+	var k := _jogador()
+	var aco := k.inventario.aco_negro
+	var r := Ginasios.ganhar_lumes(k, 100, T0)
+	_ok(int(r.lumes) == 60 and k.inventario.aco_negro == aco + 200, "até 60 Lumes por dia, o resto vira Aço")
+	_ok(int(Ginasios.ganhar_lumes(k, 10, T0 + 86400).lumes) == 10, "no outro dia volta a ganhar")
+
+
+func _doces() -> void:
+	var j := _jogador()
+	var tr := _dominar(j, "fogo_2", _livre(j))
+	var g := Ginasios.minha_guarda(tr)
+	j.inventario.adicionar("doce_animo", 3)
+	_ok(not Ginasios.alimentar(j, "fogo_2", g, "doce_animo", T0).ok, "ânimo cheio não gasta doce")
+	g.animo = 50.0
+	var antes := Ginasios.pm_agora(j, tr, g, T0)
+	_ok(Ginasios.alimentar(j, "fogo_2", g, "doce_animo", T0).ok and absf(float(g.animo) - 70.0) < 0.01, "doce dá +20")
+	_ok(Ginasios.pm_agora(j, tr, g, T0) > antes, "e o PM sobe junto")
+	var rival := Ginasios.torre(j, "agua_1", T0)
+	_ok(not Ginasios.alimentar(j, "agua_1", rival.guardas[0], "doce_animo", T0).ok, "rival não aceita doce")
+
+
+func _tomar() -> void:
+	var j := _jogador()
+	var tr := Ginasios.torre(j, "agua_1", T0)
+	for g in tr.guardas:
+		g.animo = 80.0
+	var time: Array = j.time()
+	var r := Ginasios.fim_da_luta(j, "agua_1", tr.guardas.duplicate(), time, true, rng, T0)
+	_ok(not r.tomou and tr.guardas.all(func(g): return absf(float(g.animo) - 30.0) < 0.01), "uma vitória tira 50 de ânimo de cada")
+	r = Ginasios.fim_da_luta(j, "agua_1", tr.guardas.duplicate(), time, true, rng, T0)
+	_ok(r.tomou and tr.ordem == "" and tr.guardas.is_empty(), "a segunda derruba a torre")
+	_ok(Ginasios.lumes(j) == 5, "conquista: 5 Lumes")
+	_ok(Ginasios.colocar(j, "agua_1", _livre(j), T0) == "" and tr.ordem == "fogo", "e ela fica com a minha cor")
+	for i in ["agua_2", "agua_3", "agua_4", "fogo_1"]:
+		_dominar(j, i, _livre(j))
+	var sexta := Ginasios.torre(j, "fogo_2", T0)
+	sexta.guardas.clear()
+	sexta.ordem = ""
+	_ok(Ginasios.colocar(j, "fogo_2", _livre(j), T0) != "", "no máximo 5 guardiãs fora")
+
+
+func _ocupada() -> void:
+	var j := _jogador()
+	var m := _livre(j)
+	_dominar(j, "fogo_1", m)
+	_ok(j.onde_esta(m.uid) != "", "o jogo sabe onde ela está")
+	_ok(m not in Ginasios.candidatas(j), "não defende duas torres")
+	_ok(Guilda.motivo_criatura(j, m) != "", "não vai a serviço da Guilda")
+	_ok(j.alternar_time(m.uid) != "", "não entra no time")
+	Ginasios.recolher(j, "fogo_1")
+	_ok(j.onde_esta(m.uid) == "" and Ginasios.torre(j, "fogo_1").ordem == "", "chamada de volta, fica livre")
+
+
+func _luta() -> void:
+	var j := _jogador()
+	var gs: Array = []
+	for i in 3:
+		gs.append({"m": Mistico.criar("brasalim", 20, rng), "fator": 0.6, "guarda": {}})
+	# parada, ela perde vida; esquivando na hora certa perde bem menos
+	var perda := []
+	for esquiva in [false, true]:
+		var b := BatalhaGinasio.new([Mistico.criar("marejax" if Dados.especies.has("marejax") else "brasalim", 30, _semente(3))], gs, 9)
+		var t := 0.0
+		var hp0 := b.eu().hp
+		while t < 9.0 and b.estado == BatalhaGinasio.Estado.LUTANDO:
+			if esquiva and b.ini_aviso > 0.0 and b.ini_aviso < 0.2:
+				b.esquivar(1)
+			b.tick(0.05)
+			t += 0.05
+		perda.append(hp0 - b.eu().hp)
+	_ok(perda[0] > 0.0 and perda[1] < perda[0] * 0.6, "esquivar vale a pena (%.0f contra %.0f)" % [perda[1], perda[0]])
+	# tocando, a energia enche, o golpe carregado sai e as guardiãs caem uma por uma
+	var fortes := Ginasios.candidatas(j).slice(0, 6)
+	var c := BatalhaGinasio.new(fortes, gs, 4)
+	var t2 := 0.0
+	var tipos := {}
+	while t2 < 260.0 and c.estado == BatalhaGinasio.Estado.LUTANDO:
+		c.tocar()
+		if c.pode_carregar():
+			c.carregar()
+		c.tick(0.05)
+		for e in c.eventos:
+			tipos[e.tipo] = true
+		c.eventos.clear()
+		t2 += 0.05
+	_ok(c.estado == BatalhaGinasio.Estado.VITORIA and c.caidas.size() == 3, "seis fortes vencem três cansadas em %.0f s" % t2)
+	for x in ["dano", "carregando", "aviso", "caiu", "proxima", "fim"]:
+		_ok(tipos.has(x), "aconteceu: " + x)
+	var d := BatalhaGinasio.new(fortes, gs, 4)
+	d.desistir()
+	_ok(d.estado == BatalhaGinasio.Estado.DERROTA, "sair conta como derrota")
+
+
+func _semente(s: int) -> RandomNumberGenerator:
+	var r := RandomNumberGenerator.new()
+	r.seed = s
+	return r
+
+
+# ================================================================ prints
+
+func _mundo(j: Jogador, mapa: String, cel: Vector2i) -> Control:
+	j.mundo.mapa = mapa
+	for k in ["tutorial_visto", "batalha_guiada_feita", "rastreio_entregue"]:
+		j.mundo[k] = true
+	var m = load("res://scenes/mundo.tscn").instantiate()
+	m.jogador = j
+	m.entrada_real = false
+	m._vaga_apresentada = true
+	root.add_child(m)
+	m._ate_conquistas = 99999
+	await create_timer(0.4).timeout
+	m.revelado.fill(1)
+	m._montar_minimapa()
+	m.nevoa_cv.modulate.a = 0.0
+	if m.faixa_zona:
+		m.faixa_zona.modulate.a = 0.0
+	m.pos = cel
+	m.pos_vis = Vector2(cel)
+	for i in 30:
+		await process_frame
+	return m
+
+
+func _prints() -> void:
+	Festas.desligada = true
+	var j := _jogador(34)
+	var agora := Ginasios.agora()
+	var m := await _mundo(j, "reino_fogo", Vector2i(55, 25))
+	_ok(m.mapa.extras.values().any(func(k): return String(k).begins_with("torre|")), "as torres estão no mapa")
+	for id in ["fogo_1", "fogo_3"]:
+		_ok(not m.mapa.passavel(Ginasios.celula(id)), "a torre é sólida")
+	j.raid.fendas["reino_fogo"] = []
+	await _foto("ginasio_torre_rival")
+	var g3 := _dominar(j, "fogo_3", _livre(j), agora - 3 * 3600)
+	g3.guardas[0].animo = 88.0
+	await _foto("ginasio_torre_minha")
+	var f := {"x": 52, "y": 26, "torre": "fogo_3", "estrelas": 4, "elemento": "fogo", "chefe": Raids.escolher_chefe(4, "fogo", rng), "abre": agora + 272, "expira": agora + 3872}
+	j.raid.fendas["reino_fogo"] = [f]
+	await _foto("ginasio_casulo")
+	f.abre = agora - 60
+	f.expira = agora + 2650
+	await _foto("ginasio_raid_aberta")
+	# telas
+	m.ginasios_ui.abrir("fogo_3")
+	await _foto("ginasio_tela_minha")
+	_ok(m.ginasios_ui.tela.botoes.has("voltar") and m.ginasios_ui.tela.botoes.has("raid"), "chamar de volta e enfrentar a raid")
+	m._fechar_modal(m.ginasios_ui.tela)
+	await process_frame
+	m.ginasios_ui.abrir("fogo_1")
+	await _foto("ginasio_tela_rival")
+	var e: EscolhaMisticos = m.ginasios_ui.tela.escolher_time()
+	_ok(e.escolhidos.size() == 6, "o grupo já vem montado com 6")
+	await _foto("ginasio_escolher_time")
+	e.queue_free()
+	m._fechar_modal(m.ginasios_ui.tela)
+	await process_frame
+	m.ginasios_ui.abrir_painel()
+	await _foto("ginasio_painel")
+	for c in m.camada_modal.get_children():
+		if c is TelaGinasios:
+			m._fechar_modal(c)
+	await process_frame
+	# a luta inteira pelo caminho do jogo
+	var uids: Array = Ginasios.candidatas(j).slice(0, 6).map(func(x): return x.uid)
+	m.ginasios_ui.lutar("fogo_1", uids)
+	await process_frame
+	var tb: TelaBatalhaGinasio = null
+	for c in m.camada_modal.get_children():
+		if c is TelaBatalhaGinasio:
+			tb = c
+	_ok(tb != null and m.bloqueado, "a batalha abriu")
+	if tb:
+		tb.pausada = true
+		await create_timer(1.6).timeout
+		for i in 14:
+			tb.tocar()
+			tb.avancar(0.1)
+		await _foto("ginasio_batalha")
+		var foi := false
+		for i in 400:  # até a guardiã preparar um golpe forte
+			tb.avancar(0.05)
+			if tb.b.ini_aviso > 0.0 and tb.b.ini_forte and tb.b.ini_aviso < tb.b.ini_aviso_total * 0.6:
+				foi = true
+				break
+		_ok(foi, "a guardiã usa golpe forte com aviso")
+		await _foto("ginasio_desvie")
+		for i in 6000:
+			if tb.b.estado != BatalhaGinasio.Estado.LUTANDO:
+				break
+			tb.tocar()
+			if tb.b.pode_carregar():
+				tb.carregar()
+			tb.b.eu().hp = tb.b.eu().hp_max
+			tb.avancar(0.05)
+		await create_timer(1.6).timeout
+		await _foto("ginasio_resultado")
+		tb.fechou.emit()
+		await process_frame
+		await process_frame
+		_ok(m.ginasios_ui.tela != null, "volta para a torre")
+	m.queue_free()
+	await process_frame
+	# quem tem save antigo escolhe a cor na primeira torre
+	var velho := _jogador(20)
+	velho.mundo.erase("ginasios")
+	var w := await _mundo(velho, "reino_agua", Vector2i(14, 47))
+	w.ginasios_ui.abrir("agua_1")
+	await _foto("ginasio_escolher_cor")
+	var to: TelaOrdem = null
+	for c in w.camada_modal.get_children():
+		if c is TelaOrdem:
+			to = c
+	_ok(to != null and to.sugerida == "fogo", "sugere a cor do inicial")
+	if to:
+		to.escolheu.emit("agua")
+		await process_frame
+		_ok(Ginasios.ordem(velho) == "agua", "guardou a cor")
+	w.queue_free()
+	await process_frame
+	var menu = load("res://scenes/menu.tscn").instantiate()
+	root.add_child(menu)
+	await process_frame
+	menu._abrir_escolha()
+	_ok(menu._cor == "fogo", "o inicial sugere a cor")
+	await _foto("ginasio_cor_no_comeco")
+	menu.queue_free()
+	Festas.desligada = false

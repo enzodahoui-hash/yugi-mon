@@ -23,6 +23,7 @@
   "guilda",
   "biblioteca",
   "portao",
+  "dominio",
   "totem",
   "grama"
  ],
@@ -114,6 +115,10 @@
   "portao": {
    "nome": "Portão dos Reinos",
    "faz": "Viaje para outro reino."
+  },
+  "dominio": {
+   "nome": "Torre mais perto",
+   "faz": "Ginásio de rua: vença as guardiãs, deixe uma criatura e ganhe Lumes."
   },
   "totem": {
    "nome": "Totem Rúnico",
