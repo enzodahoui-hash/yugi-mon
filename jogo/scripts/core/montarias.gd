@@ -28,6 +28,34 @@ static func tem(j: Jogador, id: String) -> bool:
 	return id in estado(j).tem
 
 
+## Provas que a montaria pede além do preço: [{texto, tem, meta, ok}]
+static func provas(j: Jogador, id: String) -> Array:
+	var r: Array = []
+	for x in info(id).get("exige", []):
+		var meta := int(x[1])
+		var v := 0
+		var t := ""
+		match String(x[0]):
+			"nivel":
+				v = j.nivel
+				t = "Nível de mago %d" % meta
+			"montarias":
+				v = cfg().ordem.filter(func(o): return o != id and tem(j, o)).size()
+				t = "Ter as outras %d montarias" % meta
+			"torres_reinos":
+				v = Ginasios.estado(j).mapas_tomados.size()
+				t = "Tomar uma torre em cada reino"
+			"raids":
+				v = int(j.raid.get("vencidas", 0))
+				t = "Vencer %d raids" % meta
+		r.append({"texto": t, "tem": mini(v, meta), "meta": meta, "ok": v >= meta})
+	return r
+
+
+static func provada(j: Jogador, id: String) -> bool:
+	return provas(j, id).all(func(p): return p.ok)
+
+
 ## "" = comprou (e já fica escolhida).
 static func comprar(j: Jogador, id: String) -> String:
 	var i := info(id)
@@ -35,6 +63,8 @@ static func comprar(j: Jogador, id: String) -> String:
 		return "Essa montaria não existe."
 	if tem(j, id):
 		return "Você já tem %s." % i.nome
+	if not provada(j, id):
+		return "Ainda faltam provas para merecer %s." % i.nome
 	var falta := int(i.preco) - Ginasios.lumes(j)
 	if falta > 0:
 		return "Faltam %d Lumes. Eles vêm dos ginásios." % falta

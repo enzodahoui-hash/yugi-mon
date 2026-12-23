@@ -1709,7 +1709,7 @@ func _process(dt: float) -> void:
 	# quanto maior a criatura, mais longe ela anda
 	var meia := 0.0
 	if companheiro:
-		meia = CasaUI.altura_na_casa(companheiro) / T * 0.5 + (0.8 if montarias_ui.ativa() != "" else 0.0)
+		meia = CasaUI.altura_na_casa(companheiro) / T * 0.5 + montarias_ui.folga(direcao)
 	var lado := Vector2(maxf(0.8, 0.35 + meia), 0.15) if direcao.y != 0 else Vector2(0, 0.1)
 	var atras := pos_vis - Vector2(direcao) * (0.6 if direcao.y != 0 else maxf(0.6, 0.35 + meia)) + lado
 	if _comp_vis == Vector2.INF:

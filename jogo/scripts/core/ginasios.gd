@@ -79,7 +79,7 @@ static func estado(j: Jogador) -> Dictionary:
 		j.mundo["ginasios"] = {}
 	var e: Dictionary = j.mundo.ginasios
 	var padrao := {"ordem": "", "semente": randi() % 1000000, "lumes": 0, "lumes_dia": -1, "lumes_hoje": 0, "premio_dia": -1,
-		"doces_dia": -1, "doces_hoje": 0, "conquistas": 0, "diarias": 0, "torres": {}, "noticias": []}
+		"doces_dia": -1, "doces_hoje": 0, "conquistas": 0, "diarias": 0, "torres": {}, "noticias": [], "mapas_tomados": []}
 	for k in padrao:
 		if not e.has(k):
 			e[k] = padrao[k]
@@ -497,6 +497,9 @@ static func fim_da_luta(j: Jogador, id: String, caidas: Array, time: Array, venc
 		tr.visto = t
 		doces += int(cfg().vitoria.doces_conquista)
 		estado(j).conquistas = int(estado(j).conquistas) + 1
+		var mapa_id := String(info(id).get("mapa", ""))
+		if mapa_id != "" and not mapa_id in estado(j).mapas_tomados:
+			estado(j).mapas_tomados.append(mapa_id)
 		textos.push_front("A torre ficou sem dono! " + texto_lumes(ganhar_lumes(j, int(cfg().lumes.conquista), t)))
 	j.inventario.adicionar("doce_animo", doces)
 	textos.append("+%d Doce%s de Ânimo" % [doces, "s" if doces > 1 else ""])

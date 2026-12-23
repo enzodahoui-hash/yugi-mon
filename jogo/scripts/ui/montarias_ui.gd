@@ -2,7 +2,8 @@ class_name MontariasUI
 extends RefCounted
 ## O mago montado no mapa: a montaria, o mago sentado nela, o balanço do passo e o rastro. Regras em core/montarias.gd.
 
-const RASTRO := 14
+const RASTRO := 34
+const DURA := 0.9  # segundos que o rastro do cometa leva para sumir
 
 var m  # o mundo
 var _olha := -1.0       # -1 = a arte original (olhando para a esquerda), 1 = espelhada
@@ -16,6 +17,12 @@ func _init(mundo) -> void:
 
 func ativa() -> String:
 	return "" if m.vigilia or m.minerando != Vector2i(-1, -1) else Montarias.ativa(m.jogador, m.mapa)
+
+
+## Quantas casas a mais o companheiro se afasta (a cauda da vassoura é comprida).
+func folga(dir: Vector2i) -> float:
+	var id := ativa()
+	return 0.0 if id == "" else (2.1 if id == "vassoura" and dir.x != 0 else 0.8)
 
 
 func alternar() -> void:
@@ -45,10 +52,11 @@ func abrir_loja() -> void:
 func processar(dt: float) -> void:
 	for r in _rastro:
 		r[1] += dt
-	_rastro = _rastro.filter(func(r): return r[1] < 0.7)
+	_rastro = _rastro.filter(func(r): return r[1] < DURA)
 	var p: Vector2 = m.pos_vis * m.T
 	if ativa() == "vassoura" and _ult != Vector2.INF and _ult.distance_to(p) > 1.0 and _ult.distance_to(p) < 200.0:
-		_rastro.append([p + Vector2(m.T * 0.5 + randf_range(-6, 6), m.T - 48 + randf_range(-8, 10)), 0.0])
+		# nasce na cauda, não no mago: [lugar, idade, desvio da faísca]
+		_rastro.append([p + Vector2(m.T * 0.5, m.T - 60) - Vector2(m.direcao) * (74.0 if m.direcao.x != 0 else 34.0), 0.0, Vector2(randf_range(-9, 9), randf_range(-16, 16))])
 		if _rastro.size() > RASTRO:
 			_rastro.pop_front()
 	_ult = p
@@ -72,13 +80,7 @@ func desenhar(c: Control, chave: String, linha: int) -> bool:
 	c.draw_set_transform(pe, 0.0, Vector2(1.0, 0.32))
 	c.draw_circle(Vector2.ZERO, 42.0 - sobe * 0.5, Color(0, 0, 0, 0.28))
 	c.draw_set_transform(Vector2.ZERO)
-	for r in _rastro:  # estrelas da vassoura
-		var f: float = 1.0 - r[1] / 0.7
-		var q: Vector2 = r[0] - m.camera
-		var l := 3.0 + 7.0 * f
-		var cor := Color("#8fe3ff").lerp(Color("#ffe9a0"), f)
-		c.draw_rect(Rect2(q - Vector2(l / 2.0, 1.5), Vector2(l, 3)), Color(cor, f))
-		c.draw_rect(Rect2(q - Vector2(1.5, l / 2.0), Vector2(3, l)), Color(cor, f))
+	_cometa(c)
 	var base := pe - Vector2(0, sobe)
 	c.draw_set_transform(base, incl, Vector2.ONE)
 	match id:
@@ -127,17 +129,40 @@ func _sela(c: Control, p: Vector2) -> void:
 		c.draw_rect(Rect2(x - 18 + k * 8, y + 28, 4, 5), Color("#f2c14e"))
 
 
+## Rastro de luz: três fitas que afinam (roxo, azul e branco) e faíscas de quatro pontas.
+func _cometa(c: Control) -> void:
+	if _rastro.size() > 1:
+		for fita in [[30.0, Color("#6a3be0"), 0.30], [18.0, Color("#3fa4ff"), 0.45], [7.0, Color("#eafcff"), 0.75]]:
+			for i in range(1, _rastro.size()):
+				var f: float = 1.0 - _rastro[i][1] / DURA
+				if _rastro[i][0].distance_to(_rastro[i - 1][0]) < 90.0:
+					c.draw_line(_rastro[i - 1][0] - m.camera, _rastro[i][0] - m.camera, Color(fita[1], fita[2] * f), maxf(1.0, fita[0] * f))
+	for i in range(0, _rastro.size(), 2):
+		var r: Array = _rastro[i]
+		var f: float = 1.0 - r[1] / DURA
+		var q: Vector2 = r[0] + r[2] * (1.6 - f) - m.camera
+		var l := 4.0 + 8.0 * f
+		var cor := Color("#8fe3ff").lerp(Color("#fff2b8"), f)
+		c.draw_colored_polygon(PackedVector2Array([q + Vector2(0, -l), q + Vector2(l * 0.22, -l * 0.22), q + Vector2(l, 0), q + Vector2(l * 0.22, l * 0.22),
+			q + Vector2(0, l), q + Vector2(-l * 0.22, l * 0.22), q + Vector2(-l, 0), q + Vector2(-l * 0.22, -l * 0.22)]), Color(cor, f))
+
+
+## Montado de verdade: as pernas ficam uma de cada lado do cabo e a cauda ondula.
 func _vassoura(c: Control, chave: String, linha: int, alt: float) -> void:
+	var q := int(m._t * 9.0) % 4
 	if m.direcao.x != 0:
-		var t: Texture2D = m._textura("montaria_vassoura")
+		var t: Texture2D = m._textura("montaria_vassoura_%d" % q)
 		var tam := t.get_size()
-		_mago(c, chave, linha, Vector2(0, -alt + 6), 0.84)
-		c.draw_texture_rect(t, Rect2(Vector2(-tam.x * (0.42 if _olha < 0.0 else 0.58), -alt - tam.y * 0.5 + 6), Vector2(tam.x if _olha < 0.0 else -tam.x, tam.y)), false)
+		_mago(c, chave, linha, Vector2(0, -alt + 12), 0.97)
+		# o assento fica em x = 90 de 214 e o cabo, a 58 px do alto
+		c.draw_texture_rect(t, Rect2(Vector2(-90.0 if _olha < 0.0 else -(tam.x - 90.0), -alt - 58.0 + 2.0), Vector2(tam.x if _olha < 0.0 else -tam.x, tam.y)), false)
 	elif m.direcao == Vector2i.UP:
-		var a: Texture2D = m._textura("montaria_vassoura_costas")
-		_mago(c, chave, linha, Vector2(0, -alt + 2), 0.84)
-		c.draw_texture_rect(a, Rect2(Vector2(-a.get_width() * 0.375, -alt + 2), a.get_size() * 0.75), false)
+		var a: Texture2D = m._textura("montaria_vassoura_costas_%d" % q)
+		_mago(c, chave, linha, Vector2(0, -alt + 12), 0.97)
+		c.draw_texture_rect(a, Rect2(Vector2(-a.get_width() / 2.0, -alt - 22), a.get_size()), false)
 	else:
+		var tr: Texture2D = m._textura("montaria_vassoura_atras_%d" % q)
+		c.draw_texture_rect(tr, Rect2(Vector2(-tr.get_width() / 2.0, -alt - tr.get_height() + 14), tr.get_size()), false)
 		var f: Texture2D = m._textura("montaria_vassoura_frente")
-		_mago(c, chave, linha, Vector2(0, -alt + 2), 0.84)
-		c.draw_texture_rect(f, Rect2(Vector2(-f.get_width() / 2.0, -alt - 14), f.get_size()), false)
+		_mago(c, chave, linha, Vector2(0, -alt + 12), 0.97)
+		c.draw_texture_rect(f, Rect2(Vector2(-f.get_width() / 2.0, -alt - 18), f.get_size()), false)

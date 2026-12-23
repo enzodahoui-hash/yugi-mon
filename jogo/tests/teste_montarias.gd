@@ -37,9 +37,9 @@ func _initialize() -> void:
 		_ok(ResourceLoader.exists("res://arte/itens/montaria_%s.png" % id), "ícone de " + id)
 	_ok(Montarias.alternar(j, fora, Vector2i.ZERO) != "", "sem montaria não monta")
 	_ok(Montarias.comprar(j, "cervo") != "", "sem Lumes não compra")
-	Ginasios.estado(j).lumes = 10000
-	_ok(Montarias.comprar(j, "cervo") == "" and Ginasios.lumes(j) == 9700, "o cervo custa 300")
-	_ok(Montarias.comprar(j, "cervo") != "" and Ginasios.lumes(j) == 9700, "não cobra duas vezes")
+	Ginasios.estado(j).lumes = 12000
+	_ok(Montarias.comprar(j, "cervo") == "" and Ginasios.lumes(j) == 11700, "o cervo custa 300")
+	_ok(Montarias.comprar(j, "cervo") != "" and Ginasios.lumes(j) == 11700, "não cobra duas vezes")
 	_ok(Montarias.velocidade(j, fora) == 1.4 and Montarias.velocidade(j, dentro) == 1.0, "vale só ao ar livre")
 	# água
 	var agua: Array[Vector2i] = fora.encontrar("~")
@@ -51,6 +51,22 @@ func _initialize() -> void:
 				beira = c + d
 				na_agua = c
 	_ok(beira.x >= 0 and not fora.passavel(na_agua) and fora.passavel_voando(na_agua), "a água só é caminho para quem flutua")
+	# a vassoura é o troféu: preço alto e quatro provas
+	_ok(int(Montarias.info("vassoura").preco) >= 3 * int(Montarias.info("tapete").preco), "a vassoura é de longe a mais cara")
+	_ok(Montarias.comprar(j, "vassoura") != "" and not Montarias.tem(j, "vassoura"), "sem as provas, nem com Lumes de sobra")
+	_ok(Montarias.provas(j, "vassoura").size() == 4 and Montarias.provas(j, "vassoura").all(func(p): return p.texto != "" and not p.ok), "quatro provas com nome")
+	var rl := RandomNumberGenerator.new()
+	Ginasios.fim_da_luta(j, "inicial_1", [], [], true, rl)
+	Ginasios.fim_da_luta(j, "fogo_1", [], [], true, rl)
+	_ok(Ginasios.estado(j).mapas_tomados.size() <= 2, "um reino por vez")
+	for el in ["inicial"] + Ginasios.ordens():
+		var tr := Ginasios.torre(j, el + "_1")
+		tr.guardas.clear()
+		Ginasios.fim_da_luta(j, el + "_1", [], [], true, rl)
+	_ok(Ginasios.estado(j).mapas_tomados.size() == 8, "tomar torres conta os 8 reinos")
+	j.nivel = 40
+	j.raid["vencidas"] = 15
+	Ginasios.estado(j).lumes = 12000
 	for id in ["guara", "tapete", "vassoura"]:
 		_ok(Montarias.comprar(j, id) == "", "compra " + id)
 	_ok(Montarias.alternar(j, fora, na_agua) != "" and Montarias.flutua(j, fora), "não desce no meio da água")
@@ -118,6 +134,11 @@ func _initialize() -> void:
 			c._montar()
 			_ok(c.botoes.guara.disabled and not c.botoes.cervo.disabled, "só compra o que dá para pagar")
 	await _foto("montaria_loja")
+	for c in m.camada_modal.get_children():
+		if c is TelaMontarias:
+			c._celebrar(Montarias.info("vassoura"))
+			await create_timer(1.3).timeout
+	await _foto("montaria_trofeu")
 	m.queue_free()
 	await process_frame
 	Festas.desligada = false
