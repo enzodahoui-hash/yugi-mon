@@ -117,6 +117,19 @@ func _initialize() -> void:
 		await create_timer(0.06).timeout
 	if DisplayServer.get_name() != "headless":
 		root.get_texture().get_image().save_png("res://prints/montaria_vassoura.png")
+	# o tapete no mesmo lugar, com o rastro de névoa
+	Montarias.escolher(j, "tapete")
+	m.montarias_ui._rastro.clear()
+	for i in 14:
+		m._cooldown_passo = 0.0
+		if m.mapa.passavel_voando(m.pos + m.direcao):
+			m._tentar_passo(m.pos + m.direcao)
+		else:
+			m.direcao = -m.direcao
+		await create_timer(0.07).timeout
+	if DisplayServer.get_name() != "headless":
+		root.get_texture().get_image().save_png("res://prints/montaria_tapete.png")
+	Montarias.escolher(j, "vassoura")
 	m.montarias_ui.alternar()
 	m.pos = beira
 	m.pos_vis = Vector2(beira)

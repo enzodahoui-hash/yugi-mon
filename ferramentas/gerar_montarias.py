@@ -1,6 +1,6 @@
 """Montarias do mago (jogo/arte/mapa/montaria_*.png e ícones em arte/itens/).
 As duas de carne e osso saem das artes do próprio jogo (Galhadeiro e Guarabraseiro), recoloridas e reduzidas.
-O tapete é desenhado aqui em pixels de 3; a Vassoura Cometa, em traço fino, para ser a mais bonita de todas. Rode: python ferramentas/gerar_montarias.py"""
+O tapete e a Vassoura Cometa são desenhados aqui, em 4x, e reduzidos ao tamanho do jogo. Rode: python ferramentas/gerar_montarias.py"""
 import colorsys, math, os
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -44,48 +44,6 @@ def guara(h, s, v):  # fogo vermelho vira fogo rúnico azul
         fogo = 0.03 < h < 0.17
         return (0.50 if fogo else 0.63), s * (0.75 if fogo else 0.72), v * (1.0 if fogo else 0.95)
     return h, s, v
-
-
-def grande(im):
-    return im.resize((im.width * 3, im.height * 3), Image.NEAREST)
-
-
-ROXO, ROXO2, ROXO3 = (96, 58, 168, 255), (128, 84, 206, 255), (62, 36, 116, 255)
-OURO, OURO2, LINHA = (242, 193, 78, 255), (190, 132, 44, 255), (28, 18, 48, 255)
-
-
-def tapete(fase):
-    """Losango achatado que ondula, com franja e runas douradas. 46x24 px."""
-    im = Image.new("RGBA", (46, 26), (0, 0, 0, 0))
-    px = im.load()
-    for x in range(3, 43):
-        onda = round(1.6 * math.sin(x * 0.32 + fase))
-        borda = x in (3, 4, 41, 42)
-        for k in range(14):
-            y = 5 + onda + k
-            u = (x - 23) / 19.0
-            w = (k - 6.5) / 6.5
-            cor = ROXO
-            if k in (0, 13) or borda:
-                cor = OURO if k != 13 else OURO2
-            elif k in (1, 12):
-                cor = ROXO3
-            elif abs(abs(u) * 1.1 + abs(w) - 0.72) < 0.10:
-                cor = OURO
-            elif abs(u) * 1.1 + abs(w) < 0.4:
-                cor = ROXO2
-            elif (x + k) % 9 == 0:
-                cor = ROXO2
-            px[x, y] = cor
-        px[x, 5 + onda + 14] = ROXO3   # espessura
-        px[x, 5 + onda + 15] = LINHA
-        px[x, 5 + onda - 1] = LINHA
-    for lado in (0, 43):  # franja
-        onda = round(1.6 * math.sin((3 if lado == 0 else 42) * 0.32 + fase))
-        for k in range(0, 14, 2):
-            for d in range(3):
-                px[lado + d, 5 + onda + k] = OURO if d % 2 == 0 else OURO2
-    return grande(im)
 
 
 # ---------------------------------------------------------------- Vassoura Cometa (o troféu do jogo)
@@ -280,6 +238,143 @@ def vassoura_costas(fase=0.0):
     return r
 
 
+# ---------------------------------------------------------------- Tapete de Névoa
+# O tecido é bordado plano (TEC_L x TEC_A) e depois ondula em perspectiva; a ponta da frente enrola para cima.
+VINHO, VINHO2, VINHO3 = (158, 32, 74), (206, 62, 98), (98, 16, 56)
+PETROLEO, PETROLEO2 = (18, 78, 104), (54, 158, 176)
+TEC_L, TEC_A = 240, 132
+
+
+def tecido():
+    """O bordado, com u da frente (esquerda) para trás."""
+    k = 4
+    im = Image.new("RGB", (TEC_L * k, TEC_A * k), VINHO)
+    d = ImageDraw.Draw(im)
+
+    def caixa(m, cor):
+        d.rectangle((m * k, m * k, (TEC_L - m) * k - 1, (TEC_A - m) * k - 1), fill=cor)
+
+    def losango(x, y, rx, ry, cor):
+        d.polygon([(x * k, (y - ry) * k), ((x + rx) * k, y * k), (x * k, (y + ry) * k), ((x - rx) * k, y * k)], fill=cor)
+    caixa(0, AURO)
+    caixa(5, PETROLEO)
+    caixa(21, AURO)
+    caixa(25, VINHO)
+    for i in range(12):  # barra: losangos e pontos de ouro
+        x = 13 + i * (TEC_L - 26) / 11
+        for y in (13, TEC_A - 13):
+            losango(x, y, 6.5, 6.5, AURO)
+            losango(x, y, 3.4, 3.4, (150, 236, 255) if i % 2 else VINHO2)
+    for i in range(1, 6):
+        y = 13 + i * (TEC_A - 26) / 6
+        for x in (13, TEC_L - 13):
+            losango(x, y, 6.5, 6.5, AURO)
+            losango(x, y, 3.4, 3.4, VINHO2 if i % 2 else (150, 236, 255))
+    cx, cy = TEC_L / 2, TEC_A / 2
+    for x in range(34, TEC_L - 30, 14):  # trama miúda do fundo
+        for y in range(34, TEC_A - 28, 13):
+            losango(x, y, 2.2, 2.2, VINHO3)
+    for sx in (-1, 1):  # cantoneiras
+        for sy in (-1, 1):
+            x, y = cx + sx * (cx - 25), cy + sy * (cy - 25)
+            d.polygon([(x * k, y * k), ((x - sx * 36) * k, y * k), (x * k, (y - sy * 26) * k)], fill=AURO)
+            d.polygon([(x * k, y * k), ((x - sx * 30) * k, y * k), (x * k, (y - sy * 21) * k)], fill=PETROLEO)
+            losango(x - sx * 9, y - sy * 7, 4, 4, AURO2)
+    for rx, ry, cor in ((72, 40, AURO), (67, 36, PETROLEO), (52, 28, AURO), (48, 25, VINHO2)):  # medalhão
+        losango(cx, cy, rx, ry, cor)
+    for sx in (-1, 1):
+        losango(cx + sx * 78, cy, 7, 7, AURO)
+        losango(cx + sx * 78, cy, 3.6, 3.6, (150, 236, 255))
+    d.ellipse(((cx - 19) * k, (cy - 19) * k, (cx + 19) * k, (cy + 19) * k), fill=AURO)
+    d.ellipse(((cx - 16) * k, (cy - 16) * k, (cx + 16) * k, (cy + 16) * k), fill=PETROLEO2)
+    return im.resize((TEC_L, TEC_A), Image.LANCZOS)
+
+
+def pano(fase, vista):
+    """vista: lado (frente à esquerda), frente (vem para a câmera) ou costas. Devolve a imagem pronta."""
+    l, a = (196, 116) if vista == "lado" else (150, 116)
+    im, d = tela(l, a)
+    tec = tecido().load()
+
+    def onda(u, v):
+        return 4.6 * math.sin(u * 7.4 - fase + v * 0.9) * (0.35 + 0.65 * abs(u - 0.5) * 2)
+
+    def enrola(u):
+        return max(0.0, (0.17 - u) / 0.17) ** 1.7
+
+    def ponto(u, v):
+        if vista == "lado":
+            return 22 + 152 * u + (v - 0.5) * -20 + 9 * enrola(u), 34 + 44 * v + onda(u, v) - 19 * enrola(u)
+        w = u if vista == "costas" else 1 - u  # w = 0 em cima (longe), 1 embaixo (perto)
+        larg = 92 + 18 * w
+        sobe = enrola(u) * (13 if vista == "costas" else 10)
+        return 75 + (v - 0.5) * larg, 32 + 50 * w + onda(u, v) * 0.8 - sobe + 5 * math.sin(v * math.pi * 2 + fase * 1.0) * 0.5
+
+    def luz(u, v):
+        inclina = onda(u + 0.02, v) - onda(u - 0.02, v)
+        return 1.0 - inclina * 0.17 + 0.18 * enrola(u)
+
+    # espessura: a mesma malha, mais baixa e escura
+    borda = [ponto(i / 60, 0) for i in range(61)] + [ponto(1, i / 30) for i in range(31)] + [ponto(1 - i / 60, 1) for i in range(61)] + [ponto(0, 1 - i / 30) for i in range(31)]
+    for k in (4.4, 3.0, 1.5):
+        d.polygon(e4([(x, y + k) for x, y in borda]), fill=(64, 12, 44) if k > 4 else AURO3)
+    # franja das duas pontas e borlas dos cantos
+    for u, s in ((0.0, -1), (1.0, 1)):
+        for i in range(17):
+            v = 0.02 + 0.96 * i / 16
+            x, y = ponto(u, v)
+            bal = 1.8 * math.sin(fase + i * 0.7)
+            if vista == "lado":
+                pts = [(x - s, y + 1), (x + s * 5, y + 2.5), (x + s * 9, y + 6 + bal)]
+            else:
+                baixo = 1 if (u == 0) == (vista == "frente") else -1
+                pts = [(x, y), (x + bal * 0.4, y + 5 * baixo), (x + bal, y + 9 * baixo)]
+            canto = i in (0, 16)
+            fio(d, pts, lambda t, c=canto: (4.6 if c else 2.6) * (0.8 + 0.4 * t), AURO3 if i % 2 else AURO)
+            if canto:
+                d.ellipse(e4([(pts[1][0] - 3, pts[1][1] - 3), (pts[1][0] + 3, pts[1][1] + 3)])[0] + e4([(pts[1][0] - 3, pts[1][1] - 3), (pts[1][0] + 3, pts[1][1] + 3)])[1], fill=AURO2)
+    malha = [[ponto(i / TEC_L, j / TEC_A) for j in range(TEC_A + 1)] for i in range(TEC_L + 1)]
+    ordem = range(TEC_L - 1, -1, -1) if vista != "costas" else range(TEC_L)
+    for i in ordem:
+        u = i / TEC_L
+        for j in range(TEC_A):
+            f = luz(u, j / TEC_A)
+            cor = tuple(max(0, min(255, int(c * f))) for c in tec[i, j])
+            d.polygon(e4([malha[i][j], malha[i + 1][j], malha[i + 1][j + 1], malha[i][j + 1]]), fill=cor)
+    # névoa rolando por baixo
+    n = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    dn = ImageDraw.Draw(n)
+    cx, base, abre = (98, 86, 72) if vista == "lado" else (75, 90, 48)
+    for i in range(9):
+        t = (i / 8 - 0.5) * 2
+        x = cx + t * abre + 3 * math.sin(fase + i)
+        y = base - 5 * abs(t) + 2.5 * math.cos(fase + i * 1.9)
+        r = 13 - 4 * abs(t) + 1.5 * math.sin(fase * 1 + i * 2.3)
+        dn.ellipse(((x - r * 1.35) * F, (y - r * 0.72) * F, (x + r * 1.35) * F, (y + r * 0.72) * F), fill=(222, 232, 255, 205))
+        dn.ellipse(((x - r * 0.9) * F, (y - r * 0.66) * F, (x + r * 0.7) * F, (y + r * 0.1) * F), fill=(255, 255, 255, 225))
+    v = n.getchannel("A").filter(ImageFilter.GaussianBlur(2.2 * F))
+    n = Image.composite(n, Image.new("RGBA", n.size, (232, 240, 255, 255)), n.getchannel("A"))
+    n.putalpha(v)
+    n.alpha_composite(contorno(im))
+    dn = ImageDraw.Draw(n)
+    for k, (x, y) in enumerate(((0.12, 0.2), (0.9, 0.75), (0.65, 0.05))):
+        px, py = ponto(x, y)
+        r = 2.6 + 1.6 * math.sin(fase + k * 2.1)
+        estrela(dn, px, py - 3, r, (255, 250, 214, 255))
+    return n.resize((l, a), Image.LANCZOS)
+
+
+def tufo():
+    """Um tufo de névoa macio para o rastro do tapete. 64x40 px."""
+    v = Image.new("L", (64 * F, 40 * F), 0)
+    d = ImageDraw.Draw(v)
+    for x, y, r in ((20, 23, 10), (32, 18, 12), (44, 23, 9), (32, 26, 9)):
+        d.ellipse(((x - r) * F, (y - r * 0.8) * F, (x + r) * F, (y + r * 0.8) * F), fill=235)
+    im = Image.new("RGBA", v.size, (236, 243, 255, 255))
+    im.putalpha(v.filter(ImageFilter.GaussianBlur(4 * F)))
+    return im.resize((64, 40), Image.LANCZOS)
+
+
 def icone(im, nome):
     im = im.crop(im.getbbox())
     e = min(120 / im.width, 120 / im.height)
@@ -293,8 +388,10 @@ if __name__ == "__main__":
     icone(criatura("galhadeiro", "cervo", 126, cervo), "cervo")
     icone(criatura("guarabraseiro", "guara", 104, guara), "guara")
     for i in range(4):
-        salvar(tapete(i * math.pi / 2), "tapete_%d" % i)
-    icone(tapete(0), "tapete")
+        for vista in ("lado", "frente", "costas"):
+            salvar(pano(i * math.pi / 2, vista), "tapete_%s_%d" % (vista, i))
+    icone(pano(0, "lado"), "tapete")
+    salvar(tufo(), "nevoa")
     for i in range(4):
         salvar(vassoura(i * math.pi / 2), "vassoura_%d" % i)
         salvar(vassoura_atras(i * math.pi / 2), "vassoura_atras_%d" % i)

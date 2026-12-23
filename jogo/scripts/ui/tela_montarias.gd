@@ -41,9 +41,11 @@ func _montar() -> void:
 		var p := PecasGinasio.painel(self, Rect2(40 + i * 303, 112, 291, 500), Color("#1d1430").lerp(cor, 0.16 if usa else 0.04), Tema.OURO if usa else (Color("#8d7ab8") if tem else Color("#4a3a6e")), 4 if usa else 2, 18)
 		var f := PecasGinasio.painel(p, Rect2(16, 16, 259, 190), Color("#2c2046"), Color(1, 1, 1, 0.12), 1)
 		var lenda: bool = inf.get("lendaria", false)
-		if lenda:
+		if inf.flutua:  # as que voam aparecem voando
 			var v := Vitrine.new()
 			v.size = f.size
+			v.arte = "vassoura_%d" if lenda else "tapete_lado_%d"
+			v.raios = lenda
 			v.clip_contents = true
 			f.add_child(v)
 			f.move_child(v, 0)
@@ -134,9 +136,11 @@ func _celebrar(inf: Dictionary) -> void:
 			_festa = null, true, 24)
 
 
-## A Vassoura Cometa viva: raios girando, estrelas passando e a cauda ondulando.
+## A montaria voando na vitrine: o céu passa e a arte ondula. A lendária ainda ganha raios girando.
 class Vitrine extends Control:
 	var esc := 1.0
+	var arte := "vassoura_%d"
+	var raios := true
 	var entrada := 1.0  # 0 = ainda fora da tela
 	var _t := 0.0
 	var _q: Array[Texture2D] = []
@@ -144,7 +148,7 @@ class Vitrine extends Control:
 	func _ready() -> void:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		for i in 4:
-			_q.append(load("res://arte/mapa/montaria_vassoura_%d.png" % i))
+			_q.append(load("res://arte/mapa/montaria_%s.png" % (arte % i)))
 
 	func _process(dt: float) -> void:
 		_t += dt
@@ -154,7 +158,7 @@ class Vitrine extends Control:
 	func _draw() -> void:
 		var c := size / 2.0
 		var raio := size.length() * 0.6
-		for i in 12:
+		for i in 12 if raios else 0:
 			var a := _t * 0.18 + i * TAU / 12.0
 			draw_colored_polygon(PackedVector2Array([c, c + Vector2.from_angle(a) * raio, c + Vector2.from_angle(a + 0.24) * raio]), Color(0.42, 0.62, 1.0, 0.10 * entrada))
 		for i in 26:  # o céu corre para trás

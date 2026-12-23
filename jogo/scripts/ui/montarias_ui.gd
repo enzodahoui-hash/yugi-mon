@@ -22,7 +22,7 @@ func ativa() -> String:
 ## Quantas casas a mais o companheiro se afasta (a cauda da vassoura é comprida).
 func folga(dir: Vector2i) -> float:
 	var id := ativa()
-	return 0.0 if id == "" else (2.1 if id == "vassoura" and dir.x != 0 else 0.8)
+	return 0.0 if id == "" else (2.1 if id == "vassoura" and dir.x != 0 else (1.5 if id == "tapete" else 0.8))
 
 
 func alternar() -> void:
@@ -54,7 +54,7 @@ func processar(dt: float) -> void:
 		r[1] += dt
 	_rastro = _rastro.filter(func(r): return r[1] < DURA)
 	var p: Vector2 = m.pos_vis * m.T
-	if ativa() == "vassoura" and _ult != Vector2.INF and _ult.distance_to(p) > 1.0 and _ult.distance_to(p) < 200.0:
+	if ativa() in ["vassoura", "tapete"] and _ult != Vector2.INF and _ult.distance_to(p) > 1.0 and _ult.distance_to(p) < 200.0:
 		# nasce na cauda, não no mago: [lugar, idade, desvio da faísca]
 		_rastro.append([p + Vector2(m.T * 0.5, m.T - 60) - Vector2(m.direcao) * (74.0 if m.direcao.x != 0 else 34.0), 0.0, Vector2(randf_range(-9, 9), randf_range(-16, 16))])
 		if _rastro.size() > RASTRO:
@@ -80,16 +80,15 @@ func desenhar(c: Control, chave: String, linha: int) -> bool:
 	c.draw_set_transform(pe, 0.0, Vector2(1.0, 0.32))
 	c.draw_circle(Vector2.ZERO, 42.0 - sobe * 0.5, Color(0, 0, 0, 0.28))
 	c.draw_set_transform(Vector2.ZERO)
-	_cometa(c)
+	if id == "vassoura":
+		_cometa(c)
+	elif id == "tapete":
+		_bruma(c)
 	var base := pe - Vector2(0, sobe)
 	c.draw_set_transform(base, incl, Vector2.ONE)
 	match id:
 		"tapete":
-			for k in 4:  # névoa debaixo do tapete
-				c.draw_circle(Vector2(-48 + k * 32 + sin(m._t * 1.6 + k) * 6, -6), 14, Color(0.85, 0.82, 1.0, 0.16))
-			var tex: Texture2D = m._textura("montaria_tapete_%d" % (int(m._t * 7.0) % 4))
-			c.draw_texture_rect(tex, Rect2(-tex.get_size() * Vector2(0.5, 1.0), tex.get_size()), false)
-			_mago(c, chave, linha, Vector2(0, -float(inf.sela[1])), 0.80)
+			_tapete(c, chave, linha, float(inf.sela[1]))
 		"vassoura":
 			_vassoura(c, chave, linha, float(inf.sela[1]))
 		_:
@@ -127,6 +126,33 @@ func _sela(c: Control, p: Vector2) -> void:
 	c.draw_colored_polygon(PackedVector2Array([Vector2(x, y + 9), Vector2(x + 5, y + 14), Vector2(x, y + 19), Vector2(x - 5, y + 14)]), Color("#ffe9a0"))
 	for k in 5:  # franja
 		c.draw_rect(Rect2(x - 18 + k * 8, y + 28, 4, 5), Color("#f2c14e"))
+
+
+## Tapete de Névoa: o pano ondula, o mago vai sentado no medalhão.
+func _tapete(c: Control, chave: String, linha: int, alt: float) -> void:
+	var vista := "lado" if m.direcao.x != 0 else ("costas" if m.direcao == Vector2i.UP else "frente")
+	var t: Texture2D = m._textura("montaria_tapete_%s_%d" % [vista, int(m._t * 7.0) % 4])
+	var tam := t.get_size()
+	var espelha := vista == "lado" and _olha > 0.0
+	c.draw_texture_rect(t, Rect2(Vector2(-tam.x / 2.0, -alt - 58.0), Vector2(-tam.x if espelha else tam.x, tam.y)), false)
+	c.draw_colored_polygon(_elipse(Vector2(0, -alt + 2), Vector2(24, 8)), Color(0.1, 0.02, 0.1, 0.35))  # sombra de quem está sentado
+	_mago(c, chave, linha, Vector2(0, -alt - 5), 0.84)
+
+
+func _elipse(centro: Vector2, raio: Vector2) -> PackedVector2Array:
+	var p := PackedVector2Array()
+	for i in 20:
+		p.append(centro + Vector2(cos(i * TAU / 20.0) * raio.x, sin(i * TAU / 20.0) * raio.y))
+	return p
+
+
+## Rastro do tapete: tufos de névoa que crescem e somem.
+func _bruma(c: Control) -> void:
+	var t: Texture2D = m._textura("montaria_nevoa")
+	for r in _rastro:
+		var f: float = 1.0 - r[1] / DURA
+		var tam := t.get_size() * (1.5 - 0.7 * f)
+		c.draw_texture_rect(t, Rect2(r[0] + r[2] * 0.6 + Vector2(0, 18) - tam / 2.0 - m.camera, tam), false, Color(1, 1, 1, 0.55 * f))
 
 
 ## Rastro de luz: três fitas que afinam (roxo, azul e branco) e faíscas de quatro pontas.
