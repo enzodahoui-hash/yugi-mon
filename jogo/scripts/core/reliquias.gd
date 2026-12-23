@@ -120,6 +120,127 @@ static func tentar_drop(j: Jogador, chance: float, rng: RandomNumberGenerator, c
 	return sortear(j, rng, cid, tabela)
 
 
+## Dá `n` relíquias sorteadas de uma raridade (cid "" = qualquer conjunto). Retorna {id: quantas}.
+static func ganhar_varias(j: Jogador, raridade: String, n: int, rng: RandomNumberGenerator, cid := "") -> Dictionary:
+	var ids: Array = cfg().pecas.keys().filter(func(i): return cid == "" or String(cfg().pecas[i].conjunto) == cid)
+	var veio := {}
+	for i in n:
+		var id := String(ids[rng.randi_range(0, ids.size() - 1)])
+		ganhar(j, id, raridade)
+		veio[id] = int(veio.get(id, 0)) + 1
+	return veio
+
+
+## Sorteia as relíquias que uma atividade dá (reliquias.json → ganhos). Retorna o texto ou "".
+static func achar(j: Jogador, fonte: String, rng: RandomNumberGenerator, mult_chance := 1.0, cid := "") -> String:
+	if j.espiritos.is_empty() or not Espiritos.liberados(j):
+		return ""
+	var textos: Array = []
+	for g in cfg().ganhos.get(fonte, []):
+		if rng.randf() >= float(g[1]) * mult_chance:
+			continue
+		var veio := ganhar_varias(j, String(g[0]), rng.randi_range(int(g[2]), int(g[3])), rng, cid)
+		for id in veio:
+			textos.append("+%d %s (relíquia %s)" % [veio[id], peca(id).nome, String(cfg().raridades[g[0]].nome).to_lower()])
+	return ", ".join(textos)
+
+
+# ================================================================ fusão
+
+## Relíquias que podem entrar na fusão: soltas e, a não ser com `todas`, só as de nível 1 (as fortalecidas entram só à mão).
+static func para_fundir(j: Jogador, raridade: String, todas := false) -> Array:
+	var presas := {}
+	for sid in j.espiritos:
+		for u in j.espiritos[sid].get("reliquias", []):
+			presas[String(u)] = true
+	return j.reliquias.filter(func(r): return String(r.raridade) == raridade and not presas.has(String(r.uid)) and (todas or int(r.nivel) <= 1))
+
+
+static func receita(raridade: String) -> Dictionary:
+	return cfg().fusao.get(raridade, {})
+
+
+static func fusoes_prontas(j: Jogador, raridade := "") -> int:
+	var n := 0
+	for r in ([raridade] if raridade != "" else RARIDADES):
+		n += para_fundir(j, r).size() / maxi(1, int(receita(r).get("usa", 4)))
+	return n
+
+
+static func falta_promessa(j: Jogador, raridade: String) -> int:
+	return maxi(0, int(receita(raridade).promessa) - int(j.mundo.get("promessa_reliquia", {}).get(raridade, 0)))
+
+
+## Completa a escolha (lista de uid): do conjunto da primeira que já está no círculo e, sem ela, da peça que mais sobra.
+static func escolher(j: Jogador, raridade: String, ja: Array = []) -> Array:
+	var r := ja.duplicate()
+	var livres := para_fundir(j, raridade).filter(func(x): return not String(x.uid) in r)
+	var quantas := {}
+	for x in livres:
+		quantas[x.id] = int(quantas.get(x.id, 0)) + 1
+	var alvo := String(peca(buscar(j, String(r[0])).id).conjunto) if not r.is_empty() else ""
+	var peso := func(x): return (100000 if alvo != "" and String(peca(x.id).conjunto) == alvo else 0) + int(quantas[x.id])
+	livres.sort_custom(func(a, b): return peso.call(a) > peso.call(b))
+	for x in livres:
+		if r.size() >= int(receita(raridade).usa):
+			break
+		r.append(String(x.uid))
+	return r
+
+
+## Consome as relíquias e tenta uma da raridade acima, do conjunto de uma delas. Falhou: volta 1 das que entraram.
+## Metade do Aço dos níveis volta sempre. Retorna {} se não pode, ou {sucesso, garantido, id, novo, raridade}.
+static func fundir(j: Jogador, raridade: String, uids: Array, rng: RandomNumberGenerator) -> Dictionary:
+	var rc := receita(raridade)
+	if rc.is_empty() or uids.size() != int(rc.usa):
+		return {}
+	var livres := {}
+	for x in para_fundir(j, raridade, true):
+		livres[String(x.uid)] = x
+	var usadas: Array = []
+	for u in uids:
+		if not livres.has(String(u)):  # presa, de outra raridade ou repetida
+			return {}
+		usadas.append(livres[String(u)])
+		livres.erase(String(u))
+	var tinha := {}
+	for x in j.reliquias:
+		if String(x.raridade) == String(rc.vira):
+			tinha[String(x.id)] = true
+	for x in usadas:
+		j.inventario.aco_negro += aco_investido(x) / 2
+		_apagar(j, String(x.uid))
+	if not j.mundo.has("promessa_reliquia"):
+		j.mundo["promessa_reliquia"] = {}
+	var garantido := falta_promessa(j, raridade) == 0
+	var deu := garantido or rng.randf() < float(rc.chance)
+	j.mundo.promessa_reliquia[raridade] = 0 if deu else int(j.mundo.promessa_reliquia.get(raridade, 0)) + 1
+	var modelo: Dictionary = usadas[rng.randi_range(0, usadas.size() - 1)]
+	var id := String(modelo.id)
+	if deu:
+		var ids: Array = []
+		if bool(rc.get("novo", false)):  # lendárias repetidas chamam uma que ainda falta
+			ids = cfg().pecas.keys().filter(func(i): return not tinha.has(String(i)))
+		if ids.is_empty():
+			ids = cfg().pecas.keys().filter(func(i): return String(cfg().pecas[i].conjunto) == String(peca(id).conjunto))
+		id = String(ids[rng.randi_range(0, ids.size() - 1)])
+	var rar := String(rc.vira) if deu else raridade
+	ganhar(j, id, rar)
+	j.diario["fusoes_reliquia"] = int(j.diario.get("fusoes_reliquia", 0)) + 1
+	return {"sucesso": deu, "garantido": garantido and float(rc.chance) < 1.0, "id": id, "novo": deu and not tinha.has(id), "raridade": rar}
+
+
+## Funde enquanto houver relíquias de nível 1 soltas. Retorna a lista de resultados.
+static func fundir_tudo(j: Jogador, raridade: String, rng: RandomNumberGenerator, limite := 200) -> Array:
+	var r: Array = []
+	while r.size() < limite:
+		var res := fundir(j, raridade, escolher(j, raridade), rng)
+		if res.is_empty():
+			break
+		r.append(res)
+	return r
+
+
 # ================================================================ encaixes
 
 ## Encaixes de um espírito: [{estrela, aberto}] (quantos a raridade tem; abrem com as estrelas).

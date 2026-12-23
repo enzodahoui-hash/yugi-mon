@@ -6,6 +6,7 @@ extends Control
 
 signal mudou
 signal fechou
+signal outra  # ir para a outra fusão (espíritos <-> relíquias)
 
 const C := Vector2(424, 306)
 const RAIO := 168.0
@@ -29,6 +30,7 @@ var _palco: Control
 var _nos_vaga: Array = []
 var _alvo: TextureRect
 var _msg := ""
+var _mostra: Array = []  # ids que giram no círculo (as peças já foram gastas)
 var btn_fundir: Button  # testes
 var btn_tudo: Button
 var btn_ok: Button
@@ -43,15 +45,46 @@ func _ready() -> void:
 	_chama = load("res://arte/efeitos/chama.png")
 	if ResourceLoader.exists("res://arte/reinos/espiritos_fundo.png"):
 		_fundo = load("res://arte/reinos/espiritos_fundo.png")
-	for r in Espiritos.ORDEM:  # abre no primeiro grau que já dá para fundir
-		if Espiritos.fusoes_prontas(jogador, r) > 0:
+	if not grau in _ordem():
+		grau = _ordem()[0]
+	for r in _ordem():  # abre no primeiro grau que já dá para fundir
+		if _prontas(r) > 0:
 			grau = r
 			break
 	_montar()
 
 
+# ---------------------------------------------------------------- o que se funde (TelaFusaoReliquias troca estas)
+# `v` é o que ocupa uma vaga: aqui o id do espírito; nas relíquias, o uid da peça.
+
+func _palavras() -> Dictionary:
+	return {"titulo": "Fusão de Espíritos", "outra": "Relíquias", "um": "espírito", "varios": "espíritos", "icone": "espirito_",
+		"guardado": "guardado", "novo": "um", "sai": "sair um espírito", "este": "o espírito",
+		"plural": {"incomum": "incomuns", "raro": "raros", "epico": "épicos", "lendario": "lendários"},
+		"regra": "Só os repetidos entram aqui. O espírito que você usa nunca é gasto. Toque para pôr no círculo.",
+		"lendario": "%d lendários repetidos chamam um que ainda falta",
+		"onde": "Eles caem em batalhas, capturas, totens, mina, torres, raids e baús.", "dica": "",
+		"po": "+%d Pó Espiritual, que sobe as estrelas dos seus espíritos."}
+
+
+func _ordem() -> Array:
+	return Espiritos.ORDEM
+
+
 func _receita() -> Dictionary:
 	return Espiritos.receita(grau)
+
+
+func _prontas(r: String) -> int:
+	return Espiritos.fusoes_prontas(jogador, r)
+
+
+func _total(r: String) -> int:
+	return Espiritos.total_copias(jogador, r)
+
+
+func _falta() -> int:
+	return Espiritos.falta_promessa(jogador, grau)
 
 
 func _cor(r: String) -> Color:
@@ -60,6 +93,65 @@ func _cor(r: String) -> Color:
 
 func _nome(r: String) -> String:
 	return String(Espiritos.cfg().raridades[r].nome)
+
+
+func _imagem(id: String) -> Texture2D:
+	return TelaEspiritos.arte(id)
+
+
+func _nome_de(id: String) -> String:
+	return String(Espiritos.dados(id).nome)
+
+
+func _id_da_vaga(v: String) -> String:
+	return v
+
+
+func _efeito_novo(id: String) -> String:
+	return "  ·  ".join(Espiritos.textos_efeitos(id, 1))
+
+
+func _escolher(ja: Array) -> Array:
+	return Espiritos.escolher_copias(jogador, grau, ja)
+
+
+func _fundir_um() -> Dictionary:
+	return Espiritos.fundir(jogador, grau, vagas, _rng)
+
+
+func _fundir_muitos() -> Array:
+	return Espiritos.fundir_tudo(jogador, grau, _rng)
+
+
+func _po_das_vagas() -> int:
+	var po := 0
+	for id in vagas:
+		po += int(Espiritos.raridade(String(id)).duplicata_po)
+	return po
+
+
+func _desfazer() -> int:
+	return Espiritos.desfazer(jogador, vagas)
+
+
+## Cartas da direita: [{id, resta, tem, pegar (vaga que entra ao tocar), nota}].
+func _guardados() -> Array:
+	var ids := Espiritos.lista().filter(func(e): return String(e.raridade) == grau).map(func(e): return String(e.id))
+	ids.sort_custom(func(a, b): return Espiritos.copias(jogador, a) > Espiritos.copias(jogador, b))
+	return ids.map(func(id): return {"id": id, "resta": Espiritos.copias(jogador, id) - vagas.count(id), "tem": jogador.espiritos.has(id), "pegar": id, "nota": ""})
+
+
+## Só para a animação do "Fundir tudo": peças do grau que o mago já tem.
+func _amostra() -> Array:
+	var ids := jogador.espiritos.keys().filter(func(i): return String(Espiritos.dados(String(i)).get("raridade", "")) == grau)
+	var r: Array = []
+	for i in int(_receita().usa):
+		r.append(String(ids[i % ids.size()]))
+	return r
+
+
+func _carta_premio(id: String, n: int, r: String) -> Dictionary:
+	return {"espirito": id, "nome": _nome_de(id), "qtd": n, "cor": _cor(r).to_html(false)}
 
 
 # ---------------------------------------------------------------- montagem
@@ -78,7 +170,7 @@ func _montar() -> void:
 	if fase == "resultado" and not varios.is_empty():
 		_montar_varios()
 		return
-	_texto("Fusão de Espíritos", 30, Tema.OURO, Rect2(28, 12, 500, 42), HORIZONTAL_ALIGNMENT_LEFT)
+	_texto(String(_palavras().titulo), 30, Tema.OURO, Rect2(28, 12, 500, 42), HORIZONTAL_ALIGNMENT_LEFT)
 	_montar_vagas()
 	if fase == "resultado":
 		_montar_resultado()
@@ -92,6 +184,10 @@ func _montar() -> void:
 	fechar.position = Vector2(1110, 12)
 	fechar.size = Vector2(150, 42)
 	_palco.add_child(fechar)
+	var ir := Tema.botao("Fusão de " + String(_palavras().outra), func(): outra.emit())
+	ir.position = Vector2(846, 12)
+	ir.size = Vector2(250, 42)
+	_palco.add_child(ir)
 
 
 func _texto(s: String, tam: int, c: Color, r: Rect2, al := HORIZONTAL_ALIGNMENT_CENTER, pai: Control = null) -> Label:
@@ -111,8 +207,8 @@ func _montar_graus() -> void:
 	h.add_theme_constant_override("separation", 8)
 	h.position = Vector2(28, 62)
 	_palco.add_child(h)
-	for r in Espiritos.ORDEM:
-		var n := Espiritos.fusoes_prontas(jogador, r)
+	for r in _ordem():
+		var n := _prontas(r)
 		var b := Button.new()
 		b.focus_mode = Control.FOCUS_NONE
 		b.custom_minimum_size = Vector2(190, 52)
@@ -127,11 +223,11 @@ func _montar_graus() -> void:
 			Som.efeito("ui_clique")
 			_montar())
 		h.add_child(b)
-		var ic := Tema.icone_item("espirito_" + r, 38)
+		var ic := Tema.icone_item(String(_palavras().icone) + r, 38)
 		ic.position = Vector2(8, 7)
 		b.add_child(ic)
 		_texto(_nome(r), 16, c.lightened(0.3), Rect2(52, 5, 134, 22), HORIZONTAL_ALIGNMENT_LEFT, b)
-		_texto("%d guardado%s" % [Espiritos.total_copias(jogador, r), "" if Espiritos.total_copias(jogador, r) == 1 else "s"], 13, Tema.TEXTO if n > 0 else Tema.TEXTO_SUAVE, Rect2(52, 26, 134, 20), HORIZONTAL_ALIGNMENT_LEFT, b)
+		_texto("%d %s%s" % [_total(r), _palavras().guardado, "" if _total(r) == 1 else "s"], 13, Tema.TEXTO if n > 0 else Tema.TEXTO_SUAVE, Rect2(52, 26, 134, 20), HORIZONTAL_ALIGNMENT_LEFT, b)
 		if n > 0:  # bolinha: quantas fusões prontas
 			var p := Panel.new()
 			p.add_theme_stylebox_override("panel", Tema.caixa(Color("#d8372f"), 12, Color.WHITE, 2, 0))
@@ -159,10 +255,10 @@ func _montar_vagas() -> void:
 		for est in ["normal", "hover", "pressed", "disabled"]:
 			b.add_theme_stylebox_override(est, Tema.caixa(Color(Color("#120d26").lerp(c, 0.25 if cheio else 0.05), 0.95), 56, (Tema.OURO if est == "hover" else c) if cheio else Color(c, 0.4), 4 if cheio else 2, 0))
 		if cheio:
-			var tr := _arte(String(vagas[i]), Vector2(92, 92))
+			var tr := _arte(_id_da_vaga(String(vagas[i])) if fase == "escolha" else String(_mostra[i]), Vector2(92, 92))
 			tr.position = Vector2(10, 8)
 			b.add_child(tr)
-			b.tooltip_text = "Tirar %s do círculo" % Espiritos.dados(String(vagas[i])).nome
+			b.tooltip_text = "Tirar %s do círculo" % _nome_de(_id_da_vaga(String(vagas[i]))) if fase == "escolha" else ""
 			b.pressed.connect(func():
 				if fase == "escolha":
 					vagas.remove_at(i)
@@ -176,7 +272,7 @@ func _montar_vagas() -> void:
 					_preencher())
 		_palco.add_child(b)
 		_nos_vaga.append(b)
-	_alvo = Tema.icone_item("espirito_" + String(_receita().vira), 132) as TextureRect
+	_alvo = Tema.icone_item(String(_palavras().icone) + String(_receita().vira), 132) as TextureRect
 	_alvo.position = C - Vector2(66, 66)
 	_alvo.size = Vector2(132, 132)
 	_alvo.pivot_offset = Vector2(66, 66)
@@ -186,7 +282,7 @@ func _montar_vagas() -> void:
 
 func _arte(id: String, tam: Vector2) -> TextureRect:
 	var tr := TextureRect.new()
-	tr.texture = TelaEspiritos.arte(id)
+	tr.texture = _imagem(id)
 	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	tr.size = tam
@@ -198,11 +294,12 @@ func _arte(id: String, tam: Vector2) -> TextureRect:
 func _montar_chance() -> void:
 	var rc := _receita()
 	var alvo := String(rc.vira)
-	var falta := Espiritos.falta_promessa(jogador, grau)
+	var pl := _palavras()
+	var falta := _falta()
 	var certa := falta == 0
-	var frase := "%d%% de chance de sair um espírito %s" % [roundi(float(rc.chance) * 100), _nome(alvo)]
+	var frase := "%d%% de chance de %s %s" % [roundi(float(rc.chance) * 100), pl.sai, _nome(alvo)]
 	if bool(rc.get("novo", false)):
-		frase = "%d lendários repetidos chamam um que ainda falta" % int(rc.usa)
+		frase = String(pl.lendario) % int(rc.usa)
 	elif certa:
 		frase = "Promessa cheia: a próxima fusão é garantida!"
 	_texto(frase, 20, Tema.OURO if certa else _cor(alvo).lightened(0.25), Rect2(24, 500, 800, 30))
@@ -217,7 +314,7 @@ func _montar_chance() -> void:
 		barra.add_theme_stylebox_override("background", Tema.caixa(Color("#0e0a1e"), 7, Tema.BORDA, 1, 0))
 		barra.add_theme_stylebox_override("fill", Tema.caixa(Tema.OURO, 7, Tema.OURO, 0, 0))
 		_palco.add_child(barra)
-		_texto("Depois dela, a Promessa recomeça." if certa else "Se falhar, volta 1 espírito %s e a Promessa anda (%d de %d)." % [_nome(grau).to_lower(), total - falta, total], 14, Tema.TEXTO_SUAVE, Rect2(24, 553, 800, 22))
+		_texto("Depois dela, a Promessa recomeça." if certa else "Se falhar, volta 1 %s %s e a Promessa anda (%d de %d)." % [pl.um, _nome(grau).to_lower(), total - falta, total], 14, Tema.TEXTO_SUAVE, Rect2(24, 553, 800, 22))
 	var h := HBoxContainer.new()
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
 	h.add_theme_constant_override("separation", 12)
@@ -225,7 +322,7 @@ func _montar_chance() -> void:
 	h.size = Vector2(800, 50)
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_palco.add_child(h)
-	var prontas := Espiritos.fusoes_prontas(jogador, grau)
+	var prontas := _prontas(grau)
 	var cheio := vagas.size() == int(rc.usa)
 	btn_fundir = Tema.botao("Fundir", fundir, true) if cheio else Tema.botao("Preencher", _preencher, prontas > 0)
 	btn_fundir.custom_minimum_size = Vector2(170, 48)
@@ -234,16 +331,13 @@ func _montar_chance() -> void:
 	btn_tudo = Tema.botao("Fundir tudo  (%d)" % prontas, fundir_tudo)
 	btn_tudo.custom_minimum_size = Vector2(190, 48)
 	btn_tudo.disabled = prontas < 1
-	btn_tudo.tooltip_text = "Funde até as cópias acabarem, usando primeiro as que mais sobram."
+	btn_tudo.tooltip_text = "Funde até acabar, usando primeiro o que mais sobra."
 	h.add_child(btn_tudo)
 	if not vagas.is_empty():
-		var po := 0
-		for id in vagas:
-			po += int(Espiritos.raridade(String(id)).duplicata_po)
-		var bp := Tema.botao("Desfazer em Pó  (+%d)" % po, func():
-			var deu := Espiritos.desfazer(jogador, vagas)
+		var bp := Tema.botao("Desfazer em Pó  (+%d)" % _po_das_vagas(), func():
+			var deu := _desfazer()
 			vagas = []
-			_msg = "+%d Pó Espiritual, que sobe as estrelas dos seus espíritos." % deu
+			_msg = String(_palavras().po) % deu
 			Som.efeito("bonus")
 			mudou.emit()
 			_montar())
@@ -251,8 +345,10 @@ func _montar_chance() -> void:
 		h.add_child(bp)
 	var aviso := _msg
 	if aviso == "" and prontas == 0:
-		var tem := Espiritos.total_copias(jogador, grau)
-		aviso = "Faltam %d cópias. Elas caem em batalhas, capturas, totens, mina, torres, raids e baús." % (int(rc.usa) - tem)
+		var faltam := int(rc.usa) - _total(grau)
+		aviso = "Falta%s %d %s. %s" % ["" if faltam == 1 else "m", faltam, pl.um if faltam == 1 else pl.varios, pl.onde]
+	elif aviso == "":
+		aviso = String(pl.dica)
 	_texto(aviso, 15, Tema.BOM if _msg != "" else Tema.TEXTO_SUAVE, Rect2(24, 646, 800, 24))
 
 
@@ -265,8 +361,8 @@ func _montar_copias() -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	p.add_child(v)
-	v.add_child(Tema.label("Guardados: espíritos %s" % ({"incomum": "incomuns", "raro": "raros", "epico": "épicos", "lendario": "lendários"}[grau]), 18, _cor(grau).lightened(0.25), true))
-	var d := Tema.label("Só os repetidos entram aqui. O espírito que você usa nunca é gasto. Toque para pôr no círculo.", 13, Tema.TEXTO_SUAVE)
+	v.add_child(Tema.label("%s %s" % [String(_palavras().varios).capitalize(), _palavras().plural[grau]], 18, _cor(grau).lightened(0.25), true))
+	var d := Tema.label(String(_palavras().regra), 13, Tema.TEXTO_SUAVE)
 	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	d.custom_minimum_size = Vector2(386, 0)
 	v.add_child(d)
@@ -279,37 +375,41 @@ func _montar_copias() -> void:
 	g.add_theme_constant_override("h_separation", 6)
 	g.add_theme_constant_override("v_separation", 6)
 	rol.add_child(g)
-	var ids := Espiritos.lista().filter(func(e): return String(e.raridade) == grau).map(func(e): return String(e.id))
-	ids.sort_custom(func(a, b): return Espiritos.copias(jogador, a) > Espiritos.copias(jogador, b))
-	for id in ids:
-		g.add_child(_carta(id))
+	for x in _guardados():
+		g.add_child(_carta(x))
 
 
-func _carta(id: String) -> Control:
-	var resta := Espiritos.copias(jogador, id) - vagas.count(id)
+func _carta(x: Dictionary) -> Control:
+	var id := String(x.id)
+	var resta := int(x.resta)
 	var c := _cor(grau)
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(91, 122)
+	b.custom_minimum_size = Vector2(91, 130)
 	b.disabled = resta <= 0
 	b.add_theme_stylebox_override("normal", Tema.caixa(Tema.PAINEL_2, 10, c, 2, 4))
 	b.add_theme_stylebox_override("disabled", Tema.caixa(Color(Tema.PAINEL_2, 0.5), 10, Color(c, 0.25), 2, 4))
 	b.add_theme_stylebox_override("hover", Tema.caixa(Color("#3a2f72"), 10, Tema.OURO, 2, 4))
 	b.add_theme_stylebox_override("pressed", Tema.caixa(Color("#16122a"), 10, Tema.OURO, 2, 4))
-	var tr := _arte(id, Vector2(74, 74))
-	tr.position = Vector2(8, 4)
-	if not jogador.espiritos.has(id):
+	var tr := _arte(id, Vector2(68, 68))
+	tr.position = Vector2(11, 4)
+	if not x.tem:
 		tr.modulate = Color(0, 0, 0, 0.8)
 	elif resta <= 0:
 		tr.modulate = Color(1, 1, 1, 0.4)
 	b.add_child(tr)
-	var nome := _texto(String(Espiritos.dados(id).nome) if jogador.espiritos.has(id) else "?", 11, Tema.TEXTO_SUAVE, Rect2(2, 78, 87, 16), HORIZONTAL_ALIGNMENT_CENTER, b)
-	nome.clip_text = true
-	_texto("×%d" % resta, 17, Tema.OURO if resta > 0 else Tema.TEXTO_SUAVE, Rect2(0, 93, 91, 24), HORIZONTAL_ALIGNMENT_CENTER, b)
-	b.tooltip_text = String(Espiritos.dados(id).nome) if jogador.espiritos.has(id) else "Ainda não encontrado"
+	var nome := _texto(_nome_de(id) if x.tem else "?", 11, Tema.TEXTO_SUAVE, Rect2(3, 72, 85, 30), HORIZONTAL_ALIGNMENT_CENTER, b)
+	nome.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nome.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	nome.add_theme_constant_override("line_spacing", -4)
+	nome.set_deferred("size", Vector2(85, 30))
+	_texto("×%d" % resta, 17, Tema.OURO if resta > 0 else Tema.TEXTO_SUAVE, Rect2(0, 101, 91, 24), HORIZONTAL_ALIGNMENT_CENTER, b)
+	if String(x.get("selo", "")) != "":  # peça fortalecida
+		_texto(String(x.selo), 12, Tema.BOM, Rect2(2, 0, 87, 18), HORIZONTAL_ALIGNMENT_RIGHT, b)
+	b.tooltip_text = _nome_de(id) + ("\n" + String(x.nota) if String(x.nota) != "" else "") if x.tem else "Ainda não encontrado"
 	b.pressed.connect(func():
 		if vagas.size() < int(_receita().usa):
-			vagas.append(id)
+			vagas.append(x.pegar)
 			_msg = ""
 			Som.efeito("carta", 0.0, 1.0 + 0.08 * vagas.size())
 			_montar())
@@ -319,7 +419,7 @@ func _carta(id: String) -> Control:
 # ---------------------------------------------------------------- fundir
 
 func _preencher() -> void:
-	vagas = Espiritos.escolher_copias(jogador, grau, vagas)
+	vagas = _escolher(vagas)
 	_msg = ""
 	Som.efeito("carta")
 	_montar()
@@ -329,7 +429,8 @@ func fundir() -> void:
 	if fase != "escolha":
 		return
 	var usadas := vagas.duplicate()
-	res = Espiritos.fundir(jogador, grau, vagas, _rng)
+	_mostra = vagas.map(func(v): return _id_da_vaga(String(v)))
+	res = _fundir_um()
 	if res.is_empty():
 		return
 	mudou.emit()  # já entregue e salvo: fechar no meio da animação não perde nada
@@ -342,32 +443,24 @@ func fundir() -> void:
 
 
 func fundir_tudo() -> void:
-	if fase != "escolha" or Espiritos.fusoes_prontas(jogador, grau) < 1:
+	if fase != "escolha" or _prontas(grau) < 1:
 		return
-	varios = Espiritos.fundir_tudo(jogador, grau, _rng)
+	_mostra = _amostra()
+	varios = _fundir_muitos()
 	mudou.emit()
 	res = {}
-	vagas = Espiritos.escolher_copias(jogador, grau) if varios.is_empty() else _amostra()
+	vagas = _mostra.duplicate()
 	fase = "girando"
 	_t_fase = 0.0
 	_montar()
 	Som.efeito("suspense", -4.0, 1.5, 0.0)
 
 
-## Só para a animação do "Fundir tudo": espíritos do grau que o mago já tem.
-func _amostra() -> Array:
-	var ids := jogador.espiritos.keys().filter(func(i): return String(Espiritos.dados(String(i)).get("raridade", "")) == grau)
-	var r: Array = []
-	for i in int(_receita().usa):
-		r.append(String(ids[i % ids.size()]))
-	return r
-
-
 func _revelar() -> void:
 	fase = "resultado"
 	_t_fase = 0.0
 	var melhor := varios.any(func(x): return x.sucesso) if not varios.is_empty() else bool(res.sucesso)
-	var q := Espiritos.ORDEM.find(String(_receita().vira)) if melhor else 0
+	var q := _ordem().find(String(_receita().vira)) if melhor else 0
 	Som.efeito("bau_estouro", -7.0 + q * 2.0, 1.1 - q * 0.05)
 	if melhor:
 		Som.jingle(["revela_incomum", "revela_raro", "revela_epico", "revela_lendario"][q])
@@ -390,19 +483,19 @@ func _montar_resultado() -> void:
 	tr.scale = Vector2(0.2, 0.2)
 	_palco.add_child(tr)
 	tr.create_tween().tween_property(tr, "scale", Vector2.ONE, 0.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	var titulo := "Espírito %s!" % _nome(String(res.raridade)) if res.sucesso else "Não foi desta vez"
+	var titulo := "%s %s!" % [String(_palavras().um).capitalize(), _nome(String(res.raridade))] if res.sucesso else "Não foi desta vez"
 	_texto(titulo, 46 if res.sucesso else 34, c.lightened(0.25) if res.sucesso else Tema.TEXTO, Rect2(0, 76, 1280, 64))
-	var nome := String(Espiritos.dados(id).nome)
-	var sub := "%s   ·   %s" % [nome, "NOVO!" if res.novo else "mais uma cópia guardada"] if res.sucesso else "Voltou 1 %s." % nome
+	var nome := _nome_de(id)
+	var sub := "%s   ·   %s" % [nome, "NOVO!" if res.novo else "foi para a coleção"] if res.sucesso else "Voltou 1 %s." % nome
 	_texto(sub, 22, Tema.TEXTO, Rect2(0, 500, 1280, 32))
-	var falta := Espiritos.falta_promessa(jogador, grau)
+	var falta := _falta()
 	var nota := ""
 	if res.sucesso and res.garantido:
 		nota = "A Promessa se cumpriu."
 	elif not res.sucesso:
 		nota = "Promessa cheia: a próxima é garantida!" if falta == 0 else "A Promessa andou: garantido depois de mais %d falha%s." % [falta, "" if falta == 1 else "s"]
 	elif bool(res.novo):
-		nota = "  ·  ".join(Espiritos.textos_efeitos(id, 1))
+		nota = _efeito_novo(id)
 	_texto(nota, 16, Tema.OURO if falta == 0 or res.sucesso else Tema.TEXTO_SUAVE, Rect2(0, 536, 1280, 26))
 	_botoes_fim(606)
 
@@ -415,8 +508,8 @@ func _botoes_fim(y: float) -> void:
 	h.size = Vector2(1280, 50)
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_palco.add_child(h)
-	if varios.is_empty() and Espiritos.fusoes_prontas(jogador, grau) > 0:
-		var de_novo := Tema.botao("Fundir de novo  (%d)" % Espiritos.fusoes_prontas(jogador, grau), func():
+	if varios.is_empty() and _prontas(grau) > 0:
+		var de_novo := Tema.botao("Fundir de novo  (%d)" % _prontas(grau), func():
 			voltar()
 			_preencher()
 			fundir(), true)
@@ -440,7 +533,7 @@ func _montar_varios() -> void:
 	var sucessos := varios.filter(func(x): return x.sucesso)
 	var alvo := String(_receita().vira)
 	_texto("%d fus%s" % [varios.size(), "ão" if varios.size() == 1 else "ões"], 22, Tema.TEXTO, Rect2(0, 24, 1280, 32))
-	var titulo := "%d espírito%s %s!" % [sucessos.size(), "" if sucessos.size() == 1 else "s", ({"raro": "raro", "epico": "épico", "lendario": "lendário"}[alvo]) + ("" if sucessos.size() == 1 else "s")] if not sucessos.is_empty() else "Nenhuma deu certo desta vez"
+	var titulo := "%d %s %s!" % [sucessos.size(), _palavras().um if sucessos.size() == 1 else _palavras().varios, _nome(alvo).to_lower() if sucessos.size() == 1 else _palavras().plural[alvo]] if not sucessos.is_empty() else "Nenhuma deu certo desta vez"
 	_texto(titulo, 42, _cor(alvo).lightened(0.25) if not sucessos.is_empty() else Tema.TEXTO, Rect2(0, 54, 1280, 60))
 	var por := {}
 	for x in sucessos:
@@ -459,7 +552,7 @@ func _montar_varios() -> void:
 	_palco.add_child(g)
 	var i := 0
 	for id in ids:
-		var ct := AberturaBau.carta({"espirito": id, "nome": String(Espiritos.dados(id).nome), "qtd": int(por[id].n), "cor": String(Espiritos.raridade(id).cor)}, tam)
+		var ct := AberturaBau.carta(_carta_premio(id, int(por[id].n), alvo), tam)
 		if por[id].novo:
 			_texto("NOVO!", 14, Tema.OURO, Rect2(0, -2, tam.x, 20), HORIZONTAL_ALIGNMENT_CENTER, ct)
 		ct.modulate.a = 0.0
@@ -469,9 +562,9 @@ func _montar_varios() -> void:
 	var larg := g.columns * tam.x + (g.columns - 1) * 12.0
 	var linhas := ceili(ids.size() / float(por_linha))
 	g.position = Vector2(640 - larg * 0.5, 330 - (linhas * tam.y + (linhas - 1) * 12.0) * 0.5)
-	var sobra := Espiritos.total_copias(jogador, grau)
-	var falta := Espiritos.falta_promessa(jogador, grau)
-	_texto("Sobr%s %d cópia%s   ·   %s" % ["ou" if sobra == 1 else "aram", sobra, "" if sobra == 1 else "s", "a próxima fusão é garantida!" if falta == 0 else "Promessa: garantido depois de mais %d falha%s" % [falta, "" if falta == 1 else "s"]], 16, Tema.TEXTO_SUAVE, Rect2(0, 596, 1280, 26))
+	var sobra := _total(grau)
+	var falta := _falta()
+	_texto("Sobr%s %d %s   ·   %s" % ["ou" if sobra == 1 else "aram", sobra, _palavras().um if sobra == 1 else _palavras().varios, "a próxima fusão é garantida!" if falta == 0 else "Promessa: garantido depois de mais %d falha%s" % [falta, "" if falta == 1 else "s"]], 16, Tema.TEXTO_SUAVE, Rect2(0, 596, 1280, 26))
 	_botoes_fim(640)
 
 

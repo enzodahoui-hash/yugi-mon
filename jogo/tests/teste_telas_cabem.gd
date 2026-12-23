@@ -44,6 +44,19 @@ func _initialize() -> void:
 	m.camada_modal.get_child(-1).abrir_fusao()
 	m.camada_modal.get_child(-1).fusao._preencher()
 	await _conferir(m, "fusao de espiritos")
+	var dado := RandomNumberGenerator.new()
+	for r in Reliquias.RARIDADES:
+		Reliquias.ganhar_varias(m.jogador, r, 120, dado)
+	for bolsa in [false, true]:
+		m.bloqueado = false
+		m.abrir_espiritos()
+		var esp: TelaEspiritos = m.camada_modal.get_child(-1)
+		esp.aba = "reliquias"
+		esp._montar()
+		if not bolsa:
+			esp.abrir_fusao(true)
+			esp.fusao._preencher()
+		await _conferir(m, "bolsa de reliquias" if bolsa else "fusao de reliquias")
 	# a Mochila com o maior deck possível e com o menor
 	for n in [3, 12, 28]:
 		m.jogador.deck.clear()

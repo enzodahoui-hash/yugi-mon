@@ -247,6 +247,9 @@ static func aplicar_resultado(j: Jogador, f: Dictionary, b: BatalhaRaid, aprendi
 			String(crel.conjunto_por_elemento.get(String(f.get("elemento", "")), "")), "raid5" if est >= 5 else "normal")
 		if t_rel != "":
 			txt.append(t_rel)
+		if Espiritos.liberados(j) and not j.espiritos.is_empty():
+			Reliquias.ganhar_varias(j, "comum", est, rng, String(crel.conjunto_por_elemento.get(String(f.get("elemento", "")), "")))
+			txt.append("+%d Relíquia%s Comu%s" % [est, "" if est == 1 else "s", "m" if est == 1 else "ns"])
 		var bau := Eventos.bau_da_fenda(est)
 		if bau != "":
 			Rotina.dar(j, bau, 1)

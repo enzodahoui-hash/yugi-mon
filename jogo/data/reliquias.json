@@ -94,15 +94,25 @@
   }
  },
  "chances": {
-  "raid": {
-   "1": 0.15,
-   "2": 0.25,
-   "3": 0.5,
-   "4": 1.0,
-   "5": 1.0
-  },
-  "mineracao_vermelha_ou_mais": 0.004,
-  "totem": 0.005
+  "raid": {"1": 0.15, "2": 0.25, "3": 0.5, "4": 1.0, "5": 1.0},
+  "vigilia": 0.25
+ },
+ "_ganhos": "Relíquias que cada atividade dá: [raridade, chance, mínimo, máximo], cerca de um terço dos espíritos. Na Vigília a chance é multiplicada por chances.vigilia. Raid dá também 1 comum por estrela, do conjunto do reino.",
+ "ganhos": {
+  "selvagem": [["comum", 0.2, 1, 1]],
+  "captura": [["comum", 0.12, 1, 1]],
+  "duelo": [["comum", 0.7, 1, 2], ["rara", 0.05, 1, 1]],
+  "final": [["comum", 1.0, 4, 5], ["rara", 1.0, 1, 1]],
+  "ginasio": [["comum", 0.7, 1, 2], ["rara", 0.07, 1, 1], ["epica", 0.01, 1, 1]],
+  "totem": [["comum", 0.25, 1, 1], ["rara", 0.01, 1, 1]],
+  "mina": [["comum", 0.004, 1, 1], ["rara", 0.0005, 1, 1]]
+ },
+ "_fusao": "Junta 'usa' relíquias soltas da raridade e tenta 1 da raridade 'vira'. Falhou: volta 1 das que entraram. Depois de 'promessa' falhas seguidas, a próxima é garantida. 'novo': chama primeiro uma que ainda falta. É de graça; na Forja da casa, 3 viram 1 com certeza, pagando Aço.",
+ "fusao": {
+  "comum": {"usa": 4, "vira": "rara", "chance": 0.3, "promessa": 5},
+  "rara": {"usa": 4, "vira": "epica", "chance": 0.18, "promessa": 8},
+  "epica": {"usa": 4, "vira": "lendaria", "chance": 0.1, "promessa": 12},
+  "lendaria": {"usa": 3, "vira": "lendaria", "chance": 1.0, "promessa": 0, "novo": true}
  },
  "conjunto_por_elemento": {
   "fogo": "brasa",

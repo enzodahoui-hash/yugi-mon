@@ -385,6 +385,33 @@ def espirito(tom, estrelas):
     return im
 
 
+def reliquia(tom, estrelas):
+    """Ícone de "relíquia da raridade": amuleto com pedra lapidada e as estrelas do grau."""
+    im = nova()
+    c = cor("#170c30")
+    mistura = lambda k, alvo: tuple(round(v + (alvo - v) * k) for v in cor(tom)[:3]) + (255,)
+    ouro = [cor("#8a5a1c"), cor("#d99a35"), cor("#ffd98a"), cor("#fff7dc")]
+    aro = masc(elipse=(CX - 40, 18, CX + 40, 98))
+    por(im, engordar(aro, 6), c)
+    por(im, aro, ouro[1])
+    por(im, masc(elipse=(CX - 22, 36, CX + 22, 80)), c)
+    oito = lambda r: [(CX + r * math.sin(math.pi / 8 + q * math.pi / 4), 204 - r * math.cos(math.pi / 8 + q * math.pi / 4)) for q in range(8)]
+    peca(im, masc(oito(140)), ouro, c, 9, 8, 10)
+    por(im, masc(oito(112)), c)
+    fora, dentro = oito(104), oito(56)
+    for q in range(8):  # facetas: claras em cima à esquerda, escuras embaixo à direita
+        a, b = q, (q + 1) % 8
+        luz = math.cos((q + 1) * math.pi / 4 + math.pi / 4)
+        por(im, masc([fora[a], fora[b], dentro[b], dentro[a]]), mistura(0.42 * luz, 255) if luz > 0 else mistura(-0.55 * luz, 0))
+    por(im, masc(dentro), mistura(0.3, 255))
+    por(im, masc([(CX - 34, 196), (CX - 12, 160), (CX + 6, 160), (CX - 26, 214)]), (255, 255, 255, 255))
+    for k in range(estrelas):
+        x, y, s = CX + (k - (estrelas - 1) / 2) * 62, 344, 32
+        pts = [(x + (s if q % 2 == 0 else s * 0.46) * math.sin(q * math.pi / 5), y - (s if q % 2 == 0 else s * 0.46) * math.cos(q * math.pi / 5)) for q in range(10)]
+        peca(im, masc(pts), [cor("#e09a1e"), cor("#ffd45a"), cor("#fff6c8"), cor("#ffffff")], c, 7, 4, 5)
+    return im
+
+
 def salvar_icone(im, nome):
     x0, y0, x1, y1 = im.getbbox()
     lado = max(x1 - x0, y1 - y0) + 8 * Z
@@ -407,3 +434,5 @@ if __name__ == "__main__":
     salvar_icone(essencia(), "essencia_arcana")
     for n, (rar, tom) in enumerate((("incomum", "#5fcf6a"), ("raro", "#4f9dff"), ("epico", "#ff5a5a"), ("lendario", "#ffcc33"))):
         salvar_icone(espirito(tom, n + 1), "espirito_" + rar)
+    for n, (rar, tom) in enumerate((("comum", "#b9b9c9"), ("rara", "#4f9dff"), ("epica", "#ff5a5a"), ("lendaria", "#ffcc33"))):
+        salvar_icone(reliquia(tom, n + 1), "reliquia_" + rar)

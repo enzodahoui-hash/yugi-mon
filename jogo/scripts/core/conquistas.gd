@@ -172,8 +172,11 @@ static func valor(j: Jogador, c: Dictionary, ret: Dictionary) -> int:
 			for id in j.espiritos:
 				melhor = maxi(melhor, Espiritos.estrelas(j, id))
 			return melhor
-		"reliquias":
-			return j.reliquias.size()
+		"reliquias":  # peças diferentes: com a Fusão, as repetidas chegam aos montes
+			var ids := {}
+			for r in j.reliquias:
+				ids[String(r.id)] = true
+			return ids.size()
 		"reliquia_nivel":
 			var melhor := 0
 			for r in j.reliquias:

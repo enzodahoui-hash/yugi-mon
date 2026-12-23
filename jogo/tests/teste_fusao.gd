@@ -19,8 +19,10 @@ func _initialize() -> void:
 	_regras()
 	_ganhos()
 	_troca()
+	_reliquias()
 	if DisplayServer.get_name() != "headless":
 		await _telas()
+		await _tela_reliquias()
 	print("FUSAO OK" if falhas == 0 else "FUSAO: %d falha(s)" % falhas)
 	quit(falhas)
 
@@ -121,6 +123,104 @@ func _troca() -> void:
 	Espiritos.ganhar(j, "maeforja")
 	_checar(Espiritos.podem_sair(j, "maeforja") == ["aurelion"], "lendário só troca com o lendário em uso")
 	_checar(Espiritos.podem_sair(j, "brumim") == [], "com espaço livre, não precisa sair ninguém")
+
+
+func _reliquias() -> void:
+	var j := Jogador.novo("T", "agua", rng)
+	j.nivel = 30
+	for f in Reliquias.cfg().ganhos:
+		_checar(Reliquias.achar(j, f, rng, 999.0) == "", "sem espírito, nada de relíquia (%s)" % f)
+	Espiritos.ganhar(j, "gotelim")
+	Espiritos.ganhar(j, "forjador")
+	for f in Reliquias.cfg().ganhos:
+		var n := j.reliquias.size()
+		_checar(Reliquias.achar(j, f, rng, 999.0) != "" and j.reliquias.size() > n, "%s dá relíquia" % f)
+	j.reliquias.clear()
+	for i in 4:
+		Reliquias.ganhar(j, "amuleto_brasa", "comum")
+	Reliquias.por(j, "gotelim", 0, String(j.reliquias[0].uid))
+	_checar(Reliquias.fusoes_prontas(j, "comum") == 0 and Reliquias.fundir(j, "comum", j.reliquias.map(func(r): return r.uid), rng).is_empty() and j.reliquias.size() == 4, "a presa no espírito nunca é gasta")
+	Reliquias.ganhar(j, "anel_magma", "comum")
+	var solta := String(j.reliquias[1].uid)
+	_checar(Reliquias.fundir(j, "comum", [solta, solta, solta, solta], rng).is_empty() and j.reliquias.size() == 5, "a mesma peça não entra duas vezes")
+	Reliquias.buscar(j, solta).nivel = 3
+	_checar(Reliquias.fusoes_prontas(j, "comum") == 0 and Reliquias.para_fundir(j, "comum", true).size() == 4, "fortalecida só entra à mão")
+	var aco := j.inventario.aco_negro
+	var volta := Reliquias.aco_investido(Reliquias.buscar(j, solta)) / 2
+	j.mundo["promessa_reliquia"] = {"comum": int(Reliquias.receita("comum").promessa)}
+	var r := Reliquias.fundir(j, "comum", Reliquias.para_fundir(j, "comum", true).map(func(x): return x.uid), rng)
+	_checar(r.sucesso and r.garantido and r.raridade == "rara" and String(Reliquias.peca(r.id).conjunto) == "brasa", "Promessa cheia dá uma rara do mesmo conjunto")
+	_checar(j.reliquias.size() == 2 and volta > 0 and j.inventario.aco_negro == aco + volta, "gasta 4, dá 1 e devolve metade do Aço dos níveis")
+	for g in ["comum", "rara", "epica"]:
+		var k := Jogador.novo("K", "fogo", rng)
+		var rc := Reliquias.receita(g)
+		var deu := 0
+		var total := 0
+		var pior := 0
+		var seguidas := 0
+		for volta_i in 6:
+			Reliquias.ganhar_varias(k, g, 800, rng)
+			for x in Reliquias.fundir_tudo(k, g, rng):
+				total += 1
+				deu += int(x.sucesso)
+				seguidas = 0 if x.sucesso else seguidas + 1
+				pior = maxi(pior, seguidas)
+			k.reliquias.clear()
+		var p := float(rc.chance)
+		var esperado := p / (1.0 - pow(1.0 - p, int(rc.promessa) + 1))
+		_checar(total == 1200 and absf(deu / float(total) - esperado) < 0.045, "%s: taxa %.3f, esperado %.3f" % [g, deu / float(total), esperado])
+		_checar(pior <= int(rc.promessa), "%s: no máximo %d falhas seguidas (%d)" % [g, rc.promessa, pior])
+	var l := Jogador.novo("L", "fogo", rng)
+	for i in 3:
+		Reliquias.ganhar(l, "selo_perola", "lendaria")
+	var rl := Reliquias.fundir(l, "lendaria", l.reliquias.map(func(x): return x.uid), rng)
+	_checar(rl.sucesso and rl.novo and String(rl.id) != "selo_perola", "3 lendárias dão uma que falta")
+	for rar in Reliquias.RARIDADES:
+		var n := j.reliquias.size()
+		Rotina.dar(j, "reliquia_" + rar, 2)
+		_checar(j.reliquias.size() == n + 2 and ResourceLoader.exists("res://arte/itens/reliquia_%s.png" % rar), "prêmio e ícone de relíquia " + rar)
+	_checar(Rotina.texto_itens([["reliquia_comum", 3], ["reliquia_epica", 1]]) == "3 Relíquias Comuns, 1 Relíquia Épica", "relíquias no plural")
+	j.salvar()
+	_checar(Reliquias.falta_promessa(Jogador.carregar(), "comum") == Reliquias.falta_promessa(j, "comum"), "save guarda a Promessa das relíquias")
+
+
+func _tela_reliquias() -> void:
+	var j := Jogador.novo("T", "fogo", rng)
+	j.nivel = 40
+	Espiritos.ganhar(j, "gotelim")
+	Reliquias.ganhar_varias(j, "comum", 75, rng)
+	Reliquias.ganhar_varias(j, "rara", 9, rng)
+	j.reliquias[3].nivel = 4
+	var t := TelaEspiritos.new()
+	t.jogador = j
+	t.aba = "reliquias"
+	root.add_child(t)
+	await create_timer(0.3).timeout
+	await _print("fusao_reliquias_bolsa")
+	t.abrir_fusao(true)
+	await create_timer(0.3).timeout
+	t.fusao._preencher()
+	await create_timer(0.3).timeout
+	await _print("fusao_reliquias_cheia")
+	_checar(t.fusao.vagas.size() == 4, "preenche as 4 vagas")
+	j.mundo["promessa_reliquia"] = {"comum": 5}
+	t.fusao.fundir()
+	await create_timer(0.7).timeout
+	await _print("fusao_reliquias_girando")
+	t.fusao._t_fase = 5.0
+	await create_timer(0.8).timeout
+	_checar(bool(t.fusao.res.sucesso), "a tela mostra o sucesso")
+	await _print("fusao_reliquias_sucesso")
+	t.fusao.voltar()
+	t.fusao.fundir_tudo()
+	t.fusao._t_fase = 5.0
+	await create_timer(1.6).timeout
+	await _print("fusao_reliquias_tudo")
+	t.fusao.voltar()
+	t.fusao.outra.emit()
+	await create_timer(0.3).timeout
+	_checar(is_instance_valid(t.fusao) and not t.fusao is TelaFusaoReliquias, "o botão leva à Fusão de Espíritos")
+	t.queue_free()
 
 
 func _telas() -> void:

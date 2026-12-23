@@ -219,7 +219,7 @@ func aplicar_extras(j: Jogador) -> Array:
 		Captura.contar(j, mistico, arremessos == 1, selo_usado)
 		var dado := RandomNumberGenerator.new()
 		dado.randomize()
-		var esp := Espiritos.achar(j, "captura", dado, Talentos.parte_captura)
+		var esp := Espiritos.achados(j, "captura", dado, Talentos.parte_captura)
 		if esp != "":
 			txt.append(esp)
 	if resultado == "capturado" and fragmentos_x > 1:

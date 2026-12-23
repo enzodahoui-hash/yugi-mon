@@ -248,6 +248,8 @@ Escolhas feitas sozinho durante a maratona (docs/briefings/MARATONA.md). Cada um
   (batalha, captura, duelo, torre, raid, totem, mina, presente do dia e baús); o repetido fica guardado (`copias`) e 4 do mesmo grau tentam 1 acima:
   25% / 15% / 8%, garantido após 6 / 10 / 15 falhas seguidas; falhou, volta 1. 3 lendários repetidos chamam um que ainda falta. Conta simulada para 1 a 2 h por dia:
   um épico a cada 1 ou 2 dias, um lendário em 5 a 7 semanas. O espírito equipado agora troca direto. Baús Espirituais com arte própria, abertura nova e "Abrir outro".
+- **Fusão de Relíquias (23/12, pedido do dono):** as comuns agora caem nas mesmas atividades (cerca de 1/3 dos espíritos) e 4 da mesma raridade tentam 1 acima:
+  30% / 18% / 10%, garantido após 5 / 8 / 12 falhas; sai do conjunto de uma das que entraram. De graça; a Forja da casa segue como a opção certa, paga em Aço.
 - **Pendente do dono:** arte nova de Capriforte, Glacivulpe, Saguitrão, Trovascão e Voltaguaçu (prompts em `docs/arte/faltam-5-criaturas.md`).
 - **Desafio de verdade na Oficina (23/12, pedido do dono: "em pouco tempo consegui 30000 de Aço Negro"):** 28 nós pedem **provas** além do preço
   (raids, torres, duelos, insígnias, capturas...; `PROVAS` em `gerar_oficina.py`, contadas por `Conquistas.valor`, então o save antigo aproveita o que já fez);

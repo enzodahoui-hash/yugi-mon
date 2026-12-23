@@ -137,6 +137,12 @@ static func achar(j: Jogador, fonte: String, rng: RandomNumberGenerator, mult_ch
 	return ", ".join(textos)
 
 
+## Espíritos e relíquias de uma atividade numa linha só, para não empilhar avisos.
+static func achados(j: Jogador, fonte: String, rng: RandomNumberGenerator, mult_chance := 1.0, conjunto := "") -> String:
+	var t := [achar(j, fonte, rng, mult_chance), Reliquias.achar(j, fonte, rng, mult_chance, conjunto)]
+	return ", ".join(t.filter(func(x): return x != ""))
+
+
 # ================================================================ fusão
 
 static func copias(j: Jogador, id: String) -> int:

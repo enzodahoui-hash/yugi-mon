@@ -108,22 +108,27 @@ func _montar_topo() -> void:
 	bb.tooltip_text = "Do nível 20 do mago em diante, cada nível dá um Baú Espiritual; a cada 5 níveis, um Dourado."
 	btn_bau = bb
 	add_child(bb)
-	var prontas := Espiritos.fusoes_prontas(jogador)
-	var bfu := Tema.botao("Fusão de Espíritos" + ("  (%d)" % prontas if prontas > 0 else ""), abrir_fusao, prontas > 0)
+	var rel := aba == "reliquias"
+	var prontas := Reliquias.fusoes_prontas(jogador) if rel else Espiritos.fusoes_prontas(jogador)
+	var bfu := Tema.botao(("Fusão de Relíquias" if rel else "Fusão de Espíritos") + ("  (%d)" % prontas if prontas > 0 else ""), func(): abrir_fusao(rel), prontas > 0)
 	bfu.position = Vector2(28, 590)
 	bfu.size = Vector2(290, 48)
-	bfu.tooltip_text = "Junte espíritos repetidos para tentar um mais raro."
+	bfu.tooltip_text = "Junte relíquias soltas para tentar uma mais rara." if rel else "Junte espíritos repetidos para tentar um mais raro."
 	add_child(bfu)
 
 
 ## Abre a Fusão por cima desta tela.
-func abrir_fusao() -> void:
+func abrir_fusao(de_reliquias := false) -> void:
 	if is_instance_valid(fusao):
 		return
-	fusao = TelaFusao.new()
+	fusao = TelaFusaoReliquias.new() if de_reliquias else TelaFusao.new()
 	fusao.jogador = jogador
 	add_child(fusao)
 	fusao.mudou.connect(func(): mudou.emit())
+	fusao.outra.connect(func():
+		fusao.free()
+		aba = "espiritos" if de_reliquias else "reliquias"
+		abrir_fusao(not de_reliquias), CONNECT_DEFERRED)
 	fusao.fechou.connect(func():
 		fusao.queue_free()
 		_montar())
@@ -510,15 +515,22 @@ func _montar_reliquias(v: VBoxContainer) -> void:
 	var soltas := jogador.reliquias.filter(func(r): return Reliquias.onde(jogador, String(r.uid)).is_empty())
 	soltas.sort_custom(func(a, b): return Reliquias.RARIDADES.find(String(a.raridade)) > Reliquias.RARIDADES.find(String(b.raridade)))
 	if soltas.is_empty():
-		var n := Tema.label("Nenhuma relíquia solta. Elas caem em raids (o conjunto do reino), na mineração da Pedra Vermelha ou acima (Forja Profunda) e nos totens (Caçador de Estrelas).", 14, Tema.TEXTO_SUAVE)
+		var n := Tema.label("Nenhuma relíquia solta. Elas caem em batalhas, torres, raids (o conjunto do reino), na mina (Forja Profunda), nos totens (Caçador de Estrelas) e nos baús.", 14, Tema.TEXTO_SUAVE)
 		n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		n.custom_minimum_size = Vector2(380, 0)
 		lista.add_child(n)
+	# iguais de nível 1 numa linha só (com a Fusão, a bolsa junta dezenas de peças)
+	var pilhas := {}
 	for r in soltas:
-		lista.add_child(_linha_reliquia(r, false))
+		var k := "%s|%s" % [r.id, r.raridade] if int(r.nivel) <= 1 else String(r.uid)
+		if not pilhas.has(k):
+			pilhas[k] = {"r": r, "n": 0}
+		pilhas[k].n += 1
+	for k in pilhas:
+		lista.add_child(_linha_reliquia(pilhas[k].r, false, int(pilhas[k].n)))
 
 
-func _linha_reliquia(r: Dictionary, presa: bool) -> Control:
+func _linha_reliquia(r: Dictionary, presa: bool, quantas := 1) -> Control:
 	var c := PanelContainer.new()
 	c.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL_2, 10, Reliquias.cor(r.raridade), 2, 6))
 	var h := HBoxContainer.new()
@@ -529,8 +541,11 @@ func _linha_reliquia(r: Dictionary, presa: bool) -> Control:
 	v.add_theme_constant_override("separation", 0)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(v)
-	v.add_child(Tema.label(Reliquias.nome(r), 13, Reliquias.cor(r.raridade), true))
-	v.add_child(Tema.label(Reliquias.texto_efeito(r) + "  ·  " + String(Reliquias.conjunto(r.id).nome), 12, Tema.TEXTO))
+	v.add_child(Tema.label(Reliquias.nome(r) + ("  ×%d" % quantas if quantas > 1 else ""), 13, Reliquias.cor(r.raridade), true))
+	var ef := Tema.label(Reliquias.texto_efeito(r) + "  ·  " + String(Reliquias.conjunto(r.id).nome), 12, Tema.TEXTO)
+	ef.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # o efeito mais comprido alargava o painel para fora da tela
+	ef.custom_minimum_size = Vector2(300, 0)
+	v.add_child(ef)
 	var bts := HBoxContainer.new()
 	bts.add_theme_constant_override("separation", 4)
 	v.add_child(bts)

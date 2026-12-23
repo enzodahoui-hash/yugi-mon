@@ -48,6 +48,10 @@
     [
      "espirito_incomum",
      7
+    ],
+    [
+     "reliquia_comum",
+     2
     ]
    ]
   },
@@ -84,6 +88,10 @@
     [
      "espirito_incomum",
      9
+    ],
+    [
+     "reliquia_comum",
+     3
     ]
    ]
   },
@@ -140,6 +148,14 @@
     [
      "espirito_raro",
      2
+    ],
+    [
+     "reliquia_comum",
+     5
+    ],
+    [
+     "reliquia_rara",
+     1
     ]
    ],
    "grande": true
@@ -475,6 +491,10 @@
      [
       "espirito_incomum",
       6
+     ],
+     [
+      "reliquia_comum",
+      3
      ]
     ]
    },
