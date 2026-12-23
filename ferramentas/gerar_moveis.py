@@ -224,14 +224,26 @@ def largura(sprite):
     return max(1, min(3, int(round(Image.open(arq).size[0] / 16.0))))
 
 
+# Quanto o preço-base da tabela vira na loja (pedido do dono, 23/12: encarecer sem mexer no ganho). As faixas acompanham os
+# nós de Móveis do Mural (gerar_oficina.py, 'moveis_ate'). A revenda continua metade do preço-base: senão vender daria lucro.
+FAIXAS = [(500, 3), (1500, 4), (5000, 6), (20000, 8), (10 ** 9, 10)]
+
+
+def preco_loja(base):
+    return base * next(x for ate, x in FAIXAS if base <= ate)
+
+
 def main():
     moveis = {}
     for mid, (spr, nome, cat, preco, extra) in M.items():
         m = {"nome": nome, "sprite": "obj_int_" + spr, "categoria": cat, "preco": preco, "w": largura(spr)}
+        if "festa" not in extra:  # os de festa não se compram com Aço
+            m["preco"] = preco_loja(preco)
+        m["venda"] = preco // 2
         m.update(extra)
         moveis[mid] = m
-    dados = {"_comentario": "GERADO por ferramentas/gerar_moveis.py (Fase M6). Vender devolve 'venda' do preço.",
-             "categorias": CATEGORIAS, "conjuntos": CONJUNTOS, "conjunto_minimo": 5, "venda": 0.5, "moveis": moveis}
+    dados = {"_comentario": "GERADO por ferramentas/gerar_moveis.py (Fase M6). 'venda' é quanto a loja paga de volta.",
+             "categorias": CATEGORIAS, "conjuntos": CONJUNTOS, "conjunto_minimo": 5, "moveis": moveis}
     with io.open(SAIDA, "w", encoding="utf-8", newline="\n") as f:
         json.dump(dados, f, ensure_ascii=False, indent=1)
         f.write("\n")

@@ -223,13 +223,13 @@ def nivel_5():
 NIVEIS = [
     {"nivel": 1, "nome": "Cabana", "nivel_mago": 1, "custo": 0, "baus": 1, "moveis": 10,
      "libera": "Cama, 1 baú e a mesa do diário."},
-    {"nivel": 2, "nome": "Casinha", "nivel_mago": 10, "custo": 1500, "baus": 2, "moveis": 16,
+    {"nivel": 2, "nome": "Casinha", "nivel_mago": 10, "custo": 6000, "baus": 2, "moveis": 16,
      "libera": "Sala e quarto, +1 baú, lugar para mais móveis."},
-    {"nivel": 3, "nome": "Casa", "nivel_mago": 20, "custo": 5000, "baus": 4, "moveis": 26,
+    {"nivel": 3, "nome": "Casa", "nivel_mago": 20, "custo": 60000, "baus": 4, "moveis": 26,
      "libera": "Cozinha e horta de frutas de captura, +2 baús, vitrine de Místicos."},
-    {"nivel": 4, "nome": "Sobrado", "nivel_mago": 35, "custo": 15000, "baus": 6, "moveis": 36,
+    {"nivel": 4, "nome": "Sobrado", "nivel_mago": 35, "custo": 250000, "baus": 6, "moveis": 36,
      "libera": "Oficina com bancada de alquimia, sala de troféus, +2 baús."},
-    {"nivel": 5, "nome": "Mansão Arcana", "nivel_mago": 50, "custo": 40000, "baus": 12, "moveis": 120,
+    {"nivel": 5, "nome": "Mansão Arcana", "nivel_mago": 50, "custo": 900000, "baus": 12, "moveis": 120,
      "libera": "7 cômodos: Grande Salão, quarto, biblioteca da torre, Galeria dos Lendários, Cofre (8 baús), estufa e sala do companheiro."},
 ]
 

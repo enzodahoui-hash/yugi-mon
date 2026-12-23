@@ -46,11 +46,11 @@ func _dados() -> void:
 
 
 func _estampas() -> void:
-	var j := _novo(700)
+	var j := _novo(2800)
 	_ok(Decoracao.usando(j, "casa_jogador_1") == {"piso": "", "parede": ""}, "save sem decoração: original")
-	_ok(Decoracao.aplicar(j, "casa_jogador_1", "pisos", "marmore").begins_with("Faltam") and j.inventario.aco_negro == 700, "sem Aço não compra")
-	_ok(Decoracao.aplicar(j, "casa_jogador_1", "pisos", "carvalho") == "" and j.inventario.aco_negro == 100, "compra e aplica")
-	_ok(Decoracao.aplicar(j, "casa_jogador_2", "pisos", "carvalho") == "" and j.inventario.aco_negro == 100, "em outro cômodo é grátis")
+	_ok(Decoracao.aplicar(j, "casa_jogador_1", "pisos", "marmore").begins_with("Faltam") and j.inventario.aco_negro == 2800, "sem Aço não compra")
+	_ok(Decoracao.aplicar(j, "casa_jogador_1", "pisos", "carvalho") == "" and j.inventario.aco_negro == 400, "compra e aplica")
+	_ok(Decoracao.aplicar(j, "casa_jogador_2", "pisos", "carvalho") == "" and j.inventario.aco_negro == 400, "em outro cômodo é grátis")
 	_ok(Decoracao.aplicar(j, "casa_jogador_1", "pisos", "") == "", "voltar ao original é grátis")
 	_ok(Decoracao.aplicar(j, "casa_jogador_1", "pisos", "xyz") != "" and Decoracao.aplicar(j, "casa_jogador_1", "teto", "x") != "", "estampa desconhecida não passa")
 	var v := Jogador.from_dict(JSON.parse_string(JSON.stringify(j.to_dict())))
@@ -70,11 +70,11 @@ func _estampas() -> void:
 
 
 func _tintas() -> void:
-	var j := _novo(350)
+	var j := _novo(1400)
 	Casa.estado(j).moveis = [{"id": "rustico_sofa", "comodo": "casa_jogador_1", "x": 4, "y": 4, "giro": 0}]
 	_ok(Decoracao.tinta_de(j, 0) == "", "móvel começa na cor original")
-	_ok(Decoracao.pintar(j, 0, "rubi") == "" and Decoracao.tinta_de(j, 0) == "rubi" and j.inventario.aco_negro == 50, "pinta e cobra")
-	_ok(Decoracao.pintar(j, 0, "rubi") == "" and j.inventario.aco_negro == 50, "a mesma cor não cobra de novo")
+	_ok(Decoracao.pintar(j, 0, "rubi") == "" and Decoracao.tinta_de(j, 0) == "rubi" and j.inventario.aco_negro == 200, "pinta e cobra")
+	_ok(Decoracao.pintar(j, 0, "rubi") == "" and j.inventario.aco_negro == 200, "a mesma cor não cobra de novo")
 	_ok(Decoracao.pintar(j, 0, "safira").begins_with("Faltam"), "sem Aço não pinta")
 	_ok(Casa.guardar(j, 0) == "" and Casa.colocar(j, "casa_jogador_1", "rustico_sofa", 4, 4) == "" and Decoracao.tinta_de(j, 0) == "rubi", "guardado e recolocado, continua pintado")
 	_ok(Decoracao.pintar(j, 0, "") == "" and Decoracao.tinta_de(j, 0) == "", "voltar à cor original é grátis")
@@ -115,7 +115,7 @@ func _no_mundo() -> void:
 	tela._ver.piso = "marmore"
 	tela._atualizar()
 	await _foto("decor_piso")
-	_ok(tela._botao.text.contains("6000") and not tela._botao.disabled, "o botão diz o preço")
+	_ok(tela._botao.text.contains("24.000") and not tela._botao.disabled, "o botão diz o preço")
 	tela._aplicar()
 	_ok(tela._botao.disabled and Decoracao.usando(j, "casa_jogador_4").piso == "marmore", "comprou pelo botão")
 	tela._aba = "paredes"

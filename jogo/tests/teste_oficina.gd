@@ -34,7 +34,7 @@ func _initialize() -> void:
 	_checar(Oficina.motivo(j, "cabo_freixo").begins_with("Precisa: nível 5"), "sem o nível não compra")
 	j.nivel = 60
 	_checar(Oficina.motivo(j, "cabo_freixo").begins_with("Falta Aço"), "sem Aço não compra")
-	j.inventario.aco_negro = 1200
+	j.inventario.aco_negro = 3000
 	_checar(Oficina.motivo(j, "cabo_freixo").begins_with("Falta Essência"), "sem Essência não compra")
 	j.inventario.essencia_mistica = 80
 	_checar(Oficina.comprar(j, "cabo_freixo") == "" and j.inventario.aco_negro == 0 and j.inventario.essencia_mistica == 0, "compra e desconta certo")
@@ -75,7 +75,7 @@ func _initialize() -> void:
 	# casa: o mesmo ampliar do construtor
 	_checar(not Oficina.tem(j, "casa_2"), "casa nível 1")
 	var aco := j.inventario.aco_negro
-	_checar(Oficina.comprar(j, "casa_2") == "" and Casa.nivel(j) == 2 and j.inventario.aco_negro == aco - 1500, "Casinha pelo mural amplia a casa")
+	_checar(Oficina.comprar(j, "casa_2") == "" and Casa.nivel(j) == 2 and j.inventario.aco_negro == aco - 6000, "Casinha pelo mural amplia a casa")
 	_checar(Oficina.tem(j, "casa_2"), "nó da casa marcado")
 	var cap := Casa.capacidade(j)
 	Oficina.comprar(j, "casa_3")
@@ -104,7 +104,7 @@ func _initialize() -> void:
 	await _print("oficina_comprado")
 	var j2 := Jogador.novo("Novo", "agua", rng)
 	j2.nivel = 12
-	j2.inventario.aco_negro = 3000
+	j2.inventario.aco_negro = 9000
 	j2.inventario.essencia_mistica = 200
 	tela.jogador = j2
 	tela.sel = "cabo_freixo"

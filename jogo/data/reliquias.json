@@ -77,9 +77,9 @@
    3
   ]
  },
- "custo_nivel_aco": 150,
+ "custo_nivel_aco": 500,
  "nivel_max": 10,
- "custo_tirar_aco": 1000,
+ "custo_tirar_aco": 3000,
  "sorteio": {
   "normal": {
    "comum": 0.6,

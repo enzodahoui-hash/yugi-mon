@@ -36,22 +36,22 @@
   "manto_estelar": {
    "nome": "Manto Estelar",
    "categoria": "mago",
-   "preco": 3000
+   "preco": 15000
   },
   "manto_runas": {
    "nome": "Manto das Runas Vivas",
    "categoria": "mago",
-   "preco": 12000
+   "preco": 60000
   },
   "arquimago": {
    "nome": "Traje do Arquimago",
    "categoria": "mago",
-   "preco": 25000
+   "preco": 150000
   },
   "sete_elementos": {
    "nome": "Robe dos Sete Elementos",
    "categoria": "mago",
-   "preco": 60000
+   "preco": 400000
   },
   "eclipse": {
    "nome": "Manto do Eclipse (recompensa de raid)",
@@ -61,82 +61,82 @@
   "druida": {
    "nome": "Traje do Druida",
    "categoria": "mago",
-   "preco": 8000
+   "preco": 45000
   },
   "couro_patrulha": {
    "nome": "Armadura de Couro do Patrulheiro",
    "categoria": "armaduras",
-   "preco": 2500
+   "preco": 12000
   },
   "cota_malha": {
    "nome": "Cota de Malha",
    "categoria": "armaduras",
-   "preco": 6000
+   "preco": 30000
   },
   "aco_negro": {
    "nome": "Armadura de Aço Negro",
    "categoria": "armaduras",
-   "preco": 20000
+   "preco": 120000
   },
   "dragao": {
    "nome": "Armadura do Dragão",
    "categoria": "armaduras",
-   "preco": 45000
+   "preco": 300000
   },
   "automato": {
    "nome": "Armadura do Autômato",
    "categoria": "armaduras",
-   "preco": 30000
+   "preco": 200000
   },
   "celeste": {
    "nome": "Armadura Celeste (lendária)",
    "categoria": "armaduras",
-   "preco": 80000
+   "preco": 500000
   },
   "fantasia_capivara": {
    "nome": "Fantasia de Capivara",
    "categoria": "bichos",
-   "preco": 800
+   "preco": 4000
   },
   "fantasia_onca": {
    "nome": "Fantasia de Onça",
    "categoria": "bichos",
-   "preco": 1500
+   "preco": 7500
   },
   "fantasia_tucano": {
    "nome": "Fantasia de Tucano",
    "categoria": "bichos",
-   "preco": 1200
+   "preco": 6000
   },
   "fantasia_pinguim": {
    "nome": "Fantasia de Pinguim",
    "categoria": "bichos",
-   "preco": 1000
+   "preco": 5000
   },
   "fantasia_sapo": {
    "nome": "Fantasia de Sapo",
    "categoria": "bichos",
-   "preco": 900
+   "preco": 4500
   },
   "fantasia_preguica": {
    "nome": "Fantasia de Preguiça",
    "categoria": "bichos",
-   "preco": 1000
+   "preco": 5000
   },
   "fantasia_tubarao": {
    "nome": "Fantasia de Tubarão",
    "categoria": "bichos",
-   "preco": 2000
+   "preco": 10000
   },
   "fantasia_brasalim": {
    "nome": "Fantasia de Brasalim (o inicial de Fogo)",
    "categoria": "bichos",
-   "preco": 3500
+   "preco": 18000
   },
   "fantasia_dragao": {
    "nome": "Fantasia de Dragãozinho",
    "categoria": "bichos",
-   "preco": 5000
+   "preco": 25000
   },
   "inverno_estrelado": {
    "nome": "Inverno Estrelado",

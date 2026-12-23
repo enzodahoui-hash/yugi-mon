@@ -114,25 +114,25 @@
   "normal": {
    "nome": "Incubadora Simples",
    "reduz": 0.0,
-   "preco": 300,
+   "preco": 600,
    "cor": "#c4c9d6"
   },
   "azul": {
    "nome": "Incubadora Azul",
    "reduz": 0.2,
-   "preco": 700,
+   "preco": 2500,
    "cor": "#7fc0ff"
   },
   "vermelha": {
    "nome": "Incubadora Vermelha",
    "reduz": 0.4,
-   "preco": 1500,
+   "preco": 8000,
    "cor": "#ff8a6a"
   },
   "amarela": {
    "nome": "Incubadora Amarela",
    "reduz": 0.6,
-   "preco": 3000,
+   "preco": 20000,
    "cor": "#ffd95a"
   }
  }

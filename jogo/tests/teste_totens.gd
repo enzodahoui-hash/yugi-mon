@@ -103,6 +103,7 @@ func _itens_e_mochila() -> void:
 	j.inventario.remover("pocao", 4000)
 	_checar(Colecao.descartar(j, "pocao", 2) and j.inventario.quantidade("pocao") == 8, "lixeira descarta")
 	var aco := j.inventario.aco_negro
+	_checar(Colecao.preco_venda("selo_ouro") == 60 and Colecao.preco_venda("selo_prata") == 22, "a revenda dos selos não subiu com o preço")
 	_checar(Colecao.preco_venda("pocao") == 5, "poção vende pela metade do preço da loja")
 	_checar(Colecao.vender(j, "pocao", 1) == 5 and j.inventario.aco_negro == aco + 5, "vender 1")
 	_checar(Colecao.vender(j, "pocao", -1) == 35 and j.inventario.quantidade("pocao") == 0, "vender tudo")

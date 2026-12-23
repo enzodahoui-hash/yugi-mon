@@ -412,9 +412,9 @@ static func comprar(j: Jogador, id: String) -> String:
 	if d.has("oficio") and not Oficios.aberto(j, String(d.oficio)):
 		return "Este móvel vem com a %s, no Mural da Oficina." % String(Oficios.info(String(d.oficio)).nome)
 	if not d.has("oficio") and not Oficina.movel_liberado(j, int(d.preco)):
-		return "Desbloqueie no Mural da Oficina (móveis até %d Aço liberados)." % Oficina.moveis_ate(j)
+		return "Desbloqueie no Mural da Oficina (móveis até %s Aço liberados)." % Rotina.milhar(Oficina.moveis_ate(j))
 	if j.inventario.aco_negro < int(d.preco):
-		return "Falta Aço Negro (custa %d)." % int(d.preco)
+		return "Falta Aço Negro (custa %s)." % Rotina.milhar(int(d.preco))
 	j.inventario.aco_negro -= int(d.preco)
 	_inv_mais(estado(j), id, 1)
 	j.diario["moveis_comprados"] = int(j.diario.get("moveis_comprados", 0)) + 1
@@ -422,7 +422,7 @@ static func comprar(j: Jogador, id: String) -> String:
 
 
 static func preco_venda(id: String) -> int:
-	return int(int(movel(id).get("preco", 0)) * float(catalogo().get("venda", 0.5)))
+	return int(movel(id).get("venda", 0))  # valor próprio: não sobe junto com o preço da loja
 
 
 static func vender(j: Jogador, id: String) -> String:

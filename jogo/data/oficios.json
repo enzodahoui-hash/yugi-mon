@@ -529,7 +529,7 @@
    {
     "no": "fornalha_1",
     "nome": "Fornalha de Pedra",
-    "aco": 5000,
+    "aco": 12000,
     "minerio": 3,
     "chances": {
      "comum": 0.62,
@@ -540,7 +540,7 @@
    {
     "no": "fornalha_2",
     "nome": "Fornalha de Ferro",
-    "aco": 15000,
+    "aco": 40000,
     "minerio": 8,
     "chances": {
      "comum": 0.15,
@@ -552,7 +552,7 @@
    {
     "no": "fornalha_3",
     "nome": "Fornalha Arcana",
-    "aco": 40000,
+    "aco": 110000,
     "minerio": 20,
     "chances": {
      "rara": 0.42,
@@ -572,17 +572,17 @@
   "desconto_max": 0.19,
   "fundir": {
    "comum": [
-    1500,
+    4000,
     "fornalha_1",
     20
    ],
    "rara": [
-    5000,
+    14000,
     "fornalha_2",
     45
    ],
    "epica": [
-    16000,
+    45000,
     "fornalha_3",
     110
    ]

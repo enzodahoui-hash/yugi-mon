@@ -306,15 +306,15 @@ def paredes():
 
 
 NOMES = {
-    "pisos": [("carvalho", "Tábuas de carvalho", 600), ("nogueira", "Tábuas de nogueira", 600), ("palha", "Esteira de palha", 800), ("pedra", "Lajes de pedra", 900),
-              ("xadrez", "Ladrilho xadrez", 1200), ("areia", "Areia do Fundo do Mar", 1800), ("relva", "Relva encantada", 1800), ("gelo", "Gelo de Nevália", 2400),
-              ("basalto", "Basalto com brasa", 2600), ("runas", "Chão de runas", 3500), ("nuvens", "Chão de nuvens", 4200), ("marmore", "Mármore com ouro", 6000)],
-    "paredes": [("creme", "Creme liso", 500), ("listras", "Listras azuis", 700), ("tijolo", "Tijolinho", 800), ("florido", "Papel florido", 1000),
-                ("algodao", "Listras de algodão-doce", 1200), ("folhagem", "Parede de folhas", 1800), ("mar", "Peixinhos", 1800), ("vulcao", "Rocha vulcânica", 2400),
-                ("cristal", "Cristal de gelo", 2400), ("estrelas", "Noite estrelada", 3000), ("arcana", "Runas arcanas", 3800), ("damasco", "Damasco real", 6000)],
+    "pisos": [("carvalho", "Tábuas de carvalho", 2400), ("nogueira", "Tábuas de nogueira", 2400), ("palha", "Esteira de palha", 3200), ("pedra", "Lajes de pedra", 3600),
+              ("xadrez", "Ladrilho xadrez", 4800), ("areia", "Areia do Fundo do Mar", 7200), ("relva", "Relva encantada", 7200), ("gelo", "Gelo de Nevália", 9600),
+              ("basalto", "Basalto com brasa", 10400), ("runas", "Chão de runas", 14000), ("nuvens", "Chão de nuvens", 16800), ("marmore", "Mármore com ouro", 24000)],
+    "paredes": [("creme", "Creme liso", 2000), ("listras", "Listras azuis", 2800), ("tijolo", "Tijolinho", 3200), ("florido", "Papel florido", 4000),
+                ("algodao", "Listras de algodão-doce", 4800), ("folhagem", "Parede de folhas", 7200), ("mar", "Peixinhos", 7200), ("vulcao", "Rocha vulcânica", 9600),
+                ("cristal", "Cristal de gelo", 9600), ("estrelas", "Noite estrelada", 12000), ("arcana", "Runas arcanas", 15200), ("damasco", "Damasco real", 24000)],
 }
-TINTAS = [("", "Original", 0), ("clara", "Madeira clara", 150), ("escura", "Madeira escura", 150), ("branca", "Branca", 250), ("rubi", "Rubi", 300),
-          ("esmeralda", "Esmeralda", 300), ("safira", "Safira", 300), ("ametista", "Ametista", 300), ("ouro", "Dourada", 900)]
+TINTAS = [("", "Original", 0), ("clara", "Madeira clara", 600), ("escura", "Madeira escura", 600), ("branca", "Branca", 1000), ("rubi", "Rubi", 1200),
+          ("esmeralda", "Esmeralda", 1200), ("safira", "Safira", 1200), ("ametista", "Ametista", 1200), ("ouro", "Dourada", 3600)]
 
 
 def media(im):

@@ -278,13 +278,13 @@ def loja_sala(tipo, sufixo, tema):
 
 
 LOJAS = {
-    "loja_mercado": {"nome": "Mercado", "itens": {"selo_cobre": 10, "selo_prata": 50, "selo_ouro": 140, "pocao": 15,
-                                                  "super_pocao": 60, "reviver": 100, "cha_estudo": 350, "vela_laco": 400,
+    "loja_mercado": {"nome": "Mercado", "itens": {"selo_cobre": 10, "selo_prata": 100, "selo_ouro": 400, "pocao": 15,
+                                                  "super_pocao": 60, "reviver": 100, "cha_estudo": 1000, "vela_laco": 1200,
                                                   "bussola_rastreio": 300}},
-    "loja_alquimista": {"nome": "Alquimista", "itens": {"jabuticaba_runica": 90, "caja_gemeo": 140, "pitanga_dourada": {"essencia": 2},
+    "loja_alquimista": {"nome": "Alquimista", "itens": {"jabuticaba_runica": 200, "caja_gemeo": 300, "pitanga_dourada": {"essencia": 2},
                                                         "pocao": 30, "super_pocao": 80, "erva_cura": 15}},
-    "loja_cartas": {"nome": "Casa das Cartas", "itens": {"carta_aleatoria": 120, "carta_suprema": {"essencia": 5}}},
-    "loja_joalheria": {"nome": "Joalheria das Pedras", "itens": {"pedra_elemento": 400, "pedra_engrenagem": 400, "pedra_universal": {"essencia": 6}}},
+    "loja_cartas": {"nome": "Casa das Cartas", "itens": {"carta_aleatoria": 500, "carta_suprema": {"essencia": 5}}},
+    "loja_joalheria": {"nome": "Joalheria das Pedras", "itens": {"pedra_elemento": 1200, "pedra_engrenagem": 1200, "pedra_universal": {"essencia": 6}}},
 }
 
 

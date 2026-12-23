@@ -93,7 +93,7 @@ func _atributos() -> void:
 	Atributos.gastar(j, "vigor", 1)
 	j.inventario.aco_negro = 10
 	_checar(Atributos.refazer(j) != "" and int(j.atributos.vigor) == 1, "sem Aço não refaz")
-	j.inventario.aco_negro = 2500
+	j.inventario.aco_negro = 15500
 	_checar(Atributos.refazer(j) == "" and j.inventario.aco_negro == 500, "2º recomeço custa Aço")
 
 

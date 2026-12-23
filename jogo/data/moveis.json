@@ -1,5 +1,5 @@
 {
- "_comentario": "GERADO por ferramentas/gerar_moveis.py (Fase M6). Vender devolve 'venda' do preço.",
+ "_comentario": "GERADO por ferramentas/gerar_moveis.py (Fase M6). 'venda' é quanto a loja paga de volta.",
  "categorias": [
   [
    "camas",
@@ -58,14 +58,14 @@
   "rocha": "Coração da Rocha"
  },
  "conjunto_minimo": 5,
- "venda": 0.5,
  "moveis": {
   "cama_simples": {
    "nome": "Cama simples",
    "sprite": "obj_int_casa_cama_simples",
    "categoria": "camas",
-   "preco": 120,
+   "preco": 360,
    "w": 3,
+   "venda": 60,
    "acao": "cama",
    "conjunto": "cabana"
   },
@@ -73,8 +73,9 @@
    "nome": "Cama de dossel",
    "sprite": "obj_int_casa_cama_dossel",
    "categoria": "camas",
-   "preco": 2400,
+   "preco": 14400,
    "w": 2,
+   "venda": 1200,
    "acao": "cama",
    "conjunto": "arcano"
   },
@@ -82,40 +83,45 @@
    "nome": "Cama real de veludo",
    "sprite": "obj_int_moveis_cama_dossel",
    "categoria": "camas",
-   "preco": 6000,
+   "preco": 48000,
    "w": 2,
+   "venda": 3000,
    "acao": "cama"
   },
   "beliche": {
    "nome": "Beliche da Academia",
    "sprite": "obj_int_escola_2_beliche",
    "categoria": "camas",
-   "preco": 450,
+   "preco": 1350,
    "w": 3,
+   "venda": 225,
    "acao": "cama"
   },
   "leito_cura": {
    "nome": "Leito do curandeiro",
    "sprite": "obj_int_cura_leito",
    "categoria": "camas",
-   "preco": 900,
+   "preco": 3600,
    "w": 2,
+   "venda": 450,
    "acao": "cama"
   },
   "almofada_meditacao": {
    "nome": "Almofada de meditação",
    "sprite": "obj_int_cura_almofada_meditacao",
    "categoria": "camas",
-   "preco": 180,
+   "preco": 540,
    "w": 2,
+   "venda": 90,
    "chao": true
   },
   "poltrona_pele": {
    "nome": "Poltrona de pele",
    "sprite": "obj_int_neve_poltrona_pele",
    "categoria": "camas",
-   "preco": 700,
+   "preco": 2800,
    "w": 2,
+   "venda": 350,
    "conjunto": "gelo",
    "elemento": "neve"
   },
@@ -123,8 +129,9 @@
    "nome": "Mesa redonda",
    "sprite": "obj_int_casa_mesa_redonda",
    "categoria": "mesas",
-   "preco": 90,
+   "preco": 270,
    "w": 2,
+   "venda": 45,
    "acao": "diario",
    "conjunto": "cabana"
   },
@@ -132,48 +139,54 @@
    "nome": "Mesa de jantar",
    "sprite": "obj_int_casa_mesa_jantar",
    "categoria": "mesas",
-   "preco": 600,
+   "preco": 2400,
    "w": 3,
+   "venda": 300,
    "conjunto": "cabana"
   },
   "banco_madeira": {
    "nome": "Banco de madeira",
    "sprite": "obj_int_casa_banco_madeira",
    "categoria": "mesas",
-   "preco": 60,
+   "preco": 180,
    "w": 3,
+   "venda": 30,
    "conjunto": "cabana"
   },
   "banquinho": {
    "nome": "Banquinho",
    "sprite": "obj_int_casa_banquinho",
    "categoria": "mesas",
-   "preco": 30,
+   "preco": 90,
    "w": 1,
+   "venda": 15,
    "conjunto": "cabana"
   },
   "poltrona": {
    "nome": "Poltrona",
    "sprite": "obj_int_casa_poltrona",
    "categoria": "mesas",
-   "preco": 350,
+   "preco": 1050,
    "w": 2,
+   "venda": 175,
    "conjunto": "cabana"
   },
   "poltrona_arcana": {
    "nome": "Poltrona arcana",
    "sprite": "obj_int_arcana_poltrona",
    "categoria": "mesas",
-   "preco": 900,
+   "preco": 3600,
    "w": 2,
+   "venda": 450,
    "conjunto": "biblioteca"
   },
   "mesa_leitura": {
    "nome": "Mesa de leitura",
    "sprite": "obj_int_arcana_mesa_leitura",
    "categoria": "mesas",
-   "preco": 800,
+   "preco": 3200,
    "w": 3,
+   "venda": 400,
    "acao": "diario",
    "conjunto": "biblioteca"
   },
@@ -181,16 +194,18 @@
    "nome": "Mesa de cartas",
    "sprite": "obj_int_cartas_mesa_jogo",
    "categoria": "mesas",
-   "preco": 700,
+   "preco": 2800,
    "w": 2,
+   "venda": 350,
    "acao": "cartas"
   },
   "cadeira_vermelha": {
    "nome": "Cadeira vermelha",
    "sprite": "obj_int_fogo_cadeira_vermelha",
    "categoria": "mesas",
-   "preco": 260,
+   "preco": 780,
    "w": 1,
+   "venda": 130,
    "conjunto": "fornalha",
    "elemento": "fogo"
   },
@@ -198,8 +213,9 @@
    "nome": "Poltrona de concha",
    "sprite": "obj_int_agua_poltrona_concha",
    "categoria": "mesas",
-   "preco": 420,
+   "preco": 1260,
    "w": 2,
+   "venda": 210,
    "conjunto": "mares",
    "elemento": "agua"
   },
@@ -207,8 +223,9 @@
    "nome": "Tronco-assento",
    "sprite": "obj_int_floresta_tronco_assento",
    "categoria": "mesas",
-   "preco": 120,
+   "preco": 360,
    "w": 1,
+   "venda": 60,
    "conjunto": "bosque",
    "elemento": "floresta"
   },
@@ -216,8 +233,9 @@
    "nome": "Cadeira de raiz",
    "sprite": "obj_int_pantano_cadeira_raiz",
    "categoria": "mesas",
-   "preco": 220,
+   "preco": 660,
    "w": 1,
+   "venda": 110,
    "conjunto": "brejo",
    "elemento": "pantano"
   },
@@ -225,8 +243,9 @@
    "nome": "Cadeira de pedra",
    "sprite": "obj_int_pedra_cadeira_pedra",
    "categoria": "mesas",
-   "preco": 240,
+   "preco": 720,
    "w": 2,
+   "venda": 120,
    "conjunto": "rocha",
    "elemento": "pedra"
   },
@@ -234,8 +253,9 @@
    "nome": "Mesa de pedra",
    "sprite": "obj_int_pedra_mesa_pedra",
    "categoria": "mesas",
-   "preco": 520,
+   "preco": 2080,
    "w": 2,
+   "venda": 260,
    "conjunto": "rocha",
    "elemento": "pedra"
   },
@@ -243,8 +263,9 @@
    "nome": "Banco-barco",
    "sprite": "obj_int_pantano_banco_barco",
    "categoria": "mesas",
-   "preco": 300,
+   "preco": 900,
    "w": 3,
+   "venda": 150,
    "conjunto": "brejo",
    "elemento": "pantano"
   },
@@ -252,22 +273,25 @@
    "nome": "Mesa de taverna",
    "sprite": "obj_int_taverna_mesa_redonda",
    "categoria": "mesas",
-   "preco": 380,
-   "w": 2
+   "preco": 1140,
+   "w": 2,
+   "venda": 190
   },
   "cadeira_balanco": {
    "nome": "Cadeira de balanço",
    "sprite": "obj_int_creche_cadeira_balanco",
    "categoria": "mesas",
-   "preco": 480,
-   "w": 2
+   "preco": 1440,
+   "w": 2,
+   "venda": 240
   },
   "estante_arcana": {
    "nome": "Estante arcana",
    "sprite": "obj_int_casa_estante_arcana",
    "categoria": "estantes",
-   "preco": 750,
+   "preco": 3000,
    "w": 2,
+   "venda": 375,
    "acao": "livros",
    "conjunto": "biblioteca"
   },
@@ -275,8 +299,9 @@
    "nome": "Estante de livros",
    "sprite": "obj_int_moveis_estante_livros",
    "categoria": "estantes",
-   "preco": 500,
+   "preco": 1500,
    "w": 2,
+   "venda": 250,
    "acao": "livros",
    "conjunto": "biblioteca"
   },
@@ -284,8 +309,9 @@
    "nome": "Estante com rodinhas",
    "sprite": "obj_int_arcana_estante_rodas",
    "categoria": "estantes",
-   "preco": 650,
+   "preco": 2600,
    "w": 2,
+   "venda": 325,
    "acao": "livros",
    "conjunto": "biblioteca"
   },
@@ -293,16 +319,18 @@
    "nome": "Pilha de tomos",
    "sprite": "obj_int_arcana_pilha_tomos",
    "categoria": "estantes",
-   "preco": 150,
+   "preco": 450,
    "w": 2,
+   "venda": 75,
    "conjunto": "biblioteca"
   },
   "atril_livro": {
    "nome": "Atril com livro",
    "sprite": "obj_int_arcana_atril_livro",
    "categoria": "estantes",
-   "preco": 400,
+   "preco": 1200,
    "w": 1,
+   "venda": 200,
    "acao": "livros",
    "conjunto": "biblioteca"
   },
@@ -310,8 +338,9 @@
    "nome": "Guarda-roupa",
    "sprite": "obj_int_casa_guarda_roupa",
    "categoria": "estantes",
-   "preco": 680,
+   "preco": 2720,
    "w": 2,
+   "venda": 340,
    "acao": "guarda_roupa",
    "conjunto": "cabana"
   },
@@ -319,24 +348,27 @@
    "nome": "Criado-mudo",
    "sprite": "obj_int_casa_criado_mudo",
    "categoria": "estantes",
-   "preco": 140,
+   "preco": 420,
    "w": 1,
+   "venda": 70,
    "conjunto": "cabana"
   },
   "estante_mapas": {
    "nome": "Estante de mapas",
    "sprite": "obj_int_observatorio_estante_mapas",
    "categoria": "estantes",
-   "preco": 900,
+   "preco": 3600,
    "w": 1,
+   "venda": 450,
    "conjunto": "estelar"
   },
   "estante_gelo": {
    "nome": "Estante de gelo",
    "sprite": "obj_int_neve_estante_gelo",
    "categoria": "estantes",
-   "preco": 650,
+   "preco": 2600,
    "w": 2,
+   "venda": 325,
    "conjunto": "gelo",
    "elemento": "neve"
   },
@@ -344,8 +376,9 @@
    "nome": "Estante de barco",
    "sprite": "obj_int_agua_estante_barco",
    "categoria": "estantes",
-   "preco": 600,
+   "preco": 2400,
    "w": 1,
+   "venda": 300,
    "conjunto": "mares",
    "elemento": "agua"
   },
@@ -353,15 +386,17 @@
    "nome": "Cômoda de gavetas",
    "sprite": "obj_int_alquimista_comoda_gavetas",
    "categoria": "estantes",
-   "preco": 420,
-   "w": 2
+   "preco": 1260,
+   "w": 2,
+   "venda": 210
   },
   "bau_madeira": {
    "nome": "Baú de Madeira",
    "sprite": "obj_int_casa_bau_madeira",
    "categoria": "baus",
-   "preco": 200,
+   "preco": 600,
    "w": 2,
+   "venda": 100,
    "bau": 50,
    "acao": "bau"
   },
@@ -369,8 +404,9 @@
    "nome": "Baú Reforçado",
    "sprite": "obj_int_casa_bau_reforcado",
    "categoria": "baus",
-   "preco": 800,
+   "preco": 3200,
    "w": 2,
+   "venda": 400,
    "bau": 100,
    "acao": "bau"
   },
@@ -378,8 +414,9 @@
    "nome": "Baú Arcano",
    "sprite": "obj_int_casa_bau_arcano",
    "categoria": "baus",
-   "preco": 4000,
+   "preco": 24000,
    "w": 2,
+   "venda": 2000,
    "bau": 200,
    "acao": "bau"
   },
@@ -387,8 +424,9 @@
    "nome": "Baú Lendário",
    "sprite": "obj_int_fendas_bau_dourado",
    "categoria": "baus",
-   "preco": 20000,
+   "preco": 160000,
    "w": 2,
+   "venda": 10000,
    "bau": 500,
    "acao": "bau"
   },
@@ -396,24 +434,27 @@
    "nome": "Fogão a lenha",
    "sprite": "obj_int_casa_fogao",
    "categoria": "cozinha",
-   "preco": 500,
+   "preco": 1500,
    "w": 3,
+   "venda": 250,
    "conjunto": "cabana"
   },
   "balcao": {
    "nome": "Balcão",
    "sprite": "obj_int_casa_balcao",
    "categoria": "cozinha",
-   "preco": 380,
+   "preco": 1140,
    "w": 2,
+   "venda": 190,
    "conjunto": "cabana"
   },
   "prateleira_potes": {
    "nome": "Prateleira de potes",
    "sprite": "obj_int_casa_prateleira_potes",
    "categoria": "cozinha",
-   "preco": 160,
+   "preco": 480,
    "w": 3,
+   "venda": 80,
    "parede": true,
    "conjunto": "cabana"
   },
@@ -421,24 +462,27 @@
    "nome": "Barril de água",
    "sprite": "obj_int_casa_barril_agua",
    "categoria": "cozinha",
-   "preco": 70,
+   "preco": 210,
    "w": 2,
+   "venda": 35,
    "conjunto": "cabana"
   },
   "bancada_alquimia": {
    "nome": "Bancada de alquimia",
    "sprite": "obj_int_casa_bancada_alquimia",
    "categoria": "cozinha",
-   "preco": 2500,
+   "preco": 15000,
    "w": 2,
+   "venda": 1250,
    "acao": "alquimia"
   },
   "fogao_arcano": {
    "nome": "Fogão Arcano",
    "sprite": "obj_int_casa_fogao_arcano",
    "categoria": "cozinha",
-   "preco": 1800,
+   "preco": 10800,
    "w": 2,
+   "venda": 900,
    "acao": "cozinha",
    "oficio": "cozinha",
    "luz": "#ffb060"
@@ -447,8 +491,9 @@
    "nome": "Bigorna Rúnica",
    "sprite": "obj_int_casa_bigorna_runica",
    "categoria": "cozinha",
-   "preco": 2200,
+   "preco": 13200,
    "w": 2,
+   "venda": 1100,
    "acao": "forja",
    "oficio": "forja"
   },
@@ -456,37 +501,42 @@
    "nome": "Caldeirão",
    "sprite": "obj_int_alquimista_caldeirao",
    "categoria": "cozinha",
-   "preco": 900,
+   "preco": 3600,
    "w": 1,
+   "venda": 450,
    "acao": "alquimia"
   },
   "alambique": {
    "nome": "Alambique",
    "sprite": "obj_int_alquimista_alambique",
    "categoria": "cozinha",
-   "preco": 1200,
-   "w": 2
+   "preco": 4800,
+   "w": 2,
+   "venda": 600
   },
   "estante_pocoes": {
    "nome": "Estante de poções",
    "sprite": "obj_int_alquimista_estante_pocoes",
    "categoria": "cozinha",
-   "preco": 800,
-   "w": 2
+   "preco": 3200,
+   "w": 2,
+   "venda": 400
   },
   "cesta_frutas": {
    "nome": "Cesta de frutas",
    "sprite": "obj_int_alquimista_cesta_frutas",
    "categoria": "cozinha",
-   "preco": 90,
-   "w": 1
+   "preco": 270,
+   "w": 1,
+   "venda": 45
   },
   "varal_ervas": {
    "nome": "Varal de ervas",
    "sprite": "obj_int_casa_varal_ervas",
    "categoria": "cozinha",
-   "preco": 110,
+   "preco": 330,
    "w": 2,
+   "venda": 55,
    "parede": true,
    "conjunto": "cabana"
   },
@@ -494,31 +544,35 @@
    "nome": "Vasos de flores",
    "sprite": "obj_int_casa_vasos_flores",
    "categoria": "plantas",
-   "preco": 80,
+   "preco": 240,
    "w": 2,
+   "venda": 40,
    "conjunto": "cabana"
   },
   "canteiro": {
    "nome": "Canteiro de frutas",
    "sprite": "obj_int_casa_canteiro",
    "categoria": "plantas",
-   "preco": 600,
+   "preco": 2400,
    "w": 2,
+   "venda": 300,
    "acao": "horta"
   },
   "regador": {
    "nome": "Regador",
    "sprite": "obj_int_casa_regador",
    "categoria": "plantas",
-   "preco": 40,
-   "w": 1
+   "preco": 120,
+   "w": 1,
+   "venda": 20
   },
   "muda_vaso": {
    "nome": "Muda no vaso",
    "sprite": "obj_int_floresta_muda_vaso",
    "categoria": "plantas",
-   "preco": 120,
+   "preco": 360,
    "w": 1,
+   "venda": 60,
    "conjunto": "bosque",
    "elemento": "floresta"
   },
@@ -526,8 +580,9 @@
    "nome": "Vaso florido",
    "sprite": "obj_int_floresta_vaso_flores",
    "categoria": "plantas",
-   "preco": 150,
+   "preco": 450,
    "w": 1,
+   "venda": 75,
    "conjunto": "bosque",
    "elemento": "floresta"
   },
@@ -535,8 +590,9 @@
    "nome": "Pedra com musgo",
    "sprite": "obj_int_floresta_pedra_musgo",
    "categoria": "plantas",
-   "preco": 130,
+   "preco": 390,
    "w": 2,
+   "venda": 65,
    "conjunto": "bosque",
    "elemento": "floresta"
   },
@@ -544,8 +600,9 @@
    "nome": "Planta carnívora",
    "sprite": "obj_int_pantano_planta_carnivora",
    "categoria": "plantas",
-   "preco": 450,
+   "preco": 1350,
    "w": 1,
+   "venda": 225,
    "conjunto": "brejo",
    "elemento": "pantano"
   },
@@ -553,16 +610,18 @@
    "nome": "Canteiro de ervas",
    "sprite": "obj_int_cura_canteiro_ervas",
    "categoria": "plantas",
-   "preco": 380,
+   "preco": 1140,
    "w": 2,
+   "venda": 190,
    "acao": "horta"
   },
   "vaso_coral": {
    "nome": "Vaso de coral",
    "sprite": "obj_int_agua_vaso_coral",
    "categoria": "plantas",
-   "preco": 260,
+   "preco": 780,
    "w": 1,
+   "venda": 130,
    "conjunto": "mares",
    "elemento": "agua"
   },
@@ -570,15 +629,17 @@
    "nome": "Planta da Academia",
    "sprite": "obj_int_escola_1_planta",
    "categoria": "plantas",
-   "preco": 100,
-   "w": 1
+   "preco": 300,
+   "w": 1,
+   "venda": 50
   },
   "lareira_pequena": {
    "nome": "Lareira pequena",
    "sprite": "obj_int_casa_lareira_pequena",
    "categoria": "luzes",
-   "preco": 450,
+   "preco": 1350,
    "w": 2,
+   "venda": 225,
    "acao": "lareira",
    "luz": "#ffb060",
    "conjunto": "cabana"
@@ -587,8 +648,9 @@
    "nome": "Lareira de runas",
    "sprite": "obj_int_casa_lareira_runas",
    "categoria": "luzes",
-   "preco": 3200,
+   "preco": 19200,
    "w": 2,
+   "venda": 1600,
    "acao": "lareira",
    "luz": "#b090ff",
    "conjunto": "arcano"
@@ -597,8 +659,9 @@
    "nome": "Lâmpada de cristal",
    "sprite": "obj_int_arcana_lampada_cristal",
    "categoria": "luzes",
-   "preco": 600,
+   "preco": 2400,
    "w": 1,
+   "venda": 300,
    "luz": "#a0d8ff",
    "conjunto": "biblioteca"
   },
@@ -606,16 +669,18 @@
    "nome": "Candelabro",
    "sprite": "obj_int_moveis_candelabro",
    "categoria": "luzes",
-   "preco": 350,
+   "preco": 1050,
    "w": 1,
+   "venda": 175,
    "luz": "#ffd080"
   },
   "abajur_cogumelo": {
    "nome": "Abajur de cogumelo",
    "sprite": "obj_int_floresta_abajur_cogumelo",
    "categoria": "luzes",
-   "preco": 280,
+   "preco": 840,
    "w": 1,
+   "venda": 140,
    "luz": "#c0ff90",
    "conjunto": "bosque",
    "elemento": "floresta"
@@ -624,8 +689,9 @@
    "nome": "Braseiro",
    "sprite": "obj_int_fogo_braseiro",
    "categoria": "luzes",
-   "preco": 400,
+   "preco": 1200,
    "w": 1,
+   "venda": 200,
    "luz": "#ff8040",
    "conjunto": "fornalha",
    "elemento": "fogo"
@@ -634,8 +700,9 @@
    "nome": "Lanterna de brasa",
    "sprite": "obj_int_fogo_lanterna",
    "categoria": "luzes",
-   "preco": 200,
+   "preco": 600,
    "w": 1,
+   "venda": 100,
    "luz": "#ffa050",
    "conjunto": "fornalha",
    "elemento": "fogo"
@@ -644,8 +711,9 @@
    "nome": "Braseiro azul",
    "sprite": "obj_int_neve_braseiro_azul",
    "categoria": "luzes",
-   "preco": 520,
+   "preco": 2080,
    "w": 1,
+   "venda": 260,
    "luz": "#80c8ff",
    "conjunto": "gelo",
    "elemento": "neve"
@@ -654,8 +722,9 @@
    "nome": "Lâmpada de gelo",
    "sprite": "obj_int_neve_lampada_cristal",
    "categoria": "luzes",
-   "preco": 450,
+   "preco": 1350,
    "w": 1,
+   "venda": 225,
    "luz": "#c0e8ff",
    "conjunto": "gelo",
    "elemento": "neve"
@@ -664,8 +733,9 @@
    "nome": "Lanterna de corda",
    "sprite": "obj_int_pantano_lanterna_corda",
    "categoria": "luzes",
-   "preco": 240,
+   "preco": 720,
    "w": 1,
+   "venda": 120,
    "luz": "#d0ff80",
    "conjunto": "brejo",
    "elemento": "pantano"
@@ -674,8 +744,9 @@
    "nome": "Lampião de pedra",
    "sprite": "obj_int_pedra_lampiao",
    "categoria": "luzes",
-   "preco": 300,
+   "preco": 900,
    "w": 1,
+   "venda": 150,
    "luz": "#ffd080",
    "conjunto": "rocha",
    "elemento": "pedra"
@@ -684,8 +755,9 @@
    "nome": "Lâmpada de maré",
    "sprite": "obj_int_agua_lampada_cristal",
    "categoria": "luzes",
-   "preco": 450,
+   "preco": 1350,
    "w": 1,
+   "venda": 225,
    "luz": "#80e0ff",
    "conjunto": "mares",
    "elemento": "agua"
@@ -694,8 +766,9 @@
    "nome": "Tapete de estrelas",
    "sprite": "obj_int_casa_tapete_estrelas",
    "categoria": "decoracao",
-   "preco": 300,
+   "preco": 900,
    "w": 3,
+   "venda": 150,
    "chao": true,
    "conjunto": "arcano"
   },
@@ -703,8 +776,9 @@
    "nome": "Tapete de runas",
    "sprite": "obj_int_alquimista_tapete_runas",
    "categoria": "decoracao",
-   "preco": 650,
+   "preco": 2600,
    "w": 2,
+   "venda": 325,
    "chao": true,
    "conjunto": "arcano"
   },
@@ -712,24 +786,27 @@
    "nome": "Tapete da Academia",
    "sprite": "obj_int_escola_2_tapete",
    "categoria": "decoracao",
-   "preco": 250,
+   "preco": 750,
    "w": 3,
+   "venda": 125,
    "chao": true
   },
   "trofeus": {
    "nome": "Estante de troféus",
    "sprite": "obj_int_casa_trofeus",
    "categoria": "decoracao",
-   "preco": 1500,
+   "preco": 6000,
    "w": 2,
+   "venda": 750,
    "acao": "trofeus"
   },
   "vitrine_cristal": {
    "nome": "Vitrine de cristal",
    "sprite": "obj_int_casa_vitrine_cristal",
    "categoria": "decoracao",
-   "preco": 1800,
+   "preco": 10800,
    "w": 2,
+   "venda": 900,
    "acao": "vitrine",
    "conjunto": "arcano"
   },
@@ -737,8 +814,9 @@
    "nome": "Vitrine com redoma",
    "sprite": "obj_int_casa_vitrine_redoma",
    "categoria": "decoracao",
-   "preco": 2200,
+   "preco": 13200,
    "w": 1,
+   "venda": 1100,
    "acao": "vitrine",
    "conjunto": "arcano"
   },
@@ -746,16 +824,18 @@
    "nome": "Globo dos reinos",
    "sprite": "obj_int_casa_globo",
    "categoria": "decoracao",
-   "preco": 700,
+   "preco": 2800,
    "w": 2,
+   "venda": 350,
    "conjunto": "estelar"
   },
   "telescopio": {
    "nome": "Telescópio",
    "sprite": "obj_int_casa_telescopio",
    "categoria": "decoracao",
-   "preco": 1600,
+   "preco": 9600,
    "w": 2,
+   "venda": 800,
    "acao": "telescopio",
    "conjunto": "estelar"
   },
@@ -763,16 +843,18 @@
    "nome": "Esfera armilar",
    "sprite": "obj_int_observatorio_esfera_armilar",
    "categoria": "decoracao",
-   "preco": 1900,
+   "preco": 11400,
    "w": 1,
+   "venda": 950,
    "conjunto": "estelar"
   },
   "estatua_dragao": {
    "nome": "Estátua de dragão",
    "sprite": "obj_int_fogo_estatua_dragao",
    "categoria": "decoracao",
-   "preco": 2600,
+   "preco": 15600,
    "w": 1,
+   "venda": 1300,
    "conjunto": "fornalha",
    "elemento": "fogo"
   },
@@ -780,8 +862,9 @@
    "nome": "Estátua de coruja",
    "sprite": "obj_int_floresta_estatua_coruja",
    "categoria": "decoracao",
-   "preco": 900,
+   "preco": 3600,
    "w": 1,
+   "venda": 450,
    "conjunto": "bosque",
    "elemento": "floresta"
   },
@@ -789,8 +872,9 @@
    "nome": "Estátua de sapo",
    "sprite": "obj_int_pantano_estatua_sapo",
    "categoria": "decoracao",
-   "preco": 700,
+   "preco": 2800,
    "w": 1,
+   "venda": 350,
    "conjunto": "brejo",
    "elemento": "pantano"
   },
@@ -798,8 +882,9 @@
    "nome": "Estátua de golem",
    "sprite": "obj_int_pedra_estatua_golem",
    "categoria": "decoracao",
-   "preco": 1400,
+   "preco": 5600,
    "w": 1,
+   "venda": 700,
    "conjunto": "rocha",
    "elemento": "pedra"
   },
@@ -807,8 +892,9 @@
    "nome": "Boneco de neve",
    "sprite": "obj_int_neve_boneco_neve",
    "categoria": "decoracao",
-   "preco": 160,
+   "preco": 480,
    "w": 1,
+   "venda": 80,
    "conjunto": "gelo",
    "elemento": "neve"
   },
@@ -816,8 +902,9 @@
    "nome": "Âncora",
    "sprite": "obj_int_agua_ancora",
    "categoria": "decoracao",
-   "preco": 380,
+   "preco": 1140,
    "w": 1,
+   "venda": 190,
    "conjunto": "mares",
    "elemento": "agua"
   },
@@ -825,8 +912,9 @@
    "nome": "Estandarte do Fogo",
    "sprite": "obj_int_fogo_estandarte",
    "categoria": "decoracao",
-   "preco": 300,
+   "preco": 900,
    "w": 1,
+   "venda": 150,
    "parede": true,
    "conjunto": "fornalha",
    "elemento": "fogo"
@@ -835,70 +923,79 @@
    "nome": "Estandarte da estrela",
    "sprite": "obj_int_fendas_estandarte_estrela",
    "categoria": "decoracao",
-   "preco": 900,
+   "preco": 3600,
    "w": 1,
+   "venda": 450,
    "parede": true
   },
   "quadro_dragao": {
    "nome": "Quadro de dragão",
    "sprite": "obj_int_museu_quadro_dragao",
    "categoria": "decoracao",
-   "preco": 1200,
+   "preco": 4800,
    "w": 1,
+   "venda": 600,
    "parede": true
   },
   "mural_academia": {
    "nome": "Mural da Academia",
    "sprite": "obj_int_escola_3_mural",
    "categoria": "decoracao",
-   "preco": 400,
+   "preco": 1200,
    "w": 2,
+   "venda": 200,
    "parede": true
   },
   "relogio": {
    "nome": "Relógio de pêndulo",
    "sprite": "obj_int_moveis_relogio",
    "categoria": "decoracao",
-   "preco": 800,
-   "w": 1
+   "preco": 3200,
+   "w": 1,
+   "venda": 400
   },
   "armadura": {
    "nome": "Armadura antiga",
    "sprite": "obj_int_ferreiro_armadura",
    "categoria": "decoracao",
-   "preco": 1300,
-   "w": 1
+   "preco": 5200,
+   "w": 1,
+   "venda": 650
   },
   "bigorna": {
    "nome": "Bigorna",
    "sprite": "obj_int_ferreiro_bigorna",
    "categoria": "decoracao",
-   "preco": 650,
+   "preco": 2600,
    "w": 2,
+   "venda": 325,
    "elemento": "metal"
   },
   "caminha": {
    "nome": "Caminha",
    "sprite": "obj_int_creche_caminha",
    "categoria": "companheiro",
-   "preco": 150,
+   "preco": 450,
    "w": 2,
+   "venda": 75,
    "companheiro": "cama"
   },
   "comedouro": {
    "nome": "Comedouro",
    "sprite": "obj_int_creche_cocho",
    "categoria": "companheiro",
-   "preco": 120,
+   "preco": 360,
    "w": 2,
+   "venda": 60,
    "companheiro": "comer"
   },
   "bola": {
    "nome": "Bola e novelo",
    "sprite": "obj_int_creche_bola",
    "categoria": "companheiro",
-   "preco": 50,
+   "preco": 150,
    "w": 1,
+   "venda": 25,
    "companheiro": "brincar",
    "chao": true
   },
@@ -906,24 +1003,27 @@
    "nome": "Caixa de brinquedos",
    "sprite": "obj_int_creche_bau_brinquedos",
    "categoria": "companheiro",
-   "preco": 260,
+   "preco": 780,
    "w": 2,
+   "venda": 130,
    "companheiro": "brincar"
   },
   "ninho_estabulo": {
    "nome": "Ninho do Estábulo",
    "sprite": "obj_int_creche_ninho",
    "categoria": "companheiro",
-   "preco": 250,
+   "preco": 750,
    "w": 2,
+   "venda": 125,
    "acao": "estabulo"
   },
   "aquario": {
    "nome": "Aquário",
    "sprite": "obj_int_moveis_aquario",
    "categoria": "companheiro",
-   "preco": 1100,
+   "preco": 4400,
    "w": 2,
+   "venda": 550,
    "companheiro": "cama",
    "elemento": "agua"
   },
@@ -931,8 +1031,9 @@
    "nome": "Poleiro",
    "sprite": "obj_int_floresta_casa_passaro",
    "categoria": "companheiro",
-   "preco": 380,
+   "preco": 1140,
    "w": 1,
+   "venda": 190,
    "companheiro": "cama",
    "elemento": "vento"
   },
@@ -940,8 +1041,9 @@
    "nome": "Toca de brasas",
    "sprite": "obj_int_fogo_cesto_cristais",
    "categoria": "companheiro",
-   "preco": 520,
+   "preco": 2080,
    "w": 1,
+   "venda": 260,
    "companheiro": "cama",
    "elemento": "fogo"
   },
@@ -949,8 +1051,9 @@
    "nome": "Ninho de gelo",
    "sprite": "obj_int_neve_bau_gelo",
    "categoria": "companheiro",
-   "preco": 520,
+   "preco": 2080,
    "w": 2,
+   "venda": 260,
    "companheiro": "cama",
    "elemento": "neve"
   },
@@ -958,8 +1061,9 @@
    "nome": "Pedra de nenúfar",
    "sprite": "obj_int_pantano_pedra_nenufar",
    "categoria": "companheiro",
-   "preco": 420,
+   "preco": 1260,
    "w": 1,
+   "venda": 210,
    "companheiro": "cama",
    "elemento": "pantano"
   },
@@ -967,8 +1071,9 @@
    "nome": "Cristal de âmbar",
    "sprite": "obj_int_pedra_cristal_ambar",
    "categoria": "companheiro",
-   "preco": 480,
+   "preco": 1440,
    "w": 2,
+   "venda": 240,
    "companheiro": "cama",
    "elemento": "pedra"
   },
@@ -976,16 +1081,18 @@
    "nome": "Régua de altura",
    "sprite": "obj_int_creche_regua_altura",
    "categoria": "companheiro",
-   "preco": 90,
+   "preco": 270,
    "w": 1,
+   "venda": 45,
    "parede": true
   },
   "fonte_mana": {
    "nome": "Fonte de Mana",
    "sprite": "obj_int_cura_fonte_cristal",
    "categoria": "luxo",
-   "preco": 18000,
+   "preco": 144000,
    "w": 2,
+   "venda": 9000,
    "bonus": "fonte_mana",
    "luz": "#a0e0ff",
    "bonus_texto": "Cura o time inteiro ao entrar em casa."
@@ -994,8 +1101,9 @@
    "nome": "Relógio Astral",
    "sprite": "obj_int_observatorio_relogio_lunar",
    "categoria": "luxo",
-   "preco": 12000,
+   "preco": 96000,
    "w": 1,
+   "venda": 6000,
    "bonus": "relogio_astral",
    "bonus_texto": "Mostra as fendas de raid abertas e a recarga dos totens."
   },
@@ -1003,8 +1111,9 @@
    "nome": "Árvore de Cristal",
    "sprite": "obj_int_joalheria_arvore_cristal",
    "categoria": "luxo",
-   "preco": 25000,
+   "preco": 250000,
    "w": 1,
+   "venda": 12500,
    "bonus": "arvore_cristal",
    "luz": "#c0a0ff",
    "bonus_texto": "Dá 1 fragmento de evolução por dia (de um Místico do time)."
@@ -1013,8 +1122,9 @@
    "nome": "Altar Elemental",
    "sprite": "obj_int_fendas_pedestal_selo",
    "categoria": "luxo",
-   "preco": 30000,
+   "preco": 300000,
    "w": 1,
+   "venda": 15000,
    "bonus": "altar_elemental",
    "bonus_texto": "+10% de XP para os Místicos do elemento do dia."
   },
@@ -1022,8 +1132,9 @@
    "nome": "Telescópio Dourado",
    "sprite": "obj_int_observatorio_telescopio",
    "categoria": "luxo",
-   "preco": 22000,
+   "preco": 220000,
    "w": 2,
+   "venda": 11000,
    "bonus": "telescopio_dourado",
    "bonus_texto": "Mostra 1 espécie rara do dia e onde rastreá-la."
   },
@@ -1031,8 +1142,9 @@
    "nome": "Ovo de Dragão",
    "sprite": "obj_int_museu_ovo_lendario",
    "categoria": "luxo",
-   "preco": 40000,
+   "preco": 400000,
    "w": 2,
+   "venda": 20000,
    "bonus": "",
    "bonus_texto": "Enfeite raro (também vem de raids 5★). Sem bônus."
   },
@@ -1040,8 +1152,9 @@
    "nome": "Aquário Vivo",
    "sprite": "obj_int_casa_aquario_vivo",
    "categoria": "companheiro",
-   "preco": 6500,
+   "preco": 52000,
    "w": 2,
+   "venda": 3250,
    "acao": "aquario",
    "elemento": "agua",
    "luz": "#80f0e0"
@@ -1050,8 +1163,9 @@
    "nome": "Poleiro Vivo",
    "sprite": "obj_int_casa_poleiro",
    "categoria": "companheiro",
-   "preco": 3800,
+   "preco": 22800,
    "w": 1,
+   "venda": 1900,
    "acao": "poleiro",
    "elemento": "vento"
   },
@@ -1059,8 +1173,9 @@
    "nome": "Lareira de pedra",
    "sprite": "obj_int_casa_lareira",
    "categoria": "luzes",
-   "preco": 4200,
+   "preco": 25200,
    "w": 2,
+   "venda": 2100,
    "acao": "lareira",
    "luz": "#ffb060"
   },
@@ -1068,80 +1183,90 @@
    "nome": "Piano Encantado",
    "sprite": "obj_int_casa_piano_encantado",
    "categoria": "decoracao",
-   "preco": 9000,
+   "preco": 72000,
    "w": 2,
+   "venda": 4500,
    "acao": "piano"
   },
   "caixa_musica": {
    "nome": "Caixa de Música",
    "sprite": "obj_int_casa_caixa_musica",
    "categoria": "decoracao",
-   "preco": 3400,
+   "preco": 20400,
    "w": 1,
+   "venda": 1700,
    "acao": "caixa_musica"
   },
   "banheira": {
    "nome": "Banheira de espuma",
    "sprite": "obj_int_casa_banheira",
    "categoria": "decoracao",
-   "preco": 5200,
+   "preco": 41600,
    "w": 2,
+   "venda": 2600,
    "acao": "banho"
   },
   "parede_trofeus": {
    "nome": "Parede de Troféus",
    "sprite": "obj_int_casa_parede_trofeus",
    "categoria": "decoracao",
-   "preco": 4800,
+   "preco": 28800,
    "w": 2,
+   "venda": 2400,
    "acao": "parede_trofeus"
   },
   "estante_espiritos": {
    "nome": "Estante dos Espíritos",
    "sprite": "obj_int_casa_estante_espiritos",
    "categoria": "estantes",
-   "preco": 7000,
+   "preco": 56000,
    "w": 2,
+   "venda": 3500,
    "acao": "estante_espiritos"
   },
   "mesa_duelo": {
    "nome": "Mesa de Duelo",
    "sprite": "obj_int_casa_mesa_duelo",
    "categoria": "mesas",
-   "preco": 8000,
+   "preco": 64000,
    "w": 2,
+   "venda": 4000,
    "acao": "duelo_mesa"
   },
   "mesa_alquimia": {
    "nome": "Mesa de alquimia",
    "sprite": "obj_int_casa_mesa_alquimia",
    "categoria": "cozinha",
-   "preco": 3600,
+   "preco": 21600,
    "w": 2,
+   "venda": 1800,
    "acao": "alquimia"
   },
   "espelho_magico": {
    "nome": "Espelho Mágico",
    "sprite": "obj_int_casa_espelho_magico",
    "categoria": "decoracao",
-   "preco": 3000,
+   "preco": 18000,
    "w": 1,
+   "venda": 1500,
    "acao": "espelho"
   },
   "relogio_arcano": {
    "nome": "Relógio Arcano",
    "sprite": "obj_int_casa_relogio_arcano",
    "categoria": "decoracao",
-   "preco": 5600,
+   "preco": 44800,
    "w": 1,
+   "venda": 2800,
    "acao": "agenda"
   },
   "tapete_voador": {
    "nome": "Tapete Voador",
    "sprite": "obj_int_casa_tapete_voador",
    "categoria": "luxo",
-   "preco": 25000,
+   "preco": 250000,
    "w": 3,
+   "venda": 12500,
    "acao": "tapete_voador",
    "bonus_texto": "Voa da sua casa para qualquer reino já aberto."
   },
@@ -1149,8 +1274,9 @@
    "nome": "Baú de Viagem",
    "sprite": "obj_int_casa_bau_grande",
    "categoria": "baus",
-   "preco": 3000,
+   "preco": 18000,
    "w": 2,
+   "venda": 1500,
    "bau": 150,
    "acao": "bau"
   },
@@ -1158,16 +1284,18 @@
    "nome": "Luneta de latão",
    "sprite": "obj_int_vento_telescopio",
    "categoria": "decoracao",
-   "preco": 3000,
+   "preco": 18000,
    "w": 2,
+   "venda": 1500,
    "acao": "telescopio"
   },
   "rustico_cama": {
    "nome": "Cama rústica",
    "sprite": "obj_int_moveis2_rustico_cama",
    "categoria": "camas",
-   "preco": 900,
+   "preco": 3600,
    "w": 2,
+   "venda": 450,
    "acao": "cama",
    "conjunto": "rustico"
   },
@@ -1175,8 +1303,9 @@
    "nome": "Mesa rústica",
    "sprite": "obj_int_moveis2_rustico_mesa",
    "categoria": "mesas",
-   "preco": 520,
+   "preco": 2080,
    "w": 2,
+   "venda": 260,
    "acao": "diario",
    "conjunto": "rustico"
   },
@@ -1184,24 +1313,27 @@
    "nome": "Cadeira rústica",
    "sprite": "obj_int_moveis2_rustico_cadeira",
    "categoria": "mesas",
-   "preco": 180,
+   "preco": 540,
    "w": 1,
+   "venda": 90,
    "conjunto": "rustico"
   },
   "rustico_sofa": {
    "nome": "Sofá xadrez",
    "sprite": "obj_int_moveis2_rustico_sofa",
    "categoria": "mesas",
-   "preco": 850,
+   "preco": 3400,
    "w": 2,
+   "venda": 425,
    "conjunto": "rustico"
   },
   "rustico_estante": {
    "nome": "Estante rústica",
    "sprite": "obj_int_moveis2_rustico_estante",
    "categoria": "estantes",
-   "preco": 700,
+   "preco": 2800,
    "w": 2,
+   "venda": 350,
    "acao": "livros",
    "conjunto": "rustico"
   },
@@ -1209,8 +1341,9 @@
    "nome": "Armário rústico",
    "sprite": "obj_int_moveis2_rustico_armario",
    "categoria": "decoracao",
-   "preco": 950,
+   "preco": 3800,
    "w": 2,
+   "venda": 475,
    "acao": "guarda_roupa",
    "conjunto": "rustico"
   },
@@ -1218,16 +1351,18 @@
    "nome": "Relógio rústico",
    "sprite": "obj_int_moveis2_rustico_decoracao",
    "categoria": "decoracao",
-   "preco": 600,
+   "preco": 2400,
    "w": 1,
+   "venda": 300,
    "conjunto": "rustico"
   },
   "rustico_luminaria": {
    "nome": "Luminária rústica",
    "sprite": "obj_int_moveis2_rustico_luminaria",
    "categoria": "luzes",
-   "preco": 380,
+   "preco": 1140,
    "w": 1,
+   "venda": 190,
    "luz": "#ffdf9a",
    "conjunto": "rustico"
   },
@@ -1235,8 +1370,9 @@
    "nome": "Tapete xadrez",
    "sprite": "obj_int_moveis2_rustico_tapete",
    "categoria": "decoracao",
-   "preco": 420,
+   "preco": 1260,
    "w": 3,
+   "venda": 210,
    "chao": true,
    "conjunto": "rustico"
   },
@@ -1244,8 +1380,9 @@
    "nome": "Cama do Rei",
    "sprite": "obj_int_moveis2_real_cama",
    "categoria": "camas",
-   "preco": 9500,
+   "preco": 76000,
    "w": 2,
+   "venda": 4750,
    "acao": "cama",
    "conjunto": "real"
   },
@@ -1253,8 +1390,9 @@
    "nome": "Mesa real",
    "sprite": "obj_int_moveis2_real_mesa",
    "categoria": "mesas",
-   "preco": 5200,
+   "preco": 41600,
    "w": 2,
+   "venda": 2600,
    "acao": "diario",
    "conjunto": "real"
   },
@@ -1262,24 +1400,27 @@
    "nome": "Cadeira real",
    "sprite": "obj_int_moveis2_real_cadeira",
    "categoria": "mesas",
-   "preco": 2600,
+   "preco": 15600,
    "w": 1,
+   "venda": 1300,
    "conjunto": "real"
   },
   "real_sofa": {
    "nome": "Sofá de veludo",
    "sprite": "obj_int_moveis2_real_sofa",
    "categoria": "mesas",
-   "preco": 6000,
+   "preco": 48000,
    "w": 2,
+   "venda": 3000,
    "conjunto": "real"
   },
   "real_estante": {
    "nome": "Estante real",
    "sprite": "obj_int_moveis2_real_estante",
    "categoria": "estantes",
-   "preco": 5400,
+   "preco": 43200,
    "w": 2,
+   "venda": 2700,
    "acao": "livros",
    "conjunto": "real"
   },
@@ -1287,8 +1428,9 @@
    "nome": "Armário real",
    "sprite": "obj_int_moveis2_real_armario",
    "categoria": "decoracao",
-   "preco": 6400,
+   "preco": 51200,
    "w": 2,
+   "venda": 3200,
    "acao": "guarda_roupa",
    "conjunto": "real"
   },
@@ -1296,16 +1438,18 @@
    "nome": "Relógio real",
    "sprite": "obj_int_moveis2_real_decoracao",
    "categoria": "decoracao",
-   "preco": 4600,
+   "preco": 27600,
    "w": 1,
+   "venda": 2300,
    "conjunto": "real"
   },
   "real_luminaria": {
    "nome": "Luminária de rubi",
    "sprite": "obj_int_moveis2_real_luminaria",
    "categoria": "luzes",
-   "preco": 3200,
+   "preco": 19200,
    "w": 1,
+   "venda": 1600,
    "luz": "#ff9a70",
    "conjunto": "real"
   },
@@ -1313,8 +1457,9 @@
    "nome": "Tapete real",
    "sprite": "obj_int_moveis2_real_tapete",
    "categoria": "decoracao",
-   "preco": 4000,
+   "preco": 24000,
    "w": 3,
+   "venda": 2000,
    "chao": true,
    "conjunto": "real"
   },
@@ -1324,6 +1469,7 @@
    "categoria": "decoracao",
    "preco": 1600,
    "w": 1,
+   "venda": 800,
    "conjunto": "inverno",
    "festa": "inverno",
    "luz": "#ffd98a",
@@ -1335,6 +1481,7 @@
    "categoria": "decoracao",
    "preco": 1400,
    "w": 1,
+   "venda": 700,
    "conjunto": "inverno",
    "festa": "inverno",
    "elemento": "neve"
@@ -1345,6 +1492,7 @@
    "categoria": "decoracao",
    "preco": 900,
    "w": 1,
+   "venda": 450,
    "conjunto": "inverno",
    "festa": "inverno"
   },
@@ -1354,6 +1502,7 @@
    "categoria": "mesas",
    "preco": 1300,
    "w": 2,
+   "venda": 650,
    "conjunto": "inverno",
    "festa": "inverno",
    "elemento": "neve"
@@ -1364,6 +1513,7 @@
    "categoria": "decoracao",
    "preco": 1100,
    "w": 3,
+   "venda": 550,
    "conjunto": "inverno",
    "festa": "inverno",
    "chao": true
@@ -1374,6 +1524,7 @@
    "categoria": "decoracao",
    "preco": 900,
    "w": 1,
+   "venda": 450,
    "conjunto": "inverno",
    "festa": "inverno",
    "elemento": "neve"
@@ -1384,6 +1535,7 @@
    "categoria": "luzes",
    "preco": 700,
    "w": 1,
+   "venda": 350,
    "conjunto": "inverno",
    "festa": "inverno",
    "luz": "#ffe6a0",
@@ -1395,6 +1547,7 @@
    "categoria": "decoracao",
    "preco": 800,
    "w": 1,
+   "venda": 400,
    "conjunto": "inverno",
    "festa": "inverno",
    "parede": true
@@ -1405,6 +1558,7 @@
    "categoria": "decoracao",
    "preco": 1500,
    "w": 1,
+   "venda": 750,
    "festa": "torneio"
   },
   "torneio_vitrine": {
@@ -1413,6 +1567,7 @@
    "categoria": "decoracao",
    "preco": 1900,
    "w": 2,
+   "venda": 950,
    "festa": "torneio"
   },
   "torneio_estandarte": {
@@ -1421,6 +1576,7 @@
    "categoria": "decoracao",
    "preco": 900,
    "w": 1,
+   "venda": 450,
    "festa": "torneio",
    "parede": true
   },
@@ -1430,6 +1586,7 @@
    "categoria": "decoracao",
    "preco": 1100,
    "w": 1,
+   "venda": 550,
    "festa": "torneio"
   },
   "guilda_quadro": {
@@ -1438,6 +1595,7 @@
    "categoria": "decoracao",
    "preco": 1000,
    "w": 1,
+   "venda": 500,
    "festa": "guilda",
    "parede": true
   },
@@ -1447,6 +1605,7 @@
    "categoria": "decoracao",
    "preco": 1200,
    "w": 1,
+   "venda": 600,
    "festa": "guilda",
    "parede": true
   }

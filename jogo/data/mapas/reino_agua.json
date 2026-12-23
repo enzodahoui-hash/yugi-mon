@@ -843,8 +843,8 @@
   "super_pocao": 50,
   "reviver": 100,
   "selo_cobre": 8,
-  "selo_prata": 45,
-  "selo_ouro": 120
+  "selo_prata": 90,
+  "selo_ouro": 360
  },
  "falas_portas": {
   "x": [

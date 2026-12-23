@@ -33,54 +33,54 @@ TRAJES = {
          "lenço vermelho no pescoço", "azul-claro #8FB3D9, marrom #7A5A3A, vermelho #B8323A"),
     ]),
     "mago": ("Trajes de mago (loja)", "#7B4FD1", [
-        ("manto_estelar", "Manto Estelar", 3000, "manto azul-noite longo coberto de pequenas estrelas douradas, chapéu "
+        ("manto_estelar", "Manto Estelar", 15000, "manto azul-noite longo coberto de pequenas estrelas douradas, chapéu "
          "pontudo com uma lua crescente, capa até o chão", "azul-noite #1B2550, dourado #E8B84A, branco #F4F1E8"),
-        ("manto_runas", "Manto das Runas Vivas", 12000, "manto preto com runas que brilham em azul-ciano nas mangas e na "
+        ("manto_runas", "Manto das Runas Vivas", 60000, "manto preto com runas que brilham em azul-ciano nas mangas e na "
          "barra, ombreiras de prata, capuz pontudo", "preto #1E1E2A, ciano #3FD6E8, prata #C8CCD8"),
-        ("arquimago", "Traje do Arquimago", 25000, "robe branco e dourado em camadas, gola alta, faixa larga com um "
+        ("arquimago", "Traje do Arquimago", 150000, "robe branco e dourado em camadas, gola alta, faixa larga com um "
          "grande cristal no peito, chapéu enorme com aba dobrada", "branco #F4F1E8, dourado #E8B84A, cristal #7FB3FF"),
-        ("sete_elementos", "Robe dos Sete Elementos", 60000, "robe dividido em faixas com as cores dos 7 elementos, sete "
+        ("sete_elementos", "Robe dos Sete Elementos", 400000, "robe dividido em faixas com as cores dos 7 elementos, sete "
          "pequenos cristais flutuando ao redor dos ombros desenhados como losangos simples, capa de arco-íris suave",
          "vermelho #E0533A, azul #3A8FE0, verde #4CAF50, marrom #A0522D, céu #9FD3F0, branco-gelo #DDEFFF, oliva #6B8E23"),
         ("eclipse", "Manto do Eclipse (recompensa de raid)", -1, "manto preto e roxo com um sol negro bordado nas costas, "
          "ombreiras pontudas, máscara de meia-lua prateada, capa rasgada nas pontas", "preto #14121C, roxo #5B2C83, prata #C8CCD8"),
-        ("druida", "Traje do Druida", 8000, "manto de folhas e casca de árvore, chifres de galho no capuz, faixa de flores, "
+        ("druida", "Traje do Druida", 45000, "manto de folhas e casca de árvore, chifres de galho no capuz, faixa de flores, "
          "pés descalços com tornozeleiras de cipó", "verde #3E7A3A, casca #6B4A32, flores #E58FB0"),
     ]),
     "armaduras": ("Armaduras (loja)", "#9AA4B0", [
-        ("couro_patrulha", "Armadura de Couro do Patrulheiro", 2500, "peitoral de couro com rebites, ombreira de um lado "
+        ("couro_patrulha", "Armadura de Couro do Patrulheiro", 12000, "peitoral de couro com rebites, ombreira de um lado "
          "só, braçadeiras, capa curta verde, cinto com bolsinhas", "couro #7A4E2E, verde #3E6B3A, rebites #C8CCD8"),
-        ("cota_malha", "Cota de Malha", 6000, "cota de malha prateada sobre túnica azul, cinturão largo, elmo aberto "
+        ("cota_malha", "Cota de Malha", 30000, "cota de malha prateada sobre túnica azul, cinturão largo, elmo aberto "
          "redondo, botas de ferro", "prata #B8BEC8, azul #3E5BB8, couro #6B4A32"),
-        ("aco_negro", "Armadura de Aço Negro", 20000, "armadura completa preta-azulada feita do minério do jogo, placas "
+        ("aco_negro", "Armadura de Aço Negro", 120000, "armadura completa preta-azulada feita do minério do jogo, placas "
          "com bordas douradas, elmo com crista, capa vermelha", "aço negro #22283A, dourado #E8B84A, vermelho #B8323A"),
-        ("dragao", "Armadura do Dragão", 45000, "armadura vermelha com escamas, elmo em forma de cabeça de dragão, "
+        ("dragao", "Armadura do Dragão", 300000, "armadura vermelha com escamas, elmo em forma de cabeça de dragão, "
          "ombreiras como asas dobradas, cauda de placas atrás", "vermelho #B8323A, ouro #E8B84A, escuro #3A1E22"),
-        ("automato", "Armadura do Autômato", 30000, "armadura de latão com engrenagens à mostra, um núcleo de runa azul "
+        ("automato", "Armadura do Autômato", 200000, "armadura de latão com engrenagens à mostra, um núcleo de runa azul "
          "no peito, óculos de proteção no elmo, mochila com chaminé pequena", "latão #C89B4A, cobre #B8743A, azul #3FA9E8"),
-        ("celeste", "Armadura Celeste (lendária)", 80000, "armadura branca e azul-clara com asas de luz nas costas "
+        ("celeste", "Armadura Celeste (lendária)", 500000, "armadura branca e azul-clara com asas de luz nas costas "
          "desenhadas como 2 formas simples, auréola fina dourada, capa branca longa",
          "branco #F4F1E8, azul-claro #9FD3F0, dourado #E8B84A"),
     ]),
     "bichos": ("Fantasias de bicho (loja)", "#E89A3A", [
-        ("fantasia_capivara", "Fantasia de Capivara", 800, "macacão de pelúcia de capivara marrom com capuz de cabeça de "
+        ("fantasia_capivara", "Fantasia de Capivara", 4000, "macacão de pelúcia de capivara marrom com capuz de cabeça de "
          "capivara (orelhinhas e focinho), barriga clara, uma laranja de pelúcia em cima do capuz",
          "marrom #8A6A4A, bege #D9C39A, laranja #F08A2A"),
-        ("fantasia_onca", "Fantasia de Onça", 1500, "macacão de pelúcia amarelo com pintas pretas, capuz com orelhas "
+        ("fantasia_onca", "Fantasia de Onça", 7500, "macacão de pelúcia amarelo com pintas pretas, capuz com orelhas "
          "redondas, rabo comprido", "amarelo #E8B84A, pintas #2B1D1A, branco #F4F1E8"),
-        ("fantasia_tucano", "Fantasia de Tucano", 1200, "macacão preto de pelúcia com peito branco, capuz com um bico "
+        ("fantasia_tucano", "Fantasia de Tucano", 6000, "macacão preto de pelúcia com peito branco, capuz com um bico "
          "enorme laranja e amarelo, asinhas nas mangas", "preto #22222A, branco #F4F1E8, laranja #F08A2A, amarelo #F2D03A"),
-        ("fantasia_pinguim", "Fantasia de Pinguim", 1000, "macacão de pinguim preto e branco, capuz com bico amarelo, "
+        ("fantasia_pinguim", "Fantasia de Pinguim", 5000, "macacão de pinguim preto e branco, capuz com bico amarelo, "
          "pés de pato amarelos, gravata-borboleta", "preto #22222A, branco #F4F1E8, amarelo #F2D03A"),
-        ("fantasia_sapo", "Fantasia de Sapo", 900, "macacão verde de sapo com olhos grandes no capuz, barriga amarela, "
+        ("fantasia_sapo", "Fantasia de Sapo", 4500, "macacão verde de sapo com olhos grandes no capuz, barriga amarela, "
          "luvas de dedos redondos", "verde #5FAF4A, amarelo #E8D07A, olhos #F4F1E8"),
-        ("fantasia_preguica", "Fantasia de Preguiça", 1000, "macacão cinza-bege de preguiça com máscara de olhos no "
+        ("fantasia_preguica", "Fantasia de Preguiça", 5000, "macacão cinza-bege de preguiça com máscara de olhos no "
          "capuz, garras compridas de pano nas luvas, cara sonolenta no capuz", "bege #B8A88A, marrom #6B4A32, creme #E8DCC0"),
-        ("fantasia_tubarao", "Fantasia de Tubarão", 2000, "macacão azul-acinzentado de tubarão, o capuz é a boca aberta "
+        ("fantasia_tubarao", "Fantasia de Tubarão", 10000, "macacão azul-acinzentado de tubarão, o capuz é a boca aberta "
          "com dentes de pano e o rosto aparece no meio, barbatana nas costas", "azul #6A8AA8, branco #F4F1E8, vermelho #C04A4A"),
-        ("fantasia_brasalim", "Fantasia de Brasalim (o inicial de Fogo)", 3500, "macacão de raposinha laranja com "
+        ("fantasia_brasalim", "Fantasia de Brasalim (o inicial de Fogo)", 18000, "macacão de raposinha laranja com "
          "peito creme, capuz com orelhas e uma chama de pano na ponta do rabo", "laranja #F08A2A, creme #F4E2C0, chama #FFC23A"),
-        ("fantasia_dragao", "Fantasia de Dragãozinho", 5000, "macacão de dragão roxo com asinhas nas costas, chifres "
+        ("fantasia_dragao", "Fantasia de Dragãozinho", 25000, "macacão de dragão roxo com asinhas nas costas, chifres "
          "macios no capuz e rabo de pontas", "roxo #6A4AB8, lilás #B89AE8, amarelo #F2D03A"),
     ]),
     "festa": ("Trajes de festa (prêmios)", "#8FD8FF", [

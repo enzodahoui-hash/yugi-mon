@@ -446,7 +446,7 @@ mapa = {
     "placas": {k(p): t for p, t in PLACAS.items()},
     "npcs": {k(p): n for p, n in NPCS.items()},
     "portas": {"45,39": {"mapa": "casa_jogador_1", "x": 5, "y": 7}},  # M3: o jogo troca pela casa do nível atual (Casa.aplicar_exterior)
-    "loja": {"pocao": 10, "super_pocao": 50, "reviver": 100, "selo_cobre": 8, "selo_prata": 45, "selo_ouro": 120, "cristal_reaprender": {"essencia": 8}},
+    "loja": {"pocao": 10, "super_pocao": 50, "reviver": 100, "selo_cobre": 8, "selo_prata": 90, "selo_ouro": 360, "cristal_reaprender": {"essencia": 8}},
     "falas_portas": {
         "u": ["O Salão da Guilda dos Magos. Um selo na porta diz: \"Apenas Iniciados e acima.\"", "(Alcance o nível 10 de mago para entrar.)"],
         "z": ["Biblioteca Arcana. Pelas janelas, livros flutuam sozinhos entre as estantes."],

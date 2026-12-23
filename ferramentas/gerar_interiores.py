@@ -422,7 +422,7 @@ def pergaminhos(tema):
     g = json.load(io.open(os.path.join(JOGO, "data", "golpes.json"), encoding="utf-8"))["golpes"]
     med = sorted(k for k, v in g.items() if v["elemento"] == tema and v.get("faixa") == "medio" and not v.get("exclusivo"))[:8]
     fort = sorted(k for k, v in g.items() if v["elemento"] == tema and v.get("faixa") == "forte" and not v.get("exclusivo"))[:4]
-    itens = {"pergaminho_" + k: 250 for k in med}
+    itens = {"pergaminho_" + k: 800 for k in med}
     itens.update({"pergaminho_" + k: {"essencia": 4} for k in fort})
     return {"nome": "Pergaminhos da Biblioteca", "itens": itens}
 

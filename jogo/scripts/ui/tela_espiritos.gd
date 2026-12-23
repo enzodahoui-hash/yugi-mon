@@ -463,7 +463,7 @@ func _linha_reliquia(r: Dictionary, presa: bool) -> Control:
 	v.add_child(bts)
 	var uid := String(r.uid)
 	if presa:
-		bts.add_child(_mini("Tirar · %d Aço" % int(Reliquias.cfg().custo_tirar_aco), func():
+		bts.add_child(_mini("Tirar · %s Aço" % Rotina.milhar(int(Reliquias.cfg().custo_tirar_aco)), func():
 			_resultado(Reliquias.tirar(jogador, sel, encaixe), "Relíquia de volta à bolsa.")))
 	elif jogador.espiritos.has(sel) and encaixe >= 0:
 		var motivo := Reliquias.pode_por(jogador, sel, encaixe, uid)

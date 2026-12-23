@@ -64,11 +64,15 @@ static func descartar(j: Jogador, id: String, qtd := 1) -> bool:
 ## vale pela raridade. Sempre menos do que custa comprar, então não dá lucro infinito.
 const VENDA_RARIDADE := {"comum": 3, "incomum": 8, "rara": 20, "epica": 50, "épica": 50, "lendaria": 150}
 static var _precos_loja: Dictionary = {}
+## Selos que ficaram mais caros na loja (23/12) continuam valendo o mesmo na venda: encarecer não pode virar renda.
+const VENDA_FIXA := {"selo_prata": 22, "selo_ouro": 60}
 
 
 static func preco_venda(id: String) -> int:
 	if _precos_loja.is_empty():
 		_precos_loja = Mapa.carregar("reino_inicial").loja
+	if VENDA_FIXA.has(id):
+		return int(VENDA_FIXA[id])
 	var p = _precos_loja.get(id)
 	if p is float or p is int:
 		return maxi(1, int(p) / 2)

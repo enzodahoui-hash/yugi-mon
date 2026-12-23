@@ -27,7 +27,7 @@
     ],
     "_atributos": "Ficha do Mago: por_ponto soma por ponto; a_cada N dá +1 a cada N pontos. A regra (core/atributos.gd) e o texto da tela leem os mesmos números.",
     "atributo_teto": 40,
-    "atributo_refazer_aco": 2000,
+    "atributo_refazer_aco": 15000,
     "atributos": {
       "percepcao": {"nome": "Percepção", "icone": "atr_percepcao", "cor": "#9fe3ff", "texto": "Encontra mais criaturas, mais raras e de nível mais alto.",
         "efeitos": {"raras": {"por_ponto": 0.011, "texto": "criaturas raras %s%% mais frequentes"}, "visao": {"a_cada": 5, "texto": "+%d de visão no mapa"}, "nivel": {"a_cada": 10, "texto": "encontros até +%d nível"}}},

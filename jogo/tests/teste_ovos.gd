@@ -117,7 +117,7 @@ func _incubadoras() -> void:
 	# comprar com Aço
 	j.inventario.aco_negro = 100
 	_checar(Ovos.comprar(j, "amarela") != "" and j.inventario.aco_negro == 100, "sem Aço não compra")
-	j.inventario.aco_negro = 6000
+	j.inventario.aco_negro = 40000
 	var gasto := 0
 	for t in Ovos.INCUBADORAS:
 		_checar(Ovos.comprar(j, t) == "" and j.inventario.quantidade(Ovos.item(t)) == 1, "compra a " + t)
@@ -125,7 +125,7 @@ func _incubadoras() -> void:
 		gasto += int(Ovos.incubadora(t).preco)
 		for s in ["", "_tras", "_frente"]:
 			_checar(ResourceLoader.exists("res://arte/itens/incubadora_%s%s.png" % [t, s]), "arte da incubadora " + t)
-	_checar(j.inventario.aco_negro == 6000 - gasto, "gastou %d" % gasto)
+	_checar(j.inventario.aco_negro == 40000 - gasto, "gastou %d" % gasto)
 	# cortes: 0, 20, 40 e 60%
 	var d := float(lend.falta)
 	for par in [["fixa", 1.0], ["normal", 1.0], ["azul", 0.8], ["vermelha", 0.6], ["amarela", 0.4]]:
@@ -268,7 +268,7 @@ func _prints() -> void:
 	await process_frame
 	var j := Jogador.novo("Aprendiz", "fogo", rng)
 	j.nivel = 24
-	j.inventario.aco_negro = 8450
+	j.inventario.aco_negro = 33450
 	for r in ["comum", "epica", "lendaria", "incomum", "rara", "cintilante", "lendaria"]:
 		Ovos.adicionar(j, r)
 	var l := Ovos.lista(j)
@@ -312,7 +312,7 @@ func _prints() -> void:
 	_checar(Ovos.em(l[6]) == "amarela" and j.inventario.quantidade("incubadora_amarela") == 0, "Usar põe o ovo na amarela")
 	t.botoes.comprar_vermelha.pressed.emit()
 	await process_frame
-	_checar(j.inventario.quantidade("incubadora_vermelha") == 1 and j.inventario.aco_negro == 6950, "Comprar gasta o Aço")
+	_checar(j.inventario.quantidade("incubadora_vermelha") == 1 and j.inventario.aco_negro == 25450, "Comprar gasta o Aço")
 	await create_timer(0.3).timeout
 	root.get_texture().get_image().save_png("res://prints/ovos_depois.png")
 	t.queue_free()

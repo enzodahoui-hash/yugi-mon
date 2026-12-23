@@ -91,8 +91,8 @@ func _initialize() -> void:
 	var aco_t := j.inventario.aco_negro
 	j.inventario.aco_negro = 0
 	_checar(j.comprar_traje("dragao") != "" and not j.possui_traje("dragao"), "sem Aço não compra")
-	j.inventario.aco_negro = 50000
-	_checar(j.comprar_traje("dragao") == "" and j.possui_traje("dragao") and j.inventario.aco_negro == 50000 - int(Dados.trajes.dragao.preco), "compra traje da loja")
+	j.inventario.aco_negro = 350000
+	_checar(j.comprar_traje("dragao") == "" and j.possui_traje("dragao") and j.inventario.aco_negro == 350000 - int(Dados.trajes.dragao.preco), "compra traje da loja")
 	_checar(j.comprar_traje("eclipse") != "", "traje de raid não se compra")
 	j.inventario.aco_negro = aco_t
 	_checar(j.salvar(caminho), "salvou")

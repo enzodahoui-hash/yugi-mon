@@ -63,7 +63,7 @@ func _dados() -> void:
 	_checar(niveis.size() == 5, "5 níveis de casa")
 	var custos := niveis.map(func(n): return int(n.custo))
 	var baus := niveis.map(func(n): return int(n.baus))
-	_checar(custos == [0, 1500, 5000, 15000, 40000], "custos %s" % [custos])
+	_checar(custos == [0, 6000, 60000, 250000, 900000], "custos %s" % [custos])
 	_checar(baus == [1, 2, 4, 6, 12], "baús por nível %s" % [baus])
 	var cat := Casa.catalogo()
 	_checar((cat.moveis as Dictionary).size() >= 100, "100+ móveis (%d)" % (cat.moveis as Dictionary).size())
@@ -171,8 +171,8 @@ func _ampliar() -> void:
 	_checar(Casa.pode_ampliar(j).contains("nível 10"), "Casinha pede nível 10")
 	j.nivel = 10
 	j.inventario.aco_negro = 100
-	_checar(Casa.pode_ampliar(j).contains("Aço Negro"), "Casinha pede 1500 Aço Negro")
-	j.inventario.aco_negro = 2000
+	_checar(Casa.pode_ampliar(j).contains("Aço Negro"), "Casinha pede 6.000 Aço Negro")
+	j.inventario.aco_negro = 6500
 	var antes := Casa.total_colocados(j)
 	_checar(Casa.ampliar(j) and Casa.nivel(j) == 2 and j.inventario.aco_negro == 500, "amplia para a Casinha")
 	var guardados := 0
@@ -186,7 +186,7 @@ func _ampliar() -> void:
 	_checar(depois < guardados, "a Casinha usa primeiro os móveis guardados (%d → %d)" % [guardados, depois])
 	_checar(Casa.capacidade(j) >= 100, "Casinha com 2 baús")
 	j.nivel = 50
-	j.inventario.aco_negro = 100000
+	j.inventario.aco_negro = 60000 + 250000 + 900000
 	Casa.ampliar(j)
 	Casa.ampliar(j)
 	Casa.ampliar(j)
@@ -217,14 +217,14 @@ func _exterior() -> void:
 
 func _loja() -> void:
 	var j := _novo()
-	j.inventario.aco_negro = 1000
+	j.inventario.aco_negro = 3400
 	_checar(not Casa.conhece(j, "bau_reforcado"), "baú reforçado em sombra antes de comprar")
-	_checar(Casa.comprar(j, "bau_reforcado").begins_with("Desbloqueie"), "móvel de 800 pede os Móveis Incomuns do Mural")
+	_checar(Casa.comprar(j, "bau_reforcado").begins_with("Desbloqueie"), "móvel de 3.200 pede os Móveis Incomuns do Mural")
 	j.oficina.append("moveis_verdes")
-	_checar(Casa.comprar(j, "bau_reforcado") == "" and j.inventario.aco_negro == 200, "compra o baú reforçado (800)")
+	_checar(Casa.comprar(j, "bau_reforcado") == "" and j.inventario.aco_negro == 200, "compra o baú reforçado (3.200)")
 	_checar(Casa.conhece(j, "bau_reforcado"), "depois de comprar sai da sombra")
 	_checar(Casa.comprar(j, "bau_reforcado") != "", "sem Aço Negro não compra")
-	_checar(Casa.vender(j, "bau_reforcado") == "" and j.inventario.aco_negro == 600, "vende por 50%")
+	_checar(Casa.vender(j, "bau_reforcado") == "" and j.inventario.aco_negro == 600, "a revenda não subiu junto com o preço (400)")
 	var j2 := _novo()
 	for i in 5:
 		j2.casa = Casa.estado(j2)

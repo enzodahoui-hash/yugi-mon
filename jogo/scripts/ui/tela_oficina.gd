@@ -201,9 +201,9 @@ func _montar_ficha() -> void:
 		ef.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		ef.custom_minimum_size = Vector2(300, 0)
 		v.add_child(ef)
-		var preco := "%d Aço Negro" % Oficina.preco_aco(sel)
+		var preco := "%s Aço Negro" % Rotina.milhar(Oficina.preco_aco(sel))
 		if int(d.essencia) > 0:
-			preco += " + %d Essência Mística" % int(d.essencia)
+			preco += " + %s Essência Mística" % Rotina.milhar(int(d.essencia))
 		if Oficina.preco_aco(sel) > 0 or int(d.essencia) > 0:
 			v.add_child(Tema.label(preco, 15, Color("#9fe3ff")))
 		var est := _estado(sel)

@@ -4021,7 +4021,7 @@ func _cartao_traje(tid: String, td: Dictionary, refazer: Callable) -> Control:
 		b.tooltip_text = String(td.get("origem", ""))
 		b.disabled = true
 	else:
-		b = Tema.botao("Comprar · %d Aço" % preco, func():
+		b = Tema.botao("Comprar · %s Aço" % Rotina.milhar(preco), func():
 			var e := jogador.comprar_traje(tid)
 			if e == "":
 				jogador.vestir_traje(tid)

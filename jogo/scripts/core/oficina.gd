@@ -80,7 +80,7 @@ static func motivo(j: Jogador, id: String) -> String:
 	if not falta.is_empty():
 		return "Precisa: " + ", ".join(falta) + "."
 	if j.inventario.aco_negro < preco_aco(id):
-		return "Falta Aço Negro (%d de %d)." % [j.inventario.aco_negro, preco_aco(id)]
+		return "Falta Aço Negro (%s de %s)." % [Rotina.milhar(j.inventario.aco_negro), Rotina.milhar(preco_aco(id))]
 	if j.inventario.essencia_mistica < int(d.essencia):
 		return "Falta Essência Mística (%d de %d)." % [j.inventario.essencia_mistica, int(d.essencia)]
 	return ""

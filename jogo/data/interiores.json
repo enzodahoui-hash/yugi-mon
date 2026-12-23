@@ -1447,14 +1447,14 @@
   "pergaminhos_fogo": {
    "nome": "Pergaminhos da Biblioteca",
    "itens": {
-    "pergaminho_brasa_teimosa": 250,
-    "pergaminho_chama_viva": 250,
-    "pergaminho_chao_de_lava": 250,
-    "pergaminho_chuva_cinzas": 250,
-    "pergaminho_fornalha_sedenta": 250,
-    "pergaminho_furia_fogueira": 250,
-    "pergaminho_furia_vulcanica": 250,
-    "pergaminho_garra_incandescente": 250,
+    "pergaminho_brasa_teimosa": 800,
+    "pergaminho_chama_viva": 800,
+    "pergaminho_chao_de_lava": 800,
+    "pergaminho_chuva_cinzas": 800,
+    "pergaminho_fornalha_sedenta": 800,
+    "pergaminho_furia_fogueira": 800,
+    "pergaminho_furia_vulcanica": 800,
+    "pergaminho_garra_incandescente": 800,
     "pergaminho_cometa_rubro": {
      "essencia": 4
     },
@@ -1472,14 +1472,14 @@
   "pergaminhos_agua": {
    "nome": "Pergaminhos da Biblioteca",
    "itens": {
-    "pergaminho_chuva_perolas": 250,
-    "pergaminho_escama_cortante": 250,
-    "pergaminho_fonte_sedenta": 250,
-    "pergaminho_gota_espelho": 250,
-    "pergaminho_jato_marinho": 250,
-    "pergaminho_mare_rasteira": 250,
-    "pergaminho_nevoa_salgada": 250,
-    "pergaminho_onda_encharcante": 250,
+    "pergaminho_chuva_perolas": 800,
+    "pergaminho_escama_cortante": 800,
+    "pergaminho_fonte_sedenta": 800,
+    "pergaminho_gota_espelho": 800,
+    "pergaminho_jato_marinho": 800,
+    "pergaminho_mare_rasteira": 800,
+    "pergaminho_nevoa_salgada": 800,
+    "pergaminho_onda_encharcante": 800,
     "pergaminho_abismo_pressurizado": {
      "essencia": 4
     },
@@ -1497,14 +1497,14 @@
   "pergaminhos_floresta": {
    "nome": "Pergaminhos da Biblioteca",
    "itens": {
-    "pergaminho_casca_grossa": 250,
-    "pergaminho_chicote_raiz": 250,
-    "pergaminho_chuva_petalas": 250,
-    "pergaminho_feixe_esporos": 250,
-    "pergaminho_polen_sonolento": 250,
-    "pergaminho_raiz_sugadora": 250,
-    "pergaminho_seiva_curativa": 250,
-    "pergaminho_seiva_teimosa": 250,
+    "pergaminho_casca_grossa": 800,
+    "pergaminho_chicote_raiz": 800,
+    "pergaminho_chuva_petalas": 800,
+    "pergaminho_feixe_esporos": 800,
+    "pergaminho_polen_sonolento": 800,
+    "pergaminho_raiz_sugadora": 800,
+    "pergaminho_seiva_curativa": 800,
+    "pergaminho_seiva_teimosa": 800,
     "pergaminho_arvore_desaba": {
      "essencia": 4
     },
@@ -1522,14 +1522,14 @@
   "pergaminhos_neve": {
    "nome": "Pergaminhos da Biblioteca",
    "itens": {
-    "pergaminho_cristal_sedento": 250,
-    "pergaminho_espelho_gelo": 250,
-    "pergaminho_geada_rasteira": 250,
-    "pergaminho_gelo_revidante": 250,
-    "pergaminho_nevasca_afiada": 250,
-    "pergaminho_nevasca_cega": 250,
-    "pergaminho_pingentes": 250,
-    "pergaminho_presas_gelo": 250,
+    "pergaminho_cristal_sedento": 800,
+    "pergaminho_espelho_gelo": 800,
+    "pergaminho_geada_rasteira": 800,
+    "pergaminho_gelo_revidante": 800,
+    "pergaminho_nevasca_afiada": 800,
+    "pergaminho_nevasca_cega": 800,
+    "pergaminho_pingentes": 800,
+    "pergaminho_presas_gelo": 800,
     "pergaminho_avalanche_branca": {
      "essencia": 4
     },
@@ -1547,14 +1547,14 @@
   "pergaminhos_pantano": {
    "nome": "Pergaminhos da Biblioteca",
    "itens": {
-    "pergaminho_atoleiro": 250,
-    "pergaminho_chuva_acida": 250,
-    "pergaminho_gas_do_brejo": 250,
-    "pergaminho_lama_toxica": 250,
-    "pergaminho_mandibula_brejo": 250,
-    "pergaminho_miasma": 250,
-    "pergaminho_raiva_charco": 250,
-    "pergaminho_sanguessuga": 250,
+    "pergaminho_atoleiro": 800,
+    "pergaminho_chuva_acida": 800,
+    "pergaminho_gas_do_brejo": 800,
+    "pergaminho_lama_toxica": 800,
+    "pergaminho_mandibula_brejo": 800,
+    "pergaminho_miasma": 800,
+    "pergaminho_raiva_charco": 800,
+    "pergaminho_sanguessuga": 800,
     "pergaminho_boca_do_atoleiro": {
      "essencia": 4
     },
@@ -1572,14 +1572,14 @@
   "pergaminhos_vento": {
    "nome": "Pergaminhos da Biblioteca",
    "itens": {
-    "pergaminho_asa_afiada": 250,
-    "pergaminho_corrente_ofuscante": 250,
-    "pergaminho_lamina_vento": 250,
-    "pergaminho_olho_do_furacao": 250,
-    "pergaminho_rajada_ensurdecedora": 250,
-    "pergaminho_rodamoinho_teimoso": 250,
-    "pergaminho_sopro_ladrao": 250,
-    "pergaminho_vento_cortante": 250,
+    "pergaminho_asa_afiada": 800,
+    "pergaminho_corrente_ofuscante": 800,
+    "pergaminho_lamina_vento": 800,
+    "pergaminho_olho_do_furacao": 800,
+    "pergaminho_rajada_ensurdecedora": 800,
+    "pergaminho_rodamoinho_teimoso": 800,
+    "pergaminho_sopro_ladrao": 800,
+    "pergaminho_vento_cortante": 800,
     "pergaminho_corte_horizonte": {
      "essencia": 4
     },
@@ -1597,14 +1597,14 @@
   "pergaminhos_pedra": {
    "nome": "Pergaminhos da Biblioteca",
    "itens": {
-    "pergaminho_avalanche": 250,
-    "pergaminho_cristal_espelho": 250,
-    "pergaminho_estilhaco": 250,
-    "pergaminho_estilhaco_revidante": 250,
-    "pergaminho_feixe_quartzo": 250,
-    "pergaminho_geodo_faminto": 250,
-    "pergaminho_pele_de_pedra": 250,
-    "pergaminho_punho_granito": 250,
+    "pergaminho_avalanche": 800,
+    "pergaminho_cristal_espelho": 800,
+    "pergaminho_estilhaco": 800,
+    "pergaminho_estilhaco_revidante": 800,
+    "pergaminho_feixe_quartzo": 800,
+    "pergaminho_geodo_faminto": 800,
+    "pergaminho_pele_de_pedra": 800,
+    "pergaminho_punho_granito": 800,
     "pergaminho_ariete_rocha": {
      "essencia": 4
     },
@@ -1623,21 +1623,21 @@
    "nome": "Mercado",
    "itens": {
     "selo_cobre": 10,
-    "selo_prata": 50,
-    "selo_ouro": 140,
+    "selo_prata": 100,
+    "selo_ouro": 400,
     "pocao": 15,
     "super_pocao": 60,
     "reviver": 100,
-    "cha_estudo": 350,
-    "vela_laco": 400,
+    "cha_estudo": 1000,
+    "vela_laco": 1200,
     "bussola_rastreio": 300
    }
   },
   "loja_alquimista": {
    "nome": "Alquimista",
    "itens": {
-    "jabuticaba_runica": 90,
-    "caja_gemeo": 140,
+    "jabuticaba_runica": 200,
+    "caja_gemeo": 300,
     "pitanga_dourada": {
      "essencia": 2
     },
@@ -1649,7 +1649,7 @@
   "loja_cartas": {
    "nome": "Casa das Cartas",
    "itens": {
-    "carta_aleatoria": 120,
+    "carta_aleatoria": 500,
     "carta_suprema": {
      "essencia": 5
     }
@@ -1658,8 +1658,8 @@
   "loja_joalheria": {
    "nome": "Joalheria das Pedras",
    "itens": {
-    "pedra_elemento": 400,
-    "pedra_engrenagem": 400,
+    "pedra_elemento": 1200,
+    "pedra_engrenagem": 1200,
     "pedra_universal": {
      "essencia": 6
     }

@@ -872,7 +872,7 @@ func _cartao_movel(raiz: Control, id: String) -> Control:
 	nome.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nome.custom_minimum_size = Vector2(190, 0)
 	v.add_child(nome)
-	var extra := "%d Aço" % int(d.preco)
+	var extra := "%s Aço" % Rotina.milhar(int(d.preco))
 	if d.has("bau"):
 		extra += " · +%d itens" % int(d.bau)
 	if d.has("bonus_texto"):
@@ -901,7 +901,7 @@ func _cartao_movel(raiz: Control, id: String) -> Control:
 		comprar.tooltip_text = Casa.origem_festa(d)[1]
 	hb.add_child(comprar)
 	if tem > 0:
-		hb.add_child(Tema.botao("Vender (%d)" % Casa.preco_venda(id), func():
+		hb.add_child(Tema.botao("Vender (%s)" % Rotina.milhar(Casa.preco_venda(id)), func():
 			Casa.vender(j, id)
 			m._autosalvar()
 			_montar_loja(raiz)))
@@ -965,7 +965,7 @@ func _montar_ampliar(raiz: Control) -> void:
 		c.add_child(Tema.label("%d. %s" % [n, d.nome] if n <= nv + 1 else "%d. ???" % n, 20, Tema.OURO if n <= nv else Tema.TEXTO, true))
 		var info := "%d baús · %d móveis" % [int(d.baus), int(d.moveis)]
 		if n > nv:
-			info = "Mago nível %d\n%d Aço Negro\n" % [int(d.nivel_mago), int(d.custo)] + info
+			info = "Mago nível %d\n%s Aço Negro\n" % [int(d.nivel_mago), Rotina.milhar(int(d.custo))] + info
 		var li := Tema.label(info, 14, Tema.TEXTO_SUAVE)
 		c.add_child(li)
 		var lb := Tema.label(String(d.libera), 13, Tema.TEXTO)

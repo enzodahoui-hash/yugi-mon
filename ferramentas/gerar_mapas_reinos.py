@@ -762,7 +762,7 @@ def gerar(tema, cfg):
         "placas": {k(p): t for p, t in placas.items()},
         "npcs": {k(p): n for p, n in npcs.items()},
         "portas": {},
-        "loja": {"pocao": 10, "super_pocao": 50, "reviver": 100, "selo_cobre": 8, "selo_prata": 45, "selo_ouro": 120},
+        "loja": {"pocao": 10, "super_pocao": 50, "reviver": 100, "selo_cobre": 8, "selo_prata": 90, "selo_ouro": 360},
         "falas_portas": {
             "x": ["%s. Lá dentro, alunos treinam com seus Místicos sob o olhar de %s." % (cfg["escola"], nome_prof)],
             "d": ["A porta está trancada. Alguém lá dentro diz: \"Volte mais tarde, aprendiz.\""],
