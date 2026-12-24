@@ -126,7 +126,7 @@ func ao_entrar() -> void:
 	var agora := int(Time.get_unix_time_from_system())
 	var pr := Lar.presente(j, agora, m.rng)  # o pet traz um presente por dia
 	if not pr.is_empty():
-		m._recompensa(String(pr.item), "Presente do pet!", String(pr.texto), Color("#ff9ec7"))
+		m._recompensa(String(pr.item), "Presente do morador da casa!", String(pr.texto), Color("#ff9ec7"))
 		pet_balao = "♥"
 		pet_balao_t = 4.0
 	if Casa.tem_bonus(j, "fonte_mana"):
@@ -195,7 +195,7 @@ func acao_movel(ac: Dictionary, c: Vector2i) -> void:
 		"alquimia":
 			await m._acoes._alquimia()
 		"cartas":
-			m.abrir_mochila()
+			m.abrir_deck()
 		"horta":
 			if Oficios.aberto(j, "jardim"):
 				m.abrir_oficios("jardim")
@@ -304,6 +304,7 @@ func alternar_decorar() -> void:
 		_montar_editor_topo()
 		if m.hud_missao:
 			m.hud_missao.get_parent().visible = false  # Editor limpo: só a casa
+		m._hud_painel.visible = false  # a faixa do Editor passava por cima dele
 		_aviso.visible = true
 		_avisar("Escolha um móvel para mexer.", Tema.TEXTO_SUAVE)
 
@@ -321,6 +322,8 @@ func sair_decorar() -> void:
 		_editor_topo = null
 	if estava and m.hud_missao:
 		m.hud_missao.get_parent().visible = true
+	if estava:
+		m._hud_painel.visible = true
 	if painel and na_casa():
 		painel.visible = true
 		if estava:
@@ -935,11 +938,11 @@ func _montar_ampliar(raiz: Control) -> void:
 	v.position = Vector2(8, 14)  # os 5 cartões juntos têm 1.260 px
 	v.add_theme_constant_override("separation", 8)
 	raiz.add_child(v)
-	v.add_child(Tema.label("Casa: %s" % Casa.info_nivel(nv).nome, 30, Tema.OURO, true))
+	v.add_child(Tema.label("Sua casa: %s, nível %d de 5" % [Casa.info_nivel(nv).nome, nv], 30, Tema.OURO, true))
 	var sub := "Ao ampliar, os móveis que você pôs vão para o inventário de móveis; a casa nova já vem com o básico. Aço Negro: %s" % Rotina.milhar(j.inventario.aco_negro)
 	var titulos := Casa.titulos(j)
 	if not titulos.is_empty():
-		sub += "\nTítulos: " + ", ".join(titulos)
+		sub += "\nTítulos de decorador que você já ganhou: " + ", ".join(titulos)
 	v.add_child(Tema.label(sub, 15, Tema.TEXTO_SUAVE))
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 10)
@@ -1280,8 +1283,8 @@ func atualizar_painel() -> void:
 	g.add_theme_constant_override("h_separation", 6)
 	g.add_theme_constant_override("v_separation", 6)
 	for b in [["movel_editor", "Editor [F]", alternar_decorar], ["bau_madeira", "Armazém", abrir_armazem],
-			["cama_pet", "Pet da Casa", abrir_pet], ["ramo_casa", "Ampliar", abrir_ampliar],
-			["trevo_dourado", "Companheiro", abrir_companheiro], ["clima_casa", "Clima", _ciclar_clima],
+			["cama_pet", "Morador", abrir_pet], ["ramo_casa", "Ampliar", abrir_ampliar],
+			["trevo_dourado", "Companheiro", abrir_companheiro], ["clima_casa", "Luz", _ciclar_clima],
 			["piso_parede", "Piso/Parede", abrir_decoracao], ["modo_foto", "Foto [Z]", func(): m.abrir_foto()]]:
 		g.add_child(_botao_icone(b[0], b[1], b[2]))
 	_painel_v.add_child(g)
@@ -1331,7 +1334,7 @@ func _ciclar_clima() -> void:
 	var i := ids.find(Lar.clima(m.jogador))
 	Lar.definir_clima(m.jogador, String(ids[(i + 1) % ids.size()]))
 	aplicar_clima()
-	m._toast("Clima da casa: %s" % String(Lar.cfg().climas[Lar.clima(m.jogador)].nome), Tema.OURO)
+	m._toast("Luz da casa: %s" % String(Lar.cfg().climas[Lar.clima(m.jogador)].nome), Tema.OURO)
 	m._autosalvar()
 
 
@@ -1401,7 +1404,7 @@ func _montar_editor_topo() -> void:
 	pp.custom_minimum_size = Vector2(0, 28)
 	pp.add_theme_font_size_override("font_size", 11)
 	h.add_child(pp)
-	h.add_child(Tema.label("Clima:", 13, Tema.TEXTO))
+	h.add_child(Tema.label("Luz:", 13, Tema.TEXTO))
 	for id in Lar.cfg().climas:
 		var cid := String(id)
 		var b := Tema.botao(String(Lar.cfg().climas[cid].get("curto", Lar.cfg().climas[cid].nome)), func():
@@ -1546,7 +1549,7 @@ func _montar_pet(raiz: Control) -> void:
 	fundo.color = Color(0.04, 0.03, 0.08, 0.92)
 	fundo.size = Vector2(1280, 720)
 	raiz.add_child(fundo)
-	var titulo := Tema.label("Pet da Casa", 32, Tema.OURO, true)
+	var titulo := Tema.label("Morador da casa", 32, Tema.OURO, true)
 	titulo.position = Vector2(40, 22)
 	raiz.add_child(titulo)
 	var sub := Tema.label("Uma criatura fora do time mora em casa: dá bônus pelo elemento, ganha afeto com carinho (1 por dia, [E] perto dela) e traz um presente por dia.", 15, Tema.TEXTO_SUAVE)
@@ -1586,7 +1589,7 @@ func _montar_pet(raiz: Control) -> void:
 			_montar_pet(raiz), true)
 		bc.disabled = not Lar.pode_carinho(j, agora)
 		fv.add_child(bc)
-		fv.add_child(Tema.botao_sair("Tirar o pet de casa", func():
+		fv.add_child(Tema.botao_sair("Tirar de casa", func():
 			Lar.remover_pet(j)
 			pet_pos = Vector2(-1, -1)
 			atualizar_painel()

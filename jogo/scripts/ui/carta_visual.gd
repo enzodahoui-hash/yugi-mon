@@ -41,6 +41,7 @@ var virada := false:
 	set(v):
 		virada = v
 		queue_redraw()
+var so_arte := false  # sem o texto do efeito: quem usa mostra o texto do lado, em tamanho de ler
 var apagada := false:
 	set(v):
 		apagada = v
@@ -132,6 +133,8 @@ func _draw() -> void:
 	if size.x >= 120:
 		draw_string(fonte, rt.position + Vector2(0, fonte.get_ascent(tr)), rar.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, rt.size.x, tr, cor_r.darkened(0.35))
 		# texto do efeito
+		if so_arte:
+			return
 		var tt := int(clampf(19 * k, 7, 28))
 		draw_multiline_string(fonte, rt.position + Vector2(4 * k, fonte.get_ascent(tr) + 10 * k + fonte.get_ascent(tt)), String(c.get("texto", "")), HORIZONTAL_ALIGNMENT_CENTER, rt.size.x - 8 * k, tt, -1, Color("#3a2410"))
 	else:

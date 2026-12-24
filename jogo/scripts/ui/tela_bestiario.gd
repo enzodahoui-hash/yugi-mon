@@ -138,7 +138,9 @@ func mudar_filtro(f: String) -> void:
 	var cv := 0
 	var cc := 0
 	if jogador:
-		vistas = jogador.diario.especies_vistas.size()
+		var viu: Dictionary = jogador.diario.especies_vistas.duplicate()
+		viu.merge(jogador.diario.especies_capturadas)  # quem veio de ovo, evolução ou prêmio também foi visto
+		vistas = viu.size()
 		capt = jogador.diario.especies_capturadas.size()
 		cv = _cintilantes("cintilantes_vistos", "")
 		cc = _cintilantes("cintilantes_capturados", "")

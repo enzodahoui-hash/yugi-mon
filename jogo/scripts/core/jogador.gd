@@ -69,7 +69,7 @@ var festa: Dictionary = {}  # Festas (scripts/core/festas.gd): fichas, estrelas,
 var oficios: Dictionary = {}  # Ofícios da casa (scripts/core/oficios.gd): níveis, despensa, sementes, pratos, canteiros
 var rotina: Dictionary = {}  # Rotina do Mago: presente do dia, sequência, desafios do dia (scripts/core/rotina.gd)
 var companheiro: Dictionary = {}
-var mundo := {"mapa": "reino_inicial", "x": -1, "y": -1, "revelado": "", "pedras": {}, "arbustos": {}, "tutorial_visto": false, "batalha_guiada_feita": false}
+var mundo := {"mapa": "reino_inicial", "x": -1, "y": -1, "revelado": "", "pedras": {}, "arbustos": {}, "tutorial_visto": false, "batalha_guiada_feita": false, "itens_vistos": {}}
 ## Diário do Mago: registro de tudo que o jogador fez.
 var diario := {
 	"batalhas": 0, "vitorias": 0, "derrotas": 0, "capturas": 0, "fugas": 0,
@@ -118,7 +118,8 @@ func equipar_golpe(m: Mistico, pos: int, gid: String) -> String:
 ## Põe uma carta na coleção e no deck.
 func ganhar_carta(id: String) -> void:
 	inventario.cartas[id] = int(inventario.cartas.get(id, 0)) + 1
-	deck.append(id)
+	if deck.size() < deck_max():  # deck cheio: a carta fica na coleção (antes passava do limite da classe)
+		deck.append(id)
 
 
 ## Montar deck: o limite vem da classe do mago (deck_max em progressao.json).
@@ -337,7 +338,17 @@ static func id_arte(p_genero: String, fase: String) -> String:
 func sprite_mapa() -> String:
 	if traje != "aprendiz" and traje_tem_arte(traje, genero):
 		return "traje_%s_%s" % [traje, genero]
-	return id_arte(genero, fase_vida())
+	return uniforme_mapa()
+
+
+## Folha do uniforme da fase de vida. Fase ainda sem folha usa a anterior que existe, nunca o mago provisório.
+func uniforme_mapa() -> String:
+	var fases := ["crianca", "adolescente", "formado", "mestre"]
+	for i in range(fases.find(fase_vida()), -1, -1):
+		var id := id_arte(genero, fases[i])
+		if ResourceLoader.exists("res://arte/mapa/%s.png" % id):
+			return id
+	return id_arte(genero, "crianca")
 
 
 ## Caminho do retrato com a expressão pedida (neutro, feliz, determinado, surpreso).
@@ -487,6 +498,8 @@ static func from_dict(d: Dictionary) -> Jogador:
 		j.diario[k] = d.diario[k]
 	for k in d.get("mundo", {}):
 		j.mundo[k] = d.mundo[k]
+	if not d.get("mundo", {}).has("itens_vistos"):  # save antigo: a Mochila marca tudo como visto ao abrir
+		j.mundo.erase("itens_vistos")
 	for a in d.get("aprendizes", []):
 		var n := Aprendizes.novo(String(a.get("id", "")))
 		for k in a:

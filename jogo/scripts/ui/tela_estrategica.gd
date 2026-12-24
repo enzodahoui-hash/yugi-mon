@@ -32,6 +32,8 @@ var musica := "batalha_mago"  ## duelos de ginásio e chefes trocam
 ## Duelo contra um mago: {id, sprite, titulo, legenda, grupo, nome?}. Vazio = sem apresentação nem reação no fim.
 var rival := {}
 var apresentacao: ApresentacaoDuelo
+var pode_revanche := false  ## no fim de uma derrota aparecem Revanche e Trocar o time
+var pedido := ""  ## o que o jogador pediu ao sair: "", "revanche" ou "time"
 var premio := {}  ## o que a vitória dá de verdade: {aco, xp}. Vazio = as recompensas do modo
 ## J2: as criaturas caem do alto ao abrir a tela (os testes de print podem desligar).
 var entrada_animada := true
@@ -106,6 +108,8 @@ func _ready() -> void:
 		nome_adversario = "%s gigante" % raid_chefe.nome
 	if time_inimigo.is_empty():
 		return
+	Espiritos.limpar_bonus(time_jogador)  # o bônus de uma luta anterior não entra nesta: duelo contra mago é sem Espíritos
+	terminou.connect(func(_b): Espiritos.limpar_bonus(time_jogador))
 	Som.entrar(self, "batalha_raid" if raid_chefe else ("batalha_ozne" if final_supremo else musica))
 	if raid_chefe:
 		Som.voz_de(raid_chefe, 3.0, 0.65)  # gigante: grito grave
@@ -1945,6 +1949,7 @@ func _mostrar_fim() -> void:
 		var bc := Tema.botao("Continuar", func(): terminou.emit(batalha), true)
 		bc.custom_minimum_size = Vector2(220, 50)
 		painel_v.add_child(bc)
+		_subir_painel_do_fim.call_deferred()
 		return
 	if batalha is BatalhaFinal:
 		var tf := "Ozne caiu de joelhos. O Grimórix olha para você…" if venceu else "Ozne fecha o grimório: \"Volte quando estiver pronto.\" Nada foi perdido."
@@ -1956,17 +1961,57 @@ func _mostrar_fim() -> void:
 		var bf := Tema.botao("Continuar", func(): terminou.emit(batalha), true)
 		bf.custom_minimum_size = Vector2(220, 50)
 		painel_v.add_child(bf)
+		_subir_painel_do_fim.call_deferred()
 		return
 	var aco := int(premio.get("aco", 0 if not premio.is_empty() else rec.get("aco_negro", 0)))
-	var txt := "Recompensas: %s%d XP para cada Místico" % ["%d Aço Negro · " % aco if aco > 0 else "", int(premio.get("xp", rec.get("xp_misticos", 0)))] if venceu else "Seus Místicos precisam descansar. Tente outra formação!"
+	var txt := "Recompensas: %s%d XP para cada Místico" % ["%s de Aço Negro · " % Rotina.milhar(aco) if aco > 0 else "", int(premio.get("xp", rec.get("xp_misticos", 0)))] if venceu else "Seu time já está curado."
 	var lt := Tema.label(txt, 17, Tema.OURO if venceu else Tema.TEXTO_SUAVE)
 	if rival.is_empty():
 		painel_v.add_child(lt)
 	else:
 		_reacao_do_rival(venceu, lt)
-	var b := Tema.botao("Continuar", func(): terminou.emit(batalha), true)
+	if not venceu:
+		_mostrar_licao()
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", 12)
+	painel_v.add_child(hb)
+	if not venceu and pode_revanche:
+		for op in [["revanche", "Revanche"], ["time", "Trocar o time"]]:
+			var br := Tema.botao(String(op[1]), func():
+				pedido = String(op[0])
+				terminou.emit(batalha), op[0] == "revanche")
+			br.name = String(op[0])
+			br.custom_minimum_size = Vector2(220, 50)
+			hb.add_child(br)
+	var b := Tema.botao("Continuar", func(): terminou.emit(batalha), venceu or not pode_revanche)
 	b.custom_minimum_size = Vector2(220, 50)
-	painel_v.add_child(b)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hb.add_child(b)
+	_subir_painel_do_fim.call_deferred()
+
+
+## "Por que perdi": até 2 frases tiradas desta luta.
+func _mostrar_licao() -> void:
+	var cx := PanelContainer.new()
+	cx.name = "Licao"
+	cx.add_theme_stylebox_override("panel", Tema.caixa(Color("#2a1a34"), 10, Color("#ff9d8f", 0.7), 1, 8))
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 2)
+	cx.add_child(v)
+	v.add_child(Tema.label("Por que perdi", 16, Color("#ffb4a6"), true))
+	for f in LicaoDuelo.frases(batalha, resumo):
+		var l := Tema.label("• " + String(f), 15)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size = Vector2(940, 0)
+		v.add_child(l)
+	painel_v.add_child(cx)
+
+
+## A fala do rival deixa o painel do fim mais alto: ele sobe para o "Continuar" não passar da borda de baixo.
+func _subir_painel_do_fim() -> void:
+	painel.reset_size()
+	painel.size.x = 1000
+	painel.position.y = minf(PAINEL_Y, 708.0 - painel.size.y)
 
 
 ## Resumo da luta do lado que ficou vazio: à direita na vitória, à esquerda na derrota.

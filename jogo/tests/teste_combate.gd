@@ -185,6 +185,23 @@ func _tela_comum() -> void:
 	cena._previa = bs[0].previsao
 	await _foto("comum")
 	cena._previa = {}
+	# nenhuma carta, aviso de perigo ou lista de troca pode passar da borda da tela
+	var guardada: String = cena.batalha.carta_atual
+	for cid in Dados.cartas:
+		cena.batalha.carta_atual = cid
+		cena._atualizar()
+		await process_frame
+		_ok(cena.carta_painel.get_global_rect().end.y <= 720.0, "carta cabe na tela: %s (%d)" % [cid, cena.carta_painel.get_global_rect().end.y])
+		_ok(cena.caixa_troca.get_global_rect().end.x <= 1280.0, "lista de troca dentro da tela com %s" % cid)
+	cena.batalha.carta_atual = "nevoa_toxica"
+	cena._atualizar()
+	cena.perigo_lbl.text = "Teia Peçonhenta dos Sete Reinos tira 1234 ▲ · pode derrubar!"
+	cena.perigo_lbl.add_theme_font_size_override("font_size", 12)
+	await process_frame
+	_ok(cena.perigo_lbl.get_global_rect().end.x <= 1246.0, "aviso de perigo dentro do painel")
+	await _foto("carta_longa")
+	cena.batalha.carta_atual = guardada
+	cena._atualizar()
 	var cl := InputEventMouseButton.new()
 	cl.button_index = MOUSE_BUTTON_LEFT
 	cl.pressed = true

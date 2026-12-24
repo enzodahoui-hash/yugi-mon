@@ -56,7 +56,7 @@ static func mochila_cheia(j: Jogador) -> bool:
 	return limite_mochila() > 0 and itens_na_mochila(j) >= limite_mochila()
 
 
-## Descarta itens (lixeira da tela de coleção).
+## Descarta itens (hoje nenhuma tela usa: vender rende Aço).
 static func descartar(j: Jogador, id: String, qtd := 1) -> bool:
 	return j.inventario.remover(id, mini(qtd, j.inventario.quantidade(id)))
 
@@ -117,7 +117,7 @@ static func girar_totem(j: Jogador, chave: String, rng: RandomNumberGenerator, a
 	if not totem_pronto(j, chave, agora):
 		return {"ok": false, "motivo": "O disco ainda está apagado. Volta a brilhar em %d s." % segundos_para_totem(j, chave, agora)}
 	if mochila_cheia(j):
-		return {"ok": false, "motivo": "Mochila cheia (%d/%d). Use ou descarte itens na Coleção." % [itens_na_mochila(j), limite_mochila()]}
+		return {"ok": false, "motivo": "Mochila cheia (%d/%d). Use ou venda itens na Mochila." % [itens_na_mochila(j), limite_mochila()]}
 	if not j.mundo.has("totens"):
 		j.mundo["totens"] = {}
 	j.mundo.totens[chave] = agora + Eventos.recarga_totem(float(d.recarga_s))

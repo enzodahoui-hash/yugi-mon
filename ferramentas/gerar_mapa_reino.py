@@ -311,7 +311,7 @@ NPCS = {
         "{preocupada}Diretora Ilvara: \"...E tome cuidado com quem você confia. Nem todo mestre ensina por bondade.\""]},
     (65, 57): {"nome": "Darian", "sprite": "darian", "falas": [
         "{arrogante}Darian: \"Você? Aprendiz do Ozne? Hah. Meu Místico derrotaria o seu antes do primeiro turno.\"",
-        "{irritado}Darian: \"Quando a Arena abrir, eu vou provar quem é o melhor da turma.\""]},
+        "{irritado}Darian: \"Um dia, na Arena, eu vou provar quem é o melhor da turma.\""]},
     (59, 49): {"nome": "Lina", "sprite": "lina", "falas": [
         "{feliz}Lina: \"Oi! Você é novo por aqui? Eu sou a Lina! Vamos ser da mesma turma na Academia!\"",
         "{corajosa}Lina: \"Se o Darian implicar com você, me chama. Eu não tenho medo dele!\""]},

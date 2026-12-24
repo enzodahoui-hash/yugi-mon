@@ -31,10 +31,14 @@ func _initialize() -> void:
 		m.call("abrir_" + nome)
 		await _conferir(m, nome)
 	for par in [["casa: loja", m.casa_ui.abrir_loja], ["casa: ampliar", m.casa_ui.abrir_ampliar],
-			["montarias", m.montarias_ui.abrir_loja], ["ginasios", m.ginasios_ui.abrir_painel]]:
+			["montarias", m.montarias_ui.abrir_loja], ["ginasios", m.ginasios_ui.abrir_painel], ["circuito", m.circuito_ui.abrir]]:
 		m.bloqueado = false
 		par[1].call()
 		await _conferir(m, par[0])
+	m.bloqueado = false
+	m.abrir_rotina()
+	(m.tela_rotina.abas.semana as Button).pressed.emit()
+	await _conferir(m, "rotina: meta da semana")
 	# a Fusão de Espíritos, com milhares de cópias
 	for id in Espiritos.lista():
 		Espiritos.ganhar(m.jogador, String(id.id))
@@ -65,6 +69,22 @@ func _initialize() -> void:
 		m.bloqueado = false
 		m.abrir_mochila()
 		await _conferir(m, "mochila com %d cartas" % n)
+	for a in TelaMochila.guia().abas:  # todas as abas, e a lista de quem curar com o estábulo inteiro ferido
+		m.bloqueado = false
+		m.abrir_mochila()
+		m.camada_modal.get_child(-1)._trocar(a.id, "tenho")
+		await _conferir(m, "mochila aba " + String(a.nome))
+	for c in m.jogador.estabulo:
+		c.hp = 1
+	m.bloqueado = false
+	m.abrir_mochila()
+	m.camada_modal.get_child(-1).escolher("pocao")
+	m.camada_modal.get_child(-1).ir("curar")
+	await _conferir(m, "mochila curar")
+	m.bloqueado = false
+	m.abrir_estabulo()
+	m.camada_modal.get_child(-1)._abrir_golpes()
+	await _conferir(m, "golpes com todos os pergaminhos")
 	for it in Dados.itens:
 		_checar(ResourceLoader.exists("res://arte/itens/%s.png" % it) or String(it).begins_with("pergaminho_"), "item sem ícone: %s" % it)
 	for el in Dados.reinos.reinos:

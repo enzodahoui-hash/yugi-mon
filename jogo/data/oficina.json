@@ -604,7 +604,7 @@
      "aco": 18000,
      "essencia": 250,
      "nivel": 12,
-     "efeito": "O Pet da Casa dá ×1,5 de bônus e o companheiro anda pela casa.",
+     "efeito": "O morador da casa dá ×1,5 de bônus e o companheiro anda pela casa.",
      "icone": "cama_pet",
      "valores": {}
     },

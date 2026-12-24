@@ -250,6 +250,13 @@ Escolhas feitas sozinho durante a maratona (docs/briefings/MARATONA.md). Cada um
   um épico a cada 1 ou 2 dias, um lendário em 5 a 7 semanas. O espírito equipado agora troca direto. Baús Espirituais com arte própria, abertura nova e "Abrir outro".
 - **Fusão de Relíquias (23/12, pedido do dono):** as comuns agora caem nas mesmas atividades (cerca de 1/3 dos espíritos) e 4 da mesma raridade tentam 1 acima:
   30% / 18% / 10%, garantido após 5 / 8 / 12 falhas; sai do conjunto de uma das que entraram. De graça; a Forja da casa segue como a opção certa, paga em Aço.
+- **Mochila única (24/12, pedido do dono: "eu que criei o jogo fico perdido"):** 8 abas, e cada item diz o que é, para que serve, onde usar e como conseguir mais, com botões que levam até lá.
+  A segunda lista de itens da Coleção saiu e as cartas ficam no Deck. Um toque só mostra; quem gasta é o botão.
+- **Duelos que valem a pena (24/12, aprovado pelo dono):** aluno paga 1.200 na 1ª vitória do dia, prova 5.000, Liga 15.000; 63 magos com time, estilo e placar próprios;
+  na derrota, até duas frases dizem o que pesou e há Revanche e Trocar o time. **Circuito dos Magos** (nível 10, na Arena ou no menu Aventura): séries de 5 duelos, 7 divisões, temporada de 5 semanas.
+- **Meta da semana (24/12, aprovada pelo dono):** aba da Rotina com 9 metas em 3 trilhas; no domingo, ou com as 9 prontas, escolhe-se 1 de 3 prêmios (quem esquece escolhe depois).
+  Um Desafio do Dia feito vale 1 selo; 7 selos, sem precisar ser seguidos, chamam uma criatura rara.
+- **Defeitos achados pelos agentes de teste (24/12):** um letreiro por vez no centro, avisos da batalha juntos, dica do [E] legível, Tobi não se apresenta duas vezes, textos de itens que mentiam, carta comprida fora da tela, bônus de espírito que passava de uma luta para outra.
 - **Pendente do dono:** arte nova de Capriforte, Glacivulpe, Saguitrão, Trovascão e Voltaguaçu (prompts em `docs/arte/faltam-5-criaturas.md`).
 - **Desafio de verdade na Oficina (23/12, pedido do dono: "em pouco tempo consegui 30000 de Aço Negro"):** 28 nós pedem **provas** além do preço
   (raids, torres, duelos, insígnias, capturas...; `PROVAS` em `gerar_oficina.py`, contadas por `Conquistas.valor`, então o save antigo aproveita o que já fez);

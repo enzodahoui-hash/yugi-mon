@@ -30,6 +30,7 @@ var _palco: Control
 var _nos_vaga: Array = []
 var _alvo: TextureRect
 var _msg := ""
+var pergunta: ColorRect  # confirmação do "Fundir tudo"
 var _mostra: Array = []  # ids que giram no círculo (as peças já foram gastas)
 var btn_fundir: Button  # testes
 var btn_tudo: Button
@@ -328,21 +329,22 @@ func _montar_chance() -> void:
 	btn_fundir.custom_minimum_size = Vector2(170, 48)
 	btn_fundir.disabled = not cheio and prontas == 0
 	h.add_child(btn_fundir)
-	btn_tudo = Tema.botao("Fundir tudo  (%d)" % prontas, fundir_tudo)
+	btn_tudo = Tema.botao("Fundir tudo  (%d)" % prontas, pedir_tudo)
 	btn_tudo.custom_minimum_size = Vector2(190, 48)
 	btn_tudo.disabled = prontas < 1
 	btn_tudo.tooltip_text = "Funde até acabar, usando primeiro o que mais sobra."
 	h.add_child(btn_tudo)
-	if not vagas.is_empty():
-		var bp := Tema.botao("Desfazer em Pó  (+%d)" % _po_das_vagas(), func():
-			var deu := _desfazer()
-			vagas = []
-			_msg = String(_palavras().po) % deu
-			Som.efeito("bonus")
-			mudou.emit()
-			_montar())
-		bp.custom_minimum_size = Vector2(0, 48)
-		h.add_child(bp)
+	# sempre os três, do mesmo tamanho: se um some, os outros andam e o segundo clique cai no botão errado
+	var bp := Tema.botao("Desfazer em Pó" + ("" if vagas.is_empty() else "  (+%d)" % _po_das_vagas()), func():
+		var deu := _desfazer()
+		vagas = []
+		_msg = String(_palavras().po) % deu
+		Som.efeito("bonus")
+		mudou.emit()
+		_montar())
+	bp.custom_minimum_size = Vector2(230, 48)
+	bp.disabled = vagas.is_empty()
+	h.add_child(bp)
 	var aviso := _msg
 	if aviso == "" and prontas == 0:
 		var faltam := int(rc.usa) - _total(grau)
@@ -440,6 +442,38 @@ func fundir() -> void:
 	_t_fase = 0.0
 	_montar()
 	Som.efeito("suspense", -4.0, 1.5, 0.0)
+
+
+## "Fundir tudo" gasta de uma vez: com 2 fusões ou mais, pergunta antes.
+func pedir_tudo() -> void:
+	var n := _prontas(grau)
+	if fase != "escolha" or n < 1 or is_instance_valid(pergunta):
+		return
+	if n == 1:
+		fundir_tudo()
+		return
+	pergunta = ColorRect.new()
+	pergunta.color = Color(0, 0, 0, 0.62)
+	pergunta.size = Vector2(1280, 720)
+	_palco.add_child(pergunta)
+	var cx := Panel.new()
+	cx.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 16, Tema.OURO, 2, 0))
+	cx.position = Vector2(390, 250)
+	cx.size = Vector2(500, 200)
+	pergunta.add_child(cx)
+	var pl := _palavras()
+	_texto("Fundir tudo?", 24, Tema.OURO, Rect2(20, 18, 460, 34), HORIZONTAL_ALIGNMENT_CENTER, cx)
+	var frase := _texto("São %d fusões seguidas com %s %s. Quem falhar devolve 1 e entra de novo." % [n, pl.varios, pl.plural[grau]], 16, Tema.TEXTO, Rect2(30, 58, 440, 60), HORIZONTAL_ALIGNMENT_CENTER, cx)
+	frase.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	frase.set_deferred("size", Vector2(440, 60))
+	var nao := Tema.botao("Cancelar", func(): pergunta.queue_free())
+	nao.position = Vector2(40, 132)
+	nao.size = Vector2(200, 48)
+	cx.add_child(nao)
+	var sim := Tema.botao("Fundir tudo", fundir_tudo, true)
+	sim.position = Vector2(260, 132)
+	sim.size = Vector2(200, 48)
+	cx.add_child(sim)
 
 
 func fundir_tudo() -> void:
@@ -589,6 +623,9 @@ func voltar_um() -> bool:
 func _input(ev: InputEvent) -> void:
 	if ev.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
+		if is_instance_valid(pergunta):
+			pergunta.queue_free()
+			return
 		voltar_um()
 
 

@@ -95,7 +95,10 @@ func _resultado() -> void:
 	aco = j.inventario.aco_negro
 	var r2 := _vitoria(j)
 	_checar(not r2.primeira and r2.grimorix == null and j.estabulo.size() == n0 + 1, "revanche: sem 2º Grimórix")
-	_checar(j.inventario.aco_negro - aco == int(Final.dados().revanche.aco_negro), "revanche dá a recompensa menor")
+	_checar(j.inventario.aco_negro - aco == int(Final.dados().revanche.aco_semana), "1ª revanche da semana vale o prêmio grande")
+	aco = j.inventario.aco_negro
+	_vitoria(j)
+	_checar(j.inventario.aco_negro - aco == int(Final.dados().revanche.aco_negro), "as outras revanches da semana dão a recompensa menor")
 	# derrota não tira nada
 	var j2 := Jogador.novo("Teste", "agua", rng)
 	j2.nivel = 50

@@ -67,7 +67,7 @@ RAMOS = [
     ]),
     ("casa", "Casa", "dir", [
         ("casa_2", "Casinha", "comum", [], 6000, 0, 10, "Nível 2 da casa (Fase M): sala e quarto, +1 baú.", "bau_madeira"),
-        ("cama_pet", "Cama do Companheiro", "comum", ["casa_2"], 18000, 250, 12, "O Pet da Casa dá ×1,5 de bônus e o companheiro anda pela casa.", "cama_pet"),
+        ("cama_pet", "Cama do Companheiro", "comum", ["casa_2"], 18000, 250, 12, "O morador da casa dá ×1,5 de bônus e o companheiro anda pela casa.", "cama_pet"),
         ("casa_3", "Casa", "verde", ["casa_2"], 60000, 0, 20, "Nível 3: cozinha e jardim, +2 baús, vitrine de 3 Místicos.", "bau_reforcado"),
         ("bau_extra_1", "Baú Extra I", "verde", ["casa_3"], 30000, 300, 15, "+100 espaços no armazém da casa.", "bau_reforcado"),
         ("casa_4", "Sobrado", "azul", ["casa_3"], 400000, 0, 35, "Nível 4: 2 andares, oficina e sala de troféus, +2 baús.", "bau_arcano"),

@@ -10,6 +10,7 @@ const LARG := 398.0
 var jogador: Jogador
 var time: Array = []
 var adversario := ""
+var premio_fixo := 0  ## > 0: o duelo paga este Aço Negro em qualquer liga
 var botoes := {}
 var guia: TelaGuiaIV
 
@@ -93,7 +94,7 @@ func _cartao(id: String, pos: Vector2) -> void:
 	d.size = Vector2(LARG - 40, 42)
 	p.add_child(d)
 	_txt("IV que rende mais aqui: %s" % ("0 / 15 / 15" if teto > 0 else "15 / 15 / 15"), 16, Color("#8fd0ff") if teto > 0 else Tema.OURO, Vector2(0, 150), p, LARG, true)
-	_txt("Aço Negro ×%s" % ("%.2f" % float(inf.mult_aco)).trim_suffix("0").trim_suffix("0").trim_suffix(".").replace(".", ","), 16, Color("#a8ecff"), Vector2(0, 180), p, LARG, true)
+	_txt("+%s de Aço Negro" % Rotina.milhar(premio_fixo) if premio_fixo > 0 else "Aço Negro ×%s" % ("%.2f" % float(inf.mult_aco)).trim_suffix("0").trim_suffix("0").trim_suffix(".").replace(".", ","), 16, Color("#a8ecff"), Vector2(0, 180), p, LARG, true)
 	if String(inf.bau) != "":
 		var livre := Runas.bau_disponivel(jogador, id)
 		var b := Tema.icone_item(String(inf.bau), 44)

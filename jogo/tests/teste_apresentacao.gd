@@ -91,6 +91,8 @@ func _abrir(j: Jogador, cfg: Dictionary, mapa: Mapa, inimigos: Array) -> TelaEst
 	var tela := TelaEstrategica.new()
 	tela.jogador = j
 	tela.time_jogador = _time(["brasalim", "fagulpe", "granitor"], 20)
+	for m in tela.time_jogador:
+		m.bonus_esp = {"atk": 0.4, "def": 0.4, "hp": 0.4}  # como se viesse de uma luta selvagem
 	tela.time_inimigo = _time(inimigos, 20)
 	tela.modo = Modos.modo("mago")
 	tela.nome_adversario = String(cfg.nome)
@@ -111,6 +113,7 @@ func _tela() -> void:
 	for c in casos:
 		var tela := _abrir(j, c[1], Mapa.carregar(c[2]), c[3])
 		await process_frame
+		_checar(tela.time_jogador.all(func(m): return m.bonus_esp.is_empty()), "%s: o bônus dos Espíritos de outra luta não entra no duelo" % c[0])
 		var a := tela.apresentacao
 		_checar(a != null, "%s: a apresentação abriu" % c[0])
 		_checar(a._corpo_ele != null and a._corpo_eu != null, "%s: os dois aparecem" % c[0])
@@ -131,9 +134,9 @@ func _tela() -> void:
 			tela._mostrar_fim()
 			for k in 3:
 				await process_frame
-			_checar(tela.painel.get_global_rect().end.y <= 720.0, "o painel do fim cabe na tela (%d)" % int(tela.painel.get_global_rect().end.y))
+			_checar(tela.painel.get_global_rect().end.y <= 710.0, "o painel do fim cabe na tela (%d)" % int(tela.painel.get_global_rect().end.y))
 			var textos := tela.painel_v.find_children("*", "Label", true, false).map(func(n): return n.text)
-			_checar("Recompensas: 23 Aço Negro · 40 XP para cada Místico" in textos, "o fim mostra o prêmio de verdade")
+			_checar("Recompensas: 23 de Aço Negro · 40 XP para cada Místico" in textos, "o fim mostra o prêmio de verdade")
 			var reacoes := tela.painel_v.get_children().filter(func(n): return n.has_meta("reacao"))
 			_checar(reacoes.size() == 1, "o rival reage no fim")
 			if DisplayServer.get_name() != "headless":

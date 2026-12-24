@@ -131,6 +131,11 @@ func _conversa() -> void:
 	var oz := Mapa.carregar("reino_inicial")
 	var tobi: Dictionary = oz.npcs.values().filter(func(n): return n.nome == "Tobi")[0]
 	_ok(Falas.conversar(j, oz, tobi, "t", rng) == tobi.falas, "Tobi começa pela apresentação")
+	var j_cron := Jogador.novo("Teste", "fogo", rng)
+	Falas.apresentar(j_cron, "reino_inicial", "inicial", "Tobi")
+	_ok(Falas.conversar(j_cron, oz, tobi, "t", rng) != tobi.falas, "quem já falou pela Crônica não se apresenta de novo")
+	Falas.apresentar(j_cron, "reino_fogo", "fogo", "p3")
+	_ok(Falas.ja_conhece(j_cron, "fogo:p3"), "vale para os moradores dos reinos")
 	var novas := 0
 	for i in 12:
 		if Falas.conversar(j, oz, tobi, "t", rng) != tobi.falas:

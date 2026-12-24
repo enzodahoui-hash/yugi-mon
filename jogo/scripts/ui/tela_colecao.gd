@@ -1,9 +1,9 @@
 class_name TelaColecao
 extends Control
-## Tela de Coleção (Fase K8, docs/briefings/exploracao-e-colecao.md): à esquerda os Místicos em grade de
-## 3 colunas (Poder, nome, favorito, Cintilante, HP), com busca, filtros e ordem; a aba "Espécies" mostra
-## todas as espécies do Bestiário, as que o jogador não tem EM SOMBRA. À direita a Mochila por categorias
-## (usar Vela/Chá, marcar o selo padrão, lixeira) e o botão da Expedição (K7).
+## Tela de Coleção (Fase K8, docs/briefings/exploracao-e-colecao.md): os Místicos em grade de 5 colunas
+## (Poder, nome, favorito, Cintilante, HP), com busca, filtros e ordem; a aba "Espécies" mostra todas as
+## espécies do Bestiário, as que o jogador não tem EM SOMBRA. Em cima, o botão da Expedição (K7) e o da
+## Mochila, que abre a tela de verdade (TelaMochila): antes havia uma segunda lista de itens aqui.
 
 var jogador: Jogador
 var mundo: Node = null  # o mundo (para saber os reinos abertos); pode ser nulo nos testes
@@ -26,8 +26,6 @@ var _pag_prox: Button
 var _rolagem: ScrollContainer
 var _grade: GridContainer
 var _contagem: Label
-var _mochila: VBoxContainer
-var _mochila_titulo: Label
 var _msg: Label
 var _sub: Control = null  # tela por cima (criatura ou expedição)
 
@@ -95,8 +93,8 @@ func _ready() -> void:
 
 	# filtros: 7 elementos + favoritos, cintilantes, lendárias
 	var linha2 := HFlowContainer.new()
-	linha2.position = Vector2(24, 100)
-	linha2.size = Vector2(790, 80)
+	linha2.position = Vector2(24, 106)
+	linha2.size = Vector2(1230, 44)
 	linha2.add_theme_constant_override("h_separation", 5)
 	add_child(linha2)
 	for el in ELEMENTOS:
@@ -129,57 +127,45 @@ func _ready() -> void:
 		linha2.add_child(b)
 
 	var rolagem := ScrollContainer.new()
-	rolagem.position = Vector2(20, 186)
-	rolagem.size = Vector2(790, 474)
+	rolagem.position = Vector2(20, 158)
+	rolagem.size = Vector2(1244, 498)
 	_rolagem = rolagem
 	rolagem.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(rolagem)
 	_grade = GridContainer.new()
-	_grade.columns = 3
+	_grade.columns = 5
 	_grade.add_theme_constant_override("h_separation", 8)
 	_grade.add_theme_constant_override("v_separation", 8)
 	rolagem.add_child(_grade)
 	_pag_ant = Tema.botao("◀", func(): pagina -= 1; atualizar())
-	_pag_ant.position = Vector2(250, 668)
+	_pag_ant.position = Vector2(462, 668)
 	add_child(_pag_ant)
 	_pag_txt = Tema.label("", 15, Tema.TEXTO_SUAVE)
-	_pag_txt.position = Vector2(310, 676)
+	_pag_txt.position = Vector2(518, 676)
 	_pag_txt.size = Vector2(250, 24)
 	_pag_txt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_pag_txt)
 	_pag_prox = Tema.botao("▶", func(): pagina += 1; atualizar())
-	_pag_prox.position = Vector2(572, 668)
+	_pag_prox.position = Vector2(776, 668)
 	add_child(_pag_prox)
 	for x in [_pag_ant, _pag_prox]:
 		x.custom_minimum_size = Vector2(48, 38)
 
-	# mochila
-	var painel := PanelContainer.new()
-	painel.position = Vector2(826, 14)
-	painel.size = Vector2(440, 640)
-	painel.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 16, Tema.BORDA, 2, 12))
-	add_child(painel)
-	var pv := VBoxContainer.new()
-	pv.add_theme_constant_override("separation", 6)
-	painel.add_child(pv)
-	var topo := HBoxContainer.new()
-	pv.add_child(topo)
-	_mochila_titulo = Tema.label("", 22, Tema.OURO, true)
-	_mochila_titulo.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	topo.add_child(_mochila_titulo)
-	topo.add_child(Tema.botao("Expedição", abrir_expedicao))
-	var rol2 := ScrollContainer.new()
-	rol2.custom_minimum_size = Vector2(412, 520)
-	rol2.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	pv.add_child(rol2)
-	_mochila = VBoxContainer.new()
-	_mochila.add_theme_constant_override("separation", 4)
-	_mochila.custom_minimum_size = Vector2(400, 0)
-	rol2.add_child(_mochila)
+	# itens e expedição
+	var direita := HBoxContainer.new()
+	direita.position = Vector2(950, 14)
+	direita.add_theme_constant_override("separation", 8)
+	add_child(direita)
+	for par in [["expedicao", "Expedição", abrir_expedicao], ["bau_madeira", "Mochila", abrir_mochila]]:
+		var b := Tema.botao(par[1], par[2])
+		b.icon = load("res://arte/itens/%s.png" % par[0])
+		b.add_theme_constant_override("icon_max_width", 26)
+		direita.add_child(b)
 	_msg = Tema.label("", 14, Tema.OURO)
-	_msg.autowrap_mode = TextServer.AUTOWRAP_WORD
-	_msg.custom_minimum_size = Vector2(410, 0)
-	pv.add_child(_msg)
+	_msg.position = Vector2(24, 676)
+	_msg.size = Vector2(420, 24)
+	_msg.clip_text = true
+	add_child(_msg)
 	atualizar()
 
 
@@ -242,7 +228,6 @@ func atualizar() -> void:
 			_grade.add_child(_carta(m))
 		if lista.is_empty():
 			_grade.add_child(Tema.label("Nenhum Místico com esses filtros.", 16, Tema.TEXTO_SUAVE))
-	_montar_mochila()
 
 
 ## Recorta a página atual e atualiza a barra de páginas.
@@ -267,7 +252,7 @@ func especies_que_tem() -> Dictionary:
 
 func _carta(m: Mistico) -> Control:
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(254, 196)
+	b.custom_minimum_size = Vector2(239, 196)
 	var cor := Tema.cor_elemento(String(m.elementos[0]) if not m.elementos.is_empty() else "")
 	b.add_theme_stylebox_override("normal", Tema.caixa(Tema.PAINEL_2, 14, Tema.OURO if m.cintilante else cor.darkened(0.2), 2, 6))
 	b.add_theme_stylebox_override("hover", Tema.caixa(Tema.PAINEL_2.lightened(0.08), 14, cor, 3, 6))
@@ -275,7 +260,7 @@ func _carta(m: Mistico) -> Control:
 	b.pressed.connect(func(): abrir_criatura(m))
 	var a := ArteCriatura.new()
 	a.de_mistico(m)
-	a.position = Vector2(60, 30)
+	a.position = Vector2(52, 30)
 	a.size = Vector2(134, 112)
 	a.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(a)
@@ -286,19 +271,19 @@ func _carta(m: Mistico) -> Control:
 	pl.position = Vector2(14, 34)
 	b.add_child(pl)
 	var nv := Tema.label("Nv %d" % m.nivel, 14, Tema.TEXTO_SUAVE)
-	nv.position = Vector2(196, 8)
+	nv.position = Vector2(182, 8)
 	b.add_child(nv)
 	if m.favorito:
 		var f := Tema.label("★", 20, Tema.OURO, true)
-		f.position = Vector2(222, 150)
+		f.position = Vector2(208, 148)
 		b.add_child(f)
 	if m.cintilante:
 		var ci := Tema.label("✦ Cintilante", 12, Tema.OURO, true)
-		ci.position = Vector2(150, 30)
+		ci.position = Vector2(140, 30)
 		b.add_child(ci)
 	var nome := Tema.label(m.nome_exibido(), 16, Tema.TEXTO, true)
 	nome.position = Vector2(12, 146)
-	nome.size = Vector2(206, 22)
+	nome.size = Vector2(192, 22)
 	nome.clip_text = true
 	b.add_child(nome)
 	# barrinha de HP (duas faixas: fundo e vida)
@@ -306,13 +291,13 @@ func _carta(m: Mistico) -> Control:
 	var fundo_hp := ColorRect.new()
 	fundo_hp.color = Color(0, 0, 0, 0.45)
 	fundo_hp.position = Vector2(12, 176)
-	fundo_hp.size = Vector2(228, 7)
+	fundo_hp.size = Vector2(215, 7)
 	fundo_hp.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(fundo_hp)
 	var vida := ColorRect.new()
 	vida.color = Color("#3ddc84") if pct > 0.5 else (Color("#ffc23d") if pct > 0.2 else Color("#ff4d4d"))
 	vida.position = Vector2(12, 176)
-	vida.size = Vector2(228 * pct, 7)
+	vida.size = Vector2(215 * pct, 7)
 	vida.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(vida)
 	if uid_fora(m.uid) != "":
@@ -348,13 +333,13 @@ func _montar_especies(tem: Dictionary) -> void:
 		var id: String = par[0]
 		var nome: String = par[1]
 		var p := PanelContainer.new()
-		p.custom_minimum_size = Vector2(254, 150)
+		p.custom_minimum_size = Vector2(239, 150)
 		p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL_2 if tem.has(id) else Color(Tema.PAINEL, 0.8), 14, Tema.BORDA, 1, 6))
 		var c := Control.new()
 		p.add_child(c)
 		var a := ArteCriatura.new()
 		a.especie_id = id
-		a.position = Vector2(60, 4)
+		a.position = Vector2(54, 4)
 		a.size = Vector2(120, 100)
 		a.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		c.add_child(a)
@@ -386,109 +371,16 @@ func _abrir_sub(cena: Control, onde := Vector2(930, 666)) -> void:
 	cena.add_child(voltar)
 
 
-# ================================================================ mochila
-
-func _montar_mochila() -> void:
-	for c in _mochila.get_children():
-		c.queue_free()
-	_mochila_titulo.text = ("Mochila %d/%d" % [Colecao.itens_na_mochila(jogador), Colecao.limite_mochila()]) if Colecao.limite_mochila() > 0 \
-		else "Mochila  (%d itens)" % Colecao.itens_na_mochila(jogador)
-	var por_cat := {}
-	var ids: Array = jogador.inventario.itens.keys()
-	ids.sort()
-	for id in ids:
-		if int(jogador.inventario.itens[id]) <= 0 or String(id).begins_with("frag_"):
-			continue
-		var cat := Colecao.categoria(id)
-		if not por_cat.has(cat):
-			por_cat[cat] = []
-		por_cat[cat].append(id)
-	for cat in ["cura", "selos", "frutas", "incensos", "cartas", "materiais"]:
-		if not por_cat.has(cat):
-			continue
-		_mochila.add_child(Tema.label(Colecao.NOME_CATEGORIA[cat] + ("  (★ = padrão)" if cat == "selos" else ""), 17, Tema.OURO, true))
-		for id in por_cat[cat]:
-			_mochila.add_child(_linha_item(id))
-	var frags := 0
-	for id in ids:
-		if String(id).begins_with("frag_"):
-			frags += int(jogador.inventario.itens[id])
-	if frags > 0:
-		_mochila.add_child(Tema.label("Fragmentos de espécie: %d (na ficha de cada Místico)" % frags, 14, Tema.TEXTO_SUAVE))
-
-
-func _linha_item(id: String) -> Control:
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 6)
-	h.add_child(Tema.icone_item(id, 40))
-	var nome := Tema.label(_nome_item(id), 15)
-	nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	nome.clip_text = true
-	h.add_child(nome)
-	h.add_child(Tema.label("×%d" % jogador.inventario.quantidade(id), 15, Tema.OURO))
-	if id in Colecao.INCENSOS:
-		var restante := Colecao.efeito_restante(jogador, id)
-		var b := Tema.botao("Usar" if restante <= 0 else "+30 min", func(): usar(id))
-		b.tooltip_text = "Acesa: %d min restantes" % ceili(restante / 60.0) if restante > 0 else ""
-		h.add_child(b)
-	if id.begins_with("selo_"):
-		var s := id.substr(5)
-		var b2 := Button.new()
-		b2.text = "★" if jogador.selo_padrao == s else "☆"  # a frase inteira espremia o nome do selo
-		b2.tooltip_text = "Este é o selo padrão" if jogador.selo_padrao == s else "Usar como selo padrão"
-		b2.custom_minimum_size = Vector2(44, 0)
-		b2.add_theme_color_override("font_disabled_color", Tema.OURO)
-		b2.disabled = jogador.selo_padrao == s
-		b2.add_theme_font_size_override("font_size", 13)
-		b2.pressed.connect(func(): jogador.selo_padrao = s; _msg.text = "Selo padrão: %s." % _nome_item(id); atualizar())
-		h.add_child(b2)
-	if Colecao.categoria(id) != "materiais":
-		var preco := Colecao.preco_venda(id)
-		var v1 := Button.new()
-		v1.text = "Vender 1"
-		v1.tooltip_text = "+%d Aço Negro" % preco
-		v1.add_theme_font_size_override("font_size", 13)
-		v1.pressed.connect(func(): vender(id, 1))
-		h.add_child(v1)
-		var vt := Button.new()
-		vt.text = "Tudo"
-		vt.tooltip_text = "Vender todos: +%d Aço Negro" % (preco * jogador.inventario.quantidade(id))
-		vt.add_theme_font_size_override("font_size", 13)
-		vt.pressed.connect(func(): vender(id, -1))
-		h.add_child(vt)
-	return h
-
-
-func _nome_item(id: String) -> String:
-	if Dados.itens.has(id):
-		return String(Dados.itens[id].nome)
-	if id.begins_with("pedra_"):
-		return "Pedra de " + Dados.nome_elemento(id.substr(6))
-	return id
-
-
-func usar(id: String) -> void:
-	var r := Colecao.usar_efeito(jogador, id)
-	_msg.text = r if r != "" else "%s acesa: %d min." % [_nome_item(id), ceili(Colecao.efeito_restante(jogador, id) / 60.0)]
-	if mundo and mundo.has_method("_atualizar_efeitos_hud"):
-		mundo._atualizar_efeitos_hud()
-	atualizar()
-
-
-func vender(id: String, qtd: int) -> void:
-	var n := jogador.inventario.quantidade(id) if qtd < 0 else mini(qtd, jogador.inventario.quantidade(id))
-	var ganho := Colecao.vender(jogador, id, qtd)
-	if ganho > 0:
-		_msg.text = "Vendeu %d× %s: +%d Aço Negro." % [n, _nome_item(id), ganho]
-	if mundo and mundo.has_method("_atualizar_hud"):
-		mundo._atualizar_hud()
-	atualizar()
-
-
-func descartar(id: String) -> void:
-	if Colecao.descartar(jogador, id, 1):
-		_msg.text = "Descartou 1× %s." % _nome_item(id)
-	atualizar()
+## A Mochila é uma tela só: a mesma da tecla B.
+func abrir_mochila() -> void:
+	if mundo and mundo.has_method("abrir_mochila"):
+		var m := mundo
+		m._fechar_modal(self)
+		m.abrir_mochila()
+		return
+	var t := TelaMochila.new()
+	t.jogador = jogador
+	_abrir_sub(t)
 
 
 # ================================================================ expedição (K7)

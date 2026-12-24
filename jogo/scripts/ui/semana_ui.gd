@@ -73,7 +73,7 @@ static func resumo() -> Dictionary:
 func atualizar() -> void:
 	if botao == null:
 		return
-	botao.visible = not Eventos.desligado and m.mapa != null and not Casa.eh_casa(m.mapa.id)
+	botao.visible = not Eventos.desligado and m.mapa != null and not Casa.eh_casa(m.mapa.id) and not m.novato()
 	if not botao.visible:
 		return
 	var r := resumo()
@@ -97,7 +97,7 @@ func posicionar(y: float) -> Vector2:
 
 func processar(dt: float) -> void:
 	_t_confere -= dt
-	if _t_confere > 0.0 or m.bloqueado or Eventos.desligado:
+	if _t_confere > 0.0 or m.bloqueado or Eventos.desligado or m.novato():
 		return
 	_t_confere = 5.0
 	atualizar()

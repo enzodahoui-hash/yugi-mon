@@ -150,8 +150,9 @@ func _initialize() -> void:
 	var ferido: Mistico = cena.jogador.time()[0]
 	ferido.hp = 5
 	var pocoes: int = cena.jogador.inventario.quantidade("pocao")
-	var bolsa: Control = cena.camada_modal.get_child(cena.camada_modal.get_child_count() - 1)
-	cena._clicar_item_mochila("pocao", bolsa)
+	var bolsa: TelaMochila = cena.camada_modal.get_child(cena.camada_modal.get_child_count() - 1)
+	bolsa.escolher("pocao")
+	bolsa.ir("curar")
 	for i in 10: await process_frame
 	await _print("mundo_mochila_cura")
 	assert(cena.jogador.usar_cura("pocao", ferido) == "", "a poção devia curar")

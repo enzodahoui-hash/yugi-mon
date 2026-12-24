@@ -412,7 +412,7 @@ func _montar_batalha() -> void:
 	vg.add_child(aviso)
 
 	caixa_troca = VBoxContainer.new()
-	caixa_troca.custom_minimum_size = Vector2(206, 0)
+	caixa_troca.custom_minimum_size = Vector2(250, 0)
 	caixa_troca.clip_contents = true
 	h.add_child(caixa_troca)
 
@@ -627,6 +627,8 @@ func _trilha(b: ProgressBar) -> ProgressBar:
 # =============================================================== batalha
 
 func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
+	if not terminou.is_connected(_limpar_bonus):
+		terminou.connect(_limpar_bonus)
 	tela.show()
 	var deck: Array = jogador.deck if jogador else Dados.config_cartas.deck_inicial_teste
 	batalha = Batalha.new(t, ini, deck)
@@ -1560,14 +1562,17 @@ func _atualizar() -> void:
 		carta_custo.text = ""
 		carta_rar.text = ""
 		carta_texto.text = "Você usou todas as cartas desta batalha."
-		carta_painel.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL_2, 14, Tema.BORDA, 2))
+		carta_painel.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL_2, 14, Tema.BORDA, 2, 8))
 	else:
 		carta_nome.text = c.nome
 		carta_custo.text = " %d " % c.custo
 		carta_rar.text = String(c.raridade).to_upper()
 		carta_texto.text = c.texto
+		var longa: bool = String(c.texto).length() > 70  # letra menor: a carta comprida saía por baixo da tela
+		carta_texto.add_theme_font_size_override("font_size", 12 if longa else 13)
+		carta_texto.add_theme_constant_override("line_spacing", -2 if longa else 3)
 		var rc: Color = RAR_COR.get(c.raridade, Tema.OURO)
-		carta_painel.add_theme_stylebox_override("panel", Tema.caixa(Color("#2b1f55"), 14, rc, 3))
+		carta_painel.add_theme_stylebox_override("panel", Tema.caixa(Color("#2b1f55"), 14, rc, 3, 8))
 		carta_rar.add_theme_color_override("font_color", rc)
 	var livre := not _tocando
 	btn_usar.disabled = not livre or not batalha.pode_usar_carta()
@@ -1606,13 +1611,21 @@ func _atualizar() -> void:
 	caixa_troca.add_child(Tema.label("ESCOLHA QUEM ENTRA" if obrig else "TROCAR", 13, Tema.OURO if obrig else Tema.TEXTO_SUAVE))
 	for i in batalha.time.size():
 		var m: Mistico = batalha.time[i]
-		var b := Tema.botao("%s%s  %s" % [m.nome_exibido(), m.marcas(), "caído" if m.caido() else "PM %d · %d/%d" % [m.pm(), m.hp, m.hp_max]], func(): _agir(func(): batalha.jogador_trocar(i)))
+		var b := Tema.botao("%s%s" % [m.nome_exibido(), m.marcas()], func(): _agir(func(): batalha.jogador_trocar(i)))
 		b.custom_minimum_size = Vector2(0, 40 if ControleToque.ativo else 30)  # no dedo precisa ser maior
 		b.add_theme_font_size_override("font_size", 14)
 		# o texto longo (nome, PM e HP) empurrava a lista para fora da janela: corta com "…" e mostra tudo na dica
 		b.clip_text = true
 		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		b.tooltip_text = b.text
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		var vida := Tema.label("em campo" if i == batalha.ativo and not m.caido() else ("caído" if m.caido() else "PM %d · %d/%d" % [m.pm(), m.hp, m.hp_max]), 12, Tema.TEXTO_SUAVE)
+		vida.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+		vida.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		vida.grow_vertical = Control.GROW_DIRECTION_BOTH
+		vida.offset_right = -10
+		vida.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(vida)
+		b.tooltip_text = "%s  ·  PM %d  ·  HP %d/%d" % [b.text, m.pm(), m.hp, m.hp_max]
 		if not m.caido() and i != batalha.ativo:  # vale a pena chamar este contra o inimigo?
 			var vt := batalha.vantagem(m, ini)
 			var bom := vt.x > 1.0 and vt.y <= 1.0
@@ -1627,6 +1640,8 @@ func _atualizar() -> void:
 			var sb: StyleBoxFlat = b.get_theme_stylebox(st).duplicate()
 			sb.content_margin_top = 4
 			sb.content_margin_bottom = 4
+			sb.content_margin_left = 24  # lugar da seta de vantagem
+			sb.content_margin_right = 16 + get_theme_default_font().get_string_size(vida.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x  # o nome para antes da vida
 			b.add_theme_stylebox_override(st, sb)
 		b.disabled = not livre or i == batalha.ativo or m.caido() or not (batalha.pode_agir() or obrig)
 		caixa_troca.add_child(b)
@@ -1634,8 +1649,11 @@ func _atualizar() -> void:
 	perigo_lbl.visible = not am.is_empty() and int(am.previsao.media) > 0
 	if perigo_lbl.visible:
 		var pa: Dictionary = am.previsao
-		perigo_lbl.text = "Cuidado: %s, cerca de %d em você%s%s" % [Dados.golpes[am.gid].nome, int(pa.media), " ▲" if pa.mult > 1.0 else (" ▼" if pa.mult < 1.0 else ""),
+		perigo_lbl.text = "Cuidado: %s tira %d%s%s" % [Dados.golpes[am.gid].nome, int(pa.media), " ▲" if pa.mult > 1.0 else (" ▼" if pa.mult < 1.0 else ""),
 			" · pode derrubar!" if pa.nocaute != "" and not batalha.guiada else ""]
+		if perigo_lbl.text.length() > 50:  # nome comprido não empurra o painel para fora da tela
+			perigo_lbl.text = perigo_lbl.text.trim_prefix("Cuidado: ")
+		perigo_lbl.add_theme_font_size_override("font_size", 14 if perigo_lbl.text.length() <= 50 else 12)
 		perigo_lbl.add_theme_color_override("font_color", Color("#ff7a6a") if pa.nocaute != "" else (Color("#ffb0a0") if pa.mult >= 1.0 else Tema.TEXTO_SUAVE))
 	aviso.text = "" if livre else "…"
 	if livre and batalha.pode_agir():
@@ -1664,7 +1682,7 @@ func _atualizar_dica_guiada(livre: bool) -> void:
 		return
 	dica_guiada.visible = livre and batalha.pode_agir()
 	if batalha.turno <= 1 and not batalha.carta_usada_no_turno and batalha.pode_usar_carta():
-		dica_guiada_lbl.text = "1. Cartas: clique em \"Usar carta\". A Fúria Arcana gasta mana e deixa seu Místico mais forte por 3 turnos."
+		dica_guiada_lbl.text = "1. Cartas: clique em \"Usar carta\". A Fúria Arcana gasta mana e deixa seu Místico mais forte por 3 turnos. Todo turno traz mana e uma carta nova."
 	else:
 		dica_guiada_lbl.text = "2. Golpes: escolha um golpe. O elemento conta: ▲ eficaz causa mais dano, ▼ fraco causa menos. Derrote o selvagem para poder selá-lo."
 
@@ -1990,7 +2008,7 @@ func _mostrar_fim() -> void:
 	var txt := ""
 	match batalha.estado:
 		Batalha.Estado.CAPTURADO:
-			txt = "%s entrou para o seu estábulo." % batalha.inimigo.nome_exibido()
+			txt = "%s %s" % [batalha.inimigo.nome_exibido(), "entrou no seu time!" if jogador and jogador.time_ids.size() < 3 else "foi para o seu estábulo."]
 			var a := ArteCriatura.new()
 			a.de_mistico(batalha.inimigo)
 			a.custom_minimum_size = Vector2(160, 140)
@@ -2016,6 +2034,11 @@ func _mostrar_fim() -> void:
 	if resumo and not batalha.jogador_fugiu:
 		v.add_child(PainelResumo.criar(resumo, batalha.time, "%d turno%s" % [batalha.turno, "" if batalha.turno == 1 else "s"], 460.0))
 	v.add_child(Tema.botao("Continuar", _sair, true))
+
+
+## O bônus dos Espíritos vale só nesta luta: sem isto ele ia junto para o duelo seguinte.
+func _limpar_bonus(b: Batalha) -> void:
+	Espiritos.limpar_bonus(b.time)
 
 
 func _sair() -> void:

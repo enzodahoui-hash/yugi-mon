@@ -159,7 +159,9 @@ func _no_mundo(rng: RandomNumberGenerator) -> void:
 	cena._entrar_mapa("reino_fogo", _grama("reino_fogo"))
 	for i in 12:
 		await process_frame
-	cena._clicar_item_mochila("isca_aromatica", _mochila())
+	var bolsa: TelaMochila = _mochila()
+	bolsa.escolher("isca_aromatica")
+	bolsa.ir("efeito")
 	for i in 4:
 		await process_frame
 	_ok(Colecao.efeito_ativo(j, "isca_aromatica"), "a isca acende pela mochila")

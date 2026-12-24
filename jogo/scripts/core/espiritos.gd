@@ -372,6 +372,12 @@ static func _tipos_de(m: Mistico) -> Array:
 	return t
 
 
+## Tira o bônus de batalha: ele é posto no começo da luta (selvagem e raid) e não pode sobrar para a próxima.
+static func limpar_bonus(time: Array) -> void:
+	for m in time:
+		m.bonus_esp = {}
+
+
 ## Bônus de batalha de uma criatura do jogador: {atk, def, hp} em fração.
 static func bonus_criatura(j: Jogador, m: Mistico) -> Dictionary:
 	var tipos := _tipos_de(m)

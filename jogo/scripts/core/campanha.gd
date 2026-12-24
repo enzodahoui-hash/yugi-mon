@@ -307,9 +307,10 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 		j.adicionar_mistico(ini, local)
 		j.diario.capturas += 1
 		j.inventario.adicionar("po_arcano", 100)
-		if j.time_ids.size() < 3:
+		var no_time := j.time_ids.size() < 3
+		if no_time:
 			j.time_ids.append(ini.uid)
-		resumo.texto.append("%s foi para o seu estábulo! (+3 fragmentos, +100 Pó Arcano)" % ini.nome)
+		resumo.texto.append("%s %s (+3 fragmentos, +100 Pó Arcano)" % [ini.nome, "entrou no seu time!" if no_time else "foi para o seu estábulo!"])
 		resumo.texto.append_array(Colecao.ao_capturar(j, ini, primeira))
 		resumo.missoes_prontas.append_array(Missoes.registrar(j, "capturar", 1, Dados.especies[ini.especie_id].elementos))
 	elif b.estado == Batalha.Estado.FUGIU:

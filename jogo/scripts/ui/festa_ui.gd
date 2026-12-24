@@ -70,7 +70,7 @@ func montar() -> void:
 func atualizar() -> void:
 	if botao == null:
 		return
-	botao.visible = Festas.ativa() != "" and m.mapa != null and not Casa.eh_casa(m.mapa.id)
+	botao.visible = Festas.ativa() != "" and m.mapa != null and not Casa.eh_casa(m.mapa.id) and not m.novato()
 	if not botao.visible:
 		return
 	var d := Festas.dias_restantes()
@@ -162,6 +162,8 @@ func ao_entrar() -> void:
 
 ## A festa acabou desde a última vez? As Fichas que sobraram viram Aço Negro.
 func conferir_fim() -> void:
+	if m.novato():  # o convite espera a primeira captura (volta em atualizar)
+		return
 	var aco := Festas.encerrar(m.jogador)
 	if aco > 0:
 		m._recompensa("aco_negro", "A festa acabou!", "Suas Fichas da Festa viraram %s de Aço Negro. Até o ano que vem!" % Rotina.milhar(aco), Color("#8fd8ff"))

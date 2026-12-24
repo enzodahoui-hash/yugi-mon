@@ -200,9 +200,10 @@ func aplicar(j: Jogador, local: String) -> Array:
 		j.adicionar_mistico(m, local)
 		j.diario.capturas += 1
 		txt.append_array(Colecao.ao_capturar(j, m, primeira))
-		if j.time_ids.size() < 3:
+		var no_time := j.time_ids.size() < 3
+		if no_time:
 			j.time_ids.append(m.uid)
-		txt.append("%s foi para o seu estábulo! (+%d fragmentos)" % [m.nome, 3 * fragmentos_x])
+		txt.append("%s %s (+%d fragmentos)" % [m.nome, "entrou no seu time!" if no_time else "foi para o seu estábulo!", 3 * fragmentos_x])
 	elif resultado == "fugiu":
 		txt.append("%s fugiu." % mistico.nome)
 	txt.append_array(aplicar_extras(j))

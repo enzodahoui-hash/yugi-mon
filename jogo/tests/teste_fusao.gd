@@ -212,6 +212,16 @@ func _tela_reliquias() -> void:
 	_checar(bool(t.fusao.res.sucesso), "a tela mostra o sucesso")
 	await _print("fusao_reliquias_sucesso")
 	t.fusao.voltar()
+	await create_timer(0.2).timeout
+	var antes := [t.fusao.btn_fundir.global_position, t.fusao.btn_tudo.global_position]
+	t.fusao._preencher()
+	await create_timer(0.2).timeout
+	_checar(antes == [t.fusao.btn_fundir.global_position, t.fusao.btn_tudo.global_position], "os botões não andam depois de Preencher")
+	var tinha := j.reliquias.size()
+	t.fusao.pedir_tudo()
+	await create_timer(0.2).timeout
+	_checar(is_instance_valid(t.fusao.pergunta) and j.reliquias.size() == tinha, "Fundir tudo pergunta antes de gastar")
+	await _print("fusao_pergunta")
 	t.fusao.fundir_tudo()
 	t.fusao._t_fase = 5.0
 	await create_timer(1.6).timeout

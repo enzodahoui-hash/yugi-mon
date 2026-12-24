@@ -31,6 +31,7 @@ func _initialize() -> void:
 					# J3: câmera de cinema da batalha comum (só o palco aproxima; painéis ficam parados)
 					cena._camera(cena._centro(cena.arte_ini), 1.12, 0.05)
 					await create_timer(0.2).timeout
+					for q in 6: await process_frame  # máquina ocupada: um quadro só pode engolir o tempo todo
 					assert(cena.palco.scale.x > 1.05 or not Config.animacoes_completas(), "câmera de cinema não aproximou")
 					await _print("anim_j3_camera_comum")
 					cena._camera_volta(0.05)

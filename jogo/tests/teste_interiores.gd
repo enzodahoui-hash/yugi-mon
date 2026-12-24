@@ -125,7 +125,7 @@ func _escola() -> void:
 	var aco := j.inventario.aco_negro
 	var txt := Escola.recompensar_prova(j, "fogo", rng)
 	_checar(Escola.tem_insignia(j, "fogo") and "fogo" in j.reinos_conquistados, "a prova dá a Insígnia do Reino")
-	_checar(j.inventario.aco_negro == aco + 150 and txt.size() >= 2, "e Aço Negro")
+	_checar(j.inventario.aco_negro == aco + 5000 and txt.size() >= 2, "e Aço Negro")
 	Escola.recompensar_prova(j, "fogo", rng)
 	_checar(j.insignias.count("fogo") == 1, "a revanche não repete a insígnia")
 	_checar(Escola.carta_do_elemento("fogo", true, rng) != "", "há carta suprema de Fogo")

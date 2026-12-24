@@ -267,8 +267,10 @@ func _montar_missoes() -> void:
 		if not feito:
 			var mid := String(ms.id)
 			var bi := Tema.botao("Ir", func(): ir_missao.emit(mid))
-			bi.position = Vector2(856 + 12 + 300, 88 + y + 46)
+			bi.position = Vector2(856 + 12 + 302, 88 + y + 48)
 			bi.custom_minimum_size = Vector2(62, 34)
+			for e in ["normal", "hover", "pressed"]:  # margem curta: com a do tema ele passava da borda do cartão
+				bi.add_theme_stylebox_override(e, Tema.caixa(Tema.PAINEL_2 if e == "normal" else Color("#3a2f72"), 10, Tema.OURO, 1, 3))
 			bi.tooltip_text = "O mago sai andando até lá"
 			add_child(bi)
 		y += 94

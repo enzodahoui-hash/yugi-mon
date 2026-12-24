@@ -627,25 +627,37 @@ func _abrir_golpes() -> void:
 			fluxo.add_child(chip)
 
 	# pergaminhos que servem para este Místico
-	var perg := HBoxContainer.new()
-	perg.add_theme_constant_override("separation", 8)
-	v.add_child(perg)
+	var perg := HFlowContainer.new()  # só os que servem: com a Mochila cheia a fila saía da tela
+	perg.add_theme_constant_override("h_separation", 8)
+	perg.add_theme_constant_override("v_separation", 4)
+	perg.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var rol_perg := ScrollContainer.new()
+	rol_perg.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	v.add_child(rol_perg)
+	rol_perg.add_child(perg)
 	perg.add_child(Tema.icone_item("pergaminho", 28))
 	perg.add_child(Tema.label("Pergaminhos:", 15, Tema.OURO))
-	var algum := false
+	var servem: Array = []
+	var outros := 0
 	for it in jogador.inventario.itens.keys():
-		if not String(it).begins_with("pergaminho_") or jogador.inventario.quantidade(it) <= 0:
+		if not Dados.itens.get(it, {}).has("golpe") or jogador.inventario.quantidade(it) <= 0:
 			continue
-		var gid := String(it).trim_prefix("pergaminho_")
-		var serve := m.aceita_golpe(gid) and not gid in m.golpes_aprendidos()
-		var b := Tema.botao("Ensinar %s" % Dados.golpes[gid].nome if serve else "%s (não serve)" % Dados.golpes[gid].nome, _ensinar.bind(it, gid))
-		b.disabled = not serve
+		var gid := String(Dados.itens[it].golpe)
+		if m.aceita_golpe(gid) and not gid in m.golpes_aprendidos():
+			servem.append([it, gid])
+		else:
+			outros += 1
+	rol_perg.custom_minimum_size = Vector2(0, 38 if servem.size() < 4 else 80)
+	servem.sort_custom(func(a, b): return int(Dados.golpes[a[1]].get("poder", 0)) > int(Dados.golpes[b[1]].get("poder", 0)))
+	for par in servem:
+		var b := Tema.botao("Ensinar %s" % Dados.golpes[par[1]].nome, _ensinar.bind(par[0], par[1]))
 		b.custom_minimum_size = Vector2(0, 34)
 		b.add_theme_font_size_override("font_size", 13)
 		perg.add_child(b)
-		algum = true
-	if not algum:
-		perg.add_child(Tema.label("nenhum. Eles vêm de baús, chefes, provas e missões.", 14, Tema.TEXTO_SUAVE))
+	if servem.is_empty():
+		perg.add_child(Tema.label(("nenhum dos seus %d serve para esta criatura." % outros) if outros > 0 else "nenhum. A biblioteca da escola de cada reino vende.", 14, Tema.TEXTO_SUAVE))
+	elif outros > 0:
+		perg.add_child(Tema.label("outros %d não servem para esta criatura" % outros, 14, Tema.TEXTO_SUAVE))
 
 
 func _titulo_secao(t: String, sub: String) -> Control:

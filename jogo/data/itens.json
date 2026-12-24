@@ -41,7 +41,7 @@
       "nome": "Pedra Elemental",
       "raridade": "rara",
       "uso": "evolucao",
-      "texto": "Sai de um elemento aleatório (ex.: Pedra de Fogo). Usada para evoluir."
+      "texto": "Sai de um elemento sorteado (ex.: Pedra de Fogo). Não é mais exigida para evoluir: dá para vender na Mochila."
     },
     "doce_universal": {
       "nome": "Doce Universal",
@@ -53,19 +53,19 @@
       "nome": "Pedra Universal",
       "raridade": "épica",
       "uso": "evolucao",
-      "texto": "Substitui qualquer pedra elemental."
+      "texto": "Não é mais exigida para evoluir: dá para vender na Mochila."
     },
     "fragmento_minerio": {
       "nome": "Fragmento de Minério",
       "raridade": "comum",
       "uso": "casa",
-      "texto": "Material para melhorar a casa e a forja."
+      "texto": "Material da Forja da casa e do caldeirão (Pó Arcano). O Ferreiro também troca por Aço Negro."
     },
     "po_arcano": {
       "nome": "Pó Arcano",
       "raridade": "comum",
       "uso": "fortalecer",
-      "texto": "Recurso para aumentar o PM dos Místicos."
+      "texto": "Fortalece os Místicos: sobe o nível e o PM na ficha de cada um."
     },
     "troca_habilidade": {
       "nome": "Pergaminho do Esquecer",
@@ -77,7 +77,7 @@
       "nome": "Envelope de Carta",
       "raridade": "rara",
       "uso": "abrir",
-      "texto": "Contém uma carta de mago aleatória."
+      "texto": "Contém uma carta de mago sorteada. Abra na Mochila."
     },
     "cristal_reaprender": {
       "nome": "Cristal de Reaprendizado",
@@ -89,31 +89,31 @@
       "nome": "Envelope Supremo",
       "raridade": "lendaria",
       "uso": "abrir",
-      "texto": "Contém um golpe supremo que você ainda não tem."
+      "texto": "Contém um golpe supremo que você ainda não tem. Abra na Mochila."
     },
     "erva_cura": {
       "nome": "Erva de Cura",
       "raridade": "comum",
       "uso": "alquimia",
-      "texto": "Ingrediente de poções."
+      "texto": "Ingrediente do caldeirão do Alquimista: Poção, Super Poção, Essência de Retorno e Isca Aromática."
     },
     "flor_visao": {
       "nome": "Flor da Visão",
       "raridade": "épica",
       "uso": "atributo",
-      "texto": "+1 de Percepção ao usar."
+      "texto": "Ingrediente do caldeirão do Alquimista: Super Poção, Jabuticaba Rúnica e Isca Aromática."
     },
     "trevo_dourado": {
       "nome": "Trevo Dourado",
       "raridade": "épica",
       "uso": "atributo",
-      "texto": "+1 de Fortuna ao usar."
+      "texto": "Ingrediente do caldeirão do Alquimista: Essência de Retorno e Jabuticaba Rúnica."
     },
     "pedra_engrenagem": {
       "nome": "Pedra de Engrenagem",
       "raridade": "rara",
       "uso": "evolucao",
-      "texto": "Pedra rúnica com engrenagens por dentro. Faz os autômatos (tipo Metal) evoluírem."
+      "texto": "Pedra rúnica com engrenagens por dentro. Não é mais exigida para evoluir: dá para vender na Mochila."
     },
     "bussola_rastreio": {
       "nome": "Bússola de Rastreio",
@@ -185,43 +185,43 @@
       "nome": "Baú de Bronze",
       "raridade": "comum",
       "uso": "tesouro",
-      "texto": "Baú do Tesouro: muito Aço Negro e 1 prêmio. Abra na Rotina do Mago [Y] ou clicando aqui."
+      "texto": "Baú do Tesouro: muito Aço Negro e 1 prêmio. Abra na Mochila ou na Rotina do Mago [Y]."
     },
     "tesouro_prata": {
       "nome": "Baú de Prata",
       "raridade": "incomum",
       "uso": "tesouro",
-      "texto": "Baú do Tesouro: muito Aço Negro e 2 prêmios. Abra na Rotina do Mago [Y] ou clicando aqui."
+      "texto": "Baú do Tesouro: muito Aço Negro e 2 prêmios. Abra na Mochila ou na Rotina do Mago [Y]."
     },
     "tesouro_ouro": {
       "nome": "Baú de Ouro",
       "raridade": "rara",
       "uso": "tesouro",
-      "texto": "Baú do Tesouro: muito Aço Negro e 2 prêmios. Abra na Rotina do Mago [Y] ou clicando aqui."
+      "texto": "Baú do Tesouro: muito Aço Negro e 2 prêmios. Abra na Mochila ou na Rotina do Mago [Y]."
     },
     "tesouro_runico": {
       "nome": "Baú Rúnico",
       "raridade": "rara",
       "uso": "tesouro",
-      "texto": "Baú do Tesouro: muito Aço Negro e 3 prêmios. Abra na Rotina do Mago [Y] ou clicando aqui."
+      "texto": "Baú do Tesouro: muito Aço Negro e 3 prêmios. Abra na Mochila ou na Rotina do Mago [Y]."
     },
     "tesouro_cristal": {
       "nome": "Baú de Cristal",
       "raridade": "épica",
       "uso": "tesouro",
-      "texto": "Baú do Tesouro: muito Aço Negro e 3 prêmios. Abra na Rotina do Mago [Y] ou clicando aqui."
+      "texto": "Baú do Tesouro: muito Aço Negro e 3 prêmios. Abra na Mochila ou na Rotina do Mago [Y]."
     },
     "tesouro_estelar": {
       "nome": "Baú Estelar",
       "raridade": "épica",
       "uso": "tesouro",
-      "texto": "Baú do Tesouro: muito Aço Negro e 4 prêmios. Abra na Rotina do Mago [Y] ou clicando aqui."
+      "texto": "Baú do Tesouro: muito Aço Negro e 4 prêmios. Abra na Mochila ou na Rotina do Mago [Y]."
     },
     "tesouro_grimorio": {
       "nome": "Baú do Grimório",
       "raridade": "lendaria",
       "uso": "tesouro",
-      "texto": "Baú do Tesouro: muito Aço Negro e 5 prêmios. Abra na Rotina do Mago [Y] ou clicando aqui."
+      "texto": "Baú do Tesouro: muito Aço Negro e 5 prêmios. Abra na Mochila ou na Rotina do Mago [Y]."
     },
     "incubadora_normal": {
       "nome": "Incubadora Simples",
@@ -252,6 +252,12 @@
       "raridade": "comum",
       "uso": "ginasio",
       "texto": "Dê a uma guardiã sua ou da sua cor numa Torre: +20 de ânimo, e o PM dela volta a subir. Sai de vitórias nos ginásios e de Totens Rúnicos."
+    },
+    "po_espiritual": {
+      "nome": "Pó Espiritual",
+      "raridade": "incomum",
+      "uso": "espiritos",
+      "texto": "Fortalece os seus Espíritos (Mago ▸ Espíritos). Vem de Baús Espirituais, Totens, duelos e raids."
     },
     "ficha_festa": {
       "nome": "Ficha da Festa",

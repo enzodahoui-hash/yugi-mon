@@ -485,6 +485,7 @@ func falar_com(nome: String) -> bool:
 		match String(p.tipo):
 			"falar":
 				await _conversa(id, p.falas)
+				Falas.apresentar(j, m.mapa.id, String(Cronica.def(id).get("reino", "")), String(p.quem))
 				await _terminou_passo(id)
 				return true
 			"entregar":
@@ -493,6 +494,7 @@ func falar_com(nome: String) -> bool:
 					return false  # sem os itens, a pessoa segue com a conversa de sempre
 				Cronica.gastar_itens(j, p)
 				await _conversa(id, p.falas)
+				Falas.apresentar(j, m.mapa.id, String(Cronica.def(id).get("reino", "")), String(p.quem))
 				await _terminou_passo(id)
 				return true
 			"enigma":
@@ -506,6 +508,7 @@ func falar_com(nome: String) -> bool:
 			Cronica.comecar(j, id)
 			var p := Cronica.passo(j, id)
 			await _conversa(id, p.falas)
+			Falas.apresentar(j, m.mapa.id, String(Cronica.def(id).get("reino", "")), String(Cronica.def(id).quem))
 			m._toast("Nova história: %s" % Cronica.def(id).nome, COR)
 			await _terminou_passo(id)
 			return true

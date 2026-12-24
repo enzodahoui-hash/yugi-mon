@@ -7,6 +7,7 @@ extends RefCounted
 signal _escolheu(i: int)
 
 var m  # Mundo (ui/mundo.gd)
+var pediu_time := false  ## no fim do duelo o jogador apertou "Trocar o time"
 
 
 func _init(mundo) -> void:
@@ -74,7 +75,7 @@ func executar(ac: Dictionary, c: Vector2i) -> void:
 		"ferreiro":
 			await _ferreiro()
 		"ver_cartas":
-			m.abrir_mochila()
+			m.abrir_deck()
 		"guilda":
 			await m.guilda_ui.visitar(String(ac.aba))
 		"creche":
@@ -192,7 +193,7 @@ func fechar_menu() -> void:
 ## Duelo estratégico contra um time de NPC. cfg: {nome, especies, n, nivel_rel, clima?, deck?, curar?, time?}.
 ## "personagem": quem aparece na apresentação (padrão: nome); "legenda", "titulo" e "grupo" são os textos dela.
 ## Devolve true na vitória. Com "curar": false (Liga), o time do jogador não é curado no fim.
-func duelo(cfg: Dictionary) -> bool:
+func duelo(cfg: Dictionary, lutou := [false]) -> bool:
 	var time_vivo: Array[Mistico] = []
 	for x in (cfg.get("time", m.jogador.time()) as Array):
 		if not (x as Mistico).caido():
@@ -202,9 +203,16 @@ func duelo(cfg: Dictionary) -> bool:
 		return false
 	var nivel := Escola.nivel_npc(m.jogador, int(cfg.get("nivel_rel", 0)), int(cfg.get("piso", 5)))
 	var runa := String(cfg.get("runa", "livre"))  # duelo com runa: teto de PM (Runas)
-	var inimigos := Escola.montar_time(cfg.get("especies", []), nivel, int(cfg.get("n", time_vivo.size())), m.rng)
-	if Runas.teto(runa) > 0:
-		inimigos = Runas.montar_time(cfg.get("especies", []), Runas.pm_alvo(time_vivo, runa, int(cfg.get("nivel_rel", 0))), int(cfg.get("n", time_vivo.size())), m.rng)
+	var rival := String(cfg.get("rival", ""))  # mago com time, estilo e deck próprios (Rivais)
+	var n := int(cfg.get("n", time_vivo.size()))
+	var alvo := Runas.pm_alvo(time_vivo, runa, int(cfg.get("nivel_rel", 0))) if Runas.teto(runa) > 0 else 0
+	var inimigos: Array[Mistico] = []
+	if not Rivais.info(rival).is_empty():
+		inimigos = Rivais.montar(m.jogador, rival, n, nivel, alvo)
+	elif alvo > 0:
+		inimigos = Runas.montar_time(cfg.get("especies", []), alvo, n, m.rng)
+	else:
+		inimigos = Escola.montar_time(cfg.get("especies", []), nivel, n, m.rng)
 	if inimigos.is_empty():
 		return false
 	var modo: Dictionary = Modos.modo("mago").duplicate(true)
@@ -222,13 +230,21 @@ func duelo(cfg: Dictionary) -> bool:
 	cena.nome_adversario = String(cfg.get("nome", "Adversário"))
 	cena.musica = String(cfg.get("musica", "batalha_mago"))
 	cena.deck_inimigo = cfg.get("deck", Modos.adversario("treinadora_vela").get("deck", []))
+	if not Rivais.info(rival).is_empty():
+		cena.deck_inimigo = Rivais.deck(rival)
 	cena.rival = rival_do_duelo(m.mapa, cfg, runa)
+	var placar := Rivais.texto_placar(m.jogador, rival) if rival != "" else ""
+	if placar != "":
+		cena.rival["legenda"] = "  ·  ".join([String(cena.rival.get("legenda", "")), placar].filter(func(x): return x != ""))
+	cena.pode_revanche = bool(cfg.get("revanche", true))
 	cena.premio = {"aco": int(cfg.get("aco", 0)), "xp": int(cfg.get("xp_misticos", 40))}
 	if String(cfg.get("fundo", "")) != "":
 		cena.fundo_caminho = String(cfg.fundo)
 	m.camada_modal.add_child(cena)
 	m.camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	var b: BatalhaEstrategica = await cena.terminou
+	lutou[0] = true  # quem chamou sabe que o duelo aconteceu mesmo
+	var pedido: String = cena.pedido
 	cena.queue_free()
 	m.camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for x in b.time:
@@ -236,6 +252,8 @@ func duelo(cfg: Dictionary) -> bool:
 	Runas.soltar(time_vivo)
 	m._curar_quem_lutou(b.time)  # fora das raids ninguém sai ferido
 	var venceu := b.estado == Batalha.Estado.VITORIA
+	if rival != "":
+		Rivais.registrar(m.jogador, rival, venceu)
 	for t in Sequencia.fim_de_batalha(m.jogador, b, "duelo", venceu):
 		m._toast(t, Tema.OURO if venceu else Tema.TEXTO_SUAVE)
 	if venceu:
@@ -249,7 +267,17 @@ func duelo(cfg: Dictionary) -> bool:
 	m.bloqueado = false
 	m._atualizar_hud()
 	m._autosalvar()
+	if pedido == "revanche":
+		return await duelo(cfg)
+	pediu_time = pedido == "time"
 	return venceu
+
+
+## Abre a tela do time se foi isso que o jogador pediu no fim do duelo (depois das falas do rival).
+func _abrir_time_pedido() -> void:
+	if pediu_time:
+		pediu_time = false
+		m.abrir_time.call_deferred()
 
 
 ## Dados da apresentação do duelo (TelaEstrategica.rival).
@@ -318,6 +346,7 @@ func _aulas(tema: String) -> void:
 		await m._dialogo(["{feliz}%s: \"Muito bem! Aula concluída.\"" % e.professor, "\n".join(txt)])
 	else:
 		await m._dialogo(["{serio}%s: \"Quase. Descanse e tente de novo: a aula não sai daqui.\"" % e.professor])
+		_abrir_time_pedido()
 
 
 func _prova(tema: String) -> void:
@@ -327,18 +356,22 @@ func _prova(tema: String) -> void:
 		await m._dialogo(["{serio}%s: \"A prova do reino é para quem terminou as 3 aulas. Você fez %d.\"" % [e.professor, Escola.aulas_feitas(j, tema)]])
 		return
 	var ja := Escola.tem_insignia(j, tema)
-	var i := await menu("Prova do reino", ("Revanche com %s (vale menos)." if ja else "Duelo de chefe com %s. Vencendo: Insígnia do Reino e a carta suprema do elemento.") % e.professor,
+	var rival := "prof_" + tema
+	var premio := PremioDuelo.prova(j, tema)
+	var nv := Escola.nivel_npc(j, int(e.prova.nivel_rel))
+	var i := await menu("Prova do reino", ("Revanche com %s: +%s de Aço Negro%s." % [e.professor, Rotina.milhar(premio), "" if premio > 100 else " (o prêmio grande volta amanhã)"] if ja else "Duelo de chefe com %s. Vencendo: Insígnia do Reino, a carta suprema do elemento e %s de Aço Negro." % [e.professor, Rotina.milhar(premio)]) + "\n" + Rivais.apresentar(j, rival, int(e.prova.n), nv),
 		[{"texto": "Duelar com %s" % e.professor}], String(e.professor))
 	if i < 0:
 		return
 	await m._dialogo(["{determinado}%s: \"Mostre tudo o que aprendeu.\"" % e.professor])
 	var pv: Dictionary = e.prova
-	var venceu := await duelo({"nome": String(e.professor), "especies": pv.especies, "n": int(pv.n), "nivel_rel": int(pv.nivel_rel), "clima": String(pv.get("clima", "")), "xp_misticos": 80, "musica": "batalha_ginasio", "legenda": "Prova do reino"})
+	var venceu := await duelo({"nome": String(e.professor), "especies": pv.especies, "n": int(pv.n), "nivel_rel": int(pv.nivel_rel), "rival": rival, "aco": premio, "clima": String(pv.get("clima", "")), "xp_misticos": 80, "musica": "batalha_ginasio", "legenda": "Prova do reino"})
 	if venceu:
 		var txt := Escola.recompensar_prova(j, tema, m.rng)
 		await m._dialogo(["{feliz}%s: \"Você é digno do Reino %s.\"" % [e.professor, Dados.nome_elemento(tema)], "\n".join(txt)])
 	else:
 		await m._dialogo(["{serio}%s: \"Ainda não. Volte mais forte.\"" % e.professor])
+		_abrir_time_pedido()
 
 
 func _duelo_aluno(tema: String, aluno: String) -> void:
@@ -346,25 +379,29 @@ func _duelo_aluno(tema: String, aluno: String) -> void:
 	var al: Dictionary = e.get("alunos", {}).get(aluno, {})
 	if al.is_empty():
 		return
-	var i := await menu(String(al.nome), "Um duelo amistoso no pátio. Cada vitória sobe você no ranking da escola.", [{"texto": "Duelar com %s" % al.nome}], String(al.nome))
+	var rival := "aluno_%s_%s" % [tema, aluno]
+	var premio := PremioDuelo.aluno(m.jogador, rival)
+	var hoje := "1ª vitória de hoje contra %s: +%s de Aço Negro (faltam %d prêmios cheios hoje)." % [al.nome, Rotina.milhar(premio), PremioDuelo.alunos_restantes(m.jogador)]
+	if not PremioDuelo.aluno_cheio(m.jogador, rival):
+		hoje = "Vitória: +%d de Aço Negro. O prêmio cheio volta amanhã." % premio
+	var nv := Escola.nivel_npc(m.jogador, int(al.nivel_rel))
+	var i := await menu(String(al.nome), hoje + "\n" + Rivais.apresentar(m.jogador, rival, int(al.n), nv), [{"texto": "Duelar com %s" % al.nome}], String(al.nome))
 	if i < 0:
 		return
-	var runa: String = await m.escolher_runa(String(al.nome), m.jogador.time())
+	var runa: String = await m.escolher_runa(String(al.nome), m.jogador.time(), premio)
 	if runa == "":
 		return
-	var venceu := await duelo({"nome": String(al.nome), "especies": al.especies, "n": int(al.n), "nivel_rel": int(al.nivel_rel), "runa": runa, "legenda": "Pátio da escola",
-		"aco": Runas.aco(runa, int(Interiores.dados().get("recompensas", {}).get("aluno", {}).get("aco_negro", 20)))})
+	var venceu := await duelo({"nome": String(al.nome), "especies": al.especies, "n": int(al.n), "nivel_rel": int(al.nivel_rel), "runa": runa, "legenda": "Pátio da escola", "rival": rival, "aco": premio})
 	if venceu:
 		Escola.registrar_duelo_aluno(m.jogador, tema)
-		var rec: Dictionary = Interiores.dados().get("recompensas", {}).get("aluno", {})
-		var aco := Runas.aco(runa, int(rec.get("aco_negro", 20)))
-		m.jogador.inventario.aco_negro += aco
-		m._toast("Vitória contra %s! +%d Aço Negro" % [al.nome, aco], Tema.BOM)
+		var aco := PremioDuelo.pagar_aluno(m.jogador, rival)
+		m._toast("Vitória contra %s! +%s de Aço Negro" % [al.nome, Rotina.milhar(aco)], Tema.BOM)
 		var med := Eventos.vitoria_aluno(m.jogador, tema, aluno, float(Runas.info(runa).mult_aco))
 		if med > 0:
 			m._recompensa("medalha_torneio", "+%d Medalhas do Torneio" % med, "Você tem %d. Troque com o Pregoeiro ou na tecla [Q]." % Eventos.medalhas(m.jogador), Color("#ffcf4a"))
 	else:
-		m._toast("%s venceu desta vez." % al.nome, Tema.TEXTO_SUAVE)
+		m._toast("%s venceu desta vez. %s" % [al.nome, Rivais.texto_placar(m.jogador, rival)], Tema.TEXTO_SUAVE)
+		_abrir_time_pedido()
 
 
 func _ranking(tema: String) -> void:
@@ -448,13 +485,15 @@ func _liga(tema: String) -> void:
 	if revanche and int(st.get("semana", -1)) == semana():
 		m._dialogo(["{sorrindo}Mestre da Liga: \"Você já venceu a Liga nesta semana. Na próxima, os magos voltam mais fortes.\""])
 		return
-	var txt := "5 duelos seguidos, sem curar entre eles. Regra da casa: o clima do reino em todos os duelos. O último é contra %s." % lg.magos[4]
+	var premio := int(Interiores.dados().liga_recompensa["revanche_aco" if revanche else "aco_negro"])
+	var bau := String(Interiores.dados().liga_recompensa["revanche_bau" if revanche else "bau"])
+	var txt := "5 duelos seguidos: quem perde um recomeça do primeiro. Regra da casa: o clima do reino em todos os duelos. O último é contra %s.\nPrêmio: %s de Aço Negro e 1 %s." % [lg.magos[4], Rotina.milhar(premio), Dados.itens[bau].nome]
 	if revanche:
 		txt = "Revanche semanal: os magos voltam %d níveis mais fortes. " % int(Interiores.dados().liga_recompensa.revanche_niveis) + txt
 	var i := await menu(String(lg.nome), txt, [{"texto": "Começar a Liga", "sub": "melhor campanha: %d de 5" % int(st.get("melhor", 0))}], "")
 	if i < 0:
 		return
-	var runa: String = await m.escolher_runa("os 5 magos da %s" % lg.nome, j.time())
+	var runa: String = await m.escolher_runa("os 5 magos da %s" % lg.nome, j.time(), premio)
 	if runa == "":
 		return
 	var extra := int(Interiores.dados().liga_recompensa.revanche_niveis) if revanche else 0
@@ -463,7 +502,7 @@ func _liga(tema: String) -> void:
 		var nome := String(lg.magos[k])
 		await m._dialogo(["{determinado}%s: \"Duelo %d de 5. Prepare-se!\"" % [nome, k + 1]])
 		var ok := await duelo({"nome": nome, "especies": lg.finais if k == 4 else lg.especies, "n": int(lg.n),
-			"nivel_rel": int(lg.niveis[k]) + extra, "clima": String(lg.clima), "deck": lg.deck, "curar": false, "xp_misticos": 30, "runa": runa, "conta_runa": k == 4,
+			"nivel_rel": int(lg.niveis[k]) + extra, "clima": String(lg.clima), "rival": "liga_%s_%d" % [tema, k], "revanche": false, "deck": lg.deck, "curar": false, "xp_misticos": 30, "runa": runa, "conta_runa": k == 4,
 			"musica": "batalha_ginasio", "legenda": "%s  ·  duelo %d de 5" % [lg.nome, k + 1], "grupo": "campeao" if k == 4 else "liga",
 			"sprite": String((lg.get("bonecos", []) as Array)[k]) if (lg.get("bonecos", []) as Array).size() > k else "",
 			"titulo": "%s da Liga" % ("Campeã" if nome.begins_with("Campeã ") else "Campeão") if k == 4 else "%dº duelo da Liga" % (k + 1)})
@@ -474,11 +513,13 @@ func _liga(tema: String) -> void:
 	st["melhor"] = maxi(int(st.get("melhor", 0)), vencidos)
 	var rec: Dictionary = Interiores.dados().liga_recompensa
 	if vencidos == 5:
-		var aco := Runas.aco(runa, int(rec.revanche_aco if revanche else rec.aco_negro))
+		var aco := premio
 		var ess := int(rec.revanche_essencia if revanche else rec.essencia)
 		j.inventario.aco_negro += aco
+		j.diario.aco_total += aco
 		j.inventario.essencia_arcana += ess
-		var linhas: Array = ["+%d Aço Negro, +%d Essência Arcana" % [aco, ess]]
+		Rotina.dar(j, bau, 1)
+		var linhas: Array = ["+%s de Aço Negro, +1 %s, +%d Essência Arcana" % [Rotina.milhar(aco), Dados.itens[bau].nome, ess]]
 		if not revanche:
 			Colecao.dar_xp_mago(j, int(rec.xp_mago))
 			linhas.append("+%d XP de mago · título: Campeão(ã) da %s" % [int(rec.xp_mago), lg.nome])
@@ -490,6 +531,7 @@ func _liga(tema: String) -> void:
 	else:
 		j.liga[tema] = st
 		await m._dialogo(["{serio}Mestre da Liga: \"Você venceu %d de 5. Seu time foi curado: tente de novo quando quiser.\"" % vencidos])
+		_abrir_time_pedido()
 	m._autosalvar()
 
 

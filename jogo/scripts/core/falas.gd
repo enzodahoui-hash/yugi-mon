@@ -227,6 +227,18 @@ static func ja_conhece(j: Jogador, id: String) -> bool:
 	return j.mundo.get("conversas", null) is Dictionary and j.mundo.conversas.has(id)
 
 
+## A pessoa já conversou com o mago pela Crônica: não se apresenta de novo na conversa comum.
+## `quem` é o do passo: "p7" (morador do reino) ou o nome de alguém com história fixa.
+static func apresentar(j: Jogador, mapa_id: String, reino: String, quem: String) -> void:
+	var id := ""
+	if not pessoa("%s:%s" % [reino, quem]).is_empty():
+		id = "%s:%s" % [reino, quem]
+	elif (conversas().get("fixos", {}) as Dictionary).has(quem.trim_prefix("n:")):
+		id = mapa_id + "/" + quem.trim_prefix("n:")
+	if id != "" and not ja_conhece(j, id):
+		_contadas(j)[id] = 1
+
+
 ## O que o morador `n` (npc ou passeio do mapa) diz agora: linhas prontas para o diálogo.
 static func conversar(j: Jogador, mapa: Mapa, n: Dictionary, chave: String, rng: RandomNumberGenerator) -> Array:
 	var nome := String(n.get("nome", "Morador"))

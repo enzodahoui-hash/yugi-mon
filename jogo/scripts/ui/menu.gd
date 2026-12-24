@@ -72,7 +72,7 @@ func _draw() -> void:
 		draw_circle(Vector2(e[0].x * tam.x, e[0].y * tam.y * 0.75), e[1], Color(1, 1, 1, brilho * 0.8))
 	# lua
 	draw_circle(Vector2(tam.x * 0.82, tam.y * 0.2), 58, Color("#f7eecf"))
-	draw_circle(Vector2(tam.x * 0.82 + 20, tam.y * 0.2 - 10), 52, Color("#1c1442", 0.55))
+	draw_circle(Vector2(tam.x * 0.82 + 20, tam.y * 0.2 - 10), 52, Color("#0b0820").lerp(Color("#2b1d5c"), 0.2))  # a mesma cor do céu nessa altura
 	# montanhas em camadas
 	_montanhas(tam.y * 0.68, 140.0, Color("#1d1540"), 0.0)
 	_montanhas(tam.y * 0.78, 100.0, Color("#150f30"), 2.0)
@@ -159,8 +159,11 @@ func _montar_inicio() -> void:
 
 	var rodape := Tema.label("versão de desenvolvimento  ·  nome provisório", 14, Tema.TEXTO_SUAVE)
 	rodape.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	rodape.position = Vector2(-360, -34)
-	rodape.size = Vector2(340, 24)
+	rodape.grow_horizontal = Control.GROW_DIRECTION_BEGIN  # texto maior que a caixa cresce para dentro da tela
+	rodape.offset_left = -360
+	rodape.offset_top = -38
+	rodape.offset_right = -20
+	rodape.offset_bottom = -14
 	rodape.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_tela_inicio.add_child(rodape)
 
@@ -246,7 +249,7 @@ func _montar_criacao() -> void:
 	var lado := VBoxContainer.new()
 	lado.position = Vector2(790, 116)
 	lado.size = Vector2(450, 570)
-	lado.add_theme_constant_override("separation", 12)
+	lado.add_theme_constant_override("separation", 10)
 	_tela_criacao.add_child(lado)
 	lado.add_child(Tema.label("Seu nome de mago", 18, Tema.TEXTO_SUAVE))
 	_nome = LineEdit.new()
@@ -320,7 +323,8 @@ func _pintar_trajes() -> void:
 		var sel: bool = k == _traje
 		var tem := Jogador.traje_tem_arte(k, _genero)
 		b.disabled = not tem
-		b.add_theme_stylebox_override("normal", Tema.caixa(Tema.PAINEL_2 if sel else Tema.PAINEL, 10, Tema.OURO if sel else Tema.BORDA, 3 if sel else 2))
+		for estado in ["normal", "hover", "pressed", "disabled"]:  # margem curta em todos: os cinco cabem nos 450 px
+			b.add_theme_stylebox_override(estado, Tema.caixa(Tema.PAINEL_2 if sel else Tema.PAINEL, 10, Tema.OURO if sel or estado == "hover" else Tema.BORDA, 3 if sel else 2, 2))
 		b.add_theme_color_override("font_color", Tema.OURO if sel else Tema.TEXTO)
 
 
@@ -451,8 +455,13 @@ func _montar_escolha() -> void:
 		nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.add_child(nome)
 		var et: Control = Tema.etiqueta_elemento(el)
-		et.position = Vector2(81 - 40, 194)
-		b.add_child(et)
+		var meio := CenterContainer.new()  # nome curto ou comprido, o selo fica no meio do cartão
+		meio.position = Vector2(0, 192)
+		meio.size = Vector2(162, 32)
+		meio.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		et.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		meio.add_child(et)
+		b.add_child(meio)
 		grade.add_child(b)
 		_cartoes[id] = b
 
