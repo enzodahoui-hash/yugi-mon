@@ -51,8 +51,11 @@ static func ocupa(mapa_id: String, c: Vector2i) -> bool:
 	return torres_do_mapa(mapa_id).any(func(t): return int(t.y) == c.y and absi(int(t.x) - c.x) <= 1)
 
 
+static var agora_falso := 0  # testes: medir o ritmo sem esperar
+
+
 static func agora() -> int:
-	return int(Time.get_unix_time_from_system())
+	return agora_falso if agora_falso > 0 else int(Time.get_unix_time_from_system())
 
 
 static func hoje(t: int) -> int:
