@@ -24,7 +24,7 @@ func _initialize() -> void:
 			_checar(ResourceLoader.exists("res://arte/itens/%s.png" % no.icone), "ícone de " + String(no.id))
 			for p in no.pais:
 				_checar(not Oficina.no(String(p)).is_empty(), "pai existe: %s" % p)
-	_checar(Oficina.ramos().size() == 6 and n == 42, "6 ramos e 42 nós")
+	_checar(Oficina.ramos().size() == 6 and n == 45, "6 ramos e 45 nós")
 	_checar(Oficina.tem(j, "picareta_comum") and Oficina.tem(j, "moveis_comuns"), "começa com a picareta comum e os móveis comuns")
 	_checar(is_equal_approx(Oficina.duracao_batida(j), 7.0), "batida da picareta comum 7,0 s")
 	# regras de compra

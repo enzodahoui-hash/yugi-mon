@@ -7,6 +7,8 @@ extends RefCounted
 signal _escolheu(i: int)
 
 var m  # Mundo (ui/mundo.gd)
+const BONUS_MAO := 0.25  ## Aço a mais em vitória sem usar o Auto
+var venceu_na_mao := false  ## o último duelo foi vencido sem o Auto
 var pediu_time := false  ## no fim do duelo o jogador apertou "Trocar o time"
 
 
@@ -201,8 +203,13 @@ func duelo(cfg: Dictionary, lutou := [false]) -> bool:
 	if time_vivo.is_empty():
 		await m._dialogo(["Seus Místicos estão exaustos. Descanse antes de duelar."])
 		return false
+	venceu_na_mao = false
 	var nivel := Escola.nivel_npc(m.jogador, int(cfg.get("nivel_rel", 0)), int(cfg.get("piso", 5)))
 	var runa := String(cfg.get("runa", "livre"))  # duelo com runa: teto de PM (Runas)
+	var barra := Runas.problemas(time_vivo, runa, bool(cfg.get("circuito", false)))
+	if not barra.is_empty():
+		await m._dialogo(["Este time não entra na %s. %s" % [Runas.info(runa).nome, " ".join(barra)]])
+		return false
 	var rival := String(cfg.get("rival", ""))  # mago com time, estilo e deck próprios (Rivais)
 	var n := int(cfg.get("n", time_vivo.size()))
 	var alvo := Runas.pm_alvo(time_vivo, runa, int(cfg.get("nivel_rel", 0))) if Runas.teto(runa) > 0 else 0
@@ -215,6 +222,7 @@ func duelo(cfg: Dictionary, lutou := [false]) -> bool:
 		inimigos = Escola.montar_time(cfg.get("especies", []), nivel, n, m.rng)
 	if inimigos.is_empty():
 		return false
+	Runas.aplicar_rival(inimigos, runa)
 	var modo: Dictionary = Modos.modo("mago").duplicate(true)
 	if String(cfg.get("clima", "")) != "":
 		modo["clima"] = String(cfg.clima)
@@ -232,6 +240,8 @@ func duelo(cfg: Dictionary, lutou := [false]) -> bool:
 	cena.deck_inimigo = cfg.get("deck", Modos.adversario("treinadora_vela").get("deck", []))
 	if not Rivais.info(rival).is_empty():
 		cena.deck_inimigo = Rivais.deck(rival)
+	cena.regra_liga = Runas.teto(runa) > 0
+	cena.nivel_rival = String(cfg.get("nivel_rival", Rivais.nivel(rival) if rival != "" else "mago"))
 	cena.rival = rival_do_duelo(m.mapa, cfg, runa)
 	var placar := Rivais.texto_placar(m.jogador, rival) if rival != "" else ""
 	if placar != "":
@@ -245,6 +255,7 @@ func duelo(cfg: Dictionary, lutou := [false]) -> bool:
 	var b: BatalhaEstrategica = await cena.terminou
 	lutou[0] = true  # quem chamou sabe que o duelo aconteceu mesmo
 	var pedido: String = cena.pedido
+	venceu_na_mao = b.estado == Batalha.Estado.VITORIA and not cena.usou_auto
 	cena.queue_free()
 	m.camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for x in b.time:
@@ -254,7 +265,11 @@ func duelo(cfg: Dictionary, lutou := [false]) -> bool:
 	var venceu := b.estado == Batalha.Estado.VITORIA
 	if rival != "":
 		Rivais.registrar(m.jogador, rival, venceu)
-	for t in Sequencia.fim_de_batalha(m.jogador, b, "duelo", venceu):
+	if venceu_na_mao and int(cfg.get("aco", 0)) > 0:
+		m.jogador.inventario.aco_negro += roundi(int(cfg.aco) * BONUS_MAO)
+		m._toast("Venceu na mão: +%s de Aço Negro" % Rotina.milhar(roundi(int(cfg.aco) * BONUS_MAO)), Tema.OURO)
+	var dificil: bool = Runas.teto(runa) > 0 or bool(cfg.get("circuito", false)) or String(cfg.get("grupo", "")) in ["liga", "campeao"]
+	for t in Sequencia.fim_de_batalha(m.jogador, b, "duelo", venceu, dificil):
 		m._toast(t, Tema.OURO if venceu else Tema.TEXTO_SUAVE)
 	if venceu:
 		var xp := roundi(int(cfg.get("xp_misticos", 40)) * Sequencia.mult_anterior(m.jogador))
@@ -340,7 +355,7 @@ func _aulas(tema: String) -> void:
 		falas.append("{explicando}%s: \"%s\"" % [e.professor, f])
 	falas.append("{determinado}%s: \"Agora mostre que entendeu: vença o desafio!\"" % e.professor)
 	await m._dialogo(falas)
-	var venceu := await duelo({"nome": "Desafio: %s" % a.titulo, "personagem": String(e.professor), "legenda": "Aula %d: %s" % [i + 1, a.titulo], "especies": a.especies, "n": int(a.n), "nivel_rel": int(a.nivel_rel), "clima": String(a.get("clima", ""))})
+	var venceu := await duelo({"nivel_rival": "aluno", "nome": "Desafio: %s" % a.titulo, "personagem": String(e.professor), "legenda": "Aula %d: %s" % [i + 1, a.titulo], "especies": a.especies, "n": int(a.n), "nivel_rel": int(a.nivel_rel), "clima": String(a.get("clima", ""))})
 	if venceu:
 		var txt := Escola.recompensar_aula(j, tema, i, m.rng)
 		await m._dialogo(["{feliz}%s: \"Muito bem! Aula concluída.\"" % e.professor, "\n".join(txt)])
@@ -374,7 +389,7 @@ func _prova(tema: String) -> void:
 		_abrir_time_pedido()
 
 
-func _duelo_aluno(tema: String, aluno: String) -> void:
+func _duelo_aluno(tema: String, aluno: String, legenda := "Pátio da escola", lutou := [false]) -> void:
 	var e := Interiores.escola(tema)
 	var al: Dictionary = e.get("alunos", {}).get(aluno, {})
 	if al.is_empty():
@@ -391,7 +406,7 @@ func _duelo_aluno(tema: String, aluno: String) -> void:
 	var runa: String = await m.escolher_runa(String(al.nome), m.jogador.time(), premio)
 	if runa == "":
 		return
-	var venceu := await duelo({"nome": String(al.nome), "especies": al.especies, "n": int(al.n), "nivel_rel": int(al.nivel_rel), "runa": runa, "legenda": "Pátio da escola", "rival": rival, "aco": premio})
+	var venceu := await duelo({"nome": String(al.nome), "especies": al.especies, "n": int(al.n), "nivel_rel": int(al.nivel_rel), "runa": runa, "legenda": legenda, "rival": rival, "aco": premio}, lutou)
 	if venceu:
 		Escola.registrar_duelo_aluno(m.jogador, tema)
 		var aco := PremioDuelo.pagar_aluno(m.jogador, rival)
@@ -746,7 +761,7 @@ func _duelo_rapido() -> void:
 	var runa: String = await m.escolher_runa("um jogador de cartas", m.jogador.time())
 	if runa == "":
 		return
-	var ok := await duelo({"legenda": "Duelo rápido", "aco": Runas.aco(runa, 25), "nome": "Jogador de cartas", "especies": todas, "n": 3, "nivel_rel": -1, "runa": runa})
+	var ok := await duelo({"nivel_rival": "aluno", "legenda": "Duelo rápido", "aco": Runas.aco(runa, 25), "nome": "Jogador de cartas", "especies": todas, "n": 3, "nivel_rel": -1, "runa": runa})
 	if ok:
 		m.jogador.inventario.aco_negro += Runas.aco(runa, 25)
 		m._toast("Vitória na mesa! +%d Aço Negro" % Runas.aco(runa, 25), Tema.BOM)
@@ -775,7 +790,7 @@ func _covil(ac: Dictionary) -> void:
 	var k := (["e0", "e1", "s0", "s1", "s2"] as Array).find(id)
 	var quem := "Elite do Eclipse" if id == "s2" else "Soldado do Eclipse"
 	await m._dialogo(["{rindo}%s: \"Um aprendiz no covil? A Comandante vai adorar isso.\"" % quem])
-	var ok := await duelo({"legenda": "Covil do Eclipse", "aco": 30, "nome": quem, "especies": cv.soldados, "n": 3, "nivel_rel": int(cv.nivel_rel[maxi(0, k)]), "xp_misticos": 50})
+	var ok := await duelo({"nivel_rival": "aluno", "legenda": "Covil do Eclipse", "aco": 30, "nome": quem, "especies": cv.soldados, "n": 3, "nivel_rel": int(cv.nivel_rel[maxi(0, k)]), "xp_misticos": 50})
 	if ok:
 		var l: Array = covil_vencidos(j).duplicate()
 		l.append(id)
@@ -791,7 +806,7 @@ func _covil_chefe() -> void:
 	var ja := bool(j.mundo.get("vesper_vencida", false))
 	await m._dialogo(["{furioso}Comandante Vesper: \"%s\"" % ("De novo você? Desta vez não saio daqui de mãos vazias." if ja else "Então você é a cria favorita de Ozne. Vamos ver se merece."),])
 	var ch: Dictionary = cv.chefe
-	var ok := await duelo({"nome": String(ch.nome), "especies": ch.especies, "n": int(ch.n), "nivel_rel": int(ch.nivel_rel), "xp_misticos": 120, "musica": "batalha_ginasio", "legenda": "Covil do Eclipse"})
+	var ok := await duelo({"nivel_rival": "mestre", "nome": String(ch.nome), "especies": ch.especies, "n": int(ch.n), "nivel_rel": int(ch.nivel_rel), "xp_misticos": 120, "musica": "batalha_ginasio", "legenda": "Covil do Eclipse"})
 	if not ok:
 		m._dialogo(["{rindo}Comandante Vesper: \"Volte quando for um mago de verdade.\""])
 		return

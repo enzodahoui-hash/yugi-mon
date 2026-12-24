@@ -41,15 +41,15 @@
    "deck": [
     "furia_arcana",
     "furia_arcana",
-    "furia_arcana",
-    "furia_arcana",
     "brasa_viva",
     "brasa_viva",
-    "brasa_viva",
+    "raiz_sedenta",
+    "raiz_sedenta",
     "reforco",
     "reforco",
     "maldicao",
     "bencao",
+    "fusao",
     "fusao"
    ]
   },
@@ -70,8 +70,6 @@
    "deck": [
     "passo_do_vento",
     "passo_do_vento",
-    "passo_do_vento",
-    "furia_arcana",
     "furia_arcana",
     "furia_arcana",
     "brasa_viva",
@@ -79,7 +77,9 @@
     "reforco",
     "reforco",
     "bencao",
-    "maldicao"
+    "bencao",
+    "maldicao",
+    "fusao"
    ]
   },
   "aluno_fogo_tobi": {
@@ -99,15 +99,15 @@
    "deck": [
     "escudo_runas",
     "escudo_runas",
-    "escudo_runas",
-    "escudo_runas",
-    "bencao",
     "bencao",
     "bencao",
     "muralha_basalto",
     "muralha_basalto",
+    "mare_serena",
+    "mare_serena",
     "brasa_viva",
     "oleo_arcano",
+    "maldicao",
     "maldicao"
    ]
   },
@@ -130,15 +130,15 @@
    "deck": [
     "brasa_viva",
     "brasa_viva",
-    "brasa_viva",
-    "brasa_viva",
-    "brasa_viva",
     "furia_arcana",
     "furia_arcana",
     "escudo_runas",
     "escudo_runas",
-    "maldicao",
+    "reforco",
+    "reforco",
     "bencao",
+    "bencao",
+    "maldicao",
     "supremo_fogo"
    ],
    "sprite": "prof_brann"
@@ -162,15 +162,15 @@
    "deck": [
     "furia_arcana",
     "furia_arcana",
-    "furia_arcana",
-    "furia_arcana",
     "brasa_viva",
     "brasa_viva",
-    "brasa_viva",
+    "raiz_sedenta",
+    "raiz_sedenta",
     "reforco",
     "reforco",
     "maldicao",
     "bencao",
+    "fusao",
     "fusao"
    ],
    "sprite": "morador_fogo_1"
@@ -194,15 +194,15 @@
    "deck": [
     "escudo_runas",
     "escudo_runas",
-    "escudo_runas",
-    "escudo_runas",
-    "bencao",
     "bencao",
     "bencao",
     "muralha_basalto",
     "muralha_basalto",
+    "mare_serena",
+    "mare_serena",
     "brasa_viva",
     "oleo_arcano",
+    "maldicao",
     "maldicao"
    ],
    "sprite": "morador_fogo_5"
@@ -226,8 +226,6 @@
    "deck": [
     "passo_do_vento",
     "passo_do_vento",
-    "passo_do_vento",
-    "furia_arcana",
     "furia_arcana",
     "furia_arcana",
     "brasa_viva",
@@ -235,7 +233,9 @@
     "reforco",
     "reforco",
     "bencao",
-    "maldicao"
+    "bencao",
+    "maldicao",
+    "fusao"
    ],
    "sprite": "morador_fogo_4"
   },
@@ -258,14 +258,14 @@
    "deck": [
     "maldicao",
     "maldicao",
-    "maldicao",
-    "maldicao",
-    "nevoa_toxica",
     "nevoa_toxica",
     "nevoa_toxica",
     "raiz_sedenta",
     "raiz_sedenta",
+    "toque_glacial",
+    "toque_glacial",
     "brasa_viva",
+    "escudo_runas",
     "escudo_runas",
     "bencao"
    ],
@@ -290,15 +290,15 @@
    "deck": [
     "brasa_viva",
     "brasa_viva",
-    "brasa_viva",
-    "brasa_viva",
-    "brasa_viva",
     "furia_arcana",
     "furia_arcana",
     "escudo_runas",
     "escudo_runas",
-    "maldicao",
+    "reforco",
+    "reforco",
     "bencao",
+    "bencao",
+    "maldicao",
     "supremo_fogo"
    ],
    "sprite": "traje_dragao_menina"
@@ -321,15 +321,15 @@
    "deck": [
     "furia_arcana",
     "furia_arcana",
-    "furia_arcana",
-    "furia_arcana",
     "mare_serena",
     "mare_serena",
-    "mare_serena",
+    "brasa_viva",
+    "brasa_viva",
     "reforco",
     "reforco",
     "maldicao",
     "bencao",
+    "fusao",
     "fusao"
    ]
   },
@@ -351,8 +351,6 @@
    "deck": [
     "passo_do_vento",
     "passo_do_vento",
-    "passo_do_vento",
-    "furia_arcana",
     "furia_arcana",
     "furia_arcana",
     "mare_serena",
@@ -360,7 +358,9 @@
     "reforco",
     "reforco",
     "bencao",
-    "maldicao"
+    "bencao",
+    "maldicao",
+    "fusao"
    ]
   },
   "aluno_agua_tobi": {
@@ -381,15 +381,15 @@
    "deck": [
     "escudo_runas",
     "escudo_runas",
-    "escudo_runas",
-    "escudo_runas",
-    "bencao",
     "bencao",
     "bencao",
     "muralha_basalto",
     "muralha_basalto",
     "mare_serena",
+    "mare_serena",
+    "reforco",
     "oleo_arcano",
+    "maldicao",
     "maldicao"
    ]
   },
@@ -414,15 +414,15 @@
    "deck": [
     "mare_serena",
     "mare_serena",
-    "mare_serena",
-    "mare_serena",
-    "mare_serena",
     "furia_arcana",
     "furia_arcana",
     "escudo_runas",
     "escudo_runas",
-    "maldicao",
+    "reforco",
+    "reforco",
     "bencao",
+    "bencao",
+    "maldicao",
     "supremo_agua"
    ],
    "sprite": "profa_mare"
@@ -448,15 +448,15 @@
    "deck": [
     "furia_arcana",
     "furia_arcana",
-    "furia_arcana",
-    "furia_arcana",
     "mare_serena",
     "mare_serena",
-    "mare_serena",
+    "brasa_viva",
+    "brasa_viva",
     "reforco",
     "reforco",
     "maldicao",
     "bencao",
+    "fusao",
     "fusao"
    ],
    "sprite": "morador_agua_2"
@@ -482,15 +482,15 @@
    "deck": [
     "escudo_runas",
     "escudo_runas",
-    "escudo_runas",
-    "escudo_runas",
-    "bencao",
     "bencao",
     "bencao",
     "muralha_basalto",
     "muralha_basalto",
     "mare_serena",
+    "mare_serena",
+    "reforco",
     "oleo_arcano",
+    "maldicao",
     "maldicao"
    ],
    "sprite": "morador_agua_5"
@@ -516,8 +516,6 @@
    "deck": [
     "passo_do_vento",
     "passo_do_vento",
-    "passo_do_vento",
-    "furia_arcana",
     "furia_arcana",
     "furia_arcana",
     "mare_serena",
@@ -525,7 +523,9 @@
     "reforco",
     "reforco",
     "bencao",
-    "maldicao"
+    "bencao",
+    "maldicao",
+    "fusao"
    ],
    "sprite": "morador_agua_3"
   },
@@ -550,14 +550,14 @@
    "deck": [
     "maldicao",
     "maldicao",
-    "maldicao",
-    "maldicao",
-    "nevoa_toxica",
     "nevoa_toxica",
     "nevoa_toxica",
     "raiz_sedenta",
     "raiz_sedenta",
+    "toque_glacial",
+    "toque_glacial",
     "mare_serena",
+    "escudo_runas",
     "escudo_runas",
     "bencao"
    ],
@@ -584,15 +584,15 @@
    "deck": [
     "mare_serena",
     "mare_serena",
-    "mare_serena",
-    "mare_serena",
-    "mare_serena",
     "furia_arcana",
     "furia_arcana",
     "escudo_runas",
     "escudo_runas",
-    "maldicao",
+    "reforco",
+    "reforco",
     "bencao",
+    "bencao",
+    "maldicao",
     "supremo_agua"
    ],
    "sprite": "traje_campeao_torneio_menino"
@@ -615,15 +615,15 @@
    "deck": [
     "furia_arcana",
     "furia_arcana",
-    "furia_arcana",
-    "furia_arcana",
     "raiz_sedenta",
     "raiz_sedenta",
-    "raiz_sedenta",
+    "brasa_viva",
+    "brasa_viva",
     "reforco",
     "reforco",
     "maldicao",
     "bencao",
+    "fusao",
     "fusao"
    ]
   },
@@ -645,8 +645,6 @@
    "deck": [
     "passo_do_vento",
     "passo_do_vento",
-    "passo_do_vento",
-    "furia_arcana",
     "furia_arcana",
     "furia_arcana",
     "raiz_sedenta",
@@ -654,7 +652,9 @@
     "reforco",
     "reforco",
     "bencao",
-    "maldicao"
+    "bencao",
+    "maldicao",
+    "fusao"
    ]
   },
   "aluno_floresta_tobi": {
@@ -675,15 +675,15 @@
    "deck": [
     "escudo_runas",
     "escudo_runas",
-    "escudo_runas",
-    "escudo_runas",
-    "bencao",
     "bencao",
     "bencao",
     "muralha_basalto",
     "muralha_basalto",
+    "mare_serena",
+    "mare_serena",
     "raiz_sedenta",
     "oleo_arcano",
+    "maldicao",
     "maldicao"
    ]
   },
@@ -706,15 +706,15 @@
    "deck": [
     "raiz_sedenta",
     "raiz_sedenta",
-    "raiz_sedenta",
-    "raiz_sedenta",
-    "raiz_sedenta",
     "furia_arcana",
     "furia_arcana",
     "escudo_runas",
     "escudo_runas",
-    "maldicao",
+    "reforco",
+    "reforco",
     "bencao",
+    "bencao",
+    "maldicao",
     "supremo_floresta"
    ],
    "sprite": "prof_silvo"
@@ -738,15 +738,15 @@
    "deck": [
     "furia_arcana",
     "furia_arcana",
-    "furia_arcana",
-    "furia_arcana",
     "raiz_sedenta",
     "raiz_sedenta",
-    "raiz_sedenta",
+    "brasa_viva",
+    "brasa_viva",
     "reforco",
     "reforco",
     "maldicao",
     "bencao",
+    "fusao",
     "fusao"
    ],
    "sprite": "morador_floresta_2"
@@ -770,15 +770,15 @@
    "deck": [
     "escudo_runas",
     "escudo_runas",
-    "escudo_runas",
-    "escudo_runas",
-    "bencao",
     "bencao",
     "bencao",
     "muralha_basalto",
     "muralha_basalto",
+    "mare_serena",
+    "mare_serena",
     "raiz_sedenta",
     "oleo_arcano",
+    "maldicao",
     "maldicao"
    ],
    "sprite": "morador_floresta_3"
@@ -802,8 +802,6 @@
    "deck": [
     "passo_do_vento",
     "passo_do_vento",
-    "passo_do_vento",
-    "furia_arcana",
     "furia_arcana",
     "furia_arcana",
     "raiz_sedenta",
@@ -811,7 +809,9 @@
     "reforco",
     "reforco",
     "bencao",
-    "maldicao"
+    "bencao",
+    "maldicao",
+    "fusao"
    ],
    "sprite": "morador_floresta_4"
   },
@@ -834,14 +834,14 @@
    "deck": [
     "maldicao",
     "maldicao",
-    "maldicao",
-    "maldicao",
-    "nevoa_toxica",
     "nevoa_toxica",
     "nevoa_toxica",
     "raiz_sedenta",
     "raiz_sedenta",
-    "raiz_sedenta",
+    "toque_glacial",
+    "toque_glacial",
+    "mare_serena",
+    "escudo_runas",
     "escudo_runas",
     "bencao"
    ],
@@ -866,15 +866,15 @@
    "deck": [
     "raiz_sedenta",
     "raiz_sedenta",
-    "raiz_sedenta",
-    "raiz_sedenta",
-    "raiz_sedenta",
     "furia_arcana",
     "furia_arcana",
     "escudo_runas",
     "escudo_runas",
-    "maldicao",
+    "reforco",
+    "reforco",
     "bencao",
+    "bencao",
+    "maldicao",
     "supremo_floresta"
    ],
    "sprite": "morador_floresta_5"
@@ -897,15 +897,15 @@
    "deck": [
     "furia_arcana",
     "furia_arcana",
-    "furia_arcana",
-    "furia_arcana",
     "toque_glacial",
     "toque_glacial",
-    "toque_glacial",
+    "brasa_viva",
+    "brasa_viva",
     "reforco",
     "reforco",
     "maldicao",
     "bencao",
+    "fusao",
     "fusao"
    ]
   },
@@ -927,8 +927,6 @@
    "deck": [
     "passo_do_vento",
     "passo_do_vento",
-    "passo_do_vento",
-    "furia_arcana",
     "furia_arcana",
     "furia_arcana",
     "toque_glacial",
@@ -936,7 +934,9 @@
     "reforco",
     "reforco",
     "bencao",
-    "maldicao"
+    "bencao",
+    "maldicao",
+    "fusao"
    ]
   },
   "aluno_neve_tobi": {
@@ -957,15 +957,15 @@
    "deck": [
     "escudo_runas",
     "escudo_runas",
-    "escudo_runas",
-    "escudo_runas",
-    "bencao",
     "bencao",
     "bencao",
     "muralha_basalto",
     "muralha_basalto",
+    "mare_serena",
+    "mare_serena",
     "toque_glacial",
     "oleo_arcano",
+    "maldicao",
     "maldicao"
    ]
   },
@@ -988,15 +988,15 @@
    "deck": [
     "toque_glacial",
     "toque_glacial",
-    "toque_glacial",
-    "toque_glacial",
-    "toque_glacial",
     "furia_arcana",
     "furia_arcana",
     "escudo_runas",
     "escudo_runas",
-    "maldicao",
+    "reforco",
+    "reforco",
     "bencao",
+    "bencao",
+    "maldicao",
     "supremo_neve"
    ],
    "sprite": "profa_hela"
@@ -1020,15 +1020,15 @@
    "deck": [
     "furia_arcana",
     "furia_arcana",
-    "furia_arcana",
-    "furia_arcana",
     "toque_glacial",
     "toque_glacial",
-    "toque_glacial",
+    "brasa_viva",
+    "brasa_viva",
     "reforco",
     "reforco",
     "maldicao",
     "bencao",
+    "fusao",
     "fusao"
    ],
    "sprite": "morador_neve_1"
@@ -1052,15 +1052,15 @@
    "deck": [
     "escudo_runas",
     "escudo_runas",
-    "escudo_runas",
-    "escudo_runas",
-    "bencao",
     "bencao",
     "bencao",
     "muralha_basalto",
     "muralha_basalto",
+    "mare_serena",
+    "mare_serena",
     "toque_glacial",
     "oleo_arcano",
+    "maldicao",
     "maldicao"
    ],
    "sprite": "morador_neve_2"
@@ -1084,8 +1084,6 @@
    "deck": [
     "passo_do_vento",
     "passo_do_vento",
-    "passo_do_vento",
-    "furia_arcana",
     "furia_arcana",
     "furia_arcana",
     "toque_glacial",
@@ -1093,7 +1091,9 @@
     "reforco",
     "reforco",
     "bencao",
-    "maldicao"
+    "bencao",
+    "maldicao",
+    "fusao"
    ],
    "sprite": "morador_neve_6"
   },
@@ -1116,14 +1116,14 @@
    "deck": [
     "maldicao",
     "maldicao",
-    "maldicao",
-    "maldicao",
-    "nevoa_toxica",
     "nevoa_toxica",
     "nevoa_toxica",
     "raiz_sedenta",
     "raiz_sedenta",
     "toque_glacial",
+    "toque_glacial",
+    "mare_serena",
+    "escudo_runas",
     "escudo_runas",
     "bencao"
    ],
@@ -1148,15 +1148,15 @@
    "deck": [
     "toque_glacial",
     "toque_glacial",
-    "toque_glacial",
-    "toque_glacial",
-    "toque_glacial",
     "furia_arcana",
     "furia_arcana",
     "escudo_runas",
     "escudo_runas",
-    "maldicao",
+    "reforco",
+    "reforco",
     "bencao",
+    "bencao",
+    "maldicao",
     "supremo_neve"
    ],
    "sprite": "morador_neve_3"
@@ -1179,15 +1179,15 @@
    "deck": [
     "furia_arcana",
     "furia_arcana",
-    "furia_arcana",
-    "furia_arcana",
     "nevoa_toxica",
     "nevoa_toxica",
-    "nevoa_toxica",
+    "brasa_viva",
+    "brasa_viva",
     "reforco",
     "reforco",
     "maldicao",
     "bencao",
+    "fusao",
     "fusao"
    ]
   },
@@ -1209,8 +1209,6 @@
    "deck": [
     "passo_do_vento",
     "passo_do_vento",
-    "passo_do_vento",
-    "furia_arcana",
     "furia_arcana",
     "furia_arcana",
     "nevoa_toxica",
@@ -1218,7 +1216,9 @@
     "reforco",
     "reforco",
     "bencao",
-    "maldicao"
+    "bencao",
+    "maldicao",
+    "fusao"
    ]
   },
   "aluno_pantano_tobi": {
@@ -1239,15 +1239,15 @@
    "deck": [
     "escudo_runas",
     "escudo_runas",
-    "escudo_runas",
-    "escudo_runas",
-    "bencao",
     "bencao",
     "bencao",
     "muralha_basalto",
     "muralha_basalto",
+    "mare_serena",
+    "mare_serena",
     "nevoa_toxica",
     "oleo_arcano",
+    "maldicao",
     "maldicao"
    ]
   },
@@ -1271,15 +1271,15 @@
    "deck": [
     "nevoa_toxica",
     "nevoa_toxica",
-    "nevoa_toxica",
-    "nevoa_toxica",
-    "nevoa_toxica",
     "furia_arcana",
     "furia_arcana",
     "escudo_runas",
     "escudo_runas",
-    "maldicao",
+    "reforco",
+    "reforco",
     "bencao",
+    "bencao",
+    "maldicao",
     "supremo_pantano"
    ],
    "sprite": "prof_lodo"
@@ -1304,15 +1304,15 @@
    "deck": [
     "furia_arcana",
     "furia_arcana",
-    "furia_arcana",
-    "furia_arcana",
     "nevoa_toxica",
     "nevoa_toxica",
-    "nevoa_toxica",
+    "brasa_viva",
+    "brasa_viva",
     "reforco",
     "reforco",
     "maldicao",
     "bencao",
+    "fusao",
     "fusao"
    ],
    "sprite": "morador_pantano_2"
@@ -1337,15 +1337,15 @@
    "deck": [
     "escudo_runas",
     "escudo_runas",
-    "escudo_runas",
-    "escudo_runas",
-    "bencao",
     "bencao",
     "bencao",
     "muralha_basalto",
     "muralha_basalto",
+    "mare_serena",
+    "mare_serena",
     "nevoa_toxica",
     "oleo_arcano",
+    "maldicao",
     "maldicao"
    ],
    "sprite": "morador_pantano_1"
@@ -1370,8 +1370,6 @@
    "deck": [
     "passo_do_vento",
     "passo_do_vento",
-    "passo_do_vento",
-    "furia_arcana",
     "furia_arcana",
     "furia_arcana",
     "nevoa_toxica",
@@ -1379,7 +1377,9 @@
     "reforco",
     "reforco",
     "bencao",
-    "maldicao"
+    "bencao",
+    "maldicao",
+    "fusao"
    ],
    "sprite": "morador_pantano_4"
   },
@@ -1403,14 +1403,14 @@
    "deck": [
     "maldicao",
     "maldicao",
-    "maldicao",
-    "maldicao",
-    "nevoa_toxica",
     "nevoa_toxica",
     "nevoa_toxica",
     "raiz_sedenta",
     "raiz_sedenta",
-    "nevoa_toxica",
+    "toque_glacial",
+    "toque_glacial",
+    "mare_serena",
+    "escudo_runas",
     "escudo_runas",
     "bencao"
    ],
@@ -1436,15 +1436,15 @@
    "deck": [
     "nevoa_toxica",
     "nevoa_toxica",
-    "nevoa_toxica",
-    "nevoa_toxica",
-    "nevoa_toxica",
     "furia_arcana",
     "furia_arcana",
     "escudo_runas",
     "escudo_runas",
-    "maldicao",
+    "reforco",
+    "reforco",
     "bencao",
+    "bencao",
+    "maldicao",
     "supremo_pantano"
    ],
    "sprite": "morador_pantano_6"
@@ -1465,15 +1465,15 @@
    "deck": [
     "furia_arcana",
     "furia_arcana",
-    "furia_arcana",
-    "furia_arcana",
     "passo_do_vento",
     "passo_do_vento",
-    "passo_do_vento",
+    "brasa_viva",
+    "brasa_viva",
     "reforco",
     "reforco",
     "maldicao",
     "bencao",
+    "fusao",
     "fusao"
    ]
   },
@@ -1493,16 +1493,16 @@
    "deck": [
     "passo_do_vento",
     "passo_do_vento",
-    "passo_do_vento",
     "furia_arcana",
     "furia_arcana",
-    "furia_arcana",
-    "passo_do_vento",
-    "passo_do_vento",
+    "raiz_sedenta",
+    "raiz_sedenta",
     "reforco",
     "reforco",
     "bencao",
-    "maldicao"
+    "bencao",
+    "maldicao",
+    "fusao"
    ]
   },
   "aluno_vento_tobi": {
@@ -1521,15 +1521,15 @@
    "deck": [
     "escudo_runas",
     "escudo_runas",
-    "escudo_runas",
-    "escudo_runas",
-    "bencao",
     "bencao",
     "bencao",
     "muralha_basalto",
     "muralha_basalto",
+    "mare_serena",
+    "mare_serena",
     "passo_do_vento",
     "oleo_arcano",
+    "maldicao",
     "maldicao"
    ]
   },
@@ -1552,15 +1552,15 @@
    "deck": [
     "passo_do_vento",
     "passo_do_vento",
-    "passo_do_vento",
-    "passo_do_vento",
-    "passo_do_vento",
     "furia_arcana",
     "furia_arcana",
     "escudo_runas",
     "escudo_runas",
-    "maldicao",
+    "reforco",
+    "reforco",
     "bencao",
+    "bencao",
+    "maldicao",
     "supremo_vento"
    ],
    "sprite": "profa_brisa"
@@ -1584,15 +1584,15 @@
    "deck": [
     "furia_arcana",
     "furia_arcana",
-    "furia_arcana",
-    "furia_arcana",
     "passo_do_vento",
     "passo_do_vento",
-    "passo_do_vento",
+    "brasa_viva",
+    "brasa_viva",
     "reforco",
     "reforco",
     "maldicao",
     "bencao",
+    "fusao",
     "fusao"
    ],
    "sprite": "morador_vento_2"
@@ -1616,15 +1616,15 @@
    "deck": [
     "escudo_runas",
     "escudo_runas",
-    "escudo_runas",
-    "escudo_runas",
-    "bencao",
     "bencao",
     "bencao",
     "muralha_basalto",
     "muralha_basalto",
+    "mare_serena",
+    "mare_serena",
     "passo_do_vento",
     "oleo_arcano",
+    "maldicao",
     "maldicao"
    ],
    "sprite": "morador_vento_4"
@@ -1648,16 +1648,16 @@
    "deck": [
     "passo_do_vento",
     "passo_do_vento",
-    "passo_do_vento",
     "furia_arcana",
     "furia_arcana",
-    "furia_arcana",
-    "passo_do_vento",
-    "passo_do_vento",
+    "raiz_sedenta",
+    "raiz_sedenta",
     "reforco",
     "reforco",
     "bencao",
-    "maldicao"
+    "bencao",
+    "maldicao",
+    "fusao"
    ],
    "sprite": "morador_vento_5"
   },
@@ -1680,14 +1680,14 @@
    "deck": [
     "maldicao",
     "maldicao",
-    "maldicao",
-    "maldicao",
-    "nevoa_toxica",
     "nevoa_toxica",
     "nevoa_toxica",
     "raiz_sedenta",
     "raiz_sedenta",
+    "toque_glacial",
+    "toque_glacial",
     "passo_do_vento",
+    "escudo_runas",
     "escudo_runas",
     "bencao"
    ],
@@ -1712,15 +1712,15 @@
    "deck": [
     "passo_do_vento",
     "passo_do_vento",
-    "passo_do_vento",
-    "passo_do_vento",
-    "passo_do_vento",
     "furia_arcana",
     "furia_arcana",
     "escudo_runas",
     "escudo_runas",
-    "maldicao",
+    "reforco",
+    "reforco",
     "bencao",
+    "bencao",
+    "maldicao",
     "supremo_vento"
    ],
    "sprite": "morador_vento_3"
@@ -1743,15 +1743,15 @@
    "deck": [
     "furia_arcana",
     "furia_arcana",
-    "furia_arcana",
-    "furia_arcana",
     "muralha_basalto",
     "muralha_basalto",
-    "muralha_basalto",
+    "brasa_viva",
+    "brasa_viva",
     "reforco",
     "reforco",
     "maldicao",
     "bencao",
+    "fusao",
     "fusao"
    ]
   },
@@ -1773,8 +1773,6 @@
    "deck": [
     "passo_do_vento",
     "passo_do_vento",
-    "passo_do_vento",
-    "furia_arcana",
     "furia_arcana",
     "furia_arcana",
     "muralha_basalto",
@@ -1782,7 +1780,9 @@
     "reforco",
     "reforco",
     "bencao",
-    "maldicao"
+    "bencao",
+    "maldicao",
+    "fusao"
    ]
   },
   "aluno_pedra_tobi": {
@@ -1803,15 +1803,15 @@
    "deck": [
     "escudo_runas",
     "escudo_runas",
-    "escudo_runas",
-    "escudo_runas",
-    "bencao",
     "bencao",
     "bencao",
     "muralha_basalto",
     "muralha_basalto",
-    "muralha_basalto",
+    "mare_serena",
+    "mare_serena",
+    "reforco",
     "oleo_arcano",
+    "maldicao",
     "maldicao"
    ]
   },
@@ -1837,15 +1837,15 @@
    "deck": [
     "muralha_basalto",
     "muralha_basalto",
-    "muralha_basalto",
-    "muralha_basalto",
-    "muralha_basalto",
     "furia_arcana",
     "furia_arcana",
     "escudo_runas",
     "escudo_runas",
-    "maldicao",
+    "reforco",
+    "reforco",
     "bencao",
+    "bencao",
+    "maldicao",
     "supremo_pedra"
    ],
    "sprite": "prof_dorn"
@@ -1872,15 +1872,15 @@
    "deck": [
     "furia_arcana",
     "furia_arcana",
-    "furia_arcana",
-    "furia_arcana",
     "muralha_basalto",
     "muralha_basalto",
-    "muralha_basalto",
+    "brasa_viva",
+    "brasa_viva",
     "reforco",
     "reforco",
     "maldicao",
     "bencao",
+    "fusao",
     "fusao"
    ],
    "sprite": "morador_pedra_2"
@@ -1907,15 +1907,15 @@
    "deck": [
     "escudo_runas",
     "escudo_runas",
-    "escudo_runas",
-    "escudo_runas",
-    "bencao",
     "bencao",
     "bencao",
     "muralha_basalto",
     "muralha_basalto",
-    "muralha_basalto",
+    "mare_serena",
+    "mare_serena",
+    "reforco",
     "oleo_arcano",
+    "maldicao",
     "maldicao"
    ],
    "sprite": "morador_pedra_5"
@@ -1942,8 +1942,6 @@
    "deck": [
     "passo_do_vento",
     "passo_do_vento",
-    "passo_do_vento",
-    "furia_arcana",
     "furia_arcana",
     "furia_arcana",
     "muralha_basalto",
@@ -1951,7 +1949,9 @@
     "reforco",
     "reforco",
     "bencao",
-    "maldicao"
+    "bencao",
+    "maldicao",
+    "fusao"
    ],
    "sprite": "morador_pedra_6"
   },
@@ -1977,14 +1977,14 @@
    "deck": [
     "maldicao",
     "maldicao",
-    "maldicao",
-    "maldicao",
-    "nevoa_toxica",
     "nevoa_toxica",
     "nevoa_toxica",
     "raiz_sedenta",
     "raiz_sedenta",
+    "toque_glacial",
+    "toque_glacial",
     "muralha_basalto",
+    "escudo_runas",
     "escudo_runas",
     "bencao"
    ],
@@ -2012,15 +2012,15 @@
    "deck": [
     "muralha_basalto",
     "muralha_basalto",
-    "muralha_basalto",
-    "muralha_basalto",
-    "muralha_basalto",
     "furia_arcana",
     "furia_arcana",
     "escudo_runas",
     "escudo_runas",
-    "maldicao",
+    "reforco",
+    "reforco",
     "bencao",
+    "bencao",
+    "maldicao",
     "supremo_pedra"
    ],
    "sprite": "traje_aco_negro_menina"

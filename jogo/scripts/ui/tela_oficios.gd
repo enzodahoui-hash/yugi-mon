@@ -222,8 +222,6 @@ func _fechada() -> void:
 	_txt(String(Oficios.info(aba_atual).nome), 28, COR[aba_atual].lightened(0.3), Vector2(0, 164), p, 600, true)
 	_txt(String(no.efeito), 17, Tema.TEXTO, Vector2(50, 206), p, 500, false, true, 2)
 	var preco := "%s Aço Negro" % Rotina.milhar(Oficina.preco_aco(String(no.id)))
-	if int(no.essencia) > 0:
-		preco += "  +  %d Essência Mística" % int(no.essencia)
 	_txt(preco, 18, Color("#9fe3ff"), Vector2(0, 268), p, 600, true)
 	var m := Oficina.motivo(jogador, String(no.id))
 	_txt(m if m != "" else "Você já pode comprar!", 15, Tema.TEXTO_SUAVE if m != "" else Tema.BOM, Vector2(0, 298), p, 600)

@@ -26,10 +26,11 @@ var _pag_prox: Button
 var _rolagem: ScrollContainer
 var _grade: GridContainer
 var _contagem: Label
+var _btn_descarte: Button
 var _msg: Label
 var _sub: Control = null  # tela por cima (criatura ou expedição)
 
-const ORDENS := [["poder", "Poder"], ["nivel", "Nível"], ["recente", "Recente"], ["nome", "Nome"], ["numero", "Nº do bestiário"]]
+const ORDENS := [["poder", "Poder"], ["iv", "IV"], ["nivel", "Nível"], ["recente", "Recente"], ["nome", "Nome"], ["numero", "Nº do bestiário"]]
 const RARIDADES := [["", "Todas"], ["comum", "Comum"], ["incomum", "Incomum"], ["rara", "Rara"], ["epica", "Épica"], ["lendaria", "Lendária"]]
 const ELEMENTOS := ["fogo", "agua", "floresta", "pedra", "vento", "neve", "pantano", "metal"]
 
@@ -52,7 +53,7 @@ func _ready() -> void:
 
 	# abas
 	var abas := HBoxContainer.new()
-	abas.position = Vector2(560, 14)
+	abas.position = Vector2(560, 6)
 	abas.add_theme_constant_override("separation", 6)
 	add_child(abas)
 	for a in [["misticos", "Meus Místicos"], ["especies", "Espécies"]]:
@@ -90,11 +91,17 @@ func _ready() -> void:
 		orr.add_item(r[1])
 	orr.item_selected.connect(func(i): raridade = RARIDADES[i][0]; atualizar())
 	linha1.add_child(orr)
+	_btn_descarte = Tema.botao("Descartar repetidas", abrir_descarte, true)
+	_btn_descarte.icon = load("res://arte/itens/mochila_reforcada.png")
+	_btn_descarte.add_theme_constant_override("icon_max_width", 24)
+	_btn_descarte.position = Vector2(1000, 104)
+	_btn_descarte.custom_minimum_size = Vector2(256, 42)
+	add_child(_btn_descarte)
 
 	# filtros: 7 elementos + favoritos, cintilantes, lendárias
 	var linha2 := HFlowContainer.new()
 	linha2.position = Vector2(24, 106)
-	linha2.size = Vector2(1230, 44)
+	linha2.size = Vector2(970, 44)
 	linha2.add_theme_constant_override("h_separation", 5)
 	add_child(linha2)
 	for el in ELEMENTOS:
@@ -199,6 +206,8 @@ func filtrados() -> Array:
 	match ordem:
 		"poder":
 			r.sort_custom(func(a, b): return a.pm() > b.pm())
+		"iv":
+			r.sort_custom(func(a, b): return a.iv_porcento() > b.iv_porcento() if a.iv_porcento() != b.iv_porcento() else a.pm() > b.pm())
 		"nivel":
 			r.sort_custom(func(a, b): return a.nivel > b.nivel if a.nivel != b.nivel else a.pm() > b.pm())
 		"recente":
@@ -215,7 +224,10 @@ func atualizar() -> void:
 		c.queue_free()
 	var tem := especies_que_tem()
 	var total_especies := Dados.total_bestiario(tem)
-	_contagem.text = "Místicos %d   ·   Espécies %d/%d" % [jogador.estabulo.size(), tem.size(), total_especies]
+	_contagem.text = "Bolsa %d/%d   ·   Espécies %d/%d" % [jogador.estabulo.size(), Bolsa.limite(jogador), tem.size(), total_especies]
+	_contagem.add_theme_color_override("font_color", Tema.RUIM if Bolsa.cheia(jogador) else Tema.TEXTO_SUAVE)
+	var n_fracas := Bolsa.fracas(jogador, 70).size()
+	_btn_descarte.text = "Descartar repetidas" + (" (%d)" % n_fracas if n_fracas > 0 else "")
 	var filtro := str([aba, busca, ordem, elemento, raridade, so_favoritos, so_cintilantes, so_lendarias])
 	if filtro != _filtro_antes:  # filtro novo começa da primeira página
 		pagina = 0
@@ -273,13 +285,24 @@ func _carta(m: Mistico) -> Control:
 	var nv := Tema.label("Nv %d" % m.nivel, 14, Tema.TEXTO_SUAVE)
 	nv.position = Vector2(182, 8)
 	b.add_child(nv)
+	var pct_iv := m.iv_porcento()
+	var iv := Tema.label("IV %d%%" % pct_iv, 15, TelaDescarte.cor_iv(pct_iv), true)
+	iv.position = Vector2(150, 28)
+	iv.size = Vector2(78, 20)
+	iv.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	b.add_child(iv)
+	var tri := Tema.label("%d/%d/%d" % [int(m.iv.atk), int(m.iv.def), int(m.iv.hp)], 11, Tema.TEXTO_SUAVE)
+	tri.position = Vector2(150, 48)
+	tri.size = Vector2(78, 16)
+	tri.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	b.add_child(tri)
 	if m.favorito:
 		var f := Tema.label("★", 20, Tema.OURO, true)
 		f.position = Vector2(208, 148)
 		b.add_child(f)
 	if m.cintilante:
 		var ci := Tema.label("✦ Cintilante", 12, Tema.OURO, true)
-		ci.position = Vector2(140, 30)
+		ci.position = Vector2(12, 128)
 		b.add_child(ci)
 	var nome := Tema.label(m.nome_exibido(), 16, Tema.TEXTO, true)
 	nome.position = Vector2(12, 146)
@@ -369,6 +392,20 @@ func _abrir_sub(cena: Control, onde := Vector2(930, 666)) -> void:
 		atualizar())
 	voltar.position = onde
 	cena.add_child(voltar)
+
+
+## Descarte rápido das repetidas e tamanho da Bolsa de Criaturas.
+func abrir_descarte() -> void:
+	if _sub:
+		_sub.queue_free()
+	var t := TelaDescarte.new()
+	t.jogador = jogador
+	t.fechar.connect(func():
+		t.queue_free()
+		_sub = null
+		atualizar())
+	_sub = t
+	add_child(t)
 
 
 ## A Mochila é uma tela só: a mesma da tecla B.

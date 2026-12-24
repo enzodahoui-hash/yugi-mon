@@ -425,12 +425,59 @@ static func colocar(j: Jogador, id: String, m: Mistico, t := -1) -> String:
 	return ""
 
 
-## Chama a criatura de volta. A torre fica com quem sobrou (ou vazia).
-static func recolher(j: Jogador, id: String) -> void:
+## Lumes de quem é chamada antes das 5 horas: por hora cheia de guarda, a partir de 1 hora. A primeira do dia rende como a
+## recompensa do dia; as outras, como o extra por torre. Depois que a recompensa saiu, não há mais o que pagar hoje.
+static func lumes_ao_voltar(j: Jogador, g: Dictionary, t := -1) -> int:
+	if t < 0:
+		t = agora()
+	var c: Dictionary = cfg().lumes
+	var h := mini(int(c.horas), int((t - int(g.desde)) / HORA))
+	if int(g.pago) >= 0 or h < int(c.hora_min):
+		return 0
+	var e := estado(j)
+	var primeira := int(e.premio_dia) != hoje(t) and int(e.get("volta_dia", -1)) != hoje(t)
+	return h * int(c.por_hora if primeira else c.por_hora_extra)
+
+
+## O que acontece se chamar a guardiã agora, para a pergunta da tela.
+static func texto_chamar(j: Jogador, id: String) -> String:
 	var tr := torre(j, id)
-	tr.guardas.erase(minha_guarda(tr))
+	var g := minha_guarda(tr)
+	if g.is_empty():
+		return ""
+	var n := lumes_ao_voltar(j, g)
+	var txt := "Você recebe %d Lumes pelas horas de guarda." % n
+	if int(g.pago) >= 0:
+		txt = "A recompensa dela já foi paga."
+	elif n == 0:
+		txt = "Com menos de %d hora de guarda ela volta sem Lumes." % int(cfg().lumes.hora_min)
+	return txt + ("\nEla está sozinha: a Torre %s fica vaga." % info(id).nome if tr.guardas.size() == 1 else "\nA torre continua com as outras guardiãs.")
+
+
+## Chama a criatura de volta e paga as horas. A torre fica com quem sobrou (ou vaga). Devolve o texto do pagamento.
+static func recolher(j: Jogador, id: String, t := -1) -> String:
+	if t < 0:
+		t = agora()
+	var tr := torre(j, id)
+	var g := minha_guarda(tr)
+	if g.is_empty():
+		return ""
+	var n := lumes_ao_voltar(j, g, t)
+	tr.guardas.erase(g)
 	if tr.guardas.is_empty():
 		tr.ordem = ""
+	if n <= 0:
+		return ""
+	estado(j)["volta_dia"] = hoje(t)
+	return texto_lumes(ganhar_lumes(j, n, t))
+
+
+## A torre em que esta criatura está defendendo ("" = nenhuma).
+static func torre_de(j: Jogador, uid: String) -> String:
+	for par in minhas(j):
+		if String(par[1].uid) == uid:
+			return String(par[0])
+	return ""
 
 
 ## Dá um doce ou fruta à guardiã. Devolve {ok, texto}.

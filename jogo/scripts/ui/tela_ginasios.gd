@@ -9,6 +9,7 @@ signal montarias
 var jogador: Jogador
 var mapa: Mapa
 var pos := Vector2i.ZERO
+var janela: JanelaSim  # testes
 var botoes := {}  # testes
 var _msg := ""
 var _ruim := false
@@ -92,9 +93,10 @@ func _minhas() -> void:
 		b.disabled = tem <= 0
 		botoes["doce_" + id] = b
 		botoes["chamar_" + id] = PecasGinasio.botao(p, "Chamar", Rect2(602, 20, 88, 44), func():
-			Ginasios.recolher(jogador, id)
-			mudou.emit()
-			_avisar("%s voltou para casa." % m.nome_exibido(), false), false, 14)
+			janela = JanelaSim.pedir(self, "Chamar %s de volta?" % m.nome_exibido(), Ginasios.texto_chamar(jogador, id), "Chamar", func():
+				var pago := Ginasios.recolher(jogador, id)
+				mudou.emit()
+				_avisar("%s voltou para casa. %s" % [m.nome_exibido(), pago], false)), false, 14)
 	PecasGinasio.texto(self, "5 horas de guarda: recompensa do dia, %d Lumes e doces. As horas contam com o jogo fechado." % int(Ginasios.cfg().lumes.diaria), 15, Tema.TEXTO_SUAVE, Rect2(30, 598, 700, 24))
 	PecasGinasio.texto(self, "O ânimo cai %d por hora e o PM cai junto. Doces e frutas devolvem." % int(Ginasios.cfg().animo.por_hora), 15, Tema.TEXTO_SUAVE, Rect2(30, 622, 700, 24))
 

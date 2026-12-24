@@ -72,7 +72,7 @@
   "doces_aliado_dia": 5,
   "limite_dia": 60,
   "aco_por_lume": 5,
-  "itens_diaria": [
+  "hora_min": 1, "por_hora": 8, "por_hora_extra": 2, "itens_diaria": [
    ["doce_animo", 2],
    ["po_arcano", 400]
   ]

@@ -111,6 +111,7 @@ var guilda_ui: GuildaUI  # Procurados, serviços e posto da Guilda
 var montarias_ui: MontariasUI
 var btn_montar: Button
 var ginasios_ui: GinasiosUI  # Torres (ginásios de rua) e raids em cima delas
+var rua_ui: RuaUI  # a Vela na porta da Arena e o Darian com um duelo por dia
 var falas_ui: FalasUI  # balões dos moradores por perto
 var _conhecidos_salvos := -1
 var casa_ui: CasaUI  # Fase M: casa do jogador (decorar, armazém, loja de móveis, companheiro)
@@ -139,6 +140,7 @@ func _ready() -> void:
 	cronica_ui = CronicaUI.new(self)
 	guilda_ui = GuildaUI.new(self)
 	ginasios_ui = GinasiosUI.new(self)
+	rua_ui = RuaUI.new(self)
 	montarias_ui = MontariasUI.new(self)
 	falas_ui = FalasUI.new(self)
 	rng.randomize()
@@ -216,6 +218,7 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 	festa_ui.ao_entrar()  # antes do chão e dos objetos: a neve entra na arte deles
 	semana_ui.ao_entrar()  # depois da festa, que limpa os extras do mapa
 	ginasios_ui.ao_entrar()
+	rua_ui.ao_entrar()
 	Companheiro.ao_visitar_reino(jogador, mapa.id)
 	jogador.mundo.mapa = mapa.id
 	Rastreio.registrar_visita(jogador, mapa.id, int(Time.get_unix_time_from_system()))
@@ -2242,6 +2245,8 @@ func _texto_dica(f: Vector2i) -> String:
 			return cronica_ui.dica(ex)
 		if ginasios_ui.eh(ex):
 			return ginasios_ui.dica(ex)
+		if rua_ui.eh(ex):
+			return rua_ui.dica(ex)
 		return semana_ui.dica(ex) if semana_ui.eh(ex) else festa_ui.dica(ex)
 	var t := mapa.tile(f) if mapa.dentro(f) else ""
 	if not mapa.exterior:
@@ -2342,6 +2347,8 @@ func interagir(c: Vector2i) -> void:
 			cronica_ui.interagir(c)
 		elif ginasios_ui.eh(String(mapa.extras[c])):
 			ginasios_ui.interagir(String(mapa.extras[c]))
+		elif rua_ui.eh(String(mapa.extras[c])):
+			rua_ui.interagir(String(mapa.extras[c]))
 		elif semana_ui.eh(String(mapa.extras[c])):
 			semana_ui.interagir(c)
 		else:
@@ -3016,6 +3023,9 @@ func _desafio_arena() -> void:
 		else:
 			inimigos.append(Aprendizes.extra_do_adversario(inimigos, especies, rng))  # 4 contra 4
 	Runas.aplicar(time_vivo, runa)
+	Runas.aplicar_rival(inimigos, runa)
+	cena.regra_liga = Runas.teto(runa) > 0
+	cena.nivel_rival = "mago"
 	cena.modo = modo
 	cena.nome_adversario = String(adv.get("nome", "Adversário"))
 	cena.deck_inimigo = adv.get("deck", [])
@@ -3026,17 +3036,21 @@ func _desafio_arena() -> void:
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	var b: BatalhaEstrategica = await cena.terminou
 	var pedido: String = cena.pedido
+	var usou_auto: bool = cena.usou_auto
 	cena.queue_free()
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for m in b.time:
 		m.buffs.clear()
 	Runas.soltar(time_vivo)
 	_curar_quem_lutou(b.time)
-	for t in Sequencia.fim_de_batalha(jogador, b, "duelo", b.estado == Batalha.Estado.VITORIA):
+	var na_mao: bool = b.estado == Batalha.Estado.VITORIA and not usou_auto
+	for t in Sequencia.fim_de_batalha(jogador, b, "duelo", b.estado == Batalha.Estado.VITORIA, Runas.teto(runa) > 0):
 		_toast(t, Tema.OURO if b.estado == Batalha.Estado.VITORIA else Tema.TEXTO_SUAVE)
 	if b.estado == Batalha.Estado.VITORIA:
 		var rec: Dictionary = modo.get("recompensas", {})
 		var aco_v := Runas.aco(runa, int(rec.get("aco_negro", 0)))
+		if na_mao:
+			aco_v = roundi(aco_v * (1.0 + AcoesInterior.BONUS_MAO))
 		jogador.inventario.aco_negro += aco_v
 		Runas.vencer(jogador, runa)
 		for m in time_vivo:
@@ -3044,7 +3058,7 @@ func _desafio_arena() -> void:
 		Colecao.dar_xp_mago(jogador, int(rec.get("xp_mago", 0)))
 		if original:
 			Colecao.dar_xp_mistico(jogador, original, int(rec.get("xp_misticos", 0)))
-		_toast("Vitória na Arena! +%d Aço Negro" % aco_v, Tema.BOM)
+		_toast("Vitória na Arena%s! +%d Aço Negro" % [" (na mão, +25%)" if na_mao else "", aco_v], Tema.BOM)
 	else:
 		_toast("A Treinadora Vela venceu desta vez. Seus Místicos foram curados.", Tema.TEXTO_SUAVE)
 		if pedido == "revanche":
@@ -4264,7 +4278,7 @@ func abrir_deck(msg := "", foco := "") -> void:
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	topo.add_child(t)
 	topo.add_child(Tema.label("%s: até %d cartas  ·  mínimo %d" % [jogador.classe().get("nome", ""), jogador.deck_max(), Jogador.DECK_MIN], 16, Tema.TEXTO_SUAVE))
-	var aviso := Tema.label(msg if msg != "" else "Clique numa carta do deck para tirar; clique numa da coleção para pôr.", 15,
+	var aviso := Tema.label(msg if msg != "" else "Clique numa carta do deck para tirar e numa da coleção para pôr. A estrela marca as 12 que vão às ligas de 1.000 e 2.000.", 15,
 		Tema.RUIM if msg != "" else Tema.TEXTO_SUAVE)
 	v.add_child(aviso)
 	var refazer := func(m: String, id: String):
@@ -4276,8 +4290,11 @@ func abrir_deck(msg := "", foco := "") -> void:
 	for c in jogador.deck:
 		if not c in ids_deck:
 			ids_deck.append(c)
+	var na_liga := jogador.deck_liga()
 	v.add_child(_fileira_cartas(ids_deck, func(id): return jogador.deck.count(id), func(id):
-		refazer.call(jogador.tirar_do_deck(id), id), mostrar))
+		refazer.call(jogador.tirar_do_deck(id), id), mostrar, na_liga, func(id):
+			jogador.marcar_liga(id)
+			refazer.call("", id)))
 	# coleção (cópias fora do deck)
 	var livres: Array = []
 	var todas: Array = jogador.inventario.cartas.keys()
@@ -4297,7 +4314,7 @@ func abrir_deck(msg := "", foco := "") -> void:
 
 
 ## Fileira rolável de cartas clicáveis: a quantidade em cima da carta e o nome inteiro embaixo.
-func _fileira_cartas(ids: Array, qtd: Callable, ao_clicar: Callable, ao_olhar: Callable) -> Control:
+func _fileira_cartas(ids: Array, qtd: Callable, ao_clicar: Callable, ao_olhar: Callable, na_liga: Array = [], ao_marcar := Callable()) -> Control:
 	var rol := ScrollContainer.new()
 	rol.custom_minimum_size = Vector2(0, 214)
 	rol.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -4328,6 +4345,18 @@ func _fileira_cartas(ids: Array, qtd: Callable, ao_clicar: Callable, ao_olhar: C
 			l.position = Vector2(12, 126)
 			l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			b.add_child(l)
+		if ao_marcar.is_valid():
+			var e := Button.new()
+			e.name = "Liga"
+			e.text = "★" if id in na_liga else "☆"
+			e.tooltip_text = "Vai para as ligas de 1.000 e 2.000" if id in na_liga else "Marcar para as ligas de 1.000 e 2.000"
+			e.position = Vector2(66, 4)
+			e.size = Vector2(40, 40)
+			e.add_theme_font_size_override("font_size", 20)
+			e.add_theme_color_override("font_color", Tema.OURO if id in na_liga else Tema.TEXTO)
+			e.add_theme_stylebox_override("normal", Tema.caixa(Color(0.05, 0.03, 0.12, 0.85), 20, Tema.OURO, 1, 0))
+			e.pressed.connect(func(): ao_marcar.call(id))
+			b.add_child(e)
 		var nome := Tema.label(String(cd.nome), 13)
 		nome.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		nome.custom_minimum_size = Vector2(110, 34)
@@ -4771,6 +4800,7 @@ func _desenhar_mundo() -> void:
 	lista.append_array(semana_ui.lista())
 	lista.append_array(cronica_ui.lista())
 	lista.append_array(ginasios_ui.lista())
+	lista.append_array(rua_ui.lista())
 	for k in mapa.npcs:
 		var p: PackedStringArray = String(k).split(",")
 		var cel := Vector2i(int(p[0]), int(p[1]))
@@ -4807,6 +4837,8 @@ func _desenhar_mundo() -> void:
 				cronica_ui.desenhar(c, o)
 			"torre":
 				ginasios_ui.desenhar(c, o)
+			"rua":
+				rua_ui.desenhar(c, o)
 			"seguidor":
 				casa_ui.desenhar_seguidor(c, companheiro, _comp_vis, _comp_olha, pos_vis.distance_to(Vector2(pos)) > 0.02)
 			"comp_casa":
@@ -5917,6 +5949,8 @@ func _mostrar_resumo_vigilia(v: Vigilia) -> void:
 		vb.add_child(li)
 	else:
 		vb.add_child(Tema.label("Encontros: %d   ·   Capturados: %d   ·   Escaparam: %d   ·   Selos gastos: %d" % [v.encontros, v.capturas.size(), v.fugiram, v.selos_gastos], 20, Tema.BOM))
+	if v.trocadas > 0:
+		vb.add_child(Tema.label("Bolsa de Criaturas cheia: %d repetida%s mais fraca%s viraram fragmentos." % [v.trocadas, "s" if v.trocadas != 1 else "", "s" if v.trocadas != 1 else ""], 16, Tema.OURO))
 	for a in _avisos_vigilia.slice(0, 6):
 		vb.add_child(Tema.label("• " + String(a), 14, Tema.OURO))
 	if not v.capturas.is_empty():

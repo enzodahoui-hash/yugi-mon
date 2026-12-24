@@ -103,6 +103,13 @@ static func _no_alvo(linha: String, alvo: int, rng: RandomNumberGenerator) -> Mi
 	return m
 
 
+## Nível fixo do mago (Batalha.NIVEIS_RIVAL): o quanto ele pensa antes de jogar. Não muda com o seu Auto.
+static func nivel(id: String) -> String:
+	if id.begins_with("prof_") or id.ends_with("_4"):
+		return "mestre"
+	return "aluno" if id.begins_with("aluno") else "mago"
+
+
 static func deck(id: String) -> Array:
 	return info(id).get("deck", [])
 
@@ -113,6 +120,6 @@ static func apresentar(j: Jogador, id: String, n: int, nivel: int) -> String:
 		return ""
 	var nomes: Array = linhas(j, id).slice(0, n).map(func(l): return String(Dados.especies[forma(String(l), nivel)].nome))
 	var e := estilo(id)
-	var txt := "Estilo %s: %s.\nTime: %s." % [e.nome, e.texto, ", ".join(nomes)]
+	var txt := "Nível %s. Estilo %s: %s.\nTime: %s." % [{"aluno": "Aluno", "mago": "Mago", "mestre": "Mestre"}[Rivais.nivel(id)], e.nome, e.texto, ", ".join(nomes)]
 	var p := texto_placar(j, id)
 	return txt + ("\n%s." % p if p != "" else "\nVocês nunca duelaram.")

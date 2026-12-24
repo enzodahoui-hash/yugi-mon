@@ -6,7 +6,7 @@ extends Batalha
 ## Cada lado tem uma grade 3x3: coluna 0 = frente, 1 = meio, 2 = trás; linha 0 a 2.
 ## Todos agem uma vez por rodada, na ordem da velocidade. Golpes corpo a corpo só alcançam a
 ## coluna ocupada mais à frente do outro lado; golpes à distância alcançam qualquer um.
-## Frente: +10% no dano corpo a corpo. Trás: −10% de dano recebido. Mover gasta a ação.
+## Frente: +20% no dano corpo a corpo. Trás: −25% de dano recebido (raids e Ozne: 10% e 10%). Mover gasta a ação.
 ## Todas as mecânicas de golpe (estados, carga, recuo, dreno…) vêm da Batalha clássica.
 
 const FRENTE := 0
@@ -81,6 +81,23 @@ var _supremo_aprendiz := {}  # id do aprendiz -> já usou o Supremo nesta raid
 var usado_por := {}
 ## Nos ataques automáticos o mago rival joga pela mesma regra (cada um em quem está de frente). Nas raids, não.
 var rival_pelo_plano := false
+## Nível do mago rival nos duelos: chance de cada jogada dele ser pensada; no resto ele segue o plano.
+## É fixo por rival e não muda com o seu Auto. −1 = pensa sempre (chefes e Ozne).
+const NIVEIS_RIVAL := {"aluno": 0.0, "mago": 0.15, "mestre": 0.4}
+## O time do rival é escolhido a dedo e o seu é o que você capturou: este ajuste de dano deixa cada nível na taxa de
+## vitória combinada (no Auto, com deck de 12: aluno 50 a 55%, mago 48%, mestre 42%). Medido em teste_duelos.
+const FORCA_RIVAL := {"aluno": 0.8, "mago": 0.7, "mestre": 0.87}
+var forca_rival := 1.0
+var esperteza := -1.0
+## Regras dos duelos contra magos (aprovadas pelo dono em 24/12). Raids e Ozne ficam com as antigas.
+var bonus_frente := 0.2
+var defesa_tras := 0.25
+var tam_mao := 3
+## Cartas na mão de cada lado. No jogador, carta_atual é a escolhida e está dentro de `mao`.
+var mao: Array = []
+var _i_mao := 0
+var mao_ini: Array = []
+var dano_total := {false: 0, true: 0}  # dano causado por cada lado (desempate)
 var _vez_do_plano := {}  # Mistico -> posição do próximo golpe de quem alterna
 signal reforco_entrou(novo: Mistico, antigo: Mistico)
 
@@ -95,6 +112,10 @@ func _init(p_time: Array[Mistico], p_inimigos: Array[Mistico], p_modo: Dictionar
 		deck_ini = p_deck_ini.duplicate()
 		_embaralhar(deck_ini)
 	mana_ini = mana
+	if modo.get("raid", false) or modo.get("final", false):
+		bonus_frente = 0.1
+		defesa_tras = 0.1
+		tam_mao = 1
 	formacao_padrao(time)
 	formacao_padrao(inimigos)
 	sinergias_jogador = sinergias_de(time)
@@ -177,7 +198,8 @@ func _ganhar_medidor(do_inimigo: bool, v: int) -> void:
 
 ## Cada acerto enche o medidor de quem bateu; super efetivo e combo enchem mais; perder um
 ## aliado dá um pouco ao lado que perdeu (chance de virar o jogo).
-func _ao_acertar(alvo_inimigo: bool, _dano: int, mult: float, hp: int, _hpm: int) -> void:
+func _ao_acertar(alvo_inimigo: bool, dano: int, mult: float, hp: int, _hpm: int) -> void:
+	dano_total[not alvo_inimigo] += dano
 	if ultimo_golpe.get("tique", false) or ultimo_golpe.get("convergencia", false) or ultimo_golpe.get("dupla", false):
 		return  # a dupla gasta o medidor: os acertos dela não o enchem de volta
 	var regras: Dictionary = dados_conv().medidor
@@ -457,7 +479,7 @@ func _alvos_alcance(atac: Mistico, gid: String) -> Array[Mistico]:
 
 
 func _mod_posicao(atac: Mistico, alvo: Mistico, g: Dictionary) -> float:
-	var f := escala_dano
+	var f := escala_dano * (forca_rival if _eh_ini(atac) else 1.0)
 	var ba: Dictionary = _bonus[_eh_ini(atac)]
 	var bd: Dictionary = _bonus[_eh_ini(alvo)]
 	f *= 1.0 + float(ba.get("ataque", 0.0)) + float(ba.dano_el.get(String(g.get("elemento", "")), 0.0))
@@ -468,13 +490,13 @@ func _mod_posicao(atac: Mistico, alvo: Mistico, g: Dictionary) -> float:
 		ultimo_golpe["_combo"] = _combo_ativo.nome
 		ultimo_golpe["_combo_el"] = _combo_ativo.el1
 	if casa.has(atac) and casa[atac].x == FRENTE and String(g.get("tipo", "")) in TIPOS_CORPO:
-		f *= 1.1
+		f *= 1.0 + bonus_frente
 	if _tem_mestre(atac):  # Mestre e Aprendiz: a forma menor +30% com a maior em campo
 		f *= 1.3
 	if atac.buffs.has("laco"):  # Laço de Família: o próximo golpe +25%
 		f *= 1.0 + float(atac.buffs.laco.valor)
 	if casa.has(alvo) and casa[alvo].x == TRAS:
-		f *= 0.9
+		f *= 1.0 - defesa_tras
 	return f
 
 
@@ -563,11 +585,10 @@ func _nova_rodada() -> void:
 	carta_usada_no_turno = false
 	if carta_atual == "":
 		_comprar()
-	if rodada > 1:
-		mana_ini = mini(mana_max, mana_ini + mana_por_turno)
+	if rodada > 1 or tam_mao > 1:  # nos duelos os dois lados começam com a mesma mana
+		mana_ini = mini(int(Dados.config_cartas.mana.maximo), mana_ini + int(Dados.config_cartas.mana.por_turno))
 	carta_ini_usada = false
-	if carta_ini == "" and not deck_ini.is_empty():
-		carta_ini = deck_ini.pop_front()
+	_comprar_ini()
 	_atingidos.clear()
 	ordem = vivos(time + inimigos)
 	var sorteio := {}
@@ -692,6 +713,38 @@ func jogador_carta(alvo: Mistico = null) -> bool:
 	return true
 
 
+## Completa a mão. A carta usada ou descartada (carta_atual vazia) sai do lugar dela.
+func _comprar() -> void:
+	if carta_atual == "" and _i_mao < mao.size():
+		mao.remove_at(_i_mao)
+	while mao.size() < tam_mao and not deck.is_empty():
+		mao.append(deck.pop_front())
+	_i_mao = clampi(_i_mao, 0, maxi(0, mao.size() - 1))
+	carta_atual = String(mao[_i_mao]) if not mao.is_empty() else ""
+
+
+func _comprar_ini() -> void:
+	while mao_ini.size() < tam_mao and not deck_ini.is_empty():
+		mao_ini.append(deck_ini.pop_front())
+	carta_ini = String(mao_ini[0]) if not mao_ini.is_empty() else ""
+
+
+## Escolhe qual carta da mão será usada ou descartada.
+func escolher_carta(i: int) -> void:
+	if i >= 0 and i < mao.size():
+		_i_mao = i
+		carta_atual = String(mao[i])
+
+
+func indice_mao() -> int:
+	return _i_mao
+
+
+## Quantas cartas o rival ainda tem (mão e deck).
+func cartas_do_rival() -> int:
+	return mao_ini.size() + deck_ini.size()
+
+
 ## Política de cartas da IA (e do jogador automático): usa quando ajuda.
 func _ia_carta(m: Mistico, do_jogador: bool) -> void:
 	if not modo.get("cartas", true):
@@ -704,26 +757,35 @@ func _ia_carta(m: Mistico, do_jogador: bool) -> void:
 		if a.hp < alvo.hp:
 			alvo = a
 	if do_jogador:
-		if pode_usar_carta() and _quer_usar(carta(), m):
-			jogador_carta(alvo)
+		var antes := _i_mao
+		for i in maxi(1, mao.size()):
+			escolher_carta(i)
+			if pode_usar_carta() and _quer_usar(carta(), m):
+				jogador_carta(alvo)
+				return
+		escolher_carta(antes)
 		return
-	if carta_ini == "" or carta_ini_usada:
+	if carta_ini_usada:
 		return
-	var c: Dictionary = Dados.cartas.get(carta_ini, {})
-	if c.is_empty() or mana_ini < custo_carta(c, true) or not _quer_usar(c, m):
-		return
-	if String(c.efeito) == "supremo" and supremo_ini_usado:
+	var c: Dictionary = {}
+	for cid_i in mao_ini:
+		var ci: Dictionary = Dados.cartas.get(cid_i, {})
+		if ci.is_empty() or mana_ini < custo_carta(ci, true) or (String(ci.efeito) == "supremo" and supremo_ini_usado) or not _quer_usar(ci, m):
+			continue
+		c = ci
+		carta_ini = String(cid_i)
+		break
+	if c.is_empty():
 		return
 	mana_ini -= custo_carta(c, true)
 	carta_ini_usada = true
 	var cid := carta_ini
-	carta_ini = ""
+	mao_ini.erase(cid)
 	cartas_usadas[true] += 1
 	carta_usada.emit(true, cid)
 	_emitir("%s usa a carta %s!" % [nome_adversario, c.nome], "ruim")
 	_efeito_carta_ia(c, m, alvo, false)
-	if not deck_ini.is_empty():
-		carta_ini = deck_ini.pop_front()
+	_comprar_ini()
 
 
 ## Efeito de uma carta usada pela IA (adversário ou aprendiz de reforço), sem passar pela mão do jogador.
@@ -920,7 +982,7 @@ func _agir_pelo_plano(m: Mistico, do_jogador: bool) -> void:
 ## IA: escolhe golpe e alvo pelo dano esperado (prefere derrubar alguém), com um pouco de variação.
 func _acao_ia(m: Mistico, do_jogador: bool) -> void:
 	var ref := m in reforcos
-	if rival_pelo_plano and not ref and _eh_ini(m):
+	if not ref and _eh_ini(m) and (rival_pelo_plano if esperteza < 0.0 else rng.randf() >= esperteza):
 		_agir_pelo_plano(m, do_jogador)
 		return
 	if ref:
@@ -1178,7 +1240,7 @@ func _verificar() -> bool:
 	return false
 
 
-## Acabaram as rodadas: vence quem tiver mais vida (em proporção).
+## Acabaram as rodadas: vence quem tiver mais vida (em proporção); no empate, quem causou mais dano.
 func _fim_por_tempo() -> void:
 	var f := func(lado: Array[Mistico]) -> float:
 		var s := 0.0
@@ -1188,4 +1250,10 @@ func _fim_por_tempo() -> void:
 	var nos: float = f.call(time)
 	var eles: float = f.call(inimigos)
 	_emitir("Fim das %d rodadas! Vida restante: você %d%%, %s %d%%." % [max_rodadas, roundi(nos * 100), nome_adversario, roundi(eles * 100)], "sistema")
-	_mudar_estado(Estado.VITORIA if nos > eles else Estado.DERROTA)
+	var ganhou := nos > eles
+	if is_equal_approx(nos, eles):
+		var eu := int(dano_total[false])
+		var ele := int(dano_total[true])
+		ganhou = eu > ele if eu != ele else rng.randf() < 0.5
+		_emitir("Empate na vida: decide quem causou mais dano (você %d, %s %d)." % [eu, nome_adversario, ele], "sistema")
+	_mudar_estado(Estado.VITORIA if ganhou else Estado.DERROTA)

@@ -46,6 +46,10 @@ var _escudo_vis := [0, 0]
 var _fase_vis := 1
 var desvio_na_tela := false  # o aviso de desvio está aberto (prints)
 var btn_carta: Button
+## Duelo contra mago: o nível fixo do rival (Rivais.nivel; "" = raid e Ozne), a regra das ligas com limite e se o Auto foi usado.
+var nivel_rival := ""
+var regra_liga := false
+var usou_auto := false
 var painel_carta: PanelContainer
 var _carta_mirando := false
 var batalha: BatalhaEstrategica
@@ -57,6 +61,7 @@ var camada_clima: Control
 var _clima_vis := ""  # clima mostrado (segue a fila de animações)
 var _clima_part: Array = []  # partículas do clima: [pos, vel, tam, fase]
 var _medidor_vis := {false: 0.0, true: 0.0}
+var _lbl_mana := {}
 var _barras_medidor := {}  # verdadeiro no instante do impacto de um golpe (prints)
 
 var _arte := {}   # Mistico -> ArteCriatura
@@ -124,8 +129,11 @@ func _ready() -> void:
 	elif final_supremo:
 		batalha = BatalhaFinal.new(time_jogador, time_inimigo, final_supremo, modo, -1, jogador.deck if jogador else [], deck_inimigo)
 	else:
-		batalha = BatalhaEstrategica.new(time_jogador, time_inimigo, modo, -1, jogador.deck if jogador else [], deck_inimigo)
-	if jogador:
+		var deck_meu: Array = [] if not jogador else (jogador.deck_liga() if regra_liga else jogador.deck)
+		batalha = BatalhaEstrategica.new(time_jogador, time_inimigo, modo, -1, deck_meu, deck_inimigo)
+		batalha.esperteza = float(BatalhaEstrategica.NIVEIS_RIVAL.get(nivel_rival, -1.0))
+		batalha.forca_rival = float(BatalhaEstrategica.FORCA_RIVAL.get(nivel_rival, 1.0))
+	if jogador and not regra_liga:  # nas ligas com limite, nada de fora entra
 		Atributos.aplicar_batalha(jogador, batalha)
 	resumo = ResumoBatalha.new(batalha)
 	batalha.nome_adversario = nome_adversario
@@ -445,6 +453,16 @@ func _montar_topo() -> void:
 		bm.draw.connect(_desenhar_medidor.bind(bm, lado))
 		faixa.add_child(bm)
 		_barras_medidor[lado] = bm
+	if raid_chefe == null and modo.get("cartas", true):  # mana e cartas de cada lado: dá para prever a suprema
+		for lado in [false, true]:
+			var lm := Tema.label("", 14, Color("#9fd8ff"), true)
+			lm.position = Vector2(1006 if lado else 24, 104)
+			lm.size = Vector2(250, 20)
+			lm.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT if lado else HORIZONTAL_ALIGNMENT_LEFT
+			lm.add_theme_constant_override("outline_size", 5)
+			lm.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+			faixa.add_child(lm)
+			_lbl_mana[lado] = lm
 	lbl_rodada = Tema.label("", 17, Color.WHITE, true)
 	lbl_rodada.position = Vector2(440, 54)
 	lbl_rodada.size = Vector2(400, 24)
@@ -481,6 +499,12 @@ func _desenhar_medidor(bm: Control, lado: bool) -> void:
 	bm.draw_string(fonte, Vector2(px, 17), "%d" % roundi(_medidor_vis[lado]), HORIZONTAL_ALIGNMENT_LEFT, 28, 13, Tema.OURO if cheio else Color.WHITE)
 
 
+func _atualizar_mana() -> void:
+	for lado in _lbl_mana:
+		var n: int = batalha.cartas_do_rival() if lado else batalha.mao.size() + batalha.deck.size()
+		(_lbl_mana[lado] as Label).text = "Mana %d/%d  ·  %d carta%s" % [batalha.mana_ini if lado else batalha.mana, int(Dados.config_cartas.mana.maximo) if lado else batalha.mana_max, n, "" if n == 1 else "s"]
+
+
 func _alternar_carta() -> void:
 	if painel_carta and is_instance_valid(painel_carta):
 		painel_carta.queue_free()
@@ -490,33 +514,50 @@ func _alternar_carta() -> void:
 		return
 	painel_carta = PanelContainer.new()
 	painel_carta.add_theme_stylebox_override("panel", Tema.caixa(Color(0.08, 0.06, 0.16, 0.96), 16, Tema.OURO, 2, 12))
-	painel_carta.position = Vector2(1030, 140)
+	var n := batalha.mao.size()
+	painel_carta.position = Vector2(1256 - 24 - n * 170 + 12, 140)
 	camada_ui.add_child(painel_carta)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	painel_carta.add_child(v)
-	var cv := CartaVisual.new()
-	cv.carta_id = batalha.carta_atual
-	cv.custom_minimum_size = Vector2(190, 290)
-	v.add_child(cv)
-	var c := batalha.carta()
-	v.add_child(Tema.label("Mana %d/%d · custa %d" % [batalha.mana, batalha.mana_max, int(c.get("custo", 0))], 14, Tema.TEXTO_SUAVE))
-	var usar := Tema.botao("Usar" + (" (escolha o alvo)" if batalha.carta_precisa_alvo() else ""), func():
-		if batalha.carta_precisa_alvo():
-			_carta_mirando = true
-			_golpe_escolhido = -1
-			dica_lbl.text = "Clique no inimigo que vai receber a carta · botão direito cancela"
-		else:
-			_agir(func(): batalha.jogador_carta())
-		_alternar_carta(), true)
-	usar.disabled = not batalha.pode_usar_carta() or tocando
-	v.add_child(usar)
-	var desc := Tema.botao("Descartar (%d)" % batalha.descartes, func():
-		batalha.descartar_carta()
-		_alternar_carta()
-		_atualizar_painel(), false)
-	desc.disabled = batalha.descartes <= 0 or batalha.carta_usada_no_turno or not batalha.pode_agir() or tocando
-	v.add_child(desc)
+	v.add_child(Tema.label("Mana %d/%d  ·  %s  ·  descartes: %d" % [batalha.mana, batalha.mana_max, "1 carta por rodada" if n > 1 else "sua carta", batalha.descartes], 15, Tema.TEXTO_SUAVE))
+	var fila := HBoxContainer.new()
+	fila.add_theme_constant_override("separation", 12)
+	v.add_child(fila)
+	var antes := batalha.indice_mao()
+	for i in n:
+		batalha.escolher_carta(i)
+		var pode := batalha.pode_usar_carta() and not tocando
+		var alvo := batalha.carta_precisa_alvo()
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override("separation", 6)
+		fila.add_child(col)
+		var cv := CartaVisual.new()
+		cv.carta_id = String(batalha.mao[i])
+		cv.custom_minimum_size = Vector2(158, 240)
+		cv.modulate = Color.WHITE if pode else Color(0.62, 0.62, 0.7)
+		col.add_child(cv)
+		var usar := Tema.botao("Usar (%d)%s" % [int(batalha.carta().get("custo", 0)), " ◎" if alvo else ""], func():
+			batalha.escolher_carta(i)
+			if alvo:
+				_carta_mirando = true
+				_golpe_escolhido = -1
+				dica_lbl.text = "Clique no inimigo que vai receber a carta · botão direito cancela"
+			else:
+				_agir(func(): batalha.jogador_carta())
+			_alternar_carta(), true)
+		usar.name = "Usar%d" % i
+		usar.tooltip_text = String(batalha.carta().get("texto", ""))
+		usar.disabled = not pode
+		col.add_child(usar)
+		var desc := Tema.botao("Descartar", func():
+			batalha.escolher_carta(i)
+			batalha.descartar_carta()
+			_alternar_carta()
+			_atualizar_painel(), false)
+		desc.disabled = batalha.descartes <= 0 or batalha.carta_usada_no_turno or not batalha.pode_agir() or tocando
+		col.add_child(desc)
+	batalha.escolher_carta(antes)
 
 
 ## Uma carta aparece grande do lado de quem a usou.
@@ -654,6 +695,11 @@ func _desenhar_barra(bar: Control, m: Mistico) -> void:
 		bar.draw_string_outline(fonte, Vector2(64, 5), quem, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.9))
 		bar.draw_string(fonte, Vector2(64, 5), quem, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Tema.OURO)
 	IconesEstado.desenhar(bar, Vector2(14, 22), m, fonte)
+	if m.buffs.has("carga") and batalha._eh_ini(m) and not m.caido():  # vai soltar um golpe forte na próxima vez dela
+		var bal := Vector2(65, -26 + 3.0 * sin(_t * 6.0))
+		bar.draw_rect(Rect2(bal - Vector2(62, 13), Vector2(124, 20)), Color("#7a1414"))
+		bar.draw_rect(Rect2(bal - Vector2(62, 13), Vector2(124, 20)), Color("#ffd76a"), false, 2.0)
+		bar.draw_string(fonte, bal + Vector2(-62, 2), "! Golpe forte", HORIZONTAL_ALIGNMENT_CENTER, 124, 13, Color.WHITE)
 
 
 ## Círculos rúnicos de cada casa: apagados se vazios; acesos se ocupados; dourados se são alvo.
@@ -737,7 +783,7 @@ func _mostrar_formacao() -> void:
 	if automatico:
 		painel_v.add_child(Tema.label(("Todas atacam o chefe." if raid_chefe else "Arraste para escolher quem cada uma enfrenta.") + " Toque no botão dela para trocar o golpe: elas atacam sozinhas.", 15, Tema.TEXTO_SUAVE))
 	else:
-		painel_v.add_child(Tema.label("Arraste seus Místicos para as casas. Frente: +10% corpo a corpo e é quem apanha primeiro. Trás: −10% de dano recebido.", 15, Tema.TEXTO_SUAVE))
+		painel_v.add_child(Tema.label("Arraste seus Místicos para as casas. Frente: +%d%% corpo a corpo e é quem apanha primeiro. Trás: −%d%% de dano recebido." % [roundi(batalha.bonus_frente * 100), roundi(batalha.defesa_tras * 100)], 15, Tema.TEXTO_SUAVE))
 	if reforco:
 		painel_v.add_child(Tema.label("Reforço: %s (%s) luta com %s, nível %d. Ele age sozinho e usa as próprias cartas." % [
 			reforco_info.get("nome", "Aprendiz"), reforco_info.get("posto", ""), reforco.nome_exibido(), reforco.nivel], 15, Tema.OURO))
@@ -896,6 +942,7 @@ func comecar_luta() -> void:
 		br.fase_mudou.connect(func(f): _fila.append({"tipo": "fase", "f": f}))
 		_escudo_vis = [br.escudo_chefe, br.escudo_max]
 	_rival_pelo_plano()
+	usou_auto = usou_auto or automatico
 	batalha.comecar()
 	_tocar_fila()
 
@@ -910,6 +957,7 @@ func _agir(acao: Callable) -> void:
 
 
 func jogar_automatico() -> void:
+	usou_auto = true
 	_agir(func(): batalha.acao_automatica())
 
 
@@ -921,13 +969,14 @@ func _alternar_auto() -> void:
 	if _formacao:
 		_mostrar_formacao()
 		return
+	usou_auto = usou_auto or automatico
 	_rival_pelo_plano()
 	_atualizar_painel()
 	if not tocando:
 		_passo_auto()
 
 
-## Com os ataques automáticos o mago rival segue a mesma regra que você; o chefe da raid e Ozne continuam jogando como sempre.
+## Duelo sem nível de rival: com os ataques automáticos ele segue a mesma regra que você (com nível, vale Batalha.esperteza); o chefe da raid e Ozne continuam jogando como sempre.
 func _rival_pelo_plano() -> void:
 	batalha.rival_pelo_plano = automatico and raid_chefe == null and final_supremo == null
 
@@ -1779,6 +1828,7 @@ func _atualizar_painel() -> void:
 		_painel_automatico()
 		return
 	_limpar_painel()
+	_atualizar_mana()
 	if btn_carta:
 		btn_carta.text = "Carta\n%d/%d" % [batalha.mana, batalha.mana_max] if batalha.carta_atual != "" else "Sem\ncarta"
 		btn_carta.add_theme_color_override("font_color", Tema.OURO if batalha.pode_usar_carta() else Color(0.7, 0.7, 0.8))
@@ -1966,7 +2016,8 @@ func _mostrar_fim() -> void:
 		_subir_painel_do_fim.call_deferred()
 		return
 	var aco := int(premio.get("aco", 0 if not premio.is_empty() else rec.get("aco_negro", 0)))
-	var txt := "Recompensas: %s%d XP para cada Místico" % ["%s de Aço Negro · " % Rotina.milhar(aco) if aco > 0 else "", int(premio.get("xp", rec.get("xp_misticos", 0)))] if venceu else "Seu time já está curado."
+	var mao := aco > 0 and not usou_auto and nivel_rival != ""
+	var txt := "Recompensas: %s%d XP para cada Místico" % ["%s de Aço Negro%s · " % [Rotina.milhar(roundi(aco * (1.25 if mao else 1.0))), " (+25% por vencer na mão)" if mao else ""] if aco > 0 else "", int(premio.get("xp", rec.get("xp_misticos", 0)))] if venceu else "Seu time já está curado."
 	var lt := Tema.label(txt, 17, Tema.OURO if venceu else Tema.TEXTO_SUAVE)
 	if rival.is_empty():
 		painel_v.add_child(lt)

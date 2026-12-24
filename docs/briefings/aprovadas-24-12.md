@@ -6,16 +6,16 @@ Sem resposta: D9, V7, V8, O3, O5. Para depois: X2.
 
 | Feito | Id | Mudança | Texto aprovado |
 |---|---|---|---|
-| [ ] | D1 | Rival com a mesma inteligência no Auto e na mão | O rival passa a ter um nível fixo: Aluno, Mago ou Mestre. Vencer na mão paga 25% mais Aço. |
-| [ ] | D2 | Regra igual para os dois lados nas ligas | Os dois começam com 3 de mana, deck de 12 cartas e sem bônus de fora nas ligas de 1.000 e 2.000. No empate vence quem causou mais dano. |
-| [ ] | D3 | No máximo 1 criatura de cada espécie no time de duelo | Nas ligas e no Circuito, uma de cada espécie. |
-| [ ] | D4 | Cartas supremas que valham a pena | Suprema custa 6. Óleo Arcano cura 18% em vez de 25%. No máximo 2 cópias da mesma carta. |
-| [ ] | D5 | Metal e Elétrico mais fortes | Mais 15% de vida para Metal e 8% para Elétrico, medindo de novo depois. |
-| [ ] | D6 | Formação que faça diferença | Quem fica atrás recebe 25% menos dano (hoje 10%). Corpo a corpo na frente bate 20% mais (hoje 10%). |
-| [ ] | D7 | Enxergar o rival | Mostrar a mana e as cartas que faltam ao rival, um aviso em quem prepara golpe forte e 3 cartas na mão (joga 1 por rodada). |
-| [ ] | D8 | Criatura criada para a liga pequena | Quem cabe sem encolher ganha 8% de vida e o selo "No ponto". No máximo 1 lendária por time. |
-| [ ] | D10 | Derrota difícil não apaga a sequência | Derrota em liga, raid de 4 estrelas ou mais e Circuito não mexe na sequência. Na luta comum cai um degrau. |
-| [ ] | D11 | Darian luta com você na rua | Vela de pé ao lado da porta e um duelo por dia com o Darian, com o time e o placar dele. |
+| [x] | D1 | Rival com a mesma inteligência no Auto e na mão | O rival passa a ter um nível fixo: Aluno, Mago ou Mestre. Vencer na mão paga 25% mais Aço. |
+| [x] | D2 | Regra igual para os dois lados nas ligas | Os dois começam com 3 de mana, deck de 12 cartas e sem bônus de fora nas ligas de 1.000 e 2.000. No empate vence quem causou mais dano. |
+| [x] | D3 | No máximo 1 criatura de cada espécie no time de duelo | Nas ligas e no Circuito, uma de cada espécie. |
+| [x] | D4 | Cartas supremas que valham a pena | Suprema custa 6. Óleo Arcano cura 18% em vez de 25%. No máximo 2 cópias da mesma carta. |
+| [x] | D5 | Metal e Elétrico mais fortes | Mais 15% de vida para Metal e 8% para Elétrico, medindo de novo depois. |
+| [x] | D6 | Formação que faça diferença | Quem fica atrás recebe 25% menos dano (hoje 10%). Corpo a corpo na frente bate 20% mais (hoje 10%). |
+| [x] | D7 | Enxergar o rival | Mostrar a mana e as cartas que faltam ao rival, um aviso em quem prepara golpe forte e 3 cartas na mão (joga 1 por rodada). |
+| [x] | D8 | Criatura criada para a liga pequena | Quem cabe sem encolher ganha 8% de vida e o selo "No ponto". No máximo 1 lendária por time. |
+| [x] | D10 | Derrota difícil não apaga a sequência | Derrota em liga, raid de 4 estrelas ou mais e Circuito não mexe na sequência. Na luta comum cai um degrau. |
+| [x] | D11 | Darian luta com você na rua | Vela de pé ao lado da porta e um duelo por dia com o Darian, com o time e o placar dele. |
 | [x] | C1 | Abertura mais curta | Oito falas. Rotina, Festa, Criaturas e Mago aparecem depois da 1ª captura. Já está pronto e desligado, esperando você. |
 | [ ] | C2 | Guardar o mistério do Ozne | Nas duas telas de criação, "Uma voz distante". |
 | [ ] | C3 | Primeira luta sem susto | Sortear uma sem vantagem contra a sua, com até 85% do seu PM. |

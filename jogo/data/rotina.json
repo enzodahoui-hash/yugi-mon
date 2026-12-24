@@ -463,7 +463,7 @@
    ]
   ]
  },
- "_sequencia_vitorias": "Cada vitória seguida soma 'por_vitoria' em Pó, Aço e XP das próximas, até 'teto'. Derrota zera. Os marcos dão prêmio na hora; depois do último, repete a cada 'repete.cada'.",
+ "_sequencia_vitorias": "Cada vitória seguida soma 'por_vitoria' em Pó, Aço e XP das próximas, até 'teto'. Derrota comum desce para o marco anterior; em liga, Circuito e raid não mexe. Cada marco paga uma vez por dia enquanto a chama não zera. Os marcos dão prêmio na hora; depois do último, repete a cada 'repete.cada'.",
  "sequencia_vitorias": {
   "por_vitoria": 0.02,
   "teto": 0.5,

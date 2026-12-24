@@ -93,6 +93,10 @@ func _cartao(id: String, pos: Vector2) -> void:
 	d.position = Vector2(20, 106)
 	d.size = Vector2(LARG - 40, 42)
 	p.add_child(d)
+	var barra := Runas.problemas(time, id)
+	if not barra.is_empty():
+		d.text = " ".join(barra)
+		d.add_theme_color_override("font_color", Color("#ff9d8f"))
 	_txt("IV que rende mais aqui: %s" % ("0 / 15 / 15" if teto > 0 else "15 / 15 / 15"), 16, Color("#8fd0ff") if teto > 0 else Tema.OURO, Vector2(0, 150), p, LARG, true)
 	_txt("+%s de Aço Negro" % Rotina.milhar(premio_fixo) if premio_fixo > 0 else "Aço Negro ×%s" % ("%.2f" % float(inf.mult_aco)).trim_suffix("0").trim_suffix("0").trim_suffix(".").replace(".", ","), 16, Color("#a8ecff"), Vector2(0, 180), p, LARG, true)
 	if String(inf.bau) != "":
@@ -123,11 +127,13 @@ func _cartao(id: String, pos: Vector2) -> void:
 		_txt("%s  ·  %d/%d/%d" % [m.nome_exibido(), int(m.iv.atk), int(m.iv.def), int(m.iv.hp)], 16, Tema.TEXTO, Vector2(76, 6), c, 288, true)
 		if teto > 0:
 			var nota := Avaliacao.nota_duelo(m, teto)
-			_txt("PM %s → %s  ·  nota de duelo %d" % [Rotina.milhar(pm), Rotina.milhar(teto), nota] if pm > teto else "PM %s  ·  nota de duelo %d" % [Rotina.milhar(pm), nota], 14, Color("#8fd0ff") if nota >= 80 else Tema.TEXTO_SUAVE, Vector2(76, 34), c, 288)
+			var ponto := Runas.no_ponto(m, id)
+			_txt("PM %s → %s  ·  nota de duelo %d" % [Rotina.milhar(pm), Rotina.milhar(teto), nota] if not ponto else "★ No ponto: +8%% de vida  ·  PM %s" % Rotina.milhar(pm), 14, Tema.OURO if ponto else (Color("#8fd0ff") if nota >= 80 else Tema.TEXTO_SUAVE), Vector2(76, 34), c, 288)
 		else:
 			_txt("PM %s  ·  IV %d%%" % [Rotina.milhar(pm), m.iv_porcento()], 14, Tema.TEXTO_SUAVE, Vector2(76, 34), c, 288)
 		y += 70
 	var bt := Tema.botao("Duelar", func(): escolheu.emit(id), teto > 0)
+	bt.disabled = not barra.is_empty()
 	bt.position = Vector2((LARG - 230) / 2.0, 482)
 	bt.custom_minimum_size = Vector2(230, 44)
 	p.add_child(bt)

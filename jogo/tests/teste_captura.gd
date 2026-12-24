@@ -29,6 +29,7 @@ func _initialize() -> void:
 	_frutas_e_carta()
 	_recompensas()
 	_opcao()
+	_voo()
 	_simular()
 	if DisplayServer.get_name() != "headless" and has_method("_prints"):
 		await call("_prints")
@@ -214,6 +215,30 @@ func _simular() -> void:
 		_checar(absf(taxa - cfg[4]) < 0.1, "captura de chefe %s perto da meta" % cfg[0])
 
 
+## O selo chega no alvo; a curva sai para fora e fecha para o lado do giro.
+func _voo() -> void:
+	var de := TelaCaptura.ORIGEM
+	var ate := TelaCaptura.CENTRO
+	for lado in [0.0, 1.0, -1.0]:
+		var ini: Dictionary = SeloVoador.ponto_do_voo(0.0, de, ate, 414.0, lado)
+		var fim: Dictionary = SeloVoador.ponto_do_voo(1.0, de, ate, 414.0, lado)
+		_checar(ini.pos.distance_to(de) < 1.0 and fim.pos.distance_to(ate) < 1.0, "o voo começa na mão e acaba no alvo")
+		_checar(is_equal_approx(ini.esc, 1.0) and fim.esc < 0.62, "o selo encolhe com a distância")
+		var topo := INF
+		for i in 21:
+			topo = minf(topo, SeloVoador.ponto_do_voo(i / 20.0, de, ate, 414.0, lado).pos.y)
+		_checar(topo < ate.y - 8.0, "o selo sobe acima do alvo e cai nele")
+		var meio: Vector2 = SeloVoador.ponto_do_voo(0.66, de, ate, 414.0, lado).pos
+		_checar(absf(meio.x - (640.0 - lado * SeloVoador.GANCHO)) < 6.0, "a curva abre %d px para o lado certo" % SeloVoador.GANCHO)
+	var forte := Vector2(0, -1200)
+	_checar(TelaCaptura.alvo_do_gesto(forte).distance_to(ate) < 5.0, "reto para cima acerta")
+	_checar(absf(TelaCaptura.alvo_do_gesto(forte, true, 1.0).x - 640.0) < 5.0, "com curva, mirar direto também acerta")
+	var fora := Vector2(-600, -1200)
+	_checar(TelaCaptura.alvo_do_gesto(fora).x < 520.0, "para fora sem curva erra")
+	_checar(absf(TelaCaptura.alvo_do_gesto(fora, true, 1.0).x - 640.0) < 40.0, "para fora com a curva certa volta e acerta")
+	_checar(TelaCaptura.alvo_do_gesto(fora, true, -1.0).x < 520.0, "a curva para o lado errado não salva")
+
+
 func _prints() -> void:
 	var j := Jogador.novo("Teste", "fogo", rng)
 	j.inventario.adicionar("jabuticaba_runica", 3)
@@ -230,12 +255,27 @@ func _prints() -> void:
 	tc.fruta = "jabuticaba_runica"
 	tc._montar_lado()
 	await _print("captura_raid")
-	tc._selo_pos = Vector2(700, 420)
-	tc._t = 0.9
-	await _print("captura_voando")
-	tc._selo_pos = TelaCaptura.ORIGEM
+	# girar em círculo longe do ponto de saída arma a curva (antes só valia em volta dele)
+	tc._arrastando = true
+	tc._passo_ant = Vector2(560, 430)
+	for i in 26:
+		var p := Vector2(600, 430) - Vector2(40, 0).rotated(TAU * i / 20.0)
+		tc._pontos = [[p, Time.get_ticks_msec()]]
+		tc._alvo_mao = p
+		tc._somar_giro(p)
+	_checar(tc.curva_armada() and tc._giro > 0.0, "girar em qualquer lugar arma a curva (%.1f)" % tc._giro)
+	for i in 14:
+		tc._pontos = [[tc._alvo_mao, Time.get_ticks_msec()]]
+		await process_frame
+	await _print("captura_curva_armada")
+	tc._arrastando = false
 	tc.arremessar_para(TelaCaptura.CENTRO + Vector2(0, -20), true)
-	for i in 50:
+	while tc._selo.pos.y > 330.0 and tc.ocupado:
+		await process_frame
+	await _print("captura_voando")
+	while tc.ultimo.is_empty():
+		await process_frame
+	for i in 4:
 		await process_frame
 	await _print("captura_acerto")
 	while tc.ocupado:

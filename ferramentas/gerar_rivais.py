@@ -26,15 +26,19 @@ ESTILOS = {
 def deck(estilo, tema, forte):
     e = CARTA[tema]
     base = {
-        "agressor": ["furia_arcana"] * 4 + [e] * 3 + ["reforco"] * 2 + ["maldicao", "bencao", "fusao"],
-        "muralha": ["escudo_runas"] * 4 + ["bencao"] * 3 + ["muralha_basalto"] * 2 + [e, "oleo_arcano", "maldicao"],
-        "ligeiro": ["passo_do_vento"] * 3 + ["furia_arcana"] * 3 + [e] * 2 + ["reforco"] * 2 + ["bencao", "maldicao"],
-        "desgaste": ["maldicao"] * 4 + ["nevoa_toxica"] * 3 + ["raiz_sedenta"] * 2 + [e, "escudo_runas", "bencao"],
-        "clima": [e] * 5 + ["furia_arcana"] * 2 + ["escudo_runas"] * 2 + ["maldicao", "bencao", "oleo_arcano"],
+        "agressor": ["furia_arcana"] * 2 + [e] * 2 + ["brasa_viva" if e != "brasa_viva" else "raiz_sedenta"] * 2 + ["reforco"] * 2 + ["maldicao", "bencao", "fusao", "fusao"],
+        "muralha": ["escudo_runas"] * 2 + ["bencao"] * 2 + ["muralha_basalto"] * 2 + ["mare_serena"] * 2 + [e, "oleo_arcano", "maldicao", "maldicao"],
+        "ligeiro": ["passo_do_vento"] * 2 + ["furia_arcana"] * 2 + [e if e != "passo_do_vento" else "raiz_sedenta"] * 2 + ["reforco"] * 2 + ["bencao", "bencao", "maldicao", "fusao"],
+        "desgaste": ["maldicao"] * 2 + ["nevoa_toxica"] * 2 + ["raiz_sedenta"] * 2 + ["toque_glacial"] * 2 + [e if e not in ("nevoa_toxica", "raiz_sedenta", "toque_glacial") else "mare_serena", "escudo_runas", "escudo_runas", "bencao"],
+        "clima": [e] * 2 + ["furia_arcana"] * 2 + ["escudo_runas"] * 2 + ["reforco"] * 2 + ["bencao", "bencao", "maldicao", "oleo_arcano"],
     }[estilo]
     if forte:  # professores e campeões levam a carta suprema do elemento
         base = base[:-1] + ["supremo_" + tema]
-    assert len(base) == 12, (estilo, len(base))
+    # no máximo 2 cópias da mesma carta: a que passar vira outra que combina com qualquer time
+    for i, c in enumerate(base):
+        if base[:i].count(c) >= 2:
+            base[i] = next(x for x in ("reforco", "bencao", "furia_arcana", "escudo_runas") if base.count(x) < 2)
+    assert len(base) == 12 and max(base.count(c) for c in base) <= 2, (estilo, base)
     return base
 
 

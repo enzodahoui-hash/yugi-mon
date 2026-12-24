@@ -255,7 +255,7 @@ func _montar_detalhe() -> void:
 		for k in e:
 			soma[k] = float(soma.get(k, 0.0)) + float(e[k])
 	var rol := ScrollContainer.new()
-	rol.custom_minimum_size = Vector2(370, 180)
+	rol.custom_minimum_size = Vector2(370, 90)
 	rol.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(rol)
 	var lista := VBoxContainer.new()

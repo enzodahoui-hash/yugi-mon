@@ -27,10 +27,61 @@ static func teto(id: String) -> int:
 	return int(info(id).teto)
 
 
-## Põe o teto em todo o time (só no duelo; não vai para o save). Desfaça com soltar().
+## Põe o teto e a vida do duelo em todo o time (só no duelo; não vai para o save). Desfaça com soltar().
 static func aplicar(time: Array, id: String) -> void:
 	for m in time:
-		(m as Mistico).por_teto(teto(id))
+		(m as Mistico).por_teto(teto(id), vida(m, id))
+
+
+## A mesma regra para o time do rival, que já vem com o PM do alvo.
+static func aplicar_rival(time: Array, id: String) -> void:
+	for m in time:
+		(m as Mistico).por_teto((m as Mistico).teto_pm, vida(m, id))
+
+
+## Cabe na liga com o PM que tem, sem encolher: ganha o selo "No ponto".
+static func no_ponto(m: Mistico, id: String) -> bool:
+	return teto(id) > 0 and pm_natural(m) <= teto(id)
+
+
+## O PM da criatura fora do duelo, mesmo que o teto já esteja nela.
+static func pm_natural(m: Mistico) -> int:
+	if m.teto_pm <= 0:
+		return m.pm()
+	var c := Mistico.from_dict(m.to_dict())
+	return c.pm()
+
+
+## Vida a mais no duelo: a do elemento (Metal e Elétrico perdiam demais) e a de quem está no ponto.
+static func vida(m: Mistico, id: String) -> float:
+	var v := 0.0
+	for el in m.elementos:
+		v = maxf(v, float((dados().vida_elemento as Dictionary).get(el, 0.0)))
+	return v + (float(dados().vida_no_ponto) if no_ponto(m, id) else 0.0)
+
+
+## O que impede o time de entrar: espécie repetida, mais de 1 lendária e as raridades que a liga veta.
+## Vale nas ligas com limite de PM e, com `sempre`, em qualquer uma (Circuito). Vazio = pode entrar.
+static func problemas(time: Array, id: String, sempre := false) -> Array[String]:
+	var r: Array[String] = []
+	if teto(id) <= 0 and not sempre:
+		return r
+	var vistas := {}
+	var lend := 0
+	var veta: Array = info(id).get("veta", [])
+	for m in time:
+		var rar := String(Dados.especies[m.especie_id].raridade)
+		if rar in veta:
+			r.append("%s não entra nesta liga." % m.nome_exibido())
+		elif rar in ["lendaria", "suprema"]:
+			lend += 1
+		vistas[m.especie_id] = int(vistas.get(m.especie_id, 0)) + 1
+	for e in vistas:
+		if int(vistas[e]) > 1:
+			r.append("Só 1 %s por time (você tem %d)." % [Dados.especies[e].nome, vistas[e]])
+	if lend > int(dados().max_lendarias):
+		r.append("Só 1 lendária por time (você tem %d)." % lend)
+	return r
 
 
 static func soltar(time: Array) -> void:

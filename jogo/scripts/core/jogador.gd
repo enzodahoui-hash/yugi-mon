@@ -118,12 +118,14 @@ func equipar_golpe(m: Mistico, pos: int, gid: String) -> String:
 ## Põe uma carta na coleção e no deck.
 func ganhar_carta(id: String) -> void:
 	inventario.cartas[id] = int(inventario.cartas.get(id, 0)) + 1
-	if deck.size() < deck_max():  # deck cheio: a carta fica na coleção (antes passava do limite da classe)
+	if deck.size() < deck_max() and deck.count(id) < MAX_COPIAS:  # deck cheio ou já com 2 iguais: a carta fica na coleção
 		deck.append(id)
 
 
 ## Montar deck: o limite vem da classe do mago (deck_max em progressao.json).
 const DECK_MIN := 3
+const MAX_COPIAS := 2  # da mesma carta no deck (24/12)
+const DECK_LIGA := 12  # nas ligas com limite de PM os dois lados levam 12 cartas
 
 
 func deck_max() -> int:
@@ -141,6 +143,8 @@ func por_no_deck(id: String) -> String:
 		return "Deck cheio (%d cartas para %s)." % [deck_max(), classe().get("nome", "")]
 	if cartas_livres(id) <= 0:
 		return "Todas as suas cópias já estão no deck."
+	if deck.count(id) >= MAX_COPIAS:
+		return "No máximo %d cópias da mesma carta no deck." % MAX_COPIAS
 	deck.append(id)
 	return ""
 
@@ -152,6 +156,33 @@ func tirar_do_deck(id: String) -> String:
 		return "O deck precisa de pelo menos %d cartas." % DECK_MIN
 	deck.erase(id)
 	return ""
+
+
+## Deck das ligas de 1.000 e 2.000: as cartas marcadas com a estrela e, até completar 12, as primeiras do seu deck.
+func deck_liga() -> Array:
+	var r: Array = []
+	for id in (diario.get("deck_liga", []) as Array) + deck:
+		if r.size() < DECK_LIGA and r.count(id) < mini(MAX_COPIAS, deck.count(id)):
+			r.append(id)
+	return r
+
+
+## Marca ou desmarca a carta do deck para a liga (todas as cópias dela).
+func marcar_liga(id: String) -> void:
+	var l: Array = diario.get_or_add("deck_liga", [])
+	if id in l:
+		while id in l:
+			l.erase(id)
+	else:
+		for i in mini(MAX_COPIAS, deck.count(id)):
+			l.append(id)
+
+
+## Save antigo podia ter 3 ou mais cópias: as que passam de 2 voltam para a coleção.
+func _limitar_copias() -> void:
+	for i in range(deck.size() - 1, -1, -1):
+		if deck.count(deck[i]) > MAX_COPIAS and deck.size() > DECK_MIN:
+			deck.remove_at(i)
 
 
 ## Abre um envelope: o comum dá uma carta de elemento; o supremo, um golpe supremo que o
@@ -492,6 +523,7 @@ static func from_dict(d: Dictionary) -> Jogador:
 	j.time_ids = d.time_ids
 	j.companheiro_uid = d.companheiro_uid
 	j.deck = d.deck
+	j._limitar_copias()
 	j.reinos_conquistados = d.reinos_conquistados
 	j.missoes = d.missoes
 	for k in d.diario:

@@ -58,6 +58,9 @@ RAMOS = [
     ]),
     ("captura", "Captura", "esq", [
         ("sacola_selos", "Sacola de Selos", "comum", [], 12000, 250, 10, "Selos de Cobre custam 10% menos.", "sacola_selos"),
+        ("bolsa_criaturas_1", "Bolsa Reforçada", "comum", [], 15000, 0, 10, "+50 lugares na Bolsa de Criaturas.", "mochila_couro"),
+        ("bolsa_criaturas_2", "Bolsa de Domador", "azul", ["bolsa_criaturas_1"], 120000, 0, 26, "+100 lugares na Bolsa de Criaturas.", "mochila_reforcada"),
+        ("bolsa_criaturas_3", "Bolsa Arcana", "vermelha", ["bolsa_criaturas_2"], 480000, 0, 42, "+150 lugares na Bolsa de Criaturas.", "mochila_arcana"),
         ("isca_aromatica", "Isca Aromática", "verde", [], 8000, 150, 8,
          "Libera a receita da Isca Aromática na Alquimia e já vem com 2. Por 5 minutos, a grama alta tem o dobro de encontros, só com criaturas do reino.", "isca_aromatica"),
         ("luvas_arremesso", "Luvas de Arremesso", "verde", [], 30000, 400, 15, "A faixa de 'Excelente' no arremesso fica 10% maior.", "luvas_arremesso"),
@@ -147,6 +150,7 @@ VALORES = {
     "lanterna_mineiro": {"luz": 0.25}, "lanterna_cristal": {"luz": 0.50, "ver_pedras": 1}, "bussola_veios": {"ver_veios": 1},
     "isca_aromatica": {"kit_isca": 2}, "modo_foto": {"foto_extra": 1}, "papeis_pisos": {"desconto_decoracao": 0.25},
     "botas_trilha": {"velocidade": 0.05}, "botas_vento": {"velocidade": 0.10},
+    "bolsa_criaturas_1": {"bolsa": 50}, "bolsa_criaturas_2": {"bolsa": 100}, "bolsa_criaturas_3": {"bolsa": 150},
     "sacola_selos": {"desconto_cobre": 0.10}, "selos_nobres": {"desconto_nobre": 0.10},
     "luvas_arremesso": {"excelente": 0.10}, "luvas_mestre": {"excelente": 0.20},
     "rede_expedicao": {"expedicao_extra": 1}, "amuleto_cintilante": {"cintilante": 1.25},

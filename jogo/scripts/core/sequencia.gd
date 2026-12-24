@@ -1,9 +1,10 @@
 class_name Sequencia
 extends RefCounted
 ## Sequência de vitórias: cada batalha vencida seguida aumenta o prêmio das próximas (Pó, Aço e XP).
-## Uma derrota apaga a chama. Sair correndo e raids perdidas não apagam (raid é desafio, não rotina).
+## Uma derrota comum desce um degrau (o marco anterior). Derrota difícil não mexe: raid, liga, Circuito (24/12).
+## Sair correndo também não. Marco já pago hoje não paga de novo ao subir outra vez.
 ## Também é aqui que as batalhas contam para as conquistas (duelos, vitórias perfeitas, supremos...).
-## Save: Jogador.diario (seq_vitorias, seq_recorde e os contadores abaixo). Números em rotina.json.
+## Save: Jogador.diario (seq_vitorias, seq_recorde, seq_pago [dia, marco] e os contadores abaixo). Números em rotina.json.
 
 
 static func cfg() -> Dictionary:
@@ -35,10 +36,29 @@ static func mult_anterior(j: Jogador) -> float:
 ## Próximo marco com prêmio: {vitorias, itens}. Depois do último da lista, repete a cada `repete`.
 static func proximo_marco(j: Jogador) -> Dictionary:
 	for m in cfg().marcos:
-		if int(m.vitorias) > atual(j):
+		if int(m.vitorias) > maxi(atual(j), pago_hoje(j)):
 			return {"vitorias": int(m.vitorias), "itens": m.itens}
 	var r: Dictionary = cfg().repete
-	return {"vitorias": (atual(j) / int(r.cada) + 1) * int(r.cada), "itens": r.itens}
+	return {"vitorias": (maxi(atual(j), pago_hoje(j)) / int(r.cada) + 1) * int(r.cada), "itens": r.itens}
+
+
+## O maior marco que já pagou hoje (0 = nenhum).
+static func pago_hoje(j: Jogador) -> int:
+	var p: Array = j.diario.get("seq_pago", [0, 0])
+	return int(p[1]) if int(p[0]) == Rotina.dia(int(Time.get_unix_time_from_system())) else 0
+
+
+## Para onde a sequência cai numa derrota comum: o marco logo abaixo.
+static func degrau_abaixo(n: int) -> int:
+	var r: Dictionary = cfg().repete
+	var ultimo := int(cfg().marcos[-1].vitorias)
+	if n > ultimo + int(r.cada):
+		return maxi(ultimo, int((n - 1) / int(r.cada)) * int(r.cada))
+	var d := 0
+	for m in cfg().marcos:
+		if int(m.vitorias) < n:
+			d = int(m.vitorias)
+	return d
 
 
 static func _itens_do_marco(n: int) -> Array:
@@ -60,8 +80,9 @@ static func vencer(j: Jogador) -> Array:
 	_mais(j, "seq_vitorias")
 	var n := atual(j)
 	j.diario["seq_recorde"] = maxi(recorde(j), n)
-	var itens := _itens_do_marco(n)
+	var itens := _itens_do_marco(n) if n > pago_hoje(j) else []
 	if not itens.is_empty():
+		j.diario["seq_pago"] = [Rotina.dia(int(Time.get_unix_time_from_system())), n]
 		itens = itens.filter(func(it): return not (String(it[0]).begins_with("bau_espiritual") or String(it[0]).begins_with("espirito_") or String(it[0]).begins_with("reliquia_")) or Rotina.tem_bau(j))
 		if itens.is_empty():
 			itens = cfg().sem_bau
@@ -76,19 +97,25 @@ static func vencer(j: Jogador) -> Array:
 
 static func perder(j: Jogador) -> Array:
 	var n := atual(j)
-	j.diario["seq_vitorias"] = 0
-	return ["A sequência de %d vitórias acabou. Recorde: %d." % [n, recorde(j)]] if n >= 2 else []
+	var d := degrau_abaixo(n)
+	j.diario["seq_vitorias"] = d
+	if d == 0:
+		j.diario.erase("seq_pago")
+		return ["A sequência de %d vitórias acabou. Recorde: %d." % [n, recorde(j)]] if n >= 2 else []
+	return ["A sequência desceu um degrau: de %d para %d vitórias." % [n, d]]
 
 
 ## Fim de qualquer batalha com o time do jogador. tipo: "selvagem", "duelo", "raid" ou "final".
-## Soma os contadores das conquistas e mexe na sequência. Retorna textos.
-static func fim_de_batalha(j: Jogador, b: Batalha, tipo: String, venceu: bool) -> Array:
+## Soma os contadores das conquistas e mexe na sequência. `dificil`: liga e Circuito, onde perder não custa a sequência.
+static func fim_de_batalha(j: Jogador, b: Batalha, tipo: String, venceu: bool, dificil := false) -> Array:
 	if b.supremo_usado:
 		_mais(j, "supremos_usados")
 	if tipo in ["duelo", "final"]:
 		_mais(j, "duelos_vencidos" if venceu else "duelos_perdidos")
 	if not venceu:
-		return perder(j) if tipo != "raid" else []
+		if tipo == "raid" or dificil:
+			return ["Derrota difícil: sua sequência de %d vitórias continua." % atual(j)] if dificil and atual(j) >= 2 else []
+		return perder(j)
 	if Time.get_datetime_dict_from_system().hour in [2, 3, 4]:
 		_mais(j, "vitorias_madrugada")
 	var de_pe: Array = []

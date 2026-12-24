@@ -2,7 +2,8 @@ class_name TelaCaptura
 extends Control
 ## Tela de captura com arremesso (Fase H7). O Místico fica no centro, num círculo de magia, com um anel
 ## de precisão que encolhe e cresce (verde fácil, amarelo, vermelho difícil). O selo fica embaixo: arraste
-## e solte para cima (a força vem da velocidade); girar o selo em círculo antes de soltar faz a curva.
+## e solte para cima (a força vem da velocidade); girar o selo em círculo antes de soltar faz a curva: ele sai para
+## fora e fecha na criatura, para o lado do giro. O voo, o impacto e os balanços são do SeloVoador.
 ## Frutas (1 por arremesso) e a Carta de Aprisionamento ficam ao lado. Regras em core/captura.gd.
 ## Usada depois da raid (selos de raid = chances) e na natureza (cada arremesso gasta um selo seu).
 
@@ -17,16 +18,21 @@ var local := "Fenda de raid"
 
 const CENTRO := Vector2(640, 300)
 const RAIO_ANEL := 150.0
+const CHAO := 414.0  # y dos pés da criatura
+const PINTADO := {"agua": 566, "inicial": 575, "neve": 561, "vento": 564, "pantano": 650}  # até onde vai a pintura nos fundos com faixa lisa embaixo
 const ORIGEM := Vector2(640, 640)
 const COR_SELO := {"raid": Color("#b07cff"), "cobre": Color("#c87533"), "prata": Color("#d8dde6"), "ouro": Color("#f2c14e")}
 
 var _t := 0.0
 var _arte: ArteCriatura
-var _selo_pos := ORIGEM
+var _selo: SeloVoador
+var _alvo_mao := ORIGEM  # onde o dedo está; o selo segue com um pouco de peso
 var _arrastando := false
 var _pontos: Array = []  # [posição, tempo em ms]
-var _giro := 0.0  # ângulo somado em volta do selo durante o arrasto
-var _ang_ant := INF
+var _giro := 0.0  # ângulo somado pela mudança de direção do dedo (vale em qualquer lugar da tela)
+var _dir_ant := Vector2.ZERO
+var _passo_ant := Vector2.ZERO
+var _fundo: Texture2D
 var _voando := false
 var fruta := ""
 var selo := "cobre"
@@ -45,6 +51,9 @@ func _ready() -> void:
 	Som.entrar(self, "batalha_raid" if not usa_selos_do_jogador else "batalha_selvagem")
 	Som.voz_de(sessao.mistico)
 	sessao.bonus_captura = Captura.bonus_do_mago(jogador)
+	var el := String(sessao.mistico.elementos[0]) if not sessao.mistico.elementos.is_empty() else "inicial"
+	var arq := "res://arte/batalha/%s.png" % el
+	_fundo = load(arq if ResourceLoader.exists(arq) else "res://arte/batalha/inicial.png")
 	_arte = ArteCriatura.new()
 	_arte.de_mistico(sessao.mistico)
 	_arte.size = Vector2(280, 280)
@@ -52,11 +61,14 @@ func _ready() -> void:
 	_arte.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_arte.pivot_offset = Vector2(140, 170)
 	add_child(_arte)
+	_selo = SeloVoador.new()
+	_selo.pos = ORIGEM
 	_frente = Control.new()
 	_frente.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_frente.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_frente.draw.connect(_desenhar_frente)
 	add_child(_frente)
+	add_child(_selo)
 	var t := Tema.label(titulo if titulo != "" else "Capture %s!" % sessao.mistico.nome_exibido(), 30, Tema.OURO, true)
 	t.position = Vector2(0, 14)
 	t.size = Vector2(1280, 40)
@@ -163,9 +175,34 @@ func anel() -> float:
 
 func _process(dt: float) -> void:
 	_t += dt
+	if _selo:
+		_selo.cor = COR_SELO.get(selo if usa_selos_do_jogador else "raid", Tema.OURO)
+		var tr := _selo.tremor if Config.efeitos_completos() else 0.0
+		position = Vector2(randf_range(-tr, tr), randf_range(-tr, tr)).round() if tr > 0.4 else Vector2.ZERO
+		if not _voando:
+			_selo_na_mao(dt)
 	queue_redraw()
 	if _frente:
 		_frente.queue_redraw()
+
+
+## O selo segue o dedo com peso: atrasa um pouco, inclina na direção do movimento e roda junto com o giro.
+func _selo_na_mao(dt: float) -> void:
+	if _arrastando and not _pontos.is_empty() and Time.get_ticks_msec() - int(_pontos[-1][1]) > 260:
+		_giro = move_toward(_giro, 0.0, dt * TAU)  # parou de girar: a curva se desfaz
+	var alvo := _alvo_mao if _arrastando else ORIGEM + Vector2(0, sin(_t * 2.2) * 4.0)
+	var ant := _selo.pos
+	_selo.pos = _selo.pos.lerp(alvo, 1.0 - exp(-dt * (30.0 if _arrastando else 9.0)))
+	var v := (_selo.pos - ant) / maxf(dt, 0.001)
+	_selo.tombo = lerpf(_selo.tombo, clampf(v.x * 0.0006, -0.5, 0.5), 1.0 - exp(-dt * 12.0))
+	_selo.deitado = lerpf(_selo.deitado, 1.0 - 0.35 * forca_giro(), 1.0 - exp(-dt * 10.0))
+	_selo.esc = lerpf(_selo.esc, 1.14 if _arrastando else 1.0, 1.0 - exp(-dt * 14.0))
+	_selo.giro += dt * (0.5 + signf(_giro) * 22.0 * forca_giro() * (1.0 if _arrastando else 0.0))
+	if _arrastando and forca_giro() > 0.35:
+		var a := randf() * TAU
+		_selo._soltar_faisca(_selo.pos + Vector2(cos(a), sin(a)) * 44.0, Vector2(-sin(a), cos(a)) * signf(_giro) * 190.0, 0.32, 3.5, 0.0)
+		if curva_armada():
+			_selo.brilho = maxf(_selo.brilho, 0.55)
 
 
 func _gui_input(ev: InputEvent) -> void:
@@ -174,21 +211,40 @@ func _gui_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
 		if ev.pressed and ev.position.distance_to(ORIGEM) < 80.0 and selos_restantes() > 0:
 			_arrastando = true
+			_alvo_mao = ev.position
 			_pontos = [[ev.position, Time.get_ticks_msec()]]
 			_giro = 0.0
-			_ang_ant = INF
+			_dir_ant = Vector2.ZERO
+			_passo_ant = ev.position
 		elif not ev.pressed and _arrastando:
 			_arrastando = false
 			_soltar()
 	elif ev is InputEventMouseMotion and _arrastando:
-		_selo_pos = ev.position
+		_alvo_mao = ev.position
 		_pontos.append([ev.position, Time.get_ticks_msec()])
-		var rel: Vector2 = ev.position - ORIGEM
-		if rel.length() > 20.0:
-			var a := rel.angle()
-			if _ang_ant != INF:
-				_giro += wrapf(a - _ang_ant, -PI, PI)
-			_ang_ant = a
+		_somar_giro(ev.position)
+
+
+## Soma quanto a direção do dedo virou. Antes o ângulo era medido em volta do ponto de saída: quem girava um pouco
+## acima dele não somava nada, e o selo rodava sem fazer curva.
+func _somar_giro(p: Vector2) -> void:
+	var d := p - _passo_ant
+	if d.length() < 9.0:  # passos curtos demais são tremida da mão
+		return
+	_passo_ant = p
+	if _dir_ant != Vector2.ZERO:
+		var a := _dir_ant.angle_to(d)
+		if absf(a) < 2.3:  # meia-volta seca é vai e vem, não círculo
+			var antes := curva_armada()
+			_giro = clampf(_giro + a, -TAU * 2.0, TAU * 2.0)
+			if curva_armada() and not antes:
+				Som.efeito("bonus")
+	_dir_ant = d
+
+
+## 0 a 1: o quanto falta para a curva armar.
+func forca_giro() -> float:
+	return clampf(absf(_giro) / (TAU * float(Captura.dados().curva.voltas)), 0.0, 1.0)
 
 
 func curva_armada() -> bool:
@@ -209,8 +265,14 @@ func _soltar() -> void:
 	var dt := maxf(0.016, (agora - t0) / 1000.0)
 	var v := (fim - ini) / dt
 	if v.y > -350.0:  # não foi para cima: o selo volta para a mão, sem gastar a chance
-		_selo_pos = ORIGEM
+		_giro = 0.0
 		return
+	arremessar_para(alvo_do_gesto(v, curva_armada(), signf(_giro)), curva_armada())
+
+
+## Onde o selo chega com esta velocidade do dedo. Na curva ele fecha para o lado do giro: vale tanto quem mira direto
+## quanto quem joga para fora esperando o selo voltar.
+static func alvo_do_gesto(v: Vector2, curva := false, lado := 0.0) -> Vector2:
 	var dir := v.normalized()
 	var alcance := v.length() * 0.34
 	var precisa := (ORIGEM.y - CENTRO.y) / maxf(0.2, -dir.y)
@@ -219,10 +281,13 @@ func _soltar() -> void:
 		ponto = ORIGEM + dir * alcance  # fraco demais: cai antes
 	elif alcance > precisa * 1.45:
 		ponto = ORIGEM + dir * precisa * 1.5  # forte demais: passa por cima
-	arremessar_para(ponto, curva_armada())
+	if curva:
+		var volta := clampf(CENTRO.x - ponto.x, 0.0, SeloVoador.GANCHO) if lado > 0.0 else clampf(CENTRO.x - ponto.x, -SeloVoador.GANCHO, 0.0)
+		ponto.x += volta
+	return ponto
 
 
-## Lança o selo até `ponto` (também usado pelos testes e prints). Curva: sai em arco, desvia um pouco.
+## Lança o selo até `ponto` (também usado pelos testes e prints). Curva: sai para fora e fecha no fim.
 func arremessar_para(ponto: Vector2, curva := false) -> void:
 	if _voando or sessao.acabou() or selos_restantes() <= 0:
 		return
@@ -242,19 +307,16 @@ func arremessar_para(ponto: Vector2, curva := false) -> void:
 	Som.efeito("arremesso")
 	if curva:
 		ponto += Vector2(sessao.rng.randf_range(-35, 35), sessao.rng.randf_range(-20, 20))
-	var lado := signf(_giro) if _giro != 0.0 else 1.0
-	var ctrl := (ORIGEM + ponto) * 0.5 + (Vector2(-260 * lado, -60) if curva else Vector2(0, -120))
-	var de := _selo_pos
-	var tw := create_tween()
-	tw.tween_method(func(k: float):
-		_selo_pos = de.lerp(ctrl, k).lerp(ctrl.lerp(ponto, k), k), 0.0, 1.0, 0.55)
-	await tw.finished
+	var lado := (signf(_giro) if _giro != 0.0 else 1.0) if curva else 0.0
+	var x0 := _selo.pos.x
 	var acertou := ponto.distance_to(CENTRO + Vector2(0, -20)) < 100.0
+	await _selo.voar(ponto, CHAO if ponto.y < CHAO else ponto.y + 30.0, lado, 95.0 if curva else 125.0)
 	var r := sessao.arremessar(acertou, anel(), curva, f)
 	ultimo = r
-	await _animar(r, curva)
-	_selo_pos = ORIGEM
+	await _animar(r, curva, ponto.x - x0)
 	_giro = 0.0
+	if not sessao.acabou():
+		await _selo.voltar_para_mao(ORIGEM)
 	_voando = false
 	ocupado = false
 	_montar_lado()
@@ -262,69 +324,43 @@ func arremessar_para(ponto: Vector2, curva := false) -> void:
 		_fim()
 
 
-func _animar(r: Dictionary, curva: bool) -> void:
-	var cor_ac := Tema.OURO
+func _animar(r: Dictionary, curva: bool, vel_x := 0.0) -> void:
 	match String(r.resultado):
 		"errou":
 			_mostrar("Errou!", Tema.TEXTO_SUAVE)
-			Som.efeito("passo", 8.0)
-			var tw := create_tween()
-			tw.tween_property(self, "_selo_pos", _selo_pos + Vector2(0, 160), 0.35)
-			await tw.finished
+			await _selo.perder(vel_x)
 		"rebateu":
 			_mostrar("%s  %s rebateu o selo!" % [Captura.dados().acertos[r.acerto].nome, sessao.mistico.nome], Tema.RUIM)
-			Som.efeito("captura_falha")
-			var tw := create_tween()
-			tw.tween_property(_arte, "rotation", -0.25, 0.08)
-			tw.tween_property(_arte, "rotation", 0.0, 0.1)
-			tw.parallel().tween_property(self, "_selo_pos", _selo_pos + Vector2(420, -140), 0.4)
-			EfeitosBatalha.clarao(self, CENTRO, Color.WHITE, 70, 0.2)
-			await tw.finished
+			await _selo.rebater(_arte)
 		_:
-			_mostrar(String(Captura.dados().acertos[r.acerto].nome) + ("  Curva!" if curva else "") + ("  +%d XP" % int(r.xp)), cor_ac)
-			EfeitosBatalha.clarao(self, CENTRO, COR_SELO.get(selo if usa_selos_do_jogador else "raid", Tema.OURO).lightened(0.4), 90, 0.3)
-			var tw := create_tween().set_parallel()
-			tw.tween_property(_arte, "scale", Vector2(0.05, 0.05), 0.25)
-			tw.tween_property(_arte, "modulate", Color(3, 3, 3, 0), 0.25)
-			tw.tween_property(self, "_selo_pos", CENTRO + Vector2(0, 60), 0.25)
-			await tw.finished
-			Som.efeito("bonus")
+			_mostrar(String(Captura.dados().acertos[r.acerto].nome) + ("  Curva!" if curva else "") + ("  +%d XP" % int(r.xp)), Tema.OURO)
+			await _selo.impacto(_arte, String(r.acerto) == "excelente")
+			await _selo.puxar(_arte, CENTRO + Vector2(0, -150))
+			await _selo.cair(CHAO + 8.0)
 			for i in int(r.balancos):  # o selo balança 1 a 3 vezes
-				Som.efeito("batimento", float(i) * 1.5)
-				var tb := create_tween()
-				tb.tween_property(self, "_balanco", 0.4, 0.14)
-				tb.tween_property(self, "_balanco", -0.4, 0.18)
-				tb.tween_property(self, "_balanco", 0.0, 0.12)
-				tb.tween_interval(0.3)
-				await tb.finished
+				await _selo.balancar(i, 1.0 if i % 2 == 0 else -1.0)
 			if r.resultado == "capturado":
 				Som.entrar(self, "")
 				Som.jingle("captura")
+				_selo.fechar()
 				if Config.efeitos_completos():
-					EfeitosBatalha.estouro_estrelas(self, CENTRO + Vector2(0, 60))
-				else:
-					EfeitosBatalha.clarao(self, CENTRO, Tema.OURO, 90, 0.3)
+					EfeitosBatalha.estouro_estrelas(self, _selo.pos)
 				_mostrar("%s foi capturado!" % sessao.mistico.nome, Tema.OURO)
-				await get_tree().create_timer(1.0).timeout
+				await get_tree().create_timer(1.2).timeout
 				return
 			_mostrar("%s escapou do selo!" % sessao.mistico.nome, Tema.RUIM)
-			Som.efeito("captura_falha")
 			Som.voz_de(sessao.mistico)
-			EfeitosBatalha.clarao(self, CENTRO, Color.WHITE, 80, 0.25)
-			_arte.scale = Vector2.ONE
-			_arte.modulate = Color(3, 3, 3)
-			create_tween().tween_property(_arte, "modulate", Color.WHITE, 0.35)
+			await _selo.quebrar(_arte)
 	if r.get("fugiu", false):
 		_mostrar(("%s fugiu!" if sessao.fica else "Acabaram as chances… %s fugiu!") % sessao.mistico.nome, Tema.RUIM)
 		var tf := create_tween().set_parallel()
 		tf.tween_property(_arte, "position", _arte.position + Vector2(0, -260), 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 		tf.tween_property(_arte, "modulate:a", 0.0, 0.7)
 		await tf.finished
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.3).timeout
 
 
-var _balanco := 0.0
-var _frente: Control  # anel e selo, desenhados na frente do Místico
+var _frente: Control  # anel e dicas, desenhados na frente do Místico
 
 
 func _mostrar(t: String, cor: Color) -> void:
@@ -338,6 +374,7 @@ func _usar_carta() -> void:
 	if not sessao.usar_aprisionamento(jogador):
 		return
 	_voando = true
+	_selo.visivel = false
 	_mostrar("Carta de Aprisionamento: captura garantida!", Tema.OURO)
 	Som.entrar(self, "")
 	Som.jingle("captura")
@@ -361,8 +398,12 @@ func _fim() -> void:
 # ---------------------------------------------------------------- desenho
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), Color("#0d0820"))
-	draw_circle(CENTRO + Vector2(0, 110), 260, Color(0.35, 0.2, 0.6, 0.18))
+	var alt := float(PINTADO.get(_fundo.resource_path.get_file().get_basename(), 720))
+	var larg := alt * 1320.0 / 744.0  # corta a faixa lisa de baixo e enche a tela sem esticar
+	draw_texture_rect_region(_fundo, Rect2(-20, -12, 1320, 744), Rect2((1280.0 - larg) * 0.5, 0, larg, alt))
+	draw_rect(Rect2(-20, -12, 1320, 744), Color(0.05, 0.03, 0.13, 0.34))
+	var esc := Color(0.05, 0.03, 0.13, 0.8)  # escurece em cima, para ler o título sobre a pintura
+	draw_polygon(PackedVector2Array([Vector2(-20, -12), Vector2(1300, -12), Vector2(1300, 130), Vector2(-20, 130)]), PackedColorArray([esc, esc, Color(esc, 0), Color(esc, 0)]))
 	# círculo de magia no chão, girando
 	var chao := CENTRO + Vector2(0, 110)
 	draw_set_transform(chao, 0.0, Vector2(1.0, 0.35))
@@ -380,19 +421,22 @@ func _desenhar_frente() -> void:
 	if not sessao.acabou() and _arte.modulate.a > 0.5:
 		c.draw_arc(CENTRO + Vector2(0, -20), RAIO_ANEL * anel(), 0, TAU, 64, _cor_anel(), 5.0)
 		c.draw_arc(CENTRO + Vector2(0, -20), RAIO_ANEL, 0, TAU, 64, Color(1, 1, 1, 0.18), 2.0)
-	# o selo
 	var cor: Color = COR_SELO.get(selo if usa_selos_do_jogador else "raid", Tema.OURO)
-	var esc := lerpf(1.0, 0.6, clampf((ORIGEM.y - _selo_pos.y) / (ORIGEM.y - CENTRO.y), 0.0, 1.0))
-	c.draw_set_transform(_selo_pos, _balanco + (_t * 6.0 if _voando else 0.0), Vector2(esc, esc))
-	EfeitosBatalha.desenhar_selo(c, Vector2.ZERO, 40, cor, _t)
-	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-	if _arrastando and curva_armada():
-		c.draw_arc(_selo_pos, 56, 0, TAU, 32, Color(1, 0.9, 0.4, 0.9), 4.0)
+	if _arrastando and forca_giro() > 0.12:  # o aro enche conforme gira; cheio, a curva está armada
+		var cheio := curva_armada()
+		c.draw_arc(_selo.pos, 60, 0, TAU, 40, Color(0, 0, 0, 0.35), 7.0)
+		c.draw_arc(_selo.pos, 60, -PI / 2, -PI / 2 + signf(_giro) * TAU * forca_giro(), 40, Color(1, 0.88, 0.4) if cheio else Color(1, 1, 1, 0.85), 5.0)
+		if cheio:
+			var fc := get_theme_default_font()
+			var lc := fc.get_string_size("Curva!", HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
+			c.draw_string_outline(fc, _selo.pos + Vector2(-lc * 0.5, -74), "Curva!", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, 6, Color(0, 0, 0, 0.85))
+			c.draw_string(fc, _selo.pos + Vector2(-lc * 0.5, -74), "Curva!", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(1, 0.88, 0.4))
 	if not _voando and not sessao.acabou():
 		var f := get_theme_default_font()
 		var dica := "Arraste o selo para cima e solte · gire em círculo antes de soltar para fazer curva" if selos_restantes() > 0 else "Sem selos para arremessar"
 		var w := f.get_string_size(dica, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
-		c.draw_string(f, Vector2(640 - w * 0.5, 712), dica, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Tema.TEXTO_SUAVE)
+		c.draw_string_outline(f, Vector2(640 - w * 0.5, 712), dica, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 5, Color(0, 0, 0, 0.8))
+		c.draw_string(f, Vector2(640 - w * 0.5, 712), dica, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Tema.TEXTO)
 	# chances que sobram (selinhos no canto)
 	for i in (0 if sessao.fica else sessao.chances_total):
 		var p := Vector2(1240 - i * 34, 100)

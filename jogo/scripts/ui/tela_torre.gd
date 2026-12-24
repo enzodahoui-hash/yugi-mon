@@ -21,6 +21,7 @@ signal enfrentar_raid(f: Dictionary)
 var jogador: Jogador
 var id := ""
 var mapa_id := ""
+var janela: JanelaSim  # testes
 var botoes := {}  # testes
 var _msg := ""
 var _ruim := false
@@ -202,10 +203,11 @@ func _ficha(tr: Dictionary, minha: String) -> void:
 			_montar.call_deferred(), false, 16)
 	if eh_minha:
 		botoes["voltar"] = PecasGinasio.botao(p, "Chamar", Rect2(160, 102, 136, 40), func():
-			Ginasios.recolher(jogador, id)
-			mudou.emit()
-			_escolhida = -1
-			_avisar("%s voltou para casa." % m.nome_exibido()), false, 16)
+			janela = JanelaSim.pedir(self, "Chamar %s de volta?" % m.nome_exibido(), Ginasios.texto_chamar(jogador, id), "Chamar", func():
+				var pago := Ginasios.recolher(jogador, id)
+				mudou.emit()
+				_escolhida = -1
+				_avisar("%s voltou para casa. %s" % [m.nome_exibido(), pago])), false, 16)
 
 
 func _falta(g: Dictionary) -> String:

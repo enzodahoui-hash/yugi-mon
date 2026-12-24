@@ -149,7 +149,7 @@ func _serie(e: Dictionary) -> void:
 	var liga_id := String(s.get("liga", Circuito.liga(_agora())))
 	var fora := Circuito.barrados(time, liga_id)
 	if not fora.is_empty():
-		_txt("Na Copa não entra lendária: troque %s." % ", ".join(fora), 14, Color("#ff9d8f"), Vector2(18, 262), c, 570, true)
+		_txt(" ".join(fora), 14, Color("#ff9d8f"), Vector2(18, 262), c, 570, true)
 	var txt := "Começar a série"
 	if not s.is_empty():
 		txt = "Duelo %d de 5" % (res.size() + 1)

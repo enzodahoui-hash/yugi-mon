@@ -36,6 +36,7 @@ var _uid_ouvido := ""
 var evol_lbl: Label
 var btn_companheiro: Button
 var btn_montar: Button
+var janela: JanelaSim  # testes
 var btn_aprendizes: Button
 var _tela_aprendizes: Control
 var stats_lbl: Label
@@ -257,7 +258,11 @@ func _montar() -> void:
 	var par := HBoxContainer.new()
 	par.add_theme_constant_override("separation", 8)
 	dir.add_child(par)
-	btn_aprendizes = Tema.botao("", abrir_aprendizes)
+	btn_aprendizes = Tema.botao("", func():
+		if Ginasios.torre_de(jogador, _atual().uid) != "":
+			chamar_do_ginasio()
+		else:
+			abrir_aprendizes())
 	for b in [btn_companheiro, btn_aprendizes]:
 		b.custom_minimum_size = Vector2(216, 40)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -298,6 +303,16 @@ func _seta(t: String, passo: int) -> Button:
 
 
 # ================================================================ atualização
+
+## Guardiã de ginásio: volta para casa com os Lumes das horas de guarda; sozinha, deixa a torre vaga.
+func chamar_do_ginasio() -> void:
+	var m := _atual()
+	var id := Ginasios.torre_de(jogador, m.uid)
+	janela = JanelaSim.pedir(self, "Chamar %s de volta?" % m.nome_exibido(), Ginasios.texto_chamar(jogador, id), "Chamar", func():
+		var pago := Ginasios.recolher(jogador, id)
+		msg_lbl.text = "%s voltou para casa. %s" % [m.nome_exibido(), pago]
+		_atualizar())
+
 
 ## Tela dos aprendizes por cima do estábulo (H5).
 func abrir_aprendizes() -> void:
@@ -469,6 +484,8 @@ func _atualizar() -> void:
 	var com := Aprendizes.com_quem(jogador, m.uid)
 	btn_aprendizes.text = ("Aprendizes ▸ (com %s)" % Aprendizes.nome(Aprendizes.buscar(jogador, com))) if com != "" \
 		else ("Aprendizes ▸" if not jogador.aprendizes.is_empty() or Aprendizes.vaga_pendente(jogador) else "Aprendizes ▸ (nível %d)" % int(Aprendizes.dados().niveis_vaga[0]))
+	if Ginasios.torre_de(jogador, m.uid) != "":
+		btn_aprendizes.text = "Chamar do ginásio"
 	var st2: Dictionary = m.estatisticas
 	stats_lbl.text = "Batalhas %d  ·  Vitórias %d  ·  Derrotas %d\nCapturado em %s  ·  %s" % [st2.batalhas, st2.vitorias, st2.derrotas, m.capturado_em.local, m.capturado_em.data.substr(0, 10)]
 	queue_redraw()

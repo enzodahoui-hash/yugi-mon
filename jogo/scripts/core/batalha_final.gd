@@ -11,7 +11,9 @@ var fase := 1
 
 
 func _init(p_time: Array[Mistico], p_inimigos: Array[Mistico], p_supremo: Mistico, p_modo: Dictionary, semente := -1, p_deck: Array = [], p_deck_ini: Array = []) -> void:
-	super(p_time, p_inimigos, p_modo, semente, p_deck, p_deck_ini)
+	var m := p_modo.duplicate()
+	m["final"] = true
+	super(p_time, p_inimigos, m, semente, p_deck, p_deck_ini)
 	supremo = p_supremo
 	nome_adversario = "Ozne"
 

@@ -1744,6 +1744,7 @@ func usa_arremesso() -> bool:
 
 var captura_extras: Array = []
 var _fruta_perguntada := false
+var btn_abrir_lugar: Button  # testes
 var btn_fruta_sem: Button  # testes  # textos da captura com arremesso, para o mundo mostrar
 
 
@@ -1823,6 +1824,9 @@ func selo_automatico() -> String:
 
 
 func _mostrar_captura() -> void:
+	if jogador and not batalha.guiada and Bolsa.trava_captura(jogador, batalha.inimigo):
+		_janela_bolsa_cheia()
+		return
 	# antes do primeiro selo: pergunta se quer usar uma fruta (só quando há fruta na mochila e a janela
 	# clássica não vai aparecer, porque nela a fruta já fica na tela)
 	if (usa_arremesso() or usa_automatica()) and not _fruta_perguntada and _tem_fruta():
@@ -1839,6 +1843,24 @@ func _mostrar_captura() -> void:
 			_tentar(sid)
 			return
 	_janela_captura()
+
+
+## Sem lugar na Bolsa de Criaturas: descartar na hora ou deixar ir. O selo só é gasto depois de abrir vaga.
+func _janela_bolsa_cheia() -> void:
+	var v := _janela("Bolsa de Criaturas cheia")
+	var t := Tema.label("Você tem %d de %d criaturas. Descarte repetidas fracas para abrir lugar: %s espera." % [jogador.estabulo.size(), Bolsa.limite(jogador), batalha.inimigo.nome_exibido()], 16, Tema.TEXTO_SUAVE)
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD
+	t.custom_minimum_size = Vector2(460, 0)
+	v.add_child(t)
+	btn_abrir_lugar = Tema.botao("Descartar e abrir lugar", func():
+		var d := TelaDescarte.new()
+		d.jogador = jogador
+		d.fechar.connect(func():
+			d.queue_free()
+			_mostrar_captura())
+		sobreposicao.add_child(d), true)
+	v.add_child(btn_abrir_lugar)
+	v.add_child(Tema.botao_sair("✕  Sair da batalha (deixar ir)", func(): batalha.desistir_captura(); _mostrar_fim()))
 
 
 ## Janela da captura clássica: escolha da fruta (antes do selo) e dos selos com a chance já com a fruta.
@@ -1916,32 +1938,20 @@ func _tentar(sid: String) -> void:
 	var completo := Config.efeitos_completos()
 	var cor: Color = {"cobre": Color("#c87533"), "prata": Color("#d8dde6"), "ouro": Color("#f2c14e")}[sid]
 	var centro := _centro(arte_ini)
-	# o selo voa do seu lado até o Místico enfraquecido, girando
-	var selo := EfeitosBatalha.desenho(sobreposicao, func(c: Control, t: float): EfeitosBatalha.desenhar_selo(c, Vector2(55, 55), 46, cor, t), 0)
-	selo.size = Vector2(110, 110)
-	selo.pivot_offset = Vector2(55, 55)
-	selo.position = _centro(arte_jog) - Vector2(55, 55)
+	# o selo sai do seu lado em arco, bate, quica para trás e puxa a criatura (a mesma peça da tela de arremesso)
+	var selo := SeloVoador.new(cor)
+	selo.pos = _centro(arte_jog) + Vector2(0, -20)
+	sobreposicao.add_child(selo)
+	var y_chao: float = _base(arte_ini).y + 6.0
 	Som.efeito("arremesso")
-	var tw0 := create_tween().set_parallel()
-	tw0.tween_property(selo, "position", centro - Vector2(55, 55), 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tw0.tween_property(selo, "rotation", TAU * 2, 0.35)
-	await tw0.finished
-	selo.rotation = 0.0
-	# a criatura é puxada para dentro do selo
-	EfeitosBatalha.clarao(sobreposicao, centro, cor.lightened(0.4), 80, 0.3)
+	await selo.voar(centro, y_chao, 0.6, 150.0, 0.62)
 	arte_ini.pivot_offset = arte_ini.size * Vector2(0.5, 0.55)
-	var tw1 := create_tween().set_parallel()
-	tw1.tween_property(arte_ini, "scale", Vector2(0.05, 0.05), 0.25)
-	tw1.tween_property(arte_ini, "modulate", Color(3, 3, 3, 0.0), 0.25)
-	await tw1.finished
+	await selo.impacto(arte_ini)
+	await selo.puxar(arte_ini, centro + Vector2(-20, -120))
 	arte_ini.visible = false
 	arte_ini.scale = Vector2.ONE
-	arte_ini.rotation = 0.0
 	arte_ini.modulate = Color.WHITE
-	var faiscas: CPUParticles2D = null
-	if completo:
-		faiscas = EfeitosBatalha.particulas(sobreposicao, centro, {"unico": false, "tex": "faisca", "qtd": 24, "vida": 0.6,
-			"vel": [20, 50], "orbita": [0.8, 1.4], "raio": 66.0, "cores": [Color.WHITE, cor, Color(cor, 0)]})
+	await selo.cair(y_chao)
 	var r := batalha.tentar_captura(sid)
 	batalha.fruta_captura = ""
 	if r == "capturado" and fruta_usada != "" and jogador:
@@ -1949,44 +1959,24 @@ func _tentar(sid: String) -> void:
 		if fx > 1:
 			jogador.inventario.adicionar(Progressao.chave_fragmento(batalha.inimigo.especie_id), 3 * (fx - 1))
 			_adicionar_log("Cajá Gêmeo: +%d fragmentos extras!" % (3 * (fx - 1)), "sistema")
-	var tw := create_tween()
 	for i in 3:
-		tw.tween_callback(Som.efeito.bind("batimento", float(i) * 1.5))
-		tw.tween_property(selo, "rotation", 0.35, 0.15)
-		tw.tween_property(selo, "rotation", -0.35, 0.15)
-		tw.tween_property(selo, "rotation", 0.0, 0.1)
-		tw.tween_interval(0.25)
-	await tw.finished
-	if faiscas:
-		EfeitosBatalha.parar(faiscas)
+		await selo.balancar(i, 1.0 if i % 2 == 0 else -1.0)
 	if r == "capturado":
 		Som.entrar(self, "")
 		Som.jingle("captura")
 		if completo:
-			EfeitosBatalha.estouro_estrelas(sobreposicao, centro)
-		else:
-			EfeitosBatalha.clarao(sobreposicao, centro, Tema.OURO, 90, 0.3)
-		var tw2 := create_tween()
-		tw2.tween_property(selo, "scale", Vector2(1.3, 1.3), 0.12)
-		tw2.tween_property(selo, "scale", Vector2.ZERO, 0.3)
+			EfeitosBatalha.estouro_estrelas(sobreposicao, selo.pos)
+		selo.fechar()
 		await get_tree().create_timer(0.9).timeout
 		_mostrar_fim()
 	else:
 		# o selo racha e a criatura escapa num clarão
-		Som.efeito("captura_falha")
 		Som.voz_de(batalha.inimigo)
-		if completo:
-			EfeitosBatalha.particulas(sobreposicao, centro, {"tex": "estilhaco", "qtd": 24, "vida": 0.7, "vel": [160, 320],
-				"grav": Vector2(0, 700), "giro": [-400, 400], "cores": [cor.lightened(0.4), cor, Color(cor, 0)]})
-		EfeitosBatalha.clarao(sobreposicao, centro, Color.WHITE, 80, 0.25)
-		if is_instance_valid(selo):
-			selo.queue_free()
+		await selo.quebrar(arte_ini, Vector2(1.04, 0.9) if arte_ini.caido else Vector2.ONE)
 		arte_ini.visible = r != "fugiu"
-		arte_ini.modulate = Color(3, 3, 3)
 		if arte_ini.caido:
 			arte_ini.rotation = 0.22
-			arte_ini.scale = Vector2(1.04, 0.9)
-		create_tween().tween_property(arte_ini, "modulate", COR_CAIDO if arte_ini.caido else Color.WHITE, 0.35)
+			arte_ini.modulate = COR_CAIDO
 		_fila.clear()
 		_adicionar_log("%s escapou do selo!" % batalha.inimigo.nome_exibido() if r == "escapou" else "%s fugiu!" % batalha.inimigo.nome_exibido(), "ruim")
 		await get_tree().create_timer(0.4).timeout

@@ -115,10 +115,9 @@ static func em_serie(j: Jogador, t := -1) -> bool:
 	return not (estado(j, t).serie as Dictionary).is_empty()
 
 
-## Quem não pode entrar na liga da semana (nomes). Vazio = o time todo pode.
+## O que impede o time de entrar na liga da semana (frases). Vazio = pode.
 static func barrados(time: Array, id_liga: String) -> Array:
-	var veta: Array = Runas.info(id_liga).get("veta", [])
-	return time.filter(func(m): return String(Dados.especies[m.especie_id].raridade) in veta).map(func(m): return m.nome_exibido())
+	return Runas.problemas(time, id_liga, true)
 
 
 ## Sorteia os 5 rivais: 4 alunos ou magos das Ligas e, no fim, um professor ou campeão. Ninguém se repete.
@@ -160,7 +159,8 @@ static func pontos_da_vitoria(serie: Dictionary) -> int:
 
 
 ## Registra o duelo. {pontos (com sinal), antes, depois, subiu (divisão nova na temporada), fim, vitorias, itens}
-static func registrar(j: Jogador, venceu: bool, t := -1) -> Dictionary:
+## `na_mao`: venceu sem usar o Auto; no fim da série, 25% a mais do Aço na proporção dessas vitórias.
+static func registrar(j: Jogador, venceu: bool, t := -1, na_mao := false) -> Dictionary:
 	var e := estado(j, t)
 	var s: Dictionary = e.serie
 	if s.is_empty():
@@ -174,6 +174,8 @@ static func registrar(j: Jogador, venceu: bool, t := -1) -> Dictionary:
 	var subiu := nova > int(e.topo)
 	e.topo = maxi(int(e.topo), nova)
 	(s.res as Array).append(venceu)
+	if venceu and na_mao:
+		s["mao"] = int(s.get("mao", 0)) + 1
 	var r := {"pontos": int(e.pontos) - antes, "antes": antes, "depois": int(e.pontos), "subiu": subiu, "fim": false, "vitorias": vitorias(s), "itens": [], "venceu": venceu}
 	if (s.res as Array).size() >= int(cfg().duelos):
 		r.fim = true
@@ -182,6 +184,13 @@ static func registrar(j: Jogador, venceu: bool, t := -1) -> Dictionary:
 			r.itens = cfg().premios[vitorias(s)]
 			for it in r.itens:
 				Rotina.dar(j, String(it[0]), int(it[1]))
+			var aco := 0
+			for it in r.itens:
+				aco += int(it[1]) if String(it[0]) == "aco" else 0
+			var extra := roundi(aco * AcoesInterior.BONUS_MAO * int(s.get("mao", 0)) / maxi(1, vitorias(s)))
+			if extra > 0:
+				j.inventario.aco_negro += extra
+				r["aco_mao"] = extra
 		j.diario["circuito_series"] = int(j.diario.get("circuito_series", 0)) + 1
 		e.serie = {}
 	return r

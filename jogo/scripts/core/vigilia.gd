@@ -17,6 +17,7 @@ var aco := 0
 var itens := {}  # id -> quantidade
 var batidas := 0
 var encontros := 0
+var trocadas := 0  # repetidas fracas que viraram fragmentos por falta de lugar
 var capturas: Array = []  # [{especie, nivel, cintilante}]
 var fugiram := 0
 var selos_gastos := 0
@@ -127,13 +128,15 @@ static func tentar_captura(j: Jogador, m: Mistico, local: String, rng: RandomNum
 	Talentos.parte_captura = float(cfg().get("mistica", 0.25))
 	var txt := s.aplicar(j, local)
 	Talentos.parte_captura = 1.0
-	return {"resultado": s.resultado, "selos": gastos, "textos": txt}
+	var saiu := Bolsa.abrir_vaga(j) if s.resultado == "capturado" else null  # bolsa cheia: sai a repetida mais fraca
+	return {"resultado": s.resultado, "selos": gastos, "textos": txt, "saiu": saiu}
 
 
 func registrar_encontro(m: Mistico, res: Dictionary) -> void:
 	encontros += 1
 	selos_gastos += int(res.get("selos", 0))
 	if res.resultado == "capturado":
+		trocadas += 1 if res.get("saiu") != null else 0
 		capturas.append({"especie": m.especie_id, "nivel": m.nivel, "cintilante": m.cintilante})
 	else:
 		fugiram += 1

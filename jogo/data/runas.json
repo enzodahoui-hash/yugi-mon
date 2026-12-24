@@ -1,5 +1,9 @@
 {
  "_sobre": "Ligas dos duelos contra magos (scripts/core/runas.gd), pedido do dono em 22/12: 1.000, 2.000 e sem limite. Só valem nesses duelos (e no PvP do futuro); mato, raids e chefes não têm teto. Quem passa do teto entra com o poder reduzido até caber, só naquele duelo. PM = ATQ × raiz(DEF × HP): o ATQ é o que mais encarece, então com teto rende mais 0/15/15 e na Liga Aberta rende mais 15/15/15. 'mult_aco' multiplica o Aço Negro da vitória; 'bau' sai na 1ª vitória do dia em cada liga.",
+ "_vida": "Vida a mais só nos duelos contra magos, dos dois lados (não entra no PM): por elemento e para quem cabe na liga sem encolher.",
+ "vida_elemento": {"metal": 0.15, "eletrico": 0.08},
+ "vida_no_ponto": 0.08,
+ "max_lendarias": 1,
  "ordem": [
   "crescente",
   "plena",

@@ -421,6 +421,52 @@
      ]
     },
     {
+     "id": "bolsa_criaturas_1",
+     "nome": "Bolsa Reforçada",
+     "raridade": "comum",
+     "pais": [],
+     "aco": 15000,
+     "devolve": 0,
+     "nivel": 10,
+     "efeito": "+50 lugares na Bolsa de Criaturas.",
+     "icone": "mochila_couro",
+     "valores": {
+      "bolsa": 50
+     }
+    },
+    {
+     "id": "bolsa_criaturas_2",
+     "nome": "Bolsa de Domador",
+     "raridade": "azul",
+     "pais": [
+      "bolsa_criaturas_1"
+     ],
+     "aco": 120000,
+     "devolve": 0,
+     "nivel": 26,
+     "efeito": "+100 lugares na Bolsa de Criaturas.",
+     "icone": "mochila_reforcada",
+     "valores": {
+      "bolsa": 100
+     }
+    },
+    {
+     "id": "bolsa_criaturas_3",
+     "nome": "Bolsa Arcana",
+     "raridade": "vermelha",
+     "pais": [
+      "bolsa_criaturas_2"
+     ],
+     "aco": 480000,
+     "devolve": 0,
+     "nivel": 42,
+     "efeito": "+150 lugares na Bolsa de Criaturas.",
+     "icone": "mochila_arcana",
+     "valores": {
+      "bolsa": 150
+     }
+    },
+    {
      "id": "isca_aromatica",
      "nome": "Isca Aromática",
      "raridade": "verde",
@@ -1037,5 +1083,5 @@
    ]
   }
  ],
- "total_aco": 12818000
+ "total_aco": 13433000
 }
