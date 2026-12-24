@@ -1,213 +1,345 @@
 # Lendárias e míticas novas: contagem e prompts
 
 Pedido do dono em 24/12. Hoje são 16 lendárias e 5 míticas. Nenhuma destas entra no jogo sem o ok dele na arte.
-Página: `docs/arte/lendarias-novas-flow.html`. Anexar só como referência de traço: `jaguaraz.png` e `abissalena.png`.
+Página: `docs/arte/lendarias-novas-flow.html`. Anexar só como referência de traço: `infinarco.png` e `brumorfo.png`.
 
 | Tipo | Lendárias (hoje +novas) | Míticas (hoje +novas) |
 |---|---|---|
-| Elétrico | 1 +3 | 0 +1 |
+| Elétrico | 1 +4 | 0 +2 |
 | Água | 2 +3 | 0 +1 |
 | Floresta | 3 +3 | 0 +1 |
-| Neve | 3 +2 | 0 +1 |
-| Metal | 2 +2 | 1 |
-| Neutro | 0 | 3 +1 |
-| Pântano | 4 | 0 +1 |
-| Pedra | 3 | 2 |
-| Fogo | 4 | 2 |
-| Vento | 7 +1 | 1 +1 |
+| Neve | 3 +3 | 0 +1 |
+| Metal | 2 +3 | 1 |
+| Neutro | 0 +1 | 3 +2 |
+| Pântano | 4 +1 | 0 +2 |
+| Pedra | 3 +1 | 2 |
+| Fogo | 4 +1 | 2 +1 |
+| Vento | 7 +2 | 1 +1 |
 
 ## Lendárias
 
-### Trovarraia (Água e Elétrico)
+### Marulume (Água e Elétrico, pequeno e flutuante)
 
-A arraia que voa por dentro da tempestade. Primeira de Água sem Neve.
+Uma gota do primeiro mar que nunca caiu. Dentro dela ainda chove.
 
-Para converter: `misticos sprite <arquivo> trovarraia`
+Para converter: `misticos sprite <arquivo> marulume`
 
 ```
-Creature design: Trovarraia, a LEGENDARY WATER and ELECTRIC creature, inspired by the giant manta ray. A colossal ray gliding in the air as if the sky were the sea, body tilted, both wide wing-fins curved upward, their trailing edges torn like storm clouds. Deep navy back with a pattern of golden lightning veins that branch from the spine to the wing tips, pearl-white belly with gill lines in bright yellow. Two curled horn-like fins at the front of the head, calm wise amber eyes set wide apart. A very long whip tail, thin and segmented, ending in a forked golden spark-shaped fin. Three short ribbons of clear stylised water trail from each wing, attached to the body. Mood: silent, immense, electric.
+Creature design: Marulume, a LEGENDARY WATER and ELECTRIC being, small as a child, floating upright. The body is one smooth drop of deep-blue sea, wide at the shoulders and ending below in a single slow swirl of water instead of legs. Through the translucent chest you can see a tiny storm: one dark cloud with a yellow lightning bolt, drawn as clean flat shapes. Smooth round head joined to the body with no neck, no mouth, two tall oval eyes in pale yellow. From the top of the head flows one long wave-shaped crest that curls backwards like a breaking wave. Two thin arms with three rounded fingers, hands held one above the other with a small electric arc between them, touching both palms. Mood: innocent, curious, immensely powerful.
 
-The ATTACHED images are two legendary creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their animals, colors or poses.
+The ATTACHED images are two rare creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their bodies, colors or poses.
 
-Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, big expressive eyes with one white highlight. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
+MOST IMPORTANT: this is a rare, mystical being and must NOT look like a normal animal, nor like an animal wearing decorations. Nobody should be able to say which animal it is. Smooth and simple body, unusual proportions, an intelligent and calm presence, and one single strange idea that explains the whole design. Entirely ORIGINAL: do not reproduce, imitate or resemble any character from any existing game, show or film.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, expressive eyes when the design has eyes. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
 
 Framing: square 1:1 image, one single creature, full body inside the frame with a small margin on every side (horns, tails and fins complete), centered, filling about 85% of the image, 3/4 view turned to the LEFT. Plain flat pure WHITE background, no ground, no cast shadow, no scenery, no loose particles, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL, not resembling any existing game or show.
 ```
 
-### Tamandurai (Elétrico e Metal)
+### Imantor (Elétrico e Metal, alto e silencioso)
 
-O tamanduá-bandeira com cauda de fios de cobre: a silhueta mais diferente da lista.
+Areia de ferro que aprendeu a ficar de pé. O campo magnético é a alma dela.
 
-Para converter: `misticos sprite <arquivo> tamandurai`
+Para converter: `misticos sprite <arquivo> imantor`
 
 ```
-Creature design: Tamandurai, a LEGENDARY ELECTRIC and METAL creature, inspired by the Brazilian giant anteater. A tall, powerful anteater standing on its hind legs, very long curved snout covered by a polished steel mask with one thin yellow line. Charcoal and silver fur, a bold diagonal black band edged in white across the chest. Huge forearms with three long curved claws of bright steel. Its enormous fan tail is made of thick strands of copper wire and dark fur, spread open like a banner, with yellow electric arcs drawn as clean solid shapes between the strands. Narrow glowing yellow eyes. Pose: arms open, claws ready, the tail as a huge fan behind the body.
+Creature design: Imantor, a LEGENDARY ELECTRIC and METAL being. A tall, very slender figure standing perfectly still, twice the height of a person. The body is black iron sand held in shape by magnetism: smooth at the chest, and at the elbows, back and knees it rises in rows of short sharp spikes, all following the same curved lines. The face is one smooth oval plate of polished steel, with no mouth and no nose, only one vertical slit of bright yellow light. Two broad steel rings pass around the torso like an orbit, one at the shoulders and one at the waist, each touching the body. Long arms that end in four pointed fingers, one open hand pulling a small stream of iron sand upwards, attached to the palm. Legs taper to two single points. Mood: cold, silent, watching, never angry.
 
-The ATTACHED images are two legendary creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their animals, colors or poses.
+The ATTACHED images are two rare creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their bodies, colors or poses.
 
-Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, big expressive eyes with one white highlight. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
+MOST IMPORTANT: this is a rare, mystical being and must NOT look like a normal animal, nor like an animal wearing decorations. Nobody should be able to say which animal it is. Smooth and simple body, unusual proportions, an intelligent and calm presence, and one single strange idea that explains the whole design. Entirely ORIGINAL: do not reproduce, imitate or resemble any character from any existing game, show or film.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, expressive eyes when the design has eyes. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
 
 Framing: square 1:1 image, one single creature, full body inside the frame with a small margin on every side (horns, tails and fins complete), centered, filling about 85% of the image, 3/4 view turned to the LEFT. Plain flat pure WHITE background, no ground, no cast shadow, no scenery, no loose particles, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL, not resembling any existing game or show.
 ```
 
-### Boreluz (Neve e Elétrico)
+### Nortelume (Neve e Elétrico, fera impossível)
 
-A coruja da aurora boreal: as asas abertas são o céu do norte.
+O rastro que a aurora deixa quando resolve andar pela neve.
 
-Para converter: `misticos sprite <arquivo> boreluz`
+Para converter: `misticos sprite <arquivo> nortelume`
 
 ```
-Creature design: Boreluz, a LEGENDARY SNOW and ELECTRIC creature, inspired by a great snowy owl. A majestic owl in a frontal 3/4 landing pose with both wings wide open. Snow-white body with pale blue shadows, heart-shaped face, two large round eyes in electric yellow. The inside of the wings shows an aurora: clean flat bands of teal, green and violet that follow the feathers, each long feather ending in an ice tip. Two brow tufts shaped like icicles. Strong feathered legs with dark blue talons. A long tail of ribbon feathers in the same aurora bands. Mood: silent, noble, unreal.
+Creature design: Nortelume, a LEGENDARY SNOW and ELECTRIC being, a beast that matches no real animal. A long, light body with four extremely long thin legs that end in clear ice points, walking as if it had no weight. The skin is smooth and midnight-blue, with no fur. It has no mane and no ears: along the neck and the back opens one tall continuous veil of aurora, in clean flat bands of teal, green and violet, like a sail in the wind, which also becomes the tail. The head is small and narrow, a smooth white mask with a single curved line of electric-yellow light from side to side in place of the eyes. One thin arch of ice joins the two sides of the head above it, like a door. Mood: a vision seen once in a lifetime.
 
-The ATTACHED images are two legendary creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their animals, colors or poses.
+The ATTACHED images are two rare creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their bodies, colors or poses.
 
-Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, big expressive eyes with one white highlight. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
+MOST IMPORTANT: this is a rare, mystical being and must NOT look like a normal animal, nor like an animal wearing decorations. Nobody should be able to say which animal it is. Smooth and simple body, unusual proportions, an intelligent and calm presence, and one single strange idea that explains the whole design. Entirely ORIGINAL: do not reproduce, imitate or resemble any character from any existing game, show or film.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, expressive eyes when the design has eyes. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
 
 Framing: square 1:1 image, one single creature, full body inside the frame with a small margin on every side (horns, tails and fins complete), centered, filling about 85% of the image, 3/4 view turned to the LEFT. Plain flat pure WHITE background, no ground, no cast shadow, no scenery, no loose particles, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL, not resembling any existing game or show.
 ```
 
-### Sucuriara (Água e Floresta)
+### Igapora (Água e Floresta, guardião sereno)
 
-A sucuri-mãe dos rios: uma mata inteira cresce nas costas dela.
+Quem mora no fundo do igapó. A mata alagada pede licença a ela antes de crescer.
 
-Para converter: `misticos sprite <arquivo> sucuriara`
+Para converter: `misticos sprite <arquivo> igapora`
 
 ```
-Creature design: Sucuriara, a LEGENDARY WATER and FOREST creature, inspired by the giant anaconda. An immense, very thick serpent coiled in two wide loops, head raised high. Olive-green scales with dark oval patches that look like still river pools, belly in light aqua. A small living rainforest grows along its back: ferns, moss, broad leaves and three giant water-lily pads with one pink flower behind the head. Two streams of clear stylised water fall from the coils like short waterfalls, drawn as solid clean shapes attached to the body. Calm emerald eyes, short bone whiskers. Mood: motherly, ancient, dangerous when woken.
+Creature design: Igapora, a LEGENDARY WATER and FOREST being, a serene guardian of the flooded Amazon forest. It sits cross-legged on one giant round water-lily pad with raised edges. The body is made of dark, clear river water, broad and calm, with smooth shoulders and four arms: two rest on the knees and two are joined in front of the chest around a glowing green seed. The face is a carved wooden mask, round, with two closed eyes and one simple vertical line of green paint, no animal features. Long hair of roots and thin vines falls over the back down to the lily pad, with three pink flowers. Drops of light green run inside the water of the arms like veins. Mood: ancient, patient, sacred.
 
-The ATTACHED images are two legendary creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their animals, colors or poses.
+The ATTACHED images are two rare creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their bodies, colors or poses.
 
-Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, big expressive eyes with one white highlight. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
+MOST IMPORTANT: this is a rare, mystical being and must NOT look like a normal animal, nor like an animal wearing decorations. Nobody should be able to say which animal it is. Smooth and simple body, unusual proportions, an intelligent and calm presence, and one single strange idea that explains the whole design. Entirely ORIGINAL: do not reproduce, imitate or resemble any character from any existing game, show or film.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, expressive eyes when the design has eyes. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
 
 Framing: square 1:1 image, one single creature, full body inside the frame with a small margin on every side (horns, tails and fins complete), centered, filling about 85% of the image, 3/4 view turned to the LEFT. Plain flat pure WHITE background, no ground, no cast shadow, no scenery, no loose particles, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL, not resembling any existing game or show.
 ```
 
-### Araucarion (Neve e Floresta)
+### Pinhalva (Neve e Floresta, pequeno e curioso)
 
-A preguiça-gigante da era do gelo, com araucárias nevadas nas costas.
+Nasce uma só por inverno. Se a capa abrir inteira, a primavera chega na hora.
 
-Para converter: `misticos sprite <arquivo> araucarion`
+Para converter: `misticos sprite <arquivo> pinhalva`
 
 ```
-Creature design: Araucarion, a LEGENDARY SNOW and FOREST creature, inspired by the extinct giant ground sloth. A towering, heavy ground sloth standing upright, long arms resting forward, huge curved claws of dark wood. Thick shaggy fur in warm brown at the bottom fading to frosted white on the shoulders. Three Brazilian araucaria pines, with flat umbrella-shaped crowns covered in snow, grow from its back and shoulders like a mountain ridge. Pine cones and green moss hang in the fur of the forearms. Kind, sleepy face with small bright ice-blue eyes and a frost-covered beard. Mood: slow, gentle giant, as old as the mountain.
+Creature design: Pinhalva, a LEGENDARY SNOW and FOREST being, small and curious. It wears its own body as a cloak: large wooden scales, like an open pine cone, cover it from the head to the ground, dark brown with a thick edge of snow on each scale. The scales are half open at the front, and inside glows a soft pale-green light where a slim white figure is hiding. The face is snow-white, smooth and round, with two very large ice-blue eyes and no mouth, under a hood that ends in one tall curved sprout with two small green leaves. Two very long, thin white arms come out of the cloak, one of them touching the ground with the tip of one finger, where a tiny fern is born, attached to the finger. Mood: shy, tender, older than the forest.
 
-The ATTACHED images are two legendary creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their animals, colors or poses.
+The ATTACHED images are two rare creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their bodies, colors or poses.
 
-Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, big expressive eyes with one white highlight. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
+MOST IMPORTANT: this is a rare, mystical being and must NOT look like a normal animal, nor like an animal wearing decorations. Nobody should be able to say which animal it is. Smooth and simple body, unusual proportions, an intelligent and calm presence, and one single strange idea that explains the whole design. Entirely ORIGINAL: do not reproduce, imitate or resemble any character from any existing game, show or film.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, expressive eyes when the design has eyes. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
 
 Framing: square 1:1 image, one single creature, full body inside the frame with a small margin on every side (horns, tails and fins complete), centered, filling about 85% of the image, 3/4 view turned to the LEFT. Plain flat pure WHITE background, no ground, no cast shadow, no scenery, no loose particles, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL, not resembling any existing game or show.
 ```
 
-### Manguezor (Água e Metal)
+### Astromar (Água e Metal, entidade)
 
-O caranguejo colossal que veste os navios que afundou.
+O instrumento que ensinou as estrelas aos navegadores ganhou vontade própria.
 
-Para converter: `misticos sprite <arquivo> manguezor`
+Para converter: `misticos sprite <arquivo> astromar`
 
 ```
-Creature design: Manguezor, a LEGENDARY WATER and METAL creature, inspired by the Brazilian mangrove crab. A colossal crab whose shell is armored with riveted plates of dark bronze and sea-green patina, taken from sunken ships. One giant claw is shaped like a ship's anchor in polished steel, the other is smaller and sharp. Blue-teal legs, thick and jointed, planted wide. On top of the shell there is one round ship porthole that glows turquoise, and mangrove roots hold the plates together. Two short eye stalks with stern orange eyes, a beard of small dark barnacles. Pose: the anchor claw raised, body low and unmovable.
+Creature design: Astromar, a LEGENDARY WATER and METAL being, a living instrument and not an animal. The body is one large sphere of deep turquoise sea water with a small white wave inside it. Three wide bronze rings of different sizes, engraved with simple navigation marks and touched by green patina, cross each other around the sphere and hold it, touching at the poles. On the front of the sphere opens one single large calm eye, with an iris like a compass rose in gold and white. From the lower ring come six curved bronze arms, thin and jointed, that end in points, spread below like the legs of a compass. On top stands one small bronze star-shaped crown. Mood: precise, wise, a clock older than mankind.
 
-The ATTACHED images are two legendary creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their animals, colors or poses.
+The ATTACHED images are two rare creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their bodies, colors or poses.
 
-Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, big expressive eyes with one white highlight. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
+MOST IMPORTANT: this is a rare, mystical being and must NOT look like a normal animal, nor like an animal wearing decorations. Nobody should be able to say which animal it is. Smooth and simple body, unusual proportions, an intelligent and calm presence, and one single strange idea that explains the whole design. Entirely ORIGINAL: do not reproduce, imitate or resemble any character from any existing game, show or film.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, expressive eyes when the design has eyes. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
 
 Framing: square 1:1 image, one single creature, full body inside the frame with a small margin on every side (horns, tails and fins complete), centered, filling about 85% of the image, 3/4 view turned to the LEFT. Plain flat pure WHITE background, no ground, no cast shadow, no scenery, no loose particles, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL, not resembling any existing game or show.
 ```
 
-### Uirapurã (Floresta e Vento)
+### Cantaíra (Floresta e Vento, pequeno e leve)
 
-O pássaro que faz a mata calar para ouvir. Pequeno na lenda, imenso aqui.
+O vento passa por dentro dela e sai música. A mata toda para para ouvir.
 
-Para converter: `misticos sprite <arquivo> uirapura`
+Para converter: `misticos sprite <arquivo> cantaira`
 
 ```
-Creature design: Uirapurã, a LEGENDARY FOREST and WIND creature, inspired by the uirapuru, the singing bird of the Amazon rainforest. An elegant bird as tall as a horse, singing with the beak open and head thrown back. Ember-orange head and chest, dark green body, wings half open whose feathers turn into real leaves near the tips. A very long tail of flowing feathers and vines that curls around the body in one spiral, like a musical ribbon carried by the wind. Pale teal wind patterns engraved on the wings. A small crest of three young leaves. Mood: joyful, sacred, weightless.
+Creature design: Cantaíra, a LEGENDARY FOREST and WIND being, small, slim and weightless, dancing in the air on the tip of one foot. The body is smooth pale-green wood, hollow like a flute, with five round holes in a line from the chest to the waist, and one ribbon of teal wind enters by the back and leaves by the holes in clean curved bands attached to the body. The face is a smooth seed shape, cream-colored, with two slanted amber eyes and a tiny smile. In place of hair, one very large curved leaf sweeps backwards from the forehead, longer than the body. Long arms open into thin leaf-like sleeves, ember-orange at the edges. Mood: joyful, playful, sacred, made of music.
 
-The ATTACHED images are two legendary creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their animals, colors or poses.
+The ATTACHED images are two rare creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their bodies, colors or poses.
 
-Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, big expressive eyes with one white highlight. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
+MOST IMPORTANT: this is a rare, mystical being and must NOT look like a normal animal, nor like an animal wearing decorations. Nobody should be able to say which animal it is. Smooth and simple body, unusual proportions, an intelligent and calm presence, and one single strange idea that explains the whole design. Entirely ORIGINAL: do not reproduce, imitate or resemble any character from any existing game, show or film.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, expressive eyes when the design has eyes. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
+
+Framing: square 1:1 image, one single creature, full body inside the frame with a small margin on every side (horns, tails and fins complete), centered, filling about 85% of the image, 3/4 view turned to the LEFT. Plain flat pure WHITE background, no ground, no cast shadow, no scenery, no loose particles, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL, not resembling any existing game or show.
+```
+
+### Onirel (Neutro e Vento, pequeno e adormecido)
+
+Dorme desde antes do mundo. Dizem que o mundo é o sonho dele, então ninguém o acorda.
+
+Para converter: `misticos sprite <arquivo> onirel`
+
+```
+Creature design: Onirel, a LEGENDARY NEUTRAL and WIND being, small as a child, asleep in the air. It is wrapped in one single long cloth of night sky, dark indigo with a few simple golden stars, that turns around the body like a cocoon, leaves only the face and one arm outside, and ends far below in a thin curled tip. The face is smooth, pale lilac and round, with two closed eyes drawn as soft curved lines and no mouth. Two long flat tassels of the same cloth fall from the sides of the head. The free arm hangs down, thin, with three fingers, and holds by a short thread one pale-teal bubble with a tiny cloud inside, attached to the thread. Mood: deep peace, a secret nobody should wake.
+
+The ATTACHED images are two rare creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their bodies, colors or poses.
+
+MOST IMPORTANT: this is a rare, mystical being and must NOT look like a normal animal, nor like an animal wearing decorations. Nobody should be able to say which animal it is. Smooth and simple body, unusual proportions, an intelligent and calm presence, and one single strange idea that explains the whole design. Entirely ORIGINAL: do not reproduce, imitate or resemble any character from any existing game, show or film.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, expressive eyes when the design has eyes. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
+
+Framing: square 1:1 image, one single creature, full body inside the frame with a small margin on every side (horns, tails and fins complete), centered, filling about 85% of the image, 3/4 view turned to the LEFT. Plain flat pure WHITE background, no ground, no cast shadow, no scenery, no loose particles, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL, not resembling any existing game or show.
+```
+
+### Monolux (Pedra e Elétrico, entidade)
+
+Três pedras negras que caíram do céu na mesma noite e nunca mais se separaram.
+
+Para converter: `misticos sprite <arquivo> monolux`
+
+```
+Creature design: Monolux, a LEGENDARY ROCK and ELECTRIC being, a living monument and not an animal. The body is made of three tall blocks of polished black stone with clean straight edges, stacked slightly out of line and joined by thick bands of solid golden-yellow energy, so that no block is loose. The top block is a tall triangle, and in its center there is one single round eye of yellow light with a square pupil. Thin geometric lines, like an unknown writing, run down the stones and shine in pale yellow. From the middle block come two huge simple arms of the same black stone, with flat hands and no fingers, one pointing at the ground and one raised. Mood: silent, absolute, a message that nobody could read.
+
+The ATTACHED images are two rare creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their bodies, colors or poses.
+
+MOST IMPORTANT: this is a rare, mystical being and must NOT look like a normal animal, nor like an animal wearing decorations. Nobody should be able to say which animal it is. Smooth and simple body, unusual proportions, an intelligent and calm presence, and one single strange idea that explains the whole design. Entirely ORIGINAL: do not reproduce, imitate or resemble any character from any existing game, show or film.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, expressive eyes when the design has eyes. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
+
+Framing: square 1:1 image, one single creature, full body inside the frame with a small margin on every side (horns, tails and fins complete), centered, filling about 85% of the image, 3/4 view turned to the LEFT. Plain flat pure WHITE background, no ground, no cast shadow, no scenery, no loose particles, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL, not resembling any existing game or show.
+```
+
+### Fogélia (Fogo e Neve, alta e solene)
+
+A chama que se apaixonou pelo inverno. Ela queima, ele não derrete.
+
+Para converter: `misticos sprite <arquivo> fogelia`
+
+```
+Creature design: Fogélia, a LEGENDARY FIRE and SNOW being, tall, slim and solemn. The body is clear pale-blue ice, smooth like glass, in the shape of an elegant figure with a long closed skirt of ice that touches the ground and has no legs. Inside the ice, from the waist to the throat, burns one tall still flame, orange with a white center, clearly visible. The face is a smooth white plate with two narrow orange eyes and no mouth. The hair is one large flame of light blue fire that rises and bends back in a single curve, with clean solid edges. Two thin arms with long fingers, one hand covered with frost, the other with small orange embers at the fingertips. Mood: impossible, melancholic, very noble.
+
+The ATTACHED images are two rare creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their bodies, colors or poses.
+
+MOST IMPORTANT: this is a rare, mystical being and must NOT look like a normal animal, nor like an animal wearing decorations. Nobody should be able to say which animal it is. Smooth and simple body, unusual proportions, an intelligent and calm presence, and one single strange idea that explains the whole design. Entirely ORIGINAL: do not reproduce, imitate or resemble any character from any existing game, show or film.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, expressive eyes when the design has eyes. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
+
+Framing: square 1:1 image, one single creature, full body inside the frame with a small margin on every side (horns, tails and fins complete), centered, filling about 85% of the image, 3/4 view turned to the LEFT. Plain flat pure WHITE background, no ground, no cast shadow, no scenery, no loose particles, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL, not resembling any existing game or show.
+```
+
+### Mercúrea (Pântano e Metal, sem forma fixa)
+
+Metal vivo que subiu do fundo do brejo. Tem a forma de quem olha, mas nunca acerta.
+
+Para converter: `misticos sprite <arquivo> mercurea`
+
+```
+Creature design: Mercúrea, a LEGENDARY SWAMP and METAL being, made of living liquid metal. A graceful figure rises from one round thick puddle of the same metal, which is part of its body and replaces the legs. The surface is mirror silver with clean flat reflections in violet and moss green, like oil over water. One shoulder is much bigger than the other and ends in a large smooth wave-shaped arm; the other arm is thin with four long fingers. The head is a drop turned upside down, with no mouth, and it has three eyes of different sizes in a diagonal line, all bright green. Two thick drops stretch from the back like short wings, still attached to the body. Mood: fluid, curious, unsettling, never the same twice.
+
+The ATTACHED images are two rare creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their bodies, colors or poses.
+
+MOST IMPORTANT: this is a rare, mystical being and must NOT look like a normal animal, nor like an animal wearing decorations. Nobody should be able to say which animal it is. Smooth and simple body, unusual proportions, an intelligent and calm presence, and one single strange idea that explains the whole design. Entirely ORIGINAL: do not reproduce, imitate or resemble any character from any existing game, show or film.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, expressive eyes when the design has eyes. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
 
 Framing: square 1:1 image, one single creature, full body inside the frame with a small margin on every side (horns, tails and fins complete), centered, filling about 85% of the image, 3/4 view turned to the LEFT. Plain flat pure WHITE background, no ground, no cast shadow, no scenery, no loose particles, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL, not resembling any existing game or show.
 ```
 
 ## Míticas
 
-### Nautiluar (Água e Neutro)
+### Luamar (Água e Neutro, pequeno e poderoso)
 
-O náutilo que carrega a lua na concha e puxa as marés do mundo.
+A menor de todas as míticas. Ela segura a lua, e o mar inteiro obedece.
 
-Para converter: `misticos sprite <arquivo> nautiluar`
+Para converter: `misticos sprite <arquivo> luamar`
 
 ```
-Creature design: Nautiluar, a MYTHIC WATER creature, inspired by the nautilus. A colossal nautilus floating upright, seen from the side. Its huge round spiral shell looks like a full moon: pearl-white with soft grey-blue craters, and a deep-blue spiral band where the shell opens. From the opening comes a noble head with one large calm silver eye on the visible side, a hood of dark navy skin and a beard of ten long curling tentacles, deep blue at the base and turquoise at the tips. A wide ring of clear stylised sea water, one solid clean shape, circles the shell and touches it, like the tide around the moon. Small coral branches grow on the lower edge of the shell. Mood: silent, ancient, in command of every sea. The mark of the mythic creatures: one single thin ring of solid gold, with a clean outline, floating behind the head and partly covered by it. This is a MYTHIC creature, above the legendary ones: the silhouette must be simple to read from far away, grand and unique.
+Creature design: Luamar, a MYTHIC WATER being, the smallest of the mythic ones and the most powerful. A delicate figure the size of a child, sitting upright on the crest of one single frozen-in-time wave, which is part of its body and replaces the legs. Skin like pearl, white with soft blue reflections. With both arms it embraces a full moon as big as its own torso, pale silver with few craters. The head is smooth and slightly wide, with no ears and no mouth, two large eyes in dark blue with a thin silver crescent inside each one. From the back of the head flow two very long wide ribbons of sea water that circle the moon and join each other behind it. Mood: gentle, sleepless, the whole sea holding its breath. The mark of the mythic beings: one small four-pointed star of solid gold on the forehead or the center of the face. This is a MYTHIC being, above the legendary ones: the silhouette must be simple to read from far away, solemn and unique.
 
-The ATTACHED images are two legendary creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their animals, colors or poses.
+The ATTACHED images are two rare creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their bodies, colors or poses.
 
-Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, big expressive eyes with one white highlight. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
+MOST IMPORTANT: this is a rare, mystical being and must NOT look like a normal animal, nor like an animal wearing decorations. Nobody should be able to say which animal it is. Smooth and simple body, unusual proportions, an intelligent and calm presence, and one single strange idea that explains the whole design. Entirely ORIGINAL: do not reproduce, imitate or resemble any character from any existing game, show or film.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, expressive eyes when the design has eyes. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
 
 Framing: square 1:1 image, one single creature, full body inside the frame with a small margin on every side (horns, tails and fins complete), centered, filling about 85% of the image, 3/4 view turned to the LEFT. Plain flat pure WHITE background, no ground, no cast shadow, no scenery, no loose particles, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL, not resembling any existing game or show.
 ```
 
-### Antaúma (Floresta)
+### Ibirael (Floresta, alto e antigo)
 
-A anta que carrega a samaúma, a maior árvore da mata. Onde ela pisa, nasce floresta.
+A primeira semente do mundo ainda está no peito dele. É por isso que as florestas voltam.
 
-Para converter: `misticos sprite <arquivo> antauma`
+Para converter: `misticos sprite <arquivo> ibirael`
 
 ```
-Creature design: Antaúma, a MYTHIC FOREST creature, inspired by the Brazilian tapir and the giant kapok tree. A colossal tapir standing on four legs like a hill, short flexible trunk raised. Its body is dark brown bark with deep green moss on the back, and the four legs spread at the bottom into wide flat buttress roots, like the base of a kapok tree. On its back grows one single enormous round tree crown, dense, in three clean tones of green, with a few golden blossoms. Glowing gold-green lines run up the bark like sap. Gentle, wise golden eyes, rounded ears edged with leaves, two hanging vines at each side of the neck. Mood: motherly, unshakable, the forest itself walking. The mark of the mythic creatures: one single thin ring of solid gold, with a clean outline, floating behind the head and partly covered by it. This is a MYTHIC creature, above the legendary ones: the silhouette must be simple to read from far away, grand and unique.
+Creature design: Ibirael, a MYTHIC FOREST being, tall, thin and ancient, standing with long arms open at the sides. The body is smooth pale wood that twists upwards like two trunks grown together, narrow waist, legs that end in fine roots. The chest is an open hollow, and in it floats, held by thin vines, one glowing golden-green seed: the brightest point of the design. The head is a long smooth oval of white wood with no mouth, two thin horizontal eyes of green light, and from it rise two wide symmetrical branches that curve and almost touch above, forming a circle, with small young leaves on one side and dry golden leaves on the other. Moss covers the shoulders like a short cape. Mood: solemn, kind, the beginning and the end of the forest. The mark of the mythic beings: one small four-pointed star of solid gold on the forehead or the center of the face. This is a MYTHIC being, above the legendary ones: the silhouette must be simple to read from far away, solemn and unique.
 
-The ATTACHED images are two legendary creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their animals, colors or poses.
+The ATTACHED images are two rare creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their bodies, colors or poses.
 
-Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, big expressive eyes with one white highlight. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
+MOST IMPORTANT: this is a rare, mystical being and must NOT look like a normal animal, nor like an animal wearing decorations. Nobody should be able to say which animal it is. Smooth and simple body, unusual proportions, an intelligent and calm presence, and one single strange idea that explains the whole design. Entirely ORIGINAL: do not reproduce, imitate or resemble any character from any existing game, show or film.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, expressive eyes when the design has eyes. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
 
 Framing: square 1:1 image, one single creature, full body inside the frame with a small margin on every side (horns, tails and fins complete), centered, filling about 85% of the image, 3/4 view turned to the LEFT. Plain flat pure WHITE background, no ground, no cast shadow, no scenery, no loose particles, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL, not resembling any existing game or show.
 ```
 
-### Pavonevasca (Neve)
+### Nevéter (Neve, entidade)
 
-O pavão branco que abre a cauda e o inverno começa.
+O silêncio antes da nevasca tem corpo. Quem o viu diz que o mundo ficou sem som.
 
-Para converter: `misticos sprite <arquivo> pavonevasca`
+Para converter: `misticos sprite <arquivo> neveter`
 
 ```
-Creature design: Pavonevasca, a MYTHIC SNOW creature, inspired by the white peacock. A tall, slender peacock facing the viewer in 3/4 view with the tail fully open behind the body. The open tail forms one perfect giant six-pointed snowflake: every long feather is a branch of clear ice, pale blue with white edges, and each tip has a round eye-shaped gem in deep sapphire. Snow-white body with soft lilac shadows, a long elegant neck with a collar of frost crystals, a crest of five thin ice needles, cold violet eyes with a calm proud look, silver legs and talons. Mood: beautiful, cold, absolute silence before the blizzard. The mark of the mythic creatures: one single thin ring of solid gold, with a clean outline, floating behind the head and partly covered by it. This is a MYTHIC creature, above the legendary ones: the silhouette must be simple to read from far away, grand and unique.
+Creature design: Nevéter, a MYTHIC SNOW being, an entity and not an animal. A tall floating figure shaped like a bell: a long robe made of large layered plates of clear ice, pale blue with white edges, opening wide at the bottom, with nothing below it. There are no legs. Two pairs of slender white arms come from under the plates: the upper pair crossed over the chest, the lower pair open with the palms up. The face is a perfect smooth white oval with two closed eyelids drawn as thin violet lines, no nose and no mouth. Behind the head, and touching it, opens one giant six-pointed snowflake of ice, as wide as the robe, simple and symmetrical. Inside the ice of the robe there is a deep violet glow. Mood: absolute silence, beautiful and frightening. The mark of the mythic beings: one small four-pointed star of solid gold on the forehead or the center of the face. This is a MYTHIC being, above the legendary ones: the silhouette must be simple to read from far away, solemn and unique.
 
-The ATTACHED images are two legendary creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their animals, colors or poses.
+The ATTACHED images are two rare creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their bodies, colors or poses.
 
-Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, big expressive eyes with one white highlight. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
+MOST IMPORTANT: this is a rare, mystical being and must NOT look like a normal animal, nor like an animal wearing decorations. Nobody should be able to say which animal it is. Smooth and simple body, unusual proportions, an intelligent and calm presence, and one single strange idea that explains the whole design. Entirely ORIGINAL: do not reproduce, imitate or resemble any character from any existing game, show or film.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, expressive eyes when the design has eyes. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
 
 Framing: square 1:1 image, one single creature, full body inside the frame with a small margin on every side (horns, tails and fins complete), centered, filling about 85% of the image, 3/4 view turned to the LEFT. Plain flat pure WHITE background, no ground, no cast shadow, no scenery, no loose particles, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL, not resembling any existing game or show.
 ```
 
-### Lacraúna (Pântano)
+### Fatuália (Pântano, espírito)
 
-A lacraia que mora debaixo de todos os pântanos. As luzes na névoa são as costas dela.
+As luzes que perdem os viajantes no brejo são os dedos dela, chamando.
 
-Para converter: `misticos sprite <arquivo> lacrauna`
+Para converter: `misticos sprite <arquivo> fatualia`
 
 ```
-Creature design: Lacraúna, a MYTHIC SWAMP creature, inspired by the giant centipede. An immense armored centipede rising from one wide coil, the front third of the body lifted high like a cobra. Glossy plates of black and deep purple with moss-green edges, many short strong legs in dark amber, all clearly separated. Along its back grows one row of large glowing mushrooms in teal and pale green, like lanterns, bigger near the head. The head has a broad smooth mask-like plate shaped like a crown, two long curved antennae, two calm glowing green eyes and a pair of rounded mandibles. Two thick curls of stylised violet mist, solid clean shapes, touch the coil. No gore, no drool. Mood: a queen of the deep mud, slow and sure. The mark of the mythic creatures: one single thin ring of solid gold, with a clean outline, floating behind the head and partly covered by it. This is a MYTHIC creature, above the legendary ones: the silhouette must be simple to read from far away, grand and unique.
+Creature design: Fatuália, a MYTHIC SWAMP being, a spirit of the lights that appear over the marsh at night. A tall bent figure of dense violet mist, drawn as solid clean curls, with a narrow waist and a long body that dissolves below into three thick tails of mist. In the middle of the chest there is a cage of thin black roots with one large teal flame inside, the heart of the design. The face is a smooth porcelain mask, pale green, with one crack repaired by moss, two round empty eyes with a small teal light in each, and a serene closed smile. A wide hood of dark lily leaves covers the head. Very long thin arms, with five fingers, and at each fingertip of the raised hand burns a small teal flame attached to it. No gore. Mood: hypnotic, elegant, dangerous to follow. The mark of the mythic beings: one small four-pointed star of solid gold on the forehead or the center of the face. This is a MYTHIC being, above the legendary ones: the silhouette must be simple to read from far away, solemn and unique.
 
-The ATTACHED images are two legendary creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their animals, colors or poses.
+The ATTACHED images are two rare creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their bodies, colors or poses.
 
-Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, big expressive eyes with one white highlight. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
+MOST IMPORTANT: this is a rare, mystical being and must NOT look like a normal animal, nor like an animal wearing decorations. Nobody should be able to say which animal it is. Smooth and simple body, unusual proportions, an intelligent and calm presence, and one single strange idea that explains the whole design. Entirely ORIGINAL: do not reproduce, imitate or resemble any character from any existing game, show or film.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, expressive eyes when the design has eyes. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
 
 Framing: square 1:1 image, one single creature, full body inside the frame with a small margin on every side (horns, tails and fins complete), centered, filling about 85% of the image, 3/4 view turned to the LEFT. Plain flat pure WHITE background, no ground, no cast shadow, no scenery, no loose particles, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL, not resembling any existing game or show.
 ```
 
-### Trombonimbo (Elétrico e Vento)
+### Cumulux (Elétrico e Vento, fera impossível)
 
-O elefante feito de tempestade: a tromba é um tornado e as orelhas são nuvens de raio.
+Não tem rosto de bicho nem de gente. É a tempestade decidindo que forma vai ter.
 
-Para converter: `misticos sprite <arquivo> trombonimbo`
+Para converter: `misticos sprite <arquivo> cumulux`
 
 ```
-Creature design: Trombonimbo, a MYTHIC ELECTRIC and WIND creature, inspired by the elephant and the storm cloud. A gigantic elephant walking forward in 3/4 view, body in dark slate blue with the back rising into dense rounded storm clouds, drawn as clean solid shapes attached to the body. The two huge open ears are thunderclouds with golden lightning veins inside. The long raised trunk turns into a small spiral tornado at the end, pale grey-blue, with clear bands. Two long tusks shaped like polished golden lightning bolts. The four heavy legs end in bright yellow glowing toes that leave short solid sparks. White glowing eyes under a strong brow. Mood: the storm arriving, powerful, noble, never angry. The mark of the mythic creatures: one single thin ring of solid gold, with a clean outline, floating behind the head and partly covered by it. This is a MYTHIC creature, above the legendary ones: the silhouette must be simple to read from far away, grand and unique.
+Creature design: Cumulux, a MYTHIC ELECTRIC and WIND being, a beast that matches no real animal, running on the air. Powerful chest, thin waist, two strong front limbs with four long fingers and two back limbs that end in points of golden light. The skin is smooth and dark slate-blue, almost black, with no fur. Over the shoulders and the back it carries one great mantle of dense white and grey storm cloud, in clean rounded solid shapes, attached to the body and trailing behind. The head is a smooth wedge with no mouth and no ears, two narrow white eyes and two long horns shaped like golden lightning bolts that sweep backwards. In the center of the chest there is a round spiral like the eye of a hurricane, teal and white. Mood: unstoppable, noble, the sky coming down. The mark of the mythic beings: one small four-pointed star of solid gold on the forehead or the center of the face. This is a MYTHIC being, above the legendary ones: the silhouette must be simple to read from far away, solemn and unique.
 
-The ATTACHED images are two legendary creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their animals, colors or poses.
+The ATTACHED images are two rare creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their bodies, colors or poses.
 
-Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, big expressive eyes with one white highlight. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
+MOST IMPORTANT: this is a rare, mystical being and must NOT look like a normal animal, nor like an animal wearing decorations. Nobody should be able to say which animal it is. Smooth and simple body, unusual proportions, an intelligent and calm presence, and one single strange idea that explains the whole design. Entirely ORIGINAL: do not reproduce, imitate or resemble any character from any existing game, show or film.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, expressive eyes when the design has eyes. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
+
+Framing: square 1:1 image, one single creature, full body inside the frame with a small margin on every side (horns, tails and fins complete), centered, filling about 85% of the image, 3/4 view turned to the LEFT. Plain flat pure WHITE background, no ground, no cast shadow, no scenery, no loose particles, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL, not resembling any existing game or show.
+```
+
+### Nulíria (Neutro e Pântano, silhueta do vazio)
+
+O pedaço de noite que sobrou quando as estrelas foram distribuídas.
+
+Para converter: `misticos sprite <arquivo> nuliria`
+
+```
+Creature design: Nulíria, a MYTHIC NEUTRAL and SWAMP being, a being of pure emptiness. A tall, wide cloaked silhouette whose body is a window to outer space: flat deep black-violet, with a few small white stars and one single violet nebula across the chest, always inside a clean, thin, pale lilac outline. The cloak opens at the bottom in five long pointed tips. There are no legs. Two thin arms of the same night come out of the cloak and hold, in front of the chest, one thin silver ring, with nothing inside it. The face is one smooth mask the color of bone, long and narrow, with two vertical closed slits for eyes and no mouth. Two tall curved points rise from the hood like a new moon. Mood: endless, calm, not evil, only older than light. The mark of the mythic beings: one small four-pointed star of solid gold on the forehead or the center of the face. This is a MYTHIC being, above the legendary ones: the silhouette must be simple to read from far away, solemn and unique.
+
+The ATTACHED images are two rare creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their bodies, colors or poses.
+
+MOST IMPORTANT: this is a rare, mystical being and must NOT look like a normal animal, nor like an animal wearing decorations. Nobody should be able to say which animal it is. Smooth and simple body, unusual proportions, an intelligent and calm presence, and one single strange idea that explains the whole design. Entirely ORIGINAL: do not reproduce, imitate or resemble any character from any existing game, show or film.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, expressive eyes when the design has eyes. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
+
+Framing: square 1:1 image, one single creature, full body inside the frame with a small margin on every side (horns, tails and fins complete), centered, filling about 85% of the image, 3/4 view turned to the LEFT. Plain flat pure WHITE background, no ground, no cast shadow, no scenery, no loose particles, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL, not resembling any existing game or show.
+```
+
+### Zenitar (Fogo e Elétrico, pequeno e colossal)
+
+Pequeno como uma criança, com as mãos que penduraram a primeira estrela no céu.
+
+Para converter: `misticos sprite <arquivo> zenitar`
+
+```
+Creature design: Zenitar, a MYTHIC FIRE and ELECTRIC being, tiny and colossal at the same time. In the middle sits a small slim figure with smooth deep-red skin and crossed legs, eyes closed, with a calm smooth face with no mouth. From its shoulders grow two thin arms that become, at the end, two gigantic open hands of black volcanic rock with glowing orange cracks, each hand bigger than the whole body. The hands are turned up at both sides, and between them, right above the head and touching the fingertips, shines one round star of solid yellow-white light with eight short rays. A long tail of clean orange flame leaves the back and curls around the seat of the figure. Mood: humble, cosmic, the one who lights the sky. The mark of the mythic beings: one small four-pointed star of solid gold on the forehead or the center of the face. This is a MYTHIC being, above the legendary ones: the silhouette must be simple to read from far away, solemn and unique.
+
+The ATTACHED images are two rare creatures of the same game. Use them ONLY as the reference for the drawing style: line weight, shading, level of detail and finish. Do NOT copy their bodies, colors or poses.
+
+MOST IMPORTANT: this is a rare, mystical being and must NOT look like a normal animal, nor like an animal wearing decorations. Nobody should be able to say which animal it is. Smooth and simple body, unusual proportions, an intelligent and calm presence, and one single strange idea that explains the whole design. Entirely ORIGINAL: do not reproduce, imitate or resemble any character from any existing game, show or film.
+
+Art style (follow strictly): original 2D creature for a fantasy creature-collecting game, polished official-artwork quality, clean cel shading (1 base color + 2 shadow tones + 1 highlight per area), thick smooth dark outline (dark brown or dark navy, never pure black) that closes every shape, limited palette of 14-18 colors, confident anatomy with believable weight, expressive eyes when the design has eyes. Rich detail in 2 or 3 focal areas only and calm surfaces elsewhere, so it still reads at 128x128 pixels. Every part must grow naturally from the body: no floating pieces, no pasted or repeated parts, no cut edges. Highest resolution available, sharp lines.
 
 Framing: square 1:1 image, one single creature, full body inside the frame with a small margin on every side (horns, tails and fins complete), centered, filling about 85% of the image, 3/4 view turned to the LEFT. Plain flat pure WHITE background, no ground, no cast shadow, no scenery, no loose particles, no text, no frame, no signature. Forbidden: photorealism, 3D render, painterly look, glow bloom, blur. Must be ORIGINAL, not resembling any existing game or show.
 ```
