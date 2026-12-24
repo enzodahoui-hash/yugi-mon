@@ -59,7 +59,7 @@ func _dados() -> void:
 			lend += 1
 	_checar(Dados.golpes.size() >= 220, "catálogo com a expansão (%d golpes)" % Dados.golpes.size())
 	_checar(assin == 49, "49 assinaturas (%d)" % assin)
-	_checar(lend == 19, "13 golpes de lendária + 4 da Fase L5 + Araucarion + Página Final (%d)" % lend)
+	_checar(lend == 26, "13 golpes de lendária + 4 da Fase L5 + 8 do Flow + Página Final (%d)" % lend)
 	for id in ["encharcado", "enraizado", "sangramento", "paralisia", "sono", "confusao", "medo", "marcado", "maldicao",
 			"lama", "provocado", "reflexo", "furia", "foco", "barreira", "petrificado", "carga_eletrica", "invisivel"]:
 		var e: Dictionary = Dados.estados.get(id, {})
@@ -506,6 +506,24 @@ func _prints() -> void:
 		await process_frame
 	await _print("araucarion_golpe")
 	cena2.queue_free()
+	await process_frame
+	# as sete aprovadas em 24/12: cada uma na arena, no meio do golpe próprio
+	var sete := {"zenitar": "meio_dia_eterno", "cumulux": "galope_da_tempestade", "neveter": "silencio_branco", "luamar": "mare_suspensa",
+		"monolux": "codigo_primordial", "cantaira": "cancao_do_bosque", "nortelume": "veu_da_aurora"}
+	for id in sete:
+		var c3: Control = load("res://scenes/batalha.tscn").instantiate()
+		root.add_child(c3)
+		await process_frame
+		c3.tela_escolha.hide()
+		c3._iniciar([Mistico.criar("solionte", 45, rng)] as Array[Mistico], Campanha.criar_selvagem(id, 45, 3, rng))
+		for i in 75:
+			await process_frame
+		AnimGolpes.motivo(c3, sete[id], Vector2(895, 280), Vector2(330, 420), Vector2(330, 500), String(Dados.golpes[sete[id]].elemento))
+		for i in 26:
+			await process_frame
+		await _print("flow_" + id)
+		c3.queue_free()
+		await process_frame
 	await process_frame
 
 	# estratégica: estados sobre as criaturas e a faixa de uma assinatura

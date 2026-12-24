@@ -5582,6 +5582,174 @@
       "inspiracao": "preguiça-gigante",
       "nivel_minimo_jogador": 30,
       "anim": "pesado"
+    },
+    "monolux": {
+      "nome": "Monolux",
+      "elementos": [
+        "pedra",
+        "eletrico"
+      ],
+      "raridade": "lendaria",
+      "hp": 204,
+      "atk": 110,
+      "def": 130,
+      "vel": 86,
+      "golpes": [
+        "feixe_quartzo",
+        "codigo_primordial"
+      ],
+      "peso_kg": 620.0,
+      "altura_m": 2.8,
+      "sexo": "unico",
+      "descricao": "Lendário: três pedras negras que pensam juntas. As runas mudam quando ninguém está olhando.",
+      "inspiracao": "monólito",
+      "nivel_minimo_jogador": 30,
+      "anim": "pesado"
+    },
+    "cantaira": {
+      "nome": "Cantaíra",
+      "elementos": [
+        "floresta",
+        "vento"
+      ],
+      "raridade": "lendaria",
+      "hp": 186,
+      "atk": 108,
+      "def": 98,
+      "vel": 138,
+      "golpes": [
+        "feixe_esporos",
+        "cancao_do_bosque"
+      ],
+      "peso_kg": 12.0,
+      "altura_m": 1.4,
+      "sexo": "unico",
+      "descricao": "Lendária: tem o corpo oco como uma flauta. O vento entra nela e sai música.",
+      "inspiracao": "flauta de bambu",
+      "nivel_minimo_jogador": 30,
+      "anim": "voa"
+    },
+    "nortelume": {
+      "nome": "Nortelume",
+      "elementos": [
+        "neve",
+        "eletrico"
+      ],
+      "raridade": "lendaria",
+      "hp": 190,
+      "atk": 118,
+      "def": 96,
+      "vel": 126,
+      "golpes": [
+        "sopro_gelido",
+        "veu_da_aurora"
+      ],
+      "peso_kg": 180.0,
+      "altura_m": 2.6,
+      "sexo": "unico",
+      "descricao": "Lendário: onde ele corre, o céu fica colorido na noite seguinte.",
+      "inspiracao": "aurora boreal",
+      "nivel_minimo_jogador": 30,
+      "anim": "anda"
+    },
+    "luamar": {
+      "nome": "Luamar",
+      "elementos": [
+        "agua",
+        "neutro"
+      ],
+      "raridade": "mitica",
+      "hp": 212,
+      "atk": 112,
+      "def": 112,
+      "vel": 94,
+      "golpes": [
+        "jato_marinho",
+        "mare_suspensa"
+      ],
+      "peso_kg": 6.0,
+      "altura_m": 0.9,
+      "sexo": "unico",
+      "descricao": "Mítica: a menor de todas. Ela segura a lua, e o mar inteiro obedece.",
+      "inspiracao": "lua e maré",
+      "nivel_minimo_jogador": 40,
+      "na_natureza": false,
+      "filhote": false,
+      "anim": "voa"
+    },
+    "neveter": {
+      "nome": "Nevéter",
+      "elementos": [
+        "neve"
+      ],
+      "raridade": "mitica",
+      "hp": 205,
+      "atk": 112,
+      "def": 128,
+      "vel": 85,
+      "golpes": [
+        "sopro_gelido",
+        "silencio_branco"
+      ],
+      "peso_kg": 95.0,
+      "altura_m": 3.0,
+      "sexo": "unico",
+      "descricao": "Mítica: quando ele abre os quatro braços, até o vento para de soprar.",
+      "inspiracao": "floco de neve",
+      "nivel_minimo_jogador": 40,
+      "na_natureza": false,
+      "filhote": false,
+      "anim": "voa"
+    },
+    "cumulux": {
+      "nome": "Cumulux",
+      "elementos": [
+        "eletrico",
+        "vento"
+      ],
+      "raridade": "mitica",
+      "hp": 182,
+      "atk": 126,
+      "def": 92,
+      "vel": 130,
+      "golpes": [
+        "arco_voltaico",
+        "galope_da_tempestade"
+      ],
+      "peso_kg": 40.0,
+      "altura_m": 2.9,
+      "sexo": "unico",
+      "descricao": "Mítica: é a tempestade antes de virar chuva. Ele chega; só depois o trovão alcança.",
+      "inspiracao": "nuvem de tempestade",
+      "nivel_minimo_jogador": 40,
+      "na_natureza": false,
+      "filhote": false,
+      "anim": "voa"
+    },
+    "zenitar": {
+      "nome": "Zenitar",
+      "elementos": [
+        "fogo",
+        "eletrico"
+      ],
+      "raridade": "mitica",
+      "hp": 186,
+      "atk": 142,
+      "def": 100,
+      "vel": 102,
+      "golpes": [
+        "chama_viva",
+        "meio_dia_eterno"
+      ],
+      "peso_kg": 210.0,
+      "altura_m": 2.2,
+      "sexo": "unico",
+      "descricao": "Mítica: segura uma estrela entre as mãos de rocha para ela não cair no mundo.",
+      "inspiracao": "sol do meio-dia",
+      "nivel_minimo_jogador": 40,
+      "na_natureza": false,
+      "filhote": false,
+      "anim": "voa"
     }
   },
   "golpes": {

@@ -8,17 +8,20 @@ em jogo/arte/criaturas/<id>.png.
 Uso: python3 ferramentas/preparar_sprite.py <imagem> <id_especie> [tamanho=512] [--buracos]
 --buracos também apaga áreas brancas fechadas (entre pernas, sob asas).
 --buracos-abaixo=0.6 faz o mesmo só na parte de baixo (preserva o branco dos olhos).
+--furo=x,y (pode repetir) abre só a área branca fechada daquele ponto da imagem original: é o certo para
+criaturas de corpo branco, que o --buracos comeria.
+--corte=n tira n pixels de cada borda (imagens que vêm com um risco na beirada).
 """
 import sys
 from collections import deque
 from PIL import Image, ImageFilter
 
-def remover_fundo(im, tol=38):
+def remover_fundo(im, tol=38, furos=()):
     im = im.convert("RGBA")
     w, h = im.size
     px = im.load()
     fundo = [[False] * w for _ in range(h)]
-    fila = deque()
+    fila = deque(furos)
     for x in range(w):
         fila.append((x, 0)); fila.append((x, h - 1))
     for y in range(h):
@@ -87,11 +90,16 @@ def main():
     origem, id_esp = args[0], args[1]
     tam = int(args[2]) if len(args) > 2 else 512
     im = Image.open(origem)
+    corte = next((int(a.split("=")[1]) for a in sys.argv if a.startswith("--corte=")), 0)
+    furos = [tuple(int(v) - corte for v in a.split("=")[1].split(",")) for a in sys.argv if a.startswith("--furo=")]
+    if corte:
+        im = im.crop((corte, corte, im.width - corte, im.height - corte))
     # amplia antes de remover o fundo para uma borda mais limpa
     if max(im.size) < tam:
         f = tam / max(im.size)
         im = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS)
-    im = remover_fundo(im)
+        furos = [(round(x * f), round(y * f)) for x, y in furos]
+    im = remover_fundo(im, furos=furos)
     if buracos:
         im = remover_buracos(im, so_abaixo=so_abaixo)
     caixa = im.getbbox()

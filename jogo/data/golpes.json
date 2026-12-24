@@ -4191,6 +4191,186 @@
    "texto": "Raízes geladas prendem o alvo por 2 turnos (não troca nem foge, velocidade −50%) e o Araucarion recupera 20% do HP.",
    "animacao": "A neve cai das araucárias das costas; raízes cobertas de gelo sobem do chão e se fecham no alvo."
   },
+  "codigo_primordial": {
+   "faixa": "lendario",
+   "exclusivo": true,
+   "recarga": 3,
+   "lendario": true,
+   "nome": "Código Primordial",
+   "elemento": "pedra",
+   "poder": 100,
+   "tipo": "raio",
+   "dono": "monolux",
+   "anim": "varre",
+   "estados": [
+    {
+     "id": "atordoado",
+     "chance": 0.3,
+     "turnos": 9,
+     "valor": 1
+    }
+   ],
+   "buffs": [
+    {
+     "alvo": "inimigo",
+     "stat": "debuff_def",
+     "valor": 0.3,
+     "turnos": 3
+    }
+   ],
+   "texto": "Defesa do alvo −30% por 3 turnos; 30% de chance de ele perder a próxima ação.",
+   "animacao": "As runas acendem de baixo para cima e o olho dispara um feixe dourado reto."
+  },
+  "cancao_do_bosque": {
+   "faixa": "lendario",
+   "exclusivo": true,
+   "recarga": 3,
+   "lendario": true,
+   "nome": "Canção do Bosque",
+   "elemento": "floresta",
+   "poder": 85,
+   "tipo": "area",
+   "dono": "cantaira",
+   "anim": "ceu",
+   "cura_time": 0.15,
+   "estados": [
+    {
+     "id": "sono",
+     "chance": 0.6,
+     "turnos": 2,
+     "valor": 0.0
+    }
+   ],
+   "texto": "60% de chance de fazer o alvo dormir (até 2 turnos) e cura 15% do HP de todo o time.",
+   "animacao": "O vento atravessa o corpo de flauta; notas verdes e folhas rodam em volta do alvo."
+  },
+  "veu_da_aurora": {
+   "faixa": "lendario",
+   "exclusivo": true,
+   "recarga": 3,
+   "lendario": true,
+   "nome": "Véu da Aurora",
+   "elemento": "neve",
+   "poder": 100,
+   "tipo": "area",
+   "dono": "nortelume",
+   "anim": "ceu",
+   "estados": [
+    {
+     "id": "cego",
+     "chance": 1.0,
+     "turnos": 2,
+     "valor": 0.4
+    }
+   ],
+   "efeito_proprio": [
+    {
+     "id": "critico",
+     "turnos": 3,
+     "valor": 0.25
+    }
+   ],
+   "texto": "O alvo erra 40% dos golpes por 2 turnos; o Nortelume ganha +25% de chance de crítico por 3 turnos.",
+   "animacao": "O véu se abre no céu em faixas verdes e roxas que descem sobre o alvo."
+  },
+  "mare_suspensa": {
+   "faixa": "lendario",
+   "exclusivo": true,
+   "recarga": 3,
+   "lendario": true,
+   "nome": "Maré Suspensa",
+   "elemento": "agua",
+   "poder": 105,
+   "tipo": "chuva",
+   "dono": "luamar",
+   "anim": "ceu",
+   "cura_time": 0.15,
+   "efeito_proprio": [
+    {
+     "id": "escudo",
+     "turnos": 3,
+     "valor": 0.2
+    }
+   ],
+   "texto": "Cura 15% do HP de todo o time e a Luamar ganha um escudo de 20% do HP por 3 turnos.",
+   "animacao": "A lua brilha, o mar sobe em silêncio, para no ar e cai de uma vez."
+  },
+  "silencio_branco": {
+   "faixa": "lendario",
+   "exclusivo": true,
+   "recarga": 3,
+   "lendario": true,
+   "nome": "Silêncio Branco",
+   "elemento": "neve",
+   "poder": 110,
+   "tipo": "area",
+   "dono": "neveter",
+   "anim": "chao",
+   "remove_buffs": true,
+   "estados": [
+    {
+     "id": "congelado",
+     "chance": 0.5,
+     "turnos": 9,
+     "valor": 1
+    },
+    {
+     "id": "lento",
+     "chance": 1.0,
+     "turnos": 3,
+     "valor": 0.5
+    }
+   ],
+   "texto": "Apaga os reforços do alvo, 50% de chance de congelar e velocidade −50% por 3 turnos.",
+   "animacao": "Um floco de neve gigante se desenha no chão e tudo em volta fica branco e parado."
+  },
+  "galope_da_tempestade": {
+   "faixa": "lendario",
+   "exclusivo": true,
+   "recarga": 3,
+   "lendario": true,
+   "nome": "Galope da Tempestade",
+   "elemento": "eletrico",
+   "poder": 115,
+   "tipo": "corpo",
+   "dono": "cumulux",
+   "anim": "varre",
+   "rapido": true,
+   "choque": true,
+   "estados": [
+    {
+     "id": "paralisia",
+     "chance": 0.5,
+     "turnos": 2,
+     "valor": 0.0
+    }
+   ],
+   "texto": "Sempre acerta e age primeiro; 50% de paralisia.",
+   "animacao": "Ele atravessa a arena dentro da nuvem; os raios só caem depois que ele passou."
+  },
+  "meio_dia_eterno": {
+   "faixa": "lendario",
+   "exclusivo": true,
+   "recarga": 3,
+   "lendario": true,
+   "nome": "Meio-Dia Eterno",
+   "elemento": "fogo",
+   "poder": 125,
+   "tipo": "raio",
+   "dono": "zenitar",
+   "anim": "ceu",
+   "ignora_escudo": true,
+   "estados": [
+    {
+     "id": "queimadura",
+     "chance": 1.0,
+     "turnos": 3,
+     "valor": 0.08
+    }
+   ],
+   "texto": "Ignora escudo e DEF aumentada; queima o alvo (8% do HP máximo por turno, 3 turnos).",
+   "animacao": "As mãos de rocha se abrem, a estrela cresce e uma coluna de sol desce sobre o alvo."
+  },
   "dupla_fornalha_rolante": {
    "nome": "Fornalha Rolante",
    "elemento": "fogo",
@@ -31101,6 +31281,760 @@
     34,
     "tronco_desabado"
    ]
+  ],
+  "monolux": [
+   [
+    1,
+    "codigo_primordial"
+   ],
+   [
+    1,
+    "feixe_quartzo"
+   ],
+   [
+    1,
+    "seixo_rapido"
+   ],
+   [
+    3,
+    "pedra_lancada"
+   ],
+   [
+    5,
+    "provocacao_rochosa"
+   ],
+   [
+    6,
+    "saraivada_cascalho"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "choque_estatico"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    9,
+    "tremor_raso"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "pele_de_pedra"
+   ],
+   [
+    12,
+    "geodo_faminto"
+   ],
+   [
+    14,
+    "estilhaco"
+   ],
+   [
+    15,
+    "punho_granito"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    17,
+    "cristal_espelho"
+   ],
+   [
+    18,
+    "avalanche"
+   ],
+   [
+    19,
+    "arco_voltaico"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    21,
+    "estilhaco_revidante"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    24,
+    "ariete_rocha"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "terremoto"
+   ],
+   [
+    28,
+    "nucleo_montanha"
+   ],
+   [
+    32,
+    "coluna_obsidiana"
+   ],
+   [
+    33,
+    "meteoro_pequeno"
+   ],
+   [
+    37,
+    "trovao_rachado"
+   ]
+  ],
+  "cantaira": [
+   [
+    1,
+    "cancao_do_bosque"
+   ],
+   [
+    1,
+    "feixe_esporos"
+   ],
+   [
+    1,
+    "folha_ligeira"
+   ],
+   [
+    3,
+    "semente_bala"
+   ],
+   [
+    5,
+    "raizes_presas"
+   ],
+   [
+    6,
+    "espinhos_leque"
+   ],
+   [
+    7,
+    "bala_ar"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    8,
+    "espinho_marcador"
+   ],
+   [
+    9,
+    "corrente_ofuscante"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    9,
+    "tapete_urtigas"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "polen_sonolento"
+   ],
+   [
+    12,
+    "raiz_sugadora"
+   ],
+   [
+    14,
+    "casca_grossa"
+   ],
+   [
+    15,
+    "chicote_raiz"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    17,
+    "seiva_curativa"
+   ],
+   [
+    18,
+    "chuva_petalas"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    21,
+    "seiva_teimosa"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    22,
+    "sopro_ladrao"
+   ],
+   [
+    24,
+    "tronco_desabado"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "arvore_desaba"
+   ],
+   [
+    28,
+    "florescer_solar"
+   ],
+   [
+    30,
+    "lamina_vento"
+   ],
+   [
+    32,
+    "lanca_cerne"
+   ],
+   [
+    34,
+    "mergulho_celeste"
+   ]
+  ],
+  "nortelume": [
+   [
+    1,
+    "floco_veloz"
+   ],
+   [
+    1,
+    "sopro_gelido"
+   ],
+   [
+    1,
+    "veu_da_aurora"
+   ],
+   [
+    3,
+    "bola_neve"
+   ],
+   [
+    6,
+    "granizo_duplo"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "choque_estatico"
+   ],
+   [
+    9,
+    "geada_rasteira"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    12,
+    "cristal_sedento"
+   ],
+   [
+    14,
+    "pingentes"
+   ],
+   [
+    15,
+    "presas_gelo"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    17,
+    "espelho_gelo"
+   ],
+   [
+    18,
+    "nevasca_afiada"
+   ],
+   [
+    19,
+    "arco_voltaico"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    20,
+    "nevasca_cega"
+   ],
+   [
+    21,
+    "gelo_revidante"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    24,
+    "iceberg_desabado"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    28,
+    "zero_absoluto"
+   ],
+   [
+    32,
+    "lanca_boreal"
+   ],
+   [
+    33,
+    "avalanche_branca"
+   ],
+   [
+    37,
+    "trovao_rachado"
+   ]
+  ],
+  "luamar": [
+   [
+    1,
+    "gota_veloz"
+   ],
+   [
+    1,
+    "jato_marinho"
+   ],
+   [
+    1,
+    "mare_suspensa"
+   ],
+   [
+    3,
+    "bolha_saltitante"
+   ],
+   [
+    6,
+    "respingos_serie"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "mare_rasteira"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "nevoa_salgada"
+   ],
+   [
+    12,
+    "fonte_sedenta"
+   ],
+   [
+    14,
+    "onda_encharcante"
+   ],
+   [
+    15,
+    "escama_cortante"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    17,
+    "redemoinho_preso"
+   ],
+   [
+    18,
+    "chuva_perolas"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    20,
+    "gota_espelho"
+   ],
+   [
+    21,
+    "ressaca"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    24,
+    "martelo_onda"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "pressao_abissal"
+   ],
+   [
+    28,
+    "tromba_dagua"
+   ],
+   [
+    32,
+    "abismo_pressurizado"
+   ],
+   [
+    33,
+    "chuva_de_mare"
+   ]
+  ],
+  "neveter": [
+   [
+    1,
+    "floco_veloz"
+   ],
+   [
+    1,
+    "silencio_branco"
+   ],
+   [
+    1,
+    "sopro_gelido"
+   ],
+   [
+    3,
+    "bola_neve"
+   ],
+   [
+    6,
+    "granizo_duplo"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "geada_rasteira"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    12,
+    "cristal_sedento"
+   ],
+   [
+    14,
+    "pingentes"
+   ],
+   [
+    15,
+    "presas_gelo"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    17,
+    "espelho_gelo"
+   ],
+   [
+    18,
+    "nevasca_afiada"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    20,
+    "nevasca_cega"
+   ],
+   [
+    21,
+    "gelo_revidante"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    24,
+    "iceberg_desabado"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    28,
+    "zero_absoluto"
+   ],
+   [
+    32,
+    "lanca_boreal"
+   ],
+   [
+    33,
+    "avalanche_branca"
+   ]
+  ],
+  "cumulux": [
+   [
+    1,
+    "arco_voltaico"
+   ],
+   [
+    1,
+    "faisca_rapida"
+   ],
+   [
+    1,
+    "galope_da_tempestade"
+   ],
+   [
+    5,
+    "choque_estatico"
+   ],
+   [
+    7,
+    "bala_ar"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "corrente_ofuscante"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    15,
+    "carregar_bateria"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    19,
+    "corrente_em_cadeia"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    22,
+    "sopro_ladrao"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "trovao_rachado"
+   ],
+   [
+    30,
+    "lamina_vento"
+   ],
+   [
+    34,
+    "mergulho_celeste"
+   ]
+  ],
+  "zenitar": [
+   [
+    1,
+    "chama_viva"
+   ],
+   [
+    1,
+    "faisca_ligeira"
+   ],
+   [
+    1,
+    "meio_dia_eterno"
+   ],
+   [
+    3,
+    "brasa_arremessada"
+   ],
+   [
+    5,
+    "cinza_cegante"
+   ],
+   [
+    6,
+    "rajada_centelhas"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "choque_estatico"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    9,
+    "redemoinho_brasa"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "brasa_teimosa"
+   ],
+   [
+    12,
+    "fornalha_sedenta"
+   ],
+   [
+    14,
+    "furia_vulcanica"
+   ],
+   [
+    15,
+    "garra_incandescente"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    17,
+    "chao_de_lava"
+   ],
+   [
+    18,
+    "chuva_cinzas"
+   ],
+   [
+    19,
+    "arco_voltaico"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    21,
+    "furia_fogueira"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    24,
+    "cometa_rubro"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "erupcao_tardia"
+   ],
+   [
+    28,
+    "coracao_magma"
+   ],
+   [
+    32,
+    "lanca_solar"
+   ],
+   [
+    33,
+    "sol_poente"
+   ],
+   [
+    37,
+    "trovao_rachado"
+   ]
   ]
  },
  "aceita": {
@@ -32500,6 +33434,45 @@
    "floresta",
    "neutro",
    "agua"
+  ],
+  "monolux": [
+   "pedra",
+   "eletrico",
+   "neutro",
+   "fogo"
+  ],
+  "cantaira": [
+   "floresta",
+   "vento",
+   "neutro",
+   "pantano"
+  ],
+  "nortelume": [
+   "neve",
+   "eletrico",
+   "neutro",
+   "agua"
+  ],
+  "luamar": [
+   "agua",
+   "neutro",
+   "neve"
+  ],
+  "neveter": [
+   "neve",
+   "neutro",
+   "agua"
+  ],
+  "cumulux": [
+   "eletrico",
+   "vento",
+   "neutro"
+  ],
+  "zenitar": [
+   "fogo",
+   "eletrico",
+   "neutro",
+   "pedra"
   ]
  }
 }

@@ -2,7 +2,7 @@ extends SceneTree
 ## Míticas (pedido do dono em 24/12): acima de toda lendária, fora da grama, do ovo e das raids comuns; vêm na Fenda
 ## Mítica, uma por semana do nível 40 em diante. Mede a luta e a captura.
 
-const CINCO := ["forjarca", "invictor", "infinarco", "heptarion", "grimorix"]
+const APROVADAS := ["forjarca", "invictor", "infinarco", "heptarion", "grimorix", "zenitar", "cumulux", "neveter", "luamar"]
 var falhas := 0
 var rng := RandomNumberGenerator.new()
 
@@ -37,7 +37,7 @@ func _forca() -> void:
 	var maior_lend := 0
 	for id in Dados.especies:
 		var r := String(Dados.especies[id].raridade)
-		_ok((r == "mitica") == (id in CINCO), "só as cinco aprovadas são míticas (%s)" % id)
+		_ok((r == "mitica") == (id in APROVADAS), "só as nove aprovadas são míticas (%s)" % id)
 		_ok(r != "suprema", "nenhuma criatura ficou como suprema")
 		if r == "mitica":
 			menor = mini(menor, _pm(id))
@@ -55,16 +55,16 @@ func _forca() -> void:
 
 func _onde() -> void:
 	for id in Campanha.lendarias_selvagens():
-		_ok(not id in CINCO, "%s não sai da grama" % id)
+		_ok(not id in APROVADAS, "%s não sai da grama" % id)
 	for i in 300:
-		_ok(not Campanha.especie_arbusto_secreto(rng, 50) in CINCO, "nem do arbusto secreto")
-		_ok(not Raids.escolher_chefe(4 + i % 2, "fogo", rng) in CINCO, "nem das raids comuns")
-	var area: Array = CINCO + ["brasalim"]
+		_ok(not Campanha.especie_arbusto_secreto(rng, 50) in APROVADAS, "nem do arbusto secreto")
+		_ok(not Raids.escolher_chefe(4 + i % 2, "fogo", rng) in APROVADAS, "nem das raids comuns")
+	var area: Array = APROVADAS + ["brasalim"]
 	for i in 400:
-		_ok(not Campanha.sortear_encontro(area, 60, 0, rng) in CINCO, "nem de uma zona que ainda tenha o nome dela")
+		_ok(not Campanha.sortear_encontro(area, 60, 0, rng) in APROVADAS, "nem de uma zona que ainda tenha o nome dela")
 	for r in ["comum", "incomum", "rara", "epica", "lendaria"]:
 		for id in Ovos.especies_possiveis(r):
-			_ok(not id in CINCO, "nem do ovo")
+			_ok(not id in APROVADAS, "nem do ovo")
 
 
 func _fenda() -> void:
@@ -97,16 +97,16 @@ func _fenda() -> void:
 	_ok(Ginasios.colocar(j, id, guarda, Ginasios.agora() - 6 * 3600) == "", "guardiã na torre")
 	_ok(Andarilhos.pode_atacar(j, id, {"ordem": "agua"}), "mago rival ataca a torre com a Fenda Mítica em cima")
 	tr.guardas = []
-	# rodízio: sem Ozne vencido o Heptárion não vem; depois vem 1 em 4
+	# rodízio: sem Ozne vencido o Heptárion não vem; depois vem 1 em 8
 	var vistos := {}
-	for s in 12:
+	for s in 16:
 		vistos[Raids.mitico_da_semana(j, t + s * 7 * 86400)] = 1
-	_ok(vistos.size() == 3 and not vistos.has("heptarion"), "antes de Ozne, três no rodízio (%s)" % str(vistos.keys()))
+	_ok(vistos.size() == 7 and not vistos.has("heptarion"), "antes de Ozne, sete no rodízio (%s)" % str(vistos.keys()))
 	j.mundo["ozne_vencido"] = true
 	vistos.clear()
-	for s in 4:
+	for s in 8:
 		vistos[Raids.mitico_da_semana(j, t + s * 7 * 86400)] = 1
-	_ok(vistos.size() == 4, "depois de Ozne, os quatro em quatro semanas")
+	_ok(vistos.size() == 8, "depois de Ozne, os oito em oito semanas")
 	j.mundo.erase("ozne_vencido")
 	# save e volta
 	j.salvar()
@@ -163,7 +163,7 @@ func _luta() -> void:
 		for i in 60:
 			var r := RandomNumberGenerator.new()
 			r.seed = 900 + i
-			var f := {"estrelas": 5, "chefe": Raids.dados().mitica.rodizio[i % 4] if c[1] else Raids.escolher_chefe(5, "", r), "mitica": c[1]}
+			var f := {"estrelas": 5, "chefe": Raids.dados().mitica.rodizio[i % 8] if c[1] else Raids.escolher_chefe(5, "", r), "mitica": c[1]}
 			var b := BatalhaRaid.new(_time(c[2], r), Raids.criar_chefe(f, c[2], 6 + c[3], r), Modos.modo("raid"), Raids.info(f), i, Dados.config_cartas.deck_inicial_teste)
 			for k in c[3]:
 				var a := Aprendizes.novo(["iris", "nara", "otto"][k])

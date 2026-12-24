@@ -12,7 +12,9 @@ import os
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # id: nível de mago para encontrar
-MITICAS = {"forjarca": 40, "invictor": 40, "infinarco": 40, "heptarion": 50, "grimorix": None}
+MITICAS = {"forjarca": 40, "invictor": 40, "infinarco": 40, "heptarion": 50, "grimorix": None,
+           # artes aprovadas em 24/12 (cadastrar_lendarias_flow.py)
+           "zenitar": 40, "cumulux": 40, "neveter": 40, "luamar": 40}
 
 
 def main():
@@ -26,7 +28,7 @@ def main():
         if nivel:
             e["nivel_minimo_jogador"] = nivel
         d = e["descricao"]
-        for velho in ("Lendária suprema: ", "Lendária lutadora: ", "Lendária: ", "Mítica: "):
+        for velho in ("Lendária suprema: ", "Lendária lutadora: ", "Lendária: ", "Mítica: ", "Mítico: "):
             if d.startswith(velho):
                 d = d[len(velho):]
                 break

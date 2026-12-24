@@ -116,6 +116,75 @@ static func motivo(pai: Node, gid: String, c_atac: Vector2, c_alvo: Vector2, bas
 			EfeitosBatalha.particulas(pai, base_alvo, {"tex": "cristal", "qtd": 14, "vida": 0.9, "dir": Vector2.UP, "abertura": 26.0,
 				"vel": [180, 380], "caixa": Vector2(130, 10), "cores": [Color("#f2fbff"), Color("#8fe3ff")]})
 			return 0.6
+		"codigo_primordial":  # runas acendem em fila e o feixe dourado
+			for k in 6:
+				pai.get_tree().create_timer(k * 0.05).timeout.connect(func():
+					EfeitosBatalha.clarao(pai, c_atac + Vector2(0, 90 - k * 34), Color("#ffd76a"), 26.0, 0.25))
+			pai.get_tree().create_timer(0.34).timeout.connect(func():
+				var feixe := func(c: Control, t: float):
+					c.draw_line(c_atac + Vector2(0, -80), c_alvo, Color(1, 0.84, 0.4, 1.0 - t), 22.0 * (1.0 - t))
+					c.draw_line(c_atac + Vector2(0, -80), c_alvo, Color(1, 1, 0.9, 1.0 - t), 8.0 * (1.0 - t))
+				EfeitosBatalha.desenho(pai, feixe, 0.4))
+			return 0.65
+		"cancao_do_bosque":  # folhas e notas rodando em volta do alvo
+			for k in 3:
+				pai.get_tree().create_timer(k * 0.13).timeout.connect(func():
+					EfeitosBatalha.anel(pai, c_atac, Color(0.6, 0.95, 0.75, 0.8), 230.0, 0.6, 0.8, 5.0))
+			EfeitosBatalha.particulas(pai, c_alvo, {"m": "brilho", "qtd": 36, "vida": 1.1, "raio": 110.0, "vel": [5, 20], "tangencial": [220, 300],
+				"escala": [0.1, 0.24], "cores": [Color("#d9f7a8"), Color("#6fcf5a"), Color(0.4, 0.8, 0.7, 0)]})
+			return 0.6
+		"veu_da_aurora":  # faixas de aurora descem do céu
+			var cores_a := [Color("#5cf2a8"), Color("#8a6bff"), Color("#58d8ff"), Color("#b07bff"), Color("#5cf2a8")]
+			for k in 5:
+				EfeitosBatalha.luz(pai, "risco", Vector2(c_alvo.x - 180 + k * 90, c_alvo.y - 130), Color(cores_a[k], 0.8), 200, 620, 0.9, true).rotation = PI / 2 + (k - 2) * 0.06
+			return 0.6
+		"mare_suspensa":  # lua clara e o mar que sobe e cai
+			EfeitosBatalha.luz(pai, "brilho", c_atac, Color("#eef3ff"), 80, 340, 1.0, true)
+			var onda := func(c: Control, t: float):
+				var sobe := sin(minf(t * 1.6, 1.0) * PI * 0.5) * (1.0 - maxf(0.0, t - 0.7) / 0.3)
+				var pts := PackedVector2Array()
+				for k in 25:
+					var x := c_alvo.x - 240.0 + k * 20.0
+					pts.append(Vector2(x, base_alvo.y - sobe * (190.0 - absf(x - c_alvo.x) * 0.55) + sin(k * 0.9 + t * 14.0) * 7.0))
+				pts.append(Vector2(c_alvo.x + 240, base_alvo.y + 12))
+				pts.append(Vector2(c_alvo.x - 240, base_alvo.y + 12))
+				c.draw_colored_polygon(pts, Color(0.35, 0.68, 0.95, 0.55 * (1.0 - maxf(0.0, t - 0.75) / 0.25)))
+			EfeitosBatalha.desenho(pai, onda, 0.9)
+			return 0.7
+		"silencio_branco":  # floco gigante no chão e branco parado
+			var floco := func(c: Control, t: float):
+				var r := 190.0 * minf(1.0, t * 2.5)
+				var cor_f := Color(0.86, 0.96, 1.0, 1.0 - t * t)
+				for k in 6:
+					var d := Vector2.from_angle(k * TAU / 6.0)
+					var p := func(v: Vector2) -> Vector2: return base_alvo + Vector2(v.x, v.y * 0.4)
+					c.draw_line(base_alvo, p.call(d * r), cor_f, 7.0)
+					for f: float in [0.5, 0.75]:
+						c.draw_line(p.call(d * r * f), p.call(d * r * f + d.rotated(0.8) * r * 0.24), cor_f, 5.0)
+						c.draw_line(p.call(d * r * f), p.call(d * r * f + d.rotated(-0.8) * r * 0.24), cor_f, 5.0)
+			EfeitosBatalha.desenho(pai, floco, 0.95)
+			EfeitosBatalha.particulas(pai, base_alvo, {"tex": "cristal", "qtd": 18, "vida": 1.0, "dir": Vector2.UP, "abertura": 14.0,
+				"vel": [160, 420], "caixa": Vector2(150, 10), "cores": [Color.WHITE, Color("#bfe8ff")]})
+			return 0.65
+		"galope_da_tempestade":  # nuvem atravessa e os raios caem depois
+			EfeitosBatalha.particulas(pai, c_atac.lerp(c_alvo, 0.5), {"m": "fumaca", "qtd": 34, "vida": 0.8, "caixa": Vector2(absf(c_alvo.x - c_atac.x) * 0.5, 60),
+				"vel": [40, 120], "escala": [0.8, 1.7], "cores": [Color(0.85, 0.88, 0.95, 0.0), Color(0.75, 0.79, 0.88, 0.75), Color(0.6, 0.64, 0.75, 0)]})
+			for k in 4:
+				pai.get_tree().create_timer(0.18 + k * 0.08).timeout.connect(func():
+					var x: float = lerpf(c_atac.x, c_alvo.x, (k + 1) / 4.0)
+					EfeitosBatalha.luz(pai, "risco", Vector2(x, 210), Color("#ffe773"), 420, 640, 0.28, true).rotation = PI / 2
+					EfeitosBatalha.clarao(pai, Vector2(x, lerpf(c_atac.y, c_alvo.y, (k + 1) / 4.0)), Color("#fff6b0"), 60.0, 0.2))
+			return 0.6
+		"meio_dia_eterno":  # a estrela cresce e a coluna de sol desce
+			EfeitosBatalha.luz(pai, "brilho", c_atac + Vector2(0, -90), Color("#fff3b0"), 40, 300, 0.7, true)
+			pai.get_tree().create_timer(0.3).timeout.connect(func():
+				var coluna := func(c: Control, t: float):
+					var l := 130.0 * sin(minf(1.0, t * 1.15) * PI)
+					c.draw_rect(Rect2(c_alvo.x - l * 0.5, -20, l, base_alvo.y + 20), Color(1, 0.72, 0.25, 0.45))
+					c.draw_rect(Rect2(c_alvo.x - l * 0.28, -20, l * 0.56, base_alvo.y + 20), Color(1, 0.95, 0.7, 0.8))
+				EfeitosBatalha.desenho(pai, coluna, 0.55)
+				EfeitosBatalha.anel(pai, base_alvo, Color("#ffb347"), 200.0, 0.5, 0.35, 10.0))
+			return 0.75
 		"olhos_da_nevoa":  # névoa e olhos que se abrem como lanternas
 			EfeitosBatalha.particulas(pai, Vector2(640, 420), {"m": "fumaca", "qtd": 30, "vida": 1.4, "caixa": Vector2(620, 120),
 				"vel": [10, 40], "escala": [1.0, 2.0], "cores": [Color(0.8, 0.75, 0.9, 0.0), Color(0.8, 0.75, 0.9, 0.45), Color(0.8, 0.75, 0.9, 0)]})

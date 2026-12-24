@@ -4,7 +4,7 @@ extends SceneTree
 ## lendárias só no nível 50+, supremo nunca) e o Bestiário com todas. Com vídeo, salva prints.
 
 ## As fichas antigas dizem lendária ou suprema; o dono subiu estas cinco em 24/12 (ferramentas/marcar_miticas.py).
-const MITICAS := ["forjarca", "invictor", "infinarco", "heptarion", "grimorix"]
+const MITICAS := ["forjarca", "invictor", "infinarco", "heptarion", "grimorix", "zenitar", "cumulux", "neveter", "luamar"]
 var falhas := 0
 
 
@@ -154,7 +154,7 @@ func _initialize() -> void:
 	await _print("bestiario_dragoes")
 	tela.mudar_filtro("lendaria")
 	tela.mostrar("grimorix")
-	_checar(tela.ids_filtrados().size() == 17, "17 lendárias, 5 míticas e nenhuma suprema (%d)" % tela.ids_filtrados().size())
+	_checar(tela.ids_filtrados().size() == 20, "20 lendárias, 9 míticas e nenhuma suprema (%d)" % tela.ids_filtrados().size())
 	await _print("bestiario_lendarias")
 	tela.mostrar("araucarion")
 	await _print("bestiario_araucarion")
