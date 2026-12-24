@@ -13,7 +13,8 @@ static var _base: Dictionary = {}  # comodo -> Mapa sem móveis (colisão da cas
 const POCKET_MAX := 3
 
 ## Itens que contam como "materiais" no botão "Guardar materiais".
-const MATERIAIS_PREFIXOS := ["frag_", "fragmento_minerio", "pedra_", "po_arcano", "erva_cura", "flor_visao", "trevo_dourado"]
+## Fragmentos de espécie, Pó Arcano e pedras ficam de fora: são gastos na ficha da criatura, que só olha a mochila.
+const MATERIAIS_PREFIXOS := ["fragmento_minerio", "erva_cura", "flor_visao", "trevo_dourado"]
 ## Frutas que a horta dá (as frutas de captura da Fase K).
 const FRUTAS_HORTA := ["jabuticaba_runica", "pitanga_dourada", "caja_gemeo"]
 
@@ -478,11 +479,43 @@ static func capacidade(j: Jogador) -> int:
 	return n
 
 
+## Lugares ocupados: cada item diferente usa 1, com a pilha inteira dentro.
 static func itens_no_bau(j: Jogador) -> int:
-	var n := 0
-	for k in estado(j).bau:
-		n += int(estado(j).bau[k])
-	return n
+	return estado(j).bau.size()
+
+
+## O melhor baú montado na casa dá o desenho da tela: madeira, reforcado, arcano ou lendario.
+static func tipo_do_bau(j: Jogador) -> String:
+	var melhor := 0
+	for mv in estado(j).moveis:
+		melhor = maxi(melhor, int(movel(String(mv.id)).get("bau", 0)))
+	return "lendario" if melhor >= 100 else ("arcano" if melhor >= 40 else ("reforcado" if melhor >= 20 else "madeira"))
+
+
+## Baú cheio deixa a casa mais acolhedora: 2 pontos por lugar usado, até 60.
+static func aconchego_do_bau(j: Jogador) -> int:
+	return mini(60, estado(j).bau.size() * 2)
+
+
+## Mochila e baú juntos: a Forja e a Cozinha usam isto.
+static func quanto_tem(j: Jogador, item: String) -> int:
+	return j.inventario.quantidade(item) + int(estado(j).bau.get(item, 0))
+
+
+## Gasta primeiro da mochila, depois do baú. Devolve false (sem gastar nada) se não houver.
+static func gastar(j: Jogador, item: String, qtd: int) -> bool:
+	if quanto_tem(j, item) < qtd:
+		return false
+	var da_mochila := mini(qtd, j.inventario.quantidade(item))
+	if da_mochila > 0:
+		j.inventario.remover(item, da_mochila)
+	var resto := qtd - da_mochila
+	if resto > 0:
+		var b: Dictionary = estado(j).bau
+		b[item] = int(b[item]) - resto
+		if int(b[item]) <= 0:
+			b.erase(item)
+	return true
 
 
 static func espaco(j: Jogador) -> int:
@@ -491,8 +524,8 @@ static func espaco(j: Jogador) -> int:
 
 ## Mochila → baú. Devolve quantos foram.
 static func guardar_item(j: Jogador, item: String, qtd: int) -> int:
-	var q := mini(mini(qtd, j.inventario.quantidade(item)), espaco(j))
-	if q <= 0:
+	var q := mini(qtd, j.inventario.quantidade(item))
+	if q <= 0 or (not estado(j).bau.has(item) and espaco(j) <= 0):
 		return 0
 	j.inventario.remover(item, q)
 	var c := estado(j)
@@ -522,7 +555,7 @@ static func eh_material(item: String) -> bool:
 	return false
 
 
-## Manda fragmentos, pedras de evolução, pó arcano e ervas da mochila para o baú (até encher).
+## Manda os materiais de ofício (minérios, ervas, flores) da mochila para o baú (até encher).
 static func guardar_materiais(j: Jogador) -> int:
 	var n := 0
 	for item in j.inventario.itens.keys():

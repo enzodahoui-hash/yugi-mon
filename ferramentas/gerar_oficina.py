@@ -74,9 +74,9 @@ RAMOS = [
         ("casa_2", "Casinha", "comum", [], 6000, 0, 10, "Nível 2 da casa (Fase M): sala e quarto, +1 baú.", "bau_madeira"),
         ("cama_pet", "Cama do Companheiro", "comum", ["casa_2"], 18000, 250, 12, "O morador da casa dá ×1,5 de bônus e o companheiro anda pela casa.", "cama_pet"),
         ("casa_3", "Casa", "verde", ["casa_2"], 60000, 0, 20, "Nível 3: cozinha e jardim, +2 baús, vitrine de 3 Místicos.", "bau_reforcado"),
-        ("bau_extra_1", "Baú Extra I", "verde", ["casa_3"], 30000, 300, 15, "+100 espaços no armazém da casa.", "bau_reforcado"),
+        ("bau_extra_1", "Baú Extra I", "verde", ["casa_3"], 30000, 300, 15, "+20 lugares no baú da casa.", "bau_reforcado"),
         ("casa_4", "Sobrado", "azul", ["casa_3"], 400000, 0, 35, "Nível 4: 2 andares, oficina e sala de troféus, +2 baús.", "bau_arcano"),
-        ("bau_extra_2", "Baú Extra II", "azul", ["casa_4"], 170000, 900, 30, "+200 espaços no armazém da casa.", "bau_arcano"),
+        ("bau_extra_2", "Baú Extra II", "azul", ["casa_4"], 170000, 900, 30, "+40 lugares no baú da casa.", "bau_arcano"),
         ("casa_5", "Mansão Arcana", "amarela", ["casa_4"], 1800000, 0, 50, "Nível 5: torre, biblioteca e sala dos lendários, +3 baús.", "bau_arcano"),
     ]),
     ("moveis", "Móveis", "dir", [
@@ -154,7 +154,7 @@ VALORES = {
     "sacola_selos": {"desconto_cobre": 0.10}, "selos_nobres": {"desconto_nobre": 0.10},
     "luvas_arremesso": {"excelente": 0.10}, "luvas_mestre": {"excelente": 0.20},
     "rede_expedicao": {"expedicao_extra": 1}, "amuleto_cintilante": {"cintilante": 1.25},
-    "bau_extra_1": {"armazem": 100}, "bau_extra_2": {"armazem": 200},
+    "bau_extra_1": {"armazem": 20}, "bau_extra_2": {"armazem": 40},
     "moveis_comuns": {"moveis_ate": 1500}, "moveis_verdes": {"moveis_ate": 6000}, "moveis_azuis": {"moveis_ate": 30000},
     "moveis_vermelhos": {"moveis_ate": 160000}, "moveis_amarelos": {"moveis_ate": 999999},
 }

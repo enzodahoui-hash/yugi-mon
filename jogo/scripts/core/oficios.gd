@@ -84,7 +84,7 @@ static func nome(id: String) -> String:
 
 ## Quanto tem: ingredientes da despensa; frutas de captura e erva, da mochila.
 static func quantidade(j: Jogador, id: String) -> int:
-	return int(estado(j).despensa.get(id, 0)) if eh_ingrediente(id) else j.inventario.quantidade(id)
+	return int(estado(j).despensa.get(id, 0)) if eh_ingrediente(id) else Casa.quanto_tem(j, id)
 
 
 static func guardar(j: Jogador, id: String, qtd := 1) -> void:
@@ -102,7 +102,7 @@ static func gastar(j: Jogador, id: String, qtd: int) -> bool:
 	if eh_ingrediente(id):
 		_somar(estado(j).despensa, id, -qtd)
 		return true
-	return j.inventario.remover(id, qtd)
+	return Casa.gastar(j, id, qtd)
 
 
 static func _somar(d: Dictionary, id: String, qtd: int) -> void:

@@ -27,7 +27,7 @@ Sem resposta: D9, V7, V8, O3, O5. Para depois: X2.
 | [ ] | T3 | Nomes que não se confundem | Essência Arcana vira Gema Arcana, Essência Mística vira Seiva Arcana, Essência de Retorno vira Pena de Retorno e Fragmento de Minério vira Lasca de Minério. |
 | [ ] | T4 | Pedras de elemento saem do jogo | Ao abrir o save, viram Aço (600 cada; a Universal devolve as 6 Essências). A Joalheria passa a vender Lasca de Minério e 1 relíquia comum por dia. |
 | [ ] | T5 | Fusão que falha mostrando o que voltou | Mostra o espírito que voltou e a barra da garantia subindo: "faltam 5". |
-| [ ] | T6 | Armazém da casa com função | O que está no baú conta sozinho na forja e na cozinha, e dá aconchego. |
+| [x] | T6 | Armazém da casa com função | O que está no baú conta sozinho na forja e na cozinha, e dá aconchego. |
 | [ ] | T7 | Só Aço, Selos e Time no topo do mapa | Essência e Mística aparecem só nas telas que as gastam. |
 | [ ] | T8 | Tocar numa moeda abre a explicação dela | Tocar em qualquer preço ou moeda abre a ficha dela na Mochila. |
 | [ ] | T9 | Estante do dia na Biblioteca de Ozne | Três desses pergaminhos por dia, a 800 de Aço ou 4 Essências, depois de medir se algum é forte demais. |

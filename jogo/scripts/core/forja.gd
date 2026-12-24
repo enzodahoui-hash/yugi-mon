@@ -54,8 +54,8 @@ static func motivo(j: Jogador, i: int, cid: String, tipo: String) -> String:
 	if j.inventario.aco_negro < custo(j, i):
 		return "Falta Aço Negro (%d de %d)." % [j.inventario.aco_negro, custo(j, i)]
 	var fr := int(fornalha(i).minerio)
-	if j.inventario.quantidade("fragmento_minerio") < fr:
-		return "Falta Fragmento de Minério (%d de %d): cai na mina." % [j.inventario.quantidade("fragmento_minerio"), fr]
+	if Casa.quanto_tem(j, "fragmento_minerio") < fr:
+		return "Falta Fragmento de Minério (%d de %d): cai na mina." % [Casa.quanto_tem(j, "fragmento_minerio"), fr]
 	return ""
 
 
@@ -66,7 +66,7 @@ static func forjar(j: Jogador, i: int, cid: String, tipo: String, acertos: int, 
 		return {"ok": false, "motivo": m}
 	var f := fornalha(i)
 	j.inventario.gastar_aco(custo(j, i))
-	j.inventario.remover("fragmento_minerio", int(f.minerio))
+	Casa.gastar(j, "fragmento_minerio", int(f.minerio))
 	var rar := ""
 	var x := rng.randf()
 	for k in Reliquias.RARIDADES:

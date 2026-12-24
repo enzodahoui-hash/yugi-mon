@@ -30,7 +30,7 @@ func _initialize() -> void:
 		m.bloqueado = false
 		m.call("abrir_" + nome)
 		await _conferir(m, nome)
-	for par in [["casa: loja", m.casa_ui.abrir_loja], ["casa: ampliar", m.casa_ui.abrir_ampliar],
+	for par in [["casa: loja", m.casa_ui.abrir_loja], ["casa: ampliar", m.casa_ui.abrir_ampliar], ["casa: baú", m.casa_ui.abrir_armazem],
 			["montarias", m.montarias_ui.abrir_loja], ["ginasios", m.ginasios_ui.abrir_painel], ["circuito", m.circuito_ui.abrir]]:
 		m.bloqueado = false
 		par[1].call()

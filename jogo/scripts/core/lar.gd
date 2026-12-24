@@ -40,7 +40,7 @@ static func aconchego(j: Jogador) -> int:
 	for cj in conj:
 		if int(conj[cj]) >= int(Casa.catalogo().get("conjunto_minimo", 5)):
 			pts += float(a.get("por_conjunto", 25))
-	return roundi(pts)
+	return roundi(pts) + Casa.aconchego_do_bau(j)
 
 
 ## Nível do Aconchego (0 a 4) e o nome.

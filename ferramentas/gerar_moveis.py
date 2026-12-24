@@ -67,10 +67,10 @@ M = {
     "estante_barco": ("agua_estante_barco", "Estante de barco", "estantes", 600, {"conjunto": "mares", "elemento": "agua"}),
     "comoda_gavetas": ("alquimista_comoda_gavetas", "Cômoda de gavetas", "estantes", 420, {}),
     # baús (armazém)
-    "bau_madeira": ("casa_bau_madeira", "Baú de Madeira", "baus", 200, {"bau": 50, "acao": "bau"}),
-    "bau_reforcado": ("casa_bau_reforcado", "Baú Reforçado", "baus", 800, {"bau": 100, "acao": "bau"}),
-    "bau_arcano": ("casa_bau_arcano", "Baú Arcano", "baus", 4000, {"bau": 200, "acao": "bau"}),
-    "bau_lendario": ("fendas_bau_dourado", "Baú Lendário", "baus", 20000, {"bau": 500, "acao": "bau"}),
+    "bau_madeira": ("casa_bau_madeira", "Baú de Madeira", "baus", 200, {"bau": 10, "acao": "bau"}),
+    "bau_reforcado": ("casa_bau_reforcado", "Baú Reforçado", "baus", 800, {"bau": 20, "acao": "bau"}),
+    "bau_arcano": ("casa_bau_arcano", "Baú Arcano", "baus", 4000, {"bau": 40, "acao": "bau"}),
+    "bau_lendario": ("fendas_bau_dourado", "Baú Lendário", "baus", 20000, {"bau": 100, "acao": "bau"}),
     # cozinha e alquimia
     "fogao": ("casa_fogao", "Fogão a lenha", "cozinha", 500, {"conjunto": "cabana"}),
     "balcao": ("casa_balcao", "Balcão", "cozinha", 380, {"conjunto": "cabana"}),
@@ -171,7 +171,7 @@ M = {
     "espelho_magico": ("casa_espelho_magico", "Espelho Mágico", "decoracao", 3000, {"acao": "espelho"}),
     "relogio_arcano": ("casa_relogio_arcano", "Relógio Arcano", "decoracao", 5600, {"acao": "agenda"}),
     "tapete_voador": ("casa_tapete_voador", "Tapete Voador", "luxo", 25000, {"acao": "tapete_voador", "bonus_texto": "Voa da sua casa para qualquer reino já aberto."}),
-    "bau_grande": ("casa_bau_grande", "Baú de Viagem", "baus", 3000, {"bau": 150, "acao": "bau"}),
+    "bau_grande": ("casa_bau_grande", "Baú de Viagem", "baus", 3000, {"bau": 30, "acao": "bau"}),
     "luneta": ("vento_telescopio", "Luneta de latão", "decoracao", 3000, {"acao": "telescopio"}),
     # conjunto Rústico
     "rustico_cama": ("moveis2_rustico_cama", "Cama rústica", "camas", 900, {"acao": "cama", "conjunto": "rustico"}),

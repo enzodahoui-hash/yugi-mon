@@ -694,99 +694,10 @@ func desenhar(c: Control) -> void:
 func abrir_armazem() -> void:
 	if m.bloqueado:
 		return
-	var raiz := Control.new()
-	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
-	var fundo := ColorRect.new()
-	fundo.color = Color(Tema.FUNDO, 0.96)
-	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
-	raiz.add_child(fundo)
-	raiz.set_meta("filtro", "")
-	m._abrir_modal(raiz)
-	_montar_armazem(raiz)
-
-
-const FILTROS_ARMAZEM := [["", "Tudo"], ["selos", "Selos"], ["cura", "Poções"], ["frutas", "Frutas"], ["materiais", "Materiais"],
-	["evolucao", "Evolução"], ["outros", "Outros"]]
-
-
-func _filtro_item(item: String, f: String) -> bool:
-	if f == "":
-		return true
-	var cat := Colecao.categoria(item)
-	if f in ["selos", "cura", "frutas"]:
-		return cat == f
-	if f == "materiais":
-		return Casa.eh_material(item) and not item.begins_with("pedra_") and not item.begins_with("frag_")
-	if f == "evolucao":
-		return item.begins_with("pedra_") or item.begins_with("frag_")
-	return cat == "" and not Casa.eh_material(item)
-
-
-func _montar_armazem(raiz: Control) -> void:
-	for n in raiz.get_children():
-		if n.has_meta("arm"):
-			n.queue_free()
-	var j: Jogador = m.jogador
-	var f := String(raiz.get_meta("filtro", ""))
-	var topo := VBoxContainer.new()
-	topo.set_meta("arm", true)
-	topo.position = Vector2(24, 12)
-	raiz.add_child(topo)
-	topo.add_child(Tema.label("Armazém da casa", 30, Tema.OURO, true))
-	topo.add_child(Tema.label("Todos os baús abrem o mesmo estoque: %d / %d itens. Clique move 1; Shift+clique move tudo." % [Casa.itens_no_bau(j), Casa.capacidade(j)], 15, Tema.TEXTO_SUAVE))
-	var hf := HBoxContainer.new()
-	hf.add_theme_constant_override("separation", 6)
-	topo.add_child(hf)
-	for par in FILTROS_ARMAZEM:
-		var b := Button.new()
-		b.text = par[1]
-		b.toggle_mode = true
-		b.button_pressed = f == par[0]
-		var chave: String = par[0]
-		b.pressed.connect(func(): raiz.set_meta("filtro", chave); _montar_armazem(raiz))
-		hf.add_child(b)
-	hf.add_child(Tema.botao("Guardar materiais", func():
-		var n := Casa.guardar_materiais(j)
-		m._toast("%d materiais guardados." % n, Tema.BOM)
-		_montar_armazem(raiz)))
-	for lado in 2:
-		var col := VBoxContainer.new()
-		col.set_meta("arm", true)
-		col.position = Vector2(24 + lado * 620, 140)
-		raiz.add_child(col)
-		col.add_child(Tema.label("Mochila  →" if lado == 0 else "←  Baú", 20, Tema.OURO, true))
-		var sc := ScrollContainer.new()
-		sc.custom_minimum_size = Vector2(600, 500)
-		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-		col.add_child(sc)
-		var lista := VBoxContainer.new()
-		lista.custom_minimum_size = Vector2(586, 0)
-		sc.add_child(lista)
-		var fonte: Dictionary = j.inventario.itens if lado == 0 else Casa.estado(j).bau
-		var ids: Array = fonte.keys()
-		ids.sort()
-		for item in ids:
-			if int(fonte[item]) <= 0 or not _filtro_item(String(item), f):
-				continue
-			var it := String(item)
-			var b := Button.new()
-			b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-			b.text = "%s  ×%d" % [m._nome_item(it), int(fonte[item])]
-			b.custom_minimum_size = Vector2(580, 32)
-			var esq := lado == 0
-			b.pressed.connect(func():
-				var tudo := Input.is_key_pressed(KEY_SHIFT)
-				var q := 0
-				if esq:
-					q = Casa.guardar_item(j, it, j.inventario.quantidade(it) if tudo else 1)
-					if q == 0:
-						m._toast("O armazém está cheio. Ponha mais baús (Loja de Móveis).", Tema.RUIM)
-				else:
-					q = Casa.retirar_item(j, it, int(Casa.estado(j).bau.get(it, 0)) if tudo else 1)
-					if q == 0:
-						m._toast("A mochila está cheia.", Tema.RUIM)
-				_montar_armazem(raiz))
-			lista.add_child(b)
+	var t := TelaBauCasa.new()
+	t.jogador = m.jogador
+	t.nome_item = m._nome_item
+	m._abrir_modal(t)
 
 
 # ================================================================ Loja de Móveis / Catálogo Arcano
@@ -877,7 +788,7 @@ func _cartao_movel(raiz: Control, id: String) -> Control:
 	v.add_child(nome)
 	var extra := "%s Aço" % Rotina.milhar(int(d.preco))
 	if d.has("bau"):
-		extra += " · +%d itens" % int(d.bau)
+		extra += " · +%d lugares no baú" % int(d.bau)
 	if d.has("bonus_texto"):
 		extra += "\n" + String(d.bonus_texto)
 	var tem := int(Casa.estado(j).inventario_moveis.get(id, 0))

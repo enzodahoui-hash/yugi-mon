@@ -89,7 +89,7 @@ func _initialize() -> void:
 	var cap := Casa.capacidade(j)
 	Oficina.comprar(j, "casa_3")
 	Oficina.comprar(j, "bau_extra_1")
-	_checar(Casa.capacidade(j) >= cap + 100, "Baú Extra I dá +100 no armazém")
+	_checar(Casa.capacidade(j) >= cap + 20, "Baú Extra I dá +20 lugares")
 	# save
 	j.salvar()
 	var k := Jogador.carregar()

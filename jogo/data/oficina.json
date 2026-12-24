@@ -686,10 +686,10 @@
      "aco": 30000,
      "devolve": 300,
      "nivel": 15,
-     "efeito": "+100 espaços no armazém da casa.",
+     "efeito": "+20 lugares no baú da casa.",
      "icone": "bau_reforcado",
      "valores": {
-      "armazem": 100
+      "armazem": 20
      }
     },
     {
@@ -730,10 +730,10 @@
      "aco": 170000,
      "devolve": 900,
      "nivel": 30,
-     "efeito": "+200 espaços no armazém da casa.",
+     "efeito": "+40 lugares no baú da casa.",
      "icone": "bau_arcano",
      "valores": {
-      "armazem": 200
+      "armazem": 40
      },
      "provas": [
       {

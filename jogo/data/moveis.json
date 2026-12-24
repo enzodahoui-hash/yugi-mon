@@ -397,7 +397,7 @@
    "preco": 600,
    "w": 2,
    "venda": 100,
-   "bau": 50,
+   "bau": 10,
    "acao": "bau"
   },
   "bau_reforcado": {
@@ -407,7 +407,7 @@
    "preco": 3200,
    "w": 2,
    "venda": 400,
-   "bau": 100,
+   "bau": 20,
    "acao": "bau"
   },
   "bau_arcano": {
@@ -417,7 +417,7 @@
    "preco": 24000,
    "w": 2,
    "venda": 2000,
-   "bau": 200,
+   "bau": 40,
    "acao": "bau"
   },
   "bau_lendario": {
@@ -427,7 +427,7 @@
    "preco": 160000,
    "w": 2,
    "venda": 10000,
-   "bau": 500,
+   "bau": 100,
    "acao": "bau"
   },
   "fogao": {
@@ -1277,7 +1277,7 @@
    "preco": 18000,
    "w": 2,
    "venda": 1500,
-   "bau": 150,
+   "bau": 30,
    "acao": "bau"
   },
   "luneta": {

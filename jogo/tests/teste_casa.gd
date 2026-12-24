@@ -103,7 +103,7 @@ func _decorar() -> void:
 	for l in m.grade:
 		tem_m = tem_m or "m" in String(l)
 	_checar(tem_m, "móveis bloqueiam o chão (m)")
-	_checar(Casa.capacidade(j) == 50, "Cabana: 1 baú de madeira = 50 itens (tem %d)" % Casa.capacidade(j))
+	_checar(Casa.capacidade(j) == 10, "Cabana: 1 baú de madeira = 10 lugares (tem %d)" % Casa.capacidade(j))
 	# regras de posição
 	Casa.estado(j).inventario_moveis["muda_vaso"] = 3
 	_checar(Casa.pode_colocar(j, "casa_jogador_1", "muda_vaso", 0, 0) != "", "não põe na parede")
@@ -154,8 +154,15 @@ func _armazem() -> void:
 	_checar(n >= 30 and j.inventario.quantidade("fragmento_minerio") == 0, "Guardar materiais leva os minérios (%d)" % n)
 	_checar(Casa.guardar_item(j, "pocao", 1) == 1 and int(Casa.estado(j).bau.pocao) == 1, "clique guarda 1")
 	_checar(Casa.retirar_item(j, "pocao", 1) == 1 and not Casa.estado(j).bau.has("pocao"), "e tira 1")
-	j.inventario.adicionar("po_arcano", 500)
-	Casa.guardar_item(j, "po_arcano", 500)
+	_checar(Casa.quanto_tem(j, "fragmento_minerio") >= 30 and Casa.gastar(j, "fragmento_minerio", 5) and int(Casa.estado(j).bau.fragmento_minerio) == n - 5, "a forja gasta do baú")
+	_checar(Casa.aconchego_do_bau(j) == 2, "cada lugar usado dá Aconchego")
+	for i in 14:
+		var idf := "frag_" + String(Dados.especies.keys()[i])
+		j.inventario.adicionar(idf, 9000)
+		Casa.guardar_item(j, idf, 9000)
+	_checar(Casa.guardar_item(j, "pocao", 1) == 0, "sem lugar livre não guarda item novo")
+	j.inventario.adicionar("fragmento_minerio", 700)
+	_checar(Casa.guardar_item(j, "fragmento_minerio", 700) == 700, "a pilha que já está lá cresce sem limite")
 	_checar(Casa.itens_no_bau(j) == Casa.capacidade(j), "armazém enche até a capacidade (%d/%d)" % [Casa.itens_no_bau(j), Casa.capacidade(j)])
 	var ib := -1
 	for i in Casa.estado(j).moveis.size():
@@ -184,7 +191,7 @@ func _ampliar() -> void:
 	for k in Casa.estado(j).inventario_moveis:
 		depois += int(Casa.estado(j).inventario_moveis[k])
 	_checar(depois < guardados, "a Casinha usa primeiro os móveis guardados (%d → %d)" % [guardados, depois])
-	_checar(Casa.capacidade(j) >= 100, "Casinha com 2 baús")
+	_checar(Casa.capacidade(j) >= 20, "Casinha com 2 baús")
 	j.nivel = 50
 	j.inventario.aco_negro = 60000 + 400000 + 1800000
 	Oficina.sem_provas = true  # aqui o assunto é a obra; as provas são do teste_desafio
@@ -194,7 +201,7 @@ func _ampliar() -> void:
 	_checar(Casa.nivel(j) == 5 and Casa.pode_ampliar(j).contains("Mansão"), "chega na Mansão Arcana e para")
 	for c in Casa.info_nivel(5).comodos:
 		Casa.montar(j, String(c))
-	_checar(Casa.capacidade(j) >= 600, "Mansão: armazém grande (%d itens)" % Casa.capacidade(j))
+	_checar(Casa.capacidade(j) >= 120, "Mansão: baú grande (%d lugares)" % Casa.capacidade(j))
 
 
 func _exterior() -> void:
@@ -420,8 +427,31 @@ func _prints() -> void:
 			cena.casa_ui.sair_decorar()
 			j.inventario.adicionar("fragmento_minerio", 12)
 			j.inventario.adicionar("pocao", 3)
+			for idx in 9:
+				j.inventario.adicionar("frag_" + String(Dados.especies.keys()[idx * 7]), 12 + idx * 40)
+			for par_i in [["selo_cobre", 1400], ["selo_prata", 86], ["selo_ouro", 7], ["super_pocao", 12], ["jabuticaba_runica", 9], ["erva_cura", 33]]:
+				j.inventario.adicionar(par_i[0], par_i[1])
 			cena.casa_ui.abrir_armazem()
+			var tb: TelaBauCasa = cena.camada_modal.get_child(-1)
 			await _print("m_armazem")
+			tb.materiais()
+			tb.tocar(0, "selo_cobre")
+			(tb.botoes.tudo as Button).pressed.emit()
+			await create_timer(0.12).timeout
+			await RenderingServer.frame_post_draw
+			if DisplayServer.get_name() != "headless":
+				root.get_texture().get_image().save_png("res://prints/m_armazem_voo.png")
+			await create_timer(0.7).timeout
+			_checar(int(Casa.estado(j).bau.selo_cobre) >= 1400 and j.inventario.quantidade("selo_cobre") == 0, "guardar tudo leva os selos")
+			tb.tocar(1, "selo_cobre")
+			await _print("m_armazem_item")
+			(tb.botoes.q10 as Button).pressed.emit()
+			_checar(j.inventario.quantidade("selo_cobre") == 10 and tb.sel == "selo_cobre", "pega 10 e segue escolhido")
+			tb.tocar(1, "selo_cobre")
+			tb.sel = ""
+			tb.atualizar()
+			(tb.botoes.f_frag as Button).pressed.emit()
+			await _print("m_armazem_filtro")
 			for c in cena.camada_modal.get_children():
 				cena._fechar_modal(c)
 			j.inventario.aco_negro = 9000
