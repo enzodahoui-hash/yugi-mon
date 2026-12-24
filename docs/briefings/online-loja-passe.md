@@ -124,6 +124,36 @@ Em ordem de efeito por esforço:
 6. **Chefe do mundo.** Uma vez por semana, com a vida somada do servidor inteiro.
 7. **Guildas.** Salão decorado em conjunto, missões semanais e uma fenda só delas.
 
+### 7.1 Arena com defesa (O2, aprovada em 24/12)
+
+Duelo contra outro mago **sem os dois precisarem estar ligados na mesma hora**.
+
+- **Defesa.** O mago deixa 3 criaturas, a formação e um deck de 12 cartas. As criaturas continuam livres para o resto do jogo: a defesa é uma cópia.
+- **Ataque.** A tela mostra 3 rivais de força parecida: um mais fácil, um igual e um mais forte. São 5 ataques por dia, e o mais forte vale mais pontos.
+- **Quem joga pela defesa** é o computador, com a mesma esperteza para todos. Por isso a defesa perde mais do que ganha, e perder na defesa tira só metade dos pontos.
+- **Troco.** Quem foi atacado vê a luta gravada e tem 24 horas para dar o troco, sem gastar ataque do dia. Troco não gera outro troco.
+- **Ligas** de 1.000, 2.000 e sem limite de PM, uma por semana. Temporada de 4 semanas, com prêmio de visual e título, nunca de força.
+- **Contra combinação:** o mesmo rival só vale pontos uma vez por dia.
+- **Conferência:** o jogo envia só as jogadas; o servidor refaz a luta com `DueloPvp.conferir` e ele mesmo dá os pontos.
+
+**Pronto quando:** dois celulares atacam a defesa um do outro, veem a gravação e uma gravação alterada é recusada.
+
+### 7.2 Raid em grupo e Guerra das Ordens (O4, aprovada em 24/12)
+
+**Raid em grupo**
+- Até 4 magos na mesma fenda, por convite de amigo ou código de 5 letras. Lugar vazio é ocupado por aprendiz, como hoje: ninguém fica sem jogar por falta de gente.
+- Cada um leva 3 criaturas. A vida do chefe cresce com o número de magos, medida para o grupo de 4 ter perto da mesma chance de quem joga com aprendizes.
+- Cada mago recebe o seu prêmio e tem a sua chance de captura. Ninguém disputa o prêmio com o amigo.
+- Quem cair da internet é trocado pelo automático e pode voltar em até 3 minutos.
+
+**Guerra das Ordens**
+- Uma hora por semana, sábado às 20h, com um segundo horário no domingo às 15h. Cada mago vale em um dos dois.
+- As 7 Ordens disputam as torres dos reinos. Torre tomada vale ponto a cada minuto em pé, então defender conta tanto quanto atacar.
+- **Ordem pequena não sai perdendo:** o ponto é dividido pelo número de magos ativos da Ordem.
+- Prêmio: a Ordem vencedora veste a cor dela na praça por uma semana, e todo participante ganha Lumes e baú. Nada de força extra.
+
+**Pronto quando:** 4 aparelhos terminam uma raid juntos com um deles caindo no meio, e uma guerra de teste com 50 magos fecha a conta de pontos certa.
+
 ## 8. Servidor
 
 **Princípio:** o servidor decide, o jogo só mostra. Hoje o save fica no aparelho e é fácil de editar. Online, captura,
@@ -159,11 +189,13 @@ criatura só existe num lugar por vez.
 | 2 | Ver outros jogadores andando, balões de emoção | 50 pessoas num canal sem travar |
 | 3 | Ordens, ginásios e Lumes | uma semana de teste fechado com os limites funcionando |
 | 4 | Loja e montarias, vassoura por último | todo item com prévia; ovos dentro do limite de +50% |
-| 5 | Fendas em grupo, trocas e ranqueada | |
+| 5 | Arena com defesa (7.1), raid em grupo e Guerra das Ordens (7.2), trocas | os "pronto quando" de 7.1 e 7.2 |
 | 6 | Passe, **primeiro só a trilha grátis**; a paga depois da revisão jurídica | |
 
 ## 10. O que já está pronto para isso
 
+- **Duelo entre jogadores (O1):** `jogo/scripts/core/duelo_pvp.gd`. Os dois lados usam as mesmas regras, cada luta é gravada (até uns 4 KB)
+  e o servidor refaz a luta para conferir. 500 lutas deram o mesmo fim no PC e no navegador. Não tem tela nem botão.
 - As regras ficam em `jogo/scripts/core/`, separadas das telas. Podem ser levadas ao servidor sem refazer o jogo.
 - Duelos com teto de PM, que igualam quem paga e quem não paga.
 - `Ovos.fixas_livres` já aceita mais incubadoras.

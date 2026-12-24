@@ -638,14 +638,19 @@ func _proxima_vez() -> void:
 		if m in reforcos:
 			_acao_ia(m, true)
 			continue
-		if _eh_ini(m):
+		if _rival_sozinho(m):
 			_acao_ia(m, false)
 			if estado == Estado.AGUARDANDO_DESVIO:  # raid: o chefe prepara o golpe especial
 				return
 			continue
-		ativo = time.find(m)
+		ativo = maxi(0, time.find(m))
 		_mudar_estado(Estado.AGUARDANDO_JOGADOR)
 		return
+
+
+## O computador joga por esta criatura? No duelo entre jogadores (DueloPvp), nunca.
+func _rival_sozinho(m: Mistico) -> bool:
+	return _eh_ini(m)
 
 
 func pode_agir() -> bool:
