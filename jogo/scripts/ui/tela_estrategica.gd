@@ -1822,10 +1822,15 @@ func _atualizar_dica_licao() -> void:
 		"1 de 3  ·  Toque num golpe e depois no inimigo. ▲ eficaz causa mais dano, ▼ fraco causa menos.",
 		"2 de 3  ·  Abra Carta: se a mana der, use uma. Ela não gasta a vez da criatura.",
 		"3 de 3  ·  Quem está na frente protege quem está atrás. Mover troca de casa, mas gasta a vez."]
+	const DICAS_RAID := [
+		"1 de 3  ·  O chefe é um só e aguenta muito: bata com todos. ▲ eficaz causa mais dano, ▼ fraco causa menos.",
+		"2 de 3  ·  Ele ergue um escudo no começo, em 60% e em 30% da vida. O escudo precisa cair antes da vida.",
+		"3 de 3  ·  Agora vem o golpe especial. Quando o aviso abrir, deslize para o lado da seta na hora em que o anel fechar."]
+	var dicas: Array = DICAS_RAID if raid_chefe else DICAS
 	var i := batalha.rodada - 1
-	_dica_licao.visible = not automatico and not tocando and batalha.pode_agir() and i >= 0 and i < DICAS.size() and not (painel_carta and is_instance_valid(painel_carta))
+	_dica_licao.visible = not automatico and not tocando and batalha.pode_agir() and i >= 0 and i < dicas.size() and not (painel_carta and is_instance_valid(painel_carta))
 	if _dica_licao.visible:
-		(_dica_licao.get_child(0) as Label).text = DICAS[i]
+		(_dica_licao.get_child(0) as Label).text = dicas[i]
 
 
 func _limpar_painel() -> void:

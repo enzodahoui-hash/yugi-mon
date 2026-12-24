@@ -182,7 +182,7 @@ func desenhar_etiquetas(c: Control) -> void:
 			var aberta := Raids.aberta(f)
 			var y := maxf(altar.y - (172 if aberta else 132), 50.0)
 			var s := maxi(0, int(f.expira if aberta else f.abre) - Raids.agora())
-			_etiqueta(c, Vector2(base.x, y), PecasGinasio.relogio(s), Color("#e2602a") if aberta else Color("#d8488c"), Color.WHITE)
+			_etiqueta(c, Vector2(base.x, y), "Treino" if bool(f.get("treino", false)) else PecasGinasio.relogio(s), Color("#e2602a") if aberta else Color("#d8488c"), Color.WHITE)
 			var e := "★".repeat(int(f.estrelas))
 			var w := fonte.get_string_size(e, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
 			c.draw_string_outline(fonte, Vector2(base.x - w / 2.0, y - 22), e, HORIZONTAL_ALIGNMENT_LEFT, -1, 20, 6, Color(0, 0, 0, 0.9))

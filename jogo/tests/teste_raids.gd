@@ -50,7 +50,7 @@ func _fendas() -> void:
 	var j := Jogador.novo("Teste", "fogo", rng)
 	var mapa := Mapa.carregar("reino_fogo")
 	var t := 1_000_000
-	j.nivel = 29
+	j.nivel = 17  # do 18 ao 29 só existe a fenda de treino (teste_treino_raid)
 	_checar(not Raids.atualizar_fendas(j, mapa, rng, t) and Raids.fendas_de(j, mapa.id, t).is_empty(), "sem fendas antes do 30")
 	j.nivel = 30
 	_checar(Raids.atualizar_fendas(j, mapa, rng, t), "abre uma fenda no 30")

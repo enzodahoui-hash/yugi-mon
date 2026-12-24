@@ -119,7 +119,7 @@ func _do_reino() -> void:
 		var txt := "%s  ·  %d guardiã%s" % [Ginasios.nome_ordem(String(tr.ordem)), tr.guardas.size(), "s" if tr.guardas.size() != 1 else ""]
 		var f := Raids.na_torre(jogador, mapa.id, id)
 		if not f.is_empty():
-			txt += "  ·  Raid %s" % "★".repeat(int(f.estrelas))
+			txt += "  ·  Raid %s" % ("de treino" if bool(f.get("treino", false)) else "★".repeat(int(f.estrelas)))
 		PecasGinasio.texto(p, txt, 13, Color("#ffb08a") if not f.is_empty() else Tema.TEXTO_SUAVE, Rect2(52, 26, 310, 20))
 		botoes["ir_" + id] = PecasGinasio.botao(p, "Ir até lá", Rect2(370, 4, 102, 40), func(): ir_ate.emit(id), false, 14)
 	_rush()

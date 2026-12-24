@@ -73,6 +73,8 @@ static func feita(j: Jogador, p: Dictionary) -> bool:
 			return int(j.diario.get("totens_girados", 0)) > 0
 		"arvore":
 			return not j.talentos.is_empty()
+		"raid":
+			return int(j.raid.get("vencidas", 0)) > 0
 		"semana" when Eventos.desligado:
 			return true  # sem calendário não há o que visitar
 		"guilda":

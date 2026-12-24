@@ -34,7 +34,7 @@ Sem resposta: D9, V7, V8, O3, O5. Para depois: X2.
 | [ ] | V1 | Hora da Espécie | Quarta das 18h às 21h e no 2º sábado do mês, uma espécie já aprovada domina os encontros, com mais cintilantes e fragmentos em dobro. Um convite por semana liga 1 hora quando você quiser. |
 | [ ] | V2 | Desafio do Mês | Doze andares que mudam todo mês, cada um com uma regra. Cada criatura luta em até 3 andares. Até 36 estrelas. |
 | [ ] | V3 | Maestria por espécie | Cinco graus por espécie (1, 10, 30, 75 e 150 capturas mais um feito). Dá moldura e história no Bestiário, sem ataque. |
-| [ ] | V4 | Raid de treino no nível 18 | Uma fenda guiada de 1 estrela no 18 e uma por semana até o 30. |
+| [x] | V4 | Raid de treino no nível 18 | Uma fenda guiada de 1 estrela no 18 e uma por semana até o 30. |
 | [x] | V5 | Mina com golpe certeiro | Apertar na hora certa adianta a próxima para 4,5 s. O automático continua igual. |
 | [x] | V6 | Volta sem culpa | Cada dia fora guarda um descanso (até 3) que dobra o XP de 10 lutas. Depois de 7 dias, uma tela diz onde você parou. |
 | [x] | X1 | Vigília rendendo menos depois de 4 horas | Da 5ª à 8ª hora rende 60% e daí em diante 30%. Em troca, jogar ativo rende 50% mais por até 1 hora por dia. |

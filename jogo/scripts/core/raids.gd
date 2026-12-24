@@ -21,6 +21,12 @@ static func estrela(n: int) -> Dictionary:
 	return dados().estrelas.get(str(n), {})
 
 
+## Os números desta fenda: os da estrela, com as trocas do treino quando é a fenda de treino.
+static func regra(f: Dictionary) -> Dictionary:
+	var e := estrela(int(f.estrelas))
+	return e.merged(dados().treino.regra, true) if bool(f.get("treino", false)) else e
+
+
 static func agora() -> int:
 	return int(Time.get_unix_time_from_system())
 
@@ -66,6 +72,7 @@ static func atualizar_fendas(j: Jogador, mapa: Mapa, rng: RandomNumberGenerator,
 	if mapa.reino == "" or not mapa.exterior:
 		return false
 	var antes: Array = j.raid.fendas.get(mapa.id, [])
+	_cuidar_do_treino(j, mapa, rng, t)
 	var abertas := fendas_de(j, mapa.id, t)
 	var mudou := abertas.size() != antes.size()
 	if j.nivel >= int(dados().nivel_min) and abertas.size() < Eventos.max_fendas(int(dados().max_por_reino)) and t >= int(j.raid.proxima.get(mapa.id, 0)):
@@ -76,6 +83,39 @@ static func atualizar_fendas(j: Jogador, mapa: Mapa, rng: RandomNumberGenerator,
 			mudou = true
 	j.raid.fendas[mapa.id] = abertas
 	return mudou
+
+
+## Tem treino esta semana? (do 18 ao 29, até vencer)
+static func treino_disponivel(j: Jogador, t := -1) -> bool:
+	return j.nivel >= int(dados().treino.nivel) and j.nivel < int(dados().nivel_min) \
+		and int(j.raid.get("treino_semana", -1)) != Eventos.semana(t if t >= 0 else agora())
+
+
+## A fenda de treino aberta: {mapa, f} ({} = nenhuma).
+static func treino_de(j: Jogador) -> Dictionary:
+	for k in j.raid.fendas:
+		for f in j.raid.fendas[k]:
+			if bool(f.get("treino", false)):
+				return {"mapa": String(k), "f": f}
+	return {}
+
+
+## Só existe uma fenda de treino, sempre no reino onde o mago está.
+static func _cuidar_do_treino(j: Jogador, mapa: Mapa, rng: RandomNumberGenerator, t: int) -> void:
+	var tem := treino_de(j)
+	var vale := treino_disponivel(j, t)
+	if not tem.is_empty() and (not vale or String(tem.mapa) != mapa.id):
+		remover_fenda(j, String(tem.mapa), tem.f)
+		tem = {}
+	if not vale or not tem.is_empty():
+		return
+	var f := nova_fenda(j, mapa, fendas_de(j, mapa.id, t), rng, t)
+	if f.is_empty():
+		return
+	f.merge({"treino": true, "estrelas": 1, "chefe": escolher_chefe(1, mapa.reino, rng), "abre": t, "expira": t + 7 * 86400}, true)
+	var l: Array = fendas_de(j, mapa.id, t)
+	l.append(f)
+	j.raid.fendas[mapa.id] = l
 
 
 static func nova_fenda(j: Jogador, mapa: Mapa, abertas: Array, rng: RandomNumberGenerator, t: int) -> Dictionary:
@@ -172,7 +212,7 @@ static func gastar_pergaminho(j: Jogador, dia := "") -> bool:
 
 ## Cria o chefe gigante. A vida escala com o tamanho do grupo (9 = referência).
 static func criar_chefe(f: Dictionary, nivel_grupo: int, lutadores: int, rng: RandomNumberGenerator) -> Mistico:
-	var e := estrela(int(f.estrelas))
+	var e := regra(f)
 	var escala := pow(float(lutadores) / float(dados().grupo_referencia), float(dados().expoente_grupo))
 	var nv := clampi(nivel_grupo + int(e.nivel_rel), 1, Progressao.nivel_max_de(String(f.chefe)))
 	var m := Mistico.criar(String(f.chefe), nv, rng, null, float(e.mult_hp) * escala, float(e.mult_atk))
@@ -197,7 +237,7 @@ static func chances_captura(b: BatalhaRaid, aprendizes_que_lutaram: int) -> int:
 
 ## Configuração da batalha para BatalhaRaid.
 static func info(f: Dictionary) -> Dictionary:
-	var e := estrela(int(f.estrelas))
+	var e := regra(f)
 	return {"estrelas": int(f.estrelas), "acoes": int(e.acoes), "fases": int(e.fases), "poder_especial": int(e.poder_especial)}
 
 
@@ -212,6 +252,9 @@ static func aplicar_resultado(j: Jogador, f: Dictionary, b: BatalhaRaid, aprendi
 	var est := int(f.estrelas)
 	txt.append_array(Sequencia.fim_de_batalha(j, b, "raid", venceu))
 	if venceu:
+		if bool(f.get("treino", false)):
+			j.raid["treino_semana"] = Eventos.semana(agora())
+			j.raid["treinos"] = int(j.raid.get("treinos", 0)) + 1
 		j.raid.vencidas = int(j.raid.get("vencidas", 0)) + 1
 		# mural das lendárias no Santuário das Fendas (I4): lendárias vencidas em raid (ausente = vazio)
 		if String(Dados.especies.get(String(f.chefe), {}).get("raridade", "")) == "lendaria":

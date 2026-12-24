@@ -3319,6 +3319,9 @@ func _atualizar_fendas() -> void:
 	var antes := Raids.fendas_de(jogador, mapa.id).size()
 	if Raids.atualizar_fendas(jogador, mapa, rng) and Raids.fendas_de(jogador, mapa.id).size() > antes:
 		var nova: Dictionary = Raids.fendas_de(jogador, mapa.id)[-1]
+		if bool(nova.get("treino", false)):
+			_toast("Fenda de treino na Torre %s! Não gasta pergaminho." % Ginasios.info(String(nova.torre)).nome, Tema.OURO)
+			return
 		_toast("Um casulo de raid %s apareceu na Torre %s! Abre em %d min." % ["★".repeat(int(nova.estrelas)), Ginasios.info(String(nova.torre)).nome, ceili((int(nova.abre) - Raids.agora()) / 60.0)], Tema.OURO)
 
 
@@ -3379,7 +3382,7 @@ func abrir_fenda(f: Dictionary, mapa_da_fenda := "") -> void:
 	tela.queue_free()
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bloqueado = false
-	if r.is_empty() or not Raids.gastar_pergaminho(jogador):
+	if r.is_empty() or not (bool(f.get("treino", false)) or Raids.gastar_pergaminho(jogador)):
 		return
 	await _raid(f, r[0], mapa_da_fenda)
 
@@ -3392,8 +3395,19 @@ func _magos_na_raid(f: Dictionary) -> Array:
 	return andarilhos_ui.na_raid(String(f.torre)).slice(0, clampi(int(Andarilhos.cfg().reforcos_max) - n, 0, int(Andarilhos.cfg().ajuda_raid)))
 
 
+## Leva o mago até a fenda de treino do reino (o botão do passo "Raids").
+func ir_para_treino() -> void:
+	var tr := Raids.treino_de(jogador)
+	if tr.is_empty() or String(tr.mapa) != mapa.id:
+		_toast("A fenda de treino aparece nas torres dos sete reinos. Viaje pelo Portão dos Reinos.", Tema.TEXTO_SUAVE)
+		return
+	ginasios_ui.ir_ate(String(tr.f.torre))
+
+
 func _raid(f: Dictionary, uids: Array, mapa_da_fenda := "") -> void:
-	Raids.remover_fenda(jogador, mapa_da_fenda if mapa_da_fenda != "" else mapa.id, f)
+	var treino := bool(f.get("treino", false))
+	if not treino:  # a de treino fica até vencer
+		Raids.remover_fenda(jogador, mapa_da_fenda if mapa_da_fenda != "" else mapa.id, f)
 	var time_raid: Array[Mistico] = []
 	for uid in uids:
 		var m := jogador.buscar(uid)
@@ -3419,6 +3433,8 @@ func _raid(f: Dictionary, uids: Array, mapa_da_fenda := "") -> void:
 	cena.raid_chefe = chefe
 	cena.raid_info = Raids.info(f)
 	cena.reforcos_raid = reforcos
+	cena.licao = treino and int(jogador.raid.get("treinos", 0)) == 0  # a primeira ensina em 3 dicas, sem Auto
+	cena.automatico = cena.automatico and not cena.licao
 	cena.modo = Modos.modo("raid")
 	cena.nome_adversario = chefe.nome
 	camada_modal.add_child(cena)
@@ -3440,6 +3456,8 @@ func _raid(f: Dictionary, uids: Array, mapa_da_fenda := "") -> void:
 		tc.queue_free()
 		jogador.diario.especies_vistas[Progressao.especie_base(alvo.especie_id)] = int(jogador.diario.especies_vistas.get(Progressao.especie_base(alvo.especie_id), 0)) + 1
 		textos.append_array(sessao.aplicar(jogador, "Fenda de raid"))
+	if treino and b.estado == Batalha.Estado.VITORIA:
+		Raids.remover_fenda(jogador, mapa_da_fenda if mapa_da_fenda != "" else mapa.id, f)
 	var antes := PremioRaid.retrato(jogador)
 	var tudo: Array = textos + Raids.aplicar_resultado(jogador, f, b, aprendizes, rng)
 	if b.estado == Batalha.Estado.VITORIA:
@@ -3452,6 +3470,8 @@ func _raid(f: Dictionary, uids: Array, mapa_da_fenda := "") -> void:
 	else:
 		for t in tudo:
 			_toast(t, Tema.TEXTO_SUAVE)
+		if treino:
+			_toast("A fenda de treino continua aberta. Tente de novo quando quiser.", Tema.OURO)
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	jogador.curar_time()
 	bloqueado = false
