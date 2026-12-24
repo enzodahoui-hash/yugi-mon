@@ -1,7 +1,7 @@
 class_name Oficina
 extends RefCounted
 ## Mural da Oficina (Fase P, docs/briefings/oficina-desbloqueios.md): desbloqueios pagos com Aço Negro.
-## A Essência Mística saiu daqui em 24/12 (pedido do dono): é da Árvore Arcana e do nível 40 em diante das criaturas.
+## A Essência Mística saiu daqui em 24/12 (pedido do dono): é só da Árvore Arcana.
 ## Dados em data/oficina.json (gerado por ferramentas/gerar_oficina.py). Save: Jogador.oficina (ids), Jogador.picareta_equipada.
 ## Os nós casa_N são o mesmo ampliar da casa (Casa.ampliar): comprado em qualquer lugar, vale nos dois.
 

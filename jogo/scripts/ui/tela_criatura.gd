@@ -229,12 +229,14 @@ func _montar() -> void:
 	recursos_lbl.custom_minimum_size = Vector2(440, 0)
 	dir.add_child(recursos_lbl)
 	btn_fortalecer = Tema.botao("", _fortalecer, true)
+	btn_fortalecer.add_theme_color_override("font_disabled_color", Color(1, 1, 1, 0.92))
 	btn_fortalecer.custom_minimum_size = Vector2(0, 50)
 	dir.add_child(btn_fortalecer)
 	linha_box = HBoxContainer.new()
 	linha_box.add_theme_constant_override("separation", 4)
 	dir.add_child(linha_box)
 	btn_evoluir = Tema.botao("", _evoluir, true)
+	btn_evoluir.add_theme_color_override("font_disabled_color", Color(1, 1, 1, 0.92))
 	btn_evoluir.custom_minimum_size = Vector2(0, 50)
 	dir.add_child(btn_evoluir)
 	evol_lbl = Tema.label("", 14, SUAVE)
@@ -440,29 +442,25 @@ func _atualizar() -> void:
 	# "tem / precisa" de cada recurso, para saber na hora o que falta
 	var tem_po := jogador.inventario.quantidade("po_arcano")
 	var tem_fr := jogador.inventario.quantidade(fk)
-	recursos_lbl.text = "Fortalecer:  ✧ Pó Arcano %d / %d %s       ◆ Fragmentos: %d" % [tem_po, c.po_arcano, _ok(tem_po >= c.po_arcano), tem_fr]
-	var tem_ess := jogador.inventario.essencia_mistica
-	var veterana: bool = int(c.marcas) > 0
-	if veterana and m.nivel < Progressao.nivel_max_de(m.especie_id):
-		recursos_lbl.text += "\n⚔ Marcas de Batalha %d / %d %s       ✦ Essência Mística %d / %d %s" % [
-			m.marcas_batalha, c.marcas, _ok(m.marcas_batalha >= int(c.marcas)), tem_ess, c.essencia, _ok(tem_ess >= int(c.essencia))]
-	recursos_lbl.tooltip_text = "Fragmentos de %s servem para evoluir." % base_nome + ("\nDo nível %d em diante ela não ganha XP. Cada vitória com ela no time dá 1 Marca de Batalha, e as Marcas acumulam. A Essência Mística vem das capturas e é a mesma da Árvore Arcana: escolha bem em quem gastar." % Progressao.nivel_veterano() if veterana else "")
+	var veterana: bool = m.nivel >= Progressao.nivel_veterano()  # do 40 em diante: só vitórias com ela
+	var no_max: bool = m.nivel >= Progressao.nivel_max_de(m.especie_id)
+	if veterana:
+		recursos_lbl.text = "Fragmentos: %d" % tem_fr if no_max else "⚔ Vitórias com ela no time: %d / %d %s\nDo nível %d em diante, só batalhando." % [
+			m.marcas_batalha, c.marcas, _ok(m.marcas_batalha >= int(c.marcas)), Progressao.nivel_veterano()]
+	else:
+		recursos_lbl.text = "Fortalecer:  ✧ Pó Arcano %d / %d %s       ◆ Fragmentos: %d" % [tem_po, c.po_arcano, _ok(tem_po >= c.po_arcano), tem_fr]
+	recursos_lbl.tooltip_text = "Fragmentos de %s servem para evoluir." % base_nome + ("\nVale vitória no mato, contra magos, em ginásios e raids, com ela em campo. As vitórias acumulam e cada nível pede mais que o anterior. Não gasta Pó, Aço nem Essência." if veterana else "")
 	recursos_lbl.mouse_filter = Control.MOUSE_FILTER_STOP
-	# o que falta, do mais demorado para o mais fácil de juntar
-	var f_marcas := maxi(0, int(c.marcas) - m.marcas_batalha)
-	var f_ess := maxi(0, int(c.essencia) - tem_ess)
-	btn_fortalecer.disabled = f_marcas > 0 or f_ess > 0 or tem_po < c.po_arcano
-	if m.nivel >= Progressao.nivel_max_de(m.especie_id):
-		btn_fortalecer.disabled = true
+	var falta := maxi(0, int(c.marcas) - m.marcas_batalha)
+	btn_fortalecer.disabled = no_max or falta > 0 or tem_po < c.po_arcano
+	if no_max:
 		btn_fortalecer.text = "Nível máximo"
-	elif f_marcas > 0:
-		btn_fortalecer.text = "FORTALECER   falta%s ⚔ %d Marca%s de Batalha" % ["" if f_marcas == 1 else "m", f_marcas, "" if f_marcas == 1 else "s"]
-	elif f_ess > 0:
-		btn_fortalecer.text = "FORTALECER   falta%s ✦ %d de Essência Mística" % ["" if f_ess == 1 else "m", f_ess]
+	elif falta > 0:
+		btn_fortalecer.text = "FALTA%s  ⚔ %d VITÓRIA%s COM ELA" % ["" if falta == 1 else "M", falta, "" if falta == 1 else "S"]
+	elif veterana:
+		btn_fortalecer.text = "SUBIR PARA O NÍVEL %d   (⚔ %d)" % [m.nivel + 1, c.marcas]
 	elif tem_po < c.po_arcano:
 		btn_fortalecer.text = "FORTALECER   faltam ✧ %d de Pó Arcano" % (c.po_arcano - tem_po)
-	elif veterana:
-		btn_fortalecer.text = "FORTALECER   (✧ %d  ·  ⚔ %d  ·  ✦ %d)" % [c.po_arcano, c.marcas, c.essencia]
 	else:
 		btn_fortalecer.text = "FORTALECER   (gasta ✧ %d)" % c.po_arcano
 

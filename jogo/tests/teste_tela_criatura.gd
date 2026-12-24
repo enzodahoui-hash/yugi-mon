@@ -61,29 +61,26 @@ func _initialize() -> void:
 	fav.marcas_batalha = 1
 	fav.recalcular()
 	cena._atualizar()
-	assert(cena.recursos_lbl.text.contains("Marcas de Batalha 1 / 3"), "custo de Marcas na tela")
-	assert(cena.btn_fortalecer.disabled and cena.btn_fortalecer.text.contains("2 Marcas"), "botão diz quantas Marcas faltam")
+	assert(cena.recursos_lbl.text.contains("1 / 5"), "vitórias que ela pede, na tela")
+	assert(cena.btn_fortalecer.disabled and cena.btn_fortalecer.text.contains("4 VITÓRIAS"), "botão diz quantas vitórias faltam")
 	await create_timer(1.0).timeout  # espera a entrada da arte terminar
 	await _print("criatura_marcas")
-	# com Marcas de sobra, o que segura é a Essência Mística
+	# com as vitórias, sobe sem gastar mais nada
 	fav.marcas_batalha = 9
-	cena.jogador.inventario.essencia_mistica = 20
-	cena.jogador.inventario.itens["po_arcano"] = 99999
-	cena._atualizar()
-	assert(cena.btn_fortalecer.disabled and cena.btn_fortalecer.text.contains("40 de Essência Mística"), "botão diz quanta Essência falta")
-	cena.jogador.inventario.essencia_mistica = 500
+	cena.jogador.inventario.essencia_mistica = 0
+	cena.jogador.inventario.itens["po_arcano"] = 0
 	cena._atualizar()
 	assert(not cena.btn_fortalecer.disabled, "com tudo, o botão libera")
 	await _print("criatura_essencia")
 	cena._fortalecer()
-	assert(fav.nivel == 41 and cena.jogador.inventario.essencia_mistica == 440 and fav.marcas_batalha == 6, "gasta Marcas e Essência")
+	assert(fav.nivel == 41 and fav.marcas_batalha == 4, "gasta só as vitórias")
 	# lendária: a ficha mostra que ela vai até o 55, e no 55 para
 	var l: Mistico = Mistico.criar("jaguaraz", 52, RandomNumberGenerator.new())
 	cena.jogador.adicionar_mistico(l)
 	cena.indice = cena.jogador.estabulo.find(l)
 	l.marcas_batalha = 6
 	cena._atualizar()
-	assert(cena.hp_lbl.text.contains("Nível 52 de 55") and cena.recursos_lbl.text.contains("6 / 15"), "vai até o 55")
+	assert(cena.hp_lbl.text.contains("Nível 52 de 55") and cena.recursos_lbl.text.contains("6 / 29"), "vai até o 55")
 	await create_timer(1.0).timeout
 	await _print("criatura_nivel_55")
 	l.nivel = 55

@@ -208,7 +208,7 @@ func _montar_detalhe() -> void:
 	p.add_child(v)
 	if sel == "":
 		v.add_child(Tema.label("Escolha um talento", 20, Tema.OURO))
-		var dica := Tema.label("A Essência Mística é gasta aqui e, do nível 40 em diante, para fortalecer criaturas. Cada camada abre com o marco da camada de baixo.", 15, Tema.TEXTO_SUAVE)
+		var dica := Tema.label("A Essência Mística é gasta só aqui. Cada camada abre com o marco da camada de baixo.", 15, Tema.TEXTO_SUAVE)
 		dica.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		dica.custom_minimum_size = Vector2(370, 0)
 		v.add_child(dica)

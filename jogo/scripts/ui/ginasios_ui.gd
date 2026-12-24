@@ -343,7 +343,7 @@ func lutar(id: String, uids: Array) -> void:
 	m.camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	var b: BatalhaGinasio = await cena.terminou
 	var venceu := b.estado == BatalhaGinasio.Estado.VITORIA
-	var r := Ginasios.fim_da_luta(j, id, b.caidas, time, venceu, m.rng)
+	var r := Ginasios.fim_da_luta(j, id, b.caidas, time, venceu, m.rng, -1, b.entraram)
 	m._autosalvar()
 	var alvo: Mistico = Ginasios.sortear_captura(b.caidas, r.tomou, m.rng) if venceu else null
 	if alvo:

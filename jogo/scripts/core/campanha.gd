@@ -266,8 +266,8 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 				var marcas_antes := m.marcas_batalha
 				var subiu := Colecao.dar_xp_mistico(j, m, xp)
 				if m.marcas_batalha > marcas_antes:
-					resumo.texto.append("%s ganhou 1 Marca de Batalha (%s)" % [m.nome_exibido(), "%d / %d" % [m.marcas_batalha, Progressao.marcas_para_subir(m)] \
-						if m.marcas_batalha < Progressao.marcas_para_subir(m) else "%d guardadas: suba o nível na ficha dela" % m.marcas_batalha])
+					resumo.texto.append("⚔ Vitória com %s: %s" % [m.nome_exibido(), "%d de %d para o próximo nível" % [m.marcas_batalha, Progressao.marcas_para_subir(m)] \
+						if m.marcas_batalha < Progressao.marcas_para_subir(m) else "já pode subir de nível na ficha dela"])
 				if subiu > 0:
 					resumo.texto.append("%s subiu para o nível %d!" % [m.nome_exibido(), m.nivel])
 		var dobro := Rotina.usar_vitoria(j, Rotina.agora())  # primeira vitória do dia: Pó e Aço multiplicados e um baú

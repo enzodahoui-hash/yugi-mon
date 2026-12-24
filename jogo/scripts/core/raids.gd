@@ -182,7 +182,7 @@ static func criar_chefe(f: Dictionary, nivel_grupo: int, lutadores: int, rng: Ra
 
 
 ## O chefe vencido, já do tamanho normal, para a tela de captura: mesma espécie e nível, mas nunca acima do 50 (do 50
-## ao 55 só com Marcas de Batalha e Essência).
+## ao 55 só com vitórias).
 static func capturavel(chefe: Mistico, rng: RandomNumberGenerator, percepcao := 0) -> Mistico:
 	var m := Mistico.criar(chefe.especie_id, mini(chefe.nivel, int(Dados.progressao.mistico.nivel_max)), rng)
 	m.sortear_individuo(rng, percepcao)

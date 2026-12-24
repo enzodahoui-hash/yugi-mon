@@ -33,6 +33,7 @@ var eventos: Array = []
 var caidas: Array = []  # guardiãs derrotadas (os dicionários da torre)
 var rng := RandomNumberGenerator.new()
 var esquivas := 0
+var entraram: Array = []  # criaturas do jogador que estiveram em campo (só elas ganham a vitória do nível 40+)
 
 var _c: Dictionary
 var _ocupado := 0.0       # não pode agir
@@ -57,6 +58,8 @@ func _init(p_time: Array, p_guardas: Array, semente := -1) -> void:
 	restante = float(_c.tempo_max)
 	for m in p_time:
 		time.append(_lutador(m, 1.0, 1.0))
+	if not time.is_empty():
+		entraram.append(time[0].m)
 	for g in p_guardas:  # [{m, fator, guarda}]
 		var l := _lutador(g.m, float(g.fator), float(_c.ini_hp))
 		l.guarda = g.get("guarda", {})
@@ -167,10 +170,16 @@ func trocar(i: int) -> bool:
 	if not pode_trocar(i):
 		return false
 	atual = i
+	_entrou()
 	_quer_carga = false
 	_ocupado = float(_c.troca_s)
 	eventos.append({"tipo": "troca", "i": i})
 	return true
+
+
+func _entrou() -> void:
+	if not eu().m in entraram:
+		entraram.append(eu().m)
 
 
 func desistir() -> void:
@@ -248,6 +257,7 @@ func _golpe_da_guarda(forte: bool) -> void:
 			var k := (atual + 1 + i) % time.size()
 			if not time[k].caiu():
 				atual = k
+				_entrou()
 				_pausa = 0.9
 				_ini_t = maxf(_ini_t, 1.2)
 				eventos.append({"tipo": "troca", "i": k})

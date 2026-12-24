@@ -522,7 +522,7 @@ static func alimentar(j: Jogador, id: String, g: Dictionary, item: String, t := 
 
 ## A batalha acabou: `caidas` = guardiãs derrotadas, na ordem em que lutaram; `time` = as criaturas usadas.
 ## Devolve {tomou, textos}. Quem cai perde ânimo; a torre só muda de dono quando todas vão embora.
-static func fim_da_luta(j: Jogador, id: String, caidas: Array, time: Array, venceu: bool, rng: RandomNumberGenerator, t := -1) -> Dictionary:
+static func fim_da_luta(j: Jogador, id: String, caidas: Array, time: Array, venceu: bool, rng: RandomNumberGenerator, t := -1, lutaram: Array = []) -> Dictionary:
 	if t < 0:
 		t = agora()
 	var tr := torre(j, id, t)
@@ -535,7 +535,7 @@ static func fim_da_luta(j: Jogador, id: String, caidas: Array, time: Array, venc
 			tr.guardas.erase(g)
 	if xp > 0:
 		for m in time:
-			if Colecao.dar_xp_mistico(j, m, xp) > 0:
+			if Colecao.dar_xp_mistico(j, m, xp, venceu and (lutaram.is_empty() or m in lutaram)) > 0:
 				textos.append("%s subiu para o nível %d!" % [m.nome_exibido(), m.nivel])
 		textos.push_front("+%d XP para o time" % xp)
 	j.diario.batalhas += 1
