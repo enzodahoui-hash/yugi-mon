@@ -6,7 +6,7 @@ extends Control
 
 const ESC := 3
 const T := 16 * ESC  # tamanho do tile na tela
-const PASSO := 0.15  # segundos por passo
+const PASSO := 0.17  # segundos por passo (24/12: era 0.15; o dono achou o boneco rápido demais a pé)
 const ARTE := "res://arte/mapa/"
 
 var jogador: Jogador
