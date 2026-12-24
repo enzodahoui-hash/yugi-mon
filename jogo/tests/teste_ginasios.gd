@@ -310,6 +310,20 @@ func _luta() -> void:
 	_ok(c.estado == BatalhaGinasio.Estado.VITORIA and c.caidas.size() == 3, "seis fortes vencem três cansadas em %.0f s" % t2)
 	for x in ["dano", "carregando", "preparo", "caiu", "proxima", "fim"]:
 		_ok(tipos.has(x), "aconteceu: " + x)
+	# duas cargas guardadas: dois toques soltam um golpe atrás do outro
+	var dd := BatalhaGinasio.new(fortes, gs, 4)
+	dd.tick(1.0)
+	dd.eu().energia = 500.0
+	dd.tocar()
+	_ok(dd.eu().energia == 200.0 and dd.cargas() == 2, "guarda no máximo duas cargas")
+	dd.eventos.clear()
+	_ok(dd.carregar(), "a primeira entra na fila")
+	for i in 14:
+		dd.tick(0.05)
+	_ok(dd.carregar() and dd.cargas() == 1, "a segunda também, no meio da primeira")
+	for i in 36:
+		dd.tick(0.05)
+	_ok(dd.eventos.filter(func(e): return e.tipo == "carregando").size() == 2 and dd.eventos.filter(func(e): return e.tipo == "dano" and e.em == "ini" and e.forte).size() == 2, "saem os dois carregados seguidos")
 	_dificuldade()
 	var d := BatalhaGinasio.new(fortes, gs, 4)
 	d.desistir()
@@ -544,6 +558,9 @@ func _prints() -> void:
 			tb.tocar()
 			tb.avancar(0.1)
 		await _foto("ginasio_batalha")
+		tb.b.eu().energia = 155.0
+		await _foto("ginasio_carga_dupla")
+		tb.b.eu().energia = 60.0
 		var foi := false
 		for i in 400:  # até a guardiã preparar um golpe forte
 			tb.avancar(0.05)

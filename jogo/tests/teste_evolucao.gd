@@ -351,7 +351,7 @@ func _tela(rng: RandomNumberGenerator) -> void:
 		await process_frame
 	_checar(fim.size() == 1 and not mundo.bloqueado, "o duelo termina e devolve o mundo")
 	_checar(forte.teto_pm == 0 and forte.pm() >= pm_antes[0] and par.pm() >= pm_antes[1], "o poder volta depois do duelo")
-	_checar(forte.hp == forte.hp_max, "ninguém sai ferido")
+	_checar(forte.hp == forte.hp_max, "duelo é treino: ninguém sai caído")
 	_checar(Runas.vitorias(j, "crescente") == (1 if fim[0] else 0), "vitória contada só se venceu")
 	mundo.queue_free()
 	await process_frame

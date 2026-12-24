@@ -466,6 +466,8 @@ static func motivo_guarda(j: Jogador, m: Mistico) -> String:
 		return "%s é sua companheira de passeio." % m.nome_exibido()
 	if Montarias.estado(j).montado and Montarias.escolhida(j) == m:
 		return "%s está levando você." % m.nome_exibido()
+	if m.caido():
+		return "%s está caída. Levante com uma Poção antes." % m.nome_exibido()
 	return Guilda.motivo_criatura(j, m)
 
 

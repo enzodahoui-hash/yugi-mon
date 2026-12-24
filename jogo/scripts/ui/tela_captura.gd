@@ -349,7 +349,7 @@ func arremessar_para(ponto: Vector2, curva := false) -> void:
 		sessao.selo_mult = float(Dados.config_cartas.selos[selo].multiplicador)
 		sessao.selo_usado = selo
 	var f := fruta
-	if f != "" and jogador and not jogador.inventario.remover(f):
+	if f != "" and jogador and jogador.inventario.quantidade(f) <= 0:
 		f = ""
 	if sessao.torre:
 		if selo != "raid" and not jogador.inventario.remover("selo_" + selo):
@@ -359,9 +359,6 @@ func arremessar_para(ponto: Vector2, curva := false) -> void:
 		sessao.pode_comprar = sessao.preco_extra() > 0 and Ginasios.lumes(jogador) >= sessao.preco_extra()
 		if selo != "raid" and jogador.inventario.quantidade("selo_" + selo) <= 0:
 			_acabou_selo = true
-	if f != "":
-		jogador.diario["frutas_usadas"] = int(jogador.diario.get("frutas_usadas", 0)) + 1
-	fruta = ""
 	_montar_lado()
 	Som.efeito("arremesso")
 	if curva:
@@ -373,6 +370,11 @@ func arremessar_para(ponto: Vector2, curva := false) -> void:
 	await _selo.voar(ponto, CHAO if ponto.y < CHAO else ponto.y + 30.0, lado, 95.0 if curva else 125.0)
 	var r := sessao.arremessar(acertou, anel(), curva, f)
 	ultimo = r
+	fruta = f
+	if f != "" and Captura.gasta_fruta(r):  # errou ou foi rebatido: a fruta continua escolhida
+		jogador.inventario.remover(f)
+		jogador.diario["frutas_usadas"] = int(jogador.diario.get("frutas_usadas", 0)) + 1
+		fruta = ""
 	await _animar(r, curva, ponto.x - x0)
 	_giro = 0.0
 	if _acabou_selo:

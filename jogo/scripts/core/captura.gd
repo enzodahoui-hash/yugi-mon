@@ -299,6 +299,12 @@ func arremessar(acertou: bool, anel: float, curva: bool, fruta := "") -> Diction
 	return r
 
 
+## A fruta só é gasta quando o selo fecha na criatura (ela escapou ou foi capturada). Selo no vazio ou rebatido não
+## gasta (pedido do dono, 24/12).
+static func gasta_fruta(r: Dictionary) -> bool:
+	return String(r.get("resultado", "")) in ["escapou", "capturado"]
+
+
 ## Carta de Aprisionamento: captura garantida; gasta a carta da coleção (e uma cópia do deck).
 func usar_aprisionamento(j: Jogador) -> bool:
 	if acabou() or int(j.inventario.cartas.get("aprisionamento", 0)) <= 0:

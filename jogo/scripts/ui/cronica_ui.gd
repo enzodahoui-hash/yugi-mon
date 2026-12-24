@@ -670,7 +670,7 @@ func _chefe(id: String, p: Dictionary, cel: Vector2i) -> void:
 		if not x.caido():
 			time_vivo.append(x)
 	if time_vivo.is_empty():
-		m._toast("Seus Místicos estão sem energia. Vá ao Santuário de Cura!", Tema.RUIM)
+		m._toast("Seu time está caído. Use uma Poção (Mochila) ou vá ao Santuário de Cura!", Tema.RUIM)
 		return
 	await _conversa(id, p.falas)
 	_ocupada = true
@@ -701,7 +701,7 @@ func fim_do_chefe(id: String, p: Dictionary, cel: Vector2i, b: Batalha, nivel: i
 	var res := Campanha.aplicar_resultado(j, b, String(Cronica.def(id).nome))
 	for x in b.time:
 		x.buffs.clear()
-		x.hp = x.hp_max
+	m._curar_quem_lutou(b.time)
 	m._toast_ganhos(res.texto)
 	m.bloqueado = false
 	_ocupada = false

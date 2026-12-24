@@ -308,8 +308,6 @@ func usar_cura(id: String, m: Mistico) -> String:
 		return ""
 	if not CURA_ITENS.has(id):
 		return "%s não se usa em um Místico." % nome_item
-	if m.hp <= 0:
-		return "%s está caído: use a Pena de Retorno." % m.nome_exibido()
 	if m.hp >= m.hp_max:
 		return "%s já está com o HP cheio." % m.nome_exibido()
 	if not inventario.remover(id):
@@ -320,8 +318,11 @@ func usar_cura(id: String, m: Mistico) -> String:
 
 ## Escolhe o item certo para curar este Místico (o mais barato que resolve).
 func melhor_cura(m: Mistico) -> String:
-	if m.hp <= 0:
-		return "reviver" if inventario.quantidade("reviver") > 0 else ""
+	if m.hp <= 0:  # a Pena devolve metade da vida; sem ela, qualquer poção levanta
+		for id in ["reviver", "super_pocao", "pocao"]:
+			if inventario.quantidade(id) > 0:
+				return id
+		return ""
 	if m.hp >= m.hp_max:
 		return ""
 	var falta := m.hp_max - m.hp
@@ -331,6 +332,45 @@ func melhor_cura(m: Mistico) -> String:
 		if inventario.quantidade(id) > 0:
 			return id
 	return ""
+
+
+## Fim de luta (regra do dono, 24/12): quem caiu continua caído até uma poção; quem ficou de pé descansa e volta
+## inteiro. Duelo contra mago é treino: ninguém sai caído. Devolve quem ficou no chão.
+static func depois_da_luta(time_lutou: Array, treino := false) -> Array:
+	var caidas: Array = []
+	for m in time_lutou:
+		if not m is Mistico:
+			continue
+		if treino or not m.caido():
+			m.hp = m.hp_max
+		else:
+			caidas.append(m)
+	return caidas
+
+
+func caidas() -> Array:
+	return estabulo.filter(func(m): return m.caido())
+
+
+## O que gastaria para levantar estas criaturas: {item: quantas}. Falta item = levanta só as primeiras.
+func conta_reanimar(lista: Array) -> Dictionary:
+	var r := {}
+	var falta := lista.size()
+	for id in ["reviver", "super_pocao", "pocao"]:
+		var n := mini(falta, inventario.quantidade(id))
+		if n > 0:
+			r[id] = n
+			falta -= n
+	return r
+
+
+## Levanta as criaturas caídas, uma por item, na ordem da lista. Devolve quantas levantaram.
+func reanimar(lista: Array) -> int:
+	var n := 0
+	for m in lista:
+		if m.caido() and usar_cura(melhor_cura(m), m) == "":
+			n += 1
+	return n
 
 
 func curar_time() -> void:

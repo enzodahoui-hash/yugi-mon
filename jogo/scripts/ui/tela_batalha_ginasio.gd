@@ -9,6 +9,7 @@ signal terminou(b: BatalhaGinasio)
 signal fechou
 
 ## A minha criatura fica grande, bem na frente; a guardiã, do outro lado da arena.
+const COR_SEGUNDA := Color("#ffe9a0")  # a segunda carga guardada
 const MEU := Vector2(280, 690)   # onde ficam os pés
 const DELA := Vector2(850, 500)
 const LADO_MEU := 500.0
@@ -519,7 +520,9 @@ func _desenhar_hud() -> void:
 		var r := Rect2(_tiras[i].position + Vector2(10, 59), Vector2(72, 8))
 		_hud.draw_rect(r, Color(0, 0, 0, 0.65))
 		_hud.draw_rect(Rect2(r.position, Vector2(72.0 * l.hp / l.hp_max, 8)), Color("#4fd06a") if l.hp > l.hp_max * 0.4 else Color("#f0604a"))
-		_hud.draw_rect(Rect2(r.position + Vector2(0, 9), Vector2(72.0 * l.energia / 100.0, 4)), Color("#6ac8ff"))
+		_hud.draw_rect(Rect2(r.position + Vector2(0, 9), Vector2(72.0 * minf(1.0, l.energia / 100.0), 4)), Color("#6ac8ff"))
+		if l.energia > 100.0:
+			_hud.draw_rect(Rect2(r.position + Vector2(0, 9), Vector2(72.0 * (l.energia - 100.0) / 100.0, 4)), COR_SEGUNDA)
 		_hud.draw_string_outline(f, _tiras[i].position + Vector2(7, 18), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 4, Color(0, 0, 0, 0.8))
 		_hud.draw_string(f, _tiras[i].position + Vector2(7, 18), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Tema.TEXTO_SUAVE)
 	if _t < 6.0:
@@ -529,7 +532,8 @@ func _desenhar_hud() -> void:
 			_hud.draw_string(f, Vector2(836, 658 + i * 25), linhas[i], HORIZONTAL_ALIGNMENT_CENTER, 324, 15, Color(1, 1, 1, clampf(6.0 - _t, 0.0, 1.0)))
 
 
-## O botão do golpe carregado enche de baixo para cima na cor do golpe.
+## O botão do golpe carregado enche de baixo para cima na cor do golpe. Cheio, enche de novo por cima, num tom mais claro:
+## é a segunda carga. Dois toques soltam um golpe atrás do outro.
 func _desenhar_carga() -> void:
 	var f := get_theme_default_font()
 	var c := Vector2(88, 88)
@@ -540,21 +544,39 @@ func _desenhar_carga() -> void:
 	if pronto:
 		_btn_carga.draw_circle(c, 88.0 + 3.0 * sin(_t * 8.0), Color(cor, 0.4))
 	_btn_carga.draw_circle(c, 80, Color("#150e26", 0.94))
-	if e > 0.0:  # o líquido
-		var y := lerpf(74.0, -74.0, e)
-		var pts := PackedVector2Array()
-		var a0 := asin(clampf(y / 74.0, -1.0, 1.0))
-		for i in 33:
-			var a := lerpf(a0, PI - a0, i / 32.0)
-			pts.append(c + Vector2(cos(a), sin(a)) * 74.0)
-		if pts.size() >= 3 and absf(y) < 73.9 or pronto:
-			_btn_carga.draw_colored_polygon(pts, Color(cor, 0.9) if pronto else Color(cor.darkened(0.25), 0.9))
+	_liquido(c, minf(e, 1.0), Color(cor, 0.9) if pronto else Color(cor.darkened(0.25), 0.9))
+	if e > 1.0:
+		var clara := cor.lerp(COR_SEGUNDA, 0.55)
+		_liquido(c, e - 1.0, clara)
+		if e < 2.0:  # a linha de cima do líquido, para ver a segunda subindo
+			var y := lerpf(74.0, -74.0, e - 1.0)
+			var x := sqrt(maxf(0.0, 74.0 * 74.0 - y * y))
+			_btn_carga.draw_line(c + Vector2(-x, y), c + Vector2(x, y), Color(1, 1, 1, 0.8), 3.0)
 	_btn_carga.draw_arc(c, 80, 0, TAU, 64, Color.WHITE if pronto else Color("#7a6a9c"), 5.0, true)
+	for i in int(b._c.cargas_max):  # uma pedra acesa por golpe guardado
+		var p := c + Vector2(-13 + i * 26, 62)
+		_btn_carga.draw_circle(p, 9.0, Color(0.08, 0.04, 0.14, 0.95))
+		_btn_carga.draw_circle(p, 6.5, (Color.WHITE if i == 0 else COR_SEGUNDA) if b.cargas() > i else Color("#4a3f66"))
 	var tex: Texture2D = _tipos.get(String(g.elemento))
 	if tex:
 		_btn_carga.draw_texture_rect(tex, Rect2(c - Vector2(30, 46), Vector2(60, 60)), false, Color.WHITE if pronto else Color(1, 1, 1, 0.55))
 	_btn_carga.draw_string_outline(f, Vector2(4, 132), String(g.nome), HORIZONTAL_ALIGNMENT_CENTER, 168, 15, 5, Color(0, 0, 0, 0.9))
 	_btn_carga.draw_string(f, Vector2(4, 132), String(g.nome), HORIZONTAL_ALIGNMENT_CENTER, 168, 15, Color.WHITE)
+
+
+func _liquido(c: Vector2, e: float, cor: Color) -> void:
+	if e >= 0.999:
+		_btn_carga.draw_circle(c, 74.0, cor)
+		return
+	var y := lerpf(74.0, -74.0, e)
+	if e <= 0.0 or absf(y) >= 73.9:
+		return
+	var a0 := asin(y / 74.0)
+	var pts := PackedVector2Array()
+	for i in 33:
+		var a := lerpf(a0, PI - a0, i / 32.0)
+		pts.append(c + Vector2(cos(a), sin(a)) * 74.0)
+	_btn_carga.draw_colored_polygon(pts, cor)
 
 
 # ================================================================ resultado

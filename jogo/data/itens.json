@@ -5,13 +5,13 @@
       "nome": "Poção",
       "raridade": "comum",
       "uso": "fora_batalha",
-      "texto": "Cura 50 HP de um Místico."
+      "texto": "Levanta um Místico caído com 50 HP, ou cura 50 HP."
     },
     "super_pocao": {
       "nome": "Super Poção",
       "raridade": "incomum",
       "uso": "fora_batalha",
-      "texto": "Cura 150 HP de um Místico."
+      "texto": "Levanta um Místico caído com 150 HP, ou cura 150 HP."
     },
     "reviver": {
       "nome": "Pena de Retorno",

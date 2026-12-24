@@ -252,7 +252,7 @@ func _acoes(tr: Dictionary, minha: String) -> void:
 	if not Ginasios.liberado(jogador):
 		dica = "Os ginásios abrem no nível de mago %d. Você está no %d." % [int(Ginasios.cfg().nivel_min), jogador.nivel]
 	elif String(tr.ordem) != "" and String(tr.ordem) != minha:
-		botoes["lutar"] = PecasGinasio.botao(self, "Lutar contra as guardiãs", r, escolher_time, true, 20)
+		botoes["lutar"] = PecasGinasio.botao(self, "Lutar contra as guardiãs", r, _preparar_luta, true, 20)
 		dica = "Cada derrota tira %d de ânimo; sem ânimo, a torre cai. Vencendo, uma delas pode vir com você." % int(Ginasios.cfg().animo.por_derrota)
 	else:
 		dica = Ginasios.motivo_torre(jogador, id)
@@ -356,12 +356,21 @@ func escolher_guarda() -> EscolhaMisticos:
 	return e
 
 
-## Quem pode lutar: tudo que não está ocupado. As mais fortes já vêm marcadas.
+## Com criaturas caídas, pergunta antes se quer levantar. Só depois monta o grupo.
+func _preparar_luta() -> void:
+	janela = JanelaReanimar.pedir(self, jogador, jogador.caidas().filter(func(m): return jogador.onde_esta(m.uid) == ""), func():
+		mudou.emit()
+		escolher_time(), escolher_time)
+	if janela == null:
+		escolher_time()
+
+
+## Quem pode lutar: tudo que não está ocupado nem caído. As mais fortes já vêm marcadas.
 func escolher_time() -> EscolhaMisticos:
-	var livres: Array = jogador.estabulo.filter(func(m): return jogador.onde_esta(m.uid) == "")
+	var livres: Array = jogador.estabulo.filter(func(m): return jogador.onde_esta(m.uid) == "" and not m.caido())
 	livres.sort_custom(func(a, b): return a.pm() > b.pm())
 	var n := int(Ginasios.cfg().batalha.time_max)
-	var e := _escolha(livres, n, "Seu grupo para o ginásio", "Até %d criaturas, uma por vez, todas com a vida cheia. As mais fortes já vêm marcadas. Dá para trocar no meio da luta." % n, "Lutar")
+	var e := _escolha(livres, n, "Seu grupo para o ginásio", "Até %d criaturas, uma por vez. Quem cair só volta a lutar depois de uma Poção. As mais fortes já vêm marcadas. Dá para trocar no meio da luta." % n, "Lutar")
 	e.escolhidos = livres.slice(0, n).map(func(m): return m.uid)
 	e.escolheu.connect(func(uids):
 		e.queue_free()

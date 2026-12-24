@@ -3057,12 +3057,30 @@ func _arbusto_secreto_acorda() -> bool:
 	return true
 
 
-## Regra do dono: só as raids deixam os Místicos feridos. Nas outras batalhas
-## (selvagens, arena, treinadores, escolas, final) quem lutou volta com a vida cheia.
-func _curar_quem_lutou(time_lutou: Array) -> void:
-	for m in time_lutou:
-		if m is Mistico:
-			m.hp = m.hp_max
+## Fim de luta (Jogador.depois_da_luta): quem caiu na grama, no ginásio, na raid ou num chefe fica caído até uma
+## poção; em duelo contra mago (`treino`) todos voltam inteiros.
+func _curar_quem_lutou(time_lutou: Array, treino := false) -> void:
+	var caidas := Jogador.depois_da_luta(time_lutou, treino)
+	if not caidas.is_empty():
+		_toast("%s: use uma Poção para levantar." % (caidas[0].nome_exibido() + " caiu" if caidas.size() == 1 else "%d criaturas caíram" % caidas.size()), Tema.RUIM)
+
+
+## Pergunta se quer levantar as caídas da lista agora, com o que tem na mochila. Sem item não pergunta.
+func oferecer_reanimar(lista: Array, depois := Callable(), recusou := Callable()) -> JanelaSim:
+	var w := JanelaReanimar.pedir(camada_modal, jogador, lista, func():
+		bloqueado = false
+		_atualizar_hud()
+		_autosalvar()
+		if depois.is_valid():
+			depois.call(), func():
+		bloqueado = false
+		if recusou.is_valid():
+			recusou.call())
+	if w:
+		bloqueado = true
+		minerando = Vector2i(-1, -1)
+		caminho.clear()
+	return w
 
 
 ## `procurado`: o contrato da Guilda, quando quem saiu da moita é o Procurado (core/guilda.gd).
@@ -3072,7 +3090,7 @@ func _encontro(forcar_especie := "", procurado := {}) -> void:
 		if not m.caido():
 			time_vivo.append(m)
 	if time_vivo.is_empty():
-		_toast("Seus Místicos estão sem energia. Vá ao Santuário de Cura!", Tema.RUIM)
+		_toast("Seu time está caído. Use uma Poção (Mochila) ou vá ao Santuário de Cura!", Tema.RUIM)
 		return
 	var area_lut := Campanha.area_de_lutadores(mapa.id, String(mapa.zona_em(pos).get("nome", "")))
 	var area := Rastreio.com_isca(jogador, mapa.id, String(mapa.zona_em(pos).get("nome", "")), mapa.especies_em(pos))
@@ -3138,7 +3156,7 @@ func _encontro(forcar_especie := "", procurado := {}) -> void:
 	if guiada:
 		jogador.mundo["batalha_guiada_feita"] = true
 	var res := Campanha.aplicar_resultado(jogador, b, _zona_atual)
-	_curar_quem_lutou(b.time)  # fora das raids ninguém sai ferido
+	_curar_quem_lutou(b.time)
 	# na grama a vitória é capturar ou deixar a criatura ir embora (o estado VITORIA é só dos duelos)
 	var capturou := b.estado == Batalha.Estado.CAPTURADO
 	var ganhou: bool = capturou or (b.estado == Batalha.Estado.FUGIU and not b.jogador_fugiu)
@@ -3154,12 +3172,15 @@ func _encontro(forcar_especie := "", procurado := {}) -> void:
 	for idm in res.missoes_prontas:
 		_toast("Missão pronta: %s. Fale com %s!" % [Missoes.def(idm).titulo, Missoes.nome_giver(idm)], Tema.BOM)
 	if b.estado == Batalha.Estado.DERROTA:
-		jogador.curar_time()
+		if novato():
+			jogador.curar_time()
 		var casa: Array[Vector2i] = mapa.encontrar("D")
 		if not casa.is_empty():
 			pos = casa[0] + Vector2i.DOWN
 			pos_vis = Vector2(pos)
-		_toast("Você acordou em casa. Seus Místicos foram curados.", Tema.TEXTO_SUAVE)
+		_toast("Você acordou em casa. Seus Místicos foram curados." if jogador.time().all(func(x): return not x.caido()) \
+			else "Você acordou em casa. A cama e o Santuário levantam o time de graça; uma Poção levanta na hora.", Tema.TEXTO_SUAVE)
+		oferecer_reanimar.call_deferred(jogador.time().filter(func(x): return x.caido()))  # depois de soltar o mapa
 	for m in b.time:
 		m.buffs.clear()
 	if not procurado.is_empty():
@@ -3247,7 +3268,7 @@ func _desafio_arena() -> void:
 	for m in b.time:
 		m.buffs.clear()
 	Runas.soltar(time_vivo)
-	_curar_quem_lutou(b.time)
+	_curar_quem_lutou(b.time, true)
 	var na_mao: bool = b.estado == Batalha.Estado.VITORIA and not usou_auto
 	for t in Sequencia.fim_de_batalha(jogador, b, "duelo", b.estado == Batalha.Estado.VITORIA, Runas.teto(runa) > 0):
 		_toast(t, Tema.OURO if b.estado == Batalha.Estado.VITORIA else Tema.TEXTO_SUAVE)
@@ -3276,7 +3297,6 @@ func _desafio_arena() -> void:
 	if not aprendiz.is_empty():
 		for p in Aprendizes.registrar_batalha(aprendiz, b.estado == Batalha.Estado.VITORIA, original.uid if original else ""):
 			_toast("%s agora é %s!" % [Aprendizes.nome(aprendiz), p], Tema.OURO)
-	jogador.curar_time()
 	bloqueado = false
 	_atualizar_hud()
 	_autosalvar()
@@ -3408,8 +3428,11 @@ signal _fenda_escolhida(r: Array)
 
 
 ## Entrada da fenda: escolhe os 6 Místicos, gasta o pergaminho e começa a raid.
-func abrir_fenda(f: Dictionary, mapa_da_fenda := "") -> void:
+func abrir_fenda(f: Dictionary, mapa_da_fenda := "", perguntou := false) -> void:
 	if bloqueado:
+		return
+	if not perguntou and oferecer_reanimar(jogador.caidas().filter(func(x): return jogador.onde_esta(x.uid) == ""),
+			abrir_fenda.bind(f, mapa_da_fenda, true), abrir_fenda.bind(f, mapa_da_fenda, true)) != null:
 		return
 	bloqueado = true
 	minerando = Vector2i(-1, -1)
@@ -3524,7 +3547,7 @@ func _raid(f: Dictionary, uids: Array, mapa_da_fenda := "") -> void:
 		elif Raids.fica(f):
 			_toast("A Fenda Mítica continua aberta até a semana virar.", TelaTorre.COR_MITICA)
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	jogador.curar_time()
+	_curar_quem_lutou(time_raid)
 	bloqueado = false
 	_atualizar_hud()
 	_autosalvar()
@@ -5618,7 +5641,7 @@ func abrir_final(time_vivo: Array[Mistico]) -> void:
 	cena.queue_free()
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var res := Final.aplicar_resultado(jogador, b, time_vivo, rng)
-	_curar_quem_lutou(time_vivo)
+	_curar_quem_lutou(time_vivo, true)
 	if b.estado == Batalha.Estado.VITORIA and res.primeira:
 		await _dialogo([
 			"{serio}Ozne: \"…Então é isso. Você superou quem te ensinou tudo.\"",
@@ -5632,7 +5655,6 @@ func abrir_final(time_vivo: Array[Mistico]) -> void:
 		await _dialogo(["{sombrio}Ozne: \"Ainda não. Volte quando estiver pronto: a torre não vai a lugar nenhum.\""])
 	for t in res.texto:
 		_toast(t, Tema.OURO)
-	jogador.curar_time()
 	bloqueado = false
 	_atualizar_hud()
 	_autosalvar()

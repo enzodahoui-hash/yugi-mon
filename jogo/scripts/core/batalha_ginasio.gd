@@ -129,9 +129,19 @@ func tocar() -> bool:
 		return false
 	_ocupado = float(_c.rapido_s)
 	var r := _dano(eu(), ini(), eu().rapido, float(_c.poder_rapido))
-	eu().energia = minf(100.0, eu().energia + float(_c.energia_rapido))
+	eu().energia = minf(_teto(), eu().energia + float(_c.energia_rapido))
 	_ferir_guarda(r, false)
 	return true
+
+
+## O jogador guarda até `cargas_max` golpes carregados (pedido do dono, 24/12); a guardiã, só um.
+func _teto() -> float:
+	return 100.0 * float(_c.cargas_max)
+
+
+## Golpes carregados guardados na criatura em campo.
+func cargas() -> int:
+	return int(eu().energia / 100.0)
 
 
 func pode_carregar() -> bool:
@@ -139,13 +149,13 @@ func pode_carregar() -> bool:
 
 
 func carregar() -> bool:
-	if estado != Estado.LUTANDO or not pode_carregar() or _carga >= 0.0:
+	if estado != Estado.LUTANDO or not pode_carregar():
 		return false
-	if not livre():
+	if not livre():  # no meio de outro golpe, até de outro carregado: sai logo atrás
 		_quer_carga = true
 		return true
 	_quer_carga = false
-	eu().energia = 0.0
+	eu().energia -= 100.0
 	_carga = float(_c.carregado_s)
 	eventos.append({"tipo": "carregando", "golpe": eu().carregado})
 	return true
@@ -244,10 +254,10 @@ func _golpe_da_guarda(forte: bool) -> void:
 		esquivas += 1
 		if forte:  # o carregado passou no vazio: metade da energia de presente
 			desvios_perfeitos += 1
-			eu().energia = minf(100.0, eu().energia + float(_c.energia_desvio))
+			eu().energia = minf(_teto(), eu().energia + float(_c.energia_desvio))
 	l.energia = 0.0 if forte else minf(100.0, l.energia + float(_c.ini_energia))
 	eu().hp = maxf(0.0, eu().hp - float(r[0]))
-	eu().energia = minf(100.0, eu().energia + float(_c.energia_sofrer))
+	eu().energia = minf(_teto(), eu().energia + float(_c.energia_sofrer))
 	eventos.append({"tipo": "dano", "em": "eu", "dano": int(r[0]), "mult": r[1], "forte": forte, "esquivou": esquivou, "golpe": g})
 	if eu().caiu():
 		_carga = -1.0

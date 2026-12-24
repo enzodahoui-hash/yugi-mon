@@ -161,7 +161,8 @@ func _initialize() -> void:
 	assert(cena.jogador.usar_cura("reviver", ferido) != "", "não revive quem está de pé")
 	ferido.hp = 0
 	assert(cena.jogador.melhor_cura(ferido) == "reviver", "caído pede Pena de Retorno")
-	assert(cena.jogador.usar_cura("pocao", ferido) != "", "poção não levanta caído")
+	assert(cena.jogador.usar_cura("pocao", ferido) == "" and ferido.hp == mini(ferido.hp_max, 50), "poção levanta caído com 50 HP")
+	ferido.hp = 0
 	assert(cena.jogador.usar_cura("reviver", ferido) == "" and ferido.hp == maxi(1, ferido.hp_max / 2), "revive com metade")
 	ferido.hp = ferido.hp_max
 	assert(cena.jogador.usar_cura("pocao", ferido) != "", "HP cheio não gasta poção")

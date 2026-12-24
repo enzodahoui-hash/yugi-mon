@@ -816,7 +816,7 @@ func _abrir_cura(id: String, recado := "") -> void:
 	for m in quem.slice(0, MAX_CURA):
 		lista.add_child(_linha_cura(id, m))
 	if quem.is_empty():
-		lista.add_child(Tema.label("Ninguém caiu: guarde para depois." if id == "reviver" else "Ninguém ferido agora.%s" % (" Quem caiu precisa da Pena de Retorno." if jogador.estabulo.any(func(m): return m.hp <= 0) else ""), 17, Tema.TEXTO_SUAVE))
+		lista.add_child(Tema.label("Ninguém caiu: guarde para depois." if id == "reviver" else "Ninguém ferido nem caído agora.", 17, Tema.TEXTO_SUAVE))
 	elif quem.size() > MAX_CURA:
 		lista.add_child(Tema.label("e mais %d, depois destas" % (quem.size() - MAX_CURA), 14, Tema.TEXTO_SUAVE))
 	v.add_child(Tema.botao("Voltar para a Mochila", func():
@@ -826,7 +826,7 @@ func _abrir_cura(id: String, recado := "") -> void:
 
 
 static func _pode_curar(id: String, m: Mistico) -> bool:
-	return m.hp <= 0 if id == "reviver" else (m.hp > 0 and m.hp < m.hp_max)
+	return m.hp <= 0 if id == "reviver" else m.hp < m.hp_max
 
 
 func _linha_cura(id: String, m: Mistico) -> Button:

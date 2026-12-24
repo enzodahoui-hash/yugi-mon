@@ -1766,7 +1766,7 @@ func _tem_fruta() -> bool:
 ## Antes de arremessar: escolher uma fruta (ou seguir sem). A escolha vale para o próximo selo.
 func _perguntar_fruta() -> void:
 	var v := _janela("Usar uma fruta antes do selo?")
-	var info := Tema.label("%s está enfraquecido. A fruta é gasta no primeiro arremesso." % batalha.inimigo.nome_exibido(), 16, Tema.TEXTO_SUAVE)
+	var info := Tema.label("%s está enfraquecido. Se o selo errar, você não perde a fruta." % batalha.inimigo.nome_exibido(), 16, Tema.TEXTO_SUAVE)
 	info.autowrap_mode = TextServer.AUTOWRAP_WORD
 	info.custom_minimum_size = Vector2(460, 0)
 	v.add_child(info)

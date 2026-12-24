@@ -197,7 +197,7 @@ func fechar_menu() -> void:
 
 ## Duelo estratégico contra um time de NPC. cfg: {nome, especies, n, nivel_rel, clima?, deck?, curar?, time?}.
 ## "personagem": quem aparece na apresentação (padrão: nome); "legenda", "titulo" e "grupo" são os textos dela.
-## Devolve true na vitória. Com "curar": false (Liga), o time do jogador não é curado no fim.
+## Devolve true na vitória. Quem lutou volta inteiro.
 func duelo(cfg: Dictionary, lutou := [false]) -> bool:
 	var time_vivo: Array[Mistico] = []
 	for x in (cfg.get("time", m.jogador.time()) as Array):
@@ -267,7 +267,7 @@ func duelo(cfg: Dictionary, lutou := [false]) -> bool:
 	for x in b.time:
 		x.buffs.clear()
 	Runas.soltar(time_vivo)
-	m._curar_quem_lutou(b.time)  # fora das raids ninguém sai ferido
+	m._curar_quem_lutou(b.time, true)  # duelo é treino: ninguém sai caído
 	var venceu := b.estado == Batalha.Estado.VITORIA
 	if rival != "":
 		Rivais.registrar(m.jogador, rival, venceu)
@@ -286,8 +286,6 @@ func duelo(cfg: Dictionary, lutou := [false]) -> bool:
 			Colecao.dar_xp_mistico(m.jogador, x, xp)
 		if bool(cfg.get("conta_runa", true)):
 			Runas.vencer(m.jogador, runa)
-	if cfg.get("curar", true):
-		m.jogador.curar_time()
 	m.bloqueado = false
 	m._atualizar_hud()
 	m._autosalvar()
@@ -526,14 +524,13 @@ func _liga(tema: String) -> void:
 		var nome := String(lg.magos[k])
 		await m._dialogo(["{determinado}%s: \"Duelo %d de 5. Prepare-se!\"" % [nome, k + 1]])
 		var ok := await duelo({"nome": nome, "especies": lg.finais if k == 4 else lg.especies, "n": int(lg.n),
-			"nivel_rel": int(lg.niveis[k]) + extra, "clima": String(lg.clima), "rival": "liga_%s_%d" % [tema, k], "revanche": false, "deck": lg.deck, "curar": false, "xp_misticos": 30, "runa": runa, "conta_runa": k == 4,
+			"nivel_rel": int(lg.niveis[k]) + extra, "clima": String(lg.clima), "rival": "liga_%s_%d" % [tema, k], "revanche": false, "deck": lg.deck, "xp_misticos": 30, "runa": runa, "conta_runa": k == 4,
 			"musica": "batalha_ginasio", "legenda": "%s  ·  duelo %d de 5" % [lg.nome, k + 1], "grupo": "campeao" if k == 4 else "liga",
 			"sprite": String((lg.get("bonecos", []) as Array)[k]) if (lg.get("bonecos", []) as Array).size() > k else "",
 			"titulo": "%s da Liga" % ("Campeã" if nome.begins_with("Campeã ") else "Campeão") if k == 4 else "%dº duelo da Liga" % (k + 1)})
 		if not ok:
 			break
 		vencidos += 1
-	j.curar_time()
 	st["melhor"] = maxi(int(st.get("melhor", 0)), vencidos)
 	var rec: Dictionary = Interiores.dados().liga_recompensa
 	if vencidos == 5:
