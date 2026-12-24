@@ -26,7 +26,7 @@ func _initialize() -> void:
 	j.nivel = 3
 	j.inventario.essencia_mistica = 100000
 	_checar(not Talentos.aberta(j) and Talentos.comprar(j, "domador_1_1") != "", "fechada antes do nível 5")
-	j.nivel = 5
+	j.nivel = 7
 	_checar(Talentos.comprar(j, "domador_1_1") == "", "compra o primeiro talento")
 	_checar(j.inventario.essencia_mistica == 100000 - 20, "custa 20 Essência")
 	_checar(Talentos.comprar(j, "domador_1_1") == "Já aprendido.", "não compra duas vezes")

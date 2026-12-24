@@ -18,7 +18,7 @@ static func agora() -> int:
 
 
 static func liberado(j: Jogador) -> bool:
-	return j.nivel >= int(cfg().nivel_min)
+	return Passos.aberto(j, "circuito")
 
 
 # ---------------------------------------------------------------- temporada

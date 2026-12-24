@@ -1,6 +1,6 @@
 {
  "_comentario": "Árvore Arcana (Fase N, briefing 3). Camada c dos nós exige o marco c-1; o marco c exige 4 nós da camada c do ramo e o nível.",
- "nivel_abre": 5,
+ "nivel_abre": 7,
  "custo_recomeco_aco": 15000,
  "essencia": {
   "captura": {

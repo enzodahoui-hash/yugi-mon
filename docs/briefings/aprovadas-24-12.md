@@ -21,7 +21,7 @@ Sem resposta: D9, V7, V8, O3, O5. Para depois: X2.
 | [x] | C3 | Primeira luta sem susto | Sortear uma sem vantagem contra a sua, com até 85% do seu PM. |
 | [x] | C4 | Primeiro duelo jogado por você | Só nele o Auto começa desligado, com 3 dicas curtas, e o Soldado traz 2 criaturas. |
 | [x] | C5 | Missão da mina com 6 batidas | Seis batidas (41 s) e a última sempre solta um item. |
-| [ ] | C6 | Um sistema novo por vez | Cada um abre num nível, com uma frase, uma tarefa de menos de 1 minuto e um prêmio. A Árvore passa do 5 para o 7 e a Vigília abre no 10. Save que já passou não perde nada. |
+| [x] | C6 | Um sistema novo por vez | Cada um abre num nível, com uma frase, uma tarefa de menos de 1 minuto e um prêmio. A Árvore passa do 5 para o 7 e a Vigília abre no 10. Save que já passou não perde nada. |
 | [x] | T1 | Mercado que explica | Uma linha dizendo o que o item faz, botões 1, 10 e máximo, e preço em vermelho quando não dá. |
 | [x] | T2 | Menos telas de criaturas | Duas telas: Criaturas (Time, Todas, Prontas para evoluir) e Bestiário (com o Rastreio dentro). As teclas continuam. |
 | [x] | T3 | Nomes que não se confundem | Essência Arcana vira Gema Arcana, Essência Mística vira Seiva Arcana, Essência de Retorno vira Pena de Retorno e Fragmento de Minério vira Lasca de Minério. |

@@ -1,6 +1,6 @@
 {
  "_comentario": "Salão da Guilda (scripts/core/guilda.gd). 'contratos': três Procurados por dia, um de cada dificuldade; 'raridades' em ordem de preferência; 'nivel' soma ao nível médio do time; 'hp' e 'atk' multiplicam os da criatura selvagem (some quando ela é capturada); 'iv_min' é o IV mínimo do Procurado; o prêmio vem ao vencer ou capturar. 'servicos': trabalhos em tempo real para criaturas fora do time; o rendimento é ×1, ×1,5 ou ×2 (elemento certo e PM recomendado valem +0,5 cada). 'postos': total de Brasões já ganhos.",
- "nivel": 10,
+ "nivel": 11,
  "moeda": "brasao_guilda",
  "passos_pista": 8,
  "pistas": 3,

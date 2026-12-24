@@ -105,6 +105,7 @@ var veu: ColorRect
 var _acoes: AcoesInterior
 var festa_ui: FestaUI  # festa da época: neve, árvore, montes, botão do HUD
 var semana_ui: SemanaUI  # tipo do dia, evento do fim de semana, Pregoeiro
+var passos_ui: PassosUI
 var cronica_ui: CronicaUI  # a história: pistas, perseguições, agentes do Eclipse, balões de quem tem missão
 var circuito_ui: CircuitoUI  # Circuito dos Magos: séries de 5 duelos
 var guilda_ui: GuildaUI  # Procurados, serviços e posto da Guilda
@@ -138,6 +139,7 @@ func _ready() -> void:
 	casa_ui = CasaUI.new(self)
 	festa_ui = FestaUI.new(self)
 	semana_ui = SemanaUI.new(self)
+	passos_ui = PassosUI.new(self)
 	cronica_ui = CronicaUI.new(self)
 	guilda_ui = GuildaUI.new(self)
 	ginasios_ui = GinasiosUI.new(self)
@@ -158,6 +160,7 @@ func _ready() -> void:
 		Missoes.iniciar(jogador, "m01_primeira_captura")
 	Missoes.atualizar_jornada(jogador)  # saves antigos também entram na Jornada dos Reinos
 	Oficina.migrar(jogador)
+	Passos.estado(jogador)  # save de antes: o que já estava aberto continua aberto
 	var t_ped := Mercado.trocar_pedras(jogador)  # as pedras de evolução guardadas viram Aço e Gemas
 	if t_ped != "":
 		jogador.avisos.append(t_ped)
@@ -174,6 +177,7 @@ func _ready() -> void:
 	casa_ui.montar()
 	festa_ui.montar()
 	semana_ui.montar()
+	passos_ui.montar()
 	_entrar_mapa(String(jogador.mundo.get("mapa", "reino_inicial")), Vector2i(int(jogador.mundo.x), int(jogador.mundo.y)))
 	_atualizar_hud()
 	festa_ui.conferir_fim()
@@ -1220,7 +1224,7 @@ func _arrumar_hud() -> void:
 		for p in [_hud_painel, painel_missao]:
 			p.reset_size()
 	var e := Vector2(s, s)
-	for p in [_hud_painel, painel_missao, painel_minimapa, barra_hud, dica, painel_mina, painel_vigilia, toasts, semana_ui.botao, festa_ui.botao, hud_seq]:
+	for p in [_hud_painel, painel_missao, painel_minimapa, barra_hud, dica, painel_mina, painel_vigilia, toasts, semana_ui.botao, passos_ui.botao, festa_ui.botao, hud_seq]:
 		if p:
 			p.scale = e
 	painel_missao.position.x = 1266.0 - painel_missao.size.x * s
@@ -1876,6 +1880,11 @@ func _process(dt: float) -> void:
 		var tem_semana: bool = semana_ui.botao != null and semana_ui.botao.visible
 		var baixo: float = livre.y - 5 + (semana_ui.botao.size.y * _escala_feita + 8 if tem_semana else 0.0)
 		festa_ui.botao.position = Vector2(604, 14) if _escala_feita == 1.0 else Vector2(16, baixo)
+	if passos_ui.botao:  # debaixo do aviso da semana (e da festa, quando ela desce para esta coluna)
+		var y_p: float = livre.y - 5 + (semana_ui.botao.size.y * _escala_feita + 8 if semana_ui.botao != null and semana_ui.botao.visible else 0.0)
+		if _escala_feita != 1.0 and festa_ui.botao and festa_ui.botao.visible:
+			y_p += festa_ui.botao.size.y * _escala_feita + 8
+		passos_ui.botao.position = Vector2(16, y_p)
 	if casa_ui and casa_ui.painel and casa_ui.painel.visible:  # abaixo do painel do mago, encolhendo se não couber até a barra
 		var pc: Control = casa_ui.painel
 		pc.position.y = _hud_painel.position.y + _hud_painel.size.y * _hud_painel.scale.y + 4
@@ -1890,6 +1899,7 @@ func _process(dt: float) -> void:
 	_processar_vigilia()
 	festa_ui.processar(dt)
 	semana_ui.processar(dt)
+	passos_ui.processar(dt)
 	ginasios_ui.processar(dt)
 	andarilhos_ui.processar(dt)
 	montarias_ui.processar(dt)
@@ -3380,6 +3390,7 @@ func _abrir_modal(cena: Control) -> void:
 	_fechar_grupo()  # o menu da barra não fica por cima da tela que abriu
 	_recolher_letreiro()
 	bloqueado = true  # a mineração continua com o menu aberto (pedido do dono)
+	passos_ui.abriu_tela(cena)
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	camada_modal.add_child(cena)
 	var fechar := Tema.botao("Fechar [Esc]", func(): _fechar_modal(cena))
@@ -4980,7 +4991,7 @@ func _desenhar_portas_nomeadas(c: Control) -> void:
 ## Nome do lugar numa faixa acima do prédio, só quando o mago está perto (fica por cima de tudo).
 func _desenhar_nomes_lugares(c: Control) -> void:
 	var fonte := get_theme_default_font()
-	var paineis: Array = [_hud_painel, painel_missao, semana_ui.botao if semana_ui else null, festa_ui.botao if festa_ui else null]
+	var paineis: Array = [_hud_painel, painel_missao, semana_ui.botao if semana_ui else null, festa_ui.botao if festa_ui else null, passos_ui.botao if passos_ui else null]
 	for l in lugares:
 		var perto := 99.0
 		for p in l.portas:
@@ -5689,7 +5700,7 @@ func mostrar_retorno_expedicao(res: Array) -> void:
 func alternar_vigilia() -> void:
 	if vigilia:
 		parar_vigilia("Você encerrou a vigília.")
-	elif mapa != null and mapa.exterior and mapa.tile(pos) == "\"":
+	elif Passos.aberto(jogador, "vigilia") and mapa != null and mapa.exterior and mapa.tile(pos) == "\"":
 		abrir_selos_vigilia()  # na grama ela gasta selos: primeiro o jogador diz quais
 	else:
 		iniciar_vigilia()
@@ -5716,6 +5727,9 @@ func abrir_selos_vigilia() -> TelaSelosVigilia:
 func iniciar_vigilia(agora := -1.0) -> bool:
 	if bloqueado or vigilia or mapa == null:
 		return false
+	if not Passos.aberto(jogador, "vigilia"):
+		_toast("A Vigília abre no nível %d de mago." % int(Passos.passo("vigilia").nivel), Tema.TEXTO_SUAVE)
+		return false
 	var modo := ""
 	if mapa.exterior and mapa.tile(pos) == "\"":
 		if not Vigilia.tem_selo(jogador):
@@ -5727,6 +5741,7 @@ func iniciar_vigilia(agora := -1.0) -> bool:
 	else:
 		_toast("Para a Vigília, pare na grama alta ou entre na mina.", Tema.TEXTO_SUAVE)
 		return false
+	Passos.abriu(jogador, "vigilia")
 	vigilia = Vigilia.comecar(modo, agora if agora >= 0.0 else Time.get_unix_time_from_system())
 	_avisos_vigilia.clear()
 	_vig_salvar = 0.0

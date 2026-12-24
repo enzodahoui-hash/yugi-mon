@@ -1,6 +1,6 @@
 class_name Guilda
 extends RefCounted
-## Salão da Guilda (data/guilda.json), a partir do nível 10 de mago:
+## Salão da Guilda (data/guilda.json), a partir do nível 11 de mago:
 ## - Contratos: três Procurados por dia, um de cada dificuldade. Um por vez: ande na grama alta da zona marcada,
 ##   ache 3 pistas e ele aparece, mais forte que os outros. Vencer ou capturar cumpre o contrato. Capturado, fica com
 ##   a alcunha e tem IV mínimo garantido.
@@ -39,7 +39,7 @@ static func estado(j: Jogador) -> Dictionary:
 
 
 static func liberada(j: Jogador) -> bool:
-	return j.nivel >= int(cfg().nivel)
+	return Passos.aberto(j, "guilda")
 
 
 static func _rng(j: Jogador, chave: String, t: int) -> RandomNumberGenerator:

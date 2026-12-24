@@ -17,6 +17,9 @@ static func do_nivel(j: Jogador, n: int) -> Array:
 			r.append({"icone": "pergaminho", "texto": "Você agora é %s: deck de até %d cartas" % [c.nome, int(c.deck_max)]})
 	if n == int(Talentos.cfg().nivel_abre):
 		r.append({"icone": "essencia_arcana", "texto": "Árvore Arcana: talentos do mago"})
+	for p in Passos.lista():  # os sistemas que abrem um por vez
+		if int(p.nivel) == n and not String(p.id) in ["arvore", "espiritos"]:
+			r.append({"icone": String(p.icone), "texto": "%s: %s" % [p.nome, String(p.tarefa).to_lower() if String(p.id) != "guilda" else "Procurados e serviços em Ozne"]})
 	var esp: Array = Espiritos.cfg().espacos_por_nivel
 	if n in esp.map(func(x): return int(x)):
 		var k := esp.map(func(x): return int(x)).find(n)

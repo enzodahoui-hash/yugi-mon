@@ -25,6 +25,7 @@ func _initialize() -> void:
 	v.passo(1000.0 + 20 * 3600.0)
 	_checar(is_equal_approx(v.duracao(), 12 * 3600.0) and v.fim != "", "para nas 12 horas")
 	var j := Jogador.novo("Teste", "fogo", rng)
+	Passos.estado(j).tinha["vigilia"] = true  # a Vigília abre no 10; aqui se testa ela
 	for sid in ["cobre", "prata", "ouro"]:
 		j.inventario.remover("selo_" + sid, j.inventario.quantidade("selo_" + sid))
 	j.inventario.adicionar("selo_cobre", 40)
@@ -65,6 +66,7 @@ func _initialize() -> void:
 	Talentos.parte_captura = 1.0
 	# ---------------------------------------------------------------- botão Fugir da batalha
 	var jb := Jogador.novo("Teste", "fogo", rng)
+	Passos.estado(jb).tinha["vigilia"] = true  # a Vigília abre no 10; aqui se testa ela
 	var tb: Array[Mistico] = []
 	tb.assign(jb.time())
 	var bt := Batalha.new(tb, Mistico.criar(tb[0].especie_id, 5, rng), jb.deck)
@@ -79,6 +81,7 @@ func _initialize() -> void:
 	# ---------------------------------------------------------------- no mundo
 	cena = load("res://scenes/mundo.tscn").instantiate()
 	cena.jogador = Jogador.novo("Teste", "fogo", rng)
+	Passos.estado(cena.jogador).tinha["vigilia"] = true  # a Vigília abre no 10; aqui se testa ela
 	cena.jogador.mundo["intro_feita"] = true
 	cena.entrada_real = false
 	root.add_child(cena)

@@ -1,6 +1,6 @@
 {
  "_sobre": "Circuito dos Magos (scripts/core/circuito.gd): séries de 5 duelos contra os magos do jogo, 7 divisões de 3 degraus e temporadas de 5 semanas. 'premios' é pelo número de vitórias na série; só as primeiras 'series_por_dia' pagam. 'derrota' e 'nivel_rel' são por divisão. 'semana_inicial' é a semana (Eventos.semana) da temporada 1.",
- "nivel_min": 10,
+ "nivel_min": 12,
  "duelos": 5,
  "series_por_dia": 4,
  "semana_inicial": 2973,

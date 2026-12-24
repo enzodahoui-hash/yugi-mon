@@ -20,7 +20,7 @@ static func tem(j: Jogador, id: String) -> bool:
 
 
 static func aberta(j: Jogador) -> bool:
-	return j.nivel >= int(cfg().nivel_abre)
+	return j.nivel >= int(cfg().nivel_abre) or Passos.aberto(j, "arvore")
 
 
 ## Nós de um ramo, em ordem (camada, depois ordem; marcos depois dos nós da camada).
