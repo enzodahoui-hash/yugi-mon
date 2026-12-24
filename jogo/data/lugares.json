@@ -1,6 +1,11 @@
 {
  "_comentario": "Lugares das cidades: nome padrão e o que cada um faz (Painel da Cidade, letreiros e minimapa). O nome da porta, quando existe, vale mais. Símbolos: ferramentas/gerar_letreiros.py.",
  "ordem": [
+  "abrigo",
+  "altar",
+  "covil_dragao",
+  "farol",
+  "cripta",
   "cura",
   "mercado",
   "ferreiro",
@@ -127,6 +132,26 @@
   "grama": {
    "nome": "Grama alta",
    "faz": "Onde os Místicos selvagens aparecem."
+  },
+  "abrigo": {
+   "nome": "Abrigo do Vigia",
+   "faz": "Descanse de graça e compre poções e selos."
+  },
+  "altar": {
+   "nome": "Catedral Partida",
+   "faz": "O altar troca 25 Chamas de Umbra por uma lendária, uma vez por semana."
+  },
+  "covil_dragao": {
+   "nome": "Covil do Crânio",
+   "faz": "Um dragão já crescido por dia."
+  },
+  "farol": {
+   "nome": "Farol Apagado",
+   "faz": "Aceso, dobra as lendárias por 10 minutos. Uma vez por dia."
+  },
+  "cripta": {
+   "nome": "Cripta",
+   "faz": "Um fantasma por dia, das famílias que você já ganhou."
   }
  },
  "letras": {
@@ -138,5 +163,15 @@
   "X": "portao",
   "M": "torre",
   "H": "casa"
+ },
+ "letras_por_mapa": {
+  "ermo_umbra": {
+   "G": "abrigo",
+   "E": "altar",
+   "1": "covil_dragao",
+   "3": "farol",
+   "Z": "cripta",
+   "X": "portao"
+  }
  }
 }

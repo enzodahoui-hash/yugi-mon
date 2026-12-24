@@ -112,7 +112,7 @@ static func jingle(id: String) -> void:
 static func musica_do_mapa(id: String, noite := false) -> String:
 	if id == "reino_inicial":
 		return "reino_ozne_noite" if noite else "reino_ozne_dia"
-	if id.begins_with("reino_"):
+	if id.begins_with("reino_") or id == Ermo.MAPA:
 		return id
 	if id.begins_with("casa_mansao"):
 		return existente("mansao")

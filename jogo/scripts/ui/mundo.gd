@@ -122,6 +122,8 @@ var montarias_ui: MontariasUI
 var btn_montar: Button
 var andarilhos_ui: AndarilhosUI  # magos que andam entre as torres
 var ginasios_ui: GinasiosUI  # Torres (ginásios de rua) e raids em cima delas
+var ermo_ui: ErmoUI  # o lugar sombrio do nível 40 (core/ermo.gd)
+var ultimo_fim := -1  # como acabou a última luta com criatura selvagem (Batalha.Estado)
 var rua_ui: RuaUI  # a Vela na porta da Arena e o Darian com um duelo por dia
 var falas_ui: FalasUI  # balões dos moradores por perto
 var _conhecidos_salvos := -1
@@ -155,6 +157,7 @@ func _ready() -> void:
 	ginasios_ui = GinasiosUI.new(self)
 	andarilhos_ui = AndarilhosUI.new(self)
 	rua_ui = RuaUI.new(self)
+	ermo_ui = ErmoUI.new(self)
 	montarias_ui = MontariasUI.new(self)
 	falas_ui = FalasUI.new(self)
 	rng.randomize()
@@ -245,6 +248,7 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 	semana_ui.ao_entrar()  # depois da festa, que limpa os extras do mapa
 	ginasios_ui.ao_entrar()
 	rua_ui.ao_entrar()
+	ermo_ui.ao_entrar()
 	andarilhos_ui.ao_entrar()
 	Companheiro.ao_visitar_reino(jogador, mapa.id)
 	jogador.mundo.mapa = mapa.id
@@ -593,6 +597,7 @@ const SPRITE_PREDIO := {
 }
 ## Objetos dos reinos que brilham (parte do nome -> cor da luz).
 const LUZ_OBJ := {
+	"ermo_lanterna": Color(0.4, 0.95, 0.78, 0.24), "ermo_cogumelo": Color(0.45, 0.9, 1.0, 0.16), "ermo_cristal": Color(0.72, 0.5, 1.0, 0.24),
 	"lanterna": Color(1, 0.82, 0.45, 0.22), "tocha": Color(1, 0.7, 0.35, 0.24), "braseiro": Color(1, 0.55, 0.25, 0.26),
 	"fogueira": Color(1, 0.6, 0.3, 0.26), "fenda_lava": Color(1, 0.45, 0.15, 0.22), "cristal": Color(0.65, 0.8, 1.0, 0.22),
 	"caldeirao": Color(0.55, 1.0, 0.55, 0.16),
@@ -2375,6 +2380,8 @@ func _texto_dica(f: Vector2i) -> String:
 				return "[E] Examinar"
 		var peca := Curiosidades.em(mapa, f)
 		return Curiosidades.dica(jogador, peca) if peca != "" else ""
+	if ermo_ui.eh(t):
+		return ermo_ui.dica(t)
 	match t:
 		"w", "v", "8", "9", "0":
 			var p: PedraMineracao = pedras.get(_k(f))
@@ -2497,6 +2504,9 @@ func interagir(c: Vector2i) -> void:
 				_dialogo(["Livros sobre os sete reinos. Um deles tem uma página arrancada… justamente a que falava de quem criou os Místicos."])
 			"c":
 				_dialogo(["Os cristais zumbem baixinho quando você se aproxima. Parecem reagir à sua Percepção."])
+		return
+	if ermo_ui.eh(t):
+		ermo_ui.interagir(t)
 		return
 	match t:
 		"w", "v", "8", "9", "0":
@@ -3084,7 +3094,8 @@ func oferecer_reanimar(lista: Array, depois := Callable(), recusou := Callable()
 
 
 ## `procurado`: o contrato da Guilda, quando quem saiu da moita é o Procurado (core/guilda.gd).
-func _encontro(forcar_especie := "", procurado := {}) -> void:
+## `fundo`: cenário da luta (arte/batalha/<fundo>.png); vazio usa o do elemento do inimigo.
+func _encontro(forcar_especie := "", procurado := {}, fundo := "") -> void:
 	var time_vivo: Array[Mistico] = []
 	for m in jogador.time():
 		if not m.caido():
@@ -3098,13 +3109,15 @@ func _encontro(forcar_especie := "", procurado := {}) -> void:
 	if not iscado and Colecao.efeito_ativo(jogador, "isca_aromatica"):
 		area = Colecao.area_da_isca(jogador, area, Campanha.elemento_do_mapa(mapa.id))
 		iscado = true  # sem visitantes de fora enquanto a isca queima
-	var id := Eventos.sortear_encontro(area, jogador.nivel, int(jogador.atributos.percepcao), rng, area_lut, Campanha.elemento_do_mapa(mapa.id), iscado) \
-		if forcar_especie == "" else forcar_especie
+	var id := forcar_especie
+	if id == "":
+		id = Ermo.sortear(jogador, area, rng, Rotina.agora()) if ermo_ui.aqui() \
+			else Eventos.sortear_encontro(area, jogador.nivel, int(jogador.atributos.percepcao), rng, area_lut, Campanha.elemento_do_mapa(mapa.id), iscado)
 	if forcar_especie == "" and int(jogador.diario.get("batalhas", 0)) > 0:
 		var da_festa := Festas.encontro(rng)  # na festa, às vezes é uma criatura da época que sai da grama
 		if da_festa != "":
 			id = da_festa
-		var lend := Campanha.sortear_lendaria(jogador.nivel, rng)
+		var lend := Campanha.sortear_lendaria(jogador.nivel, rng) if not ermo_ui.aqui() else ""
 		if lend != "":
 			id = lend
 	var nivel := Campanha.nivel_encontro(maxi(3, _nivel_medio_time()), int(jogador.atributos.percepcao), rng)
@@ -3144,6 +3157,7 @@ func _encontro(forcar_especie := "", procurado := {}) -> void:
 	cena.time_inicial = time_vivo
 	cena.inimigo_inicial = ini
 	cena.local = _zona_atual
+	cena.fundo = fundo if fundo != "" else ("ermo" if ermo_ui.aqui() else "")
 	cena.guiada = guiada
 	cena.amigavel = true
 	camada_modal.add_child(cena)
@@ -3165,6 +3179,8 @@ func _encontro(forcar_especie := "", procurado := {}) -> void:
 		extras.append(t_comp)
 	_toast_ganhos(res.texto + extras)
 	festa_ui.depois_da_batalha(ini.especie_id, ganhou)
+	ermo_ui.depois_da_batalha(ganhou, forcar_especie == "")
+	ultimo_fim = b.estado
 	if ganhou:
 		_achados(Oficios.drop_batalha(jogador, ini.elementos, rng))
 	if res.get("doce", false):
@@ -3174,12 +3190,15 @@ func _encontro(forcar_especie := "", procurado := {}) -> void:
 	if b.estado == Batalha.Estado.DERROTA:
 		if novato():
 			jogador.curar_time()
-		var casa: Array[Vector2i] = mapa.encontrar("D")
+		var casa: Array[Vector2i] = mapa.encontrar("u" if ermo_ui.aqui() else "D")
 		if not casa.is_empty():
 			pos = casa[0] + Vector2i.DOWN
 			pos_vis = Vector2(pos)
-		_toast("Você acordou em casa. Seus Místicos foram curados." if jogador.time().all(func(x): return not x.caido()) \
-			else "Você acordou em casa. A cama e o Santuário levantam o time de graça; uma Poção levanta na hora.", Tema.TEXTO_SUAVE)
+		if ermo_ui.aqui():
+			_toast("O Vigia trouxe você para a porta do Abrigo. Entre: descansar aqui é de graça.", Tema.TEXTO_SUAVE)
+		else:
+			_toast("Você acordou em casa. Seus Místicos foram curados." if jogador.time().all(func(x): return not x.caido()) \
+				else "Você acordou em casa. A cama e o Santuário levantam o time de graça; uma Poção levanta na hora.", Tema.TEXTO_SUAVE)
 		oferecer_reanimar.call_deferred(jogador.time().filter(func(x): return x.caido()))  # depois de soltar o mapa
 	for m in b.time:
 		m.buffs.clear()
@@ -4288,6 +4307,8 @@ func _janela_casa_cabana() -> void:
 func _nome_do_mapa(id: String) -> String:
 	if id == "reino_inicial":
 		return "o Reino de Ozne"
+	if id == Ermo.MAPA:
+		return "o Ermo de Umbra"
 	if id.begins_with("reino_"):
 		return "o reino " + id.trim_prefix("reino_").capitalize()
 	return "onde você estava"
@@ -4711,7 +4732,7 @@ func abrir_viagem(tapete := false) -> void:
 	v.add_theme_constant_override("separation", 8)
 	p.add_child(v)
 	v.add_child(Tema.label("Tapete Voador" if tapete else "Portão dos Reinos", 30, Tema.OURO, true))
-	v.add_child(Tema.label(("O tapete se desenrola e flutua." if tapete else "As runas se acendem.") + " Escolha para onde viajar. Os reinos abrem conforme você sobe de nível na sua campanha.", 15, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.label(("O tapete se desenrola e flutua." if tapete else "As runas se acendem.") + " Escolha para onde viajar. Os lugares abrem conforme você sobe de nível.", 15, Tema.TEXTO_SUAVE))
 	var grade := GridContainer.new()
 	grade.columns = 4
 	grade.add_theme_constant_override("h_separation", 12)
@@ -4720,20 +4741,68 @@ func abrir_viagem(tapete := false) -> void:
 	for d in _destinos_viagem():
 		d["tapete"] = tapete
 		grade.add_child(_cartao_destino(d, raiz))
+	v.add_child(_faixa_ermo(tapete, raiz))
 	_abrir_modal(raiz)
+
+
+func destino_ermo() -> Dictionary:
+	return {"id": Ermo.MAPA, "tema": "ermo", "nome": "Ermo de Umbra", "nivel": int(Ermo.cfg().nivel), "aberto": Ermo.aberto(jogador),
+		"sub": "Lendárias, dragões e fantasmas numa noite que não acaba"}
+
+
+## O Ermo não é um reino: fica fora da grade, numa faixa larga embaixo dos oito cartões.
+func _faixa_ermo(tapete: bool, raiz: Control) -> Control:
+	var d := destino_ermo()
+	d["tapete"] = tapete
+	var cor := _cor_destino("ermo") if d.aberto else Color(0.3, 0.28, 0.4)
+	var p := PanelContainer.new()
+	p.custom_minimum_size = Vector2(0, 92)
+	p.add_theme_stylebox_override("panel", Tema.caixa(Color(0.08, 0.06, 0.16), 12, cor, 2, 8))
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 16)
+	p.add_child(h)
+	var img := TextureRect.new()
+	img.custom_minimum_size = Vector2(269, 76)
+	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	img.texture = _imagem_reino("ermo")
+	if not d.aberto:
+		img.modulate = Color(0.32, 0.3, 0.42)
+	h.add_child(img)
+	var t := VBoxContainer.new()
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	t.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_child(t)
+	t.add_child(Tema.label(d.nome, 22, cor.lightened(0.3) if d.aberto else Tema.TEXTO_SUAVE, true))
+	t.add_child(Tema.label(d.sub, 15, Tema.TEXTO_SUAVE))
+	if mapa.id == Ermo.MAPA:
+		h.add_child(Tema.label("Você está aqui", 16, Tema.BOM))
+	elif d.aberto:
+		var b := Tema.botao("Viajar", func(): _fechar_modal(raiz); _viajar(d), true)
+		b.name = "viajar_ermo"
+		b.custom_minimum_size = Vector2(269, 48)
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h.add_child(b)
+	else:
+		h.add_child(Tema.label("Abre no nível %d de mago" % d.nivel, 16, Tema.RUIM))
+	return p
+
+
+func _cor_destino(tema: String) -> Color:
+	return Tema.cor_elemento("fantasma" if tema == "ermo" else tema) if tema != "" else Tema.OURO
 
 
 func _cartao_destino(d: Dictionary, raiz: Control) -> Control:
 	var aqui: bool = mapa.id == d.id
-	var cor: Color = Tema.cor_elemento(d.tema) if d.tema != "" else Tema.OURO
+	var cor := _cor_destino(d.tema)
 	var cartao := PanelContainer.new()
-	cartao.custom_minimum_size = Vector2(285, 240)
+	cartao.custom_minimum_size = Vector2(285, 196)
 	cartao.add_theme_stylebox_override("panel", Tema.caixa(Color(0.08, 0.06, 0.16), 12, cor if d.aberto else Color(0.3, 0.28, 0.4), 2, 8))
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 4)
 	cartao.add_child(v)
 	var img := TextureRect.new()
-	img.custom_minimum_size = Vector2(269, 134)
+	img.custom_minimum_size = Vector2(269, 92)
 	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	img.texture = _imagem_reino(d.tema)
@@ -4798,7 +4867,7 @@ func _viajar(d: Dictionary) -> void:
 	faixa.position = Vector2(0, 540)
 	faixa.size = Vector2(1280, 180)
 	tela.add_child(faixa)
-	var cor: Color = Tema.cor_elemento(d.tema) if d.tema != "" else Tema.OURO
+	var cor := _cor_destino(d.tema)
 	var nome := Tema.label(d.nome, 46, cor.lightened(0.35), true)
 	nome.position = Vector2(60, 560)
 	tela.add_child(nome)
@@ -5505,6 +5574,7 @@ func _desenhar_efeitos() -> void:
 		c.draw_rect(Rect2(cint - Vector2(5, 1), Vector2(10, 2)), Color(1, 1, 1, 0.8 * pulso_p))
 		c.draw_rect(Rect2(cint - Vector2(1, 5), Vector2(2, 10)), Color(1, 1, 1, 0.8 * pulso_p))
 	festa_ui.efeitos(c)
+	ermo_ui.efeitos(c)
 	_desenhar_fx_mina(c)
 	_desenhar_seta_rastreio(c)
 	cronica_ui.desenhar_seta(c)
@@ -6096,8 +6166,8 @@ func _vigilia_encontro(mostrar: bool) -> bool:
 	if not iscado and Colecao.efeito_ativo(jogador, "isca_aromatica"):
 		area = Colecao.area_da_isca(jogador, area, Campanha.elemento_do_mapa(mapa.id))
 		iscado = true  # sem visitantes de fora enquanto a isca queima
-	var id := Eventos.sortear_encontro(area, jogador.nivel, int(jogador.atributos.percepcao), rng,
-		Campanha.area_de_lutadores(mapa.id, zona), Campanha.elemento_do_mapa(mapa.id), iscado)
+	var id := Ermo.sortear(jogador, area, rng, Rotina.agora(), false) if ermo_ui.aqui() else Eventos.sortear_encontro(area, jogador.nivel,
+		int(jogador.atributos.percepcao), rng, Campanha.area_de_lutadores(mapa.id, zona), Campanha.elemento_do_mapa(mapa.id), iscado)
 	if id == "" or not Dados.especies.has(id):
 		return true
 	var nivel := Campanha.nivel_encontro(maxi(3, _nivel_medio_time()), int(jogador.atributos.percepcao), rng)

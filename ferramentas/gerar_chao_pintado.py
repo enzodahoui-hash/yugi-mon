@@ -52,11 +52,12 @@ ESTILO = {
     "vento": {"rua": "terra", "praca": "espinha", "musgo": 0.2, "pocas": 0},
     "pedra": {"rua": "pedras", "praca": "lajes", "musgo": 0.0, "pocas": 0},
     "neve": {"rua": "pedras", "praca": "quadra", "musgo": 0.0, "pocas": 0},
+    "ermo": {"rua": "pedras", "praca": "irregular", "musgo": 0.6, "pocas": 5},
 }
 # centro do medalhão da praça, em tiles (nos reinos é o cruzamento da avenida com a praça)
-MEDALHAO = {"reino_inicial": (51.0, 47.0)}
+MEDALHAO = {"reino_inicial": (51.0, 47.0), "ermo_umbra": (36.0, 20.5)}
 ACENTO = {"": (150, 110, 220), "fogo": (240, 112, 40), "agua": (32, 132, 176), "floresta": (74, 150, 70),
-          "pantano": (134, 92, 190), "vento": (226, 176, 64), "pedra": (196, 142, 70), "neve": (96, 160, 220)}
+          "pantano": (134, 92, 190), "vento": (226, 176, 64), "pedra": (196, 142, 70), "neve": (96, 160, 220), "ermo": (84, 214, 190)}
 
 
 # ------------------------------------------------------------------ ajudantes
@@ -733,6 +734,9 @@ class Pintura:
                      ([["a.a", ".a.", "a.a"]], {"a": F[0]}, 0.05)],
             "pantano": [(trevos, trevo, 0.3), (galhos, galho, 0.14), (pedrinhas, ped, 0.05),
                         ([[".aa.", "abba", ".cc."]], {"a": F[2], "b": mist(F[2], (255, 255, 255), 0.4), "c": G[0]}, 0.05)],
+            "ermo": [(galhos, galho, 0.18), (pedrinhas, ped, 0.12), (trevos, trevo, 0.14),
+                     ([["aa.", ".ba", "..a"], ["a.a", ".b."]], {"a": (214, 206, 196), "b": (160, 150, 150)}, 0.05),
+                     ([[".a.", "aba", ".c."], ["a", "c"]], {"a": F[0], "b": (232, 255, 246), "c": G[0]}, 0.05)],
         }
         for k, (formas, cores, dens) in enumerate(listas[self.tema]):
             pts, r = self.sortear(livre, dens, 200 + k)
@@ -834,7 +838,7 @@ def um(mid):
 
 
 def main():
-    ids = sys.argv[1:] or ["reino_inicial"] + ["reino_" + r for r in gcr.PALETAS]
+    ids = sys.argv[1:] or ["reino_inicial"] + ["reino_" + r for r in gcr.PALETAS if r != "ermo"] + ["ermo_umbra"]
     arq = os.path.join(SAIDA, "indice.json")
     indice = json.load(open(arq)) if os.path.exists(arq) else {}
     with ProcessPoolExecutor(4) as ex:

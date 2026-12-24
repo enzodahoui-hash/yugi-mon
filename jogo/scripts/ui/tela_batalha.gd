@@ -17,6 +17,7 @@ var jogador: Jogador
 var time_inicial: Array[Mistico] = []
 var inimigo_inicial: Mistico
 var local := "Bosque"
+var fundo := ""  # cenário escolhido por quem abriu a luta (arte/batalha/<fundo>.png)
 var guiada := false  # primeira batalha do jogo, com dicas na tela
 var amigavel := false  # selvagem comum: golpe do inimigo tira no máximo 1/3 da vida
 var fases: Array = []  # chefe de saga (core/sagas.gd)
@@ -452,6 +453,8 @@ func _fundo_pintado() -> Texture2D:
 	var el := "inicial"
 	if batalha and batalha.inimigo and not batalha.inimigo.elementos.is_empty():
 		el = String(batalha.inimigo.elementos[0])
+	if fundo != "":
+		el = fundo
 	if not _fundos_pintados.has(el):
 		_fundos_pintados[el] = null
 		# primeiro o fundo do elemento do inimigo; senão, o do reino inicial

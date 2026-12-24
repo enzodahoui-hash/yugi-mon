@@ -57,7 +57,7 @@ static func da_cidade(m: Mapa) -> Array[Dictionary]:
 		por_nome[chave] = l
 		com_porta[tipo] = true
 		r.append(l)
-	var letras: Dictionary = dados().letras
+	var letras: Dictionary = dados().get("letras_por_mapa", {}).get(m.id, dados().letras)
 	for t in letras:
 		var tipo2 := String(letras[t])
 		if com_porta.has(tipo2):

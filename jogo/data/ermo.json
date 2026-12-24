@@ -1,0 +1,13 @@
+{
+ "_comentario": "Ermo de Umbra (24/12, pedido do dono): lugar sombrio do nível 40, com mais lendárias, dragões e fantasmas. Regras em core/ermo.gd; o mapa sai de ferramentas/gerar_mapa_ermo.py.",
+ "nivel": 40,
+ "_chances": "Na ordem do sorteio. lendaria 0.022 = 1 em 45 (nos reinos é 1 em 110); com o Farol aceso, o dobro. dragao e fantasma são a parte dos encontros comuns.",
+ "lendaria_chance": 0.022,
+ "dragao": 0.13,
+ "fantasma": 0.2,
+ "farol": {"minutos": 10, "mult": 2.0},
+ "_altar": "Cada vitória na grama do Ermo solta uma Chama de Umbra. O altar da Catedral chama uma lendária garantida, uma vez por semana.",
+ "altar": {"chamas": 25, "guarda_max": 50},
+ "_covil": "Dragões do Covil: um por dia, só formas evoluídas. Cripta: um fantasma por dia, da família que o mago já ganhou numa saga.",
+ "chances_forma_final": 0.4
+}

@@ -674,6 +674,10 @@ DANCA = ("F#5:.5 A5:.5 F#5:.5 D5:.5 E5:1 F#5:1 G5:.5 B5:.5 G5:.5 E5:.5 F#5:1 D5:
          "F#5:.5 A5:.5 F#5:.5 D5:.5 E5:1 F#5:1 G5:.5 B5:.5 A5:.5 G5:.5 F#5:1 B5:1 A5:.5 G5:.5 F#5:.5 E5:.5 C#5:1 E5:1 D5:2.5 -:1.5")
 AC_D = "D G A D D G A D"
 ONDA = "0123212301232123"
+AC_E = "Dm Bb F C Dm Gm Bb A"
+TEMA_E = "D5:1.5 E5:.5 F5:2 D5:1 F5:1 Bb4:2 A4:1.5 Bb4:.5 C5:2 E5:1 D5:1 C5:2 D5:1.5 E5:.5 F5:1 A5:1 G5:2 D5:1 Bb4:1 F5:1 E5:1 D5:2 C#5:3 -:1"
+AC_E2 = "Gm Dm Eb Bb Gm C A A"
+TEMA_E2 = "Bb5:2 A5:1 G5:1 F5:3 D5:1 Eb5:1.5 F5:.5 G5:2 F5:2 D5:2 G5:1 A5:1 Bb5:1 D6:1 C6:1.5 Bb5:.5 G5:1 E5:1 A5:4 E5:1 C#5:1 A4:2"
 
 PECAS = {
     "menu": dict(bpm=126, eco=2.0, secoes=[
@@ -690,6 +694,18 @@ PECAS = {
         (AC_F, TEMA_F, dict(tom=2, solo=[("metais", .38, 0), ("cordas", .34, 0), ("sino", .10, 1)], contra=("trompa", .26, 59), motor=("arco", .26, 57, ONDA), cama=[("coro", .24, 62), ("cordas", .08, 55)],
                             baixo="correndo", bat={"t": "x..o..x.x..o..x.", "c": "....x.......x..x", "h": "oooooooooooooooo", "b": "x.......x......."}, virada="4", entrada=1.0)),
         ("E C D A", "B5:2 E6:2 G5:2 C6:2 A5:2 D6:2 C#6:2 E6:2", dict(solo=[("caixinha", .30, 0), ("trompa", .22, -1)], motor=("harpa", .28, 60, "01232123"), cama=[("cordas", .14, 57)], baixo="longo", bat={"t": "x..............."}, entrada=.6)),
+    ]),
+    # Ermo de Umbra: noite sem fim. O clarone canta baixo, o coro responde e os tambores só chegam na volta
+    "ermo_umbra": dict(bpm=88, eco=2.9, secoes=[
+        ("Dm Bb Dm A", "-:16", dict(solo=[], motor=("harpa", .26, 57, "0.2.1.2.0.2.3.2."), cama=[("coro", .16, 57)], baixo="longo", bat={"t": "x..............."})),
+        (AC_E, TEMA_E, dict(solo=[("clarone", .46, -1), ("sino", .10, 0)], motor=("harpa", .24, 57, "0.2.1.2.0.2.3.2."), cama=[("almofada", .15, 57)], baixo="longo", bat={"t": "x.......o.......", "s": "....o.......o..."})),
+        (AC_E2, TEMA_E2, dict(solo=[("flauta", .36, 0), ("caixinha", .12, 0)], contra=("clarone", .18, 57), motor=("arco", .13, 57, "0.1.2.1.0.1.2.1."), cama=[("coro", .15, 57)], baixo="longo",
+                              bat={"t": "x.....o.x.......", "s": "..o...o...o...o."}, virada="fim")),
+        (AC_E, TEMA_E, dict(solo=[("trompa", .40, 0), ("cordas", .24, 0)], contra=("coro", .16, 64), motor=("arco", .20, 57, "0121012101210121"), cama=[("cordas", .10, 57)], baixo="marcha",
+                            bat={"t": "x..o..x...o.x...", "m": "....x.......x...", "s": "o.o.o.o.o.o.o.o."}, virada="4", entrada=.6)),
+        (AC_E2, TEMA_E2, dict(solo=[("cordas", .40, 0), ("coro", .22, 0), ("sino", .08, 1)], contra=("trompa", .22, 57), motor=("arco", .20, 57, "0121012101210121"), cama=[("coro", .16, 60)], baixo="marcha",
+                              bat={"t": "x..o..x.x..o..x.", "m": "....x.......x...", "x": "x..............."}, virada="fim", entrada=.7)),
+        ("Dm Bb Gm A", "D5:3 A4:1 F4:4 G4:2 Bb4:2 A4:4", dict(solo=[("caixinha", .30, 0)], motor=("harpa", .24, 57, "0.2.1.2.0.2.3.2."), cama=[("coro", .14, 57)], baixo="longo", bat={"t": "x..............."})),
     ]),
     "reino_ozne_dia": dict(bpm=116, eco=1.3, secoes=[
         ("D G A D", "-:16", dict(tom=-2, solo=[], motor=("alaude", .32, 57, "0.21321.0.21321."), baixo="passeio", bat={"m": "x..o..x...x.o...", "s": "o.x.o.x.o.x.o.x."})),

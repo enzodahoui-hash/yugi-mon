@@ -1,0 +1,383 @@
+{
+ "_comentario": "Ermo de Umbra. GERADO por ferramentas/gerar_mapa_ermo.py: edite o gerador.",
+ "id": "ermo_umbra",
+ "nome": "Ermo de Umbra",
+ "reino": "",
+ "tema": "ermo",
+ "largura": 72,
+ "altura": 60,
+ "exterior": true,
+ "chegada": [
+  35,
+  52
+ ],
+ "casas": [
+  "casa_ermo_0",
+  "casa_ermo_1",
+  "casa_ermo_2"
+ ],
+ "sprites": {
+  "T": [
+   "casa_ermo_arvore_0",
+   "casa_ermo_arvore_1",
+   "casa_ermo_arvore_0",
+   "casa_ermo_arvore_1",
+   "casa_ermo_arvore_2"
+  ],
+  "!": [
+   "obj_ermo_lapide"
+  ],
+  "$": [
+   "obj_ermo_lanterna"
+  ],
+  "%": [
+   "obj_ermo_estatua"
+  ],
+  "&": [
+   "obj_ermo_ossos"
+  ],
+  "*": [
+   "obj_ermo_cristal"
+  ],
+  "+": [
+   "obj_ermo_espinheiro"
+  ],
+  "?": [
+   "obj_ermo_cogumelo"
+  ],
+  "|": [
+   "obj_ermo_pilar"
+  ],
+  ";": [
+   "obj_ermo_cerca"
+  ]
+ },
+ "predios": {
+  "E": "catedral_ermo",
+  "1": "cranio_ermo",
+  "3": "farol_ermo",
+  "Z": "cripta_ermo",
+  "G": "abrigo_ermo",
+  "X": "portao_ermo"
+ },
+ "passeios": [],
+ "casas_abertas": [],
+ "pedidos": [],
+ "bloqueia": "!$%&*+?|;",
+ "sobre_agua": "",
+ "legenda": {
+  "E": "Catedral Partida",
+  "1": "Covil do Crânio",
+  "3": "Farol Apagado",
+  "Z": "Cripta",
+  "G": "Abrigo do Vigia",
+  "X": "Portão dos Reinos",
+  "C": "casa abandonada",
+  "@": "Totem Rúnico",
+  "8": "pedra de mineração",
+  "9": "pedra de mineração",
+  "0": "pedra de mineração",
+  "!": "objeto: lapide",
+  "$": "objeto: lanterna",
+  "%": "objeto: estatua",
+  "&": "objeto: ossos",
+  "*": "objeto: cristal",
+  "+": "objeto: espinheiro",
+  "?": "objeto: cogumelo",
+  "|": "objeto: pilar",
+  ";": "objeto: cerca"
+ },
+ "especies_selvagens": [
+  "arcatron",
+  "ariranhao",
+  "armadurao",
+  "arraiovolt",
+  "asavulpe",
+  "botareu",
+  "brasoberano",
+  "capriforte",
+  "caracolosso",
+  "carapacal",
+  "cervarboreo",
+  "ciclonarca",
+  "corujaurora",
+  "cuandoltar",
+  "cururei",
+  "escafandrao",
+  "escarabrilho",
+  "faiscao",
+  "fornatatu",
+  "girocondor",
+  "glaciomar",
+  "glacivulpe",
+  "guarabraseiro",
+  "jabutita",
+  "lebrevasta",
+  "leoramado",
+  "libelodo",
+  "mangrakor",
+  "mantifolha",
+  "mastiferio",
+  "medusar",
+  "monturrak",
+  "morcegal",
+  "morsaglacio",
+  "musgareu",
+  "nevascor",
+  "noctivento",
+  "planarisco",
+  "poraquel",
+  "rinotita",
+  "rubroclavo",
+  "rubrossauro",
+  "silvanteon",
+  "sucuriao",
+  "tamandurocha",
+  "tartalmirante",
+  "trovascao",
+  "trovetevi",
+  "tucanopla",
+  "voltaguacu"
+ ],
+ "zonas": [
+  {
+   "nome": "Pátio da Catedral",
+   "ret": [
+    26,
+    0,
+    45,
+    26
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Portão dos Dragões",
+   "ret": [
+    28,
+    40,
+    43,
+    59
+   ],
+   "especies": []
+  },
+  {
+   "nome": "Campo dos Ossos",
+   "ret": [
+    0,
+    0,
+    25,
+    31
+   ],
+   "especies": [
+    "rubrossauro",
+    "rubroclavo",
+    "tamandurocha",
+    "jabutita",
+    "monturrak",
+    "rinotita",
+    "escarabrilho",
+    "caracolosso",
+    "brasoberano",
+    "guarabraseiro",
+    "capriforte",
+    "fornatatu"
+   ]
+  },
+  {
+   "nome": "Costa do Farol",
+   "ret": [
+    46,
+    0,
+    71,
+    27
+   ],
+   "especies": [
+    "noctivento",
+    "corujaurora",
+    "faiscao",
+    "trovascao",
+    "cuandoltar",
+    "trovetevi",
+    "voltaguacu",
+    "poraquel",
+    "arcatron",
+    "ciclonarca",
+    "girocondor",
+    "planarisco"
+   ]
+  },
+  {
+   "nome": "Jardim das Lápides",
+   "ret": [
+    44,
+    28,
+    71,
+    40
+   ],
+   "especies": [
+    "noctivento",
+    "morcegal",
+    "armadurao",
+    "mastiferio",
+    "corujaurora",
+    "glacivulpe",
+    "lebrevasta",
+    "nevascor",
+    "libelodo"
+   ]
+  },
+  {
+   "nome": "Bosque Torto",
+   "ret": [
+    0,
+    32,
+    27,
+    59
+   ],
+   "especies": [
+    "mangrakor",
+    "sucuriao",
+    "musgareu",
+    "cervarboreo",
+    "silvanteon",
+    "leoramado",
+    "mantifolha",
+    "asavulpe",
+    "libelodo",
+    "tucanopla",
+    "cururei",
+    "noctivento"
+   ]
+  },
+  {
+   "nome": "Lago sem Lua",
+   "ret": [
+    44,
+    41,
+    71,
+    59
+   ],
+   "especies": [
+    "medusar",
+    "botareu",
+    "glaciomar",
+    "morsaglacio",
+    "ariranhao",
+    "tartalmirante",
+    "carapacal",
+    "arraiovolt",
+    "cururei",
+    "escafandrao",
+    "sucuriao"
+   ]
+  }
+ ],
+ "placas": {
+  "34,51": "Ermo de Umbra. Ao norte, a Catedral Partida. A oeste, o Abrigo do Vigia. A leste, o Lago sem Lua.",
+  "34,27": "Catedral Partida, em frente.",
+  "13,31": "Covil do Crânio, ao norte. Os dragões gostam deste cheiro.",
+  "58,31": "Farol Apagado, ao norte. Cripta, logo abaixo.",
+  "28,46": "Abrigo do Vigia, a oeste. Lá dentro tem fogo e sopa."
+ },
+ "npcs": {
+  "26,48": {
+   "nome": "Vigia do Abrigo",
+   "sprite": "explorador",
+   "falas": [
+    "Vigia do Abrigo: \"Bem-vindo ao Ermo. Aqui a noite não acaba e quase nada é fraco.\"",
+    "Vigia do Abrigo: \"Cada vitória na grama daqui solta uma Chama de Umbra. Leve as chamas ao altar da Catedral e uma lendária responde.\"",
+    "Vigia do Abrigo: \"O Covil, o Farol e a Cripta acordam uma vez por dia. Passe em todos antes de ir embora.\""
+   ]
+  },
+  "37,52": {
+   "nome": "Guarda do Portão",
+   "sprite": "guarda_azul",
+   "falas": [
+    "Guarda do Portão: \"O portão funciona dos dois lados. Se o time cansar, é só voltar.\"",
+    "Guarda do Portão: \"Fantasmas só chegam perto de quem já ganhou a confiança da família deles. As Sagas contam como.\""
+   ]
+  },
+  "46,31": {
+   "nome": "Estudiosa das Sombras",
+   "sprite": "guarda_branco",
+   "falas": [
+    "Estudiosa das Sombras: \"Só golpes de Fogo e de Elétrico pegam um fantasma de jeito. Anote isso.\"",
+    "Estudiosa das Sombras: \"Com o Farol aceso, as lendárias aparecem o dobro. A chama dura pouco, então vá com o time pronto.\""
+   ]
+  }
+ },
+ "portas": {},
+ "loja": {
+  "super_pocao": 50,
+  "reviver": 100,
+  "selo_prata": 90,
+  "selo_ouro": 360
+ },
+ "falas_portas": {
+  "d": [
+   "A porta está presa por dentro. Ninguém mora aqui há muito tempo."
+  ]
+ },
+ "grade": [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT......TTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTT..........+.T........T..T..b..TTTTTTTTTTTTTTT",
+  "TTTT&..TTTTTTTTTTTTT,,,......EEEEEEEEEEEEEE.......\"\"\"\"\"\".,+TTTTTTTTTTTTT",
+  "TTTT....&.TTTTTT,,,&,,.T.....EEEEEEEEEEEEEE......\"\"\"T\"\"\"\",,,,,TTTTTTTTTT",
+  "TTTT.*.....&*b...T,,.........EEEEEEEEEEEEEE.....\"\"\"\"\"\"\"\"\"\",,,,\"\"\"\"TTTTTT",
+  "TTTT...+........\"\"\"\"0..&.....EEEEEEEEEEEEEET+....\"\"\"\"\"\"\"\"T,,,\"\"\"\"\"TTTTTT",
+  "TTTT...........\"\"\"\"\"\"\"...+...EEEEEEEEEEEEEE.......\"T\"\"\"\"\"....\"\"\"\"\"\"TTTTT",
+  "TTTTT.\"\"\"\"\"\".&.\"\"\"\"\"\"\"\"......EEEEEEEEEEEEEE......,,,,.....+..\"\"\"\"\"\"TTTTT",
+  "TTTTT\"\"\"\"\"T\"\"\".\"\"\"\"\"\"\"\".....|EEEEEEEEEEEEEE....*,,,+,,.*........\"\"\"TTTTT",
+  "TTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"..*...EEEEEEEEEEEEEET..,,,,,,,,...333333.\"\"\"\"TTTT",
+  "TTTTT\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"......EEEEEEEEEEEEEE...,,,,,,,....333333.\"\"\"\"TTTT",
+  "TTTTT\"\"\"\"\"\"\"\"\"\"T\"\"\"T\"\"&.T....EEEEEEEEEEEEEE...,,,,,,T....333333.\"\"\"\".TTT",
+  "TTTTT\"\"\"\"\"\"\"\"\"\"&.\"\"\"\"........EEEEEExxEEEEEE...,,,,,..|...333333......TTT",
+  "TTTTT.\"\"\"\"\"\"\"\"......*....+.::::::::--::::::::....T.......333333...T..TTT",
+  "TTTT...b\"\"\"\"\".........T....:$::::::--::::::$:......+T..T+333333......TTT",
+  "TTTT...T......*....T.&..*..::::::::--::::::::..+.........333333+.....TTT",
+  "TTTT9.111111111111|........:::%::::--::::%:::............334433...9..TTT",
+  "TTTT..111111111111..8......::::::::--::::::::...*.....+.::::::::.....TTT",
+  "TTT*..111111111111.........|:::::::--:::::::|..8........$::::::$.T.|.TTT",
+  "TTT...111111111111.....T..@::::::::--::::::::...\"\"\"\"\"\"..::::::::\"\"\"\"\"TTT",
+  "TTT&..111111111111..T.&....:::%::::--::::%:::..\"\"\"\"\"\"\"\"....==.\"\"\"\"\"\"\"TTT",
+  "TT....111112211111.........::::::::--::::::::.......\"\"\"\"...==.\"\"\"T\"\"\"TTT",
+  "TT..T\"\"\"::::::::...+&.*....:$:::|::--::|:::$:.TCCCC.\"\"\"T...==.\"\"\"\"\"\"\"TTT",
+  "TT.\"\"\"\"\"$::::::$.*.\"\"......::::::::--::::::::..CCCC.\"T\"....==.\".....,TTT",
+  "TT.\"\"\"\"\"::::::::.\"\"\"\"\"\"\"...........==..........CdCC..b....@==...CCCC,TTT",
+  "TT.\"\"\"\"\"\"\".==..\"\"\"\"T\"\"\"\"\".........s==.............*........==...CCCC,TTT",
+  "TT.T\"\"\"\"\"\",==,.\"\"\"\"\"\"\"\"\"\"........$.==.$.....T.;;;;;;;;.....==...CdCC,TTT",
+  "TT...\"\"\"\",,==,\"\"\"\"\"\"\"\"\"\"\".T........==..........!.!.!.......==.!.!.!,!TTT",
+  "TTT.....,&,==,$\"\"\"\"\"\"\"\"\"&..........==========================.....+.TTTT",
+  "TTT....T,,@==s...\"\"\"...............===========N===========s==..\"\"\"\".TTTT",
+  "TTTT.......==========================@.......$\"\"\"\"\"\"$.ZZZZZZ..\"\"\"\"\"\"TTTT",
+  "TTTT?b..T\".==========================..T..T.*\"\"!\"!\"!\".ZZZZZZ..!\"!\"!\"TTTT",
+  "TTTTT\"\"\"\"\"\"\"\"...\"\"\"\"\"...$..........==......|.\"\"\"\"\"\"\"\"+ZZZZZZ..\"\"\"\"\"\"TTTT",
+  "TTTTT\"\"\"\"\"\"\"\"..\"\"\"\"\"\"\"\"..+.?.....$.==.$......\"\"!\"!\"!\".ZZzzZZ..!\"!\"!\"TTTT",
+  "TTTTT\".T....\".....+\"\"T\"?.........T.==..,,,,...\"\"\"\"\"\"\".::::::...\"\"\"\"TTTTT",
+  "TTTTT\".CCCC.\"?CCCC?\"\"\"\"T......T....==.,,,,+,..\"\"\"\"\"\"\".$::::$.+.\"\"\"\"\"TTTT",
+  "TTTTT\".CCCC...CCCC.\"\"\"\"..?.........==.,,,,,,....\"\"\".....==......T\"\".TTTT",
+  "TTTTT.?CdCC...CdCC.\"\"?.......+.....==..,,,================..........TTTT",
+  "TTTTT..............................==.....================....T...w?TTTT",
+  "TTTTT....===================================...............T...\"\"\"\"\"TTTT",
+  "TTT......===================================@.T\"\"\"b...?.......\"\"\"\"\"\"TTTT",
+  "TTT.CCCC.==..CCCC...GGGGGG.$,==,,,.......==.$.\"\"\"\"\"............\"\"\"\"\"TTTT",
+  "TTT+CCCC.==..CCCC..?GGGGGG.,,==,,,.......==.?.\"\"\"\"....+..0....*.T\"\"TTTTT",
+  "TTT.CdCC.==..CdCC..$GGGGGG$,,==,,,.......==...........~~~~~~~~~~....TTTT",
+  "TTT......==.........GGuuGG.,s==,,........==.T.......~~~~~~~~~~~~~~?.TTTT",
+  "TTT....+.===========::::::=====,XXXXXXXX.==...T...*~~~~~~~~~~~~~~~~~TTTT",
+  "TTTT.....===========::::::N====.XXXXXXXX.==.......+~~~~~~~~~~~~~~~~~.TTT",
+  "TTT..v?...@......\"\"\"\"\".......==.XXXXXXXX.==.......~~~~~~~~~~~~~~~~~~~TTT",
+  "TTT..\"\"\"\"\"\".?.\"\"\"\"\"\"\"\"\"?.....=::::::::::::=.......~~~~~~~~~~~~~~~~~~.TTT",
+  "TTT.\"\"\"\"\"T\"\"|\"\"\"\"\"\"\"\"\"\"\".....=:$::s:::::$:=.......~~~~~~~~~~~~~~~~~~TTTT",
+  "TTT\"\"\"\"\"\"\"\"\"\"T\"\"\"\"\"\"\"\"\"\"..T..=:::::S:N::::=.....?.~~~~~~~~~~~~~~~~~..TTT",
+  "TTT\"\"\"\"\"\"\"\"T\"\"\"\"\"\"\"\"\"\"\"\"T.+.@=::::::::::::=..T......~~~~~~~~~~~~~~...TTT",
+  "TTT\"\"\"\"\"\"T\"\"\"\"\"\"\"\"\"\"\"T\"\"......:$::::::::$:...........~~~~~~~~~~~...T.TTT",
+  "TTT\"\"\"\"\"\"\"\"\"T\"\"\"\"\"\"\"\"\"TTTTTTTT::::::::::::..............\"\"\"\"\"\"\"\"\"\"\"\"\"TTT",
+  "TTT.\"\"\"\"\"\"\"\".\"\"\"\"\"TTTTTTTTTTTTTTTTTTTT..@.TTTTTTTT.......\"\"\"\"\"\"\"T\"\"\"\"TTT",
+  "TTTTTTTTT\"....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.......\"\"\"\"\"\"\"\"\"\"\"TTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+ ]
+}

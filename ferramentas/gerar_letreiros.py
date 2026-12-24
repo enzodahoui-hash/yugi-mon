@@ -337,6 +337,77 @@ kgGk.kgk.kGk
 }
 
 
+# Lugares do Ermo de Umbra: só o Abrigo pendura letreiro; os outros usam o símbolo no Painel da Cidade e no minimapa.
+SO_SIMBOLO = ("altar", "covil_dragao", "farol", "cripta")
+SIMBOLOS.update({
+    "abrigo": ("""
+............
+.....kk.....
+....kyyk....
+...kyNyk....
+...kyNNyk...
+..kyNrNNyk..
+..kyrrrNyk..
+..kyrrrryk..
+...kyrryk...
+.kkkkkkkkkk.
+.kddkddkddk.
+.kkkkkkkkkk.""", "r"),
+    "altar": ("""
+.....kk.....
+....kggk....
+....kgGk....
+...kgGGgk...
+...kgwGgk...
+....kggk....
+.kkkkkkkkkk.
+.kssssssssk.
+..kssddssk..
+..kssddssk..
+.kssssssssk.
+.kkkkkkkkkk.""", "G"),
+    "covil_dragao": ("""
+.kk......kk.
+kwwk....kwwk
+kwwwkkkkwwwk
+.kwwwwwwwwk.
+.kwkkwwkkwk.
+.kwkrwwrkwk.
+.kwwwwwwwwk.
+..kwwkkwwk..
+..kwwwwwwk..
+..kwkwwkwk..
+...k.kk.k...
+............""", "r"),
+    "farol": ("""
+.....kk.....
+....kssk....
+...kssssk...
+..kkkkkkkk..
+yykgwwwwgkyy
+yykgwwwwgkyy
+..kkkkkkkk..
+...kssdk....
+...kssddk...
+..ksssddk...
+..kssssddk..
+..kkkkkkkk..""", "y"),
+    "cripta": ("""
+....kkkk....
+..kkwwwwkk..
+..kwwwwwwk..
+.kwwkwwkwwk.
+.kwwkwwkwwk.
+.kwwwwwwwwk.
+.kwwwkkwwwk.
+.kwwwwwwwwk.
+.kwwwwwwwwk.
+.kwwkwwkwwk.
+.kwk.kk.kwk.
+..k......k..""", "p"),
+})
+
+
 def simbolo(txt):
     linhas = txt.strip("\n").split("\n")
     assert len(linhas) == 12 and all(len(l) == 12 for l in linhas), [len(l) for l in linhas]
@@ -434,6 +505,8 @@ def main():
     for nome, (txt, cor) in SIMBOLOS.items():
         ic = simbolo(txt)
         ic.save(os.path.join(SAIDA, "lugar_%s.png" % nome), optimize=True)
+        if nome in SO_SIMBOLO:
+            continue
         o, grande = letreiro_hd(ic, cor)
         o.salvar("letreiro_%s" % nome, 200)
         letreiro(ic, cor).save(os.path.join(SAIDA, "letreiro_%s.png" % nome), optimize=True)
