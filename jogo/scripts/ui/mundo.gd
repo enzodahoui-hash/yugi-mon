@@ -115,6 +115,7 @@ var festa_ui: FestaUI  # festa da época: neve, árvore, montes, botão do HUD
 var semana_ui: SemanaUI  # tipo do dia, evento do fim de semana, Pregoeiro
 var passos_ui: PassosUI
 var cronica_ui: CronicaUI  # a história: pistas, perseguições, agentes do Eclipse, balões de quem tem missão
+var desafio_mes_ui: DesafioMesUI  # Desafio do Mês: 12 andares com regras
 var circuito_ui: CircuitoUI  # Circuito dos Magos: séries de 5 duelos
 var guilda_ui: GuildaUI  # Procurados, serviços e posto da Guilda
 var montarias_ui: MontariasUI
@@ -144,6 +145,7 @@ var _tex_lanterna: GradientTexture2D
 func _ready() -> void:
 	_acoes = AcoesInterior.new(self)
 	circuito_ui = CircuitoUI.new(self)
+	desafio_mes_ui = DesafioMesUI.new(self)
 	casa_ui = CasaUI.new(self)
 	festa_ui = FestaUI.new(self)
 	semana_ui = SemanaUI.new(self)
@@ -1032,6 +1034,8 @@ func _montar() -> void:
 			itens.append(["contrato_guilda", "Guilda", "", "Procurados, serviços, posto e Brasões", guilda_ui.abrir])
 		if Circuito.liberado(jogador):
 			itens.append(["circuito_" + String(Circuito.info(Circuito.divisao(int(Circuito.estado(jogador).pontos))).id), "Circuito dos Magos", "", "Séries de 5 duelos, divisões e temporada", circuito_ui.abrir])
+		if DesafioMes.liberado(jogador):
+			itens.append(["desafio_mes", "Desafio do Mês", "", "12 andares com regras: %d de 36 estrelas" % DesafioMes.total(jogador), desafio_mes_ui.abrir])
 		itens.append(["ginasio", "Ginásios", "", "Suas torres, guardiãs e Lumes", ginasios_ui.abrir_painel])
 		itens.append(["modo_foto", "Modo Foto", "Z", "Sem painéis, com zoom, filtros e moldura", abrir_foto])
 		itens.append(["cristal_reaprender", "Salvar", "", "Guarda o jogo agora", salvar])

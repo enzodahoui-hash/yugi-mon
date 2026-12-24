@@ -213,6 +213,7 @@ func adicionar_mistico(m: Mistico, local := "") -> void:
 	var iv_raro := Avaliacao.aviso_nova(self, m)  # IV raro merece festa
 	if not iv_raro.is_empty():
 		avisos.append({"recompensa": iv_raro})
+	Maestria.ao_capturar(self, base)
 
 
 ## Místicos do time (até 3), na ordem escolhida.

@@ -274,6 +274,8 @@ static func titulos(j: Jogador) -> Array:
 			r.append({"id": "liga:" + String(t), "texto": "%s da %s" % ["Campeã" if j.genero == "menina" else "Campeão", String(Interiores.liga(String(t)).get("nome", "Liga"))]})
 	for d in Circuito.titulos(j):
 		r.append({"id": "circuito:%d" % d, "texto": Circuito.texto_titulo(j, d)})
+	if int((j.diario.get("desafio_mes", {}) as Dictionary).get("completos", 0)) > 0:
+		r.append({"id": "desafio_mes", "texto": String(DesafioMes.cfg()["titulo_f" if j.genero == "menina" else "titulo"])})
 	for t in Casa.titulos(j):
 		r.append({"id": "casa:" + String(t), "texto": String(t)})
 	if Companheiro.titulo(j) != "":

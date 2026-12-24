@@ -8,6 +8,7 @@ signal _escolheu(i: int)
 
 var m  # Mundo (ui/mundo.gd)
 const BONUS_MAO := 0.25  ## Aço a mais em vitória sem usar o Auto
+var ultimo := {}  # {rodadas, caidos} do duelo que acabou agora
 var venceu_na_mao := false  ## o último duelo foi vencido sem o Auto
 var pediu_time := false  ## no fim do duelo o jogador apertou "Trocar o time"
 
@@ -206,7 +207,7 @@ func duelo(cfg: Dictionary, lutou := [false]) -> bool:
 		await m._dialogo(["Seus Místicos estão exaustos. Descanse antes de duelar."])
 		return false
 	venceu_na_mao = false
-	var nivel := Escola.nivel_npc(m.jogador, int(cfg.get("nivel_rel", 0)), int(cfg.get("piso", 5)))
+	var nivel: int = cfg.nivel if cfg.has("nivel") else Escola.nivel_npc(m.jogador, int(cfg.get("nivel_rel", 0)), int(cfg.get("piso", 5)))
 	var runa := String(cfg.get("runa", "livre"))  # duelo com runa: teto de PM (Runas)
 	var barra := Runas.problemas(time_vivo, runa, bool(cfg.get("circuito", false)))
 	if not barra.is_empty():
@@ -228,6 +229,7 @@ func duelo(cfg: Dictionary, lutou := [false]) -> bool:
 	var modo: Dictionary = Modos.modo("mago").duplicate(true)
 	if String(cfg.get("clima", "")) != "":
 		modo["clima"] = String(cfg.clima)
+	modo.merge(cfg.get("modo_extra", {}), true)  # a regra do andar no Desafio do Mês
 	m.bloqueado = true
 	m.minerando = Vector2i(-1, -1)
 	Runas.aplicar(time_vivo, runa)
@@ -261,6 +263,7 @@ func duelo(cfg: Dictionary, lutou := [false]) -> bool:
 	venceu_na_mao = b.estado == Batalha.Estado.VITORIA and not cena.usou_auto
 	cena.queue_free()
 	m.camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ultimo = {"rodadas": b.rodada, "caidos": b.time.filter(func(x): return x.caido()).size()}
 	for x in b.time:
 		x.buffs.clear()
 	Runas.soltar(time_vivo)

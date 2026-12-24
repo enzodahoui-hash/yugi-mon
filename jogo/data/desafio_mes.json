@@ -1,0 +1,36 @@
+{
+ "_sobre": "Desafio do Mês (V2, scripts/core/desafio_mes.gd): 12 andares sorteados pela data, cada um com uma regra e um mago do jogo. Cada criatura vence em até 'usos' andares. Estrelas: vencer; ninguém cair; vencer até a rodada 'rodadas'. 'niveis' = nível do rival em relação ao do mago, por andar. 'chefes' = andares com professor ou campeão. Em cada regra: 'n' = tamanho do time, 'liga' = teto de PM (runas.json), 'modo' = o que muda na luta (vale para os dois lados), 'entra' = quem pode entrar. {el} e {clima} são sorteados.",
+ "nivel_min": 25,
+ "usos": 3,
+ "rodadas": 6,
+ "niveis": [-2, -1, 0, 0, 1, 1, 2, 2, 3, 3, 4, 5],
+ "chefes": [4, 8, 12],
+ "regras": [
+  {"id": "elemento", "nome": "Só de {el}", "texto": "Todas as suas criaturas precisam ter o elemento {el}.", "entra": "elemento"},
+  {"id": "filhotes", "nome": "Primeiras formas", "texto": "Só entram criaturas que ainda não evoluíram. Os dois times lutam com até 1.000 de PM.", "entra": "primeira_forma", "liga": "crescente"},
+  {"id": "sem_raras", "nome": "Gente simples", "texto": "Só entram criaturas comuns e incomuns.", "entra": "comuns"},
+  {"id": "variado", "nome": "Um de cada", "texto": "Nenhum elemento pode se repetir no seu time.", "entra": "variado", "rodadas": 7},
+  {"id": "mil", "nome": "Até 1.000 de PM", "texto": "Quem passa de 1.000 de PM luta com o poder reduzido.", "liga": "crescente"},
+  {"id": "copa", "nome": "Até 1.500 de PM", "texto": "Quem passa de 1.500 luta com o poder reduzido, e lendárias ficam de fora.", "liga": "copa", "rodadas": 7},
+  {"id": "dois_mil", "nome": "Até 2.000 de PM", "texto": "Quem passa de 2.000 de PM luta com o poder reduzido.", "liga": "plena", "rodadas": 7},
+  {"id": "clima_a", "nome": "{clima}", "texto": "O clima não passa durante toda a luta. {clima_texto}", "clima": 0, "rodadas": 7},
+  {"id": "clima_b", "nome": "{clima}", "texto": "O clima não passa durante toda a luta. {clima_texto}", "clima": 1, "rodadas": 7},
+  {"id": "sem_cartas", "nome": "Sem cartas", "texto": "Ninguém usa cartas. Só golpes e formação.", "modo": {"cartas": false}, "rodadas": 7},
+  {"id": "pesado", "nome": "Golpes pesados", "texto": "Todo golpe causa 40% a mais de dano, dos dois lados.", "modo": {"escala_dano": 1.4}},
+  {"id": "dupla", "nome": "Dois contra dois", "texto": "Leve só duas criaturas.", "n": 2, "rodadas": 7},
+  {"id": "solo", "nome": "Um contra um", "texto": "Uma criatura de cada lado, sem ajuda.", "n": 1, "rodadas": 7},
+  {"id": "relogio", "nome": "Contra o relógio", "texto": "A luta acaba na rodada 5. Vence quem tiver mais vida.", "modo": {"max_rodadas": 5}, "rodadas": 4},
+  {"id": "mana", "nome": "Mana cheia", "texto": "Os dois lados começam com a mana no máximo.", "modo": {"mana_cheia": true}},
+  {"id": "frente", "nome": "Linha de frente", "texto": "Quem está na frente causa 50% a mais de dano.", "modo": {"bonus_frente": 0.5}, "rodadas": 7}
+ ],
+ "premios": [
+  {"estrelas": 6, "itens": [["aco", 3000], ["tesouro_prata", 1]]},
+  {"estrelas": 12, "itens": [["aco", 5000], ["doce_universal", 5]]},
+  {"estrelas": 18, "itens": [["aco", 7000], ["tesouro_ouro", 1]]},
+  {"estrelas": 24, "itens": [["aco", 9000], ["selo_ouro", 5]]},
+  {"estrelas": 30, "itens": [["aco", 12000], ["tesouro_runico", 1]]},
+  {"estrelas": 36, "itens": [["aco", 15000], ["tesouro_runico", 2]]}
+ ],
+ "titulo": "Mestre dos Doze Andares",
+ "titulo_f": "Mestra dos Doze Andares"
+}

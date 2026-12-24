@@ -111,11 +111,14 @@ func _init(p_time: Array[Mistico], p_inimigos: Array[Mistico], p_modo: Dictionar
 	if modo.get("cartas", true):
 		deck_ini = p_deck_ini.duplicate()
 		_embaralhar(deck_ini)
+	if modo.get("mana_cheia", false):  # Desafio do Mês
+		mana = mana_max
 	mana_ini = mana
 	if modo.get("raid", false) or modo.get("final", false):
 		bonus_frente = 0.1
 		defesa_tras = 0.1
 		tam_mao = 1
+	bonus_frente = float(modo.get("bonus_frente", bonus_frente))
 	formacao_padrao(time)
 	formacao_padrao(inimigos)
 	sinergias_jogador = sinergias_de(time)

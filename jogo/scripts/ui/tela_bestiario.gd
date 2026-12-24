@@ -148,8 +148,8 @@ func mudar_filtro(f: String) -> void:
 		capt = jogador.diario.especies_capturadas.size()
 		cv = _cintilantes("cintilantes_vistos", "")
 		cc = _cintilantes("cintilantes_capturados", "")
-	_contagem.text = "%d na lista  ·  vistas %d  ·  capturadas %d  ·  ★ %d/%d" % [ids.size(), vistas, capt, cc, cv]
-	_contagem.tooltip_text = "%d espécies no jogo. ★ Cintilantes capturados / vistos" % _ordem.size()
+	_contagem.text = "vistas %d  ·  capturadas %d  ·  ★ %d/%d  ·  Maestria %d" % [vistas, capt, cc, cv, Maestria.total(jogador) if jogador else 0]
+	_contagem.tooltip_text = "%d na lista, %d espécies no jogo. ★ Cintilantes capturados / vistos. Maestria: graus somados de todas as espécies" % [ids.size(), _ordem.size()]
 	mostrar(selecionado)
 
 
@@ -174,7 +174,10 @@ func _cartao(id: String) -> Control:
 	b.button_pressed = id == selecionado
 	# nunca vista: sem a cor do elemento na borda (a sombra não entrega o elemento)
 	var cor_el: Color = Tema.BORDA if ArteCriatura.estado_especie(_quem(), id) == "nunca" else Tema.cor_elemento(e.elementos[0])
-	b.add_theme_stylebox_override("normal", Tema.caixa(Tema.PAINEL, 10, cor_el.darkened(0.35), 2, 4))
+	var mg := Maestria.grau(jogador, Progressao.especie_base(id)) if ArteCriatura.estado_especie(_quem(), id) == "capturada" else 0
+	b.add_theme_stylebox_override("normal", Tema.caixa(Tema.PAINEL, 10, cor_el.darkened(0.35) if mg < 2 else Color(String(Maestria.info(mg).cor)), 2 if mg < 2 else 3, 4))
+	if mg >= 1:  # moldura e estrelas da Maestria
+		b.draw.connect(_desenhar_graus.bind(b, mg))
 	b.add_theme_stylebox_override("pressed", Tema.caixa(Tema.PAINEL_2, 10, Tema.OURO, 3, 4))
 	b.add_theme_stylebox_override("hover", Tema.caixa(Tema.PAINEL_2, 10, cor_el, 2, 4))
 	b.pressed.connect(func(): mostrar(id))
@@ -222,7 +225,18 @@ func _marca(id: String) -> String:
 	return ""
 
 
+## Cinco losangos embaixo da arte: os graus de Maestria.
+func _desenhar_graus(c: Control, g: int, meio := Vector2(63, 95), passo := 12.0, r := 4.0) -> void:
+	for i in 5:
+		var p := meio + Vector2((i - 2) * passo, 0)
+		var pts := PackedVector2Array([p + Vector2(0, -r), p + Vector2(r, 0), p + Vector2(0, r), p + Vector2(-r, 0)])
+		c.draw_colored_polygon(pts, Color(String(Maestria.info(i + 1).cor)) if i < g else Color(0, 0, 0, 0.45))
+		pts.append(pts[0])
+		c.draw_polyline(pts, Color(0, 0, 0, 0.6), 1.0)
+
+
 var _ouvir := false
+var aba_ficha := "ficha"  # "ficha" ou "diario"
 
 
 func mostrar(id: String) -> void:
@@ -251,7 +265,7 @@ func mostrar(id: String) -> void:
 
 	var arte := ArteCriatura.new()
 	arte.especie_id = id
-	arte.custom_minimum_size = Vector2(390, 210)
+	arte.custom_minimum_size = Vector2(390, 160 if aba_ficha == "diario" and est == "capturada" else 210)
 	_detalhe.add_child(arte)
 	arte.sombra = ArteCriatura.sombra_de(_quem(), id)
 	if est == "nunca":
@@ -287,6 +301,22 @@ func mostrar(id: String) -> void:
 		_detalhe.add_child(lv)
 		_detalhe.add_child(Tema.label("Capture para ver a arte, os atributos e a linha evolutiva.", 14, Tema.TEXTO_SUAVE))
 		return
+	if jogador and not revelar_tudo:
+		var hb := HBoxContainer.new()
+		hb.add_theme_constant_override("separation", 8)
+		_detalhe.add_child(hb)
+		for par in [["ficha", "Ficha"], ["diario", "Diário e Maestria"]]:
+			var ch := String(par[0])
+			var ba := Tema.botao(String(par[1]), func():
+				aba_ficha = ch
+				_ouvir = false
+				mostrar(id), aba_ficha == ch)
+			ba.custom_minimum_size = Vector2(120 if ch == "ficha" else 262, 38)
+			ba.add_theme_font_size_override("font_size", 16)
+			hb.add_child(ba)
+		if aba_ficha == "diario":
+			_diario(Progressao.especie_base(id))
+			return
 	var desc := Tema.label(String(e.get("descricao", "Uma das criaturas que acompanham os aprendizes desde o começo.")), 15)
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD
 	desc.custom_minimum_size = Vector2(390, 0)
@@ -328,6 +358,35 @@ func mostrar(id: String) -> void:
 		x.autowrap_mode = TextServer.AUTOWRAP_WORD
 		x.custom_minimum_size = Vector2(390, 0)
 		_detalhe.add_child(x)
+
+
+## Os cinco graus, o que falta e as três páginas do diário de campo.
+func _diario(base: String) -> void:
+	Maestria.conferir(jogador, base)
+	var g := Maestria.grau(jogador, base)
+	var topo := Control.new()
+	topo.custom_minimum_size = Vector2(390, 66)
+	_detalhe.add_child(topo)
+	var cor := Color(String(Maestria.info(g).cor)) if g > 0 else Tema.TEXTO_SUAVE
+	var t := Tema.label("%s · grau %d de 5" % [Maestria.info(g).nome, g] if g > 0 else "Sem grau ainda", 19, cor, true)
+	topo.add_child(t)
+	topo.draw.connect(func(): _desenhar_graus(topo, g, Vector2(66, 46), 30.0, 11.0))
+	var q := Tema.label("%d capturas" % Maestria.capturas(jogador, base), 15, Tema.TEXTO)
+	q.position = Vector2(160, 35)
+	topo.add_child(q)
+	var f := Tema.label(Maestria.falta(jogador, base), 14, Tema.TEXTO_SUAVE)
+	f.autowrap_mode = TextServer.AUTOWRAP_WORD
+	f.custom_minimum_size = Vector2(390, 0)
+	_detalhe.add_child(f)
+	var metas := Maestria.metas(base)
+	for p in Maestria.paginas(jogador, base):
+		var folha := PanelContainer.new()
+		folha.add_theme_stylebox_override("panel", Tema.caixa(Color("#f6e8c8") if p.aberta else Color("#2a2140"), 8, Color(String(Maestria.info(p.grau).cor)).darkened(0.15), 2, 6))
+		_detalhe.add_child(folha)
+		var l := Tema.label(p.texto if p.aberta else "Página fechada. Abre no grau %d, com %d capturas." % [p.grau, int(metas[p.grau - 1])], 15, Color("#3d2a18") if p.aberta else Tema.TEXTO_SUAVE)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD
+		l.custom_minimum_size = Vector2(360, 0)
+		folha.add_child(l)
 
 
 func _barra(nome: String, valor: int) -> Control:
