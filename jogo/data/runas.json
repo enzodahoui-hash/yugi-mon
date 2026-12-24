@@ -35,6 +35,20 @@
    "icone": "runa_livre",
    "cor": "#ff844a",
    "texto": "Sem limite: vence quem tem mais poder. Aqui o melhor é IV 15/15/15."
+  },
+  "copa": {
+   "nome": "Copa dos Iguais",
+   "curto": "Copa",
+   "teto": 1500,
+   "mult_aco": 1.0,
+   "bau": "",
+   "veta": [
+    "lendaria",
+    "suprema"
+   ],
+   "icone": "escudo_duelo",
+   "cor": "#7ee0a0",
+   "texto": "Até 1.500 de PM e nenhuma lendária. Só existe no Circuito dos Magos."
   }
  }
 }

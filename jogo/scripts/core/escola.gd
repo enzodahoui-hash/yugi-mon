@@ -81,6 +81,7 @@ static func recompensar_aula(j: Jogador, tema: String, i: int, rng: RandomNumber
 static func recompensar_prova(j: Jogador, tema: String, rng: RandomNumberGenerator) -> Array:
 	var txt: Array = []
 	var rec: Dictionary = Interiores.dados().get("recompensas", {}).get("prova", {})
+	var aco := PremioDuelo.pagar_prova(j, tema)  # antes da Insígnia: a 1ª vitória vale mais
 	if not tem_insignia(j, tema):
 		j.insignias.append(tema)
 		if not tema in j.reinos_conquistados:
@@ -90,12 +91,10 @@ static func recompensar_prova(j: Jogador, tema: String, rng: RandomNumberGenerat
 		if sup != "":
 			j.ganhar_carta(sup)
 			txt.append("Carta suprema: %s" % String(Dados.cartas[sup].get("nome", sup)))
-		j.inventario.aco_negro += int(rec.get("aco_negro", 150))
 		Colecao.dar_xp_mago(j, int(rec.get("xp_mago", 120)))
-		txt.append("+%d Aço Negro, +%d XP de mago" % [int(rec.get("aco_negro", 150)), int(rec.get("xp_mago", 120))])
+		txt.append("+%s de Aço Negro, +%d XP de mago" % [Rotina.milhar(aco), int(rec.get("xp_mago", 120))])
 	else:
-		j.inventario.aco_negro += int(rec.get("aco_negro_revanche", 40))
-		txt.append("Revanche vencida: +%d Aço Negro" % int(rec.get("aco_negro_revanche", 40)))
+		txt.append("Revanche vencida: +%s de Aço Negro" % Rotina.milhar(aco))
 	return txt
 
 

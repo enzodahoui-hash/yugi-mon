@@ -1,0 +1,2029 @@
+{
+ "_sobre": "Gerado por ferramentas/gerar_rivais.py. Magos rivais: time fixo (1ª forma de cada linha), reserva, estilo e deck de 12. Regras em scripts/core/rivais.gd.",
+ "troca_a_cada": 3,
+ "estilos": {
+  "agressor": {
+   "nome": "Agressor",
+   "texto": "bate forte e cedo: segure as primeiras rodadas"
+  },
+  "muralha": {
+   "nome": "Muralha",
+   "texto": "aguenta muito e cura: precisa de golpe que rende em dobro"
+  },
+  "ligeiro": {
+   "nome": "Ligeiro",
+   "texto": "age antes de você: proteja quem tem pouca vida"
+  },
+  "desgaste": {
+   "nome": "Desgaste",
+   "texto": "enfraquece seu time aos poucos: acabe logo a luta"
+  },
+  "clima": {
+   "nome": "Clima",
+   "texto": "joga com o elemento do reino: leve o elemento que ganha dele"
+  }
+ },
+ "magos": {
+  "aluno_fogo_darian": {
+   "nome": "Darian",
+   "tema": "fogo",
+   "estilo": "agressor",
+   "time": [
+    "socalim",
+    "guarafagulha",
+    "fagulpe",
+    "tatuzim"
+   ],
+   "reserva": [
+    "rubrinho",
+    "brasalim"
+   ],
+   "deck": [
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "brasa_viva",
+    "brasa_viva",
+    "brasa_viva",
+    "reforco",
+    "reforco",
+    "maldicao",
+    "bencao",
+    "fusao"
+   ]
+  },
+  "aluno_fogo_lina": {
+   "nome": "Lina",
+   "tema": "fogo",
+   "estilo": "ligeiro",
+   "time": [
+    "socalim",
+    "guarafagulha",
+    "fagulpe",
+    "tatuzim"
+   ],
+   "reserva": [
+    "rubrinho",
+    "brasalim"
+   ],
+   "deck": [
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "brasa_viva",
+    "brasa_viva",
+    "reforco",
+    "reforco",
+    "bencao",
+    "maldicao"
+   ]
+  },
+  "aluno_fogo_tobi": {
+   "nome": "Tobi",
+   "tema": "fogo",
+   "estilo": "muralha",
+   "time": [
+    "brasalim",
+    "rubrinho",
+    "tatuzim",
+    "fagulpe"
+   ],
+   "reserva": [
+    "guarafagulha",
+    "socalim"
+   ],
+   "deck": [
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "bencao",
+    "bencao",
+    "bencao",
+    "muralha_basalto",
+    "muralha_basalto",
+    "brasa_viva",
+    "oleo_arcano",
+    "maldicao"
+   ]
+  },
+  "prof_fogo": {
+   "nome": "Prof. Brann",
+   "tema": "fogo",
+   "estilo": "clima",
+   "time": [
+    "jacarubro",
+    "urubraso",
+    "brasalim",
+    "socalim"
+   ],
+   "reserva": [
+    "rubrinho",
+    "tatuzim",
+    "fagulpe",
+    "guarafagulha"
+   ],
+   "deck": [
+    "brasa_viva",
+    "brasa_viva",
+    "brasa_viva",
+    "brasa_viva",
+    "brasa_viva",
+    "furia_arcana",
+    "furia_arcana",
+    "escudo_runas",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "supremo_fogo"
+   ],
+   "sprite": "prof_brann"
+  },
+  "liga_fogo_0": {
+   "nome": "Iara Cinza",
+   "tema": "fogo",
+   "estilo": "agressor",
+   "time": [
+    "urubraso",
+    "socalim",
+    "jacarubro",
+    "guarafagulha"
+   ],
+   "reserva": [
+    "fagulpe",
+    "tatuzim",
+    "rubrinho",
+    "brasalim"
+   ],
+   "deck": [
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "brasa_viva",
+    "brasa_viva",
+    "brasa_viva",
+    "reforco",
+    "reforco",
+    "maldicao",
+    "bencao",
+    "fusao"
+   ],
+   "sprite": "morador_fogo_1"
+  },
+  "liga_fogo_1": {
+   "nome": "Bento Fornalha",
+   "tema": "fogo",
+   "estilo": "muralha",
+   "time": [
+    "jacarubro",
+    "brasalim",
+    "urubraso",
+    "rubrinho"
+   ],
+   "reserva": [
+    "tatuzim",
+    "fagulpe",
+    "guarafagulha",
+    "socalim"
+   ],
+   "deck": [
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "bencao",
+    "bencao",
+    "bencao",
+    "muralha_basalto",
+    "muralha_basalto",
+    "brasa_viva",
+    "oleo_arcano",
+    "maldicao"
+   ],
+   "sprite": "morador_fogo_5"
+  },
+  "liga_fogo_2": {
+   "nome": "Rubi Chama",
+   "tema": "fogo",
+   "estilo": "ligeiro",
+   "time": [
+    "urubraso",
+    "socalim",
+    "guarafagulha",
+    "fagulpe"
+   ],
+   "reserva": [
+    "jacarubro",
+    "tatuzim",
+    "rubrinho",
+    "brasalim"
+   ],
+   "deck": [
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "brasa_viva",
+    "brasa_viva",
+    "reforco",
+    "reforco",
+    "bencao",
+    "maldicao"
+   ],
+   "sprite": "morador_fogo_4"
+  },
+  "liga_fogo_3": {
+   "nome": "Teo Brasido",
+   "tema": "fogo",
+   "estilo": "desgaste",
+   "time": [
+    "jacarubro",
+    "urubraso",
+    "brasalim",
+    "rubrinho"
+   ],
+   "reserva": [
+    "tatuzim",
+    "fagulpe",
+    "guarafagulha",
+    "socalim"
+   ],
+   "deck": [
+    "maldicao",
+    "maldicao",
+    "maldicao",
+    "maldicao",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "brasa_viva",
+    "escudo_runas",
+    "bencao"
+   ],
+   "sprite": "morador_fogo_6"
+  },
+  "liga_fogo_4": {
+   "nome": "Campeã Solara",
+   "tema": "fogo",
+   "estilo": "clima",
+   "time": [
+    "urubraso",
+    "brasalim",
+    "socalim",
+    "rubrinho"
+   ],
+   "reserva": [
+    "tatuzim",
+    "fagulpe",
+    "guarafagulha",
+    "jacarubro"
+   ],
+   "deck": [
+    "brasa_viva",
+    "brasa_viva",
+    "brasa_viva",
+    "brasa_viva",
+    "brasa_viva",
+    "furia_arcana",
+    "furia_arcana",
+    "escudo_runas",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "supremo_fogo"
+   ],
+   "sprite": "traje_dragao_menina"
+  },
+  "aluno_agua_darian": {
+   "nome": "Darian",
+   "tema": "agua",
+   "estilo": "agressor",
+   "time": [
+    "gingota",
+    "casquim",
+    "manatim",
+    "botinho"
+   ],
+   "reserva": [
+    "polvinho",
+    "patinguejo",
+    "marevoa"
+   ],
+   "deck": [
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "mare_serena",
+    "mare_serena",
+    "mare_serena",
+    "reforco",
+    "reforco",
+    "maldicao",
+    "bencao",
+    "fusao"
+   ]
+  },
+  "aluno_agua_lina": {
+   "nome": "Lina",
+   "tema": "agua",
+   "estilo": "ligeiro",
+   "time": [
+    "gingota",
+    "botinho",
+    "casquim",
+    "polvinho"
+   ],
+   "reserva": [
+    "manatim",
+    "patinguejo",
+    "marevoa"
+   ],
+   "deck": [
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "mare_serena",
+    "mare_serena",
+    "reforco",
+    "reforco",
+    "bencao",
+    "maldicao"
+   ]
+  },
+  "aluno_agua_tobi": {
+   "nome": "Tobi",
+   "tema": "agua",
+   "estilo": "muralha",
+   "time": [
+    "marevoa",
+    "patinguejo",
+    "botinho",
+    "polvinho"
+   ],
+   "reserva": [
+    "manatim",
+    "casquim",
+    "gingota"
+   ],
+   "deck": [
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "bencao",
+    "bencao",
+    "bencao",
+    "muralha_basalto",
+    "muralha_basalto",
+    "mare_serena",
+    "oleo_arcano",
+    "maldicao"
+   ]
+  },
+  "prof_agua": {
+   "nome": "Profa. Maré",
+   "tema": "agua",
+   "estilo": "clima",
+   "time": [
+    "lanternim",
+    "capilume",
+    "choquim",
+    "marevoa"
+   ],
+   "reserva": [
+    "gingota",
+    "manatim",
+    "patinguejo",
+    "casquim",
+    "polvinho",
+    "botinho"
+   ],
+   "deck": [
+    "mare_serena",
+    "mare_serena",
+    "mare_serena",
+    "mare_serena",
+    "mare_serena",
+    "furia_arcana",
+    "furia_arcana",
+    "escudo_runas",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "supremo_agua"
+   ],
+   "sprite": "profa_mare"
+  },
+  "liga_agua_0": {
+   "nome": "Nina Correnteza",
+   "tema": "agua",
+   "estilo": "agressor",
+   "time": [
+    "gingota",
+    "choquim",
+    "capilume",
+    "lanternim"
+   ],
+   "reserva": [
+    "casquim",
+    "manatim",
+    "botinho",
+    "polvinho",
+    "patinguejo",
+    "marevoa"
+   ],
+   "deck": [
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "mare_serena",
+    "mare_serena",
+    "mare_serena",
+    "reforco",
+    "reforco",
+    "maldicao",
+    "bencao",
+    "fusao"
+   ],
+   "sprite": "morador_agua_2"
+  },
+  "liga_agua_1": {
+   "nome": "Davi Maré",
+   "tema": "agua",
+   "estilo": "muralha",
+   "time": [
+    "lanternim",
+    "capilume",
+    "choquim",
+    "marevoa"
+   ],
+   "reserva": [
+    "patinguejo",
+    "botinho",
+    "polvinho",
+    "manatim",
+    "casquim",
+    "gingota"
+   ],
+   "deck": [
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "bencao",
+    "bencao",
+    "bencao",
+    "muralha_basalto",
+    "muralha_basalto",
+    "mare_serena",
+    "oleo_arcano",
+    "maldicao"
+   ],
+   "sprite": "morador_agua_5"
+  },
+  "liga_agua_2": {
+   "nome": "Coral Ondina",
+   "tema": "agua",
+   "estilo": "ligeiro",
+   "time": [
+    "gingota",
+    "choquim",
+    "capilume",
+    "lanternim"
+   ],
+   "reserva": [
+    "botinho",
+    "casquim",
+    "polvinho",
+    "manatim",
+    "patinguejo",
+    "marevoa"
+   ],
+   "deck": [
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "mare_serena",
+    "mare_serena",
+    "reforco",
+    "reforco",
+    "bencao",
+    "maldicao"
+   ],
+   "sprite": "morador_agua_3"
+  },
+  "liga_agua_3": {
+   "nome": "Breno Abissal",
+   "tema": "agua",
+   "estilo": "desgaste",
+   "time": [
+    "lanternim",
+    "capilume",
+    "choquim",
+    "marevoa"
+   ],
+   "reserva": [
+    "patinguejo",
+    "polvinho",
+    "manatim",
+    "botinho",
+    "casquim",
+    "gingota"
+   ],
+   "deck": [
+    "maldicao",
+    "maldicao",
+    "maldicao",
+    "maldicao",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "mare_serena",
+    "escudo_runas",
+    "bencao"
+   ],
+   "sprite": "morador_agua_1"
+  },
+  "liga_agua_4": {
+   "nome": "Campeão Tritan",
+   "tema": "agua",
+   "estilo": "clima",
+   "time": [
+    "capilume",
+    "choquim",
+    "marevoa",
+    "gingota"
+   ],
+   "reserva": [
+    "manatim",
+    "patinguejo",
+    "casquim",
+    "polvinho",
+    "botinho",
+    "lanternim"
+   ],
+   "deck": [
+    "mare_serena",
+    "mare_serena",
+    "mare_serena",
+    "mare_serena",
+    "mare_serena",
+    "furia_arcana",
+    "furia_arcana",
+    "escudo_runas",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "supremo_agua"
+   ],
+   "sprite": "traje_campeao_torneio_menino"
+  },
+  "aluno_floresta_darian": {
+   "nome": "Darian",
+   "tema": "floresta",
+   "estilo": "agressor",
+   "time": [
+    "galhito",
+    "micofolha",
+    "bicolor",
+    "preguilho"
+   ],
+   "reserva": [
+    "ramagal",
+    "cervinho",
+    "quatifolha"
+   ],
+   "deck": [
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "reforco",
+    "reforco",
+    "maldicao",
+    "bencao",
+    "fusao"
+   ]
+  },
+  "aluno_floresta_lina": {
+   "nome": "Lina",
+   "tema": "floresta",
+   "estilo": "ligeiro",
+   "time": [
+    "micofolha",
+    "bicolor",
+    "galhito",
+    "cervinho"
+   ],
+   "reserva": [
+    "preguilho",
+    "quatifolha",
+    "ramagal"
+   ],
+   "deck": [
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "reforco",
+    "reforco",
+    "bencao",
+    "maldicao"
+   ]
+  },
+  "aluno_floresta_tobi": {
+   "nome": "Tobi",
+   "tema": "floresta",
+   "estilo": "muralha",
+   "time": [
+    "ramagal",
+    "quatifolha",
+    "cervinho",
+    "preguilho"
+   ],
+   "reserva": [
+    "bicolor",
+    "micofolha",
+    "galhito"
+   ],
+   "deck": [
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "bencao",
+    "bencao",
+    "bencao",
+    "muralha_basalto",
+    "muralha_basalto",
+    "raiz_sedenta",
+    "oleo_arcano",
+    "maldicao"
+   ]
+  },
+  "prof_floresta": {
+   "nome": "Prof. Silvo",
+   "tema": "floresta",
+   "estilo": "clima",
+   "time": [
+    "teiuzim",
+    "galhito",
+    "ramagal",
+    "preguilho"
+   ],
+   "reserva": [
+    "quatifolha",
+    "cervinho",
+    "micofolha",
+    "bicolor"
+   ],
+   "deck": [
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "furia_arcana",
+    "furia_arcana",
+    "escudo_runas",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "supremo_floresta"
+   ],
+   "sprite": "prof_silvo"
+  },
+  "liga_floresta_0": {
+   "nome": "Flora Ipê",
+   "tema": "floresta",
+   "estilo": "agressor",
+   "time": [
+    "teiuzim",
+    "galhito",
+    "micofolha",
+    "bicolor"
+   ],
+   "reserva": [
+    "preguilho",
+    "ramagal",
+    "cervinho",
+    "quatifolha"
+   ],
+   "deck": [
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "reforco",
+    "reforco",
+    "maldicao",
+    "bencao",
+    "fusao"
+   ],
+   "sprite": "morador_floresta_2"
+  },
+  "liga_floresta_1": {
+   "nome": "Caio Raiz",
+   "tema": "floresta",
+   "estilo": "muralha",
+   "time": [
+    "teiuzim",
+    "ramagal",
+    "quatifolha",
+    "cervinho"
+   ],
+   "reserva": [
+    "preguilho",
+    "bicolor",
+    "micofolha",
+    "galhito"
+   ],
+   "deck": [
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "bencao",
+    "bencao",
+    "bencao",
+    "muralha_basalto",
+    "muralha_basalto",
+    "raiz_sedenta",
+    "oleo_arcano",
+    "maldicao"
+   ],
+   "sprite": "morador_floresta_3"
+  },
+  "liga_floresta_2": {
+   "nome": "Jade Musgo",
+   "tema": "floresta",
+   "estilo": "ligeiro",
+   "time": [
+    "teiuzim",
+    "micofolha",
+    "bicolor",
+    "galhito"
+   ],
+   "reserva": [
+    "cervinho",
+    "preguilho",
+    "quatifolha",
+    "ramagal"
+   ],
+   "deck": [
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "reforco",
+    "reforco",
+    "bencao",
+    "maldicao"
+   ],
+   "sprite": "morador_floresta_4"
+  },
+  "liga_floresta_3": {
+   "nome": "Vítor Cipó",
+   "tema": "floresta",
+   "estilo": "desgaste",
+   "time": [
+    "teiuzim",
+    "ramagal",
+    "preguilho",
+    "quatifolha"
+   ],
+   "reserva": [
+    "cervinho",
+    "bicolor",
+    "galhito",
+    "micofolha"
+   ],
+   "deck": [
+    "maldicao",
+    "maldicao",
+    "maldicao",
+    "maldicao",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "escudo_runas",
+    "bencao"
+   ],
+   "sprite": "morador_floresta_1"
+  },
+  "liga_floresta_4": {
+   "nome": "Campeã Aroeira",
+   "tema": "floresta",
+   "estilo": "clima",
+   "time": [
+    "galhito",
+    "ramagal",
+    "preguilho",
+    "quatifolha"
+   ],
+   "reserva": [
+    "cervinho",
+    "micofolha",
+    "bicolor",
+    "teiuzim"
+   ],
+   "deck": [
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "furia_arcana",
+    "furia_arcana",
+    "escudo_runas",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "supremo_floresta"
+   ],
+   "sprite": "morador_floresta_5"
+  },
+  "aluno_neve_darian": {
+   "nome": "Darian",
+   "tema": "neve",
+   "estilo": "agressor",
+   "time": [
+    "pingelo",
+    "corujito",
+    "lebrisco",
+    "flocolpe"
+   ],
+   "reserva": [
+    "gelursinho",
+    "iaquito",
+    "gelino"
+   ],
+   "deck": [
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "toque_glacial",
+    "toque_glacial",
+    "toque_glacial",
+    "reforco",
+    "reforco",
+    "maldicao",
+    "bencao",
+    "fusao"
+   ]
+  },
+  "aluno_neve_lina": {
+   "nome": "Lina",
+   "tema": "neve",
+   "estilo": "ligeiro",
+   "time": [
+    "pingelo",
+    "corujito",
+    "lebrisco",
+    "gelursinho"
+   ],
+   "reserva": [
+    "flocolpe",
+    "iaquito",
+    "gelino"
+   ],
+   "deck": [
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "toque_glacial",
+    "toque_glacial",
+    "reforco",
+    "reforco",
+    "bencao",
+    "maldicao"
+   ]
+  },
+  "aluno_neve_tobi": {
+   "nome": "Tobi",
+   "tema": "neve",
+   "estilo": "muralha",
+   "time": [
+    "iaquito",
+    "flocolpe",
+    "gelursinho",
+    "gelino"
+   ],
+   "reserva": [
+    "lebrisco",
+    "corujito",
+    "pingelo"
+   ],
+   "deck": [
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "bencao",
+    "bencao",
+    "bencao",
+    "muralha_basalto",
+    "muralha_basalto",
+    "toque_glacial",
+    "oleo_arcano",
+    "maldicao"
+   ]
+  },
+  "prof_neve": {
+   "nome": "Profa. Hela",
+   "tema": "neve",
+   "estilo": "clima",
+   "time": [
+    "pingelo",
+    "flocolpe",
+    "gelino",
+    "iaquito"
+   ],
+   "reserva": [
+    "gelursinho",
+    "lebrisco",
+    "morselido",
+    "corujito"
+   ],
+   "deck": [
+    "toque_glacial",
+    "toque_glacial",
+    "toque_glacial",
+    "toque_glacial",
+    "toque_glacial",
+    "furia_arcana",
+    "furia_arcana",
+    "escudo_runas",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "supremo_neve"
+   ],
+   "sprite": "profa_hela"
+  },
+  "liga_neve_0": {
+   "nome": "Lia Geada",
+   "tema": "neve",
+   "estilo": "agressor",
+   "time": [
+    "pingelo",
+    "corujito",
+    "lebrisco",
+    "flocolpe"
+   ],
+   "reserva": [
+    "gelursinho",
+    "morselido",
+    "iaquito",
+    "gelino"
+   ],
+   "deck": [
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "toque_glacial",
+    "toque_glacial",
+    "toque_glacial",
+    "reforco",
+    "reforco",
+    "maldicao",
+    "bencao",
+    "fusao"
+   ],
+   "sprite": "morador_neve_1"
+  },
+  "liga_neve_1": {
+   "nome": "Otto Sincelo",
+   "tema": "neve",
+   "estilo": "muralha",
+   "time": [
+    "iaquito",
+    "morselido",
+    "flocolpe",
+    "gelursinho"
+   ],
+   "reserva": [
+    "gelino",
+    "lebrisco",
+    "corujito",
+    "pingelo"
+   ],
+   "deck": [
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "bencao",
+    "bencao",
+    "bencao",
+    "muralha_basalto",
+    "muralha_basalto",
+    "toque_glacial",
+    "oleo_arcano",
+    "maldicao"
+   ],
+   "sprite": "morador_neve_2"
+  },
+  "liga_neve_2": {
+   "nome": "Neve Alva",
+   "tema": "neve",
+   "estilo": "ligeiro",
+   "time": [
+    "pingelo",
+    "corujito",
+    "lebrisco",
+    "gelursinho"
+   ],
+   "reserva": [
+    "morselido",
+    "flocolpe",
+    "iaquito",
+    "gelino"
+   ],
+   "deck": [
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "toque_glacial",
+    "toque_glacial",
+    "reforco",
+    "reforco",
+    "bencao",
+    "maldicao"
+   ],
+   "sprite": "morador_neve_6"
+  },
+  "liga_neve_3": {
+   "nome": "Igor Glacial",
+   "tema": "neve",
+   "estilo": "desgaste",
+   "time": [
+    "iaquito",
+    "flocolpe",
+    "gelursinho",
+    "morselido"
+   ],
+   "reserva": [
+    "gelino",
+    "lebrisco",
+    "corujito",
+    "pingelo"
+   ],
+   "deck": [
+    "maldicao",
+    "maldicao",
+    "maldicao",
+    "maldicao",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "toque_glacial",
+    "escudo_runas",
+    "bencao"
+   ],
+   "sprite": "morador_neve_5"
+  },
+  "liga_neve_4": {
+   "nome": "Campeão Boreal",
+   "tema": "neve",
+   "estilo": "clima",
+   "time": [
+    "flocolpe",
+    "gelino",
+    "iaquito",
+    "gelursinho"
+   ],
+   "reserva": [
+    "lebrisco",
+    "morselido",
+    "corujito",
+    "pingelo"
+   ],
+   "deck": [
+    "toque_glacial",
+    "toque_glacial",
+    "toque_glacial",
+    "toque_glacial",
+    "toque_glacial",
+    "furia_arcana",
+    "furia_arcana",
+    "escudo_runas",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "supremo_neve"
+   ],
+   "sprite": "morador_neve_3"
+  },
+  "aluno_pantano_darian": {
+   "nome": "Darian",
+   "tema": "pantano",
+   "estilo": "agressor",
+   "time": [
+    "urubinho",
+    "cururinho",
+    "lontrinha",
+    "sucurilo"
+   ],
+   "reserva": [
+    "matinha",
+    "piranim",
+    "lodrako"
+   ],
+   "deck": [
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "reforco",
+    "reforco",
+    "maldicao",
+    "bencao",
+    "fusao"
+   ]
+  },
+  "aluno_pantano_lina": {
+   "nome": "Lina",
+   "tema": "pantano",
+   "estilo": "ligeiro",
+   "time": [
+    "urubinho",
+    "lontrinha",
+    "cururinho",
+    "piranim"
+   ],
+   "reserva": [
+    "sucurilo",
+    "matinha",
+    "lodrako"
+   ],
+   "deck": [
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "reforco",
+    "reforco",
+    "bencao",
+    "maldicao"
+   ]
+  },
+  "aluno_pantano_tobi": {
+   "nome": "Tobi",
+   "tema": "pantano",
+   "estilo": "muralha",
+   "time": [
+    "lodrako",
+    "matinha",
+    "piranim",
+    "sucurilo"
+   ],
+   "reserva": [
+    "cururinho",
+    "lontrinha",
+    "urubinho"
+   ],
+   "deck": [
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "bencao",
+    "bencao",
+    "bencao",
+    "muralha_basalto",
+    "muralha_basalto",
+    "nevoa_toxica",
+    "oleo_arcano",
+    "maldicao"
+   ]
+  },
+  "prof_pantano": {
+   "nome": "Prof. Lodo",
+   "tema": "pantano",
+   "estilo": "clima",
+   "time": [
+    "moreiel",
+    "umbralim",
+    "lodrako",
+    "sucurilo"
+   ],
+   "reserva": [
+    "matinha",
+    "cururinho",
+    "lontrinha",
+    "piranim",
+    "urubinho"
+   ],
+   "deck": [
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "furia_arcana",
+    "furia_arcana",
+    "escudo_runas",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "supremo_pantano"
+   ],
+   "sprite": "prof_lodo"
+  },
+  "liga_pantano_0": {
+   "nome": "Mara Brejo",
+   "tema": "pantano",
+   "estilo": "agressor",
+   "time": [
+    "umbralim",
+    "moreiel",
+    "urubinho",
+    "cururinho"
+   ],
+   "reserva": [
+    "lontrinha",
+    "sucurilo",
+    "matinha",
+    "piranim",
+    "lodrako"
+   ],
+   "deck": [
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "reforco",
+    "reforco",
+    "maldicao",
+    "bencao",
+    "fusao"
+   ],
+   "sprite": "morador_pantano_2"
+  },
+  "liga_pantano_1": {
+   "nome": "Zeca Lodo",
+   "tema": "pantano",
+   "estilo": "muralha",
+   "time": [
+    "moreiel",
+    "umbralim",
+    "lodrako",
+    "matinha"
+   ],
+   "reserva": [
+    "piranim",
+    "sucurilo",
+    "cururinho",
+    "lontrinha",
+    "urubinho"
+   ],
+   "deck": [
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "bencao",
+    "bencao",
+    "bencao",
+    "muralha_basalto",
+    "muralha_basalto",
+    "nevoa_toxica",
+    "oleo_arcano",
+    "maldicao"
+   ],
+   "sprite": "morador_pantano_1"
+  },
+  "liga_pantano_2": {
+   "nome": "Íris Turfa",
+   "tema": "pantano",
+   "estilo": "ligeiro",
+   "time": [
+    "umbralim",
+    "urubinho",
+    "moreiel",
+    "lontrinha"
+   ],
+   "reserva": [
+    "cururinho",
+    "piranim",
+    "sucurilo",
+    "matinha",
+    "lodrako"
+   ],
+   "deck": [
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "reforco",
+    "reforco",
+    "bencao",
+    "maldicao"
+   ],
+   "sprite": "morador_pantano_4"
+  },
+  "liga_pantano_3": {
+   "nome": "Nilo Charco",
+   "tema": "pantano",
+   "estilo": "desgaste",
+   "time": [
+    "moreiel",
+    "umbralim",
+    "lodrako",
+    "matinha"
+   ],
+   "reserva": [
+    "piranim",
+    "sucurilo",
+    "lontrinha",
+    "cururinho",
+    "urubinho"
+   ],
+   "deck": [
+    "maldicao",
+    "maldicao",
+    "maldicao",
+    "maldicao",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "nevoa_toxica",
+    "escudo_runas",
+    "bencao"
+   ],
+   "sprite": "morador_pantano_3"
+  },
+  "liga_pantano_4": {
+   "nome": "Campeã Mangue",
+   "tema": "pantano",
+   "estilo": "clima",
+   "time": [
+    "umbralim",
+    "lodrako",
+    "sucurilo",
+    "matinha"
+   ],
+   "reserva": [
+    "cururinho",
+    "lontrinha",
+    "piranim",
+    "urubinho",
+    "moreiel"
+   ],
+   "deck": [
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "furia_arcana",
+    "furia_arcana",
+    "escudo_runas",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "supremo_pantano"
+   ],
+   "sprite": "morador_pantano_6"
+  },
+  "aluno_vento_darian": {
+   "nome": "Darian",
+   "tema": "vento",
+   "estilo": "agressor",
+   "time": [
+    "carcaraz",
+    "colibrisa",
+    "ararinha",
+    "morceguim"
+   ],
+   "reserva": [
+    "ventrilho"
+   ],
+   "deck": [
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "reforco",
+    "reforco",
+    "maldicao",
+    "bencao",
+    "fusao"
+   ]
+  },
+  "aluno_vento_lina": {
+   "nome": "Lina",
+   "tema": "vento",
+   "estilo": "ligeiro",
+   "time": [
+    "carcaraz",
+    "colibrisa",
+    "ararinha",
+    "morceguim"
+   ],
+   "reserva": [
+    "ventrilho"
+   ],
+   "deck": [
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "passo_do_vento",
+    "passo_do_vento",
+    "reforco",
+    "reforco",
+    "bencao",
+    "maldicao"
+   ]
+  },
+  "aluno_vento_tobi": {
+   "nome": "Tobi",
+   "tema": "vento",
+   "estilo": "muralha",
+   "time": [
+    "morceguim",
+    "ararinha",
+    "ventrilho",
+    "colibrisa"
+   ],
+   "reserva": [
+    "carcaraz"
+   ],
+   "deck": [
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "bencao",
+    "bencao",
+    "bencao",
+    "muralha_basalto",
+    "muralha_basalto",
+    "passo_do_vento",
+    "oleo_arcano",
+    "maldicao"
+   ]
+  },
+  "prof_vento": {
+   "nome": "Profa. Brisa",
+   "tema": "vento",
+   "estilo": "clima",
+   "time": [
+    "arraibo",
+    "pipim",
+    "ventrilho",
+    "morceguim"
+   ],
+   "reserva": [
+    "ararinha",
+    "colibrisa",
+    "carcaraz",
+    "planarisco"
+   ],
+   "deck": [
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "furia_arcana",
+    "furia_arcana",
+    "escudo_runas",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "supremo_vento"
+   ],
+   "sprite": "profa_brisa"
+  },
+  "liga_vento_0": {
+   "nome": "Ana Brisa",
+   "tema": "vento",
+   "estilo": "agressor",
+   "time": [
+    "pipim",
+    "arraibo",
+    "carcaraz",
+    "planarisco"
+   ],
+   "reserva": [
+    "colibrisa",
+    "ararinha",
+    "morceguim",
+    "ventrilho"
+   ],
+   "deck": [
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "reforco",
+    "reforco",
+    "maldicao",
+    "bencao",
+    "fusao"
+   ],
+   "sprite": "morador_vento_2"
+  },
+  "liga_vento_1": {
+   "nome": "Leo Rajada",
+   "tema": "vento",
+   "estilo": "muralha",
+   "time": [
+    "arraibo",
+    "pipim",
+    "morceguim",
+    "ararinha"
+   ],
+   "reserva": [
+    "ventrilho",
+    "colibrisa",
+    "planarisco",
+    "carcaraz"
+   ],
+   "deck": [
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "bencao",
+    "bencao",
+    "bencao",
+    "muralha_basalto",
+    "muralha_basalto",
+    "passo_do_vento",
+    "oleo_arcano",
+    "maldicao"
+   ],
+   "sprite": "morador_vento_4"
+  },
+  "liga_vento_2": {
+   "nome": "Céu Alado",
+   "tema": "vento",
+   "estilo": "ligeiro",
+   "time": [
+    "pipim",
+    "planarisco",
+    "carcaraz",
+    "arraibo"
+   ],
+   "reserva": [
+    "colibrisa",
+    "ararinha",
+    "morceguim",
+    "ventrilho"
+   ],
+   "deck": [
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "passo_do_vento",
+    "passo_do_vento",
+    "reforco",
+    "reforco",
+    "bencao",
+    "maldicao"
+   ],
+   "sprite": "morador_vento_5"
+  },
+  "liga_vento_3": {
+   "nome": "Rui Tufão",
+   "tema": "vento",
+   "estilo": "desgaste",
+   "time": [
+    "arraibo",
+    "pipim",
+    "morceguim",
+    "ararinha"
+   ],
+   "reserva": [
+    "ventrilho",
+    "colibrisa",
+    "planarisco",
+    "carcaraz"
+   ],
+   "deck": [
+    "maldicao",
+    "maldicao",
+    "maldicao",
+    "maldicao",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "passo_do_vento",
+    "escudo_runas",
+    "bencao"
+   ],
+   "sprite": "morador_vento_6"
+  },
+  "liga_vento_4": {
+   "nome": "Campeão Zéfiro",
+   "tema": "vento",
+   "estilo": "clima",
+   "time": [
+    "pipim",
+    "ventrilho",
+    "morceguim",
+    "ararinha"
+   ],
+   "reserva": [
+    "colibrisa",
+    "carcaraz",
+    "planarisco",
+    "arraibo"
+   ],
+   "deck": [
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "furia_arcana",
+    "furia_arcana",
+    "escudo_runas",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "supremo_vento"
+   ],
+   "sprite": "morador_vento_3"
+  },
+  "aluno_pedra_darian": {
+   "nome": "Darian",
+   "tema": "pedra",
+   "estilo": "agressor",
+   "time": [
+    "pedrunho",
+    "caprito",
+    "rinorrocha",
+    "granitor"
+   ],
+   "reserva": [
+    "jabutito",
+    "pangolinho",
+    "tamanduri"
+   ],
+   "deck": [
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "muralha_basalto",
+    "muralha_basalto",
+    "muralha_basalto",
+    "reforco",
+    "reforco",
+    "maldicao",
+    "bencao",
+    "fusao"
+   ]
+  },
+  "aluno_pedra_lina": {
+   "nome": "Lina",
+   "tema": "pedra",
+   "estilo": "ligeiro",
+   "time": [
+    "pedrunho",
+    "caprito",
+    "rinorrocha",
+    "jabutito"
+   ],
+   "reserva": [
+    "pangolinho",
+    "tamanduri",
+    "granitor"
+   ],
+   "deck": [
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "muralha_basalto",
+    "muralha_basalto",
+    "reforco",
+    "reforco",
+    "bencao",
+    "maldicao"
+   ]
+  },
+  "aluno_pedra_tobi": {
+   "nome": "Tobi",
+   "tema": "pedra",
+   "estilo": "muralha",
+   "time": [
+    "granitor",
+    "tamanduri",
+    "pangolinho",
+    "jabutito"
+   ],
+   "reserva": [
+    "rinorrocha",
+    "caprito",
+    "pedrunho"
+   ],
+   "deck": [
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "bencao",
+    "bencao",
+    "bencao",
+    "muralha_basalto",
+    "muralha_basalto",
+    "muralha_basalto",
+    "oleo_arcano",
+    "maldicao"
+   ]
+  },
+  "prof_pedra": {
+   "nome": "Prof. Dorn",
+   "tema": "pedra",
+   "estilo": "clima",
+   "time": [
+    "gemilho",
+    "ruinim",
+    "granitor",
+    "pangolito"
+   ],
+   "reserva": [
+    "martelim",
+    "pedrunho",
+    "jabutito",
+    "tamanduri",
+    "pangolinho",
+    "caprito",
+    "rinorrocha"
+   ],
+   "deck": [
+    "muralha_basalto",
+    "muralha_basalto",
+    "muralha_basalto",
+    "muralha_basalto",
+    "muralha_basalto",
+    "furia_arcana",
+    "furia_arcana",
+    "escudo_runas",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "supremo_pedra"
+   ],
+   "sprite": "prof_dorn"
+  },
+  "liga_pedra_0": {
+   "nome": "Tina Cascalho",
+   "tema": "pedra",
+   "estilo": "agressor",
+   "time": [
+    "martelim",
+    "pedrunho",
+    "pangolito",
+    "gemilho"
+   ],
+   "reserva": [
+    "ruinim",
+    "caprito",
+    "rinorrocha",
+    "granitor",
+    "jabutito",
+    "pangolinho",
+    "tamanduri"
+   ],
+   "deck": [
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "muralha_basalto",
+    "muralha_basalto",
+    "muralha_basalto",
+    "reforco",
+    "reforco",
+    "maldicao",
+    "bencao",
+    "fusao"
+   ],
+   "sprite": "morador_pedra_2"
+  },
+  "liga_pedra_1": {
+   "nome": "Beto Granito",
+   "tema": "pedra",
+   "estilo": "muralha",
+   "time": [
+    "granitor",
+    "ruinim",
+    "gemilho",
+    "pangolito"
+   ],
+   "reserva": [
+    "martelim",
+    "tamanduri",
+    "pangolinho",
+    "jabutito",
+    "rinorrocha",
+    "caprito",
+    "pedrunho"
+   ],
+   "deck": [
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "escudo_runas",
+    "bencao",
+    "bencao",
+    "bencao",
+    "muralha_basalto",
+    "muralha_basalto",
+    "muralha_basalto",
+    "oleo_arcano",
+    "maldicao"
+   ],
+   "sprite": "morador_pedra_5"
+  },
+  "liga_pedra_2": {
+   "nome": "Opala Rocha",
+   "tema": "pedra",
+   "estilo": "ligeiro",
+   "time": [
+    "martelim",
+    "pedrunho",
+    "pangolito",
+    "caprito"
+   ],
+   "reserva": [
+    "gemilho",
+    "ruinim",
+    "rinorrocha",
+    "jabutito",
+    "pangolinho",
+    "tamanduri",
+    "granitor"
+   ],
+   "deck": [
+    "passo_do_vento",
+    "passo_do_vento",
+    "passo_do_vento",
+    "furia_arcana",
+    "furia_arcana",
+    "furia_arcana",
+    "muralha_basalto",
+    "muralha_basalto",
+    "reforco",
+    "reforco",
+    "bencao",
+    "maldicao"
+   ],
+   "sprite": "morador_pedra_6"
+  },
+  "liga_pedra_3": {
+   "nome": "Davi Basalto",
+   "tema": "pedra",
+   "estilo": "desgaste",
+   "time": [
+    "granitor",
+    "ruinim",
+    "gemilho",
+    "pangolito"
+   ],
+   "reserva": [
+    "martelim",
+    "tamanduri",
+    "jabutito",
+    "pangolinho",
+    "caprito",
+    "rinorrocha",
+    "pedrunho"
+   ],
+   "deck": [
+    "maldicao",
+    "maldicao",
+    "maldicao",
+    "maldicao",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "nevoa_toxica",
+    "raiz_sedenta",
+    "raiz_sedenta",
+    "muralha_basalto",
+    "escudo_runas",
+    "bencao"
+   ],
+   "sprite": "morador_pedra_1"
+  },
+  "liga_pedra_4": {
+   "nome": "Campeã Ônix",
+   "tema": "pedra",
+   "estilo": "clima",
+   "time": [
+    "ruinim",
+    "granitor",
+    "pangolito",
+    "martelim"
+   ],
+   "reserva": [
+    "pedrunho",
+    "jabutito",
+    "tamanduri",
+    "pangolinho",
+    "caprito",
+    "rinorrocha",
+    "gemilho"
+   ],
+   "deck": [
+    "muralha_basalto",
+    "muralha_basalto",
+    "muralha_basalto",
+    "muralha_basalto",
+    "muralha_basalto",
+    "furia_arcana",
+    "furia_arcana",
+    "escudo_runas",
+    "escudo_runas",
+    "maldicao",
+    "bencao",
+    "supremo_pedra"
+   ],
+   "sprite": "traje_aco_negro_menina"
+  }
+ }
+}

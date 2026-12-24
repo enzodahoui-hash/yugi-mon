@@ -272,6 +272,8 @@ static func titulos(j: Jogador) -> Array:
 	for t in j.liga:
 		if bool((j.liga[t] as Dictionary).get("vencida", false)):
 			r.append({"id": "liga:" + String(t), "texto": "%s da %s" % ["Campeã" if j.genero == "menina" else "Campeão", String(Interiores.liga(String(t)).get("nome", "Liga"))]})
+	for d in Circuito.titulos(j):
+		r.append({"id": "circuito:%d" % d, "texto": Circuito.texto_titulo(j, d)})
 	for t in Casa.titulos(j):
 		r.append({"id": "casa:" + String(t), "texto": String(t)})
 	if Companheiro.titulo(j) != "":

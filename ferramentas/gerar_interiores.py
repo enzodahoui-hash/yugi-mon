@@ -454,8 +454,8 @@ def main():
     dados = {"_comentario": "GERADO por ferramentas/gerar_interiores.py — edite o gerador, não este arquivo.",
              "escolas": {}, "ligas": {}, "lojas": {}, "receitas": [], "entradas": entradas,
              "recompensas": {"aula": {"xp_mago": 30, "xp_mago_repetir": 10},
-                             "prova": {"aco_negro": 150, "xp_mago": 120, "aco_negro_revanche": 40},
-                             "aluno": {"aco_negro": 20, "xp_misticos": 30}}}
+                             "prova": {"aco_negro": 5000, "xp_mago": 120, "aco_negro_revanche": 1000, "aco_demais": 100},
+                             "aluno": {"aco_negro": 1200, "por_dia": 6, "aco_demais": 100, "xp_misticos": 30}}}
     for tema in TEMAS:
         salas, ent, d = escola(tema)
         todas.extend(salas.values())

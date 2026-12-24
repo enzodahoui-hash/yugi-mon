@@ -79,13 +79,17 @@ static func aplicar_resultado(j: Jogador, b: BatalhaFinal, time_usado: Array, rn
 	var primeira := not vencida(j)
 	r.primeira = primeira
 	var rec: Dictionary = dados().recompensas if primeira else dados().revanche
-	j.inventario.aco_negro += int(rec.get("aco_negro", 0))
-	j.diario.aco_total += int(rec.get("aco_negro", 0))
+	var aco := int(rec.get("aco_negro", 0))
+	if not primeira and PremioDuelo.ozne_cheio(j):  # uma revanche por semana vale o prêmio grande
+		aco = int(rec.aco_semana)
+		j.diario["ozne_semana"] = Eventos.semana(Eventos.agora())
+	j.inventario.aco_negro += aco
+	j.diario.aco_total += aco
 	if rec.has("po_arcano"):
 		j.inventario.adicionar("po_arcano", int(rec.po_arcano))
 	for m in time_usado:
 		Colecao.dar_xp_mistico(j, m, int(rec.get("xp_misticos", 0)))
-	r.texto.append("+%d Aço Negro%s, +%d XP para o time" % [int(rec.get("aco_negro", 0)), (", +%d Pó Arcano" % int(rec.po_arcano)) if rec.has("po_arcano") else "", int(rec.get("xp_misticos", 0))])
+	r.texto.append("+%s de Aço Negro%s, +%d XP para o time" % [Rotina.milhar(aco), (", +%d Pó Arcano" % int(rec.po_arcano)) if rec.has("po_arcano") else "", int(rec.get("xp_misticos", 0))])
 	if Colecao.dar_xp_mago(j, int(rec.get("xp_mago", 0))) > 0:
 		r.texto.append("Você subiu para o nível de mago %d!" % j.nivel)
 	j.mundo["ozne_vencido"] = true

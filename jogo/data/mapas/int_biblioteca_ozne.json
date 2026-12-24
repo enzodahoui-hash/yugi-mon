@@ -81,11 +81,11 @@
   },
   "28,15": {
    "tipo": "ver_cartas",
-   "dica": "[E] Cartas e pergaminhos (mochila)"
+   "dica": "[E] Montar o deck de cartas"
   },
   "29,15": {
    "tipo": "ver_cartas",
-   "dica": "[E] Cartas e pergaminhos (mochila)"
+   "dica": "[E] Montar o deck de cartas"
   }
  },
  "moveis": [

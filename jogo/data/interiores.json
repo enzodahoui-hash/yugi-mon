@@ -2263,12 +2263,15 @@
    "xp_mago_repetir": 10
   },
   "prova": {
-   "aco_negro": 150,
+   "aco_negro": 5000,
    "xp_mago": 120,
-   "aco_negro_revanche": 40
+   "aco_negro_revanche": 1000,
+   "aco_demais": 100
   },
   "aluno": {
-   "aco_negro": 20,
+   "aco_negro": 1200,
+   "por_dia": 6,
+   "aco_demais": 100,
    "xp_misticos": 30
   }
  },
@@ -2347,10 +2350,12 @@
   "aco_por_troca": 60
  },
  "liga_recompensa": {
-  "aco_negro": 300,
+  "aco_negro": 15000,
+  "bau": "tesouro_cristal",
   "essencia": 3,
   "xp_mago": 200,
-  "revanche_aco": 150,
+  "revanche_aco": 8000,
+  "revanche_bau": "tesouro_runico",
   "revanche_essencia": 1,
   "revanche_niveis": 3
  }

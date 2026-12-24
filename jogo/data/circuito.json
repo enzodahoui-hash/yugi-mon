@@ -1,0 +1,32 @@
+{
+ "_sobre": "Circuito dos Magos (scripts/core/circuito.gd): séries de 5 duelos contra os magos do jogo, 7 divisões de 3 degraus e temporadas de 5 semanas. 'premios' é pelo número de vitórias na série; só as primeiras 'series_por_dia' pagam. 'derrota' e 'nivel_rel' são por divisão. 'semana_inicial' é a semana (Eventos.semana) da temporada 1.",
+ "nivel_min": 10,
+ "duelos": 5,
+ "series_por_dia": 4,
+ "semana_inicial": 2973,
+ "regras": ["crescente", "plena", "copa", "plena", "livre"],
+ "degraus": 3,
+ "pontos_degrau": 100,
+ "vitoria": 20,
+ "vitoria_por_seguida": 2,
+ "bonus_ultimo": 2,
+ "derrota": [0, 0, 10, 12, 15, 18, 20],
+ "recuo_temporada": 2,
+ "divisoes": [
+  {"id": "vela", "nome": "Vela", "cor": "#e0a86a", "nivel_rel": -2, "titulo": "Portador da Vela", "titulo_f": "Portadora da Vela"},
+  {"id": "lanterna", "nome": "Lanterna", "cor": "#ff9a4a", "nivel_rel": -1, "titulo": "Guia da Lanterna", "titulo_f": "Guia da Lanterna"},
+  {"id": "runa", "nome": "Runa", "cor": "#5fd0ff", "nivel_rel": 0, "titulo": "Mago das Runas", "titulo_f": "Maga das Runas"},
+  {"id": "grimorio", "nome": "Grimório", "cor": "#b58cff", "nivel_rel": 1, "titulo": "Dono do Grimório", "titulo_f": "Dona do Grimório"},
+  {"id": "cristal", "nome": "Cristal", "cor": "#8cf0e0", "nivel_rel": 2, "titulo": "Mago de Cristal", "titulo_f": "Maga de Cristal"},
+  {"id": "estrela", "nome": "Estrela", "cor": "#ffd84a", "nivel_rel": 3, "titulo": "Estrela do Circuito", "titulo_f": "Estrela do Circuito"},
+  {"id": "eclipse", "nome": "Eclipse", "cor": "#ff5a8a", "nivel_rel": 4, "titulo": "Senhor do Eclipse", "titulo_f": "Senhora do Eclipse"}
+ ],
+ "premios": [
+  [["aco", 400]],
+  [["aco", 800]],
+  [["aco", 2000]],
+  [["aco", 4000], ["tesouro_prata", 1]],
+  [["aco", 6000], ["tesouro_ouro", 1]],
+  [["aco", 8000], ["tesouro_runico", 1]]
+ ]
+}

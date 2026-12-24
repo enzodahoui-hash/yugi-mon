@@ -13,5 +13,5 @@
   "max_rodadas": 25,
   "deck": ["furia_arcana", "escudo_runas", "maldicao", "bencao", "fusao", "toque_glacial", "nevoa_toxica", "muralha_basalto", "supremo_vento", "passo_do_vento"],
   "recompensas": {"aco_negro": 500, "po_arcano": 3000, "xp_mago": 400, "xp_misticos": 300},
-  "revanche": {"aco_negro": 120, "xp_mago": 120, "xp_misticos": 150}
+  "revanche": {"aco_negro": 120, "aco_semana": 10000, "xp_mago": 120, "xp_misticos": 150}
 }

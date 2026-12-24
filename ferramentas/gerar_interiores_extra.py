@@ -174,7 +174,7 @@ def biblioteca_arcana():
     s.movel("obj_int_arcana_estante_rodas", 8, 15, acao=livros)
     s.movel("obj_int_arcana_mesa_leitura", 9, 18, acao=livros)
     s.movel("obj_int_arcana_globo", 24, 15, acao={"tipo": "globo", "dica": "[E] Globo dos elementos"}, luz="#ffd890")
-    s.movel("obj_int_arcana_vitrine_pergaminho", 28, 15, acao={"tipo": "ver_cartas", "dica": "[E] Cartas e pergaminhos (mochila)"})
+    s.movel("obj_int_arcana_vitrine_pergaminho", 28, 15, acao={"tipo": "ver_cartas", "dica": "[E] Montar o deck de cartas"})
     s.movel("obj_int_arcana_poltrona", 13, 18)
     s.movel("obj_int_arcana_poltrona", 25, 18)
     s.movel("obj_int_arcana_lampada_cristal", 15, 18, luz="#a0d8ff")
@@ -539,4 +539,4 @@ def montar(todas, entradas, dados):
                       "soldados": G.especies_do("pantano") + G.especies_do("vento") + G.especies_do("pedra"),
                       "recompensa": {"aco_negro": 400, "essencia": 2, "xp_mago": 250}}
     dados["ferreiro"] = {"fragmentos_por_troca": 5, "aco_por_troca": 60}
-    dados["liga_recompensa"] = {"aco_negro": 300, "essencia": 3, "xp_mago": 200, "revanche_aco": 150, "revanche_essencia": 1, "revanche_niveis": 3}
+    dados["liga_recompensa"] = {"aco_negro": 15000, "bau": "tesouro_cristal", "essencia": 3, "xp_mago": 200, "revanche_aco": 8000, "revanche_bau": "tesouro_runico", "revanche_essencia": 1, "revanche_niveis": 3}

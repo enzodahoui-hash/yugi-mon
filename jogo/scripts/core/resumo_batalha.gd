@@ -16,7 +16,7 @@ func _init(b: Batalha) -> void:
 
 func de(m: Mistico) -> Dictionary:
 	if not por.has(m):
-		por[m] = {"causado": 0, "recebido": 0, "criticos": 0, "derrubou": 0, "golpes": 0}
+		por[m] = {"causado": 0, "recebido": 0, "criticos": 0, "derrubou": 0, "golpes": 0, "fracos": 0, "por_el": {}}
 	return por[m]
 
 
@@ -26,6 +26,8 @@ func _acertou(_ini: bool, valor: int, mult: float, hp: int, _mx: int) -> void:
 		return
 	de(alvo).recebido += valor
 	var g := _b.ultimo_golpe
+	var el := String(g.get("elemento", "neutro"))
+	de(alvo).por_el[el] = int(de(alvo).por_el.get(el, 0)) + valor
 	if g.get("tique", false):  # veneno, queimadura, recuo: ninguém leva o crédito
 		return
 	var a := _b.ultimo_atac
@@ -35,6 +37,8 @@ func _acertou(_ini: bool, valor: int, mult: float, hp: int, _mx: int) -> void:
 	d.causado += valor
 	if int(g.get("_i", 0)) == 0:
 		d.golpes += 1
+		if mult < 0.99:
+			d.fracos += 1
 	if g.get("_critico", false):
 		d.criticos += 1
 	if hp <= 0 and not _caidos.has(alvo):
