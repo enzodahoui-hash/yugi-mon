@@ -13,7 +13,7 @@ FEITO = [
     ("Duelo que vale a pena", "Aluno 1.200 de Aço na 1ª vitória do dia, prova 5.000, Liga 15.000. São 63 magos com time, estilo e placar próprios."),
     ("Por que perdi", "Até duas frases dizem o que pesou, com os botões Revanche e Trocar o time."),
     ("Meta da semana", "Nove metas em 3 trilhas e 1 de 3 prêmios no domingo. Sete selos chamam uma criatura rara."),
-    ("Defeitos corrigidos", "Fala presa ao entrar em casa, porta da Arena que não abria o duelo, letreiros um por cima do outro, itens com texto errado, Fundir tudo sem perguntar, cartas ilegíveis no Deck e bônus de espírito que passava para a luta seguinte."),
+    ("Defeitos corrigidos", "Fala presa ao entrar em casa, porta da Arena que não abria o duelo, letreiros um por cima do outro, itens com texto errado, Fundir tudo sem perguntar, cartas ilegíveis no Deck, prêmio da raid que sumia no canto, \"Ir até lá\" da Guilda que parava na porta, liga que reduzia o time sem avisar e bônus de espírito que passava para a luta seguinte."),
 ]
 
 CAP = [
@@ -26,9 +26,17 @@ CAP = [
   ("D6", "Formação que faça diferença", "Tanque na frente vence 54% e atacante na frente 53%: dá no mesmo.", "Quem fica atrás recebe 25% menos dano (hoje 10%). Corpo a corpo na frente bate 20% mais (hoje 10%).", "Arrumar o time vira decisão.", "sim"),
   ("D7", "Enxergar o rival", "Não dá para ver a mana nem as cartas dele, e você só tem 1 carta na mão.", "Mostrar a mana e as cartas que faltam ao rival, um aviso em quem prepara golpe forte e 3 cartas na mão (joga 1 por rodada).", "Dá para prever e responder, que é a graça de lutar contra outra pessoa.", "sim"),
   ("D8", "Criatura criada para a liga pequena", "Uma lendária nível 50 encolhe e entra na liga de 1.000. Não há motivo para criar uma pequena.", "Quem cabe sem encolher ganha 8% de vida e o selo \"No ponto\". No máximo 1 lendária por time.", "Dá uso às centenas de criaturas guardadas.", "depois"),
-  ("D9", "Mostrar PM em vez de nível nas ligas", "Aparece \"Nv 13 x Nv 30\" e parece injusto, mesmo com o PM igual.", "Na liga com limite, o número em cima da criatura é o PM.", "Mudança pequena que evita a sensação de roubo.", "sim"),
-  ("D10", "Derrota difícil não apaga a sequência", "Perder um duelo de liga zera a sequência de até +50%.", "Derrota em liga, raid de 4 estrelas ou mais e Circuito não mexe na sequência. Na luta comum cai um degrau.", "Você arrisca mais.", "sim"),
-  ("D11", "Darian luta com você na rua", "Ele provoca na frente da Arena, mas não aceita duelo. A Treinadora Vela nem aparece ali.", "Vela de pé ao lado da porta e um duelo por dia com o Darian, com o time e o placar dele.", "O rival da história vira rival de verdade.", "sim"),
+  ("D9", "Derrota difícil não apaga a sequência", "Perder um duelo de liga zera a sequência de até +50%.", "Derrota em liga, raid de 4 estrelas ou mais e Circuito não mexe na sequência. Na luta comum cai um degrau.", "Você arrisca mais.", "sim"),
+  ("D10", "Darian luta com você na rua", "Ele provoca na frente da Arena, mas não aceita duelo. A Treinadora Vela nem aparece ali.", "Vela de pé ao lado da porta e um duelo por dia com o Darian, com o time e o placar dele.", "O rival da história vira rival de verdade.", "sim"),
+  ("D11", "Ver uma criatura do próximo rival", "As três criaturas do rival só aparecem quando já não dá para trocar o time.", "Na tela do Circuito, uma das três aparece e as outras ficam em silhueta, ao lado de Trocar o time.", "Uma decisão antes de cada duelo.", "sim"),
+ ]),
+ ("raids", "Raids, lutas e captura", "A luta da torre foi o que o jogador de teste mais gostou. Estes pontos aproximam o resto dela.", [
+  ("R1", "Desviar na raid valer a pena", "Na de 4 estrelas, quem erra todos os desvios vence 35% e quem acerta todos vence 45%.", "Cada desvio perfeito tira 25% do escudo do chefe e dá 1 de mana. O golpe crítico certo vem com 2 perfeitos seguidos, não 3.", "Quem desvia bem passa para perto de 65%.", "sim"),
+  ("R2", "Raid de 3 a 5 minutos", "Leva de 5 a 10 minutos na velocidade normal, quase toda assistindo.", "Começa em x2 e volta a x1 na hora do desvio. Limite de 20 rodadas (hoje 30) e chefe com 15% menos vida nas de 3 a 5 estrelas.", "Metade do tempo, com o mesmo prêmio.", "sim"),
+  ("R3", "Raid e torre pagando Aço de verdade", "Uma raid de 4 estrelas dá 240 de Aço e uma torre não dá nada. Dormir 12 horas na mina dá de 102 mil a 163 mil.", "Raid paga 800 por estrela. Torre paga 500 por vitória e 2.000 ao ser tomada, até 5 por dia.", "Jogar passa a render, sem tirar nada da Vigília. São até 12.500 por dia nas torres e 3.200 numa raid de 4 estrelas.", "sim"),
+  ("R4", "Prêmio da captura numa faixa só", "Uma captura no nível 60 solta 14 linhas de texto no canto e 2 letreiros no meio.", "O painel do fim da luta mostra os prêmios em ícone e número. No mapa, no máximo 3 avisos por vez.", "Dá para ver o que você ganhou.", "sim"),
+  ("R5", "Luta comum mais curta no fim do jogo", "No nível 45 são 7 turnos em média, e 14% das lutas passam de 10. A vitória é sempre certa.", "Acima do nível 30, selvagem comum ou incomum tem 25% menos vida e 10% mais ataque.", "Cerca de 5 turnos, com um pouco mais de risco.", "sim"),
+  ("R6", "Confirmar a Carta de Aprisionamento", "O item de captura garantida é gasto no primeiro toque. A fruta desmarca a cada arremesso.", "A Carta pede um segundo toque. A fruta fica marcada, com o aviso de quantas restam.", "Ninguém perde a carta mais rara sem querer.", "sim"),
  ]),
  ("comeco", "Os primeiros minutos", "Quem não passa daqui não vê o resto do jogo.", [
   ("C1", "Abertura mais curta", "São 12 falas seguidas, com a interface inteira já ligada.", "Oito falas. Rotina, Festa, Criaturas e Mago aparecem depois da 1ª captura. Já está pronto e desligado, esperando você.", "Chega mais rápido à primeira luta, com 4 botões na barra em vez de 7.", "sim"),
@@ -36,7 +44,7 @@ CAP = [
   ("C3", "Primeira luta sem susto", "A 1ª criatura pode ter vantagem de tipo e deixar a sua com 1 de vida.", "Sortear uma sem vantagem contra a sua, com até 85% do seu PM.", "A primeira luta ensina, não assusta.", "sim"),
   ("C4", "Primeiro duelo jogado por você", "O duelo do Soldado se joga sozinho e acaba na 1ª rodada.", "Só nele o Auto começa desligado, com 3 dicas curtas, e o Soldado traz 2 criaturas.", "A pessoa aprende o duelo onde a história já pede.", "sim"),
   ("C5", "Missão da mina com 6 batidas", "A segunda missão pede 20 batidas: 2 min 20 s olhando uma barra.", "Seis batidas (41 s) e a última sempre solta um item.", "Ensina a mina sem cansar.", "sim"),
-  ("C6", "Um sistema novo por vez", "No nível 5, no 10 e no 30 abrem vários sistemas juntos.", "Cada um abre num nível, com uma frase, uma tarefa de menos de 1 minuto e um prêmio. A Árvore passa do 5 para o 7 e a Vigília abre no 10. Save que já passou não perde nada.", "É a resposta para \"imagina quem nunca teve contato\".", "sim"),
+  ("C6", "Um sistema novo por vez", "No nível 5, no 10 e no 30 abrem vários sistemas juntos.", "Cada um abre num nível, com uma frase, uma tarefa de menos de 1 minuto e um prêmio. A Árvore passa do 5 para o 7. Save que já passou não perde nada.", "É a resposta para \"imagina quem nunca teve contato\".", "sim"),
  ]),
  ("clareza", "Telas, itens e moedas", "Nota média das telas para quem nunca jogou: 6,3 de 10, antes da Mochila e do Deck novos.", [
   ("T1", "Mercado que explica", "A loja lista nome e preço, sem dizer para que serve, e vende de 1 em 1.", "Uma linha dizendo o que o item faz, botões 1, 10 e máximo, e preço em vermelho quando não dá.", "Comprar 20 selos deixa de ser 20 cliques.", "sim"),
@@ -48,6 +56,8 @@ CAP = [
   ("T7", "Só Aço, Selos e Time no topo do mapa", "O painel mostra cinco números.", "Essência e Mística aparecem só nas telas que as gastam.", "Mapa mais limpo.", "depois"),
   ("T8", "Tocar numa moeda abre a explicação dela", "Aparece \"Falta Pó Espiritual\" e a tela não diz onde conseguir.", "Tocar em qualquer preço ou moeda abre a ficha dela na Mochila.", "Toda tela que cobra algo explica o que cobra.", "sim"),
   ("T9", "Estante do dia na Biblioteca de Ozne", "Metade dos pergaminhos de golpe (87 de 172) não sai em lugar nenhum. Metal e Elétrico não têm nenhum à venda.", "Três desses pergaminhos por dia, a 800 de Aço ou 4 Essências, depois de medir se algum é forte demais.", "Oitenta e sete golpes entram no jogo sem arte nova.", "sim"),
+  ("T10", "Potencial no lugar de IV", "\"IV 38%\" aparece na Evolução, nos Ovos, na Creche e na captura, e nada explica a sigla.", "Escrever \"Potencial 38%\" em todas as telas, com uma linha na primeira vez: cada criatura nasce com um potencial de 0 a 100%, e ele não muda.", "Quem nunca jogou o gênero entende.", "sim"),
+  ("T11", "Neve que não esconde a grama alta", "Na festa, a neve cobre parte da grama alta de Brasária. O jogador andou 20 segundos sem achar criatura.", "Sem neve na grama alta, e Brasária com neve em só 30% do chão.", "Dá para ver onde as criaturas aparecem.", "sim"),
  ]),
  ("prender", "Motivos para voltar", "Ideias que funcionam sem servidor.", [
   ("V1", "Hora da Espécie", "Depois do inverno não há evento pronto: os oito do ano esperam arte.", "Quarta das 18h às 21h e no 2º sábado do mês, uma espécie já aprovada domina os encontros, com mais cintilantes e fragmentos em dobro. Um convite por semana liga 1 hora quando você quiser.", "Evento toda semana sem precisar de arte nova.", "sim"),
@@ -59,9 +69,20 @@ CAP = [
   ("V7", "Copas temáticas e Torneio mensal", "O Torneio só volta a cada 6 fins de semana.", "Torneio de 8 magos no 1º sábado do mês e uma copa por temporada (só 1ª forma, só incomuns).", "Time novo todo mês.", "depois"),
   ("V8", "Veio disputado", "A mina é solitária.", "Duas vezes por dia um mago chega ao seu veio rico: dividir, duelar ou sair.", "Ensaia a disputa entre jogadores antes do online.", "depois"),
  ]),
+ ("ideias", "Ideias para trazer mais gente", "Do jogador de teste. Todas funcionam sem servidor.", [
+  ("I1", "Código de Desafio", "Ninguém tem motivo para falar do jogo com um amigo.", "Um botão copia um texto curto com o seu time. O amigo cola na Arena, luta contra ele e manda de volta o resultado.", "É a ideia que cresce sozinha, e ensaia o PvP antes do servidor.", "sim"),
+  ("I2", "Cartão do Mago", "O jogo é bonito e nada dele sai da tela.", "O Modo Foto ganha uma moldura com você, seu time, sua divisão e o código do desafio.", "A imagem que vai para o grupo de mensagens.", "sim"),
+  ("I3", "Time da Semana", "Quem chega depois só apanha.", "Toda semana o jogo empresta o mesmo time para todos: 5 duelos, e conta o número de rodadas.", "O novato disputa de igual para igual com o veterano.", "sim"),
+  ("I4", "Enigma de Duelo", "As regras boas ficam escondidas porque o Auto resolve.", "Uma luta montada por dia: \"vença em 2 rodadas\", sem sorte e com quantas tentativas quiser.", "Dois minutos por dia que ensinam a jogar.", "depois"),
+  ("I5", "Duelo Relâmpago", "O melhor combate do jogo só existe contra guardiãs.", "Três contra três, um por vez, 90 segundos, contra um mago que também desvia.", "Ação que se entende só de olhar.", "sim"),
+  ("I6", "Sua torre, seu rival", "Perder a torre para \"uma Ordem\" não dói.", "Quem toma tem nome e recado. Retomar em 24 horas dá 50% mais Lumes.", "Motivo para voltar hoje.", "sim"),
+  ("I7", "Grande Caçada da Guilda", "A caçada é a missão com mais clima do jogo e acaba em 3 minutos.", "Um Procurado por semana, em 3 reinos, que foge uma vez. O cartaz dele vai para a parede da sua casa.", "História curta, com começo e fim.", "depois"),
+ ]),
  ("cuidado", "Mexe no que você já decidiu", "O estrategista propôs. Aqui a escolha é mais sua do que minha.", [
-  ("X1", "Vigília rendendo menos depois de 4 horas", "Uma noite de 8 h rende cerca de 160 mil de Aço, o mesmo por hora que jogar na mina.", "Da 5ª à 8ª hora rende 60% e daí em diante 30%. Em troca, jogar ativo rende 50% mais por até 1 hora por dia.", "A noite cai para cerca de 128 mil. Eu não faria: você disse que a Vigília é o diferencial do jogo. Ficaria só com o bônus de jogar ativo.", "nao"),
+  ("X1", "Vigília na mina rendendo menos depois de 4 horas", "Doze horas dão 102 mil de Aço no nível 15 e 163 mil no 60.", "Cheia nas 4 primeiras horas e 40% depois.", "A noite do nível 15 cai para cerca de 61 mil. Eu não faria: você disse que a Vigília é o diferencial e que não quer diminuir o ganho. Prefiro o R3, que faz jogar render mais.", "nao"),
   ("X2", "Vigília igual para todos no passe", "O plano deixa a Vigília inteira só para quem paga.", "Todos têm a mesma Vigília. O passe dá visual, relatório mais bonito e times salvos.", "O passe deixa de vender força, que é a maior reclamação nesse tipo de jogo. Pode render menos por pessoa.", "sim"),
+  ("X3", "Vigília na grama só a partir do nível 10", "Um novato com selos sobe do nível 4 ao 13 em 1 hora e pula as lições. Com os 24 selos do começo, chega ao 7.", "Abre no nível 10 e soltar repetidas com pouco potencial fica automático, se você ligar.", "O começo não é pulado e o estábulo não enche com mil criaturas numa noite.", "sim"),
+  ("X4", "Vassoura Cometa mais barata", "Custa 9.000 Lumes: 150 dias no teto diário.", "Baixar para 4.800 Lumes, 80 dias.", "Eu não faria: você pediu que ela fosse muito cara e difícil.", "nao"),
  ]),
  ("online", "Online, só quando você disser", "Nada disto entra no jogo antes do seu \"vamos com o online\".", [
   ("O1", "Preparar as regras do duelo", "O código pensa em \"jogador\" e \"inimigo\".", "Virar lado A e lado B, guardar as jogadas de cada luta e provar que 500 lutas repetidas dão o mesmo fim no PC e no navegador.", "Não muda nada na tela, não usa servidor e deixa o PvP pronto para ligar.", "sim"),
@@ -74,6 +95,7 @@ CAP = [
 
 ARTE = [
     ("Treinadora Vela", "ilustração. Hoje ela é um boneco do mapa ampliado, e é a primeira rival de liga."),
+    ("Ana Brisa, Davi Basalto e Campeã Mangue", "ilustração. Nos duelos eles alternam com magos ilustrados, e o contraste aparece."),
     ("Maga adolescente e maga mestra", "duas folhas do mapa. Enquanto não chegam, o jogo usa a roupa da fase anterior."),
     ("Capriforte, Glacivulpe, Saguitrão, Trovascão e Voltaguaçu", "as cinco formas finais. Os prompts já estão com você."),
 ]
