@@ -8,6 +8,7 @@ Cada faixa é uma ficha em FAIXAS: tom, escala, andamento, acordes, um motivo (2
 contados a partir da nota do acorde) e os instrumentos. O programa desenvolve o motivo em
 A A' B A'' (o motivo sempre cai em notas do acorde nos tempos fortes), sintetiza os instrumentos e
 fecha o loop sem emenda: o que sobra no fim (cauda das notas e eco) é somado no começo.
+As músicas de PECAS (menu e Reino de Ozne de dia) são escritas nota por nota, seção por seção: têm o tema do jogo.
 
 Saída: jogo/audio/musica/<nome>.ogg (32 kHz, estéreo). Precisa de numpy e do ffmpeg.
 Trocar uma faixa: ponha outro .ogg com o mesmo nome no lugar.
@@ -166,13 +167,32 @@ def clarone(f, dur, rng):
     return _soma(f, t, [(1, 1.0, 0), (3, 0.5, 0), (5, 0.28, 0), (7, 0.14, 0), (9, 0.07, 0)], vib=0.003 * 5 * TAU) * _ar(t, dur, 0.04, 0.1) * 0.7
 
 
+def arco(f, dur, rng):
+    """Cordas em ataque curto (spiccato): o motor das músicas de aventura."""
+    t = _t(min(dur, 0.16) + 0.20)
+    x = np.zeros_like(t)
+    for det in (-0.004, 0.0, 0.0035):
+        x += _soma(f * (1 + det), t, [(k, 1.0 / k ** 1.1, 1.5 + 0.8 * k) for k in range(1, 12)], fase=rng.uniform(0, 6))
+    r = _grave(rng.standard_normal(len(t)), 3500) * np.exp(-t * 60) * 0.5
+    return (x + r) * np.clip(t / 0.006, 0, 1) * np.exp(-t * 9)
+
+
+def trompa(f, dur, rng):
+    """Metal macio e redondo: canta o tema por baixo e faz a contravoz."""
+    t = _t(dur + 0.2)
+    x = np.zeros_like(t)
+    for det in (-0.0022, 0.0024):
+        x += _soma(f * (1 + det), t, [(1, 1.0, 0), (2, 0.62, 0), (3, 0.36, 0), (4, 0.18, 0), (5, 0.09, 0), (6, 0.04, 0)], vib=0.0025 * 5 * TAU, fase=rng.uniform(0, 6))
+    return x * _ar(t, dur, 0.06, 0.18) * (0.75 + 0.25 * np.clip(t / 0.25, 0, 1))
+
+
 def baixo(f, dur, rng):
     t = _t(dur + 0.12)
     return np.tanh(1.4 * _soma(f, t, [(1, 1.0, 0.8), (2, 0.45, 1.8), (3, 0.2, 3.0), (4, 0.08, 5)])) * _ar(t, dur, 0.006, 0.1)
 
 
 INSTRUMENTOS = {k: v for k, v in globals().items() if k in (
-    "harpa", "alaude", "cravo", "piano", "marimba", "caixinha", "sino", "flauta", "cordas", "almofada", "coro", "metais", "orgao", "clarone", "baixo")}
+    "harpa", "alaude", "cravo", "piano", "marimba", "caixinha", "sino", "flauta", "cordas", "almofada", "coro", "metais", "orgao", "clarone", "baixo", "arco", "trompa")}
 
 
 # ------------------------------------------------------------------ percussão
@@ -237,7 +257,14 @@ def prato(rng):
     return (r - _grave(r, 3800)) * np.exp(-t * 2.6) * 0.45
 
 
-PERCUSSAO = {"b": bumbo, "t": taiko, "c": caixa, "h": chimbal, "s": chocalho, "p": palma, "m": madeira, "g": pingo, "x": prato}
+def subida(rng):
+    """Prato ao contrário: cresce e corta em cima do tempo forte (dura 2 s)."""
+    t = _t(2.0)
+    r = rng.standard_normal(len(t))
+    return (r - _grave(r, 3000)) * (t / 2.0) ** 3.2 * 0.5
+
+
+PERCUSSAO = {"u": subida, "b": bumbo, "t": taiko, "c": caixa, "h": chimbal, "s": chocalho, "p": palma, "m": madeira, "g": pingo, "x": prato}
 
 # ------------------------------------------------------------------ fichas das faixas
 # acordes: grau da escala (0 = tônica) por compasso. motivo: [(duração em tempos, passo da escala a partir
@@ -245,12 +272,6 @@ PERCUSSAO = {"b": bumbo, "t": taiko, "c": caixa, "h": chimbal, "s": chocalho, "p
 # semicolcheia (x forte, o médio, . nada) num compasso.
 
 FAIXAS = {
-    "menu": dict(tom=57, escala="menor", bpm=78, tempos=4, a=[0, 5, 2, 6, 3, 5, 6, 0], b=[5, 6, 0, 2, 3, 0, 6, 6],
-        motivo=[(1.5, 4), (0.5, 2), (1, 3), (1, 4), (2, 7), (1, 6), (1, 4)], solo="flauta", solo_b="caixinha", arpejo="harpa", arp=[0, 2, 4, 7, 4, 2, 4, 2],
-        fundo="almofada", baixo="longo", bateria={}, eco=2.6),
-    "reino_ozne_dia": dict(tom=67, escala="maior", bpm=104, tempos=4, a=[0, 3, 0, 4, 5, 3, 4, 0], b=[3, 0, 3, 4, 2, 5, 1, 4],
-        motivo=[(0.5, 0), (0.5, 2), (1, 4), (0.5, 5), (0.5, 4), (1, 2), (1.5, 3), (0.5, 2), (1, 1), (1, None)], solo="flauta", solo_b="harpa", arpejo="marimba",
-        arp=[0, 4, 2, 4, 0, 4, 2, 4], fundo="cordas", baixo="passeio", bateria={"s": "o.x.o.x.o.x.o.x.", "m": "x.....o...x....."}, eco=1.4),
     "reino_ozne_noite": dict(tom=64, escala="lidio", bpm=74, tempos=4, a=[0, 1, 0, 4, 5, 1, 4, 0], b=[2, 5, 1, 4, 2, 5, 4, 4],
         motivo=[(2, 4), (1, 5), (1, 2), (3, 1), (1, None)], solo="caixinha", solo_b="flauta", arpejo="harpa", arp=[0, 4, 7, 9, 7, 4, 2, 4],
         fundo="almofada", baixo="longo", bateria={}, eco=2.8),
@@ -522,6 +543,171 @@ class Faixa:
         return np.tanh(saida * 1.15) / 1.15
 
 
+# ------------------------------------------------------------------ peças escritas nota por nota
+
+class Peca(Faixa):
+    """Música com melodia, acordes e arranjo escritos à mão, seção por seção (não usa motivo).
+
+    secoes: [(acordes, melodia, arranjo)]. acordes: "D Bm G/2 A/2" (um por compasso; /2 = meio compasso).
+    melodia: "A4:1 D5:1.5 -:1" (nota:tempos; - é pausa). arranjo: dict com solo [(instrumento, volume, oitavas)],
+    contra (contravoz), motor, cama, baixo, bat, tom (transposição) e entrada (prato que cresce antes)."""
+
+    def __init__(self, nome, f):
+        self.sec = [(self.ler_acordes(a), self.ler_melodia(m), r) for a, m, r in f["secoes"]]
+        self.nome, self.f = nome, f
+        self.rng = np.random.default_rng(zlib.crc32(nome.encode()))
+        self.tempo = 60.0 / f["bpm"]
+        self.compasso = self.tempo * 4
+        self.compassos = sum(int(sum(d for _, _, d in a) / 4) for a, _, _ in self.sec)
+        for a, m, _ in self.sec:
+            assert not m or abs(sum(d for _, d in m) - sum(d for _, _, d in a)) < 1e-6, (nome, sum(d for _, d in m), sum(d for _, _, d in a))
+        self.n = int(round(self.compassos * self.compasso * SR))
+        self.seco, self.molhado, self.cache = np.zeros((2, self.n)), np.zeros((2, self.n)), {}
+
+    @staticmethod
+    def ler_acordes(s):
+        saida = []
+        for x in s.split():
+            x, _, meio = x.partition("/")
+            r = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}[x[0]]
+            x = x[1:]
+            if x[:1] in ("#", "b"):
+                r += 1 if x[0] == "#" else -1
+                x = x[1:]
+            saida.append((r % 12, {"": (0, 4, 7), "m": (0, 3, 7), "sus": (0, 5, 7), "7": (0, 4, 10), "9": (0, 4, 14), "m7": (0, 3, 10)}[x], 4 / int(meio or 1)))
+        return saida
+
+    @staticmethod
+    def ler_melodia(s):
+        saida = []
+        for x in s.split():
+            n, d = x.split(":")
+            m = None
+            if n != "-":
+                m = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}[n[0]] + (1 if "#" in n else -1 if "b" in n[1:] else 0) + 12 * (int(n[-1]) + 1)
+            saida.append((m, float(d)))
+        return saida
+
+    @staticmethod
+    def perto(cls, alvo):
+        """A nota da classe `cls` mais perto do registro `alvo`."""
+        return alvo + ((cls - alvo + 6) % 12) - 6
+
+    def compor(self):
+        c0 = 0.0
+        for acordes, melodia, r in self.sec:
+            dur = sum(d for _, _, d in acordes)
+            self.secao(c0, acordes, melodia, r)
+            if r.get("entrada"):
+                self.por(PERCUSSAO["u"](self.rng), (c0 * self.tempo - 2.0) % (self.n / SR), 0.30 * r["entrada"], 0, 0.3)
+                self.por(prato(self.rng), c0 * self.tempo, 0.34 * r["entrada"], 0, 0.5)
+            c0 += dur
+
+    def secao(self, c0, acordes, melodia, r):
+        b, tom = self.tempo, r.get("tom", 0)
+        t = c0
+        for m, d in melodia:
+            if m is not None:
+                pos = (t - c0) % 4
+                forte = 1.0 if pos in (0, 2) else 0.88
+                for inst, vol, oit in r["solo"]:
+                    self.tocar(inst, m + tom + 12 * oit, t * b, d * b * 0.95, vol * forte, 0.08 if oit == 0 else -0.2, 0.40)
+            t += d
+        t = c0
+        for raiz, forma, d in acordes:
+            raiz = (raiz + tom) % 12
+            notas = [(raiz + g) % 12 for g in forma]
+            for inst, vol, alvo in r.get("cama", []):
+                for k, n in enumerate(notas):
+                    self.tocar(inst, self.perto(n, alvo + (k - 1) * 4), t * b, d * b * 0.98, vol, (-0.5, 0.0, 0.5)[k], 0.5)
+            if r.get("contra"):  # contravoz: desce por notas do acorde, uma a cada 2 tempos
+                inst, vol, alvo = r["contra"]
+                for k in range(int(d // 2)):
+                    self.tocar(inst, self.perto(notas[(2, 1)[k % 2]], alvo - 2 * k), (t + 2 * k) * b, 1.9 * b, vol, -0.35, 0.45)
+            if r.get("motor"):
+                inst, vol, alvo, des = r["motor"]
+                esc = [self.perto(notas[0], alvo), self.perto(notas[1], alvo + 4), self.perto(notas[2], alvo + 7), self.perto(notas[0], alvo) + 12]
+                passo = 4.0 / len(des)
+                for k in range(int(d / passo)):
+                    c = des[(k + int(((t - c0) % 4) / passo)) % len(des)]
+                    if c != ".":
+                        self.tocar(inst, esc[int(c)], (t + k * passo) * b, passo * b * 0.95, vol * (1.0 if k % 4 == 0 else 0.72), 0.32 if k % 2 else -0.28, 0.25)
+            g = self.perto(raiz, 40)
+            q = self.perto(notas[2], g + 5)
+            for p, n, l in {"longo": [(0, g, 3.8)], "marcha": [(0, g, .9), (1.5, g, .4), (2, q, .9), (3, g, .45), (3.5, q, .4)],
+                            "passeio": [(0, g, .9), (1, q, .8), (2, g, .9), (3, q, .8)],
+                            "correndo": [(k * .5, g if k % 4 != 3 else q, .42) for k in range(8)]}.get(r.get("baixo"), []):
+                if p < d:
+                    self.tocar("baixo", n, (t + p) * b, min(l, d - p) * b, 0.40 if p == 0 else 0.29, 0, 0.1)
+            t += d
+        n_c = int(round((t - c0) / 4))
+        for i in range(n_c):
+            for inst, linha in r.get("bat", {}).items():
+                for k, c in enumerate(linha):
+                    if c == ".":
+                        continue
+                    vol = {"b": 0.66, "t": 0.70, "c": 0.42, "h": 0.15, "s": 0.17, "p": 0.26, "m": 0.18, "g": 0.18, "x": 0.22}[inst] * (1.0 if c == "x" else 0.5)
+                    ch = (inst, int(self.rng.integers(0, 4)))
+                    if ch not in self.cache:
+                        self.cache[ch] = PERCUSSAO[inst](self.rng)
+                    self.por(self.cache[ch], (c0 + i * 4 + k * 4 / len(linha)) * b + float(self.rng.uniform(0, 0.005)), vol * float(self.rng.uniform(0.85, 1.0)),
+                             {"h": 0.25, "s": -0.3, "m": 0.35, "p": -0.2, "g": 0.5}.get(inst, 0.0), 0.5 if inst in "tgx" else 0.14)
+            vir = r.get("virada")
+            if vir and (i == n_c - 1 or i % 4 == 3 and vir != "fim"):
+                n_v = 8 if i == n_c - 1 else 4
+                for k in range(n_v):
+                    self.por(PERCUSSAO["t" if k % 2 == 0 else "c"](self.rng), (c0 + i * 4 + 4 - (n_v - k) * 0.25) * b, 0.22 + 0.32 * k / n_v, 0.3 - 0.6 * k / n_v, 0.3)
+
+
+# O tema do jogo (24/12, pedido do dono: a música inicial era entediante). A mesma melodia abre o menu, em versão de
+# aventura, e volta leve e dançante no Reino de Ozne: quem ouve os dois reconhece o jogo.
+TEMA_1 = "A4:1 D5:1.5 E5:.5 F#5:1 E5:.5 D5:.5 B4:2 D5:1 B4:1 D5:1 G5:1.5 F#5:.5 E5:3 A4:1 "
+TEMA_A = TEMA_1 + "D5:1.5 E5:.5 F#5:1 A5:1 A5:1.5 G5:.5 F#5:1 C#5:1 D5:1 E5:.5 F#5:.5 G5:1 B5:1 A5:3 -:1"
+TEMA_F = TEMA_1 + "D5:1.5 E5:.5 F#5:1 A5:1 B5:1.5 A5:.5 F#5:2 G5:1 F#5:.5 E5:.5 C#5:1 E5:1 D5:3 -:1"
+AC_A = "D Bm G A D F#m G A"
+AC_F = "D Bm G A D Bm G/2 A/2 D"
+TEMA_B = "D5:1 F5:1 Bb5:1.5 A5:.5 G5:2 E5:1 C5:1 F#5:1 A5:2 F#5:1 D5:3 A4:1 D5:1 F5:1 Bb5:1 C6:1 C6:1.5 Bb5:.5 G5:1 E5:1 Bb5:1 A5:1 G5:1 D5:1 E5:1 A5:3"
+AC_B = "Bb C D D Bb C Gm A"
+TEMA_C = "F#5:2 B5:2 A5:3 C#5:1 D5:2 G5:2 F#5:4 G5:2 B5:1 E5:1 D5:2 F#5:2 B4:1 D5:1 G5:1 B5:1 C#6:4"
+AC_C = "Bm F#m G D Em Bm G A"
+DANCA = ("F#5:.5 A5:.5 F#5:.5 D5:.5 E5:1 F#5:1 G5:.5 B5:.5 G5:.5 E5:.5 F#5:1 D5:1 E5:.5 F#5:.5 G5:.5 E5:.5 C#5:1 A4:1 D5:1 F#5:.5 E5:.5 D5:2 "
+         "F#5:.5 A5:.5 F#5:.5 D5:.5 E5:1 F#5:1 G5:.5 B5:.5 A5:.5 G5:.5 F#5:1 B5:1 A5:.5 G5:.5 F#5:.5 E5:.5 C#5:1 E5:1 D5:2.5 -:1.5")
+AC_D = "D G A D D G A D"
+ONDA = "0123212301232123"
+
+PECAS = {
+    "menu": dict(bpm=126, eco=2.0, secoes=[
+        ("D Dsus D Dsus", "-:2 A5:1 D6:1 -:2 E6:1 D6:1 -:2 A5:1 D6:1 F#6:2 E6:2", dict(solo=[("sino", .22, 0)], motor=("harpa", .30, 62, "01232123"), cama=[("almofada", .12, 57)], baixo="longo")),
+        (AC_A, TEMA_A, dict(solo=[("flauta", .50, 0), ("harpa", .16, 0)], motor=("arco", .17, 57, "0.1.2.1.0.1.2.1."), cama=[("cordas", .11, 57)], baixo="longo",
+                            bat={"s": "o.x.o.x.o.x.o.x.", "t": "x.......o......."}, virada="fim")),
+        (AC_F, TEMA_F, dict(solo=[("cordas", .46, 0), ("flauta", .22, 0)], contra=("trompa", .22, 57), motor=("arco", .20, 57, ONDA), cama=[("cordas", .10, 57)], baixo="marcha",
+                            bat={"t": "x.....o.x...o...", "s": "o.x.o.x.o.x.o.xo", "c": "....o.......o..."}, virada="4", entrada=.7)),
+        (AC_B, TEMA_B, dict(solo=[("trompa", .50, 0), ("metais", .20, 0)], contra=("cordas", .20, 66), motor=("arco", .24, 57, ONDA), cama=[("coro", .20, 60)], baixo="correndo",
+                            bat={"t": "x..o..x.x..o..x.", "c": "....x.......x..o", "h": "o.o.o.o.o.o.o.o."}, virada="4", entrada=1.0)),
+        (AC_C, TEMA_C, dict(solo=[("caixinha", .42, 0), ("flauta", .16, 0)], motor=("harpa", .24, 59, "0123212301232123"), cama=[("almofada", .16, 57), ("coro", .09, 60)], baixo="longo", bat={"t": "o..............."}, virada="fim")),
+        (AC_A, TEMA_A, dict(tom=2, solo=[("metais", .36, 0), ("trompa", .26, 0), ("flauta", .18, 1)], contra=("cordas", .20, 64), motor=("arco", .25, 57, ONDA), cama=[("coro", .18, 60), ("cordas", .08, 55)],
+                            baixo="correndo", bat={"t": "x..o..x.x..o..x.", "c": "....x.......x...", "h": "oooooooooooooooo", "b": "x.......x......."}, virada="4", entrada=1.0)),
+        (AC_F, TEMA_F, dict(tom=2, solo=[("metais", .38, 0), ("cordas", .34, 0), ("sino", .10, 1)], contra=("trompa", .26, 59), motor=("arco", .26, 57, ONDA), cama=[("coro", .24, 62), ("cordas", .08, 55)],
+                            baixo="correndo", bat={"t": "x..o..x.x..o..x.", "c": "....x.......x..x", "h": "oooooooooooooooo", "b": "x.......x......."}, virada="4", entrada=1.0)),
+        ("E C D A", "B5:2 E6:2 G5:2 C6:2 A5:2 D6:2 C#6:2 E6:2", dict(solo=[("caixinha", .30, 0), ("trompa", .22, -1)], motor=("harpa", .28, 60, "01232123"), cama=[("cordas", .14, 57)], baixo="longo", bat={"t": "x..............."}, entrada=.6)),
+    ]),
+    "reino_ozne_dia": dict(bpm=116, eco=1.3, secoes=[
+        ("D G A D", "-:16", dict(tom=-2, solo=[], motor=("alaude", .32, 57, "0.21321.0.21321."), baixo="passeio", bat={"m": "x..o..x...x.o...", "s": "o.x.o.x.o.x.o.x."})),
+        (AC_A, TEMA_A, dict(tom=-2, solo=[("flauta", .50, 0)], motor=("alaude", .26, 57, "0.21321.0.21321."), cama=[("cordas", .07, 57)], baixo="passeio",
+                            bat={"m": "x..o..x...x.o...", "s": "o.x.o.x.o.x.o.x."})),
+        (AC_F, TEMA_F, dict(tom=-2, solo=[("flauta", .42, 0), ("alaude", .26, 0)], contra=("clarone", .16, 57), motor=("marimba", .24, 60, "0.21321.0.21321."), cama=[("cordas", .08, 57)], baixo="marcha",
+                            bat={"m": "x..o..x...x.o...", "s": "o.xoo.xoo.xoo.xo", "p": "....x.......x...", "b": "x.......x......."}, virada="fim")),
+        (AC_D, DANCA, dict(tom=-2, solo=[("alaude", .46, 0), ("marimba", .24, 0)], contra=("flauta", .16, 69), motor=("arco", .13, 57, "0.1.2.1.0.1.2.1."), baixo="passeio",
+                           bat={"p": "....x..o....x...", "b": "x.....o.x.......", "s": "o.xoo.xoo.xoo.xo", "m": "..o..o....o..o.."})),
+        (AC_C, TEMA_C, dict(tom=-2, solo=[("caixinha", .36, 0), ("flauta", .24, 0)], motor=("harpa", .24, 59, "01232123"), cama=[("cordas", .10, 57)], baixo="longo", bat={"s": "o...o...o...o..."}, virada="fim")),
+        (AC_D, DANCA, dict(tom=-2, solo=[("flauta", .40, 0), ("alaude", .30, 0)], contra=("clarone", .18, 57), motor=("marimba", .22, 60, "0.21321.0.21321."), cama=[("cordas", .07, 57)], baixo="marcha",
+                           bat={"p": "....x..o....x.o.", "b": "x.....o.x.......", "s": "o.xoo.xoo.xoo.xo", "m": "x..o..x...x.o..."}, entrada=.35)),
+        (AC_F, TEMA_F, dict(tom=-2, solo=[("cordas", .36, 0), ("flauta", .30, 0), ("harpa", .16, 0)], contra=("trompa", .18, 57), motor=("alaude", .22, 57, "0.21321.0.21321."), cama=[("cordas", .08, 57)], baixo="marcha",
+                            bat={"m": "x..o..x...x.o...", "s": "o.xoo.xoo.xoo.xo", "p": "....x.......x...", "b": "x.......x......."}, virada="4", entrada=.35)),
+    ]),
+}
+
+
 # ------------------------------------------------------------------ vinhetas curtas (sem loop)
 
 def vinheta(eventos, dur, eco=1.6, semente=1):
@@ -589,6 +775,10 @@ def gravar(nome, y):
 
 
 def fazer(nome):
+    if nome in PECAS:
+        f = Peca(nome, PECAS[nome])
+        f.compor()
+        return gravar(nome, f.mixar())
     if nome in FAIXAS:
         f = Faixa(nome, FAIXAS[nome])
         f.compor()
@@ -601,7 +791,7 @@ def main():
     if not nomes:
         for nome, y in vinhetas().items():
             print(gravar(nome, y))
-        nomes = list(FAIXAS)
+        nomes = list(dict.fromkeys([*FAIXAS, *PECAS]))
     with Pool(min(4, len(nomes))) as p:
         for linha in p.imap_unordered(fazer, nomes):
             print(linha, flush=True)

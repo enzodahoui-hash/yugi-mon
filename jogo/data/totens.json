@@ -8,6 +8,7 @@
     {"id": "selo_cobre", "peso": 30, "qtd": [2, 4]},
     {"id": "selo_prata", "peso": 12, "qtd": [1, 2], "nivel_min": 10},
     {"id": "selo_ouro", "peso": 11, "qtd": [1, 1], "nivel_min": 20},
+  {"id": "selo_diamante", "peso": 1.8, "qtd": [1, 1], "nivel_min": 30},
     {"id": "bussola_rastreio", "peso": 0.6, "qtd": [1, 1], "nivel_min": 30},
     {"id": "fragmento_minerio", "peso": 0.5, "qtd": [2, 3], "nivel_min": 20},
     {"id": "pocao", "peso": 26, "qtd": [1, 3]},

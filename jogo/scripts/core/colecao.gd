@@ -11,7 +11,7 @@ static var _dados: Dictionary = {}
 ## Categorias da mochila (tela de coleção e limite). Itens fora daqui caem em "materiais".
 const CATEGORIAS := {
 	"cura": ["pocao", "super_pocao", "reviver"],
-	"selos": ["selo_cobre", "selo_prata", "selo_ouro"],
+	"selos": ["selo_cobre", "selo_prata", "selo_ouro", "selo_diamante"],
 	"frutas": ["jabuticaba_runica", "pitanga_dourada", "caja_gemeo"],
 	"incensos": ["vela_laco", "cha_estudo", "isca_aromatica"],
 }
@@ -66,7 +66,7 @@ static func descartar(j: Jogador, id: String, qtd := 1) -> bool:
 const VENDA_RARIDADE := {"comum": 3, "incomum": 8, "rara": 20, "epica": 50, "épica": 50, "lendaria": 150}
 static var _precos_loja: Dictionary = {}
 ## Selos que ficaram mais caros na loja (23/12) continuam valendo o mesmo na venda: encarecer não pode virar renda.
-const VENDA_FIXA := {"selo_prata": 22, "selo_ouro": 60}
+const VENDA_FIXA := {"selo_prata": 22, "selo_ouro": 60, "selo_diamante": 300}
 
 
 static func preco_venda(id: String) -> int:
@@ -417,7 +417,7 @@ static func resolver_expedicao(j: Jogador, rng: RandomNumberGenerator, agora := 
 static func _selo_para_expedicao(j: Jogador) -> String:
 	if j.inventario.quantidade("selo_" + j.selo_padrao) > 0:
 		return j.selo_padrao
-	for s in ["cobre", "prata", "ouro"]:
+	for s in Captura.SELOS:
 		if j.inventario.quantidade("selo_" + s) > 0:
 			return s
 	return ""

@@ -6,6 +6,10 @@ extends RefCounted
 ## 1 a 3 vezes e confirma (ou o Místico escapa). Acabaram as chances: ele foge.
 ## Chance final = chance da espécie × selo × acerto × curva × fruta. Números em data/captura.json.
 
+## Os selos do mago, do mais simples ao melhor. Selo novo: aqui, cartas.json (selos), itens.json, captura.json e guia_itens.json.
+const SELOS := ["cobre", "prata", "ouro", "diamante"]
+const COR_SELO := {"raid": Color("#b07cff"), "cobre": Color("#c87533"), "prata": Color("#d8dde6"), "ouro": Color("#f2c14e"), "diamante": Color("#8ff0ff")}
+
 static var bonus_excelente := 0.0  # Luvas do Mural da Oficina: a faixa de Excelente fica maior
 
 static var _dados: Dictionary = {}
@@ -34,7 +38,7 @@ var torre := false
 var extras_compradas := 0
 var pode_comprar := false  # dá para pagar mais tentativas: ela espera em vez de fugir na última
 var falhas := 0
-var erros_ouro := 0  # falhas que já somaram chance (Selo de Ouro contra lendária na natureza)
+var erros_ouro := 0  # falhas que já somaram chance (Selo de Ouro ou de Diamante contra lendária na natureza)
 
 
 static func na_torre(m: Mistico, semente := -1) -> Captura:
@@ -156,6 +160,22 @@ static func contar(j: Jogador, m: Mistico, de_primeira: bool, selo: String) -> v
 		j.diario["raras_no_cobre"] = int(j.diario.get("raras_no_cobre", 0)) + 1
 
 
+## Quantos selos o mago tem, somando todos os tipos.
+static func total_de_selos(j: Jogador) -> int:
+	var n := 0
+	for s in SELOS:
+		n += j.inventario.quantidade("selo_" + s)
+	return n
+
+
+## O selo que já vem escolhido na tela: contra lendária, o melhor; nas outras, o Diamante fica por último para não ser gasto à toa.
+static func selo_sugerido(j: Jogador, m: Mistico) -> String:
+	for s in (["diamante", "ouro", "prata", "cobre"] if lendaria(m) else ["ouro", "prata", "cobre", "diamante"]):
+		if j.inventario.quantidade("selo_" + s) > 0:
+			return s
+	return ""
+
+
 static func lendaria(m: Mistico) -> bool:
 	return m.raridade in Dados.LENDARIAS
 
@@ -236,7 +256,7 @@ func arremessar(acertou: bool, anel: float, curva: bool, fruta := "") -> Diction
 			else:
 				r.resultado = "escapou"
 	if resultado == "" and fica:
-		if selo_usado == "ouro":
+		if selo_usado in ["ouro", "diamante"]:
 			erros_ouro += 1
 		if rng.randf() < risco_fuga(selo_usado, fruta, acertou):
 			resultado = "fugiu"

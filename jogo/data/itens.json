@@ -37,6 +37,12 @@
       "uso": "captura",
       "texto": "Captura 90% melhor que o de cobre."
     },
+    "selo_diamante": {
+      "nome": "Selo de Diamante",
+      "raridade": "épica",
+      "uso": "captura",
+      "texto": "Captura 3 vezes melhor que o de cobre."
+    },
     "doce_universal": {
       "nome": "Doce Universal",
       "raridade": "épica",

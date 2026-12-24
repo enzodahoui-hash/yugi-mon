@@ -114,7 +114,7 @@ static func fatos(j: Jogador, mapa: Mapa) -> Dictionary:
 		"evento": Eventos.ativo(), "tipo_dia": tipo != "",
 		"comp": comp != null, "comp_cintilante": comp != null and comp.cintilante, "comp_elem": comp.elementos if comp else [],
 		"ferido": time.any(func(x): return x.hp <= 0),
-		"sem_selo": ["selo_cobre", "selo_prata", "selo_ouro"].all(func(s): return j.inventario.quantidade(s) <= 0),
+		"sem_selo": Captura.total_de_selos(j) <= 0,
 		"ovo": falta < 999999, "ovo_quase": falta <= 60,
 		"nivel": j.nivel, "insignia_aqui": tema != "" and tema in j.insignias, "sem_insignia_aqui": tema != "" and not tema in j.insignias,
 		"liga_aqui": bool((j.liga.get(tema, {}) as Dictionary).get("vencida", false)),

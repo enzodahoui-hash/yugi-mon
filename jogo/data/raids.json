@@ -39,7 +39,7 @@
     "po_arcano_por_estrela": 300,
     "aco_por_estrela": 60,
     "fragmentos_por_estrela": 4,
-    "chance_envelope": 0.5,
+    "chance_diamante_por_estrela": 0.06, "chance_envelope": 0.5,
     "chance_envelope_supremo_por_estrela": 0.04
   }
 }

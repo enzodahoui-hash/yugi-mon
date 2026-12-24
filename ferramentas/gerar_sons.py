@@ -170,6 +170,11 @@ def efeitos():
     s["golpe_eletrico"] = mix(*[tom(lambda t, f=f: f * (1 + 0.3 * (int(t * 60) % 2)), 0.4, "quadrada", 0.3) for f in (120, 180)],
                               ruido(0.4, rng, 9000, 0.3))
     s["golpe_neutro"] = mix(ruido(0.15, rng, 1800, 0.9, queda=0.2), tom(lambda t: 150 - 80 * t, 0.15, "triangulo", 0.6))
+    # fantasma: um sopro ao contrário, um lamento que desce e um batimento grave
+    s["golpe_fantasma"] = mix(ruido(0.55, random.Random(71), 1500, 0.6, ataque=0.35, queda=0.12),
+                              tom(lambda t: 620 * 2 ** (-t * 1.5) * (1 + 0.03 * math.sin(t * 42)), 0.65, "seno", 0.5, ataque=0.12),
+                              tom(lambda t: 655 * 2 ** (-t * 1.5) * (1 + 0.03 * math.sin(t * 37)), 0.65, "seno", 0.35, ataque=0.16),
+                              tom(lambda t: 62, 0.4, "triangulo", 0.6), em=[0, 0.12, 0.12, 0.3])
     # recompensas, baús e a revelação dos Espíritos (semente própria: não muda os sons de cima)
     rng = random.Random(70)
     s["recompensa"] = mix(*[tom(lambda t, f=f: f, 0.35, "triangulo", 0.4, queda=0.3) for f in (1047, 1319, 1568, 2093)], em=[0, 0.07, 0.14, 0.21])

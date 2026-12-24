@@ -1823,7 +1823,7 @@ func usa_automatica() -> bool:
 func selo_automatico() -> String:
 	if jogador.inventario.quantidade("selo_" + jogador.selo_padrao) > 0:
 		return jogador.selo_padrao
-	for s in ["cobre", "prata", "ouro"]:
+	for s in Captura.SELOS:
 		if jogador.inventario.quantidade("selo_" + s) > 0:
 			return s
 	return ""
@@ -1890,7 +1890,7 @@ func _janela_captura() -> void:
 		tem_selo = tem_selo or qtd > 0
 		var linha := HBoxContainer.new()
 		linha.add_theme_constant_override("separation", 10)
-		var cor_selo: Color = {"cobre": Color("#c87533"), "prata": Color("#d8dde6"), "ouro": Color("#f2c14e")}.get(sid, Tema.OURO)
+		var cor_selo: Color = Captura.COR_SELO.get(sid, Tema.OURO)
 		var icone := EfeitosBatalha.desenho(linha, func(c: Control, t: float): EfeitosBatalha.desenhar_selo(c, Vector2(24, 24), 20, cor_selo, t), 0)
 		icone.custom_minimum_size = Vector2(48, 48)
 		icone.modulate.a = 0.45 if qtd <= 0 else 1.0
@@ -1942,7 +1942,7 @@ func _tentar(sid: String) -> void:
 	for c in sobreposicao.get_children():
 		c.queue_free()
 	var completo := Config.efeitos_completos()
-	var cor: Color = {"cobre": Color("#c87533"), "prata": Color("#d8dde6"), "ouro": Color("#f2c14e")}[sid]
+	var cor: Color = Captura.COR_SELO[sid]
 	var centro := _centro(arte_ini)
 	# o selo sai do seu lado em arco, bate, quica para trás e puxa a criatura (a mesma peça da tela de arremesso)
 	var selo := SeloVoador.new(cor)

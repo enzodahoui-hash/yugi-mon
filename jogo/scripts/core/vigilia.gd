@@ -80,7 +80,7 @@ func somar_batida(r: Dictionary) -> void:
 		itens[it] = int(itens.get(it, 0)) + int(r.itens[it])
 
 
-const SELOS := ["cobre", "prata", "ouro"]
+const SELOS := Captura.SELOS
 
 
 ## Quais selos a vigília pode gastar e quantos de cada ficam guardados (pedido do dono: ela quase zerou os selos dele).

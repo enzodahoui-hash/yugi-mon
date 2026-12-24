@@ -55,6 +55,18 @@ func _chances() -> void:
 
 
 func _acertos() -> void:
+	# Selo de Diamante: melhor que todos, e sozinho só contra lendária
+	var ant := 0.0
+	for sid in Captura.SELOS:
+		_checar(Dados.itens.has("selo_" + sid) and Captura.COR_SELO.has(sid) and Captura.dados().lendaria.fuga.has(sid), "selo %s completo" % sid)
+		_checar(float(Dados.config_cartas.selos[sid].multiplicador) > ant, "%s é melhor que o anterior" % sid)
+		ant = float(Dados.config_cartas.selos[sid].multiplicador)
+	var js := Jogador.novo("Selo", "fogo", RandomNumberGenerator.new())
+	for sid in Captura.SELOS:
+		js.inventario.adicionar("selo_" + sid, 1)
+	var dado := RandomNumberGenerator.new()
+	_checar(Captura.selo_sugerido(js, Mistico.criar("brasalim", 10, dado)) == "ouro", "criatura comum não gasta o Diamante sozinha")
+	_checar(Captura.selo_sugerido(js, Mistico.criar(Raids.candidatos_chefe("lendaria")[0], 40, dado)) == "diamante", "contra lendária, o melhor vem escolhido")
 	_checar(Captura.acerto_por_anel(0.2) == "excelente", "anel pequeno: Excelente")
 	_checar(Captura.acerto_por_anel(0.5) == "muito_boa", "anel médio: Muito boa")
 	_checar(Captura.acerto_por_anel(0.9) == "boa", "anel grande: Boa")
@@ -287,9 +299,10 @@ func _prints() -> void:
 	tn.usa_selos_do_jogador = true
 	tn.sessao = Captura.new(Mistico.criar(Raids.candidatos_chefe("lendaria")[0], 52, rng), 5, 1.0, 12)
 	tn.titulo = "Lendária enfraquecida!"
-	tn.selo = "ouro"
+	j.inventario.adicionar("selo_diamante", 3)
 	tn.sessao.erros_ouro = 2
 	root.add_child(tn)
+	_checar(tn.selo == "diamante", "a tela já abre com o Diamante contra a lendária")
 	await _print("captura_natureza")
 	tn.queue_free()
 	# opções com a escolha da captura

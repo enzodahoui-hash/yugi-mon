@@ -424,6 +424,10 @@
     "ouro": {
       "nome": "Selo de Ouro",
       "multiplicador": 1.9
+    },
+    "diamante": {
+      "nome": "Selo de Diamante",
+      "multiplicador": 3.0
     }
   },
   "captura_base": {

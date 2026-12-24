@@ -1321,7 +1321,7 @@ func _atualizar_hud() -> void:
 	var inv := jogador.inventario
 	var curto := escala_hud() > 1.0
 	hud_moedas.get_child(0).text = Tema.curto(inv.aco_negro) if curto else Rotina.milhar(inv.aco_negro)
-	hud_moedas.get_child(1).text = Tema.curto(inv.quantidade("selo_cobre") + inv.quantidade("selo_prata") + inv.quantidade("selo_ouro"))
+	hud_moedas.get_child(1).text = Tema.curto(Captura.total_de_selos(jogador))
 	hud_moedas.get_child(2).text = "Time %d/3" % jogador.time().size()
 	if cronica_ui:
 		cronica_ui.atualizar()
@@ -3103,7 +3103,7 @@ func _encontro(forcar_especie := "", procurado := {}) -> void:
 		ini = Guilda.criar_procurado(procurado, maxi(3, _nivel_medio_time()), time_vivo.size(), rng)
 	# K4: com a Vela do Laço acesa, comuns vão direto para o arremesso (sem batalha)
 	if not guiada and procurado.is_empty() and Colecao.captura_direta(jogador, ini):
-		if jogador.inventario.quantidade("selo_cobre") + jogador.inventario.quantidade("selo_prata") + jogador.inventario.quantidade("selo_ouro") > 0:
+		if Captura.total_de_selos(jogador) > 0:
 			await captura_rapida(ini)
 			return
 		_toast("Sem selos: a Vela do Laço não prende ninguém. Batalha!", Tema.RUIM)

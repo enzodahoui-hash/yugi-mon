@@ -94,7 +94,7 @@
    {"torres": 6, "lumes": 25, "itens": [["doce_universal", 3], ["doce_animo", 5]]},
    {"torres": 10, "lumes": 40, "itens": [["tesouro_ouro", 1], ["selo_ouro", 3]]},
    {"torres": 15, "lumes": 60, "itens": [["tesouro_runico", 1], ["doce_universal", 5]]},
-   {"torres": 20, "lumes": 80, "itens": [["tesouro_cristal", 1], ["selo_ouro", 5]]},
+   {"torres": 20, "lumes": 80, "itens": [["tesouro_cristal", 1], ["selo_diamante", 2]]},
    {"torres": 30, "lumes": 120, "itens": [["tesouro_estelar", 1], ["doce_universal", 10]]}
   ]
  },
@@ -105,6 +105,7 @@
    {"id": "jabuticaba_runica", "qtd": 5, "preco": 20, "por_dia": 4},
    {"id": "pitanga_dourada", "qtd": 2, "preco": 35, "por_dia": 4},
    {"id": "selo_ouro", "qtd": 2, "preco": 40, "por_dia": 3},
+   {"id": "selo_diamante", "qtd": 1, "preco": 45, "por_dia": 2},
    {"id": "doce_universal", "qtd": 3, "preco": 60, "por_dia": 2},
    {"id": "caja_gemeo", "qtd": 3, "preco": 45, "por_dia": 2},
    {"id": "incubadora_vermelha", "qtd": 1, "preco": 90, "por_dia": 1},

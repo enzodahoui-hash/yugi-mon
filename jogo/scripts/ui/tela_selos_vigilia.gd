@@ -5,7 +5,7 @@ extends Control
 
 signal confirmou
 
-const NOMES := {"cobre": "Selo de Cobre", "prata": "Selo de Prata", "ouro": "Selo de Ouro"}
+const NOMES := {"cobre": "Selo de Cobre", "prata": "Selo de Prata", "ouro": "Selo de Ouro", "diamante": "Diamante"}
 const RESERVAS := [0, 5, 10, 20, 50, 100]
 
 var jogador: Jogador
@@ -72,7 +72,7 @@ func _montar() -> void:
 
 func _cartao(s: String, ligado: bool) -> Button:
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(210, 150)
+	b.custom_minimum_size = Vector2(157, 150)
 	b.focus_mode = Control.FOCUS_NONE
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var cor: Color = Tema.BOM if ligado else Tema.BORDA

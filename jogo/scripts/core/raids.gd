@@ -356,6 +356,9 @@ static func aplicar_resultado(j: Jogador, f: Dictionary, b: BatalhaRaid, aprendi
 		j.diario.aco_total += aco
 		j.inventario.adicionar(Progressao.chave_fragmento(String(f.chefe)), frag)
 		txt.append("Raid vencida! +%d Pó Arcano, +%d Aço Negro, +%d fragmentos de %s" % [po, aco, frag, Dados.especies[f.chefe].nome])
+		if rng.randf() < float(r.chance_diamante_por_estrela) * est:
+			j.inventario.adicionar("selo_diamante", 1)
+			txt.append("+1 Selo de Diamante!")
 		if rng.randf() < float(r.chance_envelope_supremo_por_estrela) * est:
 			var c := j.abrir_envelope(true)
 			txt.append("Carta rara: %s!" % Dados.cartas[c].nome)

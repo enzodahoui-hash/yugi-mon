@@ -157,7 +157,7 @@ func _regras_posto() -> void:
 	for o in Guilda.cfg().loja:
 		if o.has("movel"):
 			_ok(not Casa.movel(String(o.movel)).is_empty() and Casa.comprar(j, String(o.movel)).contains("Brasões"), "móvel só da Guilda")
-	var q: Dictionary = Guilda.cfg().loja[6]
+	var q: Dictionary = Guilda.cfg().loja.filter(func(o): return o.has("movel"))[0]
 	_ok(Guilda.trocar(j, q) == "" and Casa.guardados(j, String(q.movel)) == 1 and Guilda.brasoes(j) == 125 - int(q.preco), "troca o móvel")
 	_ok(Guilda.posto(j) == 2, "gastar não rebaixa")
 	Guilda.estado(j).brasoes = 1

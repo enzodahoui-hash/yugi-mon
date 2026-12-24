@@ -217,7 +217,7 @@ static func preco_loja(j: Jogador, item: String, preco: int) -> int:
 	var d := 0.0
 	if item == "selo_cobre":
 		d = valor(j, "desconto_cobre")
-	elif item in ["selo_prata", "selo_ouro"]:
+	elif item in ["selo_prata", "selo_ouro", "selo_diamante"]:
 		d = valor(j, "desconto_nobre")
 	return roundi(preco * (1.0 - d))
 

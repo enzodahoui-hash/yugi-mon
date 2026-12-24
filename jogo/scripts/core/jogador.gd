@@ -550,7 +550,7 @@ static func from_dict(d: Dictionary) -> Jogador:
 	for k in d.get("efeitos", {}):
 		j.efeitos[k] = float(d.efeitos[k])
 	j.selo_padrao = String(d.get("selo_padrao", "cobre"))
-	if not j.selo_padrao in ["cobre", "prata", "ouro"]:
+	if not j.selo_padrao in Captura.SELOS:
 		j.selo_padrao = "cobre"
 	j.expedicao = (d.get("expedicao", {}) as Dictionary).duplicate()
 	j.vigilia_selos = (d.get("vigilia_selos", {}) as Dictionary).duplicate(true)
