@@ -35,9 +35,9 @@ Sem resposta: D9, V7, V8, O3, O5. Para depois: X2.
 | [ ] | V2 | Desafio do Mês | Doze andares que mudam todo mês, cada um com uma regra. Cada criatura luta em até 3 andares. Até 36 estrelas. |
 | [ ] | V3 | Maestria por espécie | Cinco graus por espécie (1, 10, 30, 75 e 150 capturas mais um feito). Dá moldura e história no Bestiário, sem ataque. |
 | [ ] | V4 | Raid de treino no nível 18 | Uma fenda guiada de 1 estrela no 18 e uma por semana até o 30. |
-| [ ] | V5 | Mina com golpe certeiro | Apertar na hora certa adianta a próxima para 4,5 s. O automático continua igual. |
-| [ ] | V6 | Volta sem culpa | Cada dia fora guarda um descanso (até 3) que dobra o XP de 10 lutas. Depois de 7 dias, uma tela diz onde você parou. |
-| [ ] | X1 | Vigília rendendo menos depois de 4 horas | Da 5ª à 8ª hora rende 60% e daí em diante 30%. Em troca, jogar ativo rende 50% mais por até 1 hora por dia. |
+| [x] | V5 | Mina com golpe certeiro | Apertar na hora certa adianta a próxima para 4,5 s. O automático continua igual. |
+| [x] | V6 | Volta sem culpa | Cada dia fora guarda um descanso (até 3) que dobra o XP de 10 lutas. Depois de 7 dias, uma tela diz onde você parou. |
+| [x] | X1 | Vigília rendendo menos depois de 4 horas | Da 5ª à 8ª hora rende 60% e daí em diante 30%. Em troca, jogar ativo rende 50% mais por até 1 hora por dia. |
 | [ ] | O1 | Preparar as regras do duelo | Virar lado A e lado B, guardar as jogadas de cada luta e provar que 500 lutas repetidas dão o mesmo fim no PC e no navegador. |
 | [ ] | O2 | Arena com defesa | Cada mago deixa um time de defesa que o computador joga. Você ataca quando quiser e pode dar o troco. |
 | [ ] | O4 | Raid em grupo e Guerra das Ordens | Convite para a mesma fenda, e uma hora de guerra por semana entre as cores. |

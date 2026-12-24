@@ -257,6 +257,9 @@ static func aplicar_resultado(j: Jogador, f: Dictionary, b: BatalhaRaid, aprendi
 		j.inventario.adicionar("po_espiritual", 2 * est)
 		txt.append("+%d Pó Espiritual" % (2 * est))
 		var xp := 40 * est
+		var t_desc := Descanso.usar(j)
+		if t_desc != "":
+			txt.append(t_desc)
 		for m in b.proprios():
 			Colecao.dar_xp_mistico(j, m, xp)
 		if Colecao.dar_xp_mago(j, 30 * est) > 0:

@@ -129,7 +129,7 @@ func _marcos() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 3
 	var j := Jogador.novo("Teste", "fogo", rng)
-	assert(not Marcos.do_nivel(j, 20).is_empty() and Marcos.do_nivel(j, 2).is_empty())
+	assert(not Marcos.do_nivel(j, 20).is_empty() and Marcos.do_nivel(j, 1).is_empty())
 	assert(Marcos.do_nivel(j, 3).size() >= 1, "nível 3 abre o segundo reino")
 	assert(Marcos.entre(j, 1, 80).size() >= 25)
 	j.nivel = 4

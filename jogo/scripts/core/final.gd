@@ -87,9 +87,12 @@ static func aplicar_resultado(j: Jogador, b: BatalhaFinal, time_usado: Array, rn
 	j.diario.aco_total += aco
 	if rec.has("po_arcano"):
 		j.inventario.adicionar("po_arcano", int(rec.po_arcano))
+	var t_desc := Descanso.usar(j)
+	if t_desc != "":
+		r.texto.append(t_desc)
 	for m in time_usado:
 		Colecao.dar_xp_mistico(j, m, int(rec.get("xp_misticos", 0)))
-	r.texto.append("+%s de Aço Negro%s, +%d XP para o time" % [Rotina.milhar(aco), (", +%d Pó Arcano" % int(rec.po_arcano)) if rec.has("po_arcano") else "", int(rec.get("xp_misticos", 0))])
+	r.texto.append("+%s de Aço Negro%s, +%d XP para o time" % [Rotina.milhar(aco), (", +%d Pó Arcano" % int(rec.po_arcano)) if rec.has("po_arcano") else "", int(rec.get("xp_misticos", 0)) * Descanso.mult()])
 	if Colecao.dar_xp_mago(j, int(rec.get("xp_mago", 0))) > 0:
 		r.texto.append("Você subiu para o nível de mago %d!" % j.nivel)
 	j.mundo["ozne_vencido"] = true

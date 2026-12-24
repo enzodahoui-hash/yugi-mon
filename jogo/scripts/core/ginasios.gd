@@ -596,10 +596,13 @@ static func fim_da_luta(j: Jogador, id: String, caidas: Array, time: Array, venc
 		if animo_agora(tr, g, t) <= 0.0:
 			tr.guardas.erase(g)
 	if xp > 0:
+		var t_desc := Descanso.usar(j) if venceu else ""
+		if t_desc != "":
+			textos.append(t_desc)
 		for m in time:
 			if Colecao.dar_xp_mistico(j, m, xp, venceu and (lutaram.is_empty() or m in lutaram)) > 0:
 				textos.append("%s subiu para o nível %d!" % [m.nome_exibido(), m.nivel])
-		textos.push_front("+%d XP para o time" % xp)
+		textos.push_front("+%d XP para o time" % (xp * Descanso.mult()))
 	j.diario.batalhas += 1
 	for m in time:
 		m.estatisticas.batalhas += 1

@@ -276,6 +276,9 @@ func duelo(cfg: Dictionary, lutou := [false]) -> bool:
 		m._toast(t, Tema.OURO if venceu else Tema.TEXTO_SUAVE)
 	if venceu:
 		var xp := roundi(int(cfg.get("xp_misticos", 40)) * Sequencia.mult_anterior(m.jogador))
+		var t_desc := Descanso.usar(m.jogador)
+		if t_desc != "":
+			m._toast(t_desc, Tema.BOM)
 		for x in time_vivo:
 			Colecao.dar_xp_mistico(m.jogador, x, xp)
 		if bool(cfg.get("conta_runa", true)):

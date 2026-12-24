@@ -1,0 +1,7 @@
+{
+ "_leia": "Volta sem culpa: cada dia inteiro fora do jogo guarda um descanso (até max_dias). Cada descanso dobra o XP do time e do mago em lutas_por_dia lutas. A partir de tela_dias fora, uma tela diz onde o jogador parou.",
+ "max_dias": 3,
+ "lutas_por_dia": 10,
+ "mult": 2,
+ "tela_dias": 7
+}

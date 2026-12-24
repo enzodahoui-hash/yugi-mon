@@ -92,6 +92,14 @@ var hud_xp: ProgressBar
 var hud_missao: RichTextLabel
 var barra_mina: ProgressBar
 var barra_mina_lbl: Label
+var barra_mina_dica: Label
+var marca_golpe: Control  # o trecho dourado da barra (golpe certeiro)
+var _zona_golpe := Vector2(0.6, 0.14)  # começo e largura, em fração da barra
+var _tentou_golpe := false
+var _acertou_golpe := false
+var _batida_rapida := false
+var rng_visual := RandomNumberGenerator.new()  # onde cai o dourado: não mexe no sorteio das recompensas
+var _vig_instante := -1.0  # ponto da Vigília em que caiu a batida alcançada de uma vez
 var painel_mina: PanelContainer
 var toasts: VBoxContainer
 var camada_modal: Control
@@ -185,9 +193,15 @@ func _ready() -> void:
 	veu.color.a = 1.0
 	create_tween().tween_property(veu, "color:a", 0.0, 0.35)
 	retorno_expedicao = Colecao.resolver_expedicao(jogador, rng)
-	if not retorno_expedicao.is_empty():
+	var volta := Descanso.chegar(jogador, Rotina.agora())
+	if not retorno_expedicao.is_empty() or int(volta.ganhou) > 0:
 		_autosalvar()
+	if int(volta.fora) >= int(Descanso.cfg().tela_dias) and not novato():
+		abrir_volta.call_deferred(int(volta.fora))
+	elif not retorno_expedicao.is_empty():
 		call_deferred("mostrar_retorno_expedicao", retorno_expedicao)
+	if int(volta.ganhou) > 0 and int(volta.fora) < int(Descanso.cfg().tela_dias):
+		_toast("Você descansou %d dia%s: XP em dobro nas próximas %d lutas." % [volta.fora, "" if int(volta.fora) == 1 else "s", Descanso.lutas(jogador)], Tema.BOM)
 	if not jogador.mundo.get("tutorial_visto", false):
 		jogador.mundo.tutorial_visto = true
 		_autosalvar()
@@ -306,6 +320,7 @@ func _carregar_estado_mundo() -> void:
 
 func _salvar_estado_mundo() -> void:
 	Colecao.marcar_expedicao(jogador)  # K7: só o tempo com o jogo fechado conta
+	Descanso.marcar(jogador, Rotina.agora())
 	jogador.mundo.mapa = mapa.id
 	jogador.mundo.x = pos.x
 	jogador.mundo.y = pos.y
@@ -1049,6 +1064,13 @@ func _montar() -> void:
 	barra_mina.max_value = 1.0
 	barra_mina.add_theme_stylebox_override("fill", Tema.caixa(Color("#9fe3ff"), 5, Color(0, 0, 0, 0), 0, 0))
 	vm.add_child(barra_mina)
+	marca_golpe = Control.new()
+	marca_golpe.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	marca_golpe.draw.connect(_desenhar_marca_golpe)
+	barra_mina.add_child(marca_golpe)
+	barra_mina_dica = Tema.label("", 13, Tema.TEXTO_SUAVE)
+	vm.add_child(barra_mina_dica)
+	rng_visual.randomize()
 
 	painel_vigilia = PanelContainer.new()
 	painel_vigilia.position = Vector2(380, 436)
@@ -2254,6 +2276,9 @@ func _clique_mundo(ev: InputEvent) -> void:
 		if vigilia:
 			parar_vigilia("Você saiu andando.")
 		_adiantar_letreiro()
+		if minerando != Vector2i(-1, -1) and c == minerando:
+			golpe_certeiro()
+			return
 		minerando = Vector2i(-1, -1)
 		if not mapa.passavel(c) and _interage(c):
 			if (c - pos).length() <= 1.01:
@@ -2413,8 +2438,7 @@ func interagir(c: Vector2i) -> void:
 			if pm.esgotada():
 				_toast("Esta pedra está esgotada. Renasce em %d s." % int(pm.recarga_restante), Tema.TEXTO_SUAVE)
 			else:
-				minerando = c
-				_progresso_batida = 0.0
+				_minerar_em(c)
 			return
 		var peca := Curiosidades.em(mapa, c)
 		if peca != "":
@@ -2442,8 +2466,7 @@ func interagir(c: Vector2i) -> void:
 			if p.esgotada():
 				_toast("Esta pedra está esgotada. Renasce em %d s." % int(p.recarga_restante), Tema.TEXTO_SUAVE)
 			else:
-				minerando = c
-				_progresso_batida = 0.0
+				_minerar_em(c)
 		"b":
 			if Campanha.eh_arbusto_secreto(mapa.id, c) and _arbusto_secreto_acorda():
 				return
@@ -2483,17 +2506,82 @@ func _processar_mineracao(dt: float) -> void:
 		return
 	var p: PedraMineracao = pedras[_k(minerando)]
 	painel_mina.visible = true
-	var dur := Oficina.duracao_batida(jogador)
+	var dur := _duracao_da_batida()
 	_progresso_batida += dt / dur
 	var fase := fmod(_progresso_batida * GOLPES_POR_BATIDA, 1.0)
 	if _fase_golpe_ant < IMPACTO_GOLPE and fase >= IMPACTO_GOLPE:
 		_impacto_mina(minerando, p.tipo)
 	_fase_golpe_ant = fase
 	barra_mina.value = _progresso_batida
-	barra_mina_lbl.text = "Minerando %s%s… %d s   (%d/%d)   ·   ande para parar" % [p.dados().nome, " (Febre do Aço ×2)" if Eventos.ativo() == "aco" else "", ceili((1.0 - _progresso_batida) * dur), p.batidas_restantes, int(p.dados().batidas)]
+	barra_mina_lbl.text = "Minerando %s%s… %d s   (%d/%d)%s" % [p.dados().nome, " (Febre do Aço ×2)" if Eventos.ativo() == "aco" else "", ceili((1.0 - _progresso_batida) * dur), p.batidas_restantes, int(p.dados().batidas), "" if vigilia else "   ·   ande para parar"]
+	_mostrar_golpe_certeiro()
 	if _progresso_batida >= 1.0:
-		_progresso_batida = 0.0
 		_aplicar_batida(p, minerando)
+		_nova_batida(_acertou_golpe)
+
+## Começa a bater numa pedra; na pedra em que já está batendo, é a tentativa do golpe certeiro.
+func _minerar_em(c: Vector2i) -> void:
+	if minerando == c:
+		golpe_certeiro()
+		return
+	minerando = c
+	_nova_batida(false)
+
+
+func _nova_batida(rapida: bool) -> void:
+	_progresso_batida = 0.0
+	_batida_rapida = rapida
+	_tentou_golpe = false
+	_acertou_golpe = false
+	var g: Dictionary = Vigilia.cfg().golpe_certeiro
+	_zona_golpe.y = clampf(maxf(float(g.largura), float(g.janela_min_s) / _duracao_da_batida()), 0.1, 0.3)
+	_zona_golpe.x = rng_visual.randf_range(0.42, 0.92 - _zona_golpe.y)
+
+
+func _duracao_da_batida() -> float:
+	return Oficina.duracao_batida(jogador) * (float(Vigilia.cfg().golpe_certeiro.proxima) if _batida_rapida else 1.0)
+
+
+## Golpe certeiro: apertar com a barra no dourado deixa a próxima batida mais rápida. Uma tentativa por batida;
+## errar não tira nada. Na Vigília não vale: ela é o automático.
+func golpe_certeiro() -> bool:
+	if minerando == Vector2i(-1, -1) or vigilia or _tentou_golpe:
+		return false
+	_tentou_golpe = true
+	_acertou_golpe = _progresso_batida >= _zona_golpe.x and _progresso_batida <= _zona_golpe.x + _zona_golpe.y
+	if _acertou_golpe:
+		Som.efeito("bonus")
+		_estouro_mina(Vector2(minerando) * T + Vector2(T, T) / 2, Tema.OURO, 18, "brilho")
+		_textos_mina.append({"p": Vector2(minerando) * T + Vector2(T / 2.0, -T * 0.4), "txt": "Golpe certeiro!", "cor": Tema.OURO, "vida": 1.1, "grande": true})
+	return _acertou_golpe
+
+
+func _mostrar_golpe_certeiro() -> void:
+	marca_golpe.visible = vigilia == null
+	barra_mina_dica.visible = vigilia == null
+	if vigilia:
+		return
+	marca_golpe.queue_redraw()
+	var resta := HoraAtiva.resta(jogador)
+	var ativa := "   ·   Hora Ativa: Aço +50%% (%d min)" % ceili(resta / 60.0) if resta > 0.0 else ""
+	var txt := "Aperte E no dourado: a próxima batida vem mais rápida"
+	if _acertou_golpe:
+		txt = "Certeiro! A próxima batida vem mais rápida"
+	elif _tentou_golpe:
+		txt = "Fora do dourado. Tente na próxima batida"
+	elif ControleToque.ativo:
+		txt = txt.replace("Aperte E", "Toque no botão")
+	barra_mina_dica.text = txt + ativa
+	barra_mina_dica.add_theme_color_override("font_color", Tema.OURO if _acertou_golpe else Tema.TEXTO_SUAVE)
+
+
+func _desenhar_marca_golpe() -> void:
+	var w := barra_mina.size.x
+	var h := barra_mina.size.y
+	var r := Rect2(_zona_golpe.x * w, -2, _zona_golpe.y * w, h + 4)
+	marca_golpe.draw_rect(r, Color(Tema.OURO, 0.35 if _tentou_golpe and not _acertou_golpe else 0.95))
+	marca_golpe.draw_rect(Rect2(clampf(_progresso_batida, 0.0, 1.0) * w - 2, -4, 4, h + 8), Color.WHITE)
+
 
 ## Uma batida na pedra `cel`: Aço, Golpe Lendário, Veio Duplo, espíritos, relíquias e itens.
 ## `visual` = false na Vigília alcançando o atraso: soma tudo sem efeitos nem avisos.
@@ -2517,6 +2605,10 @@ func _aplicar_batida(p: PedraMineracao, cel: Vector2i, visual := true) -> bool:
 	if (r.itens as Dictionary).is_empty() and Missoes.ultima_batida(jogador):
 		r.itens[p.achado_comum()] = 1
 	r.aco = roundi(int(r.aco) * Lar.mult(jogador, "aco"))  # pet de fogo/pedra/metal em casa
+	if vigilia:  # depois de 4 horas a Vigília rende menos; quem minera com a mão tem a Hora Ativa
+		r.aco = roundi(int(r.aco) * Vigilia.rende(_vig_instante if _vig_instante >= 0.0 else vigilia.duracao()))
+	else:
+		r.aco = roundi(int(r.aco) * HoraAtiva.usar(jogador, _duracao_da_batida()))
 	jogador.inventario.aco_negro += int(r.aco)
 	jogador.diario.aco_total += int(r.aco)
 	jogador.diario.batidas_mineracao += 1
@@ -3128,6 +3220,9 @@ func _desafio_arena() -> void:
 			aco_v = roundi(aco_v * (1.0 + AcoesInterior.BONUS_MAO))
 		jogador.inventario.aco_negro += aco_v
 		Runas.vencer(jogador, runa)
+		var t_desc := Descanso.usar(jogador)
+		if t_desc != "":
+			_toast(t_desc, Tema.BOM)
 		for m in time_vivo:
 			Colecao.dar_xp_mistico(jogador, m, int(rec.get("xp_misticos", 0)))
 		Colecao.dar_xp_mago(jogador, int(rec.get("xp_mago", 0)))
@@ -5646,6 +5741,17 @@ func abrir_colecao() -> void:
 
 
 ## K7: "Sua expedição voltou" com o que o batedor encontrou enquanto o jogo estava fechado.
+## Depois de uma semana fora: onde o jogador parou e o que fazer agora. A expedição aparece quando ela fecha.
+func abrir_volta(dias: int) -> void:
+	if bloqueado:
+		return
+	var tela := TelaVolta.criar(self, dias)
+	_abrir_modal(tela)
+	tela.tree_exited.connect(func():
+		if is_inside_tree() and not is_queued_for_deletion() and not retorno_expedicao.is_empty() and minerando == Vector2i(-1, -1) and caminho.is_empty():
+			mostrar_retorno_expedicao.call_deferred(retorno_expedicao))
+
+
 func mostrar_retorno_expedicao(res: Array) -> void:
 	if res.is_empty() or bloqueado:
 		return
@@ -5873,10 +5979,12 @@ func _vigilia_alcancar_mina(segundos: float) -> void:
 			continue
 		if tempo < dur:
 			break
+		_vig_instante = vigilia.duracao() - tempo
 		_aplicar_batida(pedras[_k(cel)], cel, false)
 		for k in pedras:
 			pedras[k].avancar(dur * mult_recarga)
 		tempo -= dur
+	_vig_instante = -1.0
 	_pular_recarga = true
 	_progresso_batida = 0.0
 	_atualizar_hud()
@@ -5928,7 +6036,7 @@ func _atualizar_painel_vigilia() -> void:
 		var itens := 0
 		for it in v.itens:
 			itens += int(v.itens[it])
-		_vig_info.text = "Aço Negro +%d   ·   Batidas %d   ·   Itens %d\nPode minimizar o jogo. Andar ou Parar encerra." % [v.aco, v.batidas, itens]
+		_vig_info.text = "Aço Negro +%d   ·   Batidas %d   ·   Itens %d   ·   Rende %d%%\nPode minimizar o jogo. Andar ou Parar encerra." % [v.aco, v.batidas, itens, roundi(Vigilia.rende(v.duracao()) * 100.0)]
 	else:
 		var selos := Vigilia.selos_livres(jogador)
 		_vig_titulo.text = "Vigília na grama alta  ·  %s" % Vigilia.tempo_txt(v.duracao())

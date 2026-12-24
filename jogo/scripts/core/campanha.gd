@@ -282,8 +282,13 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 	if venceu:
 		j.diario.vitorias += 1
 		j.diario["derrotas_seguidas"] = 0
+		var xp_txt := 1
 		var mult_seq := Sequencia.mult_anterior(j)  # o bônus que esta vitória já tinha
 		var xp := roundi((20 + ini.nivel * 6) * mult_seq)
+		var t_desc := Descanso.usar(j)
+		if t_desc != "":
+			resumo.texto.append(t_desc)
+			xp_txt = Descanso.mult()
 		for m in b.time:
 			if not m.caido():
 				m.estatisticas.vitorias += 1
@@ -299,10 +304,10 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 		var po := roundi((60 + ini.nivel * 5) * Lar.mult(j, "po") * mult_v * mult_seq)  # pet de floresta/pântano em casa
 		j.inventario.adicionar("po_arcano", po)
 		j.inventario.adicionar(Progressao.chave_fragmento(ini.especie_id), 1)
-		var aco := roundi((5 + ini.nivel) * Lar.mult(j, "aco") * mult_v * mult_seq)
+		var aco := roundi((5 + ini.nivel) * Lar.mult(j, "aco") * mult_v * mult_seq * HoraAtiva.usar(j, float(HoraAtiva.cfg().vitoria_s)))
 		j.inventario.aco_negro += aco
 		j.diario.aco_total += aco
-		resumo.texto.append("+%d XP para o time, +%d Pó Arcano, +%d Aço Negro" % [xp, po, aco])
+		resumo.texto.append("+%d XP para o time, +%d Pó Arcano, +%d Aço Negro" % [xp * xp_txt, po, aco])
 		if dobro:
 			var extra := Rotina.texto_itens(Rotina.premio_vitoria(j))
 			resumo.texto.append("Primeira vitória do dia: Pó Arcano e Aço Negro ×%d e +%s!" % [int(mult_v), extra])

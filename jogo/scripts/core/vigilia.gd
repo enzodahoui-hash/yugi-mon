@@ -56,6 +56,14 @@ func passo(agora: float) -> float:
 	return d
 
 
+## Quanto o Aço da mina rende nesse ponto da vigília (segundos desde o começo).
+static func rende(segundos: float) -> float:
+	for f in cfg().get("rende", []):
+		if segundos < float(f[0]) * 3600.0:
+			return float(f[1])
+	return 1.0
+
+
 ## Encontros que cabem no tempo guardado (grama alta).
 func encontros_devidos(segundos: float) -> int:
 	acum += segundos

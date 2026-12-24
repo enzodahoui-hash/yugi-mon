@@ -216,7 +216,10 @@ static func fim_do_duelo(j: Jogador, bot: Dictionary, b: BatalhaGinasio, time: A
 	var textos: Array = []
 	var xp := b.caidas.size() * int(bot.nivel) * int(Ginasios.cfg().vitoria.xp_por_nivel)
 	if xp > 0 and (venceu and vale_premio(j, String(bot.nome), t) or not venceu):
-		textos.append("+%d XP para o time" % xp)
+		var t_desc := Descanso.usar(j) if venceu else ""
+		textos.append("+%d XP para o time" % (xp * Descanso.mult()))
+		if t_desc != "":
+			textos.append(t_desc)
 		for m in time:
 			if Colecao.dar_xp_mistico(j, m, xp, venceu and m in b.entraram) > 0:
 				textos.append("%s subiu para o nível %d!" % [m.nome_exibido(), m.nivel])
