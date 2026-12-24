@@ -5,8 +5,13 @@ extends Control
 ## Resgatar já abre os baús (AberturaTesouro). Os baús ganhos jogando esperam no botão "Abrir baús".
 
 signal mudou
+signal chamar_rara  ## gastar os 7 selos num encontro com criatura rara
 
 var jogador: Jogador
+var aba := "hoje"  ## "hoje" ou "semana" (Meta da semana)
+var abas := {}  # testes
+var botoes_meta: Array = []  # testes
+var painel_espirito: Control
 var t_agora := -1  # testes fixam a hora; -1 = relógio do computador
 var btn_resgatar: Button  # testes
 var btn_abrir: Button  # testes
@@ -70,6 +75,11 @@ func _montar() -> void:
 	add_child(ceu)
 	_ceu = ceu
 	_montar_topo()
+	_montar_abas()
+	_lbl_relogio = null
+	if aba == "semana":
+		_montar_semana()
+		return
 	_montar_calendario()
 	_montar_trilha()
 	_montar_desafios()
@@ -86,7 +96,7 @@ func _fechar_na_frente() -> void:
 
 func _montar_topo() -> void:
 	var h := HBoxContainer.new()
-	h.position = Vector2(40, 14)
+	h.position = Vector2(40, 22)
 	h.add_theme_constant_override("separation", 14)
 	add_child(h)
 	h.add_child(Tema.icone_item("calendario_rotina", 56))
@@ -94,13 +104,12 @@ func _montar_topo() -> void:
 	v.add_theme_constant_override("separation", 0)
 	h.add_child(v)
 	v.add_child(Tema.label("Rotina do Mago", 34, Tema.OURO, true))
-	v.add_child(Tema.label("Um baú por dia, cada vez maior. No Dia 7, três de uma vez.", 15, Tema.TEXTO_SUAVE))
 	# baús guardados (dos desafios, da sequência de vitórias, das conquistas...)
 	var n := Tesouros.total(jogador)
 	btn_abrir = Tema.botao("Abrir baús  ×%d" % n if n > 0 else "Nenhum baú guardado", abrir_guardados, n > 0)
 	btn_abrir.disabled = n == 0
-	btn_abrir.position = Vector2(620, 26)
-	btn_abrir.custom_minimum_size = Vector2(290, 52)
+	btn_abrir.position = Vector2(646, 26)
+	btn_abrir.custom_minimum_size = Vector2(270, 52)
 	add_child(btn_abrir)
 	if n > 0:
 		var lista := Tesouros.guardados(jogador)
@@ -132,6 +141,208 @@ func _montar_topo() -> void:
 	var sem := Rotina.semanas(jogador, agora())
 	if sem > 0:
 		vs.add_child(Tema.label("Semana %d: +%d%% de Aço em todo baú" % [sem + 1, roundi((Rotina.mult_semana(jogador, agora()) - 1.0) * 100)], 12, Tema.BOM))
+
+
+# ---------------------------------------------------------------- abas e meta da semana
+
+func _montar_abas() -> void:
+	abas = {}
+	var x := 382.0
+	for a in [["hoje", "Hoje", 84.0], ["semana", "Meta da semana", 164.0]]:
+		var pend: bool = a[0] == "semana" and MetaSemana.pendente(jogador, agora())
+		var b := Tema.botao(String(a[1]) + ("  !" if pend else ""), func():
+			aba = String(a[0])
+			_montar(), aba == a[0])
+		b.position = Vector2(x, 30)
+		b.add_theme_font_size_override("font_size", 14)
+		b.custom_minimum_size = Vector2(float(a[2]), 44)
+		b.set_deferred("size", Vector2(float(a[2]), 44))
+		add_child(b)
+		abas[a[0]] = b
+		x += float(a[2]) + 8
+
+
+func _tx(s: String, tam: int, c: Color, p: Vector2, larg: float, pai: Control, forte := false, meio := false) -> Label:
+	var l := Tema.label(s, tam, c, forte)
+	l.position = p
+	l.clip_text = true
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if meio:
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.set_deferred("size", Vector2(larg, tam + 9))
+	pai.add_child(l)
+	return l
+
+
+func _montar_semana() -> void:
+	botoes_meta = []
+	var t := agora()
+	var e := MetaSemana.estado(jogador, t)
+	var guardada := MetaSemana.tem_guardada(jogador, t)
+	var niveis := MetaSemana.niveis(jogador, t)
+	var pode := MetaSemana.pode_escolher(jogador, t)
+	var dias := 6 - Eventos.dia_da_semana(t)
+	var aviso := "Cumpra as metas e, no domingo, escolha 1 dos 3 prêmios. Falta%s %d dia%s." % ["m" if dias > 1 else "", dias, "" if dias == 1 else "s"]
+	if guardada:
+		aviso = "Você tem um prêmio de uma semana passada guardado. Escolha 1 dos 3."
+	elif bool(e.escolheu):
+		aviso = "Prêmio desta semana escolhido. As metas novas chegam na segunda-feira."
+	elif pode:
+		aviso = "É hora de escolher: 1 dos 3 prêmios. Sem pressa, ele não some."
+	elif dias == 0:
+		aviso = "Hoje é domingo: cumpra 1 meta para abrir um prêmio."
+	_tx(aviso, 17, Tema.OURO if pode else Tema.TEXTO, Vector2(40, 102), 1200, self, true)
+	for i in 3:
+		_trilha_da_semana(i, int(niveis[i]), pode, guardada, e)
+	_montar_selos(e)
+
+
+func _trilha_da_semana(i: int, nivel: int, pode: bool, guardada: bool, e: Dictionary) -> void:
+	var tr: Dictionary = MetaSemana.trilhas()[i]
+	var cor := Color(String(tr.cor))
+	var c := Panel.new()
+	c.position = Vector2(40 + i * 404, 134)
+	c.size = Vector2(392, 392)
+	c.add_theme_stylebox_override("panel", Tema.caixa(Color("#171230").lerp(cor, 0.07), 14, cor if nivel > 0 else cor.darkened(0.45), 2, 0))
+	add_child(c)
+	var ic := Tema.icone_item(String(tr.icone), 40)
+	ic.position = Vector2(14, 10)
+	ic.size = Vector2(40, 40)
+	c.add_child(ic)
+	_tx(String(tr.nome), 22, cor.lightened(0.3), Vector2(64, 12), 200, c, true)
+	_tx("%d de 3" % nivel, 18, Tema.TEXTO, Vector2(290, 16), 90, c, true)
+	for k in 3:
+		var m := MetaSemana.meta(tr.metas[k], e)
+		var v := MetaSemana.progresso(jogador, tr.metas[k], e)
+		var ok := v >= int(m.alvo)
+		var y := 60.0 + k * 52
+		_tx(String(m.texto), 16, Tema.BOM if ok else Tema.TEXTO, Vector2(16, y), 270, c)
+		_tx("feito ✓" if ok else "%s / %s" % [Rotina.milhar(v), Rotina.milhar(int(m.alvo))], 14, Tema.BOM if ok else Tema.TEXTO_SUAVE, Vector2(286, y + 1), 96, c)
+		for barra in [[360.0, Color(1, 1, 1, 0.1)], [360.0 * v / float(m.alvo), Tema.BOM if ok else cor]]:
+			if float(barra[0]) >= 8.0:
+				var b := Panel.new()
+				b.position = Vector2(16, y + 29)
+				b.size = Vector2(float(barra[0]), 8)
+				b.add_theme_stylebox_override("panel", Tema.caixa(barra[1], 4, Color(0, 0, 0, 0), 0, 0))
+				c.add_child(b)
+	_tx("Prêmio pelas metas feitas", 14, Tema.TEXTO_SUAVE, Vector2(16, 218), 360, c)
+	for n in [1, 2, 3]:
+		var on: bool = n == nivel
+		var l := Panel.new()
+		l.position = Vector2(12, 242 + (n - 1) * 33)
+		l.size = Vector2(368, 30)
+		l.add_theme_stylebox_override("panel", Tema.caixa(Color("#2a2210") if on else Color("#100c22"), 8, Tema.OURO if on else Color(1, 1, 1, 0.1), 2 if on else 1, 0))
+		c.add_child(l)
+		_tx("%d" % n, 15, Tema.OURO if on else Tema.TEXTO_SUAVE, Vector2(10, 4), 20, l, true)
+		_tx(MetaSemana.texto_premio(MetaSemana.premio(jogador, i, n)), 14, Tema.TEXTO if on else Tema.TEXTO_SUAVE, Vector2(30, 5), 332, l, on)
+	var livre := pode and nivel > 0
+	var txt := "Escolher este" if livre else ("Escolha no domingo" if nivel > 0 and not bool(e.escolheu) else ("Semana encerrada" if bool(e.escolheu) else "Cumpra 1 meta"))
+	var bt := Tema.botao(txt, func(): _escolher_meta(i), livre)
+	bt.disabled = not livre
+	bt.position = Vector2(12, 344)
+	bt.custom_minimum_size = Vector2(368, 40)
+	c.add_child(bt)
+	botoes_meta.append(bt)
+
+
+func _montar_selos(e: Dictionary) -> void:
+	var c := Panel.new()
+	c.position = Vector2(40, 538)
+	c.size = Vector2(1060, 104)
+	c.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 14, Tema.BORDA, 2, 0))
+	add_child(c)
+	var total := int(MetaSemana.cfg().selos)
+	var n := int(e.selos)
+	_tx("Selos: %d de %d" % [n, total], 19, Tema.OURO, Vector2(16, 12), 200, c, true)
+	_tx("1 por dia com um Desafio", 13, Tema.TEXTO_SUAVE, Vector2(16, 42), 220, c)
+	_tx("feito. Pode pular dias.", 13, Tema.TEXTO_SUAVE, Vector2(16, 60), 220, c)
+	for k in total:
+		var s := Panel.new()
+		s.position = Vector2(240 + k * 74, 20)
+		s.size = Vector2(64, 64)
+		s.add_theme_stylebox_override("panel", Tema.caixa(Color("#2a2210") if k < n else Color("#100c22"), 32, Tema.OURO if k < n else Color(1, 1, 1, 0.16), 2, 0))
+		c.add_child(s)
+		if k < n:
+			var ic := Tema.icone_item("desafio_diario", 40)
+			ic.position = Vector2(12, 12)
+			ic.size = Vector2(40, 40)
+			s.add_child(ic)
+		else:
+			_tx(str(k + 1), 20, Color(1, 1, 1, 0.3), Vector2(0, 17), 64, s, true, true)
+	var b := Tema.botao("Chamar criatura rara" if n >= total else "7 selos: criatura rara", func(): chamar_rara.emit(), n >= total)
+	b.disabled = n < total
+	b.position = Vector2(780, 27)
+	b.custom_minimum_size = Vector2(264, 50)
+	c.add_child(b)
+	botoes_meta.append(b)
+
+
+func _escolher_meta(i: int, espirito := "") -> void:
+	var t := agora()
+	var itens := MetaSemana.premio(jogador, i, int(MetaSemana.niveis(jogador, t)[i]))
+	if MetaSemana.pede_espirito(itens) and espirito == "":
+		_perguntar_espirito(i)
+		return
+	var ganhos := MetaSemana.escolher(jogador, i, t, espirito)
+	if ganhos.is_empty():
+		return
+	Som.efeito("conquista")
+	mudou.emit()
+	_montar()
+	var txt := MetaSemana.texto_premio(ganhos.map(func(it): return ["escolha_raro", 1] if String(it[0]) == "escolha_raro" else it))
+	if espirito != "":
+		txt = txt.replace("Espírito Raro à escolha", String(Espiritos.dados(espirito).nome))
+	var l := _tx("Você ganhou: " + txt, 18, Tema.BOM, Vector2(40, 650), 1060, self, true)
+	l.name = "ganho_meta"
+
+
+func _perguntar_espirito(i: int) -> void:
+	painel_espirito = Control.new()
+	painel_espirito.size = Vector2(1280, 720)
+	add_child(painel_espirito)
+	var f := ColorRect.new()
+	f.color = Color(0.02, 0.01, 0.06, 0.82)
+	f.size = Vector2(1280, 720)
+	painel_espirito.add_child(f)
+	var p := Panel.new()
+	p.position = Vector2(250, 160)
+	p.size = Vector2(780, 390)
+	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 16, Color("#5ab4ff"), 2, 0))
+	painel_espirito.add_child(p)
+	_tx("Escolha 1 Espírito Raro", 26, Tema.OURO, Vector2(0, 16), 780, p, true, true)
+	var ops := MetaSemana.espiritos_da_escolha(jogador, agora())
+	for k in ops.size():
+		var d := Espiritos.dados(String(ops[k]))
+		var c := Panel.new()
+		c.position = Vector2(24 + k * 247, 62)
+		c.size = Vector2(238, 254)
+		c.add_theme_stylebox_override("panel", Tema.caixa(Color("#100c22"), 12, Color("#5ab4ff", 0.6), 1, 0))
+		p.add_child(c)
+		var tr := TextureRect.new()
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.texture = load("res://arte/criaturas/espirito_%s.png" % ops[k])
+		tr.position = Vector2(59, 6)
+		tr.set_deferred("size", Vector2(120, 112))
+		c.add_child(tr)
+		_tx(String(d.nome), 18, Tema.TEXTO, Vector2(0, 118), 238, c, true, true)
+		var ef := Tema.label("\n".join(Espiritos.textos_efeitos(String(ops[k]), 1)), 13, Tema.TEXTO_SUAVE)
+		ef.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		ef.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		ef.position = Vector2(10, 144)
+		ef.set_deferred("size", Vector2(218, 58))
+		c.add_child(ef)
+		var b := Tema.botao("Quero este", func(): _escolher_meta(i, String(ops[k])), true)
+		b.position = Vector2(14, 206)
+		b.custom_minimum_size = Vector2(210, 40)
+		b.name = "quero_%d" % k
+		c.add_child(b)
+	var v := Tema.botao("Voltar", func():
+		painel_espirito.queue_free()
+		painel_espirito = null)
+	v.position = Vector2(290, 332)
+	v.custom_minimum_size = Vector2(200, 42)
+	p.add_child(v)
 
 
 # ---------------------------------------------------------------- calendário

@@ -1,0 +1,17 @@
+{
+ "_sobre": "Meta da semana (scripts/core/meta_semana.gd): 9 metas em 3 trilhas. Cada meta cumprida melhora o prêmio da trilha (niveis 1 a 3). No domingo, ou com as 9 prontas, o mago escolhe 1 dos 3 prêmios; quem não escolheu ainda pode escolher depois. 'conta' é o contador (MetaSemana.contador). 'antes' troca a meta para quem ainda não abriu o sistema. 'selos': 1 por dia com um Desafio do Dia feito, não precisam ser seguidos; 7 chamam uma criatura rara.",
+ "nivel_espirito": 20,
+ "selos": 7,
+ "trilhas": [
+  {"id": "explorar", "nome": "Explorar", "cor": "#6fdc8c", "icone": "bussola_rastreio",
+   "metas": [{"conta": "capturas", "texto": "Capture 40 criaturas", "alvo": 40}, {"conta": "totens", "texto": "Gire 15 totens", "alvo": 15}, {"conta": "reinos", "texto": "Visite 3 reinos", "alvo": 3, "antes": {"nivel": 20, "conta": "passos", "texto": "Ande 4.000 passos", "alvo": 4000}}],
+   "niveis": [[["tesouro_ouro", 1]], [["tesouro_runico", 2]], [["tesouro_grimorio", 1]]]},
+  {"id": "lutar", "nome": "Lutar", "cor": "#ff8a6a", "icone": "escudo_duelo",
+   "metas": [{"conta": "series", "texto": "Termine 3 séries do Circuito", "alvo": 3, "antes": {"nivel": 10, "conta": "vitorias", "texto": "Vença 25 batalhas", "alvo": 25}}, {"conta": "raids", "texto": "Vença 2 raids", "alvo": 2, "antes": {"nivel": 20, "conta": "duelos", "texto": "Vença 6 duelos", "alvo": 6}}, {"conta": "torres", "texto": "Tome 3 torres", "alvo": 3}],
+   "niveis": [[["espirito_incomum", 4]], [["espirito_raro", 1], ["espirito_incomum", 4]], [["escolha_raro", 1], ["espirito_incomum", 4]]],
+   "niveis_sem_bau": [[["aco", 4000]], [["aco", 8000]], [["aco", 15000]]]},
+  {"id": "criar", "nome": "Criar", "cor": "#b58cff", "icone": "doce_universal",
+   "metas": [{"conta": "evolucoes", "texto": "Evolua 3 criaturas", "alvo": 3}, {"conta": "ovos", "texto": "Choque 2 ovos", "alvo": 2}, {"conta": "fusoes", "texto": "Tente 1 fusão", "alvo": 1, "antes": {"nivel": 20, "conta": "missoes", "texto": "Conclua 3 missões", "alvo": 3}}],
+   "niveis": [[["doce_universal", 1]], [["doce_universal", 2], ["incubadora_vermelha", 1]], [["doce_universal", 3], ["ovo_epica", 1]]]}
+ ]
+}
