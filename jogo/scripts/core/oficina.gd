@@ -1,7 +1,7 @@
 class_name Oficina
 extends RefCounted
 ## Mural da Oficina (Fase P, docs/briefings/oficina-desbloqueios.md): desbloqueios pagos com Aço Negro.
-## A Essência Mística saiu daqui em 24/12 (pedido do dono): é só da Árvore Arcana.
+## A Seiva Arcana saiu daqui em 24/12 (pedido do dono): é só da Árvore Arcana.
 ## Dados em data/oficina.json (gerado por ferramentas/gerar_oficina.py). Save: Jogador.oficina (ids), Jogador.picareta_equipada.
 ## Os nós casa_N são o mesmo ampliar da casa (Casa.ampliar): comprado em qualquer lugar, vale nos dois.
 
@@ -233,14 +233,14 @@ static func movel_liberado(j: Jogador, preco: int) -> bool:
 
 ## Ao carregar um save antigo: os móveis que o mago já tinha continuam à venda (libera a faixa de preço deles).
 static func migrar(j: Jogador) -> void:
-	if not bool(j.diario.get("mistica_devolvida", false)):  # uma vez por save: a Essência Mística que o Mural já cobrou volta
+	if not bool(j.diario.get("mistica_devolvida", false)):  # uma vez por save: a Seiva Arcana que o Mural já cobrou volta
 		j.diario["mistica_devolvida"] = true
 		var q := 0
 		for id in j.oficina:
 			q += int(no(String(id)).get("devolve", 0))
 		if q > 0:
 			j.inventario.essencia_mistica += q
-			j.avisos.append("A Oficina agora cobra só Aço Negro: %s de Essência Mística voltaram para você. Use na Árvore Arcana." % Rotina.milhar(q))
+			j.avisos.append("A Oficina agora cobra só Aço Negro: %s de Seiva Arcana voltaram para você. Use na Árvore Arcana." % Rotina.milhar(q))
 	for id in ["picareta_comum", "moveis_comuns"]:
 		if not id in j.oficina:
 			j.oficina.append(id)

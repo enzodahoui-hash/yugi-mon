@@ -73,7 +73,7 @@ func _jogador_demo() -> Jogador:
 	Progressao.dar_xp(j.estabulo[0], 20000)
 	j.inventario.adicionar("po_arcano", 2600)
 	j.inventario.adicionar("frag_brasalim", 30)
-	j.inventario.adicionar("pedra_fogo", 1)
+	j.inventario.adicionar("doce_universal", 1)
 	return j
 
 
@@ -129,7 +129,7 @@ func _montar() -> void:
 	estrela.position = Vector2(1180, 20)
 	estrela.flat = true
 	estrela.add_theme_font_size_override("font_size", 40)
-	estrela.tooltip_text = "Favoritar (aparece no filtro Favoritos da Coleção)"
+	estrela.tooltip_text = "Favoritar (aparece no filtro Favoritos das Criaturas)"
 	estrela.pressed.connect(func():
 		_atual().favorito = not _atual().favorito
 		jogador.salvar()
@@ -201,7 +201,7 @@ func _montar() -> void:
 	hp_lbl = Tema.label("", 16, ESCURO)
 	hp_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	linha_hp.add_child(hp_lbl)
-	# cura direto daqui com o item certo da bolsa (Poção, Super Poção ou Essência de Retorno)
+	# cura direto daqui com o item certo da bolsa (Poção, Super Poção ou Pena de Retorno)
 	btn_curar = Tema.botao("", _curar)
 	btn_curar.custom_minimum_size = Vector2(0, 34)
 	btn_curar.add_theme_font_size_override("font_size", 14)
@@ -449,7 +449,7 @@ func _atualizar() -> void:
 			m.marcas_batalha, c.marcas, _ok(m.marcas_batalha >= int(c.marcas)), Progressao.nivel_veterano()]
 	else:
 		recursos_lbl.text = "Fortalecer:  ✧ Pó Arcano %d / %d %s       ◆ Fragmentos: %d" % [tem_po, c.po_arcano, _ok(tem_po >= c.po_arcano), tem_fr]
-	recursos_lbl.tooltip_text = "Fragmentos de %s servem para evoluir." % base_nome + ("\nVale vitória no mato, contra magos, em ginásios e raids, com ela em campo. As vitórias acumulam e cada nível pede mais que o anterior. Não gasta Pó, Aço nem Essência." if veterana else "")
+	recursos_lbl.tooltip_text = "Fragmentos de %s servem para evoluir." % base_nome + ("\nVale vitória no mato, contra magos, em ginásios e raids, com ela em campo. As vitórias acumulam e cada nível pede mais que o anterior. Não gasta Pó, Aço nem Seiva." if veterana else "")
 	recursos_lbl.mouse_filter = Control.MOUSE_FILTER_STOP
 	var falta := maxi(0, int(c.marcas) - m.marcas_batalha)
 	btn_fortalecer.disabled = no_max or falta > 0 or tem_po < c.po_arcano

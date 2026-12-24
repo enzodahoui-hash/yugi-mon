@@ -161,7 +161,7 @@ static func mult_do_totem(item: String) -> int:
 	return int(info("totens").mult_fruta) if ativo() == "totens" and Captura.dados().frutas.has(item) else 1
 
 
-## Essência a mais por capturar esta espécie agora (0.25 = +25%).
+## Seiva a mais por capturar esta espécie agora (0.25 = +25%).
 static func bonus_essencia(especie: String) -> float:
 	var els: Array = Dados.especies.get(especie, {}).get("elementos", [])
 	if ativo() == "cacada" and tipo_da_cacada() in els:

@@ -1,6 +1,6 @@
 class_name Talentos
 extends RefCounted
-## Árvore Arcana (Fase N, briefing 3): talentos do mago comprados com Essência Mística. Dados em data/talentos.json.
+## Árvore Arcana (Fase N, briefing 3): talentos do mago comprados com Seiva Arcana. Dados em data/talentos.json.
 ## Save: Jogador.talentos {id_no: true}, Jogador.recomecos_usados, Inventario.essencia_mistica.
 ## A camada c dos nós exige o marco c-1 do ramo; o marco c exige 4 nós da camada c do ramo e o nível do mago.
 
@@ -71,7 +71,7 @@ static func motivo(j: Jogador, id: String) -> String:
 	if d.has("tipo") and c > 1 and not tem(j, "elemental_%s_%d" % [d.tipo, c - 1]):
 		return "Exige o talento anterior deste tipo."
 	if j.inventario.essencia_mistica < int(d.custo):
-		return "Falta Essência Mística (%d/%d)." % [j.inventario.essencia_mistica, int(d.custo)]
+		return "Falta Seiva Arcana (%d/%d)." % [j.inventario.essencia_mistica, int(d.custo)]
 	return ""
 
 
@@ -95,7 +95,7 @@ static func custo_recomeco(j: Jogador) -> int:
 	return 0 if j.recomecos_usados == 0 else int(cfg().custo_recomeco_aco)
 
 
-## Pergaminho do Recomeço: devolve toda a essência gasta. O primeiro é grátis.
+## Pergaminho do Recomeço: devolve toda a Seiva gasta. O primeiro é grátis.
 static func recomecar(j: Jogador) -> String:
 	if j.talentos.is_empty():
 		return "Nenhum talento para devolver."
@@ -122,13 +122,13 @@ static func texto_efeito(id: String) -> String:
 	return String(d.get("descricao", d.get("nome", "")))
 
 
-# ================================================================ Essência Mística
+# ================================================================ Seiva Arcana
 
-## Parte da Essência que a captura dá agora (a Vigília baixa isto enquanto é ela que captura).
+## Parte da Seiva que a captura dá agora (a Vigília baixa isto enquanto é ela que captura).
 static var parte_captura := 1.0
 
 
-## Essência por uma captura (já com primeira, cintilante, estágio e talentos). Também dá a primeira do dia.
+## Seiva por uma captura (já com primeira, cintilante, estágio e talentos). Também dá a primeira do dia.
 static func essencia_captura(j: Jogador, m: Mistico, primeira: bool) -> int:
 	var e: Dictionary = cfg().essencia
 	var rar := String(Dados.especies.get(m.especie_id, {}).get("raridade", "comum"))
@@ -146,13 +146,13 @@ static func essencia_captura(j: Jogador, m: Mistico, primeira: bool) -> int:
 	return maxi(1, roundi(v * mult_essencia(j) * parte_captura))
 
 
-## Essência por luta vencida. tipo: "selvagem", "duelo" ou "guardia" (cada guardiã de torre); nivel = o do rival.
+## Seiva por luta vencida. tipo: "selvagem", "duelo" ou "guardia" (cada guardiã de torre); nivel = o do rival.
 static func essencia_vitoria(j: Jogador, tipo: String, nivel: int) -> int:
 	var v: Array = cfg().essencia.vitoria[tipo]
 	return roundi((int(v[0]) + nivel / int(v[1])) * mult_essencia(j))
 
 
-## Dá a Essência de uma batalha vencida pelo time (selvagem, duelo, raid ou a final) e devolve quanto foi.
+## Dá a Seiva de uma batalha vencida pelo time (selvagem, duelo, raid ou a final) e devolve quanto foi.
 static func premiar_batalha(j: Jogador, b: Batalha, tipo: String) -> int:
 	var e: Dictionary = cfg().essencia
 	var q := 0
@@ -177,7 +177,7 @@ static func premiar(j: Jogador, chave: String) -> int:
 	return ganhar_essencia(j, roundi(int(cfg().essencia[chave]) * mult_essencia(j)))
 
 
-## De onde vem a Essência Mística, com os números deste mago: [[o que fazer, quanto rende]].
+## De onde vem a Seiva Arcana, com os números deste mago: [[o que fazer, quanto rende]].
 static func como_ganhar(j: Jogador) -> Array:
 	var e: Dictionary = cfg().essencia
 	var k := mult_essencia(j)

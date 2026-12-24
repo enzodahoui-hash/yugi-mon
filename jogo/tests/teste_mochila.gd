@@ -60,8 +60,6 @@ func _cheio(rng: RandomNumberGenerator) -> Jogador:
 	for id in Dados.itens:
 		j.inventario.itens[id] = 1 + absi(hash(id)) % 240
 	j.inventario.itens["selo_cobre"] = 98765  # "×98,8 mil" não pode cobrir o desenho
-	for el in Dados.reinos.reinos:
-		j.inventario.itens["pedra_" + String(el)] = 12
 	j.inventario.itens[Progressao.chave_fragmento(j.time()[0].especie_id)] = 240
 	Oficina.sem_provas = true
 	for id in Oficios.dados().ingredientes:
@@ -87,8 +85,6 @@ func _guia() -> void:
 	var j := Jogador.new()
 	var abas: Array = TelaMochila.guia().abas.map(func(a): return a.id)
 	var ids: Array = Dados.itens.keys() + ["aco_negro", "essencia_arcana", "essencia_mistica", "lume", "brasao_guilda", "fragmentos"]
-	for el in Dados.reinos.reinos:
-		ids.append("pedra_" + String(el))
 	for id in ids:
 		var f := TelaMochila.ficha(id)
 		_ok(not f.is_empty(), "sem ficha: %s" % id)
@@ -130,8 +126,7 @@ func _fontes() -> void:
 		_ok(vem.contains("Totens") == totem.has(id), "%s e os Totens" % id)
 		if totem.get(id, 0) > 0:
 			_ok(vem.contains("nível %d " % totem[id]), "%s: o nível do Totem é %d" % [id, totem[id]])
-		if id != "pedra_elemento":
-			_ok((vem.contains("ina") and (vem.contains("mina") or vem.contains("Mina"))) == mina.has(id), "%s e a mina" % id)
+		_ok((vem.contains("ina") and (vem.contains("mina") or vem.contains("Mina"))) == mina.has(id), "%s e a mina" % id)
 		_ok(vem.to_lower().contains("arbusto") == arbusto.has(id), "%s e os arbustos" % id)
 		_ok(vem.to_lower().contains("caldeirão") == caldeirao.has(id), "%s e o caldeirão" % id)
 		_ok(vem.contains("jardim") == Oficios.dados().plantas.has(id), "%s e o jardim" % id)
@@ -290,7 +285,7 @@ func _usos(j: Jogador) -> void:
 	t._cura.free()
 	t._cura = null
 	t.escolher("reviver")
-	_ok(_apertar(t, "destino", "curar") and _apertar(t._cura, "uid", m.uid) and m.hp == m.hp_max / 2 and t._cura == null, "a Essência de Retorno levanta e a lista fecha sozinha")
+	_ok(_apertar(t, "destino", "curar") and _apertar(t._cura, "uid", m.uid) and m.hp == m.hp_max / 2 and t._cura == null, "a Pena de Retorno levanta e a lista fecha sozinha")
 	m.hp = m.hp_max
 	# selo padrão
 	t = _abrir(j, "captura", "selo_ouro")
@@ -317,7 +312,6 @@ func _vendas(j: Jogador) -> void:
 	_ok(j.inventario.aco_negro == aco + 25 * preco, "o Aço da venda bate")
 	for id in ["po_arcano", "pergaminho_avalanche", "bussola_rastreio"]:  # nunca foram vendidos
 		_ok(not TelaMochila.vende(j, id), "%s não se vende" % id)
-	_ok(TelaMochila.vende(j, "pedra_fogo") and TelaMochila.vende(j, "pedra_universal"), "as pedras se vendem aqui")
 
 
 func _busca(j: Jogador) -> void:

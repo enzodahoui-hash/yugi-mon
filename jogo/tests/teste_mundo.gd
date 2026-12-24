@@ -142,7 +142,7 @@ func _initialize() -> void:
 	for i in 5: await process_frame
 	cena.jogador.inventario.adicionar("reviver", 2)
 	cena.jogador.inventario.adicionar("erva_cura", 3)
-	cena.jogador.inventario.adicionar("pedra_universal")
+	cena.jogador.inventario.adicionar("doce_universal")
 	cena.abrir_mochila()
 	for i in 20: await process_frame
 	await _print("mundo_mochila")
@@ -160,7 +160,7 @@ func _initialize() -> void:
 	assert(cena.jogador.inventario.quantidade("pocao") == pocoes - 1, "a poção é gasta")
 	assert(cena.jogador.usar_cura("reviver", ferido) != "", "não revive quem está de pé")
 	ferido.hp = 0
-	assert(cena.jogador.melhor_cura(ferido) == "reviver", "caído pede Essência de Retorno")
+	assert(cena.jogador.melhor_cura(ferido) == "reviver", "caído pede Pena de Retorno")
 	assert(cena.jogador.usar_cura("pocao", ferido) != "", "poção não levanta caído")
 	assert(cena.jogador.usar_cura("reviver", ferido) == "" and ferido.hp == maxi(1, ferido.hp_max / 2), "revive com metade")
 	ferido.hp = ferido.hp_max

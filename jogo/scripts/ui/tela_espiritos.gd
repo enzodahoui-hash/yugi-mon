@@ -93,7 +93,7 @@ func _montar_topo() -> void:
 	t.position = Vector2(28, 14)
 	add_child(t)
 	var bp := Espiritos.bonus_poder(jogador)
-	var r := Tema.label("Essência Arcana %d   ·   Pó Espiritual %d   ·   Poder Espiritual %s (+%d%% no time)" % [
+	var r := Tema.label("Gemas Arcanas %d   ·   Pó Espiritual %d   ·   Poder Espiritual %s (+%d%% no time)" % [
 		jogador.inventario.essencia_arcana, jogador.inventario.quantidade("po_espiritual"),
 		_milhar(Espiritos.poder(jogador)), roundi(bp * 100)], 17, Tema.TEXTO, true)
 	r.position = Vector2(250, 22)
@@ -240,14 +240,14 @@ func _montar_pedestal() -> void:
 			bf = Tema.botao("★ 5 estrelas: no máximo", func(): pass)
 			bf.disabled = true
 		else:
-			bf = Tema.botao("Subir para %d★ · %d Essência + %d Pó" % [est + 1, c.essencia, c.po], func(): _fortalecer(), true)
+			bf = Tema.botao("Subir para %d★ · %d Gemas + %d Pó" % [est + 1, c.essencia, c.po], func(): _fortalecer(), true)
 			var falta_e := jogador.inventario.essencia_arcana < int(c.essencia)
 			var falta_p := jogador.inventario.quantidade("po_espiritual") < int(c.po)
 			bf.disabled = falta_e or falta_p
 			if bf.disabled:
 				var faltas: Array = []
 				if falta_e:
-					faltas.append("Essência Arcana (%d/%d)" % [jogador.inventario.essencia_arcana, c.essencia])
+					faltas.append("Gemas Arcanas (%d/%d)" % [jogador.inventario.essencia_arcana, c.essencia])
 				if falta_p:
 					faltas.append("Pó Espiritual (%d/%d)" % [jogador.inventario.quantidade("po_espiritual"), c.po])
 				var fl := Tema.label("Falta " + " e ".join(faltas), 14, Tema.RUIM, true)

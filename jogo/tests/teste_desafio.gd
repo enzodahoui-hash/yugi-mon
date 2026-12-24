@@ -1,6 +1,6 @@
 extends SceneTree
 ## Desafio de verdade (pedido do dono, 23/12): as melhores coisas da Oficina pedem provas, não só Aço Negro, e a
-## Essência Mística se ganha lutando. Confere também se toda prova pode ser cumprida e quanto tempo o topo pede.
+## Seiva Arcana se ganha lutando. Confere também se toda prova pode ser cumprida e quanto tempo o topo pede.
 ## Rodar: godot --headless --path . --script res://tests/teste_desafio.gd   (com janela, salva os prints desafio_*)
 
 var falhas := 0
@@ -80,7 +80,7 @@ func _mistica() -> void:
 	var e := j.inventario.essencia_mistica
 	var b := Batalha.new(time, alvo, [], 1)
 	var txt := Sequencia.fim_de_batalha(j, b, "selvagem", true)
-	_checar(j.inventario.essencia_mistica - e == 3 and String(txt[0]).contains("3 Essência Mística"), "selvagem nível 30 dá 3 e avisa: %s" % [txt])
+	_checar(j.inventario.essencia_mistica - e == 3 and String(txt[0]).contains("3 Seiva Arcana"), "selvagem nível 30 dá 3 e avisa: %s" % [txt])
 	e = j.inventario.essencia_mistica
 	Sequencia.fim_de_batalha(j, b, "selvagem", false)
 	_checar(j.inventario.essencia_mistica == e, "derrota não dá")

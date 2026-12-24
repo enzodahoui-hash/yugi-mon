@@ -17,7 +17,7 @@ const DESTINOS := {"cidade": "abrir_cidade", "estabulo": "abrir_estabulo", "evol
 const MAX_CURA := 40  # criaturas na lista de cura: com centenas feridas a tela travava
 
 static var _guia: Dictionary = {}
-static var _vendas: Dictionary = {}  # id -> [loja, preço, é em Essência Arcana?]
+static var _vendas: Dictionary = {}  # id -> [loja, preço, é em Gema Arcana?]
 var jogador: Jogador
 var mundo: Node = null
 var aba := "usar"
@@ -38,6 +38,7 @@ var _casas := {}  # id -> botão da grade
 var _msg: Label
 var _rodape: HBoxContainer
 var _cura: Control = null
+var abrir_em := ""  # item que já abre escolhido (tocaram na moeda em outra tela)
 var _vender_tudo := ""  # item que espera o segundo toque em "Tudo"
 
 
@@ -47,7 +48,7 @@ static func guia() -> Dictionary:
 	return _guia
 
 
-## A ficha do item: a própria ou a da família (pedra_, tesouro_, incubadora_, pergaminhos de golpe, ingredientes).
+## A ficha do item: a própria ou a da família (tesouro_, incubadora_, pergaminhos de golpe, ingredientes).
 static func ficha(id: String) -> Dictionary:
 	var its: Dictionary = guia().itens
 	if its.has(id):
@@ -58,7 +59,7 @@ static func ficha(id: String) -> Dictionary:
 		return its.semente
 	if id.begins_with("pergaminho_"):
 		return its.pergaminho_golpe
-	for fam in ["pedra_", "tesouro_", "incubadora_"]:
+	for fam in ["tesouro_", "incubadora_"]:
 		if id.begins_with(fam):
 			return its[fam]
 	if Oficios.eh_ingrediente(id):
@@ -75,11 +76,9 @@ static func nome(id: String) -> String:
 	if id == "aco_negro":
 		return "Aço Negro"
 	if id == "essencia_arcana":
-		return "Essência Arcana"
+		return "Gema Arcana"
 	if id == "essencia_mistica":
-		return "Essência Mística"
-	if id.begins_with("pedra_") and not Dados.itens.has(id):
-		return "Pedra de " + Dados.nome_elemento(id.substr(6))
+		return "Seiva Arcana"
 	if id.begins_with("semente_"):
 		return "Semente: " + Oficios.nome(id.substr(8))
 	return String(Dados.itens[id].nome) if Dados.itens.has(id) else Oficios.nome(id)
@@ -114,7 +113,7 @@ static func a_venda(j: Jogador, id: String) -> String:
 	if not _vendas.has(id):
 		return ""
 	var v: Array = _vendas[id]
-	return "À venda: %s, por %s." % [v[0], "%d de Essência Arcana" % int(v[1]) if v[2] else "%s de Aço Negro" % Rotina.milhar(Oficina.preco_loja(j, id, int(v[1])))]
+	return "À venda: %s, por %s." % [v[0], Rotina.conta(int(v[1]), "Gema Arcana") if v[2] else "%s de Aço Negro" % Rotina.milhar(Oficina.preco_loja(j, id, int(v[1])))]
 
 
 static func _montar_vendas() -> void:
@@ -148,12 +147,14 @@ static func como_conseguir(j: Jogador, id: String) -> String:
 		vem = vem.substr(0, 1).to_upper() + vem.substr(1) + "."
 	var loja := a_venda(j, id)
 	if loja == "" and vem == "":
+		if id in Mercado.pergaminhos_raros():
+			return "Hoje na Estante do dia da Biblioteca Arcana, em Ozne!" if Mercado.estante().any(func(o): return o.id == id) else "Estante do dia da Biblioteca Arcana, em Ozne: são 3 por dia, e este ainda vai passar por lá."
 		return "Prêmio de missão. Nenhuma biblioteca vende este golpe hoje." if id == "pergaminho_golpe_duplo" else "Nenhuma biblioteca vende este golpe hoje."
 	return (loja + " " + ("Também: " + (vem if vem.begins_with("Totens") else vem.substr(0, 1).to_lower() + vem.substr(1)) if loja != "" and vem != "" else vem)).strip_edges()
 
 
 static func vende(j: Jogador, id: String) -> bool:
-	return j.inventario.quantidade(id) > 0 and (Colecao.categoria(id) != "materiais" or id.begins_with("pedra_"))
+	return j.inventario.quantidade(id) > 0 and Colecao.categoria(id) != "materiais"
 
 
 static func quantidade(j: Jogador, id: String) -> int:
@@ -322,7 +323,14 @@ func _ready() -> void:
 	_rodape.add_theme_constant_override("separation", 8)
 	_por(self, _rodape, Vector2(40, 668))
 	tree_exiting.connect(_ver_aba)
+	var fi := ficha(abrir_em)
+	if abrir_em != "" and not fi.is_empty():
+		aba = String(fi.get("aba", "materiais"))
+		filtro = "tenho" if quantidade(jogador, abrir_em) > 0 else "falta"
+		escolhido = abrir_em
 	atualizar()
+	if escolhido == abrir_em and _casas.has(abrir_em):
+		_rol.ensure_control_visible.call_deferred(_casas[abrir_em])
 
 
 func _por(pai: Control, no: Control, onde: Vector2) -> void:
@@ -425,9 +433,9 @@ func _montar_grade() -> void:
 		if elemento != "":
 			mostra = mostra.filter(func(i): return elemento_do_golpe(i) == elemento)
 	var ordem := {}
-	for i in mostra.size():  # novos primeiro, depois a ordem do guia; pergaminhos por elemento e pedras por último
+	for i in mostra.size():  # novos primeiro, depois a ordem do guia; pergaminhos por elemento
 		var x := String(mostra[i])
-		ordem[x] = "%d%d%s" % [0 if eh_novo(jogador, x) else 1, 1 if x.begins_with("pedra_") else 0,
+		ordem[x] = "%d%s" % [0 if eh_novo(jogador, x) else 1,
 			elemento_do_golpe(x) + _simples(nome(x)) if x.begins_with("pergaminho_") else ("zz" if aba == "golpes" else "") + "%04d" % i]
 	mostra.sort_custom(func(x, y): return ordem[x] < ordem[y])
 	if escolhido not in mostra:
@@ -808,7 +816,7 @@ func _abrir_cura(id: String, recado := "") -> void:
 	for m in quem.slice(0, MAX_CURA):
 		lista.add_child(_linha_cura(id, m))
 	if quem.is_empty():
-		lista.add_child(Tema.label("Ninguém caiu: guarde para depois." if id == "reviver" else "Ninguém ferido agora.%s" % (" Quem caiu precisa da Essência de Retorno." if jogador.estabulo.any(func(m): return m.hp <= 0) else ""), 17, Tema.TEXTO_SUAVE))
+		lista.add_child(Tema.label("Ninguém caiu: guarde para depois." if id == "reviver" else "Ninguém ferido agora.%s" % (" Quem caiu precisa da Pena de Retorno." if jogador.estabulo.any(func(m): return m.hp <= 0) else ""), 17, Tema.TEXTO_SUAVE))
 	elif quem.size() > MAX_CURA:
 		lista.add_child(Tema.label("e mais %d, depois destas" % (quem.size() - MAX_CURA), 14, Tema.TEXTO_SUAVE))
 	v.add_child(Tema.botao("Voltar para a Mochila", func():

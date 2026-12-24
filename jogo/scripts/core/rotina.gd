@@ -50,7 +50,7 @@ static func estado(j: Jogador) -> Dictionary:
 
 # ================================================================ itens
 
-## Dá um item da Rotina: "aco" é Aço Negro, "essencia" é Essência Arcana; o resto vai para a mochila.
+## Dá um item da Rotina: "aco" é Aço Negro, "essencia" é Gema Arcana; o resto vai para a mochila.
 static func dar(j: Jogador, item: String, qtd: int) -> void:
 	if item == "aco":
 		j.inventario.aco_negro += qtd
@@ -75,7 +75,7 @@ static func nome_item(item: String) -> String:
 	if item == "aco":
 		return "Aço Negro"
 	if item == "essencia":
-		return "Essência Arcana"
+		return "Gema Arcana"
 	if item.begins_with("ovo_"):
 		return String(Ovos.info(item.trim_prefix("ovo_")).get("nome", "Ovo"))
 	if item.begins_with("espirito_"):
@@ -118,12 +118,17 @@ static func plural(nome: String, qtd: int) -> String:
 	if qtd <= 1:
 		return nome
 	for par in [["Espírito Incomum", "Espíritos Incomuns"], ["Espírito Raro", "Espíritos Raros"], ["Espírito Épico", "Espíritos Épicos"], ["Espírito Lendário", "Espíritos Lendários"], ["Relíquia Comum", "Relíquias Comuns"], ["Relíquia Rara", "Relíquias Raras"], ["Relíquia Épica", "Relíquias Épicas"], ["Relíquia Lendária", "Relíquias Lendárias"], ["Selo ", "Selos "], ["Baú Espiritual Dourado", "Baús Espirituais Dourados"], ["Baú Espiritual", "Baús Espirituais"], ["Baú Rúnico", "Baús Rúnicos"], ["Baú Estelar", "Baús Estelares"],
-			["Baú ", "Baús "], ["Ovo ", "Ovos "], ["Incubadora ", "Incubadoras "], ["Envelope ", "Envelopes "], ["Pedra Universal", "Pedras Universais"], ["Cajá Gêmeo", "Cajás Gêmeos"],
+			["Baú ", "Baús "], ["Ovo ", "Ovos "], ["Incubadora ", "Incubadoras "], ["Envelope ", "Envelopes "], ["Gema Arcana", "Gemas Arcanas"], ["Lasca ", "Lascas "], ["Pena de Retorno", "Penas de Retorno"], ["Cajá Gêmeo", "Cajás Gêmeos"],
 			["Pergaminho ", "Pergaminhos "], ["Vela ", "Velas "], ["Chá ", "Chás "], ["Cristal ", "Cristais "], ["Super Poção", "Super Poções"],
 			["Pitanga Dourada", "Pitangas Douradas"], ["Jabuticaba Rúnica", "Jabuticabas Rúnicas"], ["Doce Universal", "Doces Universais"]]:
 		if nome.begins_with(par[0]):
 			return par[1] + nome.substr(String(par[0]).length())
 	return nome
+
+
+## conta(3, "Gema Arcana") → "3 Gemas Arcanas".
+static func conta(qtd: int, nome: String) -> String:
+	return "%s %s" % [milhar(qtd), plural(nome, qtd)]
 
 
 static func tem_bau(j: Jogador) -> bool:

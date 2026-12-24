@@ -3,7 +3,7 @@
 
 Pedido do dono (15/12), com referência de um mural de contatos: um quadro escuro com linhas finas, a Ferreira
 no centro e 6 ramos com cartões, cada nó um ícone quadrado com preço em Aço Negro.
-O segundo número da tabela é a Essência Mística que o nó custava até 24/12 (o dono tirou): vira `devolve`, usado só para
+O segundo número da tabela é a Seiva Arcana que o nó custava até 24/12 (o dono tirou): vira `devolve`, usado só para
 devolver a de quem já tinha pago.
 
 Gera:

@@ -13,6 +13,7 @@ const CRIATURAS_PAG := 5
 const CRITERIOS := ["poder", "crescente", "plena"]
 
 var jogador: Jogador
+var mundo: Node = null  # para as abas trocarem de tela
 var filtro := "prontas"  # prontas | repetidas | todas
 var busca := ""
 var elemento := ""
@@ -111,8 +112,7 @@ func _arte(id: String, p: Vector2, t: Vector2, pai: Control) -> TextureRect:
 # ---------------------------------------------------------------- topo (fica: a busca não perde o foco)
 
 func _montar_topo() -> void:
-	_icone("evolucao_espiral", Vector2(28, 8), 40, self)
-	_txt("Evolução", 32, Tema.OURO, Vector2(76, 6), self, 0.0, true)
+	AbasCriaturas.por(self, mundo, jogador, "criaturas", "prontas")
 	var campo := LineEdit.new()
 	campo.placeholder_text = "Buscar espécie..."
 	campo.position = Vector2(466, 54)
@@ -188,7 +188,7 @@ func atualizar() -> void:
 	var doces := jogador.inventario.quantidade("doce_universal")
 	_icone("doce_universal", Vector2(1010, 12), 34, _corpo)
 	_txt("Doce Universal ×%d" % doces, 17, Color("#d9a8ff"), Vector2(1050, 16), _corpo, 0.0, true)
-	_txt("%s criaturas de %d espécies. Quem tem o IV melhor chega mais longe." % [Rotina.milhar(jogador.estabulo.size()), _linhas.size()], 15, Tema.TEXTO_SUAVE, Vector2(232, 22), _corpo)
+	_txt("%s %s de %d %s" % [Rotina.milhar(jogador.estabulo.size()), "criatura" if jogador.estabulo.size() == 1 else "criaturas", _linhas.size(), "espécie" if _linhas.size() == 1 else "espécies"], 15, Tema.TEXTO_SUAVE, Vector2(640, 20), _corpo, 330)
 	var x := 28.0
 	for par in [["prontas", "Prontas (%d)" % _prontas.size()], ["repetidas", "Repetidas (%d)" % _linhas.values().filter(func(l): return l.size() > 1).size()], ["todas", "Todas (%d)" % _linhas.size()]]:
 		var b := _bt(par[1], func():

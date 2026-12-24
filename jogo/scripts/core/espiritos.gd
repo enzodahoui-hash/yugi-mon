@@ -6,12 +6,12 @@ extends RefCounted
 ## Bônus somam entre si (não multiplicam) e respeitam os tetos do JSON.
 ## Chaves de efeito: atk, def, hp (todas as criaturas), atk_tipo/def_tipo (só dos tipos do espírito),
 ## aco (Aço Negro da mineração), captura, xp (mago e criaturas), totem (itens extras), essencia,
-## missao (Aço e Essência das missões), cintilante (chance de cintilante).
+## missao (Aço e Gemas das missões), cintilante (chance de cintilante).
 
 const NOMES_EFEITO := {
 	"atk": "ataque de todas as criaturas", "def": "defesa de todas as criaturas", "hp": "vida de todas as criaturas",
 	"aco": "Aço Negro na mineração", "captura": "chance de captura", "xp": "XP do mago e das criaturas",
-	"totem": "chance de item extra nos totens", "essencia": "Essência Arcana ganha", "missao": "recompensa das missões",
+	"totem": "chance de item extra nos totens", "essencia": "Gemas Arcanas ganhas", "missao": "recompensa das missões",
 	"cintilante": "chance de cintilante",
 }
 const NOMES_TIPO := {"fogo": "Fogo", "agua": "Água", "floresta": "Floresta", "pedra": "Pedra", "vento": "Vento",
@@ -323,7 +323,7 @@ static func fortalecer(j: Jogador, id: String) -> String:
 	if c.is_empty():
 		return "Já está no máximo (5 estrelas)." if j.espiritos.has(id) else "Você ainda não tem este espírito."
 	if j.inventario.essencia_arcana < int(c.essencia):
-		return "Falta Essência Arcana (%d/%d)." % [j.inventario.essencia_arcana, c.essencia]
+		return "Faltam Gemas Arcanas (%d/%d)." % [j.inventario.essencia_arcana, c.essencia]
 	if j.inventario.quantidade("po_espiritual") < int(c.po):
 		return "Falta Pó Espiritual (%d/%d)." % [j.inventario.quantidade("po_espiritual"), c.po]
 	j.inventario.essencia_arcana -= int(c.essencia)

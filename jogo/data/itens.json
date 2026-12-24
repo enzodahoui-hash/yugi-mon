@@ -14,7 +14,7 @@
       "texto": "Cura 150 HP de um Místico."
     },
     "reviver": {
-      "nome": "Essência de Retorno",
+      "nome": "Pena de Retorno",
       "raridade": "incomum",
       "uso": "fora_batalha",
       "texto": "Revive um Místico caído com metade do HP."
@@ -37,29 +37,17 @@
       "uso": "captura",
       "texto": "Captura 90% melhor que o de cobre."
     },
-    "pedra_elemento": {
-      "nome": "Pedra Elemental",
-      "raridade": "rara",
-      "uso": "evolucao",
-      "texto": "Sai de um elemento sorteado (ex.: Pedra de Fogo). Não é mais exigida para evoluir: dá para vender na Mochila."
-    },
     "doce_universal": {
       "nome": "Doce Universal",
       "raridade": "épica",
       "uso": "evolucao",
       "texto": "Vira 5 fragmentos da espécie que você escolher (na ficha da criatura ou em Criaturas ▸ Evolução). 15% de chance a cada batalha lutada."
     },
-    "pedra_universal": {
-      "nome": "Pedra Universal",
-      "raridade": "épica",
-      "uso": "evolucao",
-      "texto": "Não é mais exigida para evoluir: dá para vender na Mochila."
-    },
     "fragmento_minerio": {
-      "nome": "Fragmento de Minério",
+      "nome": "Lasca de Minério",
       "raridade": "comum",
       "uso": "casa",
-      "texto": "Material da Forja da casa e do caldeirão (Pó Arcano). O Ferreiro também troca por Aço Negro."
+      "texto": "Material da Forja da casa e do caldeirão (Pó Arcano). O Ferreiro troca por Aço Negro e a Joalheria vende."
     },
     "po_arcano": {
       "nome": "Pó Arcano",
@@ -95,7 +83,7 @@
       "nome": "Erva de Cura",
       "raridade": "comum",
       "uso": "alquimia",
-      "texto": "Ingrediente do caldeirão do Alquimista: Poção, Super Poção, Essência de Retorno e Isca Aromática."
+      "texto": "Ingrediente do caldeirão do Alquimista: Poção, Super Poção, Pena de Retorno e Isca Aromática."
     },
     "flor_visao": {
       "nome": "Flor da Visão",
@@ -107,13 +95,7 @@
       "nome": "Trevo Dourado",
       "raridade": "épica",
       "uso": "atributo",
-      "texto": "Ingrediente do caldeirão do Alquimista: Essência de Retorno e Jabuticaba Rúnica."
-    },
-    "pedra_engrenagem": {
-      "nome": "Pedra de Engrenagem",
-      "raridade": "rara",
-      "uso": "evolucao",
-      "texto": "Pedra rúnica com engrenagens por dentro. Não é mais exigida para evoluir: dá para vender na Mochila."
+      "texto": "Ingrediente do caldeirão do Alquimista: Pena de Retorno e Jabuticaba Rúnica."
     },
     "bussola_rastreio": {
       "nome": "Bússola de Rastreio",
@@ -173,7 +155,7 @@
       "nome": "Baú Espiritual",
       "raridade": "rara",
       "uso": "bau",
-      "texto": "Ganho a cada nível do mago a partir do 20. Abra na tela de Espíritos: Essência Arcana, Pó Espiritual, Aço Negro e, com sorte, um espírito."
+      "texto": "Ganho a cada nível do mago a partir do 20. Abra na tela de Espíritos: Gemas Arcanas, Pó Espiritual, Aço Negro e, com sorte, um espírito."
     },
     "bau_espiritual_dourado": {
       "nome": "Baú Espiritual Dourado",

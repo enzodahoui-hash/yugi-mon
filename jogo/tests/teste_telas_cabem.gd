@@ -35,6 +35,11 @@ func _initialize() -> void:
 		m.bloqueado = false
 		par[1].call()
 		await _conferir(m, par[0])
+	for loja in Interiores.dados().lojas:
+		m.bloqueado = false
+		m.mapa.loja = Interiores.loja(loja).itens
+		m.abrir_loja(String(Interiores.loja(loja).nome))
+		await _conferir(m, "loja: " + String(loja))
 	m.bloqueado = false
 	m.abrir_rotina()
 	(m.tela_rotina.abas.semana as Button).pressed.emit()
@@ -87,8 +92,6 @@ func _initialize() -> void:
 	await _conferir(m, "golpes com todos os pergaminhos")
 	for it in Dados.itens:
 		_checar(ResourceLoader.exists("res://arte/itens/%s.png" % it) or String(it).begins_with("pergaminho_"), "item sem ícone: %s" % it)
-	for el in Dados.reinos.reinos:
-		_checar(ResourceLoader.exists("res://arte/itens/pedra_%s.png" % el), "pedra sem ícone: %s" % el)
 	print("TELAS CABEM OK" if falhas == 0 else "TELAS: %d problema(s)" % falhas)
 	m.queue_free()
 	await process_frame
@@ -107,8 +110,6 @@ func _cheio() -> Jogador:
 	for it in Dados.itens:
 		if it != "aco_negro":
 			j.inventario.itens[it] = 9999
-	for el in Dados.reinos.reinos:
-		j.inventario.itens["pedra_" + String(el)] = 9999
 	var ids: Array = Dados.especies.keys()
 	for i in 240:
 		var c := Mistico.criar(ids[i % ids.size()], 5 + i % 46, rng)

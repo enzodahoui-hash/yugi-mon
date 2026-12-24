@@ -52,12 +52,12 @@
  },
  "acoes": {
   "8,15": {
-   "tipo": "livros_reinos",
-   "dica": "[E] Livros dos sete reinos"
+   "tipo": "estante_dia",
+   "dica": "[E] Estante do dia: 3 pergaminhos raros"
   },
   "9,15": {
-   "tipo": "livros_reinos",
-   "dica": "[E] Livros dos sete reinos"
+   "tipo": "estante_dia",
+   "dica": "[E] Estante do dia: 3 pergaminhos raros"
   },
   "9,18": {
    "tipo": "livros_reinos",

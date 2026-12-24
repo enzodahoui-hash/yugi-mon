@@ -267,7 +267,7 @@ static func ao_capturar(j: Jogador, m: Mistico, primeira: bool, excelente := fal
 	var ess := Talentos.ganhar_essencia(j, roundi(Talentos.essencia_captura(j, m, primeira) * (1.0 + do_dia)))
 	if do_dia > 0.0:
 		Eventos.estado(j).capturas_tipo = int(Eventos.estado(j).capturas_tipo) + 1
-	txt.append("+%d Essência Mística%s" % [ess, "" if do_dia <= 0.0 else " (%s: +%d%%)" % ["Caçada Elemental" if Eventos.ativo() == "cacada" else "tipo do dia", roundi(do_dia * 100)]])
+	txt.append("+%d Seiva Arcana%s" % [ess, "" if do_dia <= 0.0 else " (%s: +%d%%)" % ["Caçada Elemental" if Eventos.ativo() == "cacada" else "tipo do dia", roundi(do_dia * 100)]])
 	var subiu := dar_xp_mago(j, xp)
 	txt.append("+%d XP de mago pela captura%s" % [xp * mult_xp(j), (" (" + ", ".join(partes) + ")") if not partes.is_empty() else ""])
 	if subiu > 0:
@@ -290,7 +290,7 @@ static func ao_evoluir(j: Jogador, nova_especie: String) -> Array:
 	var xp := int(c.get("evoluir", 0)) + (int(c.get("primeira_evolucao", 0)) if primeira else 0)
 	var txt: Array = ["+%d XP de mago pela evolução%s" % [xp * mult_xp(j), " (1ª vez!)" if primeira else ""]]
 	var ess := Talentos.ganhar_essencia(j, roundi(int(Talentos.cfg().essencia.evoluir) * Talentos.mult_essencia(j)))
-	txt.append("+%d Essência Mística" % ess)
+	txt.append("+%d Seiva Arcana" % ess)
 	if dar_xp_mago(j, xp) > 0:
 		txt.append("Você subiu para o nível de mago %d!" % j.nivel)
 	return txt

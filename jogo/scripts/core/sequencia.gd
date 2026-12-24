@@ -135,7 +135,7 @@ static func fim_de_batalha(j: Jogador, b: Batalha, tipo: String, venceu: bool, d
 	var ess := Talentos.premiar_batalha(j, b, tipo)
 	var txt := vencer(j)
 	if ess > 0:
-		txt.push_front("+%d Essência Mística" % ess)
+		txt.push_front("+%d Seiva Arcana" % ess)
 	var esp := Espiritos.achados(j, tipo, b.rng)
 	if esp != "":
 		txt.append(esp)

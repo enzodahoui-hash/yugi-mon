@@ -9,7 +9,7 @@ signal mudou
 const NOMES_EFEITO := {
 	"atk": "Ataque das criaturas", "def": "Defesa das criaturas", "hp": "Vida das criaturas",
 	"aco": "Aço Negro na mineração", "batida": "Batidas mais rápidas", "recarga": "Pedras voltam mais rápido",
-	"veio_duplo": "Chance de Veio Duplo", "captura": "Chance de captura", "essencia_mistica": "Essência Mística",
+	"veio_duplo": "Chance de Veio Duplo", "captura": "Chance de captura", "essencia_mistica": "Seiva Arcana",
 	"totem": "Itens dos totens", "cintilante": "Chance de cintilante", "espiritos": "Força dos espíritos",
 	"xp": "XP das criaturas", "missao": "Recompensa de missões", "espaco_espirito": "Espaço de espírito",
 	"afinidade": "Dano com vantagem de tipo", "pele_elemental": "Menos dano de golpes fortes contra você",
@@ -58,7 +58,7 @@ func _montar() -> void:
 	es.add_theme_constant_override("separation", 8)
 	add_child(es)
 	es.add_child(Tema.icone_item("essencia_mistica", 32))
-	es.add_child(Tema.label("Essência Mística %d   ·   gasta na árvore %d   ·   talentos %d" % [jogador.inventario.essencia_mistica, Talentos.essencia_gasta(jogador), jogador.talentos.size()], 17, Tema.TEXTO))
+	es.add_child(Tema.label("Seiva Arcana %d   ·   gasta na árvore %d   ·   talentos %d" % [jogador.inventario.essencia_mistica, Talentos.essencia_gasta(jogador), jogador.talentos.size()], 17, Tema.TEXTO))
 	var abas := HBoxContainer.new()
 	abas.position = Vector2(24, 60)
 	abas.add_theme_constant_override("separation", 6)
@@ -208,12 +208,12 @@ func _montar_detalhe() -> void:
 	p.add_child(v)
 	if sel == "":
 		v.add_child(Tema.label("Escolha um talento", 20, Tema.OURO))
-		var dica := Tema.label("A Essência Mística é gasta só aqui. Cada camada abre com o marco da camada de baixo.", 15, Tema.TEXTO_SUAVE)
+		var dica := Tema.label("A Seiva Arcana é gasta só aqui. Cada camada abre com o marco da camada de baixo.", 15, Tema.TEXTO_SUAVE)
 		dica.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		dica.custom_minimum_size = Vector2(370, 0)
 		v.add_child(dica)
 		v.add_child(HSeparator.new())
-		v.add_child(Tema.label("Como ganhar Essência Mística", 17, Tema.OURO))
+		v.add_child(Tema.label("Como ganhar Seiva Arcana", 17, Tema.OURO))
 		for f in Talentos.como_ganhar(jogador):
 			var h := HBoxContainer.new()
 			v.add_child(h)
@@ -233,7 +233,7 @@ func _montar_detalhe() -> void:
 			v.add_child(Tema.label("✓ Aprendido", 18, Tema.BOM))
 		else:
 			var m := Talentos.motivo(jogador, sel)
-			var b := Tema.botao("Aprender · %d Essência Mística" % int(d.custo), func():
+			var b := Tema.botao("Aprender · %d Seiva Arcana" % int(d.custo), func():
 				var r := Talentos.comprar(jogador, sel)
 				msg = "Talento aprendido: %s!" % d.nome if r == "" else r
 				if r == "":
@@ -269,7 +269,7 @@ func _montar_detalhe() -> void:
 	var c := Talentos.custo_recomeco(jogador)
 	var rt := "Pergaminho do Recomeço · %s" % ("grátis" if c == 0 else "%d Aço" % c)
 	if _confirmar_recomeco:
-		rt = "Confirmar: devolver %d Essência?" % Talentos.essencia_gasta(jogador)
+		rt = "Confirmar: devolver %d de Seiva?" % Talentos.essencia_gasta(jogador)
 	var br := Tema.botao(rt, func():
 		if not _confirmar_recomeco:
 			_confirmar_recomeco = true
@@ -277,7 +277,7 @@ func _montar_detalhe() -> void:
 			return
 		_confirmar_recomeco = false
 		var r := Talentos.recomecar(jogador)
-		msg = "Árvore zerada: a Essência voltou." if r == "" else r
+		msg = "Árvore zerada: a Seiva voltou." if r == "" else r
 		if r == "":
 			sel = ""
 			mudou.emit()

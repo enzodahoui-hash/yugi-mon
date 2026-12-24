@@ -19,7 +19,7 @@
   ],
   "evoluir": 10,
   "primeira_do_dia": 15,
-  "_vitoria": "Mística ganha lutando (pedido do dono, 23/12): [base, mais 1 a cada N níveis do rival]. A Vigília não luta, então não dá. raid é por estrela; torre é o extra de quem toma a torre.",
+  "_vitoria": "Seiva Arcana ganha lutando (pedido do dono, 23/12): [base, mais 1 a cada N níveis do rival]. A Vigília não luta, então não dá. raid é por estrela; torre é o extra de quem toma a torre.",
   "vitoria": {
    "selvagem": [
     1,
@@ -425,7 +425,7 @@
    "efeito": {
     "essencia_mistica": 0.05
    },
-   "nome": "+5% Essência",
+   "nome": "+5% Seiva",
    "ordem": 1
   },
   "colecionador_1_3": {
@@ -458,7 +458,7 @@
    "efeito": {
     "essencia_mistica": 0.05
    },
-   "nome": "+5% Essência",
+   "nome": "+5% Seiva",
    "ordem": 0
   },
   "colecionador_2_2": {
@@ -491,7 +491,7 @@
    "efeito": {
     "essencia_mistica": 0.05
    },
-   "nome": "+5% Essência",
+   "nome": "+5% Seiva",
    "ordem": 3
   },
   "colecionador_3_1": {
@@ -524,7 +524,7 @@
    "efeito": {
     "essencia_mistica": 0.05
    },
-   "nome": "+5% Essência",
+   "nome": "+5% Seiva",
    "ordem": 2
   },
   "colecionador_3_4": {
@@ -575,7 +575,7 @@
     "cintilante": 0.5
    },
    "nome": "Rastro Lendário",
-   "descricao": "+25% Essência Mística e chance de cintilante mais +50%.",
+   "descricao": "+25% Seiva Arcana e chance de cintilante mais +50%.",
    "ordem": 99
   },
   "arcano_1_1": {
@@ -1149,5 +1149,5 @@
    "ordem": 9
   }
  },
- "_custos": "24/12: a Essência Mística saiu da Oficina, então a Árvore ficou com ela. Camada 3 e marcos 2 e 3 subiram (total 21.480 para 37.380): o começo continua barato e a árvore cheia pede umas 95 horas jogando de tudo."
+ "_custos": "24/12: a Seiva Arcana saiu da Oficina, então a Árvore ficou com ela. Camada 3 e marcos 2 e 3 subiram (total 21.480 para 37.380): o começo continua barato e a árvore cheia pede umas 95 horas jogando de tudo."
 }

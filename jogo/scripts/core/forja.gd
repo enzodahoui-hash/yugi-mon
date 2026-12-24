@@ -1,7 +1,7 @@
 class_name Forja
 extends RefCounted
 ## Forja Rúnica (Fase O, briefing 5.2): forja relíquias de um conjunto que o mago já achou, com Aço Negro e
-## Fragmentos de Minério, e funde 3 relíquias soltas da mesma raridade numa melhor.
+## Lascas de Minério, e funde 3 relíquias soltas da mesma raridade numa melhor.
 ## O martelo (3 batidas no ritmo) dá até 10% de chance de a peça sair uma raridade acima, dentro da fornalha.
 
 
@@ -55,7 +55,7 @@ static func motivo(j: Jogador, i: int, cid: String, tipo: String) -> String:
 		return "Falta Aço Negro (%d de %d)." % [j.inventario.aco_negro, custo(j, i)]
 	var fr := int(fornalha(i).minerio)
 	if Casa.quanto_tem(j, "fragmento_minerio") < fr:
-		return "Falta Fragmento de Minério (%d de %d): cai na mina." % [Casa.quanto_tem(j, "fragmento_minerio"), fr]
+		return "Faltam Lascas de Minério (%d de %d): caem na mina e a Joalheria vende." % [Casa.quanto_tem(j, "fragmento_minerio"), fr]
 	return ""
 
 

@@ -37,7 +37,7 @@ static func ganhos(antes: Dictionary, depois: Dictionary) -> Array:
 
 ## Linhas que os ícones não contam: captura, espíritos, relíquias, cartas, nível, aprendizes.
 static func linhas(textos: Array) -> Array:
-	return textos.filter(func(t): return not (String(t).begins_with("Raid vencida!") or String(t).begins_with("Frutas:") or String(t).ends_with("Pó Espiritual") or String(t).ends_with("Essência Mística")))
+	return textos.filter(func(t): return not (String(t).begins_with("Raid vencida!") or String(t).begins_with("Frutas:") or String(t).ends_with("Pó Espiritual") or String(t).ends_with("Seiva Arcana")))
 
 
 func montar(lista: Array, textos: Array, estrelas: int) -> void:
@@ -63,7 +63,7 @@ func montar(lista: Array, textos: Array, estrelas: int) -> void:
 
 
 func _item(p: Control, id: String, qtd: int, onde: Vector2) -> void:
-	var nome := "Essência Mística" if id == "mistica" else Rotina.nome_item(id)
+	var nome := "Seiva Arcana" if id == "mistica" else Rotina.nome_item(id)
 	if id.begins_with("frag_"):
 		nome = "Fragmentos"
 		var esp := id.trim_prefix("frag_")

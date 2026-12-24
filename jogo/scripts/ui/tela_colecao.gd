@@ -1,9 +1,8 @@
 class_name TelaColecao
 extends Control
-## Tela de Coleção (Fase K8, docs/briefings/exploracao-e-colecao.md): os Místicos em grade de 5 colunas
-## (Poder, nome, favorito, Cintilante, HP), com busca, filtros e ordem; a aba "Espécies" mostra todas as
-## espécies do Bestiário, as que o jogador não tem EM SOMBRA. Em cima, o botão da Expedição (K7) e o da
-## Mochila, que abre a tela de verdade (TelaMochila): antes havia uma segunda lista de itens aqui.
+## Criaturas ▸ Todas (Fase K8, docs/briefings/exploracao-e-colecao.md): os Místicos em grade de 5 colunas
+## (Poder, nome, favorito, Cintilante, HP), com busca, filtros e ordem. O álbum de espécies em sombra fica no
+## Bestiário. Em cima, as abas (AbasCriaturas), o botão da Expedição (K7) e o da Mochila.
 
 var jogador: Jogador
 var mundo: Node = null  # o mundo (para saber os reinos abertos); pode ser nulo nos testes
@@ -15,7 +14,6 @@ var raridade := ""
 var so_favoritos := false
 var so_cintilantes := false
 var so_lendarias := false
-var aba := "misticos"  # "misticos" ou "especies"
 
 const POR_PAGINA := 30  # só a página vira nó: com 1.500 criaturas a tela abre na hora
 var pagina := 0
@@ -44,30 +42,12 @@ func _ready() -> void:
 	fundo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(fundo)
 
-	var titulo := Tema.label("Coleção", 32, Tema.OURO, true)
-	titulo.position = Vector2(24, 10)
-	add_child(titulo)
+	AbasCriaturas.por(self, mundo, jogador, "criaturas", "todas")
 	_contagem = Tema.label("", 16, Tema.TEXTO_SUAVE)
-	_contagem.position = Vector2(180, 22)
+	_contagem.position = Vector2(640, 20)
+	_contagem.size = Vector2(300, 24)
+	_contagem.clip_text = true
 	add_child(_contagem)
-
-	# abas
-	var abas := HBoxContainer.new()
-	abas.position = Vector2(560, 6)
-	abas.add_theme_constant_override("separation", 6)
-	add_child(abas)
-	for a in [["misticos", "Meus Místicos"], ["especies", "Espécies"]]:
-		var b := Button.new()
-		b.text = a[1]
-		b.toggle_mode = true
-		b.button_pressed = aba == a[0]
-		var chave: String = a[0]
-		b.pressed.connect(func():
-			aba = chave
-			for x in abas.get_children():
-				x.set_pressed_no_signal(x == b)
-			atualizar())
-		abas.add_child(b)
 
 	# busca e ordem
 	var linha1 := HBoxContainer.new()
@@ -228,18 +208,15 @@ func atualizar() -> void:
 	_contagem.add_theme_color_override("font_color", Tema.RUIM if Bolsa.cheia(jogador) else Tema.TEXTO_SUAVE)
 	var n_fracas := Bolsa.fracas(jogador, 70).size()
 	_btn_descarte.text = "Descartar repetidas" + (" (%d)" % n_fracas if n_fracas > 0 else "")
-	var filtro := str([aba, busca, ordem, elemento, raridade, so_favoritos, so_cintilantes, so_lendarias])
+	var filtro := str([busca, ordem, elemento, raridade, so_favoritos, so_cintilantes, so_lendarias])
 	if filtro != _filtro_antes:  # filtro novo começa da primeira página
 		pagina = 0
 		_filtro_antes = filtro
-	if aba == "especies":
-		_montar_especies(tem)
-	else:
-		var lista := _paginar(filtrados())
-		for m in lista:
-			_grade.add_child(_carta(m))
-		if lista.is_empty():
-			_grade.add_child(Tema.label("Nenhum Místico com esses filtros.", 16, Tema.TEXTO_SUAVE))
+	var lista := _paginar(filtrados())
+	for m in lista:
+		_grade.add_child(_carta(m))
+	if lista.is_empty():
+		_grade.add_child(Tema.label("Nenhum Místico com esses filtros.", 16, Tema.TEXTO_SUAVE))
 
 
 ## Recorta a página atual e atualiza a barra de páginas.
@@ -335,45 +312,6 @@ func uid_fora(uid: String) -> String:
 	return jogador.onde_esta(uid)
 
 
-## Aba "Espécies": todas, na ordem do Bestiário; as que o jogador não tem ficam em sombra.
-func _montar_especies(tem: Dictionary) -> void:
-	var num := TelaBestiario.ordem_bestiario()
-	var passam: Array = []
-	for id in num:
-		var e: Dictionary = Dados.especies[id]
-		if elemento != "" and not elemento in e.elementos:
-			continue
-		if raridade != "" and e.raridade != raridade:
-			continue
-		if so_lendarias and not e.raridade in ["lendaria", "suprema"]:
-			continue
-		var visto := int(jogador.diario.especies_vistas.get(Progressao.especie_base(id), 0)) > 0
-		var nome: String = e.nome if (tem.has(id) or visto) else "???"
-		if busca != "" and not nome.to_lower().contains(busca.to_lower()):
-			continue
-		passam.append([id, nome])
-	for par in _paginar(passam):
-		var id: String = par[0]
-		var nome: String = par[1]
-		var p := PanelContainer.new()
-		p.custom_minimum_size = Vector2(239, 150)
-		p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL_2 if tem.has(id) else Color(Tema.PAINEL, 0.8), 14, Tema.BORDA, 1, 6))
-		var c := Control.new()
-		p.add_child(c)
-		var a := ArteCriatura.new()
-		a.especie_id = id
-		a.position = Vector2(54, 4)
-		a.size = Vector2(120, 100)
-		a.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		c.add_child(a)
-		if not tem.has(id):
-			a.sombra = ArteCriatura.sombra_de(jogador, id) if ArteCriatura.estado_especie(jogador, id) != "capturada" else ArteCriatura.Sombra.SOMBRA
-		var n := Tema.label("#%d  %s" % [num.find(id) + 1, nome], 15, Tema.TEXTO if tem.has(id) else Tema.TEXTO_SUAVE, tem.has(id))
-		n.position = Vector2(6, 108)
-		c.add_child(n)
-		_grade.add_child(p)
-
-
 func abrir_criatura(m: Mistico) -> void:
 	var cena: Control = load("res://scenes/criatura.tscn").instantiate()
 	cena.jogador = jogador
@@ -386,7 +324,7 @@ func _abrir_sub(cena: Control, onde := Vector2(930, 666)) -> void:
 		_sub.queue_free()
 	_sub = cena
 	add_child(cena)
-	var voltar := Tema.botao("Voltar à Coleção", func():
+	var voltar := Tema.botao("Voltar às Criaturas", func():
 		cena.queue_free()
 		_sub = null
 		atualizar())

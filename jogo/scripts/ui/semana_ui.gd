@@ -65,7 +65,7 @@ static func resumo() -> Dictionary:
 		return {"icone": String(i.icone), "titulo": tit, "sub": "%s · %s" % [i.curto, Eventos.duracao(Eventos.fim_evento(t) - t)], "cor": Color(String(i.cor))}
 	var tp := Eventos.tipo_do_dia()
 	if tp != "":
-		return {"icone": "tipo_" + tp, "titulo": "Tipo do dia: %s" % Dados.nome_elemento(tp), "sub": "3× mais comum · +25% essência", "cor": Tema.cor_elemento(tp)}
+		return {"icone": "tipo_" + tp, "titulo": "Tipo do dia: %s" % Dados.nome_elemento(tp), "sub": "3× mais comum · +25% Seiva", "cor": Tema.cor_elemento(tp)}
 	var p := Eventos.info(Eventos.evento_da_semana(t))
 	return {"icone": String(p.icone), "titulo": String(p.nome), "sub": "Começa hoje às %dh" % int(Eventos.cfg().inicio_h), "cor": Color(String(p.cor))}
 

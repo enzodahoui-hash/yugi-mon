@@ -157,7 +157,7 @@ func _trocar_aba(id: String) -> void:
 		"controles":
 			_titulo("Teclado e mouse")
 			for par in [["W A S D / setas", "andar"], ["Clique no mapa", "andar até lá"], ["E / Espaço", "interagir e avançar diálogo"],
-					["T", "Time"], ["I", "Estábulo"], ["B", "Mochila"], ["X", "Deck"], ["C", "Coleção"], ["K", "Bestiário"],
+					["T", "Time"], ["I", "Ficha da criatura"], ["B", "Mochila"], ["X", "Deck"], ["C", "Criaturas"], ["K", "Bestiário"],
 					["J", "Diário"], ["R", "Rastreio (nível 30)"], ["Z", "Modo Foto"], ["Esc", "fechar janelas"], ["Clique na missão", "ir até ela"],
 					["Celular", "joystick à esquerda, Agir à direita; tocar no mapa também anda"]]:
 				var l := HBoxContainer.new()

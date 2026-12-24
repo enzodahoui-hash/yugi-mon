@@ -82,7 +82,6 @@ func _initialize() -> void:
 	var antigo_dragao := Mistico.from_dict({"especie": "capilume", "nivel": 5, "iv": {"hp": 1, "atk": 1, "def": 1}})
 	_checar(antigo_dragao.sexo == "unico", "save antigo de dragão: versão única")
 	var inv := Inventario.new()
-	inv.adicionar("pedra_fogo", 1)
 	inv.adicionar(Progressao.chave_fragmento("tatuzim"), 100)
 	var giro := s.cor_giro
 	_checar(Progressao.evoluir(s, inv), "tatuzim evolui")

@@ -94,7 +94,7 @@ func _itens_e_mochila() -> void:
 	var j := Jogador.novo("T", "agua", rng)
 	_checar(j.inventario.quantidade("selo_cobre") == 20, "começa com 20 selos de cobre")
 	_checar(j.inventario.quantidade("pocao") == 10, "começa com 10 poções")
-	_checar(j.inventario.quantidade("reviver") == 3, "começa com 3 Essências de Retorno")
+	_checar(j.inventario.quantidade("reviver") == 3, "começa com 3 Penas de Retorno")
 	var loja: Dictionary = Mapa.carregar("reino_inicial").loja
 	_checar(int(loja.selo_cobre) <= 10 and int(loja.pocao) <= 10, "selo e poção baratos na loja")
 	_checar(Colecao.limite_mochila() == 0, "mochila sem limite (pedido do dono)")
@@ -318,10 +318,6 @@ func _prints() -> void:
 	for c in cena.camada_modal.get_children():
 		if c is TelaColecao:
 			col = c
-	col.aba = "especies"
-	col.atualizar()
-	await _print("k_colecao_especies")
-	col.aba = "misticos"
 	col.elemento = "agua"
 	col.atualizar()
 	await _print("k_colecao_filtro")

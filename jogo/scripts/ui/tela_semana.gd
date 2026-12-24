@@ -236,9 +236,9 @@ func _hoje() -> void:
 		_texto(p, String(i.dica), 16, TINTA2, Rect2(30, 254, 576, 44), true)
 		return
 	_texto(p, "Hoje saem da grama" if ev == "" else "Só estas saem da grama", 21, TINTA, Rect2(18, 14, 600, 30))
-	var txt := "Criaturas de %s aparecem 3× mais em todos os reinos, e às vezes um filhote aparece longe de casa. Capturar uma dá +25%% de Essência Mística." % Dados.nome_elemento(tp)
+	var txt := "Criaturas de %s aparecem 3× mais em todos os reinos, e às vezes um filhote aparece longe de casa. Capturar uma dá +25%% de Seiva Arcana." % Dados.nome_elemento(tp)
 	if ev == "cacada":
-		txt = "Até domingo, só criaturas de %s aparecem na grama alta, em qualquer reino. Capturar uma dá +50%% de Essência Mística." % Dados.nome_elemento(tp)
+		txt = "Até domingo, só criaturas de %s aparecem na grama alta, em qualquer reino. Capturar uma dá +50%% de Seiva Arcana." % Dados.nome_elemento(tp)
 	_texto(p, txt, 15, TINTA2, Rect2(18, 44, 600, 46))
 	var l := Eventos.visitantes(tp)
 	var rng := RandomNumberGenerator.new()

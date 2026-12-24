@@ -62,7 +62,7 @@ func _montar() -> void:
 	elif livres == 0:
 		frase = "Com essa reserva não sobra selo para gastar."
 	v.add_child(Tema.label(frase, 17, Tema.BOM if livres > 0 else Tema.RUIM))
-	v.add_child(Tema.label("Captura da Vigília rende %d%% da Essência Mística: a cheia é de quem joga." % roundi(float(Vigilia.cfg().mistica) * 100), 14, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.label("Captura da Vigília rende %d%% da Seiva Arcana: a cheia é de quem joga." % roundi(float(Vigilia.cfg().mistica) * 100), 14, Tema.TEXTO_SUAVE))
 	var c := Tema.botao("Pronto" if andando else "Começar a Vigília", func(): confirmou.emit(), true)
 	c.disabled = livres == 0 and not andando
 	c.custom_minimum_size = Vector2(0, 52)

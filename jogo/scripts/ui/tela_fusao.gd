@@ -527,11 +527,37 @@ func _montar_resultado() -> void:
 	if res.sucesso and res.garantido:
 		nota = "A Promessa se cumpriu."
 	elif not res.sucesso:
-		nota = "Promessa cheia: a próxima é garantida!" if falta == 0 else "A Promessa andou: garantido depois de mais %d falha%s." % [falta, "" if falta == 1 else "s"]
+		nota = "Promessa cheia: a próxima é garantida!" if falta == 0 else "A Promessa subiu um degrau. Quando enche, a fusão é garantida."
 	elif bool(res.novo):
 		nota = _efeito_novo(id)
 	_texto(nota, 16, Tema.OURO if falta == 0 or res.sucesso else Tema.TEXTO_SUAVE, Rect2(0, 536, 1280, 26))
-	_botoes_fim(606)
+	if not res.sucesso:
+		_barra_da_promessa(int(_receita().promessa), falta)
+	_botoes_fim(616)
+
+
+## Falhou: a barra da garantia sobe um degrau na frente do jogador e diz quantas faltam.
+func _barra_da_promessa(total: int, falta: int) -> void:
+	if total <= 0:
+		return
+	var feito := total - falta
+	var larg := 420.0
+	var passo := larg / total
+	for i in total:
+		var q := Panel.new()
+		q.position = Vector2(640 - larg * 0.5 + i * passo, 572)
+		q.size = Vector2(passo - 4, 16)
+		var cheia := i < feito
+		q.add_theme_stylebox_override("panel", Tema.caixa(Tema.OURO if cheia else Color("#1a1430"), 6, Color("#fff1c4") if cheia else Tema.BORDA, 1, 0))
+		_palco.add_child(q)
+		if i == feito - 1:  # o degrau que acabou de ganhar
+			q.pivot_offset = q.size * 0.5
+			q.scale = Vector2(0.1, 1.0)
+			var tw := q.create_tween()
+			tw.tween_interval(0.35)
+			tw.tween_property(q, "scale", Vector2(1.12, 1.9), 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			tw.tween_property(q, "scale", Vector2.ONE, 0.2)
+	_texto("garantida!" if falta == 0 else "falta 1" if falta == 1 else "faltam %d" % falta, 16, Tema.OURO, Rect2(640 + larg * 0.5 + 12, 567, 140, 26), HORIZONTAL_ALIGNMENT_LEFT)
 
 
 func _botoes_fim(y: float) -> void:

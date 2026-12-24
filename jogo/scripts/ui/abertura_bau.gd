@@ -132,7 +132,7 @@ func _montar_espirito() -> void:
 
 
 func _montar_cartas() -> void:
-	var premios := [{"item": "essencia_arcana", "nome": "Essência Arcana", "qtd": int(resultado.get("essencia", 0)), "cor": "#b878ff"},
+	var premios := [{"item": "essencia_arcana", "nome": "Gema Arcana", "qtd": int(resultado.get("essencia", 0)), "cor": "#b878ff"},
 		{"item": "po_espiritual", "nome": "Pó Espiritual", "qtd": int(resultado.get("po", 0)), "cor": "#8fd8ff"},
 		{"item": "aco_negro", "nome": "Aço Negro", "qtd": int(resultado.get("aco", 0)), "cor": "#3fd0d8"}]
 	premios = premios.filter(func(p): return p.qtd > 0)

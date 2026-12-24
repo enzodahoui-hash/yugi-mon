@@ -1,5 +1,5 @@
 extends SceneTree
-## Árvore Arcana (Fase N): ordem de compra, custos, marcos, Recomeço, Essência Mística, efeitos, save e tela.
+## Árvore Arcana (Fase N): ordem de compra, custos, marcos, Recomeço, Seiva Arcana, efeitos, save e tela.
 
 var falhas := 0
 
@@ -47,7 +47,7 @@ func _initialize() -> void:
 	# falta de essência
 	var guarda := j.inventario.essencia_mistica
 	j.inventario.essencia_mistica = 5
-	_checar(Talentos.motivo(j, "elemental_agua_1").begins_with("Falta Essência"), "sem Essência não compra")
+	_checar(Talentos.motivo(j, "elemental_agua_1").begins_with("Falta Seiva"), "sem Essência não compra")
 	j.inventario.essencia_mistica = guarda
 	# efeitos de batalha
 	var ef := Talentos.efeitos_batalha(j)
@@ -60,7 +60,7 @@ func _initialize() -> void:
 	b.talentos_jog = ef
 	var d1: float = b._calcular(time[0], ini, golpe, false).dano
 	_checar(d1 >= d0, "talento de fogo não reduz o dano (%d → %d)" % [d0, d1])
-	# Essência Mística na captura
+	# Seiva Arcana na captura
 	var m := Mistico.criar(String(Dados.especies.keys()[0]), 10, rng)
 	j.diario.erase("essencia_dia")
 	var e1 := Talentos.essencia_captura(j, m, true)
@@ -90,7 +90,7 @@ func _initialize() -> void:
 	j.salvar()
 	var k := Jogador.carregar()
 	_checar(k.talentos.size() == j.talentos.size() and k.recomecos_usados == 1, "save guarda talentos e recomeços")
-	_checar(k.inventario.essencia_mistica == j.inventario.essencia_mistica, "save guarda Essência Mística")
+	_checar(k.inventario.essencia_mistica == j.inventario.essencia_mistica, "save guarda Seiva Arcana")
 	var velho := j.to_dict()
 	velho.erase("talentos")
 	velho.erase("recomecos_usados")

@@ -90,7 +90,7 @@ func _initialize() -> void:
 	j.nivel = 3
 	mundo._recompensa("medalha_torneio", "Primeiro letreiro", "Texto do primeiro")
 	mundo._recompensa("doce_universal", "Segundo letreiro", "Texto do segundo")
-	mundo._toast_ganhos(["Caprito entrou no seu time! (+3 fragmentos, +100 Pó Arcano)", "+24 Essência Mística", "Você subiu para o nível de mago 3!", "+600 XP de mago pela captura (espécie nova)"])
+	mundo._toast_ganhos(["Caprito entrou no seu time! (+3 fragmentos, +100 Pó Arcano)", "+24 Seiva Arcana", "Você subiu para o nível de mago 3!", "+600 XP de mago pela captura (espécie nova)"])
 	mundo._atualizar_hud()
 	_ok(mundo.btn_rotina.visible and mundo.btn_mago.visible and mundo.btn_criaturas.visible, "a barra completa aparece depois da captura")
 	_ok(mundo.toasts.get_child_count() <= 2, "ganhos da batalha num aviso só")

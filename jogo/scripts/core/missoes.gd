@@ -40,7 +40,7 @@ static func _gerar_jornada() -> Dictionary:
 		var m1 := base.duplicate()
 		m1.merge({"titulo": "Rumo a " + nome, "texto": "Atravesse o Portão dos Reinos e chegue a %s." % nome,
 			"objetivo": {"tipo": "visitar_reino", "quantidade": 1, "elemento": tema},
-			"recompensa": {"aco_negro": 150, "xp_mago": 120, "itens": {"pocao": 3, "pedra_elemento": 1}}})
+			"recompensa": {"aco_negro": 150, "xp_mago": 120, "itens": {"pocao": 3, "fragmento_minerio": 5}}})
 		var m2 := base.duplicate()
 		var rec2 := {"aco_negro": 200, "xp_mago": 160, "itens": {"selo_prata": 2, "super_pocao": 2}}
 		if carta_do.has(tema):
@@ -161,11 +161,11 @@ static func entregar(j: Jogador, id: String) -> String:
 		var aco := roundi(int(r.aco_negro) * Espiritos.mult(j, "missao"))
 		j.inventario.aco_negro += aco
 		partes.append("%d Aço Negro" % aco)
-	partes.append("%d Essência Mística" % Talentos.premiar(j, "missao"))
+	partes.append("%d Seiva Arcana" % Talentos.premiar(j, "missao"))
 	if r.has("essencia_arcana"):
 		var ess := roundi(int(r.essencia_arcana) * (Espiritos.mult(j, "missao") + Espiritos.bonus(j, "essencia")))
 		j.inventario.essencia_arcana += ess
-		partes.append("%d Essência Arcana" % ess)
+		partes.append(Rotina.conta(ess, "Gema Arcana"))
 	for it in r.get("itens", {}):
 		j.inventario.adicionar(it, int(r.itens[it]))
 		partes.append("%d× %s" % [r.itens[it], Dados.itens[it].nome])

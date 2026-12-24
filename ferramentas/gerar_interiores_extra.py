@@ -171,7 +171,7 @@ def biblioteca_arcana():
     s.bloq(21, 18, 21, 21)
     s.npc(16, 15, "Bibliotecária", "idosa", [], acao={"tipo": "enigma", "dica": "[E] Enigma do dia"})
     livros = {"tipo": "livros_reinos", "dica": "[E] Livros dos sete reinos"}
-    s.movel("obj_int_arcana_estante_rodas", 8, 15, acao=livros)
+    s.movel("obj_int_arcana_estante_rodas", 8, 15, acao={"tipo": "estante_dia", "dica": "[E] Estante do dia: 3 pergaminhos raros"})
     s.movel("obj_int_arcana_mesa_leitura", 9, 18, acao=livros)
     s.movel("obj_int_arcana_globo", 24, 15, acao={"tipo": "globo", "dica": "[E] Globo dos elementos"}, luz="#ffd890")
     s.movel("obj_int_arcana_vitrine_pergaminho", 28, 15, acao={"tipo": "ver_cartas", "dica": "[E] Montar o deck de cartas"})
@@ -284,7 +284,7 @@ LOJAS = {
     "loja_alquimista": {"nome": "Alquimista", "itens": {"jabuticaba_runica": 200, "caja_gemeo": 300, "pitanga_dourada": {"essencia": 2},
                                                         "pocao": 30, "super_pocao": 80, "erva_cura": 15}},
     "loja_cartas": {"nome": "Casa das Cartas", "itens": {"carta_aleatoria": 500, "carta_suprema": {"essencia": 5}}},
-    "loja_joalheria": {"nome": "Joalheria das Pedras", "itens": {"pedra_elemento": 1200, "pedra_engrenagem": 1200, "pedra_universal": {"essencia": 6}}},
+    "loja_joalheria": {"nome": "Joalheria das Pedras", "itens": {"fragmento_minerio": 900}},
 }
 
 

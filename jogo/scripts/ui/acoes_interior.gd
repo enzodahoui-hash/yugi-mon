@@ -94,6 +94,8 @@ func executar(ac: Dictionary, c: Vector2i) -> void:
 			await _academia()
 		"enigma":
 			await _enigma()
+		"estante_dia":
+			m.abrir_balcao("Estante do dia", [["", Mercado.estante()]], "Três golpes que nenhuma escola vende. A estante troca em %s." % Eventos.duracao(Rotina.falta_para_amanha(Rotina.agora())))
 		"livros_reinos":
 			await _livros_reinos()
 		"globo":
@@ -442,7 +444,7 @@ func abrir_loja(id: String) -> void:
 		return
 	var antes: Dictionary = m.mapa.loja
 	m.mapa.loja = lj.itens  # a loja do mundo lê os preços ao montar a lista
-	m.abrir_loja(String(lj.get("nome", "Loja")))
+	m.abrir_loja(String(lj.get("nome", "Loja")), [["Relíquia do dia", [Mercado.reliquia_do_dia()]]] if id == "loja_joalheria" else [])
 	m.mapa.loja = antes
 
 
@@ -535,7 +537,7 @@ func _liga(tema: String) -> void:
 		j.diario.aco_total += aco
 		j.inventario.essencia_arcana += ess
 		Rotina.dar(j, bau, 1)
-		var linhas: Array = ["+%s de Aço Negro, +1 %s, +%d Essência Arcana" % [Rotina.milhar(aco), Dados.itens[bau].nome, ess]]
+		var linhas: Array = ["+%s de Aço Negro, +1 %s, +%s" % [Rotina.milhar(aco), Dados.itens[bau].nome, Rotina.conta(ess, "Gema Arcana")]]
 		if not revanche:
 			Colecao.dar_xp_mago(j, int(rec.xp_mago))
 			linhas.append("+%d XP de mago · título: Campeão(ã) da %s" % [int(rec.xp_mago), lg.nome])
@@ -630,7 +632,7 @@ func _ferreiro() -> void:
 	var frag := int(cfg.fragmentos_por_troca)
 	var aco := int(cfg.aco_por_troca)
 	var i := await menu("Ferraria", "Troca de minério por Aço Negro. As picaretas melhores são encomendadas no Mural da Oficina.",
-		[{"texto": "Trocar %d fragmentos de minério por %d Aço Negro" % [frag, aco], "sub": "você tem %d fragmentos" % j.inventario.quantidade("fragmento_minerio"),
+		[{"texto": "Trocar %d lascas de minério por %d Aço Negro" % [frag, aco], "sub": "você tem %d fragmentos" % j.inventario.quantidade("fragmento_minerio"),
 		"desabilitado": j.inventario.quantidade("fragmento_minerio") < frag},
 		{"texto": "Ver as picaretas no Mural da Oficina"}], "")
 	if i == 1:
@@ -821,7 +823,7 @@ func _covil_chefe() -> void:
 		j.inventario.essencia_arcana += int(rec.essencia)
 		Colecao.dar_xp_mago(j, int(rec.xp_mago))
 		m._dialogo(["{ferido}Comandante Vesper: \"Impossível… A Ordem não termina aqui. Ozne sabe de tudo, sabia?\"",
-			"+%d Aço Negro, +%d Essência Arcana, +%d XP de mago" % [int(rec.aco_negro), int(rec.essencia), int(rec.xp_mago)]])
+			"+%d Aço Negro, +%s, +%d XP de mago" % [int(rec.aco_negro), Rotina.conta(int(rec.essencia), "Gema Arcana"), int(rec.xp_mago)]])
 	m._autosalvar()
 
 

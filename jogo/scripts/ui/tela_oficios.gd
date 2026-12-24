@@ -520,7 +520,7 @@ func _forjar_painel() -> void:
 			_txt(String(Reliquias.cfg().raridades[r].nome), 13, Reliquias.cor(r) if ab else Tema.TEXTO_SUAVE, Vector2(12, y), b, 82, true, false)
 			_txt("%d%%" % roundi(ch * 100), 13, Tema.TEXTO, Vector2(172, y), b, 44, true)
 			y += 24
-		_txt("%d Fragmentos de Minério" % int(f.minerio), 13, Tema.TEXTO_SUAVE, Vector2(6, 166), b, 208)
+		_txt("%d Lascas de Minério" % int(f.minerio), 13, Tema.TEXTO_SUAVE, Vector2(6, 166), b, 208)
 	var m := Forja.motivo(jogador, forno, conj, tipo) if conj != "" else "Ache a sua primeira relíquia (raids e mineração) para começar a forjar."
 	_txt(m if m != "" else "Bata no ritmo: cada martelada certa aumenta a chance de sair uma raridade acima.", 14, Tema.RUIM if m != "" else Tema.TEXTO_SUAVE, Vector2(16, 508), p, 668)
 	var b := _bt("Forjar", _abrir_martelo, Rect2(230, 534, 240, 46), p, 19, true)

@@ -11,7 +11,7 @@
     "xp_base": 30, "xp_expoente": 1.6,
     "_poder": "PM no nível máximo com IV perfeito (15/15/15). A forma final de cada linha é colocada numa faixa: lendárias e supremas em 'alvo_lendaria', as outras em 'alvo_normal', na ordem da força original da espécie. Só ATQ e DEF sobem (o HP fica), para as batalhas não ficarem mais longas. iv_peso: quanto o IV pesa em cada atributo. 0,087 é o pedido do dono: uma criatura que chega a 3.000 com IV perfeito chega a 2.500 com IV 0.",
     "poder": {"alvo_normal": [3350, 3900], "alvo_lendaria": [4200, 4500], "divisor_pm": 29.4, "iv_peso": 0.087, "talentoso_chance": 0.1, "talentoso_iv_min": 12},
-    "veterano": {"_comentario": "Do nível 40 em diante a criatura não ganha XP e o nível não custa nada além de vitórias com ela no time (pedido do dono em 24/12: sem Essência Mística, Aço ou Pó; só sobe quem batalha com a criatura). 5 vitórias no 40, +2 a cada nível: 140 até o 50 e mais 145 até o 55. Acumulam sem limite.", "nivel_inicio": 40, "marcas_base": 5, "marcas_por_nivel": 2},
+    "veterano": {"_comentario": "Do nível 40 em diante a criatura não ganha XP e o nível não custa nada além de vitórias com ela no time (pedido do dono em 24/12: sem Seiva Arcana, Aço ou Pó; só sobe quem batalha com a criatura). 5 vitórias no 40, +2 a cada nível: 140 até o 50 e mais 145 até o 55. Acumulam sem limite.", "nivel_inicio": 40, "marcas_base": 5, "marcas_por_nivel": 2},
     "fortalecer": {"po_por_nivel": 60, "po_crescimento": 1.07, "fragmentos_por_nivel": 1, "niveis_por_uso": 1}
   },
   "mago": {

@@ -42,9 +42,6 @@ func bater(rng: RandomNumberGenerator, fortuna := 0, extra_itens := 0.0) -> Dict
 	for item in drops:
 		if rng.randf() < float(drops[item]) * mult:
 			var id: String = item
-			if item == "pedra_elemento":  # vira a pedra de um elemento sorteado, ex.: pedra_fogo
-				var els: Array = Dados.reinos.reinos.keys()
-				id = "pedra_" + String(els[rng.randi_range(0, els.size() - 1)])
 			r.itens[id] = r.itens.get(id, 0) + 1
 	if batidas_restantes <= 0:
 		recarga_restante = float(dados().recarga)
@@ -56,7 +53,7 @@ func achado_comum() -> String:
 	var drops: Dictionary = Dados.mineracao.drops[tipo]
 	var melhor := ""
 	for id in drops:
-		if id != "pedra_elemento" and not String(id).begins_with("carta") and (melhor == "" or float(drops[id]) > float(drops[melhor])):
+		if not String(id).begins_with("carta") and (melhor == "" or float(drops[id]) > float(drops[melhor])):
 			melhor = id
 	return melhor
 

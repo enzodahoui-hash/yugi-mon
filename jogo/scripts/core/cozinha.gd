@@ -231,7 +231,7 @@ static func bonus_ataque(j: Jogador, tipos: Array) -> float:
 
 static func texto_efeito(id: String, q: int) -> String:
 	var nomes := {"xp": "XP das criaturas", "xp_mago": "XP de mago", "aco": "Aço Negro na mina", "captura": "chance de captura",
-		"essencia": "Essência Mística", "velocidade": "velocidade ao andar", "cintilante": "chance de cintilante"}
+		"essencia": "Seiva Arcana", "velocidade": "velocidade ao andar", "cintilante": "chance de cintilante"}
 	var ef: Dictionary = receita(id).get("efeito", {})
 	var me := float(cfg().estrela[q - 1])
 	var l: Array = []

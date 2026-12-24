@@ -1658,11 +1658,7 @@
   "loja_joalheria": {
    "nome": "Joalheria das Pedras",
    "itens": {
-    "pedra_elemento": 1200,
-    "pedra_engrenagem": 1200,
-    "pedra_universal": {
-     "essencia": 6
-    }
+    "fragmento_minerio": 900
    }
   }
  },

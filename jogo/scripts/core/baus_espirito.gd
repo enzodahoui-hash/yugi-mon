@@ -1,7 +1,7 @@
 class_name BausEspirito
 extends RefCounted
 ## Baús Espirituais (data/baus_espirito.json): ganhos ao passar de nível do 20 em diante,
-## dão vários espíritos incomuns, Essência Arcana, Pó Espiritual, Aço Negro e, com sorte, um espírito mais raro.
+## dão vários espíritos incomuns, Gemas Arcanas, Pó Espiritual, Aço Negro e, com sorte, um espírito mais raro.
 
 const ORDEM := ["bau_espiritual_dourado", "bau_espiritual"]
 static var _cfg: Dictionary = {}

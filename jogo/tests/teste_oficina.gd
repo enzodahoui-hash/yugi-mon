@@ -37,7 +37,7 @@ func _initialize() -> void:
 	_checar(Oficina.motivo(j, "cabo_freixo").begins_with("Falta Aço"), "sem Aço não compra")
 	j.inventario.aco_negro = 3000
 	j.inventario.essencia_mistica = 80
-	_checar(Oficina.comprar(j, "cabo_freixo") == "" and j.inventario.aco_negro == 0 and j.inventario.essencia_mistica == 80, "compra só com Aço: a Essência Mística não sai")
+	_checar(Oficina.comprar(j, "cabo_freixo") == "" and j.inventario.aco_negro == 0 and j.inventario.essencia_mistica == 80, "compra só com Aço: a Seiva Arcana não sai")
 	var pagou := Jogador.novo("Velho", "agua", rng)
 	pagou.oficina.append_array(["cabo_freixo", "picareta_verde"])
 	Oficina.migrar(pagou)

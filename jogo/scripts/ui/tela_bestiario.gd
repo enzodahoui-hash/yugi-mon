@@ -4,6 +4,7 @@ extends Control
 ## elemento e por classe. Mostra o que o jogador já viu e capturou (diário do save).
 ## Espécies ainda sem arte aparecem com o placeholder da ArteCriatura ("?").
 
+var mundo: Node = null  # para a aba Rastreio
 var jogador: Jogador = null
 ## Galerias de teste: mostra tudo revelado, sem a coleção em sombra (Fase M).
 var revelar_tudo := false
@@ -17,7 +18,7 @@ var _contagem: Label
 var _botoes_filtro := {}
 
 const FILTROS := [
-	["todos", "Todos"], ["fogo", "Fogo"], ["agua", "Água"], ["floresta", "Floresta"], ["pedra", "Pedra"],
+	["todos", "Todos"], ["falta", "Faltam"], ["fogo", "Fogo"], ["agua", "Água"], ["floresta", "Floresta"], ["pedra", "Pedra"],
 	["vento", "Vento"], ["neve", "Neve"], ["pantano", "Pântano"], ["dragao", "Dragões"],
 	["lutador", "Lutadores"], ["inseto", "Insetos"], ["lendaria", "Lendárias"], ["festa", "Festas"],
 ]
@@ -37,11 +38,12 @@ func _ready() -> void:
 	# desenho ainda não aprovado pelo dono: só aparece para quem já tem a criatura
 	_ordem = ordem_bestiario().filter(func(id): return not Dados.especies[id].has("arte_pendente") or ArteCriatura.estado_especie(_quem(), id) != "nunca")
 
-	var titulo := Tema.label("Bestiário", 32, Tema.OURO, true)
-	titulo.position = Vector2(24, 12)
-	add_child(titulo)
-	_contagem = Tema.label("", 16, Tema.TEXTO_SUAVE)
-	_contagem.position = Vector2(210, 24)
+	AbasCriaturas.por(self, mundo, jogador, "bestiario", "especies")
+	_contagem = Tema.label("", 14, Tema.TEXTO_SUAVE)
+	_contagem.position = Vector2(500, 20)
+	_contagem.size = Vector2(326, 22)
+	_contagem.clip_text = true
+	_contagem.mouse_filter = Control.MOUSE_FILTER_PASS
 	add_child(_contagem)
 
 	var filtros := HFlowContainer.new()
@@ -119,6 +121,8 @@ static func passa_filtro(id: String, f: String) -> bool:
 
 
 func ids_filtrados() -> Array:
+	if filtro == "falta":  # o álbum: o que ainda não foi capturado
+		return _ordem.filter(func(id): return ArteCriatura.estado_especie(jogador, id) != "capturada")
 	return _ordem.filter(func(id): return passa_filtro(id, filtro))
 
 
@@ -144,8 +148,8 @@ func mudar_filtro(f: String) -> void:
 		capt = jogador.diario.especies_capturadas.size()
 		cv = _cintilantes("cintilantes_vistos", "")
 		cc = _cintilantes("cintilantes_capturados", "")
-	_contagem.text = "%d espécies  ·  %d nesta lista  ·  vistas %d  ·  capturadas %d  ·  ★ %d/%d" % [_ordem.size(), ids.size(), vistas, capt, cc, cv]
-	_contagem.tooltip_text = "★ Cintilantes capturados / vistos"
+	_contagem.text = "%d na lista  ·  vistas %d  ·  capturadas %d  ·  ★ %d/%d" % [ids.size(), vistas, capt, cc, cv]
+	_contagem.tooltip_text = "%d espécies no jogo. ★ Cintilantes capturados / vistos" % _ordem.size()
 	mostrar(selecionado)
 
 

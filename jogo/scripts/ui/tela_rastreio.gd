@@ -33,11 +33,9 @@ func _ready() -> void:
 	fundo.color = Color(Tema.FUNDO, 0.97)
 	fundo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(fundo)
-	var titulo := Tema.label("Mapa de Rastreio", 32, Tema.OURO, true)
-	titulo.position = Vector2(24, 10)
-	add_child(titulo)
+	AbasCriaturas.por(self, mundo, jogador, "bestiario", "rastreio")
 	var sub := Tema.label("Escolha uma espécie já vista: as zonas onde ela aparece acendem no mapa.", 15, Tema.TEXTO_SUAVE)
-	sub.position = Vector2(330, 24)
+	sub.position = Vector2(500, 20)
 	add_child(sub)
 
 	# filtros

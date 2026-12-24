@@ -22,15 +22,15 @@ Sem resposta: D9, V7, V8, O3, O5. Para depois: X2.
 | [x] | C4 | Primeiro duelo jogado por você | Só nele o Auto começa desligado, com 3 dicas curtas, e o Soldado traz 2 criaturas. |
 | [x] | C5 | Missão da mina com 6 batidas | Seis batidas (41 s) e a última sempre solta um item. |
 | [ ] | C6 | Um sistema novo por vez | Cada um abre num nível, com uma frase, uma tarefa de menos de 1 minuto e um prêmio. A Árvore passa do 5 para o 7 e a Vigília abre no 10. Save que já passou não perde nada. |
-| [ ] | T1 | Mercado que explica | Uma linha dizendo o que o item faz, botões 1, 10 e máximo, e preço em vermelho quando não dá. |
-| [ ] | T2 | Menos telas de criaturas | Duas telas: Criaturas (Time, Todas, Prontas para evoluir) e Bestiário (com o Rastreio dentro). As teclas continuam. |
-| [ ] | T3 | Nomes que não se confundem | Essência Arcana vira Gema Arcana, Essência Mística vira Seiva Arcana, Essência de Retorno vira Pena de Retorno e Fragmento de Minério vira Lasca de Minério. |
-| [ ] | T4 | Pedras de elemento saem do jogo | Ao abrir o save, viram Aço (600 cada; a Universal devolve as 6 Essências). A Joalheria passa a vender Lasca de Minério e 1 relíquia comum por dia. |
-| [ ] | T5 | Fusão que falha mostrando o que voltou | Mostra o espírito que voltou e a barra da garantia subindo: "faltam 5". |
+| [x] | T1 | Mercado que explica | Uma linha dizendo o que o item faz, botões 1, 10 e máximo, e preço em vermelho quando não dá. |
+| [x] | T2 | Menos telas de criaturas | Duas telas: Criaturas (Time, Todas, Prontas para evoluir) e Bestiário (com o Rastreio dentro). As teclas continuam. |
+| [x] | T3 | Nomes que não se confundem | Essência Arcana vira Gema Arcana, Essência Mística vira Seiva Arcana, Essência de Retorno vira Pena de Retorno e Fragmento de Minério vira Lasca de Minério. |
+| [x] | T4 | Pedras de elemento saem do jogo | Ao abrir o save, viram Aço (600 cada; a Universal devolve as 6 Essências). A Joalheria passa a vender Lasca de Minério e 1 relíquia comum por dia. |
+| [x] | T5 | Fusão que falha mostrando o que voltou | Mostra o espírito que voltou e a barra da garantia subindo: "faltam 5". |
 | [x] | T6 | Armazém da casa com função | O que está no baú conta sozinho na forja e na cozinha, e dá aconchego. |
-| [ ] | T7 | Só Aço, Selos e Time no topo do mapa | Essência e Mística aparecem só nas telas que as gastam. |
-| [ ] | T8 | Tocar numa moeda abre a explicação dela | Tocar em qualquer preço ou moeda abre a ficha dela na Mochila. |
-| [ ] | T9 | Estante do dia na Biblioteca de Ozne | Três desses pergaminhos por dia, a 800 de Aço ou 4 Essências, depois de medir se algum é forte demais. |
+| [x] | T7 | Só Aço, Selos e Time no topo do mapa | Essência e Mística aparecem só nas telas que as gastam. |
+| [x] | T8 | Tocar numa moeda abre a explicação dela | Tocar em qualquer preço ou moeda abre a ficha dela na Mochila. |
+| [x] | T9 | Estante do dia na Biblioteca de Ozne | Três desses pergaminhos por dia, a 800 de Aço ou 4 Essências, depois de medir se algum é forte demais. |
 | [ ] | V1 | Hora da Espécie | Quarta das 18h às 21h e no 2º sábado do mês, uma espécie já aprovada domina os encontros, com mais cintilantes e fragmentos em dobro. Um convite por semana liga 1 hora quando você quiser. |
 | [ ] | V2 | Desafio do Mês | Doze andares que mudam todo mês, cada um com uma regra. Cada criatura luta em até 3 andares. Até 36 estrelas. |
 | [ ] | V3 | Maestria por espécie | Cinco graus por espécie (1, 10, 30, 75 e 150 capturas mais um feito). Dá moldura e história no Bestiário, sem ataque. |

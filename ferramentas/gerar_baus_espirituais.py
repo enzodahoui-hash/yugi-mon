@@ -1,4 +1,4 @@
-"""Baús Espirituais (o comum, roxo e prata, e o Dourado, azul-noite e ouro) e o ícone da Essência Arcana.
+"""Baús Espirituais (o comum, roxo e prata, e o Dourado, azul-noite e ouro) e o ícone da Gema Arcana.
 
 Pedido do dono (23/12): os baús antigos eram "muito básicos". Cada baú sai em camadas para a abertura
 (ui/abertura_bau.gd): _corpo (a caixa), _tampa (fechada) e _aberta (a tampa de pé, vista por dentro, e a boca).
@@ -341,7 +341,7 @@ def aberta(t):
 
 
 def essencia():
-    """Essência Arcana: fogo violeta preso numa redoma com aro de ouro."""
+    """Gema Arcana: fogo violeta preso numa redoma com aro de ouro."""
     im = nova()
     c = cor("#1d0b38")
     ouro = [cor(x) for x in ("#8f4f0c", "#e09a1e", "#ffd45a", "#fff6c8")]

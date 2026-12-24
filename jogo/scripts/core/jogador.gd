@@ -292,7 +292,7 @@ func completar_time() -> void:
 const CURA_ITENS := {"pocao": 50, "super_pocao": 150}
 
 
-## Usa uma Poção, Super Poção ou Essência de Retorno em um Místico.
+## Usa uma Poção, Super Poção ou Pena de Retorno em um Místico.
 ## Devolve "" se deu certo ou o motivo de não ter usado (o item não é gasto).
 func usar_cura(id: String, m: Mistico) -> String:
 	if m == null:
@@ -308,7 +308,7 @@ func usar_cura(id: String, m: Mistico) -> String:
 	if not CURA_ITENS.has(id):
 		return "%s não se usa em um Místico." % nome_item
 	if m.hp <= 0:
-		return "%s está caído: use a Essência de Retorno." % m.nome_exibido()
+		return "%s está caído: use a Pena de Retorno." % m.nome_exibido()
 	if m.hp >= m.hp_max:
 		return "%s já está com o HP cheio." % m.nome_exibido()
 	if not inventario.remover(id):
