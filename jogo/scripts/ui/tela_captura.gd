@@ -135,8 +135,14 @@ func _montar_lado() -> void:
 
 func _atualizar_info() -> void:
 	var dif: String = {"facil": "fácil", "media": "média", "dificil": "difícil"}[Captura.dificuldade(sessao.mistico)]
+	if usa_selos_do_jogador:
+		sessao.selo_mult = float(Dados.config_cartas.selos[selo].multiplicador)  # a chance mostrada é a do selo escolhido
 	var ch := sessao.chance("muito_boa", false, fruta)
 	_info.text = "Chances: %d/%d   ·   Dificuldade: %s   ·   com acerto Muito boa: %d%%" % [sessao.chances, sessao.chances_total, dif, roundi(ch * 100)]
+	if sessao.fica:
+		_info.text = "Lendária: ela fica, sem limite de arremessos   ·   com acerto Muito boa: %d%%   ·   risco de fugir se falhar: %d%%" % [roundi(ch * 100), roundi(Captura.risco_fuga(selo, fruta) * 100)]
+	if sessao.erros_ouro > 0:
+		_info.text += "   ·   chance +%d%% pelas falhas" % roundi(sessao.bonus_erros() * 100)
 	if usa_selos_do_jogador and selos_restantes() <= 0:
 		_info.text += "   ·   sem selos!"
 
@@ -309,7 +315,7 @@ func _animar(r: Dictionary, curva: bool) -> void:
 			_arte.modulate = Color(3, 3, 3)
 			create_tween().tween_property(_arte, "modulate", Color.WHITE, 0.35)
 	if r.get("fugiu", false):
-		_mostrar("Acabaram as chances… %s fugiu!" % sessao.mistico.nome, Tema.RUIM)
+		_mostrar(("%s fugiu!" if sessao.fica else "Acabaram as chances… %s fugiu!") % sessao.mistico.nome, Tema.RUIM)
 		var tf := create_tween().set_parallel()
 		tf.tween_property(_arte, "position", _arte.position + Vector2(0, -260), 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 		tf.tween_property(_arte, "modulate:a", 0.0, 0.7)
@@ -388,7 +394,7 @@ func _desenhar_frente() -> void:
 		var w := f.get_string_size(dica, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
 		c.draw_string(f, Vector2(640 - w * 0.5, 712), dica, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Tema.TEXTO_SUAVE)
 	# chances que sobram (selinhos no canto)
-	for i in sessao.chances_total:
+	for i in (0 if sessao.fica else sessao.chances_total):
 		var p := Vector2(1240 - i * 34, 100)
 		c.draw_circle(p, 13, Color(cor, 0.9 if i < sessao.chances else 0.18))
 		c.draw_arc(p, 13, 0, TAU, 20, Color(1, 1, 1, 0.5 if i < sessao.chances else 0.1), 2.0)

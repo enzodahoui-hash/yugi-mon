@@ -9,14 +9,14 @@ A prévia mostra o mesmo desenho com 3 cores sorteadas: a linha preta, os branco
 só as cores do corpo giram. Assim nenhuma arte nova precisa ser gerada.
 
 ## Regras
-- **Chance:** 1 em 400 por encontro. O atributo **Percepção** do mago melhora até 1 em 200.
+- **Chance:** 1 em 100 por encontro (era 1 em 400 até 24/12, e ninguém via). O atributo **Percepção** do mago melhora até 1 em 50. Lendária: 1 em 40.
   Valores em `jogo/data/progressao.json` (campo novo `cintilante`), para ajustar fácil.
 - **Cor:** cada Cintilante sorteia um giro de cor só dele (entre 0,12 e 0,88 da roda de cores,
   para nunca sair igual ao normal). Dois Cintilantes da mesma espécie podem ter cores diferentes,
   o que deixa cada um único.
 - **Vale para todos:** espécies comuns, fêmeas (arte `_femea`), dragões e lendárias.
 - **Evolução:** ao evoluir, mantém o mesmo giro de cor.
-- **Filhotes do estábulo:** 1 em 100 se um dos pais for Cintilante (o resto segue a regra normal).
+- **Filhotes do estábulo:** 3 em 100 se um dos pais for Cintilante (o resto segue a regra normal).
 
 ## Como mostrar
 - **Shader de giro de cor** (`jogo/shaders/cintilante.gdshader`): converte para HSV e gira o tom só dos
@@ -34,7 +34,7 @@ Cada Místico ganha dois campos opcionais com valor padrão:
 ## Pedido para o Claude do PC
 ```
 Leia docs/briefings/cintilantes.md e implemente os Místicos Cintilantes:
-1. Chance no encontro (1/400, até 1/200 com Percepção), valores em progressao.json.
+1. Chance no encontro (1/100, até 1/50 com Percepção), valores em progressao.json.
 2. Campos cintilante e cor_giro no Místico, com padrão, salvos no save sem quebrar saves antigos.
 3. Shader de giro de cor que preserva contorno, brancos e olhos; aplicar em mundo, batalha, ficha, estábulo e Bestiário.
 4. Estrelinhas na entrada, estrela dourada no nome, mensagem "Um Místico Cintilante apareceu!".

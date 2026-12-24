@@ -37,12 +37,10 @@ static func nivel_encontro(nivel_jogador: int, percepcao: int, rng: RandomNumber
 	return clampi(nivel_jogador + rng.randi_range(-v, v) + bonus, 1, int(Dados.progressao.mistico.nivel_max))
 
 
-## Sorteia a espécie de um encontro. Peso por raridade; lendárias só com jogador nível 50+.
+## Sorteia a espécie de um encontro. Peso por raridade; lendária não entra aqui (sortear_lendaria).
 ## pref_elemento: elemento do reino; as espécies dele pesam peso_elemento_reino (só nos sorteios especiais).
 static func sortear_especie(especies_area: Array, nivel_jogador: int, percepcao: int, rng: RandomNumberGenerator, pref_elemento := "") -> String:
 	var pesos := {"comum": 60.0, "incomum": 28.0, "rara": 9.0 + percepcao * 0.1, "epica": 2.5 + percepcao * 0.05, "lendaria": 0.0, "suprema": 0.0}
-	if nivel_jogador >= int(Dados.progressao.encontros.lendaria_nivel_min_jogador):
-		pesos.lendaria = 0.5
 	var total := 0.0
 	var pref := float(Dados.progressao.encontros.get("peso_elemento_reino", 1.0)) if pref_elemento != "" else 1.0
 	var ps: Array[float] = []
@@ -80,17 +78,31 @@ static func _peso(id: String, pesos: Dictionary, nivel_jogador: int) -> float:
 	return p * (float(pe[est]) if est < pe.size() else 1.0)
 
 
-## Feras errantes (espécies com "errante": true) que o mago já pode encontrar.
-static func errantes(nivel_jogador: int) -> Array:
+## Lendárias que podem sair da grama em qualquer reino (pedido do dono em 24/12): todas, menos o par de Ozne.
+static func lendarias_selvagens() -> Array:
 	var r: Array = []
 	for id in Dados.especies:
 		var e: Dictionary = Dados.especies[id]
-		if e.get("errante", false) and nivel_jogador >= int(e.get("nivel_minimo_jogador", 0)):
+		if String(e.raridade) == "lendaria" and not id in Raids.dados().chefe_exclui and e.get("na_natureza", true) != false and not e.get("arte_pendente", false):
 			r.append(id)
 	return r
 
 
-## Dragões que podem aparecer em qualquer reino: as primeiras formas (as lendárias só no nível 50+).
+static func chance_lendaria(nivel_jogador: int) -> float:
+	var enc: Dictionary = Dados.progressao.encontros
+	return float(enc.lendaria_chance) if nivel_jogador >= int(enc.lendaria_nivel_min_jogador) else 0.0
+
+
+## Do nível 30 em diante, a mesma chance em todo encontro da grama: 3 a 4 por semana para quem joga 1 a 2 h por dia
+## (com o arbusto secreto). Sorteio igual entre todas. "" = não foi desta vez. A Vigília não usa: lendária é para quem está jogando.
+static func sortear_lendaria(nivel_jogador: int, rng: RandomNumberGenerator) -> String:
+	if rng.randf() >= chance_lendaria(nivel_jogador):
+		return ""
+	var l := lendarias_selvagens()
+	return String(l[rng.randi_range(0, l.size() - 1)]) if not l.is_empty() else ""
+
+
+## Dragões que podem aparecer em qualquer reino: as primeiras formas.
 static func dragoes_selvagens() -> Array:
 	if int(_cache_listas.get("dragoes_selvagens_n", -1)) == Dados.especies.size():
 		return _cache_listas["dragoes_selvagens"]
@@ -152,12 +164,6 @@ static func lutadores_arena() -> Array:
 ## do elemento do reino pesando ×3. Lutadores: chance_lutador (zero desde a Maratona 2: são das escolas).
 static func sortear_encontro(especies_area: Array, nivel_jogador: int, percepcao: int, rng: RandomNumberGenerator, area_lutadores := false, elemento_reino := "") -> String:
 	var enc: Dictionary = Dados.progressao.encontros
-	# Lote 2: feras errantes (trio de felinos) em qualquer reino, a partir do nível mínimo delas.
-	var ce := float(enc.get("chance_errante", 0.004))
-	if ce > 0.0 and rng.randf() < ce:
-		var err := errantes(nivel_jogador)
-		if not err.is_empty():
-			return err[rng.randi_range(0, err.size() - 1)]
 	for par in [["chance_dragao", dragoes_selvagens()], ["chance_inseto", insetos_selvagens()], ["chance_automato", automatos_selvagens()]]:
 		var chance := float(enc.get(par[0], 0.0))
 		if chance > 0.0 and rng.randf() < chance and not (par[1] as Array).is_empty():
@@ -207,20 +213,17 @@ static func arbusto_secreto_espera(j: Jogador, agora: float) -> int:
 	return maxi(0, int(t + ARBUSTO_SECRETO_RECARGA - agora))
 
 
-## Sorteia a espécie do arbusto secreto: 80% Épica, 20% Lendária (ignora o nível mínimo).
-static func especie_arbusto_secreto(rng: RandomNumberGenerator) -> String:
+## Sorteia a espécie do arbusto secreto: 80% Épica, 20% Lendária (do nível 30 de mago em diante; antes, sempre Épica).
+static func especie_arbusto_secreto(rng: RandomNumberGenerator, nivel_jogador := 50) -> String:
+	var lendarias := lendarias_selvagens()
+	if chance_lendaria(nivel_jogador) > 0.0 and rng.randf() < 0.2 and not lendarias.is_empty():
+		return lendarias[rng.randi_range(0, lendarias.size() - 1)]
 	var epicas: Array = []
-	var lendarias: Array = []
 	for id in Dados.especies:
 		var e: Dictionary = Dados.especies[id]
-		if e.get("na_natureza", true) == false:
-			continue
-		if String(e.raridade) == "epica":
+		if String(e.raridade) == "epica" and e.get("na_natureza", true) != false:
 			epicas.append(id)
-		elif String(e.raridade) == "lendaria":
-			lendarias.append(id)
-	var lista: Array = lendarias if rng.randf() < 0.2 and not lendarias.is_empty() else epicas
-	return lista[rng.randi_range(0, lista.size() - 1)]
+	return epicas[rng.randi_range(0, epicas.size() - 1)]
 
 
 static func criar_selvagem(id: String, nivel: int, tamanho_time: int, rng: RandomNumberGenerator) -> Mistico:

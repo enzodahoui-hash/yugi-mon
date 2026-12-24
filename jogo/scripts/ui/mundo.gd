@@ -1209,9 +1209,8 @@ func _arrumar_hud() -> void:
 	toasts.position.x = 1266.0 - 400.0 * s
 
 
-## Proposta A2 do relatório (abertura com metade das falas e barra simples até a 1ª captura). Espera o ok do dono:
-## enquanto for false, o jogo novo começa como sempre começou.
-const COMECO_SIMPLES := false
+## Abertura com metade das falas e barra simples até a 1ª captura (C1, aprovada pelo dono em 24/12).
+const COMECO_SIMPLES := true
 
 
 ## Jogo recém-começado: até a primeira captura (ou a terceira batalha), Festa, Tipo do dia, Rotina, Criaturas e
@@ -2844,7 +2843,7 @@ func _arbusto_secreto_acorda() -> bool:
 		return false  # a primeira batalha do jogo é sempre a guiada
 	jogador.mundo["arbusto_secreto_t"] = agora
 	_toast("O arbusto treme… algo poderoso salta de dentro dele!", Tema.OURO)
-	_encontro(Campanha.especie_arbusto_secreto(rng))
+	_encontro(Campanha.especie_arbusto_secreto(rng, jogador.nivel))
 	return true
 
 
@@ -2877,6 +2876,9 @@ func _encontro(forcar_especie := "", procurado := {}) -> void:
 		var da_festa := Festas.encontro(rng)  # na festa, às vezes é uma criatura da época que sai da grama
 		if da_festa != "":
 			id = da_festa
+		var lend := Campanha.sortear_lendaria(jogador.nivel, rng)
+		if lend != "":
+			id = lend
 	var nivel := Campanha.nivel_encontro(maxi(3, _nivel_medio_time()), int(jogador.atributos.percepcao), rng)
 	var ini := Campanha.criar_selvagem(id, nivel, time_vivo.size(), rng)
 	# a primeira batalha do jogo é guiada: selvagem de nível baixo, sem o bônus "3 contra 1"
@@ -2898,11 +2900,11 @@ func _encontro(forcar_especie := "", procurado := {}) -> void:
 	Som.efeito("encontro")
 	# transição: piscadas e fechamento em faixas
 	var flash := ColorRect.new()
-	flash.color = Color(1, 1, 1, 0)
+	flash.color = Color(1, 1, 1, 0) if not Captura.lendaria(ini) else Color(1.0, 0.78, 0.2, 0.0)  # lendária: clarão dourado
 	flash.set_anchors_preset(Control.PRESET_FULL_RECT)
 	camada_modal.add_child(flash)
 	var tw := create_tween()
-	for i in 2:
+	for i in (2 if not Captura.lendaria(ini) else 4):
 		tw.tween_property(flash, "color:a", 0.9, 0.08)
 		tw.tween_property(flash, "color:a", 0.0, 0.08)
 	tw.tween_property(flash, "color", Color(0, 0, 0, 1), 0.25)

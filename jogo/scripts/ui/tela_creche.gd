@@ -232,7 +232,7 @@ func _montar_ninho(linha: Dictionary) -> void:
 			x += 1
 	var regra := "Dois desses IVs vêm dos pais; o terceiro é sorteado de 0 a 15."
 	if falta >= 0 and Creche.pais(jogador).any(func(m): return m.cintilante):
-		regra += " Pai ou mãe Cintilante: 1 em 100 nasce Cintilante!"
+		regra += " Pai ou mãe Cintilante: 3 em 100 nascem Cintilante!"
 	_txt(_msg if _msg != "" else regra, 14, Tema.RUIM if _msg != "" else Tema.TEXTO_SUAVE, Vector2(10, 254), p, 786)
 	if linha.is_empty():
 		return

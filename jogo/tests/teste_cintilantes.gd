@@ -1,6 +1,6 @@
 extends SceneTree
 ## Fase H2: sexo (50%, só macho, versão única), arte fêmea, ♂/♀; Místicos Cintilantes
-## (chance 1/400 até 1/200, giro de cor, save antigo, evolução mantém a cor, filhotes, contadores);
+## (chance 1/100 até 1/50, lendária 1/40, giro de cor, save antigo, evolução mantém a cor, filhotes, contadores);
 ## lutadores na natureza só em áreas de pedra e terra (1 em 40). Com vídeo, salva prints.
 
 var falhas := 0
@@ -42,8 +42,8 @@ func _initialize() -> void:
 	_checar(f.marcas() == " ♂", "marca ♂")
 
 	# chance de Cintilante
-	_checar(is_equal_approx(Mistico.chance_cintilante(0), 1.0 / 400.0), "1 em 400 sem Percepção")
-	_checar(is_equal_approx(Mistico.chance_cintilante(999), 1.0 / 200.0), "até 1 em 200 com Percepção")
+	_checar(is_equal_approx(Mistico.chance_cintilante(0), 1.0 / 100.0), "1 em 100 sem Percepção")
+	_checar(is_equal_approx(Mistico.chance_cintilante(999), 1.0 / 50.0), "até 1 em 50 com Percepção")
 	_checar(Mistico.chance_cintilante(20) > Mistico.chance_cintilante(0), "Percepção melhora a chance")
 	var cint := 0
 	var n := 200000
@@ -57,13 +57,13 @@ func _initialize() -> void:
 			cint += 1
 			giro_min = minf(giro_min, c.cor_giro)
 			giro_max = maxf(giro_max, c.cor_giro)
-	_checar(cint > 400 and cint < 600, "~1/400: %d em %d" % [cint, n])
+	_checar(cint > 1800 and cint < 2200, "~1/100: %d em %d" % [cint, n])
 	_checar(giro_min >= 0.12 and giro_max <= 0.88, "giro entre 0,12 e 0,88 (%.3f a %.3f)" % [giro_min, giro_max])
 	var pai := Mistico.criar("tatuzim", 5, rng)
 	var mae := Mistico.criar("tatuzim", 5, rng)
-	_checar(is_equal_approx(Mistico.chance_cintilante_filhote(pai, mae), 0.0025), "filhote comum: regra normal")
+	_checar(is_equal_approx(Mistico.chance_cintilante_filhote(pai, mae), 0.01), "filhote comum: regra normal")
 	pai.virar_cintilante(rng)
-	_checar(is_equal_approx(Mistico.chance_cintilante_filhote(pai, mae), 0.01), "filhote com pai Cintilante: 1 em 100")
+	_checar(is_equal_approx(Mistico.chance_cintilante_filhote(pai, mae), 0.03), "filhote com pai Cintilante: 3 em 100")
 	_checar(pai.marcas().ends_with("★"), "estrela dourada no nome")
 
 	# save: ida e volta, save antigo e evolução

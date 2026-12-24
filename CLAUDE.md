@@ -111,6 +111,9 @@ Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), 
 - Liga com limite de PM: a luta e a apresentação mostram o PM (`Mistico.teto_pm > 0`), não o nível. Prêmio de raid sai no painel `ui/premio_raid.gd`, que compara o inventário antes e depois.
 - Meta da semana: `core/meta_semana.gd` + `data/meta_semana.json`, aba da Rotina. Meta nova precisa de um contador em `MetaSemana.contador` e, se depende de nível, de um `antes`.
 - Item novo: explique em `data/guia_itens.json` (o que é, para que serve, onde usar, como conseguir). A Mochila (`ui/tela_mochila.gd`) é a única tela de itens e o `teste_mochila` acusa item sem explicação.
-- `COMECO_SIMPLES` em `mundo.gd` é uma proposta (abertura curta e barra simples) que espera o ok do dono: não ligue sem ele.
+- `COMECO_SIMPLES` em `mundo.gd` (abertura curta e barra simples até a 1ª captura) foi aprovada em 24/12 e está ligada.
+- Lendárias na grama (24/12): `Campanha.sortear_lendaria`, do nível 30 em diante, 1 em ~110 encontros, qualquer uma, em qualquer reino (não na Vigília); números em `progressao.json` → `encontros`.
+  Na captura elas ficam (`Captura.fica`): sem tentativas contadas, risco de fugir pelo selo e pela fruta, e cada falha com Selo de Ouro aumenta a chance (`captura.json` → `lendaria`). Raid não muda.
+  IV mínimo 8 e cintilante 1 em 40 nelas; nas outras espécies, 1 em 100 (`progressao.json` → `cintilante`).
 - Testes usam um save próprio (`Jogador.caminho_save`), nunca o save real.
 - Commits pequenos, em português, explicando o porquê.

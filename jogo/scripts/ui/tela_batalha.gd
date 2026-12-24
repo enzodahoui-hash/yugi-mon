@@ -678,6 +678,8 @@ func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
 	batalha.comecar()
 	if ini.cintilante:  # depois de "Um ... selvagem apareceu!"
 		_fila.insert(mini(1, _fila.size()), {"tipo": "texto", "texto": "Um Místico Cintilante apareceu!", "cor": "sistema"})
+	if Captura.lendaria(ini):
+		_fila.insert(mini(1, _fila.size()), {"tipo": "texto", "texto": "É uma LENDÁRIA! Com Selo de Ouro e fruta ela quase nunca foge.", "cor": "sistema"})
 	_tocar_fila()
 
 
@@ -1733,11 +1735,11 @@ func _janela(titulo: String, ao_lado := false) -> VBoxContainer:
 	return v
 
 
-## Captura com arremesso (H7) em vez do painel de selos: com a opção ligada, ou lendária de nível 50+.
+## Captura com arremesso (H7) em vez do painel de selos: com a opção ligada, ou contra lendária.
 func usa_arremesso() -> bool:
 	if batalha.guiada or not jogador:
 		return false
-	return Config.captura_arremesso() or (batalha.inimigo.raridade == "lendaria" and batalha.inimigo.nivel >= 50)
+	return Config.captura_arremesso() or Captura.lendaria(batalha.inimigo)
 
 
 var captura_extras: Array = []
@@ -1789,8 +1791,7 @@ func _captura_arremesso() -> void:
 	for c in sobreposicao.get_children():
 		c.queue_free()
 	sobreposicao.mouse_filter = Control.MOUSE_FILTER_STOP
-	var lendaria: bool = batalha.inimigo.raridade == "lendaria" and batalha.inimigo.nivel >= 50
-	var n := int(Captura.dados().chances_lendaria_natureza) if lendaria else int(Dados.config_cartas.captura_max_tentativas)
+	var n := int(Dados.config_cartas.captura_max_tentativas)  # contra lendária não conta: Captura.fica
 	var tc := TelaCaptura.new()
 	tc.jogador = jogador
 	tc.sessao = Captura.new(batalha.inimigo, n)

@@ -141,6 +141,25 @@ func _frutas_e_carta() -> void:
 	_checar(s4.usar_aprisionamento(j) and s4.resultado == "capturado", "Aprisionamento garante a captura")
 	_checar(not j.inventario.cartas.has("aprisionamento") and not j.deck.has("aprisionamento"), "a carta é gasta")
 	_checar(not Captura.new(m, 5).usar_aprisionamento(j), "sem a carta não funciona")
+	# lendária na natureza: fica, a chance cresce com o Selo de Ouro e quase não foge com selo e fruta bons
+	var taxa := {}
+	for sel in ["ouro", "cobre"]:
+		var ok := 0
+		for i in 600:
+			var l := Captura.new(Mistico.criar("jaguaraz", 30, rng), 3, float(Dados.config_cartas.selos[sel].multiplicador), i)
+			l.selo_usado = sel
+			var antes := l.chance("muito_boa", false, "")
+			var fr := "jabuticaba_runica" if sel == "ouro" else ""
+			while not l.acabou():
+				l.arremessar(l.arremessos % 6 != 5, 0.4, false, fr)
+				if l.resultado == "" and sel == "ouro":
+					_checar(l.chance("muito_boa", false, "") > antes or l.erros_ouro > 8, "cada falha com Ouro aumenta a chance")
+			_checar(l.chances == 3, "lendária não conta tentativas")
+			ok += int(l.resultado == "capturado")
+		taxa[sel] = ok / 6.0
+	print("lendária na natureza: ouro com fruta %.0f%%, cobre sem fruta %.0f%%" % [taxa.ouro, taxa.cobre])
+	_checar(taxa.ouro > 85.0 and taxa.ouro < 99.5 and taxa.cobre < 45.0, "usar bons selos e frutas é o que segura a lendária")
+	_checar(not Captura.new(Mistico.criar("jaguaraz", 30, rng), 5, 1.0, 1, true).fica, "na raid as tentativas são contadas")
 
 
 func _recompensas() -> void:
@@ -222,12 +241,14 @@ func _prints() -> void:
 	while tc.ocupado:
 		await process_frame
 	tc.queue_free()
-	# natureza com selos do jogador (lendária: 5 chances)
+	# natureza com selos do jogador (lendária: ela fica)
 	var tn := TelaCaptura.new()
 	tn.jogador = j
 	tn.usa_selos_do_jogador = true
 	tn.sessao = Captura.new(Mistico.criar(Raids.candidatos_chefe("lendaria")[0], 52, rng), 5, 1.0, 12)
 	tn.titulo = "Lendária enfraquecida!"
+	tn.selo = "ouro"
+	tn.sessao.erros_ouro = 2
 	root.add_child(tn)
 	await _print("captura_natureza")
 	tn.queue_free()

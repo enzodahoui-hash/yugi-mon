@@ -16,6 +16,8 @@ var def: int
 var buffs: Dictionary = {}  # nome -> {turnos, valor, ...}
 ## Teto de PM do duelo com runa (Runas). Só vale durante o duelo e não vai para o save.
 var teto_pm := 0
+var _hp_puro := 0  # a vida sem vida_duelo (a que conta no PM); 0 = sem bônus
+var vida_duelo := 0.0  # vida a mais só nos duelos contra magos (Runas.aplicar): não entra no PM nem no save
 var bonus_esp: Dictionary = {}  # bônus dos Espíritos nesta batalha {atk, def, hp}; não vai para o save
 ## Velocidade (decide a ordem na batalha estratégica). Calculada, não vai no save.
 var vel := 50
@@ -111,6 +113,7 @@ func recalcular(manter_proporcao_hp := true) -> void:
 	var e: Dictionary = Dados.especies[especie_id]
 	var prop := float(hp) / maxf(1.0, float(hp_max))
 	var f := fator(especie_id, nivel)
+	_hp_puro = 0
 	hp_max = roundi(atributo(especie_id, "hp", iv.hp) * f)
 	atk = roundi(atributo(especie_id, "atk", iv.atk) * f)
 	def = roundi(atributo(especie_id, "def", iv.def) * f)
@@ -129,12 +132,16 @@ func recalcular(manter_proporcao_hp := true) -> void:
 				break
 			f -= 0.002  # o arredondamento não pode passar do teto
 		vel = roundi((float(e.get("vel", 50)) + (iv.atk + iv.def) * 0.25) * f)
+	if vida_duelo > 0.0:
+		_hp_puro = hp_max
+		hp_max = roundi(hp_max * (1.0 + vida_duelo))
 	hp = roundi(hp_max * prop) if manter_proporcao_hp else hp_max
 
 
-## Põe (ou tira, com 0) o teto de PM do duelo. Mantém a proporção de HP.
-func por_teto(pm_max: int) -> void:
+## Põe (ou tira, com 0) o teto de PM e a vida a mais do duelo. Mantém a proporção de HP.
+func por_teto(pm_max: int, vida := 0.0) -> void:
 	teto_pm = pm_max
+	vida_duelo = vida
 	recalcular()
 
 
@@ -301,14 +308,14 @@ func sortear_sexo(rng: RandomNumberGenerator) -> void:
 	ajustar_sexo()
 
 
-## Chance de um encontro vir Cintilante: 1 em 400, até 1 em 200 com Percepção (progressao.json).
+## Chance de um encontro vir Cintilante: 1 em 100, até 1 em 50 com Percepção; lendária, 1 em 40 (progressao.json).
 ## Multiplicador da chance de cintilante dos encontros (Espíritos: Cintila, Vigia Estelar). O mundo atualiza.
 static var mult_cintilante := 1.0
 
 
 static func chance_cintilante(percepcao: int) -> float:
 	var c: Dictionary = Dados.progressao.get("cintilante", {})
-	return minf(float(c.get("chance_max", 0.005)), float(c.get("chance_base", 0.0025)) + percepcao * float(c.get("por_ponto_percepcao", 0.00005)))
+	return minf(float(c.get("chance_max", 0.02)), float(c.get("chance_base", 0.01)) + percepcao * float(c.get("por_ponto_percepcao", 0.0002)))
 
 
 ## Torna este Místico Cintilante, com um giro de cor só dele.
@@ -323,20 +330,26 @@ func sortear_individuo(rng: RandomNumberGenerator, percepcao := 0, pode_cintilar
 	sortear_sexo(rng)
 	# Talentoso: às vezes vem um indivíduo com IV alto em tudo (mais variedade de PM nos encontros)
 	var cfg: Dictionary = Dados.progressao.mistico.get("poder", {})
-	if rng.randf() < float(cfg.get("talentoso_chance", 0.0)):
+	var enc: Dictionary = Dados.progressao.encontros
+	var lend := raridade in ["lendaria", "suprema"]
+	if lend:  # lendária não vem com IV ruim (pedido do dono)
+		var mn := int(enc.lendaria_iv_min)
+		iv = {"hp": rng.randi_range(mn, 15), "atk": rng.randi_range(mn, 15), "def": rng.randi_range(mn, 15)}
+		recalcular(false)
+	if rng.randf() < float(enc.lendaria_talentoso_chance if lend else cfg.get("talentoso_chance", 0.0)):
 		var lo := int(cfg.get("talentoso_iv_min", 12))
 		iv = {"hp": rng.randi_range(lo, 15), "atk": rng.randi_range(lo, 15), "def": rng.randi_range(lo, 15)}
 		recalcular(false)
-	if pode_cintilar and rng.randf() < Mistico.chance_cintilante(percepcao) * mult_cintilante * Eventos.mult_cintilante():
+	if pode_cintilar and rng.randf() < maxf(Mistico.chance_cintilante(percepcao), float(Dados.progressao.cintilante.chance_lendaria) if lend else 0.0) * mult_cintilante * Eventos.mult_cintilante():
 		virar_cintilante(rng)
 
 
-## Filhote do estábulo (quando existir): 1 em 100 se um dos pais for Cintilante; senão a regra normal.
+## Filhote do estábulo (quando existir): 3 em 100 se um dos pais for Cintilante; senão a regra normal.
 static func chance_cintilante_filhote(pai: Mistico, mae: Mistico) -> float:
 	var c: Dictionary = Dados.progressao.get("cintilante", {})
 	if (pai and pai.cintilante) or (mae and mae.cintilante):
-		return float(c.get("filhote_com_pai_cintilante", 0.01))
-	return float(c.get("chance_base", 0.0025))
+		return float(c.get("filhote_com_pai_cintilante", 0.03))
+	return float(c.get("chance_base", 0.01))
 
 
 ## Marcas que vão ao lado do nome: ♂/♀ (nada para versão única) e ★ dourada dos Cintilantes.
@@ -361,7 +374,7 @@ func iv_porcento() -> int:
 ## Poder Místico (PM): número que resume a força.
 func pm() -> int:
 	var div := float(Dados.progressao.mistico.get("poder", {}).get("divisor_pm", 60.0))
-	return maxi(10, roundi(atk * sqrt(float(def)) * sqrt(float(hp_max)) / div))
+	return maxi(10, roundi(atk * sqrt(float(def)) * sqrt(float(_hp_puro if _hp_puro > 0 else hp_max)) / div))
 
 
 func caido() -> bool:

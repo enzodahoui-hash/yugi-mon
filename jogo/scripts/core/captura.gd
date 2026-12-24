@@ -26,6 +26,9 @@ var rng := RandomNumberGenerator.new()
 var bonus_captura := 0.0  # espíritos e Vínculo (fração), o mesmo da captura clássica
 var excelentes := 0  # arremessos Excelentes desta captura (conquistas)
 var selo_usado := ""  # selo do último arremesso
+## Lendária na natureza: fica até ser capturada ou fugir (risco pequeno por falha), sem tentativas contadas.
+var fica := false
+var erros_ouro := 0  # falhas que já somaram chance (Selo de Ouro contra lendária na natureza)
 
 
 static func dados() -> Dictionary:
@@ -41,6 +44,7 @@ func _init(m: Mistico, p_chances: int, p_selo_mult := 1.0, semente := -1, p_raid
 	mistico = m
 	chances = p_chances
 	chances_total = p_chances
+	fica = not p_raid and lendaria(m)
 	selo_mult = p_selo_mult
 	if semente >= 0:
 		rng.seed = semente
@@ -113,13 +117,29 @@ static func contar(j: Jogador, m: Mistico, de_primeira: bool, selo: String) -> v
 		j.diario["raras_no_cobre"] = int(j.diario.get("raras_no_cobre", 0)) + 1
 
 
+static func lendaria(m: Mistico) -> bool:
+	return m.raridade in ["lendaria", "suprema"]
+
+
+## Quanto a chance já subiu com as falhas (0.25 = +25%).
+func bonus_erros() -> float:
+	var l: Dictionary = dados().lendaria
+	return minf(float(l.cresce_max), erros_ouro * float(l.cresce))
+
+
+## Risco de a lendária fugir se este arremesso falhar.
+static func risco_fuga(p_selo: String, fruta: String, acertou := true) -> float:
+	var l: Dictionary = dados().lendaria
+	return float(l.fuga.get(p_selo, l.fuga.cobre)) + (0.0 if fruta != "" else float(l.sem_fruta)) + (0.0 if acertou else float(l.errou))
+
+
 static func mult_fruta(fruta: String) -> float:
 	return float(dados().frutas.get(fruta, {}).get("mult", 1.0))
 
 
 ## Chance final de um arremesso certeiro.
 func chance(acerto: String, curva: bool, fruta := "") -> float:
-	var c := chance_especie(mistico, raid) * selo_mult * float(dados().acertos[acerto].mult) * mult_fruta(fruta) * (1.0 + bonus_captura)
+	var c := chance_especie(mistico, raid) * selo_mult * float(dados().acertos[acerto].mult) * mult_fruta(fruta) * (1.0 + bonus_captura) * (1.0 + bonus_erros())
 	if curva:
 		c *= float(dados().curva.mult)
 	return minf(float(dados().chance_max), c)
@@ -137,7 +157,8 @@ func acabou() -> bool:
 func arremessar(acertou: bool, anel: float, curva: bool, fruta := "") -> Dictionary:
 	if acabou() or chances <= 0:
 		return {}
-	chances -= 1
+	if not fica:
+		chances -= 1
 	arremessos += 1
 	var r := {"resultado": "errou", "acerto": "", "balancos": 0, "chance": 0.0, "xp": 0}
 	if acertou:
@@ -164,6 +185,12 @@ func arremessar(acertou: bool, anel: float, curva: bool, fruta := "") -> Diction
 				fragmentos_x = int(dados().frutas.get(fruta, {}).get("fragmentos_x", 1))
 			else:
 				r.resultado = "escapou"
+	if resultado == "" and fica:
+		if selo_usado == "ouro":
+			erros_ouro += 1
+		if rng.randf() < risco_fuga(selo_usado, fruta, acertou):
+			resultado = "fugiu"
+			r["fugiu"] = true
 	if resultado == "" and chances <= 0:
 		resultado = "fugiu"
 		if r.resultado in ["errou", "rebateu", "escapou"]:

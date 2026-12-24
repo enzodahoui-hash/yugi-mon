@@ -10,7 +10,7 @@ static var _efeitos := "completo"
 ## Acessibilidade: janela maior (0,5 s) para o desvio perfeito nas raids.
 static var _janela_maior := false
 ## Captura dos Místicos comuns: "classica" (escolher o selo) ou "arremesso" (a tela da H7).
-## Lendárias na natureza (nível 50+) e raids sempre usam o arremesso.
+## Lendárias na natureza e raids sempre usam o arremesso.
 static var _captura := "classica"
 ## Animações (Fase J): "completas" ou "reduzidas" (sem balanço, paralaxe e câmera de cinema;
 ## a respiração e as ações continuam). Para PCs fracos, celular e quem enjoa com movimento.

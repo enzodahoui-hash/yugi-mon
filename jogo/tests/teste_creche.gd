@@ -119,7 +119,7 @@ func _heranca() -> void:
 	_checar(j.inventario.quantidade(Progressao.chave_fragmento("brasalim")) - antes == Ovos.fragmentos_de(fora) + 3 and Ovos.fragmentos_de(fora) < Ovos.fragmentos_de({"r": fora.r}), "dá metade dos fragmentos do ovo de totem")
 	_checar(int(j.diario.filhotes) == 1, "conta para as conquistas")
 	a.cintilante = true
-	_checar(is_equal_approx(Mistico.chance_cintilante_filhote(a, b), 0.01), "1 em 100 com pai Cintilante")
+	_checar(is_equal_approx(Mistico.chance_cintilante_filhote(a, b), 0.03), "3 em 100 com pai Cintilante")
 
 
 func _save() -> void:

@@ -88,12 +88,26 @@ func _initialize() -> void:
 	_checar(cont.get("dragao", 0) > 40 and cont.get("dragao", 0) < 250, "dragões raros: %d em 4000" % cont.get("dragao", 0))
 	_checar(not cont.has("jaguaraz") and not cont.has("grimorix"), "nível 20: nem lendária nem supremo")
 	var lend := 0
+	var vistas := {}
 	for i in 20000:
-		var id := Campanha.sortear_especie(area, 55, 0, rng)
-		_checar(id != "grimorix", "supremo nunca aparece")
-		if id == "jaguaraz":
+		_checar(Campanha.sortear_lendaria(29, rng) == "", "nível 29: nenhuma lendária")
+		var id := Campanha.sortear_lendaria(30, rng)
+		_checar(not id in ["grimorix", "heptarion"], "o par de Ozne nunca sai da grama")
+		if id != "":
 			lend += 1
-	_checar(lend > 0, "nível 55: lendária aparece (%d em 20000)" % lend)
+			vistas[id] = 1
+	_checar(lend > 130 and lend < 230, "nível 30: 1 lendária em ~110 encontros (%d em 20000)" % lend)
+	_checar(vistas.size() == Campanha.lendarias_selvagens().size(), "sorteio total: todas aparecem (%d)" % vistas.size())
+	_checar(Campanha.chance_lendaria(30) == Campanha.chance_lendaria(60), "mesma chance do 30 ao fim")
+	for i in 60:
+		_checar(Dados.especies[Campanha.especie_arbusto_secreto(rng, 29)].raridade == "epica", "arbusto secreto antes do 30: só Épica")
+	var iv := 0.0
+	for i in 500:
+		var m := Mistico.criar("jaguaraz", 30, rng)
+		m.sortear_individuo(rng, 0)
+		_checar(mini(int(m.iv.hp), mini(int(m.iv.atk), int(m.iv.def))) >= 8, "lendária não vem com IV ruim")
+		iv += m.iv_porcento() / 500.0
+	_checar(iv > 76.0 and iv < 87.0, "IV médio das lendárias perto de 81%% (%.0f)" % iv)
 	_checar(not "heptarion" in Campanha.dragoes_selvagens() or Dados.especies.heptarion.has("nivel_minimo_jogador"), "Heptárion só no nível 50+")
 	for id in Campanha.lutadores_arena():
 		_checar(String(Dados.especies[id].classe) == "lutador" and Dados.especies[id].raridade != "lendaria", "%s treina na arena" % id)

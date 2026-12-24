@@ -31,8 +31,6 @@ static func nome_reino(mapa_id: String) -> String:
 ## Pesos do sorteio para um jogador (os mesmos de Campanha.sortear_especie).
 static func _pesos(nivel: int, percepcao: int) -> Dictionary:
 	var p := {"comum": 60.0, "incomum": 28.0, "rara": 9.0 + percepcao * 0.1, "epica": 2.5 + percepcao * 0.05, "lendaria": 0.0, "suprema": 0.0}
-	if nivel >= int(Dados.progressao.encontros.lendaria_nivel_min_jogador):
-		p.lendaria = 0.5
 	return p
 
 
@@ -55,6 +53,9 @@ static func classe_especial(id: String) -> String:
 
 ## "Qualquer zona": chance por encontro de uma espécie de classe especial (sem o peso ×3 do reino).
 static func chance_especial(id: String, nivel: int, percepcao := 0) -> float:
+	if String(Dados.especies[id].raridade) == "lendaria":  # sai da grama de qualquer reino, na mesma chance
+		var l := Campanha.lendarias_selvagens()
+		return Campanha.chance_lendaria(nivel) / l.size() if id in l else 0.0
 	var cl := classe_especial(id)
 	if cl == "":
 		return 0.0

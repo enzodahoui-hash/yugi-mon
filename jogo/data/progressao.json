@@ -65,8 +65,12 @@
     "chance_por_ponto_percepcao": 0.004,
     "chance_max": 0.18,
     "variacao_nivel": 3,
-    "lendaria_nivel_min_jogador": 50,
-    "lendaria_chance_base": 0.0005,
+    "lendaria_nivel_min_jogador": 30,
+    "_lendaria_chance": "Pedido do dono em 24/12: por sorte na grama, qualquer lendária, mesma chance do nível 30 ao fim. 0.009 = 1 em 110 encontros, perto de 3 por semana jogando 1 a 2 h por dia (o arbusto secreto soma mais uma).",
+    "lendaria_chance": 0.009,
+    "_lendaria_iv": "Lendária vem com IV de iv_min a 15 em cada atributo; em talentoso_chance dos casos, 12 a 15 nos três.",
+    "lendaria_iv_min": 8,
+    "lendaria_talentoso_chance": 0.3,
     "_chance_dragao": "Chance de um encontro em qualquer área virar um dragão (raros, aparecem em todos os reinos).",
     "chance_dragao": 0.03,
     "_lutadores": "Maratona 2: lutadores saíram da natureza e são das escolas e arenas (chance_lutador 0). Se o dono quiser de volta, 0.025 vale em toda zona de todos os reinos (lutador_mapas e lutador_zonas_com ficam só para a regra antiga).",
@@ -82,12 +86,13 @@
     "lutador_zonas_com": ["Pedreira", "Encosta", "Desfiladeiro", "Planalto", "Penhasco", "Ruínas", "Dunas"]
   },
   "cintilante": {
-    "_sobre": "Místicos Cintilantes (docs/briefings/cintilantes.md): só visual. Chance por encontro 1/400, melhora com a Percepção até 1/200. Giro de cor sorteado entre giro_min e giro_max da roda de cores.",
-    "chance_base": 0.0025,
-    "por_ponto_percepcao": 0.00005,
-    "chance_max": 0.005,
+    "_sobre": "Místicos Cintilantes (docs/briefings/cintilantes.md): só visual. Chance por encontro 1/100, melhora com a Percepção até 1/50; lendária 1/40 (pedido do dono em 24/12: antes era 1/400 e ninguém via). Giro de cor sorteado entre giro_min e giro_max da roda de cores.",
+    "chance_base": 0.01,
+    "chance_lendaria": 0.025,
+    "por_ponto_percepcao": 0.0002,
+    "chance_max": 0.02,
     "giro_min": 0.12,
     "giro_max": 0.88,
-    "filhote_com_pai_cintilante": 0.01
+    "filhote_com_pai_cintilante": 0.03
   }
 }
