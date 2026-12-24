@@ -2122,8 +2122,8 @@
     },
     {
      "tipo": "perseguir",
-     "quem": "Galhito",
-     "texto": "Pegue o Galhito que levou as moedas!",
+     "quem": "Acornock",
+     "texto": "Pegue o Acornock que levou as moedas!",
      "pontos": [
       "p8",
       "p10",
@@ -2138,14 +2138,14 @@
      ],
      "falas": [
       "Em cima do toco estão quatro moedas, em fila. Do lado, uma placa de folha com um desenho: um sol, uma árvore e uma sombra embaixo dela.",
-      "O Galhito empurra as moedas na sua direção e aponta para o desenho. Ele quer comprar uma sombra."
+      "O Acornock empurra as moedas na sua direção e aponta para o desenho. Ele quer comprar uma sombra."
      ],
      "figura": "criatura:galhito"
     },
     {
      "tipo": "falar",
      "quem": "p4",
-     "texto": "Conte ao Mercador Hélio o que o Galhito queria.",
+     "texto": "Conte ao Mercador Hélio o que o Acornock queria.",
      "falas": [
       [
        "Mercador Hélio",

@@ -328,12 +328,12 @@ func _mecanicas() -> void:
 
 ## Fase J: quem voa vem do campo "anim" (não mais do elemento Vento).
 func _voo() -> void:
-	# Terremoto: não acerta quem voa (Ventrilho), acerta quem é de Vento mas anda (Silvanteon)
+	# Terremoto: não acerta quem voa (Breezlet), acerta quem é de Vento mas anda (Sylvantler)
 	var b := _batalha("jabutita", "ventrilho", 30)
 	var hp := b.inimigo.hp
 	b._usar_golpe(b.mistico_ativo(), b.inimigo, "terremoto", true)
 	_checar(b.inimigo.hp == hp, "Terremoto não acerta quem voa")
-	_checar(String(Dados.especies.silvanteon.get("anim")) != "voa" and "vento" in Dados.especies.silvanteon.elementos, "Silvanteon é de Vento e anda")
+	_checar(String(Dados.especies.silvanteon.get("anim")) != "voa" and "vento" in Dados.especies.silvanteon.elementos, "Sylvantler é de Vento e anda")
 	var b2 := _batalha("jabutita", "silvanteon", 30)
 	hp = b2.inimigo.hp
 	b2._usar_golpe(b2.mistico_ativo(), b2.inimigo, "terremoto", true)
@@ -397,7 +397,7 @@ func _lendarias() -> void:
 	var bo := _batalha("brumorfo", "brasalim", 40)
 	bo._usar_golpe(bo.mistico_ativo(), bo.inimigo, "olhos_da_nevoa", true)
 	_checar(bo.inimigo.buffs.has("cego") and absf(float(bo.inimigo.buffs.cego.valor) - 0.5) < 0.01 and bo.inimigo.buffs.has("veneno"), "Olhos da Névoa: cego 50% e veneno")
-	# Areia do Tempo: alvo perde a ação e o Cronocasco volta ao HP do turno anterior
+	# Areia do Tempo: alvo perde a ação e o Chronoshell volta ao HP do turno anterior
 	var ba := _batalha("cronocasco", "brasalim", 40)
 	var cr := ba.mistico_ativo()
 	ba.inimigo.hp_max = 9000

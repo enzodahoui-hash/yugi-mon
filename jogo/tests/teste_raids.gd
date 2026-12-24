@@ -239,7 +239,7 @@ func _batalha() -> void:
 	_checar(g[0][0] == "aco" and int(g[0][1]) == 4 * int(Raids.dados().recompensas.aco_por_estrela), "o painel conta o Aço ganho")
 	_checar(g.any(func(x): return String(x[0]).begins_with("frag_")) and g.any(func(x): return x[0] == "po_arcano"), "e os fragmentos e o Pó")
 	_checar(not PremioRaid.linhas(txt_p).any(func(x): return String(x).begins_with("Raid vencida!")), "sem repetir em texto")
-	_premio_print = [g, ["Capturado: Brasoberano, PM 2.410!"] + txt_p]
+	_premio_print = [g, ["Capturado: Embersire, PM 2.410!"] + txt_p]
 
 
 ## Cenários de equilíbrio (100 raids cada). desvio: chance de perfeito / parcial.

@@ -101,7 +101,7 @@ func _process(dt: float) -> void:
 
 ## Coleção em sombra (Fase M, acréscimo de 14/12): espécie que o jogador não tem aparece como silhueta.
 ## NADA = arte completa; SOMBRA = escura com a borda clara; LENDARIA = escura com brilho dourado (lendárias e o
-## Grimórix nunca vistos); DOURADA = sombra dourada (o Cintilante que ainda não foi capturado).
+## Grimorix nunca vistos); DOURADA = sombra dourada (o Cintilante que ainda não foi capturado).
 enum Sombra { NADA, SOMBRA, LENDARIA, DOURADA }
 var sombra := Sombra.NADA:
 	set(v):

@@ -5670,7 +5670,7 @@ func _confirmar_final() -> bool:
 	v.add_theme_constant_override("separation", 10)
 	p.add_child(v)
 	v.add_child(Tema.label("Batalha final: Ozne", 24, Tema.OURO, true))
-	var d := Tema.label("Seu time contra o Heptárion e duas lendárias. Quando caírem, Ozne abre o grimório e o Grimórix entra. Sem aprendizes: é a sua força contra a dele. %d rodadas. Perder não tira nada." % int(Final.dados().max_rodadas), 15, Tema.TEXTO)
+	var d := Tema.label("Seu time contra o Heptarion e duas lendárias. Quando caírem, Ozne abre o grimório e o Grimorix entra. Sem aprendizes: é a sua força contra a dele. %d rodadas. Perder não tira nada." % int(Final.dados().max_rodadas), 15, Tema.TEXTO)
 	d.autowrap_mode = TextServer.AUTOWRAP_WORD
 	d.custom_minimum_size = Vector2(560, 0)
 	v.add_child(d)
@@ -5715,8 +5715,8 @@ func abrir_final(time_vivo: Array[Mistico]) -> void:
 	if b.estado == Batalha.Estado.VITORIA and res.primeira:
 		await _dialogo([
 			"{serio}Ozne: \"…Então é isso. Você superou quem te ensinou tudo.\"",
-			"{neutro}Ozne: \"O Grimórix foi o primeiro Místico que eu escrevi. Nunca obedeceu a ninguém… até agora.\"",
-			"O Grimórix fecha o grimório com a pata e caminha até você.",
+			"{neutro}Ozne: \"O Grimorix foi o primeiro Místico que eu escrevi. Nunca obedeceu a ninguém… até agora.\"",
+			"O Grimorix fecha o grimório com a pata e caminha até você.",
 			"{sombrio}Ozne: \"Vá. Os sete reinos são seus para proteger. Eu continuo observando.\""])
 		await _tela_fim(res.grimorix)
 	elif b.estado == Batalha.Estado.VITORIA:
@@ -5730,7 +5730,7 @@ func abrir_final(time_vivo: Array[Mistico]) -> void:
 	_autosalvar()
 
 
-## Fim da campanha principal: o Grimórix e o aviso de que o mundo continua aberto.
+## Fim da campanha principal: o Grimorix e o aviso de que o mundo continua aberto.
 func _tela_fim(grimorix: Mistico) -> void:
 	bloqueado = true
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -5751,7 +5751,7 @@ func _tela_fim(grimorix: Mistico) -> void:
 		a.de_mistico(grimorix)
 		a.custom_minimum_size = Vector2(700, 300)
 		v.add_child(a)
-	var txt := Tema.label("Você venceu Ozne no topo da torre.%s\nO mundo continua aberto: raids, lendárias, aprendizes e Cintilantes esperam por você." % ("\nO Grimórix, o primeiro Místico do grimório, agora é seu." if grimorix else ""), 18, Tema.TEXTO)
+	var txt := Tema.label("Você venceu Ozne no topo da torre.%s\nO mundo continua aberto: raids, lendárias, aprendizes e Cintilantes esperam por você." % ("\nO Grimorix, o primeiro Místico do grimório, agora é seu." if grimorix else ""), 18, Tema.TEXTO)
 	txt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	txt.autowrap_mode = TextServer.AUTOWRAP_WORD
 	txt.custom_minimum_size = Vector2(700, 0)

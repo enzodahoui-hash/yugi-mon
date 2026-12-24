@@ -198,7 +198,7 @@ func _tela(rng: RandomNumberGenerator) -> void:
 	await process_frame
 	var t: TelaEvolucao = mundo.camada_modal.find_children("*", "TelaEvolucao", true, false)[0]
 	_checar(t.filtro == "prontas" and t._corpo.find_children("*", "Button", true, false).size() < 60, "só monta a página")
-	t.busca = "brasa"
+	t.busca = "ember"
 	t.base = "brasalim"
 	t.atualizar()
 	await process_frame
@@ -209,7 +209,7 @@ func _tela(rng: RandomNumberGenerator) -> void:
 	_checar(t.botoes.has("levar") and not t.botoes.levar.disabled, "dá para levar a melhor da linha para andar junto")
 	t.botoes.levar.pressed.emit()
 	await process_frame
-	_checar(j.buscar(j.companheiro_uid).especie_id == "brasalim" and t.botoes.levar.disabled, "levou o Brasalim")
+	_checar(j.buscar(j.companheiro_uid).especie_id == "brasalim" and t.botoes.levar.disabled, "levou o Emberlit")
 	await _print("evolucao")
 	_checar(t.base == "brasalim", "a busca acha a espécie")
 	var topo: Mistico = Avaliacao.ordenar(t._linhas.brasalim)[0]
@@ -259,7 +259,7 @@ func _tela(rng: RandomNumberGenerator) -> void:
 	_checar(j.inventario.quantidade("frag_ramagal") == 3 + n * 5 and j.inventario.quantidade("doce_universal") == 40 - n and not is_instance_valid(t.aba), "trocou %d doces e fechou" % n)
 	# evoluir uma que não é a melhor: pergunta antes
 	t.base = "brasalim"
-	t.busca = "brasalim"
+	t.busca = "emberlit"
 	t.atualizar()
 	var pior: Mistico = t._linhas.brasalim.filter(func(m): return m.especie_id == "brasalim" and m.nivel == 24)[0]
 	t.pedir_evolucao(pior)

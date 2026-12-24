@@ -55,7 +55,7 @@ func _initialize() -> void:
 	# ---------- progressão / evolução
 	var j := Jogador.novo("Teste", "fogo", rng)
 	var b := j.estabulo[0]
-	_checar(b.especie_id == "brasalim" and b.nivel == 5, "inicial de Fogo é Brasalim nv 5")
+	_checar(b.especie_id == "brasalim" and b.nivel == 5, "inicial de Fogo é Emberlit nv 5")
 	var subiu := Progressao.dar_xp(b, 100000)
 	_checar(b.nivel > 15, "XP sobe nível (subiu %d)" % subiu)
 	var c := Progressao.checar_evolucao(b, j.inventario)
@@ -63,7 +63,7 @@ func _initialize() -> void:
 	j.inventario.adicionar("frag_brasalim", 30)
 	var atk_antes := b.atk
 	_checar(Progressao.evoluir(b, j.inventario), "evolui só com nível e fragmentos (sem pedra)")
-	_checar(b.especie_id == "brasarion" and b.atk > atk_antes, "virou Brasarion e ficou mais forte")
+	_checar(b.especie_id == "brasarion" and b.atk > atk_antes, "virou Emberion e ficou mais forte")
 	_checar(Progressao.chave_fragmento("brasarion") == "frag_brasalim", "fragmentos compartilhados pela linha evolutiva")
 	j.inventario.adicionar("po_arcano", 100000)
 	j.inventario.adicionar("frag_brasalim", 50)

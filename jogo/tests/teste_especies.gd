@@ -73,9 +73,9 @@ func _initialize() -> void:
 		if id != "grimorix" and (mais_forte == "" or _total(Dados.especies[id]) > _total(Dados.especies[mais_forte])):
 			mais_forte = id
 	_checar(maior_atk == "invictor", "Invictor tem o maior ATK (%s)" % maior_atk)
-	_checar(mais_forte == "heptarion", "Heptárion é o mais forte abaixo do Grimórix (%s)" % mais_forte)
+	_checar(mais_forte == "heptarion", "Heptarion é o mais forte abaixo do Grimorix (%s)" % mais_forte)
 	var r := float(_total(Dados.especies.grimorix)) / _total(Dados.especies.jaguaraz)
-	_checar(r > 1.07 and r < 1.13, "Grimórix ~10%% acima das lendárias (%.2f)" % r)
+	_checar(r > 1.07 and r < 1.13, "Grimorix ~10%% acima das lendárias (%.2f)" % r)
 	_checar(Dados.especies.grimorix.get("unico_por_save", false) and not Dados.especies.grimorix.get("filhote", true), "supremo único e sem filhote")
 
 	# encontros: dragões raros em qualquer área; lendárias só no nível 50+; supremo nunca
@@ -110,7 +110,7 @@ func _initialize() -> void:
 		_checar(mini(int(m.iv.hp), mini(int(m.iv.atk), int(m.iv.def))) >= 8, "lendária não vem com IV ruim")
 		iv += m.iv_porcento() / 500.0
 	_checar(iv > 76.0 and iv < 87.0, "IV médio das lendárias perto de 81%% (%.0f)" % iv)
-	_checar(not "heptarion" in Campanha.dragoes_selvagens() or Dados.especies.heptarion.has("nivel_minimo_jogador"), "Heptárion só no nível 50+")
+	_checar(not "heptarion" in Campanha.dragoes_selvagens() or Dados.especies.heptarion.has("nivel_minimo_jogador"), "Heptarion só no nível 50+")
 	for id in Campanha.lutadores_arena():
 		_checar(String(Dados.especies[id].classe) == "lutador" and Dados.especies[id].raridade != "lendaria", "%s treina na arena" % id)
 	# as espécies das zonas dos reinos existem

@@ -39,7 +39,7 @@ func _j1() -> void:
 		conta[a] = int(conta.get(a, 0)) + 1
 	_checar(Dados.especies.ventrilho.anim == "voa" and Dados.especies.botinho.anim == "nada", "ave voa, boto nada")
 	_checar(Dados.especies.socalim.anim == "inquieto" and Dados.especies.jabutita.anim == "pesado", "lutador inquieto, jabuti pesado")
-	_checar(Dados.especies.grimorix.anim == "voa", "Grimórix voa")
+	_checar(Dados.especies.grimorix.anim == "voa", "Grimorix voa")
 	print("anim: %s" % conta)
 	var arte := ArteCriatura.new()
 	root.add_child(arte)

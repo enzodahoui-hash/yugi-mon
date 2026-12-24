@@ -2,7 +2,7 @@
   "_comentario": "Criaturas. As 7 iniciais têm 2 evoluções (nível 16 e 32, pedra do elemento + fragmentos); linhas de 2 formas evoluem no nível 24. Espécies sem 'evolucao' não evoluem. As da Fase H vêm de ferramentas/cadastrar_especies.py (fichas em docs/arte). classe: dragao, lutador ou inseto; sexo: so_macho ou unico (sem o campo, sorteado).",
   "especies": {
     "brasalim": {
-      "nome": "Brasalim",
+      "nome": "Emberlit",
       "elementos": [
         "fogo"
       ],
@@ -26,7 +26,7 @@
       "anim": "anda"
     },
     "marevoa": {
-      "nome": "Marévoa",
+      "nome": "Rippet",
       "elementos": [
         "agua"
       ],
@@ -50,7 +50,7 @@
       "anim": "nada"
     },
     "ramagal": {
-      "nome": "Ramagal",
+      "nome": "Verdeer",
       "elementos": [
         "floresta"
       ],
@@ -74,7 +74,7 @@
       "anim": "anda"
     },
     "granitor": {
-      "nome": "Granitor",
+      "nome": "Cragling",
       "elementos": [
         "pedra"
       ],
@@ -98,7 +98,7 @@
       "anim": "anda"
     },
     "ventrilho": {
-      "nome": "Ventrilho",
+      "nome": "Breezlet",
       "elementos": [
         "vento"
       ],
@@ -122,7 +122,7 @@
       "anim": "voa"
     },
     "gelino": {
-      "nome": "Gelino",
+      "nome": "Floeling",
       "elementos": [
         "neve"
       ],
@@ -146,7 +146,7 @@
       "anim": "anda"
     },
     "lodrako": {
-      "nome": "Lodrako",
+      "nome": "Boggit",
       "elementos": [
         "pantano"
       ],
@@ -170,7 +170,7 @@
       "anim": "anda"
     },
     "fumarel": {
-      "nome": "Fumarel",
+      "nome": "Smoldrake",
       "elementos": [
         "fogo",
         "vento"
@@ -188,7 +188,7 @@
       "anim": "voa"
     },
     "brasarion": {
-      "nome": "Brasarion",
+      "nome": "Emberion",
       "elementos": [
         "fogo"
       ],
@@ -212,7 +212,7 @@
       "anim": "anda"
     },
     "brasoberano": {
-      "nome": "Brasoberano",
+      "nome": "Embersire",
       "elementos": [
         "fogo",
         "pedra"
@@ -231,7 +231,7 @@
       "anim": "pesado"
     },
     "ondaris": {
-      "nome": "Ondaris",
+      "nome": "Tidaris",
       "elementos": [
         "agua"
       ],
@@ -255,7 +255,7 @@
       "anim": "nada"
     },
     "glaciomar": {
-      "nome": "Glaciomar",
+      "nome": "Glaciomaw",
       "elementos": [
         "agua",
         "neve"
@@ -274,7 +274,7 @@
       "anim": "pesado"
     },
     "bosquerval": {
-      "nome": "Bosquerval",
+      "nome": "Grovehart",
       "elementos": [
         "floresta"
       ],
@@ -298,7 +298,7 @@
       "anim": "anda"
     },
     "silvanteon": {
-      "nome": "Silvanteon",
+      "nome": "Sylvantler",
       "elementos": [
         "floresta",
         "vento"
@@ -360,7 +360,7 @@
       "anim": "pesado"
     },
     "zefireon": {
-      "nome": "Zefireon",
+      "nome": "Zephyrax",
       "elementos": [
         "vento"
       ],
@@ -384,7 +384,7 @@
       "anim": "voa"
     },
     "ciclonarca": {
-      "nome": "Ciclonarca",
+      "nome": "Cyclonarch",
       "elementos": [
         "vento",
         "agua"
@@ -403,7 +403,7 @@
       "anim": "voa"
     },
     "gelirao": {
-      "nome": "Gelirão",
+      "nome": "Rimeroar",
       "elementos": [
         "neve"
       ],
@@ -427,7 +427,7 @@
       "anim": "pesado"
     },
     "nevascor": {
-      "nome": "Nevascor",
+      "nome": "Blizzarok",
       "elementos": [
         "neve",
         "vento"
@@ -446,7 +446,7 @@
       "anim": "pesado"
     },
     "lodrasco": {
-      "nome": "Lodrasco",
+      "nome": "Mudrasco",
       "elementos": [
         "pantano"
       ],
@@ -489,7 +489,7 @@
       "anim": "pesado"
     },
     "tatuzim": {
-      "nome": "Tatuzim",
+      "nome": "Dillito",
       "elementos": [
         "fogo"
       ],
@@ -515,7 +515,7 @@
       "anim": "anda"
     },
     "tatubrasa": {
-      "nome": "Tatubrasa",
+      "nome": "Cinderdillo",
       "elementos": [
         "fogo"
       ],
@@ -541,7 +541,7 @@
       "anim": "anda"
     },
     "fornatatu": {
-      "nome": "Fornatatu",
+      "nome": "Furnadillo",
       "elementos": [
         "fogo",
         "pedra"
@@ -562,7 +562,7 @@
       "anim": "pesado"
     },
     "guarafagulha": {
-      "nome": "Guarafagulha",
+      "nome": "Sparkpaw",
       "elementos": [
         "fogo"
       ],
@@ -588,7 +588,7 @@
       "anim": "anda"
     },
     "guarachama": {
-      "nome": "Guarachama",
+      "nome": "Flaremane",
       "elementos": [
         "fogo"
       ],
@@ -614,7 +614,7 @@
       "anim": "anda"
     },
     "guarabraseiro": {
-      "nome": "Guarabraseiro",
+      "nome": "Pyremane",
       "elementos": [
         "fogo",
         "vento"
@@ -635,7 +635,7 @@
       "anim": "anda"
     },
     "lumefogo": {
-      "nome": "Lumefogo",
+      "nome": "Glowember",
       "elementos": [
         "fogo"
       ],
@@ -656,7 +656,7 @@
       "anim": "voa"
     },
     "fagulpe": {
-      "nome": "Fagulpe",
+      "nome": "Foxember",
       "elementos": [
         "fogo"
       ],
@@ -677,12 +677,12 @@
       },
       "peso_kg": 8.4,
       "altura_m": 0.51,
-      "descricao": "Corre pelos campos secos deixando fagulhas no capim. Evolui para Asavulpe.",
+      "descricao": "Corre pelos campos secos deixando fagulhas no capim. Evolui para Wyverfox.",
       "inspiracao": "raposa-do-campo",
       "anim": "anda"
     },
     "asavulpe": {
-      "nome": "Asavulpe",
+      "nome": "Wyverfox",
       "elementos": [
         "fogo",
         "vento"
@@ -703,7 +703,7 @@
       "anim": "voa"
     },
     "rubrinho": {
-      "nome": "Rubrinho",
+      "nome": "Rexlet",
       "elementos": [
         "fogo"
       ],
@@ -729,7 +729,7 @@
       "anim": "anda"
     },
     "rubrossauro": {
-      "nome": "Rubrossauro",
+      "nome": "Scorchrex",
       "elementos": [
         "fogo",
         "pedra"
@@ -756,7 +756,7 @@
       "anim": "anda"
     },
     "rubroclavo": {
-      "nome": "Rubroclavo",
+      "nome": "Cragmarex",
       "elementos": [
         "fogo",
         "pedra"
@@ -777,7 +777,7 @@
       "anim": "pesado"
     },
     "botinho": {
-      "nome": "Botinho",
+      "nome": "Rosalet",
       "elementos": [
         "agua"
       ],
@@ -803,7 +803,7 @@
       "anim": "nada"
     },
     "botoral": {
-      "nome": "Botoral",
+      "nome": "Rosafin",
       "elementos": [
         "agua"
       ],
@@ -829,7 +829,7 @@
       "anim": "nada"
     },
     "botareu": {
-      "nome": "Botaréu",
+      "nome": "Encantide",
       "elementos": [
         "agua"
       ],
@@ -849,7 +849,7 @@
       "anim": "nada"
     },
     "patinguejo": {
-      "nome": "Patinguejo",
+      "nome": "Snipkin",
       "elementos": [
         "agua"
       ],
@@ -875,7 +875,7 @@
       "anim": "anda"
     },
     "garrolho": {
-      "nome": "Garrolho",
+      "nome": "Pinchor",
       "elementos": [
         "agua"
       ],
@@ -901,7 +901,7 @@
       "anim": "anda"
     },
     "carapacal": {
-      "nome": "Carapaçal",
+      "nome": "Carapalace",
       "elementos": [
         "agua",
         "pedra"
@@ -922,7 +922,7 @@
       "anim": "pesado"
     },
     "medusar": {
-      "nome": "Medusar",
+      "nome": "Lumedusa",
       "elementos": [
         "agua",
         "vento"
@@ -943,7 +943,7 @@
       "anim": "voa"
     },
     "preguilho": {
-      "nome": "Preguilho",
+      "nome": "Dozelet",
       "elementos": [
         "floresta"
       ],
@@ -969,7 +969,7 @@
       "anim": "anda"
     },
     "preguical": {
-      "nome": "Preguiçal",
+      "nome": "Mossloth",
       "elementos": [
         "floresta"
       ],
@@ -995,7 +995,7 @@
       "anim": "anda"
     },
     "musgareu": {
-      "nome": "Musgaréu",
+      "nome": "Slothgrove",
       "elementos": [
         "floresta"
       ],
@@ -1015,7 +1015,7 @@
       "anim": "pesado"
     },
     "bicolor": {
-      "nome": "Bicolor",
+      "nome": "Tukkit",
       "elementos": [
         "floresta"
       ],
@@ -1041,7 +1041,7 @@
       "anim": "voa"
     },
     "tucafruto": {
-      "nome": "Tucafruto",
+      "nome": "Fruitoucan",
       "elementos": [
         "floresta"
       ],
@@ -1067,7 +1067,7 @@
       "anim": "voa"
     },
     "tucanopla": {
-      "nome": "Tucanopla",
+      "nome": "Canopeak",
       "elementos": [
         "floresta",
         "vento"
@@ -1088,7 +1088,7 @@
       "anim": "voa"
     },
     "mantifolha": {
-      "nome": "Mantífolha",
+      "nome": "Mantileaf",
       "elementos": [
         "floresta"
       ],
@@ -1109,7 +1109,7 @@
       "anim": "inquieto"
     },
     "corujito": {
-      "nome": "Corujito",
+      "nome": "Owlflake",
       "elementos": [
         "neve"
       ],
@@ -1135,7 +1135,7 @@
       "anim": "voa"
     },
     "plumagelo": {
-      "nome": "Plumagelo",
+      "nome": "Rimefeather",
       "elementos": [
         "neve"
       ],
@@ -1161,7 +1161,7 @@
       "anim": "voa"
     },
     "corujaurora": {
-      "nome": "Corujaurora",
+      "nome": "Aurowl",
       "elementos": [
         "neve",
         "vento"
@@ -1182,7 +1182,7 @@
       "anim": "voa"
     },
     "lebrisco": {
-      "nome": "Lebrisco",
+      "nome": "Hopflake",
       "elementos": [
         "neve"
       ],
@@ -1208,7 +1208,7 @@
       "anim": "inquieto"
     },
     "lebrevasta": {
-      "nome": "Lebrevasta",
+      "nome": "Blizzhare",
       "elementos": [
         "neve"
       ],
@@ -1228,7 +1228,7 @@
       "anim": "pesado"
     },
     "morselido": {
-      "nome": "Morsélido",
+      "nome": "Tuskle",
       "elementos": [
         "neve",
         "agua"
@@ -1255,7 +1255,7 @@
       "anim": "anda"
     },
     "morsaglacio": {
-      "nome": "Morságlacio",
+      "nome": "Glacitusk",
       "elementos": [
         "neve",
         "agua"
@@ -1276,7 +1276,7 @@
       "anim": "pesado"
     },
     "cururinho": {
-      "nome": "Cururinho",
+      "nome": "Tadglim",
       "elementos": [
         "pantano"
       ],
@@ -1302,7 +1302,7 @@
       "anim": "anda"
     },
     "cururao": {
-      "nome": "Cururão",
+      "nome": "Croakmire",
       "elementos": [
         "pantano"
       ],
@@ -1328,7 +1328,7 @@
       "anim": "anda"
     },
     "cururei": {
-      "nome": "Cururei",
+      "nome": "Toadreign",
       "elementos": [
         "pantano",
         "agua"
@@ -1349,7 +1349,7 @@
       "anim": "pesado"
     },
     "sucurilo": {
-      "nome": "Sucurilo",
+      "nome": "Sucurlet",
       "elementos": [
         "pantano"
       ],
@@ -1401,7 +1401,7 @@
       "anim": "nada"
     },
     "sucuriao": {
-      "nome": "Sucurião",
+      "nome": "Sucurion",
       "elementos": [
         "pantano"
       ],
@@ -1421,7 +1421,7 @@
       "anim": "nada"
     },
     "libelodo": {
-      "nome": "Libelodo",
+      "nome": "Mirefly",
       "elementos": [
         "pantano",
         "vento"
@@ -1443,7 +1443,7 @@
       "anim": "voa"
     },
     "colibrisa": {
-      "nome": "Colibrisa",
+      "nome": "Humbreeze",
       "elementos": [
         "vento"
       ],
@@ -1469,7 +1469,7 @@
       "anim": "voa"
     },
     "beijavento": {
-      "nome": "Beijavento",
+      "nome": "Whirlibri",
       "elementos": [
         "vento"
       ],
@@ -1495,7 +1495,7 @@
       "anim": "voa"
     },
     "colibrelio": {
-      "nome": "Colibrélio",
+      "nome": "Heliobri",
       "elementos": [
         "vento",
         "fogo"
@@ -1516,7 +1516,7 @@
       "anim": "voa"
     },
     "morceguim": {
-      "nome": "Morceguim",
+      "nome": "Cloakit",
       "elementos": [
         "vento"
       ],
@@ -1543,7 +1543,7 @@
       "anim": "voa"
     },
     "morcegal": {
-      "nome": "Morcegal",
+      "nome": "Duskflit",
       "elementos": [
         "vento"
       ],
@@ -1570,7 +1570,7 @@
       "anim": "voa"
     },
     "noctivento": {
-      "nome": "Noctivento",
+      "nome": "Noctgale",
       "elementos": [
         "vento",
         "pantano"
@@ -1592,7 +1592,7 @@
       "anim": "voa"
     },
     "planarisco": {
-      "nome": "Planarisco",
+      "nome": "Glidrel",
       "elementos": [
         "vento"
       ],
@@ -1613,12 +1613,12 @@
       },
       "peso_kg": 7.6,
       "altura_m": 0.49,
-      "descricao": "Raro: plana de montanha em montanha sem bater asas. Evolui para Vendarisco.",
+      "descricao": "Raro: plana de montanha em montanha sem bater asas. Evolui para Galeflier.",
       "inspiracao": "esquilo-voador",
       "anim": "voa"
     },
     "vendarisco": {
-      "nome": "Vendarisco",
+      "nome": "Galeflier",
       "elementos": [
         "vento"
       ],
@@ -1638,7 +1638,7 @@
       "anim": "voa"
     },
     "jabutito": {
-      "nome": "Jabutito",
+      "nome": "Tortlet",
       "elementos": [
         "pedra"
       ],
@@ -1664,7 +1664,7 @@
       "anim": "anda"
     },
     "jabutanha": {
-      "nome": "Jabutanha",
+      "nome": "Cragshell",
       "elementos": [
         "pedra"
       ],
@@ -1690,7 +1690,7 @@
       "anim": "pesado"
     },
     "jabutita": {
-      "nome": "Jabutitã",
+      "nome": "Titanshell",
       "elementos": [
         "pedra",
         "floresta"
@@ -1711,7 +1711,7 @@
       "anim": "pesado"
     },
     "tamanduri": {
-      "nome": "Tamanduri",
+      "nome": "Tamandee",
       "elementos": [
         "pedra"
       ],
@@ -1737,7 +1737,7 @@
       "anim": "anda"
     },
     "tamandureza": {
-      "nome": "Tamandureza",
+      "nome": "Tamanclaw",
       "elementos": [
         "pedra"
       ],
@@ -1763,7 +1763,7 @@
       "anim": "anda"
     },
     "tamandurocha": {
-      "nome": "Tamandurocha",
+      "nome": "Tamandrock",
       "elementos": [
         "pedra"
       ],
@@ -1783,7 +1783,7 @@
       "anim": "pesado"
     },
     "escarabrilho": {
-      "nome": "Escarabrilho",
+      "nome": "Scarember",
       "elementos": [
         "pedra",
         "fogo"
@@ -1805,7 +1805,7 @@
       "anim": "inquieto"
     },
     "jaguaraz": {
-      "nome": "Jaguaraz",
+      "nome": "Solaguar",
       "elementos": [
         "fogo",
         "floresta"
@@ -1828,7 +1828,7 @@
       "anim": "anda"
     },
     "harpionte": {
-      "nome": "Harpionte",
+      "nome": "Harpyrie",
       "elementos": [
         "vento",
         "pedra"
@@ -1851,7 +1851,7 @@
       "anim": "voa"
     },
     "abissalena": {
-      "nome": "Abissalena",
+      "nome": "Abyssong",
       "elementos": [
         "agua",
         "neve"
@@ -1874,7 +1874,7 @@
       "anim": "nada"
     },
     "heptarion": {
-      "nome": "Heptárion",
+      "nome": "Heptarion",
       "elementos": [
         "neutro"
       ],
@@ -1923,7 +1923,7 @@
       "filhote": false
     },
     "axolunia": {
-      "nome": "Axolúnia",
+      "nome": "Axolune",
       "elementos": [
         "agua",
         "neve"
@@ -1946,7 +1946,7 @@
       "anim": "nada"
     },
     "tempestauro": {
-      "nome": "Tempestauro",
+      "nome": "Tempestaur",
       "elementos": [
         "vento",
         "fogo"
@@ -1969,7 +1969,7 @@
       "anim": "pesado"
     },
     "cervarvore": {
-      "nome": "Cervárvore",
+      "nome": "Eldertine",
       "elementos": [
         "floresta",
         "pedra"
@@ -1992,7 +1992,7 @@
       "anim": "pesado"
     },
     "brumorfo": {
-      "nome": "Brumorfo",
+      "nome": "Gloamoth",
       "elementos": [
         "pantano",
         "vento"
@@ -2015,7 +2015,7 @@
       "anim": "voa"
     },
     "socalim": {
-      "nome": "Socalim",
+      "nome": "Punchar",
       "elementos": [
         "fogo"
       ],
@@ -2041,7 +2041,7 @@
       "anim": "inquieto"
     },
     "socabrasa": {
-      "nome": "Socabrasa",
+      "nome": "Brawlava",
       "elementos": [
         "fogo"
       ],
@@ -2067,7 +2067,7 @@
       "anim": "inquieto"
     },
     "vulcassoco": {
-      "nome": "Vulcassoco",
+      "nome": "Volcanuckle",
       "elementos": [
         "fogo",
         "pedra"
@@ -2088,7 +2088,7 @@
       "anim": "inquieto"
     },
     "pedrunho": {
-      "nome": "Pedrunho",
+      "nome": "Pebblow",
       "elementos": [
         "pedra"
       ],
@@ -2114,7 +2114,7 @@
       "anim": "inquieto"
     },
     "rochamurro": {
-      "nome": "Rochamurro",
+      "nome": "Bouldrawl",
       "elementos": [
         "pedra"
       ],
@@ -2140,7 +2140,7 @@
       "anim": "inquieto"
     },
     "titamurro": {
-      "nome": "Titamurro",
+      "nome": "Summitfist",
       "elementos": [
         "pedra",
         "neve"
@@ -2161,7 +2161,7 @@
       "anim": "inquieto"
     },
     "gingota": {
-      "nome": "Gingota",
+      "nome": "Capodrop",
       "elementos": [
         "agua"
       ],
@@ -2187,7 +2187,7 @@
       "anim": "inquieto"
     },
     "maregolpe": {
-      "nome": "Marégolpe",
+      "nome": "Tsunakick",
       "elementos": [
         "agua",
         "vento"
@@ -2208,7 +2208,7 @@
       "anim": "inquieto"
     },
     "galhito": {
-      "nome": "Galhito",
+      "nome": "Acornock",
       "elementos": [
         "floresta"
       ],
@@ -2234,7 +2234,7 @@
       "anim": "inquieto"
     },
     "carvalhaco": {
-      "nome": "Carvalhaço",
+      "nome": "Oakensei",
       "elementos": [
         "floresta",
         "pedra"
@@ -2255,7 +2255,7 @@
       "anim": "inquieto"
     },
     "pingelo": {
-      "nome": "Pingelo",
+      "nome": "Iciclet",
       "elementos": [
         "neve"
       ],
@@ -2281,7 +2281,7 @@
       "anim": "inquieto"
     },
     "gelochute": {
-      "nome": "Gelochute",
+      "nome": "Frostrike",
       "elementos": [
         "neve",
         "vento"
@@ -2302,7 +2302,7 @@
       "anim": "inquieto"
     },
     "capilume": {
-      "nome": "Capilume",
+      "nome": "Capylet",
       "elementos": [
         "agua"
       ],
@@ -2330,7 +2330,7 @@
       "anim": "anda"
     },
     "capidraco": {
-      "nome": "Capidraco",
+      "nome": "Capydrake",
       "elementos": [
         "agua"
       ],
@@ -2358,7 +2358,7 @@
       "anim": "voa"
     },
     "capivarao": {
-      "nome": "Capivarão",
+      "nome": "Capyvern",
       "elementos": [
         "agua",
         "vento"
@@ -2381,7 +2381,7 @@
       "anim": "voa"
     },
     "moreiel": {
-      "nome": "Moreiel",
+      "nome": "Moraylet",
       "elementos": [
         "pantano"
       ],
@@ -2409,7 +2409,7 @@
       "anim": "nada"
     },
     "bimoreia": {
-      "nome": "Bimoréia",
+      "nome": "Duomoray",
       "elementos": [
         "pantano"
       ],
@@ -2437,7 +2437,7 @@
       "anim": "nada"
     },
     "trimoreal": {
-      "nome": "Trimoreal",
+      "nome": "Trimorath",
       "elementos": [
         "pantano",
         "agua"
@@ -2460,7 +2460,7 @@
       "anim": "nada"
     },
     "arraibo": {
-      "nome": "Arraibo",
+      "nome": "Skaylet",
       "elementos": [
         "vento"
       ],
@@ -2488,7 +2488,7 @@
       "anim": "voa"
     },
     "arraivento": {
-      "nome": "Arraivento",
+      "nome": "Galeray",
       "elementos": [
         "vento"
       ],
@@ -2511,12 +2511,12 @@
       "altura_m": 1.29,
       "classe": "dragao",
       "sexo": "unico",
-      "descricao": "Cuida de um Arraibo nas costas e o protege como um irmão.",
+      "descricao": "Cuida de um Skaylet nas costas e o protege como um irmão.",
       "inspiracao": "arraia-manta",
       "anim": "voa"
     },
     "mantarau": {
-      "nome": "Mantaráu",
+      "nome": "Mantyrant",
       "elementos": [
         "vento",
         "pantano"
@@ -2539,7 +2539,7 @@
       "anim": "voa"
     },
     "martelim": {
-      "nome": "Martelim",
+      "nome": "Tackfin",
       "elementos": [
         "pedra"
       ],
@@ -2567,7 +2567,7 @@
       "anim": "anda"
     },
     "martelaco": {
-      "nome": "Martelaço",
+      "nome": "Hammerfin",
       "elementos": [
         "pedra"
       ],
@@ -2595,7 +2595,7 @@
       "anim": "anda"
     },
     "martelorroc": {
-      "nome": "Martelorroc",
+      "nome": "Sledgefin",
       "elementos": [
         "pedra",
         "vento"
@@ -2618,7 +2618,7 @@
       "anim": "pesado"
     },
     "jacarubro": {
-      "nome": "Jacarubro",
+      "nome": "Caimber",
       "elementos": [
         "fogo"
       ],
@@ -2646,7 +2646,7 @@
       "anim": "anda"
     },
     "jacarirrei": {
-      "nome": "Jacarirrei",
+      "nome": "Caimonarch",
       "elementos": [
         "fogo",
         "pedra"
@@ -2669,7 +2669,7 @@
       "anim": "pesado"
     },
     "pangolito": {
-      "nome": "Pangolito",
+      "nome": "Pangolet",
       "elementos": [
         "pedra"
       ],
@@ -2697,7 +2697,7 @@
       "anim": "anda"
     },
     "pangolaco": {
-      "nome": "Pangolaço",
+      "nome": "Pangolord",
       "elementos": [
         "pedra",
         "neve"
@@ -2720,7 +2720,7 @@
       "anim": "pesado"
     },
     "urubraso": {
-      "nome": "Urubraso",
+      "nome": "Vultember",
       "elementos": [
         "fogo"
       ],
@@ -2748,7 +2748,7 @@
       "anim": "voa"
     },
     "urubrasal": {
-      "nome": "Urubrasal",
+      "nome": "Vultyre",
       "elementos": [
         "fogo",
         "vento"
@@ -2771,7 +2771,7 @@
       "anim": "voa"
     },
     "teiuzim": {
-      "nome": "Teiuzim",
+      "nome": "Tegulet",
       "elementos": [
         "floresta"
       ],
@@ -2799,7 +2799,7 @@
       "anim": "anda"
     },
     "teiurax": {
-      "nome": "Teiúrax",
+      "nome": "Tegurax",
       "elementos": [
         "floresta",
         "vento"
@@ -2822,7 +2822,7 @@
       "anim": "anda"
     },
     "choquim": {
-      "nome": "Choquim",
+      "nome": "Fizzeel",
       "elementos": [
         "agua"
       ],
@@ -2850,7 +2850,7 @@
       "anim": "nada"
     },
     "poravolt": {
-      "nome": "Poravolt",
+      "nome": "Eeldrake",
       "elementos": [
         "agua",
         "vento"
@@ -2879,7 +2879,7 @@
       "anim": "nada"
     },
     "trovaque": {
-      "nome": "Trovaquê",
+      "nome": "Galvanwyrm",
       "elementos": [
         "agua",
         "vento"
@@ -2902,7 +2902,7 @@
       "anim": "voa"
     },
     "gemilho": {
-      "nome": "Gemilho",
+      "nome": "Gemlet",
       "elementos": [
         "pedra"
       ],
@@ -2930,7 +2930,7 @@
       "anim": "anda"
     },
     "geodraco": {
-      "nome": "Geodraco",
+      "nome": "Geodrake",
       "elementos": [
         "pedra",
         "neve"
@@ -2953,7 +2953,7 @@
       "anim": "pesado"
     },
     "lanternim": {
-      "nome": "Lanternim",
+      "nome": "Lurelet",
       "elementos": [
         "agua"
       ],
@@ -2981,7 +2981,7 @@
       "anim": "nada"
     },
     "abissomante": {
-      "nome": "Abissomante",
+      "nome": "Abyssmancer",
       "elementos": [
         "agua",
         "pantano"
@@ -3004,7 +3004,7 @@
       "anim": "nada"
     },
     "pipim": {
-      "nome": "Pipim",
+      "nome": "Kitelet",
       "elementos": [
         "vento"
       ],
@@ -3032,7 +3032,7 @@
       "anim": "voa"
     },
     "pipaventa": {
-      "nome": "Pipaventa",
+      "nome": "Windkyte",
       "elementos": [
         "vento"
       ],
@@ -3060,7 +3060,7 @@
       "anim": "voa"
     },
     "rabiolorde": {
-      "nome": "Rabiolorde",
+      "nome": "Kyteryx",
       "elementos": [
         "vento",
         "fogo"
@@ -3083,7 +3083,7 @@
       "anim": "voa"
     },
     "ruinim": {
-      "nome": "Ruinim",
+      "nome": "Ruinling",
       "elementos": [
         "pedra"
       ],
@@ -3111,7 +3111,7 @@
       "anim": "anda"
     },
     "templodraco": {
-      "nome": "Templodraco",
+      "nome": "Templedrake",
       "elementos": [
         "pedra",
         "floresta"
@@ -3134,7 +3134,7 @@
       "anim": "pesado"
     },
     "umbralim": {
-      "nome": "Umbralim",
+      "nome": "Shadelet",
       "elementos": [
         "pantano"
       ],
@@ -3214,7 +3214,7 @@
       "anim": "voa"
     },
     "cronocasco": {
-      "nome": "Cronocasco",
+      "nome": "Chronoshell",
       "elementos": [
         "pedra",
         "vento"
@@ -3237,7 +3237,7 @@
       "anim": "pesado"
     },
     "constelobo": {
-      "nome": "Constelobo",
+      "nome": "Constellupus",
       "elementos": [
         "neve",
         "vento"
@@ -3260,7 +3260,7 @@
       "anim": "anda"
     },
     "boitarel": {
-      "nome": "Boitarel",
+      "nome": "Wispython",
       "elementos": [
         "fogo",
         "floresta"
@@ -3283,7 +3283,7 @@
       "anim": "voa"
     },
     "infinarco": {
-      "nome": "Infinarco",
+      "nome": "Infinarch",
       "elementos": [
         "neutro",
         "pedra"
@@ -3307,7 +3307,7 @@
       "filhote": false
     },
     "grimorix": {
-      "nome": "Grimórix",
+      "nome": "Grimorix",
       "elementos": [
         "neutro",
         "vento"
@@ -3332,7 +3332,7 @@
       "anim": "voa"
     },
     "latinho": {
-      "nome": "Latinho",
+      "nome": "Tinpup",
       "elementos": [
         "metal"
       ],
@@ -3360,7 +3360,7 @@
       "anim": "anda"
     },
     "mastiferio": {
-      "nome": "Mastifério",
+      "nome": "Mastiron",
       "elementos": [
         "metal"
       ],
@@ -3382,7 +3382,7 @@
       "anim": "anda"
     },
     "zumbolt": {
-      "nome": "Zumbolt",
+      "nome": "Buzzbolt",
       "elementos": [
         "metal",
         "floresta"
@@ -3411,7 +3411,7 @@
       "anim": "voa"
     },
     "besouraco": {
-      "nome": "Besouraço",
+      "nome": "Gearhorn",
       "elementos": [
         "metal",
         "floresta"
@@ -3434,7 +3434,7 @@
       "anim": "pesado"
     },
     "elmito": {
-      "nome": "Elmito",
+      "nome": "Helmkin",
       "elementos": [
         "metal"
       ],
@@ -3462,7 +3462,7 @@
       "anim": "anda"
     },
     "armadurao": {
-      "nome": "Armadurão",
+      "nome": "Paladium",
       "elementos": [
         "metal"
       ],
@@ -3484,7 +3484,7 @@
       "anim": "pesado"
     },
     "caldeirim": {
-      "nome": "Caldeirim",
+      "nome": "Kettlekin",
       "elementos": [
         "metal",
         "fogo"
@@ -3508,12 +3508,12 @@
       "altura_m": 0.64,
       "classe": "automato",
       "sexo": "unico",
-      "descricao": "Robozinho com uma fornalha acesa na barriga; quanto mais carvão, mais rápido anda. Evolui para Locomotouro.",
+      "descricao": "Robozinho com uma fornalha acesa na barriga; quanto mais carvão, mais rápido anda. Evolui para Locomotaur.",
       "inspiracao": "locomotiva e touro",
       "anim": "anda"
     },
     "locomotouro": {
-      "nome": "Locomotouro",
+      "nome": "Locomotaur",
       "elementos": [
         "metal",
         "fogo"
@@ -3536,7 +3536,7 @@
       "anim": "pesado"
     },
     "escafim": {
-      "nome": "Escafim",
+      "nome": "Scubolt",
       "elementos": [
         "metal",
         "agua"
@@ -3560,12 +3560,12 @@
       "altura_m": 0.66,
       "classe": "automato",
       "sexo": "unico",
-      "descricao": "Mini-submarino com hélice no rabo; espia o fundo dos lagos por uma escotilha. Evolui para Escafandrão.",
+      "descricao": "Mini-submarino com hélice no rabo; espia o fundo dos lagos por uma escotilha. Evolui para Nautiwhale.",
       "inspiracao": "escafandro e baleia",
       "anim": "nada"
     },
     "escafandrao": {
-      "nome": "Escafandrão",
+      "nome": "Nautiwhale",
       "elementos": [
         "metal",
         "agua"
@@ -3588,7 +3588,7 @@
       "anim": "nada"
     },
     "helicim": {
-      "nome": "Helicim",
+      "nome": "Propellit",
       "elementos": [
         "metal",
         "vento"
@@ -3617,7 +3617,7 @@
       "anim": "voa"
     },
     "girocondor": {
-      "nome": "Girocondor",
+      "nome": "Gyrocondor",
       "elementos": [
         "metal",
         "vento"
@@ -3640,7 +3640,7 @@
       "anim": "voa"
     },
     "patinox": {
-      "nome": "Patinox",
+      "nome": "Tinguin",
       "elementos": [
         "metal",
         "neve"
@@ -3669,7 +3669,7 @@
       "anim": "anda"
     },
     "glaciatanque": {
-      "nome": "Glaciatanque",
+      "nome": "Glaciatank",
       "elementos": [
         "metal",
         "neve"
@@ -3692,7 +3692,7 @@
       "anim": "pesado"
     },
     "ferrugim": {
-      "nome": "Ferrugim",
+      "nome": "Rustkin",
       "elementos": [
         "metal",
         "pantano"
@@ -3716,12 +3716,12 @@
       "altura_m": 0.59,
       "classe": "automato",
       "sexo": "unico",
-      "descricao": "Robozinho de lata que carrega um caracol nas costas e anda devagar para não derrubá-lo. Evolui para Caracolosso.",
+      "descricao": "Robozinho de lata que carrega um caracol nas costas e anda devagar para não derrubá-lo. Evolui para Colossnail.",
       "inspiracao": "caracol",
       "anim": "anda"
     },
     "caracolosso": {
-      "nome": "Caracolosso",
+      "nome": "Colossnail",
       "elementos": [
         "metal",
         "pantano"
@@ -3744,7 +3744,7 @@
       "anim": "pesado"
     },
     "brocalim": {
-      "nome": "Brocalim",
+      "nome": "Augerkin",
       "elementos": [
         "metal",
         "pedra"
@@ -3773,7 +3773,7 @@
       "anim": "anda"
     },
     "escavatoupa": {
-      "nome": "Escavatoupa",
+      "nome": "Quarrymole",
       "elementos": [
         "metal",
         "pedra"
@@ -3796,7 +3796,7 @@
       "anim": "anda"
     },
     "orbitom": {
-      "nome": "Orbitom",
+      "nome": "Orbitick",
       "elementos": [
         "metal",
         "neutro"
@@ -3848,7 +3848,7 @@
       "anim": "inquieto"
     },
     "forjarca": {
-      "nome": "Forjarca",
+      "nome": "Primaforge",
       "elementos": [
         "metal",
         "fogo"
@@ -3874,7 +3874,7 @@
       "filhote": false
     },
     "espelhion": {
-      "nome": "Espelhion",
+      "nome": "Mirragon",
       "elementos": [
         "metal",
         "vento"
@@ -3898,7 +3898,7 @@
       "anim": "voa"
     },
     "grilhorn": {
-      "nome": "Grilhorn",
+      "nome": "Shacklorn",
       "elementos": [
         "metal",
         "pantano"
@@ -3922,7 +3922,7 @@
       "anim": "pesado"
     },
     "teiarca": {
-      "nome": "Teiarca",
+      "nome": "Arachnyx",
       "elementos": [
         "pantano",
         "vento"
@@ -3946,7 +3946,7 @@
       "anim": "anda"
     },
     "faiscui": {
-      "nome": "Faiscuí",
+      "nome": "Zappole",
       "elementos": [
         "eletrico"
       ],
@@ -3972,7 +3972,7 @@
       "anim": "nada"
     },
     "poraquel": {
-      "nome": "Poraquel",
+      "nome": "Coilvolt",
       "elementos": [
         "eletrico",
         "agua"
@@ -3999,7 +3999,7 @@
       "anim": "nada"
     },
     "voltaguacu": {
-      "nome": "Voltaguaçu",
+      "nome": "Voltanaga",
       "elementos": [
         "eletrico",
         "agua"
@@ -4020,7 +4020,7 @@
       "anim": "nada"
     },
     "faisquim": {
-      "nome": "Faisquim",
+      "nome": "Zapcub",
       "elementos": [
         "eletrico"
       ],
@@ -4046,7 +4046,7 @@
       "anim": "anda"
     },
     "faiscao": {
-      "nome": "Faiscão",
+      "nome": "Fulgrowl",
       "elementos": [
         "eletrico"
       ],
@@ -4072,7 +4072,7 @@
       "anim": "anda"
     },
     "trovascao": {
-      "nome": "Trovascão",
+      "nome": "Thunderuff",
       "elementos": [
         "eletrico",
         "pedra"
@@ -4093,7 +4093,7 @@
       "anim": "anda"
     },
     "pirilume": {
-      "nome": "Pirilume",
+      "nome": "Glimbug",
       "elementos": [
         "eletrico"
       ],
@@ -4119,7 +4119,7 @@
       "anim": "anda"
     },
     "fulgurela": {
-      "nome": "Fulgurela",
+      "nome": "Fulgurelle",
       "elementos": [
         "eletrico",
         "vento"
@@ -4140,7 +4140,7 @@
       "anim": "anda"
     },
     "cuandeco": {
-      "nome": "Cuandeco",
+      "nome": "Quillow",
       "elementos": [
         "eletrico"
       ],
@@ -4166,7 +4166,7 @@
       "anim": "anda"
     },
     "cuandoltar": {
-      "nome": "Cuandoltar",
+      "nome": "Voltquill",
       "elementos": [
         "eletrico"
       ],
@@ -4186,7 +4186,7 @@
       "anim": "anda"
     },
     "tevim": {
-      "nome": "Tevim",
+      "nome": "Kiskit",
       "elementos": [
         "eletrico",
         "vento"
@@ -4213,7 +4213,7 @@
       "anim": "anda"
     },
     "trovetevi": {
-      "nome": "Trovetevi",
+      "nome": "Kiskavolt",
       "elementos": [
         "eletrico",
         "vento"
@@ -4234,7 +4234,7 @@
       "anim": "anda"
     },
     "saguim": {
-      "nome": "Saguim",
+      "nome": "Marmozap",
       "elementos": [
         "eletrico"
       ],
@@ -4260,7 +4260,7 @@
       "anim": "anda"
     },
     "saguitrao": {
-      "nome": "Saguitrão",
+      "nome": "Marmosurge",
       "elementos": [
         "eletrico",
         "floresta"
@@ -4281,7 +4281,7 @@
       "anim": "anda"
     },
     "raiolim": {
-      "nome": "Raiolim",
+      "nome": "Fizzray",
       "elementos": [
         "eletrico",
         "agua"
@@ -4308,7 +4308,7 @@
       "anim": "anda"
     },
     "arraiovolt": {
-      "nome": "Arraiovolt",
+      "nome": "Amperay",
       "elementos": [
         "eletrico",
         "agua"
@@ -4329,7 +4329,7 @@
       "anim": "anda"
     },
     "calanfaisca": {
-      "nome": "Calanfaísca",
+      "nome": "Zizzard",
       "elementos": [
         "eletrico"
       ],
@@ -4349,7 +4349,7 @@
       "anim": "anda"
     },
     "grilovolt": {
-      "nome": "Grilovolt",
+      "nome": "Chirpvolt",
       "elementos": [
         "eletrico"
       ],
@@ -4370,7 +4370,7 @@
       "anim": "anda"
     },
     "tigrovolt": {
-      "nome": "Tigrovolt",
+      "nome": "Tigravolt",
       "elementos": [
         "eletrico"
       ],
@@ -4394,7 +4394,7 @@
       "anim": "anda"
     },
     "solionte": {
-      "nome": "Solionte",
+      "nome": "Solionar",
       "elementos": [
         "fogo"
       ],
@@ -4418,7 +4418,7 @@
       "anim": "anda"
     },
     "nevoanter": {
-      "nome": "Névoanter",
+      "nome": "Panthaze",
       "elementos": [
         "pantano"
       ],
@@ -4442,7 +4442,7 @@
       "anim": "anda"
     },
     "micofolha": {
-      "nome": "Micofolha",
+      "nome": "Tamarleaf",
       "elementos": [
         "floresta"
       ],
@@ -4468,7 +4468,7 @@
       "anim": "anda"
     },
     "micorama": {
-      "nome": "Micorama",
+      "nome": "Tamarbor",
       "elementos": [
         "floresta"
       ],
@@ -4494,7 +4494,7 @@
       "anim": "anda"
     },
     "leoramado": {
-      "nome": "Leoramado",
+      "nome": "Tamarsage",
       "elementos": [
         "floresta",
         "vento"
@@ -4515,7 +4515,7 @@
       "anim": "anda"
     },
     "cervinho": {
-      "nome": "Cervinho",
+      "nome": "Fawnsprig",
       "elementos": [
         "floresta"
       ],
@@ -4541,7 +4541,7 @@
       "anim": "anda"
     },
     "galhadeiro": {
-      "nome": "Galhadeiro",
+      "nome": "Branchorn",
       "elementos": [
         "floresta"
       ],
@@ -4567,7 +4567,7 @@
       "anim": "anda"
     },
     "cervarboreo": {
-      "nome": "Cervárboreo",
+      "nome": "Stagrove",
       "elementos": [
         "floresta"
       ],
@@ -4587,7 +4587,7 @@
       "anim": "anda"
     },
     "quatifolha": {
-      "nome": "Quatifolha",
+      "nome": "Coatwig",
       "elementos": [
         "floresta"
       ],
@@ -4613,7 +4613,7 @@
       "anim": "anda"
     },
     "quatimato": {
-      "nome": "Quatimato",
+      "nome": "Coatimber",
       "elementos": [
         "floresta"
       ],
@@ -4633,7 +4633,7 @@
       "anim": "anda"
     },
     "rinorrocha": {
-      "nome": "Rinorrocha",
+      "nome": "Rhinugget",
       "elementos": [
         "pedra"
       ],
@@ -4659,7 +4659,7 @@
       "anim": "pesado"
     },
     "rinomonte": {
-      "nome": "Rinomonte",
+      "nome": "Rhinocrag",
       "elementos": [
         "pedra"
       ],
@@ -4685,7 +4685,7 @@
       "anim": "pesado"
     },
     "rinotita": {
-      "nome": "Rinotitã",
+      "nome": "Rhinotitan",
       "elementos": [
         "pedra",
         "metal"
@@ -4706,7 +4706,7 @@
       "anim": "pesado"
     },
     "pangolinho": {
-      "nome": "Pangolinho",
+      "nome": "Curlscale",
       "elementos": [
         "pedra"
       ],
@@ -4732,7 +4732,7 @@
       "anim": "pesado"
     },
     "pangolasca": {
-      "nome": "Pangolasca",
+      "nome": "Pangoslate",
       "elementos": [
         "pedra"
       ],
@@ -4752,7 +4752,7 @@
       "anim": "pesado"
     },
     "caprito": {
-      "nome": "Caprito",
+      "nome": "Bleatlet",
       "elementos": [
         "pedra"
       ],
@@ -4778,7 +4778,7 @@
       "anim": "anda"
     },
     "caprocha": {
-      "nome": "Caprocha",
+      "nome": "Capricrag",
       "elementos": [
         "pedra"
       ],
@@ -4804,7 +4804,7 @@
       "anim": "anda"
     },
     "capriforte": {
-      "nome": "Capriforte",
+      "nome": "Caprifort",
       "elementos": [
         "pedra",
         "vento"
@@ -4825,7 +4825,7 @@
       "anim": "anda"
     },
     "lontrinha": {
-      "nome": "Lontrinha",
+      "nome": "Ottlet",
       "elementos": [
         "pantano"
       ],
@@ -4851,7 +4851,7 @@
       "anim": "anda"
     },
     "ariranho": {
-      "nome": "Ariranho",
+      "nome": "Reedotter",
       "elementos": [
         "pantano",
         "agua"
@@ -4878,7 +4878,7 @@
       "anim": "anda"
     },
     "ariranhao": {
-      "nome": "Ariranhão",
+      "nome": "Otterlance",
       "elementos": [
         "pantano",
         "agua"
@@ -4899,7 +4899,7 @@
       "anim": "anda"
     },
     "matinha": {
-      "nome": "Matinha",
+      "nome": "Matamini",
       "elementos": [
         "pantano"
       ],
@@ -4925,7 +4925,7 @@
       "anim": "anda"
     },
     "matamatao": {
-      "nome": "Matamatão",
+      "nome": "Matamarsh",
       "elementos": [
         "pantano"
       ],
@@ -4945,7 +4945,7 @@
       "anim": "anda"
     },
     "piranim": {
-      "nome": "Piranim",
+      "nome": "Piranip",
       "elementos": [
         "pantano",
         "agua"
@@ -4972,7 +4972,7 @@
       "anim": "anda"
     },
     "piranhal": {
-      "nome": "Piranhal",
+      "nome": "Piranmaw",
       "elementos": [
         "pantano",
         "agua"
@@ -4993,7 +4993,7 @@
       "anim": "anda"
     },
     "urubinho": {
-      "nome": "Urubinho",
+      "nome": "Carrikin",
       "elementos": [
         "pantano",
         "vento"
@@ -5020,7 +5020,7 @@
       "anim": "voa"
     },
     "urubruma": {
-      "nome": "Urubruma",
+      "nome": "Vulturmist",
       "elementos": [
         "pantano",
         "vento"
@@ -5041,7 +5041,7 @@
       "anim": "voa"
     },
     "casquim": {
-      "nome": "Casquim",
+      "nome": "Shellop",
       "elementos": [
         "agua"
       ],
@@ -5067,7 +5067,7 @@
       "anim": "nada"
     },
     "tartaroa": {
-      "nome": "Tartaroa",
+      "nome": "Coralback",
       "elementos": [
         "agua"
       ],
@@ -5093,7 +5093,7 @@
       "anim": "nada"
     },
     "tartalmirante": {
-      "nome": "Tartalmirante",
+      "nome": "Admirashell",
       "elementos": [
         "agua"
       ],
@@ -5113,7 +5113,7 @@
       "anim": "nada"
     },
     "manatim": {
-      "nome": "Manatim",
+      "nome": "Manatot",
       "elementos": [
         "agua"
       ],
@@ -5139,7 +5139,7 @@
       "anim": "nada"
     },
     "manatao": {
-      "nome": "Manatão",
+      "nome": "Manatide",
       "elementos": [
         "agua"
       ],
@@ -5159,7 +5159,7 @@
       "anim": "nada"
     },
     "polvinho": {
-      "nome": "Polvinho",
+      "nome": "Octobub",
       "elementos": [
         "agua"
       ],
@@ -5185,7 +5185,7 @@
       "anim": "anda"
     },
     "polvarca": {
-      "nome": "Polvarca",
+      "nome": "Octoregal",
       "elementos": [
         "agua"
       ],
@@ -5205,7 +5205,7 @@
       "anim": "anda"
     },
     "ararinha": {
-      "nome": "Ararinha",
+      "nome": "Macawlet",
       "elementos": [
         "vento"
       ],
@@ -5231,7 +5231,7 @@
       "anim": "voa"
     },
     "araraul": {
-      "nome": "Araraul",
+      "nome": "Azurmacaw",
       "elementos": [
         "vento"
       ],
@@ -5257,7 +5257,7 @@
       "anim": "voa"
     },
     "arazulao": {
-      "nome": "Arazulão",
+      "nome": "Macawarden",
       "elementos": [
         "vento",
         "floresta"
@@ -5278,7 +5278,7 @@
       "anim": "voa"
     },
     "carcaraz": {
-      "nome": "Carcaraz",
+      "nome": "Caracaw",
       "elementos": [
         "vento"
       ],
@@ -5304,7 +5304,7 @@
       "anim": "anda"
     },
     "carcarao": {
-      "nome": "Carcarão",
+      "nome": "Caracrown",
       "elementos": [
         "vento"
       ],
@@ -5324,7 +5324,7 @@
       "anim": "anda"
     },
     "flocolpe": {
-      "nome": "Flocolpe",
+      "nome": "Flufflake",
       "elementos": [
         "neve"
       ],
@@ -5350,7 +5350,7 @@
       "anim": "anda"
     },
     "nevulpe": {
-      "nome": "Nevulpe",
+      "nome": "Snowvix",
       "elementos": [
         "neve"
       ],
@@ -5376,7 +5376,7 @@
       "anim": "anda"
     },
     "glacivulpe": {
-      "nome": "Glacivulpe",
+      "nome": "Glacivixen",
       "elementos": [
         "neve"
       ],
@@ -5396,7 +5396,7 @@
       "anim": "anda"
     },
     "gelursinho": {
-      "nome": "Gelursinho",
+      "nome": "Shivercub",
       "elementos": [
         "neve"
       ],
@@ -5422,7 +5422,7 @@
       "anim": "anda"
     },
     "ursoglacial": {
-      "nome": "Ursoglacial",
+      "nome": "Glaciursa",
       "elementos": [
         "neve"
       ],
@@ -5442,7 +5442,7 @@
       "anim": "anda"
     },
     "iaquito": {
-      "nome": "Iaquito",
+      "nome": "Yaklet",
       "elementos": [
         "neve"
       ],
@@ -5468,7 +5468,7 @@
       "anim": "anda"
     },
     "iaquemonte": {
-      "nome": "Iaquemonte",
+      "nome": "Yakalanche",
       "elementos": [
         "neve",
         "pedra"
@@ -5489,7 +5489,7 @@
       "anim": "anda"
     },
     "pinguisino": {
-      "nome": "Pinguisino",
+      "nome": "Jinguin",
       "elementos": [
         "neve",
         "agua"
@@ -5513,7 +5513,7 @@
       "arte_pendente": true
     },
     "urso_biscoito": {
-      "nome": "Urso-Biscoito",
+      "nome": "Gingerbruin",
       "elementos": [
         "neutro",
         "neve"
@@ -5537,7 +5537,7 @@
       "arte_pendente": true
     },
     "renacristal": {
-      "nome": "Renacristal",
+      "nome": "Reinshard",
       "elementos": [
         "neve",
         "vento"
@@ -5607,7 +5607,7 @@
       "anim": "pesado"
     },
     "cantaira": {
-      "nome": "Cantaíra",
+      "nome": "Sylvaria",
       "elementos": [
         "floresta",
         "vento"
@@ -5630,7 +5630,7 @@
       "anim": "voa"
     },
     "nortelume": {
-      "nome": "Nortelume",
+      "nome": "Borealume",
       "elementos": [
         "neve",
         "eletrico"
@@ -5653,7 +5653,7 @@
       "anim": "anda"
     },
     "luamar": {
-      "nome": "Luamar",
+      "nome": "Lunamaris",
       "elementos": [
         "agua",
         "neutro"
@@ -5678,7 +5678,7 @@
       "anim": "voa"
     },
     "neveter": {
-      "nome": "Nevéter",
+      "nome": "Nevether",
       "elementos": [
         "neve"
       ],
@@ -5727,7 +5727,7 @@
       "anim": "voa"
     },
     "zenitar": {
-      "nome": "Zenitar",
+      "nome": "Zenithar",
       "elementos": [
         "fogo",
         "eletrico"

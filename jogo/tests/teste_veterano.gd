@@ -56,7 +56,7 @@ func _initialize() -> void:
 	_checar(not Progressao.ganhar_marca(top), "no 50 não ganha Marca")
 	# super raras (épicas) e lendárias: até o 55, com o mesmo teto de PM
 	var lend: String = "jaguaraz"
-	var epica: String = "rubrinho"  # a linha termina em Rubroclavo, épica
+	var epica: String = "rubrinho"  # a linha termina em Cragmarex, épica
 	_checar(Progressao.nivel_max_de(m.especie_id) == 50 and Progressao.nivel_max_de(lend) == 55 and Progressao.nivel_max_de(epica) == 55, "50 comum, 55 super rara e lendária")
 	var perfeito := {"hp": 15, "atk": 15, "def": 15}
 	var maior := 0

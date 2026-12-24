@@ -25,7 +25,7 @@ var reforco_info: Dictionary = {}
 var raid_chefe: Mistico
 var raid_info: Dictionary = {}
 var reforcos_raid: Array = []
-## Batalha final (H8): o Grimórix que Ozne guarda para a última fase; e o fundo da torre.
+## Batalha final (H8): o Grimorix que Ozne guarda para a última fase; e o fundo da torre.
 var final_supremo: Mistico
 var fundo_caminho := ""
 var musica := "batalha_mago"  ## duelos de ginásio e chefes trocam
@@ -2040,7 +2040,7 @@ func _mostrar_fim() -> void:
 		_subir_painel_do_fim.call_deferred()
 		return
 	if batalha is BatalhaFinal:
-		var tf := "Ozne caiu de joelhos. O Grimórix olha para você…" if venceu else "Ozne fecha o grimório: \"Volte quando estiver pronto.\" Nada foi perdido."
+		var tf := "Ozne caiu de joelhos. O Grimorix olha para você…" if venceu else "Ozne fecha o grimório: \"Volte quando estiver pronto.\" Nada foi perdido."
 		var lf := Tema.label(tf, 17, Tema.OURO if venceu else Tema.TEXTO_SUAVE)
 		if rival.is_empty():
 			painel_v.add_child(lf)

@@ -1,7 +1,7 @@
 class_name AnimGolpes
 extends RefCounted
 ## Animações próprias da expansão de golpes (H3), em cima dos efeitos de EfeitosBatalha:
-## um motivo para cada golpe de lendária (e a Página Final do Grimórix), a faixa com o nome das
+## um motivo para cada golpe de lendária (e a Página Final do Grimorix), a faixa com o nome das
 ## assinaturas e lendárias e a aura dos golpes de apoio. As telas chamam só com efeitos completos.
 
 const COR_REINO := {"fogo": "#ff6a2e", "agua": "#3fa6ff", "floresta": "#58c94a", "pedra": "#b08a5a",

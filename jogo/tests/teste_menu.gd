@@ -1,5 +1,5 @@
 extends SceneTree
-## Abre o menu, cria o aprendiz (gênero e tom de pele), escolhe Marévoa e salva prints.
+## Abre o menu, cria o aprendiz (gênero e tom de pele), escolhe Rippet e salva prints.
 
 func _initialize() -> void:
 	Jogador.caminho_save = "user://teste_save_teste_menu.json"  # nunca toca no save real

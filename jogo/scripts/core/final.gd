@@ -1,6 +1,6 @@
 class_name Final
 extends RefCounted
-## Batalha final com Ozne (Fase H8): quando a Torre de Ozne abre, o time de Ozne, o Grimórix e o que
+## Batalha final com Ozne (Fase H8): quando a Torre de Ozne abre, o time de Ozne, o Grimorix e o que
 ## a vitória entrega. Números em data/final.json; a batalha em core/batalha_final.gd.
 ## Save: jogador.mundo["ozne_vencido"] e jogador.mundo["grimorix_recebido"] (padrão: ausentes = falso).
 
@@ -35,7 +35,7 @@ static func nivel_ozne(nivel_medio_time: int) -> int:
 	return maxi(int(dados().nivel_piso), nivel_medio_time + int(dados().nivel_rel))
 
 
-## Heptárion + 2 lendárias sorteadas.
+## Heptarion + 2 lendárias sorteadas.
 static func time_ozne(nivel: int, rng: RandomNumberGenerator) -> Array[Mistico]:
 	var ids: Array = (dados().time as Array).duplicate()
 	var pool: Array = (dados().lendarias as Array).duplicate()
@@ -68,7 +68,7 @@ static func criar_batalha(time: Array[Mistico], nivel: int, rng: RandomNumberGen
 	return BatalhaFinal.new(time, time_ozne(nivel, rng), supremo_ozne(nivel, rng), modo(), semente, deck, dados().deck)
 
 
-## Resultado: na 1ª vitória, o Grimórix (1 por save) e as recompensas grandes; revanche dá menos.
+## Resultado: na 1ª vitória, o Grimorix (1 por save) e as recompensas grandes; revanche dá menos.
 ## Retorna {texto: Array, grimorix: Mistico ou null, primeira: bool}.
 static func aplicar_resultado(j: Jogador, b: BatalhaFinal, time_usado: Array, rng: RandomNumberGenerator) -> Dictionary:
 	var r := {"texto": [], "grimorix": null, "primeira": false}
@@ -107,5 +107,5 @@ static func aplicar_resultado(j: Jogador, b: BatalhaFinal, time_usado: Array, rn
 		j.adicionar_mistico(g, "Torre de Ozne")
 		j.mundo["grimorix_recebido"] = true
 		r.grimorix = g
-		r.texto.append("O Grimórix escolheu você! Ele está no seu estábulo.")
+		r.texto.append("O Grimorix escolheu você! Ele está no seu estábulo.")
 	return r

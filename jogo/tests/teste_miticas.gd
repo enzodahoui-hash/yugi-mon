@@ -97,7 +97,7 @@ func _fenda() -> void:
 	_ok(Ginasios.colocar(j, id, guarda, Ginasios.agora() - 6 * 3600) == "", "guardiã na torre")
 	_ok(Andarilhos.pode_atacar(j, id, {"ordem": "agua"}), "mago rival ataca a torre com a Fenda Mítica em cima")
 	tr.guardas = []
-	# rodízio: sem Ozne vencido o Heptárion não vem; depois vem 1 em 8
+	# rodízio: sem Ozne vencido o Heptarion não vem; depois vem 1 em 8
 	var vistos := {}
 	for s in 16:
 		vistos[Raids.mitico_da_semana(j, t + s * 7 * 86400)] = 1

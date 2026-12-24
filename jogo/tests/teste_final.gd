@@ -1,6 +1,6 @@
 extends SceneTree
-## Fase H8: batalha final com Ozne. A Torre abre no nível 50 (Arquimago); Ozne luta com o Heptárion e
-## 2 lendárias; quando caem, o Grimórix entra para a última fase; vencer entrega o Grimórix (1 por save),
+## Fase H8: batalha final com Ozne. A Torre abre no nível 50 (Arquimago); Ozne luta com o Heptarion e
+## 2 lendárias; quando caem, o Grimorix entra para a última fase; vencer entrega o Grimorix (1 por save),
 ## a revanche dá recompensas menores, a derrota não tira nada. Simula 200 finais para o equilíbrio.
 ## Com vídeo, salva a porta fechada, a revelação, a confirmação, a formação na torre, o grimório se
 ## abrindo e a tela de fim da campanha.
@@ -49,10 +49,10 @@ func _dados() -> void:
 	_checar(Final.liberada(j), "nível 50: a torre abre")
 	_checar(Final.nivel_ozne(30) == 50 and Final.nivel_ozne(60) == 60, "Ozne luta no nível do seu time (no mínimo 50)")
 	var t := Final.time_ozne(50, rng)
-	_checar(t.size() == 3 and t[0].especie_id == "heptarion", "Ozne leva o Heptárion")
+	_checar(t.size() == 3 and t[0].especie_id == "heptarion", "Ozne leva o Heptarion")
 	_checar(t[1].raridade == "lendaria" and t[2].raridade == "lendaria" and t[1].especie_id != t[2].especie_id, "e 2 lendárias diferentes")
 	var g := Final.supremo_ozne(50, rng)
-	_checar(g.especie_id == "grimorix" and "pagina_final" in Dados.especies.grimorix.golpes, "o Grimórix e a Página Final")
+	_checar(g.especie_id == "grimorix" and "pagina_final" in Dados.especies.grimorix.golpes, "o Grimorix e a Página Final")
 	_checar(ResourceLoader.exists("res://arte/interiores/int_torre_ozne.png"), "fundo da torre existe")
 
 
@@ -64,12 +64,12 @@ func _batalha() -> void:
 	for m in b.inimigos.duplicate():
 		m.hp = 0
 	b._verificar()
-	_checar(b.fase == 2 and entrou.size() == 1 and b.supremo in b.inimigos, "os 3 caem: o Grimórix entra")
+	_checar(b.fase == 2 and entrou.size() == 1 and b.supremo in b.inimigos, "os 3 caem: o Grimorix entra")
 	_checar(b.estado != Batalha.Estado.VITORIA and b.supremo.hp == b.supremo.hp_max, "ainda não é vitória; ele entra com vida cheia")
 	_checar(b.casa[b.supremo] == Vector2i(1, 1), "no meio do lado de Ozne")
 	b.supremo.hp = 0
 	b._verificar()
-	_checar(b.estado == Batalha.Estado.VITORIA, "derrubar o Grimórix vence")
+	_checar(b.estado == Batalha.Estado.VITORIA, "derrubar o Grimorix vence")
 	var b2 := Final.criar_batalha(_time(50, rng), 50, rng, [], 2)
 	b2.comecar()
 	b2._fim_por_tempo()
@@ -89,12 +89,12 @@ func _resultado() -> void:
 	var n0 := j.estabulo.size()
 	var aco := j.inventario.aco_negro
 	var r := _vitoria(j)
-	_checar(r.primeira and r.grimorix != null and j.estabulo.size() == n0 + 1, "1ª vitória: o Grimórix vem para o estábulo")
-	_checar(Final.vencida(j) and Final.tem_grimorix(j), "Ozne vencido e Grimórix recebido")
+	_checar(r.primeira and r.grimorix != null and j.estabulo.size() == n0 + 1, "1ª vitória: o Grimorix vem para o estábulo")
+	_checar(Final.vencida(j) and Final.tem_grimorix(j), "Ozne vencido e Grimorix recebido")
 	_checar(j.inventario.aco_negro - aco == int(Final.dados().recompensas.aco_negro), "recompensa grande na 1ª vez")
 	aco = j.inventario.aco_negro
 	var r2 := _vitoria(j)
-	_checar(not r2.primeira and r2.grimorix == null and j.estabulo.size() == n0 + 1, "revanche: sem 2º Grimórix")
+	_checar(not r2.primeira and r2.grimorix == null and j.estabulo.size() == n0 + 1, "revanche: sem 2º Grimorix")
 	_checar(j.inventario.aco_negro - aco == int(Final.dados().revanche.aco_semana), "1ª revanche da semana vale o prêmio grande")
 	aco = j.inventario.aco_negro
 	_vitoria(j)
@@ -115,14 +115,14 @@ func _save() -> void:
 	j.nivel = 50
 	_vitoria(j)
 	var j2 := Jogador.from_dict(JSON.parse_string(JSON.stringify(j.to_dict())))
-	_checar(Final.vencida(j2) and Final.tem_grimorix(j2), "o save guarda a final vencida e o Grimórix")
+	_checar(Final.vencida(j2) and Final.tem_grimorix(j2), "o save guarda a final vencida e o Grimorix")
 	var antigo := j.to_dict()
 	(antigo.mundo as Dictionary).erase("ozne_vencido")
 	(antigo.mundo as Dictionary).erase("grimorix_recebido")
 	(antigo.mundo as Dictionary).erase("ozne_revelado")
 	var j3 := Jogador.from_dict(antigo)
 	_checar(not Final.vencida(j3), "save antigo: final ainda não vencida")
-	_checar(Final.tem_grimorix(j3), "save antigo com Grimórix no estábulo: não ganha outro")
+	_checar(Final.tem_grimorix(j3), "save antigo com Grimorix no estábulo: não ganha outro")
 
 
 ## Jogador automático com 3 formas finais no nível 50, sem aprendizes.
@@ -140,7 +140,7 @@ func _simular() -> void:
 		if b.fase == 2:
 			f2 += 1
 		rod += b.rodada
-	print("Final com Ozne, 200 batalhas (3 formas finais nv 50): vitória %.0f%% · chegou ao Grimórix %.0f%% · %.1f rodadas" % [v / 2.0, f2 / 2.0, rod / 200.0])
+	print("Final com Ozne, 200 batalhas (3 formas finais nv 50): vitória %.0f%% · chegou ao Grimorix %.0f%% · %.1f rodadas" % [v / 2.0, f2 / 2.0, rod / 200.0])
 	_checar(v > 40 and v < 120, "a final é difícil, mas dá para vencer")
 
 

@@ -9,7 +9,7 @@ func _initialize() -> void:
 	Tema.aplicar(raiz)
 	root.add_child(raiz)
 	var l := Label.new()
-	l.text = "Brasalim ♂ Gelino ♀ ⚔ ⚙ ▴ ★ ✦ ❄ ▼"
+	l.text = "Emberlit ♂ Floeling ♀ ⚔ ⚙ ▴ ★ ✦ ❄ ▼"
 	l.add_theme_font_size_override("font_size", 40)
 	l.position = Vector2(20, 20)
 	raiz.add_child(l)

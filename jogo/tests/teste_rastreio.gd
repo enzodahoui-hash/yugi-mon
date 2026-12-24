@@ -1,6 +1,6 @@
 extends SceneTree
 ## Fase L (docs/briefings/variedade-metal-rastreio.md): classes especiais em todo reino (L1), variedade por zona
-## (L2), tipo Metal e Óleo Arcano (L3), Mapa de Rastreio (L4), lendárias de Metal e Teiarca (L5) e a forma
+## (L2), tipo Metal e Óleo Arcano (L3), Mapa de Rastreio (L4), lendárias de Metal e Arachnyx (L5) e a forma
 ## evoluída mais rara e mais difícil de capturar (L6). Imprime os números do L6 para o dono.
 ## Com vídeo, salva a tela de Rastreio, a seta no mundo e uma batalha com autômato.
 
@@ -45,14 +45,14 @@ func _classes() -> void:
 			autos += 1
 			if "fogo" in Dados.especies[id].elementos:
 				metal_fogo += 1
-	print("L1 em %d encontros (zona só com Tatuzim, nível 25, Reino do Fogo): %s" % [n, cont])
+	print("L1 em %d encontros (zona só com Dillito, nível 25, Reino do Fogo): %s" % [n, cont])
 	_checar(cont.dragao > n * 0.02 and cont.dragao < n * 0.04, "dragão ~3%")
 	_checar(cont.inseto > n * 0.02 and cont.inseto < n * 0.04, "inseto ~3%")
 	_checar(cont.automato > n * 0.02 and cont.automato < n * 0.04, "autômato ~3%")
 	_checar(cont.lutador == 0, "nenhum lutador na natureza")
-	# 1ª formas de autômato: 10, 1 de fogo (Caldeirim) → sem o ×3 seria ~1/10; com ×3, bem mais
+	# 1ª formas de autômato: 10, 1 de fogo (Kettlekin) → sem o ×3 seria ~1/10; com ×3, bem mais
 	_checar(autos > 0 and float(metal_fogo) / autos > 0.15, "autômato de Fogo pesa ×3 no Reino do Fogo (%d de %d)" % [metal_fogo, autos])
-	_checar(Campanha.insetos_selvagens().size() > 0 and not "teiarca" in Campanha.insetos_selvagens(), "Teiarca (lendária) fora do sorteio de insetos")
+	_checar(Campanha.insetos_selvagens().size() > 0 and not "teiarca" in Campanha.insetos_selvagens(), "Arachnyx (lendária) fora do sorteio de insetos")
 	_checar(Campanha.elemento_do_mapa("reino_pantano") == "pantano" and Campanha.elemento_do_mapa("reino_inicial") == "", "elemento do mapa")
 
 
@@ -97,14 +97,14 @@ func _metal() -> void:
 		_checar(Dados.golpes.has(g) and String(Dados.golpes[g].elemento) == "metal", "golpe %s" % g)
 	var m := Mistico.criar("latinho", 22, rng)
 	m.sortear_golpes(rng)
-	_checar(not m.golpes.is_empty() and m.golpes.all(func(g): return Dados.golpes.has(g)), "Latinho aprende golpes válidos")
+	_checar(not m.golpes.is_empty() and m.golpes.all(func(g): return Dados.golpes.has(g)), "Tinpup aprende golpes válidos")
 	var j := Jogador.novo("T", "fogo", rng)
 	var lat := Mistico.criar("latinho", 24, rng)
 	j.adicionar_mistico(lat, "Teste")
 	j.inventario.adicionar("frag_latinho", 60)
 	var ce := Progressao.checar_evolucao(lat, j.inventario)
 	# pedido do dono: evoluir pede só nível e fragmentos (a Pedra de Engrenagem não é mais exigida)
-	_checar(ce.pode, "Latinho evolui só com nível e fragmentos (%s)" % [ce.faltando])
+	_checar(ce.pode, "Tinpup evolui só com nível e fragmentos (%s)" % [ce.faltando])
 	# Óleo Arcano: cura e, no Metal, +DEF
 	var c: Dictionary = Dados.cartas.get("oleo_arcano", {})
 	_checar(not c.is_empty() and String(c.efeito) == "oleo", "carta Óleo Arcano")
@@ -123,7 +123,7 @@ func _metal() -> void:
 		_checar(a.buffs.has("buff_def") == par[1], "Óleo dá DEF só ao Metal (%s)" % par[0])
 
 
-## L5: 3 lendárias de Metal e a Teiarca com o golpe exclusivo.
+## L5: 3 lendárias de Metal e a Arachnyx com o golpe exclusivo.
 func _lendarias() -> void:
 	for par in [["forjarca", "martelo_primordial"], ["espelhion", "reflexo_absoluto"], ["grilhorn", "prisao_ferro"], ["teiarca", "teia_peconhenta"]]:
 		var e: Dictionary = Dados.especies.get(par[0], {})
@@ -131,20 +131,20 @@ func _lendarias() -> void:
 		_checar(String(e.get("raridade", "")) == ("mitica" if mitica else "lendaria"), "raridade de %s" % par[0])
 		_checar(par[1] in e.get("golpes", []) and Dados.golpes.has(par[1]), "%s com %s" % par)
 		_checar(int(e.get("nivel_minimo_jogador", 0)) == (40 if mitica else 30), "nível mínimo de %s" % par[0])
-	_checar(String(Dados.especies.teiarca.classe) == "inseto", "Teiarca é inseto")
+	_checar(String(Dados.especies.teiarca.classe) == "inseto", "Arachnyx é inseto")
 	var tp: Dictionary = Dados.golpes.teia_peconhenta
 	_checar(tp.get("area", false) and tp.estados.size() == 3, "Teia Peçonhenta: área, presa, lenta e veneno")
 	var achou := false
 	for z in Mapa.carregar("reino_pantano").zonas:
 		if "teiarca" in z.get("especies", []):
 			achou = true
-	_checar(achou, "Teiarca no Reino do Pântano")
+	_checar(achou, "Arachnyx no Reino do Pântano")
 
 
 ## L6: 1.000 sorteios numa zona com as 3 formas de uma linha; chance de captura com o mesmo selo nos 3 estágios.
 func _estagio() -> void:
 	var linha: Array = Dados.linha_de("brasalim")
-	_checar(linha.size() == 3, "linha do Brasalim com 3 formas")
+	_checar(linha.size() == 3, "linha do Emberlit com 3 formas")
 	_checar(Dados.estagio(linha[0]) == 0 and Dados.estagio(linha[1]) == 1 and Dados.estagio(linha[2]) == 2, "estágios 0, 1, 2")
 	var cont := {}
 	for id in linha:

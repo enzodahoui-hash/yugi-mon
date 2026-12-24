@@ -91,7 +91,7 @@ func _livros() -> void:
 		for tema in Dados.reinos.reinos:
 			n += int(Academia.ler_livro(j, tema) != "")
 	_checar(n == 1, "os sete livros pagam uma vez")
-	_checar(Academia.roda_dos_elementos().size() == 9, "a roda tem os 9 elementos, sem o Neutro")
+	_checar(Academia.roda_dos_elementos().size() == 10, "a roda tem os 10 elementos, sem o Neutro")
 
 
 func _foto(nome: String) -> void:

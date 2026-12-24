@@ -4058,7 +4058,7 @@
    "recarga": 3,
    "anim": "chao",
    "lendario": true,
-   "texto": "Metade do dano vira cura para a Cervárvore; ganha escudo de casca de 20% do HP por 3 turnos.",
+   "texto": "Metade do dano vira cura para a Eldertine; ganha escudo de casca de 20% do HP por 3 turnos.",
    "animacao": "Raízes rompem o chão e prendem o alvo; os chifres florescem e soltam frutos de luz.",
    "dreno": 0.5,
    "efeito_proprio": [
@@ -4108,7 +4108,7 @@
    "recarga": 3,
    "anim": "chao",
    "lendario": true,
-   "texto": "O alvo perde a próxima ação e o Cronocasco volta ao HP que tinha no início do turno anterior.",
+   "texto": "O alvo perde a próxima ação e o Chronoshell volta ao HP que tinha no início do turno anterior.",
    "animacao": "A ampulheta vira; areia dourada gira em espiral pela tela, as engrenagens rodam ao contrário e a cor da tela fica sépia por 1 s.",
    "estados": [
     {
@@ -4213,7 +4213,7 @@
    "melhor_elemento": true,
    "mana_gratis": true,
    "texto": "As 7 cartas giram e viram um feitiço no elemento mais forte contra o alvo; nesse turno, as cartas do time não gastam mana.",
-   "animacao": "As sete cartas giram em volta do Grimórix e se fundem num feitiço da cor do elemento mais forte."
+   "animacao": "As sete cartas giram em volta do Grimorix e se fundem num feitiço da cor do elemento mais forte."
   },
   "martelo_primordial": {
    "faixa": "lendario",
@@ -4256,7 +4256,7 @@
      "valor": 0.5
     }
    ],
-   "texto": "Raio de luz espelhada; o Espelhion fica com Reflexo (devolve 50% do dano) por 3 turnos.",
+   "texto": "Raio de luz espelhada; o Mirragon fica com Reflexo (devolve 50% do dano) por 3 turnos.",
    "animacao": "As asas de espelho se abrem e refletem o céu; um raio prateado corta a arena."
   },
   "prisao_ferro": {
@@ -4321,7 +4321,7 @@
     }
    ],
    "texto": "Atinge todos os inimigos: presos na teia por 3 turnos (não trocam nem fogem, velocidade −50%) e envenenados por 4 turnos (8% do HP máximo por rodada).",
-   "animacao": "Os seis olhos acendem; a Teiarca ergue as patas e tece no ar uma teia dourada gigante que cai sobre todo o lado inimigo; os fios ficam roxos e pingam veneno."
+   "animacao": "Os seis olhos acendem; a Arachnyx ergue as patas e tece no ar uma teia dourada gigante que cai sobre todo o lado inimigo; os fios ficam roxos e pingam veneno."
   },
   "inverno_milenar": {
    "faixa": "lendario",
@@ -4431,7 +4431,7 @@
      "valor": 0.25
     }
    ],
-   "texto": "O alvo erra 40% dos golpes por 2 turnos; o Nortelume ganha +25% de chance de crítico por 3 turnos.",
+   "texto": "O alvo erra 40% dos golpes por 2 turnos; o Borealume ganha +25% de chance de crítico por 3 turnos.",
    "animacao": "O véu se abre no céu em faixas verdes e roxas que descem sobre o alvo."
   },
   "mare_suspensa": {
@@ -4453,7 +4453,7 @@
      "valor": 0.2
     }
    ],
-   "texto": "Cura 15% do HP de todo o time e a Luamar ganha um escudo de 20% do HP por 3 turnos.",
+   "texto": "Cura 15% do HP de todo o time e a Lunamaris ganha um escudo de 20% do HP por 3 turnos.",
    "animacao": "A lua brilha, o mar sobe em silêncio, para no ar e cai de uma vez."
   },
   "silencio_branco": {

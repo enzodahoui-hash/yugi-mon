@@ -112,7 +112,7 @@ func _duplas() -> void:
 	bi.medidor[false] = 60
 	bi._fazer_dupla(bi.time[0], bi.time[1], "dupla_iceberg_blindado", true)
 	_checar(bi.vivos(bi.time).all(func(x): return x.buffs.has("escudo")), "Iceberg Blindado: escudo no time todo (de pé)")
-	# classes: dragões, dragão + lutador, insetos, Heptárion + dragão
+	# classes: dragões, dragão + lutador, insetos, Heptarion + dragão
 	var bd := _batalha([_m("capidraco", 30), _m("moreiel", 30), _m("socalim", 30)] as Array[Mistico])
 	_checar(_tem(bd, bd.time[0], "dupla_sopro_duplo"), "2 dragões: Sopro Duplo")
 	_checar(_tem(bd, bd.time[0], "dupla_montaria_de_guerra"), "dragão + lutador: Montaria de Guerra")
@@ -132,7 +132,7 @@ func _duplas() -> void:
 	var bn := _batalha([_m("mantifolha", 30), _m("libelodo", 30), _m("gelino", 30)] as Array[Mistico])
 	_checar(_tem(bn, bn.time[0], "dupla_enxame_duplo"), "2 insetos: Enxame Duplo")
 	var bh := _batalha([_m("heptarion", 50), _m("capidraco", 30), _m("gelino", 30)] as Array[Mistico])
-	_checar(_tem(bh, bh.time[0], "dupla_revoada_draconica"), "Heptárion + dragão: Revoada Dracônica")
+	_checar(_tem(bh, bh.time[0], "dupla_revoada_draconica"), "Heptarion + dragão: Revoada Dracônica")
 	# IA usa a dupla quando rende mais
 	var bia := _batalha([_m("brasoberano", 40), _m("fornatatu", 40), _m("gelino", 30)] as Array[Mistico],
 		[_m("gelino", 20), _m("gelino", 20), _m("gelino", 20)] as Array[Mistico])

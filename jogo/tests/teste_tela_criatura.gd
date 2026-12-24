@@ -36,7 +36,7 @@ func _initialize() -> void:
 	cena.btn_evoluir.pressed.emit()
 	assert(t.especie_id == "trovascao" and inv.quantidade("frag_faisquim") == 3, "evoluiu gastando os 75 fragmentos")
 	await create_timer(4.0).timeout
-	assert(not cena.arte.sem_arte, "Trovascão aparece com a arte dele")
+	assert(not cena.arte.sem_arte, "Thunderuff aparece com a arte dele")
 	await _print("criatura_trovascao")
 	cena.indice = 3
 	cena._atualizar()

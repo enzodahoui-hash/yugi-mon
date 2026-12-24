@@ -145,7 +145,7 @@ func por_teto(pm_max: int, vida := 0.0) -> void:
 	recalcular()
 
 
-## Elemento que manda nas Convergências: o primeiro que não é neutro (Heptárion, só neutro, fica "neutro").
+## Elemento que manda nas Convergências: o primeiro que não é neutro (Heptarion, só neutro, fica "neutro").
 func elemento_principal() -> String:
 	for el in elementos:
 		if String(el) != "neutro":

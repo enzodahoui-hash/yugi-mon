@@ -1,5 +1,5 @@
 {
-  "_sobre": "Batalha final com Ozne (Fase H8). Lido por scripts/core/final.gd. A porta da Torre de Ozne abre no nível 'nivel_min' do mago (Arquimago). Ozne luta com o Heptárion e 2 lendárias ('lendarias' sorteadas da lista); quando os 3 caem, o Grimórix entra para a última fase. Nível dos Místicos de Ozne: média do seu time + 'nivel_rel', no mínimo 'nivel_piso'; os atributos do time de Ozne são multiplicados por mult_hp_time/mult_atk_time e o HP do Grimórix por mult_hp_supremo (calibrado: 3 formas finais nível 50 vencem ~41%). Vencendo, o Grimórix escolhe você (1 por save, no nível médio do seu time). Derrota não tira nada: Ozne espera você voltar.",
+  "_sobre": "Batalha final com Ozne (Fase H8). Lido por scripts/core/final.gd. A porta da Torre de Ozne abre no nível 'nivel_min' do mago (Arquimago). Ozne luta com o Heptarion e 2 lendárias ('lendarias' sorteadas da lista); quando os 3 caem, o Grimorix entra para a última fase. Nível dos Místicos de Ozne: média do seu time + 'nivel_rel', no mínimo 'nivel_piso'; os atributos do time de Ozne são multiplicados por mult_hp_time/mult_atk_time e o HP do Grimorix por mult_hp_supremo (calibrado: 3 formas finais nível 50 vencem ~41%). Vencendo, o Grimorix escolhe você (1 por save, no nível médio do seu time). Derrota não tira nada: Ozne espera você voltar.",
   "nivel_min": 50,
   "nivel_rel": 0,
   "nivel_piso": 50,
@@ -9,7 +9,7 @@
   "mult_hp_time": 1.0,
   "mult_atk_time": 1.0,
   "supremo": "grimorix",
-  "_mult_mitica": "24/12: Heptárion e Grimórix viraram míticos e ficaram mais fortes na mão do jogador; aqui eles voltam ao peso de antes para a luta final não ficar mais difícil.",
+  "_mult_mitica": "24/12: Heptarion e Grimorix viraram míticos e ficaram mais fortes na mão do jogador; aqui eles voltam ao peso de antes para a luta final não ficar mais difícil.",
   "mult_mitica": 0.955,
   "mult_hp_supremo": 1.2,
   "max_rodadas": 25,
