@@ -98,14 +98,16 @@ func _mistica() -> void:
 	var r := Ginasios.fim_da_luta(j, id, caidas, time, true, rng)
 	_checar(r.tomou and j.inventario.essencia_mistica - e == esperado, "tomar a torre dá %d (deu %d)" % [esperado, j.inventario.essencia_mistica - e])
 	_checar(Conquistas.valor(j, {"tipo": "torres_reinos"}, {}) == 1 and Conquistas.valor(j, {"tipo": "torres"}, {}) == 1, "a torre conta nas provas")
-	# uma hora de jogo variado x o preço do topo
+	# uma hora de jogo variado x a Árvore Arcana cheia
 	var hora := 10 * 6 + 12 * Talentos.essencia_vitoria(j, "selvagem", 45) + 4 * Talentos.essencia_vitoria(j, "duelo", 45) + 2 * 60 + 2 * (30 + 3 * Talentos.essencia_vitoria(j, "guardia", 45))
 	var total := 0
+	for tl in Talentos.cfg().nos:
+		total += int(Talentos.no(tl).custo)
+	print("  Mística: ~%d por hora jogando de tudo; Árvore Arcana inteira %.0f h" % [hora, float(total) / hora])
+	_checar(float(total) / hora > 60.0 and float(total) / hora < 130.0, "a Árvore cheia é desafio, mas não é impossível")
 	for ramo in Oficina.ramos():
 		for n in ramo.nos:
-			total += int(n.essencia)
-	print("  Mística: ~%d por hora jogando de tudo; Picareta Lendária %.0f h, Mural inteiro %.0f h" % [hora, 9000.0 / hora, float(total) / hora])
-	_checar(9000.0 / hora > 12.0 and 9000.0 / hora < 40.0, "o topo é desafio, mas não é impossível")
+			_checar(not n.has("essencia"), "%s custa só Aço" % n.id)
 
 
 func _tela() -> void:

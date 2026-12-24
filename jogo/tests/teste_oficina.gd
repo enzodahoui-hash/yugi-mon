@@ -36,9 +36,13 @@ func _initialize() -> void:
 	j.nivel = 60
 	_checar(Oficina.motivo(j, "cabo_freixo").begins_with("Falta Aço"), "sem Aço não compra")
 	j.inventario.aco_negro = 3000
-	_checar(Oficina.motivo(j, "cabo_freixo").begins_with("Falta Essência"), "sem Essência não compra")
 	j.inventario.essencia_mistica = 80
-	_checar(Oficina.comprar(j, "cabo_freixo") == "" and j.inventario.aco_negro == 0 and j.inventario.essencia_mistica == 0, "compra e desconta certo")
+	_checar(Oficina.comprar(j, "cabo_freixo") == "" and j.inventario.aco_negro == 0 and j.inventario.essencia_mistica == 80, "compra só com Aço: a Essência Mística não sai")
+	var pagou := Jogador.novo("Velho", "agua", rng)
+	pagou.oficina.append_array(["cabo_freixo", "picareta_verde"])
+	Oficina.migrar(pagou)
+	Oficina.migrar(pagou)
+	_checar(pagou.inventario.essencia_mistica == 380, "save antigo recebe de volta a Essência que o Mural cobrou, uma vez só")
 	_checar(is_equal_approx(Oficina.duracao_batida(j), 6.9), "cabo tira 0,1 s")
 	for r in Oficina.ramos():
 		for no in r.nos:

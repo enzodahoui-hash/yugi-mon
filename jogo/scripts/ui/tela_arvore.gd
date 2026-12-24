@@ -208,10 +208,19 @@ func _montar_detalhe() -> void:
 	p.add_child(v)
 	if sel == "":
 		v.add_child(Tema.label("Escolha um talento", 20, Tema.OURO))
-		var dica := Tema.label("Capture criaturas para ganhar Essência Mística (a primeira de cada espécie e as cintilantes dão muito mais). Cada camada abre com o marco da camada de baixo.", 15, Tema.TEXTO_SUAVE)
+		var dica := Tema.label("A Essência Mística é gasta aqui e, do nível 40 em diante, para fortalecer criaturas. Cada camada abre com o marco da camada de baixo.", 15, Tema.TEXTO_SUAVE)
 		dica.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		dica.custom_minimum_size = Vector2(370, 0)
 		v.add_child(dica)
+		v.add_child(HSeparator.new())
+		v.add_child(Tema.label("Como ganhar Essência Mística", 17, Tema.OURO))
+		for f in Talentos.como_ganhar(jogador):
+			var h := HBoxContainer.new()
+			v.add_child(h)
+			var t := Tema.label(String(f[0]), 15, Tema.TEXTO)
+			t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			h.add_child(t)
+			h.add_child(Tema.label(String(f[1]), 15, Color("#c9b2ff")))
 	else:
 		var d := Talentos.no(sel)
 		v.add_child(Tema.label(("★ " if d.get("marco", false) else "") + String(d.nome), 22, Tema.OURO, true))

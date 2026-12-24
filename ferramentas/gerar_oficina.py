@@ -2,7 +2,9 @@
 """Mural da Oficina: árvore de desbloqueios (picaretas, ferramentas, captura, casa, móveis, ofícios).
 
 Pedido do dono (15/12), com referência de um mural de contatos: um quadro escuro com linhas finas, a Ferreira
-no centro e 6 ramos com cartões, cada nó um ícone quadrado com preço em Aço Negro e Essência Mística.
+no centro e 6 ramos com cartões, cada nó um ícone quadrado com preço em Aço Negro.
+O segundo número da tabela é a Essência Mística que o nó custava até 24/12 (o dono tirou): vira `devolve`, usado só para
+devolver a de quem já tinha pago.
 
 Gera:
   docs/briefings/oficina-desbloqueios.json   dados dos nós
@@ -278,16 +280,15 @@ def html(dados, pedidos_itens):
             cards = []
             for n in colunas[k]:
                 pais = ", ".join(nos[p]["nome"] for p in n["pais"])
-                custo = (f'{fmt(n["aco"])} Aço' if n["aco"] else "grátis") + (f' · {fmt(n["essencia"])} Ess.' if n["essencia"] else "")
+                custo = (f'{fmt(n["aco"])} Aço' if n["aco"] else "grátis")
                 cards.append(f'''<button class="no" style="--c:{COR[n["raridade"]]}" data-id="{n["id"]}"
  data-info="{n["nome"]}|{n["efeito"]}|{custo}|Nível {n["nivel"]}|{('Pede: ' + pais) if pais else 'Sem pré-requisito'}{' · Provas: ' + ', '.join(x['texto'] for x in n['provas']) if n.get('provas') else ''}">
  {icone_html(n["icone"])}<small>{fmt(n["aco"]) if n["aco"] else "—"}</small></button>''')
             cols.append(f'<div class="col">{"".join(cards)}</div>')
         total_a = sum(n["aco"] for n in ramo["nos"])
-        total_e = sum(n["essencia"] for n in ramo["nos"])
         ramos_html[ramo["lado"]].append(f'''<section class="ramo {ramo["lado"]}">
 <div class="cartao"><div class="foto">{icone_html(ramo["nos"][-1]["icone"])}</div><b>{ramo["nome"]}</b>
-<i>{len(ramo["nos"])} nós · {fmt(total_a)} Aço · {fmt(total_e)} Ess.</i></div>
+<i>{len(ramo["nos"])} nós · {fmt(total_a)} Aço</i></div>
 <div class="arvore">{"".join(cols)}</div></section>''')
 
     blocos = []
@@ -337,7 +338,7 @@ button.copiar{{background:#f2c13a;border:0;padding:6px 12px;font-weight:600;curs
 </style></head><body>
 <header><h1>Mural da Oficina</h1>
 <p>A árvore de desbloqueios do mago. A Ferreira fica no centro; cada ramo começa num cartão e abre para fora, do mais barato ao mais caro.
-Para comprar um nó é preciso o anterior, o nível do mago, as provas (batalhas, raids, torres...) e o preço em <b>Aço Negro</b> e <b>Essência Mística</b>.
+Para comprar um nó é preciso o anterior, o nível do mago, as provas (batalhas, raids, torres...) e o preço em <b>Aço Negro</b>.
 A cor da borda é a raridade, a mesma das pedras de Aço: quanto mais rara, mais cara. Clique num nó para ver a ficha.</p>
 <div class="legenda">{"".join(f'<span style="--c:{c}">{k}</span>' for k, c in COR.items())}</div></header>
 <main class="mural">
@@ -348,7 +349,7 @@ A cor da borda é a raridade, a mesma das pedras de Aço: quanto mais rara, mais
 </main>
 <div id="ficha" role="dialog" aria-live="polite"></div>
 <section class="regras"><h2>Totais</h2>
-<p>{len([n for r in dados["ramos"] for n in r["nos"]])} nós. Tudo comprado: {fmt(dados["total_aco"])} Aço Negro e {fmt(dados["total_essencia"])} Essência.</p>
+<p>{len([n for r in dados["ramos"] for n in r["nos"]])} nós. Tudo comprado: {fmt(dados["total_aco"])} Aço Negro.</p>
 <p>Ícones com "?" ainda não têm arte: os pedidos estão logo abaixo.</p></section>
 <section class="pedidos"><h2>Pedidos de arte para o Flow</h2>{"".join(blocos)}</section>
 <script>
@@ -370,7 +371,7 @@ def main():
                             "Gerado por ferramentas/gerar_oficina.py.", "ramos": []}
     for rid, nome, lado, nos in RAMOS:
         dados["ramos"].append({"id": rid, "nome": nome, "lado": lado, "nos": [
-            dict({"id": i, "nome": n, "raridade": r, "pais": p, "aco": a, "essencia": e, "nivel": lv, "efeito": ef, "icone": ic,
+            dict({"id": i, "nome": n, "raridade": r, "pais": p, "aco": a, "devolve": e, "nivel": lv, "efeito": ef, "icone": ic,
                   "valores": VALORES.get(i, {})}, **({"em_breve": True} if i in EM_BREVE else {}),
                  **({"provas": [{"tipo": t, "arg": g, "meta": m, "texto": x} for t, g, m, x in PROVAS[i]]} if i in PROVAS else {}))
             for i, n, r, p, a, e, lv, ef, ic in nos]})
@@ -382,14 +383,13 @@ def main():
         for p in n["pais"]:
             assert p in ids, (n["id"], p)
     dados["total_aco"] = sum(n["aco"] for n in todos)
-    dados["total_essencia"] = sum(n["essencia"] for n in todos)
     with open(os.path.join(RAIZ, "docs", "briefings", "oficina-desbloqueios.json"), "w", encoding="utf-8") as f:
         json.dump(dados, f, ensure_ascii=False, indent=1)
     with open(os.path.join(RAIZ, "jogo", "data", "oficina.json"), "w", encoding="utf-8") as f:
         json.dump(dados, f, ensure_ascii=False, indent=1)
     with open(os.path.join(RAIZ, "docs", "arte", "oficina-mural.html"), "w", encoding="utf-8") as f:
         f.write(html(dados, pedidos()))
-    print(f"ok {len(todos)} nós, {dados['total_aco']} Aço, {dados['total_essencia']} Essência")
+    print(f"ok {len(todos)} nós, {dados['total_aco']} Aço")
 
 
 if __name__ == "__main__":

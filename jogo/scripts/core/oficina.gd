@@ -1,6 +1,7 @@
 class_name Oficina
 extends RefCounted
-## Mural da Oficina (Fase P, docs/briefings/oficina-desbloqueios.md): desbloqueios pagos com Aço Negro e Essência Mística.
+## Mural da Oficina (Fase P, docs/briefings/oficina-desbloqueios.md): desbloqueios pagos com Aço Negro.
+## A Essência Mística saiu daqui em 24/12 (pedido do dono): é da Árvore Arcana e do nível 40 em diante das criaturas.
 ## Dados em data/oficina.json (gerado por ferramentas/gerar_oficina.py). Save: Jogador.oficina (ids), Jogador.picareta_equipada.
 ## Os nós casa_N são o mesmo ampliar da casa (Casa.ampliar): comprado em qualquer lugar, vale nos dois.
 
@@ -109,8 +110,6 @@ static func motivo(j: Jogador, id: String) -> String:
 		return fp
 	if j.inventario.aco_negro < preco_aco(id):
 		return "Falta Aço Negro (%s de %s)." % [Rotina.milhar(j.inventario.aco_negro), Rotina.milhar(preco_aco(id))]
-	if j.inventario.essencia_mistica < int(d.essencia):
-		return "Falta Essência Mística (%d de %d)." % [j.inventario.essencia_mistica, int(d.essencia)]
 	return ""
 
 
@@ -129,7 +128,6 @@ static func comprar(j: Jogador, id: String) -> String:
 	else:
 		j.inventario.aco_negro -= preco_aco(id)
 		j.oficina.append(id)
-	j.inventario.essencia_mistica -= int(no(id).essencia)
 	if id in PICARETAS:
 		j.picareta_equipada = id  # a melhor comprada entra sozinha
 	recado = Oficios.ao_comprar(j, id)
@@ -235,6 +233,14 @@ static func movel_liberado(j: Jogador, preco: int) -> bool:
 
 ## Ao carregar um save antigo: os móveis que o mago já tinha continuam à venda (libera a faixa de preço deles).
 static func migrar(j: Jogador) -> void:
+	if not bool(j.diario.get("mistica_devolvida", false)):  # uma vez por save: a Essência Mística que o Mural já cobrou volta
+		j.diario["mistica_devolvida"] = true
+		var q := 0
+		for id in j.oficina:
+			q += int(no(String(id)).get("devolve", 0))
+		if q > 0:
+			j.inventario.essencia_mistica += q
+			j.avisos.append("A Oficina agora cobra só Aço Negro: %s de Essência Mística voltaram para você. Use na Árvore Arcana." % Rotina.milhar(q))
 	for id in ["picareta_comum", "moveis_comuns"]:
 		if not id in j.oficina:
 			j.oficina.append(id)

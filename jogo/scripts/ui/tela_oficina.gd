@@ -50,8 +50,6 @@ func _montar() -> void:
 	add_child(saldo)
 	saldo.add_child(Tema.icone_item("aco_negro", 28))
 	saldo.add_child(Tema.label("%s Aço Negro" % Rotina.milhar(jogador.inventario.aco_negro), 17))
-	saldo.add_child(Tema.icone_item("essencia_mistica", 28))
-	saldo.add_child(Tema.label("%s Essência Mística" % Rotina.milhar(jogador.inventario.essencia_mistica), 17))
 	var linhas := Control.new()
 	linhas.size = Vector2(1280, 720)
 	linhas.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -197,7 +195,7 @@ func _montar_ficha() -> void:
 	if ResourceLoader.exists("res://arte/personagens/ferreira_%s.png" % expr):
 		ret.texture = load("res://arte/personagens/ferreira_%s.png" % expr)
 	topo.add_child(ret)
-	var fala := Tema.label("Ferreira: \"Aço e essência na mesa, e eu te entrego coisa boa.\"", 14, Tema.TEXTO_SUAVE)
+	var fala := Tema.label("Ferreira: \"Traga Aço Negro e feitos de verdade, e eu te entrego coisa boa.\"", 14, Tema.TEXTO_SUAVE)
 	fala.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	fala.custom_minimum_size = Vector2(196, 0)
 	topo.add_child(fala)
@@ -209,7 +207,7 @@ func _montar_ficha() -> void:
 		v.add_child(dica)
 		v.add_child(Tema.label("Picareta: %s" % Oficina.no(Oficina.picareta(jogador)).nome, 15, Tema.OURO))
 		v.add_child(Tema.label("Batida: %.1f s   ·   Aço +%d%%" % [Oficina.duracao_batida(jogador), roundi(Oficina.bonus_aco(jogador) * 100)], 15, Tema.TEXTO_SUAVE))
-		_mostrar_fontes(v)
+		_mostrar_proximos(v)
 	else:
 		var d := Oficina.no(sel)
 		v.add_child(Tema.label(String(d.nome), 21, COR.get(String(d.raridade), Tema.OURO), true))
@@ -218,9 +216,7 @@ func _montar_ficha() -> void:
 		ef.custom_minimum_size = Vector2(300, 0)
 		v.add_child(ef)
 		var preco := "%s Aço Negro" % Rotina.milhar(Oficina.preco_aco(sel))
-		if int(d.essencia) > 0:
-			preco += "\n%s Essência Mística" % Rotina.milhar(int(d.essencia))
-		if Oficina.preco_aco(sel) > 0 or int(d.essencia) > 0:
+		if Oficina.preco_aco(sel) > 0:
 			v.add_child(Tema.label(preco, 15, Color("#9fe3ff")))
 		_mostrar_provas(v)
 		var est := _estado(sel)
@@ -251,8 +247,6 @@ func _montar_ficha() -> void:
 				lm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				lm.custom_minimum_size = Vector2(300, 0)
 				v.add_child(lm)
-				if m.begins_with("Falta Essência"):
-					_mostrar_fontes(v)
 	if msg != "":
 		var lm := Tema.label(msg, 16, Tema.OURO, true)
 		lm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -277,18 +271,28 @@ func _mostrar_provas(v: VBoxContainer) -> void:
 		h.add_child(Tema.label("%s/%s" % [Rotina.milhar(p.tem), Rotina.milhar(p.meta)], 14, Tema.BOM if p.ok else Tema.TEXTO_SUAVE))
 
 
-## De onde vem a Essência Mística, com os números deste mago.
-func _mostrar_fontes(v: VBoxContainer) -> void:
+## Os três mais baratos que só dependem de Aço: o que dá para mirar agora. Tocar abre o cartão.
+func _mostrar_proximos(v: VBoxContainer) -> void:
+	var l: Array = []
+	for r in Oficina.ramos():
+		for n in r.nos:
+			var m := Oficina.motivo(jogador, String(n.id))
+			if not Oficina.tem(jogador, String(n.id)) and (m == "" or m.begins_with("Falta Aço")):
+				l.append(String(n.id))
+	l.sort_custom(func(a, b): return Oficina.preco_aco(a) < Oficina.preco_aco(b))
+	if l.is_empty():
+		return
 	v.add_child(HSeparator.new())
-	v.add_child(Tema.label("Como ganhar Essência Mística", 15, Tema.OURO))
-	for f in Talentos.como_ganhar(jogador):
-		var h := HBoxContainer.new()
-		h.custom_minimum_size = Vector2(300, 0)
-		v.add_child(h)
-		var t := Tema.label(String(f[0]), 13, Tema.TEXTO)
-		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		h.add_child(t)
-		h.add_child(Tema.label(String(f[1]), 13, Color("#c9b2ff")))
+	v.add_child(Tema.label("Ao seu alcance", 15, Tema.OURO))
+	for id in l.slice(0, 3):
+		var falta := Oficina.preco_aco(id) - jogador.inventario.aco_negro
+		var b := Tema.botao("%s\n%s" % [Oficina.no(id).nome, "%s de Aço" % Rotina.milhar(Oficina.preco_aco(id)) if falta <= 0 else "faltam %s de Aço" % Rotina.milhar(falta)], func():
+			sel = id
+			msg = ""
+			_montar(), falta <= 0)
+		b.add_theme_font_size_override("font_size", 14)
+		b.custom_minimum_size = Vector2(300, 52)
+		v.add_child(b)
 
 
 ## O botão "Fechar [Esc]" do mundo volta para a frente depois de remontar a tela.

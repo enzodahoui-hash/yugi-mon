@@ -20,7 +20,20 @@
   "evoluir": 10,
   "primeira_do_dia": 15,
   "_vitoria": "Mística ganha lutando (pedido do dono, 23/12): [base, mais 1 a cada N níveis do rival]. A Vigília não luta, então não dá. raid é por estrela; torre é o extra de quem toma a torre.",
-  "vitoria": {"selvagem": [1, 15], "duelo": [6, 5], "guardia": [4, 10]},
+  "vitoria": {
+   "selvagem": [
+    1,
+    15
+   ],
+   "duelo": [
+    6,
+    5
+   ],
+   "guardia": [
+    4,
+    10
+   ]
+  },
   "torre": 30,
   "raid_por_estrela": 20,
   "final": 400,
@@ -137,7 +150,7 @@
   "domador_3_1": {
    "ramo": "domador",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "def": 0.02
@@ -148,7 +161,7 @@
   "domador_3_2": {
    "ramo": "domador",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "atk": 0.02
@@ -159,7 +172,7 @@
   "domador_3_3": {
    "ramo": "domador",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "hp": 0.02
@@ -170,7 +183,7 @@
   "domador_3_4": {
    "ramo": "domador",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "def": 0.02
@@ -197,7 +210,7 @@
    "ramo": "domador",
    "camada": 2,
    "marco": true,
-   "custo": 800,
+   "custo": 1200,
    "nivel": 30,
    "efeito": {
     "ultimo_folego": 1
@@ -210,7 +223,7 @@
    "ramo": "domador",
    "camada": 3,
    "marco": true,
-   "custo": 2000,
+   "custo": 4000,
    "nivel": 60,
    "efeito": {
     "atk": 0.1,
@@ -312,7 +325,7 @@
   "minerador_3_1": {
    "ramo": "minerador",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "recarga": 0.05
@@ -323,7 +336,7 @@
   "minerador_3_2": {
    "ramo": "minerador",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "aco": 0.05
@@ -334,7 +347,7 @@
   "minerador_3_3": {
    "ramo": "minerador",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "batida": 0.04
@@ -345,7 +358,7 @@
   "minerador_3_4": {
    "ramo": "minerador",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "recarga": 0.05
@@ -370,7 +383,7 @@
    "ramo": "minerador",
    "camada": 2,
    "marco": true,
-   "custo": 800,
+   "custo": 1200,
    "nivel": 30,
    "efeito": {
     "batida": 0.15
@@ -383,7 +396,7 @@
    "ramo": "minerador",
    "camada": 3,
    "marco": true,
-   "custo": 2000,
+   "custo": 4000,
    "nivel": 60,
    "efeito": {
     "aco": 0.3,
@@ -484,7 +497,7 @@
   "colecionador_3_1": {
    "ramo": "colecionador",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "totem": 0.05
@@ -495,7 +508,7 @@
   "colecionador_3_2": {
    "ramo": "colecionador",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "captura": 0.02
@@ -506,7 +519,7 @@
   "colecionador_3_3": {
    "ramo": "colecionador",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "essencia_mistica": 0.05
@@ -517,7 +530,7 @@
   "colecionador_3_4": {
    "ramo": "colecionador",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "totem": 0.05
@@ -542,7 +555,7 @@
    "ramo": "colecionador",
    "camada": 2,
    "marco": true,
-   "custo": 800,
+   "custo": 1200,
    "nivel": 30,
    "efeito": {
     "captura": 0.1
@@ -555,7 +568,7 @@
    "ramo": "colecionador",
    "camada": 3,
    "marco": true,
-   "custo": 2000,
+   "custo": 4000,
    "nivel": 60,
    "efeito": {
     "essencia_mistica": 0.25,
@@ -656,7 +669,7 @@
   "arcano_3_1": {
    "ramo": "arcano",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "missao": 0.05
@@ -667,7 +680,7 @@
   "arcano_3_2": {
    "ramo": "arcano",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "espiritos": 0.05
@@ -678,7 +691,7 @@
   "arcano_3_3": {
    "ramo": "arcano",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "xp": 0.03
@@ -689,7 +702,7 @@
   "arcano_3_4": {
    "ramo": "arcano",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "missao": 0.05
@@ -714,7 +727,7 @@
    "ramo": "arcano",
    "camada": 2,
    "marco": true,
-   "custo": 800,
+   "custo": 1200,
    "nivel": 30,
    "efeito": {
     "xp": 0.15
@@ -727,7 +740,7 @@
    "ramo": "arcano",
    "camada": 3,
    "marco": true,
-   "custo": 2000,
+   "custo": 4000,
    "nivel": 75,
    "efeito": {
     "espaco_espirito": 1
@@ -763,7 +776,7 @@
   "elemental_fogo_3": {
    "ramo": "elemental",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "dano_fogo": 0.04
@@ -799,7 +812,7 @@
   "elemental_agua_3": {
    "ramo": "elemental",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "dano_agua": 0.04
@@ -835,7 +848,7 @@
   "elemental_floresta_3": {
    "ramo": "elemental",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "dano_floresta": 0.04
@@ -871,7 +884,7 @@
   "elemental_pedra_3": {
    "ramo": "elemental",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "dano_pedra": 0.04
@@ -907,7 +920,7 @@
   "elemental_vento_3": {
    "ramo": "elemental",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "dano_vento": 0.04
@@ -943,7 +956,7 @@
   "elemental_neve_3": {
    "ramo": "elemental",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "dano_neve": 0.04
@@ -979,7 +992,7 @@
   "elemental_pantano_3": {
    "ramo": "elemental",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "dano_pantano": 0.04
@@ -1015,7 +1028,7 @@
   "elemental_metal_3": {
    "ramo": "elemental",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "dano_metal": 0.04
@@ -1051,7 +1064,7 @@
   "elemental_eletrico_3": {
    "ramo": "elemental",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "dano_eletrico": 0.04
@@ -1077,7 +1090,7 @@
    "ramo": "elemental",
    "camada": 2,
    "marco": true,
-   "custo": 800,
+   "custo": 1200,
    "nivel": 30,
    "efeito": {
     "pele_elemental": 0.1
@@ -1090,7 +1103,7 @@
    "ramo": "elemental",
    "camada": 3,
    "marco": true,
-   "custo": 2000,
+   "custo": 4000,
    "nivel": 60,
    "efeito": {
     "mestre_elementos": 0.1
@@ -1126,7 +1139,7 @@
   "elemental_neutro_3": {
    "ramo": "elemental",
    "camada": 3,
-   "custo": 150,
+   "custo": 300,
    "nivel": 5,
    "efeito": {
     "dano_neutro": 0.04
@@ -1135,5 +1148,6 @@
    "tipo": "neutro",
    "ordem": 9
   }
- }
+ },
+ "_custos": "24/12: a Essência Mística saiu da Oficina, então a Árvore ficou com ela. Camada 3 e marcos 2 e 3 subiram (total 21.480 para 37.380): o começo continua barato e a árvore cheia pede umas 95 horas jogando de tudo."
 }

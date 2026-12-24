@@ -12,7 +12,7 @@
      "raridade": "comum",
      "pais": [],
      "aco": 0,
-     "essencia": 0,
+     "devolve": 0,
      "nivel": 1,
      "efeito": "Batida de 7,0 s. Já vem com o mago.",
      "icone": "picareta_comum",
@@ -28,7 +28,7 @@
       "picareta_comum"
      ],
      "aco": 3000,
-     "essencia": 80,
+     "devolve": 80,
      "nivel": 5,
      "efeito": "Batida −0,1 s.",
      "icone": "cabo_freixo",
@@ -44,7 +44,7 @@
       "cabo_freixo"
      ],
      "aco": 15000,
-     "essencia": 300,
+     "devolve": 300,
      "nivel": 10,
      "efeito": "Batida 6,6 s e +5% de Aço por batida.",
      "icone": "picareta_verde",
@@ -69,7 +69,7 @@
       "picareta_verde"
      ],
      "aco": 35000,
-     "essencia": 500,
+     "devolve": 500,
      "nivel": 15,
      "efeito": "+3% de Aço por batida.",
      "icone": "lamina_temperada",
@@ -93,7 +93,7 @@
       "lamina_temperada"
      ],
      "aco": 110000,
-     "essencia": 1000,
+     "devolve": 1000,
      "nivel": 20,
      "efeito": "Batida 6,2 s e +10% de Aço por batida.",
      "icone": "picareta_azul",
@@ -124,7 +124,7 @@
       "picareta_azul"
      ],
      "aco": 210000,
-     "essencia": 1800,
+     "devolve": 1800,
      "nivel": 28,
      "efeito": "+20% na chance dos itens que caem da pedra.",
      "icone": "gema_foco",
@@ -154,7 +154,7 @@
       "gema_foco"
      ],
      "aco": 450000,
-     "essencia": 3000,
+     "devolve": 3000,
      "nivel": 35,
      "efeito": "Batida 5,7 s e +18% de Aço por batida.",
      "icone": "picareta_vermelha",
@@ -191,7 +191,7 @@
       "picareta_vermelha"
      ],
      "aco": 720000,
-     "essencia": 5500,
+     "devolve": 5500,
      "nivel": 42,
      "efeito": "Batida −0,2 s.",
      "icone": "empunhadura_runica",
@@ -221,7 +221,7 @@
       "empunhadura_runica"
      ],
      "aco": 1800000,
-     "essencia": 9000,
+     "devolve": 9000,
      "nivel": 50,
      "efeito": "Batida 5,2 s, +30% de Aço e o Golpe Lendário: a cada 25 batidas, uma vale ×5 com faíscas douradas.",
      "icone": "picareta_amarela",
@@ -270,7 +270,7 @@
      "raridade": "comum",
      "pais": [],
      "aco": 10000,
-     "essencia": 200,
+     "devolve": 200,
      "nivel": 8,
      "efeito": "A luz em volta do mago alcança 25% mais longe na mina e no covil.",
      "icone": "lanterna_mineiro",
@@ -284,7 +284,7 @@
      "raridade": "verde",
      "pais": [],
      "aco": 20000,
-     "essencia": 300,
+     "devolve": 300,
      "nivel": 12,
      "efeito": "Anda 5% mais rápido no mapa.",
      "icone": "botas_trilha",
@@ -308,7 +308,7 @@
       "lanterna_mineiro"
      ],
      "aco": 100000,
-     "essencia": 800,
+     "devolve": 800,
      "nivel": 22,
      "efeito": "O minimapa mostra todas as pedras de Aço, na cor de cada uma, até onde você ainda não andou. E passa a funcionar dentro da mina.",
      "icone": "bussola_veios",
@@ -338,7 +338,7 @@
       "botas_trilha"
      ],
      "aco": 210000,
-     "essencia": 1200,
+     "devolve": 1200,
      "nivel": 30,
      "efeito": "Anda 10% mais rápido (substitui as de Trilha).",
      "icone": "botas_vento",
@@ -368,7 +368,7 @@
       "bussola_veios"
      ],
      "aco": 560000,
-     "essencia": 2500,
+     "devolve": 2500,
      "nivel": 45,
      "efeito": "Mostra em cima de cada pedra a raridade, as batidas que restam e em quanto tempo ela volta. A luz alcança 50% mais longe (substitui a de Mineiro).",
      "icone": "lanterna_cristal",
@@ -404,7 +404,7 @@
      "raridade": "comum",
      "pais": [],
      "aco": 12000,
-     "essencia": 250,
+     "devolve": 250,
      "nivel": 10,
      "efeito": "Selos de Cobre custam 10% menos.",
      "icone": "sacola_selos",
@@ -426,7 +426,7 @@
      "raridade": "verde",
      "pais": [],
      "aco": 8000,
-     "essencia": 150,
+     "devolve": 150,
      "nivel": 8,
      "efeito": "Libera a receita da Isca Aromática na Alquimia e já vem com 2. Por 5 minutos, a grama alta tem o dobro de encontros, só com criaturas do reino.",
      "icone": "isca_aromatica",
@@ -440,7 +440,7 @@
      "raridade": "verde",
      "pais": [],
      "aco": 30000,
-     "essencia": 400,
+     "devolve": 400,
      "nivel": 15,
      "efeito": "A faixa de 'Excelente' no arremesso fica 10% maior.",
      "icone": "luvas_arremesso",
@@ -462,7 +462,7 @@
      "raridade": "azul",
      "pais": [],
      "aco": 140000,
-     "essencia": 1000,
+     "devolve": 1000,
      "nivel": 25,
      "efeito": "+1 criatura trazida por expedição.",
      "icone": "rede_expedicao",
@@ -486,7 +486,7 @@
       "luvas_arremesso"
      ],
      "aco": 250000,
-     "essencia": 1600,
+     "devolve": 1600,
      "nivel": 32,
      "efeito": "A faixa de 'Excelente' fica 20% maior (substitui).",
      "icone": "luvas_mestre",
@@ -516,7 +516,7 @@
       "sacola_selos"
      ],
      "aco": 400000,
-     "essencia": 2000,
+     "devolve": 2000,
      "nivel": 38,
      "efeito": "Selos de Prata e Ouro custam 10% menos.",
      "icone": "selos_nobres",
@@ -547,7 +547,7 @@
       "luvas_mestre"
      ],
      "aco": 1600000,
-     "essencia": 7000,
+     "devolve": 7000,
      "nivel": 50,
      "efeito": "Chance de criatura cintilante ×1,25.",
      "icone": "amuleto_cintilante",
@@ -588,7 +588,7 @@
      "raridade": "comum",
      "pais": [],
      "aco": 6000,
-     "essencia": 0,
+     "devolve": 0,
      "nivel": 10,
      "efeito": "Nível 2 da casa (Fase M): sala e quarto, +1 baú.",
      "icone": "bau_madeira",
@@ -602,9 +602,9 @@
       "casa_2"
      ],
      "aco": 18000,
-     "essencia": 250,
+     "devolve": 250,
      "nivel": 12,
-     "efeito": "O Pet da Casa dá ×1,5 de bônus e o companheiro anda pela casa.",
+     "efeito": "O morador da casa dá ×1,5 de bônus e o companheiro anda pela casa.",
      "icone": "cama_pet",
      "valores": {}
     },
@@ -616,7 +616,7 @@
       "casa_2"
      ],
      "aco": 60000,
-     "essencia": 0,
+     "devolve": 0,
      "nivel": 20,
      "efeito": "Nível 3: cozinha e jardim, +2 baús, vitrine de 3 Místicos.",
      "icone": "bau_reforcado",
@@ -638,7 +638,7 @@
       "casa_3"
      ],
      "aco": 30000,
-     "essencia": 300,
+     "devolve": 300,
      "nivel": 15,
      "efeito": "+100 espaços no armazém da casa.",
      "icone": "bau_reforcado",
@@ -654,7 +654,7 @@
       "casa_3"
      ],
      "aco": 400000,
-     "essencia": 0,
+     "devolve": 0,
      "nivel": 35,
      "efeito": "Nível 4: 2 andares, oficina e sala de troféus, +2 baús.",
      "icone": "bau_arcano",
@@ -682,7 +682,7 @@
       "casa_4"
      ],
      "aco": 170000,
-     "essencia": 900,
+     "devolve": 900,
      "nivel": 30,
      "efeito": "+200 espaços no armazém da casa.",
      "icone": "bau_arcano",
@@ -706,7 +706,7 @@
       "casa_4"
      ],
      "aco": 1800000,
-     "essencia": 0,
+     "devolve": 0,
      "nivel": 50,
      "efeito": "Nível 5: torre, biblioteca e sala dos lendários, +3 baús.",
      "icone": "bau_arcano",
@@ -745,7 +745,7 @@
      "raridade": "comum",
      "pais": [],
      "aco": 0,
-     "essencia": 0,
+     "devolve": 0,
      "nivel": 1,
      "efeito": "Móveis até 1.500 Aço na Loja de Móveis. Já vem com o mago.",
      "icone": "moveis_comuns",
@@ -761,7 +761,7 @@
       "moveis_comuns"
      ],
      "aco": 6000,
-     "essencia": 100,
+     "devolve": 100,
      "nivel": 8,
      "efeito": "O Modo Foto [Z] já é seu. Este desbloqueio soma 4 filtros (Aurora, Brasa, Fundo do Mar e Retrô) e 3 molduras (Dourada, Cinema e Arcana).",
      "icone": "modo_foto",
@@ -777,7 +777,7 @@
       "moveis_comuns"
      ],
      "aco": 10000,
-     "essencia": 150,
+     "devolve": 150,
      "nivel": 10,
      "efeito": "Trocar piso e papel de parede já é seu. Com a oficina ajudando, pisos, papéis e tintas custam 25% menos.",
      "icone": "papeis_pisos",
@@ -793,7 +793,7 @@
       "moveis_comuns"
      ],
      "aco": 20000,
-     "essencia": 200,
+     "devolve": 200,
      "nivel": 12,
      "efeito": "Libera na Loja de Móveis os móveis de até 6.000 Aço.",
      "icone": "moveis_verdes",
@@ -809,7 +809,7 @@
       "moveis_verdes"
      ],
      "aco": 125000,
-     "essencia": 700,
+     "devolve": 700,
      "nivel": 22,
      "efeito": "Libera os móveis de até 30.000 Aço.",
      "icone": "moveis_azuis",
@@ -833,7 +833,7 @@
       "moveis_azuis"
      ],
      "aco": 450000,
-     "essencia": 2000,
+     "devolve": 2000,
      "nivel": 35,
      "efeito": "Libera os móveis de até 160.000 Aço.",
      "icone": "moveis_vermelhos",
@@ -863,7 +863,7 @@
       "moveis_vermelhos"
      ],
      "aco": 1500000,
-     "essencia": 6000,
+     "devolve": 6000,
      "nivel": 50,
      "efeito": "Libera todos os móveis, até os mais caros.",
      "icone": "moveis_amarelos",
@@ -898,7 +898,7 @@
      "raridade": "comum",
      "pais": [],
      "aco": 10000,
-     "essencia": 150,
+     "devolve": 150,
      "nivel": 10,
      "efeito": "Traz o Fogão Arcano: cozinhe pratos que dão bônus por um tempo.",
      "icone": "cozinha_arcana",
@@ -910,7 +910,7 @@
      "raridade": "comum",
      "pais": [],
      "aco": 15000,
-     "essencia": 200,
+     "devolve": 200,
      "nivel": 12,
      "efeito": "Traz o Canteiro: plante sementes que crescem até com o jogo fechado.",
      "icone": "jardim",
@@ -922,7 +922,7 @@
      "raridade": "verde",
      "pais": [],
      "aco": 30000,
-     "essencia": 0,
+     "devolve": 0,
      "nivel": 15,
      "efeito": "Traz a Bigorna Rúnica: forje e funda relíquias comuns e raras.",
      "icone": "fornalha_1",
@@ -936,7 +936,7 @@
       "cozinha_arcana"
      ],
      "aco": 125000,
-     "essencia": 800,
+     "devolve": 800,
      "nivel": 25,
      "efeito": "Pratos ★★★ (50% mais fortes) e 2 porções por vez.",
      "icone": "fogao_pedra",
@@ -958,7 +958,7 @@
       "jardim"
      ],
      "aco": 200000,
-     "essencia": 1000,
+     "devolve": 1000,
      "nivel": 30,
      "efeito": "As plantas crescem 25% mais rápido.",
      "icone": "estufa",
@@ -980,7 +980,7 @@
       "fornalha_1"
      ],
      "aco": 260000,
-     "essencia": 1500,
+     "devolve": 1500,
      "nivel": 30,
      "efeito": "Forja relíquias épicas.",
      "icone": "fornalha_2",
@@ -1008,7 +1008,7 @@
       "fornalha_2"
      ],
      "aco": 900000,
-     "essencia": 5000,
+     "devolve": 5000,
      "nivel": 45,
      "efeito": "Forja relíquias lendárias.",
      "icone": "fornalha_3",
@@ -1037,6 +1037,5 @@
    ]
   }
  ],
- "total_aco": 12818000,
- "total_essencia": 57830
+ "total_aco": 12818000
 }

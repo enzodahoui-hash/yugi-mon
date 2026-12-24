@@ -2,7 +2,7 @@
 
 Pedido do dono (15/12). com referência de um mural de contatos (quadro escuro. linhas finas. um retrato no centro e
 ramos com cartões e ícones quadrados). Aqui ele vira o **Mural da Oficina**: a **Ferreira** no centro e 6 ramos com
-o que o mago pode desbloquear. pagando **Aço Negro** e **Essência Mística**. A cor da borda de cada nó é a raridade.
+o que o mago pode desbloquear. pagando **Aço Negro** (a Essência Mística saiu do Mural em 24/12, pedido do dono). A cor da borda de cada nó é a raridade.
 a mesma escala das pedras de Aço (comum. verde. azul. vermelha. amarela): quanto mais rara. mais cara.
 
 - Dados: `docs/briefings/oficina-desbloqueios.json` (copie para `jogo/data/oficina.json`). Gerado por
