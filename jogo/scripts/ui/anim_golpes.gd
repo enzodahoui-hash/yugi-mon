@@ -140,15 +140,19 @@ static func motivo(pai: Node, gid: String, c_atac: Vector2, c_alvo: Vector2, bas
 			return 0.6
 		"mare_suspensa":  # lua clara e o mar que sobe e cai
 			EfeitosBatalha.luz(pai, "brilho", c_atac, Color("#eef3ff"), 80, 340, 1.0, true)
-			var onda := func(c: Control, t: float):
+			var onda := func(c: Control, t: float):  # some nas pontas para não virar uma caixa
 				var sobe := sin(minf(t * 1.6, 1.0) * PI * 0.5) * (1.0 - maxf(0.0, t - 0.7) / 0.3)
-				var pts := PackedVector2Array()
-				for k in 25:
-					var x := c_alvo.x - 240.0 + k * 20.0
-					pts.append(Vector2(x, base_alvo.y - sobe * (190.0 - absf(x - c_alvo.x) * 0.55) + sin(k * 0.9 + t * 14.0) * 7.0))
-				pts.append(Vector2(c_alvo.x + 240, base_alvo.y + 12))
-				pts.append(Vector2(c_alvo.x - 240, base_alvo.y + 12))
-				c.draw_colored_polygon(pts, Color(0.35, 0.68, 0.95, 0.55 * (1.0 - maxf(0.0, t - 0.75) / 0.25)))
+				var some := 1.0 - maxf(0.0, t - 0.75) / 0.25
+				for camada in 3:
+					var pts := PackedVector2Array()
+					var meia := 230.0 - camada * 34.0
+					for k in 33:
+						var u := k / 32.0 * 2.0 - 1.0
+						pts.append(base_alvo + Vector2(u * meia, 10.0 - sobe * (200.0 - camada * 46.0) * pow(maxf(0.0, 1.0 - u * u), 0.8) + sin(k * 0.8 + t * 13.0 + camada) * 6.0 * (1.0 - absf(u))))
+					for k in range(31, 0, -1):
+						var u2 := k / 32.0 * 2.0 - 1.0
+						pts.append(base_alvo + Vector2(u2 * meia, 12.0 + 26.0 * sqrt(maxf(0.0, 1.0 - u2 * u2))))
+					c.draw_colored_polygon(pts, Color([Color("#2f7fc4"), Color("#4fb0ea"), Color("#a9e4ff")][camada], 0.42 * some))
 			EfeitosBatalha.desenho(pai, onda, 0.9)
 			return 0.7
 		"silencio_branco":  # floco gigante no chão e branco parado
@@ -178,10 +182,14 @@ static func motivo(pai: Node, gid: String, c_atac: Vector2, c_alvo: Vector2, bas
 		"meio_dia_eterno":  # a estrela cresce e a coluna de sol desce
 			EfeitosBatalha.luz(pai, "brilho", c_atac + Vector2(0, -90), Color("#fff3b0"), 40, 300, 0.7, true)
 			pai.get_tree().create_timer(0.3).timeout.connect(func():
-				var coluna := func(c: Control, t: float):
-					var l := 130.0 * sin(minf(1.0, t * 1.15) * PI)
-					c.draw_rect(Rect2(c_alvo.x - l * 0.5, -20, l, base_alvo.y + 20), Color(1, 0.72, 0.25, 0.45))
-					c.draw_rect(Rect2(c_alvo.x - l * 0.28, -20, l * 0.56, base_alvo.y + 20), Color(1, 0.95, 0.7, 0.8))
+				var coluna := func(c: Control, t: float):  # luz mais forte no meio, sem borda dura
+					var l := 150.0 * sin(minf(1.0, t * 1.15) * PI)
+					for k in 9:
+						var w := l * (1.0 - k / 9.0)
+						c.draw_rect(Rect2(c_alvo.x - w * 0.5, -20, w, base_alvo.y + 20), Color(1, 0.7 + k * 0.03, 0.25 + k * 0.07, 0.13))
+						c.draw_set_transform(Vector2(c_alvo.x, base_alvo.y), 0.0, Vector2(1.0, 0.3))
+						c.draw_circle(Vector2.ZERO, w * 0.5, Color(1, 0.7 + k * 0.03, 0.25 + k * 0.07, 0.13))
+						c.draw_set_transform(Vector2.ZERO)
 				EfeitosBatalha.desenho(pai, coluna, 0.55)
 				EfeitosBatalha.anel(pai, base_alvo, Color("#ffb347"), 200.0, 0.5, 0.35, 10.0))
 			return 0.75

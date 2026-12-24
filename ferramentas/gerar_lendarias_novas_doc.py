@@ -33,66 +33,66 @@ NOMES = {"fogo": "Fogo", "agua": "Água", "floresta": "Floresta", "pedra": "Pedr
 # as 11 que faltam trocadas: criaturas, nada parecido com gente, inspiradas nos dragões do jogo (mas não só neles),
 # e fantasmas fortes para o lugar sombrio.
 JEITO = {
-    "marulgo": "leviatã", "ferragor": "fera sem rosto", "abissolito": "couraçado do fundo", "criopira": "dragão partido ao meio",
-    "mercurex": "sem forma fixa", "onirax": "dragão que dorme", "lampareu": "fera-lanterna", "sussurral": "serpente de véu",
-    "assombral": "dragão fantasma", "ibirakar": "fera-semente", "nulgor": "o vazio com dentes",
-    "ossito": "filhote", "ossadraco": "dragão de ossos", "breumim": "filhote", "breugor": "fera da lama",
-    "pavilume": "filhote", "candelaco": "fera de cera",
+    "maelvolt": "leviatã", "lodestorm": "fera sem rosto", "fathomur": "couraçado do fundo", "cryember": "dragão partido ao meio",
+    "quickmire": "sem forma fixa", "slumbrax": "dragão que dorme", "lanthrall": "fera-lanterna", "whisperveil": "serpente de véu",
+    "hauntyrant": "dragão fantasma", "eldroot": "fera-semente", "nullmaw": "o vazio com dentes",
+    "marrowpup": "filhote", "marrowyrm": "dragão de ossos", "tarling": "filhote", "tarror": "fera da lama",
+    "flickit": "filhote", "candlemourn": "fera de cera",
 }
 
 # id, nome, elementos, por que, pedido
 NOVAS = [
-    ("marulgo", "Marulgo", ["agua", "eletrico"], "Engoliu uma tempestade há mil anos. Ela ainda está chovendo lá dentro.",
-     "Creature design: Marulgo, a LEGENDARY WATER and ELECTRIC beast, a colossal sea leviathan with the majesty of a dragon but no "
+    ("maelvolt", "Maelvolt", ["agua", "eletrico"], "Engoliu uma tempestade há mil anos. Ela ainda está chovendo lá dentro.",
+     "Creature design: Maelvolt, a LEGENDARY WATER and ELECTRIC beast, a colossal sea leviathan with the majesty of a dragon but no "
      "wings. Long heavy body rising in one S-curve, deep navy skin, smooth as polished stone. The throat and chest are translucent "
      "like dark glass, and inside there is a small storm: two grey clouds and one yellow lightning bolt, drawn as clean flat "
      "shapes. Wedge-shaped head with no ears, a long lower jaw and four narrow pale-yellow eyes, two on each side. Instead of legs, "
      "two pairs of wide blade-like fins, the front pair pressed down as if standing on them. A tall crest shaped like a breaking "
      "wave runs from the forehead to the tail and ends in a forked tip. Mood: ancient, slow, thunder far away."),
-    ("ferragor", "Ferragor", ["metal", "eletrico"], "As placas dele nunca se encostam. É o ímã do peito que segura tudo junto.",
-     "Creature design: Ferragor, a LEGENDARY METAL and ELECTRIC beast standing on four thick legs, massive shoulders and a low, "
+    ("lodestorm", "Lodestorm", ["metal", "eletrico"], "As placas dele nunca se encostam. É o ímã do peito que segura tudo junto.",
+     "Creature design: Lodestorm, a LEGENDARY METAL and ELECTRIC beast standing on four thick legs, massive shoulders and a low, "
      "narrow back end. The body is made of large curved plates of dark blue steel, like a dragon's armour, locked around a core of "
      "bright yellow energy that shows only as thin lines between the plates. It has NO face: the head is one smooth steel wedge, "
      "split down the middle by a single vertical glowing line. Two huge horns shaped like a horseshoe magnet curve forward from "
      "the head, with polished silver tips. The heavy tail is a chain of five steel segments, thicker at the end like a hammer. "
      "Mood: silent, unstoppable, the air humming around it."),
-    ("abissolito", "Abissólito", ["agua", "metal"], "Um pedaço do fundo do mar que resolveu subir para ver o que é a luz.",
-     "Creature design: Abissólito, a LEGENDARY WATER and METAL beast from the deepest ocean trench. A wide, low, armoured creature "
+    ("fathomur", "Fathomur", ["agua", "metal"], "Um pedaço do fundo do mar que resolveu subir para ver o que é a luz.",
+     "Creature design: Fathomur, a LEGENDARY WATER and METAL beast from the deepest ocean trench. A wide, low, armoured creature "
      "walking on six short pillar legs. The back is one enormous dome of ancient bronze with sea-green patina, cut by three deep "
      "round openings; inside each opening there is still, dark-blue water, held as if behind glass. From under the front of the "
      "dome comes a long, thick, smooth neck in midnight blue, ending in a blunt head with a wide closed mouth and one single large "
      "round eye in pale turquoise. Two long, flat feelers hang from the jaw and curl on the ground. Short broad tail like an "
      "anchor blade. Mood: patient, heavy, older than any map."),
-    ("criopira", "Criopira", ["fogo", "neve"], "Metade dela apaga o que a outra metade acende. Ninguém sabe qual vai ganhar.",
-     "Creature design: Criopira, a LEGENDARY FIRE and SNOW dragon-like beast with a slender body on four long legs and a proud arched "
+    ("cryember", "Cryember", ["fogo", "neve"], "Metade dela apaga o que a outra metade acende. Ninguém sabe qual vai ganhar.",
+     "Creature design: Cryember, a LEGENDARY FIRE and SNOW dragon-like beast with a slender body on four long legs and a proud arched "
      "neck. The design is divided along the spine: the outer shell is clear blue ice in big smooth facets, and through the clean "
      "cracks you see the inner body, made of deep orange ember. One wing is a fan of long ice blades; the other wing is one broad "
      "curved flame, solid and flat in shape, the same size as the ice wing. Narrow head with a smooth pointed snout, no ears, two "
      "swept-back horns, one of ice and one of glowing coal, and calm white eyes. Long tail that ends in a teardrop, half ice, half "
      "fire. Mood: elegant, tense, perfectly balanced."),
-    ("mercurex", "Mercurex", ["pantano", "metal"], "Já foi todas as criaturas do pântano. Ainda está escolhendo a próxima.",
-     "Creature design: Mercurex, a LEGENDARY SWAMP and METAL beast of living liquid metal. A powerful crouching predator whose front "
+    ("quickmire", "Quickmire", ["pantano", "metal"], "Já foi todas as criaturas do pântano. Ainda está escolhendo a próxima.",
+     "Creature design: Quickmire, a LEGENDARY SWAMP and METAL beast of living liquid metal. A powerful crouching predator whose front "
      "half is well defined and whose back half melts into one thick, heavy pool-shaped tail of the same metal, connected to the body. "
      "Mirror-like silver surface with purple and dark-green reflections, drawn as simple flat bands. Two strong front legs with "
      "three thick claws. Long smooth head like a drop pulled forward, with no mouth line and three round violet eyes arranged in a "
      "triangle. Along the back rise four curved spikes that look like frozen splashes, bigger near the shoulders. Mood: curious, "
      "hungry, never the same twice."),
-    ("onirax", "Onirax", ["neutro", "vento"], "Dorme desde antes dos reinos. O vento da tarde é ele virando de lado.",
-     "Creature design: Onirax, a LEGENDARY NEUTRAL and WIND dragon that never wakes up. It floats curled in an almost closed circle, nose near the "
+    ("slumbrax", "Slumbrax", ["neutro", "vento"], "Dorme desde antes dos reinos. O vento da tarde é ele virando de lado.",
+     "Creature design: Slumbrax, a LEGENDARY NEUTRAL and WIND dragon that never wakes up. It floats curled in an almost closed circle, nose near the "
      "tail, eyes gently closed as two thin curved lines. Soft, round, thick body in pale lilac-grey, with a cream belly and no "
      "scales. Two gigantic wings wrap around it like a blanket: outside they are dusty blue, inside they show a calm night "
      "sky with a few big, simple four-pointed stars. Small rounded head, two long soft horns that bend backwards like ribbons, tiny "
      "paws tucked under the chin. The tail ends in a wide tuft shaped like a cloud. Mood: peaceful, enormous, you want to whisper "
      "near it."),
-    ("lampareu", "Lamparéu", ["fantasma", "fogo"], "A chama dele não esquenta. Ela mostra o caminho para quem já se foi.",
-     "Creature design: Lamparéu, a LEGENDARY GHOST and FIRE beast that walks on four very long, thin, jointed legs, with the "
+    ("lanthrall", "Lanthrall", ["fantasma", "fogo"], "A chama dele não esquenta. Ela mostra o caminho para quem já se foi.",
+     "Creature design: Lanthrall, a LEGENDARY GHOST and FIRE beast that walks on four very long, thin, jointed legs, with the "
      "shoulders much higher than the hips. Body of black smoke turned solid, matte charcoal with dark-violet shadows, ending in "
      "ragged but clean-cut edges under the belly. In place of the head there is a cage of pale bone, shaped like a long dragon "
      "skull with open sides, and inside it burns one single tall flame in cold blue, with two small white eyes inside the flame. "
      "A mane of the same blue fire, short and orderly, follows the neck and the back. The long tail ends in a hook of bone with a "
      "small blue flame held inside it. Mood: solemn, lonely, a guardian of the dark road."),
-    ("sussurral", "Sussurral", ["fantasma", "vento"], "Quem escuta o nome dela no escuro responde. É assim que ela aprende as vozes.",
-     "Creature design: Sussurral, a LEGENDARY GHOST and WIND beast, a very long flying serpent whose body is a continuous veil: thick "
+    ("whisperveil", "Whisperveil", ["fantasma", "vento"], "Quem escuta o nome dela no escuro responde. É assim que ela aprende as vozes.",
+     "Creature design: Whisperveil, a LEGENDARY GHOST and WIND beast, a very long flying serpent whose body is a continuous veil: thick "
      "and solid along the spine, thin and semi-transparent at the edges. Colors go from dark teal on the back to pale mist "
      "at the borders. The body draws two wide loops in the air. The head is a smooth, narrow shield of ivory with no mouth, crossed "
      "by three horizontal slits, each one with a soft mint-green light. Behind the head opens a collar of six long, pointed, "
@@ -102,23 +102,23 @@ NOVAS = [
 MARCA = (" The mark of the mythic beings: one small four-pointed star of solid gold on the forehead or the center of the chest. "
          "This is a MYTHIC creature, above the legendary ones: the silhouette must be simple to read from far away, solemn and unique.")
 MITICAS = [
-    ("assombral", "Assombral", ["fantasma"], "O primeiro dragão que morreu não aceitou. O lugar sombrio nasceu da sombra dele.",
-     "Creature design: Assombral, the MYTHIC GHOST dragon, lord of the dark land. A tall, thin, majestic dragon with a "
+    ("hauntyrant", "Hauntyrant", ["fantasma"], "O primeiro dragão que morreu não aceitou. O lugar sombrio nasceu da sombra dele.",
+     "Creature design: Hauntyrant, the MYTHIC GHOST dragon, lord of the dark land. A tall, thin, majestic dragon with a "
      "long neck and a small, sharp head, standing on two strong back legs with the front claws touching the ground. Body in "
      "deep violet-black, smooth, with the ribs marked as thin curved lines of pale lavender light. The wings are the great idea: "
      "enormous arched fingers of white bone, and between them no skin, only heavy hanging veils of dark purple shadow, "
      "torn at the bottom in long clean points. The head has a smooth bone faceplate, two long horns that curve up and almost "
      "close a circle, and two empty eye sockets, each with one small white light. The tail dissolves into three smoky "
      "tips, still connected to it. Mood: royal, sorrowful, terrifying without moving."),
-    ("ibirakar", "Ibirakar", ["floresta"], "Carrega dentro das costelas a primeira semente do mundo. Por isso a floresta sempre volta.",
-     "Creature design: Ibirakar, a MYTHIC FOREST beast, gigantic and calm, on four trunk-like legs that end in short roots. The body is an "
+    ("eldroot", "Eldroot", ["floresta"], "Carrega dentro das costelas a primeira semente do mundo. Por isso a floresta sempre volta.",
+     "Creature design: Eldroot, a MYTHIC FOREST beast, gigantic and calm, on four trunk-like legs that end in short roots. The body is an "
      "open cage: big smooth ribs of pale wood close around an empty chest, and in the middle of it rests one "
      "glowing golden-green seed as large as the head, held by two thin roots. The neck is long and arched, the head is narrow, "
      "made of the same smooth wood, with no mouth and four small amber eyes in a row. Instead of horns, a single wide crown of living leaves "
      "opens like a fan, in fresh green that turns to orange at the tips. A long tail of braided roots. "
      "Not a deer, not a horse, not a tree with legs: something older. Mood: sacred, gentle, eternal."),
-    ("nulgor", "Nulgor", ["neutro", "pantano"], "Onde ele passa sobra um buraco no escuro. E o buraco olha de volta.",
-     "Creature design: Nulgor, a MYTHIC NEUTRAL and SWAMP beast made of emptiness. A huge, broad, crouching creature with powerful front limbs, "
+    ("nullmaw", "Nullmaw", ["neutro", "pantano"], "Onde ele passa sobra um buraco no escuro. E o buraco olha de volta.",
+     "Creature design: Nullmaw, a MYTHIC NEUTRAL and SWAMP beast made of emptiness. A huge, broad, crouching creature with powerful front limbs, "
      "low head and high round back. All of its body is one flat window into deep space: midnight blue and violet with a few "
      "large simple stars and one pale ring-shaped nebula on the side, framed by a thick outline in dark purple. Only three "
      "things are solid: the claws, the jaw and a row of seven curved spikes on the back, all in matte bone white. The mouth is a "
@@ -129,40 +129,40 @@ MITICAS = [(i, n, els, ideia, pedido + MARCA) for i, n, els, ideia, pedido in MI
 
 # Fantasmas que não são lendários: povoam o lugar sombrio. Cada família tem filhote e forma final (épica).
 FANTASMAS = [
-    ("ossito", "Ossito", ["fantasma", "pedra"], "Filhote de dragão que não percebeu que já é só osso. Continua abanando o rabo.",
-     "Creature design: Ossito, a small, playful GHOST and STONE dragon pup, first stage of a family. Chubby little body of dark violet shadow with "
+    ("marrowpup", "Marrowpup", ["fantasma", "pedra"], "Filhote de dragão que não percebeu que já é só osso. Continua abanando o rabo.",
+     "Creature design: Marrowpup, a small, playful GHOST and STONE dragon pup, first stage of a family. Chubby little body of dark violet shadow with "
      "a rounded skull worn as a natural face, in warm ivory, far too big for the body, with large empty eye sockets where two friendly "
      "mint-green lights shine. Four short legs with stone-grey paws, a row of small round bone bumps on the back, two tiny wings that are only "
      "three little finger bones each, too small to fly. The tail is a chain of small vertebrae that ends in a little green flame. "
      "It sits with the head tilted. Mood: loyal, clumsy, adorable and a bit spooky."),
-    ("ossadraco", "Ossadraco", ["fantasma", "pedra"], "Forma final do Ossito. Os ossos cresceram; a vontade de brincar também.",
-     "Creature design: Ossadraco, a large, powerful GHOST and STONE dragon, the final form of the little pup in the last attached image: keep the same "
+    ("marrowyrm", "Marrowyrm", ["fantasma", "pedra"], "Forma final do Marrowpup. Os ossos cresceram; a vontade de brincar também.",
+     "Creature design: Marrowyrm, a large, powerful GHOST and STONE dragon, the final form of the little pup in the last attached image: keep the same "
      "ivory skull face, mint-green eye lights and violet shadow body, now grown up. Broad chest, four strong legs with cracked "
      "stone claws, thick plates of ivory bone covering shoulders, spine and hips like armour, with the violet shadow glowing dimly "
      "between them. Two big wings with long finger bones and a membrane of dark violet mist with clean edges. Two horns like "
      "broken pillars of grey stone. Long tail of heavy vertebrae with a big green flame at the tip. Mood: noble, "
      "fierce, protective."),
-    ("breumim", "Breumim", ["fantasma", "pantano"], "Mora na poça mais funda. Quando some, a poça some junto.",
-     "Creature design: Breumim, a small GHOST and SWAMP creature, first stage of a family. A round, soft, drop-shaped body of thick black-purple tar that "
+    ("tarling", "Tarling", ["fantasma", "pantano"], "Mora na poça mais funda. Quando some, a poça some junto.",
+     "Creature design: Tarling, a small GHOST and SWAMP creature, first stage of a family. A round, soft, drop-shaped body of thick black-purple tar that "
      "stands on its own wide base like a melting candle, with two short stubby front paws. The top of the body ends in one curled "
      "tip that hangs forward and holds a small pale-pink bubble. Two very large, round, moon-yellow eyes, one slightly bigger than the "
      "other, and a wide shy mouth line. Three small lilac mushrooms grow from the back as part of the body. Mood: shy, "
      "mischievous, always hiding."),
-    ("breugor", "Breugor", ["fantasma", "pantano"], "Forma final do Breumim. O pântano inteiro prende a respiração quando ele levanta.",
-     "Creature design: Breugor, a large GHOST and SWAMP beast, the final form of the little creature in the last attached image: keep the black-purple tar "
+    ("tarror", "Tarror", ["fantasma", "pantano"], "Forma final do Tarling. O pântano inteiro prende a respiração quando ele levanta.",
+     "Creature design: Tarror, a large GHOST and SWAMP beast, the final form of the little creature in the last attached image: keep the black-purple tar "
      "body, the moon-yellow eyes and the pale-pink bubble. Now a towering hunched beast on two huge front limbs, with "
      "the lower body flowing into one wide heavy base of tar, no back legs. The wide mouth is open and inside it there is a soft violet glow "
      "and no teeth. On the back, a small forest of tall lilac mushrooms and thin dead reeds, growing from the body in one compact "
      "group. The curled tip of the head is now a long lure that hangs in front of the face with the glowing pink bubble. Mood: "
      "deep, slow, impossible to escape."),
-    ("pavilume", "Pavilume", ["fantasma", "fogo"], "Uma vela esquecida que aprendeu a andar para não apagar sozinha.",
-     "Creature design: Pavilume, a small GHOST and FIRE creature, first stage of a family. A tiny four-legged beast with a body of cream-colored wax, "
+    ("flickit", "Flickit", ["fantasma", "fogo"], "Uma vela esquecida que aprendeu a andar para não apagar sozinha.",
+     "Creature design: Flickit, a small GHOST and FIRE creature, first stage of a family. A tiny four-legged beast with a body of cream-colored wax, "
      "smooth and rounded, with soft drips frozen around the neck like a collar. The head has a pointed little snout, no ears, and "
      "a black wick that rises from the top with a violet flame, leaning back as if in the wind. Two big, bright violet eyes. The "
      "paws are half melted, wider at the bottom. Short tail that is a second, thinner wick with a tiny violet flame. "
      "Mood: brave, fragile, curious."),
-    ("candelaco", "Candelaço", ["fantasma", "fogo"], "Forma final do Pavilume. Cada chama das costas é uma promessa que ele ainda guarda.",
-     "Creature design: Candelaço, a large, majestic GHOST and FIRE beast, the final form of the little creature in the last attached image: keep the cream "
+    ("candlemourn", "Candlemourn", ["fantasma", "fogo"], "Forma final do Flickit. Cada chama das costas é uma promessa que ele ainda guarda.",
+     "Creature design: Candlemourn, a large, majestic GHOST and FIRE beast, the final form of the little creature in the last attached image: keep the cream "
      "wax body, the violet flames and the violet eyes. Now a tall, long-legged, dragon-like quadruped with an arched neck, long "
      "snout and layers of melted wax that hang from the chest and the legs like heavy armour, with dark purple in the "
      "deepest folds. On the back stand five thick candles in a row, taller in the middle, growing from the body, each one with a "
@@ -227,9 +227,9 @@ section{{margin-top:38px}}section>p{{max-width:68ch;margin:8px 0 14px}}
 </style></head><body>
 <header class="topo"><div><h1>Lendárias, míticas e fantasmas</h1><p>Você aprovou 7 das 18: Zenitar, Cumulux, Nevéter, Luamar, Monolux, Cantaíra e Nortelume. Aqui estão as {len(NOVAS) + len(MITICAS)} que faltam, todas trocadas: criaturas com presença de dragão, nenhuma com corpo de gente. E mais {len(FANTASMAS)} fantasmas para povoar o lugar sombrio.</p></div></header>
 <main><div class="ini"><table><caption>Por tipo: as de hoje e, com +, as novas daqui. Quem tem dois tipos conta nos dois.</caption><thead><tr><th scope="col">Tipo</th><th scope="col">Lendárias</th><th scope="col">Míticas</th><th scope="col">Total</th></tr></thead><tbody>{linhas}</tbody></table>
-<div><ol><li>Anexe estas três imagens, só como referência de traço. Elas estão no seu PC, em <code>jogo\\arte\\criaturas</code>.</li><li>Copie o prompt e gere no Flow em formato quadrado (1:1), com fundo branco. Gere três ou quatro e fique com a melhor.</li><li>Mande a escolhida na conversa. Eu recorto, mostro como fica e ela só entra no jogo depois do seu ok.</li></ol><div class="refs">{refs}</div></div></div>
+<div><ol><li>Anexe estas três imagens, só como referência de traço. Nortelume e Cumulux são as que você acabou de gerar; a do Eclipsar está no seu PC, em <code>jogo\\arte\\criaturas</code>.</li><li>Copie o prompt e gere no Flow em formato quadrado (1:1), com fundo branco. Gere três ou quatro e fique com a melhor.</li><li>Mande a escolhida na conversa. Eu recorto, mostro como fica e ela só entra no jogo depois do seu ok.</li></ol><div class="refs">{refs}</div></div></div>
 <section><h2>Lendárias</h2><p>Chegam a 4.450 de PM. Aparecem na grama, do nível 30 em diante, e nas raids de 4 e 5 estrelas.</p><nav class="atalhos" aria-label="Lendárias">{atalhos(NOVAS)}</nav>{"".join(cartao(*f) for f in NOVAS)}</section>
-<section><h2>Míticas</h2><p>As mais fortes do jogo, de 4.600 a 4.800 de PM. Só vêm na Fenda Mítica, uma por semana, do nível 40 em diante. As novas levam uma estrela dourada de quatro pontas no rosto.</p><nav class="atalhos" aria-label="Míticas">{atalhos(MITICAS)}</nav>{"".join(cartao(*f) for f in MITICAS)}</section>
+<section><h2>Míticas</h2><p>As mais fortes do jogo, de 4.600 a 4.800 de PM. Só vêm na Fenda Mítica, uma por semana, do nível 40 em diante. Todas levam uma estrela dourada de quatro pontas.</p><nav class="atalhos" aria-label="Míticas">{atalhos(MITICAS)}</nav>{"".join(cartao(*f) for f in MITICAS)}</section>
 <section><h2>Fantasmas</h2><p>Três famílias do tipo novo, Fantasma: um filhote e a forma final de cada uma. Gere primeiro o filhote; na forma final, anexe também a arte dele que você escolheu, por último.</p><nav class="atalhos" aria-label="Fantasmas">{atalhos(FANTASMAS)}</nav>{"".join(cartao(*f) for f in FANTASMAS)}</section></main>
 {js}
 </body></html>'''
