@@ -56,6 +56,10 @@ func montar() -> void:
 ## O que o aviso mostra agora: {icone, titulo, sub, cor}.
 static func resumo() -> Dictionary:
 	var t := Eventos.agora()
+	var he := HoraEspecie.agora()
+	if not he.is_empty():
+		return {"icone": "res://arte/criaturas/%s.png" % he.especie, "titulo": "Hora: %s" % Dados.especies[he.especie].nome,
+			"sub": "Fragmentos ×%d · %s" % [int(HoraEspecie.cfg().fragmentos), Eventos.duracao(int(he.fim) - t)], "cor": Color("#ffb34d")}
 	var ev := Eventos.ativo()
 	if ev != "":
 		var i := Eventos.info(ev)
@@ -77,7 +81,7 @@ func atualizar() -> void:
 	if not botao.visible:
 		return
 	var r := resumo()
-	_icone.texture = load("res://arte/itens/%s.png" % r.icone)
+	_icone.texture = load(r.icone if String(r.icone).begins_with("res://") else "res://arte/itens/%s.png" % r.icone)
 	_titulo.text = "%s  [Q]" % r.titulo
 	_sub.text = r.sub
 	var cor: Color = r.cor
@@ -107,15 +111,19 @@ func processar(dt: float) -> void:
 
 ## Virou o dia ou o evento começou: avisa uma vez só.
 func _anunciar() -> void:
+	var vinha := _chave
 	_chave = Eventos.chave()
 	var t := Eventos.agora()
 	var e := Eventos.estado(m.jogador)
 	var marca := "%s:%d" % [_chave, Eventos.semana(t) if _chave.begins_with("ev:") else Eventos.dia(t)]
-	if _chave == "" or String(e.avisado) == marca:
+	if _chave == "" or String(e.avisado) == marca or vinha.begins_with("he:"):  # acabou a hora: o tipo do dia já foi dito
 		return
 	e.avisado = marca
 	var r := resumo()
-	if _chave.begins_with("ev:"):
+	if _chave.begins_with("he:"):
+		m._recompensa(r.icone, "Hora da Espécie: %s!" % Dados.especies[_chave.trim_prefix("he:")].nome,
+			"Domina a grama alta, com fragmentos em dobro e mais cintilantes.", r.cor)
+	elif _chave.begins_with("ev:"):
 		m._recompensa(r.icone, String(r.titulo) + "!", "%s até domingo. Veja em [Q]." % Eventos.info(Eventos.ativo()).curto, r.cor)
 	else:
 		m._toast("Hoje é dia de %s: essas criaturas aparecem 3× mais. [Q]" % Dados.nome_elemento(Eventos.tipo_do_dia()), r.cor)
@@ -132,6 +140,9 @@ func abrir(aba := "calendario") -> void:
 	tela.mudou.connect(func():
 		m._autosalvar()
 		m._atualizar_hud())
+	tela.convite_usado.connect(func():
+		m._fechar_modal(tela)
+		_t_confere = 0.0)
 	tela.ir_ate_pregoeiro.connect(func():
 		m._fechar_modal(tela)
 		ir_ate_pregoeiro())

@@ -119,6 +119,9 @@ static func duracao(s: int) -> String:
 
 ## O que está valendo, em uma palavra (muda quando vira o dia ou o evento começa): "tipo:agua", "ev:aco" ou "".
 static func chave() -> String:
+	var he := HoraEspecie.agora()
+	if not he.is_empty():
+		return "he:" + String(he.especie)
 	var e := ativo()
 	if e != "":
 		return "ev:" + e
@@ -200,6 +203,9 @@ static func _aparece(id: String, nivel: int) -> bool:
 ## O encontro da grama alta com o calendário por cima de Campanha.sortear_encontro. Com isca acesa (`com_isca`), a isca manda.
 static func sortear_encontro(area: Array, nivel: int, percepcao: int, rng: RandomNumberGenerator, lutadores: bool, elemento: String, com_isca := false) -> String:
 	if not com_isca:
+		var he := HoraEspecie.agora()
+		if not he.is_empty() and rng.randf() < float(cfg().hora_especie.parte):
+			return String(he.especie)
 		if ativo() == "cacada":
 			var l := especies_da_area(area, nivel)
 			if not l.is_empty():

@@ -37,6 +37,7 @@ func _initialize() -> void:
 	_calendario()
 	_efeitos()
 	_encontros()
+	_hora_especie()
 	_torneio()
 	_praca()
 	await _telas()
@@ -45,6 +46,48 @@ func _initialize() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Jogador.caminho_save))
 	print("teste_semana: ", "FALHOU (%d)" % falhas if falhas else "tudo certo, OK")
 	quit(1 if falhas else 0)
+
+
+## V1: quarta das 18h às 21h, 2º sábado e o convite.
+func _hora_especie() -> void:
+	var antes := Eventos.t_teste
+	var qua := _t(2026, 12, 23, 18)
+	_ok(HoraEspecie.agora(qua - 60).is_empty() and not HoraEspecie.agora(qua).is_empty(), "começa na quarta às 18h")
+	_ok(not HoraEspecie.agora(qua + 3 * 3600 - 1).is_empty() and HoraEspecie.agora(qua + 3 * 3600).is_empty(), "acaba às 21h")
+	var sab := HoraEspecie.agora(_t(2027, 1, 9, 10))
+	_ok(not sab.is_empty() and String(Dados.especies[sab.especie].raridade) == "rara", "2º sábado (9/1/2027): uma rara")
+	_ok(HoraEspecie.agora(_t(2027, 1, 2, 10)).is_empty() and HoraEspecie.agora(_t(2027, 1, 16, 10)).is_empty(), "nos outros sábados não")
+	var pr := HoraEspecie.proxima(_t(2026, 12, 24, 12))
+	_ok(int(pr.ini) == _t(2026, 12, 30, 18) and not pr.sabado, "a próxima é a quarta seguinte")
+	_ok(HoraEspecie.proxima(_t(2027, 1, 7, 12)).sabado, "e, na semana dele, o sábado")
+	var vistas := {}
+	for i in 20:
+		var id := HoraEspecie.da_semana(qua + i * 7 * 86400)
+		_ok(ResourceLoader.exists("res://arte/criaturas/%s.png" % id) and Dados.especies[id].get("na_natureza", true) != false, "%s tem arte e mora na natureza" % id)
+		vistas[id] = true
+	_ok(vistas.size() == 20, "20 semanas sem repetir")
+	# o convite: um por semana, 1 hora
+	var j := _novo()
+	var t := _t(2026, 12, 24, 12)
+	_ok(HoraEspecie.tem_convite(j, t) and HoraEspecie.usar_convite(j, t) == "", "usa o convite na quinta")
+	_ok(HoraEspecie.usar_convite(j, t + 2 * 3600) != "" and HoraEspecie.tem_convite(j, t + 7 * 86400), "um por semana")
+	Eventos.t_teste = t + 60
+	var a := HoraEspecie.agora()
+	_ok(a.get("convite", false) and HoraEspecie.agora(t + 3600).is_empty(), "vale 1 hora")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4
+	var n := 0
+	for i in 1000:
+		n += 1 if Eventos.sortear_encontro(["tatuzim"], 25, 0, rng, false, "agua") == a.especie else 0
+	_ok(n > 540 and n < 660, "domina 60%% da grama: %d de 1000" % n)
+	var m := Mistico.criar(String(a.especie), 10, rng)
+	var ch := Progressao.chave_fragmento(m.especie_id)
+	var f0 := j.inventario.quantidade(ch)
+	j.adicionar_mistico(m)
+	_ok(j.inventario.quantidade(ch) - f0 == 6 and HoraEspecie.mult_cintilante(m.especie_id) == 3.0 and HoraEspecie.mult_cintilante("tatuzim") in [1.0, 3.0], "fragmentos em dobro e mais cintilantes")
+	HoraEspecie.carregar(_novo())
+	_ok(HoraEspecie.agora().is_empty(), "outro save não herda o convite")
+	Eventos.t_teste = antes
 
 
 func _novo(nivel := 30) -> Jogador:
@@ -281,7 +324,14 @@ func _telas() -> void:
 	await process_frame
 	var tela: TelaSemana = mundo.camada_modal.get_children().filter(func(x): return x is TelaSemana)[0]
 	await _foto("semana_calendario")
+	tela._usar_convite()
+	await _foto("semana_convite")
+	HoraEspecie.usar_convite(j)
 	mundo._fechar_modal(tela)
+	ui._t_confere = 0.0
+	await create_timer(0.6).timeout
+	_ok(ui._titulo.text.begins_with("Hora: "), "o aviso mostra a espécie da hora")
+	await _foto("semana_hora")
 	for caso in [["semana_evento", _quando("fendas")], ["semana_cacada", _quando("cacada")], ["semana_sexta", _t(2026, 12, 25, 15)]]:
 		Eventos.t_teste = caso[1]
 		ui._t_confere = 0.0

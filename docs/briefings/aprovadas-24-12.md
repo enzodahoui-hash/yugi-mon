@@ -31,7 +31,7 @@ Sem resposta: D9, V7, V8, O3, O5. Para depois: X2.
 | [x] | T7 | Só Aço, Selos e Time no topo do mapa | Essência e Mística aparecem só nas telas que as gastam. |
 | [x] | T8 | Tocar numa moeda abre a explicação dela | Tocar em qualquer preço ou moeda abre a ficha dela na Mochila. |
 | [x] | T9 | Estante do dia na Biblioteca de Ozne | Três desses pergaminhos por dia, a 800 de Aço ou 4 Essências, depois de medir se algum é forte demais. |
-| [ ] | V1 | Hora da Espécie | Quarta das 18h às 21h e no 2º sábado do mês, uma espécie já aprovada domina os encontros, com mais cintilantes e fragmentos em dobro. Um convite por semana liga 1 hora quando você quiser. |
+| [x] | V1 | Hora da Espécie | Quarta das 18h às 21h e no 2º sábado do mês, uma espécie já aprovada domina os encontros, com mais cintilantes e fragmentos em dobro. Um convite por semana liga 1 hora quando você quiser. |
 | [ ] | V2 | Desafio do Mês | Doze andares que mudam todo mês, cada um com uma regra. Cada criatura luta em até 3 andares. Até 36 estrelas. |
 | [ ] | V3 | Maestria por espécie | Cinco graus por espécie (1, 10, 30, 75 e 150 capturas mais um feito). Dá moldura e história no Bestiário, sem ataque. |
 | [x] | V4 | Raid de treino no nível 18 | Uma fenda guiada de 1 estrela no 18 e uma por semana até o 30. |

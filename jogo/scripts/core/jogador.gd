@@ -206,7 +206,7 @@ func adicionar_mistico(m: Mistico, local := "") -> void:
 	m.capturado_em = {"data": Time.get_datetime_string_from_system(false, true), "local": local}
 	estabulo.append(m)
 	var base := Progressao.especie_base(m.especie_id)
-	inventario.adicionar(Progressao.chave_fragmento(m.especie_id), 3)  # capturar dá fragmentos da espécie
+	inventario.adicionar(Progressao.chave_fragmento(m.especie_id), 3 * HoraEspecie.mult_fragmentos(m.especie_id))  # capturar dá fragmentos da espécie
 	diario.especies_capturadas[base] = diario.especies_capturadas.get(base, 0) + 1
 	if m.cintilante:
 		diario.cintilantes_capturados[m.especie_id] = int(diario.cintilantes_capturados.get(m.especie_id, 0)) + 1

@@ -5,6 +5,7 @@ extends Control
 
 signal mudou
 signal ir_ate_pregoeiro
+signal convite_usado
 
 const TINTA := Color("#3d2a18")
 const TINTA2 := Color("#7a5a38")
@@ -43,6 +44,7 @@ func _montar() -> void:
 		_fim_de_semana()
 		_hoje()
 		_proximos()
+		_hora_especie()
 	_rodape()
 	call_deferred("_fechar_na_frente")
 
@@ -260,13 +262,13 @@ func _hoje() -> void:
 
 
 func _proximos() -> void:
-	var p := _papel(Rect2(686, 344, 566, 306))
+	var p := _papel(Rect2(686, 344, 566, 146))
 	_texto(p, "Próximos fins de semana", 21, TINTA, Rect2(18, 14, 530, 30))
 	var t := Eventos.agora()
-	for i in 5:
+	for i in 2:
 		var id := Eventos.evento_da_semana(t, i + 1)
 		var e := Eventos.info(id)
-		var y := 50 + i * 50
+		var y := 44 + i * 49
 		var q := ColorRect.new()
 		q.color = Color(0.45, 0.28, 0.12, 0.10 if i % 2 == 0 else 0.0)
 		q.position = Vector2(12, y)
@@ -277,6 +279,36 @@ func _proximos() -> void:
 		_texto(p, _data(Eventos.inicio_evento(t) + (i + 1) * 7 * 86400), 17, TINTA, Rect2(74, y + 12, 60, 24))
 		_texto(p, String(e.nome), 17, TINTA, Rect2(138, y + 3, 400, 24))
 		_texto(p, String(e.curto) + (": " + Dados.nome_elemento(Eventos.tipo_da_cacada(t, i + 1)) if id == "cacada" else ""), 14, TINTA2, Rect2(138, y + 24, 400, 22))
+
+
+## Hora da Espécie: a que vale agora ou a próxima, e o convite da semana.
+func _hora_especie() -> void:
+	var t := Eventos.agora()
+	var a := HoraEspecie.agora(t)
+	var prox := HoraEspecie.proxima(t)
+	var id := String((a if not a.is_empty() else prox).especie)
+	var p := _papel(Rect2(686, 504, 566, 146), Tema.OURO if not a.is_empty() else Color("#b98f56"), Color("#ffb34d"), Color("#fff6dc") if not a.is_empty() else PAPEL)
+	_icone(p, "res://arte/criaturas/%s.png" % id, Rect2(14, 18, 112, 112))
+	_texto(p, "Hora da Espécie: %s" % Dados.especies[id].nome, 20, TINTA, Rect2(140, 10, 416, 28))
+	var quando := "Valendo agora! Termina em %s." % Eventos.duracao(int(a.get("fim", t)) - t) if not a.is_empty() else ("Sábado, %s, o dia todo." % _data(int(prox.ini)) if prox.sabado else "Quarta, %s, das %dh às %dh." % [_data(int(prox.ini)), int(HoraEspecie.cfg().de), int(HoraEspecie.cfg().ate)])
+	_texto(p, quando, 15, Color("#1f6b3f") if not a.is_empty() else TINTA2, Rect2(140, 38, 416, 22))
+	_texto(p, "Domina a grama: fragmentos em dobro, %d× mais cintilantes." % int(HoraEspecie.cfg().cintilante), 14, TINTA2, Rect2(140, 60, 416, 22))
+	var tem := HoraEspecie.tem_convite(jogador, t)
+	var b := Tema.botao("Usar o convite da semana (1 hora)" if tem else "Convite usado. Outro na segunda", _usar_convite, tem and a.is_empty())
+	b.name = "Convite"
+	b.disabled = not tem or not a.is_empty()
+	b.position = Vector2(140, 92)
+	b.custom_minimum_size = Vector2(412, 42)
+	b.add_theme_font_size_override("font_size", 16)
+	p.add_child(b)
+
+
+func _usar_convite() -> void:
+	var id := HoraEspecie.da_semana(Eventos.agora())
+	JanelaSim.pedir(self, "Começar a Hora da Espécie?", "%s domina a grama alta por 1 hora a partir de agora. Há um convite por semana." % Dados.especies[id].nome, "Começar agora", func():
+		if HoraEspecie.usar_convite(jogador) == "":
+			mudou.emit()
+			convite_usado.emit())
 
 
 # ================================================================ prêmios do Torneio

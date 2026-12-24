@@ -24,5 +24,8 @@
   {"item": "tesouro_runico", "preco": 26, "limite": 0},
   {"item": "doce_universal", "preco": 6, "limite": 0}
  ],
+ "_hora_especie": "Hora da Espécie: 'dia_semana' (0 = segunda) das 'de' às 'ate' horas; 'sabado' = qual sábado do mês vale o dia todo, com uma espécie rara. 'parte' = quanto dos encontros é da espécie; 'cintilante' e 'fragmentos' multiplicam; 'convite_s' = duração do convite semanal.",
+ "hora_especie": {"dia_semana": 2, "de": 18, "ate": 21, "sabado": 2, "parte": 0.6, "cintilante": 3.0, "fragmentos": 2, "convite_s": 3600,
+  "raridades": ["comum", "incomum"], "raridades_sabado": ["rara"]},
  "pregoeiro": {"reino_inicial": [56, 45], "reino_fogo": [22, 51], "reino_agua": [31, 53], "reino_floresta": [43, 52], "reino_pedra": [23, 53], "reino_vento": [26, 53], "reino_neve": [31, 53], "reino_pantano": [27, 51]}
 }

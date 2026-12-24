@@ -193,6 +193,7 @@ func _ready() -> void:
 	veu.color.a = 1.0
 	create_tween().tween_property(veu, "color:a", 0.0, 0.35)
 	retorno_expedicao = Colecao.resolver_expedicao(jogador, rng)
+	HoraEspecie.carregar(jogador)
 	var volta := Descanso.chegar(jogador, Rotina.agora())
 	if not retorno_expedicao.is_empty() or int(volta.ganhou) > 0:
 		_autosalvar()
