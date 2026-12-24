@@ -7,6 +7,7 @@ signal entrar(uids: Array)
 signal cancelar
 
 var jogador: Jogador
+var ajudantes: Array = []  # magos andarilhos (Andarilhos.no_mapa) que vão junto
 var fenda: Dictionary = {}
 var escolhidos: Array = []  # uids
 var _grade: GridContainer
@@ -105,6 +106,8 @@ func _montar() -> void:
 		var nomes: Array = a.emprestados.map(func(uid): return jogador.buscar(uid)).filter(func(x): return x != null).map(func(x): return x.nome_exibido())
 		h.add_child(Tema.label("%s (%s): %s" % [Aprendizes.nome(a), Aprendizes.posto(a).nome, ", ".join(nomes) if not nomes.is_empty() else "sem Místicos emprestados (fica de fora)"], 14,
 			Tema.TEXTO if not nomes.is_empty() else Tema.TEXTO_SUAVE))
+	if not ajudantes.is_empty():
+		dir.add_child(Tema.label("Magos andarilhos entram com você: " + ", ".join(ajudantes.map(func(b): return "%s (%s, Nv %d)" % [b.nome, Ginasios.nome_ordem(String(b.ordem)), int(b.nivel)])), 15, Color("#d9ffd0")))
 	var esp := Control.new()
 	esp.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	dir.add_child(esp)

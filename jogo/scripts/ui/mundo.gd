@@ -110,6 +110,7 @@ var circuito_ui: CircuitoUI  # Circuito dos Magos: séries de 5 duelos
 var guilda_ui: GuildaUI  # Procurados, serviços e posto da Guilda
 var montarias_ui: MontariasUI
 var btn_montar: Button
+var andarilhos_ui: AndarilhosUI  # magos que andam entre as torres
 var ginasios_ui: GinasiosUI  # Torres (ginásios de rua) e raids em cima delas
 var rua_ui: RuaUI  # a Vela na porta da Arena e o Darian com um duelo por dia
 var falas_ui: FalasUI  # balões dos moradores por perto
@@ -140,6 +141,7 @@ func _ready() -> void:
 	cronica_ui = CronicaUI.new(self)
 	guilda_ui = GuildaUI.new(self)
 	ginasios_ui = GinasiosUI.new(self)
+	andarilhos_ui = AndarilhosUI.new(self)
 	rua_ui = RuaUI.new(self)
 	montarias_ui = MontariasUI.new(self)
 	falas_ui = FalasUI.new(self)
@@ -219,6 +221,7 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 	semana_ui.ao_entrar()  # depois da festa, que limpa os extras do mapa
 	ginasios_ui.ao_entrar()
 	rua_ui.ao_entrar()
+	andarilhos_ui.ao_entrar()
 	Companheiro.ao_visitar_reino(jogador, mapa.id)
 	jogador.mundo.mapa = mapa.id
 	Rastreio.registrar_visita(jogador, mapa.id, int(Time.get_unix_time_from_system()))
@@ -1171,6 +1174,7 @@ func _desenhar_marcador_mini() -> void:
 	if Oficina.ve_veios(jogador):
 		_desenhar_veios_mini(esc)
 	ginasios_ui.desenhar_mini(minimapa, esc)
+	andarilhos_ui.desenhar_mini(minimapa, esc)
 	cronica_ui.desenhar_mini(minimapa, esc)
 	minimapa.draw_circle(p, 3.5 + sin(_t * 5) * 0.8, Color.WHITE)
 	minimapa.draw_circle(p, 2.2, Color("#ff5a7a"))
@@ -1866,6 +1870,7 @@ func _process(dt: float) -> void:
 	festa_ui.processar(dt)
 	semana_ui.processar(dt)
 	ginasios_ui.processar(dt)
+	andarilhos_ui.processar(dt)
 	montarias_ui.processar(dt)
 	btn_montar.visible = mapa.exterior and Montarias.pronta(jogador) != ""
 	cronica_ui.processar(dt)
@@ -2236,6 +2241,10 @@ func _interage(c: Vector2i) -> bool:
 
 
 func _texto_dica(f: Vector2i) -> String:
+	if not mapa.extras.has(f):
+		var bd := andarilhos_ui.dica(f)
+		if bd != "":
+			return bd
 	var fd := _fenda_perto(f)
 	if not fd.is_empty():
 		return "[E] Fenda de raid %s" % "★".repeat(int(fd.estrelas))
@@ -2328,6 +2337,11 @@ func _atualizar_dica() -> void:
 # ================================================================ interações
 
 func interagir(c: Vector2i) -> void:
+	if not mapa.extras.has(c):
+		var bt := andarilhos_ui.em(c)
+		if not bt.is_empty():
+			andarilhos_ui.interagir(bt)
+			return
 	var ip := _passeio_em(c)
 	if ip >= 0:
 		var ps: Dictionary = mapa.passeios[ip]
@@ -3201,6 +3215,7 @@ func abrir_fenda(f: Dictionary, mapa_da_fenda := "") -> void:
 	var tela := TelaEntradaRaid.new()
 	tela.jogador = jogador
 	tela.fenda = f
+	tela.ajudantes = _magos_na_raid(f)
 	camada_modal.add_child(tela)
 	tela.entrar.connect(func(uids): _fenda_escolhida.emit([uids]))
 	tela.cancelar.connect(func(): _fenda_escolhida.emit([]))
@@ -3211,6 +3226,14 @@ func abrir_fenda(f: Dictionary, mapa_da_fenda := "") -> void:
 	if r.is_empty() or not Raids.gastar_pergaminho(jogador):
 		return
 	await _raid(f, r[0], mapa_da_fenda)
+
+
+## Andarilhos que entram junto: os da torre da fenda, até completar 3 reforços com os seus aprendizes.
+func _magos_na_raid(f: Dictionary) -> Array:
+	if not f.has("torre"):
+		return []
+	var n: int = jogador.aprendizes.filter(func(a): return not Aprendizes.misticos_de_raid(jogador, a).is_empty()).size()
+	return andarilhos_ui.na_raid(String(f.torre)).slice(0, clampi(int(Andarilhos.cfg().reforcos_max) - n, 0, int(Andarilhos.cfg().ajuda_raid)))
 
 
 func _raid(f: Dictionary, uids: Array, mapa_da_fenda := "") -> void:
@@ -3228,6 +3251,7 @@ func _raid(f: Dictionary, uids: Array, mapa_da_fenda := "") -> void:
 			continue
 		aprendizes.append(a)
 		reforcos.append([ms[0], Aprendizes.info_batalha(a), ms.slice(1)])
+	reforcos.append_array(Andarilhos.reforcos_raid(_magos_na_raid(f), int(Andarilhos.cfg().reforcos_max) - reforcos.size()))
 	var nivel := _nivel_medio(time_raid)
 	var chefe := Raids.criar_chefe(f, nivel, time_raid.size() + reforcos.size(), rng)
 	bloqueado = true
@@ -4801,6 +4825,7 @@ func _desenhar_mundo() -> void:
 	lista.append_array(cronica_ui.lista())
 	lista.append_array(ginasios_ui.lista())
 	lista.append_array(rua_ui.lista())
+	lista.append_array(andarilhos_ui.lista())
 	for k in mapa.npcs:
 		var p: PackedStringArray = String(k).split(",")
 		var cel := Vector2i(int(p[0]), int(p[1]))
@@ -4839,6 +4864,8 @@ func _desenhar_mundo() -> void:
 				ginasios_ui.desenhar(c, o)
 			"rua":
 				rua_ui.desenhar(c, o)
+			"bot":
+				andarilhos_ui.desenhar(c, o)
 			"seguidor":
 				casa_ui.desenhar_seguidor(c, companheiro, _comp_vis, _comp_olha, pos_vis.distance_to(Vector2(pos)) > 0.02)
 			"comp_casa":
@@ -5333,6 +5360,7 @@ func _desenhar_efeitos() -> void:
 					c.draw_line(sp - Vector2(0, 4), sp + Vector2(0, 4), Color(1, 1, 1, 0.8), 2)
 		_desenhar_fendas(c)
 		ginasios_ui.desenhar_etiquetas(c)
+		andarilhos_ui.desenhar_etiquetas(c)
 		_desenhar_ar_da_sala(c)
 		# luz do dia: leve tom quente
 		c.draw_rect(Rect2(Vector2.ZERO, size), Color(1.0, 0.92, 0.75, 0.05))

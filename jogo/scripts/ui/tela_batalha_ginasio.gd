@@ -18,6 +18,7 @@ var time: Array = []     # Mistico
 var guardas: Array = []  # [{m, fator, guarda}]
 var reino := "inicial"
 var nome_torre := ""
+var titulo := ""  # no lugar de "Torre X" (duelo na rua)
 var ordem_rival := ""
 var minha_ordem := ""
 var semente := -1
@@ -502,8 +503,9 @@ func _desenhar_hud() -> void:
 	_vida(_arte_ini, b.ini(), _vis_ini, 220.0)
 	_vida(_arte, b.eu(), _vis_hp, 250.0)
 	_relogio(Vector2(640, 56), 42.0)
-	_hud.draw_string_outline(f, Vector2(440, 146), "Torre %s" % nome_torre, HORIZONTAL_ALIGNMENT_CENTER, 400, 16, 6, Color(0, 0, 0, 0.85))
-	_hud.draw_string(f, Vector2(440, 146), "Torre %s" % nome_torre, HORIZONTAL_ALIGNMENT_CENTER, 400, 16, Tema.OURO)
+	var onde := titulo if titulo != "" else "Torre %s" % nome_torre
+	_hud.draw_string_outline(f, Vector2(440, 146), onde, HORIZONTAL_ALIGNMENT_CENTER, 400, 16, 6, Color(0, 0, 0, 0.85))
+	_hud.draw_string(f, Vector2(440, 146), onde, HORIZONTAL_ALIGNMENT_CENTER, 400, 16, Tema.OURO)
 	for i in b.guardas.size():  # quantas guardiãs faltam
 		var p := Vector2(640 - (b.guardas.size() - 1) * 14 + i * 28, 117)
 		var viva := not b.guardas[i].caiu()
@@ -557,7 +559,7 @@ func _desenhar_carga() -> void:
 
 # ================================================================ resultado
 
-func resultado(venceu: bool, tomou: bool, textos: Array) -> void:
+func resultado(venceu: bool, tomou: bool, textos: Array, sub_proprio := "") -> void:
 	var cor := Ginasios.cor(minha_ordem) if venceu else Color("#8d86a0")
 	var veu := ColorRect.new()
 	veu.color = Color(0.03, 0.01, 0.07, 0.7)
@@ -566,6 +568,8 @@ func resultado(venceu: bool, tomou: bool, textos: Array) -> void:
 	var p := PecasGinasio.painel(veu, Rect2(340, 130, 600, 440), Color("#1d1430"), cor, 4, 20)
 	PecasGinasio.texto(p, "Torre livre!" if tomou else ("Vitória!" if venceu else "Não foi desta vez"), 40, Tema.OURO if venceu else Tema.TEXTO, Rect2(0, 22, 600, 54), 1, true)
 	var sub := "Deixe uma criatura para ela ficar com a sua cor." if tomou else ("As guardiãs perderam ânimo. Mais uma vitória derruba quem sobrou." if venceu else "O ânimo que você tirou continua contando. Troque o grupo ou esquive mais.")
+	if sub_proprio != "":
+		sub = sub_proprio
 	PecasGinasio.texto(p, sub, 17, Color.WHITE, Rect2(40, 82, 520, 50), 1)
 	for i in mini(textos.size(), 7):
 		PecasGinasio.texto(p, String(textos[i]), 18, Color("#ffe27a") if i == 0 else Tema.TEXTO, Rect2(30, 142 + i * 30, 540, 28), 1)

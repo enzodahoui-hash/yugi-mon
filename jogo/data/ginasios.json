@@ -116,5 +116,35 @@
   "ini_mult_carregado": 1.9,
   "energia_desvio": 25,
   "ini_hp": 3.0
+ },
+ "andarilhos": {
+  "_comentario": "Magos que andam pelos mapas (24/12). Vestem os trajes do próprio jogo. Números: minutos (m), segundos (s).",
+  "por_mapa": 4, "troca_h": 2, "passo_s": 0.3, "age_s": 9, "defesa_s": 45, "raid_s": 75, "descansa_s": [8, 22],
+  "folga_torre_m": 15, "folga_sua_m": 60, "reforco_animo": 30, "ataque_animo": 35,
+  "ajuda_raid": 2, "reforcos_max": 3, "duelo_lumes": 3, "duelos_dia": 6,
+  "visual": {
+   "Aurélio": ["traje_couro_patrulha_menino", 2],
+   "Benta": ["traje_explorador_menina", 3],
+   "Caetano": ["traje_cota_malha_menino", 1],
+   "Dalila": ["traje_viajante_menina", 4],
+   "Eleno": ["traje_fantasia_sapo_menino", 0],
+   "Flora": ["traje_capuz_menina", 1],
+   "Gael": ["protagonista_menino_formado", 0],
+   "Hilda": ["traje_cota_malha_menina", 0],
+   "Ivo": ["traje_fantasia_capivara_menino", 3],
+   "Janaína": ["traje_couro_patrulha_menina", 3],
+   "Lisandro": ["protagonista_menino_mestre", 1],
+   "Marisol": ["traje_fantasia_brasalim_menina", 2],
+   "Nuno": ["traje_explorador_menino", 4],
+   "Olívia": ["protagonista_menina_formado", 2],
+   "Petra": ["traje_automato_menina", 1],
+   "Quirino": ["traje_aco_negro_menino", 0],
+   "Rosa": ["traje_fantasia_preguica_menina", 0],
+   "Silas": ["traje_viajante_menino", 5],
+   "Tainá": ["traje_campeao_torneio_menina", 3],
+   "Ulisses": ["traje_fantasia_tubarao_menino", 1],
+   "Vera": ["traje_dragao_menina", 0],
+   "Zeno": ["traje_capuz_menino", 4]
+  }
  }
 }
