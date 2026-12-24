@@ -228,7 +228,7 @@ def zonas_com_fase_h(tema, zonas):
     linha_i = 0
     for eid, e in esp.items():
         if eid in ja or "descricao" not in e or e.get("classe") in ("dragao", "lutador") \
-                or e["raridade"] == "suprema" or e.get("na_natureza") is False or e.get("errante"):
+                or e["raridade"] in ("mitica", "suprema") or e.get("na_natureza") is False or e.get("errante"):
             continue  # errantes (felinos do lote 2) aparecem em qualquer reino pelo sorteio especial
         els = [x for x in e["elementos"] if x != "neutro"] or ["neutro"]
         if els[0] != tema and not (els[0] == "neutro" and tema == "pedra"):
@@ -280,7 +280,7 @@ def _el1(e):
 
 
 def _natural(e):
-    return e.get("classe") not in ("dragao", "lutador") and e["raridade"] not in ("suprema",) \
+    return e.get("classe") not in ("dragao", "lutador") and e["raridade"] not in ("mitica", "suprema") \
         and e.get("na_natureza") is not False and not e.get("errante")
 
 

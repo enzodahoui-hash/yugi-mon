@@ -18,6 +18,8 @@ signal mudou
 signal lutar(uids: Array)
 signal enfrentar_raid(f: Dictionary)
 
+const COR_MITICA := Color("#ff6f8c")  # a cor dos míticos em avisos e fendas
+
 var jogador: Jogador
 var id := ""
 var mapa_id := ""
@@ -223,11 +225,13 @@ func _raid(f: Dictionary) -> void:
 		PecasGinasio.criatura(p, m, Rect2(8, 7, 74, 74))
 	else:
 		PecasGinasio.figura(p, "res://arte/mapa/casulo_%d_hd.png" % GinasiosUI.casulo_de(est), Rect2(8, 7, 74, 74))
-	PecasGinasio.texto(p, "Raid %s" % ("de treino" if bool(f.get("treino", false)) else "★".repeat(est)), 20, Tema.OURO, Rect2(92, 8, 200, 28), 0, true)
+	PecasGinasio.texto(p, "Raid %s" % Raids.rotulo(f), 20, COR_MITICA if bool(f.get("mitica", false)) else Tema.OURO, Rect2(92, 8, 200, 28), 0, true)
 	PecasGinasio.texto(p, "%s gigante" % Dados.especies[f.chefe].nome if aberta else "O chefe ainda está no casulo", 16, Color.WHITE, Rect2(92, 35, 330 if not aberta else 200, 24))
 	var t := func() -> String:
 		if bool(f.get("treino", false)):
 			return "Fica até você vencer"
+		if bool(f.get("mitica", false)):
+			return "Fica até a semana virar"
 		return "Vai embora em %s" % PecasGinasio.relogio(maxi(0, int(f.expira) - Raids.agora())) if aberta else "Abre em %s" % PecasGinasio.relogio(maxi(0, int(f.abre) - Raids.agora()))
 	_relogios.append([PecasGinasio.texto(p, t.call(), 15, Color("#ffc08a") if aberta else Color("#ffb0d4"), Rect2(92, 58, 220, 22)), t])
 	if aberta:

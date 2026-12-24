@@ -32,6 +32,10 @@ func _treino() -> bool:
 	return bool(fenda.get("treino", false))
 
 
+func _mitica() -> bool:
+	return bool(fenda.get("mitica", false))
+
+
 func _maximo() -> int:
 	return int(Raids.dados().time_jogador)
 
@@ -63,7 +67,7 @@ func _montar() -> void:
 	esq.custom_minimum_size = Vector2(380, 660)
 	esq.add_theme_constant_override("separation", 8)
 	add_child(esq)
-	esq.add_child(Tema.label("Fenda de treino" if _treino() else "Fenda de raid", 30, Tema.OURO, true))
+	esq.add_child(Tema.label("Fenda de treino" if _treino() else "Fenda Mítica" if _mitica() else "Fenda de raid", 30, TelaTorre.COR_MITICA if _mitica() else Tema.OURO, true))
 	esq.add_child(Tema.label("★".repeat(est) + "☆".repeat(5 - est), 30, Tema.OURO))
 	var arte := ArteCriatura.new()
 	var m := Mistico.criar(String(fenda.chefe), 30, RandomNumberGenerator.new())
@@ -85,6 +89,13 @@ func _montar() -> void:
 		tt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		tt.custom_minimum_size = Vector2(380, 0)
 		esq.add_child(tt)
+	elif _mitica():
+		var mult := Raids.mult_mitica(jogador)
+		var tm := Tema.label("Só abre uma por semana e fica até você vencer ou a semana virar. Cada tentativa gasta 1 pergaminho.%s" % (
+			" Ele já escapou de você: a chance de captura está %s× maior." % String.num(mult, 1).replace(".", ",") if mult > 1.0 else " Se escapar da captura, a chance cresce na próxima."), 15, TelaTorre.COR_MITICA, true)
+		tm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		tm.custom_minimum_size = Vector2(380, 0)
+		esq.add_child(tm)
 	else:
 		esq.add_child(Tema.label("A fenda fecha em %s." % Aprendizes.texto_tempo(maxi(0, falta)), 14, Tema.TEXTO_SUAVE))
 	var pg := Raids.pergaminhos(jogador)

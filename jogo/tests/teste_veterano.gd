@@ -70,7 +70,7 @@ func _initialize() -> void:
 				_checar(false, "%s perde força do %d para o %d" % [id, nv, nv + 1])
 			if absf(Mistico.nivel_do_fator(id, Mistico.fator(id, nv)) - nv) > 0.01:
 				_checar(false, "%s: conta de volta do nível %d" % [id, nv])
-	_checar(maior >= 4480 and maior <= 4502, "a mais forte continua chegando a 4.500 (chegou a %d)" % maior)
+	_checar(maior >= 4780 and maior <= 4820, "a mais forte (mítica) chega a 4.800 (chegou a %d)" % maior)
 	var l := Mistico.criar(lend, 50, rng, perfeito)
 	_checar(Progressao.ganhar_marca(l), "lendária no 50 ainda ganha Marca")
 	l.marcas_batalha = 200

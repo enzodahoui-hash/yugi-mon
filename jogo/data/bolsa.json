@@ -2,5 +2,5 @@
  "_comentario": "Bolsa de Criaturas (pedido do dono, 24/12). base: lugares no começo; o Mural da Oficina soma 'bolsa' (ferramentas/gerar_oficina.py). lumes: cada compra dá 'lugares' e custa 'preco' + 'sobe' por compra já feita, até 'max' compras (o dia de ginásio rende até 60 Lumes). descarte: fragmentos da linha por raridade, Pó Arcano por nível e 1 Doce Universal a cada 'por_doce' descartadas (o resto fica guardado para a próxima vez).",
  "base": 200,
  "lumes": {"lugares": 20, "preco": 60, "sobe": 10, "max": 15},
- "descarte": {"fragmentos": {"comum": 2, "incomum": 2, "rara": 3, "epica": 5, "lendaria": 10, "suprema": 20}, "po_por_nivel": 5, "por_doce": 10}
+ "descarte": {"fragmentos": {"comum": 2, "incomum": 2, "rara": 3, "epica": 5, "lendaria": 10, "mitica": 20, "suprema": 20}, "po_por_nivel": 5, "por_doce": 10}
 }

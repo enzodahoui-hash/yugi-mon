@@ -73,7 +73,7 @@ static func problemas(time: Array, id: String, sempre := false) -> Array[String]
 		var rar := String(Dados.especies[m.especie_id].raridade)
 		if rar in veta:
 			r.append("%s não entra nesta liga." % m.nome_exibido())
-		elif rar in ["lendaria", "suprema"]:
+		elif rar in Dados.LENDARIAS:
 			lend += 1
 		vistas[m.especie_id] = int(vistas.get(m.especie_id, 0)) + 1
 	for e in vistas:

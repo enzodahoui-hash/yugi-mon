@@ -127,9 +127,10 @@ func _metal() -> void:
 func _lendarias() -> void:
 	for par in [["forjarca", "martelo_primordial"], ["espelhion", "reflexo_absoluto"], ["grilhorn", "prisao_ferro"], ["teiarca", "teia_peconhenta"]]:
 		var e: Dictionary = Dados.especies.get(par[0], {})
-		_checar(String(e.get("raridade", "")) == "lendaria", "%s lendária" % par[0])
+		var mitica: bool = par[0] == "forjarca"  # subiu a mítica em 24/12
+		_checar(String(e.get("raridade", "")) == ("mitica" if mitica else "lendaria"), "raridade de %s" % par[0])
 		_checar(par[1] in e.get("golpes", []) and Dados.golpes.has(par[1]), "%s com %s" % par)
-		_checar(int(e.get("nivel_minimo_jogador", 0)) == 30, "%s do 30 em diante" % par[0])
+		_checar(int(e.get("nivel_minimo_jogador", 0)) == (40 if mitica else 30), "nível mínimo de %s" % par[0])
 	_checar(String(Dados.especies.teiarca.classe) == "inseto", "Teiarca é inseto")
 	var tp: Dictionary = Dados.golpes.teia_peconhenta
 	_checar(tp.get("area", false) and tp.estados.size() == 3, "Teia Peçonhenta: área, presa, lenta e veneno")

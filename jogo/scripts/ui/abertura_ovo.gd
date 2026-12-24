@@ -19,8 +19,8 @@ var _cor_sai := Color.WHITE
 var _tremor := 0.0
 var _ovo: DesenhoOvo
 var _raro := 0
-const CORES := {"comum": "#cfd6e4", "incomum": "#6fdc8c", "rara": "#5a9dff", "epica": "#c07cff", "lendaria": "#ffc83d", "suprema": "#ff7ad9"}
-const NOMES := {"comum": "Comum", "incomum": "Incomum", "rara": "Rara", "epica": "Épica", "lendaria": "LENDÁRIA", "suprema": "SUPREMA"}
+const CORES := {"comum": "#cfd6e4", "incomum": "#6fdc8c", "rara": "#5a9dff", "epica": "#c07cff", "lendaria": "#ffc83d", "mitica": "#ff5d7a", "suprema": "#ff7ad9"}
+const NOMES := {"comum": "Comum", "incomum": "Incomum", "rara": "Rara", "epica": "Épica", "lendaria": "LENDÁRIA", "mitica": "MÍTICA", "suprema": "SUPREMA"}
 
 
 func _ready() -> void:
@@ -32,7 +32,7 @@ func _ready() -> void:
 	var m: Mistico = resultado.mistico
 	_cor = Color(String(Ovos.info(String(resultado.raridade)).cor))
 	_cor_sai = Color(String(CORES.get(m.raridade, "#ffffff")))
-	_raro = maxi(0, ["comum", "incomum", "rara", "epica", "lendaria", "suprema"].find(m.raridade))
+	_raro = maxi(0, ["comum", "incomum", "rara", "epica", "lendaria", "mitica", "suprema"].find(m.raridade))
 	_abre = {"comum": 1.6, "incomum": 1.9, "rara": 2.4, "epica": 3.0, "cintilante": 3.2, "lendaria": 3.8}.get(String(resultado.raridade), 2.4)
 	if not Config.animacoes_completas():
 		_abre *= 0.45

@@ -270,7 +270,7 @@ def especies_do(tema, finais=False):
     vem = {v["evolucao"]["para"] for v in e.values() if v.get("evolucao")}
     if finais:
         return sorted(k for k, v in e.items() if v["elementos"][0] == tema and "evolucao" not in v and k in vem
-                      and v.get("raridade") not in ("lendaria", "suprema"))
+                      and v.get("raridade") not in ("lendaria", "mitica", "suprema"))
     return sorted(k for k, v in e.items() if v["elementos"][0] == tema and k not in vem
                   and v.get("raridade") in ("comum", "incomum"))
 

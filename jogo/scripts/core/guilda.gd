@@ -154,7 +154,7 @@ static func _sortear_contratos(j: Jogador, t: int) -> Array:
 		if opcoes.is_empty():
 			for z in zonas_de_caca(mid):
 				for id in z.especies:
-					if not String(Dados.especies[id].raridade) in ["lendaria", "suprema"]:
+					if not String(Dados.especies[id].raridade) in Dados.LENDARIAS:
 						opcoes.append([id, String(z.nome)])
 		var o: Array = opcoes[rng.randi_range(0, opcoes.size() - 1)]
 		usadas[o[0]] = true

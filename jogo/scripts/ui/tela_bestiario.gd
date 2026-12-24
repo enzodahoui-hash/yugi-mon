@@ -20,11 +20,11 @@ var _botoes_filtro := {}
 const FILTROS := [
 	["todos", "Todos"], ["falta", "Faltam"], ["fogo", "Fogo"], ["agua", "Água"], ["floresta", "Floresta"], ["pedra", "Pedra"],
 	["vento", "Vento"], ["neve", "Neve"], ["pantano", "Pântano"], ["dragao", "Dragões"],
-	["lutador", "Lutadores"], ["inseto", "Insetos"], ["lendaria", "Lendárias"], ["festa", "Festas"],
+	["lutador", "Lutadores"], ["inseto", "Insetos"], ["lendaria", "Lendárias"], ["mitica", "Míticas"], ["festa", "Festas"],
 ]
 const NOME_CLASSE := {"dragao": "Dragão", "lutador": "Lutador", "inseto": "Inseto"}
 const NOME_RARIDADE := {"comum": "Comum", "incomum": "Incomum", "rara": "Rara", "epica": "Épica",
-	"lendaria": "Lendária", "suprema": "Suprema"}
+	"lendaria": "Lendária", "mitica": "Mítica", "suprema": "Suprema"}
 
 
 func _ready() -> void:
@@ -114,8 +114,8 @@ static func passa_filtro(id: String, f: String) -> bool:
 			return String(e.get("classe", "")) == f
 		"festa":
 			return Festas.eh_da_festa(id)
-		"lendaria":
-			return e.raridade in ["lendaria", "suprema"]
+		"lendaria", "mitica":
+			return e.raridade == f
 		_:
 			return f in e.elementos
 
@@ -269,7 +269,7 @@ func mostrar(id: String) -> void:
 	_detalhe.add_child(arte)
 	arte.sombra = ArteCriatura.sombra_de(_quem(), id)
 	if est == "nunca":
-		var l0 := Tema.label("Você ainda não viu esta criatura. Ela só aparece na Festa do Inverno Estrelado, de 15/12 a 6/01." if Dados.especies[id].has("festa") else "Você ainda não viu esta criatura. Explore os reinos para descobrir quem se esconde nesta sombra.", 15, Tema.TEXTO_SUAVE)
+		var l0 := Tema.label("Você ainda não viu esta criatura. Ela só aparece na Festa do Inverno Estrelado, de 15/12 a 6/01." if Dados.especies[id].has("festa") else Raids.onde_mitica(id) if e.raridade == "mitica" else "Você ainda não viu esta criatura. Explore os reinos para descobrir quem se esconde nesta sombra.", 15, Tema.TEXTO_SUAVE)
 		l0.autowrap_mode = TextServer.AUTOWRAP_WORD
 		l0.custom_minimum_size = Vector2(390, 0)
 		_detalhe.add_child(l0)
@@ -295,7 +295,7 @@ func mostrar(id: String) -> void:
 		var onde: Array = []
 		for z in zs.slice(0, 3):
 			onde.append("%s, %s" % [z.reino, z.zona])
-		var lv := Tema.label("Vista em: %s" % (", ".join(onde) if not onde.is_empty() else "um lugar que você não lembra"), 15, Tema.TEXTO)
+		var lv := Tema.label("Vista em: %s" % (", ".join(onde) if not onde.is_empty() else ("uma Fenda Mítica" if e.raridade == "mitica" else "um lugar que você não lembra")), 15, Tema.TEXTO)
 		lv.autowrap_mode = TextServer.AUTOWRAP_WORD
 		lv.custom_minimum_size = Vector2(390, 0)
 		_detalhe.add_child(lv)
@@ -347,7 +347,9 @@ func mostrar(id: String) -> void:
 			ac.sombra = ArteCriatura.Sombra.DOURADA
 			hc.add_child(Tema.label("Cintilante: ???", 14, Tema.OURO))
 	var extra: Array = []
-	if e.has("nivel_minimo_jogador"):
+	if String(e.raridade) == "mitica" and not e.get("unico_por_save", false):
+		extra.append("Fenda Mítica: uma por semana, do nível %d em diante" % int(e.nivel_minimo_jogador))
+	elif e.has("nivel_minimo_jogador"):
 		extra.append("Na natureza só a partir do nível %d do mago" % int(e.nivel_minimo_jogador))
 	if e.get("unico_por_save", false):
 		extra.append("Única: só ao vencer Ozne")

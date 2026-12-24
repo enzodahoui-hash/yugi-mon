@@ -14,6 +14,7 @@ var mistico: Mistico
 var chances := 5
 var chances_total := 5
 var selo_mult := 1.0
+var mult_fuga := 1.0  # mítica: cada semana que ela escapou aumenta a chance (Raids.mult_mitica)
 var arremessos := 0
 var acertos := 0
 var xp_ganho := 0
@@ -112,7 +113,7 @@ static func chance_especie(m: Mistico, de_raid := false) -> float:
 ## Fase L6: forma evoluída é mais difícil de capturar (captura.json → mult_estagio).
 static func mult_estagio(especie_id: String) -> float:
 	var e: Dictionary = Dados.especies.get(especie_id, {})
-	if String(e.get("raridade", "")) in ["lendaria", "suprema"]:
+	if String(e.get("raridade", "")) in Dados.LENDARIAS:
 		return 1.0
 	var me: Array = dados().get("mult_estagio", [])
 	var est := Dados.estagio(especie_id)
@@ -151,12 +152,12 @@ static func bonus_do_mago(j: Jogador) -> float:
 static func contar(j: Jogador, m: Mistico, de_primeira: bool, selo: String) -> void:
 	if de_primeira:
 		j.diario["capturas_de_primeira"] = int(j.diario.get("capturas_de_primeira", 0)) + 1
-	if selo == "cobre" and m.raridade in ["epica", "lendaria"]:
+	if selo == "cobre" and (m.raridade == "epica" or lendaria(m)):
 		j.diario["raras_no_cobre"] = int(j.diario.get("raras_no_cobre", 0)) + 1
 
 
 static func lendaria(m: Mistico) -> bool:
-	return m.raridade in ["lendaria", "suprema"]
+	return m.raridade in Dados.LENDARIAS
 
 
 ## Quanto a chance já subiu com as falhas (0.25 = +25%).
@@ -188,7 +189,7 @@ func base() -> float:
 
 ## Chance final de um arremesso certeiro.
 func chance(acerto: String, curva: bool, fruta := "") -> float:
-	var c := base() * selo_mult * float(dados().acertos[acerto].mult) * mult_fruta(fruta) * (1.0 + bonus_captura) * (1.0 + bonus_erros())
+	var c := base() * selo_mult * mult_fuga * float(dados().acertos[acerto].mult) * mult_fruta(fruta) * (1.0 + bonus_captura) * (1.0 + bonus_erros())
 	if curva:
 		c *= float(dados().curva.mult)
 	return minf(float(dados().chance_max), c)

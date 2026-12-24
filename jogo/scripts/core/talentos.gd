@@ -132,7 +132,7 @@ static var parte_captura := 1.0
 static func essencia_captura(j: Jogador, m: Mistico, primeira: bool) -> int:
 	var e: Dictionary = cfg().essencia
 	var rar := String(Dados.especies.get(m.especie_id, {}).get("raridade", "comum"))
-	var v := float(e.captura.get(rar, e.captura.get("lendaria", 60) if rar == "suprema" else 3))
+	var v := float(e.captura.get(rar, e.captura.get("lendaria", 60) if rar in Dados.LENDARIAS else 3))
 	if primeira:
 		v *= float(e.primeira_mult)
 	if m.cintilante:

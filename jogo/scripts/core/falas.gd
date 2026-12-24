@@ -107,7 +107,7 @@ static func fatos(j: Jogador, mapa: Mapa) -> Dictionary:
 		falta = mini(falta, Ovos.passos(j, o))
 	var lendarias := 0
 	for id in j.diario.get("especies_capturadas", {}):
-		if String(Dados.especies.get(id, {}).get("raridade", "")) in ["lendaria", "suprema"]:
+		if String(Dados.especies.get(id, {}).get("raridade", "")) in Dados.LENDARIAS:
 			lendarias += 1
 	var f := {
 		"festa": Festas.ativa() != "", "noite": hora() >= 19 or hora() < 5, "manha": hora() >= 5 and hora() < 10,

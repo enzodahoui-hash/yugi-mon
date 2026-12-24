@@ -17,7 +17,7 @@
  },
  "pet": {
   "base": 0.05,
-  "raridade": {"comum": 1.0, "incomum": 1.25, "rara": 1.5, "epica": 2.0, "lendaria": 2.6, "suprema": 3.0},
+  "raridade": {"comum": 1.0, "incomum": 1.25, "rara": 1.5, "epica": 2.0, "lendaria": 2.6, "mitica": 3.0, "suprema": 3.0},
   "por_nivel_aconchego": 0.15,
   "por_afeto": 0.1,
   "afeto_max": 10,

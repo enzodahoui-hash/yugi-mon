@@ -612,12 +612,12 @@ func _mapa_fendas(portal: bool) -> void:
 
 func _mural() -> void:
 	var j: Jogador = m.jogador
-	var linhas: Array = ["Uma silhueta acende para cada lendária que você venceu ou capturou."]
+	var linhas: Array = ["Uma silhueta acende para cada lendária ou mítica que você venceu ou capturou."]
 	var acesas := 0
 	var total := 0
 	for id in Dados.especies:
 		var e: Dictionary = Dados.especies[id]
-		if String(e.get("raridade", "")) != "lendaria":
+		if not String(e.get("raridade", "")) in Dados.LENDARIAS:
 			continue
 		total += 1
 		var acesa: bool = j.diario.especies_capturadas.has(id) or id in (j.raid.get("lendarias_vencidas", []) as Array)
@@ -659,7 +659,7 @@ func _museu(parte: String) -> void:
 			linhas.append("Pedestais das lendárias")
 			var vazios := 0
 			for id in Dados.especies:
-				if String(Dados.especies[id].get("raridade", "")) == "lendaria":
+				if String(Dados.especies[id].get("raridade", "")) in Dados.LENDARIAS:
 					if j.diario.especies_capturadas.has(id):
 						linhas.append("✦ %s" % Dados.especies[id].nome)
 					else:

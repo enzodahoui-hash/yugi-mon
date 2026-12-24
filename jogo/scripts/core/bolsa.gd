@@ -76,7 +76,7 @@ static func motivo_ficar(j: Jogador, m: Mistico, em_uso := "") -> String:
 		return "É favorita"
 	if m.cintilante:
 		return "É cintilante"
-	if m.raridade in ["lendaria", "suprema"]:
+	if m.raridade in Dados.LENDARIAS:
 		return "É lendária"
 	if (em_uso if em_uso != "" else _em_uso(j)).contains(m.uid):
 		return "Está em uso"
@@ -163,4 +163,4 @@ static func abrir_vaga(j: Jogador) -> Mistico:
 
 ## A captura comum na grama está travada por falta de lugar?
 static func trava_captura(j: Jogador, m: Mistico) -> bool:
-	return cheia(j) and not m.cintilante and not m.raridade in ["lendaria", "suprema"]
+	return cheia(j) and not m.cintilante and not m.raridade in Dados.LENDARIAS

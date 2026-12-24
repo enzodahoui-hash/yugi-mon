@@ -1878,7 +1878,7 @@
       "elementos": [
         "neutro"
       ],
-      "raridade": "lendaria",
+      "raridade": "mitica",
       "hp": 153,
       "atk": 149,
       "def": 129,
@@ -1891,9 +1891,11 @@
       "altura_m": 3.0,
       "classe": "dragao",
       "sexo": "unico",
-      "descricao": "Lendária suprema: o primeiro dragão, de quando os sete reinos eram um só. Usa golpes dos 7 elementos.",
+      "descricao": "Mítica: o primeiro dragão, de quando os sete reinos eram um só. Usa golpes dos 7 elementos.",
       "nivel_minimo_jogador": 50,
-      "anim": "voa"
+      "anim": "voa",
+      "na_natureza": false,
+      "filhote": false
     },
     "invictor": {
       "nome": "Invictor",
@@ -1901,7 +1903,7 @@
         "pedra",
         "fogo"
       ],
-      "raridade": "lendaria",
+      "raridade": "mitica",
       "hp": 178,
       "atk": 160,
       "def": 101,
@@ -1914,9 +1916,11 @@
       "altura_m": 2.64,
       "classe": "lutador",
       "sexo": "unico",
-      "descricao": "Lendária lutadora: o campeão invicto das arenas antigas; ninguém o derrubou em mil anos.",
-      "nivel_minimo_jogador": 30,
-      "anim": "inquieto"
+      "descricao": "Mítica: o campeão invicto das arenas antigas; ninguém o derrubou em mil anos.",
+      "nivel_minimo_jogador": 40,
+      "anim": "inquieto",
+      "na_natureza": false,
+      "filhote": false
     },
     "axolunia": {
       "nome": "Axolúnia",
@@ -3284,7 +3288,7 @@
         "neutro",
         "pedra"
       ],
-      "raridade": "lendaria",
+      "raridade": "mitica",
       "hp": 163,
       "atk": 119,
       "def": 129,
@@ -3296,9 +3300,11 @@
       "peso_kg": 207.4,
       "altura_m": 2.28,
       "sexo": "unico",
-      "descricao": "Lendária: o selo vivo que um dia prendeu os sete reinos num só; carrega um orbe de cada reino.",
-      "nivel_minimo_jogador": 30,
-      "anim": "voa"
+      "descricao": "Mítica: o selo vivo que um dia prendeu os sete reinos num só; carrega um orbe de cada reino.",
+      "nivel_minimo_jogador": 40,
+      "anim": "voa",
+      "na_natureza": false,
+      "filhote": false
     },
     "grimorix": {
       "nome": "Grimórix",
@@ -3306,7 +3312,7 @@
         "neutro",
         "vento"
       ],
-      "raridade": "suprema",
+      "raridade": "mitica",
       "hp": 162,
       "atk": 146,
       "def": 127,
@@ -3318,7 +3324,7 @@
       "peso_kg": 225.9,
       "altura_m": 2.38,
       "sexo": "unico",
-      "descricao": "A primeira criatura que Ozne criou, feita de magia de livro: cada página do grimório dele virou parte do corpo.",
+      "descricao": "Mítica: a primeira criatura que Ozne criou, feita de magia de livro: cada página do grimório dele virou parte do corpo.",
       "unico_por_save": true,
       "na_natureza": false,
       "troca": false,
@@ -3847,7 +3853,7 @@
         "metal",
         "fogo"
       ],
-      "raridade": "lendaria",
+      "raridade": "mitica",
       "hp": 144,
       "atk": 156,
       "def": 146,
@@ -3860,10 +3866,12 @@
       "altura_m": 2.75,
       "classe": "automato",
       "sexo": "unico",
-      "descricao": "Lendária: a primeira forja do mundo ganhou vida; todo autômato que existe tem uma faísca dela no núcleo.",
+      "descricao": "Mítica: a primeira forja do mundo ganhou vida; todo autômato que existe tem uma faísca dela no núcleo.",
       "inspiracao": "imaginária",
-      "nivel_minimo_jogador": 30,
-      "anim": "pesado"
+      "nivel_minimo_jogador": 40,
+      "anim": "pesado",
+      "na_natureza": false,
+      "filhote": false
     },
     "espelhion": {
       "nome": "Espelhion",

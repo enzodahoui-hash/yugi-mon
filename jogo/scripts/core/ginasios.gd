@@ -163,7 +163,7 @@ static func especie_para(el: String, nivel: int, r: RandomNumberGenerator) -> St
 	var ops: Array = []
 	for sp in Dados.especies:
 		var e: Dictionary = Dados.especies[sp]
-		if Dados.estagio(sp) == 0 and e.has("evolucao") and e.elementos[0] == el and not String(e.raridade) in ["lendaria", "suprema"]:
+		if Dados.estagio(sp) == 0 and e.has("evolucao") and e.elementos[0] == el and not String(e.raridade) in Dados.LENDARIAS:
 			ops.append(sp)
 	if ops.is_empty():
 		return String(Dados.reinos.reinos.fogo.inicial)

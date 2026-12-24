@@ -1265,7 +1265,7 @@ func _animar_dano(ev: Dictionary) -> void:
 		# J2: antecipação (encolhe para trás; gesto da classe) e disparo
 		await get_tree().create_timer(AnimAcao.antecipar(a_atac, atac, corpo)).timeout
 		AnimAcao.disparar(a_atac, corpo)
-		if completo and String(atac.raridade) in ["lendaria", "suprema"] and not g.get("lendario", false):
+		if completo and String(atac.raridade) in Dados.LENDARIAS and not g.get("lendario", false):
 			_veu_lendario()  # lendária escurece um pouco o cenário ao atacar
 		if corpo:
 			# corre até o alvo (para no meio do caminho do alvo), golpeia e depois volta

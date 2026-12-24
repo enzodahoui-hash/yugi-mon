@@ -219,7 +219,7 @@ def grito(id_, esp, estagio, raiz):
     re_ = random.Random(zlib.crc32(id_.encode()))
     elem = (esp.get("elementos") or ["neutro"])[0]
     classe = esp.get("classe", "")
-    lend = esp.get("raridade") in ("lendaria", "suprema")
+    lend = esp.get("raridade") in ("lendaria", "mitica", "suprema")
 
     base = rf.uniform(380, 720) / (1.0 + 0.42 * (estagio - 1))
     if lend:

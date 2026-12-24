@@ -237,7 +237,7 @@ static func dar_xp_mistico(j: Jogador, m: Mistico, xp: int, lutou := true) -> in
 static func captura_direta(j: Jogador, m: Mistico) -> bool:
 	if not efeito_ativo(j, "vela_laco"):
 		return false
-	return not m.raridade in ["lendaria", "suprema"] and not m.cintilante
+	return not m.raridade in Dados.LENDARIAS and not m.cintilante
 
 
 # ================================================================ XP de coleção (K6)

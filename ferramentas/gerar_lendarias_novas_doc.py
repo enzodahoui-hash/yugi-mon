@@ -74,33 +74,92 @@ NOVAS = [
 ]
 
 
+# Míticas novas: uma para cada tipo que ficou sem depois de 24/12 (Forjarca, Invictor, Infinarco, Heptárion e Grimórix subiram).
+MARCA = (" The mark of the mythic creatures: one single thin ring of solid gold, with a clean outline, floating behind the head "
+         "and partly covered by it. This is a MYTHIC creature, above the legendary ones: the silhouette must be simple to read "
+         "from far away, grand and unique.")
+MITICAS = [
+    ("nautiluar", "Nautiluar", ["agua", "neutro"], "O náutilo que carrega a lua na concha e puxa as marés do mundo.",
+     "Creature design: Nautiluar, a MYTHIC WATER creature, inspired by the nautilus. A colossal nautilus floating upright, seen from "
+     "the side. Its huge round spiral shell looks like a full moon: pearl-white with soft grey-blue craters, and a deep-blue "
+     "spiral band where the shell opens. From the opening comes a noble head with one large calm silver eye on the visible side, a "
+     "hood of dark navy skin and a beard of ten long curling tentacles, deep blue at the base and turquoise at the tips. A wide ring "
+     "of clear stylised sea water, one solid clean shape, circles the shell and touches it, like the tide around the moon. Small "
+     "coral branches grow on the lower edge of the shell. Mood: silent, ancient, in command of every sea."),
+    ("antauma", "Antaúma", ["floresta"], "A anta que carrega a samaúma, a maior árvore da mata. Onde ela pisa, nasce floresta.",
+     "Creature design: Antaúma, a MYTHIC FOREST creature, inspired by the Brazilian tapir and the giant kapok tree. A colossal tapir "
+     "standing on four legs like a hill, short flexible trunk raised. Its body is dark brown bark with deep green moss on the back, "
+     "and the four legs spread at the bottom into wide flat buttress roots, like the base of a kapok tree. On its back grows one "
+     "single enormous round tree crown, dense, in three clean tones of green, with a few golden blossoms. Glowing gold-green lines "
+     "run up the bark like sap. Gentle, wise golden eyes, rounded ears edged with leaves, two hanging vines at each side of the "
+     "neck. Mood: motherly, unshakable, the forest itself walking."),
+    ("pavonevasca", "Pavonevasca", ["neve"], "O pavão branco que abre a cauda e o inverno começa.",
+     "Creature design: Pavonevasca, a MYTHIC SNOW creature, inspired by the white peacock. A tall, slender peacock facing the viewer "
+     "in 3/4 view with the tail fully open behind the body. The open tail forms one perfect giant six-pointed snowflake: every long "
+     "feather is a branch of clear ice, pale blue with white edges, and each tip has a round eye-shaped gem in deep sapphire. "
+     "Snow-white body with soft lilac shadows, a long elegant neck with a collar of frost crystals, a crest of five thin ice "
+     "needles, cold violet eyes with a calm proud look, silver legs and talons. Mood: beautiful, cold, absolute silence before the "
+     "blizzard."),
+    ("lacrauna", "Lacraúna", ["pantano"], "A lacraia que mora debaixo de todos os pântanos. As luzes na névoa são as costas dela.",
+     "Creature design: Lacraúna, a MYTHIC SWAMP creature, inspired by the giant centipede. An immense armored centipede rising from "
+     "one wide coil, the front third of the body lifted high like a cobra. Glossy plates of black and deep purple with moss-green "
+     "edges, many short strong legs in dark amber, all clearly separated. Along its back grows one row of large glowing mushrooms in "
+     "teal and pale green, like lanterns, bigger near the head. The head has a broad smooth mask-like plate shaped like a crown, two "
+     "long curved antennae, two calm glowing green eyes and a pair of rounded mandibles. Two thick curls of stylised violet mist, "
+     "solid clean shapes, touch the coil. No gore, no drool. Mood: a queen of the deep mud, slow and sure."),
+    ("trombonimbo", "Trombonimbo", ["eletrico", "vento"], "O elefante feito de tempestade: a tromba é um tornado e as orelhas são nuvens de raio.",
+     "Creature design: Trombonimbo, a MYTHIC ELECTRIC and WIND creature, inspired by the elephant and the storm cloud. A gigantic "
+     "elephant walking forward in 3/4 view, body in dark slate blue with the back rising into dense rounded storm clouds, drawn as "
+     "clean solid shapes attached to the body. The two huge open ears are thunderclouds with golden lightning veins inside. The long "
+     "raised trunk turns into a small spiral tornado at the end, pale grey-blue, with clear bands. Two long tusks shaped like "
+     "polished golden lightning bolts. The four heavy legs end in bright yellow glowing toes that leave short solid sparks. White "
+     "glowing eyes under a strong brow. Mood: the storm arriving, powerful, noble, never angry."),
+]
+MITICAS = [(i, n, els, ideia, pedido + MARCA) for i, n, els, ideia, pedido in MITICAS]
+
+
 def contagem():
+    """{raridade: (total, por tipo hoje, por tipo com as novas)}; quem tem dois tipos conta nos dois."""
     esp = json.load(open(os.path.join(RAIZ, "jogo", "data", "especies.json"), encoding="utf-8"))["especies"]
-    lend = {k: v for k, v in esp.items() if v["raridade"] in ("lendaria", "suprema")}
-    hoje = collections.Counter(el for v in lend.values() for el in v["elementos"])
-    novas = collections.Counter(el for f in NOVAS for el in f[2])
-    return len(lend), hoje, novas
+    r = {}
+    for rar, lista in (("lendaria", NOVAS), ("mitica", MITICAS)):
+        lend = [v for v in esp.values() if v["raridade"] == rar]
+        r[rar] = (len(lend), collections.Counter(el for v in lend for el in v["elementos"]),
+                  collections.Counter(el for f in lista for el in f[2]))
+    return r
+
+
+def _mais(n, novas):
+    return f"{n} +{novas}" if novas else str(n)
+
+
+def _ordem(c):
+    return sorted(CORES, key=lambda k: c["lendaria"][1][k] + c["mitica"][1][k])
 
 
 def pagina():
     e = html.escape
-    total, hoje, novas = contagem()
+    c = contagem()
+    (nl, hl, vl), (nm, hm, vm) = c["lendaria"], c["mitica"]
     css = re.search(r"<style>(.*?)</style>", base.pagina(), re.S).group(1)
     js = re.search(r"<script>.*?</script>", base.pagina(), re.S).group(0)
     linhas = "".join(
-        f'<tr><th scope="row">{NOMES[k]}</th><td>{hoje[k]}</td><td>{"+%d" % novas[k] if novas[k] else ""}</td><td><b>{hoje[k] + novas[k]}</b></td></tr>'
-        for k in sorted(CORES, key=lambda k: hoje[k]))
-    cartoes = ""
-    for i, n, els, ideia, pedido in NOVAS:
-        fundo = f"linear-gradient(135deg,{CORES[els[0]]} 50%,{CORES[els[1]]} 50%)"
-        cartoes += f'''<article id="{i}"><div class="tipo" style="background:{fundo}"><h2>{e(n)}</h2><p>{" e ".join(NOMES[x] for x in els)}</p></div>
+        f'<tr><th scope="row">{NOMES[k]}</th><td>{_mais(hl[k], vl[k])}</td><td>{_mais(hm[k], vm[k])}</td><td><b>{hl[k] + vl[k] + hm[k] + vm[k]}</b></td></tr>'
+        for k in _ordem(c))
+
+    def cartao(i, n, els, ideia, pedido):
+        fundo = f"linear-gradient(135deg,{CORES[els[0]]} 50%,{CORES[els[-1]]} 50%)"
+        return f'''<article id="{i}"><div class="tipo" style="background:{fundo}"><h3>{e(n)}</h3><p>{" e ".join(NOMES[x] for x in els)}</p></div>
 <div class="txt"><p>{e(ideia)}</p><div class="rot"><span>Prompt</span><button data-alvo="p-{i}">Copiar prompt</button></div><pre id="p-{i}">{e(pedido + chr(10) * 2 + ESTILO)}</pre></div></article>'''
+
+    def atalhos(lista):
+        return "".join(f'<a href="#{f[0]}">{e(f[1])}</a>' for f in lista)
     refs = "".join(f'<figure><img src="{base.imagem(x, 384)}" alt="{n}"><figcaption>{n}</figcaption><code>{x}.png</code></figure>'
                    for x, n in (("jaguaraz", "Jaguaraz"), ("abissalena", "Abissalena")))
     return f'''<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lendárias novas: contagem e prompts</title>
-<meta name="claude:search" content="Contagem das lendárias por tipo e sete prompts prontos para copiar no Google Flow ou no ChatGPT, com criaturas lendárias originais para os tipos que têm poucas: Elétrico, Água, Neve, Floresta e Metal.">
+<title>Lendárias e míticas novas: prompts</title>
+<meta name="claude:search" content="Doze prompts prontos para copiar no Google Flow: sete criaturas lendárias e cinco míticas originais do Místicos, com a contagem por tipo.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>{css}
 .ini{{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px;margin-bottom:34px;align-items:start}}
@@ -108,25 +167,32 @@ table{{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}}ca
 th,td{{padding:7px 8px;border-bottom:1px solid var(--lin);text-align:right}}th:first-child{{text-align:left}}
 .refs{{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#2a1f52;color:#fff;border-radius:14px;padding:14px}}
 .tipo{{border-radius:14px;padding:26px 20px;color:#fff;text-shadow:0 1px 4px #000c}}.tipo p{{margin:6px 0 0;font-weight:700}}
+.tipo h3{{font-family:"Baloo 2",system-ui,sans-serif;font-size:32px;line-height:1.05;margin:0}}
+section{{margin-top:38px}}section>p{{max-width:68ch;margin:8px 0 14px}}
+.atalhos{{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}}.atalhos a{{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--lin);border-radius:10px;color:inherit;font-weight:700;text-decoration:none}}.atalhos a:hover{{background:var(--pre)}}
 @media(max-width:860px){{.ini{{grid-template-columns:minmax(0,1fr)}}}}
 </style></head><body>
-<header class="topo"><div><h1>Mais lendárias, nos tipos que faltam</h1><p>O jogo tem {total} hoje. Elétrico tem só uma, e as duas de Água também são de Neve. Estas sete completam os tipos fracos e nenhuma repete uma dupla de tipos que já existe.</p></div></header>
-<main><div class="ini"><table><caption>Lendárias por tipo (cada uma conta nos dois tipos dela)</caption><thead><tr><th scope="col">Tipo</th><th scope="col">Hoje</th><th scope="col">Novas</th><th scope="col">Total</th></tr></thead><tbody>{linhas}</tbody></table>
-<div><ol><li>Anexe estas duas imagens, só como referência de traço. Elas estão no seu PC, em <code>jogo\\arte\\criaturas</code>.</li><li>Copie o prompt e gere em formato quadrado, com fundo branco. Gere três ou quatro e fique com a melhor.</li><li>Mande a escolhida na conversa. Eu recorto, mostro como fica e ela só entra no jogo depois do seu ok.</li></ol><div class="refs">{refs}</div></div></div>
-{cartoes}</main>
+<header class="topo"><div><h1>Lendárias e míticas novas</h1><p>O jogo tem {nl} lendárias e {nm} míticas. Aqui estão os prompts de {len(NOVAS)} lendárias, para os tipos que têm poucas, e de {len(MITICAS)} míticas, uma para cada tipo que ainda não tem nenhuma.</p></div></header>
+<main><div class="ini"><table><caption>Por tipo: as de hoje e, com +, as novas daqui. Quem tem dois tipos conta nos dois.</caption><thead><tr><th scope="col">Tipo</th><th scope="col">Lendárias</th><th scope="col">Míticas</th><th scope="col">Total</th></tr></thead><tbody>{linhas}</tbody></table>
+<div><ol><li>Anexe estas duas imagens, só como referência de traço. Elas estão no seu PC, em <code>jogo\\arte\\criaturas</code>.</li><li>Copie o prompt e gere no Flow em formato quadrado (1:1), com fundo branco. Gere três ou quatro e fique com a melhor.</li><li>Mande a escolhida na conversa. Eu recorto, mostro como fica e ela só entra no jogo depois do seu ok.</li></ol><div class="refs">{refs}</div></div></div>
+<section><h2>Lendárias</h2><p>Chegam a 4.450 de PM. Aparecem na grama, do nível 30 em diante, e nas raids de 4 e 5 estrelas.</p><nav class="atalhos" aria-label="Lendárias">{atalhos(NOVAS)}</nav>{"".join(cartao(*f) for f in NOVAS)}</section>
+<section><h2>Míticas</h2><p>As mais fortes do jogo, de 4.600 a 4.800 de PM. Só vêm na Fenda Mítica, uma por semana, do nível 40 em diante. As cinco novas levam um aro dourado atrás da cabeça.</p><nav class="atalhos" aria-label="Míticas">{atalhos(MITICAS)}</nav>{"".join(cartao(*f) for f in MITICAS)}</section></main>
 {js}
 </body></html>'''
 
 
 def documento():
-    total, hoje, novas = contagem()
-    s = (f"# Lendárias novas: contagem e prompts\n\nPedido do dono em 24/12. Hoje são {total}. Nenhuma destas entra no jogo sem o ok dele na arte.\n"
+    c = contagem()
+    s = (f"# Lendárias e míticas novas: contagem e prompts\n\nPedido do dono em 24/12. Hoje são {c['lendaria'][0]} lendárias e {c['mitica'][0]} míticas. "
+         "Nenhuma destas entra no jogo sem o ok dele na arte.\n"
          "Página: `docs/arte/lendarias-novas-flow.html`. Anexar só como referência de traço: `jaguaraz.png` e `abissalena.png`.\n\n"
-         "| Tipo | Hoje | Novas |\n|---|---|---|\n")
-    for k in sorted(CORES, key=lambda k: hoje[k]):
-        s += f"| {NOMES[k]} | {hoje[k]} | {novas[k] or ''} |\n"
-    for i, n, els, ideia, pedido in NOVAS:
-        s += f"\n## {n} ({' e '.join(NOMES[x] for x in els)})\n\n{ideia}\n\nPara converter: `misticos sprite <arquivo> {i}`\n\n```\n{pedido}\n\n{ESTILO}\n```\n"
+         "| Tipo | Lendárias (hoje +novas) | Míticas (hoje +novas) |\n|---|---|---|\n")
+    for k in _ordem(c):
+        s += f"| {NOMES[k]} | {_mais(c['lendaria'][1][k], c['lendaria'][2][k])} | {_mais(c['mitica'][1][k], c['mitica'][2][k])} |\n"
+    for titulo, lista in (("Lendárias", NOVAS), ("Míticas", MITICAS)):
+        s += f"\n## {titulo}\n"
+        for i, n, els, ideia, pedido in lista:
+            s += f"\n### {n} ({' e '.join(NOMES[x] for x in els)})\n\n{ideia}\n\nPara converter: `misticos sprite <arquivo> {i}`\n\n```\n{pedido}\n\n{ESTILO}\n```\n"
     return s
 
 

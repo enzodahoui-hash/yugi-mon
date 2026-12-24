@@ -236,7 +236,7 @@ func _vitrine() -> void:
 	var j: Jogador = m.jogador
 	var raros: Array = []
 	for mi in j.estabulo:
-		if mi.cintilante or mi.raridade in ["lendaria", "suprema"]:
+		if mi.cintilante or mi.raridade in Dados.LENDARIAS:
 			raros.append(mi.nome_exibido() + (" ✦" if mi.cintilante else ""))
 	m._dialogo(["Na vitrine: " + (", ".join(raros.slice(0, 8)) if not raros.is_empty() else "ainda vazia. Lendárias e Cintilantes aparecem aqui.")])
 
@@ -535,9 +535,9 @@ func movel_em(c: Vector2i) -> int:
 func expostos() -> Array:
 	var r: Array = []
 	for mi in m.jogador.estabulo:
-		if mi.raridade in ["lendaria", "suprema"] or mi.cintilante:
+		if mi.raridade in Dados.LENDARIAS or mi.cintilante:
 			r.append(mi)
-	r.sort_custom(func(a, b): return int(a.raridade in ["lendaria", "suprema"]) > int(b.raridade in ["lendaria", "suprema"]))
+	r.sort_custom(func(a, b): return int(a.raridade in Dados.LENDARIAS) > int(b.raridade in Dados.LENDARIAS))
 	return r
 
 

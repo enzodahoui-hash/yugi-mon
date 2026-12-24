@@ -3,6 +3,8 @@ extends SceneTree
 ## golpes coerentes e status dentro das regras do dono; encontros (dragões em todo reino,
 ## lendárias só no nível 50+, supremo nunca) e o Bestiário com todas. Com vídeo, salva prints.
 
+## As fichas antigas dizem lendária ou suprema; o dono subiu estas cinco em 24/12 (ferramentas/marcar_miticas.py).
+const MITICAS := ["forjarca", "invictor", "infinarco", "heptarion", "grimorix"]
 var falhas := 0
 
 
@@ -35,7 +37,7 @@ func _initialize() -> void:
 		if not Dados.especies.has(id):
 			continue
 		var e: Dictionary = Dados.especies[id]
-		_checar(e.elementos == f.elementos and e.raridade == f.raridade, "%s: elementos e raridade da ficha" % id)
+		_checar(e.elementos == f.elementos and e.raridade == ("mitica" if id in MITICAS else f.raridade), "%s: elementos e raridade da ficha" % id)
 		_checar(String(e.get("classe", "")) == String(f.get("classe", "")), "%s: classe" % id)
 		var sexo_esperado := "unico" if f.raridade in ["lendaria", "suprema"] else String(f.get("sexo", ""))
 		_checar(String(e.get("sexo", "")) == sexo_esperado, "%s: sexo" % id)
@@ -71,9 +73,9 @@ func _initialize() -> void:
 		if id != "grimorix" and (mais_forte == "" or _total(Dados.especies[id]) > _total(Dados.especies[mais_forte])):
 			mais_forte = id
 	_checar(maior_atk == "invictor", "Invictor tem o maior ATK (%s)" % maior_atk)
-	_checar(mais_forte == "heptarion", "Heptárion é o mais forte abaixo do supremo (%s)" % mais_forte)
+	_checar(mais_forte == "heptarion", "Heptárion é o mais forte abaixo do Grimórix (%s)" % mais_forte)
 	var r := float(_total(Dados.especies.grimorix)) / _total(Dados.especies.jaguaraz)
-	_checar(r > 1.07 and r < 1.13, "supremo ~10%% acima das lendárias (%.2f)" % r)
+	_checar(r > 1.07 and r < 1.13, "Grimórix ~10%% acima das lendárias (%.2f)" % r)
 	_checar(Dados.especies.grimorix.get("unico_por_save", false) and not Dados.especies.grimorix.get("filhote", true), "supremo único e sem filhote")
 
 	# encontros: dragões raros em qualquer área; lendárias só no nível 50+; supremo nunca
@@ -152,8 +154,12 @@ func _initialize() -> void:
 	await _print("bestiario_dragoes")
 	tela.mudar_filtro("lendaria")
 	tela.mostrar("grimorix")
-	_checar(tela.ids_filtrados().size() == 21, "20 lendárias (13 + 3 de Metal + Teiarca + 3 felinos) + supremo (%d)" % tela.ids_filtrados().size())
+	_checar(tela.ids_filtrados().size() == 16, "16 lendárias, 5 míticas e nenhuma suprema (%d)" % tela.ids_filtrados().size())
 	await _print("bestiario_lendarias")
+	tela.mudar_filtro("mitica")
+	tela.mostrar("forjarca")
+	_checar(tela.ids_filtrados().size() == MITICAS.size(), "filtro Míticas (%d)" % tela.ids_filtrados().size())
+	await _print("bestiario_miticas")
 	tela.mudar_filtro("fogo")
 	tela.mostrar("lumefogo")
 	await _print("bestiario_sem_arte")

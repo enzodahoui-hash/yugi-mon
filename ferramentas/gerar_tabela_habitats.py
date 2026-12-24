@@ -10,7 +10,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 esp = json.load(open(os.path.join(RAIZ, "jogo/data/especies.json"), encoding="utf-8"))["especies"]
 prog = json.load(open(os.path.join(RAIZ, "jogo/data/progressao.json"), encoding="utf-8"))
 enc = prog["encontros"]
-PESOS = {"comum": 60.0, "incomum": 28.0, "rara": 9.0, "epica": 2.5, "lendaria": 0.0, "suprema": 0.0}
+PESOS = {"comum": 60.0, "incomum": 28.0, "rara": 9.0, "epica": 2.5, "lendaria": 0.0, "mitica": 0.0, "suprema": 0.0}
 ORDEM = ["reino_inicial", "reino_fogo", "reino_agua", "reino_floresta", "reino_neve", "reino_pantano", "reino_vento", "reino_pedra"]
 NOMES = {"reino_inicial": "Reino de Ozne"}
 reinos = json.load(open(os.path.join(RAIZ, "jogo/data/reinos.json"), encoding="utf-8"))["reinos"]
@@ -53,7 +53,7 @@ for mid in ORDEM:
             p = peso(i) / tot * 100 * (1 - enc.get("chance_dragao", 0))
             lista.append({"id": i, "nome": esp[i]["nome"], "rar": esp[i]["raridade"], "el": esp[i]["elementos"],
                           "cl": esp[i].get("classe", ""), "pct": round(p, 1),
-                          "obs": "só nível 50+" if esp[i]["raridade"] in ("lendaria", "suprema") else ""})
+                          "obs": "só nível 50+" if esp[i]["raridade"] in ("lendaria", "mitica", "suprema") else ""})
             onde.setdefault(i, []).append("%s · %s" % (NOMES[mid], z["nome"]))
         lista.sort(key=lambda x: -x["pct"])
         zonas.append({"nome": z["nome"], "esp": lista, "lut": lutadores_zona(mid, z["nome"])})

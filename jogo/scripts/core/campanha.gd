@@ -40,7 +40,7 @@ static func nivel_encontro(nivel_jogador: int, percepcao: int, rng: RandomNumber
 ## Sorteia a espécie de um encontro. Peso por raridade; lendária não entra aqui (sortear_lendaria).
 ## pref_elemento: elemento do reino; as espécies dele pesam peso_elemento_reino (só nos sorteios especiais).
 static func sortear_especie(especies_area: Array, nivel_jogador: int, percepcao: int, rng: RandomNumberGenerator, pref_elemento := "") -> String:
-	var pesos := {"comum": 60.0, "incomum": 28.0, "rara": 9.0 + percepcao * 0.1, "epica": 2.5 + percepcao * 0.05, "lendaria": 0.0, "suprema": 0.0}
+	var pesos := {"comum": 60.0, "incomum": 28.0, "rara": 9.0 + percepcao * 0.1, "epica": 2.5 + percepcao * 0.05, "lendaria": 0.0, "mitica": 0.0, "suprema": 0.0}
 	var total := 0.0
 	var pref := float(Dados.progressao.encontros.get("peso_elemento_reino", 1.0)) if pref_elemento != "" else 1.0
 	var ps: Array[float] = []
@@ -67,7 +67,7 @@ static func _peso(id: String, pesos: Dictionary, nivel_jogador: int) -> float:
 	if nivel_jogador < int(e.get("nivel_minimo_jogador", 0)) or e.get("na_natureza", true) == false:
 		return 0.0
 	var p := float(pesos.get(e.raridade, 1.0))
-	if e.raridade in ["lendaria", "suprema"]:
+	if e.raridade in Dados.LENDARIAS:
 		return p  # L6: lendárias não mudam
 	var enc: Dictionary = Dados.progressao.encontros
 	var est := Dados.estagio(id)
@@ -78,7 +78,7 @@ static func _peso(id: String, pesos: Dictionary, nivel_jogador: int) -> float:
 	return p * (float(pe[est]) if est < pe.size() else 1.0)
 
 
-## Lendárias que podem sair da grama em qualquer reino (pedido do dono em 24/12): todas, menos o par de Ozne.
+## Lendárias que podem sair da grama em qualquer reino (pedido do dono em 24/12). Mítica não: só na Fenda Mítica.
 static func lendarias_selvagens() -> Array:
 	var r: Array = []
 	for id in Dados.especies:
@@ -123,7 +123,7 @@ static func insetos_selvagens() -> Array:
 	var r: Array = []
 	for id in Dados.especies:
 		var e: Dictionary = Dados.especies[id]
-		if String(e.get("classe", "")) == "inseto" and e.raridade not in ["lendaria", "suprema"] and e.get("na_natureza", true) != false:
+		if String(e.get("classe", "")) == "inseto" and not e.raridade in Dados.LENDARIAS and e.get("na_natureza", true) != false:
 			r.append(id)
 	_cache_listas["insetos_selvagens_n"] = Dados.especies.size()
 	_cache_listas["insetos_selvagens"] = r
@@ -137,7 +137,7 @@ static func automatos_selvagens() -> Array:
 	var r: Array = []
 	for id in Dados.especies:
 		var e: Dictionary = Dados.especies[id]
-		if String(e.get("classe", "")) == "automato" and e.raridade not in ["lendaria", "suprema"] and Progressao.especie_base(id) == id:
+		if String(e.get("classe", "")) == "automato" and not e.raridade in Dados.LENDARIAS and Progressao.especie_base(id) == id:
 			r.append(id)
 	_cache_listas["automatos_selvagens_n"] = Dados.especies.size()
 	_cache_listas["automatos_selvagens"] = r
@@ -151,7 +151,7 @@ static func lutadores_arena() -> Array:
 	var r: Array = []
 	for id in Dados.especies:
 		var e: Dictionary = Dados.especies[id]
-		if String(e.get("classe", "")) == "lutador" and e.raridade != "lendaria" and e.has("evolucao"):
+		if String(e.get("classe", "")) == "lutador" and not e.raridade in Dados.LENDARIAS and e.has("evolucao"):
 			r.append(id)
 	_cache_listas["lutadores_arena_n"] = Dados.especies.size()
 	_cache_listas["lutadores_arena"] = r

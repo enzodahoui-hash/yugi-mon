@@ -157,6 +157,8 @@ func _mundo() -> void:
 	tr.ordem = ""
 	Ginasios.colocar(j, id, j.estabulo[2], Ginasios.agora() - 6 * 3600)
 	Andarilhos.estado(j).torre.erase(id)
+	var raids: Array = j.raid.fendas.get("reino_fogo", [])
+	raids.assign(raids.filter(func(f): return String(f.get("torre", "")) != id))  # raid comum em cima da torre segura os ataques
 	var rival: Dictionary = u.bots.filter(func(b): return not Andarilhos.aliado(j, b))[0]
 	var amigo: Dictionary = u.bots.filter(func(b): return Andarilhos.aliado(j, b))[0]
 	var cel := Ginasios.celula(id)

@@ -15,7 +15,7 @@ static func cfg() -> Dictionary:
 
 
 static func metas(base: String) -> Array:
-	return cfg().capturas_lendaria if String(Dados.especies[base].raridade) in ["lendaria", "suprema"] else cfg().capturas
+	return cfg().capturas_lendaria if String(Dados.especies[base].raridade) in Dados.LENDARIAS else cfg().capturas
 
 
 static func capturas(j: Jogador, base: String) -> int:

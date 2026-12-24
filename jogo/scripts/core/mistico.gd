@@ -331,7 +331,7 @@ func sortear_individuo(rng: RandomNumberGenerator, percepcao := 0, pode_cintilar
 	# Talentoso: às vezes vem um indivíduo com IV alto em tudo (mais variedade de PM nos encontros)
 	var cfg: Dictionary = Dados.progressao.mistico.get("poder", {})
 	var enc: Dictionary = Dados.progressao.encontros
-	var lend := raridade in ["lendaria", "suprema"]
+	var lend := raridade in Dados.LENDARIAS
 	if lend:  # lendária não vem com IV ruim (pedido do dono)
 		var mn := int(enc.lendaria_iv_min)
 		iv = {"hp": rng.randi_range(mn, 15), "atk": rng.randi_range(mn, 15), "def": rng.randi_range(mn, 15)}

@@ -169,7 +169,7 @@ static func sombra_de(j: Jogador, id: String) -> int:
 	if est == "capturada":
 		return Sombra.NADA
 	var e: Dictionary = Dados.especies.get(id, {})
-	if est == "nunca" and (String(e.get("raridade", "")) in ["lendaria", "suprema"]):
+	if est == "nunca" and (String(e.get("raridade", "")) in Dados.LENDARIAS):
 		return Sombra.LENDARIA
 	return Sombra.SOMBRA
 

@@ -60,6 +60,8 @@ static func retrato(j: Jogador) -> Dictionary:
 	for id in r.formas:
 		var rar := String(Dados.especies.get(id, {}).get("raridade", ""))
 		r.raridade[rar] = int(r.raridade.get(rar, 0)) + 1
+		if rar in ["mitica", "suprema"]:  # mítica também conta como lendária
+			r.raridade["lendaria"] = int(r.raridade.get("lendaria", 0)) + 1
 	return r
 
 

@@ -109,7 +109,7 @@ func especies_filtradas() -> Array:
 	var r: Array = []
 	for id in TelaBestiario.ordem_bestiario():
 		var e: Dictionary = Dados.especies[id]
-		if e.get("na_natureza", true) == false or String(e.raridade) == "suprema" or String(e.get("classe", "")) == "lutador" and Rastreio.zonas_da_especie(id, jogador.nivel).is_empty():
+		if e.get("na_natureza", true) == false or String(e.raridade) in ["mitica", "suprema"] or String(e.get("classe", "")) == "lutador" and Rastreio.zonas_da_especie(id, jogador.nivel).is_empty():
 			continue
 		if elemento != "" and not elemento in e.elementos:
 			continue

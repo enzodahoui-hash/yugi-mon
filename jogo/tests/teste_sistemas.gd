@@ -164,19 +164,22 @@ func _initialize() -> void:
 	var pm_max := 0
 	var pm_normal_max := 0
 	var pm_normal_min := 99999
+	var pm_mitica := 0
 	for id in Dados.especies:
 		if Dados.linha_de(id).back() != id:
 			continue
 		var mx := Mistico.criar(id, Progressao.nivel_max_de(id), rr, {"hp": 15, "atk": 15, "def": 15}).pm()
-		if String(Dados.especies[id].raridade) in ["lendaria", "suprema"]:
+		if String(Dados.especies[id].raridade) == "mitica":
+			pm_mitica = maxi(pm_mitica, mx)
+		elif String(Dados.especies[id].raridade) in Dados.LENDARIAS:
 			pm_max = maxi(pm_max, mx)
 		else:
 			pm_normal_max = maxi(pm_normal_max, mx)
 			pm_normal_min = mini(pm_normal_min, mx)
-	_checar(abs(pm_max - 4500) <= 15, "lendária mais forte perto de 4500 (%d)" % pm_max)
+	_checar(abs(pm_max - 4450) <= 15 and abs(pm_mitica - 4800) <= 20, "lendária até 4450 e mítica até 4800 (%d e %d)" % [pm_max, pm_mitica])
 	_checar(abs(pm_normal_max - 3900) <= 15 and pm_normal_min >= 3300, "formas finais entre 3300 e 3900 (%d a %d)" % [pm_normal_min, pm_normal_max])
 	var ivb := Mistico.criar("forjarca", Progressao.nivel_max_de("forjarca"), rr, {"hp": 0, "atk": 0, "def": 0}).pm()
-	_checar(absf(float(ivb) / pm_max - 2500.0 / 3000.0) < 0.01, "IV 0 chega a 2.500 para cada 3.000 do IV perfeito (%d)" % ivb)  # pedido do dono em 22/12
+	_checar(absf(float(ivb) / pm_mitica - 2500.0 / 3000.0) < 0.01, "IV 0 chega a 2.500 para cada 3.000 do IV perfeito (%d)" % ivb)  # pedido do dono em 22/12
 	var tf: Array[Mistico] = [Mistico.criar("brasalim", 10, rr)]
 	var bf := Batalha.new(tf, Mistico.criar("brasalim", 10, rr), [], 7)
 	var sem := bf.chance_captura("cobre")

@@ -43,14 +43,16 @@ static func time_ozne(nivel: int, rng: RandomNumberGenerator) -> Array[Mistico]:
 		ids.append(pool.pop_at(rng.randi_range(0, pool.size() - 1)))
 	var t: Array[Mistico] = []
 	for id in ids:
-		var m := Mistico.criar(String(id), nivel, rng, null, float(dados().get("mult_hp_time", 1.0)), float(dados().get("mult_atk_time", 1.0)))
+		var k := float(dados().get("mult_mitica", 1.0)) if String(Dados.especies[id].raridade) == "mitica" else 1.0
+		var m := Mistico.criar(String(id), nivel, rng, null, float(dados().get("mult_hp_time", 1.0)) * k, float(dados().get("mult_atk_time", 1.0)) * k)
 		m.sortear_golpes(rng)
 		t.append(m)
 	return t
 
 
 static func supremo_ozne(nivel: int, rng: RandomNumberGenerator) -> Mistico:
-	var m := Mistico.criar(String(dados().supremo), nivel, rng, null, float(dados().mult_hp_supremo))
+	var k := float(dados().get("mult_mitica", 1.0))
+	var m := Mistico.criar(String(dados().supremo), nivel, rng, null, float(dados().mult_hp_supremo) * k, k)
 	m.sortear_golpes(rng)
 	return m
 

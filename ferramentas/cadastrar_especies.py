@@ -122,12 +122,12 @@ def golpes_iniciais(f):
 
 
 def tamanho(eid, f):
-    est = 3 if f["raridade"] in ("lendaria", "suprema") else f["estagio"]
+    est = 3 if f["raridade"] in ("lendaria", "mitica", "suprema") else f["estagio"]
     if len(f["linha"]) == 2 and f["estagio"] == 2:
         est = 3
     peso, alt = PESO[est]
     mp, ma = TAMANHO_CLASSE.get(f.get("classe", ""), (1.0, 1.0))
-    if f["raridade"] in ("lendaria", "suprema"):
+    if f["raridade"] in ("lendaria", "mitica", "suprema"):
         mp, ma = mp * 2.5, ma * 1.4
     v = variacao(eid, "tamanho")
     return round(peso * mp * v * v, 1), round(alt * ma * v, 2)
@@ -163,7 +163,7 @@ def main():
             e["classe"] = f["classe"]
         if f.get("sexo"):
             e["sexo"] = f["sexo"]  # so_macho ou unico; sem o campo, o sexo é sorteado (H2)
-        if f["raridade"] in ("lendaria", "suprema"):
+        if f["raridade"] in ("lendaria", "mitica", "suprema"):
             e["sexo"] = "unico"  # decisão do dono: dragões, lendárias e o supremo têm versão única
         e["descricao"] = f["descricao"]
         if f.get("inspiracao") and f["inspiracao"] != "imaginária":

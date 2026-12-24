@@ -34,7 +34,7 @@ static func motivo(j: Jogador, m: Mistico) -> String:
 		return "Escolha uma criatura."
 	var base := Progressao.especie_base(m.especie_id)
 	var e: Dictionary = Dados.especies[base]
-	if not cfg().passos.has(String(e.get("raridade", ""))) or String(Dados.especies[m.especie_id].get("raridade", "")) == "lendaria" or e.has("festa"):
+	if not cfg().passos.has(String(e.get("raridade", ""))) or String(Dados.especies[m.especie_id].get("raridade", "")) in Dados.LENDARIAS or e.has("festa"):
 		return "%s não gera filhotes." % m.nome
 	if not m.sexo in ["macho", "femea"] or Mistico.regra_sexo(m.especie_id) != "" or Mistico.regra_sexo(base) != "":
 		return "Só existe um sexo de %s." % m.nome

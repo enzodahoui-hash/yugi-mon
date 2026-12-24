@@ -30,7 +30,7 @@ static func nome_reino(mapa_id: String) -> String:
 
 ## Pesos do sorteio para um jogador (os mesmos de Campanha.sortear_especie).
 static func _pesos(nivel: int, percepcao: int) -> Dictionary:
-	var p := {"comum": 60.0, "incomum": 28.0, "rara": 9.0 + percepcao * 0.1, "epica": 2.5 + percepcao * 0.05, "lendaria": 0.0, "suprema": 0.0}
+	var p := {"comum": 60.0, "incomum": 28.0, "rara": 9.0 + percepcao * 0.1, "epica": 2.5 + percepcao * 0.05, "lendaria": 0.0, "mitica": 0.0, "suprema": 0.0}
 	return p
 
 
@@ -199,7 +199,7 @@ static func com_isca(j: Jogador, mapa_id: String, nome_zona: String, especies: A
 	if a.is_empty() or String(a.mapa) != mapa_id or String(a.zona) != nome_zona or float(a.get("isca_s", 0.0)) <= 0.0:
 		return especies
 	var id := String(a.especie)
-	if not id in especies or String(Dados.especies[id].raridade) in ["lendaria", "suprema"]:
+	if not id in especies or String(Dados.especies[id].raridade) in Dados.LENDARIAS:
 		return especies
 	var r := especies.duplicate()
 	for i in int(cfg().isca_peso) - 1:

@@ -64,7 +64,8 @@ static func pode_atacar(j: Jogador, id: String, bot: Dictionary, t := -1) -> boo
 	if t < 0:
 		t = Ginasios.agora()
 	var tr := Ginasios.torre(j, id, t)
-	if tr.guardas.is_empty() or String(tr.ordem) == String(bot.ordem) or not Raids.na_torre(j, String(Ginasios.info(id).mapa), id, t).is_empty():
+	var f := Raids.na_torre(j, String(Ginasios.info(id).mapa), id, t)
+	if tr.guardas.is_empty() or String(tr.ordem) == String(bot.ordem) or not (f.is_empty() or Raids.fica(f)):  # a que fica a semana toda não congela a torre
 		return false
 	var meu := Ginasios.minha_guarda(tr)
 	if meu.is_empty():
@@ -99,8 +100,9 @@ static func escolher_alvo(j: Jogador, mapa_id: String, bot: Dictionary, r: Rando
 		var f := Raids.na_torre(j, mapa_id, id, t)
 		if not f.is_empty():
 			if Raids.aberta(f, t):
-				ops.append([6, id, "raid"])
-			continue
+				ops.append([2 if Raids.fica(f) else 6, id, "raid"])
+			if not Raids.fica(f):
+				continue
 		if id in evitar:
 			continue
 		if pode_ocupar(j, id, t):

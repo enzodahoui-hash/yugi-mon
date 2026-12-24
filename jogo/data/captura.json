@@ -8,7 +8,7 @@
   "_mult_estagio": "Fase L6: a chance da espécie na natureza é multiplicada pelo estágio da linha (índice 0 = 1ª forma ou espécie sem evolução, 1 = 2ª forma, 2 = 3ª). Lendárias, supremas e raids não mudam.",
   "mult_estagio": [1.0, 0.7, 0.45],
   "_chance_base_raid": "Chance da espécie para os CHEFES DE RAID, por raridade (no lugar da tabela de cartas.json, que vale na natureza). Calibrada para um jogador que acerta 80%: forma final 3★ ~75%, dragão 5★ ~55%, lendária 5★ com 2 Jabuticabas ~35%.",
-  "chance_base_raid": {"comum": 0.3, "incomum": 0.24, "rara": 0.16, "epica": 0.067, "lendaria": 0.038, "suprema": 0.0},
+  "chance_base_raid": {"comum": 0.3, "incomum": 0.24, "rara": 0.16, "epica": 0.067, "lendaria": 0.038, "mitica": 0.03, "suprema": 0.0},
   "selo_raid": {"nome": "Selo de Raid", "multiplicador": 1.0},
   "chance_max": 0.95,
   "anel_min": 0.12,
@@ -20,7 +20,7 @@
   },
   "curva": {"mult": 1.3, "xp": 10, "voltas": 1.0},
   "primeiro_arremesso_xp": 50,
-  "defesa": {"comum": 0.04, "incomum": 0.06, "rara": 0.08, "epica": 0.12, "lendaria": 0.2, "suprema": 0.3},
+  "defesa": {"comum": 0.04, "incomum": 0.06, "rara": 0.08, "epica": 0.12, "lendaria": 0.2, "mitica": 0.24, "suprema": 0.3},
   "balancos": [1, 3],
   "frutas": {
     "jabuticaba_runica": {"mult": 1.5},

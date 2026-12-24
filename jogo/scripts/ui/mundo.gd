@@ -2308,7 +2308,7 @@ func _texto_dica(f: Vector2i) -> String:
 			return bd
 	var fd := _fenda_perto(f)
 	if not fd.is_empty():
-		return "[E] Fenda de raid %s" % "★".repeat(int(fd.estrelas))
+		return "[E] Fenda de raid %s" % Raids.rotulo(fd)
 	if mapa.extras.has(f):
 		var ex := String(mapa.extras[f])
 		if cronica_ui.eh(ex):
@@ -3321,12 +3321,17 @@ func abrir_aprendizes(escolha := false) -> void:
 
 ## Fecha as fendas vencidas e abre uma nova quando é a hora (só nos mapas dos reinos, nível 30+).
 func _atualizar_fendas() -> void:
-	var antes := Raids.fendas_de(jogador, mapa.id).size()
-	if Raids.atualizar_fendas(jogador, mapa, rng) and Raids.fendas_de(jogador, mapa.id).size() > antes:
-		var nova: Dictionary = Raids.fendas_de(jogador, mapa.id)[-1]
+	var tinha: Array = Raids.fendas_de(jogador, mapa.id).map(func(f): return [int(f.x), int(f.y)])
+	Raids.atualizar_fendas(jogador, mapa, rng)
+	for nova in Raids.fendas_de(jogador, mapa.id):
+		if [int(nova.x), int(nova.y)] in tinha or not nova.has("torre"):
+			continue
 		if bool(nova.get("treino", false)):
 			_toast("Fenda de treino na Torre %s! Não gasta pergaminho." % Ginasios.info(String(nova.torre)).nome, Tema.OURO)
-			return
+			continue
+		if bool(nova.get("mitica", false)):
+			_toast("Fenda Mítica na Torre %s! %s espera por você esta semana." % [Ginasios.info(String(nova.torre)).nome, Dados.especies[nova.chefe].nome], TelaTorre.COR_MITICA)
+			continue
 		_toast("Um casulo de raid %s apareceu na Torre %s! Abre em %d min." % ["★".repeat(int(nova.estrelas)), Ginasios.info(String(nova.torre)).nome, ceili((int(nova.abre) - Raids.agora()) / 60.0)], Tema.OURO)
 
 
@@ -3411,7 +3416,7 @@ func ir_para_treino() -> void:
 
 func _raid(f: Dictionary, uids: Array, mapa_da_fenda := "") -> void:
 	var treino := bool(f.get("treino", false))
-	if not treino:  # a de treino fica até vencer
+	if not Raids.fica(f):  # a de treino e a mítica ficam até vencer
 		Raids.remover_fenda(jogador, mapa_da_fenda if mapa_da_fenda != "" else mapa.id, f)
 	var time_raid: Array[Mistico] = []
 	for uid in uids:
@@ -3456,12 +3461,18 @@ func _raid(f: Dictionary, uids: Array, mapa_da_fenda := "") -> void:
 		tc.jogador = jogador
 		tc.sessao = sessao
 		tc.titulo = "Capture %s!" % alvo.nome_exibido()
+		if bool(f.get("mitica", false)):
+			sessao.mult_fuga = Raids.mult_mitica(jogador)
 		camada_modal.add_child(tc)
 		await tc.terminou
 		tc.queue_free()
+		if bool(f.get("mitica", false)):
+			Raids.contar_mitica(jogador, sessao.resultado == "capturado")
+			if sessao.resultado != "capturado":
+				textos.append("%s escapou, mas deixou rastro: na próxima Fenda Mítica a chance é %s× maior." % [alvo.nome, String.num(Raids.mult_mitica(jogador), 1).replace(".", ",")])
 		jogador.diario.especies_vistas[Progressao.especie_base(alvo.especie_id)] = int(jogador.diario.especies_vistas.get(Progressao.especie_base(alvo.especie_id), 0)) + 1
 		textos.append_array(sessao.aplicar(jogador, "Fenda de raid"))
-	if treino and b.estado == Batalha.Estado.VITORIA:
+	if Raids.fica(f) and b.estado == Batalha.Estado.VITORIA:
 		Raids.remover_fenda(jogador, mapa_da_fenda if mapa_da_fenda != "" else mapa.id, f)
 	var antes := PremioRaid.retrato(jogador)
 	var tudo: Array = textos + Raids.aplicar_resultado(jogador, f, b, aprendizes, rng)
@@ -3477,6 +3488,8 @@ func _raid(f: Dictionary, uids: Array, mapa_da_fenda := "") -> void:
 			_toast(t, Tema.TEXTO_SUAVE)
 		if treino:
 			_toast("A fenda de treino continua aberta. Tente de novo quando quiser.", Tema.OURO)
+		elif Raids.fica(f):
+			_toast("A Fenda Mítica continua aberta até a semana virar.", TelaTorre.COR_MITICA)
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	jogador.curar_time()
 	bloqueado = false

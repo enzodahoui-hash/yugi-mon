@@ -4,6 +4,10 @@ extends RefCounted
 ## Tudo é estático: use Dados.especies, Dados.multiplicador(...), etc.
 ## Os dados são carregados automaticamente no primeiro uso.
 
+## Lendária para cima: vale para o que as duas têm em comum (uma por time nas ligas, não se troca sem aviso, captura própria).
+## Mítica (24/12, pedido do dono) é a mais forte de todas; "suprema" só sobrou nas cartas.
+const LENDARIAS := ["lendaria", "mitica", "suprema"]
+
 static var elementos: Dictionary = {}
 static var especies: Dictionary = {}
 static var golpes: Dictionary = {}
@@ -120,10 +124,11 @@ static func _calibrar_poder() -> void:
 		var a := (float(e.atk) + 15.0) * fmax
 		var d := (float(e.def) + 15.0) * fmax
 		bruto[id] = a * sqrt(d * h) / div
-	var grupos := {"lendaria": [], "normal": []}
+	var grupos := {"mitica": [], "lendaria": [], "normal": []}
 	for id in especies:
 		if _linha[id].back() == id:
-			grupos["lendaria" if String(especies[id].raridade) in ["lendaria", "suprema"] else "normal"].append(id)
+			var rar := String(especies[id].raridade)
+			grupos[rar if rar in ["mitica", "lendaria"] else "normal"].append(id)
 	var fator := {}
 	for g in grupos:
 		var alvo: Array = cfg.get("alvo_" + g, [0, 0])

@@ -34,6 +34,8 @@ static func do_nivel(j: Jogador, n: int) -> Array:
 		r.append({"icone": "", "texto": "Mais uma vaga de aprendiz"})
 	if n == int(Dados.progressao.encontros.lendaria_nivel_min_jogador):
 		r.append({"icone": "", "texto": "Lendárias começam a aparecer na natureza"})
+	if n == int(Raids.dados().mitica.nivel):
+		r.append({"icone": "", "texto": "Fenda Mítica: um mítico por semana nas torres"})
 	if n == int(Final.dados().nivel_min):
 		r.append({"icone": "", "texto": "A Torre de Ozne se abriu"})
 	for c in Casa.dados().niveis:

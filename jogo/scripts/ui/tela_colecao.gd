@@ -29,7 +29,7 @@ var _msg: Label
 var _sub: Control = null  # tela por cima (criatura ou expedição)
 
 const ORDENS := [["poder", "Poder"], ["iv", "IV"], ["nivel", "Nível"], ["recente", "Recente"], ["nome", "Nome"], ["numero", "Nº do bestiário"]]
-const RARIDADES := [["", "Todas"], ["comum", "Comum"], ["incomum", "Incomum"], ["rara", "Rara"], ["epica", "Épica"], ["lendaria", "Lendária"]]
+const RARIDADES := [["", "Todas"], ["comum", "Comum"], ["incomum", "Incomum"], ["rara", "Rara"], ["epica", "Épica"], ["lendaria", "Lendária"], ["mitica", "Mítica"]]
 const ELEMENTOS := ["fogo", "agua", "floresta", "pedra", "vento", "neve", "pantano", "metal"]
 
 
@@ -177,7 +177,7 @@ func filtrados() -> Array:
 			continue
 		if so_cintilantes and not m.cintilante:
 			continue
-		if so_lendarias and not m.raridade in ["lendaria", "suprema"]:
+		if so_lendarias and not m.raridade in Dados.LENDARIAS:
 			continue
 		r.append(m)
 	var idx := {}

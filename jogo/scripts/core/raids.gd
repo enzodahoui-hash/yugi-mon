@@ -24,7 +24,21 @@ static func estrela(n: int) -> Dictionary:
 ## Os números desta fenda: os da estrela, com as trocas do treino quando é a fenda de treino.
 static func regra(f: Dictionary) -> Dictionary:
 	var e := estrela(int(f.estrelas))
+	if bool(f.get("mitica", false)):
+		return e.merged(dados().mitica.regra, true)
 	return e.merged(dados().treino.regra, true) if bool(f.get("treino", false)) else e
+
+
+## Fica aberta até vencer (treino e mítica); as outras somem na primeira tentativa.
+static func fica(f: Dictionary) -> bool:
+	return bool(f.get("treino", false)) or bool(f.get("mitica", false))
+
+
+## "★★★", "de treino" ou "Mítica": como as telas chamam esta fenda depois de "Raid".
+static func rotulo(f: Dictionary) -> String:
+	if bool(f.get("mitica", false)):
+		return "Mítica"
+	return "de treino" if bool(f.get("treino", false)) else "★".repeat(int(f.estrelas))
 
 
 static func agora() -> int:
@@ -73,9 +87,10 @@ static func atualizar_fendas(j: Jogador, mapa: Mapa, rng: RandomNumberGenerator,
 		return false
 	var antes: Array = j.raid.fendas.get(mapa.id, [])
 	_cuidar_do_treino(j, mapa, rng, t)
+	_cuidar_da_mitica(j, mapa, rng, t)
 	var abertas := fendas_de(j, mapa.id, t)
 	var mudou := abertas.size() != antes.size()
-	if j.nivel >= int(dados().nivel_min) and abertas.size() < Eventos.max_fendas(int(dados().max_por_reino)) and t >= int(j.raid.proxima.get(mapa.id, 0)):
+	if j.nivel >= int(dados().nivel_min) and abertas.filter(func(x): return not fica(x)).size() < Eventos.max_fendas(int(dados().max_por_reino)) and t >= int(j.raid.proxima.get(mapa.id, 0)):
 		var f := nova_fenda(j, mapa, abertas, rng, t)
 		if not f.is_empty():
 			abertas.append(f)
@@ -116,6 +131,71 @@ static func _cuidar_do_treino(j: Jogador, mapa: Mapa, rng: RandomNumberGenerator
 	var l: Array = fendas_de(j, mapa.id, t)
 	l.append(f)
 	j.raid.fendas[mapa.id] = l
+
+
+# ---------------------------------------------------------------- Fenda Mítica
+
+## O mítico desta semana (o mesmo para todos). Os de `depois_de_ozne` só vêm para quem venceu a batalha final.
+static func mitico_da_semana(j: Jogador, t := -1) -> String:
+	var c: Dictionary = dados().mitica
+	var sem := Eventos.semana(t if t >= 0 else agora())
+	var id := String(c.rodizio[posmod(sem, c.rodizio.size())])
+	if id in c.depois_de_ozne and not Final.vencida(j):
+		var outros: Array = c.rodizio.filter(func(x): return not x in c.depois_de_ozne)
+		id = String(outros[posmod(int(floorf(float(sem) / c.rodizio.size())), outros.size())])
+	return id
+
+
+static func mitica_disponivel(j: Jogador, t := -1) -> bool:
+	return j.nivel >= int(dados().mitica.nivel) and int(j.raid.get("mitica_semana", -1)) != Eventos.semana(t if t >= 0 else agora())
+
+
+## A Fenda Mítica aberta: {mapa, f} ({} = nenhuma).
+static func mitica_de(j: Jogador) -> Dictionary:
+	for k in j.raid.fendas:
+		for f in j.raid.fendas[k]:
+			if bool(f.get("mitica", false)):
+				return {"mapa": String(k), "f": f}
+	return {}
+
+
+## Só existe uma, sempre no reino onde o mago está, com o mítico da semana.
+static func _cuidar_da_mitica(j: Jogador, mapa: Mapa, rng: RandomNumberGenerator, t: int) -> void:
+	var tem := mitica_de(j)
+	var vale := mitica_disponivel(j, t)
+	var quem := mitico_da_semana(j, t)
+	if not tem.is_empty() and (not vale or String(tem.mapa) != mapa.id or String(tem.f.chefe) != quem):
+		remover_fenda(j, String(tem.mapa), tem.f)
+		tem = {}
+	if not vale or not tem.is_empty():
+		return
+	var f := nova_fenda(j, mapa, fendas_de(j, mapa.id, t), rng, t)
+	if f.is_empty():
+		return
+	f.merge({"mitica": true, "estrelas": 5, "chefe": quem, "abre": t, "expira": t + 7 * 86400}, true)
+	var l: Array = fendas_de(j, mapa.id, t)
+	l.append(f)
+	j.raid.fendas[mapa.id] = l
+
+
+## Quanto a chance de captura cresceu por ele já ter escapado (1 = nada).
+static func mult_mitica(j: Jogador) -> float:
+	var c: Dictionary = dados().mitica
+	return 1.0 + minf(float(c.cresce_max), int(j.raid.get("mitica_fugas", 0)) * float(c.cresce))
+
+
+## Depois da captura: pegou = começa de novo; escapou = a próxima é mais fácil.
+static func contar_mitica(j: Jogador, pegou: bool) -> void:
+	j.raid["mitica_fugas"] = 0 if pegou else int(j.raid.get("mitica_fugas", 0)) + 1
+
+
+## Onde encontrar um mítico (Bestiário).
+static func onde_mitica(id: String) -> String:
+	var c: Dictionary = dados().mitica
+	if not id in c.rodizio:
+		return "Você ainda não viu esta criatura mítica. Ela guarda o topo da Torre de Ozne."
+	return "Você ainda não viu esta criatura mítica. Ela vem na Fenda Mítica, uma por semana a partir do nível de mago %d%s." % [
+		int(c.nivel), ", depois que Ozne for vencido" if id in c.depois_de_ozne else ""]
 
 
 static func nova_fenda(j: Jogador, mapa: Mapa, abertas: Array, rng: RandomNumberGenerator, t: int) -> Dictionary:
@@ -166,10 +246,10 @@ static func candidatos_chefe(tipo: String) -> Array:
 		var final: bool = not e.has("evolucao") and Dados.estagio(id) > 0
 		match tipo:
 			"final":
-				if final and cl == "" and not e.raridade in ["lendaria", "suprema"]:
+				if final and cl == "" and not e.raridade in Dados.LENDARIAS:
 					r.append(id)
 			"dragao":
-				if final and cl == "dragao" and not e.raridade in ["lendaria", "suprema"]:
+				if final and cl == "dragao" and not e.raridade in Dados.LENDARIAS:
 					r.append(id)
 			"lendaria":
 				if e.raridade == "lendaria":
@@ -255,9 +335,12 @@ static func aplicar_resultado(j: Jogador, f: Dictionary, b: BatalhaRaid, aprendi
 		if bool(f.get("treino", false)):
 			j.raid["treino_semana"] = Eventos.semana(agora())
 			j.raid["treinos"] = int(j.raid.get("treinos", 0)) + 1
+		if bool(f.get("mitica", false)):
+			j.raid["mitica_semana"] = Eventos.semana(agora())
+			j.raid["miticas"] = int(j.raid.get("miticas", 0)) + 1
 		j.raid.vencidas = int(j.raid.get("vencidas", 0)) + 1
 		# mural das lendárias no Santuário das Fendas (I4): lendárias vencidas em raid (ausente = vazio)
-		if String(Dados.especies.get(String(f.chefe), {}).get("raridade", "")) == "lendaria":
+		if String(Dados.especies.get(String(f.chefe), {}).get("raridade", "")) in Dados.LENDARIAS:
 			var lv: Array = j.raid.get("lendarias_vencidas", []).duplicate()
 			if not String(f.chefe) in lv:
 				lv.append(String(f.chefe))

@@ -197,7 +197,7 @@ static func especies_da_area(area: Array, nivel: int) -> Array:
 
 
 static func _aparece(id: String, nivel: int) -> bool:
-	return Campanha._peso(id, {"comum": 1.0, "incomum": 1.0, "rara": 1.0, "epica": 1.0, "lendaria": 0.0, "suprema": 0.0}, nivel) > 0.0
+	return Campanha._peso(id, {"comum": 1.0, "incomum": 1.0, "rara": 1.0, "epica": 1.0, "lendaria": 0.0, "mitica": 0.0, "suprema": 0.0}, nivel) > 0.0
 
 
 ## O encontro da grama alta com o calendário por cima de Campanha.sortear_encontro. Com isca acesa (`com_isca`), a isca manda.

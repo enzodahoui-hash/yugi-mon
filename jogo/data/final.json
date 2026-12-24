@@ -9,6 +9,8 @@
   "mult_hp_time": 1.0,
   "mult_atk_time": 1.0,
   "supremo": "grimorix",
+  "_mult_mitica": "24/12: Heptárion e Grimórix viraram míticos e ficaram mais fortes na mão do jogador; aqui eles voltam ao peso de antes para a luta final não ficar mais difícil.",
+  "mult_mitica": 0.955,
   "mult_hp_supremo": 1.2,
   "max_rodadas": 25,
   "deck": ["furia_arcana", "escudo_runas", "maldicao", "bencao", "fusao", "toque_glacial", "nevoa_toxica", "muralha_basalto", "supremo_vento", "passo_do_vento"],
