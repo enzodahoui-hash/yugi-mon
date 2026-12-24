@@ -250,6 +250,8 @@ Escolhas feitas sozinho durante a maratona (docs/briefings/MARATONA.md). Cada um
   um épico a cada 1 ou 2 dias, um lendário em 5 a 7 semanas. O espírito equipado agora troca direto. Baús Espirituais com arte própria, abertura nova e "Abrir outro".
 - **Fusão de Relíquias (23/12, pedido do dono):** as comuns agora caem nas mesmas atividades (cerca de 1/3 dos espíritos) e 4 da mesma raridade tentam 1 acima:
   30% / 18% / 10%, garantido após 5 / 8 / 12 falhas; sai do conjunto de uma das que entraram. De graça; a Forja da casa segue como a opção certa, paga em Aço.
+- **Defeitos achados na segunda metade da checagem (24/12):** painel com tudo o que a raid rendeu, "Ir até lá" da Guilda que segue até a zona da caça (e o aviso no topo virou botão),
+  liga com limite que mostra o PM em vez do nível e o botão cortado do Balcão. O que é mudança, e não defeito, espera o dono em `docs/relatorios/checagem-completa.html`.
 - **Mochila única (24/12, pedido do dono: "eu que criei o jogo fico perdido"):** 8 abas, e cada item diz o que é, para que serve, onde usar e como conseguir mais, com botões que levam até lá.
   A segunda lista de itens da Coleção saiu e as cartas ficam no Deck. Um toque só mostra; quem gasta é o botão.
 - **Duelos que valem a pena (24/12, aprovado pelo dono):** aluno paga 1.200 na 1ª vitória do dia, prova 5.000, Liga 15.000; 63 magos com time, estilo e placar próprios;

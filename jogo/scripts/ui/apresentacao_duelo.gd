@@ -296,6 +296,11 @@ func _placa(c: Control, f: Font, dir: bool, desl: float, alfa: float) -> void:
 			c.draw_texture_rect(tex, Rect2(p - Vector2(r, r) * 0.92, Vector2(r, r) * 1.84), false)
 	if not dir and jogador:
 		var soma := 0
+		var teto := 0
 		for m in time:
 			soma += m.pm()
+			teto = maxi(teto, int(m.teto_pm))
+		if teto > 0 and not time.is_empty():  # liga com limite: a soma parecia passar do limite
+			_texto(c, f, Vector2(tx, y0 + 104), "Cada Místico: até %s PM  ·  seu time: média %s" % [Rotina.milhar(teto), Rotina.milhar(roundi(soma / float(time.size())))], 18, Color(Tema.OURO, alfa), larg)
+			return
 		_texto(c, f, Vector2(tx, y0 + 104), "Força do time: %s PM" % Rotina.milhar(soma), 20, Color(Tema.OURO, alfa), larg)

@@ -424,9 +424,11 @@ func _balcao() -> void:
 		var mot := Guilda.motivo_troca(jogador, o)
 		_item(p, "brasao_guilda", Rect2(18, 208, 40, 40))
 		_texto(p, str(int(o.preco)), 23, VINHO, Rect2(62, 211, 48, 34))
-		var b := _botao(p, "trocar_%d" % i, "Trocar" if mot == "" else mot, Rect2(112, 206, 164, 44), func():
+		var b := _botao(p, "trocar_%d" % i, "Trocar" if mot == "" else mot.trim_suffix(" Brasões").trim_suffix(" Brasão"), Rect2(112, 206, 164, 44), func():
 			var r := Guilda.trocar(jogador, o)
 			mudou.emit()
 			_avisar(r if r != "" else "Trocado: %s." % nome, r != ""), mot == "")
 		b.disabled = mot != ""
-		b.add_theme_font_size_override("font_size", 16)
+		b.tooltip_text = mot
+		b.add_theme_color_override("font_disabled_color", Color("#e8dcff"))
+		b.add_theme_font_size_override("font_size", 16 if mot.length() < 16 else 14)

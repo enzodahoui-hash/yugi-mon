@@ -232,7 +232,13 @@ func _no_mundo() -> void:
 	# do salão, "Ir até lá" anda até a porta
 	mundo.guilda_ui.ir_ate_a_caca()
 	_ok(not mundo.caminho.is_empty(), "sai andando")
+	_ok(mundo.guilda_ui.seguindo, "guarda o destino da caça")
 	mundo.caminho.clear()
+	mundo._entrar_mapa("reino_inicial", Vector2i(50, 50))
+	await create_timer(2.5).timeout
+	_ok(mundo.pos != Vector2i(50, 50) or not mundo.caminho.is_empty() or mundo.guilda_ui.destino() == "reino_inicial", "na rua, segue sozinho até o Portão")
+	mundo.caminho.clear()
+	mundo.guilda_ui.seguindo = false
 	# na zona do contrato: seta, pistas e o Procurado
 	var c := Guilda.ativo(j)
 	c.mapa = "reino_inicial"

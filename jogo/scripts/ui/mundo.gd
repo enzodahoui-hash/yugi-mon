@@ -1391,6 +1391,7 @@ func alvos_do_objetivo(obj: Dictionary) -> Dictionary:
 func andar_ate(alvo: Vector2i) -> bool:
 	if bloqueado or mapa == null:
 		return false
+	guilda_ui.seguindo = false
 	alvo = Vector2i(clampi(alvo.x, 0, mapa.largura - 1), clampi(alvo.y, 0, mapa.altura - 1))
 	var melhor := Vector2i(-1, -1)
 	for r in 6:  # o ponto clicado pode ser parede ou água: procura chão em volta
@@ -1439,6 +1440,7 @@ func ir_para_missao(missao_id := "") -> void:
 
 ## Sai andando até a célula mais perto entre as de `a` ({celulas, interagir, onde}). false = nenhuma tem caminho.
 func ir_ate_alvos(a: Dictionary) -> bool:
+	guilda_ui.seguindo = false  # um destino novo cancela o "Ir até lá" da caça
 	var cs: Array = a.celulas.duplicate()
 	cs.sort_custom(func(x, y): return (x - pos).length_squared() < (y - pos).length_squared())
 	for c in cs.slice(0, 12):  # tenta os mais perto até achar um caminho
@@ -1985,6 +1987,7 @@ func _processar_movimento(dt: float) -> void:
 		if vigilia:
 			parar_vigilia("Você saiu andando.")
 		caminho.clear()
+		guilda_ui.seguindo = false
 		_alvo_interacao = Vector2i(-1, -1)
 		direcao = d
 		_tentar_passo(pos + d)
@@ -3241,9 +3244,19 @@ func _raid(f: Dictionary, uids: Array, mapa_da_fenda := "") -> void:
 		tc.queue_free()
 		jogador.diario.especies_vistas[Progressao.especie_base(alvo.especie_id)] = int(jogador.diario.especies_vistas.get(Progressao.especie_base(alvo.especie_id), 0)) + 1
 		textos.append_array(sessao.aplicar(jogador, "Fenda de raid"))
+	var antes := PremioRaid.retrato(jogador)
+	var tudo: Array = textos + Raids.aplicar_resultado(jogador, f, b, aprendizes, rng)
+	if b.estado == Batalha.Estado.VITORIA:
+		var pr := PremioRaid.new()
+		pr.montar(PremioRaid.ganhos(antes, PremioRaid.retrato(jogador)), tudo, int(f.estrelas))
+		camada_modal.add_child(pr)
+		_autosalvar()  # o prêmio já é do jogador, mesmo se ele fechar o jogo aqui
+		await pr.fechou
+		pr.queue_free()
+	else:
+		for t in tudo:
+			_toast(t, Tema.TEXTO_SUAVE)
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for t in Raids.aplicar_resultado(jogador, f, b, aprendizes, rng) + textos:
-		_toast(t, Tema.OURO if b.estado == Batalha.Estado.VITORIA else Tema.TEXTO_SUAVE)
 	jogador.curar_time()
 	bloqueado = false
 	_atualizar_hud()
@@ -4507,6 +4520,11 @@ func _cartao_destino(d: Dictionary, raiz: Control) -> Control:
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sub.custom_minimum_size = Vector2(269, 0)
 	v.add_child(sub)
+	var caca := not aqui and guilda_ui.destino() == String(d.id)
+	if caca:
+		cartao.add_theme_stylebox_override("panel", Tema.caixa(Color(0.2, 0.08, 0.1), 12, GuildaUI.COR, 4, 8))
+		sub.text = "Seu Procurado está aqui"
+		sub.add_theme_color_override("font_color", GuildaUI.COR)
 	if aqui:
 		v.add_child(Tema.label("Você está aqui", 15, Tema.BOM))
 	elif d.aberto:

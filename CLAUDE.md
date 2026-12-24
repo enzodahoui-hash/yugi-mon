@@ -108,6 +108,7 @@ Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), 
 - Duelo novo contra mago: passe `rival` à `TelaEstrategica` (`AcoesInterior.rival_do_duelo`) e o prêmio de verdade em `premio`. Time, estilo e deck de cada mago ficam em
   `data/rivais.json` (`gerar_rivais.py`; regras em `core/rivais.gd`, que também guarda o placar), o prêmio passa por `core/premio_duelo.gd` e as frases do "Por que perdi" por `core/licao_duelo.gd`.
 - Circuito dos Magos: `core/circuito.gd` + `data/circuito.json` (divisões, prêmios, temporada de 5 semanas), telas `circuito_ui`/`tela_circuito`, emblemas em `gerar_circuito.py`. O `teste_circuito` simula os estilos e acusa um que ganhe ou perca demais.
+- Liga com limite de PM: a luta e a apresentação mostram o PM (`Mistico.teto_pm > 0`), não o nível. Prêmio de raid sai no painel `ui/premio_raid.gd`, que compara o inventário antes e depois.
 - Meta da semana: `core/meta_semana.gd` + `data/meta_semana.json`, aba da Rotina. Meta nova precisa de um contador em `MetaSemana.contador` e, se depende de nível, de um `antes`.
 - Item novo: explique em `data/guia_itens.json` (o que é, para que serve, onde usar, como conseguir). A Mochila (`ui/tela_mochila.gd`) é a única tela de itens e o `teste_mochila` acusa item sem explicação.
 - `COMECO_SIMPLES` em `mundo.gd` é uma proposta (abertura curta e barra simples) que espera o ok do dono: não ligue sem ele.

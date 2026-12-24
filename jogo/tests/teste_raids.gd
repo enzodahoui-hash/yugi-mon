@@ -5,6 +5,7 @@ extends SceneTree
 ## limite de 30 rodadas, aprendizes com reserva e recompensas. Simula cenários para o equilíbrio.
 ## Com vídeo, salva o mapa com a fenda, a entrada, o aviso de desvio e o resultado.
 
+var _premio_print: Array = []
 var falhas := 0
 var rng := RandomNumberGenerator.new()
 
@@ -231,6 +232,14 @@ func _batalha() -> void:
 	_checar(j.inventario.quantidade("po_arcano") > po and int(j.raid.vencidas) == 1 and int(j.raid.perfeitos) == 2, "recompensas e contadores")
 	_checar(int(a.raids) == 1 and int(a.batalhas) == 1, "o aprendiz conta a raid")
 	_checar(not txt.any(func(x): return String(x).contains("em breve")), "a captura já existe (H7): sem 'em breve'")
+	# painel do fim: o que aumentou vira ícone, o resto continua em texto
+	var antes_p := PremioRaid.retrato(j)
+	var txt_p := Raids.aplicar_resultado(j, {"estrelas": 4, "chefe": bw.chefe.especie_id, "elemento": "fogo"}, bw, [], rng)
+	var g := PremioRaid.ganhos(antes_p, PremioRaid.retrato(j))
+	_checar(g[0][0] == "aco" and int(g[0][1]) == 4 * int(Raids.dados().recompensas.aco_por_estrela), "o painel conta o Aço ganho")
+	_checar(g.any(func(x): return String(x[0]).begins_with("frag_")) and g.any(func(x): return x[0] == "po_arcano"), "e os fragmentos e o Pó")
+	_checar(not PremioRaid.linhas(txt_p).any(func(x): return String(x).begins_with("Raid vencida!")), "sem repetir em texto")
+	_premio_print = [g, ["Capturado: Brasoberano, PM 2.410!"] + txt_p]
 
 
 ## Cenários de equilíbrio (100 raids cada). desvio: chance de perfeito / parcial.
@@ -274,6 +283,13 @@ func _simular() -> void:
 func _prints() -> void:
 	Config.caminho = "user://teste_config_raids.cfg"
 	Config.recarregar()
+	var pr := PremioRaid.new()
+	pr.montar(_premio_print[0], _premio_print[1], 4)
+	root.add_child(pr)
+	await create_timer(0.3).timeout
+	root.get_texture().get_image().save_png("res://prints/raid_premio.png")
+	_checar(pr.btn.get_global_rect().end.y < 720, "o painel cabe na tela")
+	pr.free()
 	# o mapa do reino com a fenda, revelado em volta dela
 	var j := Jogador.novo("Teste", "fogo", rng)
 	j.nivel = 45

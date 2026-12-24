@@ -7,6 +7,8 @@ const COR := Color("#ff9a8a")
 
 var m  # o mundo (scripts/ui/mundo.gd)
 var _ate_conferir := 0.0
+var seguindo := false  ## "Ir até lá" em andamento: continua sozinho a cada mapa novo, até a zona da caça
+var _mapa_partida := ""  # onde o trecho atual começou
 
 
 func _init(mundo) -> void:
@@ -46,6 +48,8 @@ func visitar(aba: String) -> void:
 
 ## Chamado pelo mundo a cada segundo, sem tela aberta.
 func processar(dt: float) -> void:
+	if seguindo and not m.bloqueado and m.mapa.id != _mapa_partida and m.caminho.is_empty():
+		ir_ate_a_caca()
 	_ate_conferir -= dt
 	if _ate_conferir > 0.0:
 		return
@@ -110,7 +114,20 @@ func fim_da_caca(c: Dictionary, venceu: bool, capturado: bool) -> void:
 
 
 ## Leva o mago até a zona do contrato andando: sai da sala, vai ao Portão dos Reinos ou à grama da zona.
+## Vai até a zona do contrato, um mapa por vez: sai do prédio, chega ao Portão e, do outro lado, segue até a grama.
+## Andar com o teclado ou escolher outro destino cancela.
 func ir_ate_a_caca() -> void:
+	_andar_ate_a_caca()
+	_mapa_partida = m.mapa.id
+	seguindo = destino() != "" and m.mapa.id != destino()
+
+
+## Mapa do contrato em andamento ("" = sem contrato).
+func destino() -> String:
+	return String(Guilda.ativo(m.jogador).get("mapa", ""))
+
+
+func _andar_ate_a_caca() -> void:
 	var c := Guilda.ativo(m.jogador)
 	if c.is_empty():
 		return
@@ -146,9 +163,17 @@ func aviso() -> Control:
 		return null
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 4)
-	h.tooltip_text = "Procurado: %s. Ande na grama alta de %s, %s." % [c.alcunha, c.zona, Rastreio.nome_reino(c.mapa)]
+	h.tooltip_text = "Procurado: %s. Ande na grama alta de %s, %s. Toque para ir até lá." % [c.alcunha, c.zona, Rastreio.nome_reino(c.mapa)]
 	h.add_child(Tema.icone_item("contrato_guilda", 26))
-	h.add_child(Tema.label("%d/%d" % [int(c.pistas), int(Guilda.cfg().pistas)], 15, COR))
+	h.add_child(Tema.label("%d/%d · ir" % [int(c.pistas), int(Guilda.cfg().pistas)], 15, COR))
+	h.mouse_filter = Control.MOUSE_FILTER_STOP
+	h.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	for f in h.get_children():
+		f.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.gui_input.connect(func(ev):
+		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and not m.bloqueado:
+			h.accept_event()
+			ir_ate_a_caca())
 	return h
 
 

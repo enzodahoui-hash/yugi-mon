@@ -643,8 +643,10 @@ func _desenhar_barra(bar: Control, m: Mistico) -> void:
 	bar.draw_circle(Vector2(10, 12), 10, Color(0, 0, 0, 0.7))
 	bar.draw_circle(Vector2(10, 12), 8, cor_el)
 	var fonte := get_theme_default_font()
-	bar.draw_string_outline(fonte, Vector2(24, 5), "Nv %d" % m.nivel, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.9))
-	bar.draw_string(fonte, Vector2(24, 5), "Nv %d" % m.nivel, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE)
+	# liga com limite: o nível engana (todos encolhem até o mesmo PM), então aparece o PM
+	var forca := "%s PM" % Rotina.milhar(m.pm()) if m.teto_pm > 0 else "Nv %d" % m.nivel
+	bar.draw_string_outline(fonte, Vector2(24, 5), forca, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.9))
+	bar.draw_string(fonte, Vector2(24, 5), forca, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE)
 	if batalha.atual == m and not _formacao:
 		bar.draw_rect(Rect2(Vector2(19, 6), Vector2(92, 12)), Tema.OURO, false, 2.0)
 	if batalha.eh_reforco(m):  # o Místico do aprendiz leva o nome dele em dourado
