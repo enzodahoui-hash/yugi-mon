@@ -38,7 +38,7 @@ var torre := false
 var extras_compradas := 0
 var pode_comprar := false  # dá para pagar mais tentativas: ela espera em vez de fugir na última
 var falhas := 0
-var erros_ouro := 0  # falhas que já somaram chance (Selo de Ouro ou de Diamante contra lendária na natureza)
+var paciencia := 0.0  # chance que as falhas já somaram contra a lendária na natureza (cada selo soma o seu tanto)
 
 
 static func na_torre(m: Mistico, semente := -1) -> Captura:
@@ -185,13 +185,21 @@ func bonus_erros() -> float:
 	if torre:
 		return minf(float(dados().torre.cresce_max), falhas * float(dados().torre.cresce))
 	var l: Dictionary = dados().lendaria
-	return minf(float(l.cresce_max), erros_ouro * float(l.cresce))
+	return minf(float(l.cresce_max), paciencia)
 
 
 ## Risco de a lendária fugir se este arremesso falhar.
-static func risco_fuga(p_selo: String, fruta: String, acertou := true) -> float:
+static func risco_fuga(p_selo: String, fruta: String, acertou := true, curva := false) -> float:
 	var l: Dictionary = dados().lendaria
-	return float(l.fuga.get(p_selo, l.fuga.cobre)) + (0.0 if fruta != "" else float(l.sem_fruta)) + (0.0 if acertou else float(l.errou))
+	var r := float(l.fuga.get(p_selo, l.fuga.cobre)) + (0.0 if fruta != "" else float(l.sem_fruta))
+	if acertou and curva:
+		r *= float(l.curva_acalma)
+	return r + (0.0 if acertou else float(l.errou))
+
+
+## Ela ainda não foge neste arremesso, aconteça o que acontecer?
+func arremesso_livre() -> bool:
+	return fica and arremessos < int(dados().lendaria.livres)
 
 
 static func mult_fruta(fruta: String) -> float:
@@ -256,9 +264,8 @@ func arremessar(acertou: bool, anel: float, curva: bool, fruta := "") -> Diction
 			else:
 				r.resultado = "escapou"
 	if resultado == "" and fica:
-		if selo_usado in ["ouro", "diamante"]:
-			erros_ouro += 1
-		if rng.randf() < risco_fuga(selo_usado, fruta, acertou):
+		paciencia += float(dados().lendaria.cresce.get(selo_usado, 0.0))
+		if arremessos > int(dados().lendaria.livres) and rng.randf() < risco_fuga(selo_usado, fruta, acertou, curva):
 			resultado = "fugiu"
 			r["fugiu"] = true
 	if resultado == "":

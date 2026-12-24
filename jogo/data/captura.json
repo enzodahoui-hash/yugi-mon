@@ -1,8 +1,8 @@
 {
   "_sobre": "Captura com arremesso (Fase H7, docs/briefings/raids-aprendizes-captura.md §3). Lido por scripts/core/captura.gd. Chances da raid: base + 1 por aprendiz que lutou + 1 se o seu time deu mais dano que os aprendizes + 2 com 3 ou mais desvios perfeitos (máximo 10). Na natureza: lendária segue a regra de 'lendaria'; os outros, as tentativas da captura clássica. Chance final = chance da espécie (cartas.json → captura_base pela raridade) × selo × acerto × curva × fruta, até 'chance_max'. O anel encolhe e cresce em 'periodo_anel' segundos entre 'anel_min' e 1 (fração do raio).",
   "chances": {"base": 5, "por_aprendiz": 1, "mais_dano": 1, "perfeitos_min": 3, "por_perfeitos": 2, "max": 10},
-  "_lendaria": "Lendária na natureza (pedido do dono em 24/12): sem número fixo de tentativas. Ela fica, e a cada arremesso que não captura há um risco pequeno de fugir: o do selo, mais 'sem_fruta' e 'errou' (nem acertou). Cada falha com Selo de Ouro soma 'cresce' na chance do próximo arremesso, até 'cresce_max'. Na raid nada muda: as tentativas são contadas.",
-  "lendaria": {"fuga": {"diamante": 0.01, "ouro": 0.03, "prata": 0.08, "cobre": 0.16}, "sem_fruta": 0.03, "errou": 0.02, "cresce": 0.25, "cresce_max": 2.0},
+  "_lendaria": "Lendária na natureza (pedido do dono em 24/12): sem número fixo de tentativas. Ela fica, e a cada arremesso que não captura há um risco pequeno de fugir: o do selo, mais 'sem_fruta' e 'errou' (nem acertou). Os primeiros 'livres' arremessos nunca a espantam, e acertar com curva multiplica o risco por 'curva_acalma'. Cada falha soma o 'cresce' do selo usado na chance do próximo arremesso, até 'cresce_max'. Números escolhidos com ferramentas/medir_captura_lendaria.py. Na raid nada muda: as tentativas são contadas.",
+  "lendaria": {"fuga": {"diamante": 0.01, "ouro": 0.03, "prata": 0.08, "cobre": 0.16}, "sem_fruta": 0.03, "errou": 0.03, "livres": 1, "curva_acalma": 0.5, "cresce": {"cobre": 0.0, "prata": 0.12, "ouro": 0.25, "diamante": 0.35}, "cresce_max": 2.0},
   "_torre": "Guardiã de ginásio vencida (pedido do dono em 24/12): a torre dá 'tentativas' selos, a forma evoluída pesa menos ('mult_estagio'), e cada falha soma 'cresce' na chance até 'cresce_max'. O jogador pode trocar o selo da torre por um Selo de Prata ou de Ouro dele, e pagar Lumes por fruta avulsa ou por mais 'extra' tentativas ('extra_preco', até 'extra_vezes').",
   "torre": {"tentativas": 8, "mult_estagio": [1.0, 0.85, 0.7], "cresce": 0.1, "cresce_max": 0.6, "extra": 3, "extra_preco": 20, "extra_vezes": 3, "frutas": {"jabuticaba_runica": 5, "pitanga_dourada": 20, "caja_gemeo": 15}},
   "_mult_estagio": "Fase L6: a chance da espécie na natureza é multiplicada pelo estágio da linha (índice 0 = 1ª forma ou espécie sem evolução, 1 = 2ª forma, 2 = 3ª). Lendárias, supremas e raids não mudam.",
@@ -18,7 +18,8 @@
     "muito_boa": {"nome": "Muito boa!",  "anel_max": 0.6, "mult": 1.4,  "xp": 50},
     "boa":       {"nome": "Boa!",        "anel_max": 1.0, "mult": 1.15, "xp": 10}
   },
-  "curva": {"mult": 1.3, "xp": 10, "voltas": 1.0},
+  "_curva": "mult: chance de capturar a mais; mira e mira_curva: raio em que o selo acerta (com curva é um pouco maior); desvio: o quanto a curva pode sair do lugar (x, y).",
+  "curva": {"mult": 1.4, "xp": 10, "voltas": 1.0, "mira": 100, "mira_curva": 125, "desvio": [20, 12]},
   "primeiro_arremesso_xp": 50,
   "defesa": {"comum": 0.04, "incomum": 0.06, "rara": 0.08, "epica": 0.12, "lendaria": 0.2, "mitica": 0.24, "suprema": 0.3},
   "balancos": [1, 3],

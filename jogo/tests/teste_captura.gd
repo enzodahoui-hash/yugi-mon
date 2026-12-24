@@ -154,6 +154,37 @@ func _frutas_e_carta() -> void:
 	_checar(s4.usar_aprisionamento(j) and s4.resultado == "capturado", "Aprisionamento garante a captura")
 	_checar(not j.inventario.cartas.has("aprisionamento") and not j.deck.has("aprisionamento"), "a carta é gasta")
 	_checar(not Captura.new(m, 5).usar_aprisionamento(j), "sem a carta não funciona")
+	# a curva ajuda um pouco em tudo, e o primeiro arremesso nunca espanta a lendária
+	var cv: Dictionary = Captura.dados().curva
+	_checar(float(cv.mult) > 1.3 and float(cv.mult) <= 1.45 and float(cv.mira_curva) > float(cv.mira), "curva: um pouco mais de mira e de chance")
+	_checar(float(cv.mira_curva) - Vector2(cv.desvio[0], cv.desvio[1]).length() >= float(cv.mira), "o desvio da curva nunca tira o que a mira maior dá")
+	_checar(Captura.risco_fuga("cobre", "", true, true) < Captura.risco_fuga("cobre", "", true), "acertar com curva acalma")
+	var fugiu_1 := 0
+	for i in 300:
+		var l1 := Captura.new(Mistico.criar("jaguaraz", 30, rng), 3, 1.0, i)
+		l1.selo_usado = "cobre"
+		_checar(l1.arremesso_livre(), "o primeiro é livre")
+		l1.arremessar(false, 0.9, false, "")
+		fugiu_1 += int(l1.resultado == "fugiu")
+	_checar(fugiu_1 == 0, "ninguém foge no primeiro arremesso")
+	var perfis := {}
+	for perf in [["novato", 0.70, 0.05, 0.30, 0.10], ["médio", 0.85, 0.12, 0.45, 0.45], ["craque", 0.95, 0.35, 0.50, 0.90]]:
+		for jogo in [["cobre", ""], ["ouro", "jabuticaba_runica"]]:
+			var ok := 0
+			var selos := 0
+			for i in 400:
+				var l := Captura.new(Mistico.criar("jaguaraz", 30, rng), 3, float(Dados.config_cartas.selos[jogo[0]].multiplicador), i)
+				l.selo_usado = jogo[0]
+				while not l.acabou():
+					var c: bool = rng.randf() < float(perf[4])
+					var q: float = rng.randf()
+					l.arremessar(rng.randf() < minf(0.99, float(perf[1]) + (0.05 if c else 0.0)), 0.2 if q < float(perf[2]) else (0.5 if q < float(perf[2]) + float(perf[3]) else 0.9), c, jogo[1])
+				ok += int(l.resultado == "capturado")
+				selos += l.arremessos
+			perfis[perf[0] + " " + jogo[0]] = ok / 4.0
+			print("lendária, %s com %s: %.0f%% capturadas, %.1f selos" % [perf[0], jogo[0], ok / 4.0, selos / 400.0])
+	_checar(perfis["craque cobre"] > perfis["novato cobre"] + 20.0, "jogar bem vale mais que selo caro")
+	_checar(perfis["novato ouro"] > 82.0 and perfis["craque ouro"] > 95.0, "selo bom com fruta quase sempre captura")
 	# lendária na natureza: fica, a chance cresce com o Selo de Ouro e quase não foge com selo e fruta bons
 	var taxa := {}
 	for sel in ["ouro", "cobre"]:
@@ -166,12 +197,12 @@ func _frutas_e_carta() -> void:
 			while not l.acabou():
 				l.arremessar(l.arremessos % 6 != 5, 0.4, false, fr)
 				if l.resultado == "" and sel == "ouro":
-					_checar(l.chance("muito_boa", false, "") > antes or l.erros_ouro > 8, "cada falha com Ouro aumenta a chance")
+					_checar(l.chance("muito_boa", false, "") > antes or l.paciencia >= 2.0, "cada falha com Ouro aumenta a chance")
 			_checar(l.chances == 3, "lendária não conta tentativas")
 			ok += int(l.resultado == "capturado")
 		taxa[sel] = ok / 6.0
 	print("lendária na natureza: ouro com fruta %.0f%%, cobre sem fruta %.0f%%" % [taxa.ouro, taxa.cobre])
-	_checar(taxa.ouro > 85.0 and taxa.ouro < 99.5 and taxa.cobre < 45.0, "usar bons selos e frutas é o que segura a lendária")
+	_checar(taxa.ouro > 85.0 and taxa.ouro <= 100.0 and taxa.cobre < 45.0, "usar bons selos e frutas é o que segura a lendária")
 	_checar(not Captura.new(Mistico.criar("jaguaraz", 30, rng), 5, 1.0, 1, true).fica, "na raid as tentativas são contadas")
 
 
@@ -300,7 +331,8 @@ func _prints() -> void:
 	tn.sessao = Captura.new(Mistico.criar(Raids.candidatos_chefe("lendaria")[0], 52, rng), 5, 1.0, 12)
 	tn.titulo = "Lendária enfraquecida!"
 	j.inventario.adicionar("selo_diamante", 3)
-	tn.sessao.erros_ouro = 2
+	tn.sessao.paciencia = 0.5
+	tn.sessao.arremessos = 2
 	root.add_child(tn)
 	_checar(tn.selo == "diamante", "a tela já abre com o Diamante contra a lendária")
 	await _print("captura_natureza")

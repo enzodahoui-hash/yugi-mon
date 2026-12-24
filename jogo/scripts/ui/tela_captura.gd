@@ -195,7 +195,11 @@ func _atualizar_info() -> void:
 	var ch := sessao.chance("muito_boa", false, fruta)
 	_info.text = "Chances: %d/%d   ·   Dificuldade: %s   ·   com acerto Muito boa: %d%%" % [sessao.chances, sessao.chances_total, dif, roundi(ch * 100)]
 	if sessao.fica:
-		_info.text = "Lendária: ela fica, sem limite de arremessos   ·   com acerto Muito boa: %d%%   ·   risco de fugir se falhar: %d%%" % [roundi(ch * 100), roundi(Captura.risco_fuga(selo, fruta) * 100)]
+		var risco := "este arremesso não a espanta" if sessao.arremesso_livre() else "risco de fugir se falhar: %d%%, com curva %d%%" % [
+			roundi(Captura.risco_fuga(selo, fruta) * 100), ceili(Captura.risco_fuga(selo, fruta, true, true) * 100)]
+		_info.text = "Muito boa: %d%%, com curva %d%%   ·   %s" % [roundi(ch * 100), roundi(sessao.chance("muito_boa", true, fruta) * 100), risco]
+		if sessao.arremessos > 0:
+			_info.text += "   ·   selos gastos: %d" % sessao.arremessos
 	if sessao.torre:
 		_info.text = "Tentativas: %d de %d   ·   com acerto Muito boa: %d%%" % [sessao.chances, sessao.chances_total, roundi(ch * 100)]
 		if sessao.chances <= 0:
@@ -361,10 +365,11 @@ func arremessar_para(ponto: Vector2, curva := false) -> void:
 	_montar_lado()
 	Som.efeito("arremesso")
 	if curva:
-		ponto += Vector2(sessao.rng.randf_range(-35, 35), sessao.rng.randf_range(-20, 20))
+		var dv: Array = Captura.dados().curva.desvio
+		ponto += Vector2(sessao.rng.randf_range(-dv[0], dv[0]), sessao.rng.randf_range(-dv[1], dv[1]))
 	var lado := (signf(_giro) if _giro != 0.0 else 1.0) if curva else 0.0
 	var x0 := _selo.pos.x
-	var acertou := ponto.distance_to(CENTRO + Vector2(0, -20)) < 100.0
+	var acertou := ponto.distance_to(CENTRO + Vector2(0, -20)) < float(Captura.dados().curva["mira_curva" if curva else "mira"])
 	await _selo.voar(ponto, CHAO if ponto.y < CHAO else ponto.y + 30.0, lado, 95.0 if curva else 125.0)
 	var r := sessao.arremessar(acertou, anel(), curva, f)
 	ultimo = r
@@ -403,7 +408,7 @@ func _animar(r: Dictionary, curva: bool, vel_x := 0.0) -> void:
 				_selo.fechar()
 				if Config.efeitos_completos():
 					EfeitosBatalha.estouro_estrelas(self, _selo.pos)
-				_mostrar("%s foi capturado!" % sessao.mistico.nome, Tema.OURO)
+				_mostrar("%s foi capturado!%s" % [sessao.mistico.nome, "  %d selo%s" % [sessao.arremessos, "" if sessao.arremessos == 1 else "s"] if sessao.fica else ""], Tema.OURO)
 				await get_tree().create_timer(1.2).timeout
 				return
 			_mostrar("%s escapou do selo!" % sessao.mistico.nome, Tema.RUIM)
@@ -491,7 +496,7 @@ func _desenhar_frente() -> void:
 			c.draw_string(fc, _selo.pos + Vector2(-lc * 0.5, -74), "Curva!", HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(1, 0.88, 0.4))
 	if not _voando and not sessao.acabou():
 		var f := get_theme_default_font()
-		var dica := "Arraste o selo para cima e solte · gire em círculo antes de soltar para fazer curva" if selos_restantes() > 0 else "Sem selos para arremessar"
+		var dica := "Arraste o selo para cima e solte · gire em círculo antes: a curva acerta mais fácil e captura mais" if selos_restantes() > 0 else "Sem selos para arremessar"
 		var w := f.get_string_size(dica, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
 		c.draw_string_outline(f, Vector2(640 - w * 0.5, 712), dica, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 5, Color(0, 0, 0, 0.8))
 		c.draw_string(f, Vector2(640 - w * 0.5, 712), dica, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Tema.TEXTO)
