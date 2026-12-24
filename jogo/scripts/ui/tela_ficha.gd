@@ -95,16 +95,17 @@ func _montar_mago() -> void:
 	_brilho.size = Vector2(332, 260)
 	_brilho.clip_contents = true
 	_brilho.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var luz := _brilho  # a tela remontada troca _brilho; cada um desenha em si mesmo
 	_brilho.draw.connect(func():
 		var c := Vector2(166, 138)
 		for i in 14:
 			var a := _tempo * 0.18 + TAU * i / 14.0
-			_brilho.draw_colored_polygon(PackedVector2Array([c, c + Vector2.from_angle(a - 0.09) * 210, c + Vector2.from_angle(a + 0.09) * 210]), Color(cor, 0.07))
-		_brilho.draw_circle(c, 104, Color(cor, 0.12))
-		_brilho.draw_arc(c, 108, 0, TAU, 64, Color(cor, 0.5), 2)
+			luz.draw_colored_polygon(PackedVector2Array([c, c + Vector2.from_angle(a - 0.09) * 210, c + Vector2.from_angle(a + 0.09) * 210]), Color(cor, 0.07))
+		luz.draw_circle(c, 104, Color(cor, 0.12))
+		luz.draw_arc(c, 108, 0, TAU, 64, Color(cor, 0.5), 2)
 		for i in 6:
 			var a := -_tempo * 0.4 + TAU * i / 6.0
-			_brilho.draw_circle(c + Vector2.from_angle(a) * 108, 3.0 + sin(_tempo * 2 + i), Color(cor, 0.9)))
+			luz.draw_circle(c + Vector2.from_angle(a) * 108, 3.0 + sin(_tempo * 2 + i), Color(cor, 0.9)))
 	add_child(_brilho)
 	var tex := Pele.textura(jogador.caminho_retrato("determinado"), jogador.tom_pele)
 	if tex:

@@ -152,6 +152,7 @@ func _mundo() -> void:
 	# um rival ataca a minha torre
 	var id := "fogo_1"
 	var tr := Ginasios.torre(j, id)
+	Ginasios.cfg().npc.chance_aliado = 0.0  # sem visita sorteada: a conta de guardiãs é exata
 	tr.guardas = []
 	tr.ordem = ""
 	Ginasios.colocar(j, id, j.estabulo[2], Ginasios.agora() - 6 * 3600)

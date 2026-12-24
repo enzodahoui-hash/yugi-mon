@@ -200,7 +200,7 @@ func _sequencia() -> void:
 	_checar(int(Sequencia.proximo_marco(j).vitorias) == 75, "depois do 50, repete a cada 25")
 	_checar(j.inventario.quantidade("bau_espiritual") == 1 and j.inventario.quantidade("bau_espiritual_dourado") == 1, "baús nos 30 e 50")
 	Sequencia.fim_de_batalha(j, b, "duelo", false)
-	_checar(Sequencia.atual(j) == 0 and Sequencia.recorde(j) == 60 and int(j.diario.duelos_perdidos) == 1, "derrota zera, recorde fica")
+	_checar(Sequencia.atual(j) == 50 and Sequencia.recorde(j) == 60 and int(j.diario.duelos_perdidos) == 1, "derrota volta ao marco de baixo, recorde fica")
 	# antes do nível 20 não há baú
 	var k := _novo(5)
 	for i in 30:
