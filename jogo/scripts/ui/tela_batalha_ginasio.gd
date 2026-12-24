@@ -2,7 +2,8 @@ class_name TelaBatalhaGinasio
 extends Control
 ## Luta de ginásio em tempo real (regras em core/batalha_ginasio.gd).
 ## Tocar na arena (ou segurar) = golpe rápido. Botão grande = golpe carregado. Deslizar para um lado, as setas ou os
-## botões ◀ ▶ = esquivar: o anel em volta da sua criatura fecha na hora do golpe do rival.
+## botões ◀ ▶ = esquivar. O golpe carregado da guardiã não tem aviso nenhum na tela (pedido do dono, 24/12): ela para de bater,
+## se encolhe e treme; é olhar e desviar quando ela salta.
 
 signal terminou(b: BatalhaGinasio)
 signal fechou
@@ -40,6 +41,7 @@ var _vis_hp := 1.0      # barras descem macio
 var _vis_ini := 1.0
 var _tremor := 0.0
 var _som := -1
+var _tw_preparo: Tween
 var _sair_pedido := false
 var _tipos := {}  # ícone de cada elemento, guardado aqui: load() dentro do _draw vira quadrado branco
 
@@ -237,12 +239,6 @@ func _process(dt: float) -> void:
 	_vis_ini = move_toward(_vis_ini, b.ini().hp / b.ini().hp_max, dt * 1.2)
 	_tremor = maxf(0.0, _tremor - dt * 30.0)
 	position = Vector2(randf_range(-_tremor, _tremor), randf_range(-_tremor, _tremor)) if _tremor > 0.0 and not Config.qualidade_baixa() else Vector2.ZERO
-	# a guardiã pisca antes de bater
-	if b.ini_aviso > 0.0:
-		var f := 0.5 + 0.5 * sin(_t * 26.0)
-		_arte_ini.self_modulate = Color.WHITE.lerp(Color(1.9, 0.75, 0.55), f)
-	elif _arte_ini.self_modulate != Color.WHITE and not b.ini().caiu():
-		_arte_ini.self_modulate = Color.WHITE
 	_arte.brilho = 0.8 if b.pode_carregar() else 0.0
 	_hud.queue_redraw()
 	_btn_carga.queue_redraw()
@@ -270,7 +266,11 @@ func _mostrar(ev: Dictionary) -> void:
 			var em := _arte if meu else _arte_ini
 			var el := String(ev.golpe.elemento)
 			var alvo := _centro(em)
-			if ev.forte:
+			if ev.forte and ev.esquivou:  # passou ao lado
+				EfeitosBatalha.projetil(_fx, _centro(de), Vector2(560, 760), el, 1.6)
+				_arena.vibrar(0.5)
+				_usou(b.ini().m, ev.golpe)
+			elif ev.forte:
 				EfeitosBatalha.projetil(_fx, _centro(de), alvo, el, 1.6)
 				EfeitosBatalha.impacto(_fx, alvo, el, 1.8, _centro(de))
 				Som.golpe(el)
@@ -281,9 +281,12 @@ func _mostrar(ev: Dictionary) -> void:
 				_risco(_centro(de), alvo, Tema.cor_elemento(el), 1.0)
 				EfeitosBatalha.clarao(_fx, alvo + Vector2(randf_range(-24, 24), randf_range(-30, 30)), Tema.cor_elemento(el).lightened(0.3), 46.0, 0.18)
 				Som.golpe(el, -9.0, randf_range(0.95, 1.12))
-			_bote(de, 46.0 if ev.forte else 26.0)
-			if ev.esquivou:
-				_numero(alvo, "Esquivou!  −%d" % int(ev.dano), Color("#9ff0ff"), 24)
+			_bote(de, (120.0 if meu else 46.0) if ev.forte else 26.0)
+			if ev.esquivou and ev.forte:
+				_numero(alvo, "Desviou!", Color("#9ff0ff"), 38)
+				Som.efeito("conquista", -10.0, 1.4)
+			elif ev.esquivou:
+				_numero(alvo, "−%d" % int(ev.dano), Color("#9ff0ff"), 22)
 			else:
 				AnimAcao.levar_dano(em, false, ev.forte)
 				var cor := Color("#ff7a66") if meu else (Color("#ffe27a") if float(ev.mult) > 1.0 else Color.WHITE)
@@ -293,10 +296,8 @@ func _mostrar(ev: Dictionary) -> void:
 				elif float(ev.mult) < 1.0 and ev.forte:
 					_numero(alvo + Vector2(0, 34), "Resistiu", Tema.TEXTO_SUAVE, 18)
 			_atualizar_tiras()
-		"aviso":
-			if ev.forte:
-				_aviso("%s! Desvie!" % ev.golpe.nome, Color("#ff9a5a"), 34)
-				Som.efeito("suspense", -6.0)
+		"preparo":
+			_encolher(float(ev.s))
 		"carregando":
 			EfeitosBatalha.aura(_fx, MEU, _centro(_arte), String(ev.golpe.elemento), float(b._c.carregado_s))
 			_numero(_centro(_arte) + Vector2(0, -150), String(ev.golpe.nome) + "!", Tema.OURO, 26)
@@ -341,8 +342,24 @@ func _mostrar(ev: Dictionary) -> void:
 				terminou.emit(b)
 
 
+## O preparo do golpe carregado: ela recua, abaixa, treme cada vez mais e segura um instante antes do salto.
+func _encolher(s: float) -> void:
+	var salto := 0.2  # o salto começa antes do golpe: quem espera por ele ainda desvia
+	_tw_preparo = _arte_ini.create_tween().set_parallel()
+	_tw_preparo.tween_property(_arte_ini, "pose_desloc", Vector2(-70, -26), salto).set_delay(s - salto).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	_tw_preparo.tween_property(_arte_ini, "pose_esmaga", Vector2(0.94, 1.08), salto).set_delay(s - salto)
+	_tw_preparo.tween_property(_arte_ini, "pose_desloc", Vector2(52, 10), s * 0.45).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	_tw_preparo.tween_property(_arte_ini, "pose_esmaga", Vector2(1.14, 0.78), s * 0.45).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	_tw_preparo.tween_method(func(k: float): _arte_ini.pose_giro = 0.09 * k + sin(k * 46.0) * 0.03 * k, 0.0, 1.0, s - salto)
+
+
 ## Investida curta para a frente (a arte olha para a esquerda: x < 0 é a frente dela).
 func _bote(a: ArteCriatura, quanto: float) -> void:
+	if a == _arte_ini and _tw_preparo:
+		_tw_preparo.kill()
+		_tw_preparo = null
+		a.pose_giro = 0.0
+		a.create_tween().tween_property(a, "pose_esmaga", Vector2.ONE, 0.12)
 	var tw := a.create_tween()
 	tw.tween_property(a, "pose_desloc", Vector2(-quanto, 0), 0.07).set_ease(Tween.EASE_OUT)
 	tw.tween_property(a, "pose_desloc", Vector2.ZERO, 0.14)
@@ -503,21 +520,9 @@ func _desenhar_hud() -> void:
 		_hud.draw_rect(Rect2(r.position + Vector2(0, 9), Vector2(72.0 * l.energia / 100.0, 4)), Color("#6ac8ff"))
 		_hud.draw_string_outline(f, _tiras[i].position + Vector2(7, 18), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 4, Color(0, 0, 0, 0.8))
 		_hud.draw_string(f, _tiras[i].position + Vector2(7, 18), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Tema.TEXTO_SUAVE)
-	# anel do desvio: fecha em cima da minha criatura na hora do golpe
-	if b.ini_aviso > 0.0:
-		var c := _centro(_arte)
-		var fr := b.ini_aviso / b.ini_aviso_total
-		var ja := b.ini_aviso <= float(b._c.esquiva_s) * 0.85
-		var cor := Color("#7dffa0") if ja else Color("#ff9a5a")
-		_hud.draw_arc(c, 130.0, 0, TAU, 64, Color(1, 1, 1, 0.55), 3.0)
-		_hud.draw_arc(c, 130.0 + 170.0 * fr, 0, TAU, 64, cor, 9.0 if b.ini_forte else 5.0)
-		var txt := "Desvie agora!" if ja else "Prepare-se"
-		if b.ini_forte or ja:
-			_hud.draw_string_outline(f, c + Vector2(-120, -194), txt, HORIZONTAL_ALIGNMENT_CENTER, 240, 24, 7, Color(0, 0, 0, 0.9))
-			_hud.draw_string(f, c + Vector2(-120, -194), txt, HORIZONTAL_ALIGNMENT_CENTER, 240, 24, cor)
 	if _t < 6.0:
 		_hud.draw_style_box(Tema.caixa(Color("#150e26", 0.8 * clampf(6.0 - _t, 0.0, 1.0)), 10, Color(0, 0, 0, 0), 0, 0), Rect2(836, 632, 324, 64))
-		var linhas := ["Toque para atacar (segure para repetir)", "Deslize para o lado para esquivar"]
+		var linhas := ["Toque para atacar (segure para repetir)", "Ela se encolheu? Deslize para o lado!"]
 		for i in 2:
 			_hud.draw_string(f, Vector2(836, 658 + i * 25), linhas[i], HORIZONTAL_ALIGNMENT_CENTER, 324, 15, Color(1, 1, 1, clampf(6.0 - _t, 0.0, 1.0)))
 

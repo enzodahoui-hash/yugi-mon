@@ -1,7 +1,8 @@
 class_name BatalhaGinasio
 extends RefCounted
 ## Luta de ginásio em tempo real, um contra um: tocar dá o golpe rápido e enche a energia, a energia solta o golpe
-## carregado e esquivar na hora do aviso quase zera o dano. Vence quem derrubar todas as guardiãs antes do tempo.
+## carregado. A guardiã bate sem parar, quase no seu ritmo, e a energia dela também enche: aí ela para, se encolhe (o preparo,
+## sem nenhum aviso escrito) e solta o carregado. Esquivar na hora certa faz esse golpe errar. Vence quem derrubar todas antes do tempo.
 ## Só regras: a tela chama `tick(dt)` e as ações, e lê o que aconteceu em `eventos` (e limpa).
 ## Números em data/ginasios.json ("batalha"). Tipos e afinidade são os mesmos das outras batalhas.
 
@@ -40,10 +41,11 @@ var _quer_carga := false  # pedido no meio de um golpe rápido: sai assim que de
 var _esquiva := 0.0       # janela em que o dano quase não passa
 var _espera_esquiva := 0.0
 var _pausa := 0.8         # troca de guardiã / de criatura
-var _ini_t := 1.6         # até o próximo aviso do rival
-var ini_aviso := -1.0     # > 0: o golpe vai cair em X s
-var ini_aviso_total := 1.0
-var ini_forte := false
+var _ini_t := 1.6         # até o próximo golpe rápido da guardiã
+var ini_preparo := -1.0   # > 0: ela se encolhe e o golpe carregado cai em X s
+var ini_preparo_total := 1.0
+var _ini_segura := -1.0   # energia cheia: quantos golpes rápidos ela ainda dá antes de preparar
+var desvios_perfeitos := 0
 
 
 func _init(p_time: Array, p_guardas: Array, semente := -1) -> void:
@@ -58,6 +60,7 @@ func _init(p_time: Array, p_guardas: Array, semente := -1) -> void:
 	for g in p_guardas:  # [{m, fator, guarda}]
 		var l := _lutador(g.m, float(g.fator), float(_c.ini_hp))
 		l.guarda = g.get("guarda", {})
+		l.energia = float(_c.ini_energia_inicio)
 		guardas.append(l)
 
 
@@ -200,36 +203,43 @@ func tick(dt: float) -> void:
 			_ferir_guarda(_dano(eu(), ini(), eu().carregado, _poder_carregado(eu().carregado) * 3.0), true)
 			if estado != Estado.LUTANDO or _pausa > 0.0:
 				return
-	if ini_aviso > 0.0:
-		ini_aviso -= dt
-		if ini_aviso <= 0.0:
-			_golpe_da_guarda()
+	if ini_preparo > 0.0:
+		ini_preparo -= dt
+		if ini_preparo <= 0.0:
+			_golpe_da_guarda(true)
 	else:
 		_ini_t -= dt
 		if _ini_t <= 0.0:
-			ini_forte = ini().energia >= 100.0
-			ini_aviso_total = float(_c.ini_carga_s if ini_forte else _c.ini_aviso_s)
-			ini_aviso = ini_aviso_total
-			eventos.append({"tipo": "aviso", "forte": ini_forte, "s": ini_aviso_total, "golpe": ini().carregado if ini_forte else ini().rapido})
+			if ini().energia >= 100.0 and _ini_segura < 0.0:
+				_ini_segura = rng.randi_range(0, int(_c.ini_segura_max))  # não dá para contar os golpes: só olhando
+			if ini().energia >= 100.0 and _ini_segura <= 0.0:
+				_ini_segura = -1.0
+				ini_preparo_total = rng.randf_range(float(_c.ini_preparo_s[0]), float(_c.ini_preparo_s[1]))
+				ini_preparo = ini_preparo_total
+				eventos.append({"tipo": "preparo", "s": ini_preparo_total, "golpe": ini().carregado})
+			else:
+				_ini_segura = maxf(-1.0, _ini_segura - 1.0) if _ini_segura > 0.0 else _ini_segura
+				_golpe_da_guarda(false)
 	_esquiva = maxf(0.0, _esquiva - dt)
 
 
-func _golpe_da_guarda() -> void:
-	ini_aviso = -1.0
+func _golpe_da_guarda(forte: bool) -> void:
+	ini_preparo = -1.0
 	_ini_t = rng.randf_range(float(_c.ini_ritmo[0]), float(_c.ini_ritmo[1]))
 	var l := ini()
-	var g: Dictionary = l.carregado if ini_forte else l.rapido
-	var r := _dano(l, eu(), g, _poder_carregado(g) * 1.6 if ini_forte else float(_c.ini_poder_rapido))
+	var g: Dictionary = l.carregado if forte else l.rapido
+	var r := _dano(l, eu(), g, _poder_carregado(g) * float(_c.ini_mult_carregado) if forte else float(_c.ini_poder_rapido))
 	var esquivou := _esquiva > 0.0
 	if esquivou:
-		r[0] = maxf(1.0, roundf(float(r[0]) * (1.0 - float(_c.esquiva_reduz))))
+		r[0] = 0.0 if forte else maxf(1.0, roundf(float(r[0]) * (1.0 - float(_c.esquiva_reduz))))
 		esquivas += 1
-		eu().energia = minf(100.0, eu().energia + 8.0)  # esquivar na hora também enche a energia
-	l.energia = 0.0 if ini_forte else minf(100.0, l.energia + float(_c.ini_energia))
+		if forte:  # o carregado passou no vazio: metade da energia de presente
+			desvios_perfeitos += 1
+			eu().energia = minf(100.0, eu().energia + float(_c.energia_desvio))
+	l.energia = 0.0 if forte else minf(100.0, l.energia + float(_c.ini_energia))
 	eu().hp = maxf(0.0, eu().hp - float(r[0]))
 	eu().energia = minf(100.0, eu().energia + float(_c.energia_sofrer))
-	eventos.append({"tipo": "dano", "em": "eu", "dano": int(r[0]), "mult": r[1], "forte": ini_forte, "esquivou": esquivou, "golpe": g})
-	ini_forte = false
+	eventos.append({"tipo": "dano", "em": "eu", "dano": int(r[0]), "mult": r[1], "forte": forte, "esquivou": esquivou, "golpe": g})
 	if eu().caiu():
 		_carga = -1.0
 		_quer_carga = false
@@ -248,19 +258,20 @@ func _golpe_da_guarda() -> void:
 func _ferir_guarda(r: Array, forte: bool) -> void:
 	var l := ini()
 	l.hp = maxf(0.0, l.hp - float(r[0]))
+	l.energia = minf(100.0, l.energia + float(_c.ini_energia_sofrer) * (4.0 if forte else 1.0))
 	eventos.append({"tipo": "dano", "em": "ini", "dano": int(r[0]), "mult": r[1], "forte": forte, "esquivou": false, "golpe": eu().carregado if forte else eu().rapido})
 	if not l.caiu():
 		return
 	caidas.append(l.guarda)
-	ini_aviso = -1.0
-	ini_forte = false
+	ini_preparo = -1.0
+	_ini_segura = -1.0
 	eventos.append({"tipo": "caiu", "quem": "ini", "i": ini_atual})
 	if ini_atual + 1 >= guardas.size():
 		_acabar(true)
 		return
 	ini_atual += 1
 	_pausa = 1.0
-	_ini_t = 1.6
+	_ini_t = 0.8
 	eventos.append({"tipo": "proxima", "i": ini_atual})
 
 

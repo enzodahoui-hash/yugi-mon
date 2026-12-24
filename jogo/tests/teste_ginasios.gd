@@ -199,20 +199,20 @@ func _luta() -> void:
 	var j := _jogador()
 	var gs: Array = []
 	for i in 3:
-		gs.append({"m": Mistico.criar("brasalim", 20, rng), "fator": 0.6, "guarda": {}})
-	# parada, ela perde vida; esquivando na hora certa perde bem menos
+		gs.append({"m": Mistico.criar("brasarion", 36, rng), "fator": 0.8, "guarda": {}})
+	# parada, ela perde vida; desviando dos carregados na hora certa perde bem menos
 	var perda := []
 	for esquiva in [false, true]:
-		var b := BatalhaGinasio.new([Mistico.criar("marejax" if Dados.especies.has("marejax") else "brasalim", 30, _semente(3))], gs, 9)
+		var b := BatalhaGinasio.new([Mistico.criar("noctivento", 50, _semente(3))], gs, 9)
 		var t := 0.0
 		var hp0 := b.eu().hp
-		while t < 9.0 and b.estado == BatalhaGinasio.Estado.LUTANDO:
-			if esquiva and b.ini_aviso > 0.0 and b.ini_aviso < 0.2:
+		while t < 18.0 and b.estado == BatalhaGinasio.Estado.LUTANDO:
+			if esquiva and b.ini_preparo > 0.0 and b.ini_preparo < 0.25:
 				b.esquivar(1)
 			b.tick(0.05)
 			t += 0.05
 		perda.append(hp0 - b.eu().hp)
-	_ok(perda[0] > 0.0 and perda[1] < perda[0] * 0.6, "esquivar vale a pena (%.0f contra %.0f)" % [perda[1], perda[0]])
+	_ok(perda[0] > 0.0 and perda[1] < perda[0] * 0.75, "esquivar vale a pena (%.0f contra %.0f)" % [perda[1], perda[0]])
 	# tocando, a energia enche, o golpe carregado sai e as guardiãs caem uma por uma
 	var fortes := Ginasios.candidatas(j).slice(0, 6)
 	var c := BatalhaGinasio.new(fortes, gs, 4)
@@ -228,11 +228,39 @@ func _luta() -> void:
 		c.eventos.clear()
 		t2 += 0.05
 	_ok(c.estado == BatalhaGinasio.Estado.VITORIA and c.caidas.size() == 3, "seis fortes vencem três cansadas em %.0f s" % t2)
-	for x in ["dano", "carregando", "aviso", "caiu", "proxima", "fim"]:
+	for x in ["dano", "carregando", "preparo", "caiu", "proxima", "fim"]:
 		_ok(tipos.has(x), "aconteceu: " + x)
+	_dificuldade()
 	var d := BatalhaGinasio.new(fortes, gs, 4)
 	d.desistir()
 	_ok(d.estado == BatalhaGinasio.Estado.DERROTA, "sair conta como derrota")
+
+
+## Pedido do dono (24/12): uma criatura sozinha não dá conta das três; o time de seis dá, e desviar pesa.
+func _dificuldade() -> void:
+	var r := _semente(11)
+	var placar := {}
+	for caso in [["sozinha", 1, 1.0], ["seis paradas", 6, 0.0], ["seis desviando", 6, 1.0]]:
+		var v := 0
+		for k in 12:
+			var gs: Array = []
+			for i in 3:
+				gs.append({"m": Mistico.criar(Ginasios.especie_para("pedra", 30, r), 30 + i, r), "fator": 0.9, "guarda": {}})
+			var time: Array = []
+			for i in caso[1]:
+				time.append(Mistico.criar(Ginasios.especie_para(["fogo", "agua", "floresta", "vento", "neve", "pantano"][i], 30, r), 30, r))
+			var b := BatalhaGinasio.new(time, gs, 100 + k)
+			while b.estado == BatalhaGinasio.Estado.LUTANDO:
+				b.tocar()
+				if b.pode_carregar() and b.ini_preparo < 0.0:
+					b.carregar()
+				if caso[2] > 0.0 and b.ini_preparo > 0.0 and b.ini_preparo < 0.25:
+					b.esquivar(1)
+				b.tick(0.05)
+				b.eventos.clear()
+			v += int(b.estado == BatalhaGinasio.Estado.VITORIA)
+		placar[caso[0]] = v
+	_ok(placar["sozinha"] <= 1 and placar["seis desviando"] >= 9 and placar["seis desviando"] >= placar["seis paradas"], "dificuldade em 12 lutas: %s" % [placar])
 
 
 ## A guardiã vencida que vem com você: mesma espécie e nível, IV novo que pesa no PM, e chance de Cintilante.
@@ -418,10 +446,12 @@ func _prints() -> void:
 		var foi := false
 		for i in 400:  # até a guardiã preparar um golpe forte
 			tb.avancar(0.05)
-			if tb.b.ini_aviso > 0.0 and tb.b.ini_forte and tb.b.ini_aviso < tb.b.ini_aviso_total * 0.6:
+			if tb.b.ini_preparo > 0.0:
 				foi = true
 				break
-		_ok(foi, "a guardiã usa golpe forte com aviso")
+		_ok(foi, "a guardiã se encolhe antes do golpe forte")
+		await create_timer(tb.b.ini_preparo_total * 0.6).timeout
+		_ok(tb._arte_ini.pose_esmaga.y < 0.95, "dá para ver o preparo na criatura")
 		await _foto("ginasio_desvie")
 		for i in 6000:
 			if tb.b.estado != BatalhaGinasio.Estado.LUTANDO:

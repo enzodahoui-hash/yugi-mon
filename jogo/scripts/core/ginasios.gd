@@ -187,7 +187,7 @@ static func animo_agora(tr: Dictionary, g: Dictionary, t := -1) -> float:
 	return clampf(float(g.animo) - maxf(0.0, h) * float(cfg().animo.por_hora), 0.0, 100.0)
 
 
-## Quanto do PM sobra com esse ânimo: 100% descansada, 35% quase sem ânimo.
+## Quanto do PM sobra com esse ânimo: 100% descansada, 60% quase sem ânimo.
 static func fator(animo: float) -> float:
 	var mi := float(cfg().animo.pm_min)
 	return mi + (1.0 - mi) * clampf(animo, 0.0, 100.0) / 100.0
@@ -241,10 +241,21 @@ static func avancar(j: Jogador, t := -1) -> void:
 	if t < 0:
 		t = agora()
 	for id in estado(j).torres.keys():
+		if int(estado(j).get("treino", 0)) < 1 and not info(id).is_empty():  # saves de antes de 24/12: as guardiãs antigas ficaram para trás
+			_treinar(j, id, estado(j).torres[id], t, 99)
 		if info(id).is_empty():  # a torre saiu do mapa numa versão nova: a guardiã fica livre
 			estado(j).torres.erase(id)
 			continue
 		_avancar_torre(j, id, estado(j).torres[id], t)
+	estado(j).treino = 1
+
+
+## Os magos treinam: a guardiã que ficou muito abaixo das suas sobe até `n` níveis (nunca passa da sua média).
+static func _treinar(j: Jogador, id: String, tr: Dictionary, t: int, n: int) -> void:
+	var alvo := mini(nivel_base(j) + int(cfg().npc.nivel_de), 50)
+	for g in tr.guardas:
+		if String(g.uid) == "" and int(g.nivel) < alvo:
+			g.nivel = mini(int(g.nivel) + n, alvo)
 
 
 static func _avancar_torre(j: Jogador, id: String, tr: Dictionary, t: int) -> void:
@@ -268,6 +279,7 @@ static func _hora(j: Jogador, id: String, tr: Dictionary, t: int) -> void:
 	var r := _rng(j, id, int(t / HORA))
 	var n: Dictionary = cfg().npc
 	var meu := minha_guarda(tr)
+	_treinar(j, id, tr, t, 1)
 	for g in tr.guardas:
 		var h := clampf(float(t - int(g.desde)) / HORA, 0.0, 1.0)
 		g.animo = maxf(0.0, float(g.animo) - h * float(cfg().animo.por_hora))

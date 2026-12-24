@@ -44,7 +44,7 @@
   "por_hora": 4,
   "por_derrota": 50,
   "por_ataque_npc": 25,
-  "pm_min": 0.35,
+  "pm_min": 0.6,
   "doces": {
    "doce_animo": 20,
    "jabuticaba_runica": 10,
@@ -59,8 +59,8 @@
   "chance_ataque_h": 0.12,
   "chance_aliado_h": 0.2,
   "chance_reforco_h": 0.35,
-  "nivel_de": -3,
-  "nivel_ate": 2,
+  "nivel_de": -1,
+  "nivel_ate": 3,
   "magos": ["Aurélio", "Benta", "Caetano", "Dalila", "Eleno", "Flora", "Gael", "Hilda", "Ivo", "Janaína", "Lisandro", "Marisol", "Nuno", "Olívia", "Petra", "Quirino", "Rosa", "Silas", "Tainá", "Ulisses", "Vera", "Zeno"]
  },
  "lumes": {
@@ -102,15 +102,19 @@
   "carregado_min": 70,
   "carregado_max": 130,
   "carregado_s": 0.8,
-  "esquiva_s": 0.45,
-  "esquiva_espera": 0.9,
+  "esquiva_s": 0.5,
+  "esquiva_espera": 1.3,
   "esquiva_reduz": 0.8,
   "troca_s": 1.0,
-  "ini_ritmo": [1.3, 2.0],
-  "ini_aviso_s": 0.55,
-  "ini_carga_s": 1.2,
-  "ini_poder_rapido": 82,
-  "ini_energia": 20,
-  "ini_hp": 2.0
+  "ini_ritmo": [0.6, 0.78],
+  "ini_poder_rapido": 24,
+  "ini_energia": 9,
+  "ini_energia_sofrer": 3,
+  "ini_energia_inicio": 25,
+  "ini_segura_max": 3,
+  "ini_preparo_s": [0.7, 1.05],
+  "ini_mult_carregado": 1.9,
+  "energia_desvio": 25,
+  "ini_hp": 3.0
  }
 }
