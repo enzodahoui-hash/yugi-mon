@@ -7,6 +7,7 @@ Em qualquer sistema:             python ferramentas/misticos.py <comando>
 Comandos do jogo (Godot)
   verificar              confere Python, Pillow e Godot
   jogar                  abre o jogo
+  criador                abre o jogo no modo criador (F1): nível, XP, doces e frutas à vontade, num jogo separado
   editor                 abre o projeto no editor do Godot
   importar               reimporta as artes novas (rode depois de adicionar PNGs)
   testes [nome ...]      roda os testes sem janela (padrão: todos)
@@ -48,7 +49,7 @@ WINDOWS = os.name == "nt"
 
 # ordem: rápidos primeiro
 TESTES = ["teste_sistemas", "teste_batalha", "teste_estrategica", "teste_reinos", "teste_mundo", "teste_tela",
-          "teste_tela_criatura", "teste_economia", "teste_meta_semana", "teste_circuito", "teste_duelos", "teste_duelo_pvp", "teste_bolsa", "teste_andarilhos", "teste_miticas", "teste_telas_cabem", "teste_desafio", "teste_menu", "teste_efeitos", "teste_especies", "teste_cintilantes", "teste_golpes_expansao", "teste_duplas", "teste_aprendizes", "teste_raids", "teste_captura", "teste_caidas", "teste_ermo", "teste_final", "teste_animacao", "teste_interiores", "teste_totens", "teste_expedicao", "teste_rastreio", "teste_casa", "teste_espiritos", "teste_fusao", "teste_talentos", "teste_oficina", "teste_desbloqueios", "teste_vigilia", "teste_simbolos", "teste_fruta_captura", "teste_ovos", "teste_veterano", "teste_baus", "teste_lar", "teste_rotina", "teste_som", "teste_conquistas", "teste_tesouros", "teste_evolucao", "teste_festa", "teste_oficios", "teste_semana", "teste_moveis_vivos", "teste_decoracao", "teste_toque", "teste_cidade", "teste_creche", "teste_academia", "teste_salas", "teste_apresentacao", "teste_guilda", "teste_falas", "teste_cronica", "teste_sagas", "teste_combate", "teste_arena_raid", "teste_ataque_automatico", "teste_ginasios", "teste_mercado", "teste_treino_raid", "teste_desafio_mes", "teste_maestria", "teste_voltar", "teste_passos", "teste_montarias", "teste_mochila", "teste_primeiros_minutos"]
+          "teste_tela_criatura", "teste_economia", "teste_meta_semana", "teste_circuito", "teste_duelos", "teste_duelo_pvp", "teste_bolsa", "teste_andarilhos", "teste_miticas", "teste_telas_cabem", "teste_desafio", "teste_menu", "teste_efeitos", "teste_especies", "teste_cintilantes", "teste_golpes_expansao", "teste_duplas", "teste_aprendizes", "teste_raids", "teste_captura", "teste_caidas", "teste_ermo", "teste_final", "teste_animacao", "teste_interiores", "teste_totens", "teste_expedicao", "teste_rastreio", "teste_casa", "teste_espiritos", "teste_criador", "teste_fusao", "teste_talentos", "teste_oficina", "teste_desbloqueios", "teste_vigilia", "teste_simbolos", "teste_fruta_captura", "teste_ovos", "teste_veterano", "teste_baus", "teste_lar", "teste_rotina", "teste_som", "teste_conquistas", "teste_tesouros", "teste_evolucao", "teste_festa", "teste_oficios", "teste_semana", "teste_moveis_vivos", "teste_decoracao", "teste_toque", "teste_cidade", "teste_creche", "teste_academia", "teste_salas", "teste_apresentacao", "teste_guilda", "teste_falas", "teste_cronica", "teste_sagas", "teste_combate", "teste_arena_raid", "teste_ataque_automatico", "teste_ginasios", "teste_mercado", "teste_treino_raid", "teste_desafio_mes", "teste_maestria", "teste_voltar", "teste_passos", "teste_montarias", "teste_mochila", "teste_primeiros_minutos"]
 GALERIAS = ["galeria", "galeria_cartas", "galeria_evolucoes"]
 FERRAMENTAS = {
     "cenario": "processar_cenario.py", "personagem": "processar_personagem.py", "sprite": "preparar_sprite.py",
@@ -167,14 +168,18 @@ def _falta_importar():
     return False
 
 
-def cmd_jogar(_):
+def cmd_criador(_):
+    return cmd_jogar(_, ["--", "--criador"])
+
+
+def cmd_jogar(_, extras=()):
     if _falta_importar():
         print("Há novidades desde a última vez: preparando o jogo…")
         cmd_importar([])
         marca = os.path.join(JOGO, ".godot", "uid_cache.bin")
         if os.path.exists(marca):
             os.utime(marca)
-    return rodar([godot_ou_sair(), "--path", JOGO]).returncode
+    return rodar([godot_ou_sair(), "--path", JOGO, *extras]).returncode
 
 
 def cmd_editor(_):
@@ -326,7 +331,7 @@ def cmd_musicas(args):
 
 
 COMANDOS = {
-    "verificar": cmd_verificar, "jogar": cmd_jogar, "editor": cmd_editor, "importar": cmd_importar,
+    "verificar": cmd_verificar, "jogar": cmd_jogar, "criador": cmd_criador, "editor": cmd_editor, "importar": cmd_importar,
     "testes": cmd_testes, "prints": cmd_prints, "exportar": cmd_exportar, "web": cmd_web, "mapas": cmd_mapas, "sala": cmd_sala,
     "pixelart": cmd_pixelart, "docs": cmd_docs, "golpes": cmd_golpes, "sons": cmd_sons, "musicas": cmd_musicas,
 }

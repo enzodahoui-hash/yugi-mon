@@ -17,6 +17,8 @@ var msg := ""
 var _arte: TextureRect
 var _tempo := 0.0
 var btn_bau: Button  # testes
+var btn_decks: Array = []  # testes
+var btn_montar: Button  # testes
 var abertura: AberturaBau  # testes
 var _rng_bau := RandomNumberGenerator.new()
 
@@ -286,8 +288,54 @@ func _linha_botoes(y: float) -> HBoxContainer:
 	return h
 
 
+## Quatro decks de espíritos: tocar num deles troca todos os equipados de uma vez.
+func _montar_decks(v: VBoxContainer) -> void:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 6)
+	v.add_child(h)
+	btn_decks = []
+	var d := Espiritos.decks(jogador)
+	for i in Espiritos.DECKS.size():
+		var n: int = d.lista[i].size()
+		var b := Tema.botao("%s  %d" % [Espiritos.DECKS[i][0], n], usar_deck.bind(i), i == int(d.ativo))
+		b.add_theme_font_size_override("font_size", 14)
+		b.custom_minimum_size = Vector2(0, 34)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.tooltip_text = "Deck %s: %s" % [Espiritos.DECKS[i][0], ", ".join(d.lista[i].map(func(id): return String(Espiritos.dados(String(id)).nome).get_slice(",", 0))) if n > 0 else "vazio"]
+		h.add_child(b)
+		btn_decks.append(b)
+
+
+func usar_deck(i: int) -> void:
+	if not Espiritos.usar_deck(jogador, i):
+		return
+	saindo = false
+	encaixe = -1
+	msg = "Deck %s em uso." % Espiritos.DECKS[i][0] if not jogador.espiritos_equipados.is_empty() else "Deck %s vazio: equipe um por um ou toque em Montar sozinho." % Espiritos.DECKS[i][0]
+	if not jogador.espiritos_equipados.is_empty():
+		sel = String(jogador.espiritos_equipados[0])
+	Som.efeito("bonus")
+	mudou.emit()
+	_montar()
+
+
 func _montar_lista(v: VBoxContainer) -> void:
-	v.add_child(Tema.label("Toque no que vai sair:" if saindo else "Equipados (%d de %d espaços)" % [jogador.espiritos_equipados.size(), Espiritos.espacos(jogador)], 16, Tema.BOM if saindo else Tema.OURO, true))
+	_montar_decks(v)
+	var linha := HBoxContainer.new()
+	v.add_child(linha)
+	var eq := Tema.label("Toque no que vai sair:" if saindo else "Equipados (%d de %d espaços)" % [jogador.espiritos_equipados.size(), Espiritos.espacos(jogador)], 16, Tema.BOM if saindo else Tema.OURO, true)
+	eq.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	linha.add_child(eq)
+	btn_montar = _mini("Montar sozinho", func():
+		Espiritos.montar_deck(jogador)
+		saindo = false
+		msg = "Deck %s montado com os melhores que você tem." % Espiritos.DECKS[int(Espiritos.decks(jogador).ativo)][0]
+		Som.efeito("bonus")
+		mudou.emit()
+		_montar())
+	btn_montar.disabled = jogador.espiritos.is_empty() or Espiritos.espacos(jogador) == 0
+	btn_montar.tooltip_text = "Escolhe os melhores espíritos para o deck aberto."
+	linha.add_child(btn_montar)
 	var slots := HBoxContainer.new()
 	slots.add_theme_constant_override("separation", 6)
 	v.add_child(slots)
@@ -335,7 +383,7 @@ func _montar_lista(v: VBoxContainer) -> void:
 			donos += 1
 	v.add_child(Tema.label("Coleção: %d de %d" % [donos, Espiritos.lista().size()], 14, Tema.TEXTO_SUAVE))
 	var rol := ScrollContainer.new()
-	rol.custom_minimum_size = Vector2(390, 350)
+	rol.custom_minimum_size = Vector2(390, 306)
 	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(rol)
 	var g := GridContainer.new()

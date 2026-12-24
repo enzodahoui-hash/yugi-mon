@@ -310,6 +310,76 @@ static func remover(j: Jogador, id: String) -> void:
 	j.espiritos_equipados.erase(id)
 
 
+# ================================================================ decks
+# O deck em uso é sempre `espiritos_equipados`; os outros esperam em Jogador.mundo.decks_espirito = {ativo, lista}.
+# As relíquias continuam presas a cada espírito, então vão junto na troca.
+
+## Nome de cada deck e o que o botão "Montar sozinho" procura nele.
+const DECKS := [
+	["Luta", ["atk", "def", "hp", "atk_tipo", "def_tipo"]],
+	["Mina", ["aco", "essencia"]],
+	["Captura", ["captura", "cintilante", "totem"]],
+	["XP", ["xp", "missao"]],
+]
+
+
+static func decks(j: Jogador) -> Dictionary:
+	if not j.mundo.get("decks_espirito") is Dictionary:
+		j.mundo["decks_espirito"] = {"ativo": 0, "lista": []}
+	var d: Dictionary = j.mundo.decks_espirito
+	d.ativo = clampi(int(d.ativo), 0, DECKS.size() - 1)  # o JSON devolve número quebrado
+	while d.lista.size() < DECKS.size():
+		d.lista.append([])
+	d.lista[d.ativo] = j.espiritos_equipados.duplicate()
+	return d
+
+
+## Só o que o mago tem, cabe nos espaços e respeita 1 lendário.
+static func _caber(j: Jogador, ids: Array) -> Array:
+	var r: Array = []
+	var lend := false
+	for id in ids:
+		var e_lend := String(dados(String(id)).get("raridade", "")) == "lendario"
+		if r.size() < espacos(j) and j.espiritos.has(String(id)) and not String(id) in r and not (e_lend and lend):
+			r.append(String(id))
+			lend = lend or e_lend
+	return r
+
+
+static func usar_deck(j: Jogador, i: int) -> bool:
+	var d := decks(j)
+	if i == int(d.ativo) or i < 0 or i >= DECKS.size():
+		return false
+	d.ativo = i
+	j.espiritos_equipados = _caber(j, d.lista[i])
+	return true
+
+
+## Os melhores espíritos para o deck: soma dos efeitos que ele procura; sobrando espaço, os mais fortes.
+static func sugerir(j: Jogador, i: int) -> Array:
+	var do_time: Array = []
+	for m in j.time():
+		do_time.append_array(_tipos_de(m))
+	var nota := func(id: String) -> float:
+		var n := 0.0
+		for k in DECKS[i][1]:
+			var v := valor(id, k, estrelas(j, id))
+			if String(k).ends_with("_tipo"):  # vale conforme quantas criaturas do time são do tipo
+				var quantas := 0
+				for t in dados(id).get("tipos", []):
+					quantas = maxi(quantas, do_time.count(t))
+				v *= quantas / 3.0
+			n += v
+		return n + float(raridade(id).get("poder", 100)) * estrelas(j, id) / 10000000.0
+	var ids := j.espiritos.keys()
+	ids.sort_custom(func(a, b): return nota.call(String(a)) > nota.call(String(b)))
+	return _caber(j, ids)
+
+
+static func montar_deck(j: Jogador) -> void:
+	j.espiritos_equipados = sugerir(j, int(decks(j).ativo))
+
+
 ## Custo da próxima estrela: {essencia, po} ou {} no máximo.
 static func custo_estrela(j: Jogador, id: String) -> Dictionary:
 	var est := estrelas(j, id)

@@ -193,11 +193,6 @@ func textura(nome: String) -> Texture2D:
 	return _tex[nome]
 
 
-## Cor do minimapa com a neve.
-func cor_mini(c: Vector2i, cor: Color) -> Color:
-	return cor.lerp(Color("#f4faff"), _mini.get_pixelv(c).a * 0.85) if _mini else cor
-
-
 func _carregar_arvore() -> void:
 	if _arvore == null:
 		_arvore = load(PASTA + "arvore_festa.png")

@@ -25,6 +25,7 @@ var _cam_sobe := 0.0  # quanto a câmera sobe para mostrar o prédio grande à f
 const AUTOSALVAR_A_CADA := 120.0  # segundos explorando
 var _tempo_autosave := 0.0
 var aviso_salvando: Label
+const MINI_POS := Vector2(1038, 504)
 var painel_minimapa: PanelContainer
 var btn_lugares: Button
 ## Os testes com janela desligam o teclado e o mouse reais (o dono pode estar usando o PC).
@@ -70,7 +71,6 @@ var _fumacas: Array = []  # pontos (mundo) de onde sai fumaça: telhado das casa
 var _borboletas: Array = []
 var _minimapa_img: Image
 var _minimapa_tex: ImageTexture
-var _cores_mini := {}
 var _mini_chao: Image
 var lugares: Array[Dictionary] = []  # lugares da cidade (Lugares.da_cidade), com o ponto da faixa do nome
 var _agua_viva: Texture2D  # brilhos e espuma da água, 4 quadros numa folha 2x2 (chão pintado)
@@ -106,7 +106,9 @@ var camada_modal: Control
 var dica: Label
 var faixa_zona: PanelContainer
 var faixa_zona_lbl: Label
-var minimapa: TextureRect
+var minimapa: Control
+var btn_mini_zoom: Button
+var btn_mapa: Button
 var veu: ColorRect
 
 
@@ -792,44 +794,67 @@ func _add_sprite(nome: String, area: Rect2i, tipo: String, cel: Vector2i, no_cha
 
 # ================================================================ minimapa
 
+const MINI_Q := 6  # pixels de cada casa na imagem do minimapa
+var _desenho_mapa: MapaDesenho
+
+
 func _montar_minimapa() -> void:
-	_cores_mini = {".": Color("#6fbf62"), ",": Color("#84c96a"), "\"": Color("#3f8f4c"), "=": Color("#e2c88e"), ":": Color("#b8b6c6"),
-		"g": Color("#a89c8e"), "~": Color("#4a8de0"), "_": Color("#b0844f"), "^": Color("#8a6448"), "T": Color("#2f7a3e"),
-		"P": Color("#25664a"), "Y": Color("#c97a3a")}
-	_minimapa_img = Image.create(mapa.largura, mapa.altura, false, Image.FORMAT_RGBA8)
-	_minimapa_img.fill(Color(0.04, 0.03, 0.08, 0.85))
-	for y in mapa.altura:
-		for x in mapa.largura:
-			if revelado[y * mapa.largura + x]:
-				_pintar_mini(Vector2i(x, y))
+	_desenho_mapa = MapaDesenho.new(self)
+	_minimapa_img = _desenho_mapa.imagem(MINI_Q)
 	_minimapa_tex = ImageTexture.create_from_image(_minimapa_img)
-	minimapa.texture = _minimapa_tex
 
 
-func _pintar_mini(c: Vector2i) -> void:
-	var t := mapa.tile(c)
-	var cor: Color
-	if t in "HCMGZJVIKFXE13" or mapa.predios.has(t):
-		cor = Color("#d9d2c0")
-	elif _cores_mini.has(t) and not mapa.sprites.has(t) and (mapa.tema == "" or t in "TPY"):
-		cor = _cores_mini[t]
-	elif _mini_chao and mapa.exterior:
-		cor = _mini_chao.get_pixelv(c)
-		if not mapa.passavel(c):
-			cor = cor.darkened(0.35)
-	else:
-		cor = _cores_mini.get(mapa.chao_de(c), Color("#6fbf62"))
-	if not mapa.exterior:  # mina: chão de terra, parede escura e as passagens claras
-		cor = Color("#7d685c") if mapa.passavel(c) or PEDRA_LETRA.has(t) else Color("#2b2233")
-		if mapa.portas.has(_k(c)):
-			cor = Color("#ffd98a")
-	elif PEDRA_LETRA.has(t):
-		cor = Color("#e8f4ff")
-	elif festa_ui and mapa.passavel(c):
-		cor = festa_ui.cor_mini(c, cor)
-	if mapa.extras.get(c, "") == "arvore":
-		cor = Color("#1f9a6c")
-	_minimapa_img.set_pixelv(c, cor)
+## Pixels por casa: de perto acompanha o mago; de longe mostra o mapa inteiro.
+func _escala_mini() -> float:
+	var inteiro := minf(minimapa.size.x / mapa.largura, minimapa.size.y / mapa.altura)
+	return maxf(inteiro, float(MINI_Q)) if not bool(jogador.mundo.get("mini_longe", false)) else inteiro
+
+
+## Canto do mapa que aparece no minimapa, em pixels do desenho.
+func _canto_mini(e: float) -> Vector2:
+	var tudo := Vector2(mapa.largura, mapa.altura) * e
+	var o := (pos_vis + Vector2(0.5, 0.5)) * e - minimapa.size / 2.0
+	for k in 2:
+		o[k] = clampf(o[k], 0.0, tudo[k] - minimapa.size[k]) if tudo[k] > minimapa.size[k] else (tudo[k] - minimapa.size[k]) / 2.0
+	return o.round()
+
+
+func _alternar_mini() -> void:
+	jogador.mundo["mini_longe"] = not bool(jogador.mundo.get("mini_longe", false))
+	btn_mini_zoom.text = "+" if jogador.mundo.mini_longe else "−"
+
+
+var _alvo_mini := Vector2i(-1, -1)
+var _alvo_mini_t := -9.0
+
+
+## O lugar da missão seguida mais perto do mago (-1, -1 = não é neste mapa). Confere uma vez por segundo.
+func alvo_missao_perto() -> Vector2i:
+	if absf(_t - _alvo_mini_t) < 1.0:
+		return _alvo_mini
+	_alvo_mini_t = _t
+	_alvo_mini = Vector2i(-1, -1)
+	var id := _missao_em_aberto()
+	if id == "" or not mapa.exterior:
+		return _alvo_mini
+	var a: Dictionary = cronica_ui.alvos(id.trim_prefix(Cronica.PREFIXO)) if id.begins_with(Cronica.PREFIXO) else _alvos_missao(id)
+	for c in a.get("celulas", []):
+		if _alvo_mini.x < 0 or (c - pos).length_squared() < (_alvo_mini - pos).length_squared():
+			_alvo_mini = c
+	return _alvo_mini
+
+
+## Mapa grande [F2].
+func abrir_mapa() -> void:
+	if bloqueado:
+		return
+	if not mapa.exterior:
+		_toast("Saia para a rua para ver o mapa.", Tema.TEXTO_SUAVE)
+		return
+	var t := TelaMapa.new()
+	t.mundo = self
+	t.jogador = jogador
+	_abrir_modal(t)
 
 
 # ================================================================ interface
@@ -950,14 +975,13 @@ func _montar() -> void:
 	# minimapa (inferior direito)
 	var pmini := PanelContainer.new()
 	painel_minimapa = pmini
-	pmini.position = Vector2(1032, 528)
+	pmini.position = MINI_POS
 	pmini.add_theme_stylebox_override("panel", Tema.moldura_ui("hud_mini"))
 	add_child(pmini)
-	minimapa = TextureRect.new()
-	minimapa.custom_minimum_size = Vector2(200, 140)
-	minimapa.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	minimapa.stretch_mode = TextureRect.STRETCH_SCALE
-	minimapa.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	minimapa = Control.new()
+	minimapa.custom_minimum_size = Vector2(206, 164)
+	minimapa.clip_contents = true
+	minimapa.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	minimapa.draw.connect(_desenhar_marcador_mini)
 	# clicar no minimapa leva o mago andando até o ponto (pedido do dono)
 	minimapa.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -965,16 +989,42 @@ func _montar() -> void:
 	minimapa.tooltip_text = "Clique para ir até lá"
 	minimapa.gui_input.connect(func(ev: InputEvent):
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and mapa != null:
-			var c := Vector2i((ev.position / minimapa.size * Vector2(mapa.largura, mapa.altura)).floor())
+			var e := _escala_mini()
+			var c := Vector2i(((ev.position + _canto_mini(e)) / e).floor())
 			andar_ate(c))
 	pmini.add_child(minimapa)
-	btn_lugares = Tema.botao("Lugares  [Tab]", abrir_cidade)
-	btn_lugares.focus_mode = Control.FOCUS_NONE
-	btn_lugares.add_theme_font_size_override("font_size", 14)
-	btn_lugares.position = Vector2(0, -48)  # à esquerda: no celular o botão Agir fica do outro lado
-	btn_lugares.size = Vector2(140, 30)
+	btn_mini_zoom = Tema.botao("−", _alternar_mini)
+	btn_mini_zoom.focus_mode = Control.FOCUS_NONE
+	btn_mini_zoom.add_theme_font_size_override("font_size", 20)
+	for est in ["normal", "hover", "pressed"]:
+		btn_mini_zoom.add_theme_stylebox_override(est, Tema.caixa(Color(0.1, 0.07, 0.2, 0.85), 7, Tema.OURO, 1, 0))
+	btn_mini_zoom.custom_minimum_size = Vector2.ZERO
+	btn_mini_zoom.position = Vector2(174, 4)
+	btn_mini_zoom.size = Vector2(28, 28)
+	btn_mini_zoom.tooltip_text = "Ver de perto ou o mapa inteiro"
+	minimapa.add_child(btn_mini_zoom)
+	# em cima da moldura; o painel é um Container, então os dois ficam num nó solto
+	var solto := Control.new()
+	solto.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	solto.size_flags_horizontal = 0
+	solto.size_flags_vertical = 0
+	pmini.add_child(solto)
+	btn_lugares = Tema.botao("Lugares [Tab]", abrir_cidade)
 	btn_lugares.tooltip_text = "Todos os lugares da cidade, com botão de ir até lá"
-	minimapa.add_child(btn_lugares)
+	btn_mapa = Tema.botao("Mapa [F2]", abrir_mapa)
+	btn_mapa.tooltip_text = "O mapa inteiro, com o nome de cada lugar"
+	for par in [[btn_lugares, -8.0, 114.0], [btn_mapa, 112.0, 98.0]]:
+		var bt: Button = par[0]
+		bt.focus_mode = Control.FOCUS_NONE
+		bt.add_theme_font_size_override("font_size", 13)
+		for est in ["normal", "hover", "pressed"]:
+			var cx: StyleBox = Tema.obter().get_stylebox(est, "Button").duplicate()
+			cx.set_content_margin_all(4)
+			bt.add_theme_stylebox_override(est, cx)
+		bt.custom_minimum_size = Vector2.ZERO
+		bt.position = Vector2(par[1], -48)
+		bt.size = Vector2(par[2], 30)
+		solto.add_child(bt)
 
 	# barra de botões (inferior esquerdo): ícone, nome e tecla
 	var hb := HBoxContainer.new()
@@ -1045,6 +1095,8 @@ func _montar() -> void:
 		itens.append(["modo_foto", "Modo Foto", "Z", "Sem painéis, com zoom, filtros e moldura", abrir_foto])
 		itens.append(["cristal_reaprender", "Salvar", "", "Guarda o jogo agora", salvar])
 		itens.append(["⚙", "Opções", "", "Som, tela e controles", abrir_opcoes])
+		if Criador.ligado():
+			itens.append(["cristal_reaprender", "Modo criador", "F1", "Nível, XP, doces, frutas e o que mais quiser", abrir_criador])
 		return itens))
 
 	btn_montar = Tema.botao_dock("montaria_cervo", "Montar", "Shift", montarias_ui.alternar)
@@ -1158,17 +1210,17 @@ func _minimapa_visivel() -> bool:
 
 
 ## Bússola de Veios: um losango na cor de cada pedra (apagado enquanto ela está esgotada).
-func _desenhar_veios_mini(esc: Vector2) -> void:
+func _desenhar_veios_mini(cv: Control, esc: Vector2) -> void:
 	for k in pedras:
 		var pk: PackedStringArray = String(k).split(",")
 		var pd: PedraMineracao = pedras[k]
 		var o := (Vector2(int(pk[0]), int(pk[1])) + Vector2(0.5, 0.5)) * esc
 		var cor: Color = COR_PEDRA.get(pd.tipo, Color.WHITE)
 		if pd.esgotada():
-			minimapa.draw_colored_polygon(_losango(o, 2.5), Color(cor.darkened(0.55), 0.8))
+			cv.draw_colored_polygon(_losango(o, 2.5), Color(cor.darkened(0.55), 0.8))
 		else:
-			minimapa.draw_colored_polygon(_losango(o, 5.0), Color(0.05, 0.03, 0.1, 0.9))
-			minimapa.draw_colored_polygon(_losango(o, 3.5), cor)
+			cv.draw_colored_polygon(_losango(o, 5.0), Color(0.05, 0.03, 0.1, 0.9))
+			cv.draw_colored_polygon(_losango(o, 3.5), cor)
 
 
 static func _losango(o: Vector2, r: float) -> PackedVector2Array:
@@ -1211,27 +1263,20 @@ func _caixa_etiqueta(tipo: String, cor: Color) -> StyleBox:
 
 
 func _desenhar_marcador_mini() -> void:
-	if mapa == null:
+	if mapa == null or _minimapa_tex == null:
 		return
-	var esc := minimapa.size / Vector2(mapa.largura, mapa.altura)
-	var p := (pos_vis + Vector2(0.5, 0.5)) * esc
-	var oz: Array[Vector2i] = mapa.encontrar("O")
-	for c in oz:
-		minimapa.draw_circle((Vector2(c) + Vector2(0.5, 0.5)) * esc, 2.0, Color("#c9a6ff"))
-	for l in lugares:  # símbolo de cada lugar já visto
-		var cel: Vector2i = l.portas[0]
-		if l.tipo == "morada" or not revelado[cel.y * mapa.largura + cel.x]:
-			continue
-		var tex := _textura("lugar_" + String(l.tipo))
-		if tex:
-			minimapa.draw_texture_rect(tex, Rect2(((Vector2(cel) + Vector2(0.5, 0.0)) * esc - Vector2(6, 9)).round(), Vector2(12, 12)), false)
-	if Oficina.ve_veios(jogador):
-		_desenhar_veios_mini(esc)
-	ginasios_ui.desenhar_mini(minimapa, esc)
-	andarilhos_ui.desenhar_mini(minimapa, esc)
-	cronica_ui.desenhar_mini(minimapa, esc)
-	minimapa.draw_circle(p, 3.5 + sin(_t * 5) * 0.8, Color.WHITE)
-	minimapa.draw_circle(p, 2.2, Color("#ff5a7a"))
+	var e := _escala_mini()
+	var canto := _canto_mini(e)
+	minimapa.draw_rect(Rect2(Vector2.ZERO, minimapa.size), MapaDesenho.NEVOA)
+	minimapa.draw_set_transform(-canto)  # daqui em diante, tudo em casas do mapa vezes a escala
+	minimapa.draw_texture_rect(_minimapa_tex, Rect2(Vector2.ZERO, Vector2(mapa.largura, mapa.altura) * e), false)
+	MapaDesenho.por_cima(self, minimapa, Vector2(e, e), 18.0 if e >= 5.0 else 14.0)
+	MapaDesenho.mago(self, minimapa, (pos_vis + Vector2(0.5, 0.5)) * e, 7.0)
+	minimapa.draw_set_transform(Vector2.ZERO)
+	var a := alvo_missao_perto()
+	if a.x >= 0:  # longe da vista, o destino fica na borda e mostra a direção
+		var p := (Vector2(a) + Vector2(0.5, 0.5)) * e - canto
+		MapaDesenho.alvo(self, minimapa, p.clamp(Vector2(10, 10), minimapa.size - Vector2(10, 10)))
 
 
 ## Tamanho da interface (Opções): 1, 1,25 ou 1,5. Dentro de casa o painel já ocupa a altura toda, então fica 1.
@@ -1260,7 +1305,7 @@ func _arrumar_hud() -> void:
 		if p:
 			p.scale = e
 	painel_missao.position.x = 1266.0 - painel_missao.size.x * s
-	painel_minimapa.position = Vector2(1032, 528) - painel_minimapa.size * (s - 1.0)
+	painel_minimapa.position = MINI_POS - painel_minimapa.size * (s - 1.0)
 	barra_hud.position.y = 638.0 - barra_hud.size.y * (s - 1.0)
 	var sobe := 638.0 - barra_hud.position.y  # o que fica acima da barra sobe junto com ela
 	for par in [[dica, 602.0], [painel_mina, 540.0], [painel_vigilia, 436.0]]:
@@ -2237,7 +2282,7 @@ func _revelar() -> void:
 				if _nevoa_img:
 					_nevoa_img.set_pixel(x, y, Color(COR_NEVOA, 0.0))
 				if _minimapa_img:
-					_pintar_mini(c)
+					_desenho_mapa.pintar(_minimapa_img, c, MINI_Q)
 				mudou = true
 	if mudou and _nevoa_tex:
 		_nevoa_tex.update(_nevoa_img)
@@ -2255,6 +2300,10 @@ func _unhandled_input(ev: InputEvent) -> void:
 		match ev.physical_keycode:
 			KEY_E, KEY_SPACE, KEY_ENTER:
 				interagir(pos + direcao)
+			KEY_F1:
+				abrir_criador()
+			KEY_F2:
+				abrir_mapa()
 			KEY_N:
 				alternar_vigilia()
 			KEY_SHIFT:
@@ -3951,6 +4000,21 @@ func abrir_espiritos() -> void:
 	t.mudou.connect(func():
 		_aplicar_espiritos()
 		_autosalvar())
+	_abrir_modal(t)
+
+
+## Modo criador (só para o dono, ver core/criador.gd).
+func abrir_criador() -> void:
+	if bloqueado or not Criador.ligado():
+		return
+	var t := TelaCriador.new()
+	t.jogador = jogador
+	t.mudou.connect(func():
+		_aplicar_espiritos()
+		_atualizar_hud())
+	t.tree_exiting.connect(func():
+		if not t.copiou:  # acabou de copiar o jogo de verdade: salvar agora apagaria a cópia
+			_autosalvar())
 	_abrir_modal(t)
 
 

@@ -35,6 +35,7 @@ var _anda_t := 0.0
 func _ready() -> void:
 	rng.randomize()
 	Dados.garantir()
+	Criador.preparar()
 	Config.aplicar_video()
 	Som.base("menu")
 	Tema.aplicar(self)
@@ -157,7 +158,7 @@ func _montar_inicio() -> void:
 	bs.custom_minimum_size = Vector2(300, 46)
 	caixa.add_child(bs)
 
-	var rodape := Tema.label("versão de desenvolvimento  ·  nome provisório", 14, Tema.TEXTO_SUAVE)
+	var rodape := Tema.label("MODO CRIADOR: jogo separado, o seu de verdade não muda  ·  F1 abre o painel" if Criador.ligado() else "versão de desenvolvimento  ·  nome provisório", 14, Tema.TEXTO_SUAVE)
 	rodape.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	rodape.grow_horizontal = Control.GROW_DIRECTION_BEGIN  # texto maior que a caixa cresce para dentro da tela
 	rodape.offset_left = -360
