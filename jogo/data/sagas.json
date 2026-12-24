@@ -1,0 +1,1839 @@
+{
+ "_comentario": "Sagas (24/12, pedido do dono): missões paralelas que dão as criaturas so_saga. Escrito à mão, no mesmo formato de cronica.json. Passos próprios: corrida (acender n pontos a tempo; o tempo sai do caminho e cresce a cada tentativa), chefe (luta com fases; cada derrota tira 10% da vida dele, até 40%) e juntos (crescer com a criatura: andar, vencer, ginasio, nivel, evoluir). `limpa` = quanto vale a vitória em até 4 turnos sem ninguém cair. `frag` = fragmentos da criatura. `dica` aparece no Livro de Missões e antes do chefe.",
+ "corrida": {
+  "folga": 1.45,
+  "por_ponto": 1.2,
+  "por_tentativa": 5.0,
+  "minimo": 14.0,
+  "sobra_boa": 0.3,
+  "aco_sobra": [
+   150,
+   12
+  ]
+ },
+ "chefe": {
+  "queda": 0.1,
+  "queda_max": 0.4,
+  "mult_hp": 3.0,
+  "mult_atk": 1.4
+ },
+ "limpa_turnos": 4,
+ "historias": [
+  {
+   "id": "saga_flickit",
+   "tipo": "saga",
+   "reino": "inicial",
+   "nivel": 14,
+   "criatura": "flickit",
+   "nome": "A Vela que Fugiu",
+   "quem": "Iara",
+   "resumo": "A vela da janela da Iara nunca apagou. Ontem à noite ela desceu do castiçal e foi embora.",
+   "premio": {
+    "aco": 400,
+    "aco_nivel": 25,
+    "xp_mago": 400,
+    "itens": [
+     [
+      "tesouro_ouro",
+      1
+     ],
+     [
+      "doce_universal",
+      3
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "Iara",
+     "texto": "Fale com Iara, na Cidade de Ozne.",
+     "falas": [
+      [
+       "Iara",
+       "neutro",
+       "A vela da minha janela sumiu. Ninguém roubou. Ela saiu andando. Eu ouvi os passinhos na escada."
+      ],
+      [
+       "Iara",
+       "neutro",
+       "Meu avô acendeu aquela vela antes de partir. Nunca apagou. Se o vento da noite pegar essa chama…"
+      ],
+      [
+       "EU",
+       "determinado",
+       "Uma vela que anda deixa cera no chão. Eu sigo a cera."
+      ]
+     ]
+    },
+    {
+     "tipo": "pistas",
+     "texto": "Siga os pingos de cera (3 pistas).",
+     "dica": "Os pingos vão da cidade para as Ruínas Antigas.",
+     "pistas": [
+      {
+       "onde": "n:Lia",
+       "icone": "pista",
+       "fala": [
+        "Um pingo de cera ainda morno. Do lado, uma pegada menor que uma moeda."
+       ]
+      },
+      {
+       "onde": "#Rota do Norte",
+       "icone": "runa",
+       "fala": [
+        "Mais cera, em volta de uma lamparina apagada. Parece que alguém tentou acordar a lamparina."
+       ]
+      },
+      {
+       "onde": "#Ruínas Antigas",
+       "icone": "runa",
+       "fala": [
+        "Cinco castiçais de pedra, todos frios. A cera acaba aqui.",
+        "Atrás da coluna, uma chama roxa espia você. E se esconde."
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "corrida",
+     "onde": "#Ruínas Antigas",
+     "n": 5,
+     "texto": "Acenda os 5 castiçais das Ruínas antes que o vento apague o primeiro.",
+     "dica": "O relógio só começa no primeiro castiçal. Olhe onde estão os outros antes. Montaria ajuda, e cada tentativa dá mais tempo.",
+     "falas": [
+      "Os cinco castiçais acesos. As Ruínas ficam da cor de uma sala com gente dentro.",
+      "A chama roxa sai de trás da coluna, devagar."
+     ]
+    },
+    {
+     "tipo": "chefe",
+     "onde": "#Ruínas Antigas",
+     "texto": "Mostre a Flickit que ele não precisa queimar sozinho.",
+     "dica": "Quando a cera derrete ele se cura. Guarde o golpe mais forte para a segunda metade da luta.",
+     "nivel_rel": 0,
+     "piso": 12,
+     "vida": 1.5,
+     "falas": [
+      "Flickit treme. A chama dele dobra de tamanho: ele acha que você veio apagá-lo."
+     ],
+     "fases": [
+      {
+       "vida": 0.5,
+       "texto": "A cera derrete e fecha os cortes de Flickit!",
+       "cura": 0.15
+      },
+      {
+       "vida": 0.25,
+       "texto": "A chama roxa cresce até o teto. É medo, não raiva!",
+       "buffs": {
+        "buff_atk": [
+         3,
+         0.25
+        ]
+       }
+      }
+     ],
+     "vitoria": [
+      "A chama diminui até caber na palma da mão. Flickit olha para os cinco castiçais. Depois para você.",
+      [
+       "EU",
+       "sorrindo",
+       "Ninguém vai apagar você. Quer vir junto?"
+      ]
+     ],
+     "derrota": [
+      "Flickit foge para trás da coluna. A chama dele ficou mais fraca: na próxima vez ele aguenta menos."
+     ]
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Ande 500 casas com Flickit de companheiro.",
+     "objetivo": {
+      "tipo": "andar",
+      "quantidade": 500
+     },
+     "frag": 15,
+     "ganha": [
+      [
+       "doce_universal",
+       1
+      ]
+     ],
+     "dica": "Escolha Flickit como companheiro na ficha dele. Ele anda atrás de você e ainda acha fragmentos."
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Vença 10 lutas com Flickit no time.",
+     "objetivo": {
+      "tipo": "vencer",
+      "quantidade": 10
+     },
+     "frag": 20,
+     "ganha": [
+      [
+       "doce_universal",
+       1
+      ]
+     ],
+     "dica": "Vale qualquer luta na grama. Vitória em até 4 turnos, sem ninguém cair, conta em dobro."
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Derrube 1 ginásio com Flickit no time.",
+     "objetivo": {
+      "tipo": "ginasio",
+      "quantidade": 1
+     },
+     "frag": 25,
+     "ganha": [
+      [
+       "doce_universal",
+       2
+      ]
+     ],
+     "dica": "Fantasma vence Água, Floresta, Vento e Metal. Procure uma torre com guardiãs desses tipos."
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Evolua Flickit: nível 32 e 120 fragmentos.",
+     "objetivo": {
+      "tipo": "evoluir",
+      "quantidade": 1
+     },
+     "dica": "Faltou fragmento? Ande com ele de companheiro e troque Doce Universal na aba Prontas."
+    },
+    {
+     "tipo": "falar",
+     "quem": "Iara",
+     "texto": "Mostre Candlemourn para Iara.",
+     "falas": [
+      [
+       "Iara",
+       "neutro",
+       "Essa chama… eu conheço essa chama. Ela mora na minha janela desde que eu nasci."
+      ],
+      [
+       "Iara",
+       "neutro",
+       "Meu avô dizia que cada vela é uma promessa. Olhe quantas ele carrega nas costas agora."
+      ],
+      [
+       "Iara",
+       "neutro",
+       "Leve com você. Vela que aprendeu a andar não volta para o castiçal. Mas passe aqui de noite, às vezes?"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saga_marrowpup",
+   "tipo": "saga",
+   "reino": "pedra",
+   "nivel": 17,
+   "criatura": "marrowpup",
+   "nome": "O Latido na Mina",
+   "quem": "p10",
+   "resumo": "Alguém rouba os cabos de picareta da mina de Durmont. E late lá embaixo, onde não há cachorro.",
+   "premio": {
+    "aco": 500,
+    "aco_nivel": 28,
+    "xp_mago": 450,
+    "itens": [
+     [
+      "tesouro_ouro",
+      1
+     ],
+     [
+      "doce_universal",
+      3
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "p10",
+     "texto": "Fale com a Mineira Consuelo, em Durmont.",
+     "falas": [
+      [
+       "p10",
+       "neutro",
+       "Sumiram nove cabos de picareta esta semana. Só os cabos. O ferro ficou."
+      ],
+      [
+       "p10",
+       "neutro",
+       "E tem um latido. Lá no fundo, onde a gente já não cava. O eco devolve com três segundos de atraso."
+      ],
+      [
+       "EU",
+       "determinado",
+       "Quem rouba só a madeira não quer cavar. Quer roer."
+      ]
+     ]
+    },
+    {
+     "tipo": "pistas",
+     "texto": "Procure os cabos roubados (3 pistas).",
+     "dica": "Comece pela Pedreira Funda.",
+     "pistas": [
+      {
+       "onde": "#Pedreira Funda",
+       "icone": "pista",
+       "fala": [
+        "Um cabo de picareta, todo mordido. As marcas são de dente, mas não há baba nenhuma."
+       ]
+      },
+      {
+       "onde": "#Pedreira Funda",
+       "icone": "pedra",
+       "fala": [
+        "Um buraco cavado às pressas. Dentro, sete cabos em fila, do maior para o menor. Alguém guarda com carinho."
+       ]
+      },
+      {
+       "onde": "#Desfiladeiro Leste",
+       "icone": "pista",
+       "fala": [
+        "Pegadas de osso na poeira. Dão três voltas em torno do nada, como quem corre atrás do próprio rabo."
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "perseguir",
+     "quem": "Latido",
+     "figura": "criatura:marrowpup",
+     "texto": "Alcance quem está latindo!",
+     "dica": "Ele sempre corre para o próximo monte de pedra. Chegue perto e siga a fumaça.",
+     "pontos": [
+      "p1",
+      "#Encosta Rúnica",
+      "#Desfiladeiro Leste",
+      "#Pedreira Funda"
+     ],
+     "gritos": [
+      "Clac! Clac clac!",
+      "(ele deixa cair uma costela, volta, pega e foge)",
+      "Clac clac clac!",
+      "(ele senta e abana o rabo)"
+     ],
+     "falas": [
+      "É um filhote de dragão. Só os ossos. O rabo abana tão forte que duas vértebras saem voando.",
+      [
+       "EU",
+       "surpreso",
+       "Ele não sabe. Ele acha que ainda está vivo."
+      ]
+     ]
+    },
+    {
+     "tipo": "enigma",
+     "quem": "p12",
+     "texto": "Pergunte à Vovó Esmeralda sobre o dragão da montanha.",
+     "dica": "Preste atenção em quem esperou por quem.",
+     "falas": [
+      [
+       "p12",
+       "neutro",
+       "Minha avó contava. Um dragão enorme dormia no fundo da mina, com o filhote. Um dia a mina desabou."
+      ],
+      [
+       "p12",
+       "neutro",
+       "O grande segurou o teto com as costas até o último mineiro sair. O pequeno ficou na porta, esperando ele."
+      ]
+     ],
+     "pergunta": "O que o filhote está procurando até hoje?",
+     "opcoes": [
+      "Ouro da mina",
+      "Alguém que volte para brincar",
+      "A saída"
+     ],
+     "certa": 1,
+     "erro": "Não, não. A saída ele conhece bem. Ficou sentado nela. Pense no que ele esperava.",
+     "acerto": [
+      [
+       "p12",
+       "neutro",
+       "Isso. Ele leva os cabos porque os mineiros sempre voltam para buscar. É o jogo dele."
+      ],
+      [
+       "p12",
+       "neutro",
+       "Quem quiser esse bichinho tem que brincar de verdade. E dragão brinca forte."
+      ]
+     ]
+    },
+    {
+     "tipo": "chefe",
+     "onde": "#Pedreira Funda",
+     "texto": "Brinque com Marrowpup do jeito dos dragões.",
+     "dica": "Quando os ossos se espalham, a defesa dele sobe por 2 turnos. Use carta de apoio e volte a bater depois.",
+     "nivel_rel": 0,
+     "piso": 15,
+     "vida": 0.95,
+     "falas": [
+      "Marrowpup solta um cabo de picareta no chão, entre vocês dois. E espera."
+     ],
+     "fases": [
+      {
+       "vida": 0.6,
+       "texto": "Os ossos se espalham e se montam de novo, mais juntos!",
+       "buffs": {
+        "buff_def": [
+         3,
+         0.35
+        ]
+       }
+      },
+      {
+       "vida": 0.3,
+       "texto": "Marrowpup dá três voltas e fica muito animado!",
+       "buffs": {
+        "buff_atk": [
+         3,
+         0.2
+        ]
+       }
+      }
+     ],
+     "vitoria": [
+      "Marrowpup cai sentado, com a língua de fora. Ele não tem língua. É só o jeito.",
+      "Ele pega o cabo, põe no seu pé e abana o rabo."
+     ],
+     "derrota": [
+      "Marrowpup dá uma volta em torno de você e deixa o cabo no chão. Quer revanche, e já está mais cansado."
+     ]
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Ande 500 casas com Marrowpup de companheiro.",
+     "objetivo": {
+      "tipo": "andar",
+      "quantidade": 500
+     },
+     "frag": 15,
+     "ganha": [
+      [
+       "doce_universal",
+       1
+      ]
+     ],
+     "dica": "Escolha Marrowpup como companheiro na ficha dele. Ele anda atrás de você e ainda acha fragmentos."
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Vença 10 lutas com Marrowpup no time.",
+     "objetivo": {
+      "tipo": "vencer",
+      "quantidade": 10
+     },
+     "frag": 20,
+     "ganha": [
+      [
+       "doce_universal",
+       1
+      ]
+     ],
+     "dica": "Vale qualquer luta na grama. Vitória em até 4 turnos, sem ninguém cair, conta em dobro."
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Derrube 1 ginásio com Marrowpup no time.",
+     "objetivo": {
+      "tipo": "ginasio",
+      "quantidade": 1
+     },
+     "frag": 25,
+     "ganha": [
+      [
+       "doce_universal",
+       2
+      ]
+     ],
+     "dica": "Fantasma vence Água, Floresta, Vento e Metal. Procure uma torre com guardiãs desses tipos."
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Evolua Marrowpup: nível 32 e 120 fragmentos.",
+     "objetivo": {
+      "tipo": "evoluir",
+      "quantidade": 1
+     },
+     "dica": "Faltou fragmento? Ande com ele de companheiro e troque Doce Universal na aba Prontas."
+    },
+    {
+     "tipo": "falar",
+     "quem": "p10",
+     "texto": "Mostre Marrowyrm para a Mineira Consuelo.",
+     "falas": [
+      [
+       "p10",
+       "neutro",
+       "Pela montanha. É igual ao desenho da parede antiga. O que segurou o teto."
+      ],
+      [
+       "p10",
+       "neutro",
+       "Olhe só. Ele devolveu os nove cabos. Roídos, mas devolveu."
+      ],
+      [
+       "p10",
+       "neutro",
+       "A mina agradece. E se ouvir latido lá embaixo de novo, a gente já sabe: é só jogar o cabo."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saga_tarling",
+   "tipo": "saga",
+   "reino": "pantano",
+   "nivel": 21,
+   "criatura": "tarling",
+   "nome": "A Poça que Anda",
+   "quem": "p9",
+   "resumo": "Toda manhã uma poça de Brumávia amanhece em outro lugar. E ela não reflete quem olha.",
+   "premio": {
+    "aco": 600,
+    "aco_nivel": 30,
+    "xp_mago": 500,
+    "itens": [
+     [
+      "tesouro_ouro",
+      1
+     ],
+     [
+      "doce_universal",
+      3
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "p9",
+     "texto": "Fale com a Barqueira Iracema, em Brumávia.",
+     "falas": [
+      [
+       "p9",
+       "neutro",
+       "Tem uma poça que muda de lugar. Ontem estava no cais. Hoje está na frente da minha porta."
+      ],
+      [
+       "p9",
+       "neutro",
+       "Eu olhei dentro. Vi o céu, vi a ponte, vi a Fita. Eu, não vi."
+      ],
+      [
+       "EU",
+       "determinado",
+       "Uma poça que escolhe o que mostrar. Quero ver se ela me mostra."
+      ]
+     ]
+    },
+    {
+     "tipo": "pistas",
+     "texto": "Olhe dentro das poças estranhas (4 pistas).",
+     "dica": "Elas ficam no Mangue das Névoas e no Charco Leste.",
+     "pistas": [
+      {
+       "onde": "#Mangue das Névoas",
+       "icone": "garrafa",
+       "fala": [
+        "A poça mostra a lua. É dia."
+       ]
+      },
+      {
+       "onde": "#Mangue das Névoas",
+       "icone": "pista",
+       "fala": [
+        "Esta mostra uma vila que você nunca viu, com as janelas acesas. Uma por uma, elas apagam."
+       ]
+      },
+      {
+       "onde": "#Charco Leste",
+       "icone": "concha",
+       "fala": [
+        "Aqui há dois olhos claros no fundo. Eles piscam. A poça escorre para o mato."
+       ]
+      },
+      {
+       "onde": "#Charco Leste",
+       "icone": "pista",
+       "fala": [
+        "Lama preta, ainda quente. Ela junta as gotas sozinha e vai embora rolando."
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fazer",
+     "texto": "Vença 8 criaturas de Pântano para o brejo parar de esconder a poça.",
+     "dica": "Vitória em até 4 turnos, sem ninguém cair, vale por duas. Neve, Floresta e Elétrico vencem Pântano.",
+     "objetivo": {
+      "tipo": "vencer",
+      "quantidade": 8,
+      "elemento": "pantano",
+      "limpa": 2
+     }
+    },
+    {
+     "tipo": "corrida",
+     "onde": "#Charco Leste",
+     "n": 5,
+     "texto": "Cerque a poça: acenda os 5 lampiões do Charco Leste a tempo.",
+     "dica": "Fantasma tem medo de luz. Veja onde estão os lampiões antes de acender o primeiro.",
+     "falas": [
+      "Cinco luzes em volta. A poça tenta escorrer para um lado, para o outro… e para.",
+      "Do meio dela sobe uma coisa pequena, preta e assustada."
+     ]
+    },
+    {
+     "tipo": "chefe",
+     "onde": "#Charco Leste",
+     "texto": "Enfrente Tarling, o dono da poça.",
+     "dica": "Ele rouba vida no meio da luta. Quem bate forte e termina rápido passa fácil.",
+     "nivel_rel": 1,
+     "piso": 19,
+     "vida": 1.1,
+     "falas": [
+      "A poça sobe em volta das suas botas. Tarling só tem dois olhos e muita vontade de que você vá embora."
+     ],
+     "fases": [
+      {
+       "vida": 0.55,
+       "texto": "Tarling afunda na poça e volta inteiro!",
+       "cura": 0.18
+      },
+      {
+       "vida": 0.25,
+       "texto": "A poça escurece. Os golpes dele agora bebem vida!",
+       "buffs": {
+        "dreno": [
+         4,
+         0.35
+        ]
+       }
+      }
+     ],
+     "vitoria": [
+      "Tarling vira uma poça pequena, do tamanho de um prato. Você olha dentro dela.",
+      "Pela primeira vez, a poça mostra alguém: você."
+     ],
+     "derrota": [
+      "A poça escorre para longe, mas deixa um rastro ralo. Tarling perdeu força."
+     ]
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Ande 500 casas com Tarling de companheiro.",
+     "objetivo": {
+      "tipo": "andar",
+      "quantidade": 500
+     },
+     "frag": 15,
+     "ganha": [
+      [
+       "doce_universal",
+       1
+      ]
+     ],
+     "dica": "Escolha Tarling como companheiro na ficha dele. Ele anda atrás de você e ainda acha fragmentos."
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Vença 10 lutas com Tarling no time.",
+     "objetivo": {
+      "tipo": "vencer",
+      "quantidade": 10
+     },
+     "frag": 20,
+     "ganha": [
+      [
+       "doce_universal",
+       1
+      ]
+     ],
+     "dica": "Vale qualquer luta na grama. Vitória em até 4 turnos, sem ninguém cair, conta em dobro."
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Derrube 1 ginásio com Tarling no time.",
+     "objetivo": {
+      "tipo": "ginasio",
+      "quantidade": 1
+     },
+     "frag": 25,
+     "ganha": [
+      [
+       "doce_universal",
+       2
+      ]
+     ],
+     "dica": "Fantasma vence Água, Floresta, Vento e Metal. Procure uma torre com guardiãs desses tipos."
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Evolua Tarling: nível 32 e 120 fragmentos.",
+     "objetivo": {
+      "tipo": "evoluir",
+      "quantidade": 1
+     },
+     "dica": "Faltou fragmento? Ande com ele de companheiro e troque Doce Universal na aba Prontas."
+    },
+    {
+     "tipo": "falar",
+     "quem": "p9",
+     "texto": "Mostre Tarror para a Barqueira Iracema.",
+     "falas": [
+      [
+       "p9",
+       "neutro",
+       "Pelas águas. Isso aí morava na frente da minha porta?"
+      ],
+      [
+       "p9",
+       "neutro",
+       "Espere. Olhe no peito dele. Tem uma vila lá dentro, com as janelas acesas. Agora elas não apagam mais."
+      ],
+      [
+       "p9",
+       "neutro",
+       "Então era isso que ele guardava. Cuide dele. Brejo nenhum esquece quem cuidou."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saga_quickmire",
+   "tipo": "saga",
+   "reino": "floresta",
+   "nivel": 30,
+   "criatura": "quickmire",
+   "nome": "Dois de Cada",
+   "quem": "p3",
+   "resumo": "Em Silvânia as criaturas aparecem em dobro. Uma respira. A outra só finge muito bem.",
+   "premio": {
+    "aco": 1500,
+    "aco_nivel": 45,
+    "xp_mago": 900,
+    "itens": [
+     [
+      "tesouro_runico",
+      1
+     ],
+     [
+      "doce_universal",
+      6
+     ],
+     [
+      "selo_ouro",
+      5
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "p3",
+     "texto": "Fale com a Aluna Íris, em Silvânia.",
+     "falas": [
+      [
+       "p3",
+       "neutro",
+       "Eu contei os Místicos do bosque para a aula. Deu vinte e três. Contei de novo e deu vinte e quatro."
+      ],
+      [
+       "p3",
+       "neutro",
+       "Tem um a mais. Ele muda. Ontem era um cervo, hoje é uma abelha enorme. E ele brilha, tipo colher."
+      ],
+      [
+       "EU",
+       "determinado",
+       "Uma criatura que copia as outras. Vamos achar a que não respira."
+      ]
+     ]
+    },
+    {
+     "tipo": "pistas",
+     "texto": "Procure o que a cópia deixou para trás (4 pistas).",
+     "dica": "Olhe no Bosque Antigo e na Trilha dos Cogumelos.",
+     "pistas": [
+      {
+       "onde": "#Bosque Antigo",
+       "icone": "pista",
+       "fala": [
+        "Pegadas de cervo. Dez passos adiante viram pegadas de pássaro. Dez passos adiante, de nada."
+       ]
+      },
+      {
+       "onde": "#Bosque Antigo",
+       "icone": "moeda",
+       "fala": [
+        "Uma gota de metal líquido, fria. Ela tenta virar uma folha. Erra a cor."
+       ]
+      },
+      {
+       "onde": "#Trilha dos Cogumelos",
+       "icone": "pista",
+       "fala": [
+        "Um cogumelo prateado no meio dos outros. Quando você pisca, ele tem o seu chapéu."
+       ]
+      },
+      {
+       "onde": "#Clareira do Sul",
+       "icone": "moeda",
+       "fala": [
+        "Uma poça de prata com a forma de um ovo. Vazia. O que saiu dali ainda não decidiu o que é."
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "perseguir",
+     "quem": "Cópia",
+     "figura": "criatura:cervarvore",
+     "texto": "Siga o cervo que não respira.",
+     "dica": "Ele muda de lugar quando você chega perto. São quatro formas até ele cansar.",
+     "pontos": [
+      "p7",
+      "#Bosque Antigo",
+      "#Trilha dos Cogumelos",
+      "#Clareira do Sul"
+     ],
+     "gritos": [
+      "(o cervo derrete e escorre)",
+      "(ele tenta uma abelha, erra as asas)",
+      "(ele tenta ser você. Quase.)",
+      "(ele para, sem forma nenhuma)"
+     ],
+     "falas": [
+      "O cervo escorre como água e volta a ficar de pé. Não tem rosto. Está esperando você dizer quem ele é.",
+      [
+       "EU",
+       "surpreso",
+       "Eu não sei quem você é. Você também não, né?"
+      ]
+     ]
+    },
+    {
+     "tipo": "enigma",
+     "quem": "p12",
+     "texto": "Pergunte ao Mestre Carvalhal como se prende o que muda.",
+     "dica": "Pense no que sobra quando toda cópia acaba.",
+     "falas": [
+      [
+       "p12",
+       "neutro",
+       "Conheço esse. Já veio até mim com a minha própria barba. Ficou melhor nele."
+      ],
+      [
+       "p12",
+       "neutro",
+       "Corda não segura água. Gaiola não segura forma. Mas tudo que copia precisa de uma coisa que não tem."
+      ]
+     ],
+     "pergunta": "Do que a cópia precisa?",
+     "opcoes": [
+      "De um original para olhar",
+      "De um espelho maior",
+      "De dormir"
+     ],
+     "certa": 0,
+     "erro": "Hm. O cajado nem se mexeu. Tente de novo.",
+     "acerto": [
+      [
+       "p12",
+       "neutro",
+       "Reparou? O cajado floresceu. É isso: ele precisa olhar para alguém. Então seja alguém que valha a pena copiar."
+      ],
+      [
+       "p12",
+       "neutro",
+       "Quando ele virar metal, traga fogo ou raio. Quando virar lama, traga frio, folha ou raio de novo."
+      ]
+     ]
+    },
+    {
+     "tipo": "fazer",
+     "texto": "Mostre força a ele: vença 10 criaturas de Floresta.",
+     "dica": "Vitória em até 4 turnos, sem ninguém cair, vale por duas. Fogo e Pedra vencem Floresta.",
+     "objetivo": {
+      "tipo": "vencer",
+      "quantidade": 10,
+      "elemento": "floresta",
+      "limpa": 2
+     }
+    },
+    {
+     "tipo": "chefe",
+     "onde": "#Clareira do Sul",
+     "texto": "Enfrente Quickmire, que ainda está escolhendo o que ser.",
+     "dica": "Ele troca de tipo no meio da luta: vira Metal, depois Pântano. Elétrico vence os dois.",
+     "nivel_rel": 2,
+     "piso": 30,
+     "vida": 1.0,
+     "falas": [
+      "A prata sobe e toma forma: garras, chifres, cauda. Um pouco de cada criatura que ele já foi."
+     ],
+     "fases": [
+      {
+       "vida": 0.7,
+       "texto": "Quickmire endurece: agora é todo Metal!",
+       "elementos": [
+        "metal"
+       ],
+       "buffs": {
+        "buff_def": [
+         2,
+         0.25
+        ]
+       }
+      },
+      {
+       "vida": 0.4,
+       "texto": "Quickmire derrete: agora é todo Pântano!",
+       "elementos": [
+        "pantano"
+       ],
+       "cura": 0.1
+      },
+      {
+       "vida": 0.2,
+       "texto": "Quickmire tenta todas as formas ao mesmo tempo!",
+       "elementos": [
+        "pantano",
+        "metal"
+       ],
+       "buffs": {
+        "buff_atk": [
+         3,
+         0.25
+        ]
+       }
+      }
+     ],
+     "vitoria": [
+      "A prata para de mudar. Pela primeira vez, ele fica com a mesma forma por mais de um minuto.",
+      "Ele inclina a cabeça do mesmo jeito que você inclina a sua."
+     ],
+     "derrota": [
+      "Quickmire copia o seu time inteiro, ri sem boca e escorre. Mas a forma dele está falhando: ele cansou."
+     ]
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Ande 1.000 casas com Quickmire de companheiro.",
+     "objetivo": {
+      "tipo": "andar",
+      "quantidade": 1000
+     },
+     "frag": 30,
+     "ganha": [
+      [
+       "doce_universal",
+       2
+      ]
+     ],
+     "dica": "Escolha Quickmire como companheiro na ficha dele. Ele anda atrás de você e ainda acha fragmentos."
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Vença 15 lutas com Quickmire no time.",
+     "objetivo": {
+      "tipo": "vencer",
+      "quantidade": 15
+     },
+     "frag": 40,
+     "ganha": [
+      [
+       "doce_universal",
+       3
+      ]
+     ],
+     "dica": "Vale qualquer luta na grama. Vitória em até 4 turnos, sem ninguém cair, conta em dobro."
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Derrube 3 ginásios com Quickmire no time.",
+     "objetivo": {
+      "tipo": "ginasio",
+      "quantidade": 3
+     },
+     "frag": 50,
+     "ganha": [
+      [
+       "doce_universal",
+       3
+      ]
+     ],
+     "dica": "Leve também dois que vençam o tipo das guardiãs. Ele não precisa lutar sozinho."
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Deixe Quickmire no nível 45.",
+     "objetivo": {
+      "tipo": "nivel",
+      "quantidade": 45
+     },
+     "frag": 60,
+     "ganha": [
+      [
+       "doce_universal",
+       5
+      ]
+     ],
+     "dica": "Lutar com ele em campo dá XP. Pó Arcano e fragmentos fortalecem na ficha dele."
+    },
+    {
+     "tipo": "falar",
+     "quem": "p3",
+     "texto": "Conte à Aluna Íris qual forma ele escolheu.",
+     "falas": [
+      [
+       "p3",
+       "neutro",
+       "Contei de novo! Vinte e três no bosque. E um com você."
+      ],
+      [
+       "p3",
+       "neutro",
+       "Ele escolheu a forma que tinha quando conheceu você? Eu vou escrever isso na redação. Dez, com certeza."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saga_cryember",
+   "tipo": "saga",
+   "reino": "neve",
+   "nivel": 33,
+   "criatura": "cryember",
+   "nome": "Metade Acesa",
+   "quem": "p10",
+   "resumo": "Em Nevália há pegadas que queimam de um lado e congelam do outro. As duas são da mesma criatura.",
+   "premio": {
+    "aco": 1700,
+    "aco_nivel": 48,
+    "xp_mago": 1000,
+    "itens": [
+     [
+      "tesouro_runico",
+      1
+     ],
+     [
+      "doce_universal",
+      6
+     ],
+     [
+      "selo_ouro",
+      5
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "p10",
+     "texto": "Fale com a Caçadora Ingrid, em Nevália.",
+     "falas": [
+      [
+       "p10",
+       "neutro",
+       "A neve guarda tudo que aconteceu na noite. Hoje ela guardou uma coisa que eu não sei ler."
+      ],
+      [
+       "p10",
+       "neutro",
+       "Pata esquerda: a neve derreteu até a terra. Pata direita: gelo novo. É um bicho só."
+      ],
+      [
+       "EU",
+       "determinado",
+       "Então ele está brigando com ele mesmo. Vou atrás."
+      ]
+     ]
+    },
+    {
+     "tipo": "pistas",
+     "texto": "Leia o rastro de fogo e gelo (3 pistas).",
+     "dica": "Comece na Encosta da Aurora.",
+     "pistas": [
+      {
+       "onde": "#Encosta da Aurora",
+       "icone": "gelo",
+       "fala": [
+        "Uma pegada de gelo com uma brasa dentro. A brasa não apaga. O gelo não derrete."
+       ]
+      },
+      {
+       "onde": "#Encosta da Aurora",
+       "icone": "pista",
+       "fala": [
+        "Um pinheiro partido ao meio. Metade virou carvão. A outra está coberta de geada."
+       ]
+      },
+      {
+       "onde": "#Planície Gelada",
+       "icone": "gelo",
+       "fala": [
+        "Uma pena azul, transparente, com a ponta em chamas. Ela esquenta uma mão e esfria a outra."
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "corrida",
+     "onde": "#Planície Gelada",
+     "n": 6,
+     "texto": "Aqueça as 6 pedras da Planície antes que o gelo volte.",
+     "dica": "O relógio começa na primeira pedra. Trace a volta antes de sair, e use montaria se tiver.",
+     "falas": [
+      "As seis pedras ficam vermelhas. No meio delas a neve gira, metade vapor, metade geada.",
+      "Duas asas se abrem lá dentro: uma de fogo, uma de gelo."
+     ]
+    },
+    {
+     "tipo": "fazer",
+     "texto": "Acalme 10 criaturas de Neve assustadas com o calor.",
+     "dica": "Vitória em até 4 turnos, sem ninguém cair, vale por duas. Fogo, Floresta e Metal vencem Neve.",
+     "objetivo": {
+      "tipo": "vencer",
+      "quantidade": 10,
+      "elemento": "neve",
+      "limpa": 2
+     }
+    },
+    {
+     "tipo": "enigma",
+     "quem": "p4",
+     "texto": "Pergunte à Chazeira Olga como quente e frio ficam juntos.",
+     "dica": "Ela faz isso todo dia, dentro de um bule.",
+     "falas": [
+      [
+       "p4",
+       "neutro",
+       "Fogo embaixo, neve dentro. Se o fogo ganha, seca. Se a neve ganha, apaga. Trinta anos e nunca perdi um bule."
+      ],
+      [
+       "p4",
+       "neutro",
+       "Quer saber o segredo? Não é força."
+      ]
+     ],
+     "pergunta": "O que mantém o chá no ponto?",
+     "opcoes": [
+      "O fogo sempre um pouco mais forte",
+      "Alguém que fica olhando",
+      "Um bule de ferro"
+     ],
+     "certa": 1,
+     "erro": "Isso queima o chá, meu bem. Tente outra vez.",
+     "acerto": [
+      [
+       "p4",
+       "neutro",
+       "Isso. Alguém que fica. Põe um pouco de um, um pouco do outro, e não vai embora."
+      ],
+      [
+       "p4",
+       "neutro",
+       "Esse seu bicho não precisa que um lado ganhe. Precisa de companhia. E de um cachecol pela metade."
+      ]
+     ]
+    },
+    {
+     "tipo": "chefe",
+     "onde": "#Planície Gelada",
+     "texto": "Entre na briga de Cryember contra ele mesmo.",
+     "dica": "Ele troca de tipo duas vezes. Água e Pedra vencem o lado de Fogo; Fogo, Floresta e Metal vencem o de Neve.",
+     "nivel_rel": 2,
+     "piso": 33,
+     "vida": 1.15,
+     "falas": [
+      "Cryember bate as asas. De um lado vem um vento que queima. Do outro, um que corta."
+     ],
+     "fases": [
+      {
+       "vida": 0.65,
+       "texto": "O fogo apaga! Cryember agora é todo Neve!",
+       "elementos": [
+        "neve"
+       ],
+       "buffs": {
+        "buff_def": [
+         2,
+         0.25
+        ]
+       }
+      },
+      {
+       "vida": 0.35,
+       "texto": "O gelo racha! Cryember agora é todo Fogo!",
+       "elementos": [
+        "fogo"
+       ],
+       "buffs": {
+        "buff_atk": [
+         3,
+         0.25
+        ]
+       }
+      },
+      {
+       "vida": 0.15,
+       "texto": "Os dois lados se acendem ao mesmo tempo!",
+       "elementos": [
+        "fogo",
+        "neve"
+       ]
+      }
+     ],
+     "vitoria": [
+      "As duas asas se fecham ao mesmo tempo. Nenhum lado ganhou. Pela primeira vez, nenhum lado precisa.",
+      "Cryember encosta a cabeça em você. Metade do seu casaco esquenta."
+     ],
+     "derrota": [
+      "Cryember sobe numa coluna de vapor. O lado que mais brigou está cansado: na próxima ele aguenta menos."
+     ]
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Ande 1.000 casas com Cryember de companheiro.",
+     "objetivo": {
+      "tipo": "andar",
+      "quantidade": 1000
+     },
+     "frag": 30,
+     "ganha": [
+      [
+       "doce_universal",
+       2
+      ]
+     ],
+     "dica": "Escolha Cryember como companheiro na ficha dele. Ele anda atrás de você e ainda acha fragmentos."
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Vença 15 lutas com Cryember no time.",
+     "objetivo": {
+      "tipo": "vencer",
+      "quantidade": 15
+     },
+     "frag": 40,
+     "ganha": [
+      [
+       "doce_universal",
+       3
+      ]
+     ],
+     "dica": "Vale qualquer luta na grama. Vitória em até 4 turnos, sem ninguém cair, conta em dobro."
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Derrube 3 ginásios com Cryember no time.",
+     "objetivo": {
+      "tipo": "ginasio",
+      "quantidade": 3
+     },
+     "frag": 50,
+     "ganha": [
+      [
+       "doce_universal",
+       3
+      ]
+     ],
+     "dica": "Leve também dois que vençam o tipo das guardiãs. Ele não precisa lutar sozinho."
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Deixe Cryember no nível 45.",
+     "objetivo": {
+      "tipo": "nivel",
+      "quantidade": 45
+     },
+     "frag": 60,
+     "ganha": [
+      [
+       "doce_universal",
+       5
+      ]
+     ],
+     "dica": "Lutar com ele em campo dá XP. Pó Arcano e fragmentos fortalecem na ficha dele."
+    },
+    {
+     "tipo": "falar",
+     "quem": "p10",
+     "texto": "Leve Cryember para a Caçadora Ingrid ver.",
+     "falas": [
+      [
+       "p10",
+       "neutro",
+       "Olhe o rastro dele agora. As duas patas iguais. Nem queimou, nem congelou. Só marcou."
+      ],
+      [
+       "p10",
+       "neutro",
+       "A Sigrid vai dizer que viu primeiro. Não viu. Ela estava andando em círculos."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saga_lodestorm",
+   "tipo": "saga",
+   "reino": "vento",
+   "nivel": 36,
+   "criatura": "lodestorm",
+   "nome": "O Ímã do Céu",
+   "quem": "p12",
+   "resumo": "As panelas de Aerília voam para o mesmo lado toda noite. Lá em cima, alguma coisa está puxando.",
+   "premio": {
+    "aco": 1900,
+    "aco_nivel": 50,
+    "xp_mago": 1100,
+    "itens": [
+     [
+      "tesouro_runico",
+      1
+     ],
+     [
+      "doce_universal",
+      6
+     ],
+     [
+      "selo_ouro",
+      5
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "p12",
+     "texto": "Fale com Seu Horizonte, em Aerília.",
+     "falas": [
+      [
+       "p12",
+       "neutro",
+       "Minha luneta aponta sozinha para o leste. Toda noite, à mesma hora. E a panela da vizinha vai junto."
+      ],
+      [
+       "p12",
+       "neutro",
+       "Eu olhei. Tem uma nuvem que não anda com as outras. Dentro dela, uma coisa grande, feita de placas."
+      ],
+      [
+       "EU",
+       "determinado",
+       "Se puxa metal, deixa trilha de metal. Eu começo pelas panelas."
+      ]
+     ]
+    },
+    {
+     "tipo": "pistas",
+     "texto": "Ache o metal que o céu puxou (3 pistas).",
+     "dica": "Prados Ventosos e Campos de Moinhos.",
+     "pistas": [
+      {
+       "onde": "#Campos de Moinhos",
+       "icone": "estaca",
+       "fala": [
+        "Onze garfos cravados na madeira do moinho, todos apontando para o mesmo pedaço de céu."
+       ]
+      },
+      {
+       "onde": "#Prados Ventosos",
+       "icone": "moeda",
+       "fala": [
+        "Uma moeda em pé, girando sozinha na grama. Ela não cai."
+       ]
+      },
+      {
+       "onde": "#Prados Ventosos",
+       "icone": "pedra",
+       "fala": [
+        "Uma placa de ferro negro do tamanho de uma porta. Está quente e zumbe. Caiu dele."
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "corrida",
+     "onde": "#Prados Ventosos",
+     "n": 6,
+     "texto": "Ligue os 6 para-raios dos Prados antes que a carga se perca.",
+     "dica": "Ligados todos a tempo, eles puxam a nuvem para baixo. Cada tentativa dá mais tempo.",
+     "falas": [
+      "Os seis para-raios cantam na mesma nota. A nuvem desce, contrariada.",
+      "Alguma coisa enorme pousa sem encostar no chão."
+     ]
+    },
+    {
+     "tipo": "fazer",
+     "texto": "Vença 10 criaturas de Vento que ficaram presas na carga.",
+     "dica": "Vitória em até 4 turnos, sem ninguém cair, vale por duas. Neve e Pântano vencem Vento.",
+     "objetivo": {
+      "tipo": "vencer",
+      "quantidade": 10,
+      "elemento": "vento",
+      "limpa": 2
+     }
+    },
+    {
+     "tipo": "enigma",
+     "quem": "p7",
+     "texto": "Pergunte à Tecelã Yasmin o que segura peças soltas.",
+     "dica": "Ela junta mil fios que também não se encostam.",
+     "falas": [
+      [
+       "p7",
+       "neutro",
+       "As placas dele nunca se tocam? Como os fios do meu tear. Parece um pano só. Chegue perto: é tudo espaço."
+      ],
+      [
+       "p7",
+       "neutro",
+       "Se eu solto um lado, o pano inteiro cai. Então onde você acha que eu seguro?"
+      ]
+     ],
+     "pergunta": "Onde se segura um pano que é quase todo espaço?",
+     "opcoes": [
+      "Pelas pontas",
+      "Pelo meio, onde todos os fios puxam",
+      "Pelo fio mais grosso"
+     ],
+     "certa": 1,
+     "erro": "Aí ele desfia. Olhe para o tear de novo.",
+     "acerto": [
+      [
+       "p7",
+       "neutro",
+       "No meio. O ímã do peito dele é o meio. Quando ele fecha as placas em volta, espere. Quando abre, é a sua hora."
+      ]
+     ]
+    },
+    {
+     "tipo": "chefe",
+     "onde": "#Prados Ventosos",
+     "texto": "Enfrente Lodestorm, o ímã do céu.",
+     "dica": "Quando as placas fecham ele ganha um escudo. Troque, cure ou use carta, e bata quando o escudo cair. Fogo vence os dois tipos.",
+     "nivel_rel": 2,
+     "piso": 36,
+     "vida": 1.1,
+     "falas": [
+      "As placas giram em volta do ímã. Sua fivela, suas moedas e seus selos querem ir com ele."
+     ],
+     "fases": [
+      {
+       "vida": 0.7,
+       "texto": "As placas se fecham em volta do ímã!",
+       "buffs": {
+        "escudo": [
+         2,
+         0.15
+        ]
+       }
+      },
+      {
+       "vida": 0.4,
+       "texto": "Lodestorm puxa todo o metal dos Prados!",
+       "buffs": {
+        "escudo": [
+         2,
+         0.15
+        ],
+        "buff_def": [
+         2,
+         0.2
+        ]
+       }
+      },
+      {
+       "vida": 0.2,
+       "texto": "O ímã inverte: tudo que ele puxou, ele joga!",
+       "buffs": {
+        "buff_atk": [
+         3,
+         0.3
+        ]
+       }
+      }
+     ],
+     "vitoria": [
+      "As placas caem uma por uma. No meio fica só o ímã, pequeno, batendo como um coração.",
+      "Você devolve a primeira placa. Ele deixa."
+     ],
+     "derrota": [
+      "Lodestorm sobe com a sua fivela. Uma placa ficou para trás: ele está mais aberto agora."
+     ]
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Ande 1.000 casas com Lodestorm de companheiro.",
+     "objetivo": {
+      "tipo": "andar",
+      "quantidade": 1000
+     },
+     "frag": 30,
+     "ganha": [
+      [
+       "doce_universal",
+       2
+      ]
+     ],
+     "dica": "Escolha Lodestorm como companheiro na ficha dele. Ele anda atrás de você e ainda acha fragmentos."
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Vença 15 lutas com Lodestorm no time.",
+     "objetivo": {
+      "tipo": "vencer",
+      "quantidade": 15
+     },
+     "frag": 40,
+     "ganha": [
+      [
+       "doce_universal",
+       3
+      ]
+     ],
+     "dica": "Vale qualquer luta na grama. Vitória em até 4 turnos, sem ninguém cair, conta em dobro."
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Derrube 3 ginásios com Lodestorm no time.",
+     "objetivo": {
+      "tipo": "ginasio",
+      "quantidade": 3
+     },
+     "frag": 50,
+     "ganha": [
+      [
+       "doce_universal",
+       3
+      ]
+     ],
+     "dica": "Leve também dois que vençam o tipo das guardiãs. Ele não precisa lutar sozinho."
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Deixe Lodestorm no nível 45.",
+     "objetivo": {
+      "tipo": "nivel",
+      "quantidade": 45
+     },
+     "frag": 60,
+     "ganha": [
+      [
+       "doce_universal",
+       5
+      ]
+     ],
+     "dica": "Lutar com ele em campo dá XP. Pó Arcano e fragmentos fortalecem na ficha dele."
+    },
+    {
+     "tipo": "falar",
+     "quem": "p12",
+     "texto": "Devolva as panelas com Lodestorm a Seu Horizonte.",
+     "falas": [
+      [
+       "p12",
+       "neutro",
+       "Trinta e uma panelas, quatorze garfos e um portão. Eu nem sabia que faltava um portão."
+      ],
+      [
+       "p12",
+       "neutro",
+       "A luneta voltou a apontar para onde eu quero. Estranho. Agora eu quero apontar para ele."
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saga_maelvolt",
+   "tipo": "saga",
+   "reino": "agua",
+   "nivel": 40,
+   "criatura": "maelvolt",
+   "nome": "A Tempestade Engolida",
+   "quem": "p10",
+   "resumo": "Não chove em Maréolis há um mês. Os pescadores ouvem trovão debaixo da água.",
+   "premio": {
+    "aco": 2200,
+    "aco_nivel": 55,
+    "xp_mago": 1300,
+    "itens": [
+     [
+      "tesouro_runico",
+      1
+     ],
+     [
+      "doce_universal",
+      8
+     ],
+     [
+      "selo_ouro",
+      6
+     ]
+    ]
+   },
+   "passos": [
+    {
+     "tipo": "falar",
+     "quem": "p10",
+     "texto": "Fale com a Pescadora Nair, em Maréolis.",
+     "falas": [
+      [
+       "p10",
+       "neutro",
+       "Um mês sem chuva. E o mar troveja. Trovão se ouve em cima. Este vem de baixo."
+      ],
+      [
+       "p10",
+       "neutro",
+       "Minha avó cantava uma história: a tempestade mais braba do mundo não acabou. Alguém engoliu."
+      ],
+      [
+       "EU",
+       "determinado",
+       "E guardou esse tempo todo, para ninguém se afogar. Onde ele aparece?"
+      ]
+     ]
+    },
+    {
+     "tipo": "pistas",
+     "texto": "Escute o trovão debaixo da água (4 pistas).",
+     "dica": "Praia Oeste, Recife Leste e Dunas do Sul.",
+     "pistas": [
+      {
+       "onde": "#Praia Oeste",
+       "icone": "concha",
+       "fala": [
+        "Você encosta a concha no ouvido. Não é o mar. É chuva, muita chuva, e alguém respirando fundo."
+       ]
+      },
+      {
+       "onde": "#Recife Leste",
+       "icone": "pista",
+       "fala": [
+        "A pedra do recife está derretida em forma de raio. De baixo para cima."
+       ]
+      },
+      {
+       "onde": "#Recife Leste",
+       "icone": "garrafa",
+       "fala": [
+        "Uma garrafa antiga com um bilhete: “Ele abriu a boca e o céu ficou limpo. Não brigue com ele. Ele está segurando.”"
+       ]
+      },
+      {
+       "onde": "#Dunas do Sul",
+       "icone": "concha",
+       "fala": [
+        "Escamas azuis, do tamanho de escudos. Quando você encosta em duas, salta uma faísca."
+       ]
+      }
+     ]
+    },
+    {
+     "tipo": "fazer",
+     "texto": "Vença 12 criaturas de Água inquietas com o trovão.",
+     "dica": "Vitória em até 4 turnos, sem ninguém cair, vale por duas. Elétrico, Vento e Pântano vencem Água.",
+     "objetivo": {
+      "tipo": "vencer",
+      "quantidade": 12,
+      "elemento": "agua",
+      "limpa": 2
+     }
+    },
+    {
+     "tipo": "enigma",
+     "quem": "p12",
+     "texto": "Pergunte à Vovó Marola como se solta uma tempestade.",
+     "dica": "O nó não se desfaz puxando.",
+     "falas": [
+      [
+       "p12",
+       "neutro",
+       "Se ele abrir a boca de uma vez, adeus Maréolis. Se nunca abrir, um dia arrebenta."
+      ],
+      [
+       "p12",
+       "neutro",
+       "Eu desfaço nó de rede há setenta anos, meu bem. Tem jeito certo."
+      ]
+     ],
+     "pergunta": "Como se desfaz um nó muito apertado?",
+     "opcoes": [
+      "Cortando a corda",
+      "Puxando com toda a força",
+      "Afrouxando um pouco de cada vez"
+     ],
+     "certa": 2,
+     "erro": "Assim você estraga a rede e a tarde. Pense com calma.",
+     "acerto": [
+      [
+       "p12",
+       "neutro",
+       "De pouquinho em pouquinho. Uma trovoada por vez. Alguém forte tem que ficar na frente dele e aguentar."
+      ],
+      [
+       "p12",
+       "neutro",
+       "Leve este cachecol. Quer dizer, esta rede. Leve os dois."
+      ]
+     ]
+    },
+    {
+     "tipo": "corrida",
+     "onde": "#Praia Oeste",
+     "n": 6,
+     "texto": "Toque os 6 sinos da Praia Oeste para chamar Maelvolt.",
+     "dica": "Um sino só para de soar depois de um tempo. Todos precisam soar juntos.",
+     "falas": [
+      "Os seis sinos soam juntos. O mar recua dez passos, como quem toma fôlego.",
+      "Do meio da baía sobe um pescoço comprido. Dentro da barriga dele, relâmpagos."
+     ]
+    },
+    {
+     "tipo": "chefe",
+     "onde": "#Praia Oeste",
+     "texto": "Ajude Maelvolt a soltar a tempestade, um trovão por vez.",
+     "dica": "Ele bate mais forte a cada fase. Deixe a cura e o escudo para o fim. Neve, Vento e Elétrico machucam mais.",
+     "nivel_rel": 3,
+     "piso": 40,
+     "vida": 1.2,
+     "falas": [
+      "Maelvolt abre a boca só um pouco. O céu inteiro escurece."
+     ],
+     "fases": [
+      {
+       "vida": 0.75,
+       "texto": "Primeiro trovão! A chuva começa a sair!",
+       "buffs": {
+        "buff_atk": [
+         2,
+         0.2
+        ]
+       }
+      },
+      {
+       "vida": 0.5,
+       "texto": "Segundo trovão! As ondas fecham os cortes dele!",
+       "cura": 0.12
+      },
+      {
+       "vida": 0.25,
+       "texto": "O último trovão! Aguente firme!",
+       "buffs": {
+        "buff_atk": [
+         4,
+         0.35
+        ]
+       }
+      }
+     ],
+     "vitoria": [
+      "O último trovão vai embora por cima do mar. Então começa a chover. Uma chuva fina, comum, boa.",
+      "Maelvolt fica olhando para cima. Mil anos segurando, e era só isso: água."
+     ],
+     "derrota": [
+      "Maelvolt fecha a boca a tempo e afunda. Já saiu um pouco da tempestade: na próxima vez vai ser mais leve."
+     ]
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Ande 1.000 casas com Maelvolt de companheiro.",
+     "objetivo": {
+      "tipo": "andar",
+      "quantidade": 1000
+     },
+     "frag": 30,
+     "ganha": [
+      [
+       "doce_universal",
+       2
+      ]
+     ],
+     "dica": "Escolha Maelvolt como companheiro na ficha dele. Ele anda atrás de você e ainda acha fragmentos."
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Vença 15 lutas com Maelvolt no time.",
+     "objetivo": {
+      "tipo": "vencer",
+      "quantidade": 15
+     },
+     "frag": 40,
+     "ganha": [
+      [
+       "doce_universal",
+       3
+      ]
+     ],
+     "dica": "Vale qualquer luta na grama. Vitória em até 4 turnos, sem ninguém cair, conta em dobro."
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Derrube 3 ginásios com Maelvolt no time.",
+     "objetivo": {
+      "tipo": "ginasio",
+      "quantidade": 3
+     },
+     "frag": 50,
+     "ganha": [
+      [
+       "doce_universal",
+       3
+      ]
+     ],
+     "dica": "Leve também dois que vençam o tipo das guardiãs. Ele não precisa lutar sozinho."
+    },
+    {
+     "tipo": "juntos",
+     "texto": "Deixe Maelvolt no nível 45.",
+     "objetivo": {
+      "tipo": "nivel",
+      "quantidade": 45
+     },
+     "frag": 60,
+     "ganha": [
+      [
+       "doce_universal",
+       5
+      ]
+     ],
+     "dica": "Lutar com ele em campo dá XP. Pó Arcano e fragmentos fortalecem na ficha dele."
+    },
+    {
+     "tipo": "falar",
+     "quem": "p10",
+     "texto": "Volte à Pescadora Nair debaixo da chuva.",
+     "falas": [
+      [
+       "p10",
+       "neutro",
+       "Choveu a semana inteira. Peguei peixe, peguei resfriado, peguei saudade da minha avó."
+      ],
+      [
+       "p10",
+       "neutro",
+       "Ela terminava a história assim: “e um dia alguém perguntou se ele queria ajuda”. Eu achava que era invenção."
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

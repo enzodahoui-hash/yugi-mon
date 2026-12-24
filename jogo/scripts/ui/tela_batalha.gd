@@ -19,6 +19,8 @@ var inimigo_inicial: Mistico
 var local := "Bosque"
 var guiada := false  # primeira batalha do jogo, com dicas na tela
 var amigavel := false  # selvagem comum: golpe do inimigo tira no máximo 1/3 da vida
+var fases: Array = []  # chefe de saga (core/sagas.gd)
+var chefe_saga := {}  # {abertura, fundo}: luta de história, sem captura no fim
 var _circ := {}  # círculos rúnicos do chão ("ini" e "jog")
 var dica_guiada: PanelContainer
 var dica_guiada_lbl: Label
@@ -634,6 +636,9 @@ func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
 	var deck: Array = jogador.deck if jogador else Dados.config_cartas.deck_inicial_teste
 	batalha = Batalha.new(t, ini, deck)
 	batalha.amigavel = amigavel
+	batalha.fases = fases.duplicate(true)
+	batalha.sem_captura = not chefe_saga.is_empty()
+	batalha.abertura = String(chefe_saga.get("abertura", ""))
 	if jogador:
 		for m in t:
 			m.bonus_esp = Espiritos.bonus_criatura(jogador, m)
@@ -679,7 +684,7 @@ func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
 	batalha.comecar()
 	if ini.cintilante:  # depois de "Um ... selvagem apareceu!"
 		_fila.insert(mini(1, _fila.size()), {"tipo": "texto", "texto": "Um Místico Cintilante apareceu!", "cor": "sistema"})
-	if Captura.lendaria(ini):
+	if Captura.lendaria(ini) and chefe_saga.is_empty():
 		_fila.insert(mini(1, _fila.size()), {"tipo": "texto", "texto": "É uma LENDÁRIA! Com Selo de Ouro e fruta ela quase nunca foge.", "cor": "sistema"})
 	_tocar_fila()
 
@@ -2015,10 +2020,11 @@ func _mostrar_fim() -> void:
 			if batalha.jogador_fugiu:
 				txt = "Você saiu da batalha. %s ficou para trás (sem recompensas)." % batalha.inimigo.nome_exibido()
 			else:
-				txt = "Você venceu, mas %s foi embora." % batalha.inimigo.nome_exibido()
+				txt = "Você venceu, mas %s foi embora." % batalha.inimigo.nome_exibido() if chefe_saga.is_empty() else "%s se acalmou. Veja o que ele faz agora." % batalha.inimigo.nome_exibido()
 				AnimAcao.vitoria(arte_jog)  # J2: pulos de comemoração
 		Batalha.Estado.DERROTA:
-			txt = "Seus Místicos caíram. Você volta para casa para se recuperar, sem perder itens."
+			txt = "Seus Místicos caíram. Você volta para casa para se recuperar, sem perder itens." if chefe_saga.is_empty() \
+				else "Seus Místicos caíram, mas %s também cansou: na próxima ele tem menos vida." % batalha.inimigo.nome_exibido()
 	var l := Tema.label(txt, 17)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD
 	l.custom_minimum_size = Vector2(460, 0)

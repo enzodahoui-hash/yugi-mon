@@ -1347,7 +1347,7 @@ func _texto_da_missao() -> String:
 		for dest in _destinos_viagem():
 			if dest.get("tema", "") == d.reino and not dest.aberto:
 				t += "\n[color=#a33a20]Abre no nível de mago %d.[/color]" % dest.nivel
-	if r.historia and mapa.id != Cronica.mapa_de(id.trim_prefix(Cronica.PREFIXO)) and mapa.exterior:
+	if r.historia and not Sagas.sem_lugar(jogador, id.trim_prefix(Cronica.PREFIXO)) and mapa.id != Cronica.mapa_de(id.trim_prefix(Cronica.PREFIXO)) and mapa.exterior:
 		t += "\n[color=#a33a20]Em %s: viaje pelo Portão dos Reinos.[/color]" % Cronica.nome_reino(id.trim_prefix(Cronica.PREFIXO))
 	if r.pronta:
 		t += "\n[color=#2f7a3a]Pronta! Fale com %s.[/color]" % Missoes.nome_giver(id)
@@ -2113,6 +2113,7 @@ func _tentar_passo(c: Vector2i) -> void:
 	if vigilia == null:  # na Vigília os passos não chocam ovos (pedido do dono)
 		_ovos_prontos.append_array(Ovos.andar(jogador, Lar.mult(jogador, "ovos") * Montarias.peso_ovo(jogador, mapa), rng))
 		_companheira_achou(Companheiro.andar(jogador, Montarias.peso_ovo(jogador, mapa)))
+		Sagas.juntos(jogador, "andar", 1, [jogador.buscar(jogador.companheiro_uid)])
 		var posto := Creche.andar(jogador, Lar.mult(jogador, "ovos") * Montarias.peso_ovo(jogador, mapa), rng)
 		if not posto.is_empty():
 			_ovo_da_creche(posto)

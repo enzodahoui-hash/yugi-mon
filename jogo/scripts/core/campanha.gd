@@ -318,7 +318,10 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 		if j.nivel >= 15 and b.rng.randf() < float(ch.po_vitoria):
 			j.inventario.adicionar("po_espiritual", 1)
 			resumo.texto.append("+1 Pó Espiritual")
+		Sagas.luta_limpa = Sagas.foi_limpa(b)
 		resumo.missoes_prontas.append_array(Missoes.registrar(j, "vencer", 1, Dados.especies[ini.especie_id].elementos))
+		Sagas.juntos(j, "vencer", 1, b.time)
+		Sagas.luta_limpa = false
 		resumo.missoes_prontas.append_array(Missoes.registrar(j, "nivel_mago"))
 	else:
 		j.diario.derrotas += 1

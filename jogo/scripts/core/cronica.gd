@@ -16,6 +16,7 @@ static func dados() -> Dictionary:
 	if _dados.is_empty():
 		var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/cronica.json"))
 		_dados = d if d is Dictionary else {"paginas": [], "historias": []}
+		_dados.historias.append_array(Sagas.dados().historias)
 		_por_id = {}
 		for h in _dados.historias:
 			_por_id[String(h.id)] = h
@@ -76,6 +77,8 @@ static func liberada(j: Jogador, id: String) -> bool:
 		return false
 	if String(h.tipo) == "lado":
 		return true
+	if String(h.tipo) == "saga":
+		return j.nivel >= int(h.nivel)
 	var ab: Dictionary = h.get("abre", {})
 	if ab.has("missao"):
 		return String((j.missoes.get(ab.missao, {}) as Dictionary).get("estado", "")) == "concluida"
@@ -101,6 +104,8 @@ static func comecar(j: Jogador, id: String) -> bool:
 static func rotulo(j: Jogador, id: String) -> String:
 	if String(def(id).get("tipo", "")) == "lado":
 		return "História de morador"
+	if String(def(id).get("tipo", "")) == "saga":
+		return "Saga"
 	if id == "cap_ozne":
 		return "Prólogo"
 	if id == "cap_final":
@@ -137,6 +142,10 @@ static func progresso(j: Jogador, id: String) -> Array:
 			return [(e.vistos as Array).size(), (p.pistas as Array).size()]
 		"perseguir":
 			return [int(e.prog), (p.pontos as Array).size()]
+		"corrida":
+			return [int(e.prog), int(p.n)]
+		"juntos":
+			return Sagas.progresso(j, id, p, int(e.prog))
 		"fazer":
 			return [int(e.prog), int(p.objetivo.quantidade)] if int(p.objetivo.quantidade) > 1 else [0, 0]
 		"entregar":
@@ -202,10 +211,18 @@ static func ver_pista(j: Jogador, id: String, i: int) -> bool:
 static func avancar(j: Jogador, id: String) -> Dictionary:
 	var h := def(id)
 	var e: Dictionary = estado(j)[id]
+	var feito: Dictionary = h.passos[int(e.passo)]
 	e.passo = int(e.passo) + 1
 	e.prog = 0
 	e.vistos = []
-	var r := {"fim": int(e.passo) >= (h.passos as Array).size(), "aco": 0, "xp": 0, "itens": [], "pagina": 0}
+	e.erase("quedas")
+	e.erase("tent")
+	var r := {"fim": int(e.passo) >= (h.passos as Array).size(), "aco": 0, "xp": 0, "itens": [], "pagina": 0, "frag": 0}
+	if feito.has("frag"):  # sagas: fragmentos da própria criatura
+		r.frag = int(feito.frag)
+		j.inventario.adicionar(Progressao.chave_fragmento(String(h.criatura)), r.frag)
+	for it in feito.get("ganha", []):
+		Rotina.dar(j, String(it[0]), int(it[1]))
 	if r.fim:
 		e.fim = true
 		var pr: Dictionary = h.premio
@@ -239,13 +256,25 @@ static func registrar(j: Jogador, tipo: String, qtd: int, elementos: Array) -> A
 		if p.objetivo.has("elemento") and not p.objetivo.elemento in elementos:
 			continue
 		var e: Dictionary = estado(j)[id]
-		e.prog = int(e.prog) + qtd
+		var vale := qtd
+		if p.objetivo.has("limpa") and Sagas.luta_limpa:
+			vale = qtd * int(p.objetivo.limpa)
+			Missoes.avisos.append("Luta limpa! Valeu por %d na saga." % vale)
+		e.prog = int(e.prog) + vale
 		if int(e.prog) >= int(p.objetivo.quantidade):
-			avancar(j, id)
+			fechar_sozinho(j, id)
 			r.append(id)
-			var prox := passo(j, id)
-			Missoes.avisos.append("%s: %s" % [def(id).nome, prox.get("texto", "capítulo concluído!")])
 	return r
+
+
+## Fecha um passo que não termina numa conversa (vitórias, casas andadas) e avisa na tela.
+static func fechar_sozinho(j: Jogador, id: String) -> void:
+	var p := passo(j, id)
+	avancar(j, id)
+	var ganho := Sagas.texto_ganho(id, p)
+	if ganho != "":
+		Missoes.avisos.append("Passo da saga feito!  +" + ganho)
+	Missoes.avisos.append("%s: %s" % [def(id).nome, passo(j, id).get("texto", "capítulo concluído!")])
 
 
 ## O passo que espera a vitória na torre: vale também para quem já venceu Ozne antes.

@@ -355,6 +355,8 @@ func lutar(id: String, uids: Array) -> void:
 	var b: BatalhaGinasio = await cena.terminou
 	var venceu := b.estado == BatalhaGinasio.Estado.VITORIA
 	var r := Ginasios.fim_da_luta(j, id, b.caidas, time, venceu, m.rng, -1, b.entraram)
+	if venceu:
+		Sagas.juntos(j, "ginasio", 1, time)
 	m._autosalvar()
 	var alvo: Mistico = Ginasios.oferta(j, b.caidas, r.tomou, m.rng) if venceu else null
 	if alvo:

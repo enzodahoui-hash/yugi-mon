@@ -52,6 +52,11 @@ var jogador_fugiu := false
 ## Batalha selvagem comum: um golpe do inimigo tira no máximo 1/3 da vida de um Místico do jogador
 ## (pedido do dono: dois golpes não podem derrubar ninguém). Raids, ginásios e chefes não usam.
 var amigavel := false
+## Chefe de saga: fases que disparam quando a vida dele cai ({vida, texto, buffs, cura, elementos}) e vitória sem captura
+## (a criatura vem na história). `abertura` troca a frase do começo.
+var fases: Array = []
+var sem_captura := false
+var abertura := ""
 const TETO_DANO_AMIGAVEL := 0.34
 ## Último golpe aplicado (só para a tela escolher a animação; não muda regra nenhuma).
 var ultimo_golpe: Dictionary = {}
@@ -97,7 +102,10 @@ func _init(p_time: Array[Mistico], p_inimigo: Mistico, p_deck: Array, semente :=
 
 
 func comecar() -> void:
-	_emitir("Um %s selvagem apareceu!" % inimigo.nome if inimigo.apelido == "" else "%s, o Procurado, apareceu!" % inimigo.apelido, "sistema")
+	if abertura != "":
+		_emitir(abertura, "sistema")
+	else:
+		_emitir("Um %s selvagem apareceu!" % inimigo.nome if inimigo.apelido == "" else "%s, o Procurado, apareceu!" % inimigo.apelido, "sistema")
 	novo_turno()
 
 
@@ -1082,7 +1090,25 @@ func _tique_estados(m: Mistico) -> void:
 
 
 ## Retorna true se a batalha saiu do fluxo normal (vitória, derrota ou troca obrigatória).
+func _mudar_fase() -> void:
+	while not fases.is_empty() and not inimigo.caido() and inimigo.hp <= inimigo.hp_max * float(fases[0].vida):
+		var f: Dictionary = fases.pop_front()
+		_emitir(String(f.texto), "sistema")
+		if f.has("elementos"):
+			inimigo.elementos = f.elementos.duplicate()
+		if f.has("cura"):
+			_curar(inimigo, roundi(inimigo.hp_max * float(f.cura)), inimigo.nome_exibido())
+		for k in f.get("buffs", {}):
+			var v: Array = f.buffs[k]
+			inimigo.buffs[k] = {"turnos": int(v[0]) + 1, "valor": roundi(inimigo.hp_max * float(v[1])) if k == "escudo" else float(v[1])}
+
+
 func _verificar() -> bool:
+	_mudar_fase()
+	if inimigo.caido() and sem_captura:
+		_emitir("Você venceu %s!" % inimigo.nome_exibido(), "bom")
+		_mudar_estado(Estado.FUGIU)
+		return true
 	if inimigo.caido():
 		_emitir("%s foi derrotado e está enfraquecido!" % inimigo.nome_exibido(), "bom")
 		if aprisionado:

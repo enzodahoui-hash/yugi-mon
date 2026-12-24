@@ -19,6 +19,8 @@ var _feito := ""  # o que já está posto no mapa (só recoloca quando muda)
 var _cartoes: Array = []  # ids esperando o cartão
 var _ocupada := false
 var _ate_final := 1.0
+var _corrida := {}  # saga: {id, t (segundos que faltam), total, acesas: [células]}
+var relogio: Control
 
 
 func _init(mundo) -> void:
@@ -28,6 +30,7 @@ func _init(mundo) -> void:
 # ================================================================ estado no mapa
 
 func ao_entrar() -> void:
+	_corrida = {}
 	_feito = ""
 	_fumacas.clear()
 	atualizar()
@@ -80,6 +83,17 @@ func _colocar() -> void:
 				var cel := achar_lugar(id, String(p.pontos[i]), "%s:%d" % [chave, i], usados)
 				if cel != FALTA_CHAO:
 					m.mapa.extras[cel] = "cron|%s|fuga|%d" % [id, i]
+			"corrida":
+				if _corrida.get("id", "") != id:
+					e.prog = 0  # corrida interrompida (saiu do mapa ou carregou o save) recomeça do zero
+				for i in int(p.n):
+					var c := achar_lugar(id, String(p.onde), "%s:%d" % [chave, i], usados)
+					if c != FALTA_CHAO:
+						m.mapa.extras[c] = "cron|%s|luz|%d" % [id, i]
+			"chefe":
+				var c := achar_lugar(id, String(p.onde), chave, usados)
+				if c != FALTA_CHAO:
+					m.mapa.extras[c] = "cron|%s|chefe|0" % id
 			"duelo":
 				if not String(p.onde).begins_with("n:") or cel_de(String(p.quem)) == FALTA_CHAO:
 					var c := achar_lugar(id, String(p.onde), chave, usados)
@@ -224,7 +238,7 @@ func _marcar() -> void:
 				_marcas[String(n.nome)] = "!"
 			elif String(j.missoes[pd].estado) == "pronta":
 				_marcas[String(n.nome)] = "?"
-	for id in Cronica.ids("lado"):
+	for id in Cronica.ids("lado") + Cronica.ids("saga"):
 		if Cronica.mapa_de(id) == m.mapa.id and Cronica.liberada(j, id):
 			_marcas[Cronica.nome_de(j, id, String(Cronica.def(id).quem))] = "!"
 	for id in Cronica.ativas(j):
@@ -295,6 +309,10 @@ func desenhar(c: Control, o: Dictionary) -> void:
 			_aura(c, meio)
 			m._desenhar_pessoa(c, _sprite_agente(p[1]), cel, m._olhar_npc(o.cel, 0), 0, false, Vector2.ZERO, m._respiro(o.cel))
 			m._balao(c, base + Vector2(m.T / 2.0, -m.T * 0.55 + sin(m._t * 3) * 3), "!")
+		"luz":
+			_desenhar_luz(c, meio, Color(_cor_da_saga(p[1])), o.cel in _corrida.get("acesas", []) and _corrida.get("id", "") == p[1])
+		"chefe":
+			_desenhar_chefe(c, String(Cronica.def(p[1]).criatura), base, meio, Color(_cor_da_saga(p[1])))
 		"fuga":
 			var fig := String(passo.get("figura", ""))
 			if fig == "luz":
@@ -392,11 +410,14 @@ func processar(dt: float) -> void:
 		_mostrar_cartao(_cartoes.pop_front())
 	if m.bloqueado or _ocupada:
 		return
+	if not _corrida.is_empty():
+		_correr(dt)
 	_ate_final -= dt
 	if _ate_final <= 0.0:
 		_ate_final = 2.0
 		var antes := Cronica.ativas(m.jogador).size()
 		Cronica.conferir_final(m.jogador)
+		Sagas.conferir(m.jogador)
 		if not Missoes.avisos.is_empty() or antes != Cronica.ativas(m.jogador).size():
 			m._atualizar_hud()
 	_fuga()
@@ -435,6 +456,10 @@ func dica(k: String) -> String:
 			return "[E] Examinar"
 		"agente":
 			return "[E] Enfrentar %s" % passo.get("quem", "")
+		"luz":
+			return "[E] Acender (começa o relógio)" if _corrida.is_empty() else ""
+		"chefe":
+			return "[E] Chegar perto de %s" % Dados.especies[String(Cronica.def(p[1]).criatura)].nome
 	return "[E] Alcançar" if String(passo.get("figura", "")).begins_with("item:") else "[E] Falar"
 
 
@@ -469,6 +494,247 @@ func interagir(c: Vector2i) -> void:
 				await _terminou_passo(id)
 		"agente":
 			await _duelar(id, passo)
+		"luz":
+			if _corrida.is_empty():
+				_largar(id, passo, c)
+		"chefe":
+			await _chefe(id, passo, c)
+
+
+# ================================================================ sagas
+
+## O passo "Sagas" (nível 14) e quem mais quiser abrir o livro direto nesta aba.
+func abrir_sagas() -> void:
+	m.abrir_diario("saga")
+
+
+func _cor_da_saga(id: String) -> Color:
+	return Tema.cor_elemento(String(Dados.especies[String(Cronica.def(id).criatura)].elementos[-1]))
+
+
+## Tempo da corrida: o caminho a pé passando por todas as luzes, com folga, e mais um pouco a cada tentativa.
+func tempo_da_corrida(id: String, de: Vector2i) -> float:
+	var cfg: Dictionary = Sagas.dados().corrida
+	var faltam: Array = m.mapa.extras.keys().filter(func(c): return String(m.mapa.extras[c]).begins_with("cron|%s|luz|" % id) and c != de)
+	var casas := 0
+	var aqui := de
+	while not faltam.is_empty():
+		var perto: Vector2i = faltam[0]
+		var melhor := 99999
+		for c in faltam:
+			var n: int = m.mapa.caminho(aqui, c).size()
+			if n > 0 and n < melhor:
+				melhor = n
+				perto = c
+		casas += melhor if melhor < 99999 else 12
+		faltam.erase(perto)
+		aqui = perto
+	var tent := int(Cronica.estado(m.jogador)[id].get("tent", 0))
+	return maxf(float(cfg.minimo), casas * float(m.PASSO) * float(cfg.folga) + float(cfg.por_ponto) * int(Cronica.passo(m.jogador, id).n)) + tent * float(cfg.por_tentativa)
+
+
+func _largar(id: String, passo: Dictionary, c: Vector2i) -> void:
+	var t := tempo_da_corrida(id, c)
+	_corrida = {"id": id, "t": t, "total": t, "acesas": [c], "n": int(passo.n)}
+	Cronica.estado(m.jogador)[id].prog = 1
+	Som.efeito("golpe_fogo")
+	m._toast("Valendo! %d segundos. As luzes acendem quando você passa." % ceili(t), Tema.OURO)
+	_mostrar_relogio()
+	m._atualizar_hud()
+
+
+func _correr(dt: float) -> void:
+	var id := String(_corrida.id)
+	_corrida.t -= dt
+	for c in m.mapa.extras:
+		if String(m.mapa.extras[c]).begins_with("cron|%s|luz|" % id) and not c in _corrida.acesas and Vector2(c).distance_to(m.pos_vis) <= 1.6:
+			_corrida.acesas.append(c)
+			Cronica.estado(m.jogador)[id].prog = _corrida.acesas.size()
+			Som.efeito("golpe_fogo", 0.0, 1.0 + 0.07 * _corrida.acesas.size())
+			m._atualizar_hud()
+	if _corrida.acesas.size() >= int(_corrida.n):
+		_venceu_corrida(id)
+	elif _corrida.t <= 0.0:
+		var e: Dictionary = Cronica.estado(m.jogador)[id]
+		e.prog = 0
+		e["tent"] = int(e.get("tent", 0)) + 1
+		var faltou := int(_corrida.n) - (_corrida.acesas as Array).size()
+		_corrida = {}
+		_tirar_relogio()
+		Som.efeito("ui_erro")
+		m._toast("O tempo acabou: faltou %d. Na próxima você tem mais %d segundos." % [faltou, int(Sagas.dados().corrida.por_tentativa)], Tema.OURO)
+		_feito = ""
+		m._atualizar_hud()
+
+
+func _venceu_corrida(id: String) -> void:
+	var cfg: Dictionary = Sagas.dados().corrida
+	var sobra: float = _corrida.t / _corrida.total
+	var passo := Cronica.passo(m.jogador, id)
+	_corrida = {}
+	_tirar_relogio()
+	Som.efeito("bonus")
+	m.caminho.clear()
+	if sobra >= float(cfg.sobra_boa):
+		var aco := int(cfg.aco_sobra[0]) + int(cfg.aco_sobra[1]) * int(m.jogador.nivel)
+		m.jogador.inventario.aco_negro += aco
+		m._toast("Que rapidez! Sobrou %d%% do tempo: +%d Aço Negro" % [roundi(sobra * 100), aco], Tema.BOM)
+	await _conversa(id, passo.falas)
+	await _terminou_passo(id)
+
+
+func _mostrar_relogio() -> void:
+	_tirar_relogio()
+	var r := Control.new()
+	relogio = r
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.position = Vector2(520, 96)
+	r.size = Vector2(240, 64)
+	var fonte: Font = m.get_theme_default_font()
+	r.draw.connect(func():
+		if _corrida.is_empty():
+			return
+		var k := clampf(_corrida.t / _corrida.total, 0.0, 1.0)
+		var cor := Color("#7be08a") if k > 0.5 else (Color("#ffc23d") if k > 0.2 else Color("#ff6b5a"))
+		var n := int(_corrida.n)
+		r.draw_style_box(Tema.caixa(Color(0.07, 0.04, 0.12, 0.9), 14, cor, 2, 0), Rect2(0, 0, 240, 64))
+		r.draw_rect(Rect2(14, 48, 212, 6), Color(1, 1, 1, 0.15))
+		r.draw_rect(Rect2(14, 48, 212 * k, 6), cor)
+		r.draw_string(fonte, Vector2(14, 36), "%.1f s" % maxf(0.0, _corrida.t), HORIZONTAL_ALIGNMENT_LEFT, 90, 24, cor)
+		for i in n:
+			var acesa: bool = i < (_corrida.acesas as Array).size()
+			r.draw_circle(Vector2(222 - (n - 1 - i) * 19, 27), 6.5, Color("#ffd76a") if acesa else Color(1, 1, 1, 0.22)))
+	m.add_child(r)
+	m.move_child(r, m.camada_modal.get_index())
+
+
+func _tirar_relogio() -> void:
+	if relogio and is_instance_valid(relogio):
+		relogio.queue_free()
+	relogio = null
+
+
+func _desenhar_luz(c: Control, p: Vector2, cor: Color, acesa: bool) -> void:
+	var pe := p + Vector2(0, 14)
+	c.draw_circle(pe + Vector2(0, 2), 12.0, Color(0, 0, 0, 0.25))
+	for r in [[Rect2(-9, -4, 18, 6), "#5a5468"], [Rect2(-5, -18, 10, 15), "#7a748c"], [Rect2(-10, -24, 20, 7), "#938dA8"]]:  # castiçal de pedra
+		c.draw_rect(Rect2(pe + r[0].position, r[0].size), Color(String(r[1])))
+	c.draw_rect(Rect2(pe + Vector2(-5, -18), Vector2(3, 15)), Color(1, 1, 1, 0.14))
+	var topo := pe + Vector2(0, -26)
+	if not acesa:
+		_brilho(c, topo, cor, 0.6)
+		c.draw_rect(Rect2(topo - Vector2(2, 4), Vector2(4, 5)), Color("#2c2838"))
+		return
+	_brilho(c, topo - Vector2(0, 8), cor, 1.9)
+	for i in 4:
+		var k := 1.0 - i * 0.22
+		var bal := sin(m._t * 9.0 + i + p.x) * 2.0 * k
+		c.draw_circle(topo + Vector2(bal, -5.0 - i * 5.0), 7.5 * k, cor.lerp(Color.WHITE, 0.2 + i * 0.15))
+	_faiscas(c, topo, p.x)
+
+
+func _desenhar_chefe(c: Control, criatura: String, base: Vector2, meio: Vector2, cor: Color) -> void:
+	_brilho(c, meio, cor, 2.6)
+	var tex: Texture2D = m._textura("../criaturas/" + criatura)
+	if tex:
+		var alto: float = m.T * (1.7 if String(Dados.especies[criatura].raridade) == "rara" else 2.7)
+		var tam := Vector2(tex.get_size()) * (alto / tex.get_height()) * Vector2(1.0, 1.0 + 0.02 * sin(m._t * 2.2))
+		c.draw_set_transform(base + Vector2(m.T / 2.0, m.T - 3), 0.0, Vector2(1.0, 0.3))
+		c.draw_circle(Vector2.ZERO, tam.x * 0.36, Color(0, 0, 0, 0.3))
+		c.draw_set_transform(Vector2.ZERO)
+		c.draw_texture_rect(tex, Rect2(base + Vector2((m.T - tam.x) / 2.0, m.T - tam.y), tam), false)
+		m._balao(c, base + Vector2(m.T / 2.0, m.T - tam.y - 10 + sin(m._t * 3) * 3), "!")
+	_faiscas(c, meio, meio.x)
+
+
+var tela_chefe: TelaChefeSaga  # testes
+var chegada: ChegadaSaga
+
+
+func _chefe(id: String, p: Dictionary, cel: Vector2i) -> void:
+	var j: Jogador = m.jogador
+	_ocupada = true
+	m.bloqueado = true
+	m.camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
+	tela_chefe = TelaChefeSaga.criar(j, id, p)
+	m.camada_modal.add_child(tela_chefe)
+	var op: String = await tela_chefe.escolheu
+	tela_chefe.queue_free()
+	m.camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	m.bloqueado = false
+	_ocupada = false
+	if op != "lutar":
+		return
+	var time_vivo: Array[Mistico] = []
+	for x in j.time():
+		if not x.caido():
+			time_vivo.append(x)
+	if time_vivo.is_empty():
+		m._toast("Seus Místicos estão sem energia. Vá ao Santuário de Cura!", Tema.RUIM)
+		return
+	await _conversa(id, p.falas)
+	_ocupada = true
+	m.bloqueado = true
+	Som.efeito("encontro")
+	var nivel: int = m._nivel_medio_time()
+	var ini := Sagas.criar_chefe(j, id, p, nivel, time_vivo.size(), m.rng)
+	var cena: Control = load("res://scenes/batalha.tscn").instantiate()
+	cena.jogador = j
+	cena.time_inicial = time_vivo
+	cena.inimigo_inicial = ini
+	cena.local = String(Cronica.def(id).nome)
+	cena.fases = p.fases
+	cena.chefe_saga = {"abertura": "%s aceita o desafio!" % ini.nome}
+	m.camada_modal.add_child(cena)
+	m.camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
+	var b: Batalha = await cena.terminou
+	cena.queue_free()
+	m.camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	await fim_do_chefe(id, p, cel, b, nivel)
+
+
+## Depois da luta: vitória traz a criatura; derrota deixa o chefe mais fraco para a próxima.
+func fim_do_chefe(id: String, p: Dictionary, cel: Vector2i, b: Batalha, nivel: int) -> void:
+	var j: Jogador = m.jogador
+	var fugiu := b.jogador_fugiu
+	var venceu := b.estado == Batalha.Estado.FUGIU and not fugiu
+	var res := Campanha.aplicar_resultado(j, b, String(Cronica.def(id).nome))
+	for x in b.time:
+		x.buffs.clear()
+		x.hp = x.hp_max
+	m._toast_ganhos(res.texto)
+	m.bloqueado = false
+	_ocupada = false
+	if fugiu:
+		m._atualizar_hud()
+		return
+	if not venceu:
+		Sagas.perdeu(j, id)
+		await _conversa(id, p.derrota)
+		m._toast("Na próxima ele terá %d%% menos vida." % roundi(Sagas.cansaco(j, id) * 100), Tema.OURO)
+		m._atualizar_hud()
+		m._autosalvar()
+		return
+	await _conversa(id, p.vitoria)
+	_fumacas.append({"p": Vector2(cel), "t": 0.0})
+	var novo := Sagas.ganhar(j, id, nivel, m.rng)
+	_ocupada = true
+	m.bloqueado = true
+	m.camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
+	var prox: Dictionary = Cronica.def(id).passos[int(Cronica.estado(j)[id].passo) + 1]
+	chegada = ChegadaSaga.new()
+	chegada.mistico = novo
+	chegada.proximo = String(prox.texto)
+	chegada.ganho = Sagas.texto_ganho(id, prox)
+	m.camada_modal.add_child(chegada)
+	var levar: bool = await chegada.fechou
+	chegada.queue_free()
+	if levar:
+		j.companheiro_uid = novo.uid
+	m.camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	m.bloqueado = false
+	_ocupada = false
+	await _terminou_passo(id)
 
 
 ## Conversa com alguém do mapa. true = a história tomou a conversa (o mundo não mostra a fala comum).
@@ -503,13 +769,17 @@ func falar_com(nome: String) -> bool:
 				if String(p.onde).begins_with("n:"):
 					await _duelar(id, p)
 					return true
-	for id in Cronica.ids("lado"):
+	for id in Cronica.ids("lado") + Cronica.ids("saga"):
 		if Cronica.mapa_de(id) == m.mapa.id and Cronica.liberada(j, id) and Cronica.nome_de(j, id, String(Cronica.def(id).quem)) == nome:
 			Cronica.comecar(j, id)
 			var p := Cronica.passo(j, id)
 			await _conversa(id, p.falas)
 			Falas.apresentar(j, m.mapa.id, String(Cronica.def(id).get("reino", "")), String(Cronica.def(id).quem))
-			m._toast("Nova história: %s" % Cronica.def(id).nome, COR)
+			if String(Cronica.def(id).tipo) == "saga":
+				_cartoes.append(id)
+				j.mundo["missao_seguida"] = Cronica.PREFIXO + id
+			else:
+				m._toast("Nova história: %s" % Cronica.def(id).nome, COR)
 			await _terminou_passo(id)
 			return true
 	return false
@@ -580,19 +850,19 @@ func _terminou_passo(id: String) -> void:
 	m._autosalvar()
 	if not r.fim:
 		Som.efeito("recompensa")
-		m._toast("+%d Aço Negro  ·  +%d XP de mago" % [r.aco, r.xp], Tema.BOM)
+		m._toast("+%d Aço Negro  ·  +%d XP de mago%s" % [r.aco, r.xp, "  ·  +%d fragmentos" % r.frag if int(r.frag) > 0 else ""], Tema.BOM)
 		m._toast("Próximo: %s" % Cronica.passo(j, id).texto, COR)
 		m._atualizar_hud()
 		return
 	_ocupada = true
 	m._atualizar_hud()
 	var premios: Array = [["aco", r.aco]] + r.itens
-	if String(h.tipo) == "cronica":
+	if String(h.tipo) != "lado":
 		var pg := PaginaCronica.new()
 		pg.rotulo = Cronica.rotulo(j, id)
 		pg.titulo = String(h.nome)
 		pg.numero = int(r.pagina)
-		pg.texto = Cronica.texto_pagina(int(r.pagina)) if int(r.pagina) > 0 else String(h.sub)
+		pg.texto = Cronica.texto_pagina(int(r.pagina)) if int(r.pagina) > 0 else String(h.get("sub", "%s cresceu com você. Esta história agora é dos dois." % Dados.especies[h.criatura].nome if h.has("criatura") else ""))
 		pg.premios = premios
 		pg.xp = int(r.xp)
 		m.bloqueado = true
@@ -617,6 +887,9 @@ func _terminou_passo(id: String) -> void:
 ## Onde a história se resolve agora: {celulas, interagir, onde, exato}. exato = a seta aponta para lá.
 func alvos(id: String) -> Dictionary:
 	var destino := Cronica.mapa_de(id)
+	if Sagas.sem_lugar(m.jogador, id):
+		var ob: Dictionary = Cronica.passo(m.jogador, id).objetivo
+		return m.alvos_do_objetivo(ob) if String(ob.tipo) == "vencer" and m.mapa.exterior else {"celulas": []}
 	if not m.mapa.exterior:
 		return {"celulas": m.saidas_da_sala(), "interagir": false, "onde": "a saída"}
 	if m.mapa.id != destino:
@@ -650,6 +923,8 @@ func ir_para(id: String) -> void:
 	if (a.celulas as Array).is_empty() or not m.ir_ate_alvos(a):
 		var p := Cronica.passo(m.jogador, id)
 		m._toast("%s: %s" % [Cronica.def(id).nome, p.get("texto", "em " + Cronica.nome_reino(id))], COR)
+		if p.has("dica"):
+			m._toast("Dica: " + String(p.dica), Tema.OURO)
 
 
 # ================================================================ cartão de capítulo
@@ -684,7 +959,7 @@ func _mostrar_cartao(id: String) -> void:
 		r.draw_string(fonte, Vector2(0, 281), rot, HORIZONTAL_ALIGNMENT_CENTER, 1280, 20, Color(COR, e))
 		r.draw_string_outline(fonte, Vector2(0, 362), String(h.nome), HORIZONTAL_ALIGNMENT_CENTER, 1280, 46, 10, Color(0, 0, 0, 0.7 * e))
 		r.draw_string(fonte, Vector2(0, 362), String(h.nome), HORIZONTAL_ALIGNMENT_CENTER, 1280, 46, Color(1, 0.96, 0.86, e))
-		r.draw_string(fonte, Vector2(0, 426), String(h.sub), HORIZONTAL_ALIGNMENT_CENTER, 1280, 19, Color(0.88, 0.82, 1.0, e)))
+		r.draw_string(fonte, Vector2(0, 426), String(h.get("sub", h.resumo)), HORIZONTAL_ALIGNMENT_CENTER, 1280, 19, Color(0.88, 0.82, 1.0, e)))
 	m.add_child(r)
 	m.move_child(r, m.camada_modal.get_index())
 	var tw := r.create_tween()

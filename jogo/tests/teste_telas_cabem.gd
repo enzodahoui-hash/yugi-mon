@@ -44,6 +44,21 @@ func _initialize() -> void:
 	m.abrir_rotina()
 	(m.tela_rotina.abas.semana as Button).pressed.emit()
 	await _conferir(m, "rotina: meta da semana")
+	m.jogador.missoes["m01_primeira_captura"] = {"estado": "concluida", "progresso": 1}
+	for id in Cronica.ids("saga"):
+		m.bloqueado = false
+		Cronica.comecar(m.jogador, id)
+		var ps: Array = Cronica.def(id).passos
+		for i in ps.size():
+			if String(ps[i].tipo) in ["chefe", "juntos"]:
+				Cronica.estado(m.jogador)[id].passo = i
+		m.abrir_diario("saga")
+		m.camada_modal.get_child(-1).escolhida.saga = id
+		m.camada_modal.get_child(-1)._montar()
+		await _conferir(m, "livro: " + String(id))
+		m.bloqueado = false
+		m._abrir_modal(TelaChefeSaga.criar(m.jogador, id, ps.filter(func(x): return String(x.tipo) == "chefe")[0]))
+		await _conferir(m, "preparo: " + String(id))
 	# a Fusão de Espíritos, com milhares de cópias
 	for id in Espiritos.lista():
 		Espiritos.ganhar(m.jogador, String(id.id))

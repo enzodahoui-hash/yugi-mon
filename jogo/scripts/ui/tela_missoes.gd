@@ -9,14 +9,14 @@ signal seguir(id: String)
 const TINTA := Color("#3d2a18")
 const TINTA2 := Color("#7a5a38")
 const PAPEL := Color("#f6e8c8")
-const ABAS := [["andamento", "Em andamento"], ["cronica", "Crônica"], ["lado", "Moradores"], ["paginas", "A Página"], ["diario", "Diário"]]
+const ABAS := [["andamento", "Em aberto"], ["cronica", "Crônica"], ["lado", "Moradores"], ["saga", "Sagas"], ["paginas", "A Página"], ["diario", "Diário"]]
 const FUNDOS := {"inicial": "res://arte/interiores/int_biblioteca_arcana.png"}
 
 var jogador: Jogador
 var seguida := ""
 var numeros: Array = []  # linhas do Diário (o mundo monta)
 var aba := "andamento"
-var escolhida := {"cronica": "", "lado": ""}
+var escolhida := {"cronica": "", "lado": "", "saga": ""}
 var botoes := {}  # testes
 
 
@@ -46,12 +46,12 @@ func _montar() -> void:
 			aba = id
 			_montar.call_deferred(), aba == id)
 		b.position = Vector2(x, 18)
-		b.custom_minimum_size = Vector2(166, 44)
+		b.custom_minimum_size = Vector2(140, 44)
 		add_child(b)
 		botoes[id] = b
-		x += 174
+		x += 147
 	match aba:
-		"cronica", "lado":
+		"cronica", "lado", "saga":
 			_historias(aba)
 		"paginas":
 			_pagina()
@@ -243,8 +243,13 @@ func _historias(tipo: String) -> void:
 		c.position = Vector2(28 + (i % 3) * 262, 102 + (i / 3) * 182)
 		add_child(c)
 	var feitas := Cronica.quantas(jogador, tipo)
-	_texto(self, "%d de %d concluídas" % [feitas, l.size()] if tipo == "lado" else "%d de %d capítulos concluídos" % [feitas, l.size()], 17, PAPEL, Rect2(32, 668, 500, 26))
-	_detalhe(String(escolhida[tipo]))
+	_texto(self, "%d de %d concluídas" % [feitas, l.size()] if tipo != "cronica" else "%d de %d capítulos concluídos" % [feitas, l.size()], 17, PAPEL, Rect2(32, 668, 500, 26))
+	if tipo == "saga":
+		Passos.abriu(jogador, "sagas")
+		_texto(self, "Cada saga traz uma criatura que não aparece em nenhum outro lugar.", 17, PAPEL, Rect2(290, 668, 760, 26))
+		_saga(String(escolhida[tipo]))
+	else:
+		_detalhe(String(escolhida[tipo]))
 
 
 func _capitulo(id: String, tipo: String) -> Control:
@@ -272,13 +277,21 @@ func _capitulo(id: String, tipo: String) -> Control:
 		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		t.modulate = Color(0.30, 0.27, 0.36) if st == "fechada" else (Color(0.95, 0.95, 0.95) if st != "pode" else Color(0.62, 0.6, 0.7))
 		b.add_child(t)
+	if tipo == "saga":
+		var a := ArteCriatura.new()
+		a.de_especie(String(d.criatura))
+		a.sombra = ArteCriatura.Sombra.NADA if Sagas.encontrada(jogador, id) else ArteCriatura.Sombra.SOMBRA
+		a.position = Vector2(132, 4)
+		a.size = Vector2(108, 94)
+		a.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(a)
 	var f := ColorRect.new()
 	f.color = Color(0.07, 0.03, 0.12, 0.82)
 	f.position = Vector2(5, 97)
 	f.size = Vector2(242, 70)
 	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(f)
-	var rot := Cronica.nome_reino(id) if tipo == "lado" else (Cronica.rotulo(jogador, id) + ("" if id in ["cap_ozne", "cap_final"] else " · " + Cronica.nome_reino(id)))
+	var rot := Cronica.nome_reino(id) if tipo != "cronica" else (Cronica.rotulo(jogador, id) + ("" if id in ["cap_ozne", "cap_final"] else " · " + Cronica.nome_reino(id)))
 	_texto(b, rot, 14, cor_do_reino(String(d.reino)).lightened(0.35), Rect2(12, 100, 230, 18))
 	_texto(b, String(d.nome) if st != "fechada" or tipo == "cronica" else "???", 17, Color.WHITE, Rect2(12, 118, 230, 46), false, true)
 	var selo := ""
@@ -292,6 +305,9 @@ func _capitulo(id: String, tipo: String) -> Control:
 		"pode":
 			selo = "Pode começar"
 			cor = Color("#9fe3ff")
+		"fechada" when tipo == "saga":
+			selo = "Nível %d" % int(d.nivel)
+			cor = Color("#b9adc9")
 	if selo != "":
 		var s := Tema.label(selo, 14, Color("#1a1024"))
 		s.add_theme_stylebox_override("normal", Tema.caixa(cor, 6, Color(0, 0, 0, 0), 0, 5))
@@ -333,6 +349,66 @@ func _detalhe(id: String) -> void:
 	_premios(p, premio_da_historia(jogador, id), Vector2(24, 460), 40)
 	if st == "ativa":
 		_botoes_da_missao(p, Cronica.PREFIXO + id, Vector2(276, 436))
+	elif st == "pode":
+		var b := Tema.botao("Ir até lá", func(): ir.emit(Cronica.PREFIXO + id), true)
+		b.position = Vector2(276, 456)
+		b.custom_minimum_size = Vector2(130, 46)
+		p.add_child(b)
+		botoes["ir:" + Cronica.PREFIXO + id] = b
+
+
+## Página da saga: a criatura (sombra até ser encontrada), o passo de agora com a dica e o que já ficou para trás.
+func _saga(id: String) -> void:
+	var d := Cronica.def(id)
+	var st := _situacao(id)
+	var achou := Sagas.encontrada(jogador, id)
+	var e: Dictionary = Dados.especies[String(d.criatura)]
+	var p := Control.new()
+	p.position = Vector2(824, 102)
+	p.size = Vector2(428, 540)
+	p.draw.connect(func(): PaginaCronica.desenhar_papel(p, Rect2(0, 0, 428, 540), hash(id)))
+	add_child(p)
+	var a := ArteCriatura.new()
+	a.de_especie(String(d.criatura))
+	a.sombra = ArteCriatura.Sombra.NADA if achou else ArteCriatura.Sombra.SOMBRA
+	a.position = Vector2(262, 12)
+	a.size = Vector2(146, 128)
+	p.add_child(a)
+	_texto(p, d.nome, 22, TINTA, Rect2(24, 16, 236, 32))
+	_texto(p, e.nome if achou else "Quem será?", 17, Color("#8a4a1a"), Rect2(24, 48, 230, 24))
+	var tp := HBoxContainer.new()
+	tp.position = Vector2(24, 76)
+	p.add_child(tp)
+	for el in e.elementos:
+		tp.add_child(Tema.etiqueta_elemento(el))
+	_texto(p, d.resumo, 15, TINTA, Rect2(24, 142, 380, 62))
+	var y := 212.0
+	if st == "fechada":
+		_texto(p, "Abre no nível de mago %d. Você está no %d." % [int(d.nivel), jogador.nivel], 16, Color("#a33a20"), Rect2(24, y, 380, 60))
+	elif st == "pode":
+		_texto(p, "Fale com %s, em %s, para começar." % [Cronica.nome_de(jogador, id, String(d.quem)), Cronica.nome_reino(id)], 16, Color("#2f7a3a"), Rect2(24, y, 380, 60))
+	elif st == "feita":
+		_texto(p, "Saga concluída. %s está na sua coleção." % e.nome, 16, Color("#2f7a3a"), Rect2(24, y, 380, 60))
+	else:
+		var n := int(Cronica.estado(jogador)[id].passo)
+		var passos: Array = d.passos
+		var ps: Dictionary = passos[n]
+		var pr := Cronica.progresso(jogador, id)
+		_texto(p, "%s  ·  passo %d de %d" % ["Crescer juntos" if achou else "Encontrar", n + 1, passos.size()], 14, TINTA2, Rect2(24, y, 380, 20))
+		_barra(p, Rect2(24, y + 22, 380, 6), n, passos.size(), Color("#d9a441"))
+		_texto(p, ps.texto, 18, TINTA, Rect2(24, y + 36, 380, 48))
+		if int(pr[1]) > 0:
+			_barra(p, Rect2(24, y + 92, 290, 11), pr[0], pr[1], Tema.cor_elemento(String(e.elementos[0])))
+			_texto(p, "%d / %d" % [pr[0], pr[1]], 15, TINTA2, Rect2(324, y + 86, 90, 22))
+		if ps.has("dica"):
+			_texto(p, "Dica: " + String(ps.dica), 15, Color("#5a2a6a"), Rect2(24, y + 112, 380, 64))
+		var g := Sagas.texto_ganho(id, ps)
+		if g != "":
+			_texto(p, "Neste passo: " + g, 14, Color("#2f7a3a"), Rect2(24, y + 178, 380, 36))
+	_texto(p, "No fim da saga" if st != "feita" else "Você recebeu", 14, TINTA2, Rect2(24, 432, 240, 20))
+	_premios(p, premio_da_historia(jogador, id), Vector2(24, 460), 36)
+	if st == "ativa":
+		_botoes_da_missao(p, Cronica.PREFIXO + id, Vector2(276, 432))
 	elif st == "pode":
 		var b := Tema.botao("Ir até lá", func(): ir.emit(Cronica.PREFIXO + id), true)
 		b.position = Vector2(276, 456)
