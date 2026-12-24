@@ -65,6 +65,6 @@
   "coleta": {
     "recarga": 240,
     "drops": {"po_arcano": [20, 60], "erva_cura": [1, 2]},
-    "raros": {"pocao": 0.25, "fragmento_minerio": 0.2, "flor_visao": 0.04, "trevo_dourado": 0.03, "jabuticaba_runica": 0.12, "caja_gemeo": 0.05, "pitanga_dourada": 0.02}
+    "raros": {"pocao": 0.25, "fragmento_minerio": 0.2, "flor_visao": 0.04, "trevo_dourado": 0.03, "jabuticaba_runica": 0.3, "caja_gemeo": 0.12, "pitanga_dourada": 0.05}
   }
 }

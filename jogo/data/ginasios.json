@@ -47,10 +47,10 @@
   "ataque_acertou": 30,
   "pm_min": 0.6,
   "doces": {
-   "doce_animo": 20,
-   "jabuticaba_runica": 10,
+   "jabuticaba_runica": 15,
    "caja_gemeo": 30,
-   "pitanga_dourada": 100
+   "pitanga_dourada": 100,
+   "doce_animo": 20
   }
  },
  "npc": {

@@ -472,6 +472,26 @@ func _prints() -> void:
 	await _foto("ginasio_tela_minha")
 	_ok(_textos(m.ginasios_ui.tela).any(func(x): return x.begins_with("PM ")), "PM da própria guardiã aparece")
 	_ok(m.ginasios_ui.tela.botoes.has("voltar") and m.ginasios_ui.tela.botoes.has("raid"), "chamar de volta e enfrentar a raid")
+	# tocar na sua guardiã abre as frutas da captura e dá na hora
+	var tt: TelaTorre = m.ginasios_ui.tela
+	var minha_g: Dictionary = Ginasios.torre(j, "fogo_3").guardas.filter(func(g): return String(g.uid) != "")[0]
+	minha_g.animo = 40.0
+	minha_g.desde = agora
+	j.inventario.adicionar("jabuticaba_runica", 3)
+	j.inventario.adicionar("pitanga_dourada", 1)
+	var tinha_j := j.inventario.quantidade("jabuticaba_runica")
+	var antes_a := Ginasios.animo_agora(Ginasios.torre(j, "fogo_3"), minha_g)
+	tt.botoes["guarda_%d" % Ginasios.torre(j, "fogo_3").guardas.find(minha_g)].pressed.emit()
+	await _foto("ginasio_frutas")
+	_ok(tt.botoes.has("dar_jabuticaba_runica") and tt.botoes.has("dar_pitanga_dourada"), "tocar na guardiã abre as frutas")
+	tt.botoes["dar_jabuticaba_runica"].pressed.emit()
+	await _foto("ginasio_comendo")
+	_ok(j.inventario.quantidade("jabuticaba_runica") == tinha_j - 1 and Ginasios.animo_agora(Ginasios.torre(j, "fogo_3"), minha_g) > antes_a + 14.0, "a fruta sobe o ânimo")
+	_ok(tt.botoes.has("dar_jabuticaba_runica"), "a bandeja continua aberta")
+	tt.botoes["fechar_frutas"].pressed.emit()
+	await process_frame
+	await process_frame
+	_ok(not tt.botoes.has("dar_jabuticaba_runica"), "fechar a bandeja")
 	m._fechar_modal(m.ginasios_ui.tela)
 	await process_frame
 	m.ginasios_ui.abrir("fogo_1")

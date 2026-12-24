@@ -560,7 +560,7 @@ static func alimentar(j: Jogador, id: String, g: Dictionary, item: String, t := 
 		t = agora()
 	var tr := torre(j, id, t)
 	if String(tr.ordem) != ordem(j) or not cfg().animo.doces.has(item):
-		return {"ok": false, "texto": "Só as guardiãs da sua cor aceitam doces."}
+		return {"ok": false, "texto": "Só as guardiãs da sua cor aceitam frutas e doces."}
 	var a := animo_agora(tr, g, t)
 	if a >= 99.5:
 		return {"ok": false, "texto": "O ânimo já está cheio."}
@@ -634,6 +634,8 @@ static func fim_da_luta(j: Jogador, id: String, caidas: Array, time: Array, venc
 		textos.push_front("A torre ficou sem dono! " + texto_lumes(ganhar_lumes(j, int(cfg().lumes.conquista), t)))
 	j.inventario.adicionar("doce_animo", doces)
 	textos.append("+%d Doce%s de Ânimo, +%d Seiva Arcana" % [doces, "s" if doces > 1 else "", ess])
+	var qf: Array = Captura.dados().queda.ginasio
+	textos.append(Captura.texto_frutas(Captura.ganhar_frutas(j, rng.randi_range(int(qf[0]), int(qf[1])), rng)))
 	var esp := Espiritos.achados(j, "ginasio", rng)
 	if esp != "":
 		textos.append(esp)

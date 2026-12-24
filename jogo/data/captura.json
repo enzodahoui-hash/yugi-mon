@@ -28,6 +28,8 @@
     "pitanga_dourada":   {"mult": 2.5},
     "caja_gemeo":        {"mult": 1.0, "fragmentos_x": 2}
   },
+  "_queda": "Frutas que caem (pedido do dono em 24/12: estavam raras). selvagem: chance de 1 fruta em cada vitória ou captura na grama (a Vigília não conta); ginasio: quantas vêm em cada torre vencida; pesos: qual delas.",
+  "queda": {"selvagem": 0.4, "ginasio": [1, 3], "pesos": {"jabuticaba_runica": 68, "caja_gemeo": 22, "pitanga_dourada": 10}},
   "raid_frutas": {"jabuticaba_runica": [1, 2], "caja_gemeo": 0.35, "pitanga_dourada": 0.15},
   "dificuldade": {"facil": 0.4, "media": 0.2}
 }

@@ -202,6 +202,28 @@ func arremesso_livre() -> bool:
 	return fica and arremessos < int(dados().lendaria.livres)
 
 
+## Frutas de captura que caem de vitórias (`queda` em data/captura.json). Já entram na mochila; devolve {id: quantas}.
+static func ganhar_frutas(j: Jogador, quantas: int, rng: RandomNumberGenerator) -> Dictionary:
+	var pesos: Dictionary = dados().queda.pesos
+	var total := 0.0
+	for id in pesos:
+		total += float(pesos[id])
+	var r := {}
+	for i in quantas:
+		var x := rng.randf() * total
+		for id in pesos:
+			x -= float(pesos[id])
+			if x <= 0.0:
+				r[id] = int(r.get(id, 0)) + 1
+				j.inventario.adicionar(id, 1)
+				break
+	return r
+
+
+static func texto_frutas(f: Dictionary) -> String:
+	return ", ".join(f.keys().map(func(id): return "+%d %s" % [int(f[id]), Dados.itens[id].nome]))
+
+
 static func mult_fruta(fruta: String) -> float:
 	return float(dados().frutas.get(fruta, {}).get("mult", 1.0))
 

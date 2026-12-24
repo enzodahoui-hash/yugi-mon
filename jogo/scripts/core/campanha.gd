@@ -350,6 +350,8 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 		resumo.missoes_prontas.append_array(Missoes.registrar(j, "capturar", 1, Dados.especies[ini.especie_id].elementos))
 	elif b.estado == Batalha.Estado.FUGIU:
 		j.diario.fugas += 1
+	if venceu and b.rng.randf() < float(Captura.dados().queda.selvagem):
+		resumo.texto.append(Captura.texto_frutas(Captura.ganhar_frutas(j, 1, b.rng)))
 	# toda batalha lutada (sem sair correndo) tem chance de dar um Doce Universal
 	if b.rng.randf() < float(Dados.progressao.get("doce_universal_chance", 0.15)):
 		j.inventario.adicionar("doce_universal", 1)

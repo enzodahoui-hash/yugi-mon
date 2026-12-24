@@ -1,7 +1,8 @@
 class_name TelaTorre
 extends Control
 ## Dentro de uma Torre (ginásio de rua): as guardiãs de pé na arena, cada uma com o PM e o coração do ânimo em cima, a
-## torre de quem domina no fundo e a raid, se houver. Tocar numa guardiã abre a ficha dela (doce, chamar de volta).
+## torre de quem domina no fundo e a raid, se houver. Tocar numa guardiã abre a ficha dela e, se for da sua
+## cor, a bandeja com as frutas da captura.
 ## Regras em core/ginasios.gd.
 
 ## Onde cada guardiã pisa, por quantidade: [x, y do pé, lado da arte], da mais forte para a mais fraca.
@@ -28,6 +29,7 @@ var botoes := {}  # testes
 var _msg := ""
 var _ruim := false
 var _doces_para := -1
+var _comeu := ""  # fruta que acabou de ser dada: a criatura come quando a tela remonta
 var _escolhida := -1  # guardiã com a ficha aberta (-1 = a sua, se estiver aqui)
 var _ate := 1.0
 var _relogios: Array = []  # [Label, Callable -> String]
@@ -87,12 +89,13 @@ func _montar() -> void:
 	_ficha(tr, minha)
 	if not f.is_empty():
 		_raid(f)
-	_acoes(tr, minha)
+	if _doces_para >= 0 and _doces_para < tr.guardas.size():
+		_bandeja(tr, tr.guardas[_doces_para])
+	else:
+		_acoes(tr, minha)
 	if _msg != "":
 		var pm := PecasGinasio.painel(self, Rect2(340, 118, 600, 38), Color("#150e26", 0.9), Color("#ff8a7a") if _ruim else Color("#7de08a"), 2)
 		PecasGinasio.texto(pm, _msg, 17, Color("#ffb0a8") if _ruim else Color("#b8ffb0"), Rect2(8, 6, 584, 26), 1, true)
-	if _doces_para >= 0 and _doces_para < tr.guardas.size():
-		_janela_doces(tr, tr.guardas[_doces_para])
 	for n in get_children():
 		if n.has_meta("fechar_modal"):
 			move_child(n, -1)
@@ -136,6 +139,8 @@ func _guardas(tr: Dictionary) -> void:
 		b.size = Vector2(lado, lado)
 		b.pressed.connect(func():
 			_escolhida = i
+			_doces_para = i if String(tr.ordem) == Ginasios.ordem(jogador) and String(tr.ordem) != "" else -1  # da sua cor: já abre as frutas
+			_msg = ""
 			Som.efeito("ui_clique")
 			_montar.call_deferred())
 		add_child(b)
@@ -147,7 +152,7 @@ func _guardas(tr: Dictionary) -> void:
 				anel.draw_set_transform(Vector2(lado / 2.0, lado * 0.92), 0.0, Vector2(1.0, 0.3))
 				anel.draw_arc(Vector2.ZERO, lado * 0.42, 0, TAU, 48, Tema.OURO, 6.0))
 			b.add_child(anel)
-		PecasGinasio.criatura(b, m, Rect2(0, 0, lado, lado), true)
+		var corpo := PecasGinasio.criatura(b, m, Rect2(0, 0, lado, lado), true)
 		var topo := PecasGinasio.topo(m, lado)
 		var animo := Ginasios.animo_agora(tr, g) / 100.0
 		var cr := Control.new()
@@ -159,6 +164,8 @@ func _guardas(tr: Dictionary) -> void:
 		var l := PecasGinasio.texto(b, "PM %d" % Ginasios.pm_agora(jogador, tr, g), 25, Tema.OURO if eh_minha else Color.WHITE, Rect2(lado / 2.0 - 100, topo - 84, 200, 34), 1)
 		l.add_theme_constant_override("outline_size", 8)
 		l.add_theme_color_override("font_outline_color", Color(0.08, 0.04, 0.14, 0.9))
+		if _comeu != "" and _doces_para == i:
+			_comer(b, corpo, lado)
 
 
 func _aberta(tr: Dictionary) -> int:
@@ -200,8 +207,9 @@ func _ficha(tr: Dictionary, minha: String) -> void:
 	elif pm < m.pm():
 		PecasGinasio.texto(p, "PM %d de %d" % [pm, m.pm()], 13, Tema.TEXTO_SUAVE, Rect2(124, 76, 172, 20), 2)
 	if aliada:
-		botoes["doce_%d" % i] = PecasGinasio.botao(p, "Dar doce", Rect2(14, 102, 136, 40), func():
+		botoes["doce_%d" % i] = PecasGinasio.botao(p, "Dar fruta", Rect2(14, 102, 136, 40), func():
 			_doces_para = i
+			_escolhida = i
 			_montar.call_deferred(), false, 16)
 	if eh_minha:
 		botoes["voltar"] = PecasGinasio.botao(p, "Chamar", Rect2(160, 102, 136, 40), func():
@@ -256,33 +264,67 @@ func _acoes(tr: Dictionary, minha: String) -> void:
 	PecasGinasio.texto(p, dica, 17 if so_texto else 15, Tema.TEXTO, Rect2(12, 8 if so_texto else 6, p.size.x - 24, 26 if so_texto else 48), 1 if so_texto else 0)
 
 
-func _janela_doces(tr: Dictionary, g: Dictionary) -> void:
-	var veu := ColorRect.new()
-	veu.color = Color(0.02, 0.01, 0.05, 0.72)
-	veu.size = Vector2(1280, 720)
-	add_child(veu)
+## A bandeja de frutas embaixo da arena: as mesmas da captura e o Doce de Ânimo. Tocar numa delas dá na hora; a
+## bandeja fica aberta para dar outra.
+func _bandeja(tr: Dictionary, g: Dictionary) -> void:
 	var m := Ginasios.mistico_de(jogador, g)
-	var p := PecasGinasio.painel(veu, Rect2(300, 180, 680, 330), Color("#1d1430"), Ginasios.cor(String(tr.ordem)), 3)
-	PecasGinasio.texto(p, "Dar um doce para %s" % m.nome_exibido(), 24, Tema.OURO, Rect2(24, 16, 632, 34), 1, true)
-	PecasGinasio.texto(p, "Ânimo %d%%  ·  PM %d de %d" % [roundi(Ginasios.animo_agora(tr, g)), Ginasios.pm_agora(jogador, tr, g), m.pm()], 17, Color.WHITE, Rect2(24, 52, 632, 26), 1)
+	if m == null:
+		return
+	var p := PecasGinasio.painel(self, Rect2(170, 632, 940, 84), Color("#150e26", 0.94), Ginasios.cor(String(tr.ordem)), 3)
+	var frutas: Dictionary = Ginasios.cfg().animo.doces
 	var i := 0
-	for it in Ginasios.cfg().animo.doces:
+	for it in frutas:
 		var tem := jogador.inventario.quantidade(it)
-		var b := PecasGinasio.botao(p, "", Rect2(24 + i * 160, 92, 150, 160), func():
+		var b := PecasGinasio.botao(p, "", Rect2(12 + i * 210, 8, 202, 68), func():
 			var r := Ginasios.alimentar(jogador, id, g, it)
 			mudou.emit()
 			if r.ok:
+				_comeu = it
 				Som.efeito("doce")
+				Som.voz_de(m)
 			_avisar(r.texto, not r.ok))
 		b.disabled = tem <= 0
-		PecasGinasio.figura(b, "res://arte/itens/%s.png" % it, Rect2(43, 10, 64, 64), it == "doce_animo")
-		PecasGinasio.texto(b, String(Dados.itens[it].nome), 14, Color.WHITE, Rect2(4, 78, 142, 40), 1)
-		PecasGinasio.texto(b, "+%d  ·  tem %d" % [int(Ginasios.cfg().animo.doces[it]), tem], 14, Tema.OURO if tem > 0 else Tema.TEXTO_SUAVE, Rect2(4, 128, 142, 22), 1)
+		var fig := PecasGinasio.figura(b, "res://arte/itens/%s.png" % it, Rect2(6, 8, 52, 52), it == "doce_animo")
+		if tem <= 0:
+			fig.modulate = Color(0.45, 0.42, 0.55)
+		PecasGinasio.texto(b, String(Dados.itens[it].nome), 14, Color.WHITE if tem > 0 else Tema.TEXTO_SUAVE, Rect2(62, 8, 136, 24), 0, true)
+		PecasGinasio.texto(b, "+%d ânimo" % int(frutas[it]), 13, Color("#ffb0d4"), Rect2(62, 36, 84, 22))
+		PecasGinasio.texto(b, "x%d" % tem, 17, Tema.OURO if tem > 0 else Tema.TEXTO_SUAVE, Rect2(140, 33, 54, 26), 2, true)
 		botoes["dar_" + it] = b
 		i += 1
-	PecasGinasio.botao(p, "Pronto", Rect2(250, 266, 180, 48), func():
+	botoes["fechar_frutas"] = PecasGinasio.botao(p, "Voltar", Rect2(854, 16, 76, 52), func():
 		_doces_para = -1
-		_montar.call_deferred())
+		_montar.call_deferred(), false, 14)
+
+
+## A fruta voa da bandeja até a criatura, ela pula e solta corações.
+func _comer(b: Control, corpo: Control, lado: float) -> void:
+	var it := _comeu
+	_comeu = ""
+	var fr := PecasGinasio.figura(self, "res://arte/itens/%s.png" % it, Rect2(612, 600, 56, 56), it == "doce_animo")
+	fr.z_index = 5
+	var boca := b.position + Vector2(lado * 0.5 - 28.0, lado * 0.42)
+	var tw := create_tween()
+	tw.tween_property(fr, "position", boca, 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.parallel().tween_property(fr, "scale", Vector2(0.4, 0.4), 0.28)
+	tw.tween_callback(fr.queue_free)
+	var y := corpo.position.y
+	for i in 2:
+		tw.tween_property(corpo, "position:y", y - 22.0, 0.12).set_ease(Tween.EASE_OUT)
+		tw.tween_property(corpo, "position:y", y, 0.12).set_ease(Tween.EASE_IN)
+	for i in 5:
+		var h := Control.new()
+		h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		h.position = Vector2(lado * (0.25 + 0.12 * i), lado * 0.45)
+		h.modulate.a = 0.0
+		h.draw.connect(func(): PecasGinasio.coracao(h, Vector2.ZERO, 9.0 + (i % 3) * 2.0, 1.0))
+		b.add_child(h)
+		var th := create_tween()
+		th.tween_interval(0.28 + i * 0.07)
+		th.tween_property(h, "modulate:a", 1.0, 0.08)
+		th.tween_property(h, "position", h.position + Vector2((i - 2) * 12.0, -90.0), 0.8).set_ease(Tween.EASE_OUT)
+		th.parallel().tween_property(h, "modulate:a", 0.0, 0.8).set_ease(Tween.EASE_IN)
+		th.tween_callback(h.queue_free)
 
 
 # ================================================================ escolher criaturas
