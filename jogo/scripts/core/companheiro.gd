@@ -12,7 +12,7 @@ const GANHO := {"vitoria": 4, "captura": 6, "passos_100": 1, "fruta": 25, "carin
 ## Tarefa da casa conforme o elemento (só animação e balão).
 const TAREFAS := {"fogo": ["acende a lareira", "🔥"], "agua": ["rega a horta", "💧"], "floresta": ["cuida das plantas", "🌿"],
 	"pedra": ["arruma os baús", "📦"], "vento": ["espana as estantes", "🪶"], "neve": ["gela as frutas da cozinha", "❄"],
-	"pantano": ["cuida da estufa", "🍄"], "metal": ["conserta o relógio", "⚙"], "neutro": ["arruma a casa", "✨"]}
+	"pantano": ["cuida da estufa", "🍄"], "metal": ["conserta o relógio", "⚙"], "eletrico": ["acende as lâmpadas", "⚡"], "fantasma": ["assusta os ratos da despensa", "👻"], "neutro": ["arruma a casa", "✨"]}
 
 
 static func estado(j: Jogador) -> Dictionary:
@@ -121,6 +121,35 @@ static func ao_andar(j: Jogador, passos: int) -> void:
 	if m == null or not m in j.time() or passos % 100 != 0:
 		return
 	ganhar(j, m.uid, GANHO.passos_100)
+
+
+## Quantas casas do mapa ela anda para achar 1 fragmento da própria família.
+static func passos_por_fragmento(m: Mistico) -> int:
+	var t: Dictionary = Dados.progressao.get("companheira_passos", {})
+	return maxi(1, int(t.get(m.raridade, t.get("comum", 300))))
+
+
+## Quantas casas faltam para o próximo fragmento.
+static func passos_faltando(j: Jogador, m: Mistico) -> int:
+	return maxi(1, ceili(passos_por_fragmento(m) - float(estado(j).get("passos_frag", {}).get(m.uid, 0.0))))
+
+
+## Quem caminha ao lado do mago (Jogador.companheiro_uid) acha fragmentos andando. O que ela já andou fica guardado
+## quando o mago troca de companheira. Devolve quantos fragmentos achou neste passo.
+static func andar(j: Jogador, peso := 1.0) -> int:
+	var m := j.buscar(j.companheiro_uid)
+	if m == null or peso <= 0.0:
+		return 0
+	var c := estado(j)
+	if not c.has("passos_frag"):
+		c["passos_frag"] = {}
+	var total := float(c.passos_frag.get(m.uid, 0.0)) + peso
+	var por := passos_por_fragmento(m)
+	var n := int(total / por)
+	c.passos_frag[m.uid] = total - n * por
+	if n > 0:
+		j.inventario.adicionar(Progressao.chave_fragmento(m.especie_id), n)
+	return n
 
 
 static func ao_visitar_reino(j: Jogador, mapa_id: String) -> void:

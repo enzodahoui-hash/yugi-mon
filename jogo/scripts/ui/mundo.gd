@@ -2112,6 +2112,7 @@ func _tentar_passo(c: Vector2i) -> void:
 	jogador.diario["casas_andadas"] = int(jogador.diario.get("casas_andadas", 0)) + 1  # desafio do dia "Ande N passos"
 	if vigilia == null:  # na Vigília os passos não chocam ovos (pedido do dono)
 		_ovos_prontos.append_array(Ovos.andar(jogador, Lar.mult(jogador, "ovos") * Montarias.peso_ovo(jogador, mapa), rng))
+		_companheira_achou(Companheiro.andar(jogador, Montarias.peso_ovo(jogador, mapa)))
 		var posto := Creche.andar(jogador, Lar.mult(jogador, "ovos") * Montarias.peso_ovo(jogador, mapa), rng)
 		if not posto.is_empty():
 			_ovo_da_creche(posto)
@@ -2130,6 +2131,37 @@ func _tentar_passo(c: Vector2i) -> void:
 		if rng.randf() < Colecao.chance_encontro(jogador, Campanha.chance_encontro(int(jogador.atributos.percepcao))):
 			caminho.clear()
 			_encontro()
+
+
+var _frag_t := -9.0  # quando a companheira achou o último fragmento (o "+1" sobe em cima dela)
+var _frag_n := 0
+
+
+## A companheira achou fragmentos andando: um "+1" pequeno sobe dela. O aviso grande só sai quando fecha a conta da evolução.
+func _companheira_achou(n: int) -> void:
+	var m := jogador.buscar(jogador.companheiro_uid)
+	if n <= 0 or m == null:
+		return
+	_frag_t = _t
+	_frag_n = n
+	var ev = Dados.especies[m.especie_id].get("evolucao")
+	if ev is Dictionary:
+		var tem := jogador.inventario.quantidade(Progressao.chave_fragmento(m.especie_id))
+		if tem >= int(ev.fragmentos) and tem - n < int(ev.fragmentos):
+			_toast("%s juntou os %d fragmentos para evoluir!" % [m.nome_exibido(), int(ev.fragmentos)], Tema.OURO)
+
+
+func _desenhar_fragmento(c: CanvasItem, p: Vector2) -> void:
+	var k := (_t - _frag_t) / 1.8
+	if k < 0.0 or k > 1.0:
+		return
+	var a := minf(1.0, (1.0 - k) * 2.5)
+	var txt := "+%d fragmento%s" % [_frag_n, "" if _frag_n == 1 else "s"]
+	var f := get_theme_default_font()
+	var w := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
+	var q := p + Vector2(-w * 0.5, -40.0 * (1.0 - pow(1.0 - k, 2.0)))
+	c.draw_string_outline(f, q, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, 6, Color(0.08, 0.04, 0.14, a))
+	c.draw_string(f, q, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color("#ffd86b", a))
 
 
 func _ovo_da_creche(o: Dictionary) -> void:
@@ -4983,6 +5015,7 @@ func _desenhar_mundo() -> void:
 				andarilhos_ui.desenhar(c, o)
 			"seguidor":
 				casa_ui.desenhar_seguidor(c, companheiro, _comp_vis, _comp_olha, pos_vis.distance_to(Vector2(pos)) > 0.02)
+				_desenhar_fragmento(c, (_comp_vis + Vector2(0.5, 0.9)) * T - camera - Vector2(0, CasaUI.altura_na_casa(companheiro)))
 			"comp_casa":
 				casa_ui.desenhar_companheiro(c)
 			"pet_casa":

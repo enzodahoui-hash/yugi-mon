@@ -59,7 +59,7 @@ func _dados() -> void:
 			lend += 1
 	_checar(Dados.golpes.size() >= 220, "catálogo com a expansão (%d golpes)" % Dados.golpes.size())
 	_checar(assin == 49, "49 assinaturas (%d)" % assin)
-	_checar(lend == 26, "13 golpes de lendária + 4 da Fase L5 + 8 do Flow + Página Final (%d)" % lend)
+	_checar(lend == 30, "13 golpes de lendária + 4 da Fase L5 + 12 do Flow + Página Final (%d)" % lend)
 	for id in ["encharcado", "enraizado", "sangramento", "paralisia", "sono", "confusao", "medo", "marcado", "maldicao",
 			"lama", "provocado", "reflexo", "furia", "foco", "barreira", "petrificado", "carga_eletrica", "invisivel"]:
 		var e: Dictionary = Dados.estados.get(id, {})
@@ -509,7 +509,9 @@ func _prints() -> void:
 	await process_frame
 	# as sete aprovadas em 24/12: cada uma na arena, no meio do golpe próprio
 	var sete := {"zenitar": "meio_dia_eterno", "cumulux": "galope_da_tempestade", "neveter": "silencio_branco", "luamar": "mare_suspensa",
-		"monolux": "codigo_primordial", "cantaira": "cancao_do_bosque", "nortelume": "veu_da_aurora"}
+		"monolux": "codigo_primordial", "cantaira": "cancao_do_bosque", "nortelume": "veu_da_aurora",
+		"maelvolt": "tempestade_engolida", "lodestorm": "polo_invertido", "cryember": "duas_verdades", "quickmire": "mil_formas",
+		"marrowyrm": "cova_aberta", "tarror": "abraco_do_fundo", "candlemourn": "vigilia_das_velas"}
 	for id in sete:
 		var c3: Control = load("res://scenes/batalha.tscn").instantiate()
 		root.add_child(c3)

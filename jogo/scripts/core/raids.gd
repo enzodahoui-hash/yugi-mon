@@ -242,6 +242,8 @@ static func candidatos_chefe(tipo: String) -> Array:
 		if id in dados().chefe_exclui:
 			continue
 		var e: Dictionary = Dados.especies[id]
+		if e.get("so_saga", false):  # criatura de saga só se ganha na história dela (core/sagas.gd)
+			continue
 		var cl := String(e.get("classe", ""))
 		var final: bool = not e.has("evolucao") and Dados.estagio(id) > 0
 		match tipo:

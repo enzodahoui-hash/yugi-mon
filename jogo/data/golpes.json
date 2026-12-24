@@ -1390,6 +1390,97 @@
    "choque": true,
    "texto": "Dano +50% em alvo Encharcado; 20% de paralisia; precisão 85%."
   },
+  "toque_frio": {
+   "nome": "Toque Frio",
+   "elemento": "fantasma",
+   "poder": 40,
+   "faixa": "basico",
+   "tipo": "corpo",
+   "rapido": true,
+   "texto": "Rápido: nunca erra e você age primeiro no turno seguinte."
+  },
+  "fogo_fatuo": {
+   "nome": "Fogo-Fátuo",
+   "elemento": "fantasma",
+   "poder": 46,
+   "faixa": "basico",
+   "tipo": "projetil",
+   "estados": [
+    {
+     "id": "queimadura",
+     "chance": 0.2,
+     "turnos": 3,
+     "valor": 0.06
+    }
+   ],
+   "texto": "20% de chance de queimar."
+  },
+  "assombro": {
+   "nome": "Assombro",
+   "elemento": "fantasma",
+   "poder": 62,
+   "faixa": "medio",
+   "tipo": "raio",
+   "estados": [
+    {
+     "id": "medo",
+     "chance": 0.35,
+     "turnos": 2,
+     "valor": 0.25
+    }
+   ],
+   "texto": "35% de medo: ATK −25% e o alvo não usa golpes de carga."
+  },
+  "corpo_de_nevoa": {
+   "nome": "Corpo de Névoa",
+   "elemento": "fantasma",
+   "poder": 0,
+   "faixa": "medio",
+   "tipo": "buff",
+   "buffs": [
+    {
+     "alvo": "si",
+     "stat": "buff_def",
+     "valor": 0.35,
+     "turnos": 3
+    }
+   ],
+   "efeito_proprio": [
+    {
+     "id": "reflexo",
+     "turnos": 2,
+     "valor": 0.3
+    }
+   ],
+   "texto": "Vira névoa: DEF +35% por 3 turnos e devolve 30% do dano por 2 turnos."
+  },
+  "sede_de_vida": {
+   "nome": "Sede de Vida",
+   "elemento": "fantasma",
+   "poder": 58,
+   "faixa": "medio",
+   "tipo": "area",
+   "dreno": 0.45,
+   "texto": "Recupera 45% do dano."
+  },
+  "lamento_final": {
+   "nome": "Lamento Final",
+   "elemento": "fantasma",
+   "poder": 104,
+   "faixa": "forte",
+   "tipo": "raio",
+   "estados": [
+    {
+     "id": "maldicao",
+     "chance": 0.4,
+     "turnos": 2,
+     "valor": 0.0
+    }
+   ],
+   "ignora_escudo": true,
+   "precisao": 0.9,
+   "texto": "Ignora escudo e DEF aumentada; 40% de maldição (curas viram dano); precisão 90%."
+  },
   "garra_relampago": {
    "nome": "Garra do Relâmpago",
    "elemento": "eletrico",
@@ -1453,6 +1544,76 @@
     }
    ],
    "texto": "Some na névoa por 1 turno (não pode ser atingida) e volta com um bote; 50% de veneno."
+  },
+  "cova_aberta": {
+   "nome": "Cova Aberta",
+   "elemento": "fantasma",
+   "poder": 88,
+   "faixa": "assinatura",
+   "tipo": "chao",
+   "exclusivo": true,
+   "dono": "marrowyrm",
+   "recarga": 2,
+   "estados": [
+    {
+     "id": "enraizado",
+     "chance": 1.0,
+     "turnos": 2,
+     "valor": 0.0
+    }
+   ],
+   "buff": {
+    "alvo": "inimigo",
+    "stat": "debuff_def",
+    "valor": 0.2,
+    "turnos": 2
+   },
+   "texto": "Mãos de osso seguram o alvo por 2 turnos (não troca nem foge) e a DEF dele cai 20%."
+  },
+  "abraco_do_fundo": {
+   "nome": "Abraço do Fundo",
+   "elemento": "fantasma",
+   "poder": 84,
+   "faixa": "assinatura",
+   "tipo": "corpo",
+   "exclusivo": true,
+   "dono": "tarror",
+   "recarga": 2,
+   "dreno": 0.4,
+   "estados": [
+    {
+     "id": "lento",
+     "chance": 1.0,
+     "turnos": 3,
+     "valor": 0.4
+    }
+   ],
+   "texto": "Recupera 40% do dano; velocidade do alvo −40% por 3 turnos."
+  },
+  "vigilia_das_velas": {
+   "nome": "Vigília das Velas",
+   "elemento": "fantasma",
+   "poder": 86,
+   "faixa": "assinatura",
+   "tipo": "chuva",
+   "exclusivo": true,
+   "dono": "candlemourn",
+   "recarga": 2,
+   "estados": [
+    {
+     "id": "queimadura",
+     "chance": 1.0,
+     "turnos": 3,
+     "valor": 0.07
+    },
+    {
+     "id": "medo",
+     "chance": 0.3,
+     "turnos": 2,
+     "valor": 0.25
+    }
+   ],
+   "texto": "Queima o alvo (7% do HP máximo por turno, 3 turnos); 30% de medo."
   },
   "investida": {
    "nome": "Investida",
@@ -4347,6 +4508,116 @@
    ],
    "texto": "Sempre acerta e age primeiro; 50% de paralisia.",
    "animacao": "Ele atravessa a arena dentro da nuvem; os raios só caem depois que ele passou."
+  },
+  "tempestade_engolida": {
+   "faixa": "lendario",
+   "exclusivo": true,
+   "recarga": 3,
+   "lendario": true,
+   "nome": "Tempestade Engolida",
+   "elemento": "agua",
+   "poder": 105,
+   "tipo": "chuva",
+   "dono": "maelvolt",
+   "anim": "ceu",
+   "estados": [
+    {
+     "id": "encharcado",
+     "chance": 1.0,
+     "turnos": 3,
+     "valor": 0.0
+    },
+    {
+     "id": "paralisia",
+     "chance": 0.4,
+     "turnos": 2,
+     "valor": 0.0
+    }
+   ],
+   "texto": "Encharca o alvo por 3 turnos (+25% de dano de Neve e de choque) e 40% de paralisia.",
+   "animacao": "O peito de vidro se abre e a tempestade de mil anos cai inteira sobre o alvo."
+  },
+  "polo_invertido": {
+   "faixa": "lendario",
+   "exclusivo": true,
+   "recarga": 3,
+   "lendario": true,
+   "nome": "Polo Invertido",
+   "elemento": "metal",
+   "poder": 110,
+   "tipo": "corpo",
+   "dono": "lodestorm",
+   "anim": "varre",
+   "estados": [
+    {
+     "id": "lento",
+     "chance": 1.0,
+     "turnos": 3,
+     "valor": 0.4
+    }
+   ],
+   "buffs": [
+    {
+     "alvo": "inimigo",
+     "stat": "debuff_def",
+     "valor": 0.3,
+     "turnos": 3
+    }
+   ],
+   "texto": "O ímã puxa o alvo contra o martelo: DEF −30% e velocidade −40% por 3 turnos.",
+   "animacao": "Os chifres acendem, o alvo é arrastado pela arena e o martelo da cauda desce."
+  },
+  "duas_verdades": {
+   "faixa": "lendario",
+   "exclusivo": true,
+   "recarga": 3,
+   "lendario": true,
+   "nome": "Duas Verdades",
+   "elemento": "fogo",
+   "poder": 100,
+   "tipo": "raio",
+   "dono": "cryember",
+   "anim": "ceu",
+   "estados": [
+    {
+     "id": "queimadura",
+     "chance": 1.0,
+     "turnos": 3,
+     "valor": 0.07
+    },
+    {
+     "id": "congelado",
+     "chance": 0.25,
+     "turnos": 9,
+     "valor": 1
+    }
+   ],
+   "texto": "Queima o alvo (7% do HP máximo por turno, 3 turnos) e 25% de chance de congelar.",
+   "animacao": "A asa de fogo e a asa de gelo batem juntas; as duas rajadas se trançam até o alvo."
+  },
+  "mil_formas": {
+   "faixa": "lendario",
+   "exclusivo": true,
+   "recarga": 3,
+   "lendario": true,
+   "nome": "Mil Formas",
+   "elemento": "pantano",
+   "poder": 95,
+   "tipo": "corpo",
+   "dono": "quickmire",
+   "anim": "varre",
+   "dreno": 0.35,
+   "remove_buffs": true,
+   "estados": [
+    {
+     "id": "confusao",
+     "chance": 0.4,
+     "turnos": 2,
+     "valor": 0.0
+    }
+   ],
+   "texto": "Apaga os reforços do alvo, recupera 35% do dano e 40% de chance de confundir.",
+   "animacao": "Ele derrete, passa por baixo do alvo e sobe de novo já com outra forma."
   },
   "meio_dia_eterno": {
    "faixa": "lendario",
@@ -32035,6 +32306,1022 @@
     37,
     "trovao_rachado"
    ]
+  ],
+  "maelvolt": [
+   [
+    1,
+    "gota_veloz"
+   ],
+   [
+    1,
+    "jato_marinho"
+   ],
+   [
+    1,
+    "tempestade_engolida"
+   ],
+   [
+    3,
+    "bolha_saltitante"
+   ],
+   [
+    6,
+    "respingos_serie"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "choque_estatico"
+   ],
+   [
+    9,
+    "mare_rasteira"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "nevoa_salgada"
+   ],
+   [
+    12,
+    "fonte_sedenta"
+   ],
+   [
+    14,
+    "onda_encharcante"
+   ],
+   [
+    15,
+    "escama_cortante"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    17,
+    "redemoinho_preso"
+   ],
+   [
+    18,
+    "chuva_perolas"
+   ],
+   [
+    19,
+    "arco_voltaico"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    20,
+    "gota_espelho"
+   ],
+   [
+    21,
+    "ressaca"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    24,
+    "martelo_onda"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "pressao_abissal"
+   ],
+   [
+    28,
+    "tromba_dagua"
+   ],
+   [
+    32,
+    "abismo_pressurizado"
+   ],
+   [
+    33,
+    "chuva_de_mare"
+   ],
+   [
+    37,
+    "trovao_rachado"
+   ]
+  ],
+  "lodestorm": [
+   [
+    1,
+    "laser_runa"
+   ],
+   [
+    1,
+    "polo_invertido"
+   ],
+   [
+    1,
+    "rebite"
+   ],
+   [
+    5,
+    "engrenagem_giratoria"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "choque_estatico"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    16,
+    "martelo_vapor"
+   ],
+   [
+    19,
+    "arco_voltaico"
+   ],
+   [
+    19,
+    "blindagem"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "sobrecarga"
+   ],
+   [
+    37,
+    "trovao_rachado"
+   ]
+  ],
+  "cryember": [
+   [
+    1,
+    "chama_viva"
+   ],
+   [
+    1,
+    "duas_verdades"
+   ],
+   [
+    1,
+    "faisca_ligeira"
+   ],
+   [
+    3,
+    "brasa_arremessada"
+   ],
+   [
+    5,
+    "cinza_cegante"
+   ],
+   [
+    6,
+    "rajada_centelhas"
+   ],
+   [
+    7,
+    "bola_neve"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    9,
+    "redemoinho_brasa"
+   ],
+   [
+    9,
+    "sopro_gelido"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    10,
+    "sopro_igneo"
+   ],
+   [
+    11,
+    "brasa_teimosa"
+   ],
+   [
+    12,
+    "fornalha_sedenta"
+   ],
+   [
+    12,
+    "rugido_ancestral"
+   ],
+   [
+    13,
+    "sopro_abissal"
+   ],
+   [
+    14,
+    "furia_vulcanica"
+   ],
+   [
+    15,
+    "cauda_martelo"
+   ],
+   [
+    15,
+    "garra_incandescente"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    16,
+    "sopro_verdejante"
+   ],
+   [
+    17,
+    "chao_de_lava"
+   ],
+   [
+    18,
+    "chuva_cinzas"
+   ],
+   [
+    18,
+    "danca_draconica"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    19,
+    "sopro_rochoso"
+   ],
+   [
+    21,
+    "furia_fogueira"
+   ],
+   [
+    22,
+    "cristal_sedento"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    22,
+    "sopro_tempestade"
+   ],
+   [
+    24,
+    "cometa_rubro"
+   ],
+   [
+    24,
+    "escamas_reluzentes"
+   ],
+   [
+    25,
+    "sopro_glacial"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "erupcao_tardia"
+   ],
+   [
+    28,
+    "coracao_magma"
+   ],
+   [
+    28,
+    "sopro_pantanoso"
+   ],
+   [
+    30,
+    "mergulho_celeste"
+   ],
+   [
+    30,
+    "nevasca_afiada"
+   ],
+   [
+    32,
+    "lanca_solar"
+   ],
+   [
+    33,
+    "sol_poente"
+   ],
+   [
+    34,
+    "iceberg_desabado"
+   ]
+  ],
+  "quickmire": [
+   [
+    1,
+    "lama_toxica"
+   ],
+   [
+    1,
+    "lodo_ligeiro"
+   ],
+   [
+    1,
+    "mil_formas"
+   ],
+   [
+    3,
+    "bolota_lama"
+   ],
+   [
+    5,
+    "lama_grudenta"
+   ],
+   [
+    6,
+    "bolhas_acidas"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "atoleiro"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "gas_do_brejo"
+   ],
+   [
+    12,
+    "sanguessuga"
+   ],
+   [
+    14,
+    "miasma"
+   ],
+   [
+    15,
+    "mandibula_brejo"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    18,
+    "chuva_acida"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    21,
+    "raiva_charco"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    24,
+    "desabamento_mangue"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "boca_do_atoleiro"
+   ],
+   [
+    28,
+    "miasma_concentrado"
+   ],
+   [
+    32,
+    "lanca_turfa"
+   ],
+   [
+    33,
+    "lodo_eterno"
+   ]
+  ],
+  "marrowpup": [
+   [
+    1,
+    "fogo_fatuo"
+   ],
+   [
+    1,
+    "toque_frio"
+   ],
+   [
+    7,
+    "pedra_lancada"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "feixe_quartzo"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "assombro"
+   ],
+   [
+    12,
+    "rugido_ancestral"
+   ],
+   [
+    13,
+    "sopro_igneo"
+   ],
+   [
+    15,
+    "cauda_martelo"
+   ],
+   [
+    15,
+    "corpo_de_nevoa"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    16,
+    "sopro_abissal"
+   ],
+   [
+    18,
+    "danca_draconica"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    19,
+    "sede_de_vida"
+   ],
+   [
+    19,
+    "sopro_verdejante"
+   ],
+   [
+    22,
+    "geodo_faminto"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    22,
+    "sopro_rochoso"
+   ],
+   [
+    24,
+    "escamas_reluzentes"
+   ],
+   [
+    25,
+    "sopro_tempestade"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "lamento_final"
+   ],
+   [
+    28,
+    "sopro_glacial"
+   ],
+   [
+    30,
+    "avalanche"
+   ],
+   [
+    30,
+    "mergulho_celeste"
+   ],
+   [
+    31,
+    "sopro_pantanoso"
+   ],
+   [
+    34,
+    "ariete_rocha"
+   ]
+  ],
+  "marrowyrm": [
+   [
+    1,
+    "assombro"
+   ],
+   [
+    1,
+    "cova_aberta"
+   ],
+   [
+    1,
+    "fogo_fatuo"
+   ],
+   [
+    1,
+    "toque_frio"
+   ],
+   [
+    3,
+    "pedra_lancada"
+   ],
+   [
+    3,
+    "troca_rapida"
+   ],
+   [
+    5,
+    "feixe_quartzo"
+   ],
+   [
+    5,
+    "olhar_firme"
+   ],
+   [
+    6,
+    "golpe_duplo"
+   ],
+   [
+    8,
+    "rugido_ancestral"
+   ],
+   [
+    9,
+    "sopro_igneo"
+   ],
+   [
+    11,
+    "cauda_martelo"
+   ],
+   [
+    11,
+    "corpo_de_nevoa"
+   ],
+   [
+    12,
+    "contragolpe"
+   ],
+   [
+    12,
+    "sopro_abissal"
+   ],
+   [
+    14,
+    "danca_draconica"
+   ],
+   [
+    15,
+    "grito_de_guerra"
+   ],
+   [
+    15,
+    "sede_de_vida"
+   ],
+   [
+    15,
+    "sopro_verdejante"
+   ],
+   [
+    18,
+    "geodo_faminto"
+   ],
+   [
+    18,
+    "proteger"
+   ],
+   [
+    18,
+    "sopro_rochoso"
+   ],
+   [
+    20,
+    "escamas_reluzentes"
+   ],
+   [
+    21,
+    "sopro_tempestade"
+   ],
+   [
+    22,
+    "colisao_total"
+   ],
+   [
+    23,
+    "lamento_final"
+   ],
+   [
+    24,
+    "sopro_glacial"
+   ],
+   [
+    26,
+    "avalanche"
+   ],
+   [
+    26,
+    "mergulho_celeste"
+   ],
+   [
+    27,
+    "sopro_pantanoso"
+   ],
+   [
+    30,
+    "ariete_rocha"
+   ]
+  ],
+  "tarling": [
+   [
+    1,
+    "fogo_fatuo"
+   ],
+   [
+    1,
+    "toque_frio"
+   ],
+   [
+    7,
+    "bolota_lama"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "lama_toxica"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "assombro"
+   ],
+   [
+    15,
+    "corpo_de_nevoa"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    19,
+    "sede_de_vida"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    22,
+    "sanguessuga"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "lamento_final"
+   ],
+   [
+    30,
+    "chuva_acida"
+   ],
+   [
+    34,
+    "desabamento_mangue"
+   ]
+  ],
+  "tarror": [
+   [
+    1,
+    "abraco_do_fundo"
+   ],
+   [
+    1,
+    "assombro"
+   ],
+   [
+    1,
+    "fogo_fatuo"
+   ],
+   [
+    1,
+    "toque_frio"
+   ],
+   [
+    3,
+    "bolota_lama"
+   ],
+   [
+    3,
+    "troca_rapida"
+   ],
+   [
+    5,
+    "lama_toxica"
+   ],
+   [
+    5,
+    "olhar_firme"
+   ],
+   [
+    6,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "corpo_de_nevoa"
+   ],
+   [
+    12,
+    "contragolpe"
+   ],
+   [
+    15,
+    "grito_de_guerra"
+   ],
+   [
+    15,
+    "sede_de_vida"
+   ],
+   [
+    18,
+    "proteger"
+   ],
+   [
+    18,
+    "sanguessuga"
+   ],
+   [
+    22,
+    "colisao_total"
+   ],
+   [
+    23,
+    "lamento_final"
+   ],
+   [
+    26,
+    "chuva_acida"
+   ],
+   [
+    30,
+    "desabamento_mangue"
+   ]
+  ],
+  "flickit": [
+   [
+    1,
+    "fogo_fatuo"
+   ],
+   [
+    1,
+    "toque_frio"
+   ],
+   [
+    7,
+    "brasa_arremessada"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "chama_viva"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "assombro"
+   ],
+   [
+    15,
+    "corpo_de_nevoa"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    19,
+    "sede_de_vida"
+   ],
+   [
+    22,
+    "fornalha_sedenta"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    27,
+    "lamento_final"
+   ],
+   [
+    30,
+    "chuva_cinzas"
+   ],
+   [
+    34,
+    "cometa_rubro"
+   ]
+  ],
+  "candlemourn": [
+   [
+    1,
+    "assombro"
+   ],
+   [
+    1,
+    "fogo_fatuo"
+   ],
+   [
+    1,
+    "toque_frio"
+   ],
+   [
+    1,
+    "vigilia_das_velas"
+   ],
+   [
+    3,
+    "brasa_arremessada"
+   ],
+   [
+    3,
+    "troca_rapida"
+   ],
+   [
+    5,
+    "chama_viva"
+   ],
+   [
+    5,
+    "olhar_firme"
+   ],
+   [
+    6,
+    "golpe_duplo"
+   ],
+   [
+    11,
+    "corpo_de_nevoa"
+   ],
+   [
+    12,
+    "contragolpe"
+   ],
+   [
+    15,
+    "grito_de_guerra"
+   ],
+   [
+    15,
+    "sede_de_vida"
+   ],
+   [
+    18,
+    "fornalha_sedenta"
+   ],
+   [
+    18,
+    "proteger"
+   ],
+   [
+    22,
+    "colisao_total"
+   ],
+   [
+    23,
+    "lamento_final"
+   ],
+   [
+    26,
+    "chuva_cinzas"
+   ],
+   [
+    30,
+    "cometa_rubro"
+   ]
   ]
  },
  "aceita": {
@@ -33473,6 +34760,78 @@
    "eletrico",
    "neutro",
    "pedra"
+  ],
+  "maelvolt": [
+   "agua",
+   "eletrico",
+   "neutro",
+   "neve"
+  ],
+  "lodestorm": [
+   "metal",
+   "eletrico",
+   "neutro",
+   "pedra"
+  ],
+  "cryember": [
+   "fogo",
+   "neve",
+   "neutro",
+   "agua",
+   "floresta",
+   "pedra",
+   "vento",
+   "pantano"
+  ],
+  "quickmire": [
+   "pantano",
+   "metal",
+   "neutro",
+   "floresta"
+  ],
+  "marrowpup": [
+   "fantasma",
+   "pedra",
+   "neutro",
+   "fogo",
+   "agua",
+   "floresta",
+   "vento",
+   "neve",
+   "pantano"
+  ],
+  "marrowyrm": [
+   "fantasma",
+   "pedra",
+   "neutro",
+   "fogo",
+   "agua",
+   "floresta",
+   "vento",
+   "neve",
+   "pantano"
+  ],
+  "tarling": [
+   "fantasma",
+   "pantano",
+   "neutro"
+  ],
+  "tarror": [
+   "fantasma",
+   "pantano",
+   "neutro"
+  ],
+  "flickit": [
+   "fantasma",
+   "fogo",
+   "neutro",
+   "pantano"
+  ],
+  "candlemourn": [
+   "fantasma",
+   "fogo",
+   "neutro",
+   "pantano"
   ]
  }
 }

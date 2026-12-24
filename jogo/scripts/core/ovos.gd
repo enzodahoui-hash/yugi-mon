@@ -170,7 +170,7 @@ static func especies_possiveis(raridade: String) -> Array:
 	var todas: Array = []  # se a raridade não tem início de linha (as épicas são evoluções), vale qualquer uma dela
 	for id in Dados.especies:
 		var e: Dictionary = Dados.especies[id]
-		if String(e.get("raridade", "")) != raridade or e.has("festa"):  # as da festa só saem do ovo dela
+		if String(e.get("raridade", "")) != raridade or e.has("festa") or e.get("so_saga", false):  # as da festa só saem do ovo dela; as de saga, da história
 			continue
 		if not ResourceLoader.exists("res://arte/criaturas/%s.png" % id):
 			continue

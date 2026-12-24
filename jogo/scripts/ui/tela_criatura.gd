@@ -477,7 +477,8 @@ func _atualizar() -> void:
 	var doces := jogador.inventario.quantidade("doce_universal")
 	btn_doces.visible = doces > 0 and Progressao.fragmentos_faltando(m, jogador.inventario) > 0
 	btn_doces.text = "Trocar Doces por ◆ (%d)" % doces
-	btn_companheiro.text = "✦ É o seu companheiro" if jogador.companheiro_uid == m.uid else "Tornar companheiro"
+	btn_companheiro.text = ("✦ Anda com você: ◆ em %d casas" % Companheiro.passos_faltando(jogador, m)) if jogador.companheiro_uid == m.uid else "Levar como companheiro"
+	btn_companheiro.tooltip_text = "Quem anda com você acha 1 fragmento da própria família a cada %d casas do mapa. Só um de cada vez, e não conta na Vigília." % Companheiro.passos_por_fragmento(m)
 	btn_companheiro.disabled = jogador.companheiro_uid == m.uid
 	var com := Aprendizes.com_quem(jogador, m.uid)
 	btn_aprendizes.text = ("Aprendizes ▸ (com %s)" % Aprendizes.nome(Aprendizes.buscar(jogador, com))) if com != "" \

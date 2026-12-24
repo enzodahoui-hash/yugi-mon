@@ -211,6 +211,8 @@ class Desenho extends Control:
 
 
 static func desenho(pai: Node, fn: Callable, dur: float) -> Control:
+	if pai == null:  # a luta fechou antes do efeito marcado para depois
+		return null
 	var c := Desenho.new(fn, dur)
 	pai.add_child(c)
 	return c
@@ -362,6 +364,7 @@ static func cores(el: String) -> Array:
 		"vento": [Color("#ffffff"), Color("#c8f0e6"), Color("#7fbfb0")],
 		"pedra": [Color("#efe0c4"), Color("#a08a6a"), Color("#5a4a3a")],
 		"eletrico": [Color("#fffbd0"), Color("#ffe03a"), Color("#3a8fe0")],
+		"fantasma": [Color("#e6fff4"), Color("#a07bf0"), Color("#3d2a6e")],
 	}
 	if tab.has(el):
 		return tab[el]
@@ -371,7 +374,7 @@ static func cores(el: String) -> Array:
 
 ## Textura macia que representa cada elemento (rastro e partículas da frente).
 const FORMA := {"fogo": "chama", "agua": "gota", "floresta": "folha", "neve": "cristal", "pantano": "lodo",
-	"vento": "corte", "pedra": "lasca"}
+	"vento": "corte", "pedra": "lasca", "fantasma": "chama"}
 
 
 ## Golpe viajando do atacante ao alvo: cabeça de luz com easing, rastro do elemento e um

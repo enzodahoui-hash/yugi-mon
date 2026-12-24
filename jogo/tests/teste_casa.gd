@@ -270,6 +270,23 @@ func _companheiro() -> void:
 	j.adicionar_mistico(outro, "Teste")
 	Companheiro.escolher(j, outro)
 	_checar(Companheiro.nivel(j, mi.uid) == 10 and Companheiro.nivel(j, outro.uid) == 0, "trocar não apaga a amizade do anterior")
+	# quem anda com o mago acha fragmentos da própria família (pedido de 24/12)
+	j.companheiro_uid = mi.uid
+	var fk := Progressao.chave_fragmento(mi.especie_id)
+	var tinha := j.inventario.quantidade(fk)
+	var por := Companheiro.passos_por_fragmento(mi)
+	for i in por - 1:
+		Companheiro.andar(j)
+	_checar(j.inventario.quantidade(fk) == tinha and Companheiro.passos_faltando(j, mi) == 1, "falta 1 casa para o fragmento")
+	_checar(Companheiro.andar(j) == 1 and j.inventario.quantidade(fk) == tinha + 1, "%d casas: +1 fragmento" % por)
+	for i in 10:
+		Companheiro.andar(j)
+	j.companheiro_uid = outro.uid
+	Companheiro.andar(j)
+	j.companheiro_uid = mi.uid
+	_checar(Companheiro.passos_faltando(j, mi) == por - 10, "trocar de companheira guarda o que ela já andou")
+	_checar(Companheiro.passos_por_fragmento(Mistico.criar("axolunia", 30, rng)) == 2 * por, "lendária anda o dobro por fragmento")
+	_checar(Companheiro.andar(j, 0.0) == 0, "peso zero não conta")
 	# missão "Um lar para alguém": escolheu + fruta + caminha e comedouro
 	j.casa = {"nivel": 2}
 	Casa.estado(j).moveis = [{"id": "caminha", "comodo": "casa_jogador_2", "x": 2, "y": 4, "giro": 0},

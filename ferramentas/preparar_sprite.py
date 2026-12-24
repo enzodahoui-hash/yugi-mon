@@ -10,6 +10,7 @@ Uso: python3 ferramentas/preparar_sprite.py <imagem> <id_especie> [tamanho=512] 
 --buracos-abaixo=0.6 faz o mesmo só na parte de baixo (preserva o branco dos olhos).
 --furo=x,y (pode repetir) abre só a área branca fechada daquele ponto da imagem original: é o certo para
 criaturas de corpo branco, que o --buracos comeria.
+--tol=n (padrão 38) é a folga para o branco: use uns 12 quando a criatura tem partes claras ou véus na borda.
 --corte=n tira n pixels de cada borda (imagens que vêm com um risco na beirada).
 """
 import sys
@@ -91,6 +92,7 @@ def main():
     tam = int(args[2]) if len(args) > 2 else 512
     im = Image.open(origem)
     corte = next((int(a.split("=")[1]) for a in sys.argv if a.startswith("--corte=")), 0)
+    tol = next((int(a.split("=")[1]) for a in sys.argv if a.startswith("--tol=")), 38)
     furos = [tuple(int(v) - corte for v in a.split("=")[1].split(",")) for a in sys.argv if a.startswith("--furo=")]
     if corte:
         im = im.crop((corte, corte, im.width - corte, im.height - corte))
@@ -99,7 +101,7 @@ def main():
         f = tam / max(im.size)
         im = im.resize((round(im.width * f), round(im.height * f)), Image.LANCZOS)
         furos = [(round(x * f), round(y * f)) for x, y in furos]
-    im = remover_fundo(im, furos=furos)
+    im = remover_fundo(im, tol=tol, furos=furos)
     if buracos:
         im = remover_buracos(im, so_abaixo=so_abaixo)
     caixa = im.getbbox()

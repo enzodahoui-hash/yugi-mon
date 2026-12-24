@@ -32,7 +32,8 @@
    "pantano": ["po", "Pó Arcano das vitórias"],
    "vento": ["ovos", "passos para chocar ovos"],
    "neve": ["ovos", "passos para chocar ovos"],
-   "eletrico": ["xp_mago", "XP do mago"]
+   "eletrico": ["xp_mago", "XP do mago"],
+   "fantasma": ["xp_mago", "XP do mago"]
   },
   "presentes": [
    ["po_arcano", 40, 120, 40],

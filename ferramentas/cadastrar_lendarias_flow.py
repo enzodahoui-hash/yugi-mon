@@ -1,4 +1,4 @@
-"""Cadastra as lendárias e míticas novas com arte do Flow aprovada pelo dono (24/12 em diante). Só acrescenta ou atualiza estes ids.
+"""Cadastra as lendárias, míticas e fantasmas novas com arte do Flow aprovada pelo dono (24/12 em diante). Só acrescenta ou atualiza estes ids.
 
 Rode:  python ferramentas/cadastrar_lendarias_flow.py
        python ferramentas/gerar_golpes.py            (golpe exclusivo em golpes_expansao.py -> LENDARIOS_L5)
@@ -48,22 +48,126 @@ ESPECIES = {
         "nome": "Nevéter", "elementos": ["neve"], "raridade": "mitica",
         "hp": 205, "atk": 112, "def": 128, "vel": 85,
         "golpes": ["sopro_gelido", "silencio_branco"], "peso_kg": 95.0, "altura_m": 3.0, "sexo": "unico",
-        "descricao": "Mítico: quando ele abre os quatro braços, até o vento para de soprar.",
+        "descricao": "Mítica: quando ele abre os quatro braços, até o vento para de soprar.",
         "inspiracao": "floco de neve", "nivel_minimo_jogador": 40, "na_natureza": False, "filhote": False, "anim": "voa"},
     "cumulux": {
         "nome": "Cumulux", "elementos": ["eletrico", "vento"], "raridade": "mitica",
         "hp": 182, "atk": 126, "def": 92, "vel": 130,
         "golpes": ["arco_voltaico", "galope_da_tempestade"], "peso_kg": 40.0, "altura_m": 2.9, "sexo": "unico",
-        "descricao": "Mítico: é a tempestade antes de virar chuva. Ele chega; só depois o trovão alcança.",
+        "descricao": "Mítica: é a tempestade antes de virar chuva. Ele chega; só depois o trovão alcança.",
         "inspiracao": "nuvem de tempestade", "nivel_minimo_jogador": 40, "na_natureza": False, "filhote": False, "anim": "voa"},
     "zenitar": {
         "nome": "Zenitar", "elementos": ["fogo", "eletrico"], "raridade": "mitica",
         "hp": 186, "atk": 142, "def": 100, "vel": 102,
         "golpes": ["chama_viva", "meio_dia_eterno"], "peso_kg": 210.0, "altura_m": 2.2, "sexo": "unico",
-        "descricao": "Mítico: segura uma estrela entre as mãos de rocha para ela não cair no mundo.",
+        "descricao": "Mítica: segura uma estrela entre as mãos de rocha para ela não cair no mundo.",
         "inspiracao": "sol do meio-dia", "nivel_minimo_jogador": 40, "na_natureza": False, "filhote": False, "anim": "voa"},
+    # --- 24/12, segunda leva: 4 lendárias e 3 famílias fantasma. Só se ganham nas sagas (data/sagas.json), por isso na_natureza = False
+    "maelvolt": {
+        "nome": "Maelvolt", "elementos": ["agua", "eletrico"], "raridade": "lendaria",
+        "hp": 208, "atk": 116, "def": 104, "vel": 102,
+        "golpes": ["jato_marinho", "tempestade_engolida"], "peso_kg": 860.0, "altura_m": 4.2, "sexo": "unico",
+        "descricao": "Lendário: engoliu uma tempestade há mil anos. Ela ainda está chovendo lá dentro.",
+        "inspiracao": "tempestade no mar", "nivel_minimo_jogador": 30, "na_natureza": False, "so_saga": True, "filhote": False, "anim": "nada"},
+    "lodestorm": {
+        "nome": "Lodestorm", "elementos": ["metal", "eletrico"], "raridade": "lendaria",
+        "hp": 206, "atk": 118, "def": 132, "vel": 74,
+        "golpes": ["laser_runa", "polo_invertido"], "peso_kg": 940.0, "altura_m": 2.9, "sexo": "unico",
+        "descricao": "Lendário: as placas dele nunca se encostam. É o ímã do peito que segura tudo junto.",
+        "inspiracao": "ímã", "nivel_minimo_jogador": 30, "na_natureza": False, "so_saga": True, "filhote": False, "anim": "pesado"},
+    "cryember": {
+        "nome": "Cryember", "elementos": ["fogo", "neve"], "raridade": "lendaria", "classe": "dragao",
+        "hp": 184, "atk": 128, "def": 92, "vel": 126,
+        "golpes": ["chama_viva", "duas_verdades"], "peso_kg": 240.0, "altura_m": 2.7, "sexo": "unico",
+        "descricao": "Lendária: metade dela apaga o que a outra metade acende. Ninguém sabe qual vai ganhar.",
+        "inspiracao": "gelo e lava", "nivel_minimo_jogador": 30, "na_natureza": False, "so_saga": True, "filhote": False, "anim": "anda"},
+    "quickmire": {
+        "nome": "Quickmire", "elementos": ["pantano", "metal"], "raridade": "lendaria",
+        "hp": 222, "atk": 112, "def": 112, "vel": 84,
+        "golpes": ["lama_toxica", "mil_formas"], "peso_kg": 510.0, "altura_m": 2.4, "sexo": "unico",
+        "descricao": "Lendário: já foi todas as criaturas do pântano. Ainda está escolhendo a próxima.",
+        "inspiracao": "mercúrio", "nivel_minimo_jogador": 30, "na_natureza": False, "so_saga": True, "filhote": False, "anim": "pesado"},
+    "marrowpup": {
+        "nome": "Marrowpup", "elementos": ["fantasma", "pedra"], "raridade": "rara", "classe": "dragao",
+        "hp": 118, "atk": 88, "def": 92, "vel": 72,
+        "golpes": ["toque_frio", "fogo_fatuo"], "evolucao": {"para": "marrowyrm", "nivel": 32, "pedra": "pedra", "fragmentos": 120},
+        "peso_kg": 14.0, "altura_m": 0.6, "sexo": "unico",
+        "descricao": "Filhote de dragão que não percebeu que já é só osso. Continua abanando o rabo.",
+        "inspiracao": "fóssil", "nivel_minimo_jogador": 20, "na_natureza": False, "so_saga": True, "filhote": False, "anim": "anda"},
+    "marrowyrm": {
+        "nome": "Marrowyrm", "elementos": ["fantasma", "pedra"], "raridade": "epica", "classe": "dragao",
+        "hp": 156, "atk": 116, "def": 108, "vel": 85,
+        "golpes": ["assombro", "cova_aberta"], "peso_kg": 380.0, "altura_m": 2.8, "sexo": "unico",
+        "descricao": "Os ossos cresceram; a vontade de brincar também. Ele só esqueceu o próprio tamanho.",
+        "inspiracao": "fóssil", "nivel_minimo_jogador": 20, "na_natureza": False, "so_saga": True, "filhote": False, "anim": "pesado"},
+    "tarling": {
+        "nome": "Tarling", "elementos": ["fantasma", "pantano"], "raridade": "rara",
+        "hp": 140, "atk": 84, "def": 90, "vel": 52,
+        "golpes": ["toque_frio", "fogo_fatuo"], "evolucao": {"para": "tarror", "nivel": 32, "pedra": "pantano", "fragmentos": 120},
+        "peso_kg": 22.0, "altura_m": 0.7, "sexo": "unico",
+        "descricao": "Mora na poça mais funda. Quando some, a poça some junto.",
+        "inspiracao": "piche", "nivel_minimo_jogador": 20, "na_natureza": False, "so_saga": True, "filhote": False, "anim": "pesado"},
+    "tarror": {
+        "nome": "Tarror", "elementos": ["fantasma", "pantano"], "raridade": "epica",
+        "hp": 184, "atk": 112, "def": 104, "vel": 65,
+        "golpes": ["assombro", "abraco_do_fundo"], "peso_kg": 720.0, "altura_m": 3.2, "sexo": "unico",
+        "descricao": "O pântano inteiro prende a respiração quando ele levanta.",
+        "inspiracao": "piche", "nivel_minimo_jogador": 20, "na_natureza": False, "so_saga": True, "filhote": False, "anim": "pesado"},
+    "flickit": {
+        "nome": "Flickit", "elementos": ["fantasma", "fogo"], "raridade": "rara",
+        "hp": 104, "atk": 98, "def": 72, "vel": 96,
+        "golpes": ["toque_frio", "fogo_fatuo"], "evolucao": {"para": "candlemourn", "nivel": 32, "pedra": "fogo", "fragmentos": 120},
+        "peso_kg": 5.0, "altura_m": 0.5, "sexo": "unico",
+        "descricao": "Uma vela esquecida que aprendeu a andar para não apagar sozinha.",
+        "inspiracao": "vela", "nivel_minimo_jogador": 20, "na_natureza": False, "so_saga": True, "filhote": False, "anim": "anda"},
+    "candlemourn": {
+        "nome": "Candlemourn", "elementos": ["fantasma", "fogo"], "raridade": "epica",
+        "hp": 140, "atk": 126, "def": 90, "vel": 109,
+        "golpes": ["assombro", "vigilia_das_velas"], "peso_kg": 160.0, "altura_m": 2.3, "sexo": "unico",
+        "descricao": "Cada chama das costas é uma promessa que ele ainda guarda.",
+        "inspiracao": "vela", "nivel_minimo_jogador": 20, "na_natureza": False, "so_saga": True, "filhote": False, "anim": "anda"},
 }
 DIARIO = {
+    "maelvolt": [
+        "Encoste o ouvido no peito dele: chove, troveja e, às vezes, para.",
+        "Os marinheiros seguem a crista dele. Onde ela aponta, o temporal já passou.",
+        "Ele só abriu a boca uma vez. O deserto ao norte era um mar."],
+    "lodestorm": [
+        "Bússola perto dele gira até desistir.",
+        "O martelo da cauda não é arma. É a âncora que impede as placas de fugirem.",
+        "Quando o ímã do peito dorme, ele vira um monte de sucata muito bem comportado."],
+    "cryember": [
+        "Dorme virando de lado a noite toda. Nenhum dos dois lados fica confortável.",
+        "A pegada esquerda congela a poça. A direita ferve a mesma água.",
+        "Dizem que as metades um dia fizeram um acordo. Ela não conta qual."],
+    "quickmire": [
+        "Toda manhã acorda com um número diferente de dedos. Conta antes de levantar.",
+        "Copia o jeito de andar de quem gosta. O seu ele já aprendeu.",
+        "Ninguém viu a primeira forma dele. Ele também não lembra."],
+    "marrowpup": [
+        "Enterra os próprios ossos e depois não acha.",
+        "A chama da cauda apaga quando ele dorme. Por isso ele evita dormir.",
+        "Ainda espera a mãe na mesma caverna. Agora espera com você."],
+    "marrowyrm": [
+        "Tenta sentar no colo, como antes. Quebrou três bancos.",
+        "As asas não têm como voar. Ele voa assim mesmo, quando ninguém discute.",
+        "Achou a mãe, enfim: um esqueleto enorme no fundo do vale. Deitou do lado e deixou a chama acesa."],
+    "tarling": [
+        "A bolinha na ponta da cabeça cai todo dia. Ele pega e põe de volta.",
+        "Os cogumelos são amigos. Ele apresenta um por um.",
+        "Engoliu uma lanterna para ter luz por dentro. Por isso os olhos."],
+    "tarror": [
+        "Anda devagar para não derrubar os cogumelos.",
+        "Abre a boca e sai silêncio. É o silêncio que assusta.",
+        "Tudo o que o pântano perdeu está guardado nele. Ele devolve, se pedirem com jeito."],
+    "flickit": [
+        "Não sopre perto. Ele leva para o lado pessoal.",
+        "Deixa pingos de cera pelo caminho para achar a volta.",
+        "Foi acesa para esperar alguém. Cansou de esperar e foi procurar."],
+    "candlemourn": [
+        "Quando uma vela das costas apaga, ele para tudo e acende de novo.",
+        "Sabe o nome de cada chama. Se você perguntar, ele conta uma história por noite.",
+        "Achou quem a acendeu. Tinha ficado velhinha, e ainda deixava a janela aberta."],
     "araucarion": [
         "Dá um passo por hora. Ninguém nunca conseguiu fazer ele se atrasar.",
         "As gralhas enterram pinhão nas costas dele. Ele finge que não percebe.",

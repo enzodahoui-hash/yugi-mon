@@ -305,6 +305,14 @@ func _fragmentos_pedidos(_id: String, lista: Array) -> int:
 	return r
 
 
+## A de maior poder da linha que ainda evolui e não está ocupada (null = nenhuma).
+func _melhor_para_andar(lista: Array) -> Mistico:
+	for m in Avaliacao.ordenar(lista):
+		if Dados.especies[m.especie_id].get("evolucao") is Dictionary and jogador.onde_esta(m.uid) == "":
+			return m
+	return null
+
+
 # ---------------------------------------------------------------- direita: as criaturas da espécie
 
 func _montar_linha() -> void:
@@ -333,7 +341,21 @@ func _montar_linha() -> void:
 	_txt("%d no seu estábulo" % lista.size(), 14, Tema.TEXTO_SUAVE, Vector2(560, 53), p, 216)
 	# Doces Universais viram fragmentos desta espécie: só quando o jogador manda
 	if jogador.inventario.quantidade("doce_universal") > 0 and formas.size() > 1:
-		botoes["doces"] = _bt("Trocar Doces por ◆", abrir_doces, Vector2(588, 73), Vector2(160, 22), p, 12)
+		botoes["doces"] = _bt("Trocar Doces", abrir_doces, Vector2(670, 73), Vector2(104, 22), p, 12)
+	# quem anda com o mago acha fragmentos: levar a melhor da linha que ainda evolui
+	if formas.size() > 1:
+		var junto := jogador.buscar(jogador.companheiro_uid)
+		var ja := junto != null and lista.has(junto)
+		var levar := _melhor_para_andar(lista)
+		if ja or levar != null:
+			var quem: Mistico = junto if ja else levar
+			var ba := _bt("Anda com você" if ja else "Levar junto", func():
+				jogador.companheiro_uid = quem.uid
+				atualizar()
+				mudou.emit(), Vector2(560, 73) if botoes.has("doces") else Vector2(588, 73), Vector2(104, 22) if botoes.has("doces") else Vector2(160, 22), p, 12)
+			ba.disabled = ja
+			ba.tooltip_text = "%s acha 1 fragmento a cada %d casas que vocês andam. Próximo em %d." % [quem.nome_exibido(), Companheiro.passos_por_fragmento(quem), Companheiro.passos_faltando(jogador, quem)]
+			botoes["levar"] = ba
 	# comparar por
 	_txt("Melhor para:", 15, Tema.TEXTO, Vector2(16, 104), p)
 	var bx := 118.0

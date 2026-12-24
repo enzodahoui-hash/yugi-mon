@@ -36,6 +36,9 @@ JEITO = {
     "maelvolt": "leviatã", "lodestorm": "fera sem rosto", "fathomur": "couraçado do fundo", "cryember": "dragão partido ao meio",
     "quickmire": "sem forma fixa", "slumbrax": "dragão que dorme", "lanthrall": "fera-lanterna", "whisperveil": "serpente de véu",
     "hauntyrant": "dragão fantasma", "eldroot": "fera-semente", "nullmaw": "o vazio com dentes",
+    "puddlevolt": "evolui para Maelvolt", "lodenub": "evolui para Lodestorm", "fathomite": "evolui para Fathomur",
+    "cryspark": "evolui para Cryember", "quickdrop": "evolui para Quickmire", "slumbit": "evolui para Slumbrax",
+    "wickwisp": "evolui para Lanthrall", "hushling": "evolui para Whisperveil",
     "marrowpup": "filhote", "marrowyrm": "dragão de ossos", "tarling": "filhote", "tarror": "fera da lama",
     "flickit": "filhote", "candlemourn": "fera de cera",
 }
@@ -99,6 +102,46 @@ NOVAS = [
      "leaf-shaped veils, like a silent hood. Two small clawed front limbs folded close to the chest. The tail splits into three "
      "ribbons. Mood: beautiful, unsettling, completely silent."),
 ]
+# 24/12, terceira rodada: o dono quer lendárias que evoluem pedindo centenas de fragmentos (Doce Universal e andar como
+# companheira). Cada lendária acima é a forma final de uma destas, pequenas e estranhas.
+PEQ = (" This is a tiny LEGENDARY creature, the first form of the big one in the last attached image: keep its main colors and its strange idea, but in a body of "
+       "its own, small, simple and mysterious, NOT a baby copy of it. It must look valuable and rare even being small.")
+PEQUENAS = [
+    ("puddlevolt", "Puddlevolt", ["agua", "eletrico"], "Uma gota que caiu do céu e se recusou a secar. Lá dentro, relampeja.",
+     "Creature design: Puddlevolt, a tiny WATER and ELECTRIC being, a round drop of dark translucent water standing on two small flat fins. "
+     "Inside the drop floats one small grey cloud with a single yellow lightning bolt, in clean flat shapes. Four tiny pale-yellow eyes, two on "
+     "each side of the front. A short curled crest like a small wave on top and a little forked tail. Mood: curious, buzzing, brave."),
+    ("lodenub", "Lodenub", ["metal", "eletrico"], "Vive grudando nas panelas da vila. Ninguém imagina no que ele vai virar.",
+     "Creature design: Lodenub, a tiny METAL and ELECTRIC being, a smooth dark-blue steel ball split into two halves that never touch, with a bright "
+     "yellow core showing in the gap. It has NO face, only one thin vertical glowing line. Two short horseshoe-magnet horns with silver "
+     "tips on top, four stubby steel feet, and a small loose ring of steel around the back as its tail, held by a short yellow line of energy that connects it to the body. Mood: "
+     "stubborn, funny, always pulled to something."),
+    ("fathomite", "Fathomite", ["agua", "metal"], "Parece um sino antigo esquecido na praia. Até ele abrir o olho.",
+     "Creature design: Fathomite, a tiny WATER and METAL being, a small bell-shaped shell of old bronze with sea-green patina, walking on four short "
+     "midnight-blue legs. One round opening in the front of the shell is full of still dark water, and in the middle of it shines one single big "
+     "pale-turquoise eye. Two thin flat feelers come out from under the shell and curl at the tips. Mood: shy, ancient, patient."),
+    ("cryspark", "Cryspark", ["fogo", "neve"], "Uma brasa presa num cristal de gelo. As duas se dão bem, por enquanto.",
+     "Creature design: Cryspark, a tiny FIRE and SNOW being, a floating-looking teardrop body that stands on one curled tail. The left half is clear blue "
+     "ice in big smooth facets, the right half is smooth deep-orange ember, meeting in one clean wavy line. One tiny wing of ice and one tiny wing of solid flat "
+     "flame. Two calm white eyes, one on each half, no mouth. Mood: delicate, magical, about to choose a side."),
+    ("quickdrop", "Quickdrop", ["pantano", "metal"], "Escorre por baixo de qualquer porta e finge que não foi ela.",
+     "Creature design: Quickdrop, a tiny SWAMP and METAL being of living liquid metal, a thick silver drop with purple and dark-green reflections drawn as "
+     "flat bands. It stands on a small wide base of the same metal, with one short paw already formed and the other still just a bump. Three round violet eyes "
+     "in a triangle, no mouth. Two small frozen-splash spikes on the back. Mood: playful, sneaky, undecided."),
+    ("slumbit", "Slumbit", ["neutro", "vento"], "Boceja, vira de lado e a janela do quarto se abre sozinha.",
+     "Creature design: Slumbit, a tiny NEUTRAL and WIND being that never wakes up, a round soft pale lilac-grey ball rolled up inside its own two wings, "
+     "like a bud. The wings are dusty blue outside, and the one fold that is open shows a night sky with two simple four-pointed stars. A small face with closed eyes "
+     "as thin curved lines, two short ribbon-like horns, and a little cloud-shaped tail used as a pillow. Mood: warm, precious, fast asleep."),
+    ("wickwisp", "Wickwisp", ["fantasma", "fogo"], "Aparece nas encruzilhadas quando alguém está perdido. Sempre aponta certo.",
+     "Creature design: Wickwisp, a tiny GHOST and FIRE being: one cold-blue flame with two small white eyes, living inside a small round cage made of four "
+     "curved pale bones. The cage walks on three thin, long, jointed legs of matte charcoal smoke. A short bone hook on top holds a second, very "
+     "small blue spark. Mood: gentle, lonely, faithful."),
+    ("hushling", "Hushling", ["fantasma", "vento"], "Mora no segundo de silêncio entre duas palavras.",
+     "Creature design: Hushling, a tiny GHOST and WIND being, a short curled ribbon of veil, dark teal on the back and pale mist at the edges, folded once "
+     "around itself so that it stands like a question mark. The head is a small smooth ivory oval with no mouth and two horizontal slits of soft "
+     "mint-green light. Behind the head, three small pointed leaf-shaped veils. The end of the ribbon splits in two. Mood: quiet, elegant, a little eerie."),
+]
+PEQUENAS = [(i, n, els, ideia, pedido + PEQ) for i, n, els, ideia, pedido in PEQUENAS]
 MARCA = (" The mark of the mythic beings: one small four-pointed star of solid gold on the forehead or the center of the chest. "
          "This is a MYTHIC creature, above the legendary ones: the silhouette must be simple to read from far away, solemn and unique.")
 MITICAS = [
@@ -212,7 +255,7 @@ def pagina():
     return f'''<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lendárias e míticas novas: prompts</title>
-<meta name="claude:search" content="{len(NOVAS) + len(MITICAS) + len(FANTASMAS)} prompts prontos para copiar no Google Flow: criaturas lendárias, míticas e fantasmas originais do Místicos, com a contagem por tipo.">
+<meta name="claude:search" content="{len(NOVAS) + len(PEQUENAS) + len(MITICAS) + len(FANTASMAS)} prompts prontos para copiar no Google Flow: criaturas lendárias, míticas e fantasmas originais do Místicos, com a contagem por tipo.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>{css}
 .ini{{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px;margin-bottom:34px;align-items:start}}
@@ -225,10 +268,11 @@ section{{margin-top:38px}}section>p{{max-width:68ch;margin:8px 0 14px}}
 .atalhos{{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}}.atalhos a{{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--lin);border-radius:10px;color:inherit;font-weight:700;text-decoration:none}}.atalhos a:hover{{background:var(--pre)}}
 @media(max-width:860px){{.ini{{grid-template-columns:minmax(0,1fr)}}}}
 </style></head><body>
-<header class="topo"><div><h1>Lendárias, míticas e fantasmas</h1><p>Você aprovou 7 das 18: Zenitar, Cumulux, Nevéter, Luamar, Monolux, Cantaíra e Nortelume. Aqui estão as {len(NOVAS) + len(MITICAS)} que faltam, todas trocadas: criaturas com presença de dragão, nenhuma com corpo de gente. E mais {len(FANTASMAS)} fantasmas para povoar o lugar sombrio.</p></div></header>
+<header class="topo"><div><h1>Lendárias, míticas e fantasmas</h1><p>Você aprovou 7 das 18: Zenitar, Cumulux, Nevéter, Luamar, Monolux, Cantaíra e Nortelume. Aqui estão as {len(NOVAS) + len(MITICAS)} que faltam, todas trocadas: criaturas com presença de dragão, nenhuma com corpo de gente. E mais {len(PEQUENAS)} formas pequenas, que evoluem para as lendárias, e {len(FANTASMAS)} fantasmas para povoar o lugar sombrio.</p></div></header>
 <main><div class="ini"><table><caption>Por tipo: as de hoje e, com +, as novas daqui. Quem tem dois tipos conta nos dois.</caption><thead><tr><th scope="col">Tipo</th><th scope="col">Lendárias</th><th scope="col">Míticas</th><th scope="col">Total</th></tr></thead><tbody>{linhas}</tbody></table>
 <div><ol><li>Anexe estas três imagens, só como referência de traço. Nortelume e Cumulux são as que você acabou de gerar; a do Eclipsar está no seu PC, em <code>jogo\\arte\\criaturas</code>.</li><li>Copie o prompt e gere no Flow em formato quadrado (1:1), com fundo branco. Gere três ou quatro e fique com a melhor.</li><li>Mande a escolhida na conversa. Eu recorto, mostro como fica e ela só entra no jogo depois do seu ok.</li></ol><div class="refs">{refs}</div></div></div>
 <section><h2>Lendárias</h2><p>Chegam a 4.450 de PM. Aparecem na grama, do nível 30 em diante, e nas raids de 4 e 5 estrelas.</p><nav class="atalhos" aria-label="Lendárias">{atalhos(NOVAS)}</nav>{"".join(cartao(*f) for f in NOVAS)}</section>
+<section><h2>Formas pequenas das lendárias</h2><p>Cada uma evolui para uma lendária daqui de cima e pede 400 fragmentos. Eles vêm do Doce Universal e de andar com ela como companheira. Gere primeiro a lendária; na forma pequena, anexe também a arte dela que você escolheu, por último.</p><nav class="atalhos" aria-label="Formas pequenas">{atalhos(PEQUENAS)}</nav>{"".join(cartao(*f) for f in PEQUENAS)}</section>
 <section><h2>Míticas</h2><p>As mais fortes do jogo, de 4.600 a 4.800 de PM. Só vêm na Fenda Mítica, uma por semana, do nível 40 em diante. Todas levam uma estrela dourada de quatro pontas.</p><nav class="atalhos" aria-label="Míticas">{atalhos(MITICAS)}</nav>{"".join(cartao(*f) for f in MITICAS)}</section>
 <section><h2>Fantasmas</h2><p>Três famílias do tipo novo, Fantasma: um filhote e a forma final de cada uma. Gere primeiro o filhote; na forma final, anexe também a arte dele que você escolheu, por último.</p><nav class="atalhos" aria-label="Fantasmas">{atalhos(FANTASMAS)}</nav>{"".join(cartao(*f) for f in FANTASMAS)}</section></main>
 {js}
@@ -243,7 +287,7 @@ def documento():
          "| Tipo | Lendárias (hoje +novas) | Míticas (hoje +novas) |\n|---|---|---|\n")
     for k in _ordem(c):
         s += f"| {NOMES[k]} | {_mais(c['lendaria'][1][k], c['lendaria'][2][k])} | {_mais(c['mitica'][1][k], c['mitica'][2][k])} |\n"
-    for titulo, lista in (("Lendárias", NOVAS), ("Míticas", MITICAS), ("Fantasmas", FANTASMAS)):
+    for titulo, lista in (("Lendárias", NOVAS), ("Formas pequenas das lendárias", PEQUENAS), ("Míticas", MITICAS), ("Fantasmas", FANTASMAS)):
         s += f"\n## {titulo}\n"
         for i, n, els, ideia, pedido in lista:
             s += f"\n### {n} ({' e '.join(NOMES[x] for x in els)}, {JEITO[i]})\n\n{ideia}\n\nPara converter: `misticos sprite <arquivo> {i}`\n\n```\n{pedido}\n\n{ESTILO}\n```\n"

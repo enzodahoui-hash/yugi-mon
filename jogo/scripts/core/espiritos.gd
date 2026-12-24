@@ -15,7 +15,7 @@ const NOMES_EFEITO := {
 	"cintilante": "chance de cintilante",
 }
 const NOMES_TIPO := {"fogo": "Fogo", "agua": "Água", "floresta": "Floresta", "pedra": "Pedra", "vento": "Vento",
-	"neve": "Neve", "pantano": "Pântano", "metal": "Metal", "eletrico": "Elétrico", "dragao": "Dragão",
+	"neve": "Neve", "pantano": "Pântano", "metal": "Metal", "eletrico": "Elétrico", "fantasma": "Fantasma", "dragao": "Dragão",
 	"inseto": "Inseto", "lutador": "Lutador"}
 const ORDEM := ["incomum", "raro", "epico", "lendario"]
 

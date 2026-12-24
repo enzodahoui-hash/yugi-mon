@@ -46,6 +46,7 @@ GLIFO = {
     "neve": lambda c: floco(64, 64, 40, K, 17) + floco(64, 64, 40, BRANCO, 9),
     "pantano": lambda c: el(56, 74, 27, 27, BRANCO, 5) + el(88, 46, 14, 14, BRANCO, 5) + el(48, 32, 9, 9, BRANCO, 4) + f("M78 66 C84 86 70 100 52 98 C68 94 76 84 78 66 Z", _mix(c, "#ffffff", .5)) + el(47, 64, 6, 5, _mix(c, "#ffffff", .35)) + el(84, 42, 3.5, 3, _mix(c, "#ffffff", .35)),
     "metal": lambda c: p(_raio(64, 64, 42), BRANCO, w=5) + el(64, 64, 15, 15, c, 5),
+    "fantasma": lambda c: p("M34 106 L34 62 C34 38 48 24 64 24 C80 24 94 38 94 62 L94 106 L84 96 L74 106 L64 96 L54 106 L44 96 Z", BRANCO, w=5) + el(53, 60, 7, 10, c, 4) + el(76, 60, 7, 10, c, 4),
     "eletrico": lambda c: p("M74 18 L36 70 L58 70 L50 110 L94 54 L70 54 Z", BRANCO, w=5) + f("M71 28 L66 56 L88 57 L56 98 L62 66 L46 66 Z", _mix(c, "#ffffff", .72)),
 }
 

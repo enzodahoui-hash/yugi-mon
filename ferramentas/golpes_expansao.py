@@ -225,6 +225,22 @@ LENDARIOS_L5 = {
         "rapido": True, "choque": True, "estados": [E("paralisia", 0.5, 2, 0.0)],
         "texto": "Sempre acerta e age primeiro; 50% de paralisia.",
         "animacao": "Ele atravessa a arena dentro da nuvem; os raios só caem depois que ele passou."},
+    "tempestade_engolida": {"nome": "Tempestade Engolida", "elemento": "agua", "poder": 105, "tipo": "chuva", "dono": "maelvolt", "anim": "ceu",
+        "estados": [E("encharcado", 1.0, 3, 0.0), E("paralisia", 0.4, 2, 0.0)],
+        "texto": "Encharca o alvo por 3 turnos (+25% de dano de Neve e de choque) e 40% de paralisia.",
+        "animacao": "O peito de vidro se abre e a tempestade de mil anos cai inteira sobre o alvo."},
+    "polo_invertido": {"nome": "Polo Invertido", "elemento": "metal", "poder": 110, "tipo": "corpo", "dono": "lodestorm", "anim": "varre",
+        "estados": [E("lento", 1.0, 3, 0.4)], "buffs": [DEF_MENOS(0.3)],
+        "texto": "O ímã puxa o alvo contra o martelo: DEF −30% e velocidade −40% por 3 turnos.",
+        "animacao": "Os chifres acendem, o alvo é arrastado pela arena e o martelo da cauda desce."},
+    "duas_verdades": {"nome": "Duas Verdades", "elemento": "fogo", "poder": 100, "tipo": "raio", "dono": "cryember", "anim": "ceu",
+        "estados": [QUEIMA(1.0, 0.07), CONGELA(0.25)],
+        "texto": "Queima o alvo (7% do HP máximo por turno, 3 turnos) e 25% de chance de congelar.",
+        "animacao": "A asa de fogo e a asa de gelo batem juntas; as duas rajadas se trançam até o alvo."},
+    "mil_formas": {"nome": "Mil Formas", "elemento": "pantano", "poder": 95, "tipo": "corpo", "dono": "quickmire", "anim": "varre",
+        "dreno": 0.35, "remove_buffs": True, "estados": [E("confusao", 0.4, 2, 0.0)],
+        "texto": "Apaga os reforços do alvo, recupera 35% do dano e 40% de chance de confundir.",
+        "animacao": "Ele derrete, passa por baixo do alvo e sobe de novo já com outra forma."},
     "meio_dia_eterno": {"nome": "Meio-Dia Eterno", "elemento": "fogo", "poder": 125, "tipo": "raio", "dono": "zenitar", "anim": "ceu",
         "ignora_escudo": True, "estados": [QUEIMA(1.0, 0.08)],
         "texto": "Ignora escudo e DEF aumentada; queima o alvo (8% do HP máximo por turno, 3 turnos).",
@@ -360,7 +376,8 @@ def distribuir(esp, estagio, aprende_de, novos, brief, iniciais_antigos):
             ordem = ([els[0]] if els else []) + [x for x in ELS if x not in els[:1]]
             sopro = {g["elemento"]: gid for gid, g in brief["golpes"].items() if gid.startswith("sopro_") and g.get("classe") == "dragao"}
             for i, el in enumerate(ordem):
-                pos(sopro[el], 10 + 3 * i)
+                if el in sopro:  # Fantasma não tem sopro próprio
+                    pos(sopro[el], 10 + 3 * i)
             for gid, nv in NIVEL_DRAGAO.items():
                 pos(gid, nv)
         elif cl == "lutador":

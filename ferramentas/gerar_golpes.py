@@ -36,7 +36,7 @@ ESTADO = {
 }
 # elemento afim (pode aprender por Pergaminho)
 AFIM = {"fogo": "pedra", "agua": "neve", "floresta": "pantano", "pedra": "fogo",
-        "vento": "agua", "neve": "agua", "pantano": "floresta", "eletrico": "vento"}
+        "vento": "agua", "neve": "agua", "pantano": "floresta", "eletrico": "vento", "fantasma": "pantano"}
 
 # vaga -> (faixa, tipo, poder, mecânicas, nível em que a forma inicial aprende)
 VAGAS = {
@@ -167,6 +167,42 @@ FELINOS = {
                       "texto": "Some na névoa por 1 turno (não pode ser atingida) e volta com um bote; 50% de veneno."},
 }
 
+# 24/12 (dono): tipo Fantasma, um dos mais fortes. Atravessa Água, Floresta, Vento e Metal; só a luz (Fogo e Elétrico) o vence,
+# e golpe de Pedra passa por dentro dele (metade do dano).
+FANTASMA = {
+    "toque_frio": ("Toque Frio", "basico", "corpo", 40, {"rapido": True}, 1,
+                   "Rápido: nunca erra e você age primeiro no turno seguinte."),
+    "fogo_fatuo": ("Fogo-Fátuo", "basico", "projetil", 46,
+                   {"estados": [{"id": "queimadura", "chance": 0.2, "turnos": 3, "valor": 0.06}]}, 5, "20% de chance de queimar."),
+    "assombro": ("Assombro", "medio", "raio", 62,
+                 {"estados": [{"id": "medo", "chance": 0.35, "turnos": 2, "valor": 0.25}]}, 11,
+                 "35% de medo: ATK −25% e o alvo não usa golpes de carga."),
+    "corpo_de_nevoa": ("Corpo de Névoa", "medio", "buff", 0,
+                       {"buffs": [{"alvo": "si", "stat": "buff_def", "valor": 0.35, "turnos": 3}],
+                        "efeito_proprio": [{"id": "reflexo", "turnos": 2, "valor": 0.3}]}, 15,
+                       "Vira névoa: DEF +35% por 3 turnos e devolve 30% do dano por 2 turnos."),
+    "sede_de_vida": ("Sede de Vida", "medio", "area", 58, {"dreno": 0.45}, 19, "Recupera 45% do dano."),
+    "lamento_final": ("Lamento Final", "forte", "raio", 104,
+                      {"estados": [{"id": "maldicao", "chance": 0.4, "turnos": 2, "valor": 0.0}], "ignora_escudo": True, "precisao": 0.9}, 27,
+                      "Ignora escudo e DEF aumentada; 40% de maldição (curas viram dano); precisão 90%."),
+}
+# golpe próprio da forma final de cada família fantasma
+ASSOMBROS = {
+    "cova_aberta": {"nome": "Cova Aberta", "elemento": "fantasma", "poder": 88, "faixa": "assinatura", "tipo": "chao",
+                    "exclusivo": True, "dono": "marrowyrm", "recarga": 2,
+                    "estados": [{"id": "enraizado", "chance": 1.0, "turnos": 2, "valor": 0.0}],
+                    "buff": {"alvo": "inimigo", "stat": "debuff_def", "valor": 0.2, "turnos": 2},
+                    "texto": "Mãos de osso seguram o alvo por 2 turnos (não troca nem foge) e a DEF dele cai 20%."},
+    "abraco_do_fundo": {"nome": "Abraço do Fundo", "elemento": "fantasma", "poder": 84, "faixa": "assinatura", "tipo": "corpo",
+                        "exclusivo": True, "dono": "tarror", "recarga": 2, "dreno": 0.4,
+                        "estados": [{"id": "lento", "chance": 1.0, "turnos": 3, "valor": 0.4}],
+                        "texto": "Recupera 40% do dano; velocidade do alvo −40% por 3 turnos."},
+    "vigilia_das_velas": {"nome": "Vigília das Velas", "elemento": "fantasma", "poder": 86, "faixa": "assinatura", "tipo": "chuva",
+                          "exclusivo": True, "dono": "candlemourn", "recarga": 2,
+                          "estados": [{"id": "queimadura", "chance": 1.0, "turnos": 3, "valor": 0.07}, {"id": "medo", "chance": 0.3, "turnos": 2, "valor": 0.25}],
+                          "texto": "Queima o alvo (7% do HP máximo por turno, 3 turnos); 30% de medo."},
+}
+
 NOME_ESTADO = {"queimadura": "queimar", "cego": "cegar", "veneno": "envenenar", "atordoado": "atordoar", "congelado": "congelar"}
 NOME_STAT = {"debuff_def": "DEF do alvo", "debuff_atk": "ATK do alvo", "buff_atk": "seu ATK", "buff_def": "sua DEF"}
 NOME_TIPO = {"projetil": "projétil", "raio": "raio contínuo", "corpo": "corpo a corpo", "area": "área no chão",
@@ -235,7 +271,12 @@ def main():
         g.update(json.loads(json.dumps(mec)))
         g["texto"] = txt
         golpes[gid] = g
-    for gid, g in FELINOS.items():
+    for gid, (nome, faixa, tipo, poder, mec, _nv, txt) in FANTASMA.items():
+        g = {"nome": nome, "elemento": "fantasma", "poder": poder, "faixa": faixa, "tipo": tipo}
+        g.update(json.loads(json.dumps(mec)))
+        g["texto"] = txt
+        golpes[gid] = g
+    for gid, g in list(FELINOS.items()) + list(ASSOMBROS.items()):
         golpes[gid] = json.loads(json.dumps(g))
     for gid, (nome, faixa, tipo, poder, mec, _nv) in NEUTROS.items():
         g = {"nome": nome, "elemento": "neutro", "poder": poder, "faixa": faixa, "tipo": tipo}
@@ -262,6 +303,9 @@ def main():
                 lista.setdefault(gid, max(1, nv - adianta))
         elif els and els[0] == "eletrico":  # Elétrico: os 6 golpes do tipo
             for gid, (*_r, nv, _t) in ELETRICO.items():
+                lista.setdefault(gid, max(1, nv - adianta))
+        elif els and els[0] == "fantasma":
+            for gid, (*_r, nv, _t) in FANTASMA.items():
                 lista.setdefault(gid, max(1, nv - adianta))
         elif els:
             for vaga, (_f, _t, _p, _m, nv) in VAGAS.items():

@@ -202,6 +202,14 @@ func _tela(rng: RandomNumberGenerator) -> void:
 	t.base = "brasalim"
 	t.atualizar()
 	await process_frame
+	_checar(t.botoes.levar.disabled, "a inicial já anda com o mago")
+	j.companheiro_uid = ""
+	t.atualizar()
+	await process_frame
+	_checar(t.botoes.has("levar") and not t.botoes.levar.disabled, "dá para levar a melhor da linha para andar junto")
+	t.botoes.levar.pressed.emit()
+	await process_frame
+	_checar(j.buscar(j.companheiro_uid).especie_id == "brasalim" and t.botoes.levar.disabled, "levou o Brasalim")
 	await _print("evolucao")
 	_checar(t.base == "brasalim", "a busca acha a espécie")
 	var topo: Mistico = Avaliacao.ordenar(t._linhas.brasalim)[0]

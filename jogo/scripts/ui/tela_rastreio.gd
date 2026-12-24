@@ -20,7 +20,7 @@ var _info: VBoxContainer
 var _msg: Label
 
 const ELEMENTOS := [["", "Todos"], ["fogo", "Fogo"], ["agua", "Água"], ["floresta", "Floresta"], ["pedra", "Pedra"],
-	["vento", "Vento"], ["neve", "Neve"], ["pantano", "Pântano"], ["metal", "Metal"]]
+	["vento", "Vento"], ["neve", "Neve"], ["pantano", "Pântano"], ["metal", "Metal"], ["eletrico", "Elétrico"]]
 const RARIDADES := [["", "Todas"], ["comum", "Comum"], ["incomum", "Incomum"], ["rara", "Rara"], ["epica", "Épica"], ["lendaria", "Lendária"]]
 const CLASSES := [["", "Todas"], ["fauna", "Fauna"], ["dragao", "Dragão"], ["inseto", "Inseto"], ["automato", "Autômato"], ["lutador", "Lutador"]]
 

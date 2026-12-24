@@ -3,6 +3,8 @@
   "doce_universal_chance": 0.15,
   "_doce_universal": "O Doce Universal não evolui ninguém sozinho: cada um é trocado por 'doce_universal_fragmentos' fragmentos da espécie que o jogador escolher.",
   "doce_universal_fragmentos": 5,
+  "_companheira_passos": "Quem anda com o mago acha 1 fragmento da própria família a cada tantas casas do mapa (não conta na Vigília). Uma lendária que evolui pede 400 fragmentos.",
+  "companheira_passos": {"comum": 300, "lendaria": 600, "mitica": 900},
   "mistico": {
     "nivel_max": 50,
     "_super": "Pedido do dono: linhas que terminam em super rara (épica), lendária ou suprema vão até nivel_max_super; as outras param em nivel_max. O PM do nível máximo é o mesmo teto de 'poder': do nível veterano em diante elas crescem um pouco menos por nível e só chegam ao teto no 55.",

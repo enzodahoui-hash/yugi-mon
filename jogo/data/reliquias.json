@@ -123,7 +123,8 @@
   "neve": "pico",
   "vento": "pico",
   "pedra": "forja",
-  "metal": "forja"
+  "metal": "forja",
+  "fantasma": "bosque"
  },
  "conjuntos": {
   "brasa": {
@@ -151,7 +152,8 @@
    "nome": "Bosque Vivo",
    "tipos": [
     "floresta",
-    "pantano"
+    "pantano",
+    "fantasma"
    ],
    "recurso_selo": "totem",
    "bonus_2": {

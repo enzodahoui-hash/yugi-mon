@@ -230,7 +230,7 @@ def grito(id_, esp, estagio, raiz):
     vibr = rf.uniform(4, 9)
     dur_sil = (0.16 + 0.07 * estagio + (0.15 if lend else 0)) * re_.uniform(0.9, 1.1)
     tipo = {"fogo": "serra", "agua": "seno", "floresta": "triangulo", "pedra": "quadrada", "vento": "triangulo",
-            "neve": "seno", "pantano": "quadrada", "metal": "seno", "eletrico": "quadrada"}.get(elem, "triangulo")
+            "neve": "seno", "pantano": "quadrada", "metal": "seno", "eletrico": "quadrada", "fantasma": "seno"}.get(elem, "triangulo")
     corte = 5200 / (1.0 + 0.35 * (estagio - 1))
 
     faixas, em = [], []
@@ -264,6 +264,8 @@ def grito(id_, esp, estagio, raiz):
                 a *= 0.75 + 0.25 * math.sin(TAU * 22 * t)  # borbulha
             elif elem == "pantano":
                 a *= 0.55 + 0.45 * (1 if math.sin(TAU * 28 * t) > 0 else -0.2)  # coaxo
+            elif elem == "fantasma":  # lamento que treme e sopro
+                a = a * (0.55 + 0.45 * math.sin(TAU * 5.5 * t)) + 0.22 * rn.uniform(-1, 1)
             elif elem == "eletrico":
                 a *= 0.6 + 0.4 * (1 if (int(t * 90) % 2) else -1)  # zumbido
             elif elem == "fogo":

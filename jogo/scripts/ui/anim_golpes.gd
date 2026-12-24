@@ -193,6 +193,91 @@ static func motivo(pai: Node, gid: String, c_atac: Vector2, c_alvo: Vector2, bas
 				EfeitosBatalha.desenho(pai, coluna, 0.55)
 				EfeitosBatalha.anel(pai, base_alvo, Color("#ffb347"), 200.0, 0.5, 0.35, 10.0))
 			return 0.75
+		"tempestade_engolida":  # chuva pesada e raios sobre o alvo
+			EfeitosBatalha.particulas(pai, Vector2(c_alvo.x, 70), {"m": "fumaca", "qtd": 26, "vida": 1.1, "caixa": Vector2(170, 24),
+				"vel": [10, 40], "escala": [0.9, 1.6], "cores": [Color(0.35, 0.42, 0.5, 0), Color(0.35, 0.42, 0.5, 0.85), Color(0.3, 0.36, 0.45, 0)]})
+			EfeitosBatalha.particulas(pai, Vector2(c_alvo.x, 90), {"tex": "gota", "qtd": 46, "vida": 0.7, "dir": Vector2.DOWN, "abertura": 4.0,
+				"vel": [560, 760], "caixa": Vector2(170, 10), "cores": [Color("#e8fbff"), Color("#58c4d8")]})
+			for k in 3:
+				pai.get_tree().create_timer(0.2 + k * 0.13).timeout.connect(func():
+					EfeitosBatalha.luz(pai, "risco", Vector2(c_alvo.x - 70 + k * 70, 220), Color("#ffe773"), 380, 600, 0.26, true).rotation = PI / 2)
+			return 0.7
+		"polo_invertido":  # linhas de força puxam o alvo e o martelo cai
+			var campo := func(c: Control, t: float):
+				for k in 5:
+					var alt := (k - 2) * 62.0
+					var pts := PackedVector2Array()
+					for i in 25:
+						var u := i / 24.0
+						pts.append(c_alvo.lerp(c_atac, u) + Vector2(0, alt * sin(u * PI) * (1.0 + 0.1 * sin(t * 20.0 + k))))
+					c.draw_polyline(pts, Color(1, 0.88, 0.3, 0.8 * (1.0 - t)), 4.0, true)
+			EfeitosBatalha.desenho(pai, campo, 0.45)
+			pai.get_tree().create_timer(0.38).timeout.connect(func():
+				EfeitosBatalha.anel(pai, base_alvo, Color("#9fb4d0"), 210.0, 0.45, 0.35, 12.0)
+				EfeitosBatalha.clarao(pai, c_alvo, Color("#fff6b0"), 120.0, 0.25))
+			return 0.65
+		"duas_verdades":  # rajada de fogo e rajada de gelo trançadas
+			var tranca := func(c: Control, t: float):
+				var ate := minf(1.0, t * 2.2)
+				var perp := (c_alvo - c_atac).normalized().orthogonal()
+				for lado in 2:
+					var pts := PackedVector2Array()
+					for i in 41:
+						var u := i / 40.0 * ate
+						pts.append(c_atac.lerp(c_alvo, u) + perp * sin(u * 11.0 + t * 9.0 + lado * PI) * 46.0 * sin(u * PI))
+					var tom: Color = [Color("#ff8c2a"), Color("#9fe4ff")][lado]
+					c.draw_polyline(pts, Color(tom, 0.45 * (1.0 - t)), 22.0, true)
+					c.draw_polyline(pts, Color(tom.lightened(0.5), 1.0 - t * t), 8.0, true)
+			EfeitosBatalha.desenho(pai, tranca, 0.8)
+			pai.get_tree().create_timer(0.4).timeout.connect(func():
+				EfeitosBatalha.particulas(pai, c_alvo, {"tex": "cristal", "qtd": 14, "vida": 0.6, "vel": [160, 340], "cores": [Color.WHITE, Color("#8fe3ff")]})
+				EfeitosBatalha.particulas(pai, c_alvo, {"tex": "chama", "qtd": 14, "vida": 0.6, "vel": [120, 300], "add": true, "cores": [Color("#fff3a0"), Color("#ff7a2e")]}))
+			return 0.65
+		"mil_formas":  # poça de mercúrio corre pelo chão e sobe em gotas
+			var poca := func(c: Control, t: float):
+				var u := minf(1.0, t * 1.9)
+				var p := Vector2(lerpf(c_atac.x, base_alvo.x, u), base_alvo.y + 60.0 * (1.0 - u))
+				c.draw_set_transform(p, 0.0, Vector2(1.0, 0.28))
+				for k in 3:
+					c.draw_circle(Vector2(sin(t * 14.0 + k * 2.0) * 16.0, 0), 120.0 - k * 34.0, Color(["#5d6470", "#a9b0bd", "#eef2fa"][k], 0.75 * (1.0 - t * t)))
+				c.draw_set_transform(Vector2.ZERO)
+			EfeitosBatalha.desenho(pai, poca, 0.9)
+			pai.get_tree().create_timer(0.42).timeout.connect(func():
+				EfeitosBatalha.particulas(pai, base_alvo, {"tex": "gota", "qtd": 26, "vida": 0.8, "dir": Vector2.UP, "abertura": 30.0,
+					"vel": [220, 460], "grav": Vector2(0, 700), "cores": [Color("#f4f7ff"), Color("#9aa2b2"), Color("#7a5fa8")]}))
+			return 0.7
+		"cova_aberta":  # rachadura verde no chão e ossos que sobem
+			EfeitosBatalha.anel(pai, base_alvo, Color("#7dffb8"), 190.0, 0.7, 0.32, 9.0)
+			for k in 6:
+				EfeitosBatalha.luz(pai, "risco", base_alvo + Vector2(-90 + k * 36, -46), Color("#f0e4c4"), 50, 210, 0.7, false).rotation = PI / 2 + (k - 2.5) * -0.17
+			EfeitosBatalha.particulas(pai, base_alvo, {"tex": "chama", "qtd": 18, "vida": 0.8, "dir": Vector2.UP, "abertura": 20.0,
+				"vel": [90, 230], "caixa": Vector2(110, 10), "add": true, "cores": [Color("#d8ffe8"), Color("#4fe39a")]})
+			return 0.6
+		"abraco_do_fundo":  # piche sobe em volta do alvo e fecha
+			var piche := func(c: Control, t: float):  # tentáculos curvos, grossos na base, que se fecham sobre o alvo
+				var sobe := sin(minf(1.0, t * 1.5) * PI * 0.5) * (1.0 - maxf(0.0, t - 0.75) / 0.25)
+				c.draw_set_transform(base_alvo + Vector2(0, 6), 0.0, Vector2(1.0, 0.26))
+				c.draw_circle(Vector2.ZERO, 150.0 * minf(1.0, sobe * 1.6), Color("#1b1329"))
+				c.draw_set_transform(Vector2.ZERO)
+				for k in 6:
+					var lado := (k - 2.5) / 2.5
+					for i in 15:
+						var u := i / 14.0 * sobe
+						var onda := sin(u * 5.0 + t * 9.0 + k) * 9.0 * u
+						var p := base_alvo + Vector2(lado * 118.0 * (1.0 + 0.35 * sin(u * PI) - 0.75 * u * u) + onda, 4.0 - u * (175.0 - absf(lado) * 30.0))
+						var r := lerpf(19.0, 5.0, i / 14.0)
+						c.draw_circle(p, r, Color("#1f162d"))
+						c.draw_circle(p + Vector2(-r * 0.35, -r * 0.35), r * 0.28, Color(0.55, 0.42, 0.82, 0.8))
+			EfeitosBatalha.desenho(pai, piche, 0.9)
+			return 0.65
+		"vigilia_das_velas":  # sete chamas roxas acendem em roda e caem no alvo
+			for k in 7:
+				pai.get_tree().create_timer(k * 0.05).timeout.connect(func():
+					var de := c_alvo + Vector2.from_angle(-PI + k * PI / 6.0) * Vector2(210, 170)
+					EfeitosBatalha.particulas(pai, de, {"tex": "chama", "qtd": 9, "vida": 0.9, "dir": (c_alvo - de).normalized(), "abertura": 8.0,
+						"vel": [120, 260], "add": true, "cores": [Color("#f3e6ff"), Color("#a45cff"), Color("#5b2ab0")]}))
+			pai.get_tree().create_timer(0.5).timeout.connect(func(): EfeitosBatalha.clarao(pai, c_alvo, Color("#c79bff"), 130.0, 0.3))
+			return 0.75
 		"olhos_da_nevoa":  # névoa e olhos que se abrem como lanternas
 			EfeitosBatalha.particulas(pai, Vector2(640, 420), {"m": "fumaca", "qtd": 30, "vida": 1.4, "caixa": Vector2(620, 120),
 				"vel": [10, 40], "escala": [1.0, 2.0], "cores": [Color(0.8, 0.75, 0.9, 0.0), Color(0.8, 0.75, 0.9, 0.45), Color(0.8, 0.75, 0.9, 0)]})
