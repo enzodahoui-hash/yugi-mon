@@ -33,7 +33,7 @@ CAP = [
  ("raids", "Raids, lutas e captura", "A luta da torre foi o que o jogador de teste mais gostou. Estes pontos aproximam o resto dela.", [
   ("R1", "Desviar na raid valer a pena", "Na de 4 estrelas, quem erra todos os desvios vence 35% e quem acerta todos vence 45%.", "Cada desvio perfeito tira 25% do escudo do chefe e dá 1 de mana. O golpe crítico certo vem com 2 perfeitos seguidos, não 3.", "Quem desvia bem passa para perto de 65%.", "sim"),
   ("R2", "Raid de 3 a 5 minutos", "Leva de 5 a 10 minutos na velocidade normal, quase toda assistindo.", "Começa em x2 e volta a x1 na hora do desvio. Limite de 20 rodadas (hoje 30) e chefe com 15% menos vida nas de 3 a 5 estrelas.", "Metade do tempo, com o mesmo prêmio.", "sim"),
-  ("R3", "Raid e torre pagando Aço de verdade", "Uma raid de 4 estrelas dá 240 de Aço e uma torre não dá nada. Dormir 12 horas na mina dá de 102 mil a 163 mil.", "Raid paga 800 por estrela. Torre paga 500 por vitória e 2.000 ao ser tomada, até 5 por dia.", "Jogar passa a render, sem tirar nada da Vigília. São até 12.500 por dia nas torres e 3.200 numa raid de 4 estrelas.", "sim"),
+  ("R3", "Raid pagando Aço de verdade", "Uma raid de 4 estrelas dá 240 de Aço. As torres já pagam bem em Lumes desde a última mudança.", "Raid paga 800 de Aço por estrela.", "Uma raid de 4 estrelas passa a dar 3.200. Jogar passa a render, sem tirar nada da Vigília.", "sim"),
   ("R4", "Prêmio da captura numa faixa só", "Uma captura no nível 60 solta 14 linhas de texto no canto e 2 letreiros no meio.", "O painel do fim da luta mostra os prêmios em ícone e número. No mapa, no máximo 3 avisos por vez.", "Dá para ver o que você ganhou.", "sim"),
   ("R5", "Luta comum mais curta no fim do jogo", "No nível 45 são 7 turnos em média, e 14% das lutas passam de 10. A vitória é sempre certa.", "Acima do nível 30, selvagem comum ou incomum tem 25% menos vida e 10% mais ataque.", "Cerca de 5 turnos, com um pouco mais de risco.", "sim"),
   ("R6", "Confirmar a Carta de Aprisionamento", "O item de captura garantida é gasto no primeiro toque. A fruta desmarca a cada arremesso.", "A Carta pede um segundo toque. A fruta fica marcada, com o aviso de quantas restam.", "Ninguém perde a carta mais rara sem querer.", "sim"),
@@ -75,14 +75,13 @@ CAP = [
   ("I3", "Time da Semana", "Quem chega depois só apanha.", "Toda semana o jogo empresta o mesmo time para todos: 5 duelos, e conta o número de rodadas.", "O novato disputa de igual para igual com o veterano.", "sim"),
   ("I4", "Enigma de Duelo", "As regras boas ficam escondidas porque o Auto resolve.", "Uma luta montada por dia: \"vença em 2 rodadas\", sem sorte e com quantas tentativas quiser.", "Dois minutos por dia que ensinam a jogar.", "depois"),
   ("I5", "Duelo Relâmpago", "O melhor combate do jogo só existe contra guardiãs.", "Três contra três, um por vez, 90 segundos, contra um mago que também desvia.", "Ação que se entende só de olhar.", "sim"),
-  ("I6", "Sua torre, seu rival", "Perder a torre para \"uma Ordem\" não dói.", "Quem toma tem nome e recado. Retomar em 24 horas dá 50% mais Lumes.", "Motivo para voltar hoje.", "sim"),
+  ("I6", "Sua torre, seu rival", "O mago que toma a sua torre já tem nome, mas some depois disso.", "Ele deixa um recado e vira seu rival. Retomar dele em 24 horas dá 50% mais Lumes.", "Motivo para voltar hoje.", "sim"),
   ("I7", "Grande Caçada da Guilda", "A caçada é a missão com mais clima do jogo e acaba em 3 minutos.", "Um Procurado por semana, em 3 reinos, que foge uma vez. O cartaz dele vai para a parede da sua casa.", "História curta, com começo e fim.", "depois"),
  ]),
  ("cuidado", "Mexe no que você já decidiu", "O estrategista propôs. Aqui a escolha é mais sua do que minha.", [
   ("X1", "Vigília na mina rendendo menos depois de 4 horas", "Doze horas dão 102 mil de Aço no nível 15 e 163 mil no 60.", "Cheia nas 4 primeiras horas e 40% depois.", "A noite do nível 15 cai para cerca de 61 mil. Eu não faria: você disse que a Vigília é o diferencial e que não quer diminuir o ganho. Prefiro o R3, que faz jogar render mais.", "nao"),
   ("X2", "Vigília igual para todos no passe", "O plano deixa a Vigília inteira só para quem paga.", "Todos têm a mesma Vigília. O passe dá visual, relatório mais bonito e times salvos.", "O passe deixa de vender força, que é a maior reclamação nesse tipo de jogo. Pode render menos por pessoa.", "sim"),
   ("X3", "Vigília na grama só a partir do nível 10", "Um novato com selos sobe do nível 4 ao 13 em 1 hora e pula as lições. Com os 24 selos do começo, chega ao 7.", "Abre no nível 10 e soltar repetidas com pouco potencial fica automático, se você ligar.", "O começo não é pulado e o estábulo não enche com mil criaturas numa noite.", "sim"),
-  ("X4", "Vassoura Cometa mais barata", "Custa 9.000 Lumes: 150 dias no teto diário.", "Baixar para 4.800 Lumes, 80 dias.", "Eu não faria: você pediu que ela fosse muito cara e difícil.", "nao"),
  ]),
  ("online", "Online, só quando você disser", "Nada disto entra no jogo antes do seu \"vamos com o online\".", [
   ("O1", "Preparar as regras do duelo", "O código pensa em \"jogador\" e \"inimigo\".", "Virar lado A e lado B, guardar as jogadas de cada luta e provar que 500 lutas repetidas dão o mesmo fim no PC e no navegador.", "Não muda nada na tela, não usa servidor e deixa o PvP pronto para ligar.", "sim"),
@@ -92,6 +91,13 @@ CAP = [
   ("O5", "Baús e fusão nunca por dinheiro", "O plano ainda não diz isso com todas as letras.", "Escrever a regra: baú, ovo e fusão só com o que se ganha jogando.", "A lei brasileira que protege crianças e adolescentes restringe caixa de sorteio paga. Antes de vender algo, vale consultar um advogado.", "sim"),
  ]),
 ]
+
+# Respostas do dono em 24/12: 35 aprovadas (O2 e O4 só no plano do online). O resto continua esperando.
+APROVADAS = {f"D{n}" for n in (1, 2, 3, 4, 5, 6, 7, 8, 10, 11)} | {f"C{n}" for n in range(1, 7)} | {f"T{n}" for n in range(1, 10)} \
+    | {f"V{n}" for n in range(1, 7)} | {"X1", "O1", "O2", "O4"}
+FEITAS = [(c[1], [(q[0], q[1] + (" (só no plano do online)" if q[0] in ("O2", "O4") else "")) for q in c[3] if q[0] in APROVADAS]) for c in CAP]
+CAP = [c[:3] + ([q for q in c[3] if q[0] not in APROVADAS],) for c in CAP]
+CAP = [c for c in CAP if c[3]]
 
 ARTE = [
     ("Treinadora Vela", "ilustração. Hoje ela é um boneco do mapa ampliado, e é a primeira rival de liga."),
@@ -155,13 +161,13 @@ button[aria-pressed=true]{{background:var(--a);border-color:var(--a);color:#120c
 textarea{{width:100%;min-height:120px;font:16px/1.4 inherit;background:var(--f);color:var(--ink);border:1px solid #6a59b0;border-radius:9px;padding:10px;display:none}}
 @media(max-width:760px){{.topo .in,article{{grid-template-columns:minmax(0,1fr)}}dl{{grid-template-columns:minmax(0,1fr);gap:0}}dt{{margin-top:6px;font-size:15px}}.resp button{{flex:1}}}}
 </style></head><body>
-<header class="band topo"><div class="in"><div><h1>O jogo tem conteúdo de sobra. Faltavam clareza e motivo para duelar.</h1>
-<p>Um agente jogou, outro corrigiu e um terceiro comparou com Pokémon GO, MIR4 e outros MMORPGs. As cinco mudanças que você aprovou já estão no jogo.</p>
-<p>Agora são <strong>{total} propostas</strong> para você decidir. Eu faria {faria} delas. Marque Sim, Não ou Depois e copie as respostas no fim da página.</p></div>
-<figure><img src="{foto('circuito_meio')}" alt="Tela do Circuito dos Magos com divisões, rivais e prêmios"><figcaption>O Circuito dos Magos, já no jogo.</figcaption></figure></div></header>
+<header class="band topo"><div class="in"><div><h1>As 35 mudanças que você aprovou estão prontas.</h1>
+<p>33 já estão no jogo ou no motor dele. As outras duas, Arena com defesa e raid em grupo, estão detalhadas no plano do online, como combinado.</p>
+<p>Faltam <strong>{total} propostas</strong> para você decidir. Marque Sim, Não ou Depois e copie as respostas no fim da página.</p></div>
+<figure><img src="{foto('desafio_mes_torre')}" alt="Tela do Desafio do Mês com os doze andares da torre"><figcaption>O Desafio do Mês, do nível 25 em diante.</figcaption></figure></div></header>
 <nav aria-label="Capítulos"><a href="#feito">Já feito</a>{"".join(f'<a href="#{c[0]}">{c[1]}</a>' for c in CAP)}<a href="#arte">Arte</a></nav>
-<section class="band" id="feito"><div class="in"><h2>Já está no jogo</h2><ul class="feito">{"".join(f"<li><b>{a}</b>{b}</li>" for a, b in FEITO)}</ul>
-<div class="fotos"><figure><img src="{foto('mochila_cheio_materiais', 760)}" alt="Mochila nova com a ficha da Erva de Cura"><figcaption>Mochila: a ficha de cada item.</figcaption></figure>
+<section class="band" id="feito"><div class="in"><h2>O que você aprovou</h2><ul class="feito">{"".join(f"<li><b>{a}</b>{chr(59).join(chr(32) + i + chr(32) + t for i, t in l)}</li>" for a, l in FEITAS if l)}</ul><br><h2>O que já tinha entrado antes</h2><ul class="feito">{"".join(f"<li><b>{a}</b>{b}</li>" for a, b in FEITO)}</ul>
+<div class="fotos"><figure><img src="{foto('maestria_diario_tatuzim', 760)}" alt="Diário de pesquisa do Tatuzim no Bestiário"><figcaption>Maestria: o diário de cada linha, no Bestiário.</figcaption></figure>
 <figure><img src="{foto('meta_semana_domingo', 760)}" alt="Meta da semana com três trilhas e prêmios"><figcaption>Meta da semana, na Rotina.</figcaption></figure>
 <figure><img src="{foto('duelo_licao', 760)}" alt="Fim de duelo com o quadro Por que perdi"><figcaption>Por que perdi, no fim do duelo.</figcaption></figure></div></div></section>
 {"".join(f'<section class="band{" par" if n % 2 == 0 else ""}" id="{c[0]}"><div class="in"><h2>{c[1]}</h2><p class="sub">{c[2]}</p><br>{"".join(item(p) for p in c[3])}</div></section>' for n, c in enumerate(CAP))}
