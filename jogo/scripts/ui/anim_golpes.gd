@@ -107,6 +107,15 @@ static func motivo(pai: Node, gid: String, c_atac: Vector2, c_alvo: Vector2, bas
 			EfeitosBatalha.particulas(pai, c_atac, {"m": "brilho", "qtd": 14, "vida": 0.9, "raio": 60.0, "vel": [30, 90],
 				"escala": [0.15, 0.3], "add": true, "cores": [Color("#fff6b0"), Color("#ffb347"), Color(1, 0.6, 0.2, 0)]})
 			return 0.55
+		"inverno_milenar":  # neve cai das araucárias e raízes geladas sobem no alvo
+			EfeitosBatalha.particulas(pai, c_atac + Vector2(0, -90), {"m": "brilho", "qtd": 34, "vida": 1.1, "dir": Vector2.DOWN, "abertura": 30.0,
+				"vel": [60, 160], "caixa": Vector2(110, 10), "escala": [0.1, 0.24], "cores": [Color.WHITE, Color("#d5efff"), Color(0.8, 0.93, 1, 0)]})
+			for k in 5:
+				EfeitosBatalha.luz(pai, "risco", base_alvo + Vector2(-64 + k * 32, -44), Color("#9fdcff") if k % 2 == 0 else Color("#7a5636"),
+					60, 220, 0.7, k % 2 == 0).rotation = PI / 2 + (k - 2) * -0.16
+			EfeitosBatalha.particulas(pai, base_alvo, {"tex": "cristal", "qtd": 14, "vida": 0.9, "dir": Vector2.UP, "abertura": 26.0,
+				"vel": [180, 380], "caixa": Vector2(130, 10), "cores": [Color("#f2fbff"), Color("#8fe3ff")]})
+			return 0.6
 		"olhos_da_nevoa":  # névoa e olhos que se abrem como lanternas
 			EfeitosBatalha.particulas(pai, Vector2(640, 420), {"m": "fumaca", "qtd": 30, "vida": 1.4, "caixa": Vector2(620, 120),
 				"vel": [10, 40], "escala": [1.0, 2.0], "cores": [Color(0.8, 0.75, 0.9, 0.0), Color(0.8, 0.75, 0.9, 0.45), Color(0.8, 0.75, 0.9, 0)]})

@@ -38,6 +38,7 @@ func _initialize() -> void:
 	_estados()
 	_mecanicas()
 	_lendarias()
+	_araucarion()
 	_voo()
 	if DisplayServer.get_name() != "headless":
 		await _prints()
@@ -58,7 +59,7 @@ func _dados() -> void:
 			lend += 1
 	_checar(Dados.golpes.size() >= 220, "catálogo com a expansão (%d golpes)" % Dados.golpes.size())
 	_checar(assin == 49, "49 assinaturas (%d)" % assin)
-	_checar(lend == 18, "13 golpes de lendária + 4 da Fase L5 + Página Final (%d)" % lend)
+	_checar(lend == 19, "13 golpes de lendária + 4 da Fase L5 + Araucarion + Página Final (%d)" % lend)
 	for id in ["encharcado", "enraizado", "sangramento", "paralisia", "sono", "confusao", "medo", "marcado", "maldicao",
 			"lama", "provocado", "reflexo", "furia", "foco", "barreira", "petrificado", "carga_eletrica", "invisivel"]:
 		var e: Dictionary = Dados.estados.get(id, {})
@@ -439,6 +440,19 @@ func _lendarias() -> void:
 	_checar(bpf.custo_carta({"custo": 6}) == 6, "no turno seguinte a carta volta a custar")
 
 
+func _araucarion() -> void:
+	var b := _batalha("araucarion", "glaciomar", 50)
+	var a := b.mistico_ativo()
+	_checar("inverno_milenar" in a.golpes, "o Araucarion já nasce com o Inverno Milenar")
+	a.hp = int(a.hp_max * 0.3)
+	var antes := a.hp
+	var vida := b.inimigo.hp
+	b._usar_golpe(a, b.inimigo, "inverno_milenar", true)
+	_checar(b.inimigo.buffs.has("enraizado") and b.inimigo.buffs.has("lento"), "Inverno Milenar prende e deixa lento")
+	_checar(absi(a.hp - antes - int(a.hp_max * 0.2)) <= 2, "e cura 20%% do HP (%d de %d)" % [a.hp - antes, a.hp_max])
+	_checar(b.inimigo.hp < vida, "e causa dano")
+
+
 # ---------------------------------------------------------------- prints
 
 func _prints() -> void:
@@ -474,6 +488,24 @@ func _prints() -> void:
 	for i in 400:
 		await process_frame
 	cena.queue_free()
+	await process_frame
+
+	# Araucarion: a arte no campo e o Inverno Milenar
+	var cena2: Control = load("res://scenes/batalha.tscn").instantiate()
+	root.add_child(cena2)
+	await process_frame
+	var ta: Array[Mistico] = [Mistico.criar("jaguaraz", 45, rng)]
+	var arau := Campanha.criar_selvagem("araucarion", 45, 3, rng)
+	cena2.tela_escolha.hide()
+	cena2._iniciar(ta, arau)
+	for i in 90:
+		await process_frame
+	await _print("araucarion_batalha")
+	AnimGolpes.motivo(cena2, "inverno_milenar", Vector2(880, 300), Vector2(330, 420), Vector2(330, 500), "neve")
+	for i in 18:
+		await process_frame
+	await _print("araucarion_golpe")
+	cena2.queue_free()
 	await process_frame
 
 	# estratégica: estados sobre as criaturas e a faixa de uma assinatura

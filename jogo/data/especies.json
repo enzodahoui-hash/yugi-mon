@@ -5559,6 +5559,29 @@
       "na_natureza": false,
       "festa": "inverno",
       "arte_pendente": true
+    },
+    "araucarion": {
+      "nome": "Araucarion",
+      "elementos": [
+        "neve",
+        "floresta"
+      ],
+      "raridade": "lendaria",
+      "hp": 220,
+      "atk": 104,
+      "def": 121,
+      "vel": 85,
+      "golpes": [
+        "sopro_gelido",
+        "inverno_milenar"
+      ],
+      "peso_kg": 390.0,
+      "altura_m": 3.1,
+      "sexo": "unico",
+      "descricao": "Lendário: dormiu uma era do gelo inteira. As araucárias das costas nasceram enquanto isso.",
+      "inspiracao": "preguiça-gigante",
+      "nivel_minimo_jogador": 30,
+      "anim": "pesado"
     }
   },
   "golpes": {

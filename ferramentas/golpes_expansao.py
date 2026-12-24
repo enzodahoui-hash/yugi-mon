@@ -196,6 +196,11 @@ LENDARIOS_L5 = {
                         "estados": [E("enraizado", 1.0, 3, 0.0), E("lento", 1.0, 3, 0.5), E("veneno", 1.0, 4, 0.08)],
                         "texto": "Atinge todos os inimigos: presos na teia por 3 turnos (não trocam nem fogem, velocidade −50%) e envenenados por 4 turnos (8% do HP máximo por rodada).",
                         "animacao": "Os seis olhos acendem; a Teiarca ergue as patas e tece no ar uma teia dourada gigante que cai sobre todo o lado inimigo; os fios ficam roxos e pingam veneno."},
+    # lendárias novas com arte do Flow (ferramentas/cadastrar_lendarias_flow.py)
+    "inverno_milenar": {"nome": "Inverno Milenar", "elemento": "neve", "poder": 95, "tipo": "chao", "dono": "araucarion",
+                        "anim": "chao", "cura": 0.2, "estados": [E("enraizado", 1.0, 2, 0.0), E("lento", 1.0, 2, 0.5)],
+                        "texto": "Raízes geladas prendem o alvo por 2 turnos (não troca nem foge, velocidade −50%) e o Araucarion recupera 20% do HP.",
+                        "animacao": "A neve cai das araucárias das costas; raízes cobertas de gelo sobem do chão e se fecham no alvo."},
 }
 
 PAGINA_FINAL = {"nome": "Página Final", "elemento": "neutro", "poder": 140, "faixa": "lendario", "tipo": "raio",

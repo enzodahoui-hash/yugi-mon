@@ -228,7 +228,7 @@ func _montar_batalha() -> void:
 	camada_amb = _camada(palco)
 
 	arte_ini = ArteCriatura.new()
-	arte_ini.position = Vector2(770, 120)
+	arte_ini.position = Vector2(770, 148)  # as altas não podem entrar atrás do painel de vida
 	arte_ini.size = Vector2(250, 250)
 	palco.add_child(arte_ini)
 	arte_jog = ArteCriatura.new()
@@ -473,7 +473,7 @@ func _desenhar_cenario(c: Control) -> void:
 			c.draw_texture_rect(pintura, Rect2(0, 0, 1280, 720), false)
 		var base: Color = tm.plat
 		base.a = 0.55
-		_plataforma(c, Vector2(895, 352), Vector2(170, 36), base)
+		_plataforma(c, Vector2(895, 380), Vector2(170, 36), base)
 		_plataforma(c, Vector2(315, 515), Vector2(240, 46), base)
 		return
 	var t := Time.get_ticks_msec() / 1000.0
@@ -543,7 +543,7 @@ func _desenhar_cenario(c: Control) -> void:
 		c.draw_line(Vector2(x, y), Vector2(x + 3, y - 9), tm.tufo, 2)
 		c.draw_line(Vector2(x + 5, y), Vector2(x + 7, y - 7), tm.tufo, 2)
 	# plataformas
-	_plataforma(c, Vector2(895, 352), Vector2(170, 36), tm.plat)
+	_plataforma(c, Vector2(895, 380), Vector2(170, 36), tm.plat)
 	_plataforma(c, Vector2(315, 515), Vector2(240, 46), tm.plat)
 
 

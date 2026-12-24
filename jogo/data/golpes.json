@@ -4162,6 +4162,35 @@
    "texto": "Atinge todos os inimigos: presos na teia por 3 turnos (não trocam nem fogem, velocidade −50%) e envenenados por 4 turnos (8% do HP máximo por rodada).",
    "animacao": "Os seis olhos acendem; a Teiarca ergue as patas e tece no ar uma teia dourada gigante que cai sobre todo o lado inimigo; os fios ficam roxos e pingam veneno."
   },
+  "inverno_milenar": {
+   "faixa": "lendario",
+   "exclusivo": true,
+   "recarga": 3,
+   "lendario": true,
+   "nome": "Inverno Milenar",
+   "elemento": "neve",
+   "poder": 95,
+   "tipo": "chao",
+   "dono": "araucarion",
+   "anim": "chao",
+   "cura": 0.2,
+   "estados": [
+    {
+     "id": "enraizado",
+     "chance": 1.0,
+     "turnos": 2,
+     "valor": 0.0
+    },
+    {
+     "id": "lento",
+     "chance": 1.0,
+     "turnos": 2,
+     "valor": 0.5
+    }
+   ],
+   "texto": "Raízes geladas prendem o alvo por 2 turnos (não troca nem foge, velocidade −50%) e o Araucarion recupera 20% do HP.",
+   "animacao": "A neve cai das araucárias das costas; raízes cobertas de gelo sobem do chão e se fecham no alvo."
+  },
   "dupla_fornalha_rolante": {
    "nome": "Fornalha Rolante",
    "elemento": "fogo",
@@ -30954,6 +30983,124 @@
     34,
     "mergulho_celeste"
    ]
+  ],
+  "araucarion": [
+   [
+    1,
+    "floco_veloz"
+   ],
+   [
+    1,
+    "inverno_milenar"
+   ],
+   [
+    1,
+    "sopro_gelido"
+   ],
+   [
+    3,
+    "bola_neve"
+   ],
+   [
+    6,
+    "granizo_duplo"
+   ],
+   [
+    7,
+    "semente_bala"
+   ],
+   [
+    7,
+    "troca_rapida"
+   ],
+   [
+    9,
+    "feixe_esporos"
+   ],
+   [
+    9,
+    "geada_rasteira"
+   ],
+   [
+    9,
+    "olhar_firme"
+   ],
+   [
+    10,
+    "golpe_duplo"
+   ],
+   [
+    12,
+    "cristal_sedento"
+   ],
+   [
+    14,
+    "pingentes"
+   ],
+   [
+    15,
+    "presas_gelo"
+   ],
+   [
+    16,
+    "contragolpe"
+   ],
+   [
+    17,
+    "espelho_gelo"
+   ],
+   [
+    18,
+    "nevasca_afiada"
+   ],
+   [
+    19,
+    "grito_de_guerra"
+   ],
+   [
+    20,
+    "nevasca_cega"
+   ],
+   [
+    21,
+    "gelo_revidante"
+   ],
+   [
+    22,
+    "proteger"
+   ],
+   [
+    22,
+    "raiz_sugadora"
+   ],
+   [
+    24,
+    "iceberg_desabado"
+   ],
+   [
+    26,
+    "colisao_total"
+   ],
+   [
+    28,
+    "zero_absoluto"
+   ],
+   [
+    30,
+    "chuva_petalas"
+   ],
+   [
+    32,
+    "lanca_boreal"
+   ],
+   [
+    33,
+    "avalanche_branca"
+   ],
+   [
+    34,
+    "tronco_desabado"
+   ]
   ]
  },
  "aceita": {
@@ -32345,6 +32492,12 @@
   "renacristal": [
    "neve",
    "vento",
+   "neutro",
+   "agua"
+  ],
+  "araucarion": [
+   "neve",
+   "floresta",
    "neutro",
    "agua"
   ]
