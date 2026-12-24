@@ -1606,6 +1606,18 @@ func lugares_do_painel() -> Array[Dictionary]:
 	return r
 
 
+## Botão "Comprar no Mercado" da Mochila: o mago anda até o mercado desta cidade.
+func ir_ao_mercado() -> void:
+	if not mapa.exterior:
+		_toast("Saia para a rua: todo mercado tem uma Banca de Frutas.", Tema.OURO)
+		return
+	for l in lugares_do_painel():
+		if String(l.tipo) == "mercado":
+			ir_ao_lugar(l)
+			return
+	_toast("Aqui não tem mercado. Procure em qualquer capital.", Tema.TEXTO_SUAVE)
+
+
 func ir_ao_lugar(l: Dictionary, tela: Control = null) -> bool:
 	if tela:
 		_fechar_modal(tela)
@@ -3169,7 +3181,7 @@ func _encontro(forcar_especie := "", procurado := {}, fundo := "") -> void:
 		var lend := Campanha.sortear_lendaria(jogador.nivel, rng) if not ermo_ui.aqui() else ""
 		if lend != "":
 			id = lend
-	var nivel := Campanha.nivel_encontro(maxi(3, _nivel_medio_time()), int(jogador.atributos.percepcao), rng)
+	var nivel := Campanha.nivel_selvagem(id, maxi(3, _nivel_medio_time()), int(jogador.atributos.percepcao), rng, Ermo.PISO_NIVEL if ermo_ui.aqui() else 1)
 	var ini := Campanha.criar_selvagem(id, nivel, time_vivo.size(), rng)
 	# a primeira batalha do jogo é guiada: selvagem de nível baixo, sem o bônus "3 contra 1"
 	var guiada: bool = forcar_especie == "" and not jogador.mundo.get("batalha_guiada_feita", false) and int(jogador.diario.get("batalhas", 0)) == 0
@@ -3178,7 +3190,7 @@ func _encontro(forcar_especie := "", procurado := {}, fundo := "") -> void:
 	if guiada:
 		ini.sortear_sexo(rng)  # sem sortear o IV de novo: o PM já foi conferido
 	elif procurado.is_empty():
-		ini.sortear_individuo(rng, int(jogador.atributos.percepcao))
+		ini.sortear_individuo(rng, int(jogador.atributos.percepcao), true, Campanha.eh_filhote(nivel, maxi(3, _nivel_medio_time())))
 	else:
 		ini = Guilda.criar_procurado(procurado, maxi(3, _nivel_medio_time()), time_vivo.size(), rng)
 	# K4: com a Vela do Laço acesa, comuns vão direto para o arremesso (sem batalha)
@@ -4737,6 +4749,9 @@ func abrir_mochila(item := "") -> void:
 ## O balcão da loja aberta (mapa.loja) e, nas praças, o que os Ofícios pedem. `extra`: grupos a mais ([título, [ofertas]]).
 func abrir_loja(titulo := "Mercado da Praça", extra: Array = []) -> void:
 	var grupos := [["", Mercado.ofertas(jogador, mapa.loja)]] + extra
+	if mapa.loja.has("selo_cobre"):  # todo mercado tem a banca, no alto da lista
+		grupos[0][0] = "Selos e poções"
+		grupos.push_front(["Banca de Frutas", Mercado.banca(Sobras.total(jogador) >= int(Sobras.PRECOS.pitanga_dourada)), "banca"])
 	grupos.append(["Para os Ofícios da casa", Mercado.feira(jogador, mapa.id)])
 	abrir_balcao(titulo, grupos)
 
@@ -6234,9 +6249,9 @@ func _vigilia_encontro(mostrar: bool) -> bool:
 		int(jogador.atributos.percepcao), rng, Campanha.area_de_lutadores(mapa.id, zona), Campanha.elemento_do_mapa(mapa.id), iscado)
 	if id == "" or not Dados.especies.has(id):
 		return true
-	var nivel := Campanha.nivel_encontro(maxi(3, _nivel_medio_time()), int(jogador.atributos.percepcao), rng)
+	var nivel := Campanha.nivel_selvagem(id, maxi(3, _nivel_medio_time()), int(jogador.atributos.percepcao), rng, Ermo.PISO_NIVEL if ermo_ui.aqui() else 1)
 	var ini := Campanha.criar_selvagem(id, nivel, 3, rng)
-	ini.sortear_individuo(rng, int(jogador.atributos.percepcao))
+	ini.sortear_individuo(rng, int(jogador.atributos.percepcao), true, Campanha.eh_filhote(nivel, maxi(3, _nivel_medio_time())))
 	ini.recalcular(false)
 	var base := Progressao.especie_base(ini.especie_id)
 	jogador.diario.especies_vistas[base] = int(jogador.diario.especies_vistas.get(base, 0)) + 1
@@ -6315,8 +6330,8 @@ func _mostrar_resumo_vigilia(v: Vigilia) -> void:
 		rol.add_child(g)
 		for e in v.capturas.slice(0, 70):
 			var c := PanelContainer.new()
-			c.custom_minimum_size = Vector2(130, 118)
-			c.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL_2, 10, Tema.OURO if e.cintilante else Tema.BORDA, 2, 4))
+			c.custom_minimum_size = Vector2(130, 128)
+			c.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL_2, 10, Tema.OURO if e.cintilante or int(e.get("iv", 0)) >= 90 else Tema.BORDA, 2, 4))
 			var cv := VBoxContainer.new()
 			c.add_child(cv)
 			var art := ArteCriatura.new()
@@ -6324,7 +6339,10 @@ func _mostrar_resumo_vigilia(v: Vigilia) -> void:
 			art.custom_minimum_size = Vector2(120, 76)
 			art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			cv.add_child(art)
-			cv.add_child(Tema.label("%s%s  Nv %d" % ["★ " if e.cintilante else "", Dados.especies[e.especie].nome, e.nivel], 12))
+			cv.add_theme_constant_override("separation", 0)
+			cv.add_child(Tema.label("%s%s" % ["★ " if e.cintilante else "", Dados.especies[e.especie].nome], 13))
+			var iv := int(e.get("iv", 0))
+			cv.add_child(Tema.label("Nv %d  ·  IV %d%%" % [e.nivel, iv], 13, Tema.OURO if iv >= 90 else Tema.BOM if iv >= 80 else Tema.TEXTO_SUAVE, iv >= 90))
 			g.add_child(c)
 		if v.capturas.size() > 70:
 			vb.add_child(Tema.label("… e mais %d no estábulo." % (v.capturas.size() - 70), 14, Tema.TEXTO_SUAVE))

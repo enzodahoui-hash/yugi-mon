@@ -13,7 +13,9 @@ var titulo := "Mercado da Praça"
 var sub := ""
 var grupos: Array = []
 var linhas := {}  # id -> {"oferta", "tem", "preco", "b1", "b10", "bmax"} (testes usam)
+var moedas := {}  # "pagar_aco" e "pagar_sobra": os botões da Banca de Frutas
 var msg: Label
+var _banca: Array = []
 var _saldos := {}
 
 
@@ -53,7 +55,9 @@ func _ready() -> void:
 	for g in grupos:
 		if (g[1] as Array).is_empty():
 			continue
-		if String(g[0]) != "":
+		if g.size() > 2 and String(g[2]) == "banca":
+			lista.add_child(_topo_banca(String(g[0]), g[1]))
+		elif String(g[0]) != "":
 			lista.add_child(Tema.label(String(g[0]), 18, Tema.OURO, true))
 		for o in g[1]:
 			lista.add_child(_linha(o))
@@ -67,6 +71,36 @@ func _ready() -> void:
 func _por(pai: Control, no: Control, onde: Vector2) -> void:
 	no.position = onde
 	pai.add_child(no)
+
+
+## A Banca de Frutas aceita duas moedas: Aço ou os fragmentos que sobram. Trocar a moeda muda o preço das mesmas linhas.
+func _topo_banca(nome: String, ofertas: Array) -> Control:
+	var q := Control.new()
+	q.custom_minimum_size = Vector2(1004, 64)
+	q.mouse_filter = Control.MOUSE_FILTER_PASS
+	_por(q, Tema.label(nome, 18, Tema.OURO, true), Vector2(0, 4))
+	_por(q, Tema.label("Sobras: fragmentos que nenhuma evolução sua vai pedir. Os das lendárias ficam guardados.", 14, Tema.TEXTO_SUAVE), Vector2(0, 40))
+	_por(q, Tema.label("Pagar com", 15, Tema.TEXTO_SUAVE), Vector2(560, 6))
+	for par in [["pagar_aco", false, 650.0, 150.0], ["pagar_sobra", true, 808.0, 192.0]]:
+		var b := Tema.botao("", func(): _pagar_com(ofertas, par[1]))
+		b.icon = load("res://arte/itens/%s.png" % ("fragmento_sobra" if par[1] else "aco_negro"))
+		b.add_theme_constant_override("icon_max_width", 22)
+		b.add_theme_font_size_override("font_size", 15)
+		b.focus_mode = Control.FOCUS_NONE
+		b.toggle_mode = true
+		b.custom_minimum_size = Vector2(par[3], 34)
+		_por(q, b, Vector2(par[2], 0))
+		b.set_deferred("size", Vector2(par[3], 34))
+		moedas[par[0]] = b
+	_banca = ofertas
+	return q
+
+
+func _pagar_com(ofertas: Array, sobra: bool) -> void:
+	for o in ofertas:
+		o.merge(Mercado.oferta_fruta(String(o.id), sobra), true)
+	msg.text = ""
+	atualizar()
 
 
 func _linha(o: Dictionary) -> Control:
@@ -91,14 +125,14 @@ func _linha(o: Dictionary) -> Control:
 	tem.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	tem.size = Vector2(120, 20)
 	_por(q, tem, Vector2(566, 42))
-	var moeda := Tema.icone_item("essencia_arcana" if o.gemas else "aco_negro", 24)
+	var moeda := Tema.icone_item(Mercado.icone_moeda(o), 24)
 	moeda.size = Vector2(24, 24)
 	_por(q, moeda, Vector2(572, 13))
 	var preco := Tema.label("", 18, COR_ACO, true)
 	preco.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	preco.size = Vector2(88, 26)
 	_por(q, preco, Vector2(598, 12))
-	var l := {"oferta": o, "tem": tem, "preco": preco}
+	var l := {"oferta": o, "tem": tem, "preco": preco, "moeda": moeda}
 	var x := 706.0
 	for par in [["b1", 1, 84.0], ["b10", 10, 84.0], ["bmax", -1, 110.0]]:
 		if int(o.limite) == 1 and par[0] != "b1":
@@ -118,13 +152,23 @@ func _linha(o: Dictionary) -> Control:
 func atualizar() -> void:
 	for m in _saldos:
 		_saldos[m].text = Rotina.milhar(TelaMochila.quantidade(jogador, m))
+	if not _banca.is_empty():
+		var na_sobra: bool = _banca[0].get("sobra", false)
+		moedas.pagar_aco.text = "Aço Negro"
+		moedas.pagar_sobra.text = "Sobras · %s" % Rotina.milhar(Sobras.total(jogador))
+		moedas.pagar_aco.button_pressed = not na_sobra
+		moedas.pagar_sobra.button_pressed = na_sobra
+		for k in moedas:
+			moedas[k].modulate = Color.WHITE if moedas[k].button_pressed else Color(0.72, 0.7, 0.82)
 	for id in linhas:
 		var l: Dictionary = linhas[id]
+		if l.oferta.has("sobra"):
+			l.moeda.texture = load("res://arte/itens/%s.png" % Mercado.icone_moeda(l.oferta))
 		var o: Dictionary = l.oferta
 		var mx := Mercado.maximo(jogador, o)
 		var um := Mercado.saldo(jogador, o) >= int(o.preco)
 		l.preco.text = Rotina.milhar(int(o.preco))
-		l.preco.add_theme_color_override("font_color", (COR_GEMA if o.gemas else COR_ACO) if um else VERMELHO)
+		l.preco.add_theme_color_override("font_color", (Color("#a8f08a") if o.get("sobra", false) else COR_GEMA if o.gemas else COR_ACO) if um else VERMELHO)
 		if String(o.tipo) == "reliquia":
 			l.tem.text = "1 por dia"
 			l.b1.text = "Comprado hoje" if Mercado.ja_comprou_reliquia(jogador) else "Comprar"
@@ -144,7 +188,7 @@ func comprar(o: Dictionary, n: int) -> void:
 	if n < 0:
 		n = Mercado.maximo(jogador, o)
 		if n > 10:
-			var custo := "%s Gemas Arcanas" if o.gemas else "%s de Aço Negro"
+			var custo := "%s fragmentos que sobram" if o.get("sobra", false) else "%s Gemas Arcanas" if o.gemas else "%s de Aço Negro"
 			JanelaSim.pedir(self, "Comprar %d?" % n, "%d× %s por %s." % [n, o.nome, custo % Rotina.milhar(int(o.preco) * n)], "Comprar %d" % n, func(): _fechar_compra(o, n))
 			return
 	_fechar_compra(o, n)

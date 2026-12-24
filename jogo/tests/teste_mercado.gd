@@ -41,6 +41,15 @@ func _regras() -> void:
 	for l in Interiores.dados().lojas.values():
 		for o in Mercado.ofertas(j, l.itens):
 			_ok(String(o.serve).length() > 8 and ResourceLoader.exists("res://arte/itens/%s.png" % ("pergaminho" if String(o.id).begins_with("pergaminho_") else o.id)), "%s explicado e com desenho" % o.id)
+	# Banca de Frutas: por Aço, uma ou várias, e a revenda nunca dá lucro
+	for o in Mercado.banca():
+		_ok(not o.gemas and String(o.serve).length() > 8 and Colecao.preco_venda(String(o.id)) * 2 <= int(o.preco), "%s na banca" % o.id)
+	j.inventario.aco_negro = 1300
+	var tinha := j.inventario.quantidade("pitanga_dourada")
+	_ok(Mercado.comprar_fruta(j, "pitanga_dourada") == "" and j.inventario.quantidade("pitanga_dourada") == tinha + 1 and j.inventario.aco_negro == 100, "compra 1 fruta na hora")
+	_ok(Mercado.comprar_fruta(j, "jabuticaba_runica") != "" and j.inventario.aco_negro == 100, "sem Aço não compra")
+	_sobras(j)
+	j.inventario.aco_negro = 999999
 	# relíquia do dia: uma por dia, sempre comum
 	var r := Mercado.reliquia_do_dia()
 	var n := j.reliquias.size()
@@ -49,6 +58,43 @@ func _regras() -> void:
 	_ok(Mercado.comprar(j, r) != "" and j.inventario.aco_negro == aco, "a segunda no mesmo dia não vende")
 	_ok(not Mercado.ja_comprou_reliquia(j, Rotina.agora() + 86400), "amanhã abre de novo")
 	_ok(Rotina.conta(1, "Gema Arcana") == "1 Gema Arcana" and Rotina.conta(3, "Gema Arcana") == "3 Gemas Arcanas", "plural das Gemas")
+
+
+## Fragmentos que sobram pagam a fruta; o que ainda vai evoluir alguém e os das lendárias ficam.
+func _sobras(j: Jogador) -> void:
+	for k in j.inventario.itens.keys():
+		if String(k).begins_with("frag_"):
+			j.inventario.remover(k, j.inventario.quantidade(k))
+	var inv := j.inventario
+	var evolui := ""
+	var lend := ""
+	for id in Dados.especies:
+		var e: Dictionary = Dados.especies[id]
+		if Progressao.especie_base(id) != id or e.get("so_saga", false):
+			continue
+		if evolui == "" and Sobras.custo_ate_o_fim(id) == 100 and String(e.raridade) == "comum":
+			evolui = id
+		if lend == "" and String(e.raridade) == "lendaria":
+			lend = id
+	inv.adicionar("frag_" + evolui, 100)
+	inv.adicionar("frag_" + lend, 500)
+	_ok(Sobras.total(j) == 0, "o que a evolução pede e os das lendárias não são sobra")
+	inv.adicionar("frag_" + evolui, 10)
+	_ok(Sobras.total(j) == 10, "passou do que a linha pede: sobra")
+	var o := Mercado.oferta_fruta("jabuticaba_runica", true)
+	_ok(Mercado.maximo(j, o) == 1 and Mercado.comprar(j, o) == "" and Sobras.total(j) == 4 and inv.quantidade("frag_" + evolui) == 104, "a fruta sai das sobras")
+	_ok("fragmentos" in Mercado.comprar(j, o) and Sobras.total(j) == 4, "sem sobra não compra")
+	var fim := Mistico.criar(String(Dados.linha_de(evolui)[-1]), 40, rng)
+	j.adicionar_mistico(fim)
+	_ok(Sobras.total(j) >= 104, "com a forma final no estábulo, tudo sobra")
+	var nova := Mistico.criar(evolui, 5, rng, {"hp": 1, "atk": 1, "def": 1})
+	j.adicionar_mistico(nova)
+	nova.favorito = true
+	_ok(Sobras.total(j) < 20, "uma favorita que ainda evolui guarda os dela")
+	nova.favorito = false
+	inv.aco_negro = 5000
+	_ok(Mercado.comprar_fruta(j, "caja_gemeo") == "" and inv.aco_negro == 5000, "o botão rápido gasta as sobras antes do Aço")
+	_ok(inv.quantidade("frag_" + lend) == 500, "lendária intacta")
 
 
 func _estante() -> void:
@@ -118,6 +164,13 @@ func _telas() -> void:
 	m.abrir_loja()
 	await create_timer(0.3).timeout
 	var t: TelaMercado = m.camada_modal.get_child(-1)
+	await _print("mercado_frutas")
+	t.moedas.pagar_sobra.pressed.emit()
+	_ok(t.linhas["pitanga_dourada"].preco.text == str(Sobras.PRECOS.pitanga_dourada), "muda o preço para sobras")
+	await _print("mercado_frutas_sobras")
+	t.moedas.pagar_aco.pressed.emit()
+	(t.linhas["selo_prata"].preco.get_parent().get_parent().get_parent() as ScrollContainer).scroll_vertical = 380
+	await process_frame
 	var l: Dictionary = t.linhas["selo_prata"]
 	var antes := j.inventario.quantidade("selo_prata")
 	l.b10.pressed.emit()

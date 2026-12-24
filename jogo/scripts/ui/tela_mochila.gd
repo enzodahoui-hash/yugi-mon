@@ -9,7 +9,7 @@ const FILTROS := [["tenho", "Tenho"], ["novos", "Novos"], ["agora", "Dá para us
 const COR_RARIDADE := {"comum": "#b9b4d6", "incomum": "#6fdc8c", "rara": "#5aa8ff", "epica": "#c58cff", "épica": "#c58cff", "lendaria": "#ffc53a"}
 const NOME_RARIDADE := {"comum": "Comum", "incomum": "Incomum", "rara": "Raro", "epica": "Épico", "épica": "Épico", "lendaria": "Lendário"}
 ## destino do botão -> método do mundo que abre a tela; vazio = a Mochila mesma resolve, em _agir()
-const DESTINOS := {"cidade": "abrir_cidade", "estabulo": "abrir_estabulo", "evolucao": "abrir_evolucao", "rotina": "abrir_rotina",
+const DESTINOS := {"cidade": "abrir_cidade", "mercado": "ir_ao_mercado", "estabulo": "abrir_estabulo", "evolucao": "abrir_evolucao", "rotina": "abrir_rotina",
 	"espiritos": "abrir_espiritos", "ovos": "abrir_ovos", "oficina": "abrir_oficina", "oficios": "abrir_oficios", "arvore": "abrir_arvore",
 	"diario": "abrir_diario", "rastreio": "abrir_rastreio", "montarias": "montarias_ui.abrir_loja", "ginasios": "ginasios_ui.abrir_painel",
 	"guilda": "guilda_ui.abrir", "festa": "festa_ui.abrir", "deck": "abrir_deck",

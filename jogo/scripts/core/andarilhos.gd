@@ -55,8 +55,8 @@ static func criaturas(bot: Dictionary, n := 2) -> Array:
 	return res
 
 
-static func _livre(j: Jogador, id: String, minutos: int, t: int) -> bool:
-	return t - int(estado(j).torre.get(id, 0)) >= minutos * 60
+static func _livre(j: Jogador, id: String, segundos: int, t: int) -> bool:
+	return t - int(estado(j).torre.get(id, 0)) >= segundos
 
 
 ## Dá para atacar esta torre agora? A sua só depois dos primeiros minutos de paz.
@@ -69,29 +69,29 @@ static func pode_atacar(j: Jogador, id: String, bot: Dictionary, t := -1) -> boo
 		return false
 	var meu := Ginasios.minha_guarda(tr)
 	if meu.is_empty():
-		return _livre(j, id, int(cfg().folga_torre_m), t)
-	return t - int(meu.desde) > int(Ginasios.cfg().npc.graca_min) * 60 and _livre(j, id, int(cfg().folga_sua_m), t)
+		return _livre(j, id, int(cfg().folga_torre_s), t)
+	return t - int(meu.desde) > int(Ginasios.cfg().npc.graca_min) * 60 and _livre(j, id, int(cfg().folga_sua_m) * 60, t)
 
 
 static func pode_fortalecer(j: Jogador, id: String, bot: Dictionary, t := -1) -> bool:
 	if t < 0:
 		t = Ginasios.agora()
 	var tr := Ginasios.torre(j, id, t)
-	if String(tr.ordem) != String(bot.ordem) or tr.guardas.is_empty() or not _livre(j, id, int(cfg().folga_torre_m), t):
+	if String(tr.ordem) != String(bot.ordem) or tr.guardas.is_empty() or not _livre(j, id, int(cfg().folga_torre_s), t):
 		return false
 	return tr.guardas.size() < int(Ginasios.cfg().npc.guardas_max) or tr.guardas.any(func(g): return Ginasios.animo_agora(tr, g, t) < 80.0)
 
 
-## Torre no chão, sem ninguém há uns minutos: o primeiro mago que chegar fica com ela.
+## Torre no chão: depois de uns segundos (a sua chance de pôr alguém), o primeiro mago que chegar fica com ela.
 static func pode_ocupar(j: Jogador, id: String, t := -1) -> bool:
 	if t < 0:
 		t = Ginasios.agora()
 	var tr := Ginasios.torre(j, id, t)
-	return tr.guardas.is_empty() and t - int(tr.visto) >= 180
+	return tr.guardas.is_empty() and t - int(tr.visto) >= int(cfg().vaga_s)
 
 
-## Para onde ele vai: [id da torre, "raid" | "fortalecer" | "atacar" | "ocupar" | "visitar"]. `evitar`: torres com outro mago a caminho.
-static func escolher_alvo(j: Jogador, mapa_id: String, bot: Dictionary, r: RandomNumberGenerator, evitar: Array = [], t := -1) -> Array:
+## Para onde ele vai: [id da torre, "raid" | "fortalecer" | "atacar" | "ocupar"], ou [] se não há nada para fazer. `evitar`: torres com outro mago a caminho.
+static func escolher_alvo(j: Jogador, mapa_id: String, bot: Dictionary, r: RandomNumberGenerator, evitar: Array = [], t := -1, vai_raid := true) -> Array:
 	if t < 0:
 		t = Ginasios.agora()
 	var ops: Array = []
@@ -99,21 +99,21 @@ static func escolher_alvo(j: Jogador, mapa_id: String, bot: Dictionary, r: Rando
 		var id := String(x.id)
 		var f := Raids.na_torre(j, mapa_id, id, t)
 		if not f.is_empty():
-			if Raids.aberta(f, t):
+			if vai_raid and Raids.aberta(f, t):
 				ops.append([2 if Raids.fica(f) else 6, id, "raid"])
 			if not Raids.fica(f):
+				if pode_ocupar(j, id, t) and not id in evitar:
+					ops.append([9, id, "ocupar"])
 				continue
 		if id in evitar:
 			continue
 		if pode_ocupar(j, id, t):
-			ops.append([7, id, "ocupar"])
+			ops.append([12, id, "ocupar"])
 		elif pode_fortalecer(j, id, bot, t):
 			ops.append([4, id, "fortalecer"])
 		elif pode_atacar(j, id, bot, t):
 			ops.append([9 if not Ginasios.minha_guarda(Ginasios.torre(j, id, t)).is_empty() else 5, id, "atacar"])
-		else:
-			ops.append([1, id, "visitar"])
-	if ops.is_empty():
+	if ops.is_empty():  # nada para fazer nas torres: quem chama arruma uma disputa
 		return []
 	var soma := 0
 	for o in ops:

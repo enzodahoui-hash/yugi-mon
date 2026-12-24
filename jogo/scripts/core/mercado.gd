@@ -10,6 +10,9 @@ const PRECO_RELIQUIA := 3000
 const PERGAMINHO_ACO := 800     # o mesmo das bibliotecas das escolas
 const PERGAMINHO_GEMAS := 4
 const POR_DIA := 3
+## Banca de Frutas (pedido do dono em 24/12): em todo mercado, na captura e na bandeja da torre.
+## Paga com Aço ou com os fragmentos que sobram (core/sobras.gd).
+const BANCA := {"jabuticaba_runica": 200, "caja_gemeo": 300, "pitanga_dourada": 1200, "doce_animo": 150}
 
 
 static func ofertas(j: Jogador, itens: Dictionary) -> Array:
@@ -24,6 +27,30 @@ static func _oferta(id: String, preco: int, gemas := false, tipo := "item") -> D
 	return {"id": id, "nome": TelaMochila.nome(id), "serve": TelaMochila.serve(id), "preco": preco, "gemas": gemas, "tipo": tipo, "limite": 0}
 
 
+static func banca(sobra := false) -> Array:
+	return BANCA.keys().map(func(id): return oferta_fruta(String(id), sobra))
+
+
+static func oferta_fruta(id: String, sobra := false) -> Dictionary:
+	var o := _oferta(id, int(Sobras.PRECOS[id]) if sobra else int(BANCA[id]))
+	o["sobra"] = sobra
+	return o
+
+
+## Para os botões de um toque (captura e torre): gasta as sobras primeiro; se não der, Aço.
+static func fruta_rapida(j: Jogador, id: String) -> Dictionary:
+	return oferta_fruta(id, Sobras.total(j) >= int(Sobras.PRECOS[id]))
+
+
+static func icone_moeda(o: Dictionary) -> String:
+	return "fragmento_sobra" if o.get("sobra", false) else ("essencia_arcana" if o.gemas else "aco_negro")
+
+
+## Compra 1 fruta sem sair de onde está. "" ou o motivo de não dar.
+static func comprar_fruta(j: Jogador, id: String) -> String:
+	return comprar(j, fruta_rapida(j, id))
+
+
 static func feira(j: Jogador, mapa_id: String) -> Array:
 	var f := Oficios.mercado(j, mapa_id)
 	return f.keys().map(func(id): return _oferta(String(id), int(f[id]), false, "feira"))
@@ -36,6 +63,8 @@ static func tem(j: Jogador, o: Dictionary) -> int:
 
 
 static func saldo(j: Jogador, o: Dictionary) -> int:
+	if o.get("sobra", false):
+		return Sobras.total(j)
 	return j.inventario.essencia_arcana if o.gemas else j.inventario.aco_negro
 
 
@@ -51,8 +80,12 @@ static func comprar(j: Jogador, o: Dictionary, n := 1) -> String:
 		return "A de hoje já é sua. Amanhã chega outra."
 	if n < 1 or saldo(j, o) < int(o.preco) * n:
 		var falta := int(o.preco) * maxi(1, n) - saldo(j, o)
+		if o.get("sobra", false):
+			return "Faltam %d fragmentos sobrando: vencer dá 1, capturar dá mais 3." % falta
 		return "Faltam %d %s: missões e desafios do dia dão." % [falta, "Gema Arcana" if falta == 1 else "Gemas Arcanas"] if o.gemas else "Faltam %s de Aço Negro. Visite a Pedreira!" % Rotina.milhar(falta)
-	if o.gemas:
+	if o.get("sobra", false):
+		Sobras.gastar(j, int(o.preco) * n)
+	elif o.gemas:
 		j.inventario.essencia_arcana -= int(o.preco) * n
 	else:
 		j.inventario.gastar_aco(int(o.preco) * n)

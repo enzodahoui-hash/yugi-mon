@@ -145,7 +145,7 @@ func registrar_encontro(m: Mistico, res: Dictionary) -> void:
 	selos_gastos += int(res.get("selos", 0))
 	if res.resultado == "capturado":
 		trocadas += 1 if res.get("saiu") != null else 0
-		capturas.append({"especie": m.especie_id, "nivel": m.nivel, "cintilante": m.cintilante})
+		capturas.append({"especie": m.especie_id, "nivel": m.nivel, "iv": m.iv_porcento(), "cintilante": m.cintilante})
 	else:
 		fugiram += 1
 

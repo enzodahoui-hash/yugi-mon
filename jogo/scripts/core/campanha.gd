@@ -30,6 +30,52 @@ static func chance_encontro(percepcao: int) -> float:
 	return minf(c.chance_max, c.chance_por_passo_base + percepcao * c.chance_por_ponto_percepcao)
 
 
+## Nível de um selvagem da grama: varia de filhote até um pouco acima do time (faixas em progressao.json → encontros).
+## `piso`: o menor nível do lugar (o Ermo não tem filhote de nível 1).
+static func nivel_selvagem(id: String, nivel_time: int, percepcao: int, rng: RandomNumberGenerator, piso := 1) -> int:
+	var enc: Dictionary = Dados.progressao.encontros
+	if nivel_time < int(enc.variado_desde) or String(Dados.especies[id].raridade) in Dados.LENDARIAS:
+		return nivel_encontro(nivel_time, percepcao, rng)
+	var total := 0.0
+	for f in enc.faixas_nivel:
+		total += float(f[0])
+	var r := rng.randf() * total
+	var faixa: Array = enc.faixas_nivel[-1]
+	for f in enc.faixas_nivel:
+		r -= float(f[0])
+		if r <= 0.0:
+			faixa = f
+			break
+	var n := roundi(nivel_time * rng.randf_range(float(faixa[1]), float(faixa[2])))
+	if float(faixa[1]) >= 1.0:
+		n = nivel_time + rng.randi_range(1, int(enc.forte_ate)) + int(percepcao / 10)
+	return clampi(maxi(n, nivel_minimo_da_forma(id)), piso, int(Dados.progressao.mistico.nivel_max))
+
+
+## Forma evoluída não aparece abaixo do nível em que a anterior evolui.
+static func nivel_minimo_da_forma(id: String) -> int:
+	var linha := Dados.linha_de(id)
+	var i := linha.find(id)
+	if i <= 0:
+		return 1
+	var ev = Dados.especies[String(linha[i - 1])].get("evolucao")
+	return int(ev.get("nivel", 1)) if ev is Dictionary else 1
+
+
+static func eh_filhote(nivel: int, nivel_time: int) -> bool:
+	var enc: Dictionary = Dados.progressao.encontros
+	return nivel_time >= int(enc.variado_desde) and nivel <= nivel_time * float(enc.filhote_ate)
+
+
+## Nível que paga XP, Pó e Aço: selvagem abaixo do time paga pela média entre os dois, para a variação não atrasar ninguém.
+static func nivel_do_premio(b: Batalha) -> int:
+	var s := 0
+	for m in b.time:
+		s += m.nivel
+	var media: int = s / maxi(1, b.time.size())
+	return b.inimigo.nivel if b.inimigo.nivel >= media else (b.inimigo.nivel + media + 1) / 2
+
+
 ## Nível da criatura encontrada: acompanha o jogador (a espécie não fica mais forte por região).
 static func nivel_encontro(nivel_jogador: int, percepcao: int, rng: RandomNumberGenerator) -> int:
 	var v: int = Dados.progressao.encontros.variacao_nivel
@@ -271,6 +317,7 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 		resumo.texto.append("Você saiu da batalha. Sem recompensas desta vez.")
 		return resumo
 	var venceu := b.estado == Batalha.Estado.CAPTURADO or b.estado == Batalha.Estado.FUGIU
+	var nv_pago := nivel_do_premio(b)
 	j.diario.batalhas += 1
 	var base := Progressao.especie_base(ini.especie_id)
 	j.diario.especies_vistas[base] = j.diario.especies_vistas.get(base, 0) + 1
@@ -284,7 +331,7 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 		j.diario["derrotas_seguidas"] = 0
 		var xp_txt := 1
 		var mult_seq := Sequencia.mult_anterior(j)  # o bônus que esta vitória já tinha
-		var xp := roundi((20 + ini.nivel * 6) * mult_seq)
+		var xp := roundi((20 + nv_pago * 6) * mult_seq)
 		var t_desc := Descanso.usar(j)
 		if t_desc != "":
 			resumo.texto.append(t_desc)
@@ -301,10 +348,10 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 					resumo.texto.append("%s subiu para o nível %d!" % [m.nome_exibido(), m.nivel])
 		var dobro := Rotina.usar_vitoria(j, Rotina.agora())  # primeira vitória do dia: Pó e Aço multiplicados e um baú
 		var mult_v := float(Rotina.cfg().primeira_vitoria.mult) if dobro else 1.0
-		var po := roundi((60 + ini.nivel * 5) * Lar.mult(j, "po") * mult_v * mult_seq)  # pet de floresta/pântano em casa
+		var po := roundi((60 + nv_pago * 5) * Lar.mult(j, "po") * mult_v * mult_seq)  # pet de floresta/pântano em casa
 		j.inventario.adicionar("po_arcano", po)
 		j.inventario.adicionar(Progressao.chave_fragmento(ini.especie_id), 1)
-		var aco := roundi((5 + ini.nivel) * Lar.mult(j, "aco") * mult_v * mult_seq * HoraAtiva.usar(j, float(HoraAtiva.cfg().vitoria_s)))
+		var aco := roundi((5 + nv_pago) * Lar.mult(j, "aco") * mult_v * mult_seq * HoraAtiva.usar(j, float(HoraAtiva.cfg().vitoria_s)))
 		j.inventario.aco_negro += aco
 		j.diario.aco_total += aco
 		resumo.texto.append("+%d XP para o time, +%d Pó Arcano, +%d Aço Negro" % [xp * xp_txt, po, aco])
@@ -312,7 +359,7 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 			var extra := Rotina.texto_itens(Rotina.premio_vitoria(j))
 			resumo.texto.append("Primeira vitória do dia: Pó Arcano e Aço Negro ×%d e +%s!" % [int(mult_v), extra])
 			j.avisos.append({"recompensa": ["vitoria_dia", "Primeira vitória do dia!", "+%d Pó Arcano, +%d Aço Negro (×%d) e +%s" % [po, aco, int(mult_v), extra], "#ffcc33"]})
-		if Colecao.dar_xp_mago(j, 15 + ini.nivel * 3) > 0:
+		if Colecao.dar_xp_mago(j, 15 + nv_pago * 3) > 0:
 			resumo.texto.append("Você subiu para o nível de mago %d!" % j.nivel)
 		var ch: Dictionary = Espiritos.cfg().chances
 		if j.nivel >= 15 and b.rng.randf() < float(ch.po_vitoria):

@@ -1922,7 +1922,14 @@ func _linha_frutas(v: VBoxContainer) -> void:
 		var b := Tema.botao("%s%s ×%d\n%s" % ["✓ " if marcada else "", nome, qtd, efeito], func():
 			batalha.fruta_captura = "" if batalha.fruta_captura == fid else fid
 			_janela_captura())
-		b.disabled = qtd <= 0
+		if qtd <= 0:  # sem nenhuma: o botão compra 1 e já escolhe
+			var of := Mercado.fruta_rapida(jogador, fid)
+			b = Tema.botao("%s\n+1 por %s %s" % [nome, Rotina.milhar(int(of.preco)), "sobras" if of.sobra else "Aço"], func():
+				if Mercado.comprar_fruta(jogador, fid) == "":
+					batalha.fruta_captura = fid
+					Som.efeito("doce")
+				_janela_captura())
+			b.disabled = Mercado.saldo(jogador, of) < int(of.preco)
 		b.add_theme_font_size_override("font_size", 13)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		if marcada:

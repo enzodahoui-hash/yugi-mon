@@ -49,7 +49,7 @@ func _quem() -> void:
 	_ok(a.size() == int(Andarilhos.cfg().por_mapa), "quatro no mapa")
 	_ok(Andarilhos.aliado(j, a[0]), "o primeiro é da sua Ordem")
 	_ok(a.slice(2).all(func(b): return not Andarilhos.aliado(j, b)), "há rivais")
-	_ok(JSON.stringify(a) == JSON.stringify(Andarilhos.no_mapa(j, "reino_fogo", T0 + 60)), "são os mesmos durante o turno")
+	_ok(JSON.stringify(a) == JSON.stringify(Andarilhos.no_mapa(j, "reino_fogo", T0 + 30)), "são os mesmos durante o turno")
 	_ok(JSON.stringify(a) != JSON.stringify(Andarilhos.no_mapa(j, "reino_fogo", T0 + 3 * 3600)), "mudam a cada 2 horas")
 	_ok(Andarilhos.no_mapa(j, "casa_jogador", T0).is_empty(), "só onde há torres")
 	for n in Andarilhos.cfg().visual:
@@ -66,7 +66,7 @@ func _torres() -> void:
 	var n0: int = tr.guardas.size()
 	var x := Andarilhos.agir(j, id, rival, "atacar", r, T0)
 	_ok(x.fez and (tr.guardas.size() < n0 or float(tr.guardas[0].animo) < a0), "atacar cansa as guardiãs")
-	_ok(not Andarilhos.pode_atacar(j, id, rival, T0 + 60), "a torre descansa entre um ataque e outro")
+	_ok(not Andarilhos.pode_atacar(j, id, rival, T0 + 30), "a torre descansa entre um ataque e outro")
 	var t := T0
 	for i in 12:
 		t += 16 * 60
@@ -98,7 +98,74 @@ func _torres() -> void:
 	Ginasios.recolher(j, id)
 	for i in 30:
 		var alvo := Andarilhos.escolher_alvo(j, "reino_fogo", rival, r, [], t + 20 * 3600)
-		_ok(alvo.size() == 2 and alvo[1] in ["raid", "fortalecer", "atacar", "ocupar", "visitar"], "sempre tem para onde ir")
+		_ok(alvo.is_empty() or alvo[1] in ["raid", "fortalecer", "atacar", "ocupar"], "só vai aonde tem o que fazer")
+
+
+## Torre vazia, disputa e aliado que defende, no mapa de verdade e com o relógio adiantado.
+func _agilidade(u: AndarilhosUI) -> void:
+	var t0 := Ginasios.agora()
+	Ginasios.cfg().npc.chance_ataque = 0.0
+	var id := "fogo_2"
+	Raids.fendas_de(j, "reino_fogo").clear()
+	var tr := Ginasios.torre(j, id)
+	tr.guardas = []
+	tr.ordem = ""
+	tr.visto = t0
+	u.ao_entrar()
+	var s := 0.0
+	var correu := false
+	var disputas := 0
+	var fotos := {}
+	while s < 90.0 and tr.guardas.is_empty():
+		s += 0.05
+		Ginasios.agora_falso = t0 + int(s)
+		var antes: Array = u.bots.map(func(b): return b.fase)
+		u.processar(0.05)
+		m._t += 0.05
+		correu = correu or u.bots.any(func(b): return b.corre and b.alvo == id)
+		for b in u.bots:
+			if b.fase == "age" and b.acao == "ocupar" and float(b.t) < float(b.tt) * 0.5 and not fotos.has("vaga"):
+				fotos["vaga"] = true
+				_ok("tomar a torre" in u.dica(b.cel) or Andarilhos.aliado(j, b), "dá para impedir")
+				await _de_perto(b, "andarilhos_vaga")
+	_ok(correu and not tr.guardas.is_empty() and s >= 20.0 and s < 60.0, "torre vazia tomada em %d s" % int(s))
+	print("  torre vazia tomada em %d s" % int(s))
+	# dois rivais na mesma torre: brigam, um só fica
+	var a: Dictionary = u.bots[2]
+	var b2: Dictionary = {}
+	for b in u.bots:
+		if b.ordem != a.ordem:
+			b2 = b
+	for b in [a, b2]:
+		u._descansar(b)
+	var c := Ginasios.celula(id)
+	a.cel = c + Vector2i(-2, 2)
+	b2.cel = c + Vector2i(2, 2)
+	for b in [a, b2]:
+		b.vis = Vector2(b.cel)
+		b.bicho = b.vis
+	u._disputar(a, b2)
+	_ok(a.fase == "disputa" and b2.fase == "disputa", "a disputa começa")
+	for i in 30:
+		u._andar(a, 0.05)
+		u._andar(b2, 0.05)
+	await _de_perto(a, "andarilhos_disputa")
+	a.t = 0.0
+	u._fim_disputa(a)
+	_ok(a.fase != "disputa" and b2.fase != "disputa", "a disputa acaba para os dois")
+	# atacaram a sua torre: o aliado corre para lá
+	var ali: Dictionary = u.bots.filter(func(b): return Andarilhos.aliado(j, b))[0]
+	u._descansar(ali)
+	u._chamar_aliado("fogo_1")
+	_ok(ali.fase == "anda" and ali.corre and ali.acao == "defender", "o aliado corre para defender")
+	Ginasios.agora_falso = 0
+
+
+func _de_perto(b: Dictionary, nome: String) -> void:
+	m.pos = b.cel + Vector2i(0, 2)
+	m.pos_vis = Vector2(m.pos)
+	m._atualizar_camera()
+	await _foto(nome)
 
 
 func _duelo() -> void:
@@ -180,7 +247,7 @@ func _mundo() -> void:
 	m.direcao = Vector2i.UP
 	for i in 20:
 		await process_frame
-	_ok(u.dica(rival.cel).begins_with("[E] Defender"), "a dica fala em defender")
+	_ok(u.dica(rival.cel).begins_with("[E] Defender"), "a dica fala em defender: " + u.dica(rival.cel) + " " + str(rival.fase) + " " + str(rival.acao) + " " + str(rival.t))
 	_ok(m._texto_dica(rival.cel) == u.dica(rival.cel), "o mundo mostra a dica")
 	await create_timer(9.0).timeout  # os prêmios de chegada saem da tela
 	await _foto("andarilhos_ataque")
@@ -233,6 +300,7 @@ func _mundo() -> void:
 	m.camada_modal.add_child(te)
 	await _foto("andarilhos_raid")
 	te.queue_free()
+	await _agilidade(u)
 	# salva e volta
 	var k := Andarilhos.estado(j)
 	_ok(JSON.parse_string(JSON.stringify(k)) is Dictionary, "o estado cabe no save")

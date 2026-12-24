@@ -155,3 +155,9 @@ Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), 
 - **Modo criador** (`core/criador.gd`, `ui/tela_criador.gd`): só para o dono. Liga com `misticos criador` (argumento `--criador`, e só no Godot do projeto). O navegador e o jogo exportado nunca têm. Usa `save_criador.json`, uma cópia do save de verdade. F1 abre o painel. Moeda ou fruta nova entra nas listas do topo de `tela_criador.gd`.
 - **Decks de espíritos**: 4 (Luta, Mina, Captura, XP) em `Jogador.mundo.decks_espirito`. O deck em uso é sempre `espiritos_equipados`; nunca grave em `lista[ativo]` direto, `Espiritos.decks()` sincroniza.
 - **Minimapa e tela Mapa [F2]**: desenhados por `ui/mapa_desenho.gd` (cores chapadas medidas do chão do reino), não pelo chão encolhido. O que aparece por cima (símbolos, torres, missão, mago) fica em `MapaDesenho.por_cima` e vale para os dois.
+
+## Banca de Frutas, níveis variados e magos ágeis (24/12)
+
+- **Banca de Frutas**: em todo mercado (`Mercado.BANCA`, por Aço) e com um toque na captura e na bandeja da torre. A segunda moeda são as **Sobras** (`core/sobras.gd`): fragmentos que nenhuma evolução do jogador vai pedir; os de lendária e de `so_saga` nunca entram. Não há saldo no save, é só conta.
+- **Nível dos selvagens** (`Campanha.nivel_selvagem`, faixas em `progressao.json` → `encontros`): de filhote a +5 do time, a partir do time 9. Lendária continua no nível do time. Filhote tem 25% de chance de IV alto em tudo. XP, Pó e Aço usam `Campanha.nivel_do_premio`, para o fraco não atrasar ninguém. Teste: `teste_especies`.
+- **Magos ágeis**: torre vazia é ocupada em 20 a 60 s, rivais disputam no local e dá para impedir (`andarilhos_ui.gd`). Só vão aonde têm o que fazer. `Ginasios.agora_falso` adianta o relógio nos testes.

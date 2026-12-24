@@ -18,9 +18,39 @@ func _total(e: Dictionary) -> int:
 	return int(e.hp) + int(e.atk) + int(e.def) + int(e.vel)
 
 
+## Selvagem da grama varia muito de nível; lendária vem no nível do time; forma evoluída respeita a evolução.
+func _niveis() -> void:
+	var r := RandomNumberGenerator.new()
+	r.seed = 11
+	var base := ""
+	var fim := ""
+	var lend := ""
+	for id in Dados.especies:
+		if base == "" and Dados.linha_de(id).size() == 3 and Dados.estagio(id) == 0:
+			base = id
+			fim = String(Dados.linha_de(id)[2])
+		if lend == "" and String(Dados.especies[id].raridade) == "lendaria":
+			lend = id
+	var baixos := 0
+	var acima := 0
+	for i in 4000:
+		var n := Campanha.nivel_selvagem(base, 48, 0, r)
+		assert(n >= 1 and n <= 50, "nível fora da faixa: %d" % n)
+		baixos += 1 if n < 20 else 0
+		acima += 1 if n > 48 else 0
+		assert(Campanha.nivel_selvagem(fim, 48, 0, r) >= Campanha.nivel_minimo_da_forma(fim), "forma final nova demais")
+		assert(absi(Campanha.nivel_selvagem(lend, 40, 0, r) - 40) <= 3, "lendária no nível do time")
+		assert(absi(Campanha.nivel_selvagem(base, 5, 0, r) - 5) <= 4, "começo do jogo continua perto do time")
+		assert(Campanha.nivel_selvagem(base, 48, 0, r, Ermo.PISO_NIVEL) >= 20, "no Ermo não tem filhotinho")
+	assert(baixos > 1300 and baixos < 2000, "um terço ou mais abaixo do 20: %d" % baixos)
+	assert(acima > 250 and acima < 550, "um em dez mais forte que o time: %d" % acima)
+	print("  níveis com time 48: %d%% abaixo do 20, %d%% acima do time" % [baixos / 40, acima / 40])
+
+
 func _initialize() -> void:
 	Jogador.caminho_save = "user://teste_save_teste_especies.json"  # nunca toca no save real
 	Dados.garantir()
+	_niveis()
 	var fichas := {}
 	for arq in ["novas-especies.json", "dragoes-novos.json"]:
 		var caminho := ProjectSettings.globalize_path("res://").path_join("../docs/arte/" + arq)

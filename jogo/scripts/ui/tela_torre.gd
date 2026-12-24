@@ -276,6 +276,11 @@ func _bandeja(tr: Dictionary, g: Dictionary) -> void:
 	for it in frutas:
 		var tem := jogador.inventario.quantidade(it)
 		var b := PecasGinasio.botao(p, "", Rect2(12 + i * 210, 8, 202, 68), func():
+			if jogador.inventario.quantidade(it) <= 0:  # acabou: o mesmo botão compra 1
+				var erro := Mercado.comprar_fruta(jogador, it)
+				mudou.emit()
+				_avisar("+1 %s. Toque de novo para dar." % Dados.itens[it].nome if erro == "" else erro, erro != "")
+				return
 			var r := Ginasios.alimentar(jogador, id, g, it)
 			mudou.emit()
 			if r.ok:
@@ -283,13 +288,18 @@ func _bandeja(tr: Dictionary, g: Dictionary) -> void:
 				Som.efeito("doce")
 				Som.voz_de(m)
 			_avisar(r.texto, not r.ok))
-		b.disabled = tem <= 0
+		var of := Mercado.fruta_rapida(jogador, it)
+		b.disabled = tem <= 0 and Mercado.saldo(jogador, of) < int(of.preco)
 		var fig := PecasGinasio.figura(b, "res://arte/itens/%s.png" % it, Rect2(6, 8, 52, 52), it == "doce_animo")
 		if tem <= 0:
 			fig.modulate = Color(0.45, 0.42, 0.55)
 		PecasGinasio.texto(b, String(Dados.itens[it].nome), 14, Color.WHITE if tem > 0 else Tema.TEXTO_SUAVE, Rect2(62, 8, 136, 24), 0, true)
 		PecasGinasio.texto(b, "+%d ânimo" % int(frutas[it]), 13, Color("#ffb0d4"), Rect2(62, 36, 84, 22))
-		PecasGinasio.texto(b, "x%d" % tem, 17, Tema.OURO if tem > 0 else Tema.TEXTO_SUAVE, Rect2(140, 33, 54, 26), 2, true)
+		if tem > 0:
+			PecasGinasio.texto(b, "x%d" % tem, 17, Tema.OURO, Rect2(140, 33, 54, 26), 2, true)
+		else:
+			PecasGinasio.figura(b, "res://arte/itens/%s.png" % Mercado.icone_moeda(of), Rect2(134, 38, 18, 18))
+			PecasGinasio.texto(b, Rotina.milhar(int(of.preco)), 14, Color("#9fe3ff") if not b.disabled else Color("#ff7b86"), Rect2(150, 36, 46, 22), 2, true)
 		botoes["dar_" + it] = b
 		i += 1
 	botoes["fechar_frutas"] = PecasGinasio.botao(p, "Voltar", Rect2(854, 16, 76, 52), func():

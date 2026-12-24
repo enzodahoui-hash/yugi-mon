@@ -154,8 +154,12 @@
  },
  "andarilhos": {
   "_comentario": "Magos que andam pelos mapas (24/12). Vestem os trajes do próprio jogo. Números: minutos (m), segundos (s).",
-  "por_mapa": 6, "troca_h": 2, "passo_s": 0.27, "age_s": 7, "defesa_s": 45, "raid_s": 75, "descansa_s": [4, 10],
-  "folga_torre_m": 5, "folga_sua_m": 8, "paz_defesa_m": 20, "reforco_animo": 30, "ataque_animo": 35,
+  "por_mapa": 6, "troca_h": 2, "passo_s": 0.25, "corre_s": 0.16,
+  "age_s": 4,
+  "vaga_s": 20,
+  "ocupar_s": 8,
+  "disputa_s": 6, "defesa_s": 45, "raid_s": 45, "descansa_s": [1, 3],
+  "folga_torre_s": 60, "folga_sua_m": 6, "paz_defesa_m": 20, "reforco_animo": 30, "ataque_animo": 35,
   "ajuda_raid": 2, "reforcos_max": 3, "duelo_lumes": 5, "duelos_dia": 15,
   "visual": {
    "Aurélio": ["traje_couro_patrulha_menino", 2],

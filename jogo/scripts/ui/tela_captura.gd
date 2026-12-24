@@ -119,7 +119,7 @@ func _montar_lado() -> void:
 			_montar_lado())
 		b.disabled = q <= 0 or _voando
 		b.tooltip_text = String(Dados.itens[id].texto)
-		b.custom_minimum_size = Vector2(218 if sessao.torre else 250, 40)
+		b.custom_minimum_size = Vector2(218, 40)
 		h.add_child(b)
 		if sessao.torre:
 			var pf := int(Captura.dados().torre.frutas[id])
@@ -130,6 +130,17 @@ func _montar_lado() -> void:
 				_montar_lado())
 			c.tooltip_text = "Comprar 1 %s por %d Lumes" % [Dados.itens[id].nome, pf]
 			c.disabled = _voando or sessao.acabou() or Ginasios.lumes(jogador) < pf
+			h.add_child(c)
+		elif jogador:  # na grama e na raid a fruta sai por Aço, sem perder o encontro
+			var of := Mercado.fruta_rapida(jogador, id)
+			var c := _botao_lumes("+1", int(of.preco), func():
+				if Mercado.comprar_fruta(jogador, id) == "":
+					fruta = id
+					Som.efeito("doce")
+				_montar_lado())
+			c.icon = load("res://arte/itens/%s.png" % Mercado.icone_moeda(of))
+			c.tooltip_text = "Comprar 1 %s por %s %s (você tem %s)" % [Dados.itens[id].nome, Rotina.milhar(int(of.preco)), "fragmentos que sobram" if of.sobra else "de Aço Negro", Rotina.milhar(Mercado.saldo(jogador, of))]
+			c.disabled = _voando or sessao.acabou() or Mercado.saldo(jogador, of) < int(of.preco)
 			h.add_child(c)
 	if usa_selos_do_jogador:
 		_lado.add_child(Tema.label("Selo", 17, Tema.OURO, true))

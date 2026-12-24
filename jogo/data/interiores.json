@@ -1638,9 +1638,7 @@
    "itens": {
     "jabuticaba_runica": 200,
     "caja_gemeo": 300,
-    "pitanga_dourada": {
-     "essencia": 2
-    },
+    "pitanga_dourada": 1200,
     "pocao": 30,
     "super_pocao": 80,
     "erva_cura": 15

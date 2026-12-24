@@ -6,6 +6,8 @@ extends RefCounted
 
 const MAPA := "ermo_umbra"
 
+const PISO_NIVEL := 20  # selvagem do Ermo nunca é filhotinho
+
 static var _dados: Dictionary = {}
 
 

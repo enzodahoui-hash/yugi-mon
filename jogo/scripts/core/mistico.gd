@@ -326,7 +326,7 @@ func virar_cintilante(rng: RandomNumberGenerator) -> void:
 
 
 ## Encontro na natureza: sorteia o sexo e a chance de Cintilante.
-func sortear_individuo(rng: RandomNumberGenerator, percepcao := 0, pode_cintilar := true) -> void:
+func sortear_individuo(rng: RandomNumberGenerator, percepcao := 0, pode_cintilar := true, filhote := false) -> void:
 	sortear_sexo(rng)
 	# Talentoso: às vezes vem um indivíduo com IV alto em tudo (mais variedade de PM nos encontros)
 	var cfg: Dictionary = Dados.progressao.mistico.get("poder", {})
@@ -336,7 +336,7 @@ func sortear_individuo(rng: RandomNumberGenerator, percepcao := 0, pode_cintilar
 		var mn := int(enc.lendaria_iv_min)
 		iv = {"hp": rng.randi_range(mn, 15), "atk": rng.randi_range(mn, 15), "def": rng.randi_range(mn, 15)}
 		recalcular(false)
-	if rng.randf() < float(enc.lendaria_talentoso_chance if lend else cfg.get("talentoso_chance", 0.0)):
+	if rng.randf() < float(enc.lendaria_talentoso_chance if lend else enc.filhote_talentoso_chance if filhote else cfg.get("talentoso_chance", 0.0)):
 		var lo := int(cfg.get("talentoso_iv_min", 12))
 		iv = {"hp": rng.randi_range(lo, 15), "atk": rng.randi_range(lo, 15), "def": rng.randi_range(lo, 15)}
 		recalcular(false)

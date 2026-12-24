@@ -8,6 +8,7 @@ var bots: Array = []
 var rng := RandomNumberGenerator.new()
 var _turno := -1
 var _fila_t := 0.0  # um caminho calculado por vez
+var _olha_t := 0.0
 
 
 func _init(mundo) -> void:
@@ -28,7 +29,7 @@ func ao_entrar() -> void:
 		var c := _perto(Vector2i(int(t.x), int(t.y) + 1), rng.randi_range(2, 6))
 		if c.x < 0:
 			continue
-		b.merge({"cel": c, "vis": Vector2(c), "bicho": Vector2(c) + Vector2(-0.9, 0), "rota": [], "alvo": "", "acao": "", "fase": "descansa", "t": rng.randf_range(0.5, 5.0) + i, "linha": 0, "passos": 0.0, "virado": false})
+		b.merge({"cel": c, "vis": Vector2(c), "bicho": Vector2(c) + Vector2(-0.9, 0), "rota": [], "alvo": "", "acao": "", "fase": "descansa", "t": rng.randf_range(0.5, 5.0) + i, "linha": 0, "passos": 0.0, "virado": false, "corre": false, "tt": 1.0, "contra": "", "firme": false})
 		bots.append(b)
 
 
@@ -51,6 +52,10 @@ func processar(dt: float) -> void:
 	if m.bloqueado or bots.is_empty():
 		return
 	_fila_t -= dt
+	_olha_t -= dt
+	if _olha_t <= 0.0:
+		_olha_t = 1.0
+		_chamar_para_vagas()
 	for b in bots:
 		_andar(b, dt)
 		if b.fase == "anda":
@@ -58,7 +63,9 @@ func processar(dt: float) -> void:
 		b.t = float(b.t) - dt
 		if b.t > 0.0:
 			continue
-		if b.fase == "age":
+		if b.fase == "disputa":
+			_fim_disputa(b)
+		elif b.fase == "age":
 			_terminar(b)
 		elif _fila_t <= 0.0:
 			_fila_t = 0.4
@@ -68,11 +75,118 @@ func processar(dt: float) -> void:
 			_partir(b)
 
 
+## Torre vazia não fica esperando: os dois magos livres mais perto, de cores diferentes, saem correndo para ela.
+func _chamar_para_vagas() -> void:
+	for t in Ginasios.torres_do_mapa(m.mapa.id):
+		var id := String(t.id)
+		if not Ginasios.torre(m.jogador, id).guardas.is_empty():
+			continue
+		var indo: Array = bots.filter(func(b): return b.alvo == id and b.acao == "ocupar")
+		var livres: Array = bots.filter(func(b): return (b.fase == "descansa" or b.acao in ["raid", "fortalecer"] and b.fase == "anda") and not indo.any(func(o): return o.ordem == b.ordem))
+		if indo.size() >= 2 or indo.any(func(b): return b.firme) or livres.is_empty():
+			continue
+		var c := Vector2(Ginasios.celula(id))
+		livres.sort_custom(func(x, y): return (x.vis as Vector2).distance_squared_to(c) < (y.vis as Vector2).distance_squared_to(c))
+		_partir(livres[0], [id, "ocupar"])
+		return  # um caminho por segundo
+
+
+func _por_nome(n: String) -> Dictionary:
+	for b in bots:
+		if b.nome == n:
+			return b
+	return {}
+
+
+func _virar(b: Dictionary, para: Vector2) -> void:
+	var d: Vector2 = para - b.vis
+	b.linha = (2 if d.x > 0 else 1) if absf(d.x) > absf(d.y) else (0 if d.y > 0 else 3)
+
+
+## Dois magos de cores diferentes querem coisas opostas: as criaturas se enfrentam e só um fica.
+func _disputar(a: Dictionary, b: Dictionary) -> void:
+	var s := float(Andarilhos.cfg().disputa_s)
+	for par in [[a, b], [b, a]]:
+		par[0].fase = "disputa"
+		par[0].contra = par[1].nome
+		par[0].t = s
+		par[0].tt = s
+		_virar(par[0], par[1].vis)
+	if (a.vis as Vector2).distance_to(m.pos_vis) < 12.0:
+		Som.efeito("suspense", -10.0)
+
+
+func _fim_disputa(b: Dictionary) -> void:
+	var o := _por_nome(String(b.contra))
+	var valeu: bool = not o.is_empty() and o.fase == "disputa" and o.contra == b.nome  # o jogador pode ter tirado o outro da briga
+	var ganha := b
+	if valeu:
+		if rng.randf() * (int(b.nivel) + int(o.nivel)) > float(b.nivel):
+			ganha = o
+		var perde: Dictionary = o if ganha == b else b
+		var perto: bool = (ganha.vis as Vector2).distance_to(m.pos_vis) < 12.0
+		if perde.acao == "atacar" and not Ginasios.minha_guarda(Ginasios.torre(m.jogador, String(perde.alvo))).is_empty():
+			m._toast("%s espantou %s da sua Torre %s!" % [ganha.nome, perde.nome, Ginasios.info(String(perde.alvo)).nome], Tema.BOM)
+		elif perto:
+			m._toast("%s venceu %s." % [ganha.nome, perde.nome], Tema.TEXTO)
+		perde.contra = ""
+		_descansar(perde)
+		perde.t = 5.0
+	ganha.contra = ""
+	if String(ganha.alvo) == "" or ganha.acao == "defender":
+		_descansar(ganha)
+	else:
+		ganha.firme = true  # venceu a vaga: ninguém recomeça a briga antes de ele terminar
+		_chegar(ganha)
+
+
+## Já tem outro mago nesta torre fazendo o contrário do que `b` veio fazer?
+func _rival_na_torre(b: Dictionary) -> Dictionary:
+	if b.firme:
+		return {}
+	for o in bots:
+		if o != b and o.alvo == b.alvo and o.fase == "age" and o.ordem != b.ordem and not o.firme and o.acao in ["atacar", "ocupar", "fortalecer"] and b.acao != "raid":
+			return o
+	return {}
+
+
+## Nada para fazer nas torres: chama um rival livre por perto para uma disputa na rua.
+func _provocar(b: Dictionary) -> void:
+	var ops: Array = bots.filter(func(o): return o != b and o.ordem != b.ordem and o.fase == "descansa" and o.contra == "" and (o.vis as Vector2).distance_to(b.vis) < 22.0)
+	if ops.is_empty():
+		return
+	ops.sort_custom(func(x, y): return (x.vis as Vector2).distance_squared_to(b.vis) < (y.vis as Vector2).distance_squared_to(b.vis))
+	var o: Dictionary = ops[0]
+	for d in [Vector2i(-2, 0), Vector2i(2, 0), Vector2i(0, 2), Vector2i(0, -2)]:
+		var p: Vector2i = o.cel + d
+		if not m.mapa.dentro(p) or not m.mapa.passavel(p) or bots.any(func(x): return x != b and x.cel == p):
+			continue
+		var rota: Array = m.mapa.caminho(b.cel, p)
+		if rota.is_empty() and b.cel != p:
+			continue
+		b.rota = rota
+		b.alvo = ""
+		b.acao = "provocar"
+		b.contra = o.nome
+		b.corre = false
+		b.fase = "anda"
+		o.t = maxf(float(o.t), rota.size() * float(Andarilhos.cfg().passo_s) + 1.0)  # ele espera
+		return
+
+
 func _andar(b: Dictionary, dt: float) -> void:
 	var v: Vector2 = b.vis
 	var bi: Vector2 = b.bicho
+	if b.fase == "disputa":  # as criaturas investem e recuam no meio dos dois
+		var o := _por_nome(String(b.contra))
+		if not o.is_empty():
+			var meio: Vector2 = (v + (o.vis as Vector2)) / 2.0
+			var lado: Vector2 = (v - (o.vis as Vector2)).normalized()
+			b.bicho = bi.lerp(meio + lado * (0.45 + 0.55 * absf(sin(float(b.t) * 4.0))), minf(1.0, dt * 9.0))
+			b.virado = lado.x < 0.0
+		return
 	if v.distance_to(bi) > 1.0:
-		b.bicho = bi.move_toward(v, dt / float(Andarilhos.cfg().passo_s))
+		b.bicho = bi.move_toward(v, dt / _passo(b))
 		if absf(v.x - bi.x) > 0.2:
 			b.virado = v.x > bi.x
 	if b.fase != "anda":
@@ -84,54 +198,103 @@ func _andar(b: Dictionary, dt: float) -> void:
 	var d := Vector2(prox) - v
 	b.linha = (2 if d.x > 0 else 1) if absf(d.x) > absf(d.y) else (0 if d.y > 0 else 3)
 	b.passos = float(b.passos) + dt
-	b.vis = v.move_toward(Vector2(prox), dt / float(Andarilhos.cfg().passo_s))
+	b.vis = v.move_toward(Vector2(prox), dt / _passo(b))
 	if b.vis == Vector2(prox):
 		b.cel = prox
 		b.rota.pop_front()
 
 
+func _passo(b: Dictionary) -> float:
+	return float(Andarilhos.cfg().corre_s if b.corre else Andarilhos.cfg().passo_s)
+
+
+## Onde ficar para agir na torre: na frente ou dos lados, sem pisar em outro mago.
+func _lugares_na_torre(b: Dictionary, c: Vector2i) -> Array:
+	return [[-1, 1], [0, 1], [1, 1], [-2, 1], [2, 1], [-2, 0], [2, 0], [-1, 2], [0, 2], [1, 2], [-3, 1], [3, 1], [-2, 2], [2, 2]].map(func(d): return c + Vector2i(d[0], d[1])).filter(
+		func(p): return m.mapa.dentro(p) and m.mapa.passavel(p) and p != m.pos and not bots.any(func(o): return o != b and (o.cel == p or (not o.rota.is_empty() and o.rota[-1] == p))))
+
+
 ## Escolhe a próxima torre e sai andando.
 func _partir(b: Dictionary, forcado: Array = []) -> void:
-	var indo: Array = bots.filter(func(o): return o != b and o.alvo != "").map(func(o): return o.alvo)
-	var a := forcado if not forcado.is_empty() else Andarilhos.escolher_alvo(m.jogador, m.mapa.id, b, rng, indo)
-	b.t = 6.0
+	var indo: Array = []  # torre com um da mesma cor a caminho, ou já com dois, não precisa de mais um
+	for o in bots:
+		if o != b and o.alvo != "" and (o.ordem == b.ordem or indo.count(o.alvo) > 0 or bots.any(func(x): return x != b and x != o and x.alvo == o.alvo)):
+			indo.append(o.alvo)
+	var na_raid_ja := bots.filter(func(o): return o != b and o.acao == "raid").size() >= int(Andarilhos.cfg().ajuda_raid)
+	var a := forcado if not forcado.is_empty() else Andarilhos.escolher_alvo(m.jogador, m.mapa.id, b, rng, indo, -1, not na_raid_ja)
+	b.t = rng.randf_range(2.0, 4.0)
 	b.fase = "descansa"
+	b.contra = ""
 	if a.is_empty():
+		_provocar(b)
 		return
-	var c := Ginasios.celula(String(a[0]))
-	var frente: Array = [-2, -1, 0, 1, 2].map(func(x): return c + Vector2i(x, 1 if absi(x) < 2 else 0)).filter(
-		func(p): return m.mapa.dentro(p) and m.mapa.passavel(p) and not bots.any(func(o): return o != b and o.cel == p))
-	if frente.is_empty():
+	var frente := _lugares_na_torre(b, Ginasios.celula(String(a[0])))
+	for alvo in frente.slice(0, 4):
+		var rota: Array = m.mapa.caminho(b.cel, alvo)
+		if rota.is_empty() and b.cel != alvo:
+			continue
+		b.rota = rota
+		b.alvo = String(a[0])
+		b.acao = String(a[1])
+		b.corre = b.acao in ["ocupar", "defender"]
+		b.fase = "anda"
 		return
-	var alvo: Vector2i = frente[rng.randi() % frente.size()]
-	var rota: Array = m.mapa.caminho(b.cel, alvo)
-	if rota.is_empty() and b.cel != alvo:
-		return
-	b.rota = rota
-	b.alvo = String(a[0])
-	b.acao = String(a[1])
-	b.fase = "anda"
 
 
 func _chegar(b: Dictionary) -> void:
 	var c := Andarilhos.cfg()
 	var id := String(b.alvo)
-	b.linha = 3
+	if b.acao == "provocar":
+		var o := _por_nome(String(b.contra))
+		if not o.is_empty() and o.fase == "descansa" and (o.vis as Vector2).distance_to(b.vis) < 3.0:
+			_disputar(b, o)
+		else:
+			_descansar(b)
+		return
+	var rival := _rival_na_torre(b)
+	if not rival.is_empty():
+		_disputar(b, rival)
+		return
+	_virar(b, Vector2(Ginasios.celula(id)))
 	b.fase = "age"
 	b.t = float(c.age_s)
 	match String(b.acao):
 		"raid":
 			b.t = float(c.raid_s)
+		"ocupar":  # chegou antes da hora: espera os segundos que faltam
+			var tr := Ginasios.torre(m.jogador, id)
+			if tr.guardas.is_empty() and bots.any(func(o): return o != b and o.alvo == id and o.acao == "ocupar" and o.fase == "age"):
+				b.acao = "visitar"  # já tem dono certo
+			elif not tr.guardas.is_empty():
+				b.acao = "atacar" if Andarilhos.pode_atacar(m.jogador, id, b) else ("fortalecer" if Andarilhos.pode_fortalecer(m.jogador, id, b) else "visitar")
+			else:
+				b.t = maxf(float(c.ocupar_s), int(tr.visto) + int(c.vaga_s) - Ginasios.agora() + 1.0)
+		"defender":
+			b.acao = "fortalecer" if Andarilhos.pode_fortalecer(m.jogador, id, b) else "visitar"
 		"atacar":
 			if not Andarilhos.pode_atacar(m.jogador, id, b):
 				b.acao = "ocupar" if Andarilhos.pode_ocupar(m.jogador, id) else "visitar"
 			elif not Ginasios.minha_guarda(Ginasios.torre(m.jogador, id)).is_empty():
 				b.t = float(c.defesa_s)
 				Som.efeito("suspense", -4.0)
-				m._recompensa("ginasio", "Atacaram a sua torre!", "%s na Torre %s: fale em %d s para defender." % [b.nome, Ginasios.info(id).nome, int(c.defesa_s)], Color("#ff9a5a"))
+				m._recompensa("ginasio", "Atacaram a sua torre!", "%s na Torre %s: %d s para defender." % [b.nome, Ginasios.info(id).nome, int(c.defesa_s)], Color("#ff9a5a"))
+				_chamar_aliado(id)
 		"fortalecer":
 			if not Andarilhos.pode_fortalecer(m.jogador, id, b):
 				b.acao = "visitar"
+	if b.acao == "visitar":
+		b.t = 1.0
+	b.tt = b.t
+
+
+## Atacaram a sua torre: um mago da sua Ordem que esteja livre larga tudo e corre para ajudar.
+func _chamar_aliado(id: String) -> void:
+	for b in bots:
+		if Andarilhos.aliado(m.jogador, b) and b.fase in ["descansa", "anda"]:
+			_partir(b, [id, "defender"])
+			if b.fase == "anda":
+				m._toast("%s está correndo para ajudar!" % b.nome, Tema.BOM)
+			return
 
 
 func _terminar(b: Dictionary) -> void:
@@ -153,6 +316,9 @@ func _descansar(b: Dictionary) -> void:
 	b.fase = "descansa"
 	b.alvo = ""
 	b.acao = ""
+	b.contra = ""
+	b.corre = false
+	b.firme = false
 	b.t = rng.randf_range(float(d[0]), float(d[1]))
 
 
@@ -172,11 +338,18 @@ func dica(c: Vector2i) -> String:
 		return ""
 	if _atacando_a_minha(b):
 		return "[E] Defender a torre contra %s!" % b.nome
+	if _tomando(b):
+		return "[E] Impedir %s de tomar a torre!" % b.nome
 	return "[E] Falar com %s (%s)" % [b.nome, Ginasios.nome_ordem(String(b.ordem))]
 
 
+## Rival tomando uma torre vazia: dá para vencer ele e ficar com a vaga.
+func _tomando(b: Dictionary) -> bool:
+	return b.fase == "age" and b.acao == "ocupar" and not Andarilhos.aliado(m.jogador, b)
+
+
 func _atacando_a_minha(b: Dictionary) -> bool:
-	return b.fase == "age" and b.acao == "atacar" and not Ginasios.minha_guarda(Ginasios.torre(m.jogador, String(b.alvo))).is_empty()
+	return b.fase in ["age", "disputa"] and b.acao == "atacar" and not Ginasios.minha_guarda(Ginasios.torre(m.jogador, String(b.alvo))).is_empty()
 
 
 const FALAS := {
@@ -199,7 +372,7 @@ func interagir(b: Dictionary) -> void:
 	var ops: Array = []
 	var faz: Array = []
 	var premio := "Prêmio: %d Lumes, 1 Doce de Ânimo e XP" % int(Andarilhos.cfg().duelo_lumes) if Andarilhos.vale_premio(j, String(b.nome)) else "O prêmio deste mago já saiu hoje"
-	ops.append({"texto": "Defender a torre!" if defesa else "Duelo rápido", "sub": "%s e %s, Nv %d, contra o seu grupo mais forte. %s" % [ms[0].nome, ms[1].nome, int(b.nivel), premio]})
+	ops.append({"texto": "Defender a torre!" if defesa else ("Impedir!" if _tomando(b) else "Duelo rápido"), "sub": "%s e %s, Nv %d, contra o seu grupo mais forte. %s" % [ms[0].nome, ms[1].nome, int(b.nivel), premio]})
 	faz.append("duelo")
 	var perto := _torre_para_ajudar(b) if amigo else []
 	if not perto.is_empty():
@@ -238,6 +411,7 @@ func duelar(b: Dictionary, defesa: bool) -> void:
 		m._toast("Nenhuma criatura livre para lutar agora.", Tema.TEXTO_SUAVE)
 		return
 	m.bloqueado = true
+	var tomando := _tomando(b)
 	m.minerando = Vector2i(-1, -1)
 	var cena := TelaBatalhaGinasio.new()
 	cena.time = time
@@ -252,11 +426,17 @@ func duelar(b: Dictionary, defesa: bool) -> void:
 	var luta: BatalhaGinasio = await cena.terminou
 	var venceu := luta.estado == BatalhaGinasio.Estado.VITORIA
 	var textos := Andarilhos.fim_do_duelo(j, b, luta, time)
+	if tomando and venceu:
+		Ginasios.torre(j, String(b.alvo)).visto = Ginasios.agora()  # a vaga recomeça: dá tempo de pôr a sua
+		textos.push_front("A Torre %s segue sem dono: deixe uma criatura lá!" % Ginasios.info(String(b.alvo)).nome)
 	if defesa:
 		if venceu:
 			Andarilhos.espantar(j, String(b.alvo))
 			textos.push_front("Torre defendida! %d minutos de paz e mais ânimo para a sua guardiã." % int(Andarilhos.cfg().paz_defesa_m))
 		else:
+			b.fase = "age"  # se um aliado brigava com ele, a briga acabou
+			b.contra = ""
+			b.firme = true
 			b.t = 0.0  # o ataque dele acontece
 			textos.push_front("%s passou por você. Sua torre perde ânimo." % b.nome)
 	m._autosalvar()
@@ -333,6 +513,8 @@ func desenhar_etiquetas(c: Control) -> void:
 		var cor := Ginasios.cor(String(b.ordem))
 		if b.fase == "age" and b.acao in ["fortalecer", "atacar", "ocupar"]:
 			_magia(c, b, p + Vector2(0, 8), cor)
+		elif b.fase == "disputa":
+			_choque(c, b, p + Vector2(0, 8), cor)
 		var txt := "%s · Nv %d" % [b.nome, int(b.nivel)]
 		var w := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 16
 		var r := Rect2((p + Vector2(-w / 2.0, -50)).round(), Vector2(roundf(w), 21))
@@ -341,7 +523,7 @@ func desenhar_etiquetas(c: Control) -> void:
 		feitas.append(r)
 		c.draw_style_box(Tema.caixa(Color("#150e26", 0.8), 9, cor.lightened(0.15), 2, 0), r)
 		c.draw_string(f, r.position + Vector2(0, 15), txt, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 14, Color("#d9ffd0") if Andarilhos.aliado(m.jogador, b) else Color.WHITE)
-		if _atacando_a_minha(b):
+		if _atacando_a_minha(b) or _tomando(b):
 			m._balao(c, Vector2(p.x, r.position.y - 6 + sin(m._t * 6.0) * 3.0), "!")
 
 
@@ -361,6 +543,10 @@ func _magia(c: Control, b: Dictionary, de: Vector2, cor: Color) -> void:
 			c.draw_circle(ate, 26.0 * (fr - 0.88) / 0.12 + 8.0, Color(cor.lightened(0.5), 0.5))
 	if not ataca:
 		c.draw_arc(ate, 34.0 + sin(m._t * 4.0) * 5.0, 0, TAU, 32, Color(cor.lightened(0.4), 0.6), 3.0)
+	var falta := clampf(float(b.t) / maxf(0.1, float(b.tt)), 0.0, 1.0)  # anel: quanto falta para ele conseguir
+	c.draw_arc(ate, 46.0, 0, TAU, 40, Color(0.05, 0.03, 0.1, 0.65), 9.0)
+	c.draw_arc(ate, 46.0, -PI / 2.0, -PI / 2.0 + TAU * (1.0 - falta), 40, cor.lightened(0.35), 5.0)
+
 
 
 func desenhar_mini(mini: Control, esc: Vector2) -> void:
@@ -371,3 +557,21 @@ func desenhar_mini(mini: Control, esc: Vector2) -> void:
 		var p: Vector2 = (b.vis + Vector2(0.5, 0.5)) * esc
 		mini.draw_circle(p, 3.6, Color(0, 0, 0, 0.8))
 		mini.draw_circle(p, 2.6, Ginasios.cor(String(b.ordem)).lightened(0.2))
+
+## Disputa entre dois magos: magia nos dois sentidos e faíscas onde as criaturas se batem.
+func _choque(c: Control, b: Dictionary, de: Vector2, cor: Color) -> void:
+	var o := _por_nome(String(b.contra))
+	if o.is_empty():
+		return
+	var ate: Vector2 = (o.vis as Vector2) * m.T - m.camera + Vector2(m.T / 2.0, 8)
+	var meio := (de + ate) / 2.0 + Vector2(0, 18)
+	for i in 3:
+		var fr := fposmod(m._t * 1.4 + i / 3.0, 1.0)
+		var q: Vector2 = de.lerp(meio, fr) - Vector2(0, sin(fr * PI) * 26.0)
+		c.draw_circle(q, 9.0, Color(cor, 0.35))
+		c.draw_circle(q, 5.0, cor.lightened(0.55))
+	var bate := absf(sin(float(b.t) * 4.0))
+	if bate < 0.35:
+		for i in 6:
+			var d := Vector2.RIGHT.rotated(i * TAU / 6.0 + float(b.t))
+			c.draw_line(meio + d * 8.0, meio + d * (30.0 - bate * 40.0), Color(1, 0.95, 0.7, 0.9), 3.0)
