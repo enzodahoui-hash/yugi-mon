@@ -50,6 +50,8 @@ var btn_carta: Button
 var nivel_rival := ""
 var regra_liga := false
 var usou_auto := false
+var licao := false  # primeiro duelo do jogo: Auto desligado só nele e três dicas curtas
+var _dica_licao: PanelContainer
 var painel_carta: PanelContainer
 var _carta_mirando := false
 var batalha: BatalhaEstrategica
@@ -254,6 +256,8 @@ func _montar_barra_chefe() -> void:
 
 
 func _process(dt: float) -> void:
+	if licao and batalha != null and not _formacao:
+		_atualizar_dica_licao()
 	_t += dt
 	if camada_chao:
 		camada_chao.queue_redraw()
@@ -963,7 +967,8 @@ func jogar_automatico() -> void:
 
 func _alternar_auto() -> void:
 	automatico = not automatico
-	Config.definir_batalha_automatica(automatico)
+	if not licao:  # a escolha feita na lição não muda a preferência do jogador
+		Config.definir_batalha_automatica(automatico)
 	Som.efeito("ui_clique")
 	_pintar_auto()
 	if _formacao:
@@ -1795,6 +1800,32 @@ func _destacar_ordem(atual: Mistico) -> void:
 		c.pivot_offset = Vector2(20, 20)
 	for m in _barra:
 		(_barra[m] as Control).queue_redraw()
+
+
+## A dica da vez no primeiro duelo: golpe eficaz, carta e casa. Some no Auto e quando não é a sua vez.
+func _atualizar_dica_licao() -> void:
+	if not licao:
+		return
+	if _dica_licao == null:
+		_dica_licao = PanelContainer.new()
+		_dica_licao.position = Vector2(300, 412)
+		_dica_licao.custom_minimum_size = Vector2(680, 0)
+		_dica_licao.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_dica_licao.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.FUNDO, 0.94), 12, Tema.OURO, 2, 12))
+		var l := Tema.label("", 18)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD
+		l.custom_minimum_size = Vector2(650, 0)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_dica_licao.add_child(l)
+		camada_ui.add_child(_dica_licao)
+	const DICAS := [
+		"1 de 3  ·  Toque num golpe e depois no inimigo. ▲ eficaz causa mais dano, ▼ fraco causa menos.",
+		"2 de 3  ·  Abra Carta: se a mana der, use uma. Ela não gasta a vez da criatura.",
+		"3 de 3  ·  Quem está na frente protege quem está atrás. Mover troca de casa, mas gasta a vez."]
+	var i := batalha.rodada - 1
+	_dica_licao.visible = not automatico and not tocando and batalha.pode_agir() and i >= 0 and i < DICAS.size() and not (painel_carta and is_instance_valid(painel_carta))
+	if _dica_licao.visible:
+		(_dica_licao.get_child(0) as Label).text = DICAS[i]
 
 
 func _limpar_painel() -> void:

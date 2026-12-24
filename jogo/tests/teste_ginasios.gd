@@ -60,6 +60,7 @@ func _initialize() -> void:
 	_doces()
 	_tomar()
 	_ocupada()
+	_captura_torre()
 	_luta()
 	_captura()
 	_camadas()
@@ -121,13 +122,36 @@ func _tempo() -> void:
 	var cheio := Ginasios.pm_agora(j, tr, g, T0)
 	_ok(cheio == m.pm(), "descansada: PM inteiro")
 	_ok(Ginasios.pm_agora(j, tr, g, T0 + 1800) < cheio, "o PM já cai na primeira meia hora")
+	var calma: Dictionary = Ginasios.cfg().npc
+	var ataque: float = calma.chance_ataque
+	calma.chance_ataque = 0.0
 	Ginasios.avancar(j, T0 + 4 * 3600)
 	_ok(Ginasios.lumes(j) == 0, "4 horas: ainda sem recompensa")
 	Ginasios.avancar(j, T0 + 5 * 3600)
-	_ok(Ginasios.lumes(j) == 40 and j.inventario.quantidade("doce_animo") >= 2, "5 horas: 40 Lumes e doces (%d)" % Ginasios.lumes(j))
+	_ok(Ginasios.lumes(j) == 60 and j.inventario.quantidade("doce_animo") >= 2, "5 horas: 60 Lumes e doces (%d)" % Ginasios.lumes(j))
 	_ok(not Ginasios.estado(j).noticias.is_empty(), "a recompensa vira aviso")
 	Ginasios.avancar(j, T0 + 6 * 3600)
-	_ok(Ginasios.lumes(j) == 40, "uma recompensa por dia")
+	_ok(Ginasios.lumes(j) == 60, "uma recompensa por dia")
+	calma.chance_ataque = ataque
+	# a guerra: ninguém fica muito tempo em paz, e quem cai volta com o que juntou
+	var quedas := 0
+	var ganhos := 0
+	var minutos := 0
+	for k in 40:
+		var y := _jogador()
+		Ginasios.estado(y).semente = 1000 + k
+		_dominar(y, "fogo_1", _livre(y))
+		for p in range(1, 60):
+			Ginasios.avancar(y, T0 + p * 600)
+			if Ginasios.minhas(y).is_empty():
+				quedas += 1
+				minutos += p * 10
+				ganhos += Ginasios.lumes(y)
+				_ok(Ginasios.estado(y).noticias.any(func(n): return n.size() > 5 and n[4] == "queda"), "a queda vira aviso")
+				break
+		_ok(Ginasios.torre(y, "fogo_1").ordem != "", "a torre nunca fica abandonada")
+	print("  guarda: %d de 40 caíram em 10 h, em média após %d min com %d Lumes" % [quedas, minutos / maxi(1, quedas), ganhos / maxi(1, quedas)])
+	_ok(quedas >= 30 and minutos / quedas > 50 and minutos / quedas < 300 and ganhos / quedas > 10, "a guerra tem ritmo")
 	# de uma vez ou aos poucos dá no mesmo
 	var a := _jogador()
 	var b := _jogador()
@@ -144,8 +168,8 @@ func _tempo() -> void:
 	# limite do dia: o que passa vira Aço
 	var k := _jogador()
 	var aco := k.inventario.aco_negro
-	var r := Ginasios.ganhar_lumes(k, 100, T0)
-	_ok(int(r.lumes) == 60 and k.inventario.aco_negro == aco + 200, "até 60 Lumes por dia, o resto vira Aço")
+	var r := Ginasios.ganhar_lumes(k, 440, T0)
+	_ok(int(r.lumes) == 400 and k.inventario.aco_negro == aco + 800, "até 400 Lumes por dia, o resto vira Aço")
 	_ok(int(Ginasios.ganhar_lumes(k, 10, T0 + 86400).lumes) == 10, "no outro dia volta a ganhar")
 
 
@@ -173,14 +197,70 @@ func _tomar() -> void:
 	_ok(not r.tomou and tr.guardas.all(func(g): return absf(float(g.animo) - 30.0) < 0.01), "uma vitória tira 50 de ânimo de cada")
 	r = Ginasios.fim_da_luta(j, "agua_1", tr.guardas.duplicate(), time, true, rng, T0)
 	_ok(r.tomou and tr.ordem == "" and tr.guardas.is_empty(), "a segunda derruba a torre")
-	_ok(Ginasios.lumes(j) == 5, "conquista: 5 Lumes")
+	_ok(Ginasios.lumes(j) == 10, "conquista: 10 Lumes")
+	_ok(Ginasios.rush_hoje(j, T0) == 1 and int(Ginasios.proximo_rush(j, T0).torres) == 3, "conta para o rush")
+	var antes := Ginasios.lumes(j)
+	var ouro := j.inventario.quantidade("selo_ouro")
+	Ginasios.somar_rush(j, T0)
+	Ginasios.somar_rush(j, T0)
+	_ok(Ginasios.lumes(j) == antes + 15 and j.inventario.quantidade("selo_ouro") == ouro + 2, "3 torres no dia: 15 Lumes e 2 Selos de Ouro")
+	_ok(Ginasios.rush_hoje(j, T0 + 86400) == 0, "o rush recomeça no outro dia")
+	var o: Dictionary = Ginasios.cfg().loja.itens[0]
+	Ginasios.estado(j).lumes = 100
+	for k in 4:
+		_ok(Ginasios.trocar(j, o, T0) == "", "troca %d" % k)
+	_ok(Ginasios.trocar(j, o, T0) != "" and Ginasios.lumes(j) == 20, "tem limite por dia e cobra certo")
+	_ok(Ginasios.trocar(j, o, T0 + 86400) == "", "volta no outro dia")
 	_ok(Ginasios.colocar(j, "agua_1", _livre(j), T0) == "" and tr.ordem == "fogo", "e ela fica com a minha cor")
-	for i in ["agua_2", "agua_3", "agua_4", "fogo_1"]:
+	for i in ["agua_2", "agua_3", "agua_4", "fogo_1", "fogo_3", "fogo_4", "vento_1"]:
 		_dominar(j, i, _livre(j))
 	var sexta := Ginasios.torre(j, "fogo_2", T0)
 	sexta.guardas.clear()
 	sexta.ordem = ""
-	_ok(Ginasios.colocar(j, "fogo_2", _livre(j), T0) != "", "no máximo 5 guardiãs fora")
+	_ok(Ginasios.colocar(j, "fogo_2", _livre(j), T0) != "", "no máximo 8 guardiãs fora")
+
+
+## Captura na torre: selo do jogador, fruta e insistência contam; as tentativas podem ser compradas com Lumes.
+func _captura_torre() -> void:
+	var j := _jogador()
+	var m := Mistico.criar("fumarel", 30, rng)
+	var c := Captura.na_torre(m, 5)
+	_ok(c.chances == 8 and not c.fica, "8 tentativas")
+	var ch := c.chance("muito_boa", false)
+	c.selo_mult = 1.9
+	_ok(c.chance("muito_boa", false, "pitanga_dourada") > ch * 2.0, "ouro e pitanga pesam")
+	c.selo_mult = 1.0
+	c.arremessar(false, 1.0, false)
+	_ok(c.chance("muito_boa", false) > ch, "cada falha ajuda a próxima")
+	Ginasios.estado(j).lumes = 45
+	c.pode_comprar = true
+	while c.chances > 0:
+		c.arremessar(false, 1.0, false)
+	_ok(not c.acabou() and c.comprar_extra(j) and c.chances == 3 and Ginasios.lumes(j) == 25, "ela espera e dá para comprar mais 3")
+	_ok(Captura.comprar_fruta(j, "pitanga_dourada") and Ginasios.lumes(j) == 5 and not c.comprar_extra(j), "fruta avulsa por Lumes")
+	c.pode_comprar = false
+	while not c.acabou():
+		c.arremessar(false, 1.0, false)
+	_ok(c.resultado == "fugiu", "sem Lumes, ela vai embora")
+	# quanto dá: 80% de pontaria, Muito boa
+	for caso in [["sem nada", 1.0, ""], ["Selo de Prata e Jabuticaba", 1.4, "jabuticaba_runica"], ["Selo de Ouro e Pitanga", 1.9, "pitanga_dourada"]]:
+		var linha: Array = []
+		for r in ["incomum", "rara", "epica", "lendaria"]:
+			var sp := ""
+			for id in Dados.especies:
+				if Dados.especies[id].raridade == r and Dados.estagio(id) >= (0 if r == "lendaria" else 1):
+					sp = id
+			if sp == "":
+				continue
+			var ok := 0
+			for k in 300:
+				var x := Captura.na_torre(Mistico.criar(sp, 30, rng), k)
+				x.selo_mult = caso[1]
+				while not x.acabou():
+					x.arremessar(rng.randf() < 0.8, 0.5, false, caso[2])
+				ok += int(x.resultado == "capturado")
+			linha.append("%s %d%%" % [r, roundi(ok / 3.0)])
+		print("  captura na torre, %s: %s" % [caso[0], ", ".join(linha)])
 
 
 func _ocupada() -> void:
@@ -368,6 +448,7 @@ func _prints() -> void:
 	Festas.desligada = true
 	var j := _jogador(34)
 	var agora := Ginasios.agora()
+	Ginasios.cfg().npc.chance_ataque = 0.0  # sem guerra durante as fotos
 	var m := await _mundo(j, "reino_fogo", Vector2i(55, 25))
 	_ok(m.mapa.extras.values().any(func(k): return String(k).begins_with("torre|")), "as torres estão no mapa")
 	for id in ["fogo_1", "fogo_3"]:

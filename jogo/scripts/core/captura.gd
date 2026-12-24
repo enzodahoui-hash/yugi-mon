@@ -28,7 +28,45 @@ var excelentes := 0  # arremessos Excelentes desta captura (conquistas)
 var selo_usado := ""  # selo do último arremesso
 ## Lendária na natureza: fica até ser capturada ou fugir (risco pequeno por falha), sem tentativas contadas.
 var fica := false
+## Guardiã de ginásio: tentativas da torre, chance que sobe a cada falha e mais tentativas por Lumes (captura.json → torre).
+var torre := false
+var extras_compradas := 0
+var pode_comprar := false  # dá para pagar mais tentativas: ela espera em vez de fugir na última
+var falhas := 0
 var erros_ouro := 0  # falhas que já somaram chance (Selo de Ouro contra lendária na natureza)
+
+
+static func na_torre(m: Mistico, semente := -1) -> Captura:
+	var c := Captura.new(m, int(dados().torre.tentativas), 1.0, semente)
+	c.torre = true
+	c.fica = false
+	return c
+
+
+## Preço de mais tentativas em Lumes (0 = já comprou todas).
+func preco_extra() -> int:
+	return int(dados().torre.extra_preco) if torre and extras_compradas < int(dados().torre.extra_vezes) else 0
+
+
+func comprar_extra(j: Jogador) -> bool:
+	var p := preco_extra()
+	if p <= 0 or acabou() or Ginasios.lumes(j) < p:
+		return false
+	Ginasios.estado(j).lumes = Ginasios.lumes(j) - p
+	extras_compradas += 1
+	chances += int(dados().torre.extra)
+	chances_total += int(dados().torre.extra)
+	return true
+
+
+## Uma fruta avulsa por Lumes, na hora da captura.
+static func comprar_fruta(j: Jogador, id: String) -> bool:
+	var p := int(dados().torre.frutas.get(id, 0))
+	if p <= 0 or Ginasios.lumes(j) < p:
+		return false
+	Ginasios.estado(j).lumes = Ginasios.lumes(j) - p
+	j.inventario.adicionar(id, 1)
+	return true
 
 
 static func dados() -> Dictionary:
@@ -123,6 +161,8 @@ static func lendaria(m: Mistico) -> bool:
 
 ## Quanto a chance já subiu com as falhas (0.25 = +25%).
 func bonus_erros() -> float:
+	if torre:
+		return minf(float(dados().torre.cresce_max), falhas * float(dados().torre.cresce))
 	var l: Dictionary = dados().lendaria
 	return minf(float(l.cresce_max), erros_ouro * float(l.cresce))
 
@@ -137,9 +177,18 @@ static func mult_fruta(fruta: String) -> float:
 	return float(dados().frutas.get(fruta, {}).get("mult", 1.0))
 
 
+## Chance da espécie nesta captura (na torre, a forma evoluída pesa menos).
+func base() -> float:
+	if not torre:
+		return chance_especie(mistico, raid)
+	var me: Array = dados().torre.mult_estagio
+	var est := 0 if lendaria(mistico) else Dados.estagio(mistico.especie_id)
+	return float(Dados.config_cartas.captura_base.get(mistico.raridade, 0.3)) * float(me[mini(est, me.size() - 1)])
+
+
 ## Chance final de um arremesso certeiro.
 func chance(acerto: String, curva: bool, fruta := "") -> float:
-	var c := chance_especie(mistico, raid) * selo_mult * float(dados().acertos[acerto].mult) * mult_fruta(fruta) * (1.0 + bonus_captura) * (1.0 + bonus_erros())
+	var c := base() * selo_mult * float(dados().acertos[acerto].mult) * mult_fruta(fruta) * (1.0 + bonus_captura) * (1.0 + bonus_erros())
 	if curva:
 		c *= float(dados().curva.mult)
 	return minf(float(dados().chance_max), c)
@@ -191,7 +240,9 @@ func arremessar(acertou: bool, anel: float, curva: bool, fruta := "") -> Diction
 		if rng.randf() < risco_fuga(selo_usado, fruta, acertou):
 			resultado = "fugiu"
 			r["fugiu"] = true
-	if resultado == "" and chances <= 0:
+	if resultado == "":
+		falhas += 1
+	if resultado == "" and chances <= 0 and not (torre and pode_comprar):
 		resultado = "fugiu"
 		if r.resultado in ["errou", "rebateu", "escapou"]:
 			r["fugiu"] = true

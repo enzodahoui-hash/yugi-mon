@@ -39,11 +39,12 @@
   }
  },
  "vagas": 5,
- "max_guardias": 5,
+ "max_guardias": 8,
  "animo": {
   "por_hora": 4,
   "por_derrota": 50,
-  "por_ataque_npc": 25,
+  "ataque_segurou": 8,
+  "ataque_acertou": 30,
   "pm_min": 0.6,
   "doces": {
    "doce_animo": 20,
@@ -55,24 +56,28 @@
  "npc": {
   "guardas_min": 2,
   "guardas_max": 4,
-  "graca_h": 5,
-  "chance_ataque_h": 0.12,
-  "chance_aliado_h": 0.2,
-  "chance_reforco_h": 0.35,
+  "_ritmo": "A guerra das torres anda de 10 em 10 minutos (passo_min), com o jogo aberto ou fechado. Depois de graca_min, cada torre sua pode ser atacada a cada passo (chance_ataque). A guardiã segura o ataque com a chance de 'segurar' (ânimo, IV e aliados ajudam).",
+  "passo_min": 10,
+  "graca_min": 20,
+  "chance_ataque": 0.4,
+  "chance_aliado": 0.03,
+  "chance_reforco": 0.1,
+  "segurar": {"base": 0.25, "animo": 0.35, "iv": 0.2, "aliado": 0.04, "max": 0.88},
   "nivel_de": -1,
   "nivel_ate": 3,
   "magos": ["Aurélio", "Benta", "Caetano", "Dalila", "Eleno", "Flora", "Gael", "Hilda", "Ivo", "Janaína", "Lisandro", "Marisol", "Nuno", "Olívia", "Petra", "Quirino", "Rosa", "Silas", "Tainá", "Ulisses", "Vera", "Zeno"]
  },
  "lumes": {
   "horas": 5,
-  "diaria": 40,
-  "extra_por_torre": 10,
-  "conquista": 5,
+  "diaria": 60,
+  "extra_por_torre": 15,
+  "conquista": 10,
   "doce_aliado": 1,
   "doces_aliado_dia": 5,
-  "limite_dia": 60,
-  "aco_por_lume": 5,
-  "hora_min": 1, "por_hora": 8, "por_hora_extra": 2, "itens_diaria": [
+  "limite_dia": 400,
+  "aco_por_lume": 20,
+  "_volta": "A guardiã que cai ou é chamada volta com por_hora Lumes (contados por minuto, a partir de volta_min minutos) e por_defesa para cada ataque segurado.",
+  "volta_min": 15, "por_hora": 12, "por_defesa": 2, "itens_diaria": [
    ["doce_animo", 2],
    ["po_arcano", 400]
   ]
@@ -82,13 +87,40 @@
   "doces": [1, 2],
   "doces_conquista": 2
  },
+ "rush": {
+  "_comentario": "Torres derrubadas no mesmo dia: cada marco paga uma vez.",
+  "marcos": [
+   {"torres": 3, "lumes": 15, "itens": [["selo_ouro", 2]]},
+   {"torres": 6, "lumes": 25, "itens": [["doce_universal", 3], ["doce_animo", 5]]},
+   {"torres": 10, "lumes": 40, "itens": [["tesouro_ouro", 1], ["selo_ouro", 3]]},
+   {"torres": 15, "lumes": 60, "itens": [["tesouro_runico", 1], ["doce_universal", 5]]},
+   {"torres": 20, "lumes": 80, "itens": [["tesouro_cristal", 1], ["selo_ouro", 5]]},
+   {"torres": 30, "lumes": 120, "itens": [["tesouro_estelar", 1], ["doce_universal", 10]]}
+  ]
+ },
+ "loja": {
+  "_comentario": "Trocas de Lumes (tela de Montarias, aba Trocas). por_dia: quantas vezes por dia.",
+  "itens": [
+   {"id": "doce_animo", "qtd": 5, "preco": 20, "por_dia": 4},
+   {"id": "jabuticaba_runica", "qtd": 5, "preco": 20, "por_dia": 4},
+   {"id": "pitanga_dourada", "qtd": 2, "preco": 35, "por_dia": 4},
+   {"id": "selo_ouro", "qtd": 2, "preco": 40, "por_dia": 3},
+   {"id": "doce_universal", "qtd": 3, "preco": 60, "por_dia": 2},
+   {"id": "caja_gemeo", "qtd": 3, "preco": 45, "por_dia": 2},
+   {"id": "incubadora_vermelha", "qtd": 1, "preco": 90, "por_dia": 1},
+   {"id": "bau_espiritual", "qtd": 1, "preco": 120, "por_dia": 1},
+   {"id": "tesouro_cristal", "qtd": 1, "preco": 180, "por_dia": 1},
+   {"id": "espirito_raro", "qtd": 1, "preco": 200, "por_dia": 1}
+  ]
+ },
  "captura": {
+  "_sem_sorte": "Depois de sem_sorte vitórias seguidas sem ninguém querer vir, a próxima é certa.",
+  "sem_sorte": 2,
   "chance": 0.4,
   "chance_conquista": 0.7,
-  "cintilante": 0.02,
+  "cintilante": 0.04,
   "iv_min": 9,
-  "chance_perfeito": 0.02,
-  "selos": 6
+  "chance_perfeito": 0.02
  },
  "totem_doce": 0.2,
  "batalha": {
@@ -119,9 +151,9 @@
  },
  "andarilhos": {
   "_comentario": "Magos que andam pelos mapas (24/12). Vestem os trajes do próprio jogo. Números: minutos (m), segundos (s).",
-  "por_mapa": 4, "troca_h": 2, "passo_s": 0.3, "age_s": 9, "defesa_s": 45, "raid_s": 75, "descansa_s": [8, 22],
-  "folga_torre_m": 15, "folga_sua_m": 60, "reforco_animo": 30, "ataque_animo": 35,
-  "ajuda_raid": 2, "reforcos_max": 3, "duelo_lumes": 3, "duelos_dia": 6,
+  "por_mapa": 6, "troca_h": 2, "passo_s": 0.27, "age_s": 7, "defesa_s": 45, "raid_s": 75, "descansa_s": [4, 10],
+  "folga_torre_m": 5, "folga_sua_m": 8, "paz_defesa_m": 20, "reforco_animo": 30, "ataque_animo": 35,
+  "ajuda_raid": 2, "reforcos_max": 3, "duelo_lumes": 5, "duelos_dia": 15,
   "visual": {
    "Aurélio": ["traje_couro_patrulha_menino", 2],
    "Benta": ["traje_explorador_menina", 3],

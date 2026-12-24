@@ -66,7 +66,7 @@ func _initialize() -> void:
 	_ok(Ginasios.estado(j).mapas_tomados.size() == 8, "tomar torres conta os 8 reinos")
 	j.nivel = 40
 	j.raid["vencidas"] = 15
-	Ginasios.estado(j).lumes = 12000
+	Ginasios.estado(j).lumes = 20000
 	for id in ["guara", "tapete", "vassoura"]:
 		_ok(Montarias.comprar(j, id) == "", "compra " + id)
 	_ok(Montarias.alternar(j, fora, na_agua) != "" and Montarias.flutua(j, fora), "não desce no meio da água")
@@ -238,10 +238,17 @@ func _nas_criaturas(m, rng: RandomNumberGenerator) -> void:
 	m.montarias_ui.abrir_loja()
 	for c in m.camada_modal.get_children():
 		if c is TelaMontarias:
+			c._trocar_aba(2)
+			await process_frame
+			await process_frame
+			_ok(c.botoes.keys().filter(func(k): return String(k).begins_with("troca_")).size() == Ginasios.cfg().loja.itens.size(), "todas as trocas aparecem")
+			if DisplayServer.get_name() != "headless":
+				await create_timer(0.4).timeout
+				root.get_texture().get_image().save_png("res://prints/montarias_trocas.png")
 			c._trocar_aba(1)
 			await process_frame
 			await process_frame
-			_ok(c.botoes.has("aba1") and c.botoes.size() == 12, "dez criaturas por página")
+			_ok(c.botoes.has("aba1") and c.botoes.size() == 13, "dez criaturas por página")
 			await _foto("montar_loja")
 			c.queue_free()
 	m.bloqueado = false

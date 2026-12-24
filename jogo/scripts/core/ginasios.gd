@@ -3,13 +3,16 @@ extends RefCounted
 ## Ginásios de rua: as Torres dos reinos (posições em data/torres.json, números em data/ginasios.json).
 ## Cada torre tem a cor da Ordem que a domina. O jogador escolhe a Ordem no começo do jogo, vence as guardiãs das
 ## outras cores (batalha_ginasio.gd) e deixa uma criatura. O ânimo cai com o tempo e, com ele, o PM; doces devolvem.
-## Com 5 horas de guarda sai a recompensa do dia, em Lumes. As horas são reais: contam com o jogo fechado.
+## Os rivais atacam a cada poucos minutos; quem cai volta para casa com os Lumes do tempo de guarda e dos ataques segurados.
+## Com 5 horas de guarda sai a recompensa do dia. O tempo é real: conta com o jogo fechado.
 ## Os rivais são magos do próprio jogo. Passe e servidor não existem aqui (docs/briefings/online-loja-passe.md).
 ## No save: Jogador.mundo.ginasios = {ordem, semente, lumes, lumes_dia, lumes_hoje, premio_dia, doces_dia, doces_hoje,
-## conquistas, torres: {id: torre}, noticias}. Torre: {ordem, visto, guardas: [{sp, nivel, semente, mago, animo, desde, uid, pago}]}.
+## conquistas, rush: [dia, torres], loja: {dia, vezes}, sem_oferta, historico: [[t, texto, bom]], torres: {id: torre}, noticias}.
+## Torre: {ordem, visto, guardas: [{sp, nivel, semente, mago, animo, desde, uid, pago, defesas}]}.
 
 static var _dados: Dictionary = {}
 static var _torres: Dictionary = {}
+static var _nivel_fixo := 0  # dentro de avancar(): a conta do time é feita uma vez só
 
 const HORA := 3600
 
@@ -79,7 +82,7 @@ static func estado(j: Jogador) -> Dictionary:
 		j.mundo["ginasios"] = {}
 	var e: Dictionary = j.mundo.ginasios
 	var padrao := {"ordem": "", "semente": randi() % 1000000, "lumes": 0, "lumes_dia": -1, "lumes_hoje": 0, "premio_dia": -1,
-		"doces_dia": -1, "doces_hoje": 0, "conquistas": 0, "diarias": 0, "torres": {}, "noticias": [], "mapas_tomados": []}
+		"doces_dia": -1, "doces_hoje": 0, "conquistas": 0, "diarias": 0, "torres": {}, "noticias": [], "mapas_tomados": [], "rush": [-1, 0], "loja": {"dia": -1, "vezes": {}}, "sem_oferta": 0, "historico": []}
 	for k in padrao:
 		if not e.has(k):
 			e[k] = padrao[k]
@@ -134,6 +137,8 @@ static func _ocupar_npc(j: Jogador, id: String, tr: Dictionary, t: int, r: Rando
 
 ## Nível das guardiãs: perto da média das 3 melhores do jogador.
 static func nivel_base(j: Jogador) -> int:
+	if _nivel_fixo > 0:
+		return _nivel_fixo
 	var ns := j.estabulo.map(func(m): return m.nivel)
 	ns.sort()
 	ns.reverse()
@@ -240,6 +245,7 @@ static func destaque(j: Jogador, tr: Dictionary) -> Dictionary:
 static func avancar(j: Jogador, t := -1) -> void:
 	if t < 0:
 		t = agora()
+	_nivel_fixo = nivel_base(j)
 	for id in estado(j).torres.keys():
 		if int(estado(j).get("treino", 0)) < 1 and not info(id).is_empty():  # saves de antes de 24/12: as guardiãs antigas ficaram para trás
 			_treinar(j, id, estado(j).torres[id], t, 99)
@@ -248,6 +254,7 @@ static func avancar(j: Jogador, t := -1) -> void:
 			continue
 		_avancar_torre(j, id, estado(j).torres[id], t)
 	estado(j).treino = 1
+	_nivel_fixo = 0
 
 
 ## Os magos treinam: a guardiã que ficou muito abaixo das suas sobe até `n` níveis (nunca passa da sua média).
@@ -264,41 +271,82 @@ static func _avancar_torre(j: Jogador, id: String, tr: Dictionary, t: int) -> vo
 		for g in tr.guardas:
 			g.desde = mini(int(g.desde), t)
 		return
-	var horas := int((t - int(tr.visto)) / HORA)
-	if horas > 96:  # muito tempo fora: 4 dias bastam para tudo o que podia acontecer
-		tr.visto = int(tr.visto) + (horas - 96) * HORA if minha_guarda(tr).is_empty() else int(tr.visto)
-		horas = 96
-	for i in horas:
-		tr.visto = int(tr.visto) + HORA
-		_hora(j, id, tr, int(tr.visto))
-	if t - int(tr.visto) >= HORA:
+	var passo := passo_s()
+	var n := int((t - int(tr.visto)) / passo)
+	var maximo := int(48 * HORA / passo)
+	if n > maximo:  # muito tempo fora: dois dias bastam para tudo o que podia acontecer
+		if minha_guarda(tr).is_empty():
+			tr.visto = int(tr.visto) + (n - maximo) * passo
+		n = maximo
+	for i in n:
+		tr.visto = int(tr.visto) + passo
+		_passo(j, id, tr, int(tr.visto))
+	if t - int(tr.visto) >= passo:
 		tr.visto = t
 
 
-static func _hora(j: Jogador, id: String, tr: Dictionary, t: int) -> void:
-	var r := _rng(j, id, int(t / HORA))
+static func passo_s() -> int:
+	return int(cfg().npc.passo_min) * 60
+
+
+## A chance de a guardiã segurar um ataque: descansada, com IV bom e aliados ao lado, ela aguenta mais.
+static func chance_segurar(j: Jogador, tr: Dictionary, g: Dictionary) -> float:
+	var c: Dictionary = cfg().npc.segurar
+	var m := mistico_de(j, g)
+	var iv := 0.5
+	if m:
+		iv = (int(m.iv.hp) + int(m.iv.atk) + int(m.iv.def)) / 45.0
+	return minf(float(c.max), float(c.base) + float(c.animo) * float(g.animo) / 100.0 + float(c.iv) * iv + float(c.aliado) * (tr.guardas.size() - 1))
+
+
+## Um mago rival ataca a torre com a sua guardiã. Devolve se ela segurou.
+static func atacar_minha(j: Jogador, tr: Dictionary, r: RandomNumberGenerator) -> bool:
+	var meu := minha_guarda(tr)
+	var segurou := r.randf() < chance_segurar(j, tr, meu)
+	if segurou:
+		meu["defesas"] = int(meu.get("defesas", 0)) + 1
+	for g in tr.guardas:
+		g.animo = maxf(0.0, float(g.animo) - float(cfg().animo.ataque_segurou if segurou else cfg().animo.ataque_acertou))
+	return segurou
+
+
+## 10 minutos de guerra nesta torre.
+static func _passo(j: Jogador, id: String, tr: Dictionary, t: int) -> void:
+	var passo := passo_s()
+	var r := _rng(j, id, int(t / passo))
 	var n: Dictionary = cfg().npc
 	var meu := minha_guarda(tr)
-	_treinar(j, id, tr, t, 1)
+	if int(t / HORA) != int((t - passo) / HORA):
+		_treinar(j, id, tr, t, 1)
 	for g in tr.guardas:
-		var h := clampf(float(t - int(g.desde)) / HORA, 0.0, 1.0)
-		g.animo = maxf(0.0, float(g.animo) - h * float(cfg().animo.por_hora))
+		g.animo = maxf(0.0, float(g.animo) - clampf(float(t - int(g.desde)), 0.0, passo) / HORA * float(cfg().animo.por_hora))
+	var rival := ""
+	var o_rival := ""
 	if not meu.is_empty():
 		_pagar_guarda(j, id, meu, t)
-		if t - int(meu.desde) > int(n.graca_h) * HORA and r.randf() < float(n.chance_ataque_h):
-			for g in tr.guardas:
-				g.animo = maxf(0.0, float(g.animo) - float(cfg().animo.por_ataque_npc))
-		elif tr.guardas.size() < int(n.guardas_max) and r.randf() < float(n.chance_aliado_h):
+		# um mago andarilho que agiu aqui agora há pouco já valeu por este passo; quem defendeu ganha uns minutos de paz
+		var folga: bool = t - int(Andarilhos.estado(j).torre.get(id, 0)) < passo
+		if not folga and t - int(meu.desde) > int(n.graca_min) * 60 and r.randf() < float(n.chance_ataque):
+			var outras := ordens().filter(func(o): return o != ordem(j))
+			o_rival = outras[r.randi() % outras.size()]
+			rival = String(n.magos[r.randi() % n.magos.size()])
+			atacar_minha(j, tr, r)
+		elif tr.guardas.size() < int(n.guardas_max) and r.randf() < float(n.chance_aliado):
 			tr.guardas.append(_guarda_npc(j, id, String(tr.ordem), t, r))  # um aliado da mesma cor veio ajudar
-	elif not tr.guardas.is_empty() and tr.guardas.size() < int(n.guardas_max) and r.randf() < float(n.chance_reforco_h):
+	elif not tr.guardas.is_empty() and tr.guardas.size() < int(n.guardas_max) and r.randf() < float(n.chance_reforco):
 		tr.guardas.append(_guarda_npc(j, id, String(tr.ordem), t, r))
 	for g in tr.guardas.duplicate():
 		if float(g.animo) <= 0.0:
-			if String(g.uid) != "":
-				_voltou(j, id, g, t, "ficou sem ânimo")
 			tr.guardas.erase(g)
+			if String(g.uid) != "":
+				_voltou(j, id, g, t, "%s, da %s, venceu" % [rival, nome_ordem(o_rival)] if rival != "" else "ela ficou sem ânimo")
 	if tr.guardas.is_empty():
 		_ocupar_npc(j, id, tr, t, r)
+		if o_rival != "":  # quem derrubou fica com a torre
+			tr.ordem = o_rival
+			for g in tr.guardas:
+				g.sp = especie_para(o_rival, int(g.nivel), r)
+			tr.guardas[0].mago = rival
 
 
 static func _noticia(j: Jogador, icone: String, titulo: String, texto: String, cor_n: Color) -> void:
@@ -307,10 +355,30 @@ static func _noticia(j: Jogador, icone: String, titulo: String, texto: String, c
 		estado(j).noticias.pop_front()
 
 
+## O que aconteceu nas suas torres, do mais novo para o mais velho: [[t, texto, bom]].
+static func anotar(j: Jogador, t: int, texto: String, bom: bool) -> void:
+	var h: Array = estado(j).historico
+	h.push_front([t, texto, bom])
+	if h.size() > 12:
+		h.pop_back()
+
+
+## A guardiã foi derrubada: volta para casa com o que ganhou, e o jogador fica sabendo na hora.
 static func _voltou(j: Jogador, id: String, g: Dictionary, t: int, motivo: String) -> void:
 	var m := j.buscar(String(g.uid))
+	var n := lumes_ao_voltar(j, g, t)
+	var pago := texto_lumes(ganhar_lumes(j, n, t)) if n > 0 else ""
 	if m:
-		_noticia(j, "doce_animo", "%s voltou para casa" % m.nome_exibido(), "Torre %s: %s depois de %d h." % [info(id).nome, motivo, int((t - int(g.desde)) / HORA)], Color("#d8d2e6"))
+		var d := int(g.get("defesas", 0))
+		var txt := "Torre %s: %s. Ficou %s%s." % [info(id).nome, motivo, tempo_curto(t - int(g.desde)), " e segurou %d ataque%s" % [d, "" if d == 1 else "s"] if d > 0 else ""]
+		_noticia(j, "res://arte/criaturas/%s.png" % m.especie_id, "%s caiu!" % m.nome_exibido(), txt + (" " + pago if pago != "" else ""), Color("#ff9a7a"))
+		estado(j).noticias.back().append_array(["queda", n])
+		anotar(j, t, "%s caiu na Torre %s%s" % [m.nome_exibido(), info(id).nome, ": " + pago if pago != "" else ""], false)
+
+
+static func tempo_curto(s: int) -> String:
+	var mi := maxi(0, int(s / 60))
+	return "%d min" % mi if mi < 60 else ("%d h %02d" % [int(mi / 60), mi % 60])
 
 
 # ================================================================ Lumes
@@ -365,6 +433,7 @@ static func _pagar_guarda(j: Jogador, id: String, g: Dictionary, t: int) -> void
 	var nome := m.nome_exibido() if m else "Sua guardiã"
 	if int(e.premio_dia) == hoje(t):
 		var x := ganhar_lumes(j, int(c.extra_por_torre), t)
+		anotar(j, t, "%s fez 5 horas na Torre %s: %s" % [nome, info(id).nome, texto_lumes(x)], true)
 		_noticia(j, "lume", "Mais uma torre firme!", "%s segura a Torre %s. %s." % [nome, info(id).nome, texto_lumes(x)], cor_clara(ordem(j)))
 		return
 	e.premio_dia = hoje(t)
@@ -374,6 +443,7 @@ static func _pagar_guarda(j: Jogador, id: String, g: Dictionary, t: int) -> void
 	for it in c.itens_diaria:
 		j.inventario.adicionar(String(it[0]), int(it[1]))
 		extras.append("+%d %s" % [int(it[1]), Dados.itens.get(it[0], {}).get("nome", it[0])])
+	anotar(j, t, "Recompensa do dia com %s: %s" % [nome, texto_lumes(r)], true)
 	_noticia(j, "lume", "Recompensa do dia!", "%s segurou a Torre %s por 5 horas. %s, %s." % [nome, info(id).nome, texto_lumes(r), ", ".join(extras)], Color("#ffe27a"))
 
 
@@ -433,22 +503,17 @@ static func colocar(j: Jogador, id: String, m: Mistico, t := -1) -> String:
 	if tr.guardas.is_empty():
 		tr.visto = t
 	tr.ordem = ordem(j)
-	tr.guardas.append({"sp": m.especie_id, "nivel": m.nivel, "semente": 0, "mago": j.nome, "animo": 100.0, "desde": t, "uid": m.uid, "pago": -1})
+	tr.guardas.append({"sp": m.especie_id, "nivel": m.nivel, "semente": 0, "mago": j.nome, "animo": 100.0, "desde": t, "uid": m.uid, "pago": -1, "defesas": 0})
 	return ""
 
 
-## Lumes de quem é chamada antes das 5 horas: por hora cheia de guarda, a partir de 1 hora. A primeira do dia rende como a
-## recompensa do dia; as outras, como o extra por torre. Depois que a recompensa saiu, não há mais o que pagar hoje.
-static func lumes_ao_voltar(j: Jogador, g: Dictionary, t := -1) -> int:
+## Lumes que a guardiã traz para casa, caindo ou chamada: pelo tempo de guarda e por ataque segurado.
+static func lumes_ao_voltar(_j: Jogador, g: Dictionary, t := -1) -> int:
 	if t < 0:
 		t = agora()
 	var c: Dictionary = cfg().lumes
-	var h := mini(int(c.horas), int((t - int(g.desde)) / HORA))
-	if int(g.pago) >= 0 or h < int(c.hora_min):
-		return 0
-	var e := estado(j)
-	var primeira := int(e.premio_dia) != hoje(t) and int(e.get("volta_dia", -1)) != hoje(t)
-	return h * int(c.por_hora if primeira else c.por_hora_extra)
+	var mi := int((t - int(g.desde)) / 60)
+	return int(mi * float(c.por_hora) / 60.0) + int(g.get("defesas", 0)) * int(c.por_defesa) if mi >= int(c.volta_min) else 0
 
 
 ## O que acontece se chamar a guardiã agora, para a pergunta da tela.
@@ -458,11 +523,9 @@ static func texto_chamar(j: Jogador, id: String) -> String:
 	if g.is_empty():
 		return ""
 	var n := lumes_ao_voltar(j, g)
-	var txt := "Você recebe %d Lumes pelas horas de guarda." % n
-	if int(g.pago) >= 0:
-		txt = "A recompensa dela já foi paga."
-	elif n == 0:
-		txt = "Com menos de %d hora de guarda ela volta sem Lumes." % int(cfg().lumes.hora_min)
+	var txt := "Ela traz %d Lumes pelo tempo de guarda e pelos ataques que segurou." % n
+	if n == 0:
+		txt = "Com menos de %d minutos de guarda ela volta sem Lumes." % int(cfg().lumes.volta_min)
 	return txt + ("\nEla está sozinha: a Torre %s fica vaga." % info(id).nome if tr.guardas.size() == 1 else "\nA torre continua com as outras guardiãs.")
 
 
@@ -480,7 +543,6 @@ static func recolher(j: Jogador, id: String, t := -1) -> String:
 		tr.ordem = ""
 	if n <= 0:
 		return ""
-	estado(j)["volta_dia"] = hoje(t)
 	return texto_lumes(ganhar_lumes(j, n, t))
 
 
@@ -565,6 +627,7 @@ static func fim_da_luta(j: Jogador, id: String, caidas: Array, time: Array, venc
 		var mapa_id := String(info(id).get("mapa", ""))
 		if mapa_id != "" and not mapa_id in estado(j).mapas_tomados:
 			estado(j).mapas_tomados.append(mapa_id)
+		textos.append_array(somar_rush(j, t))
 		textos.push_front("A torre ficou sem dono! " + texto_lumes(ganhar_lumes(j, int(cfg().lumes.conquista), t)))
 	j.inventario.adicionar("doce_animo", doces)
 	textos.append("+%d Doce%s de Ânimo, +%d Essência Mística" % [doces, "s" if doces > 1 else "", ess])
@@ -574,12 +637,92 @@ static func fim_da_luta(j: Jogador, id: String, caidas: Array, time: Array, venc
 	return {"tomou": tomou, "textos": textos}
 
 
+# ================================================================ rush: torres derrubadas no dia
+
+static func rush_hoje(j: Jogador, t := -1) -> int:
+	var r: Array = estado(j).rush
+	return int(r[1]) if int(r[0]) == hoje(t if t >= 0 else agora()) else 0
+
+
+## O próximo marco do rush ({} = já fez todos hoje).
+static func proximo_rush(j: Jogador, t := -1) -> Dictionary:
+	var n := rush_hoje(j, t)
+	for m in cfg().rush.marcos:
+		if int(m.torres) > n:
+			return m
+	return {}
+
+
+## Mais uma torre no chão. Devolve os textos do prêmio, se bateu um marco.
+static func somar_rush(j: Jogador, t: int) -> Array:
+	var n := rush_hoje(j, t) + 1
+	estado(j).rush = [hoje(t), n]
+	for m in cfg().rush.marcos:
+		if int(m.torres) == n:
+			for it in m.itens:
+				Rotina.dar(j, String(it[0]), int(it[1]))
+			var pago := "%s, +%s" % [texto_lumes(ganhar_lumes(j, int(m.lumes), t)), Rotina.texto_itens(m.itens)]
+			anotar(j, t, "Rush de %d torres: %s" % [n, pago], true)
+			_noticia(j, "chama_sequencia", "Rush de %d torres!" % n, pago, Color("#ffb34d"))
+			return ["Rush de %d torres no dia! %s" % [n, pago]]
+	return ["Rush de hoje: %d torre%s" % [n, "" if n == 1 else "s"]]
+
+
+# ================================================================ trocas de Lumes
+
+static func trocas_hoje(j: Jogador, id: String, t := -1) -> int:
+	var l: Dictionary = estado(j).loja
+	return int(l.vezes.get(id, 0)) if int(l.dia) == hoje(t if t >= 0 else agora()) else 0
+
+
+## Por que não dá para trocar agora ("" = dá).
+static func motivo_troca(j: Jogador, o: Dictionary, t := -1) -> String:
+	if trocas_hoje(j, String(o.id), t) >= int(o.por_dia):
+		return "Volta amanhã"
+	if lumes(j) < int(o.preco):
+		return "Faltam %d" % (int(o.preco) - lumes(j))
+	if (String(o.id).begins_with("bau_espiritual") or String(o.id).begins_with("espirito_")) and not Rotina.tem_bau(j):
+		return "Abre com os Espíritos"
+	return ""
+
+
+static func trocar(j: Jogador, o: Dictionary, t := -1) -> String:
+	if t < 0:
+		t = agora()
+	var porque := motivo_troca(j, o, t)
+	if porque != "":
+		return porque
+	var e := estado(j)
+	if int(e.loja.dia) != hoje(t):
+		e.loja = {"dia": hoje(t), "vezes": {}}
+	e.loja.vezes[o.id] = trocas_hoje(j, String(o.id), t) + 1
+	e.lumes = int(e.lumes) - int(o.preco)
+	Rotina.dar(j, String(o.id), int(o.qtd))
+	return ""
+
+
+# ================================================================ captura
+
+## Depois da vitória: sorteia se alguém quer vir. Com o azar acumulado, uma hora é certa.
+static func oferta(j: Jogador, caidas: Array, tomou: bool, rng: RandomNumberGenerator) -> Mistico:
+	var e := estado(j)
+	var m := sortear_captura(caidas, tomou, rng, int(e.sem_oferta) >= int(cfg().captura.sem_sorte))
+	e.sem_oferta = 0 if m else int(e.sem_oferta) + 1
+	return m
+
+
+## O menor e o maior PM que o sorteio do IV pode dar a esta guardiã capturada.
+static func faixa_pm(m: Mistico) -> Array:
+	var lo := int(cfg().captura.iv_min)
+	return [lo, 15].map(func(v): return Mistico.criar(m.especie_id, m.nivel, RandomNumberGenerator.new(), {"hp": v, "atk": v, "def": v}).pm())
+
+
 ## Uma guardiã vencida pode querer vir com você (null = nenhuma). Mesma espécie e mesmo nível que ela tinha na torre,
 ## mas outro indivíduo: o IV é sorteado de novo (e muda o PM), com 100% raro e chance maior de vir Cintilante.
-static func sortear_captura(caidas: Array, tomou: bool, rng: RandomNumberGenerator) -> Mistico:
+static func sortear_captura(caidas: Array, tomou: bool, rng: RandomNumberGenerator, certo := false) -> Mistico:
 	var c: Dictionary = cfg().captura
 	var ops := caidas.filter(func(g): return String(g.uid) == "")
-	if ops.is_empty() or rng.randf() >= float(c.chance_conquista if tomou else c.chance):
+	if ops.is_empty() or not certo and rng.randf() >= float(c.chance_conquista if tomou else c.chance):
 		return null
 	return guardia_capturavel(ops[rng.randi() % ops.size()], rng)
 

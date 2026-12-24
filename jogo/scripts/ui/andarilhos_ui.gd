@@ -124,7 +124,7 @@ func _chegar(b: Dictionary) -> void:
 			b.t = float(c.raid_s)
 		"atacar":
 			if not Andarilhos.pode_atacar(m.jogador, id, b):
-				b.acao = "visitar"
+				b.acao = "ocupar" if Andarilhos.pode_ocupar(m.jogador, id) else "visitar"
 			elif not Ginasios.minha_guarda(Ginasios.torre(m.jogador, id)).is_empty():
 				b.t = float(c.defesa_s)
 				Som.efeito("suspense", -4.0)
@@ -136,12 +136,12 @@ func _chegar(b: Dictionary) -> void:
 
 func _terminar(b: Dictionary) -> void:
 	var id := String(b.alvo)
-	if String(b.acao) in ["atacar", "fortalecer"]:
+	if String(b.acao) in ["atacar", "fortalecer", "ocupar"]:
 		var r := Andarilhos.agir(m.jogador, id, b, String(b.acao), rng)
 		if r.fez:
 			var minha_cor: bool = Andarilhos.aliado(m.jogador, b)
 			if r.minha or (r.tomou and minha_cor) or Vector2(Ginasios.celula(id)).distance_to(m.pos_vis) < 12.0:
-				m._toast(String(r.texto), Tema.BOM if minha_cor else (Color("#ffb0a8") if r.minha else Tema.TEXTO))
+				m._toast(String(r.texto), Tema.BOM if minha_cor or r.has("segurou") else (Color("#ffb0a8") if r.minha else Tema.TEXTO))
 			if r.minha or r.tomou:
 				m.ginasios_ui.mostrar_noticias()
 				m._autosalvar()
@@ -255,7 +255,7 @@ func duelar(b: Dictionary, defesa: bool) -> void:
 	if defesa:
 		if venceu:
 			Andarilhos.espantar(j, String(b.alvo))
-			textos.push_front("Torre defendida! Uma hora de paz por lá.")
+			textos.push_front("Torre defendida! %d minutos de paz e mais ânimo para a sua guardiã." % int(Andarilhos.cfg().paz_defesa_m))
 		else:
 			b.t = 0.0  # o ataque dele acontece
 			textos.push_front("%s passou por você. Sua torre perde ânimo." % b.nome)
@@ -331,7 +331,7 @@ func desenhar_etiquetas(c: Control) -> void:
 		if not _na_tela(p):
 			continue
 		var cor := Ginasios.cor(String(b.ordem))
-		if b.fase == "age" and b.acao in ["fortalecer", "atacar"]:
+		if b.fase == "age" and b.acao in ["fortalecer", "atacar", "ocupar"]:
 			_magia(c, b, p + Vector2(0, 8), cor)
 		var txt := "%s · Nv %d" % [b.nome, int(b.nivel)]
 		var w := f.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 16

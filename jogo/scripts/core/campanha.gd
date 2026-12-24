@@ -226,6 +226,30 @@ static func especie_arbusto_secreto(rng: RandomNumberGenerator, nivel_jogador :=
 	return epicas[rng.randi_range(0, epicas.size() - 1)]
 
 
+## O selvagem da primeira batalha do jogo: da área, sem vantagem de tipo contra a criatura do jogador e com até 85% do PM dela.
+static func primeiro_selvagem(area: Array, meu: Mistico, rng: RandomNumberGenerator) -> Mistico:
+	var bons: Array = []
+	for id in area:
+		var e: Dictionary = Dados.especies.get(id, {})
+		if e.is_empty() or String(e.raridade) in ["epica", "lendaria", "suprema"] or Dados.linha_de(id)[0] != id:
+			continue
+		if (e.elementos as Array).all(func(el): return Dados.multiplicador(String(el), meu.elementos) <= 1.0):
+			bons.append(id)
+	if bons.is_empty():
+		bons = area
+	var m: Mistico
+	var ids := bons.duplicate()
+	for i in range(ids.size() - 1, 0, -1):
+		var k := rng.randi_range(0, i)
+		var x = ids[i]; ids[i] = ids[k]; ids[k] = x
+	for id in ids:
+		for nv in [3, 2, 1]:
+			m = Mistico.criar(id, nv, rng)
+			if m.pm() <= meu.pm() * 0.85:
+				return m
+	return m
+
+
 static func criar_selvagem(id: String, nivel: int, tamanho_time: int, rng: RandomNumberGenerator) -> Mistico:
 	var cfg: Dictionary = Dados.config_cartas.selvagem
 	var f := clampf(tamanho_time / 3.0, 0.34, 1.0)

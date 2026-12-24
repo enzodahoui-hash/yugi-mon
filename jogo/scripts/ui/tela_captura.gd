@@ -34,8 +34,9 @@ var _dir_ant := Vector2.ZERO
 var _passo_ant := Vector2.ZERO
 var _fundo: Texture2D
 var _voando := false
+var _acabou_selo := false  # o último selo do jogador saiu neste arremesso
 var fruta := ""
-var selo := "cobre"
+var selo := "cobre"  # na torre: "raid" (o selo que a torre dá), "prata" ou "ouro" (os do jogador)
 var _msg: Label
 var _info: Label
 var _lado: VBoxContainer
@@ -91,6 +92,8 @@ func _ready() -> void:
 	_lado.custom_minimum_size = Vector2(300, 0)
 	_lado.add_theme_constant_override("separation", 8)
 	add_child(_lado)
+	if sessao.torre:
+		selo = "raid"
 	if usa_selos_do_jogador:
 		for sid in ["ouro", "prata", "cobre"]:
 			if jogador.inventario.quantidade("selo_" + sid) > 0:
@@ -118,8 +121,18 @@ func _montar_lado() -> void:
 			_montar_lado())
 		b.disabled = q <= 0 or _voando
 		b.tooltip_text = String(Dados.itens[id].texto)
-		b.custom_minimum_size = Vector2(250, 40)
+		b.custom_minimum_size = Vector2(218 if sessao.torre else 250, 40)
 		h.add_child(b)
+		if sessao.torre:
+			var pf := int(Captura.dados().torre.frutas[id])
+			var c := _botao_lumes("+1", pf, func():
+				if Captura.comprar_fruta(jogador, id):
+					fruta = id
+					Som.efeito("doce")
+				_montar_lado())
+			c.tooltip_text = "Comprar 1 %s por %d Lumes" % [Dados.itens[id].nome, pf]
+			c.disabled = _voando or sessao.acabou() or Ginasios.lumes(jogador) < pf
+			h.add_child(c)
 	if usa_selos_do_jogador:
 		_lado.add_child(Tema.label("Selo", 17, Tema.OURO, true))
 		for sid in ["cobre", "prata", "ouro"]:
@@ -129,6 +142,26 @@ func _montar_lado() -> void:
 				_montar_lado())
 			b.disabled = q <= 0
 			_lado.add_child(b)
+	if sessao.torre:
+		_lado.add_child(Tema.label("Selo", 17, Tema.OURO, true))
+		for sid in ["raid", "prata", "ouro"]:
+			var meu: bool = sid != "raid"
+			var q := jogador.inventario.quantidade("selo_" + sid) if meu else sessao.chances
+			var nome := "Selo da Torre" if not meu else "%s ×%d (chance ×%s)" % [Dados.config_cartas.selos[sid].nome, q, str(Dados.config_cartas.selos[sid].multiplicador).replace(".", ",")]
+			var b := Tema.botao(("✔ " if selo == sid else "") + nome, func():
+				selo = sid
+				_montar_lado())
+			b.disabled = _voando or meu and q <= 0
+			_lado.add_child(b)
+		var pe := sessao.preco_extra()
+		if pe > 0:
+			var be := _botao_lumes("+%d tentativas" % int(Captura.dados().torre.extra), pe, func():
+				if sessao.comprar_extra(jogador):
+					Som.efeito("doce")
+				_montar_lado(), sessao.chances <= 2)
+			be.disabled = _voando or sessao.acabou() or Ginasios.lumes(jogador) < pe
+			_lado.add_child(be)
+		_lado.add_child(Tema.label("Você tem %d Lumes" % Ginasios.lumes(jogador), 15, Color("#ffe27a")))
 	var cartas := int(jogador.inventario.cartas.get("aprisionamento", 0)) if jogador else 0
 	if cartas > 0:
 		var ca := Tema.botao("Carta de Aprisionamento ×%d (captura garantida)" % cartas, _usar_carta, true)
@@ -145,15 +178,31 @@ func _montar_lado() -> void:
 	_atualizar_info()
 
 
+func _botao_lumes(t: String, preco: int, faz: Callable, destaque := false) -> Button:
+	var b := Tema.botao("%s  ·  %d" % [t, preco], faz, destaque)
+	b.icon = load("res://arte/itens/lume.png")
+	b.add_theme_constant_override("icon_max_width", 22)
+	b.custom_minimum_size = Vector2(108, 40)
+	return b
+
+
+func _mult_selo() -> float:
+	return float(Dados.config_cartas.selos[selo].multiplicador) if selo != "raid" else 1.0
+
+
 func _atualizar_info() -> void:
 	var dif: String = {"facil": "fácil", "media": "média", "dificil": "difícil"}[Captura.dificuldade(sessao.mistico)]
-	if usa_selos_do_jogador:
-		sessao.selo_mult = float(Dados.config_cartas.selos[selo].multiplicador)  # a chance mostrada é a do selo escolhido
+	if usa_selos_do_jogador or sessao.torre:
+		sessao.selo_mult = _mult_selo()  # a chance mostrada é a do selo escolhido
 	var ch := sessao.chance("muito_boa", false, fruta)
 	_info.text = "Chances: %d/%d   ·   Dificuldade: %s   ·   com acerto Muito boa: %d%%" % [sessao.chances, sessao.chances_total, dif, roundi(ch * 100)]
 	if sessao.fica:
 		_info.text = "Lendária: ela fica, sem limite de arremessos   ·   com acerto Muito boa: %d%%   ·   risco de fugir se falhar: %d%%" % [roundi(ch * 100), roundi(Captura.risco_fuga(selo, fruta) * 100)]
-	if sessao.erros_ouro > 0:
+	if sessao.torre:
+		_info.text = "Tentativas: %d de %d   ·   com acerto Muito boa: %d%%" % [sessao.chances, sessao.chances_total, roundi(ch * 100)]
+		if sessao.chances <= 0:
+			_info.text = "Acabaram as tentativas. Compre mais com Lumes ou deixe ir."
+	if sessao.bonus_erros() > 0:
 		_info.text += "   ·   chance +%d%% pelas falhas" % roundi(sessao.bonus_erros() * 100)
 	if usa_selos_do_jogador and selos_restantes() <= 0:
 		_info.text += "   ·   sem selos!"
@@ -176,7 +225,7 @@ func anel() -> float:
 func _process(dt: float) -> void:
 	_t += dt
 	if _selo:
-		_selo.cor = COR_SELO.get(selo if usa_selos_do_jogador else "raid", Tema.OURO)
+		_selo.cor = COR_SELO.get(selo if usa_selos_do_jogador or sessao.torre else "raid", Tema.OURO)
 		var tr := _selo.tremor if Config.efeitos_completos() else 0.0
 		position = Vector2(randf_range(-tr, tr), randf_range(-tr, tr)).round() if tr > 0.4 else Vector2.ZERO
 		if not _voando:
@@ -300,6 +349,14 @@ func arremessar_para(ponto: Vector2, curva := false) -> void:
 	var f := fruta
 	if f != "" and jogador and not jogador.inventario.remover(f):
 		f = ""
+	if sessao.torre:
+		if selo != "raid" and not jogador.inventario.remover("selo_" + selo):
+			selo = "raid"
+		sessao.selo_mult = _mult_selo()
+		sessao.selo_usado = selo
+		sessao.pode_comprar = sessao.preco_extra() > 0 and Ginasios.lumes(jogador) >= sessao.preco_extra()
+		if selo != "raid" and jogador.inventario.quantidade("selo_" + selo) <= 0:
+			_acabou_selo = true
 	if f != "":
 		jogador.diario["frutas_usadas"] = int(jogador.diario.get("frutas_usadas", 0)) + 1
 	fruta = ""
@@ -315,6 +372,9 @@ func arremessar_para(ponto: Vector2, curva := false) -> void:
 	ultimo = r
 	await _animar(r, curva, ponto.x - x0)
 	_giro = 0.0
+	if _acabou_selo:
+		_acabou_selo = false
+		selo = "raid"
 	if not sessao.acabou():
 		await _selo.voltar_para_mao(ORIGEM)
 	_voando = false
@@ -421,7 +481,7 @@ func _desenhar_frente() -> void:
 	if not sessao.acabou() and _arte.modulate.a > 0.5:
 		c.draw_arc(CENTRO + Vector2(0, -20), RAIO_ANEL * anel(), 0, TAU, 64, _cor_anel(), 5.0)
 		c.draw_arc(CENTRO + Vector2(0, -20), RAIO_ANEL, 0, TAU, 64, Color(1, 1, 1, 0.18), 2.0)
-	var cor: Color = COR_SELO.get(selo if usa_selos_do_jogador else "raid", Tema.OURO)
+	var cor: Color = COR_SELO.get(selo if usa_selos_do_jogador or sessao.torre else "raid", Tema.OURO)
 	if _arrastando and forca_giro() > 0.12:  # o aro enche conforme gira; cheio, a curva está armada
 		var cheio := curva_armada()
 		c.draw_arc(_selo.pos, 60, 0, TAU, 40, Color(0, 0, 0, 0.35), 7.0)

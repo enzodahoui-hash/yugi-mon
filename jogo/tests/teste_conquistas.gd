@@ -85,8 +85,9 @@ func _atributos() -> void:
 	_checar(Atributos.textos("vinculo", 20)[0] == "+10% de chance de captura", "texto inteiro: " + Atributos.textos("vinculo", 20)[0])
 	_checar(Atributos.falta_degrau("arcano", 0) == 10 and Atributos.falta_degrau("arcano", 11) == 1, "próximo degrau")
 	# redistribuir: 1ª grátis, depois paga; o deck a mais volta para a coleção
-	while j.deck.size() < j.deck_max():
-		j.ganhar_carta("furia_arcana")
+	for carta in Dados.cartas:  # o deck tem limite de cópias: enche com cartas diferentes
+		if j.deck.size() < j.deck_max():
+			j.ganhar_carta(carta)
 	var total := Atributos.gastos(j)
 	_checar(Atributos.refazer(j) == "" and j.pontos_livres == total and Atributos.gastos(j) == 0, "1º recomeço grátis")
 	_checar(j.deck.size() == j.deck_max(), "deck cabe de novo")

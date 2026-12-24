@@ -3,6 +3,8 @@
   "chances": {"base": 5, "por_aprendiz": 1, "mais_dano": 1, "perfeitos_min": 3, "por_perfeitos": 2, "max": 10},
   "_lendaria": "Lendária na natureza (pedido do dono em 24/12): sem número fixo de tentativas. Ela fica, e a cada arremesso que não captura há um risco pequeno de fugir: o do selo, mais 'sem_fruta' e 'errou' (nem acertou). Cada falha com Selo de Ouro soma 'cresce' na chance do próximo arremesso, até 'cresce_max'. Na raid nada muda: as tentativas são contadas.",
   "lendaria": {"fuga": {"ouro": 0.03, "prata": 0.08, "cobre": 0.16}, "sem_fruta": 0.03, "errou": 0.02, "cresce": 0.25, "cresce_max": 2.0},
+  "_torre": "Guardiã de ginásio vencida (pedido do dono em 24/12): a torre dá 'tentativas' selos, a forma evoluída pesa menos ('mult_estagio'), e cada falha soma 'cresce' na chance até 'cresce_max'. O jogador pode trocar o selo da torre por um Selo de Prata ou de Ouro dele, e pagar Lumes por fruta avulsa ou por mais 'extra' tentativas ('extra_preco', até 'extra_vezes').",
+  "torre": {"tentativas": 8, "mult_estagio": [1.0, 0.85, 0.7], "cresce": 0.1, "cresce_max": 0.6, "extra": 3, "extra_preco": 20, "extra_vezes": 3, "frutas": {"jabuticaba_runica": 5, "pitanga_dourada": 20, "caja_gemeo": 15}},
   "_mult_estagio": "Fase L6: a chance da espécie na natureza é multiplicada pelo estágio da linha (índice 0 = 1ª forma ou espécie sem evolução, 1 = 2ª forma, 2 = 3ª). Lendárias, supremas e raids não mudam.",
   "mult_estagio": [1.0, 0.7, 0.45],
   "_chance_base_raid": "Chance da espécie para os CHEFES DE RAID, por raridade (no lugar da tabela de cartas.json, que vale na natureza). Calibrada para um jogador que acerta 80%: forma final 3★ ~75%, dragão 5★ ~55%, lendária 5★ com 2 Jabuticabas ~35%.",

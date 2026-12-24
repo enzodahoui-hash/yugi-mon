@@ -1,11 +1,11 @@
 class_name TelaMontarias
 extends Control
-## Estábulo de montarias: comprar com Lumes, escolher qual usar ou montar nas próprias criaturas (segunda aba).
+## Loja de Lumes: montarias, montar nas próprias criaturas (segunda aba) e trocas do dia (terceira).
 
 signal mudou
 
 var jogador: Jogador
-var aba := 0  # 0 = compradas, 1 = minhas criaturas
+var aba := 0  # 0 = compradas, 1 = minhas criaturas, 2 = trocas de Lumes
 var pagina := 0
 var botoes := {}  # testes
 var _msg := ""
@@ -29,8 +29,8 @@ func _montar() -> void:
 	PecasGinasio.fundo(self, cor)
 	PecasGinasio.texto(self, "Montarias", 36, Tema.OURO, Rect2(40, 20, 600, 48), 0, true)
 	var minhas := Montarias.misticos(jogador)
-	for k in 2:
-		var b := PecasGinasio.botao(self, ["Compradas", "Minhas criaturas (%d)" % minhas.size()][k], Rect2([330, 510][k], 22, [168, 270][k], 44), _trocar_aba.bind(k), aba == k, 17)
+	for k in 3:
+		var b := PecasGinasio.botao(self, ["Compradas", "Minhas criaturas (%d)" % minhas.size(), "Trocas"][k], Rect2([250, 400, 660][k], 22, [142, 252, 130][k], 44), _trocar_aba.bind(k), aba == k, 17)
 		botoes["aba%d" % k] = b
 	PecasGinasio.texto(self, "Valem ao ar livre. Monte e desça com o botão Montar ou a tecla Shift.", 17, Tema.TEXTO_SUAVE, Rect2(42, 70, 760, 28))
 	var pl := PecasGinasio.painel(self, Rect2(880, 22, 360, 66), Color("#1d1430"), cor, 2)
@@ -39,10 +39,13 @@ func _montar() -> void:
 	PecasGinasio.texto(pl, "Ganhe defendendo torres", 15, Tema.TEXTO_SUAVE, Rect2(80, 38, 270, 22))
 	if aba == 1:
 		_criaturas(minhas)
+	elif aba == 2:
+		_trocas()
 	else:
 		_compradas(cor)
 	PecasGinasio.texto(self, _msg if _msg != "" else ["Montado, cada casa conta um pouco menos para os ovos, mas você anda bem mais: no fim eles chocam antes.",
-		"Quanto mais rara, mais rápida. Enquanto ela leva você, o companheiro descansa."][aba], 16, (Color("#ffb0a8") if _ruim else Color("#b8ffb0")) if _msg != "" else Tema.TEXTO_SUAVE, Rect2(40, 630, 1050, 50))
+		"Quanto mais rara, mais rápida. Enquanto ela leva você, o companheiro descansa.",
+		"Lumes vêm dos ginásios: derrube torres, deixe guardiãs e faça o rush do dia. As trocas voltam todo dia."][aba], 16, (Color("#ffb0a8") if _ruim else Color("#b8ffb0")) if _msg != "" else Tema.TEXTO_SUAVE, Rect2(40, 630, 1050, 50))
 	if _festa:
 		move_child(_festa, -1)
 	for n in get_children():
@@ -57,6 +60,30 @@ func _trocar_aba(k: int) -> void:
 	_msg = ""
 	Som.efeito("ui_clique")
 	_montar.call_deferred()
+
+
+## Trocas do dia: itens que ajudam a capturar, evoluir e defender torres.
+func _trocas() -> void:
+	var l: Array = Ginasios.cfg().loja.itens
+	for i in l.size():
+		var o: Dictionary = l[i]
+		var id := String(o.id)
+		var p := PecasGinasio.painel(self, Rect2(40 + (i % 5) * 242, 108 + floori(i / 5.0) * 256, 232, 246), Color("#1d1430"), Color("#8d7ab8"), 2, 16)
+		PecasGinasio.figura(p, "res://arte/itens/%s.png" % Rotina.icone_item(id), Rect2(76, 12, 80, 80))
+		PecasGinasio.texto(p, "%d× %s" % [int(o.qtd), Rotina.nome_item(id)], 16, Color.WHITE, Rect2(4, 98, 224, 28), 1, true)
+		PecasGinasio.texto(p, "Hoje: %d de %d" % [Ginasios.trocas_hoje(jogador, id), int(o.por_dia)], 14, Tema.TEXTO_SUAVE, Rect2(8, 128, 216, 22), 1)
+		PecasGinasio.texto(p, "%d Lumes" % int(o.preco), 20, Color("#ffe27a"), Rect2(8, 152, 216, 30), 1, true)
+		var fora := Ginasios.motivo_troca(jogador, o)
+		var b := PecasGinasio.botao(p, "Trocar" if fora == "" else fora, Rect2(26, 190, 180, 44), func():
+			var r := Ginasios.trocar(jogador, o)
+			_ruim = r != ""
+			_msg = r if _ruim else "Você recebeu %d× %s." % [int(o.qtd), Rotina.nome_item(id)]
+			Som.efeito("ui_erro" if _ruim else "doce")
+			if not _ruim:
+				mudou.emit()
+			_montar.call_deferred(), fora == "", 16)
+		b.disabled = fora != ""
+		botoes["troca_" + id] = b
 
 
 ## As criaturas que levam o mago, dez por página.

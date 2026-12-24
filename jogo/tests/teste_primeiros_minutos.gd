@@ -12,6 +12,46 @@ func _ok(c: bool, t: String) -> void:
 		print("FALHOU: ", t)
 
 
+## Primeiro duelo do jogo: Auto desligado só nele, três dicas e a preferência do jogador intacta.
+func _licao() -> void:
+	var antes := Config.batalha_automatica()
+	Config.definir_batalha_automatica(true)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	var cena := TelaEstrategica.new()
+	cena.licao = true
+	cena.automatico = false
+	cena.jogador = Jogador.novo("Lina", "floresta", rng)
+	var meus: Array[Mistico] = [Mistico.criar("brasalim", 8, rng), Mistico.criar("caprito", 8, rng)]
+	var deles: Array[Mistico] = [Mistico.criar("fumarel", 6, rng), Mistico.criar("caprito", 6, rng)]
+	cena.time_jogador = meus
+	cena.time_inimigo = deles
+	cena.nome_adversario = "Soldado do Eclipse"
+	cena.modo = Modos.modo("mago").duplicate(true)
+	cena.nivel_rival = "aluno"
+	root.add_child(cena)
+	for i in 5: await process_frame
+	cena.comecar_luta()
+	var vistas := {}
+	var fim := Time.get_ticks_msec() + 45000
+	while Time.get_ticks_msec() < fim and vistas.size() < 3 and not cena.batalha.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA]:
+		await process_frame
+		if cena._dica_licao and cena._dica_licao.visible:
+			var t: String = (cena._dica_licao.get_child(0) as Label).text
+			if not vistas.has(t):
+				vistas[t] = true
+				if vistas.size() == 1:
+					await _foto("duelo_dica")
+			elif not cena.tocando:
+				cena._agir(func(): cena.batalha.acao_automatica())
+	_ok(vistas.size() >= 2, "as dicas aparecem no primeiro duelo (%d)" % vistas.size())
+	cena._alternar_auto()
+	_ok(Config.batalha_automatica(), "mexer no Auto da lição não muda a preferência")
+	cena.free()
+	Engine.time_scale = 1.0
+	Config.definir_batalha_automatica(antes)
+
+
 func _initialize() -> void:
 	Jogador.caminho_save = "user://teste_save_primeiros_minutos.json"
 	Dados.garantir()
@@ -107,6 +147,28 @@ func _initialize() -> void:
 		for x in mundo.mapa.largura:
 			if mundo.mapa.tile(Vector2i(x, y)) == "a":
 				_ok(mundo._texto_dica(Vector2i(x, y)).contains("Arena"), "a porta da Arena diz que dá para duelar")
+	# primeira luta: sem vantagem contra a criatura do jogador e com até 85% do PM dela, para qualquer inicial
+	var area_ini: Array = mundo.mapa.especies_selvagens if not mundo.mapa.especies_selvagens.is_empty() else ["caprito"]
+	for id in Dados.especies:
+		if Dados.linha_de(id)[0] != id or String(Dados.especies[id].raridade) in ["epica", "lendaria", "suprema"]:
+			continue
+		var meu := Mistico.criar(id, 5, rng)
+		var s := Campanha.primeiro_selvagem(area_ini, meu, rng)
+		_ok(s.pm() <= meu.pm() * 0.85, "1ª luta de %s: %s tem %d de PM contra %d" % [id, s.nome, s.pm(), meu.pm()])
+	# a missão da mina: 6 batidas, e a última sempre solta um item
+	for v in 20:
+		var jm := Jogador.novo("Mina", "fogo", rng)
+		jm.missoes = {"m02_aco_negro": {"estado": "ativa", "progresso": 0}}
+		_ok(int(Missoes.def("m02_aco_negro").objetivo.quantidade) == 6, "missão da mina com 6 batidas")
+		for b in 5:
+			_ok(not Missoes.ultima_batida(jm), "ainda não é a última")
+			Missoes.registrar(jm, "minerar_batidas")
+		_ok(Missoes.ultima_batida(jm), "a 6ª é a que solta o item")
+		Missoes.registrar(jm, "minerar_batidas")
+		_ok(jm.missoes.m02_aco_negro.estado == "pronta" and not Missoes.ultima_batida(jm), "fecha na 6ª")
+	for t in Dados.mineracao.drops:
+		_ok(PedraMineracao.criar(t).achado_comum() != "", "a pedra %s tem um achado para dar" % t)
+	await _licao()
 	# toda fase de vida do mago tem folha no mapa, nos dois gêneros
 	var mago := Jogador.new()
 	for g in ["menina", "menino"]:

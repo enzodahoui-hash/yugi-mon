@@ -51,6 +51,16 @@ func bater(rng: RandomNumberGenerator, fortuna := 0, extra_itens := 0.0) -> Dict
 	return r
 
 
+## O achado mais comum desta pedra (a última batida da primeira missão da mina sempre solta um).
+func achado_comum() -> String:
+	var drops: Dictionary = Dados.mineracao.drops[tipo]
+	var melhor := ""
+	for id in drops:
+		if id != "pedra_elemento" and not String(id).begins_with("carta") and (melhor == "" or float(drops[id]) > float(drops[melhor])):
+			melhor = id
+	return melhor
+
+
 ## Avança o tempo (em segundos). Quando a recarga acaba, a pedra renasce cheia.
 func avancar(segundos: float) -> void:
 	if recarga_restante <= 0.0:

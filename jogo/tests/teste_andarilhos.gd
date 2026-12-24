@@ -77,19 +77,20 @@ func _torres() -> void:
 	t += 16 * 60
 	n0 = tr.guardas.size()
 	_ok(Andarilhos.agir(j, id, rival, "fortalecer", r, t).fez and tr.guardas.size() == n0 + 1, "e depois deixa mais uma de guarda")
-	# a sua torre: 5 horas de paz, depois no máximo um ataque por hora, e o ânimo cai pouco
+	# a sua torre: 20 minutos de paz, depois um ataque a cada poucos minutos, que a guardiã segura ou não
 	tr.guardas = []
 	tr.ordem = ""
 	_ok(Ginasios.colocar(j, id, j.estabulo[1], t) == "", "coloca a criatura")
-	_ok(not Andarilhos.pode_atacar(j, id, rival, t + 2 * 3600), "horas de paz")
-	t += 6 * 3600
+	_ok(not Andarilhos.pode_atacar(j, id, rival, t + 10 * 60), "minutos de paz")
+	Ginasios.cfg().npc.chance_ataque = 0.0
+	t += 25 * 60
 	_ok(Andarilhos.pode_atacar(j, id, rival, t), "depois pode")
 	var antes := Ginasios.animo_agora(tr, tr.guardas[0], t)
 	x = Andarilhos.agir(j, id, rival, "atacar", r, t)
-	_ok(x.minha and absf(antes - Ginasios.animo_agora(tr, tr.guardas[0], t) - 25.0) < 0.1, "um ataque tira 25 de ânimo da sua")
-	_ok(not Andarilhos.pode_atacar(j, id, rival, t + 40 * 60), "uma hora entre ataques")
+	_ok(x.minha and absf(antes - Ginasios.animo_agora(tr, tr.guardas[0], t) - (8.0 if x.has("segurou") else 30.0)) < 0.1, "segurando perde 8 de ânimo, senão 30")
+	_ok(not Andarilhos.pode_atacar(j, id, rival, t + 5 * 60), "uns minutos entre ataques")
 	Andarilhos.espantar(j, id, t + 3600)
-	_ok(not Andarilhos.pode_atacar(j, id, rival, t + 3600 + 1800), "defender dá uma hora de paz")
+	_ok(not Andarilhos.pode_atacar(j, id, rival, t + 3600 + 15 * 60), "defender dá 20 minutos de paz")
 	var amigo := {"nome": "Rosa", "ordem": "fogo", "nivel": 25, "sp": "fumarel", "semente": 9}
 	_ok(not Andarilhos.pode_atacar(j, id, amigo, t + 9 * 3600), "aliado não ataca a sua torre")
 	x = Andarilhos.agir(j, id, amigo, "fortalecer", r, t + 9 * 3600)
@@ -97,7 +98,7 @@ func _torres() -> void:
 	Ginasios.recolher(j, id)
 	for i in 30:
 		var alvo := Andarilhos.escolher_alvo(j, "reino_fogo", rival, r, [], t + 20 * 3600)
-		_ok(alvo.size() == 2 and alvo[1] in ["raid", "fortalecer", "atacar", "visitar"], "sempre tem para onde ir")
+		_ok(alvo.size() == 2 and alvo[1] in ["raid", "fortalecer", "atacar", "ocupar", "visitar"], "sempre tem para onde ir")
 
 
 func _duelo() -> void:

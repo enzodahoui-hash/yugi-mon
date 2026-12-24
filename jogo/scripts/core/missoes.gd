@@ -109,6 +109,12 @@ static func ativas(j: Jogador) -> Array:
 	return r
 
 
+## Falta só uma batida para fechar a missão da mina do começo do jogo?
+static func ultima_batida(j: Jogador) -> bool:
+	var e = j.missoes.get("m02_aco_negro")
+	return e is Dictionary and String(e.get("estado", "")) == "ativa" and int(e.get("progresso", 0)) == int(def("m02_aco_negro").objetivo.quantidade) - 1
+
+
 ## Registra um evento (capturar, vencer, minerar_batidas, coletar, nivel_mago).
 ## "elementos" são os do Místico envolvido: missões com objetivo.elemento só contam
 ## quando ele é desse elemento. Retorna os ids das missões que ficaram prontas.

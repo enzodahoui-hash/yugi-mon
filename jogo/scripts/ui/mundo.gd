@@ -2483,6 +2483,8 @@ func _aplicar_batida(p: PedraMineracao, cel: Vector2i, visual := true) -> bool:
 		r.aco = int(r.aco) * 2
 		if visual:
 			_toast("Veio Duplo! Aço em dobro.", Tema.OURO)
+	if (r.itens as Dictionary).is_empty() and Missoes.ultima_batida(jogador):
+		r.itens[p.achado_comum()] = 1
 	r.aco = roundi(int(r.aco) * Lar.mult(jogador, "aco"))  # pet de fogo/pedra/metal em casa
 	jogador.inventario.aco_negro += int(r.aco)
 	jogador.diario.aco_total += int(r.aco)
@@ -2905,8 +2907,10 @@ func _encontro(forcar_especie := "", procurado := {}) -> void:
 	# a primeira batalha do jogo é guiada: selvagem de nível baixo, sem o bônus "3 contra 1"
 	var guiada: bool = forcar_especie == "" and not jogador.mundo.get("batalha_guiada_feita", false) and int(jogador.diario.get("batalhas", 0)) == 0
 	if guiada:
-		ini = Mistico.criar(id, 3, rng)
-	if procurado.is_empty():
+		ini = Campanha.primeiro_selvagem(area, time_vivo[0], rng)
+	if guiada:
+		ini.sortear_sexo(rng)  # sem sortear o IV de novo: o PM já foi conferido
+	elif procurado.is_empty():
 		ini.sortear_individuo(rng, int(jogador.atributos.percepcao))
 	else:
 		ini = Guilda.criar_procurado(procurado, maxi(3, _nivel_medio_time()), time_vivo.size(), rng)

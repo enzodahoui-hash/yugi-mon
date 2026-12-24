@@ -59,7 +59,7 @@ static func _livre(j: Jogador, id: String, minutos: int, t: int) -> bool:
 	return t - int(estado(j).torre.get(id, 0)) >= minutos * 60
 
 
-## Dá para atacar esta torre agora? A sua só depois das horas de paz e no máximo uma vez por hora.
+## Dá para atacar esta torre agora? A sua só depois dos primeiros minutos de paz.
 static func pode_atacar(j: Jogador, id: String, bot: Dictionary, t := -1) -> bool:
 	if t < 0:
 		t = Ginasios.agora()
@@ -69,7 +69,7 @@ static func pode_atacar(j: Jogador, id: String, bot: Dictionary, t := -1) -> boo
 	var meu := Ginasios.minha_guarda(tr)
 	if meu.is_empty():
 		return _livre(j, id, int(cfg().folga_torre_m), t)
-	return t - int(meu.desde) > int(Ginasios.cfg().npc.graca_h) * Ginasios.HORA and _livre(j, id, int(cfg().folga_sua_m), t)
+	return t - int(meu.desde) > int(Ginasios.cfg().npc.graca_min) * 60 and _livre(j, id, int(cfg().folga_sua_m), t)
 
 
 static func pode_fortalecer(j: Jogador, id: String, bot: Dictionary, t := -1) -> bool:
@@ -81,7 +81,15 @@ static func pode_fortalecer(j: Jogador, id: String, bot: Dictionary, t := -1) ->
 	return tr.guardas.size() < int(Ginasios.cfg().npc.guardas_max) or tr.guardas.any(func(g): return Ginasios.animo_agora(tr, g, t) < 80.0)
 
 
-## Para onde ele vai: [id da torre, "raid" | "fortalecer" | "atacar" | "visitar"]. `evitar`: torres com outro mago a caminho.
+## Torre no chão, sem ninguém há uns minutos: o primeiro mago que chegar fica com ela.
+static func pode_ocupar(j: Jogador, id: String, t := -1) -> bool:
+	if t < 0:
+		t = Ginasios.agora()
+	var tr := Ginasios.torre(j, id, t)
+	return tr.guardas.is_empty() and t - int(tr.visto) >= 180
+
+
+## Para onde ele vai: [id da torre, "raid" | "fortalecer" | "atacar" | "ocupar" | "visitar"]. `evitar`: torres com outro mago a caminho.
 static func escolher_alvo(j: Jogador, mapa_id: String, bot: Dictionary, r: RandomNumberGenerator, evitar: Array = [], t := -1) -> Array:
 	if t < 0:
 		t = Ginasios.agora()
@@ -95,10 +103,12 @@ static func escolher_alvo(j: Jogador, mapa_id: String, bot: Dictionary, r: Rando
 			continue
 		if id in evitar:
 			continue
-		if pode_fortalecer(j, id, bot, t):
+		if pode_ocupar(j, id, t):
+			ops.append([7, id, "ocupar"])
+		elif pode_fortalecer(j, id, bot, t):
 			ops.append([4, id, "fortalecer"])
 		elif pode_atacar(j, id, bot, t):
-			ops.append([5, id, "atacar"])
+			ops.append([9 if not Ginasios.minha_guarda(Ginasios.torre(j, id, t)).is_empty() else 5, id, "atacar"])
 		else:
 			ops.append([1, id, "visitar"])
 	if ops.is_empty():
@@ -131,14 +141,27 @@ static func agir(j: Jogador, id: String, bot: Dictionary, acao: String, r: Rando
 				g.animo = float(g.animo) + minf(100.0 - Ginasios.animo_agora(tr, g, t), float(cfg().reforco_animo))
 			res.texto = "%s animou as guardiãs da Torre %s." % [bot.nome, nome_t]
 		res.fez = true
+	elif acao == "ocupar" and pode_ocupar(j, id, t):
+		tr.ordem = String(bot.ordem)
+		tr.visto = t
+		_por_guarda(j, id, tr, bot, t, r)
+		res.merge({"fez": true, "tomou": true, "texto": "%s tomou a Torre %s para a %s." % [bot.nome, nome_t, Ginasios.nome_ordem(String(bot.ordem))]}, true)
 	elif acao == "atacar" and pode_atacar(j, id, bot, t):
+		res.texto = "%s atacou a Torre %s." % [bot.nome, nome_t]
+		if res.minha:
+			if Ginasios.atacar_minha(j, tr, r):
+				var mm := j.buscar(String(meu.uid))
+				res.texto = "%s segurou o ataque de %s na Torre %s! +%d Lumes na volta." % [mm.nome_exibido() if mm else "Sua guardiã", bot.nome, nome_t, int(Ginasios.cfg().lumes.por_defesa)]
+				res["segurou"] = true
+		else:
+			for g in tr.guardas:
+				g.animo = maxf(0.0, float(g.animo) - float(cfg().ataque_animo))
 		for g in tr.guardas.duplicate():
-			g.animo = maxf(0.0, float(g.animo) - float(Ginasios.cfg().animo.por_ataque_npc if res.minha else cfg().ataque_animo))
 			if Ginasios.animo_agora(tr, g, t) <= 0.0:
 				if String(g.uid) != "":
-					Ginasios._voltou(j, id, g, t, "%s atacou e venceu" % bot.nome)
+					Ginasios._voltou(j, id, g, t, "%s, da %s, venceu" % [bot.nome, Ginasios.nome_ordem(String(bot.ordem))])
+					res["caiu"] = true
 				tr.guardas.erase(g)
-		res.texto = "%s atacou a Torre %s." % [bot.nome, nome_t]
 		if tr.guardas.is_empty():
 			tr.ordem = String(bot.ordem)
 			tr.visto = t
@@ -159,9 +182,15 @@ static func _por_guarda(j: Jogador, id: String, tr: Dictionary, bot: Dictionary,
 	tr.guardas.append(g)
 
 
-## Defendeu a torre: ele vai embora e a torre fica em paz por uma hora.
+## Defendeu a torre: ele vai embora, a torre fica em paz por uns minutos e conta como ataque segurado.
 static func espantar(j: Jogador, id: String, t := -1) -> void:
-	estado(j).torre[id] = t if t >= 0 else Ginasios.agora()
+	if t < 0:
+		t = Ginasios.agora()
+	estado(j).torre[id] = t + (int(cfg().paz_defesa_m) - int(cfg().folga_sua_m)) * 60
+	var g := Ginasios.minha_guarda(Ginasios.torre(j, id, t))
+	if not g.is_empty():
+		g["defesas"] = int(g.get("defesas", 0)) + 1
+		g.animo = minf(100.0, float(g.animo) + 15.0)
 
 
 # ================================================================ duelo rápido na rua

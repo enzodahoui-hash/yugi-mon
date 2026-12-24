@@ -547,13 +547,18 @@ func _duelar(id: String, p: Dictionary) -> void:
 	var reino := String(Cronica.def(id).reino)
 	var darian := String(p.onde).begins_with("n:")
 	var n: int = mini(int(p.get("n", 3)), maxi(1, j.time().size()))
-	var cfg := {"nome": p.quem, "especies": Cronica.especies_do_duelo("fogo" if darian else reino, j.nivel), "n": n,
+	var licao: bool = id == "cap_ozne" and not j.mundo.get("duelo_licao_feito", false)  # o 1º duelo do jogo é jogado por você, com dicas
+	if licao:
+		n = 2 if j.time().size() >= 2 else 1
+	var cfg := {"licao": licao, "nome": p.quem, "especies": Cronica.especies_do_duelo("fogo" if darian else reino, j.nivel), "n": n,
 		"nivel_rel": int(p.get("nivel_rel", 0)), "piso": int(p.get("piso", 5)), "legenda": String(Cronica.def(id).nome),
 		"fundo": "res://arte/batalha/%s.png" % reino, "aco": 40 + 3 * j.nivel, "xp_misticos": 60}
 	if not darian:
 		cfg["sprite"] = _sprite_agente(id)
 	var venceu: bool = await m._acoes.duelo(cfg)
 	_ocupada = false
+	if licao and venceu:
+		j.mundo["duelo_licao_feito"] = true
 	if not venceu:
 		await _conversa(id, p.derrota)
 		return

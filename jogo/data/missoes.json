@@ -13,11 +13,11 @@
     },
     "m02_aco_negro": {
       "titulo": "O brilho do Aço Negro",
-      "fala": "Há pedras a leste que dormem há mil anos. Bata vinte vezes e escute. O Aço Negro só sai para quem insiste.",
+      "fala": "Há pedras a leste que dormem há mil anos. Bata seis vezes e escute. O Aço Negro só sai para quem insiste.",
       "agradece": "{serio}Sinta o peso. As espadas dos reis antigos eram deste metal. As correntes também.",
       "giver": "ozne",
-      "texto": "Vá até a Pedreira do Aço Negro, a leste da cidade, e minere 20 vezes as pedras brancas ou verdes.",
-      "objetivo": {"tipo": "minerar_batidas", "quantidade": 20},
+      "texto": "Vá até a Pedreira do Aço Negro, a leste da cidade, e bata 6 vezes nas pedras brancas ou verdes.",
+      "objetivo": {"tipo": "minerar_batidas", "quantidade": 6},
       "recompensa": {"aco_negro": 80, "itens": {"pocao": 3, "reviver": 1}, "cartas": {"reforco": 1}, "xp_mago": 150},
       "proxima": "m03_time_completo"
     },

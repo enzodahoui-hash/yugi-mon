@@ -203,7 +203,7 @@ func _montar_criacao() -> void:
 	var topo := Tema.label("Crie seu aprendiz", 38, Tema.OURO, true)
 	topo.position = Vector2(40, 24)
 	_tela_criacao.add_child(topo)
-	var fala := Tema.label("Ozne: \"Todo grande mago já foi uma criança sem nada além de um nome. Qual é o seu?\"", 18, Tema.TEXTO_SUAVE)
+	var fala := Tema.label("Uma voz distante: \"Todo grande mago já foi uma criança sem nada além de um nome. Qual é o seu?\"", 18, Tema.TEXTO_SUAVE)
 	fala.position = Vector2(42, 76)
 	_tela_criacao.add_child(fala)
 
@@ -426,7 +426,7 @@ func _montar_escolha() -> void:
 	var topo := Tema.label("Escolha seu primeiro Místico", 38, Tema.OURO, true)
 	topo.position = Vector2(40, 24)
 	_tela_escolha.add_child(topo)
-	var fala := Tema.label("Ozne: \"Todo aprendiz começa com um vínculo. Escolha com o coração... e com a cabeça.\"", 18, Tema.TEXTO_SUAVE)
+	var fala := Tema.label("Uma voz distante: \"Todo aprendiz começa com um vínculo. Escolha com o coração... e com a cabeça.\"", 18, Tema.TEXTO_SUAVE)
 	fala.position = Vector2(42, 76)
 	_tela_escolha.add_child(fala)
 

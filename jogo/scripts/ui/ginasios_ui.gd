@@ -236,8 +236,19 @@ func mostrar_noticias() -> void:
 	var ns: Array = Ginasios.estado(m.jogador).noticias
 	if ns.is_empty():
 		return
+	var quedas: Array = ns.filter(func(n): return n.size() > 5 and String(n[4]) == "queda")
+	if not quedas.is_empty() and not DisplayServer.window_is_focused():
+		DisplayServer.window_request_attention()  # jogando minimizado: o botão da janela pisca
+	if quedas.size() >= 3:  # várias de uma vez (jogo fechado): um cartão só
+		var total := 0
+		for n in quedas:
+			total += int(n[5])
+			ns.erase(n)
+		m._recompensa("ginasio", "%d criaturas suas caíram" % quedas.size(), "Elas voltaram com %d Lumes. Veja em Mago ▸ Ginásios e tome as torres de volta!" % total, Color("#ff9a7a"))
 	for n in ns:
 		m._recompensa(String(n[0]), String(n[1]), String(n[2]), Color(String(n[3])))
+	if not quedas.is_empty():
+		Som.efeito("veio_quebra")
 	ns.clear()
 	m._autosalvar()
 
@@ -345,9 +356,9 @@ func lutar(id: String, uids: Array) -> void:
 	var venceu := b.estado == BatalhaGinasio.Estado.VITORIA
 	var r := Ginasios.fim_da_luta(j, id, b.caidas, time, venceu, m.rng, -1, b.entraram)
 	m._autosalvar()
-	var alvo: Mistico = Ginasios.sortear_captura(b.caidas, r.tomou, m.rng) if venceu else null
+	var alvo: Mistico = Ginasios.oferta(j, b.caidas, r.tomou, m.rng) if venceu else null
 	if alvo:
-		r.textos.push_front("%s%s gostou de você: dá para capturar!" % ["★ " if alvo.cintilante else "", alvo.nome])
+		r.textos.push_front("%s quer vir com você!" % ("★ BRILHANTE! %s" % alvo.nome if alvo.cintilante else alvo.nome))
 	cena.resultado(venceu, r.tomou, r.textos)
 	await cena.fechou
 	if alvo:
@@ -373,8 +384,9 @@ func _capturar(id: String, alvo: Mistico) -> void:
 		j.diario.cintilantes_vistos[alvo.especie_id] = int(j.diario.cintilantes_vistos.get(alvo.especie_id, 0)) + 1
 	tela_captura = TelaCaptura.new()
 	tela_captura.jogador = j
-	tela_captura.sessao = Captura.new(alvo, int(Ginasios.cfg().captura.selos))
-	tela_captura.titulo = "%s%s  ·  Nv %d  ·  PM %d" % ["★ " if alvo.cintilante else "", alvo.nome, alvo.nivel, alvo.pm()]  # o PM só aparece aqui, no encontro
+	tela_captura.sessao = Captura.na_torre(alvo)
+	var faixa := Ginasios.faixa_pm(alvo)
+	tela_captura.titulo = "%s%s  ·  Nv %d  ·  PM %d  (de %d a %d)" % ["★ " if alvo.cintilante else "", alvo.nome, alvo.nivel, alvo.pm(), faixa[0], faixa[1]]  # o PM só aparece aqui, no encontro
 	tela_captura.local = local
 	m.camada_modal.add_child(tela_captura)
 	await tela_captura.terminou

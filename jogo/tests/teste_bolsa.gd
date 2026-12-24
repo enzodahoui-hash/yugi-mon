@@ -57,10 +57,10 @@ func _initialize() -> void:
 	var lum := Ginasios.lumes(j)
 	_checar(Ginasios.texto_chamar(j, tid).contains("vaga"), "avisa que a torre fica vaga")
 	Ginasios.recolher(j, tid, t0)
-	_checar(Ginasios.lumes(j) == lum + 24 and tr.guardas.is_empty() and String(tr.ordem) == "", "3 horas pagam 24 Lumes e a torre fica vaga (%d)" % (Ginasios.lumes(j) - lum))
-	tr.guardas = [{"sp": gin.especie_id, "nivel": gin.nivel, "semente": 0, "mago": j.nome, "animo": 100.0, "desde": t0 - 1200, "uid": gin.uid, "pago": -1}]
+	_checar(Ginasios.lumes(j) == lum + 36 and tr.guardas.is_empty() and String(tr.ordem) == "", "3 horas pagam 36 Lumes e a torre fica vaga (%d)" % (Ginasios.lumes(j) - lum))
+	tr.guardas = [{"sp": gin.especie_id, "nivel": gin.nivel, "semente": 0, "mago": j.nome, "animo": 100.0, "desde": t0 - 600, "uid": gin.uid, "pago": -1}]
 	Ginasios.recolher(j, tid, t0)
-	_checar(Ginasios.lumes(j) == lum + 24, "menos de 1 hora não paga")
+	_checar(Ginasios.lumes(j) == lum + 36, "menos de 15 minutos não paga")
 	# descarte
 	var frag := Progressao.chave_fragmento(Progressao.especie_base(esp))
 	var f0 := j.inventario.quantidade(frag)

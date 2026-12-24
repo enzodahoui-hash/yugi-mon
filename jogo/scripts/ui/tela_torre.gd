@@ -211,8 +211,7 @@ func _ficha(tr: Dictionary, minha: String) -> void:
 
 
 func _falta(g: Dictionary) -> String:
-	var s := Ginasios.falta_recompensa(g)
-	return "Recompensa de hoje já saiu" if s <= 0 else "Recompensa em %s" % PecasGinasio.relogio(s)
+	return "Se voltar agora: %d Lumes" % Ginasios.lumes_ao_voltar(jogador, g)
 
 
 func _raid(f: Dictionary) -> void:
@@ -245,7 +244,7 @@ func _acoes(tr: Dictionary, minha: String) -> void:
 		dica = Ginasios.motivo_torre(jogador, id)
 		if dica == "":
 			botoes["deixar"] = PecasGinasio.botao(self, "Deixar uma criatura", r, escolher_guarda, true, 20)
-			dica = "Com %d horas de guarda sai a recompensa do dia: %d Lumes e doces." % [int(Ginasios.cfg().lumes.horas), int(Ginasios.cfg().lumes.diaria)]
+			dica = "Ela junta %d Lumes por hora e volta com eles quando cair. Com %d horas de guarda, mais %d no dia." % [int(Ginasios.cfg().lumes.por_hora), int(Ginasios.cfg().lumes.horas), int(Ginasios.cfg().lumes.diaria)]
 	var so_texto := not (botoes.has("lutar") or botoes.has("deixar"))
 	var p := PecasGinasio.painel(self, Rect2(340, 660, 600, 42) if so_texto else Rect2(16, 652, 440, 58), Color("#150e26", 0.8), Color(1, 1, 1, 0.16), 1)
 	PecasGinasio.texto(p, dica, 17 if so_texto else 15, Tema.TEXTO, Rect2(12, 8 if so_texto else 6, p.size.x - 24, 26 if so_texto else 48), 1 if so_texto else 0)

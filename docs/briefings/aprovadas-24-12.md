@@ -17,10 +17,10 @@ Sem resposta: D9, V7, V8, O3, O5. Para depois: X2.
 | [x] | D10 | Derrota difícil não apaga a sequência | Derrota em liga, raid de 4 estrelas ou mais e Circuito não mexe na sequência. Na luta comum cai um degrau. |
 | [x] | D11 | Darian luta com você na rua | Vela de pé ao lado da porta e um duelo por dia com o Darian, com o time e o placar dele. |
 | [x] | C1 | Abertura mais curta | Oito falas. Rotina, Festa, Criaturas e Mago aparecem depois da 1ª captura. Já está pronto e desligado, esperando você. |
-| [ ] | C2 | Guardar o mistério do Ozne | Nas duas telas de criação, "Uma voz distante". |
-| [ ] | C3 | Primeira luta sem susto | Sortear uma sem vantagem contra a sua, com até 85% do seu PM. |
-| [ ] | C4 | Primeiro duelo jogado por você | Só nele o Auto começa desligado, com 3 dicas curtas, e o Soldado traz 2 criaturas. |
-| [ ] | C5 | Missão da mina com 6 batidas | Seis batidas (41 s) e a última sempre solta um item. |
+| [x] | C2 | Guardar o mistério do Ozne | Nas duas telas de criação, "Uma voz distante". |
+| [x] | C3 | Primeira luta sem susto | Sortear uma sem vantagem contra a sua, com até 85% do seu PM. |
+| [x] | C4 | Primeiro duelo jogado por você | Só nele o Auto começa desligado, com 3 dicas curtas, e o Soldado traz 2 criaturas. |
+| [x] | C5 | Missão da mina com 6 batidas | Seis batidas (41 s) e a última sempre solta um item. |
 | [ ] | C6 | Um sistema novo por vez | Cada um abre num nível, com uma frase, uma tarefa de menos de 1 minuto e um prêmio. A Árvore passa do 5 para o 7 e a Vigília abre no 10. Save que já passou não perde nada. |
 | [ ] | T1 | Mercado que explica | Uma linha dizendo o que o item faz, botões 1, 10 e máximo, e preço em vermelho quando não dá. |
 | [ ] | T2 | Menos telas de criaturas | Duas telas: Criaturas (Time, Todas, Prontas para evoluir) e Bestiário (com o Rastreio dentro). As teclas continuam. |
