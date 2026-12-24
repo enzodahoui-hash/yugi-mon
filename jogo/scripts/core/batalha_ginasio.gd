@@ -47,6 +47,7 @@ var ini_preparo := -1.0   # > 0: ela se encolhe e o golpe carregado cai em X s
 var ini_preparo_total := 1.0
 var _ini_segura := -1.0   # energia cheia: quantos golpes rápidos ela ainda dá antes de preparar
 var desvios_perfeitos := 0
+var escolha := -1.0       # > 0: a sua caiu e o mago tem X s para mandar outra (a luta espera)
 
 
 func _init(p_time: Array, p_guardas: Array, semente := -1) -> void:
@@ -121,7 +122,7 @@ func _poder_carregado(g: Dictionary) -> float:
 # ================================================================ ações do jogador
 
 func livre() -> bool:
-	return estado == Estado.LUTANDO and _pausa <= 0.0 and _ocupado <= 0.0 and _carga < 0.0 and not eu().caiu()
+	return estado == Estado.LUTANDO and escolha <= 0.0 and _pausa <= 0.0 and _ocupado <= 0.0 and _carga < 0.0 and not eu().caiu()
 
 
 func tocar() -> bool:
@@ -172,17 +173,19 @@ func esquivar(lado := 1) -> bool:
 	return true
 
 
+## Quem está em campo só sai quando cai (pedido do dono, 24/12). Aí o mago escolhe a próxima.
 func pode_trocar(i: int) -> bool:
-	return estado == Estado.LUTANDO and i != atual and i >= 0 and i < time.size() and not time[i].caiu() and _carga < 0.0 and _pausa <= 0.0
+	return estado == Estado.LUTANDO and escolha > 0.0 and i >= 0 and i < time.size() and not time[i].caiu()
 
 
 func trocar(i: int) -> bool:
 	if not pode_trocar(i):
 		return false
+	escolha = -1.0
 	atual = i
 	_entrou()
-	_quer_carga = false
-	_ocupado = float(_c.troca_s)
+	_pausa = float(_c.troca_s)  # a entrada: ninguém bate até ela pisar na arena
+	_ini_t = maxf(_ini_t, 0.6)
 	eventos.append({"tipo": "troca", "i": i})
 	return true
 
@@ -201,6 +204,12 @@ func desistir() -> void:
 
 func tick(dt: float) -> void:
 	if estado != Estado.LUTANDO:
+		return
+	if escolha > 0.0:  # a luta e o relógio param; quem demora demais recebe a próxima da fila
+		escolha -= dt
+		if escolha <= 0.0:
+			escolha = 0.001
+			trocar(_proxima())
 		return
 	restante -= dt
 	_espera_esquiva = maxf(0.0, _espera_esquiva - dt)
@@ -263,16 +272,21 @@ func _golpe_da_guarda(forte: bool) -> void:
 		_carga = -1.0
 		_quer_carga = false
 		eventos.append({"tipo": "caiu", "quem": "eu", "i": atual})
-		for i in time.size():
-			var k := (atual + 1 + i) % time.size()
-			if not time[k].caiu():
-				atual = k
-				_entrou()
-				_pausa = 0.9
-				_ini_t = maxf(_ini_t, 1.2)
-				eventos.append({"tipo": "troca", "i": k})
-				return
-		_acabar(false)
+		if vivos() == 0:
+			_acabar(false)
+			return
+		escolha = float(_c.escolha_s)
+		eventos.append({"tipo": "escolha"})
+		if vivos() == 1:  # só sobrou uma: não há o que escolher
+			trocar(_proxima())
+
+
+func _proxima() -> int:
+	for i in time.size():
+		var k := (atual + 1 + i) % time.size()
+		if not time[k].caiu():
+			return k
+	return atual
 
 
 func _ferir_guarda(r: Array, forte: bool) -> void:

@@ -324,6 +324,25 @@ func _luta() -> void:
 	for i in 36:
 		dd.tick(0.05)
 	_ok(dd.eventos.filter(func(e): return e.tipo == "carregando").size() == 2 and dd.eventos.filter(func(e): return e.tipo == "dano" and e.em == "ini" and e.forte).size() == 2, "saem os dois carregados seguidos")
+	# quem luta só sai quando cai; aí o mago escolhe, e a luta espera
+	var dt := BatalhaGinasio.new(fortes, gs, 5)
+	dt.tick(1.0)
+	_ok(not dt.trocar(1) and dt.atual == 0, "ninguém sai de pé")
+	dt.eu().hp = 0.5
+	while dt.escolha <= 0.0 and dt.estado == BatalhaGinasio.Estado.LUTANDO:
+		dt.tick(0.05)
+	var hora := dt.restante
+	dt.tick(1.0)
+	_ok(dt.restante == hora and not dt.trocar(0) and not dt.tocar(), "a luta para enquanto o mago escolhe")
+	_ok(dt.trocar(dt.time.size() - 1) and dt.atual == dt.time.size() - 1, "entra quem ele escolheu")
+	dt.eu().hp = 0.5
+	while dt.escolha <= 0.0 and dt.vivos() > 1:
+		dt.tick(0.05)
+	var ficou := dt.vivos()
+	for i in 220:
+		if dt.escolha > 0.0 or ficou <= 1:
+			dt.tick(0.05)
+	_ok(ficou <= 1 or dt.escolha <= 0.0 and not dt.eu().caiu(), "quem demora recebe a próxima da fila")
 	_dificuldade()
 	var d := BatalhaGinasio.new(fortes, gs, 4)
 	d.desistir()
@@ -560,6 +579,13 @@ func _prints() -> void:
 		await _foto("ginasio_batalha")
 		tb.b.eu().energia = 155.0
 		await _foto("ginasio_carga_dupla")
+		tb.b.eu().hp = 0.0
+		tb.b.escolha = 6.0
+		tb._abrir_escolha()
+		await create_timer(0.8).timeout
+		await _foto("ginasio_escolha")
+		tb.trocar(1)
+		_ok(tb.b.atual == 1 and tb.b.escolha <= 0.0, "o cartão manda a escolhida")
 		tb.b.eu().energia = 60.0
 		var foi := false
 		for i in 400:  # até a guardiã preparar um golpe forte

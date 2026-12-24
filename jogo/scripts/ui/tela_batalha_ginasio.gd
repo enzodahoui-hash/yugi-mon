@@ -149,6 +149,7 @@ func _atualizar_tiras() -> void:
 		var l: BatalhaGinasio.Lutador = b.time[i]
 		var aqui := i == b.atual
 		t.disabled = l.caiu()
+		t.tooltip_text = "" if l.caiu() else ("Está lutando: só sai se cair" if aqui else "Entra quando a de agora cair")
 		t.modulate = Color(0.55, 0.55, 0.6) if l.caiu() else Color.WHITE
 		for s in ["normal", "hover", "disabled"]:
 			t.add_theme_stylebox_override(s, Tema.caixa(Color("#1d1430", 0.86), 12, Tema.OURO if aqui else (Color.WHITE if s == "hover" else Color("#57447c")), 3 if aqui else 2, 0))
@@ -217,6 +218,83 @@ func esquivar(lado: int) -> void:
 
 func trocar(i: int) -> void:
 	b.trocar(i)
+
+
+## A sua caiu: cartões com quem ainda está de pé, o PM e se ela leva vantagem sobre a guardiã.
+var _escolha: Control
+
+func _abrir_escolha() -> void:
+	_fechar_escolha()
+	_segurando = false
+	var vivas := range(b.time.size()).filter(func(i): return not b.time[i].caiu())
+	_escolha = Control.new()
+	_escolha.size = size
+	_escolha.modulate.a = 0.0
+	add_child(_escolha)
+	var veu := ColorRect.new()
+	veu.color = Color(0.03, 0.01, 0.08, 0.6)
+	veu.size = size
+	_escolha.add_child(veu)
+	var tit := Tema.label("Quem entra agora?", 38, Tema.OURO, true)
+	tit.position = Vector2(0, 196)
+	tit.size = Vector2(size.x, 50)
+	tit.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_escolha.add_child(tit)
+	var barra := Control.new()
+	barra.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	barra.draw.connect(func():
+		var f := clampf(b.escolha / float(b._c.escolha_s), 0.0, 1.0)
+		barra.draw_rect(Rect2(440, 254, 400, 8), Color(1, 1, 1, 0.18))
+		barra.draw_rect(Rect2(640 - 200 * f, 254, 400 * f, 8), Tema.OURO))
+	_escolha.add_child(barra)
+	get_tree().process_frame.connect(barra.queue_redraw)
+	var larg := 186.0
+	var x0 := (size.x - vivas.size() * larg - (vivas.size() - 1) * 14.0) / 2.0
+	for k in vivas.size():
+		var i: int = vivas[k]
+		var mi: Mistico = b.time[i].m
+		var el: Array = mi.elementos
+		var da := 0.0  # o melhor golpe dela contra a guardiã
+		for g in [b.time[i].rapido, b.time[i].carregado]:
+			da = maxf(da, Dados.multiplicador(String(g.elemento), b.ini().m.elementos))
+		var leva := 0.0
+		for e in b.ini().m.elementos:
+			leva = maxf(leva, Dados.multiplicador(String(e), el))
+		var c := Button.new()
+		c.name = "entra_%d" % i
+		c.position = Vector2(x0 + k * (larg + 14.0), 282)
+		c.size = Vector2(larg, 226)
+		c.focus_mode = Control.FOCUS_NONE
+		var cor := Color("#7dff9a") if da > 1.0 and leva <= 1.0 else (Color("#ff8a7a") if leva > 1.0 and da <= 1.0 else Color("#8a74b8"))
+		c.add_theme_stylebox_override("normal", Tema.caixa(Color("#1d1430", 0.96), 14, cor, 3, 0))
+		c.add_theme_stylebox_override("hover", Tema.caixa(Color("#33235a", 0.98), 14, Color.WHITE, 4, 0))
+		c.add_theme_stylebox_override("pressed", Tema.caixa(Color("#120b20", 0.98), 14, Tema.OURO, 4, 0))
+		c.pressed.connect(trocar.bind(i))
+		_escolha.add_child(c)
+		PecasGinasio.criatura(c, mi, Rect2(33, 6, 120, 120))
+		var linhas := [[mi.nome_exibido(), 16, Tema.TEXTO, 128], ["PM %d" % mi.pm(), 19, Tema.OURO, 150],
+			["Leva vantagem" if cor == Color("#7dff9a") else ("Em desvantagem" if cor == Color("#ff8a7a") else "Luta igual"), 15, cor.lightened(0.2), 178]]
+		for l in linhas:
+			var lb := Tema.label(String(l[0]), int(l[1]), l[2], true)
+			lb.position = Vector2(4, float(l[3]))
+			lb.size = Vector2(larg - 8, 24)
+			lb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			lb.clip_text = true
+			lb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			c.add_child(lb)
+		var hp := ColorRect.new()
+		hp.color = Color("#4fd06a")
+		hp.position = Vector2(16, 206)
+		hp.size = Vector2((larg - 32) * b.time[i].hp / b.time[i].hp_max, 7)
+		hp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		c.add_child(hp)
+	_escolha.create_tween().tween_property(_escolha, "modulate:a", 1.0, 0.25).set_delay(0.45)  # primeiro ela cai
+
+
+func _fechar_escolha() -> void:
+	if is_instance_valid(_escolha):
+		_escolha.queue_free()
+	_escolha = null
 
 
 ## Primeiro clique avisa; o segundo sai (e conta como derrota).
@@ -311,7 +389,11 @@ func _mostrar(ev: Dictionary) -> void:
 			tw.tween_interval(0.16)
 			tw.tween_property(_arte, "position:x", x, 0.16)
 			Som.efeito("arremesso", -8.0, 1.3)
+		"escolha":
+			if b.escolha > 0.0:
+				_abrir_escolha()
 		"troca":
+			_fechar_escolha()
 			_vis_hp = b.eu().hp / b.eu().hp_max
 			_por(_arte, b.eu().m)
 			AnimAcao.entrada(_arte)
