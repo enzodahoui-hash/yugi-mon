@@ -222,7 +222,7 @@ func _recompensas() -> void:
 	_checar(total >= 20, "raid vencida dá Jabuticabas (%d em 20)" % total)
 	var chefe := Raids.criar_chefe(f, 45, 9, rng)
 	var alvo := Raids.capturavel(chefe, rng)
-	_checar(alvo.especie_id == chefe.especie_id and alvo.nivel == chefe.nivel and alvo.hp_max < chefe.hp_max, "o capturável é a mesma espécie, do tamanho normal")
+	_checar(alvo.especie_id == chefe.especie_id and alvo.nivel == Progressao.nivel_chegada(chefe.especie_id, "raid", chefe.nivel) and alvo.nivel < chefe.nivel and alvo.hp_max < chefe.hp_max, "o capturável é a mesma espécie, do tamanho normal e no nível de chegada")
 
 
 func _opcao() -> void:

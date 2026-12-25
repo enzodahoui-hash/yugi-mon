@@ -102,7 +102,7 @@ static func aplicar_resultado(j: Jogador, b: BatalhaFinal, time_usado: Array, rn
 		var soma := 0
 		for m in time_usado:
 			soma += m.nivel
-		var g := Mistico.criar(String(dados().supremo), maxi(1, roundi(float(soma) / maxi(1, time_usado.size()))), rng)
+		var g := Mistico.criar(String(dados().supremo), Progressao.nivel_chegada(String(dados().supremo), "final", maxi(1, roundi(float(soma) / maxi(1, time_usado.size())))), rng)
 		g.sortear_golpes(rng)
 		j.adicionar_mistico(g, "Torre de Ozne")
 		j.mundo["grimorix_recebido"] = true

@@ -340,16 +340,22 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 		if t_desc != "":
 			resumo.texto.append(t_desc)
 			xp_txt = Descanso.mult()
+		var fraco := false  # nível baixo demais para dar ponto de batalha a alguém do time
 		for m in b.time:
 			if not m.caido():
 				m.estatisticas.vitorias += 1
 				var marcas_antes := m.marcas_batalha
-				var subiu := Colecao.dar_xp_mistico(j, m, xp)
+				var conta := Progressao.selvagem_conta(m, ini.nivel)
+				var subiu := Colecao.dar_xp_mistico(j, m, xp, conta, Progressao.quanto_vale("selvagem"))
+				if not conta and m.nivel >= Progressao.nivel_veterano() and m.nivel < Progressao.nivel_max_de(m.especie_id):
+					fraco = true
 				if m.marcas_batalha > marcas_antes:
 					resumo.texto.append("⚔ Vitória com %s: %s" % [m.nome_exibido(), "%d de %d para o próximo nível" % [m.marcas_batalha, Progressao.marcas_para_subir(m)] \
 						if m.marcas_batalha < Progressao.marcas_para_subir(m) else "já pode subir de nível na ficha dela"])
 				if subiu > 0:
 					resumo.texto.append("%s subiu para o nível %d!" % [m.nome_exibido(), m.nivel])
+		if fraco:
+			resumo.texto.append("⚔ Selvagem fraco: não deu ponto de batalha")
 		var dobro := Rotina.usar_vitoria(j, Rotina.agora())  # primeira vitória do dia: Pó e Aço multiplicados e um baú
 		var mult_v := float(Rotina.cfg().primeira_vitoria.mult) if dobro else 1.0
 		var po := roundi((60 + nv_pago * 5) * Lar.mult(j, "po") * mult_v * mult_seq)  # pet de floresta/pântano em casa
@@ -389,6 +395,9 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 		ini.hp = ini.hp_max
 		ini.buffs.clear()
 		ini.recalcular(false)  # remove o bônus de selvagem: volta aos atributos normais da espécie
+		var lutava_no := ini.nivel
+		if Progressao.chegar(ini, "selvagem", b.rng):
+			resumo.texto.append("%s lutava no nível %d e chega no %d: agora é treinar com você" % [ini.nome, lutava_no, ini.nivel])
 		var primeira := Colecao.primeira_captura(j, ini.especie_id)
 		j.adicionar_mistico(ini, local)
 		j.diario.capturas += 1

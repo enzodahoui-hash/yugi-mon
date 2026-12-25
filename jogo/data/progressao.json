@@ -13,8 +13,10 @@
     "xp_base": 30, "xp_expoente": 1.6,
     "_poder": "PM no nível máximo com IV perfeito (15/15/15). A forma final de cada linha é colocada numa faixa: míticas em 'alvo_mitica', lendárias em 'alvo_lendaria', as outras em 'alvo_normal', na ordem da força original da espécie. Só ATQ e DEF sobem (o HP fica), para as batalhas não ficarem mais longas. iv_peso: quanto o IV pesa em cada atributo. 0,087 é o pedido do dono: uma criatura que chega a 3.000 com IV perfeito chega a 2.500 com IV 0.",
     "poder": {"alvo_normal": [3350, 3900], "alvo_lendaria": [4200, 4450], "alvo_mitica": [4600, 4800], "divisor_pm": 29.4, "iv_peso": 0.087, "talentoso_chance": 0.1, "talentoso_iv_min": 12},
-    "veterano": {"_comentario": "Do nível 40 em diante a criatura não ganha XP e o nível não custa nada além de vitórias com ela no time (pedido do dono em 24/12: sem Seiva Arcana, Aço ou Pó; só sobe quem batalha com a criatura). 5 vitórias no 40, +2 a cada nível: 140 até o 50 e mais 145 até o 55. Acumulam sem limite.", "nivel_inicio": 40, "marcas_base": 5, "marcas_por_nivel": 2},
-    "fortalecer": {"po_por_nivel": 60, "po_crescimento": 1.07, "fragmentos_por_nivel": 1, "niveis_por_uso": 1}
+    "veterano": {"_comentario": "Do nível 40 em diante o nível só sobe com vitórias com ela em campo (pedido do dono em 24/12: sem Seiva, Aço ou Pó) e a vitória vale pela dificuldade (25/12: estava fácil demais): 280 pontos do 40 ao 50 e mais 290 até o 55. Selvagem abaixo de selvagem_min do nível dela não conta. Raid vale estrelas + 1. Acumulam sem limite.", "nivel_inicio": 40, "marcas_base": 10, "marcas_por_nivel": 4, "selvagem_min": 0.5, "vale": {"selvagem": 1, "mago": 1, "rua": 2, "torre": 3, "raid_treino": 1, "raid_mitica": 10}},
+    "_acima_do_mago": "Pedido do dono em 25/12 (PM máximo tem de ser desafiador): nenhuma criatura SOBE além do nível do mago + isto. Quem já está acima fica como está.",
+    "acima_do_mago": 10,
+    "fortalecer": {"po_por_nivel": 60, "po_crescimento": 1.07, "caro_desde": 20, "crescimento_caro": 1.18, "fragmentos_por_nivel": 1, "niveis_por_uso": 1}
   },
   "mago": {
     "nivel_max": 80,
@@ -93,6 +95,8 @@
     "lutador_mapas": ["reino_pedra"],
     "lutador_zonas_com": ["Pedreira", "Encosta", "Desfiladeiro", "Planalto", "Penhasco", "Ruínas", "Dunas"]
   },
+  "_chegada": "Pedido do dono em 25/12 ('sem esforço nenhum tenho diversos no PM máximo'): a criatura luta no nível que for, mas ENTRA na bolsa no máximo neste nível, por origem. O resto é treino. Forma evoluída chega pelo menos no nível em que evolui.",
+  "chegada": {"selvagem": 30, "lendaria": 25, "torre": 30, "raid": 25, "ovo": 20, "saga": 25, "expedicao": 25, "final": 35},
   "cintilante": {
     "_sobre": "Místicos Cintilantes (docs/briefings/cintilantes.md): só visual. Chance por encontro 1/100, melhora com a Percepção até 1/50; lendária 1/40 (pedido do dono em 24/12: antes era 1/400 e ninguém via). Giro de cor sorteado entre giro_min e giro_max da roda de cores.",
     "chance_base": 0.01,

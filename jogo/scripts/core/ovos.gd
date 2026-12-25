@@ -265,7 +265,7 @@ static func chocar(j: Jogador, raridade: String, rng: RandomNumberGenerator, ovo
 		cint = maxf(cint, float(ovo.get("cint", 0.0)))
 		for k in iv:
 			iv[k] = clampi(int((ovo.get("iv", {}) as Dictionary).get(k, iv[k])), 0, 15)
-	var nv := clampi(j.nivel, 3, 50)
+	var nv := Progressao.nivel_chegada(id, "ovo", clampi(j.nivel, 3, 50))
 	var m := Mistico.criar(id, nv, rng, iv)
 	m.sortear_golpes(rng)
 	m.sortear_sexo(rng)

@@ -5,6 +5,17 @@ func _initialize() -> void:
 	Jogador.caminho_save = "user://teste_save_teste_tela_criatura.json"  # nunca toca no save real
 	var cena: Control = load("res://scenes/criatura.tscn").instantiate()
 	root.add_child(cena)
+	await process_frame
+	# o mago novato segura a criatura: o botão diz em que nível dele ela volta a subir
+	cena.jogador.nivel = 1
+	cena._atual().nivel = 30
+	cena._atualizar()
+	assert(cena.btn_fortalecer.disabled and cena.btn_fortalecer.text.contains("MAGO NO NÍVEL 21"), "limite do mago")
+	await _print("criatura_limite_mago")
+	cena._atual().nivel = 14
+	cena._atual().recalcular()
+	cena.jogador.nivel = 60
+	cena._atualizar()
 	await _print("criatura_antes")
 	var m: Mistico = cena._atual()
 	var nv := m.nivel
@@ -72,12 +83,12 @@ func _initialize() -> void:
 	fav.marcas_batalha = 1
 	fav.recalcular()
 	cena._atualizar()
-	assert(cena.recursos_lbl.text.contains("1 / 5"), "vitórias que ela pede, na tela")
-	assert(cena.btn_fortalecer.disabled and cena.btn_fortalecer.text.contains("4 VITÓRIAS"), "botão diz quantas vitórias faltam")
+	assert(cena.recursos_lbl.text.contains("1 / 10"), "vitórias que ela pede, na tela")
+	assert(cena.btn_fortalecer.disabled and cena.btn_fortalecer.text.contains("9 PONTOS DE BATALHA"), "botão diz quantos pontos faltam")
 	await create_timer(1.0).timeout  # espera a entrada da arte terminar
 	await _print("criatura_marcas")
 	# com as vitórias, sobe sem gastar mais nada
-	fav.marcas_batalha = 9
+	fav.marcas_batalha = 14
 	cena.jogador.inventario.essencia_mistica = 0
 	cena.jogador.inventario.itens["po_arcano"] = 0
 	cena._atualizar()
@@ -91,7 +102,7 @@ func _initialize() -> void:
 	cena.indice = cena.jogador.estabulo.find(l)
 	l.marcas_batalha = 6
 	cena._atualizar()
-	assert(cena.hp_lbl.text.contains("Nível 52 de 55") and cena.recursos_lbl.text.contains("6 / 29"), "vai até o 55")
+	assert(cena.hp_lbl.text.contains("Nível 52 de 55") and cena.recursos_lbl.text.contains("6 / 58"), "vai até o 55")
 	await create_timer(1.0).timeout
 	await _print("criatura_nivel_55")
 	l.nivel = 55

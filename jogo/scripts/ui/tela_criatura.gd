@@ -453,18 +453,21 @@ func _atualizar() -> void:
 	var veterana: bool = m.nivel >= Progressao.nivel_veterano()  # do 40 em diante: só vitórias com ela
 	var no_max: bool = m.nivel >= Progressao.nivel_max_de(m.especie_id)
 	if veterana:
-		recursos_lbl.text = "Fragmentos: %d" % tem_fr if no_max else "⚔ Vitórias com ela no time: %d / %d %s\nDo nível %d em diante, só batalhando." % [
-			m.marcas_batalha, c.marcas, _ok(m.marcas_batalha >= int(c.marcas)), Progressao.nivel_veterano()]
+		recursos_lbl.text = "Fragmentos: %d" % tem_fr if no_max else "⚔ Pontos de batalha: %d / %d %s\nVencer com ela: grama 1, torre 3, raid 2 a 6, mítica 10." % [
+			m.marcas_batalha, c.marcas, _ok(m.marcas_batalha >= int(c.marcas))]
 	else:
 		recursos_lbl.text = "Fortalecer:  ✧ Pó Arcano %d / %d %s       ◆ Fragmentos: %d" % [tem_po, c.po_arcano, _ok(tem_po >= c.po_arcano), tem_fr]
-	recursos_lbl.tooltip_text = "Fragmentos de %s servem para evoluir." % base_nome + ("\nVale vitória no mato, contra magos, em ginásios e raids, com ela em campo. As vitórias acumulam e cada nível pede mais que o anterior. Não gasta Pó, Aço nem Seiva." if veterana else "")
+	recursos_lbl.tooltip_text = "Fragmentos de %s servem para evoluir." % base_nome + ("\nVale vencer com ela em campo: grama e duelo 1 (selvagem com menos da metade do nível dela não conta), mago na rua 2, torre 3, raid as estrelas + 1, mítica 10. Os pontos acumulam e cada nível pede mais que o anterior. Não gasta Pó, Aço nem Seiva." if veterana else "")
 	recursos_lbl.mouse_filter = Control.MOUSE_FILTER_STOP
 	var falta := maxi(0, int(c.marcas) - m.marcas_batalha)
-	btn_fortalecer.disabled = no_max or falta > 0 or tem_po < c.po_arcano
+	var espera: bool = not no_max and m.nivel >= Progressao.limite_do_mago(jogador.nivel)  # subiu tudo o que o mago deixa
+	btn_fortalecer.disabled = no_max or espera or falta > 0 or tem_po < c.po_arcano
 	if no_max:
 		btn_fortalecer.text = "Nível máximo"
+	elif espera:
+		btn_fortalecer.text = "SOBE COM O MAGO NO NÍVEL %d" % (m.nivel + 1 - Progressao.limite_do_mago(0))
 	elif falta > 0:
-		btn_fortalecer.text = "FALTA%s  ⚔ %d VITÓRIA%s COM ELA" % ["" if falta == 1 else "M", falta, "" if falta == 1 else "S"]
+		btn_fortalecer.text = "FALTA%s  ⚔ %d PONTO%s DE BATALHA" % ["" if falta == 1 else "M", falta, "" if falta == 1 else "S"]
 	elif veterana:
 		btn_fortalecer.text = "SUBIR PARA O NÍVEL %d   (⚔ %d)" % [m.nivel + 1, c.marcas]
 	elif tem_po < c.po_arcano:
@@ -828,7 +831,7 @@ func _curar() -> void:
 
 
 func _fortalecer() -> void:
-	if Progressao.fortalecer(_atual(), jogador.inventario):
+	if Progressao.fortalecer(_atual(), jogador.inventario, Progressao.limite_do_mago(jogador.nivel)):
 		Som.efeito("nivel", 0.0, 1.0 + 0.004 * _atual().nivel)
 		msg_lbl.text = "%s ficou mais forte! Nível %d." % [_atual().nome_exibido(), _atual().nivel]
 		var tw := create_tween()

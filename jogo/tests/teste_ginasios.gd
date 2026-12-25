@@ -376,7 +376,7 @@ func _dificuldade() -> void:
 	_ok(placar["sozinha"] <= 1 and placar["seis desviando"] >= 9 and placar["seis desviando"] >= placar["seis paradas"], "dificuldade em 12 lutas: %s" % [placar])
 
 
-## A guardiã vencida que vem com você: mesma espécie e nível, IV novo que pesa no PM, e chance de Cintilante.
+## A guardiã vencida que vem com você: mesma espécie, no nível 30 no máximo, IV novo que pesa no PM, e chance de Cintilante.
 func _captura() -> void:
 	var g := {"sp": "fumarel", "nivel": 34, "uid": "", "semente": 1, "animo": 0.0}
 	var c: Dictionary = Ginasios.cfg().captura
@@ -393,7 +393,7 @@ func _captura() -> void:
 		if Ginasios.sortear_captura([g], true, r):
 			tomada += 1
 		var m := Ginasios.guardia_capturavel(g, r)
-		if m.especie_id != "fumarel" or m.nivel != 34 or mini(m.iv.hp, mini(m.iv.atk, m.iv.def)) < int(c.iv_min):
+		if m.especie_id != "fumarel" or m.nivel != 30 or mini(m.iv.hp, mini(m.iv.atk, m.iv.def)) < int(c.iv_min):
 			_ok(false, "espécie, nível e IV mínimo da guardiã")
 			break
 		brilha += int(m.cintilante)

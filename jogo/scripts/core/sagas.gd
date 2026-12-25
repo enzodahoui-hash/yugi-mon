@@ -98,7 +98,7 @@ static func perdeu(j: Jogador, id: String) -> void:
 ## A criatura entra para a coleção. O uid fica no save da saga: protege do descarte.
 static func ganhar(j: Jogador, id: String, nivel_time: int, rng: RandomNumberGenerator) -> Mistico:
 	var h := Cronica.def(id)
-	var m := Mistico.criar(String(h.criatura), clampi(nivel_time, 5, 50), rng)
+	var m := Mistico.criar(String(h.criatura), Progressao.nivel_chegada(String(h.criatura), "saga", clampi(nivel_time, 5, 50)), rng)
 	m.sortear_golpes(rng)
 	m.sortear_individuo(rng, int(j.atributos.percepcao))
 	for k in m.iv:  # criatura de história nunca vem fraca

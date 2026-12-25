@@ -29,18 +29,26 @@ static func nivel_max_de(especie_id: String) -> int:
 	return _max[especie_id]
 
 
-## Dá XP a um Místico. Retorna quantos níveis subiu.
-static func dar_xp(m: Mistico, quantidade: int) -> int:
+## Até onde uma criatura pode subir com o mago neste nível. Quem já passou não perde nada, só espera.
+static func limite_do_mago(nivel_mago: int) -> int:
+	Dados.garantir()
+	return nivel_mago + int(Dados.progressao.mistico.acima_do_mago)
+
+
+## Dá XP a um Místico. Retorna quantos níveis subiu. `limite`: limite_do_mago; nele a XP guarda até quase um nível.
+static func dar_xp(m: Mistico, quantidade: int, limite := 99) -> int:
 	var maximo: int = mini(int(Dados.progressao.mistico.nivel_max), nivel_veterano())
 	if m.nivel >= maximo:  # do 40 em diante o nível só sobe com Marcas de Batalha
 		m.xp = 0
 		return 0
 	var subiu := 0
 	m.xp += quantidade
-	while m.nivel < maximo and m.xp >= xp_para_nivel_mistico(m.nivel):
+	while m.nivel < mini(maximo, limite) and m.xp >= xp_para_nivel_mistico(m.nivel):
 		m.xp -= xp_para_nivel_mistico(m.nivel)
 		m.nivel += 1
 		subiu += 1
+	if m.nivel >= limite:
+		m.xp = mini(m.xp, xp_para_nivel_mistico(m.nivel) - 1)
 	if subiu > 0:
 		m.recalcular()
 	return subiu
@@ -60,19 +68,60 @@ static func marcas_para_subir(m: Mistico) -> int:
 
 
 ## Vitória com a criatura no time: ganha 1 Marca se estiver entre o 40 e o nível máximo dela. Acumulam sem limite. Retorna se ganhou.
-static func ganhar_marca(m: Mistico) -> bool:
-	if m.nivel < nivel_veterano() or m.nivel >= nivel_max_de(m.especie_id):
+## `pontos`: quanto a vitória vale (quanto_vale).
+static func ganhar_marca(m: Mistico, pontos := 1) -> bool:
+	if pontos <= 0 or m.nivel < nivel_veterano() or m.nivel >= nivel_max_de(m.especie_id):
 		return false
-	m.marcas_batalha += 1
+	m.marcas_batalha += pontos
 	return true
+
+
+## Pontos de uma vitória: torre, raid e mítica valem mais que a grama (progressao.json → veterano.vale).
+static func quanto_vale(tipo: String) -> int:
+	return int((Dados.progressao.mistico.veterano.vale as Dictionary).get(tipo, 1))
+
+
+## Selvagem fraco demais (menos da metade do nível dela) não ensina nada a uma veterana.
+static func selvagem_conta(m: Mistico, nivel_dele: int) -> bool:
+	return nivel_dele >= ceili(m.nivel * float(Dados.progressao.mistico.veterano.selvagem_min))
+
+
+## Nível com que uma criatura entra na bolsa: o dela, até o teto da origem (progressao.json → chegada).
+static func nivel_chegada(especie_id: String, origem: String, nivel: int) -> int:
+	Dados.garantir()
+	var c: Dictionary = Dados.progressao.chegada
+	var teto := int(c.get(origem, 30))
+	if origem != "final" and String(Dados.especies[especie_id].raridade) in Dados.LENDARIAS:
+		teto = mini(teto, int(c.lendaria))
+	return mini(nivel, maxi(teto, Campanha.nivel_minimo_da_forma(especie_id)))
+
+
+## Baixa a criatura para o nível de chegada, com golpes que ela já sabe nele. Devolve se baixou.
+static func chegar(m: Mistico, origem: String, rng: RandomNumberGenerator) -> bool:
+	var nv := nivel_chegada(m.especie_id, origem, m.nivel)
+	if nv >= m.nivel:
+		return false
+	m.nivel = nv
+	m.xp = 0
+	m.golpes = (Dados.especies[m.especie_id].golpes as Array).duplicate()
+	m.sortear_golpes(rng)
+	m.recalcular(false)
+	m.hp = m.hp_max
+	return true
+
+
+## Pó Arcano para sair deste nível: sobe devagar até o 20 e aperta do 20 ao 40.
+static func po_do_nivel(nivel: int) -> int:
+	var c: Dictionary = Dados.progressao.mistico.fortalecer
+	var ini := int(c.caro_desde)
+	return roundi(float(c.po_por_nivel) * pow(float(c.po_crescimento), mini(nivel, ini) - 1) * pow(float(c.crescimento_caro), maxi(0, nivel - ini)))
 
 
 ## Custo para fortalecer (subir 1 nível). Pedido do dono: até o 40, só Pó Arcano; do 40 em diante, só Marcas de
 ## Batalha (vitórias com ela no time) e mais nada. Os fragmentos ficam só para evoluir (a chave "fragmentos" continua, sempre 0).
 static func custo_fortalecer(m: Mistico) -> Dictionary:
-	var c: Dictionary = Dados.progressao.mistico.fortalecer
 	return {
-		"po_arcano": 0 if m.nivel >= nivel_veterano() else roundi(c.po_por_nivel * pow(c.po_crescimento, m.nivel - 1)),
+		"po_arcano": 0 if m.nivel >= nivel_veterano() else po_do_nivel(m.nivel),
 		"fragmentos": 0,
 		"marcas": marcas_para_subir(m),
 	}
@@ -88,8 +137,8 @@ static func especie_base(especie_id: String) -> String:
 	return String(Dados.linha_de(especie_id)[0])  # tabela pronta: rápido mesmo com milhares de criaturas
 
 
-static func fortalecer(m: Mistico, inv: Inventario) -> bool:
-	if m.nivel >= nivel_max_de(m.especie_id):
+static func fortalecer(m: Mistico, inv: Inventario, limite := 99) -> bool:
+	if m.nivel >= mini(nivel_max_de(m.especie_id), limite):
 		return false
 	var c := custo_fortalecer(m)
 	var fk := chave_fragmento(m.especie_id)

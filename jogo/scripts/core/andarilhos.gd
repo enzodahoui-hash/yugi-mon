@@ -223,7 +223,7 @@ static func fim_do_duelo(j: Jogador, bot: Dictionary, b: BatalhaGinasio, time: A
 		if t_desc != "":
 			textos.append(t_desc)
 		for m in time:
-			if Colecao.dar_xp_mistico(j, m, xp, venceu and m in b.entraram) > 0:
+			if Colecao.dar_xp_mistico(j, m, xp, venceu and m in b.entraram, Progressao.quanto_vale("rua")) > 0:
 				textos.append("%s subiu para o nível %d!" % [m.nome_exibido(), m.nivel])
 	j.diario.batalhas += 1
 	j.diario["vitorias" if venceu else "derrotas"] += 1

@@ -605,7 +605,7 @@ static func fim_da_luta(j: Jogador, id: String, caidas: Array, time: Array, venc
 		if t_desc != "":
 			textos.append(t_desc)
 		for m in time:
-			if Colecao.dar_xp_mistico(j, m, xp, venceu and (lutaram.is_empty() or m in lutaram)) > 0:
+			if Colecao.dar_xp_mistico(j, m, xp, venceu and (lutaram.is_empty() or m in lutaram), Progressao.quanto_vale("torre")) > 0:
 				textos.append("%s subiu para o nível %d!" % [m.nome_exibido(), m.nivel])
 		textos.push_front("+%d XP para o time" % (xp * Descanso.mult()))
 	j.diario.batalhas += 1
@@ -727,7 +727,7 @@ static func faixa_pm(m: Mistico) -> Array:
 	return [lo, 15].map(func(v): return Mistico.criar(m.especie_id, m.nivel, RandomNumberGenerator.new(), {"hp": v, "atk": v, "def": v}).pm())
 
 
-## Uma guardiã vencida pode querer vir com você (null = nenhuma). Mesma espécie e mesmo nível que ela tinha na torre,
+## Uma guardiã vencida pode querer vir com você (null = nenhuma). Mesma espécie, no nível de chegada das torres,
 ## mas outro indivíduo: o IV é sorteado de novo (e muda o PM), com 100% raro e chance maior de vir Cintilante.
 static func sortear_captura(caidas: Array, tomou: bool, rng: RandomNumberGenerator, certo := false) -> Mistico:
 	var c: Dictionary = cfg().captura
@@ -740,7 +740,7 @@ static func sortear_captura(caidas: Array, tomou: bool, rng: RandomNumberGenerat
 static func guardia_capturavel(g: Dictionary, rng: RandomNumberGenerator) -> Mistico:
 	var c: Dictionary = cfg().captura
 	var lo := 15 if rng.randf() < float(c.chance_perfeito) else int(c.iv_min)
-	var m := Mistico.criar(String(g.sp), int(g.nivel), rng, {"hp": rng.randi_range(lo, 15), "atk": rng.randi_range(lo, 15), "def": rng.randi_range(lo, 15)})
+	var m := Mistico.criar(String(g.sp), Progressao.nivel_chegada(String(g.sp), "torre", int(g.nivel)), rng, {"hp": rng.randi_range(lo, 15), "atk": rng.randi_range(lo, 15), "def": rng.randi_range(lo, 15)})
 	m.sortear_sexo(rng)
 	if rng.randf() < float(c.cintilante) * Mistico.mult_cintilante * Eventos.mult_cintilante():
 		m.virar_cintilante(rng)

@@ -227,10 +227,10 @@ static func dar_xp_mago(j: Jogador, xp: int) -> int:
 
 ## Dá XP a um Místico já com o Chá.
 ## `lutou`: venceu e esteve em campo. Aí também entra a Marca de Batalha (do nível 40 até o máximo).
-static func dar_xp_mistico(j: Jogador, m: Mistico, xp: int, lutou := true) -> int:
+static func dar_xp_mistico(j: Jogador, m: Mistico, xp: int, lutou := true, pontos := 1) -> int:
 	if lutou:
-		Progressao.ganhar_marca(m)
-	return Progressao.dar_xp(m, roundi(xp * Criador.mult_xp() * mult_xp(j) * Descanso.mult() * Atributos.mult_xp_criaturas(j) * Casa.mult_xp_altar(j, m) * Companheiro.mult_xp(j, m) * Espiritos.mult(j, "xp") * Lar.mult(j, "xp") * MoveisVivos.mult_xp(j) * (1.0 + Cozinha.bonus(j, "xp"))))
+		Progressao.ganhar_marca(m, pontos)
+	return Progressao.dar_xp(m, roundi(xp * Criador.mult_xp() * mult_xp(j) * Descanso.mult() * Atributos.mult_xp_criaturas(j) * Casa.mult_xp_altar(j, m) * Companheiro.mult_xp(j, m) * Espiritos.mult(j, "xp") * Lar.mult(j, "xp") * MoveisVivos.mult_xp(j) * (1.0 + Cozinha.bonus(j, "xp"))), Progressao.limite_do_mago(j.nivel))
 
 
 ## A Vela do Laço vale para este encontro? Lendárias, supremas, cintilantes e a batalha guiada têm batalha.
@@ -387,7 +387,7 @@ static func resolver_expedicao(j: Jogador, rng: RandomNumberGenerator, agora := 
 	for i in n:
 		var id: String = Campanha.sortear_especie(especies, mini(j.nivel, 49), 0, rng)
 		var nv := clampi(batedor.nivel + rng.randi_range(-3, 1), 2, int(Dados.progressao.mistico.nivel_max))
-		var m := Mistico.criar(id, nv, rng)
+		var m := Mistico.criar(id, Progressao.nivel_chegada(id, "expedicao", nv), rng)
 		m.sortear_golpes(rng)
 		m.sortear_sexo(rng)
 		m.cintilante = rng.randi_range(1, int(cfg.cintilante_1_em)) == 1

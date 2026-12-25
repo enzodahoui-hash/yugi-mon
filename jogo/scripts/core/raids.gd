@@ -303,10 +303,10 @@ static func criar_chefe(f: Dictionary, nivel_grupo: int, lutadores: int, rng: Ra
 	return m
 
 
-## O chefe vencido, já do tamanho normal, para a tela de captura: mesma espécie e nível, mas nunca acima do 50 (do 50
-## ao 55 só com vitórias).
+## O chefe vencido, já do tamanho normal, para a tela de captura: mesma espécie, no nível de chegada
+## das raids (o resto é treino).
 static func capturavel(chefe: Mistico, rng: RandomNumberGenerator, percepcao := 0) -> Mistico:
-	var m := Mistico.criar(chefe.especie_id, mini(chefe.nivel, int(Dados.progressao.mistico.nivel_max)), rng)
+	var m := Mistico.criar(chefe.especie_id, Progressao.nivel_chegada(chefe.especie_id, "raid", chefe.nivel), rng)
 	m.sortear_individuo(rng, percepcao)
 	m.sortear_golpes(rng)
 	return m
@@ -315,6 +315,13 @@ static func capturavel(chefe: Mistico, rng: RandomNumberGenerator, percepcao := 
 ## Chances de arremesso ganhas na raid.
 static func chances_captura(b: BatalhaRaid, aprendizes_que_lutaram: int) -> int:
 	return Captura.chances_raid(aprendizes_que_lutaram, b.dano_jogador, b.dano_aprendizes, b.desvios_perfeitos)
+
+
+## Quanto a vitória vale para quem está do nível 40 em diante: estrelas + 1; a mítica vale 10.
+static func pontos_de_batalha(f: Dictionary) -> int:
+	if bool(f.get("mitica", false)):
+		return Progressao.quanto_vale("raid_mitica")
+	return Progressao.quanto_vale("raid_treino") if bool(f.get("treino", false)) else int(f.estrelas) + 1
 
 
 ## Configuração da batalha para BatalhaRaid.
@@ -392,7 +399,7 @@ static func aplicar_resultado(j: Jogador, f: Dictionary, b: BatalhaRaid, aprendi
 		if t_desc != "":
 			txt.append(t_desc)
 		for m in b.proprios():
-			Colecao.dar_xp_mistico(j, m, xp)
+			Colecao.dar_xp_mistico(j, m, xp, true, pontos_de_batalha(f))
 		if Colecao.dar_xp_mago(j, 30 * est) > 0:
 			txt.append("Você subiu para o nível de mago %d!" % j.nivel)
 		var fr: Dictionary = Captura.dados().raid_frutas
