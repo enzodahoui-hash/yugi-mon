@@ -38,7 +38,7 @@ func _initialize() -> void:
 	var area: Array = mapa.zonas[2].especies
 	_ok(Ermo.fantasmas(j).is_empty(), "sem saga, nenhum fantasma se aproxima")
 	for id in Ermo.dragoes():
-		_ok(String(Dados.especies[id].classe) == "dragao" and not Dados.especies[id].get("so_saga", false), "dragão solto: " + id)
+		_ok("dragao" in Dados.especies[id].elementos and not Dados.especies[id].get("so_saga", false), "dragão solto: " + id)
 	j.diario.especies_capturadas["marrowpup"] = 1
 	_ok(not Ermo.fantasmas(j).is_empty() and Ermo.fantasmas(j).all(func(id): return Progressao.especie_base(id) == "marrowpup"), "só a família da saga vencida")
 	var n := {"lend": 0, "drag": 0, "fant": 0}
@@ -46,7 +46,7 @@ func _initialize() -> void:
 		var id := Ermo.sortear(j, area, rng, T0)
 		var e: Dictionary = Dados.especies[id]
 		n.lend += int(String(e.raridade) == "lendaria")
-		n.drag += int(String(e.get("classe", "")) == "dragao" and String(e.raridade) != "lendaria")
+		n.drag += int("dragao" in e.elementos and String(e.raridade) != "lendaria")
 		n.fant += int("fantasma" in e.elementos and String(e.raridade) != "lendaria")
 		_ok(String(e.raridade) != "mitica", "mítica não sai da grama")
 	print("Ermo, em 100 encontros: lendárias %.1f, dragões %.1f, fantasmas %.1f" % [n.lend / 200.0, n.drag / 200.0, n.fant / 200.0])

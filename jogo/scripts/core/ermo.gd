@@ -38,7 +38,7 @@ static func dragoes(evoluidos := false) -> Array:
 	var r: Array = []
 	for id in Dados.especies:
 		var e: Dictionary = Dados.especies[id]
-		if String(e.get("classe", "")) == "dragao" and not e.raridade in Dados.LENDARIAS and e.get("na_natureza", true) != false \
+		if "dragao" in e.elementos and not e.raridade in Dados.LENDARIAS and e.get("na_natureza", true) != false \
 				and not e.get("arte_pendente", false) and not e.get("so_saga", false) and (not evoluidos or Progressao.especie_base(id) != id):
 			r.append(id)
 	return r

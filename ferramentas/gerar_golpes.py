@@ -354,7 +354,7 @@ def main():
             # dragões (e o Heptárion) aprendem golpes de qualquer elemento por Pergaminho
             ac = list(dict.fromkeys([x for x in e["elementos"] if x != "neutro"] + els + ["neutro"] + ELEMENTOS))
         else:
-            ac = list(dict.fromkeys(els + ["neutro", AFIM.get(els[0], "pedra")]))
+            ac = list(dict.fromkeys(els + (["dragao"] if "dragao" in e["elementos"] else []) + ["neutro", AFIM.get(els[0], "pedra")]))
         aceita[k] = ac
 
     # Fase H (H3): golpes gerais, de classe, assinaturas e das lendárias (só acrescenta)

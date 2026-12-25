@@ -233,6 +233,41 @@ static func motivo(pai: Node, gid: String, c_atac: Vector2, c_alvo: Vector2, bas
 				EfeitosBatalha.particulas(pai, c_alvo, {"tex": "cristal", "qtd": 14, "vida": 0.6, "vel": [160, 340], "cores": [Color.WHITE, Color("#8fe3ff")]})
 				EfeitosBatalha.particulas(pai, c_alvo, {"tex": "chama", "qtd": 14, "vida": 0.6, "vel": [120, 300], "add": true, "cores": [Color("#fff3a0"), Color("#ff7a2e")]}))
 			return 0.65
+		"sono_dos_reinos":  # a noite desce em volta do alvo com estrelas de quatro pontas
+			var noite := func(c: Control, t: float):
+				var a := sin(t * PI)
+				for k in 22:
+					c.draw_circle(c_alvo, 250.0 - k * 8.0, Color("#1c2350", 0.045 * a))
+				for k in 11:
+					var p := c_alvo + Vector2(cos(k * 2.4) * (60.0 + k * 13.0), -170.0 + fmod(k * 61.0, 150.0) + t * 130.0)
+					var r := (7.0 + (k % 3) * 5.0) * a
+					c.draw_colored_polygon(PackedVector2Array([p + Vector2(0, -r * 1.7), p + Vector2(r * 0.35, -r * 0.35), p + Vector2(r * 1.7, 0), p + Vector2(r * 0.35, r * 0.35),
+						p + Vector2(0, r * 1.7), p + Vector2(-r * 0.35, r * 0.35), p + Vector2(-r * 1.7, 0), p + Vector2(-r * 0.35, -r * 0.35)]), Color("#fff4cf", a)) if r > 0.5 else null
+			EfeitosBatalha.desenho(pai, noite, 1.2)
+			EfeitosBatalha.anel(pai, base_alvo, Color("#b9c4ff"), 200.0, 0.9, 0.32, 8.0)
+			return 0.75
+		"chama_que_guia":  # chamas azuis acendem no caminho, uma por uma, e a última cresce
+			for k in 6:
+				var p := c_atac.lerp(base_alvo, (k + 1) / 6.0)
+				p.y = lerpf(c_atac.y + 70.0, base_alvo.y, (k + 1) / 6.0)
+				var ultima := k == 5
+				pai.get_tree().create_timer(0.09 * k).timeout.connect(func():
+					EfeitosBatalha.particulas(pai, p, {"m": "chama", "escala": [0.5, 0.95] if ultima else [0.32, 0.5], "qtd": 9 if ultima else 4, "vida": 0.8 if ultima else 0.55, "dir": Vector2.UP, "abertura": 16.0,
+						"vel": [160, 420] if ultima else [40, 120], "caixa": Vector2(46 if ultima else 10, 6), "add": true, "cores": [Color("#eafcff"), Color("#46b8ff"), Color("#2a4fd0")]}))
+			return 0.7
+		"eco_do_silencio":  # duas fitas dão a volta no alvo e se fecham
+			var fitas := func(c: Control, t: float):
+				var a := sin(minf(1.0, t * 1.1) * PI)
+				for k in 2:
+					var pts := PackedVector2Array()
+					for i in 27:
+						var ang := i * 0.24 + t * 7.0 + k * PI
+						pts.append(c_alvo + Vector2(cos(ang) * (165.0 - 95.0 * t), sin(ang) * 46.0 + (i - 13) * 7.0))
+					c.draw_polyline(pts, Color("#1f6f6b", 0.8 * a), 17.0, true)
+					c.draw_polyline(pts, Color("#c9fff0", 0.9 * a), 4.0, true)
+			EfeitosBatalha.desenho(pai, fitas, 0.95)
+			EfeitosBatalha.anel(pai, c_alvo, Color("#a8ffe6"), 170.0, 0.8, 0.8, 6.0)
+			return 0.65
 		"mil_formas":  # poça de mercúrio corre pelo chão e sobe em gotas
 			var poca := func(c: Control, t: float):
 				var u := minf(1.0, t * 1.9)

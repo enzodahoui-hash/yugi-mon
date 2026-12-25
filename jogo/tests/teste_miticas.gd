@@ -160,7 +160,8 @@ func _luta() -> void:
 	var res := {}
 	for c in [["mítica sozinho nv 40", true, 40, 0], ["mítica + 3 Adeptos nv 45", true, 45, 3], ["mítica + 3 Adeptos nv 50", true, 50, 3], ["5★ + 3 Adeptos nv 50", false, 50, 3]]:
 		var v := 0
-		for i in 60:
+		var n := 180 if c[2] == 50 else 60  # as duas que são comparadas: com 60 a sorte decidia
+		for i in n:
 			var r := RandomNumberGenerator.new()
 			r.seed = 900 + i
 			var f := {"estrelas": 5, "chefe": Raids.dados().mitica.rodizio[i % 8] if c[1] else Raids.escolher_chefe(5, "", r), "mitica": c[1]}
@@ -177,8 +178,8 @@ func _luta() -> void:
 				var x := r.randf()
 				return "perfeito" if x < 0.3 else ("parcial" if x < 0.6 else "falhou"))
 			v += 1 if b.estado == Batalha.Estado.VITORIA else 0
-		res[c[0]] = v / 0.6
-		print("Raid %s: vitória %d%%" % [c[0], roundi(v / 0.6)])
+		res[c[0]] = v * 100.0 / n
+		print("Raid %s: vitória %d%%" % [c[0], roundi(v * 100.0 / n)])
 	_ok(res["mítica + 3 Adeptos nv 50"] > 20.0 and res["mítica + 3 Adeptos nv 50"] < res["5★ + 3 Adeptos nv 50"], "mais difícil que a de 5 estrelas, mas dá")
 
 

@@ -110,7 +110,9 @@ static func passa_filtro(id: String, f: String) -> bool:
 	match f:
 		"todos":
 			return true
-		"dragao", "lutador", "inseto":
+		"dragao":
+			return "dragao" in e.elementos
+		"lutador", "inseto":
 			return String(e.get("classe", "")) == f
 		"festa":
 			return Festas.eh_da_festa(id)

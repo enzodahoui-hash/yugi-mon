@@ -126,8 +126,39 @@ ESPECIES = {
         "golpes": ["assombro", "vigilia_das_velas"], "peso_kg": 160.0, "altura_m": 2.3, "sexo": "unico",
         "descricao": "Cada chama das costas é uma promessa que ele ainda guarda.",
         "inspiracao": "vela", "nivel_minimo_jogador": 20, "na_natureza": False, "so_saga": True, "filhote": False, "anim": "anda"},
+    # --- 25/12: o dono mandou cadastrar quem tem aparência de dragão. Soltas: grama do nível 30, raids e (mais) no Ermo de Umbra
+    "slumbrax": {
+        "nome": "Slumbrax", "elementos": ["vento", "dragao"], "raridade": "lendaria", "classe": "dragao",
+        "hp": 236, "atk": 108, "def": 116, "vel": 70,
+        "golpes": ["corrente_ofuscante", "sono_dos_reinos"], "peso_kg": 740.0, "altura_m": 3.4, "sexo": "unico",
+        "descricao": "Lendário: dorme desde antes dos reinos. O vento da tarde é ele virando de lado.",
+        "inspiracao": "sono e céu noturno", "nivel_minimo_jogador": 30, "anim": "voa"},
+    "lanthrall": {
+        "nome": "Lanthrall", "elementos": ["fantasma", "fogo"], "raridade": "lendaria", "classe": "dragao",
+        "hp": 188, "atk": 130, "def": 88, "vel": 124,
+        "golpes": ["assombro", "chama_que_guia"], "peso_kg": 90.0, "altura_m": 2.6, "sexo": "unico",
+        "descricao": "Lendário: a chama dele não esquenta. Ela mostra o caminho para quem já se foi.",
+        "inspiracao": "lanterna", "nivel_minimo_jogador": 30, "anim": "anda"},
+    "whisperveil": {
+        "nome": "Whisperveil", "elementos": ["fantasma", "vento"], "raridade": "lendaria", "classe": "dragao",
+        "hp": 180, "atk": 118, "def": 94, "vel": 138,
+        "golpes": ["assombro", "eco_do_silencio"], "peso_kg": 8.0, "altura_m": 4.6, "sexo": "unico",
+        "descricao": "Lendária: quem escuta o nome dela no escuro responde. É assim que ela aprende as vozes.",
+        "inspiracao": "véu e sussurro", "nivel_minimo_jogador": 30, "anim": "voa"},
 }
 DIARIO = {
+    "slumbrax": [
+        "Ronca uma vez por estação. As pipas dos reinos sobem todas juntas.",
+        "Por dentro das asas é sempre noite. Os pássaros perdidos dormem ali.",
+        "Abriu um olho só, uma vez. Achou o mundo bonito e voltou a dormir."],
+    "lanthrall": [
+        "Anda na frente e para nas curvas, esperando quem vem atrás.",
+        "A chama fica mais alta quando alguém está perdido por perto.",
+        "Ele também não sabe onde a estrada acaba. Nunca contou isso a ninguém."],
+    "whisperveil": [
+        "Passa pela janela e a cortina leva um minuto para perceber.",
+        "Guarda uma voz em cada fita da cauda. A sua já está lá.",
+        "Só uma vez falou com a própria voz. Disse obrigada."],
     "maelvolt": [
         "Encoste o ouvido no peito dele: chove, troveja e, às vezes, para.",
         "Os marinheiros seguem a crista dele. Onde ela aponta, o temporal já passou.",

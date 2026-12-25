@@ -73,6 +73,7 @@ var _turno_ultima_carta := -10
 ## (Bola de Magma cresce), último elemento recebido (Escamas Reluzentes), reviver 1 vez por lado,
 ## foto do HP e estados no começo do turno (Areia do Tempo, Ciclo Eterno) e turno com cartas grátis.
 var _ultimo_usado := {}
+var _protecoes := {}  # quantas vezes cada um já se protegeu na luta (o automático para na 3ª)
 var _usos := {}
 var _ultimo_el_recebido := {}
 var _reviveu := {}
@@ -247,6 +248,7 @@ func _usar_golpe(atac: Mistico, alvo: Mistico, gid: String, do_jogador: bool) ->
 			_emitir("%s tentou se proteger de novo e falhou!" % atac.nome, "bom" if not do_jogador else "ruim")
 			return
 		atac.buffs.protegido = {"turnos": 2, "valor": 0}
+		_protecoes[atac] = int(_protecoes.get(atac, 0)) + 1
 		ultimo_golpe = g
 		ultimo_atac = atac
 		golpe_suporte.emit(atac, g)
@@ -622,7 +624,8 @@ func valor_ia(atac: Mistico, alvo: Mistico, gid: String, dano: float) -> float:
 	for e in g.get("estados", []):
 		if not alvo.buffs.has(e.id):
 			v = maxf(v, base * 0.6 * float(e.chance))
-	if g.get("proteger", false) and atac.hp < atac.hp_max * 0.35 and _ultimo_usado.get(atac, "") != gid:
+	# no máximo 3 vezes: contra quem voa e mergulha, bater no ar e se proteger no mergulho não acabava nunca
+	if g.get("proteger", false) and int(_protecoes.get(atac, 0)) < 3 and atac.hp < atac.hp_max * 0.35 and _ultimo_usado.get(atac, "") != gid:
 		v = base * 0.6
 	if g.get("limpa", false):
 		for k in atac.buffs:

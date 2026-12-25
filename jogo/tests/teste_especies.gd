@@ -67,8 +67,8 @@ func _initialize() -> void:
 		if not Dados.especies.has(id):
 			continue
 		var e: Dictionary = Dados.especies[id]
-		var els: Array = f.elementos  # os da classe dragão ganharam o tipo (ferramentas/marcar_dragoes.py)
-		if String(f.get("classe", "")) == "dragao":
+		var els: Array = f.elementos  # quem é ou parece dragão ganhou o tipo (ferramentas/marcar_dragoes.py)
+		if "dragao" in e.elementos:
 			els = ["dragao"] if id == "heptarion" else [f.elementos[0], "dragao"]
 		_checar(e.elementos == els and e.raridade == ("mitica" if id in MITICAS else f.raridade), "%s: elementos e raridade da ficha" % id)
 		_checar(String(e.get("classe", "")) == String(f.get("classe", "")), "%s: classe" % id)
@@ -183,11 +183,11 @@ func _initialize() -> void:
 	await _print("bestiario_todos")
 	tela.mudar_filtro("dragao")
 	tela.mostrar("trovaque")
-	_checar(tela.ids_filtrados().size() == 39, "39 dragões (%d)" % tela.ids_filtrados().size())
+	_checar(tela.ids_filtrados().size() == 55, "55 dragões (%d)" % tela.ids_filtrados().size())
 	await _print("bestiario_dragoes")
 	tela.mudar_filtro("lendaria")
 	tela.mostrar("grimorix")
-	_checar(tela.ids_filtrados().size() == 24, "24 lendárias, 9 míticas e nenhuma suprema (%d)" % tela.ids_filtrados().size())
+	_checar(tela.ids_filtrados().size() == 27, "27 lendárias, 9 míticas e nenhuma suprema (%d)" % tela.ids_filtrados().size())
 	await _print("bestiario_lendarias")
 	tela.mostrar("araucarion")
 	await _print("bestiario_araucarion")

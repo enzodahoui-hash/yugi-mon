@@ -241,6 +241,18 @@ LENDARIOS_L5 = {
         "dreno": 0.35, "remove_buffs": True, "estados": [E("confusao", 0.4, 2, 0.0)],
         "texto": "Apaga os reforços do alvo, recupera 35% do dano e 40% de chance de confundir.",
         "animacao": "Ele derrete, passa por baixo do alvo e sobe de novo já com outra forma."},
+    "sono_dos_reinos": {"nome": "Sono dos Reinos", "elemento": "dragao", "poder": 95, "tipo": "area", "dono": "slumbrax", "anim": "ceu",
+        "cura": 0.2, "estados": [E("sono", 0.5, 2)],
+        "texto": "50% de chance de fazer o alvo dormir (até 2 turnos) e o Slumbrax recupera 20% do HP.",
+        "animacao": "As asas se abrem, a arena vira noite e estrelas lentas descem sobre o alvo."},
+    "chama_que_guia": {"nome": "Chama que Guia", "elemento": "fantasma", "poder": 105, "tipo": "raio", "dono": "lanthrall", "anim": "chao",
+        "estados": [QUEIMA(1.0, 0.07), E("medo", 0.3, 2, 0.25)],
+        "texto": "Queima o alvo (7% do HP máximo por turno, 3 turnos) e 30% de chance de dar medo.",
+        "animacao": "Chamas azuis acendem uma por uma no chão até o alvo, e a última sobe inteira."},
+    "eco_do_silencio": {"nome": "Eco do Silêncio", "elemento": "fantasma", "poder": 100, "tipo": "area", "dono": "whisperveil", "anim": "varre",
+        "remove_buffs": True, "estados": [E("confusao", 0.45, 2, 0.0)],
+        "texto": "Apaga os reforços do alvo e 45% de chance de confundir.",
+        "animacao": "O véu dá duas voltas no alvo e se fecha; os anéis de luz menta voltam para dentro."},
     "meio_dia_eterno": {"nome": "Meio-Dia Eterno", "elemento": "fogo", "poder": 125, "tipo": "raio", "dono": "zenitar", "anim": "ceu",
         "ignora_escudo": True, "estados": [QUEIMA(1.0, 0.08)],
         "texto": "Ignora escudo e DEF aumentada; queima o alvo (8% do HP máximo por turno, 3 turnos).",
@@ -356,6 +368,8 @@ def distribuir(esp, estagio, aprende_de, novos, brief, iniciais_antigos):
     for k, e in esp.items():
         lista = {g: nv for nv, g in aprende_de[k]}
         els = [x for x in e["elementos"] if x not in ("neutro", "dragao")]  # o Dragão tem os golpes dele em gerar_golpes.py
+        if not els and e.get("raiz"):  # Infinarch: neutro e dragão, com os golpes de Pedra de antes
+            els = [e["raiz"]]
         adianta = 4 * estagio[k]
         cl = e.get("classe", "")
 

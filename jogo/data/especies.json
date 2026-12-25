@@ -148,7 +148,8 @@
     "lodrako": {
       "nome": "Boggit",
       "elementos": [
-        "pantano"
+        "pantano",
+        "dragao"
       ],
       "raridade": "comum",
       "hp": 104,
@@ -173,7 +174,7 @@
       "nome": "Smoldrake",
       "elementos": [
         "fogo",
-        "vento"
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 96,
@@ -185,7 +186,8 @@
       ],
       "peso_kg": 20,
       "altura_m": 0.9,
-      "anim": "voa"
+      "anim": "voa",
+      "raiz": "vento"
     },
     "brasarion": {
       "nome": "Emberion",
@@ -448,7 +450,8 @@
     "lodrasco": {
       "nome": "Mudrasco",
       "elementos": [
-        "pantano"
+        "pantano",
+        "dragao"
       ],
       "raridade": "incomum",
       "hp": 133,
@@ -473,7 +476,7 @@
       "nome": "Mangrakor",
       "elementos": [
         "pantano",
-        "floresta"
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 166,
@@ -486,7 +489,8 @@
       ],
       "peso_kg": 400,
       "altura_m": 3.42,
-      "anim": "pesado"
+      "anim": "pesado",
+      "raiz": "floresta"
     },
     "tatuzim": {
       "nome": "Dillito",
@@ -685,7 +689,7 @@
       "nome": "Wyverfox",
       "elementos": [
         "fogo",
-        "vento"
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 140,
@@ -700,7 +704,8 @@
       "altura_m": 1.67,
       "descricao": "Forma final (2 formas): voa sobre os campos em chamas sem se queimar.",
       "inspiracao": "raposa-do-campo",
-      "anim": "voa"
+      "anim": "voa",
+      "raiz": "vento"
     },
     "rubrinho": {
       "nome": "Rexlet",
@@ -3298,7 +3303,7 @@
       "nome": "Wispython",
       "elementos": [
         "fogo",
-        "floresta"
+        "dragao"
       ],
       "raridade": "lendaria",
       "hp": 191,
@@ -3315,13 +3320,14 @@
       "descricao": "Lendária: guardiã das matas; queima só quem ateia fogo na floresta.",
       "inspiracao": "boitatá (folclore)",
       "nivel_minimo_jogador": 30,
-      "anim": "voa"
+      "anim": "voa",
+      "raiz": "floresta"
     },
     "infinarco": {
       "nome": "Infinarch",
       "elementos": [
         "neutro",
-        "pedra"
+        "dragao"
       ],
       "raridade": "mitica",
       "hp": 163,
@@ -3339,7 +3345,8 @@
       "nivel_minimo_jogador": 40,
       "anim": "voa",
       "na_natureza": false,
-      "filhote": false
+      "filhote": false,
+      "raiz": "pedra"
     },
     "grimorix": {
       "nome": "Grimorix",
@@ -3886,7 +3893,7 @@
       "nome": "Primaforge",
       "elementos": [
         "metal",
-        "fogo"
+        "dragao"
       ],
       "raridade": "mitica",
       "hp": 144,
@@ -3906,13 +3913,14 @@
       "nivel_minimo_jogador": 40,
       "anim": "pesado",
       "na_natureza": false,
-      "filhote": false
+      "filhote": false,
+      "raiz": "fogo"
     },
     "espelhion": {
       "nome": "Mirragon",
       "elementos": [
         "metal",
-        "vento"
+        "dragao"
       ],
       "raridade": "lendaria",
       "hp": 133,
@@ -3930,13 +3938,14 @@
       "descricao": "Lendária: seus espelhos mostram o reflexo de quem você poderia ser; devolve a luz e os golpes que recebe.",
       "inspiracao": "imaginária",
       "nivel_minimo_jogador": 30,
-      "anim": "voa"
+      "anim": "voa",
+      "raiz": "vento"
     },
     "grilhorn": {
       "nome": "Shacklorn",
       "elementos": [
         "metal",
-        "pantano"
+        "dragao"
       ],
       "raridade": "lendaria",
       "hp": 149,
@@ -3954,7 +3963,8 @@
       "descricao": "Lendária: a Ordem do Eclipse a acorrentou no fundo do pântano; cada corrente que se solta a deixa mais forte.",
       "inspiracao": "imaginária",
       "nivel_minimo_jogador": 30,
-      "anim": "pesado"
+      "anim": "pesado",
+      "raiz": "pantano"
     },
     "teiarca": {
       "nome": "Arachnyx",
@@ -4037,7 +4047,7 @@
       "nome": "Voltanaga",
       "elementos": [
         "eletrico",
-        "agua"
+        "dragao"
       ],
       "raridade": "epica",
       "hp": 109,
@@ -4052,7 +4062,8 @@
       "altura_m": 1.67,
       "descricao": "Um golpe dele ilumina o rio inteiro; os pescadores rezam para não encontrá-lo.",
       "inspiracao": "enguia-elétrica (poraquê)",
-      "anim": "nada"
+      "anim": "nada",
+      "raiz": "agua"
     },
     "faisquim": {
       "nome": "Zapcub",
@@ -5790,7 +5801,7 @@
       "nome": "Maelvolt",
       "elementos": [
         "agua",
-        "eletrico"
+        "dragao"
       ],
       "raridade": "lendaria",
       "hp": 208,
@@ -5810,7 +5821,8 @@
       "na_natureza": false,
       "so_saga": true,
       "filhote": false,
-      "anim": "nada"
+      "anim": "nada",
+      "raiz": "eletrico"
     },
     "lodestorm": {
       "nome": "Lodestorm",
@@ -5842,7 +5854,7 @@
       "nome": "Cryember",
       "elementos": [
         "fogo",
-        "neve"
+        "dragao"
       ],
       "raridade": "lendaria",
       "classe": "dragao",
@@ -5863,7 +5875,8 @@
       "na_natureza": false,
       "so_saga": true,
       "filhote": false,
-      "anim": "anda"
+      "anim": "anda",
+      "raiz": "neve"
     },
     "quickmire": {
       "nome": "Quickmire",
@@ -6047,7 +6060,7 @@
       "nome": "Candlemourn",
       "elementos": [
         "fantasma",
-        "fogo"
+        "dragao"
       ],
       "raridade": "epica",
       "hp": 140,
@@ -6067,7 +6080,82 @@
       "na_natureza": false,
       "so_saga": true,
       "filhote": false,
-      "anim": "anda"
+      "anim": "anda",
+      "raiz": "fogo"
+    },
+    "slumbrax": {
+      "nome": "Slumbrax",
+      "elementos": [
+        "vento",
+        "dragao"
+      ],
+      "raridade": "lendaria",
+      "classe": "dragao",
+      "hp": 236,
+      "atk": 108,
+      "def": 116,
+      "vel": 70,
+      "golpes": [
+        "corrente_ofuscante",
+        "sono_dos_reinos"
+      ],
+      "peso_kg": 740.0,
+      "altura_m": 3.4,
+      "sexo": "unico",
+      "descricao": "Lendário: dorme desde antes dos reinos. O vento da tarde é ele virando de lado.",
+      "inspiracao": "sono e céu noturno",
+      "nivel_minimo_jogador": 30,
+      "anim": "voa"
+    },
+    "lanthrall": {
+      "nome": "Lanthrall",
+      "elementos": [
+        "fantasma",
+        "dragao"
+      ],
+      "raridade": "lendaria",
+      "classe": "dragao",
+      "hp": 188,
+      "atk": 130,
+      "def": 88,
+      "vel": 124,
+      "golpes": [
+        "assombro",
+        "chama_que_guia"
+      ],
+      "peso_kg": 90.0,
+      "altura_m": 2.6,
+      "sexo": "unico",
+      "descricao": "Lendário: a chama dele não esquenta. Ela mostra o caminho para quem já se foi.",
+      "inspiracao": "lanterna",
+      "nivel_minimo_jogador": 30,
+      "anim": "anda",
+      "raiz": "fogo"
+    },
+    "whisperveil": {
+      "nome": "Whisperveil",
+      "elementos": [
+        "fantasma",
+        "dragao"
+      ],
+      "raridade": "lendaria",
+      "classe": "dragao",
+      "hp": 180,
+      "atk": 118,
+      "def": 94,
+      "vel": 138,
+      "golpes": [
+        "assombro",
+        "eco_do_silencio"
+      ],
+      "peso_kg": 8.0,
+      "altura_m": 4.6,
+      "sexo": "unico",
+      "descricao": "Lendária: quem escuta o nome dela no escuro responde. É assim que ela aprende as vozes.",
+      "inspiracao": "véu e sussurro",
+      "nivel_minimo_jogador": 30,
+      "anim": "voa",
+      "raiz": "vento"
     }
   },
   "golpes": {

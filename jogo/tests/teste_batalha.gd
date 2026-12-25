@@ -18,7 +18,7 @@ func _initialize() -> void:
 		_checar(Dados.multiplicador("dragao", [e]) == bate, "Dragão bate ×%.1f em %s" % [bate, e])
 		_checar(Dados.multiplicador(e, ["dragao"]) == leva, "Dragão leva ×%.1f de %s" % [leva, e])
 	for id in Dados.especies:
-		if String(Dados.especies[id].get("classe", "")) == "dragao" and id != "cryember":
+		if String(Dados.especies[id].get("classe", "")) == "dragao" or "dragao" in Dados.especies[id].elementos:
 			_checar("dragao" in Dados.especies[id].elementos and Dados.aprende[id].any(func(x): return Dados.golpes[x[1]].elemento == "dragao"), "%s é Dragão e aprende golpe do tipo" % id)
 	# a roda dos 7 reinos: cada um vence 2 e perde para 2 entre os 7 (Metal e Elétrico ficam fora da roda, Fase L)
 	for e in Dados.ELEMENTOS_REINO:

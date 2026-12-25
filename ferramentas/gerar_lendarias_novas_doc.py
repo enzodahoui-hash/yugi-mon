@@ -22,9 +22,9 @@ ESTILO = (
     "idea that explains the whole design. Entirely ORIGINAL: do not reproduce, imitate or resemble any character from any "
     "existing game, show or film.\n\n"
     + base.ESTILO.split("\n\n", 1)[1].replace("big expressive eyes with one white highlight", "expressive eyes when the design has eyes"))
-CORES = {"fogo": "#c4451f", "agua": "#1f78c1", "floresta": "#2f8547", "pedra": "#86684a", "vento": "#3c8f92", "neve": "#4f7fb8",
+CORES = {"dragao": "#c2356f", "fogo": "#c4451f", "agua": "#1f78c1", "floresta": "#2f8547", "pedra": "#86684a", "vento": "#3c8f92", "neve": "#4f7fb8",
          "pantano": "#72508f", "eletrico": "#9c7400", "metal": "#5d6b7a", "neutro": "#6a5a86", "fantasma": "#41386b"}
-NOMES = {"fogo": "Fogo", "agua": "Água", "floresta": "Floresta", "pedra": "Pedra", "vento": "Vento", "neve": "Neve",
+NOMES = {"dragao": "Dragão", "fogo": "Fogo", "agua": "Água", "floresta": "Floresta", "pedra": "Pedra", "vento": "Vento", "neve": "Neve",
          "pantano": "Pântano", "eletrico": "Elétrico", "metal": "Metal", "neutro": "Neutro", "fantasma": "Fantasma"}
 
 # 24/12: o dono pediu seres místicos e raros, que não pareçam animais comuns (mas não todos no mesmo molde). A primeira leva
@@ -214,6 +214,19 @@ FANTASMAS = [
 ]
 
 
+# a forma pequena evolui para esta: a arte da grande vai anexada por último
+GRANDE = {"puddlevolt": "maelvolt", "lodenub": "lodestorm", "fathomite": "fathomur", "cryspark": "cryember", "quickdrop": "quickmire",
+          "slumbit": "slumbrax", "wickwisp": "lanthrall", "hushling": "whisperveil"}
+
+
+def _tem_arte(i):
+    return os.path.exists(os.path.join(RAIZ, "jogo", "arte", "criaturas", i + ".png"))
+
+
+# a página só mostra o que ainda falta: quem já tem arte no jogo sai sozinho
+NOVAS, PEQUENAS, MITICAS, FANTASMAS = ([f for f in l if not _tem_arte(f[0])] for l in (NOVAS, PEQUENAS, MITICAS, FANTASMAS))
+
+
 def contagem():
     """{raridade: (total, por tipo hoje, por tipo com as novas)}; quem tem dois tipos conta nos dois."""
     esp = json.load(open(os.path.join(RAIZ, "jogo", "data", "especies.json"), encoding="utf-8"))["especies"]
@@ -245,8 +258,10 @@ def pagina():
 
     def cartao(i, n, els, ideia, pedido):
         fundo = f"linear-gradient(135deg,{CORES[els[0]]} 50%,{CORES[els[-1]]} 50%)"
+        g = GRANDE.get(i, "")
+        grande = f'<figure class="gr"><img src="{base.imagem(g, 256)}" alt="{g.capitalize()}"><figcaption>Forma grande: <code>{g}.png</code></figcaption></figure>' if g and _tem_arte(g) else ""
         return f'''<article id="{i}"><div class="tipo" style="background:{fundo}"><h3>{e(n)}</h3><p>{" e ".join(NOMES[x] for x in els)} · {JEITO[i]}</p></div>
-<div class="txt"><p>{e(ideia)}</p><div class="rot"><span>Prompt</span><button data-alvo="p-{i}">Copiar prompt</button></div><pre id="p-{i}">{e(pedido + chr(10) * 2 + ESTILO)}</pre></div></article>'''
+<div class="txt"><p>{e(ideia)}</p>{grande}<div class="rot"><span>Prompt</span><button data-alvo="p-{i}">Copiar prompt</button></div><pre id="p-{i}">{e(pedido + chr(10) * 2 + ESTILO)}</pre></div></article>'''
 
     def atalhos(lista):
         return "".join(f'<a href="#{f[0]}">{e(f[1])}</a>' for f in lista)
@@ -262,19 +277,20 @@ def pagina():
 table{{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}}caption{{text-align:left;font-weight:700;padding-bottom:6px}}
 th,td{{padding:7px 8px;border-bottom:1px solid var(--lin);text-align:right}}th:first-child{{text-align:left}}
 .refs{{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;background:#2a1f52;color:#fff;border-radius:14px;padding:14px}}
+.gr{{display:flex;align-items:center;gap:12px;margin:0 0 12px}}.gr img{{width:112px;height:112px;object-fit:contain;background:#2a1f52;border-radius:12px}}.gr figcaption,.gr code{{color:inherit;text-shadow:none}}
 .tipo{{border-radius:14px;padding:26px 20px;color:#fff;text-shadow:0 1px 4px #000c}}.tipo p{{margin:6px 0 0;font-weight:700}}
 .tipo h3{{font-family:"Baloo 2",system-ui,sans-serif;font-size:32px;line-height:1.05;margin:0}}
 section{{margin-top:38px}}section>p{{max-width:68ch;margin:8px 0 14px}}
 .atalhos{{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}}.atalhos a{{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--lin);border-radius:10px;color:inherit;font-weight:700;text-decoration:none}}.atalhos a:hover{{background:var(--pre)}}
 @media(max-width:860px){{.ini{{grid-template-columns:minmax(0,1fr)}}}}
 </style></head><body>
-<header class="topo"><div><h1>Lendárias, míticas e fantasmas</h1><p>Você aprovou 7 das 18: Zenitar, Cumulux, Nevéter, Luamar, Monolux, Cantaíra e Nortelume. Aqui estão as {len(NOVAS) + len(MITICAS)} que faltam, todas trocadas: criaturas com presença de dragão, nenhuma com corpo de gente. E mais {len(PEQUENAS)} formas pequenas, que evoluem para as lendárias, e {len(FANTASMAS)} fantasmas para povoar o lugar sombrio.</p></div></header>
+<header class="topo"><div><h1>Lendárias e míticas que faltam</h1><p>As artes que você aprovou já estão no jogo. Faltam {len(NOVAS) + len(PEQUENAS) + len(MITICAS) + len(FANTASMAS)}: {len(MITICAS)} míticas, {len(NOVAS)} lendária e {len(PEQUENAS)} formas pequenas, que evoluem para as lendárias.</p></div></header>
 <main><div class="ini"><table><caption>Por tipo: as de hoje e, com +, as novas daqui. Quem tem dois tipos conta nos dois.</caption><thead><tr><th scope="col">Tipo</th><th scope="col">Lendárias</th><th scope="col">Míticas</th><th scope="col">Total</th></tr></thead><tbody>{linhas}</tbody></table>
-<div><ol><li>Anexe estas três imagens, só como referência de traço. Nortelume e Cumulux são as que você acabou de gerar; a do Eclipsar está no seu PC, em <code>jogo\\arte\\criaturas</code>.</li><li>Copie o prompt e gere no Flow em formato quadrado (1:1), com fundo branco. Gere três ou quatro e fique com a melhor.</li><li>Mande a escolhida na conversa. Eu recorto, mostro como fica e ela só entra no jogo depois do seu ok.</li></ol><div class="refs">{refs}</div></div></div>
+<div><ol><li>Anexe estas três imagens, só como referência de traço. As três estão no seu PC, em <code>jogo\\arte\\criaturas</code>.</li><li>Copie o prompt e gere no Flow em formato quadrado (1:1), com fundo branco. Gere três ou quatro e fique com a melhor.</li><li>Mande a escolhida na conversa. Eu recorto, mostro como fica e ela só entra no jogo depois do seu ok.</li></ol><div class="refs">{refs}</div></div></div>
 <section><h2>Lendárias</h2><p>Chegam a 4.450 de PM. Aparecem na grama, do nível 30 em diante, e nas raids de 4 e 5 estrelas.</p><nav class="atalhos" aria-label="Lendárias">{atalhos(NOVAS)}</nav>{"".join(cartao(*f) for f in NOVAS)}</section>
-<section><h2>Formas pequenas das lendárias</h2><p>Cada uma evolui para uma lendária daqui de cima e pede 400 fragmentos. Eles vêm do Doce Universal e de andar com ela como companheira. Gere primeiro a lendária; na forma pequena, anexe também a arte dela que você escolheu, por último.</p><nav class="atalhos" aria-label="Formas pequenas">{atalhos(PEQUENAS)}</nav>{"".join(cartao(*f) for f in PEQUENAS)}</section>
+<section><h2>Formas pequenas das lendárias</h2><p>Cada uma evolui para uma lendária e pede 400 fragmentos. Eles vêm do Doce Universal e de andar com ela como companheira. Anexe também, por último, a imagem da forma grande que aparece no cartão. A do Fathomite só dá para gerar depois do Fathomur.</p><nav class="atalhos" aria-label="Formas pequenas">{atalhos(PEQUENAS)}</nav>{"".join(cartao(*f) for f in PEQUENAS)}</section>
 <section><h2>Míticas</h2><p>As mais fortes do jogo, de 4.600 a 4.800 de PM. Só vêm na Fenda Mítica, uma por semana, do nível 40 em diante. Todas levam uma estrela dourada de quatro pontas.</p><nav class="atalhos" aria-label="Míticas">{atalhos(MITICAS)}</nav>{"".join(cartao(*f) for f in MITICAS)}</section>
-<section><h2>Fantasmas</h2><p>Três famílias do tipo novo, Fantasma: um filhote e a forma final de cada uma. Gere primeiro o filhote; na forma final, anexe também a arte dele que você escolheu, por último.</p><nav class="atalhos" aria-label="Fantasmas">{atalhos(FANTASMAS)}</nav>{"".join(cartao(*f) for f in FANTASMAS)}</section></main>
+</main>
 {js}
 </body></html>'''
 
@@ -288,6 +304,8 @@ def documento():
     for k in _ordem(c):
         s += f"| {NOMES[k]} | {_mais(c['lendaria'][1][k], c['lendaria'][2][k])} | {_mais(c['mitica'][1][k], c['mitica'][2][k])} |\n"
     for titulo, lista in (("Lendárias", NOVAS), ("Formas pequenas das lendárias", PEQUENAS), ("Míticas", MITICAS), ("Fantasmas", FANTASMAS)):
+        if not lista:
+            continue
         s += f"\n## {titulo}\n"
         for i, n, els, ideia, pedido in lista:
             s += f"\n### {n} ({' e '.join(NOMES[x] for x in els)}, {JEITO[i]})\n\n{ideia}\n\nPara converter: `misticos sprite <arquivo> {i}`\n\n```\n{pedido}\n\n{ESTILO}\n```\n"
