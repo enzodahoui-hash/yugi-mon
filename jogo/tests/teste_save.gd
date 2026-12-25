@@ -10,7 +10,7 @@ func _checar(ok: bool, msg: String) -> void:
 
 
 func _apagar() -> void:
-	for fim in ["", ".tmp", ".c1", ".c2", ".c3", ".quebrado", ".antigo"]:
+	for fim in ["", ".tmp", ".c1", ".c2", ".c3", ".quebrado", ".antigo", ".antes_de_baixar"]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(Jogador.caminho_save + fim))
 
 
@@ -73,6 +73,44 @@ func _initialize() -> void:
 		janela[0].btn_nao.pressed.emit()
 	Jogador.guardar_antigo()
 	_checar(int(Jogador._ler(Jogador.caminho_save + ".antigo").nivel) == 54, "o jogo antigo fica guardado")
+	_teste_baixar(rng)
 	_apagar()
 	print("SAVE OK" if falhas == 0 else "SAVE %d FALHAS" % falhas)
 	quit(falhas)
+
+
+## Pedido do dono em 25/12: quem chegou alto antes da regra e nunca lutou desce, uma vez só.
+func _teste_baixar(rng: RandomNumberGenerator) -> void:
+	_apagar()
+	var j := Jogador.novo("Lia", "fogo", rng)
+	j.nivel = 40
+	j.diario.erase("sem_luta_baixadas")
+	var ini: Mistico = j.estabulo[0]
+	ini.nivel = 45
+	var por := {}
+	for caso in [["parada", 48, "Margem do Lago"], ["lutou", 48, "Margem do Lago"], ["duelou", 48, "Margem do Lago"], ["com_po", 34, "Margem do Lago"], ["do_ovo", 40, "Ovo"], ["baixa", 12, "Margem do Lago"], ["no_time", 50, "Margem do Lago"], ["no_maximo", 50, "Margem do Lago"]]:
+		var m := Mistico.criar("fumarel", int(caso[1]), rng)
+		m.uid = String(caso[0])
+		j.adicionar_mistico(m, String(caso[2]))
+		por[caso[0]] = m
+	por.lutou.estatisticas.batalhas = 1
+	por.duelou.marcas_batalha = 2
+	por.com_po.golpes_vistos_nivel = 32  # chegou no 32 e subiu 2 com Pó
+	j.time_ids = [ini.uid, "no_time"]
+	var po: int = j.inventario.quantidade("po_arcano")
+	j.salvar()
+	var k := Jogador.carregar()
+	var nv := func(uid: String) -> int: return k.buscar(uid).nivel
+	var minimo := Campanha.nivel_minimo_da_forma("fumarel")
+	_checar(nv.call("parada") == maxi(30, minimo) and nv.call("no_maximo") == maxi(30, minimo), "quem nunca lutou desce para o nível de chegada")
+	_checar(nv.call("do_ovo") == maxi(20, minimo), "a do ovo desce para o 20")
+	_checar(nv.call("lutou") == 48 and nv.call("duelou") == 48, "quem lutou fica")
+	_checar(nv.call("no_time") == 50 and k.buscar(ini.uid).nivel == 45 and nv.call("baixa") == 12, "time no máximo, inicial e as baixas ficam")
+	_checar(nv.call("com_po") == 30 and k.inventario.quantidade("po_arcano") == po + roundi(60 * pow(1.07, 31)) + roundi(60 * pow(1.07, 32)), "o Pó gasto nela volta")
+	var p: Mistico = k.buscar("parada")
+	_checar(p.hp == p.hp_max and p.golpes_vistos_nivel == p.nivel and p.golpes.all(func(g): return g in p.golpes_aprendidos()), "vida cheia e só golpes que ela sabe")
+	_checar(k.avisos.any(func(a): return a is Dictionary and String(a.get("recompensa", ["", ""])[1]) == "Hora de treinar!"), "o jogo avisa")
+	_checar(FileAccess.file_exists(Jogador.caminho_save + ".antes_de_baixar"), "o save de antes fica guardado")
+	p.nivel = 44  # treinou de novo
+	k.salvar()
+	_checar(Jogador.carregar().buscar("parada").nivel == 44, "acontece uma vez só")

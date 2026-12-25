@@ -676,12 +676,25 @@ static func _ler(caminho: String) -> Variant:
 	return d if d is Dictionary else null
 
 
+## Ajuste único de 25/12 (Progressao.baixar_sem_luta). O save de antes fica em `.antes_de_baixar`.
+static func _baixar_sem_luta(j: Jogador, caminho: String) -> Jogador:
+	var r := Progressao.baixar_sem_luta(j)
+	if int(r.baixou) > 0:
+		_copiar(caminho, caminho + ".antes_de_baixar")
+		var n := int(r.baixou)
+		var sub := "1 criatura sem luta desceu de nível" if n == 1 else "%d criaturas sem luta desceram de nível" % n
+		if int(r.po) > 0:
+			sub += "\nVoltaram %s de Pó Arcano" % Rotina.milhar(int(r.po))
+		j.avisos.append({"recompensa": ["po_arcano", "Hora de treinar!", sub, "#ffcc33"]})
+	return j
+
+
 static func carregar(caminho := "") -> Jogador:
 	if caminho == "":
 		caminho = caminho_save
 	var d = _ler(caminho)
 	if d != null:
-		return from_dict(d)
+		return _baixar_sem_luta(from_dict(d), caminho)
 	# save cortado (ou sumido no meio da troca): vale o que ia entrar ou a cópia mais nova; o quebrado fica em `.quebrado`
 	var existe := FileAccess.file_exists(caminho)
 	if existe:
@@ -695,5 +708,5 @@ static func carregar(caminho := "") -> Jogador:
 			var quando := Time.get_datetime_dict_from_unix_time(t)
 			recuperado = "Seu jogo salvo estava danificado: voltamos à cópia de %02d/%02d às %02d:%02d" % [quando.day, quando.month, quando.hour, quando.minute]
 			_copiar(caminho + fim, caminho)
-			return from_dict(d)
+			return _baixar_sem_luta(from_dict(d), caminho)
 	return null

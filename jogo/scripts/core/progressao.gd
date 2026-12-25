@@ -103,11 +103,75 @@ static func chegar(m: Mistico, origem: String, rng: RandomNumberGenerator) -> bo
 		return false
 	m.nivel = nv
 	m.xp = 0
+	m.golpes_vistos_nivel = nv  # o que ela reaprender na subida é novo: equipar é grátis
 	m.golpes = (Dados.especies[m.especie_id].golpes as Array).duplicate()
 	m.sortear_golpes(rng)
 	m.recalcular(false)
 	m.hp = m.hp_max
 	return true
+
+
+## Deixou algum rastro de luta? Grama e torre contam batalha; duelo e raid só deixam golpe, XP ou ponto de batalha.
+static func ja_lutou(m: Mistico) -> bool:
+	var e: Dictionary = m.estatisticas
+	return int(e.get("batalhas", 0)) > 0 or not (e.get("golpes", {}) as Dictionary).is_empty() or int(e.get("maior_dano", 0)) > 0 \
+		or m.xp > 0 or m.marcas_batalha > 0 or (m.nivel > nivel_veterano() and m.nivel > m.golpes_vistos_nivel)
+
+
+## De onde ela veio, pelo lugar anotado na captura ("" = a escolhida no começo, que não baixa).
+static func origem_de(m: Mistico) -> String:
+	var local := String(m.capturado_em.get("local", ""))
+	if m.especie_id == String(Final.dados().supremo):
+		return "final"
+	match local:
+		"Escolha inicial":
+			return ""
+		"Ovo", "Creche":
+			return "ovo"
+		"Expedição":
+			return "expedicao"
+		"Fenda de raid":
+			return "raid"
+	if Dados.especies[m.especie_id].get("so_saga", false):
+		return "saga"
+	return "torre" if local.begins_with("Torre ") else "selvagem"
+
+
+## Uma vez por save (o dono pediu em 25/12): quem chegou alto antes da regra e nunca lutou desce para o nível de chegada.
+## O Pó gasto nela volta, pelo preço que valia. Fica como está: quem lutou, a inicial e, no nível máximo, quem está no time
+## ou é companheira (ali duelo e raid não deixam rastro). Devolve {"baixou": n, "po": n, "nomes": [...]}.
+static func baixar_sem_luta(j: Jogador) -> Dictionary:
+	var r := {"baixou": 0, "po": 0, "nomes": []}
+	if bool(j.diario.get("sem_luta_baixadas", false)):
+		return r
+	j.diario["sem_luta_baixadas"] = true
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var c: Dictionary = Dados.progressao.mistico.fortalecer
+	for m: Mistico in j.estabulo:
+		var origem := origem_de(m)
+		if origem == "" or ja_lutou(m):
+			continue
+		if m.nivel >= nivel_max_de(m.especie_id) and (m.uid in j.time_ids or m.uid == j.companheiro_uid):
+			continue
+		var era := m.nivel
+		var veio_no := mini(m.golpes_vistos_nivel, era)
+		var ensinados: Array = m.golpes.filter(func(g): return g in m.golpes_ensinados)
+		if not chegar(m, origem, rng):
+			continue
+		for i in mini(ensinados.size(), m.golpes.size()):  # golpe de Pergaminho equipado continua equipado
+			if not ensinados[i] in m.golpes:
+				m.golpes[m.golpes.size() - 1 - i] = ensinados[i]
+		for nv in range(maxi(veio_no, m.nivel), mini(era, nivel_veterano())):
+			r.po += roundi(float(c.po_por_nivel) * pow(float(c.po_crescimento), nv - 1))
+		r.baixou += 1
+		r.nomes.append("%s %d → %d" % [m.nome_exibido(), era, m.nivel])
+	for par in Ginasios.minhas(j):
+		var dela := j.buscar(String(par[1].uid))
+		if dela != null:
+			par[1].nivel = dela.nivel
+	j.inventario.adicionar("po_arcano", int(r.po))
+	return r
 
 
 ## Pó Arcano para sair deste nível: sobe devagar até o 20 e aperta do 20 ao 40.
