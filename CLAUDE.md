@@ -14,7 +14,7 @@ arquitetura, pipeline de arte e backlog) está em [docs/PACOTE_COMPLETO.md](docs
 1. **Nada de propriedade intelectual de terceiros**: sem nomes, criaturas, golpes, sprites, músicas,
    mapas ou visual de Pokémon, Yu-Gi-Oh ou qualquer jogo existente. Tudo é original.
 2. Não remover funcionalidades, não mudar regras de combate nem balanceamento sem pedido.
-3. Não quebrar o formato do save (`user://save.json`); campos novos sempre com valor padrão.
+3. Não quebrar o formato do save (`user://save.json`); campos novos sempre com valor padrão. `Jogador.salvar` grava ao lado e troca, com 3 cópias (`.c1` a `.c3`); save ilegível volta da cópia, nunca vira jogo novo. Teste: `teste_save`.
 4. Não criar botões ou interações falsas: se ainda não existe, o texto diz "Em breve".
 5. Pixel art nítida (filtro *nearest*), resolução de referência **1280x720**, tile 16 px desenhado em escala 3 (48 px).
 6. **Nenhuma criatura ou personagem novo entra no jogo sem o dono aprovar a arte antes** (pedido de 23/12). Não desenhe criatura por código:

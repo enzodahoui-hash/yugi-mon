@@ -177,6 +177,9 @@ func _ready() -> void:
 	Oficina.migrar(jogador)
 	Passos.estado(jogador)  # save de antes: o que já estava aberto continua aberto
 	var t_ped := Mercado.trocar_pedras(jogador)  # as pedras de evolução guardadas viram Aço e Gemas
+	if Jogador.recuperado != "":
+		jogador.avisos.append(Jogador.recuperado)
+		Jogador.recuperado = ""
 	if t_ped != "":
 		jogador.avisos.append(t_ped)
 	var t_esp := Espiritos.verificar_presente(jogador)  # saves que já passaram do nível 15 ganham o primeiro espírito

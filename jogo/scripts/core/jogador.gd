@@ -610,19 +610,90 @@ static func from_dict(d: Dictionary) -> Jogador:
 func salvar(caminho := "") -> bool:
 	if caminho == "":
 		caminho = caminho_save
-	var f := FileAccess.open(caminho, FileAccess.WRITE)
+	# grava ao lado e só então troca: energia que cai no meio nunca corta o save bom
+	var novo_arq := caminho + ".tmp"
+	var texto := JSON.stringify(to_dict(), "\t")
+	var f := FileAccess.open(novo_arq, FileAccess.WRITE)
 	if f == null:
 		return false
-	f.store_string(JSON.stringify(to_dict(), "\t"))
-	return true
+	var gravou := f.store_string(texto)
+	f.close()
+	if not gravou or not _inteiro(novo_arq):
+		return false
+	_guardar_copia(caminho)
+	var de := ProjectSettings.globalize_path(novo_arq)
+	var para := ProjectSettings.globalize_path(caminho)
+	if DirAccess.rename_absolute(de, para) == OK:
+		return true
+	return DirAccess.copy_absolute(de, para) == OK  # antivírus segurando o arquivo: copia por cima; o .tmp inteiro fica de reserva
+
+
+## Cópias de segurança do save: `.c1` (a mais nova) a `.c3`, com pelo menos COPIA_S segundos entre elas.
+const COPIAS := 3
+const COPIA_S := 1200
+static var recuperado := ""  # aviso para o mundo mostrar quando o save quebrado foi trocado por uma cópia
+
+
+## Save que terminou de ser gravado acaba em "}".
+static func _inteiro(caminho: String) -> bool:
+	var f := FileAccess.open(caminho, FileAccess.READ)
+	if f == null or f.get_length() < 2:
+		return false
+	f.seek_end(-1)
+	return f.get_8() == 125
+
+
+static func _guardar_copia(caminho: String, ja := false) -> void:
+	if not FileAccess.file_exists(caminho) or not _inteiro(caminho):
+		return
+	var c1 := caminho + ".c1"
+	if not ja and FileAccess.file_exists(c1) and Time.get_unix_time_from_system() - FileAccess.get_modified_time(c1) < COPIA_S:
+		return
+	for i in range(COPIAS, 1, -1):
+		if FileAccess.file_exists("%s.c%d" % [caminho, i - 1]):
+			_copiar("%s.c%d" % [caminho, i - 1], "%s.c%d" % [caminho, i])
+	_copiar(caminho, c1)
+
+
+static func _copiar(de: String, para: String) -> void:
+	DirAccess.copy_absolute(ProjectSettings.globalize_path(de), ProjectSettings.globalize_path(para))
+
+
+static func tem_save() -> bool:
+	return FileAccess.file_exists(caminho_save) or FileAccess.file_exists(caminho_save + ".tmp")
+
+
+## Antes de um jogo novo: o antigo fica guardado em `.antigo`.
+static func guardar_antigo() -> void:
+	if FileAccess.file_exists(caminho_save):
+		_copiar(caminho_save, caminho_save + ".antigo")
+
+
+static func _ler(caminho: String) -> Variant:
+	if not FileAccess.file_exists(caminho) or not _inteiro(caminho):
+		return null
+	var d = JSON.parse_string(FileAccess.get_file_as_string(caminho))
+	return d if d is Dictionary else null
 
 
 static func carregar(caminho := "") -> Jogador:
 	if caminho == "":
 		caminho = caminho_save
-	if not FileAccess.file_exists(caminho):
+	var d = _ler(caminho)
+	if d != null:
+		return from_dict(d)
+	# save cortado (ou sumido no meio da troca): vale o que ia entrar ou a cópia mais nova; o quebrado fica em `.quebrado`
+	var existe := FileAccess.file_exists(caminho)
+	if existe:
+		_copiar(caminho, caminho + ".quebrado")
+	elif not FileAccess.file_exists(caminho + ".tmp"):
 		return null
-	var d = JSON.parse_string(FileAccess.get_file_as_string(caminho))
-	if not d is Dictionary:
-		return null
-	return from_dict(d)
+	for fim in [".tmp", ".c1", ".c2", ".c3"]:
+		d = _ler(caminho + fim)
+		if d != null:
+			var t: int = FileAccess.get_modified_time(caminho + fim) + int(Time.get_time_zone_from_system().bias) * 60
+			var quando := Time.get_datetime_dict_from_unix_time(t)
+			recuperado = "Seu jogo salvo estava danificado: voltamos à cópia de %02d/%02d às %02d:%02d" % [quando.day, quando.month, quando.hour, quando.minute]
+			_copiar(caminho + fim, caminho)
+			return from_dict(d)
+	return null

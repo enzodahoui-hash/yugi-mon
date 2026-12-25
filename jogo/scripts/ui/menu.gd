@@ -139,13 +139,10 @@ func _montar_inicio() -> void:
 	caixa.size = Vector2(300, 220)
 	caixa.add_theme_constant_override("separation", 14)
 	_tela_inicio.add_child(caixa)
-	var tem_save := FileAccess.file_exists(Jogador.caminho_save)
+	var j: Jogador = Jogador.carregar() if Jogador.tem_save() else null
+	var tem_save := j != null
 	if tem_save:
-		var j := Jogador.carregar()
-		var txt := "Continuar"
-		if j:
-			txt = "Continuar  ·  %s, Nv %d" % [j.nome, j.nivel]
-		var b := Tema.botao(txt, _continuar, true)
+		var b := Tema.botao("Continuar  ·  %s, Nv %d" % [j.nome, j.nivel], _continuar, true)
 		b.custom_minimum_size = Vector2(300, 54)
 		caixa.add_child(b)
 	var bn := Tema.botao("Novo jogo", _abrir_criacao, not tem_save)
@@ -484,7 +481,7 @@ func _montar_escolha() -> void:
 	lado.size = Vector2(370, 290)
 	lado.add_theme_constant_override("separation", 12)
 	_tela_escolha.add_child(lado)
-	if FileAccess.file_exists(Jogador.caminho_save):
+	if Jogador.tem_save():
 		var aviso := Tema.label("Começar um novo jogo substitui o progresso salvo.", 14, Tema.RUIM)
 		aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		aviso.custom_minimum_size = Vector2(370, 0)
@@ -492,7 +489,7 @@ func _montar_escolha() -> void:
 	_faixa_cores = Control.new()
 	_faixa_cores.custom_minimum_size = Vector2(370, 80)
 	lado.add_child(_faixa_cores)
-	_confirmar = Tema.botao("Começar a jornada", _comecar, true)
+	_confirmar = Tema.botao("Começar a jornada", _pedir_comecar, true)
 	_confirmar.custom_minimum_size = Vector2(370, 58)
 	lado.add_child(_confirmar)
 	lado.add_child(Tema.botao("Voltar", func():
@@ -549,7 +546,17 @@ func _selecionar(id: String) -> void:
 	)
 
 
+## Com um jogo salvo, pergunta antes: apagar centenas de horas não pode ser um clique só.
+func _pedir_comecar() -> void:
+	var atual := Jogador.carregar() if Jogador.tem_save() else null
+	if atual == null:
+		_comecar()
+		return
+	JanelaSim.pedir(self, "Começar de novo?", "O jogo de %s (nível %d, com %s) sai do Continuar e dá lugar ao novo. Uma cópia dele fica guardada na pasta do jogo." % [atual.nome, atual.nivel, Rotina.conta(atual.estabulo.size(), "criatura")], "Começar de novo", _comecar)
+
+
 func _comecar() -> void:
+	Jogador.guardar_antigo()
 	Som.efeito("login")
 	var nome := _nome.text.strip_edges()
 	if nome.is_empty():
