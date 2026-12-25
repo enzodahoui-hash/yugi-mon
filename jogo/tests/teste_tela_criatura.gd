@@ -41,6 +41,17 @@ func _initialize() -> void:
 	cena.indice = 3
 	cena._atualizar()
 	await _print("criatura_outra")
+	# o selo diz a raridade de cada uma, com acento e estrelas nas de cima
+	for par in [["ventrilho", ""], ["zenitar", "★ MÍTICA ★"], ["slumbrax", "★ LENDÁRIA ★"]]:
+		var r: Mistico = Mistico.criar(String(par[0]), 45, RandomNumberGenerator.new())
+		cena.jogador.adicionar_mistico(r)
+		cena.indice = cena.jogador.estabulo.find(r)
+		cena._atualizar()
+		assert(cena.selo_rar.raridade == r.raridade and (par[1] == "" or cena.selo_rar.texto.text == par[1]), "selo de raridade")
+		await create_timer(0.4).timeout
+		await _print("criatura_raridade_" + r.raridade)
+	cena.indice = 3
+	cena._atualizar()
 	# tela de golpes: equipados, disponíveis com custo e próximos por nível
 	cena._abrir_golpes()
 	await _print("criatura_golpes")

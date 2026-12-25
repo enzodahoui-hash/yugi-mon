@@ -4002,6 +4002,10 @@ func _lista_do_time(raiz: Control, v: VBoxContainer, refazer: Callable) -> void:
 		vv.add_child(l)
 		for x in [n, l]:
 			x.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var selo := SeloRaridade.criar(m.raridade, 11)
+		selo.position = Vector2(6, 5)
+		selo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(selo)
 		# botãozinho no canto: põe ou tira do time sem abrir a ficha
 		var bt_time := Tema.botao("✓ Time" if no_time else "+ Time", func(): refazer.call(jogador.alternar_time(m.uid)))
 		bt_time.add_theme_font_size_override("font_size", 12)

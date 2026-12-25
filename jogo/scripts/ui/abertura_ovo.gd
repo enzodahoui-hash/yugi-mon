@@ -19,7 +19,7 @@ var _cor_sai := Color.WHITE
 var _tremor := 0.0
 var _ovo: DesenhoOvo
 var _raro := 0
-const CORES := {"comum": "#cfd6e4", "incomum": "#6fdc8c", "rara": "#5a9dff", "epica": "#c07cff", "lendaria": "#ffc83d", "mitica": "#ff5d7a", "suprema": "#ff7ad9"}
+const CORES := SeloRaridade.CORES
 const NOMES := {"comum": "Comum", "incomum": "Incomum", "rara": "Rara", "epica": "Épica", "lendaria": "LENDÁRIA", "mitica": "MÍTICA", "suprema": "SUPREMA"}
 
 

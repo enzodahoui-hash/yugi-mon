@@ -1534,7 +1534,7 @@ func _atualizar() -> void:
 	nome_ini.text = ini.nome_exibido() + ini.marcas(false)
 	estrela_ini.visible = ini.cintilante
 	sub_ini.text = "Nv %d · PM %d%s" % [ini.nivel, ini.pm(), "  · aprisionado" if batalha.aprisionado else ""]
-	els_ini.text = "HP %d / %d   ·   %s   ·   %s" % [_hp_vis.ini[0], _hp_vis.ini[1], _els(ini.elementos), ini.raridade.capitalize()]
+	els_ini.text = "HP %d / %d   ·   %s   ·   %s" % [_hp_vis.ini[0], _hp_vis.ini[1], _els(ini.elementos), SeloRaridade.nome(ini.raridade)]
 	_barra(hp_jog, _hp_vis.jog[0], _hp_vis.jog[1], not _tocando)
 	_barra(hp_ini, _hp_vis.ini[0], _hp_vis.ini[1], not _tocando)
 	hp_txt_jog.text = "HP %d / %d   ·   %s" % [_hp_vis.jog[0], _hp_vis.jog[1], _els(a.elementos)]

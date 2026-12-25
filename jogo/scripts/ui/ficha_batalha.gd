@@ -85,7 +85,7 @@ func _montar(m: Mistico, do_jogador: bool, extra: String) -> void:
 	add_child(v)
 	var t := Tema.label(m.nome_exibido() + m.marcas(), 22, Tema.OURO, true)
 	v.add_child(t)
-	v.add_child(Tema.label("Nv %d · PM %d · %s · HP %d/%d%s" % [m.nivel, m.pm(), m.raridade.capitalize(), m.hp, m.hp_max, extra], 14, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.label("Nv %d · PM %d · %s · HP %d/%d%s" % [m.nivel, m.pm(), SeloRaridade.nome(m.raridade), m.hp, m.hp_max, extra], 14, Tema.TEXTO_SUAVE))
 	_texto(v, _cores(m.elementos))
 	var fr := fraquezas(m)
 	_texto(v, "[color=#ff9d8f]Apanha mais de:[/color]  " + _cores(fr.apanha))

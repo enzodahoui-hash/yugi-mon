@@ -20,6 +20,7 @@ var contador_lbl: Label
 var nome_lbl: Label
 var estrela_cint: Label
 var tipos_box: HBoxContainer
+var selo_rar: SeloRaridade
 var hp_barra: ProgressBar
 var hp_lbl: Label
 var btn_curar: Button
@@ -86,11 +87,13 @@ func _draw() -> void:
 		draw_rect(Rect2(0, size.y * a, size.x, size.y / faixas + 1), _cor.darkened(0.25).lerp(_cor2.darkened(0.7), a))
 	# raios de luz girando atrás da criatura
 	var c := Vector2(size.x / 2, 190)
+	var alta := _atual().raridade in Dados.LENDARIAS  # lendária e mítica: raios na cor da raridade
+	var raio := Color(SeloRaridade.cor(_atual().raridade), 0.16) if alta else Color(1, 1, 1, 0.045)
 	for i in 12:
 		var ang := _t * 0.12 + i * TAU / 12
 		var p1 := c + Vector2(cos(ang - 0.08), sin(ang - 0.08)) * 900
 		var p2 := c + Vector2(cos(ang + 0.08), sin(ang + 0.08)) * 900
-		draw_colored_polygon(PackedVector2Array([c, p1, p2]), Color(1, 1, 1, 0.045))
+		draw_colored_polygon(PackedVector2Array([c, p1, p2]), raio)
 	# partículas do elemento
 	for i in 26:
 		var fase := fposmod(_t * 0.07 + i * 0.173, 1.0)
@@ -274,12 +277,16 @@ func _montar() -> void:
 	stats_lbl = Tema.label("", 13, SUAVE)
 	dir.add_child(stats_lbl)
 	msg_lbl = Tema.label("", 16, Tema.BOM, true)
-	msg_lbl.position = Vector2(110, 234)
-	msg_lbl.size = Vector2(1060, 58)
+	msg_lbl.position = Vector2(330, 234)  # deixa livre o canto do selo de raridade
+	msg_lbl.size = Vector2(620, 58)
 	msg_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	msg_lbl.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	msg_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # aviso comprido quebra a linha em vez de sair da tela
 	add_child(msg_lbl)
+	# a raridade em destaque, presa na borda do cartão, logo acima do nome
+	selo_rar = SeloRaridade.criar("comum", 18)
+	selo_rar.position = Vector2(134, 270)
+	add_child(selo_rar)
 
 	add_child(brilho)
 
@@ -358,6 +365,7 @@ func _atualizar() -> void:
 
 	nome_lbl.text = m.nome_exibido() + m.marcas(false)
 	estrela_cint.visible = m.cintilante
+	selo_rar.mostrar(m.raridade)
 	for c in tipos_box.get_children():
 		c.queue_free()
 	for e in m.elementos:
@@ -379,7 +387,7 @@ func _atualizar() -> void:
 
 	for c in medidas_box.get_children():
 		c.queue_free()
-	for par in [["%.1f kg" % m.peso_kg, "peso"], ["%.2f m" % m.altura_m, "altura"], [TelaBestiario.NOME_RARIDADE.get(m.raridade, m.raridade.capitalize()), "raridade"]]:
+	for par in [["%.1f kg" % m.peso_kg, "peso"], ["%.2f m" % m.altura_m, "altura"]]:
 		var v := VBoxContainer.new()
 		v.add_theme_constant_override("separation", -4)
 		v.add_child(Tema.label(par[0], 18, ESCURO))

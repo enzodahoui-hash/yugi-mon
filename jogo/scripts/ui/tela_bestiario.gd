@@ -23,8 +23,6 @@ const FILTROS := [
 	["lutador", "Lutadores"], ["inseto", "Insetos"], ["lendaria", "Lendárias"], ["mitica", "Míticas"], ["festa", "Festas"],
 ]
 const NOME_CLASSE := {"dragao": "Dragão", "lutador": "Lutador", "inseto": "Inseto"}
-const NOME_RARIDADE := {"comum": "Comum", "incomum": "Incomum", "rara": "Rara", "epica": "Épica",
-	"lendaria": "Lendária", "mitica": "Mítica", "suprema": "Suprema"}
 
 
 func _ready() -> void:
@@ -282,7 +280,8 @@ func mostrar(id: String) -> void:
 	_detalhe.add_child(els)
 	for el in e.elementos:
 		els.add_child(Tema.etiqueta_elemento(el))
-	var info: Array = [NOME_RARIDADE.get(e.raridade, String(e.raridade).capitalize())]
+	els.add_child(SeloRaridade.criar(String(e.raridade)))
+	var info: Array = []
 	if e.has("classe"):
 		info.append(NOME_CLASSE.get(e.classe, String(e.classe)))
 	match String(e.get("sexo", "")):

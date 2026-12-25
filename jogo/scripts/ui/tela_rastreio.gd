@@ -134,7 +134,7 @@ func atualizar() -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.custom_minimum_size = Vector2(380, 34)
 		if vista(id):
-			b.text = "%s   · %s · %s" % [e.nome, " / ".join(e.elementos.map(func(x): return Dados.nome_elemento(x))), String(e.raridade).capitalize()]
+			b.text = "%s   · %s · %s" % [e.nome, " / ".join(e.elementos.map(func(x): return Dados.nome_elemento(x))), SeloRaridade.nome(String(e.raridade))]
 			b.toggle_mode = true
 			b.button_pressed = id == escolhida
 			var eid: String = id

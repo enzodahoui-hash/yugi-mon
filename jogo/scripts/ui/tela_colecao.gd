@@ -293,6 +293,13 @@ func _carta(m: Mistico) -> Control:
 		var ci := Tema.label("✦ Cintilante", 12, Tema.OURO, true)
 		ci.position = Vector2(12, 128)
 		b.add_child(ci)
+	var selo := SeloRaridade.criar(m.raridade, 11)
+	selo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	selo.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	selo.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	selo.offset_right = -11
+	selo.offset_top = 124
+	b.add_child(selo)
 	var nome := Tema.label(m.nome_exibido(), 16, Tema.TEXTO, true)
 	nome.position = Vector2(12, 146)
 	nome.size = Vector2(192, 22)
