@@ -2180,14 +2180,14 @@
     "x": 19,
     "y": 19,
     "nome": "Salão da Guilda",
-    "nivel_min": 10
+    "nivel_min": 11
    },
    "35,39": {
     "mapa": "int_guilda_ozne",
     "x": 20,
     "y": 19,
     "nome": "Salão da Guilda",
-    "nivel_min": 10
+    "nivel_min": 11
    },
    "59,25": {
     "mapa": "int_academia_ozne",

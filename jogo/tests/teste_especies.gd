@@ -50,6 +50,9 @@ func _niveis() -> void:
 func _initialize() -> void:
 	Jogador.caminho_save = "user://teste_save_teste_especies.json"  # nunca toca no save real
 	Dados.garantir()
+	# o Bestiário diz de onde vem quem você nunca viu
+	for par in [["fumarel", "Explore os reinos"], ["socalim", "Ovo Incomum"], ["marrowpup", "Saga"]]:
+		_checar(Rastreio.dica_de_origem(par[0]).contains(par[1]), "Bestiário diz de onde vem %s" % par[0])
 	_niveis()
 	var fichas := {}
 	for arq in ["novas-especies.json", "dragoes-novos.json"]:

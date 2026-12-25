@@ -269,7 +269,7 @@ func mostrar(id: String) -> void:
 	_detalhe.add_child(arte)
 	arte.sombra = ArteCriatura.sombra_de(_quem(), id)
 	if est == "nunca":
-		var l0 := Tema.label("Você ainda não viu esta criatura. Ela só aparece na Festa do Inverno Estrelado, de 15/12 a 6/01." if Dados.especies[id].has("festa") else Raids.onde_mitica(id) if e.raridade == "mitica" else "Você ainda não viu esta criatura. Explore os reinos para descobrir quem se esconde nesta sombra.", 15, Tema.TEXTO_SUAVE)
+		var l0 := Tema.label("Você ainda não viu esta criatura. Ela só aparece na Festa do Inverno Estrelado, de 15/12 a 6/01." if Dados.especies[id].has("festa") else Raids.onde_mitica(id) if e.raridade == "mitica" else Rastreio.dica_de_origem(id), 15, Tema.TEXTO_SUAVE)
 		l0.autowrap_mode = TextServer.AUTOWRAP_WORD
 		l0.custom_minimum_size = Vector2(390, 0)
 		_detalhe.add_child(l0)

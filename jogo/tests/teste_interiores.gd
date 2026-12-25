@@ -245,11 +245,11 @@ func _extra() -> void:
 	_checar(String(Mapa.carregar("reino_pedra").porta_em(Vector2i(58, 50)).get("mapa", "")) == "int_mina_pedra_1", "Pedra: mina profunda")
 	# portas com condição
 	var j := Jogador.novo("Teste", "fogo", rng)
-	j.nivel = 9
-	var tav := oz.porta_em(Vector2i(34, 39))
-	_checar(not AcoesInterior.porta_liberada(j, tav), "Salão da Guilda fechado antes do nível 10")
 	j.nivel = 10
-	_checar(AcoesInterior.porta_liberada(j, tav), "e aberta no 10")
+	var tav := oz.porta_em(Vector2i(34, 39))
+	_checar(not AcoesInterior.porta_liberada(j, tav), "Salão da Guilda fechado antes do nível 11")
+	j.nivel = 11
+	_checar(AcoesInterior.porta_liberada(j, tav), "e aberta no 11")
 	_checar(String(Mapa.carregar("int_guilda_ozne").porta_em(Vector2i(33, 5)).get("mapa", "")) == "int_taverna_ozne", "a Taverna fica pela porta de dentro do Salão")
 	_checar(not AcoesInterior.porta_liberada(j, oz.porta_em(Vector2i(55, 38))), "a torre pede o nível 50")
 	var c1 := Mapa.carregar("int_covil_1")

@@ -180,7 +180,7 @@
   {"id": "pet", "cat": "casa", "nome": "Bicho de Casa", "texto": "Escolha uma criatura para morar na sua casa", "tipo": "pet", "meta": 1, "medalha": "bronze"},
   {"id": "pratos_1", "cat": "casa", "nome": "Fogo Baixo", "texto": "Cozinhe o seu primeiro prato", "tipo": "diario", "arg": "pratos_cozidos", "meta": 1, "medalha": "bronze"},
   {"id": "pratos_50", "cat": "casa", "nome": "Panela Cheia", "texto": "Cozinhe 50 pratos", "tipo": "diario", "arg": "pratos_cozidos", "meta": 50, "medalha": "prata"},
-  {"id": "tipo_do_dia_10", "cat": "captura", "nome": "Bom Ouvinte", "texto": "Capture 10 criaturas do tipo do dia (ou da Caçada)", "tipo": "semana", "arg": "capturas_tipo", "meta": 10, "medalha": "bronze"},
+  {"id": "tipo_do_dia_10", "cat": "captura", "nome": "Faro do Dia", "texto": "Capture 10 criaturas do tipo do dia (ou da Caçada)", "tipo": "semana", "arg": "capturas_tipo", "meta": 10, "medalha": "bronze"},
   {"id": "tipo_do_dia_60", "cat": "captura", "nome": "Leitor do Mural", "texto": "Capture 60 criaturas do tipo do dia (ou da Caçada)", "tipo": "semana", "arg": "capturas_tipo", "meta": 60, "medalha": "prata"},
   {"id": "tipo_do_dia_250", "cat": "captura", "nome": "Dono do Calendário", "texto": "Capture 250 criaturas do tipo do dia (ou da Caçada)", "tipo": "semana", "arg": "capturas_tipo", "meta": 250, "medalha": "ouro"},
   {"id": "torneio_20", "cat": "batalha", "nome": "Primeira Fita", "texto": "Ganhe 20 Medalhas do Torneio", "tipo": "semana", "arg": "medalhas_total", "meta": 20, "medalha": "bronze"},

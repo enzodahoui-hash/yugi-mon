@@ -70,6 +70,38 @@ static func chance_especial(id: String, nivel: int, percepcao := 0) -> float:
 	return float(Dados.progressao.encontros.get(chave, 0.0)) * Campanha._peso(id, pesos, nivel) / total
 
 
+## Aparece solta na grama de algum lugar?
+static func na_grama(id: String) -> bool:
+	if classe_especial(id) != "" or id in Campanha.lendarias_selvagens():
+		return true
+	for mid in MAPAS:
+		var m := mapa(mid)
+		if id in m.especies_selvagens or m.zonas.any(func(z): return id in z.get("especies", [])):
+			return true
+	return false
+
+
+## O que o Bestiário diz de quem você nunca viu: de onde ela vem de verdade, sem contar o nome.
+static func dica_de_origem(id: String) -> String:
+	const NAO_VIU := "Você ainda não viu esta criatura. "
+	var base := Progressao.especie_base(id)
+	if Dados.especies[id].get("so_saga", false) or Dados.especies[base].get("so_saga", false):
+		return NAO_VIU + "Ela não anda solta: é o prêmio de uma Saga, no Livro de Missões."
+	if na_grama(id):
+		return NAO_VIU + "Explore os reinos para descobrir quem se esconde nesta sombra."
+	if base != id:
+		return NAO_VIU + "Ela só surge quando outra criatura evolui."
+	var rar := String(Dados.especies[id].raridade)
+	if id in Ovos.especies_possiveis(rar):
+		var melhor := ""
+		for o in Ovos.cfg().raridades:
+			if float(Ovos.chances(o).get(rar, 0.0)) > (float(Ovos.chances(melhor).get(rar, 0.0)) if melhor != "" else 0.0):
+				melhor = o
+		if melhor != "":
+			return NAO_VIU + "Ela não aparece na grama: nasce de ovos, quase sempre do %s." % Ovos.info(melhor).nome
+	return NAO_VIU + "Explore os reinos para descobrir quem se esconde nesta sombra."
+
+
 ## Zonas onde a espécie aparece: [{mapa, reino, zona, chance}], a melhor primeiro. chance = por encontro na zona.
 static func zonas_da_especie(id: String, nivel: int, percepcao := 0) -> Array:
 	var r: Array = []

@@ -502,7 +502,7 @@ def montar(todas, entradas, dados):
     _ligar(mu, oz, [(42, 58)], NOMES["museu"], entradas)
     tv = especial("taverna", "ozne", "arcano")
     gl = guilda_ozne()   # a porta da rua dá no Salão; a Taverna fica pela porta de dentro
-    _ligar(gl, oz, [(34, 39), (35, 39)], "Salão da Guilda", entradas, {"nivel_min": 10})
+    _ligar(gl, oz, [(34, 39), (35, 39)], "Salão da Guilda", entradas, {"nivel_min": 11})
     cx, cy = tv.chegada_saida()
     gl.porta(33, 5, tv.id, cx, cy)
     gl.portas["33,5"]["nome"] = "Taverna"   # a porta já está pintada no fundo: só o letreiro
