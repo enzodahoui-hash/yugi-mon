@@ -172,7 +172,7 @@ static func agir(j: Jogador, id: String, bot: Dictionary, acao: String, r: Rando
 			res.texto = "%s tomou a Torre %s para a %s!" % [bot.nome, nome_t, Ginasios.nome_ordem(String(bot.ordem))]
 		res.fez = true
 	if res.fez:
-		estado(j).torre[id] = t
+		estado(j).torre[id] = maxi(t, int(estado(j).torre.get(id, 0)))  # não encurta a paz de quem defendeu
 	return res
 
 

@@ -3702,6 +3702,7 @@ func abrir_opcoes() -> void:
 const TIME_POR_PAGINA := 18
 var _time_pagina := 0
 var _time_busca := ""
+var _time_uma := false  # só a mais forte de cada espécie
 var _time_filtro := ""
 var _time_ordem := "forca"
 
@@ -3804,7 +3805,7 @@ func abrir_time(msg := "") -> void:
 	espaco.custom_minimum_size = Vector2(14, 0)
 	barra.add_child(espaco)
 	barra.add_child(Tema.label("Ordem:", 14, Tema.TEXTO_SUAVE))
-	for o in [["forca", "Força"], ["nivel", "Nível"], ["nome", "Nome"]]:
+	for o in [["forca", "Força"], ["nivel", "Nível"], ["iv", "IV"], ["nome", "Nome"]]:
 		var bo := Tema.botao(o[1], func():
 			_time_ordem = o[0]
 			_time_pagina = 0
@@ -3815,20 +3816,23 @@ func abrir_time(msg := "") -> void:
 			bo.add_theme_stylebox_override("normal", Tema.caixa(Color("#7b45d6"), 12, Tema.OURO, 2))
 		barra.add_child(bo)
 	var campo := LineEdit.new()
-	campo.placeholder_text = "Buscar nome e Enter"
+	campo.placeholder_text = "Buscar por nome…"
 	campo.text = _time_busca
 	campo.clear_button_enabled = true
 	campo.custom_minimum_size = Vector2(230, 36)
-	campo.text_submitted.connect(func(x: String):
-		_time_busca = x.strip_edges()
+	campo.name = "BuscaTime"
+	barra.add_child(campo)
+	var uma := Tema.botao("✓ Só a mais forte de cada" if _time_uma else "Só a mais forte de cada", func():
+		_time_uma = not _time_uma
 		_time_pagina = 0
 		refazer.call(""))
-	campo.text_changed.connect(func(x: String):
-		if x == "" and _time_busca != "":  # o X do campo volta a lista inteira
-			_time_busca = ""
-			_time_pagina = 0
-			refazer.call(""))
-	barra.add_child(campo)
+	uma.name = "UmaPorEspecie"
+	uma.tooltip_text = "Esconde as repetidas: fica só a de maior PM de cada espécie"
+	uma.custom_minimum_size = Vector2(0, 36)
+	uma.add_theme_font_size_override("font_size", 14)
+	if _time_uma:
+		uma.add_theme_stylebox_override("normal", Tema.caixa(Color("#7b45d6"), 12, Tema.OURO, 2))
+	barra.add_child(uma)
 	var tipos := HBoxContainer.new()
 	tipos.add_theme_constant_override("separation", 5)
 	v.add_child(tipos)
@@ -3850,17 +3854,38 @@ func abrir_time(msg := "") -> void:
 		bt.add_theme_stylebox_override("normal", Tema.caixa(cor_e.darkened(0.3) if sel else cor_e.darkened(0.7), 10, Tema.OURO if sel else cor_e.darkened(0.2), 2, 8))
 		bt.add_theme_color_override("font_color", Color.WHITE if sel else cor_e.lightened(0.3))
 		tipos.add_child(bt)
-	# lista filtrada e ordenada
+	# a lista fica numa caixa só dela: digitar na busca refaz a lista e não a tela, sem perder o cursor
+	var caixa_lista := VBoxContainer.new()
+	caixa_lista.add_theme_constant_override("separation", 8)
+	caixa_lista.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_child(caixa_lista)
+	_lista_do_time(raiz, caixa_lista, refazer)
+	campo.text_changed.connect(func(x: String):
+		_time_busca = x.strip_edges()
+		_time_pagina = 0
+		_lista_do_time(raiz, caixa_lista, refazer))
+	_abrir_modal(raiz)
+
+
+## As cartas da aba Time: filtro, ordem, busca e página.
+func _lista_do_time(raiz: Control, v: VBoxContainer, refazer: Callable) -> void:
+	for x in v.get_children():
+		v.remove_child(x)
+		x.queue_free()
 	var todos: Array = jogador.estabulo.filter(func(x): return _time_filtro == "" or _time_filtro in x.elementos)
 	match _time_ordem:
 		"nivel":
 			todos.sort_custom(func(x, y): return x.nivel > y.nivel or (x.nivel == y.nivel and x.pm() > y.pm()))
+		"iv":
+			todos.sort_custom(func(x, y): return x.iv_porcento() > y.iv_porcento() or (x.iv_porcento() == y.iv_porcento() and x.pm() > y.pm()))
 		"nome":
 			todos.sort_custom(func(x, y): return x.nome_exibido() < y.nome_exibido())
 		_:
 			todos.sort_custom(func(x, y): return x.pm() > y.pm())
 	if _time_busca != "":
-		todos = todos.filter(func(x): return _time_busca.to_lower() in x.nome_exibido().to_lower() or _time_busca.to_lower() in x.nome.to_lower())
+		todos = todos.filter(func(x): return Bolsa.bate_nome(x, _time_busca))
+	if _time_uma:
+		todos = Bolsa.mais_forte_de_cada(todos)
 	# só a página atual vira carta: com 1.500 criaturas a aba abria em 1,8 s
 	var n_pag := maxi(1, ceili(todos.size() / float(TIME_POR_PAGINA)))
 	_time_pagina = clampi(_time_pagina, 0, n_pag - 1)
@@ -3874,7 +3899,7 @@ func abrir_time(msg := "") -> void:
 		for passo in [-1, 1]:
 			var bp := Tema.botao("◀" if passo < 0 else "▶", func():
 				_time_pagina += passo
-				refazer.call(""))
+				_lista_do_time(raiz, v, refazer))
 			bp.custom_minimum_size = Vector2(46, 32)
 			bp.add_theme_font_size_override("font_size", 14)
 			bp.disabled = (_time_pagina == 0) if passo < 0 else (_time_pagina >= n_pag - 1)
@@ -3919,7 +3944,7 @@ func abrir_time(msg := "") -> void:
 		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		n.clip_text = true
 		vv.add_child(n)
-		var info := "✦ no time" if no_time else ("ocupado" if ocupado else "Nv %d · PM %d" % [m.nivel, m.pm()])
+		var info := "✦ no time" if no_time else ("ocupado" if ocupado else "Nv %d · PM %d · IV %d%%" % [m.nivel, m.pm(), m.iv_porcento()])
 		var l := Tema.label(info, 13, Tema.OURO if no_time else (Tema.TEXTO_SUAVE if ocupado else cor.lightened(0.4)))
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		vv.add_child(l)
@@ -3934,7 +3959,8 @@ func abrir_time(msg := "") -> void:
 		bt_time.tooltip_text = "Tirar do time" if no_time else "Pôr no time"
 		b.add_child(bt_time)
 		g.add_child(b)
-	_abrir_modal(raiz)
+	if todos.is_empty():
+		g.add_child(Tema.label("Nenhum Místico com esses filtros.", 16, Tema.TEXTO_SUAVE))
 
 
 ## Abre a ficha das criaturas. Com uid, já abre nela; com voltar_time, ao fechar volta para a aba Time.

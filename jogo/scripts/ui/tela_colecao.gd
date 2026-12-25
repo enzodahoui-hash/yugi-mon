@@ -8,6 +8,8 @@ var jogador: Jogador
 var mundo: Node = null  # o mundo (para saber os reinos abertos); pode ser nulo nos testes
 
 var busca := ""
+var uma_por_especie := false
+var btn_uma: Button
 var ordem := "poder"
 var elemento := ""
 var raridade := ""
@@ -71,17 +73,25 @@ func _ready() -> void:
 		orr.add_item(r[1])
 	orr.item_selected.connect(func(i): raridade = RARIDADES[i][0]; atualizar())
 	linha1.add_child(orr)
+	btn_uma = Tema.botao("Só a mais forte de cada", Callable())
+	btn_uma.toggle_mode = true
+	btn_uma.tooltip_text = "Esconde as repetidas: fica só a de maior PM de cada espécie"
+	btn_uma.add_theme_font_size_override("font_size", 15)
+	btn_uma.toggled.connect(func(on):
+		uma_por_especie = on
+		atualizar())
+	linha1.add_child(btn_uma)
 	_btn_descarte = Tema.botao("Descartar repetidas", abrir_descarte, true)
 	_btn_descarte.icon = load("res://arte/itens/mochila_reforcada.png")
 	_btn_descarte.add_theme_constant_override("icon_max_width", 24)
-	_btn_descarte.position = Vector2(1000, 104)
+	_btn_descarte.position = Vector2(1000, 54)
 	_btn_descarte.custom_minimum_size = Vector2(256, 42)
 	add_child(_btn_descarte)
 
 	# filtros: 7 elementos + favoritos, cintilantes, lendárias
 	var linha2 := HFlowContainer.new()
 	linha2.position = Vector2(24, 106)
-	linha2.size = Vector2(970, 44)
+	linha2.size = Vector2(1240, 44)
 	linha2.add_theme_constant_override("h_separation", 5)
 	add_child(linha2)
 	for el in ELEMENTOS:
@@ -89,7 +99,7 @@ func _ready() -> void:
 		b.text = Dados.nome_elemento(el)
 		b.toggle_mode = true
 		b.add_theme_color_override("font_color", Tema.cor_elemento(el))
-		b.add_theme_font_size_override("font_size", 14)
+		b.add_theme_font_size_override("font_size", 13)
 		var e: String = el
 		b.pressed.connect(func():
 			elemento = "" if elemento == e else e
@@ -103,7 +113,7 @@ func _ready() -> void:
 		var b := Button.new()
 		b.text = f[1]
 		b.toggle_mode = true
-		b.add_theme_font_size_override("font_size", 14)
+		b.add_theme_font_size_override("font_size", 13)
 		var k: String = f[0]
 		b.toggled.connect(func(on):
 			match k:
@@ -140,7 +150,7 @@ func _ready() -> void:
 
 	# itens e expedição
 	var direita := HBoxContainer.new()
-	direita.position = Vector2(950, 14)
+	direita.position = Vector2(950, 3)
 	direita.add_theme_constant_override("separation", 8)
 	add_child(direita)
 	for par in [["expedicao", "Expedição", abrir_expedicao], ["bau_madeira", "Mochila", abrir_mochila]]:
@@ -167,7 +177,7 @@ func filtrados() -> Array:
 	var r: Array = []
 	var num := TelaBestiario.ordem_bestiario()
 	for m in jogador.estabulo:
-		if busca != "" and not m.nome_exibido().to_lower().contains(busca.to_lower()) and not m.nome.to_lower().contains(busca.to_lower()):
+		if not Bolsa.bate_nome(m, busca):
 			continue
 		if elemento != "" and not elemento in m.elementos:
 			continue
@@ -180,6 +190,8 @@ func filtrados() -> Array:
 		if so_lendarias and not m.raridade in Dados.LENDARIAS:
 			continue
 		r.append(m)
+	if uma_por_especie:
+		r = Bolsa.mais_forte_de_cada(r)
 	var idx := {}
 	for i in jogador.estabulo.size():
 		idx[jogador.estabulo[i]] = i
@@ -208,7 +220,7 @@ func atualizar() -> void:
 	_contagem.add_theme_color_override("font_color", Tema.RUIM if Bolsa.cheia(jogador) else Tema.TEXTO_SUAVE)
 	var n_fracas := Bolsa.fracas(jogador, 70).size()
 	_btn_descarte.text = "Descartar repetidas" + (" (%d)" % n_fracas if n_fracas > 0 else "")
-	var filtro := str([busca, ordem, elemento, raridade, so_favoritos, so_cintilantes, so_lendarias])
+	var filtro := str([busca, ordem, elemento, raridade, so_favoritos, so_cintilantes, so_lendarias, uma_por_especie])
 	if filtro != _filtro_antes:  # filtro novo começa da primeira página
 		pagina = 0
 		_filtro_antes = filtro

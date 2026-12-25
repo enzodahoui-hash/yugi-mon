@@ -13,6 +13,40 @@ func _checar(ok: bool, txt: String) -> void:
 	assert(ok, txt)
 
 
+## Digitar filtra na hora sem refazer a tela; o botão deixa só a de maior PM de cada espécie.
+func _filtro_do_time(raiz: Control, mundo: Node, j: Jogador) -> void:
+	var campo: LineEdit = raiz.find_child("BuscaTime", true, false)
+	campo.grab_focus()
+	campo.text = "brasal"
+	campo.text_changed.emit("brasal")
+	await process_frame
+	_checar(is_instance_valid(campo) and campo.is_inside_tree() and campo.has_focus(), "digitar não tira o cursor da busca")
+	await _print("muitas_time_busca")
+	(raiz.find_child("UmaPorEspecie", true, false) as Button).pressed.emit()
+	await process_frame
+	await process_frame
+	var nova: Control = mundo.camada_modal.get_child(-1)
+	campo = nova.find_child("BuscaTime", true, false)
+	_checar(campo.text == "brasal", "a busca continua depois do filtro")
+	var cartas: int = nova.find_children("*", "ArteCriatura", true, false).size() - j.time().size()
+	_checar(cartas == 1, "um Brasalim só: %d" % cartas)
+	campo.text = ""
+	campo.text_changed.emit("")
+	await process_frame
+	_checar(_uma_de_cada(j, Bolsa.mais_forte_de_cada(j.estabulo)), "uma de cada espécie, a de maior PM")
+	await _print("muitas_time_uma")
+	mundo._time_uma = false
+
+
+func _uma_de_cada(j: Jogador, l: Array) -> bool:
+	var visto := {}
+	for m in l:
+		if visto.has(m.especie_id) or j.estabulo.any(func(o): return o.especie_id == m.especie_id and o.pm() > m.pm()):
+			return false
+		visto[m.especie_id] = true
+	return true
+
+
 func _print(nome: String) -> void:
 	if DisplayServer.get_name() == "headless":
 		return
@@ -300,6 +334,15 @@ func _tela(rng: RandomNumberGenerator) -> void:
 		print("  %s com %d criaturas: %.0f ms" % [tela, j.estabulo.size(), custo])
 		_checar(custo < 900.0 and c.find_children("*", "ArteCriatura", true, false).size() < 50, "%s só monta a página" % tela)
 		await _print("muitas_" + tela.trim_prefix("abrir_"))
+		if tela == "abrir_time":
+			await _filtro_do_time(c, mundo, j)
+			c = mundo.camada_modal.get_child(-1)
+		else:
+			c.btn_uma.button_pressed = true
+			_checar(_uma_de_cada(j, c.filtrados()) and c.filtrados().size() > 20, "Todas: só a mais forte de cada espécie")
+			await _print("muitas_colecao_uma")
+			c.busca = "BRASA"
+			_checar(c.filtrados().size() >= 1 and c.filtrados().all(func(m): return Bolsa.bate_nome(m, "brasa")), "Todas: busca pelo nome")
 		mundo._fechar_modal(c)
 		await process_frame
 	# escolha da runa e o duelo inteiro

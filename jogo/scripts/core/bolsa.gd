@@ -85,6 +85,22 @@ static func motivo_ficar(j: Jogador, m: Mistico, em_uso := "") -> String:
 	return ""
 
 
+## A criatura responde pela busca? Vale apelido, nome da espécie e o nome antigo em português (que é o id), sem acento.
+static func bate_nome(m: Mistico, busca: String) -> bool:
+	var alvo := TelaMochila._simples(busca.strip_edges())
+	return alvo == "" or alvo in TelaMochila._simples(m.nome_exibido()) or alvo in TelaMochila._simples(m.nome) or m.especie_id.begins_with(alvo)
+
+
+## Só a de maior PM de cada espécie, na mesma ordem da lista (empate: fica a de maior IV).
+static func mais_forte_de_cada(lista: Array) -> Array:
+	var melhor := {}
+	for m in lista:
+		var o: Mistico = melhor.get(m.especie_id)
+		if o == null or m.pm() > o.pm() or (m.pm() == o.pm() and m.iv_porcento() > o.iv_porcento()):
+			melhor[m.especie_id] = m
+	return lista.filter(func(m): return melhor[m.especie_id] == m)
+
+
 ## Repetidas que valem o descarte: [{m, melhor}], da mais fraca para a mais forte. De cada espécie ficam sempre a de maior PM
 ## e a de maior IV; sai quem não ganha delas em nada e tem IV até `iv_max`.
 static func fracas(j: Jogador, iv_max := 89) -> Array:
