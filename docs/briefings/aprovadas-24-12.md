@@ -41,3 +41,9 @@ Sem resposta: D9, V7, V8, O3, O5. Para depois: X2.
 | [x] | O1 | Preparar as regras do duelo | Virar lado A e lado B, guardar as jogadas de cada luta e provar que 500 lutas repetidas dão o mesmo fim no PC e no navegador. |
 | [x] só no plano | O2 | Arena com defesa | Cada mago deixa um time de defesa que o computador joga. Você ataca quando quiser e pode dar o troco. |
 | [x] só no plano | O4 | Raid em grupo e Guerra das Ordens | Convite para a mesma fenda, e uma hora de guerra por semana entre as cores. |
+| [x] 25/12 | R1 | Desviar na raid valer a pena | Desvio perfeito tira metade do escudo (ou fere o chefe) e dá 1 de mana; golpe crítico com 2 seguidos. Com 25% do escudo o efeito medido foi pequeno (50% de vitória), por isso subiu para metade: 4★ de ~35% (erra todos) para ~60% (acerta todos). |
+| [x] 25/12 | R2 | Raid de 3 a 5 minutos | Começa em ×2, desvio em ×1, 20 rodadas e chefes de 3 a 5 estrelas com menos vida (5★ e mítica perderam mais de 15%, senão o limite de rodadas as deixava mais difíceis que antes). |
+| [x] 25/12 | R3 | Raid pagando Aço de verdade | 800 por estrela. |
+| [x] 25/12 | R4 | Prêmio da captura numa faixa só | Painel do fim da luta com ícone e número; no máximo 3 avisos no mapa. |
+| [x] 25/12 | R5 | Luta comum mais curta | Acima do nível 30, comum e incomum com 35% menos vida e 40% mais ataque: de 8,7 para 6,1 turnos no nível 45, com a mesma vitória (com 25% e 10% ficava em 7,0). |
+| [x] 25/12 | R6 | Confirmar a Carta de Aprisionamento | Segundo toque; a fruta fica marcada e diz quantas restam. |

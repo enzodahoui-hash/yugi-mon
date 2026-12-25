@@ -79,7 +79,7 @@ func _fenda() -> void:
 	Raids.atualizar_fendas(j, fogo, rng, t + 1)
 	var m := Raids.mitica_de(j)
 	_ok(m.get("mapa", "") == "reino_fogo" and Raids.aberta(m.f, t + 1), "no 40 ela já nasce aberta")
-	_ok(int(Raids.regra(m.f).mult_hp) == 29 and int(Raids.regra(m.f).fases) == 2, "regra própria sobre a de 5 estrelas")
+	_ok(is_equal_approx(float(Raids.regra(m.f).mult_hp), float(Raids.dados().mitica.regra.mult_hp)) and float(Raids.regra(m.f).mult_hp) > float(Raids.estrela(5).mult_hp) and int(Raids.regra(m.f).fases) == 2, "regra própria sobre a de 5 estrelas")
 	_ok(Raids.fendas_de(j, fogo.id, t + 1).size() == 2, "a raid comum continua vindo ao lado dela")
 	_ok(String(m.f.torre) != String(Raids.fendas_de(j, fogo.id, t + 1).filter(func(x): return not Raids.fica(x))[0].torre), "em outra torre")
 	Raids.atualizar_fendas(j, agua, rng, t + 2)

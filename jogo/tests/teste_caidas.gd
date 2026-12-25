@@ -63,7 +63,7 @@ func _initialize() -> void:
 	while not String(tc.ultimo.resultado) in ["escapou", "capturado"] and g < 15:
 		await tc.arremessar_para(TelaCaptura.CENTRO + Vector2(0, -20))
 		g += 1
-	_ok(j.inventario.quantidade("jabuticaba_runica") == 4 and tc.fruta == "", "o selo fechou: gasta uma só")
+	_ok(j.inventario.quantidade("jabuticaba_runica") == 4 and tc.fruta == "jabuticaba_runica" and tc._aviso_fruta.contains("restam 4"), "o selo fechou: gasta uma só, continua marcada e diz quantas restam")
 	tc.queue_free()
 
 	# a pergunta de levantar

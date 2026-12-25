@@ -450,6 +450,8 @@
     "_comentario": "Força das criaturas selvagens (batalha 3 contra 1). Ajustado com 300 batalhas simuladas: ~17% de derrota com time aleatório.",
     "mult_hp": 2.8,
     "mult_atk": 1.4,
+    "_curta": "Luta comum mais curta no fim do jogo (R5, 25/12): acima deste nível, comum e incomum têm menos vida e mais ataque.",
+    "curta": {"nivel": 30, "raridades": ["comum", "incomum"], "hp": 0.65, "atk": 1.4},
     "nivel_teste": 12
   },
   "_obter": "Cartas de elemento (raras) saem do Envelope de Carta (pedras vermelha e amarela) e de missões; golpes supremos só de chefes, professores, baús escondidos e drops raríssimos de pedra. Nunca da loja."

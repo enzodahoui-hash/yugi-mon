@@ -1752,6 +1752,10 @@ func usa_arremesso() -> bool:
 	return Config.captura_arremesso() or Captura.lendaria(batalha.inimigo)
 
 
+## Quem abriu a luta aplica o resultado aqui e devolve {ganhos, linhas}: o painel do fim mostra os prêmios.
+var premiar := Callable()
+var premio := {}
+var antes_premio := {}  # o que o jogador tinha antes dos prêmios da captura
 var captura_extras: Array = []
 var _fruta_perguntada := false
 var btn_abrir_lugar: Button  # testes
@@ -1812,6 +1816,7 @@ func _captura_arremesso() -> void:
 	tc.titulo = "%s está enfraquecido!" % batalha.inimigo.nome_exibido()
 	sobreposicao.add_child(tc)
 	await tc.terminou
+	antes_premio = PremioRaid.retrato(jogador)
 	captura_extras = tc.sessao.aplicar_extras(jogador)
 	batalha.concluir_captura(tc.sessao.resultado == "capturado")
 	tc.queue_free()
@@ -2023,7 +2028,7 @@ func _mostrar_fim() -> void:
 			v.add_child(a)
 			# Fase M: na primeira captura da espécie, a sombra do Bestiário "revela" a criatura
 			var base := Progressao.especie_base(batalha.inimigo.especie_id)
-			if jogador and int(jogador.diario.especies_capturadas.get(base, 0)) <= 1:
+			if jogador and int(jogador.diario.especies_capturadas.get(base, 0)) == 0:  # o prêmio ainda não foi aplicado
 				txt = "Nova espécie no Bestiário! " + txt
 				a.sombra = ArteCriatura.Sombra.SOMBRA
 				get_tree().create_timer(0.5).timeout.connect(func(): if is_instance_valid(a): a.revelar())
@@ -2042,7 +2047,31 @@ func _mostrar_fim() -> void:
 	v.add_child(l)
 	if resumo and not batalha.jogador_fugiu:
 		v.add_child(PainelResumo.criar(resumo, batalha.time, "%d turno%s" % [batalha.turno, "" if batalha.turno == 1 else "s"], 460.0))
+	if premiar.is_valid() and premio.is_empty():
+		premio = premiar.call(batalha)
+	if not (premio.get("ganhos", []) as Array).is_empty() or not (premio.get("linhas", []) as Array).is_empty():
+		_por_premio(v)
 	v.add_child(Tema.botao("Continuar", _sair, true))
+
+
+## Prêmios à direita do resumo da luta, no mesmo painel.
+func _por_premio(v: VBoxContainer) -> void:
+	var dentro: Array = v.get_children().slice(1)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 26)
+	v.add_child(h)
+	var esq := VBoxContainer.new()
+	esq.add_theme_constant_override("separation", 10)
+	esq.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_child(esq)
+	for c in dentro:
+		c.reparent(esq, false)
+	h.add_child(VSeparator.new())
+	h.add_child(PremioLuta.criar(premio.ganhos, premio.linhas))
+	var p: PanelContainer = v.get_parent()
+	(func():
+		p.reset_size()
+		p.position = ((Vector2(1280, 720) - p.size) / 2.0).round()).call_deferred()
 
 
 ## O bônus dos Espíritos vale só nesta luta: sem isto ele ia junto para o duelo seguinte.

@@ -1876,20 +1876,49 @@ func _toast(texto: String, cor := Tema.TEXTO) -> void:
 		return  # a festa de nível já conta isso no centro da tela
 	if cor == Tema.RUIM:
 		Som.efeito("ui_erro")
+	if toasts.get_child_count() >= MAX_TOASTS:
+		if cor != Tema.RUIM:  # erro responde na hora; o resto espera a vez
+			_toasts_fila.append([texto, cor])
+			if _toasts_fila.size() > 8:
+				_toasts_fila.pop_front()
+			return
+		_tirar_toast()
+	_por_toast(texto, cor)
+
+
+const MAX_TOASTS := 3
+var _toasts_fila: Array = []  # [texto, cor] esperando lugar no canto
+
+
+## remove_child antes do queue_free: o queue_free só apaga no fim do quadro, e a contagem não cairia.
+func _tirar_toast() -> void:
+	var velho := toasts.get_child(0)
+	toasts.remove_child(velho)
+	velho.queue_free()
+
+
+## Com fila, o aviso mais antigo sai depois de 1,8 s para dar lugar ao próximo.
+func _proximo_toast() -> void:
+	if _toasts_fila.is_empty():
+		return
+	if toasts.get_child_count() >= MAX_TOASTS:
+		if _t - float(toasts.get_child(0).get_meta("t", 0.0)) < 1.8:
+			return
+		_tirar_toast()
+	var x: Array = _toasts_fila.pop_front()
+	_por_toast(x[0], x[1])
+
+
+func _por_toast(texto: String, cor: Color) -> void:
 	var p := PanelContainer.new()
+	p.set_meta("t", _t)
 	p.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.92), 10, cor, 2, 8))
 	var l := Tema.label(texto, 15, cor)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD
 	l.custom_minimum_size = Vector2(370, 0)
 	p.add_child(l)
 	toasts.add_child(p)
-	# remove_child antes do queue_free: o queue_free só apaga no fim do quadro, e a contagem
-	# não caía nunca (laço infinito que congelava o jogo com 6 avisos ao mesmo tempo, p.ex. no totem)
-	while toasts.get_child_count() > 5:
-		var velho := toasts.get_child(0)
-		toasts.remove_child(velho)
-		velho.queue_free()
-	var tw := create_tween()
+	var tw := p.create_tween()
 	tw.tween_interval(clampf(1.8 + texto.length() * 0.04, 3.5, 8.0))  # aviso longo fica mais
 	tw.tween_property(p, "modulate:a", 0.0, 0.6)
 	tw.tween_callback(p.queue_free)
@@ -1925,6 +1954,7 @@ func _process(dt: float) -> void:
 	_t += dt
 	_notar_ganhos()
 	_proximo_letreiro()
+	_proximo_toast()
 	if is_instance_valid(_resumo_conquistas):  # espera a tela fechar
 		_resumo_conquistas.visible = not bloqueado
 	while not jogador.avisos.is_empty():
@@ -3221,33 +3251,24 @@ func _encontro(forcar_especie := "", procurado := {}, fundo := "") -> void:
 	cena.fundo = fundo if fundo != "" else ("ermo" if ermo_ui.aqui() else "")
 	cena.guiada = guiada
 	cena.amigavel = true
+	var res := {}
+	cena.premiar = func(b2: Batalha): return _premiar_selvagem(b2, cena, res)
 	camada_modal.add_child(cena)
 	flash.queue_free()
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	var b: Batalha = await cena.terminou
-	var extras: Array = cena.captura_extras
+	if res.is_empty():
+		_premiar_selvagem(b, cena, res)
 	cena.queue_free()
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if guiada:
 		jogador.mundo["batalha_guiada_feita"] = true
-	var res := Campanha.aplicar_resultado(jogador, b, _zona_atual)
 	_curar_quem_lutou(b.time)
 	# na grama a vitória é capturar ou deixar a criatura ir embora (o estado VITORIA é só dos duelos)
 	var capturou := b.estado == Batalha.Estado.CAPTURADO
 	var ganhou: bool = capturou or (b.estado == Batalha.Estado.FUGIU and not b.jogador_fugiu)
-	var t_comp := Companheiro.ao_batalhar(jogador, b.time, ganhou, capturou)
-	if t_comp != "":
-		extras.append(t_comp)
-	_toast_ganhos(res.texto + extras)
-	festa_ui.depois_da_batalha(ini.especie_id, ganhou)
 	ermo_ui.depois_da_batalha(ganhou, forcar_especie == "")
 	ultimo_fim = b.estado
-	if ganhou:
-		_achados(Oficios.drop_batalha(jogador, ini.elementos, rng))
-	if res.get("doce", false):
-		_recompensa("doce_universal", "Doce Universal!", "Vale %d fragmentos da espécie que você escolher." % Progressao.fragmentos_por_doce(), Color("#c58cff"))
-	for idm in res.missoes_prontas:
-		_toast("Missão pronta: %s. Fale com %s!" % [Missoes.def(idm).titulo, Missoes.nome_giver(idm)], Tema.BOM)
 	if b.estado == Batalha.Estado.DERROTA:
 		if novato():
 			jogador.curar_time()
@@ -3268,6 +3289,37 @@ func _encontro(forcar_especie := "", procurado := {}, fundo := "") -> void:
 	bloqueado = false
 	_atualizar_hud()
 	_autosalvar()
+
+
+## Aplica o resultado da luta na grama e devolve o que o painel do fim mostra: {ganhos: [[id, quantidade]], linhas}.
+## Guarda o resumo da campanha em `res`.
+func _premiar_selvagem(b: Batalha, cena: Control, res: Dictionary) -> Dictionary:
+	var antes: Dictionary = PremioRaid.retrato(jogador) if cena.antes_premio.is_empty() else cena.antes_premio
+	var n_avisos := jogador.avisos.size()
+	res.merge(Campanha.aplicar_resultado(jogador, b, _zona_atual))
+	var linhas: Array = res.texto + cena.captura_extras
+	var capturou := b.estado == Batalha.Estado.CAPTURADO
+	var ganhou: bool = capturou or (b.estado == Batalha.Estado.FUGIU and not b.jogador_fugiu)
+	var t_comp := Companheiro.ao_batalhar(jogador, b.time, ganhou, capturou)
+	if t_comp != "":
+		linhas.append(t_comp)
+	Festas.fichas_da_batalha(jogador, b.inimigo.especie_id, ganhou, rng)
+	if ganhou:
+		for id in Oficios.drop_batalha(jogador, b.inimigo.elementos, rng):
+			linhas.append("+1 %s (despensa de casa)" % Oficios.nome(String(id)))
+	return _fechar_premio(antes, n_avisos, linhas, res)
+
+
+## Junta ícones e linhas de um fim de luta. Os letreiros de sequência e da primeira vitória viram linha do painel.
+func _fechar_premio(antes: Dictionary, n_avisos: int, linhas: Array, res: Dictionary) -> Dictionary:
+	var ficam: Array = jogador.avisos.slice(0, n_avisos)
+	for av in jogador.avisos.slice(n_avisos):
+		if not (av is Dictionary and av.has("recompensa") and String(av.recompensa[0]) in ["vitoria_dia", "chama_sequencia"]):
+			ficam.append(av)
+	jogador.avisos.assign(ficam)
+	var prontas: Array = res.get("missoes_prontas", []).map(func(idm): return "Missão pronta: %s. Fale com %s!" % [Missoes.def(idm).titulo, Missoes.nome_giver(idm)])
+	_autosalvar()  # o prêmio já é do jogador, mesmo se ele fechar o jogo no painel
+	return {"ganhos": PremioRaid.ganhos(antes, PremioRaid.retrato(jogador)), "linhas": prontas + PremioLuta.resumir(linhas)}
 
 
 ## Arena: duelo de treino 3 contra 3 na batalha estratégica, contra a treinadora da Arena.
@@ -5986,15 +6038,16 @@ func captura_rapida(ini: Mistico) -> void:
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	await tc.terminou
 	var txt := tc.sessao.aplicar(jogador, _zona_atual)
-	festa_ui.depois_da_batalha(ini.especie_id, tc.sessao.resultado == "capturado")
+	if Festas.fichas_da_batalha(jogador, ini.especie_id, tc.sessao.resultado == "capturado", rng) > 0:
+		txt.append("+Fichas da Festa")
 	if tc.sessao.resultado == "capturado":
-		_achados(Oficios.drop_batalha(jogador, ini.elementos, rng))
+		for id in Oficios.drop_batalha(jogador, ini.elementos, rng):
+			txt.append("+1 %s (despensa de casa)" % Oficios.nome(String(id)))
 		for idm in Missoes.registrar(jogador, "capturar", 1, Dados.especies[ini.especie_id].elementos):
-			_toast("Missão pronta: %s. Fale com %s!" % [Missoes.def(idm).titulo, Missoes.nome_giver(idm)], Tema.BOM)
+			txt.append("Missão pronta: %s. Fale com %s!" % [Missoes.def(idm).titulo, Missoes.nome_giver(idm)])
 	tc.queue_free()
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for t in txt:
-		_toast(t, Tema.BOM)
+	_toast_ganhos(txt)  # um aviso só, uma linha para cada ganho
 	bloqueado = false
 	_atualizar_hud()
 	_autosalvar()

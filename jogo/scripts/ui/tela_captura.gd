@@ -102,12 +102,18 @@ func _ready() -> void:
 
 # ---------------------------------------------------------------- painel do lado
 
-func _montar_lado() -> void:
+## `carta_armada`: a Carta de Aprisionamento já levou o 1º toque. Qualquer outra escolha desarma.
+func _montar_lado(carta_armada := false) -> void:
 	if not _lado:
 		return
 	for c in _lado.get_children():
 		c.queue_free()
 	_lado.add_child(Tema.label("Fruta (1 por arremesso)", 17, Tema.OURO, true))
+	if _aviso_fruta != "":
+		var af := Tema.label(_aviso_fruta, 14, Color("#ffe27a"))
+		af.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		af.custom_minimum_size = Vector2(264, 0)
+		_lado.add_child(af)
 	for id in ["jabuticaba_runica", "pitanga_dourada", "caja_gemeo"]:
 		var q := jogador.inventario.quantidade(id) if jogador else 0
 		var h := HBoxContainer.new()
@@ -116,6 +122,7 @@ func _montar_lado() -> void:
 		h.add_child(Tema.icone_item(id, 40))
 		var b := Tema.botao("%s%s ×%d" % ["✔ " if fruta == id else "", Dados.itens[id].nome, q], func():
 			fruta = "" if fruta == id else id
+			_aviso_fruta = ""
 			_montar_lado())
 		b.disabled = q <= 0 or _voando
 		b.tooltip_text = String(Dados.itens[id].texto)
@@ -173,7 +180,15 @@ func _montar_lado() -> void:
 		_lado.add_child(Tema.label("Você tem %d Lumes" % Ginasios.lumes(jogador), 15, Color("#ffe27a")))
 	var cartas := int(jogador.inventario.cartas.get("aprisionamento", 0)) if jogador else 0
 	if cartas > 0:
-		var ca := Tema.botao("Carta de Aprisionamento ×%d (captura garantida)" % cartas, _usar_carta, true)
+		var ca := Tema.botao("Toque de novo: gastar 1 Carta" if carta_armada else "Carta de Aprisionamento ×%d (captura garantida)" % cartas, func():
+			if carta_armada:
+				_usar_carta()
+			else:
+				Som.efeito("ui_clique")
+				_montar_lado(true), true)
+		ca.set_meta("carta", true)
+		if carta_armada:
+			ca.add_theme_color_override("font_color", Color("#ffe27a"))
 		ca.disabled = _voando or sessao.acabou()
 		_lado.add_child(ca)
 	var esp := Control.new()
@@ -385,7 +400,9 @@ func arremessar_para(ponto: Vector2, curva := false) -> void:
 	if f != "" and Captura.gasta_fruta(r):  # errou ou foi rebatido: a fruta continua escolhida
 		jogador.inventario.remover(f)
 		jogador.diario["frutas_usadas"] = int(jogador.diario.get("frutas_usadas", 0)) + 1
-		fruta = ""
+		var resta := jogador.inventario.quantidade(f)
+		fruta = f if resta > 0 else ""  # continua marcada para o próximo selo
+		_aviso_fruta = "Usou 1 %s. %s" % [Dados.itens[f].nome, "Continua marcada: restam %d." % resta if resta > 0 else "Era a última."]
 	await _animar(r, curva, ponto.x - x0)
 	_giro = 0.0
 	if _acabou_selo:
@@ -436,6 +453,7 @@ func _animar(r: Dictionary, curva: bool, vel_x := 0.0) -> void:
 	await get_tree().create_timer(0.3).timeout
 
 
+var _aviso_fruta := ""  # depois de gastar uma: quantas restam
 var _frente: Control  # anel e dicas, desenhados na frente do Místico
 
 
@@ -447,6 +465,8 @@ func _mostrar(t: String, cor: Color) -> void:
 
 
 func _usar_carta() -> void:
+	if _voando or sessao.acabou():
+		return
 	if not sessao.usar_aprisionamento(jogador):
 		return
 	_voando = true

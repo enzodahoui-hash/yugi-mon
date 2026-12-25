@@ -7,6 +7,7 @@ signal fechou
 
 const POR_LINHA := 6
 const MAX_ITENS := 12
+const LARG_ITEM := 112.0
 
 var btn: Button  # testes
 var itens: Array = []  # [id, quantidade]
@@ -56,13 +57,14 @@ func montar(lista: Array, textos: Array, estrelas: int) -> void:
 	for i in itens.size():
 		var na_linha := mini(POR_LINHA, itens.size() - i / POR_LINHA * POR_LINHA)
 		var x := 370 - na_linha * 56 + i % POR_LINHA * 112
-		_item(p, String(itens[i][0]), int(itens[i][1]), Vector2(x, 112 + i / POR_LINHA * 104))
+		item(p, String(itens[i][0]), int(itens[i][1]), Vector2(x, 112 + i / POR_LINHA * 104))
 	for i in txt.size():
 		PecasGinasio.texto(p, String(txt[i]), 17, Tema.TEXTO, Rect2(24, 122 + alt_itens + i * 28, 692, 26), 1)
 	btn = PecasGinasio.botao(p, "Continuar", Rect2(260, alt - 74, 220, 54), func(): fechou.emit(), true, 20)
 
 
-func _item(p: Control, id: String, qtd: int, onde: Vector2) -> void:
+## Um prêmio: ícone, quantidade e nome (também usado no fim das lutas do mapa).
+static func item(p: Control, id: String, qtd: int, onde: Vector2) -> void:
 	var nome := "Seiva Arcana" if id == "mistica" else Rotina.nome_item(id)
 	if id.begins_with("frag_"):
 		nome = "Fragmentos"

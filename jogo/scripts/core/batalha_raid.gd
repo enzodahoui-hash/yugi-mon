@@ -3,14 +3,16 @@ extends BatalhaEstrategica
 ## Raid (Fase H6): seus 6 Místicos + 1 de cada aprendiz (os outros 2 de reserva) contra um chefe gigante.
 ## O chefe age várias vezes por rodada, tem escudo que aparece em fases (100%, 60%, 30% da vida) e,
 ## a cada 3 rodadas, prepara um golpe especial em área: a batalha para em AGUARDANDO_DESVIO até a tela
-## (ou o teste) chamar resolver_desvio() com "perfeito", "parcial" ou "falhou". 3 perfeitos seguidos
-## dão Foco ao seu líder. Lendárias de 5 estrelas voltam para uma 2ª fase. Limite de 30 rodadas.
+## (ou o teste) chamar resolver_desvio() com "perfeito", "parcial" ou "falhou". Cada perfeito
+## racha o escudo do chefe e dá 1 de mana; 2 seguidos dão Foco ao seu líder. Lendárias de 5 estrelas voltam para uma 2ª fase. Limite de 20 rodadas.
 ## Números em data/raids.json.
 
 signal especial_preparado(nome: String, direcao: Vector2i, alvo: Mistico)
 signal desvio_resolvido(resultado: String)
 signal escudo_mudou(valor: int, maximo: int)
 signal fase_mudou(fase: int)
+## Desvio perfeito com o chefe sem escudo: quanto tirou e a vida que sobrou (para a tela).
+signal contragolpe(valor: int, hp: int)
 
 var chefe: Mistico
 var info: Dictionary = {}
@@ -137,6 +139,7 @@ func resolver_desvio(resultado: String) -> bool:
 			desvios_perfeitos += 1
 			perfeitos_seguidos += 1
 			_emitir("Perfeito! O time desviou de %s." % g.nome, "bom")
+			_premiar_perfeito()
 		"parcial":
 			perfeitos_seguidos = 0
 			_emitir("Desvio! %s pegou de raspão." % g.nome, "bom")
@@ -156,6 +159,26 @@ func resolver_desvio(resultado: String) -> bool:
 		_emitir("%s entra em Foco: o próximo golpe é crítico!" % lider().nome, "bom")
 	_proxima_vez()
 	return true
+
+
+## Desvio perfeito também ataca: tira um pedaço do escudo do chefe e dá mana. Sem escudo, o contragolpe vai na vida
+## (sem derrubar: o golpe final é sempre das criaturas).
+func _premiar_perfeito() -> void:
+	var d: Dictionary = Raids.dados().desvio
+	mana = mini(mana_max, mana + int(d.perfeito_mana))
+	var forca := ceili(escudo_max * float(d.perfeito_escudo))
+	if escudo_chefe <= 0:
+		var antes := chefe.hp
+		chefe.hp = maxi(1, chefe.hp - forca)
+		dano_jogador += antes - chefe.hp
+		_emitir("O contragolpe tirou %d de %s!" % [antes - chefe.hp, chefe.nome], "bom")
+		contragolpe.emit(antes - chefe.hp, chefe.hp)
+		_checar_escudo()
+		return
+	var tira := mini(escudo_chefe, forca)
+	escudo_chefe -= tira
+	escudo_mudou.emit(escudo_chefe, escudo_max)
+	_emitir("O contragolpe rachou o escudo: −%d!" % tira if escudo_chefe > 0 else "O escudo de %s se partiu!" % chefe.nome, "bom")
 
 
 # ---------------------------------------------------------------- escudo e fases
@@ -209,7 +232,7 @@ func _verificar() -> bool:
 	return super()
 
 
-## Acabaram as 30 rodadas: a fenda se fecha e a raid falha.
+## Acabaram as rodadas: a fenda se fecha e a raid falha.
 func _fim_por_tempo() -> void:
 	_emitir("O tempo acabou! A fenda se fecha e %s escapa." % chefe.nome, "ruim")
 	_mudar_estado(Estado.DERROTA)

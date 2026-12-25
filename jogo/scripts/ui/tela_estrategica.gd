@@ -378,6 +378,8 @@ func _montar() -> void:
 	camada_ui.add_child(dica_lbl)
 	# botão redondo de velocidade (canto de baixo, à direita)
 	_velocidade = Config.velocidade_batalha()
+	if raid_chefe:  # a raid começa em ×2 (o desvio roda sempre em ×1); a escolha guardada do jogador não muda
+		_velocidade = maxi(2, int(_velocidade))
 	btn_vel = _botao_redondo("×%d" % int(_velocidade), _trocar_velocidade)
 	btn_vel.position = Vector2(1202, 602)
 	btn_vel.tooltip_text = "Velocidade da batalha (tecla V)"
@@ -943,6 +945,7 @@ func comecar_luta() -> void:
 		var br: BatalhaRaid = batalha
 		br.especial_preparado.connect(func(nome, dir, alvo): _fila.append({"tipo": "desvio", "nome": nome, "dir": dir, "alvo": alvo}))
 		br.escudo_mudou.connect(func(v, mx): _fila.append({"tipo": "escudo", "v": v, "max": mx}))
+		br.contragolpe.connect(func(v, hp): _fila.append({"tipo": "contragolpe", "v": v, "hp": hp}))
 		br.fase_mudou.connect(func(f): _fila.append({"tipo": "fase", "f": f}))
 		_escudo_vis = [br.escudo_chefe, br.escudo_max]
 	_rival_pelo_plano()
@@ -1008,8 +1011,9 @@ func _passo_auto() -> void:
 
 
 func _trocar_velocidade() -> void:
-	Config.definir_velocidade_batalha(int(_velocidade) % 3 + 1)
-	_velocidade = Config.velocidade_batalha()
+	_velocidade = int(_velocidade) % 3 + 1
+	if raid_chefe == null:
+		Config.definir_velocidade_batalha(int(_velocidade))
 	Som.efeito("ui_clique")
 	btn_vel.text = "×%d" % int(_velocidade)
 	if tocando:
@@ -1153,6 +1157,11 @@ func _tocar_fila() -> void:
 				_escudo_vis = [ev.v, ev.max]
 				if barra_chefe:
 					barra_chefe.queue_redraw()
+			"contragolpe":
+				_hp_vis[raid_chefe] = [ev.hp, raid_chefe.hp_max]
+				if barra_chefe:
+					barra_chefe.queue_redraw()
+				_rotulo(raid_chefe, "Contragolpe −%d" % int(ev.v), Tema.OURO)
 			"fase":
 				_fase_vis = int(ev.f)
 				_hp_vis[raid_chefe] = [raid_chefe.hp_max, raid_chefe.hp_max]
@@ -1825,7 +1834,7 @@ func _atualizar_dica_licao() -> void:
 	const DICAS_RAID := [
 		"1 de 3  ·  O chefe é um só e aguenta muito: bata com todos. ▲ eficaz causa mais dano, ▼ fraco causa menos.",
 		"2 de 3  ·  Ele ergue um escudo no começo, em 60% e em 30% da vida. O escudo precisa cair antes da vida.",
-		"3 de 3  ·  Agora vem o golpe especial. Quando o aviso abrir, deslize para o lado da seta na hora em que o anel fechar."]
+		"3 de 3  ·  Agora vem o golpe especial. Quando o aviso abrir, deslize para o lado da seta quando o anel fechar. Desvio perfeito fere o chefe e dá 1 de mana."]
 	var dicas: Array = DICAS_RAID if raid_chefe else DICAS
 	var i := batalha.rodada - 1
 	_dica_licao.visible = not automatico and not tocando and batalha.pode_agir() and i >= 0 and i < dicas.size() and not (painel_carta and is_instance_valid(painel_carta))

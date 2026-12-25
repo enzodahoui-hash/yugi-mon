@@ -467,10 +467,3 @@ func _cavar(c: Vector2i) -> void:
 		m._recompensa(Rotina.icone_item(String(melhor[0])), "Achou na neve!", "+" + Festas.texto_itens(itens), Color("#8fd8ff"))
 	m._autosalvar()
 	m._atualizar_hud()
-
-
-## Depois de uma batalha ou captura no mato: as Fichas ganhas.
-func depois_da_batalha(especie_id: String, ganhou: bool) -> void:
-	var n := Festas.fichas_da_batalha(m.jogador, especie_id, ganhou, m.rng)
-	if n > 0:
-		m._recompensa("ficha_festa", "Fichas da Festa!", "+%d Fichas" % n, Color("#ffd24a"))

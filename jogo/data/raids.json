@@ -1,7 +1,7 @@
 {
   "_sobre": "Raids lendárias (Fase H6, docs/briefings/raids-aprendizes-captura.md §2). Lido por scripts/core/raids.gd e scripts/core/batalha_raid.gd. Fendas: até 'max_por_reino' por mapa de reino, em cima de uma torre: 'casulo_s' fechadas e depois 'duracao_s' abertas (tempo real); uma nova aparece 'intervalo_s' depois da última. Estrelas: nível mínimo do mago, tipo do chefe (final, dragao, lendaria), níveis acima da média do grupo, vida (× a vida normal, para 9 lutadores; escala com o tamanho do grupo pelo expoente), ataque, ações por rodada e fases. Escudo: fração da vida máxima que aparece em cada limiar. Desvio: janela do perfeito (total, em segundos) e da margem de cada lado; 'janela_maior' é a opção de acessibilidade.",
   "_mitica": "Fenda Mítica (pedido do dono em 24/12): uma por semana, do nível 'nivel' em diante, no reino onde o mago está. Já nasce aberta, gasta pergaminho a cada tentativa e fica até vencer ou virar a semana. O mítico da semana sai de 'rodizio', na ordem; os de 'depois_de_ozne' só entram para quem venceu a batalha final (antes disso, a vez passa para outro). 'regra' troca os campos da raid de 5 estrelas. Se ele escapar da captura, a chance da próxima semana cresce 'cresce', até 'cresce_max'.",
-  "mitica": {"nivel": 40, "rodizio": ["zenitar", "forjarca", "luamar", "invictor", "cumulux", "infinarco", "neveter", "heptarion"], "depois_de_ozne": ["heptarion"], "regra": {"nivel_rel": 5, "mult_hp": 29.0, "mult_atk": 1.5}, "cresce": 0.5, "cresce_max": 2.0},
+  "mitica": {"nivel": 40, "rodizio": ["zenitar", "forjarca", "luamar", "invictor", "cumulux", "infinarco", "neveter", "heptarion"], "depois_de_ozne": ["heptarion"], "regra": {"nivel_rel": 5, "mult_hp": 18.5, "mult_atk": 1.5}, "cresce": 0.5, "cresce_max": 2.0},
   "_treino": "Fenda de treino (V4): do nível 18 ao 29, uma por semana no reino onde o mago está. Já nasce aberta, não gasta pergaminho e só some com a vitória. Os campos de 'regra' trocam os da estrela 1.",
   "treino": {"nivel": 18, "regra": {"nivel_rel": -2, "mult_hp": 7.0, "mult_atk": 0.9}},
   "nivel_min": 30,
@@ -9,7 +9,7 @@
   "casulo_s": 300,
   "duracao_s": 3600,
   "intervalo_s": 1200,
-  "limite_rodadas": 30,
+  "limite_rodadas": 20,
   "especial_a_cada": 3,
   "time_jogador": 6,
   "pergaminho": "pergaminho_fenda",
@@ -21,9 +21,9 @@
   "estrelas": {
     "1": {"nivel_min": 30, "chefe": "final",    "nivel_rel": 0, "mult_hp": 14.0, "mult_atk": 1.05, "acoes": 2, "fases": 1, "poder_especial": 70},
     "2": {"nivel_min": 30, "chefe": "final",    "nivel_rel": 2, "mult_hp": 17.0, "mult_atk": 1.15, "acoes": 2, "fases": 1, "poder_especial": 80},
-    "3": {"nivel_min": 35, "chefe": "dragao",   "nivel_rel": 3, "mult_hp": 21.0, "mult_atk": 1.2,  "acoes": 3, "fases": 1, "poder_especial": 90},
-    "4": {"nivel_min": 30, "chefe": "lendaria", "nivel_rel": 4, "mult_hp": 25.0, "mult_atk": 1.2,  "acoes": 3, "fases": 1, "poder_especial": 100},
-    "5": {"nivel_min": 50, "chefe": "lendaria", "nivel_rel": 5, "mult_hp": 19.0, "mult_atk": 1.25, "acoes": 3, "fases": 2, "poder_especial": 110}
+    "3": {"nivel_min": 35, "chefe": "dragao",   "nivel_rel": 3, "mult_hp": 17.85, "mult_atk": 1.2,  "acoes": 3, "fases": 1, "poder_especial": 90},
+    "4": {"nivel_min": 30, "chefe": "lendaria", "nivel_rel": 4, "mult_hp": 20.5, "mult_atk": 1.2,  "acoes": 3, "fases": 1, "poder_especial": 100},
+    "5": {"nivel_min": 50, "chefe": "lendaria", "nivel_rel": 5, "mult_hp": 13.3, "mult_atk": 1.25, "acoes": 3, "fases": 2, "poder_especial": 110}
   },
   "peso_estrelas": {"1": 30, "2": 30, "3": 20, "4": 14, "5": 6},
   "desvio": {
@@ -32,12 +32,14 @@
     "janela_maior": 0.5,
     "reducao_perfeito": 0.85,
     "reducao_parcial": 0.40,
-    "perfeitos_para_foco": 3,
+    "perfeitos_para_foco": 2,
+    "perfeito_escudo": 0.5,
+    "perfeito_mana": 1,
     "tempo_anel": 1.4
   },
   "recompensas": {
     "po_arcano_por_estrela": 300,
-    "aco_por_estrela": 60,
+    "aco_por_estrela": 800,
     "fragmentos_por_estrela": 4,
     "chance_diamante_por_estrela": 0.06, "chance_envelope": 0.5,
     "chance_envelope_supremo_por_estrela": 0.04

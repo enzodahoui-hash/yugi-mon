@@ -298,6 +298,15 @@ func _prints() -> void:
 	tc.fruta = "jabuticaba_runica"
 	tc._montar_lado()
 	await _print("captura_raid")
+	# a Carta pede dois toques; mexer em outra coisa desarma
+	var carta := func() -> Button: return tc._lado.get_children().filter(func(c): return c.has_meta("carta") and not c.is_queued_for_deletion())[0]
+	(carta.call() as Button).pressed.emit()
+	await process_frame
+	_checar(not tc.sessao.acabou() and int(j.inventario.cartas.aprisionamento) == 1 and (carta.call() as Button).text.contains("de novo"), "o 1º toque só arma a Carta")
+	await _print("captura_carta_armada")
+	tc._montar_lado()
+	await process_frame
+	_checar((carta.call() as Button).text.contains("garantida"), "outra escolha desarma a Carta")
 	# girar em círculo longe do ponto de saída arma a curva (antes só valia em volta dele)
 	tc._arrastando = true
 	tc._passo_ant = Vector2(560, 430)

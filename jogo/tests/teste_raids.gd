@@ -1,8 +1,8 @@
 extends SceneTree
 ## Fase H6: raids. Fendas no mapa (até 2 por reino, 1 hora, só a partir do nível 30), Pergaminho de Fenda
 ## (1 grátis por dia), chefe gigante por estrelas, escudo em fases, golpe especial a cada 3 rodadas com
-## desvio por deslize (perfeito −85%, parcial −40%), Foco com 3 perfeitos, 2ª fase nas 5 estrelas,
-## limite de 30 rodadas, aprendizes com reserva e recompensas. Simula cenários para o equilíbrio.
+## desvio por deslize (perfeito −85%, parcial −40%), Foco com 2 perfeitos, 2ª fase nas 5 estrelas,
+## limite de 20 rodadas, aprendizes com reserva e recompensas. Simula cenários para o equilíbrio.
 ## Com vídeo, salva o mapa com a fenda, a entrada, o aviso de desvio e o resultado.
 
 var _premio_print: Array = []
@@ -43,7 +43,7 @@ func _dados() -> void:
 		_checar(Dados.especies[id].raridade == "lendaria" and id != "heptarion", "lendária %s" % id)
 	for id in Raids.candidatos_chefe("dragao"):
 		_checar(Dados.especies[id].get("classe", "") == "dragao" and not Dados.especies[id].has("evolucao"), "dragão final %s" % id)
-	_checar(Modos.modo("raid").get("max_rodadas", 0) == 30.0, "limite de 30 rodadas")
+	_checar(Modos.modo("raid").get("max_rodadas", 0) == float(Raids.dados().limite_rodadas) and int(Raids.dados().limite_rodadas) == 20, "limite de 20 rodadas")
 
 
 func _fendas() -> void:
@@ -179,13 +179,28 @@ func _batalha() -> void:
 		if not b.pode_agir() and not b.aguardando_desvio():
 			break
 	_checar(viu, "o chefe prepara o golpe especial")
-	# Foco com 3 perfeitos seguidos
+	# desvio perfeito: racha o escudo, dá mana e, sem escudo, fere o chefe sem derrubar
+	var bp := _raid(4, 45, 0, 0, r, 31)
+	bp.comecar()
+	bp.mana = 0
+	var e0 := bp.escudo_chefe
+	bp._premiar_perfeito()
+	_checar(bp.mana == 1 and bp.escudo_chefe == e0 - ceili(bp.escudo_max * float(Raids.dados().desvio.perfeito_escudo)), "perfeito racha o escudo e dá 1 de mana")
+	bp.escudo_chefe = 0
+	var h0 := bp.chefe.hp
+	bp._premiar_perfeito()
+	_checar(bp.chefe.hp < h0, "sem escudo, o contragolpe fere o chefe")
+	bp.escudo_chefe = 0
+	bp.chefe.hp = 3
+	bp._premiar_perfeito()
+	_checar(bp.chefe.hp == 1 and bp.estado != Batalha.Estado.VITORIA, "mas não derruba sozinho")
+	# Foco com 2 perfeitos seguidos
 	var b2 := _raid(1, 40, 0, 0, r, 4)
 	b2.comecar()
-	b2.perfeitos_seguidos = 2
+	b2.perfeitos_seguidos = 1
 	b2._preparar_especial()
 	b2.resolver_desvio("perfeito")
-	_checar(b2.desvios_perfeitos == 1 and b2.perfeitos_seguidos == 0, "3º perfeito zera a sequência")
+	_checar(b2.desvios_perfeitos == 1 and b2.perfeitos_seguidos == 0, "2º perfeito zera a sequência")
 	_checar(b2.lider() == null or b2.lider().buffs.has("foco") or b2.estado == Batalha.Estado.VITORIA, "Foco no líder")
 	# 2ª fase
 	var b5 := _raid(5, 50, 0, 0, r, 5)
@@ -250,6 +265,7 @@ func _simular() -> void:
 		["3★ sozinho, nv 40", 3, 40, 0, 0, 0.3, 0.3],
 		["4★ sozinho, nv 45", 4, 45, 0, 0, 0.3, 0.3],
 		["4★ sozinho, nv 45, sem desviar", 4, 45, 0, 0, 0.0, 0.0],
+		["4★ sozinho, nv 45, só perfeitos", 4, 45, 0, 0, 1.0, 0.0],
 		["4★ + 3 Adeptos, nv 45", 4, 45, 3, 2, 0.3, 0.3],
 		["4★ + 3 Adeptos, nv 50", 4, 50, 3, 2, 0.3, 0.3],
 		["5★ + 3 Magos, nv 50", 5, 50, 3, 3, 0.3, 0.3],
@@ -276,6 +292,7 @@ func _simular() -> void:
 	_checar(res["4★ sozinho, nv 45"] > 0, "4★ dá para vencer sozinho")
 	_checar(res["4★ + 3 Adeptos, nv 45"] > res["4★ sozinho, nv 45"], "aprendizes ajudam")
 	_checar(res["4★ sozinho, nv 45"] >= res["4★ sozinho, nv 45, sem desviar"], "desviar ajuda")
+	_checar(res["4★ sozinho, nv 45, só perfeitos"] >= res["4★ sozinho, nv 45, sem desviar"] + 10, "desviar tudo muda a luta")
 
 
 # ---------------------------------------------------------------- prints

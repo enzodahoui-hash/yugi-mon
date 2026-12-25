@@ -39,7 +39,7 @@
       "tipo": "estrategica",
       "tamanho_jogador": 6,
       "tamanho_inimigo": 1,
-      "max_rodadas": 30,
+      "max_rodadas": 20,
       "escala_dano": 0.7,
       "cartas": true,
       "captura": false,

@@ -301,6 +301,10 @@ static func criar_selvagem(id: String, nivel: int, tamanho_time: int, rng: Rando
 	var f := clampf(tamanho_time / 3.0, 0.34, 1.0)
 	var mh := 1.0 + (float(cfg.mult_hp) - 1.0) * f
 	var ma := 1.0 + (float(cfg.mult_atk) - 1.0) * f
+	var curta: Dictionary = cfg.curta
+	if nivel > int(curta.nivel) and String(Dados.especies[id].raridade) in curta.raridades:
+		mh *= float(curta.hp)
+		ma *= float(curta.atk)
 	var m := Mistico.criar(id, nivel, rng, null, mh, ma)
 	m.sortear_golpes(rng)
 	return m

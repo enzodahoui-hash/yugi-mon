@@ -685,24 +685,31 @@ func _chefe(id: String, p: Dictionary, cel: Vector2i) -> void:
 	cena.local = String(Cronica.def(id).nome)
 	cena.fases = p.fases
 	cena.chefe_saga = {"abertura": "%s aceita o desafio!" % ini.nome}
+	var res := {}
+	cena.premiar = func(b2: Batalha):
+		var antes := PremioRaid.retrato(j)
+		var n: int = j.avisos.size()
+		res.merge(Campanha.aplicar_resultado(j, b2, String(Cronica.def(id).nome)))
+		return m._fechar_premio(antes, n, res.texto, res)
 	m.camada_modal.add_child(cena)
 	m.camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	var b: Batalha = await cena.terminou
 	cena.queue_free()
 	m.camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	await fim_do_chefe(id, p, cel, b, nivel)
+	await fim_do_chefe(id, p, cel, b, nivel, res)
 
 
 ## Depois da luta: vitória traz a criatura; derrota deixa o chefe mais fraco para a próxima.
-func fim_do_chefe(id: String, p: Dictionary, cel: Vector2i, b: Batalha, nivel: int) -> void:
+func fim_do_chefe(id: String, p: Dictionary, cel: Vector2i, b: Batalha, nivel: int, res := {}) -> void:
 	var j: Jogador = m.jogador
 	var fugiu := b.jogador_fugiu
 	var venceu := b.estado == Batalha.Estado.FUGIU and not fugiu
-	var res := Campanha.aplicar_resultado(j, b, String(Cronica.def(id).nome))
+	if res.is_empty():  # sem o painel de prêmios da luta
+		res = Campanha.aplicar_resultado(j, b, String(Cronica.def(id).nome))
+		m._toast_ganhos(res.texto)
 	for x in b.time:
 		x.buffs.clear()
 	m._curar_quem_lutou(b.time)
-	m._toast_ganhos(res.texto)
 	m.bloqueado = false
 	_ocupada = false
 	if fugiu:
