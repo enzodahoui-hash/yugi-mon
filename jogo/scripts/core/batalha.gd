@@ -765,7 +765,7 @@ func _soma_prevista(atac: Mistico, alvo: Mistico, g: Dictionary, n: int, variaca
 			if bels.is_empty() or c.elemento in bels:
 				barreira = false
 				continue
-		var d := maxi(1, roundi(float(c.dano) * variacao * extra * _mod_posicao(atac, alvo, gi) / (1.0 + float(alvo.bonus_esp.get("hp", 0.0)))))
+		var d := maxi(1, roundi(maxf(1.0, round(float(c.bruto) * variacao)) * extra * _mod_posicao(atac, alvo, gi) / (1.0 + float(alvo.bonus_esp.get("hp", 0.0)))))
 		if i == 0 and atac.buffs.has("foco"):
 			d = roundi(d * 1.5)
 		var tira := mini(d, escudo)
@@ -883,8 +883,8 @@ func _calcular(atac: Mistico, alvo: Mistico, g: Dictionary, variar := true) -> D
 				+ (float(talentos_jog.get("mestre_elementos", 0.0)) if stab > 1.0 else 0.0)
 		elif m > 1.0:
 			poder *= 1.0 - float(talentos_jog.get("pele_elemental", 0.0))
-	var dano := maxf(1.0, round(poder * (atac.atk_efetivo() / maxf(1.0, defesa)) * m * stab * variacao * 0.55))
-	return {"dano": dano, "mult": m, "elemento": el}
+	var bruto := poder * (atac.atk_efetivo() / maxf(1.0, defesa)) * m * stab * 0.55
+	return {"dano": maxf(1.0, round(bruto * variacao)), "bruto": bruto, "mult": m, "elemento": el}
 
 
 func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: bool, escala := 1.0, acerto := 0, de := 1) -> int:

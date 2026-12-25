@@ -1481,6 +1481,90 @@
    "precisao": 0.9,
    "texto": "Ignora escudo e DEF aumentada; 40% de maldição (curas viram dano); precisão 90%."
   },
+  "garra_ancestral": {
+   "nome": "Garra Ancestral",
+   "elemento": "dragao",
+   "poder": 40,
+   "faixa": "basico",
+   "tipo": "corpo",
+   "rapido": true,
+   "texto": "Rápido: nunca erra e você age primeiro no turno seguinte."
+  },
+  "chuva_de_escamas": {
+   "nome": "Chuva de Escamas",
+   "elemento": "dragao",
+   "poder": 18,
+   "faixa": "basico",
+   "tipo": "sequencia",
+   "acertos": [
+    2,
+    3
+   ],
+   "texto": "Acerta 2 a 3 vezes."
+  },
+  "bramido_que_racha": {
+   "nome": "Bramido que Racha",
+   "elemento": "dragao",
+   "poder": 60,
+   "faixa": "medio",
+   "tipo": "area",
+   "buff": {
+    "alvo": "inimigo",
+    "stat": "debuff_def",
+    "valor": 0.2,
+    "turnos": 2
+   },
+   "texto": "−20% DEF do alvo por 2 turnos."
+  },
+  "sangue_antigo": {
+   "nome": "Sangue Antigo",
+   "elemento": "dragao",
+   "poder": 0,
+   "faixa": "medio",
+   "tipo": "buff",
+   "buffs": [
+    {
+     "alvo": "si",
+     "stat": "buff_atk",
+     "valor": 0.25,
+     "turnos": 3
+    },
+    {
+     "alvo": "si",
+     "stat": "buff_def",
+     "valor": 0.2,
+     "turnos": 3
+    }
+   ],
+   "texto": "ATK +25% e DEF +20% por 3 turnos."
+  },
+  "mergulho_do_ceu_velho": {
+   "nome": "Mergulho do Céu Velho",
+   "elemento": "dragao",
+   "poder": 66,
+   "faixa": "medio",
+   "tipo": "corpo",
+   "critico": 0.3,
+   "texto": "30% de crítico."
+  },
+  "chama_primordial": {
+   "nome": "Chama Primordial",
+   "elemento": "dragao",
+   "poder": 104,
+   "faixa": "forte",
+   "tipo": "raio",
+   "estados": [
+    {
+     "id": "medo",
+     "chance": 0.35,
+     "turnos": 2,
+     "valor": 0.25
+    }
+   ],
+   "ignora_escudo": true,
+   "precisao": 0.9,
+   "texto": "Ignora escudo e DEF aumentada; 35% de medo; precisão 90%."
+  },
   "garra_relampago": {
    "nome": "Garra do Relâmpago",
    "elemento": "eletrico",
@@ -14173,12 +14257,20 @@
     "chama_viva"
    ],
    [
+    4,
+    "garra_ancestral"
+   ],
+   [
     7,
     "troca_rapida"
    ],
    [
     8,
     "jato_marinho"
+   ],
+   [
+    9,
+    "chuva_de_escamas"
    ],
    [
     9,
@@ -14209,6 +14301,10 @@
     "sopro_abissal"
    ],
    [
+    14,
+    "bramido_que_racha"
+   ],
+   [
     15,
     "cauda_martelo"
    ],
@@ -14227,6 +14323,10 @@
    [
     18,
     "danca_draconica"
+   ],
+   [
+    18,
+    "sangue_antigo"
    ],
    [
     19,
@@ -14253,6 +14353,10 @@
     "sopro_tempestade"
    ],
    [
+    23,
+    "mergulho_do_ceu_velho"
+   ],
+   [
     24,
     "escamas_reluzentes"
    ],
@@ -14275,6 +14379,10 @@
    [
     28,
     "sopro_pantanoso"
+   ],
+   [
+    30,
+    "chama_primordial"
    ],
    [
     30,
@@ -16741,12 +16849,20 @@
     "bolha_saltitante"
    ],
    [
+    4,
+    "garra_ancestral"
+   ],
+   [
     6,
     "respingos_serie"
    ],
    [
     7,
     "troca_rapida"
+   ],
+   [
+    9,
+    "chuva_de_escamas"
    ],
    [
     9,
@@ -16782,6 +16898,10 @@
    ],
    [
     14,
+    "bramido_que_racha"
+   ],
+   [
+    14,
     "onda_encharcante"
    ],
    [
@@ -16813,6 +16933,10 @@
     "danca_draconica"
    ],
    [
+    18,
+    "sangue_antigo"
+   ],
+   [
     19,
     "grito_de_guerra"
    ],
@@ -16835,6 +16959,10 @@
    [
     22,
     "sopro_tempestade"
+   ],
+   [
+    23,
+    "mergulho_do_ceu_velho"
    ],
    [
     24,
@@ -16866,6 +16994,10 @@
    ],
    [
     30,
+    "chama_primordial"
+   ],
+   [
+    30,
     "mergulho_celeste"
    ],
    [
@@ -16881,6 +17013,10 @@
    [
     1,
     "bolha_saltitante"
+   ],
+   [
+    1,
+    "garra_ancestral"
    ],
    [
     1,
@@ -16901,6 +17037,10 @@
    [
     3,
     "troca_rapida"
+   ],
+   [
+    5,
+    "chuva_de_escamas"
    ],
    [
     5,
@@ -16936,6 +17076,10 @@
    ],
    [
     10,
+    "bramido_que_racha"
+   ],
+   [
+    10,
     "onda_encharcante"
    ],
    [
@@ -16967,6 +17111,10 @@
     "danca_draconica"
    ],
    [
+    14,
+    "sangue_antigo"
+   ],
+   [
     15,
     "grito_de_guerra"
    ],
@@ -16989,6 +17137,10 @@
    [
     18,
     "sopro_tempestade"
+   ],
+   [
+    19,
+    "mergulho_do_ceu_velho"
    ],
    [
     20,
@@ -17020,6 +17172,10 @@
    ],
    [
     26,
+    "chama_primordial"
+   ],
+   [
+    26,
     "mergulho_celeste"
    ],
    [
@@ -17042,7 +17198,15 @@
    ],
    [
     1,
+    "chuva_de_escamas"
+   ],
+   [
+    1,
     "corrente_ofuscante"
+   ],
+   [
+    1,
+    "garra_ancestral"
    ],
    [
     1,
@@ -17098,6 +17262,10 @@
    ],
    [
     6,
+    "bramido_que_racha"
+   ],
+   [
+    6,
     "onda_encharcante"
    ],
    [
@@ -17129,6 +17297,10 @@
     "danca_draconica"
    ],
    [
+    10,
+    "sangue_antigo"
+   ],
+   [
     11,
     "grito_de_guerra"
    ],
@@ -17157,6 +17329,10 @@
     "sopro_tempestade"
    ],
    [
+    15,
+    "mergulho_do_ceu_velho"
+   ],
+   [
     16,
     "escamas_reluzentes"
    ],
@@ -17183,6 +17359,10 @@
    [
     20,
     "tromba_dagua"
+   ],
+   [
+    22,
+    "chama_primordial"
    ],
    [
     22,
@@ -17223,6 +17403,10 @@
     "bolota_lama"
    ],
    [
+    4,
+    "garra_ancestral"
+   ],
+   [
     5,
     "lama_grudenta"
    ],
@@ -17237,6 +17421,10 @@
    [
     9,
     "atoleiro"
+   ],
+   [
+    9,
+    "chuva_de_escamas"
    ],
    [
     9,
@@ -17268,6 +17456,10 @@
    ],
    [
     14,
+    "bramido_que_racha"
+   ],
+   [
+    14,
     "miasma"
    ],
    [
@@ -17295,6 +17487,10 @@
     "danca_draconica"
    ],
    [
+    18,
+    "sangue_antigo"
+   ],
+   [
     19,
     "grito_de_guerra"
    ],
@@ -17313,6 +17509,10 @@
    [
     22,
     "sopro_rochoso"
+   ],
+   [
+    23,
+    "mergulho_do_ceu_velho"
    ],
    [
     24,
@@ -17344,6 +17544,10 @@
    ],
    [
     30,
+    "chama_primordial"
+   ],
+   [
+    30,
     "mergulho_celeste"
    ],
    [
@@ -17359,6 +17563,10 @@
    [
     1,
     "bolota_lama"
+   ],
+   [
+    1,
+    "garra_ancestral"
    ],
    [
     1,
@@ -17390,6 +17598,10 @@
    ],
    [
     5,
+    "chuva_de_escamas"
+   ],
+   [
+    5,
     "olhar_firme"
    ],
    [
@@ -17415,6 +17627,10 @@
    [
     9,
     "sopro_igneo"
+   ],
+   [
+    10,
+    "bramido_que_racha"
    ],
    [
     10,
@@ -17445,6 +17661,10 @@
     "danca_draconica"
    ],
    [
+    14,
+    "sangue_antigo"
+   ],
+   [
     15,
     "grito_de_guerra"
    ],
@@ -17463,6 +17683,10 @@
    [
     18,
     "sopro_rochoso"
+   ],
+   [
+    19,
+    "mergulho_do_ceu_velho"
    ],
    [
     20,
@@ -17494,6 +17718,10 @@
    ],
    [
     26,
+    "chama_primordial"
+   ],
+   [
+    26,
     "mergulho_celeste"
    ],
    [
@@ -17521,6 +17749,14 @@
    [
     1,
     "bolota_lama"
+   ],
+   [
+    1,
+    "chuva_de_escamas"
+   ],
+   [
+    1,
+    "garra_ancestral"
    ],
    [
     1,
@@ -17576,6 +17812,10 @@
    ],
    [
     6,
+    "bramido_que_racha"
+   ],
+   [
+    6,
     "miasma"
    ],
    [
@@ -17603,6 +17843,10 @@
     "danca_draconica"
    ],
    [
+    10,
+    "sangue_antigo"
+   ],
+   [
     11,
     "grito_de_guerra"
    ],
@@ -17625,6 +17869,10 @@
    [
     14,
     "sopro_rochoso"
+   ],
+   [
+    15,
+    "mergulho_do_ceu_velho"
    ],
    [
     16,
@@ -17653,6 +17901,10 @@
    [
     20,
     "sopro_glacial"
+   ],
+   [
+    22,
+    "chama_primordial"
    ],
    [
     22,
@@ -17697,6 +17949,10 @@
     "bala_ar"
    ],
    [
+    4,
+    "garra_ancestral"
+   ],
+   [
     5,
     "ciclone_puxa"
    ],
@@ -17711,6 +17967,10 @@
    [
     8,
     "estatica"
+   ],
+   [
+    9,
+    "chuva_de_escamas"
    ],
    [
     9,
@@ -17746,6 +18006,10 @@
    ],
    [
     14,
+    "bramido_que_racha"
+   ],
+   [
+    14,
     "vento_cortante"
    ],
    [
@@ -17777,6 +18041,10 @@
     "lamina_vento"
    ],
    [
+    18,
+    "sangue_antigo"
+   ],
+   [
     19,
     "grito_de_guerra"
    ],
@@ -17795,6 +18063,10 @@
    [
     22,
     "sopro_rochoso"
+   ],
+   [
+    23,
+    "mergulho_do_ceu_velho"
    ],
    [
     24,
@@ -17825,6 +18097,10 @@
     "tufao_acumulado"
    ],
    [
+    30,
+    "chama_primordial"
+   ],
+   [
     32,
     "corte_horizonte"
    ]
@@ -17848,6 +18124,10 @@
    ],
    [
     1,
+    "garra_ancestral"
+   ],
+   [
+    1,
     "mordida"
    ],
    [
@@ -17861,6 +18141,10 @@
    [
     4,
     "estatica"
+   ],
+   [
+    5,
+    "chuva_de_escamas"
    ],
    [
     5,
@@ -17896,6 +18180,10 @@
    ],
    [
     10,
+    "bramido_que_racha"
+   ],
+   [
+    10,
     "vento_cortante"
    ],
    [
@@ -17927,6 +18215,10 @@
     "lamina_vento"
    ],
    [
+    14,
+    "sangue_antigo"
+   ],
+   [
     15,
     "grito_de_guerra"
    ],
@@ -17945,6 +18237,10 @@
    [
     18,
     "sopro_rochoso"
+   ],
+   [
+    19,
+    "mergulho_do_ceu_velho"
    ],
    [
     20,
@@ -17975,6 +18271,10 @@
     "tufao_acumulado"
    ],
    [
+    26,
+    "chama_primordial"
+   ],
+   [
     28,
     "corte_horizonte"
    ]
@@ -17994,6 +18294,10 @@
    ],
    [
     1,
+    "chuva_de_escamas"
+   ],
+   [
+    1,
     "ciclone_puxa"
    ],
    [
@@ -18003,6 +18307,10 @@
    [
     1,
     "estatica"
+   ],
+   [
+    1,
+    "garra_ancestral"
    ],
    [
     1,
@@ -18054,6 +18362,10 @@
    ],
    [
     6,
+    "bramido_que_racha"
+   ],
+   [
+    6,
     "vento_cortante"
    ],
    [
@@ -18085,6 +18397,10 @@
     "lamina_vento"
    ],
    [
+    10,
+    "sangue_antigo"
+   ],
+   [
     11,
     "grito_de_guerra"
    ],
@@ -18107,6 +18423,10 @@
    [
     14,
     "sopro_rochoso"
+   ],
+   [
+    15,
+    "mergulho_do_ceu_velho"
    ],
    [
     16,
@@ -18135,6 +18455,10 @@
    [
     20,
     "tufao_acumulado"
+   ],
+   [
+    22,
+    "chama_primordial"
    ],
    [
     22,
@@ -18171,6 +18495,10 @@
     "pedra_lancada"
    ],
    [
+    4,
+    "garra_ancestral"
+   ],
+   [
     5,
     "provocacao_rochosa"
    ],
@@ -18181,6 +18509,10 @@
    [
     7,
     "troca_rapida"
+   ],
+   [
+    9,
+    "chuva_de_escamas"
    ],
    [
     9,
@@ -18216,6 +18548,10 @@
    ],
    [
     14,
+    "bramido_que_racha"
+   ],
+   [
+    14,
     "estilhaco"
    ],
    [
@@ -18247,6 +18583,10 @@
     "danca_draconica"
    ],
    [
+    18,
+    "sangue_antigo"
+   ],
+   [
     19,
     "grito_de_guerra"
    ],
@@ -18265,6 +18605,10 @@
    [
     22,
     "sopro_tempestade"
+   ],
+   [
+    23,
+    "mergulho_do_ceu_velho"
    ],
    [
     24,
@@ -18296,6 +18640,10 @@
    ],
    [
     30,
+    "chama_primordial"
+   ],
+   [
+    30,
     "mergulho_celeste"
    ],
    [
@@ -18311,6 +18659,10 @@
    [
     1,
     "feixe_quartzo"
+   ],
+   [
+    1,
+    "garra_ancestral"
    ],
    [
     1,
@@ -18335,6 +18687,10 @@
    [
     3,
     "troca_rapida"
+   ],
+   [
+    5,
+    "chuva_de_escamas"
    ],
    [
     5,
@@ -18370,6 +18726,10 @@
    ],
    [
     10,
+    "bramido_que_racha"
+   ],
+   [
+    10,
     "estilhaco"
    ],
    [
@@ -18401,6 +18761,10 @@
     "danca_draconica"
    ],
    [
+    14,
+    "sangue_antigo"
+   ],
+   [
     15,
     "grito_de_guerra"
    ],
@@ -18419,6 +18783,10 @@
    [
     18,
     "sopro_tempestade"
+   ],
+   [
+    19,
+    "mergulho_do_ceu_velho"
    ],
    [
     20,
@@ -18450,6 +18818,10 @@
    ],
    [
     26,
+    "chama_primordial"
+   ],
+   [
+    26,
     "mergulho_celeste"
    ],
    [
@@ -18468,11 +18840,19 @@
    ],
    [
     1,
+    "chuva_de_escamas"
+   ],
+   [
+    1,
     "corrente_ofuscante"
    ],
    [
     1,
     "feixe_quartzo"
+   ],
+   [
+    1,
+    "garra_ancestral"
    ],
    [
     1,
@@ -18532,6 +18912,10 @@
    ],
    [
     6,
+    "bramido_que_racha"
+   ],
+   [
+    6,
     "estilhaco"
    ],
    [
@@ -18563,6 +18947,10 @@
     "danca_draconica"
    ],
    [
+    10,
+    "sangue_antigo"
+   ],
+   [
     11,
     "grito_de_guerra"
    ],
@@ -18585,6 +18973,10 @@
    [
     14,
     "sopro_tempestade"
+   ],
+   [
+    15,
+    "mergulho_do_ceu_velho"
    ],
    [
     16,
@@ -18613,6 +19005,10 @@
    [
     20,
     "sopro_pantanoso"
+   ],
+   [
+    22,
+    "chama_primordial"
    ],
    [
     22,
@@ -18653,6 +19049,10 @@
     "brasa_arremessada"
    ],
    [
+    4,
+    "garra_ancestral"
+   ],
+   [
     5,
     "cinza_cegante"
    ],
@@ -18663,6 +19063,10 @@
    [
     7,
     "troca_rapida"
+   ],
+   [
+    9,
+    "chuva_de_escamas"
    ],
    [
     9,
@@ -18698,6 +19102,10 @@
    ],
    [
     14,
+    "bramido_que_racha"
+   ],
+   [
+    14,
     "furia_vulcanica"
    ],
    [
@@ -18729,6 +19137,10 @@
     "danca_draconica"
    ],
    [
+    18,
+    "sangue_antigo"
+   ],
+   [
     19,
     "grito_de_guerra"
    ],
@@ -18747,6 +19159,10 @@
    [
     22,
     "sopro_tempestade"
+   ],
+   [
+    23,
+    "mergulho_do_ceu_velho"
    ],
    [
     24,
@@ -18775,6 +19191,10 @@
    [
     28,
     "sopro_pantanoso"
+   ],
+   [
+    30,
+    "chama_primordial"
    ],
    [
     30,
@@ -18808,6 +19228,10 @@
    ],
    [
     1,
+    "garra_ancestral"
+   ],
+   [
+    1,
     "mordida"
    ],
    [
@@ -18821,6 +19245,10 @@
    [
     3,
     "troca_rapida"
+   ],
+   [
+    5,
+    "chuva_de_escamas"
    ],
    [
     5,
@@ -18860,6 +19288,10 @@
    ],
    [
     10,
+    "bramido_que_racha"
+   ],
+   [
+    10,
     "furia_vulcanica"
    ],
    [
@@ -18891,6 +19323,10 @@
     "danca_draconica"
    ],
    [
+    14,
+    "sangue_antigo"
+   ],
+   [
     15,
     "grito_de_guerra"
    ],
@@ -18913,6 +19349,10 @@
    [
     18,
     "sopro_tempestade"
+   ],
+   [
+    19,
+    "mergulho_do_ceu_velho"
    ],
    [
     20,
@@ -18952,6 +19392,10 @@
    ],
    [
     26,
+    "chama_primordial"
+   ],
+   [
+    26,
     "mergulho_celeste"
    ],
    [
@@ -18985,6 +19429,10 @@
     "pedra_lancada"
    ],
    [
+    4,
+    "garra_ancestral"
+   ],
+   [
     5,
     "provocacao_rochosa"
    ],
@@ -18995,6 +19443,10 @@
    [
     7,
     "troca_rapida"
+   ],
+   [
+    9,
+    "chuva_de_escamas"
    ],
    [
     9,
@@ -19030,6 +19482,10 @@
    ],
    [
     14,
+    "bramido_que_racha"
+   ],
+   [
+    14,
     "estilhaco"
    ],
    [
@@ -19061,6 +19517,10 @@
     "danca_draconica"
    ],
    [
+    18,
+    "sangue_antigo"
+   ],
+   [
     19,
     "grito_de_guerra"
    ],
@@ -19079,6 +19539,10 @@
    [
     22,
     "sopro_tempestade"
+   ],
+   [
+    23,
+    "mergulho_do_ceu_velho"
    ],
    [
     24,
@@ -19110,6 +19574,10 @@
    ],
    [
     30,
+    "chama_primordial"
+   ],
+   [
+    30,
     "mergulho_celeste"
    ],
    [
@@ -19125,6 +19593,10 @@
    [
     1,
     "feixe_quartzo"
+   ],
+   [
+    1,
+    "garra_ancestral"
    ],
    [
     1,
@@ -19153,6 +19625,10 @@
    [
     3,
     "troca_rapida"
+   ],
+   [
+    5,
+    "chuva_de_escamas"
    ],
    [
     5,
@@ -19192,6 +19668,10 @@
    ],
    [
     10,
+    "bramido_que_racha"
+   ],
+   [
+    10,
     "estilhaco"
    ],
    [
@@ -19223,6 +19703,10 @@
     "danca_draconica"
    ],
    [
+    14,
+    "sangue_antigo"
+   ],
+   [
     15,
     "grito_de_guerra"
    ],
@@ -19245,6 +19729,10 @@
    [
     18,
     "sopro_tempestade"
+   ],
+   [
+    19,
+    "mergulho_do_ceu_velho"
    ],
    [
     20,
@@ -19277,6 +19765,10 @@
    [
     24,
     "sopro_pantanoso"
+   ],
+   [
+    26,
+    "chama_primordial"
    ],
    [
     26,
@@ -19317,6 +19809,10 @@
     "brasa_arremessada"
    ],
    [
+    4,
+    "garra_ancestral"
+   ],
+   [
     5,
     "cinza_cegante"
    ],
@@ -19327,6 +19823,10 @@
    [
     7,
     "troca_rapida"
+   ],
+   [
+    9,
+    "chuva_de_escamas"
    ],
    [
     9,
@@ -19362,6 +19862,10 @@
    ],
    [
     14,
+    "bramido_que_racha"
+   ],
+   [
+    14,
     "furia_vulcanica"
    ],
    [
@@ -19393,6 +19897,10 @@
     "danca_draconica"
    ],
    [
+    18,
+    "sangue_antigo"
+   ],
+   [
     19,
     "grito_de_guerra"
    ],
@@ -19411,6 +19919,10 @@
    [
     22,
     "sopro_tempestade"
+   ],
+   [
+    23,
+    "mergulho_do_ceu_velho"
    ],
    [
     24,
@@ -19439,6 +19951,10 @@
    [
     28,
     "sopro_pantanoso"
+   ],
+   [
+    30,
+    "chama_primordial"
    ],
    [
     30,
@@ -19472,6 +19988,10 @@
    ],
    [
     1,
+    "garra_ancestral"
+   ],
+   [
+    1,
     "mordida"
    ],
    [
@@ -19485,6 +20005,10 @@
    [
     3,
     "troca_rapida"
+   ],
+   [
+    5,
+    "chuva_de_escamas"
    ],
    [
     5,
@@ -19524,6 +20048,10 @@
    ],
    [
     10,
+    "bramido_que_racha"
+   ],
+   [
+    10,
     "furia_vulcanica"
    ],
    [
@@ -19555,6 +20083,10 @@
     "danca_draconica"
    ],
    [
+    14,
+    "sangue_antigo"
+   ],
+   [
     15,
     "grito_de_guerra"
    ],
@@ -19577,6 +20109,10 @@
    [
     18,
     "sopro_tempestade"
+   ],
+   [
+    19,
+    "mergulho_do_ceu_velho"
    ],
    [
     20,
@@ -19609,6 +20145,10 @@
    [
     24,
     "sopro_pantanoso"
+   ],
+   [
+    26,
+    "chama_primordial"
    ],
    [
     26,
@@ -19645,6 +20185,10 @@
     "semente_bala"
    ],
    [
+    4,
+    "garra_ancestral"
+   ],
+   [
     5,
     "raizes_presas"
    ],
@@ -19659,6 +20203,10 @@
    [
     8,
     "espinho_marcador"
+   ],
+   [
+    9,
+    "chuva_de_escamas"
    ],
    [
     9,
@@ -19694,6 +20242,10 @@
    ],
    [
     14,
+    "bramido_que_racha"
+   ],
+   [
+    14,
     "casca_grossa"
    ],
    [
@@ -19725,6 +20277,10 @@
     "danca_draconica"
    ],
    [
+    18,
+    "sangue_antigo"
+   ],
+   [
     19,
     "grito_de_guerra"
    ],
@@ -19743,6 +20299,10 @@
    [
     22,
     "sopro_tempestade"
+   ],
+   [
+    23,
+    "mergulho_do_ceu_velho"
    ],
    [
     24,
@@ -19774,6 +20334,10 @@
    ],
    [
     30,
+    "chama_primordial"
+   ],
+   [
+    30,
     "mergulho_celeste"
    ],
    [
@@ -19789,6 +20353,10 @@
    [
     1,
     "folha_ligeira"
+   ],
+   [
+    1,
+    "garra_ancestral"
    ],
    [
     1,
@@ -19817,6 +20385,10 @@
    [
     4,
     "espinho_marcador"
+   ],
+   [
+    5,
+    "chuva_de_escamas"
    ],
    [
     5,
@@ -19856,6 +20428,10 @@
    ],
    [
     10,
+    "bramido_que_racha"
+   ],
+   [
+    10,
     "casca_grossa"
    ],
    [
@@ -19887,6 +20463,10 @@
     "danca_draconica"
    ],
    [
+    14,
+    "sangue_antigo"
+   ],
+   [
     15,
     "grito_de_guerra"
    ],
@@ -19909,6 +20489,10 @@
    [
     18,
     "sopro_tempestade"
+   ],
+   [
+    19,
+    "mergulho_do_ceu_velho"
    ],
    [
     20,
@@ -19944,6 +20528,10 @@
    ],
    [
     26,
+    "chama_primordial"
+   ],
+   [
+    26,
     "lamina_vento"
    ],
    [
@@ -19973,12 +20561,20 @@
     "bolha_saltitante"
    ],
    [
+    4,
+    "garra_ancestral"
+   ],
+   [
     6,
     "respingos_serie"
    ],
    [
     7,
     "troca_rapida"
+   ],
+   [
+    9,
+    "chuva_de_escamas"
    ],
    [
     9,
@@ -20014,6 +20610,10 @@
    ],
    [
     14,
+    "bramido_que_racha"
+   ],
+   [
+    14,
     "onda_encharcante"
    ],
    [
@@ -20045,6 +20645,10 @@
     "danca_draconica"
    ],
    [
+    18,
+    "sangue_antigo"
+   ],
+   [
     19,
     "grito_de_guerra"
    ],
@@ -20067,6 +20671,10 @@
    [
     22,
     "sopro_tempestade"
+   ],
+   [
+    23,
+    "mergulho_do_ceu_velho"
    ],
    [
     24,
@@ -20098,6 +20706,10 @@
    ],
    [
     30,
+    "chama_primordial"
+   ],
+   [
+    30,
     "mergulho_celeste"
    ],
    [
@@ -20113,6 +20725,10 @@
    [
     1,
     "bolha_saltitante"
+   ],
+   [
+    1,
+    "garra_ancestral"
    ],
    [
     1,
@@ -20137,6 +20753,10 @@
    [
     3,
     "troca_rapida"
+   ],
+   [
+    5,
+    "chuva_de_escamas"
    ],
    [
     5,
@@ -20176,6 +20796,10 @@
    ],
    [
     10,
+    "bramido_que_racha"
+   ],
+   [
+    10,
     "onda_encharcante"
    ],
    [
@@ -20207,6 +20831,10 @@
     "danca_draconica"
    ],
    [
+    14,
+    "sangue_antigo"
+   ],
+   [
     15,
     "grito_de_guerra"
    ],
@@ -20233,6 +20861,10 @@
    [
     18,
     "sopro_tempestade"
+   ],
+   [
+    19,
+    "mergulho_do_ceu_velho"
    ],
    [
     20,
@@ -20264,6 +20896,10 @@
    ],
    [
     26,
+    "chama_primordial"
+   ],
+   [
+    26,
     "lamina_vento"
    ],
    [
@@ -20290,7 +20926,15 @@
    ],
    [
     1,
+    "chuva_de_escamas"
+   ],
+   [
+    1,
     "corrente_ofuscante"
+   ],
+   [
+    1,
+    "garra_ancestral"
    ],
    [
     1,
@@ -20346,6 +20990,10 @@
    ],
    [
     6,
+    "bramido_que_racha"
+   ],
+   [
+    6,
     "onda_encharcante"
    ],
    [
@@ -20377,6 +21025,10 @@
     "danca_draconica"
    ],
    [
+    10,
+    "sangue_antigo"
+   ],
+   [
     11,
     "grito_de_guerra"
    ],
@@ -20405,6 +21057,10 @@
     "sopro_tempestade"
    ],
    [
+    15,
+    "mergulho_do_ceu_velho"
+   ],
+   [
     16,
     "escamas_reluzentes"
    ],
@@ -20431,6 +21087,10 @@
    [
     20,
     "tromba_dagua"
+   ],
+   [
+    22,
+    "chama_primordial"
    ],
    [
     22,
@@ -20471,6 +21131,10 @@
     "pedra_lancada"
    ],
    [
+    4,
+    "garra_ancestral"
+   ],
+   [
     5,
     "provocacao_rochosa"
    ],
@@ -20481,6 +21145,10 @@
    [
     7,
     "troca_rapida"
+   ],
+   [
+    9,
+    "chuva_de_escamas"
    ],
    [
     9,
@@ -20516,6 +21184,10 @@
    ],
    [
     14,
+    "bramido_que_racha"
+   ],
+   [
+    14,
     "estilhaco"
    ],
    [
@@ -20547,6 +21219,10 @@
     "danca_draconica"
    ],
    [
+    18,
+    "sangue_antigo"
+   ],
+   [
     19,
     "grito_de_guerra"
    ],
@@ -20565,6 +21241,10 @@
    [
     22,
     "sopro_tempestade"
+   ],
+   [
+    23,
+    "mergulho_do_ceu_velho"
    ],
    [
     24,
@@ -20596,6 +21276,10 @@
    ],
    [
     30,
+    "chama_primordial"
+   ],
+   [
+    30,
     "mergulho_celeste"
    ],
    [
@@ -20611,6 +21295,10 @@
    [
     1,
     "feixe_quartzo"
+   ],
+   [
+    1,
+    "garra_ancestral"
    ],
    [
     1,
@@ -20639,6 +21327,10 @@
    [
     3,
     "troca_rapida"
+   ],
+   [
+    5,
+    "chuva_de_escamas"
    ],
    [
     5,
@@ -20678,6 +21370,10 @@
    ],
    [
     10,
+    "bramido_que_racha"
+   ],
+   [
+    10,
     "estilhaco"
    ],
    [
@@ -20709,6 +21405,10 @@
     "danca_draconica"
    ],
    [
+    14,
+    "sangue_antigo"
+   ],
+   [
     15,
     "grito_de_guerra"
    ],
@@ -20731,6 +21431,10 @@
    [
     18,
     "sopro_tempestade"
+   ],
+   [
+    19,
+    "mergulho_do_ceu_velho"
    ],
    [
     20,
@@ -20763,6 +21467,10 @@
    [
     24,
     "sopro_pantanoso"
+   ],
+   [
+    26,
+    "chama_primordial"
    ],
    [
     26,
@@ -20803,12 +21511,20 @@
     "bolha_saltitante"
    ],
    [
+    4,
+    "garra_ancestral"
+   ],
+   [
     6,
     "respingos_serie"
    ],
    [
     7,
     "troca_rapida"
+   ],
+   [
+    9,
+    "chuva_de_escamas"
    ],
    [
     9,
@@ -20844,6 +21560,10 @@
    ],
    [
     14,
+    "bramido_que_racha"
+   ],
+   [
+    14,
     "onda_encharcante"
    ],
    [
@@ -20875,6 +21595,10 @@
     "danca_draconica"
    ],
    [
+    18,
+    "sangue_antigo"
+   ],
+   [
     19,
     "grito_de_guerra"
    ],
@@ -20897,6 +21621,10 @@
    [
     22,
     "sopro_tempestade"
+   ],
+   [
+    23,
+    "mergulho_do_ceu_velho"
    ],
    [
     24,
@@ -20928,6 +21656,10 @@
    ],
    [
     30,
+    "chama_primordial"
+   ],
+   [
+    30,
     "mergulho_celeste"
    ],
    [
@@ -20943,6 +21675,10 @@
    [
     1,
     "bolha_saltitante"
+   ],
+   [
+    1,
+    "garra_ancestral"
    ],
    [
     1,
@@ -20967,6 +21703,10 @@
    [
     3,
     "troca_rapida"
+   ],
+   [
+    5,
+    "chuva_de_escamas"
    ],
    [
     5,
@@ -21006,6 +21746,10 @@
    ],
    [
     10,
+    "bramido_que_racha"
+   ],
+   [
+    10,
     "onda_encharcante"
    ],
    [
@@ -21037,6 +21781,10 @@
     "danca_draconica"
    ],
    [
+    14,
+    "sangue_antigo"
+   ],
+   [
     15,
     "grito_de_guerra"
    ],
@@ -21063,6 +21811,10 @@
    [
     18,
     "sopro_tempestade"
+   ],
+   [
+    19,
+    "mergulho_do_ceu_velho"
    ],
    [
     20,
@@ -21095,6 +21847,10 @@
    [
     24,
     "tromba_dagua"
+   ],
+   [
+    26,
+    "chama_primordial"
    ],
    [
     26,
@@ -21135,6 +21891,10 @@
     "bala_ar"
    ],
    [
+    4,
+    "garra_ancestral"
+   ],
+   [
     5,
     "ciclone_puxa"
    ],
@@ -21149,6 +21909,10 @@
    [
     8,
     "estatica"
+   ],
+   [
+    9,
+    "chuva_de_escamas"
    ],
    [
     9,
@@ -21184,6 +21948,10 @@
    ],
    [
     14,
+    "bramido_que_racha"
+   ],
+   [
+    14,
     "vento_cortante"
    ],
    [
@@ -21215,6 +21983,10 @@
     "lamina_vento"
    ],
    [
+    18,
+    "sangue_antigo"
+   ],
+   [
     19,
     "grito_de_guerra"
    ],
@@ -21233,6 +22005,10 @@
    [
     22,
     "sopro_rochoso"
+   ],
+   [
+    23,
+    "mergulho_do_ceu_velho"
    ],
    [
     24,
@@ -21263,6 +22039,10 @@
     "tufao_acumulado"
    ],
    [
+    30,
+    "chama_primordial"
+   ],
+   [
     32,
     "corte_horizonte"
    ]
@@ -21286,6 +22066,10 @@
    ],
    [
     1,
+    "garra_ancestral"
+   ],
+   [
+    1,
     "mordida"
    ],
    [
@@ -21299,6 +22083,10 @@
    [
     4,
     "estatica"
+   ],
+   [
+    5,
+    "chuva_de_escamas"
    ],
    [
     5,
@@ -21334,6 +22122,10 @@
    ],
    [
     10,
+    "bramido_que_racha"
+   ],
+   [
+    10,
     "vento_cortante"
    ],
    [
@@ -21365,6 +22157,10 @@
     "lamina_vento"
    ],
    [
+    14,
+    "sangue_antigo"
+   ],
+   [
     15,
     "grito_de_guerra"
    ],
@@ -21383,6 +22179,10 @@
    [
     18,
     "sopro_rochoso"
+   ],
+   [
+    19,
+    "mergulho_do_ceu_velho"
    ],
    [
     20,
@@ -21413,6 +22213,10 @@
     "tufao_acumulado"
    ],
    [
+    26,
+    "chama_primordial"
+   ],
+   [
     28,
     "corte_horizonte"
    ]
@@ -21436,6 +22240,10 @@
    ],
    [
     1,
+    "chuva_de_escamas"
+   ],
+   [
+    1,
     "ciclone_puxa"
    ],
    [
@@ -21445,6 +22253,10 @@
    [
     1,
     "estatica"
+   ],
+   [
+    1,
+    "garra_ancestral"
    ],
    [
     1,
@@ -21492,6 +22304,10 @@
    ],
    [
     6,
+    "bramido_que_racha"
+   ],
+   [
+    6,
     "vento_cortante"
    ],
    [
@@ -21523,6 +22339,10 @@
     "lamina_vento"
    ],
    [
+    10,
+    "sangue_antigo"
+   ],
+   [
     11,
     "grito_de_guerra"
    ],
@@ -21545,6 +22365,10 @@
    [
     14,
     "sopro_rochoso"
+   ],
+   [
+    15,
+    "mergulho_do_ceu_velho"
    ],
    [
     16,
@@ -21573,6 +22397,10 @@
    [
     20,
     "tufao_acumulado"
+   ],
+   [
+    22,
+    "chama_primordial"
    ],
    [
     22,
@@ -21609,6 +22437,10 @@
     "pedra_lancada"
    ],
    [
+    4,
+    "garra_ancestral"
+   ],
+   [
     5,
     "provocacao_rochosa"
    ],
@@ -21619,6 +22451,10 @@
    [
     7,
     "troca_rapida"
+   ],
+   [
+    9,
+    "chuva_de_escamas"
    ],
    [
     9,
@@ -21654,6 +22490,10 @@
    ],
    [
     14,
+    "bramido_que_racha"
+   ],
+   [
+    14,
     "estilhaco"
    ],
    [
@@ -21685,6 +22525,10 @@
     "danca_draconica"
    ],
    [
+    18,
+    "sangue_antigo"
+   ],
+   [
     19,
     "grito_de_guerra"
    ],
@@ -21703,6 +22547,10 @@
    [
     22,
     "sopro_tempestade"
+   ],
+   [
+    23,
+    "mergulho_do_ceu_velho"
    ],
    [
     24,
@@ -21734,6 +22582,10 @@
    ],
    [
     30,
+    "chama_primordial"
+   ],
+   [
+    30,
     "mergulho_celeste"
    ],
    [
@@ -21749,6 +22601,10 @@
    [
     1,
     "feixe_quartzo"
+   ],
+   [
+    1,
+    "garra_ancestral"
    ],
    [
     1,
@@ -21777,6 +22633,10 @@
    [
     3,
     "troca_rapida"
+   ],
+   [
+    5,
+    "chuva_de_escamas"
    ],
    [
     5,
@@ -21816,6 +22676,10 @@
    ],
    [
     10,
+    "bramido_que_racha"
+   ],
+   [
+    10,
     "estilhaco"
    ],
    [
@@ -21847,6 +22711,10 @@
     "danca_draconica"
    ],
    [
+    14,
+    "sangue_antigo"
+   ],
+   [
     15,
     "grito_de_guerra"
    ],
@@ -21869,6 +22737,10 @@
    [
     18,
     "sopro_tempestade"
+   ],
+   [
+    19,
+    "mergulho_do_ceu_velho"
    ],
    [
     20,
@@ -21901,6 +22773,10 @@
    [
     24,
     "sopro_pantanoso"
+   ],
+   [
+    26,
+    "chama_primordial"
    ],
    [
     26,
@@ -21941,6 +22817,10 @@
     "bolota_lama"
    ],
    [
+    4,
+    "garra_ancestral"
+   ],
+   [
     5,
     "lama_grudenta"
    ],
@@ -21955,6 +22835,10 @@
    [
     9,
     "atoleiro"
+   ],
+   [
+    9,
+    "chuva_de_escamas"
    ],
    [
     9,
@@ -21986,6 +22870,10 @@
    ],
    [
     14,
+    "bramido_que_racha"
+   ],
+   [
+    14,
     "miasma"
    ],
    [
@@ -22013,6 +22901,10 @@
     "danca_draconica"
    ],
    [
+    18,
+    "sangue_antigo"
+   ],
+   [
     19,
     "grito_de_guerra"
    ],
@@ -22031,6 +22923,10 @@
    [
     22,
     "sopro_rochoso"
+   ],
+   [
+    23,
+    "mergulho_do_ceu_velho"
    ],
    [
     24,
@@ -22062,6 +22958,10 @@
    ],
    [
     30,
+    "chama_primordial"
+   ],
+   [
+    30,
     "mergulho_celeste"
    ],
    [
@@ -22077,6 +22977,10 @@
    [
     1,
     "bolota_lama"
+   ],
+   [
+    1,
+    "garra_ancestral"
    ],
    [
     1,
@@ -22112,6 +23016,10 @@
    ],
    [
     5,
+    "chuva_de_escamas"
+   ],
+   [
+    5,
     "corrente_ofuscante"
    ],
    [
@@ -22144,6 +23052,10 @@
    ],
    [
     10,
+    "bramido_que_racha"
+   ],
+   [
+    10,
     "miasma"
    ],
    [
@@ -22171,6 +23083,10 @@
     "danca_draconica"
    ],
    [
+    14,
+    "sangue_antigo"
+   ],
+   [
     15,
     "grito_de_guerra"
    ],
@@ -22193,6 +23109,10 @@
    [
     18,
     "sopro_rochoso"
+   ],
+   [
+    19,
+    "mergulho_do_ceu_velho"
    ],
    [
     20,
@@ -22221,6 +23141,10 @@
    [
     24,
     "sopro_glacial"
+   ],
+   [
+    26,
+    "chama_primordial"
    ],
    [
     26,
@@ -22258,7 +23182,15 @@
    ],
    [
     1,
+    "chuva_de_escamas"
+   ],
+   [
+    1,
     "corrente_ofuscante"
+   ],
+   [
+    1,
+    "garra_ancestral"
    ],
    [
     1,
@@ -22310,6 +23242,10 @@
    ],
    [
     6,
+    "bramido_que_racha"
+   ],
+   [
+    6,
     "miasma"
    ],
    [
@@ -22337,6 +23273,10 @@
     "danca_draconica"
    ],
    [
+    10,
+    "sangue_antigo"
+   ],
+   [
     11,
     "grito_de_guerra"
    ],
@@ -22359,6 +23299,10 @@
    [
     14,
     "sopro_rochoso"
+   ],
+   [
+    15,
+    "mergulho_do_ceu_velho"
    ],
    [
     16,
@@ -22387,6 +23331,10 @@
    [
     20,
     "sopro_glacial"
+   ],
+   [
+    22,
+    "chama_primordial"
    ],
    [
     22,
@@ -32781,12 +33729,20 @@
     "toque_frio"
    ],
    [
+    4,
+    "garra_ancestral"
+   ],
+   [
     7,
     "pedra_lancada"
    ],
    [
     7,
     "troca_rapida"
+   ],
+   [
+    9,
+    "chuva_de_escamas"
    ],
    [
     9,
@@ -32813,6 +33769,10 @@
     "sopro_igneo"
    ],
    [
+    14,
+    "bramido_que_racha"
+   ],
+   [
     15,
     "cauda_martelo"
    ],
@@ -32831,6 +33791,10 @@
    [
     18,
     "danca_draconica"
+   ],
+   [
+    18,
+    "sangue_antigo"
    ],
    [
     19,
@@ -32857,6 +33821,10 @@
     "sopro_rochoso"
    ],
    [
+    23,
+    "mergulho_do_ceu_velho"
+   ],
+   [
     24,
     "escamas_reluzentes"
    ],
@@ -32879,6 +33847,10 @@
    [
     30,
     "avalanche"
+   ],
+   [
+    30,
+    "chama_primordial"
    ],
    [
     30,
@@ -32908,6 +33880,10 @@
    ],
    [
     1,
+    "garra_ancestral"
+   ],
+   [
+    1,
     "toque_frio"
    ],
    [
@@ -32917,6 +33893,10 @@
    [
     3,
     "troca_rapida"
+   ],
+   [
+    5,
+    "chuva_de_escamas"
    ],
    [
     5,
@@ -32939,6 +33919,10 @@
     "sopro_igneo"
    ],
    [
+    10,
+    "bramido_que_racha"
+   ],
+   [
     11,
     "cauda_martelo"
    ],
@@ -32957,6 +33941,10 @@
    [
     14,
     "danca_draconica"
+   ],
+   [
+    14,
+    "sangue_antigo"
    ],
    [
     15,
@@ -32983,6 +33971,10 @@
     "sopro_rochoso"
    ],
    [
+    19,
+    "mergulho_do_ceu_velho"
+   ],
+   [
     20,
     "escamas_reluzentes"
    ],
@@ -33005,6 +33997,10 @@
    [
     26,
     "avalanche"
+   ],
+   [
+    26,
+    "chama_primordial"
    ],
    [
     26,
@@ -33743,6 +34739,7 @@
    "neutro"
   ],
   "heptarion": [
+   "dragao",
    "neutro",
    "fogo",
    "agua",
@@ -33846,6 +34843,7 @@
   ],
   "capilume": [
    "agua",
+   "dragao",
    "neutro",
    "fogo",
    "floresta",
@@ -33856,6 +34854,7 @@
   ],
   "capidraco": [
    "agua",
+   "dragao",
    "neutro",
    "fogo",
    "floresta",
@@ -33866,6 +34865,7 @@
   ],
   "capivarao": [
    "agua",
+   "dragao",
    "vento",
    "neutro",
    "fogo",
@@ -33876,6 +34876,7 @@
   ],
   "moreiel": [
    "pantano",
+   "dragao",
    "neutro",
    "fogo",
    "agua",
@@ -33886,6 +34887,7 @@
   ],
   "bimoreia": [
    "pantano",
+   "dragao",
    "neutro",
    "fogo",
    "agua",
@@ -33896,6 +34898,7 @@
   ],
   "trimoreal": [
    "pantano",
+   "dragao",
    "agua",
    "neutro",
    "fogo",
@@ -33906,6 +34909,7 @@
   ],
   "arraibo": [
    "vento",
+   "dragao",
    "neutro",
    "fogo",
    "agua",
@@ -33916,6 +34920,7 @@
   ],
   "arraivento": [
    "vento",
+   "dragao",
    "neutro",
    "fogo",
    "agua",
@@ -33926,6 +34931,7 @@
   ],
   "mantarau": [
    "vento",
+   "dragao",
    "pantano",
    "neutro",
    "fogo",
@@ -33936,6 +34942,7 @@
   ],
   "martelim": [
    "pedra",
+   "dragao",
    "neutro",
    "fogo",
    "agua",
@@ -33946,6 +34953,7 @@
   ],
   "martelaco": [
    "pedra",
+   "dragao",
    "neutro",
    "fogo",
    "agua",
@@ -33956,6 +34964,7 @@
   ],
   "martelorroc": [
    "pedra",
+   "dragao",
    "vento",
    "neutro",
    "fogo",
@@ -33966,6 +34975,7 @@
   ],
   "jacarubro": [
    "fogo",
+   "dragao",
    "neutro",
    "agua",
    "floresta",
@@ -33976,6 +34986,7 @@
   ],
   "jacarirrei": [
    "fogo",
+   "dragao",
    "pedra",
    "neutro",
    "agua",
@@ -33986,6 +34997,7 @@
   ],
   "pangolito": [
    "pedra",
+   "dragao",
    "neutro",
    "fogo",
    "agua",
@@ -33996,6 +35008,7 @@
   ],
   "pangolaco": [
    "pedra",
+   "dragao",
    "neve",
    "neutro",
    "fogo",
@@ -34006,6 +35019,7 @@
   ],
   "urubraso": [
    "fogo",
+   "dragao",
    "neutro",
    "agua",
    "floresta",
@@ -34016,6 +35030,7 @@
   ],
   "urubrasal": [
    "fogo",
+   "dragao",
    "vento",
    "neutro",
    "agua",
@@ -34026,6 +35041,7 @@
   ],
   "teiuzim": [
    "floresta",
+   "dragao",
    "neutro",
    "fogo",
    "agua",
@@ -34036,6 +35052,7 @@
   ],
   "teiurax": [
    "floresta",
+   "dragao",
    "vento",
    "neutro",
    "fogo",
@@ -34046,6 +35063,7 @@
   ],
   "choquim": [
    "agua",
+   "dragao",
    "neutro",
    "fogo",
    "floresta",
@@ -34056,6 +35074,7 @@
   ],
   "poravolt": [
    "agua",
+   "dragao",
    "vento",
    "neutro",
    "fogo",
@@ -34066,6 +35085,7 @@
   ],
   "trovaque": [
    "agua",
+   "dragao",
    "vento",
    "neutro",
    "fogo",
@@ -34076,6 +35096,7 @@
   ],
   "gemilho": [
    "pedra",
+   "dragao",
    "neutro",
    "fogo",
    "agua",
@@ -34086,6 +35107,7 @@
   ],
   "geodraco": [
    "pedra",
+   "dragao",
    "neve",
    "neutro",
    "fogo",
@@ -34096,6 +35118,7 @@
   ],
   "lanternim": [
    "agua",
+   "dragao",
    "neutro",
    "fogo",
    "floresta",
@@ -34106,6 +35129,7 @@
   ],
   "abissomante": [
    "agua",
+   "dragao",
    "pantano",
    "neutro",
    "fogo",
@@ -34116,6 +35140,7 @@
   ],
   "pipim": [
    "vento",
+   "dragao",
    "neutro",
    "fogo",
    "agua",
@@ -34126,6 +35151,7 @@
   ],
   "pipaventa": [
    "vento",
+   "dragao",
    "neutro",
    "fogo",
    "agua",
@@ -34136,6 +35162,7 @@
   ],
   "rabiolorde": [
    "vento",
+   "dragao",
    "fogo",
    "neutro",
    "agua",
@@ -34146,6 +35173,7 @@
   ],
   "ruinim": [
    "pedra",
+   "dragao",
    "neutro",
    "fogo",
    "agua",
@@ -34156,6 +35184,7 @@
   ],
   "templodraco": [
    "pedra",
+   "dragao",
    "floresta",
    "neutro",
    "fogo",
@@ -34166,6 +35195,7 @@
   ],
   "umbralim": [
    "pantano",
+   "dragao",
    "neutro",
    "fogo",
    "agua",
@@ -34176,6 +35206,7 @@
   ],
   "penumbral": [
    "pantano",
+   "dragao",
    "vento",
    "neutro",
    "fogo",
@@ -34186,6 +35217,7 @@
   ],
   "eclipsar": [
    "pantano",
+   "dragao",
    "vento",
    "neutro",
    "fogo",
@@ -34791,6 +35823,7 @@
   ],
   "marrowpup": [
    "fantasma",
+   "dragao",
    "pedra",
    "neutro",
    "fogo",
@@ -34802,6 +35835,7 @@
   ],
   "marrowyrm": [
    "fantasma",
+   "dragao",
    "pedra",
    "neutro",
    "fogo",

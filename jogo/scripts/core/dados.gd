@@ -205,7 +205,7 @@ static func multiplicador(atk_el: String, def_els: Array) -> float:
 	for d in def_els:
 		if d in elementos[atk_el].forte_contra:
 			m *= mult_forte
-		elif atk_el in elementos[d].forte_contra or atk_el in elementos[d].get("resiste", []):
+		elif (atk_el in elementos[d].forte_contra and not d in elementos[atk_el].get("sem_desconto", [])) or atk_el in elementos[d].get("resiste", []):
 			m *= mult_fraco
 	return m
 

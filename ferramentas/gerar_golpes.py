@@ -36,7 +36,7 @@ ESTADO = {
 }
 # elemento afim (pode aprender por Pergaminho)
 AFIM = {"fogo": "pedra", "agua": "neve", "floresta": "pantano", "pedra": "fogo",
-        "vento": "agua", "neve": "agua", "pantano": "floresta", "eletrico": "vento", "fantasma": "pantano"}
+        "vento": "agua", "neve": "agua", "pantano": "floresta", "eletrico": "vento", "fantasma": "pantano", "dragao": "fogo"}
 
 # vaga -> (faixa, tipo, poder, mecânicas, nível em que a forma inicial aprende)
 VAGAS = {
@@ -186,6 +186,21 @@ FANTASMA = {
                       {"estados": [{"id": "maldicao", "chance": 0.4, "turnos": 2, "valor": 0.0}], "ignora_escudo": True, "precisao": 0.9}, 27,
                       "Ignora escudo e DEF aumentada; 40% de maldição (curas viram dano); precisão 90%."),
 }
+# 24/12 (dono): tipo Dragão. Só vence Dragão, mas quase ninguém o resiste (só Metal): golpe confiável contra tudo.
+DRAGAO = {
+    "garra_ancestral": ("Garra Ancestral", "basico", "corpo", 40, {"rapido": True}, 4,
+                        "Rápido: nunca erra e você age primeiro no turno seguinte."),
+    "chuva_de_escamas": ("Chuva de Escamas", "basico", "sequencia", 18, {"acertos": [2, 3]}, 9, "Acerta 2 a 3 vezes."),
+    "bramido_que_racha": ("Bramido que Racha", "medio", "area", 60,
+                          {"buff": {"alvo": "inimigo", "stat": "debuff_def", "valor": 0.2, "turnos": 2}}, 14, "−20% DEF do alvo por 2 turnos."),
+    "sangue_antigo": ("Sangue Antigo", "medio", "buff", 0,
+                      {"buffs": [{"alvo": "si", "stat": "buff_atk", "valor": 0.25, "turnos": 3},
+                                 {"alvo": "si", "stat": "buff_def", "valor": 0.2, "turnos": 3}]}, 18, "ATK +25% e DEF +20% por 3 turnos."),
+    "mergulho_do_ceu_velho": ("Mergulho do Céu Velho", "medio", "corpo", 66, {"critico": 0.3}, 23, "30% de crítico."),
+    "chama_primordial": ("Chama Primordial", "forte", "raio", 104,
+                         {"estados": [{"id": "medo", "chance": 0.35, "turnos": 2, "valor": 0.25}], "ignora_escudo": True, "precisao": 0.9}, 30,
+                         "Ignora escudo e DEF aumentada; 35% de medo; precisão 90%."),
+}
 # golpe próprio da forma final de cada família fantasma
 ASSOMBROS = {
     "cova_aberta": {"nome": "Cova Aberta", "elemento": "fantasma", "poder": 88, "faixa": "assinatura", "tipo": "chao",
@@ -276,6 +291,11 @@ def main():
         g.update(json.loads(json.dumps(mec)))
         g["texto"] = txt
         golpes[gid] = g
+    for gid, (nome, faixa, tipo, poder, mec, _nv, txt) in DRAGAO.items():
+        g = {"nome": nome, "elemento": "dragao", "poder": poder, "faixa": faixa, "tipo": tipo}
+        g.update(json.loads(json.dumps(mec)))
+        g["texto"] = txt
+        golpes[gid] = g
     for gid, g in list(FELINOS.items()) + list(ASSOMBROS.items()):
         golpes[gid] = json.loads(json.dumps(g))
     for gid, (nome, faixa, tipo, poder, mec, _nv) in NEUTROS.items():
@@ -295,7 +315,8 @@ def main():
     aprende, aceita = {}, {}
     for k, e in esp.items():
         # o neutro não tem as 12 vagas: os golpes vêm dos elementos de verdade da espécie
-        els = [x for x in e["elementos"] if x != "neutro"]
+        # "raiz" é o 2º elemento de antes do tipo Dragão: os golpes dele continuam (marcar_dragoes.py)
+        els = [x for x in e["elementos"] if x not in ("neutro", "dragao")] + ([e["raiz"]] if e.get("raiz") else [])
         adianta = 4 * estagio[k]
         lista = {g: 1 for g in e["golpes"]}
         if els and els[0] == "metal":  # autômatos: os 6 golpes de Metal
@@ -323,12 +344,15 @@ def main():
         if len(els) > 1 and els[1] == "eletrico":  # Elétrico como 2º elemento
             for gid, extra in (("choque_estatico", 4), ("arco_voltaico", 8), ("trovao_rachado", 10)):
                 lista.setdefault(gid, max(1, ELETRICO[gid][5] + extra - adianta))
+        if "dragao" in e["elementos"]:
+            for gid, (*_r, nv, _t) in DRAGAO.items():
+                lista.setdefault(gid, max(1, nv - adianta))
         for gid in ("golpe_duplo", "contragolpe", "colisao_total"):
             lista.setdefault(gid, max(1, NEUTROS[gid][5] - adianta))
         aprende[k] = sorted([[nv, g] for g, nv in lista.items()], key=lambda x: (x[0], x[1]))
         if e.get("classe") == "dragao" or not els:
             # dragões (e o Heptárion) aprendem golpes de qualquer elemento por Pergaminho
-            ac = list(dict.fromkeys(els + ["neutro"] + ELEMENTOS))
+            ac = list(dict.fromkeys([x for x in e["elementos"] if x != "neutro"] + els + ["neutro"] + ELEMENTOS))
         else:
             ac = list(dict.fromkeys(els + ["neutro", AFIM.get(els[0], "pedra")]))
         aceita[k] = ac

@@ -67,7 +67,10 @@ func _initialize() -> void:
 		if not Dados.especies.has(id):
 			continue
 		var e: Dictionary = Dados.especies[id]
-		_checar(e.elementos == f.elementos and e.raridade == ("mitica" if id in MITICAS else f.raridade), "%s: elementos e raridade da ficha" % id)
+		var els: Array = f.elementos  # os da classe dragão ganharam o tipo (ferramentas/marcar_dragoes.py)
+		if String(f.get("classe", "")) == "dragao":
+			els = ["dragao"] if id == "heptarion" else [f.elementos[0], "dragao"]
+		_checar(e.elementos == els and e.raridade == ("mitica" if id in MITICAS else f.raridade), "%s: elementos e raridade da ficha" % id)
 		_checar(String(e.get("classe", "")) == String(f.get("classe", "")), "%s: classe" % id)
 		var sexo_esperado := "unico" if f.raridade in ["lendaria", "suprema"] else String(f.get("sexo", ""))
 		_checar(String(e.get("sexo", "")) == sexo_esperado, "%s: sexo" % id)
@@ -85,7 +88,7 @@ func _initialize() -> void:
 			# golpes de classe (Sopros, Voo Zumbido…) e exclusivos seguem a classe/espécie, não o elemento
 			_checar(g.elemento in aceita or g.elemento in e.elementos or g.has("classe") or g.get("exclusivo", false), "%s: %s combina com o elemento" % [id, par[1]])
 		if String(e.get("classe", "")) == "dragao":
-			_checar(aceita.size() == 8, "%s: dragão aceita todos os elementos" % id)
+			_checar(aceita.size() >= 8 and Dados.ELEMENTOS_REINO.all(func(x): return x in aceita), "%s: dragão aceita todos os elementos" % id)
 
 	# regras de poder do dono
 	var fim3 := _total(Dados.especies.fornatatu)

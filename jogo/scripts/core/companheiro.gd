@@ -12,7 +12,7 @@ const GANHO := {"vitoria": 4, "captura": 6, "passos_100": 1, "fruta": 25, "carin
 ## Tarefa da casa conforme o elemento (só animação e balão).
 const TAREFAS := {"fogo": ["acende a lareira", "🔥"], "agua": ["rega a horta", "💧"], "floresta": ["cuida das plantas", "🌿"],
 	"pedra": ["arruma os baús", "📦"], "vento": ["espana as estantes", "🪶"], "neve": ["gela as frutas da cozinha", "❄"],
-	"pantano": ["cuida da estufa", "🍄"], "metal": ["conserta o relógio", "⚙"], "eletrico": ["acende as lâmpadas", "⚡"], "fantasma": ["assusta os ratos da despensa", "👻"], "neutro": ["arruma a casa", "✨"]}
+	"pantano": ["cuida da estufa", "🍄"], "metal": ["conserta o relógio", "⚙"], "eletrico": ["acende as lâmpadas", "⚡"], "fantasma": ["assusta os ratos da despensa", "👻"], "dragao": ["guarda o cofre de Aço", "🔥"], "neutro": ["arruma a casa", "✨"]}
 
 
 static func estado(j: Jogador) -> Dictionary:

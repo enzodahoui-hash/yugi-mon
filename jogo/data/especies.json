@@ -1876,7 +1876,7 @@
     "heptarion": {
       "nome": "Heptarion",
       "elementos": [
-        "neutro"
+        "dragao"
       ],
       "raridade": "mitica",
       "hp": 153,
@@ -2304,7 +2304,8 @@
     "capilume": {
       "nome": "Capylet",
       "elementos": [
-        "agua"
+        "agua",
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 115,
@@ -2332,7 +2333,8 @@
     "capidraco": {
       "nome": "Capydrake",
       "elementos": [
-        "agua"
+        "agua",
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 142,
@@ -2361,7 +2363,7 @@
       "nome": "Capyvern",
       "elementos": [
         "agua",
-        "vento"
+        "dragao"
       ],
       "raridade": "epica",
       "hp": 168,
@@ -2378,12 +2380,14 @@
       "sexo": "unico",
       "descricao": "Gigante gentil: voa ao redor do mundo resgatando quem se perde no mar.",
       "inspiracao": "capivara",
-      "anim": "voa"
+      "anim": "voa",
+      "raiz": "vento"
     },
     "moreiel": {
       "nome": "Moraylet",
       "elementos": [
-        "pantano"
+        "pantano",
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 122,
@@ -2411,7 +2415,8 @@
     "bimoreia": {
       "nome": "Duomoray",
       "elementos": [
-        "pantano"
+        "pantano",
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 151,
@@ -2440,7 +2445,7 @@
       "nome": "Trimorath",
       "elementos": [
         "pantano",
-        "agua"
+        "dragao"
       ],
       "raridade": "epica",
       "hp": 187,
@@ -2457,12 +2462,14 @@
       "sexo": "unico",
       "descricao": "Três cabeças, três vontades: domina os pântanos mais profundos.",
       "inspiracao": "moreia",
-      "anim": "nada"
+      "anim": "nada",
+      "raiz": "agua"
     },
     "arraibo": {
       "nome": "Skaylet",
       "elementos": [
-        "vento"
+        "vento",
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 94,
@@ -2490,7 +2497,8 @@
     "arraivento": {
       "nome": "Galeray",
       "elementos": [
-        "vento"
+        "vento",
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 113,
@@ -2519,7 +2527,7 @@
       "nome": "Mantyrant",
       "elementos": [
         "vento",
-        "pantano"
+        "dragao"
       ],
       "raridade": "epica",
       "hp": 154,
@@ -2536,12 +2544,14 @@
       "sexo": "unico",
       "descricao": "Lança os filhotes que carrega como flechas de vento; eles voltam sozinhos.",
       "inspiracao": "arraia-manta",
-      "anim": "voa"
+      "anim": "voa",
+      "raiz": "pantano"
     },
     "martelim": {
       "nome": "Tackfin",
       "elementos": [
-        "pedra"
+        "pedra",
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 125,
@@ -2569,7 +2579,8 @@
     "martelaco": {
       "nome": "Hammerfin",
       "elementos": [
-        "pedra"
+        "pedra",
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 152,
@@ -2598,7 +2609,7 @@
       "nome": "Sledgefin",
       "elementos": [
         "pedra",
-        "vento"
+        "dragao"
       ],
       "raridade": "epica",
       "hp": 176,
@@ -2615,12 +2626,14 @@
       "sexo": "unico",
       "descricao": "Corre mais rápido que o som; o estrondo chega depois dele.",
       "inspiracao": "tubarão-martelo",
-      "anim": "pesado"
+      "anim": "pesado",
+      "raiz": "vento"
     },
     "jacarubro": {
       "nome": "Caimber",
       "elementos": [
-        "fogo"
+        "fogo",
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 111,
@@ -2649,7 +2662,7 @@
       "nome": "Caimonarch",
       "elementos": [
         "fogo",
-        "pedra"
+        "dragao"
       ],
       "raridade": "epica",
       "hp": 172,
@@ -2666,12 +2679,14 @@
       "sexo": "unico",
       "descricao": "Rei dos rios de lava: suas escamas param qualquer golpe.",
       "inspiracao": "jacaré-açu",
-      "anim": "pesado"
+      "anim": "pesado",
+      "raiz": "pedra"
     },
     "pangolito": {
       "nome": "Pangolet",
       "elementos": [
-        "pedra"
+        "pedra",
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 126,
@@ -2700,7 +2715,7 @@
       "nome": "Pangolord",
       "elementos": [
         "pedra",
-        "neve"
+        "dragao"
       ],
       "raridade": "epica",
       "hp": 180,
@@ -2717,12 +2732,14 @@
       "sexo": "unico",
       "descricao": "Sua blindagem é tão fria e dura que rachaduras se fecham sozinhas.",
       "inspiracao": "pangolim",
-      "anim": "pesado"
+      "anim": "pesado",
+      "raiz": "neve"
     },
     "urubraso": {
       "nome": "Vultember",
       "elementos": [
-        "fogo"
+        "fogo",
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 111,
@@ -2751,7 +2768,7 @@
       "nome": "Vultyre",
       "elementos": [
         "fogo",
-        "vento"
+        "dragao"
       ],
       "raridade": "epica",
       "hp": 153,
@@ -2768,12 +2785,14 @@
       "sexo": "unico",
       "descricao": "Suas chamas violetas são mais quentes que qualquer fogo comum.",
       "inspiracao": "urubu-rei",
-      "anim": "voa"
+      "anim": "voa",
+      "raiz": "vento"
     },
     "teiuzim": {
       "nome": "Tegulet",
       "elementos": [
-        "floresta"
+        "floresta",
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 127,
@@ -2802,7 +2821,7 @@
       "nome": "Tegurax",
       "elementos": [
         "floresta",
-        "vento"
+        "dragao"
       ],
       "raridade": "epica",
       "hp": 178,
@@ -2819,12 +2838,14 @@
       "sexo": "unico",
       "descricao": "Guardião antigo das matas: carrega viajantes em corridas pelo mundo.",
       "inspiracao": "teiú",
-      "anim": "anda"
+      "anim": "anda",
+      "raiz": "vento"
     },
     "choquim": {
       "nome": "Fizzeel",
       "elementos": [
-        "agua"
+        "agua",
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 113,
@@ -2853,7 +2874,7 @@
       "nome": "Eeldrake",
       "elementos": [
         "agua",
-        "vento"
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 136,
@@ -2876,13 +2897,14 @@
       "sexo": "unico",
       "descricao": "Nada contra a correnteza carregando a tempestade no corpo.",
       "inspiracao": "poraquê",
-      "anim": "nada"
+      "anim": "nada",
+      "raiz": "vento"
     },
     "trovaque": {
       "nome": "Galvanwyrm",
       "elementos": [
         "agua",
-        "vento"
+        "dragao"
       ],
       "raridade": "epica",
       "hp": 165,
@@ -2899,12 +2921,14 @@
       "sexo": "unico",
       "descricao": "Quando ruge, todos os relâmpagos do céu respondem.",
       "inspiracao": "poraquê",
-      "anim": "voa"
+      "anim": "voa",
+      "raiz": "vento"
     },
     "gemilho": {
       "nome": "Gemlet",
       "elementos": [
-        "pedra"
+        "pedra",
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 131,
@@ -2933,7 +2957,7 @@
       "nome": "Geodrake",
       "elementos": [
         "pedra",
-        "neve"
+        "dragao"
       ],
       "raridade": "epica",
       "hp": 191,
@@ -2950,12 +2974,14 @@
       "sexo": "unico",
       "descricao": "Reflete a luz em raios que cortam como lâminas.",
       "inspiracao": "geodo",
-      "anim": "pesado"
+      "anim": "pesado",
+      "raiz": "neve"
     },
     "lanternim": {
       "nome": "Lurelet",
       "elementos": [
-        "agua"
+        "agua",
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 118,
@@ -2984,7 +3010,7 @@
       "nome": "Abyssmancer",
       "elementos": [
         "agua",
-        "pantano"
+        "dragao"
       ],
       "raridade": "epica",
       "hp": 175,
@@ -3001,12 +3027,14 @@
       "sexo": "unico",
       "descricao": "Quem olha para a luz dele esquece o caminho de volta.",
       "inspiracao": "peixe-diabo",
-      "anim": "nada"
+      "anim": "nada",
+      "raiz": "pantano"
     },
     "pipim": {
       "nome": "Kitelet",
       "elementos": [
-        "vento"
+        "vento",
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 94,
@@ -3034,7 +3062,8 @@
     "pipaventa": {
       "nome": "Windkyte",
       "elementos": [
-        "vento"
+        "vento",
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 116,
@@ -3063,7 +3092,7 @@
       "nome": "Kyteryx",
       "elementos": [
         "vento",
-        "fogo"
+        "dragao"
       ],
       "raridade": "epica",
       "hp": 150,
@@ -3080,12 +3109,14 @@
       "sexo": "unico",
       "descricao": "Senhor dos céus de festa: sua rabiola em chamas corta o vento.",
       "inspiracao": "pipa",
-      "anim": "voa"
+      "anim": "voa",
+      "raiz": "fogo"
     },
     "ruinim": {
       "nome": "Ruinling",
       "elementos": [
-        "pedra"
+        "pedra",
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 128,
@@ -3114,7 +3145,7 @@
       "nome": "Templedrake",
       "elementos": [
         "pedra",
-        "floresta"
+        "dragao"
       ],
       "raridade": "epica",
       "hp": 191,
@@ -3131,12 +3162,14 @@
       "sexo": "unico",
       "descricao": "Carrega nas costas o último templo dos magos antigos.",
       "inspiracao": "ruína antiga",
-      "anim": "pesado"
+      "anim": "pesado",
+      "raiz": "floresta"
     },
     "umbralim": {
       "nome": "Shadelet",
       "elementos": [
-        "pantano"
+        "pantano",
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 120,
@@ -3165,7 +3198,7 @@
       "nome": "Penumbral",
       "elementos": [
         "pantano",
-        "vento"
+        "dragao"
       ],
       "raridade": "rara",
       "hp": 142,
@@ -3188,13 +3221,14 @@
       "sexo": "unico",
       "descricao": "Some na sombra de qualquer um e aparece atrás dele.",
       "inspiracao": "sombra",
-      "anim": "voa"
+      "anim": "voa",
+      "raiz": "vento"
     },
     "eclipsar": {
       "nome": "Eclipsar",
       "elementos": [
         "pantano",
-        "vento"
+        "dragao"
       ],
       "raridade": "epica",
       "hp": 173,
@@ -3211,7 +3245,8 @@
       "sexo": "unico",
       "descricao": "A arma viva da Ordem do Eclipse; se for capturado, pode escolher outro caminho.",
       "inspiracao": "sombra",
-      "anim": "voa"
+      "anim": "voa",
+      "raiz": "vento"
     },
     "cronocasco": {
       "nome": "Chronoshell",
@@ -5860,7 +5895,7 @@
       "nome": "Marrowpup",
       "elementos": [
         "fantasma",
-        "pedra"
+        "dragao"
       ],
       "raridade": "rara",
       "classe": "dragao",
@@ -5887,13 +5922,14 @@
       "na_natureza": false,
       "so_saga": true,
       "filhote": false,
-      "anim": "anda"
+      "anim": "anda",
+      "raiz": "pedra"
     },
     "marrowyrm": {
       "nome": "Marrowyrm",
       "elementos": [
         "fantasma",
-        "pedra"
+        "dragao"
       ],
       "raridade": "epica",
       "classe": "dragao",
@@ -5914,7 +5950,8 @@
       "na_natureza": false,
       "so_saga": true,
       "filhote": false,
-      "anim": "pesado"
+      "anim": "pesado",
+      "raiz": "pedra"
     },
     "tarling": {
       "nome": "Tarling",

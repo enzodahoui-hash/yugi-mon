@@ -438,6 +438,7 @@ func _tema_cenario() -> Dictionary:
 		"neve": {"ceu0": Color("#5a6f9a"), "ceu1": Color("#e4eef8"), "monte": Color("#9fb3cc"), "colina": Color("#dfe8f2"), "chao": Color("#eef4fa"), "tufo": Color("#c9d6e6"), "plat": Color("#ffffff"), "deco": "neve"},
 		"pantano": {"ceu0": Color("#2c3a2f"), "ceu1": Color("#a8b88a"), "monte": Color("#3f5240"), "colina": Color("#56683f"), "chao": Color("#6b7a45"), "tufo": Color("#4f5f35"), "plat": Color("#8a9a5a"), "deco": "bolhas"},
 		"fantasma": {"ceu0": Color("#1a1230"), "ceu1": Color("#8f7fc4"), "monte": Color("#2d2348"), "colina": Color("#3d3160"), "chao": Color("#4a3d70"), "tufo": Color("#372c56"), "plat": Color("#7d6cb0"), "deco": "bolhas"},
+		"dragao": {"ceu0": Color("#2a1030"), "ceu1": Color("#e08a7a"), "monte": Color("#4a2440"), "colina": Color("#6a3a4a"), "chao": Color("#8a5a5a"), "tufo": Color("#6f4348"), "plat": Color("#b98078"), "deco": "brasas"},
 		"vento": {"ceu0": Color("#3d6fb0"), "ceu1": Color("#d8f0ff"), "monte": Color("#7fa0c8"), "colina": Color("#8cc07a"), "chao": Color("#9fd08a"), "tufo": Color("#86bb72"), "plat": Color("#b6e3a2"), "deco": "nuvens"},
 		"pedra": {"ceu0": Color("#4a4458"), "ceu1": Color("#d8c8a8"), "monte": Color("#6a5f58"), "colina": Color("#8a7a68"), "chao": Color("#a8977e"), "tufo": Color("#8f7f68"), "plat": Color("#c4b49a"), "deco": "rochas"},
 	}

@@ -364,6 +364,7 @@ static func cores(el: String) -> Array:
 		"vento": [Color("#ffffff"), Color("#c8f0e6"), Color("#7fbfb0")],
 		"pedra": [Color("#efe0c4"), Color("#a08a6a"), Color("#5a4a3a")],
 		"eletrico": [Color("#fffbd0"), Color("#ffe03a"), Color("#3a8fe0")],
+		"dragao": [Color("#ffe6c0"), Color("#e0457b"), Color("#5a1846")],
 		"fantasma": [Color("#e6fff4"), Color("#a07bf0"), Color("#3d2a6e")],
 	}
 	if tab.has(el):
@@ -374,7 +375,7 @@ static func cores(el: String) -> Array:
 
 ## Textura macia que representa cada elemento (rastro e partículas da frente).
 const FORMA := {"fogo": "chama", "agua": "gota", "floresta": "folha", "neve": "cristal", "pantano": "lodo",
-	"vento": "corte", "pedra": "lasca", "fantasma": "chama"}
+	"vento": "corte", "pedra": "lasca", "fantasma": "chama", "dragao": "chama"}
 
 
 ## Golpe viajando do atacante ao alvo: cabeça de luz com easing, rastro do elemento e um
@@ -453,6 +454,14 @@ static func impacto(pai: Node, centro: Vector2, el: String, forca := 1.0, de := 
 	luz(pai, "anel", chao, Color(cs[1], 0.7), 80, 460 * q, 0.6, true, 0.0, 0.3)
 	# 3) partículas da frente, com a forma de cada elemento
 	match el:
+		"dragao":  # três garras que rasgam e a chama ruby que sobe
+			for k in 3:
+				luz(pai, "risco", centro + Vector2(-46 + k * 46, 0) * q, Color(cs[0], 0.95), 90 * q, 360 * q, 0.36).rotation = -1.15
+			particulas(pai, centro, {"m": "chama", "qtd": 24 * nq, "vida": 0.9, "vel": [180, 420], "grav": Vector2(0, -300),
+				"amort": [120, 220], "raio": 60.0, "escala": [0.6 * q, 1.1 * q], "encolher": true,
+				"cores": [cs[0], cs[1], cs[2], Color(cs[2], 0)]})
+			particulas(pai, centro, {"m": "lasca", "qtd": 18 * nq, "vida": 0.8, "vel": [260, 560], "grav": Vector2(0, 700),
+				"giro": [-500, 500], "escala": [0.2 * q, 0.42 * q], "cores": [cs[0], cs[1], Color(cs[2], 0)]})
 		"fogo":
 			particulas(pai, centro, {"m": "chama", "qtd": 26 * nq, "vida": 0.85, "vel": [200, 460], "grav": Vector2(0, -320),
 				"amort": [120, 220], "raio": 50.0, "escala": [0.6 * q, 1.2 * q], "encolher": true,

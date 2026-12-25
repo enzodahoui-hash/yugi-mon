@@ -124,7 +124,8 @@
   "vento": "pico",
   "pedra": "forja",
   "metal": "forja",
-  "fantasma": "bosque"
+  "fantasma": "bosque",
+  "dragao": "cacador"
  },
  "conjuntos": {
   "brasa": {

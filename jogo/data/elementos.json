@@ -1,5 +1,5 @@
 {
-  "_comentario": "Tabela de tipos (GDD 4.5). Circular: cada elemento vence os 2 seguintes na roda Fogo→Floresta→Neve→Pântano→Vento→Água→Pedra→Fogo e perde para os 2 anteriores. Metal (decisão do dono, 15/12: 'igual a outras espécies'): forte contra Neve e Pedra, fraco contra Fogo e Elétrico, sem resistências. Elétrico (dono, 15/12): forte contra Água, Pântano, Floresta e Metal; fraco contra Fogo, Neve e Pedra; Pedra ainda resiste a golpes Elétricos (×0,5). Fantasma (dono, 24/12: 'uma das fortes do jogo'): forte contra Água, Floresta, Vento e Metal; fraco só contra a luz (Fogo e Elétrico); golpe de Pedra passa por dentro dele (×0,5).",
+  "_comentario": "Tabela de tipos (GDD 4.5). Circular: cada elemento vence os 2 seguintes na roda Fogo→Floresta→Neve→Pântano→Vento→Água→Pedra→Fogo e perde para os 2 anteriores. Metal (decisão do dono, 15/12: 'igual a outras espécies'): forte contra Neve e Pedra, fraco contra Fogo e Elétrico, sem resistências. Elétrico (dono, 15/12): forte contra Água, Pântano, Floresta e Metal; fraco contra Fogo, Neve e Pedra; Pedra ainda resiste a golpes Elétricos (×0,5). Fantasma (dono, 24/12: 'uma das fortes do jogo'): forte contra Água, Floresta, Vento e Metal; fraco só contra a luz (Fogo e Elétrico); golpe de Pedra passa por dentro dele (×0,5). Dragão (dono, 24/12: 'fraquezas e buffs do Pokémon GO'): forte só contra Dragão; fraco contra Neve e Dragão; resiste a Fogo, Água, Floresta e Elétrico; Metal resiste a ele. 'sem_desconto': golpe dele em Neve é dano normal, não metade.",
   "multiplicador_forte": 2.0,
   "multiplicador_fraco": 0.5,
   "elementos": {
@@ -56,7 +56,8 @@
       "forte_contra": [
         "pantano",
         "vento",
-        "eletrico"
+        "eletrico",
+        "dragao"
       ]
     },
     "pantano": {
@@ -73,6 +74,9 @@
       "forte_contra": [
         "neve",
         "pedra"
+      ],
+      "resiste": [
+        "dragao"
       ]
     },
     "eletrico": {
@@ -97,6 +101,22 @@
       ],
       "resiste": [
         "pedra"
+      ]
+    },
+    "dragao": {
+      "nome": "Dragão",
+      "cor": "#e0457b",
+      "forte_contra": [
+        "dragao"
+      ],
+      "resiste": [
+        "fogo",
+        "agua",
+        "floresta",
+        "eletrico"
+      ],
+      "sem_desconto": [
+        "neve"
       ]
     },
     "neutro": {

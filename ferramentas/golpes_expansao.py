@@ -355,7 +355,7 @@ def distribuir(esp, estagio, aprende_de, novos, brief, iniciais_antigos):
     tem_evolucao = {k for k, e in esp.items() if e.get("evolucao")} | set(vem_de)
     for k, e in esp.items():
         lista = {g: nv for nv, g in aprende_de[k]}
-        els = [x for x in e["elementos"] if x != "neutro"]
+        els = [x for x in e["elementos"] if x not in ("neutro", "dragao")]  # o Dragão tem os golpes dele em gerar_golpes.py
         adianta = 4 * estagio[k]
         cl = e.get("classe", "")
 

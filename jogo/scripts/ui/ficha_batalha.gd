@@ -47,7 +47,9 @@ func _gui_input(ev: InputEvent) -> void:
 
 static func fraquezas(m: Mistico) -> Dictionary:
 	var r := {"apanha": [], "aguenta": []}
-	for e in Dados.ELEMENTOS_REINO:
+	for e in Dados.elementos:  # todos: Metal, Elétrico, Fantasma e Dragão também pesam
+		if e == "neutro":
+			continue
 		var x := Dados.multiplicador(e, m.elementos)
 		if x > 1.0:
 			r.apanha.append(e)

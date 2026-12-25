@@ -29,7 +29,7 @@ func _filtro_do_time(raiz: Control, mundo: Node, j: Jogador) -> void:
 	campo = nova.find_child("BuscaTime", true, false)
 	_checar(campo.text == "brasal", "a busca continua depois do filtro")
 	var cartas: int = nova.find_children("*", "ArteCriatura", true, false).size() - j.time().size()
-	_checar(cartas == 1, "um Brasalim só: %d" % cartas)
+	_checar(cartas == 1, "um Emberlit só: %d" % cartas)
 	campo.text = ""
 	campo.text_changed.emit("")
 	await process_frame

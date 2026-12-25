@@ -175,6 +175,10 @@ def efeitos():
                               tom(lambda t: 620 * 2 ** (-t * 1.5) * (1 + 0.03 * math.sin(t * 42)), 0.65, "seno", 0.5, ataque=0.12),
                               tom(lambda t: 655 * 2 ** (-t * 1.5) * (1 + 0.03 * math.sin(t * 37)), 0.65, "seno", 0.35, ataque=0.16),
                               tom(lambda t: 62, 0.4, "triangulo", 0.6), em=[0, 0.12, 0.12, 0.3])
+    # dragão: rugido grave que abre, com o estalo das escamas por cima
+    s["golpe_dragao"] = mix(tom(lambda t: 95 + 70 * math.sin(math.pi * min(1, t / 0.5)) + 9 * math.sin(t * 190), 0.6, "serra", 0.5, ataque=0.06, queda=0.3),
+                            ruido(0.55, random.Random(83), 900, 0.8, ataque=0.08, queda=0.3),
+                            tom(lambda t: 48, 0.5, "triangulo", 0.7), ruido(0.08, random.Random(84), 5200, 0.5), em=[0, 0, 0.05, 0.28])
     # recompensas, baús e a revelação dos Espíritos (semente própria: não muda os sons de cima)
     rng = random.Random(70)
     s["recompensa"] = mix(*[tom(lambda t, f=f: f, 0.35, "triangulo", 0.4, queda=0.3) for f in (1047, 1319, 1568, 2093)], em=[0, 0.07, 0.14, 0.21])
@@ -235,7 +239,7 @@ def grito(id_, esp, estagio, raiz):
     vibr = rf.uniform(4, 9)
     dur_sil = (0.16 + 0.07 * estagio + (0.15 if lend else 0)) * re_.uniform(0.9, 1.1)
     tipo = {"fogo": "serra", "agua": "seno", "floresta": "triangulo", "pedra": "quadrada", "vento": "triangulo",
-            "neve": "seno", "pantano": "quadrada", "metal": "seno", "eletrico": "quadrada", "fantasma": "seno"}.get(elem, "triangulo")
+            "neve": "seno", "pantano": "quadrada", "metal": "seno", "eletrico": "quadrada", "fantasma": "seno", "dragao": "serra"}.get(elem, "triangulo")
     corte = 5200 / (1.0 + 0.35 * (estagio - 1))
 
     faixas, em = [], []
