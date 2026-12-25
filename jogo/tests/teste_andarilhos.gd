@@ -242,6 +242,14 @@ func _mundo() -> void:
 	rival.acao = "atacar"
 	u._chegar(rival)
 	_ok(u._atacando_a_minha(rival), "está atacando a minha torre")
+	for b in u.bots:  # o aliado chamado não resolve a briga antes da sua luta
+		if b != rival:
+			b.merge({"fase": "descansa", "t": 9999.0, "alvo": "", "acao": "", "contra": "", "rota": []}, true)
+	var passa: Dictionary = u.bots.filter(func(b): return b != rival and b != amigo)[0]
+	var era: Vector2 = passa.vis
+	passa.vis = rival.vis
+	_ok(u.em(rival.cel) == rival, "quem passa ao lado não rouba a defesa")
+	passa.vis = era
 	m.pos = cel + Vector2i(1, 2)
 	m.pos_vis = Vector2(m.pos)
 	m.direcao = Vector2i.UP
@@ -252,6 +260,7 @@ func _mundo() -> void:
 	await create_timer(9.0).timeout  # os prêmios de chegada saem da tela
 	await _foto("andarilhos_ataque")
 	# conversar e defender
+	_ok(u._atacando_a_minha(rival), "continua atacando até você chegar")
 	m.interagir(rival.cel)
 	for i in 6:
 		await process_frame

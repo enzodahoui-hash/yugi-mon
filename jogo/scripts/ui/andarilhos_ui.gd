@@ -326,10 +326,11 @@ func _descansar(b: Dictionary) -> void:
 
 ## O mago que está nesta célula ou encostado nela ({} = ninguém).
 func em(c: Vector2i) -> Dictionary:
-	for b in bots:
-		if (b.vis as Vector2).distance_to(Vector2(c)) < 0.8:
+	var perto: Array = bots.filter(func(b): return (b.vis as Vector2).distance_to(Vector2(c)) < 0.8)
+	for b in perto:  # quem passa ao lado não rouba o "Defender"
+		if _atacando_a_minha(b) or _tomando(b):
 			return b
-	return {}
+	return perto[0] if not perto.is_empty() else {}
 
 
 func dica(c: Vector2i) -> String:
