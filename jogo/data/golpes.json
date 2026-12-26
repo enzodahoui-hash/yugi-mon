@@ -1289,6 +1289,60 @@
    "recuo": 0.3,
    "texto": "Solta toda a energia de uma vez; recuo: você perde 30% do dano."
   },
+  "chuva_de_parafusos": {
+   "nome": "Chuva de Parafusos",
+   "elemento": "metal",
+   "poder": 17,
+   "faixa": "basico",
+   "tipo": "sequencia",
+   "acertos": [
+    2,
+    3
+   ],
+   "texto": "Acerta 2 a 3 vezes."
+  },
+  "ima_vivo": {
+   "nome": "Ímã Vivo",
+   "elemento": "metal",
+   "poder": 55,
+   "faixa": "medio",
+   "tipo": "chao",
+   "estados": [
+    {
+     "id": "enraizado",
+     "chance": 0.35,
+     "turnos": 2,
+     "valor": 0.0
+    }
+   ],
+   "texto": "35% de chance de prender o alvo por 2 turnos: não troca nem esquiva."
+  },
+  "solda_de_runa": {
+   "nome": "Solda de Runa",
+   "elemento": "metal",
+   "poder": 54,
+   "faixa": "medio",
+   "tipo": "raio",
+   "estados": [
+    {
+     "id": "queimadura",
+     "chance": 0.3,
+     "turnos": 3,
+     "valor": 0.06
+    }
+   ],
+   "quebra_escudo": true,
+   "texto": "Quebra o escudo do alvo; 30% de chance de queimar."
+  },
+  "prensa_runica": {
+   "nome": "Prensa Rúnica",
+   "elemento": "metal",
+   "poder": 112,
+   "faixa": "forte",
+   "tipo": "carga",
+   "carga": true,
+   "texto": "Concentra 1 turno e solta no seguinte."
+  },
   "faisca_rapida": {
    "nome": "Faísca Rápida",
    "elemento": "eletrico",
@@ -1389,6 +1443,54 @@
    "precisao": 0.85,
    "choque": true,
    "texto": "Dano +50% em alvo Encharcado; 20% de paralisia; precisão 85%."
+  },
+  "fio_desencapado": {
+   "nome": "Fio Desencapado",
+   "elemento": "eletrico",
+   "poder": 17,
+   "faixa": "basico",
+   "tipo": "sequencia",
+   "acertos": [
+    2,
+    3
+   ],
+   "choque": true,
+   "texto": "Acerta 2 a 3 vezes."
+  },
+  "rouba_carga": {
+   "nome": "Rouba-Carga",
+   "elemento": "eletrico",
+   "poder": 53,
+   "faixa": "medio",
+   "tipo": "raio",
+   "dreno": 0.4,
+   "choque": true,
+   "texto": "Recupera 40% do dano causado."
+  },
+  "nuvem_carregada": {
+   "nome": "Nuvem Carregada",
+   "elemento": "eletrico",
+   "poder": 60,
+   "faixa": "medio",
+   "tipo": "area",
+   "buff": {
+    "alvo": "inimigo",
+    "stat": "debuff_def",
+    "valor": 0.2,
+    "turnos": 2
+   },
+   "choque": true,
+   "texto": "−20% DEF do alvo por 2 turnos."
+  },
+  "descarga_total": {
+   "nome": "Descarga Total",
+   "elemento": "eletrico",
+   "poder": 103,
+   "faixa": "forte",
+   "tipo": "corpo",
+   "recuo": 0.25,
+   "choque": true,
+   "texto": "Recuo: você perde 25% do dano."
   },
   "toque_frio": {
    "nome": "Toque Frio",
@@ -1564,6 +1666,104 @@
    "ignora_escudo": true,
    "precisao": 0.9,
    "texto": "Ignora escudo e DEF aumentada; 35% de medo; precisão 90%."
+  },
+  "mordida_da_linhagem": {
+   "nome": "Mordida da Linhagem",
+   "elemento": "dragao",
+   "poder": 42,
+   "faixa": "basico",
+   "tipo": "corpo",
+   "estados": [
+    {
+     "id": "sangramento",
+     "chance": 0.25,
+     "turnos": 3,
+     "valor": 0.05
+    }
+   ],
+   "texto": "25% de sangramento."
+  },
+  "vento_de_asa_velha": {
+   "nome": "Vento de Asa Velha",
+   "elemento": "dragao",
+   "poder": 55,
+   "faixa": "medio",
+   "tipo": "area",
+   "estados": [
+    {
+     "id": "lento",
+     "chance": 0.5,
+     "turnos": 2,
+     "valor": 0.3
+    }
+   ],
+   "texto": "50% de deixar o alvo lento."
+  },
+  "couraca_dos_avos": {
+   "nome": "Couraça dos Avós",
+   "elemento": "dragao",
+   "poder": 0,
+   "faixa": "medio",
+   "tipo": "buff",
+   "buffs": [
+    {
+     "alvo": "si",
+     "stat": "buff_def",
+     "valor": 0.3,
+     "turnos": 3
+    }
+   ],
+   "efeito_proprio": [
+    {
+     "id": "reflexo",
+     "turnos": 3,
+     "valor": 0.3
+    }
+   ],
+   "texto": "DEF +30% e devolve 30% do dano por 3 turnos."
+  },
+  "olho_de_fenda": {
+   "nome": "Olho de Fenda",
+   "elemento": "dragao",
+   "poder": 52,
+   "faixa": "medio",
+   "tipo": "raio",
+   "estados": [
+    {
+     "id": "marcado",
+     "chance": 0.5,
+     "turnos": 2,
+     "valor": 0.0
+    }
+   ],
+   "texto": "50% de marcar: o alvo recebe +25% de dano."
+  },
+  "chuva_do_primeiro_ceu": {
+   "nome": "Chuva do Primeiro Céu",
+   "elemento": "dragao",
+   "poder": 95,
+   "faixa": "forte",
+   "tipo": "chuva",
+   "critico": 0.25,
+   "recarga": 2,
+   "texto": "25% de crítico; descansa 2 turnos."
+  },
+  "ultimo_rugido": {
+   "nome": "Último Rugido",
+   "elemento": "dragao",
+   "poder": 110,
+   "faixa": "forte",
+   "tipo": "carga",
+   "carga": true,
+   "estados": [
+    {
+     "id": "medo",
+     "chance": 0.4,
+     "turnos": 2,
+     "valor": 0.25
+    }
+   ],
+   "texto": "Concentra por 1 turno e solta; 40% de medo."
   },
   "garra_relampago": {
    "nome": "Garra do Relâmpago",
@@ -5883,6 +6083,10 @@
     "bolhas_acidas"
    ],
    [
+    6,
+    "mordida_da_linhagem"
+   ],
+   [
     7,
     "troca_rapida"
    ],
@@ -5909,6 +6113,10 @@
    [
     12,
     "sanguessuga"
+   ],
+   [
+    12,
+    "vento_de_asa_velha"
    ],
    [
     14,
@@ -5939,6 +6147,10 @@
     "grito_de_guerra"
    ],
    [
+    20,
+    "couraca_dos_avos"
+   ],
+   [
     21,
     "raiva_charco"
    ],
@@ -5959,6 +6171,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "boca_do_atoleiro"
    ],
@@ -5977,6 +6193,14 @@
    [
     33,
     "lodo_eterno"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "fumarel": [
@@ -6003,6 +6227,10 @@
    [
     5,
     "cinza_cegante"
+   ],
+   [
+    6,
+    "mordida_da_linhagem"
    ],
    [
     6,
@@ -6041,6 +6269,10 @@
     "fornalha_sedenta"
    ],
    [
+    12,
+    "vento_de_asa_velha"
+   ],
+   [
     14,
     "bramido_que_racha"
    ],
@@ -6073,6 +6305,10 @@
     "grito_de_guerra"
    ],
    [
+    20,
+    "couraca_dos_avos"
+   ],
+   [
     21,
     "furia_fogueira"
    ],
@@ -6095,6 +6331,10 @@
    [
     26,
     "colisao_total"
+   ],
+   [
+    26,
+    "olho_de_fenda"
    ],
    [
     27,
@@ -6122,7 +6362,15 @@
    ],
    [
     34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    34,
     "mergulho_celeste"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "brasarion": [
@@ -7531,6 +7779,10 @@
     "bolhas_acidas"
    ],
    [
+    2,
+    "mordida_da_linhagem"
+   ],
+   [
     3,
     "troca_rapida"
    ],
@@ -7557,6 +7809,10 @@
    [
     8,
     "sanguessuga"
+   ],
+   [
+    8,
+    "vento_de_asa_velha"
    ],
    [
     10,
@@ -7587,6 +7843,10 @@
     "grito_de_guerra"
    ],
    [
+    16,
+    "couraca_dos_avos"
+   ],
+   [
     17,
     "raiva_charco"
    ],
@@ -7607,6 +7867,10 @@
     "colisao_total"
    ],
    [
+    22,
+    "olho_de_fenda"
+   ],
+   [
     23,
     "boca_do_atoleiro"
    ],
@@ -7625,6 +7889,14 @@
    [
     29,
     "lodo_eterno"
+   ],
+   [
+    30,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    34,
+    "ultimo_rugido"
    ]
   ],
   "mangrakor": [
@@ -7670,6 +7942,10 @@
    ],
    [
     1,
+    "mordida_da_linhagem"
+   ],
+   [
+    1,
     "olhar_firme"
    ],
    [
@@ -7691,6 +7967,10 @@
    [
     4,
     "sanguessuga"
+   ],
+   [
+    4,
+    "vento_de_asa_velha"
    ],
    [
     6,
@@ -7721,6 +8001,10 @@
     "grito_de_guerra"
    ],
    [
+    12,
+    "couraca_dos_avos"
+   ],
+   [
     13,
     "raiva_charco"
    ],
@@ -7743,6 +8027,10 @@
    [
     18,
     "colisao_total"
+   ],
+   [
+    18,
+    "olho_de_fenda"
    ],
    [
     19,
@@ -7770,7 +8058,15 @@
    ],
    [
     26,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    26,
     "tronco_desabado"
+   ],
+   [
+    30,
+    "ultimo_rugido"
    ],
    [
     32,
@@ -8720,6 +9016,10 @@
    ],
    [
     2,
+    "mordida_da_linhagem"
+   ],
+   [
+    2,
     "rajada_centelhas"
    ],
    [
@@ -8759,6 +9059,10 @@
     "fornalha_sedenta"
    ],
    [
+    8,
+    "vento_de_asa_velha"
+   ],
+   [
     10,
     "bramido_que_racha"
    ],
@@ -8791,6 +9095,10 @@
     "grito_de_guerra"
    ],
    [
+    16,
+    "couraca_dos_avos"
+   ],
+   [
     17,
     "furia_fogueira"
    ],
@@ -8813,6 +9121,10 @@
    [
     22,
     "colisao_total"
+   ],
+   [
+    22,
+    "olho_de_fenda"
    ],
    [
     23,
@@ -8844,7 +9156,15 @@
    ],
    [
     30,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    30,
     "mergulho_celeste"
+   ],
+   [
+    34,
+    "ultimo_rugido"
    ]
   ],
   "rubrinho": [
@@ -14455,6 +14775,10 @@
     "garra_ancestral"
    ],
    [
+    6,
+    "mordida_da_linhagem"
+   ],
+   [
     7,
     "troca_rapida"
    ],
@@ -14485,6 +14809,10 @@
    [
     12,
     "rugido_ancestral"
+   ],
+   [
+    12,
+    "vento_de_asa_velha"
    ],
    [
     13,
@@ -14536,6 +14864,10 @@
    ],
    [
     20,
+    "couraca_dos_avos"
+   ],
+   [
+    20,
     "impeto_final"
    ],
    [
@@ -14567,6 +14899,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     28,
     "lama_toxica"
    ],
@@ -14585,6 +14921,14 @@
    [
     30,
     "mergulho_celeste"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "invictor": [
@@ -17048,6 +17392,10 @@
    ],
    [
     6,
+    "mordida_da_linhagem"
+   ],
+   [
+    6,
     "respingos_serie"
    ],
    [
@@ -17085,6 +17433,10 @@
    [
     12,
     "rugido_ancestral"
+   ],
+   [
+    12,
+    "vento_de_asa_velha"
    ],
    [
     13,
@@ -17140,6 +17492,10 @@
    ],
    [
     20,
+    "couraca_dos_avos"
+   ],
+   [
+    20,
     "gota_espelho"
    ],
    [
@@ -17175,6 +17531,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "pressao_abissal"
    ],
@@ -17201,6 +17561,14 @@
    [
     33,
     "chuva_de_mare"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "capidraco": [
@@ -17223,6 +17591,10 @@
    [
     1,
     "mordida"
+   ],
+   [
+    2,
+    "mordida_da_linhagem"
    ],
    [
     2,
@@ -17265,6 +17637,10 @@
     "rugido_ancestral"
    ],
    [
+    8,
+    "vento_de_asa_velha"
+   ],
+   [
     9,
     "sopro_igneo"
    ],
@@ -17318,6 +17694,10 @@
    ],
    [
     16,
+    "couraca_dos_avos"
+   ],
+   [
+    16,
     "gota_espelho"
    ],
    [
@@ -17353,6 +17733,10 @@
     "colisao_total"
    ],
    [
+    22,
+    "olho_de_fenda"
+   ],
+   [
     23,
     "pressao_abissal"
    ],
@@ -17379,6 +17763,14 @@
    [
     29,
     "chuva_de_mare"
+   ],
+   [
+    30,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    34,
+    "ultimo_rugido"
    ]
   ],
   "capivarao": [
@@ -17420,6 +17812,10 @@
    ],
    [
     1,
+    "mordida_da_linhagem"
+   ],
+   [
+    1,
     "olhar_firme"
    ],
    [
@@ -17449,6 +17845,10 @@
    [
     4,
     "rugido_ancestral"
+   ],
+   [
+    4,
+    "vento_de_asa_velha"
    ],
    [
     5,
@@ -17501,6 +17901,10 @@
    [
     11,
     "sopro_rochoso"
+   ],
+   [
+    12,
+    "couraca_dos_avos"
    ],
    [
     12,
@@ -17543,6 +17947,10 @@
     "colisao_total"
    ],
    [
+    18,
+    "olho_de_fenda"
+   ],
+   [
     19,
     "pressao_abissal"
    ],
@@ -17572,7 +17980,15 @@
    ],
    [
     26,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    26,
     "mergulho_celeste"
+   ],
+   [
+    30,
+    "ultimo_rugido"
    ],
    [
     32,
@@ -17609,6 +18025,10 @@
     "bolhas_acidas"
    ],
    [
+    6,
+    "mordida_da_linhagem"
+   ],
+   [
     7,
     "troca_rapida"
    ],
@@ -17643,6 +18063,10 @@
    [
     12,
     "sanguessuga"
+   ],
+   [
+    12,
+    "vento_de_asa_velha"
    ],
    [
     13,
@@ -17693,6 +18117,10 @@
     "sopro_verdejante"
    ],
    [
+    20,
+    "couraca_dos_avos"
+   ],
+   [
     21,
     "raiva_charco"
    ],
@@ -17725,6 +18153,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "boca_do_atoleiro"
    ],
@@ -17751,6 +18183,14 @@
    [
     33,
     "lodo_eterno"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "bimoreia": [
@@ -17781,6 +18221,10 @@
    [
     2,
     "bolhas_acidas"
+   ],
+   [
+    2,
+    "mordida_da_linhagem"
    ],
    [
     3,
@@ -17817,6 +18261,10 @@
    [
     8,
     "sanguessuga"
+   ],
+   [
+    8,
+    "vento_de_asa_velha"
    ],
    [
     9,
@@ -17867,6 +18315,10 @@
     "sopro_verdejante"
    ],
    [
+    16,
+    "couraca_dos_avos"
+   ],
+   [
     17,
     "raiva_charco"
    ],
@@ -17899,6 +18351,10 @@
     "colisao_total"
    ],
    [
+    22,
+    "olho_de_fenda"
+   ],
+   [
     23,
     "boca_do_atoleiro"
    ],
@@ -17925,6 +18381,14 @@
    [
     29,
     "lodo_eterno"
+   ],
+   [
+    30,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    34,
+    "ultimo_rugido"
    ]
   ],
   "trimoreal": [
@@ -17974,6 +18438,10 @@
    ],
    [
     1,
+    "mordida_da_linhagem"
+   ],
+   [
+    1,
     "olhar_firme"
    ],
    [
@@ -17999,6 +18467,10 @@
    [
     4,
     "sanguessuga"
+   ],
+   [
+    4,
+    "vento_de_asa_velha"
    ],
    [
     5,
@@ -18049,6 +18521,10 @@
     "sopro_verdejante"
    ],
    [
+    12,
+    "couraca_dos_avos"
+   ],
+   [
     13,
     "raiva_charco"
    ],
@@ -18085,6 +18561,10 @@
     "colisao_total"
    ],
    [
+    18,
+    "olho_de_fenda"
+   ],
+   [
     19,
     "boca_do_atoleiro"
    ],
@@ -18118,7 +18598,15 @@
    ],
    [
     26,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    26,
     "martelo_onda"
+   ],
+   [
+    30,
+    "ultimo_rugido"
    ],
    [
     32,
@@ -18155,6 +18643,10 @@
     "lufadas_gemeas"
    ],
    [
+    6,
+    "mordida_da_linhagem"
+   ],
+   [
     7,
     "troca_rapida"
    ],
@@ -18193,6 +18685,10 @@
    [
     12,
     "sopro_ladrao"
+   ],
+   [
+    12,
+    "vento_de_asa_velha"
    ],
    [
     13,
@@ -18247,6 +18743,10 @@
     "sopro_verdejante"
    ],
    [
+    20,
+    "couraca_dos_avos"
+   ],
+   [
     21,
     "rodamoinho_teimoso"
    ],
@@ -18279,6 +18779,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "raio_da_tempestade"
    ],
@@ -18297,6 +18801,14 @@
    [
     32,
     "corte_horizonte"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "arraivento": [
@@ -18327,6 +18839,10 @@
    [
     2,
     "lufadas_gemeas"
+   ],
+   [
+    2,
+    "mordida_da_linhagem"
    ],
    [
     3,
@@ -18369,6 +18885,10 @@
     "sopro_ladrao"
    ],
    [
+    8,
+    "vento_de_asa_velha"
+   ],
+   [
     9,
     "sopro_igneo"
    ],
@@ -18421,6 +18941,10 @@
     "sopro_verdejante"
    ],
    [
+    16,
+    "couraca_dos_avos"
+   ],
+   [
     17,
     "rodamoinho_teimoso"
    ],
@@ -18453,6 +18977,10 @@
     "colisao_total"
    ],
    [
+    22,
+    "olho_de_fenda"
+   ],
+   [
     23,
     "raio_da_tempestade"
    ],
@@ -18471,6 +18999,14 @@
    [
     28,
     "corte_horizonte"
+   ],
+   [
+    30,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    34,
+    "ultimo_rugido"
    ]
   ],
   "mantarau": [
@@ -18520,6 +19056,10 @@
    ],
    [
     1,
+    "mordida_da_linhagem"
+   ],
+   [
+    1,
     "olhar_firme"
    ],
    [
@@ -18549,6 +19089,10 @@
    [
     4,
     "sopro_ladrao"
+   ],
+   [
+    4,
+    "vento_de_asa_velha"
    ],
    [
     5,
@@ -18603,6 +19147,10 @@
     "sopro_verdejante"
    ],
    [
+    12,
+    "couraca_dos_avos"
+   ],
+   [
     13,
     "rodamoinho_teimoso"
    ],
@@ -18639,6 +19187,10 @@
     "colisao_total"
    ],
    [
+    18,
+    "olho_de_fenda"
+   ],
+   [
     19,
     "raio_da_tempestade"
    ],
@@ -18664,7 +19216,15 @@
    ],
    [
     26,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    26,
     "desabamento_mangue"
+   ],
+   [
+    30,
+    "ultimo_rugido"
    ],
    [
     32,
@@ -18695,6 +19255,10 @@
    [
     5,
     "provocacao_rochosa"
+   ],
+   [
+    6,
+    "mordida_da_linhagem"
    ],
    [
     6,
@@ -18735,6 +19299,10 @@
    [
     12,
     "rugido_ancestral"
+   ],
+   [
+    12,
+    "vento_de_asa_velha"
    ],
    [
     13,
@@ -18787,6 +19355,10 @@
    [
     19,
     "sopro_verdejante"
+   ],
+   [
+    20,
+    "couraca_dos_avos"
    ],
    [
     21,
@@ -18821,6 +19393,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "terremoto"
    ],
@@ -18847,6 +19423,14 @@
    [
     33,
     "meteoro_pequeno"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "martelaco": [
@@ -18873,6 +19457,10 @@
    [
     1,
     "seixo_rapido"
+   ],
+   [
+    2,
+    "mordida_da_linhagem"
    ],
    [
     2,
@@ -18913,6 +19501,10 @@
    [
     8,
     "rugido_ancestral"
+   ],
+   [
+    8,
+    "vento_de_asa_velha"
    ],
    [
     9,
@@ -18967,6 +19559,10 @@
     "sopro_verdejante"
    ],
    [
+    16,
+    "couraca_dos_avos"
+   ],
+   [
     17,
     "estilhaco_revidante"
    ],
@@ -18999,6 +19595,10 @@
     "colisao_total"
    ],
    [
+    22,
+    "olho_de_fenda"
+   ],
+   [
     23,
     "terremoto"
    ],
@@ -19025,6 +19625,14 @@
    [
     29,
     "meteoro_pequeno"
+   ],
+   [
+    30,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    34,
+    "ultimo_rugido"
    ]
   ],
   "martelorroc": [
@@ -19051,6 +19659,10 @@
    [
     1,
     "mordida"
+   ],
+   [
+    1,
+    "mordida_da_linhagem"
    ],
    [
     1,
@@ -19099,6 +19711,10 @@
    [
     4,
     "rugido_ancestral"
+   ],
+   [
+    4,
+    "vento_de_asa_velha"
    ],
    [
     5,
@@ -19151,6 +19767,10 @@
    [
     11,
     "sopro_verdejante"
+   ],
+   [
+    12,
+    "couraca_dos_avos"
    ],
    [
     13,
@@ -19189,6 +19809,10 @@
     "colisao_total"
    ],
    [
+    18,
+    "olho_de_fenda"
+   ],
+   [
     19,
     "terremoto"
    ],
@@ -19218,7 +19842,15 @@
    ],
    [
     26,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    26,
     "mergulho_celeste"
+   ],
+   [
+    30,
+    "ultimo_rugido"
    ],
    [
     32,
@@ -19249,6 +19881,10 @@
    [
     5,
     "cinza_cegante"
+   ],
+   [
+    6,
+    "mordida_da_linhagem"
    ],
    [
     6,
@@ -19289,6 +19925,10 @@
    [
     12,
     "rugido_ancestral"
+   ],
+   [
+    12,
+    "vento_de_asa_velha"
    ],
    [
     13,
@@ -19343,6 +19983,10 @@
     "sopro_rochoso"
    ],
    [
+    20,
+    "couraca_dos_avos"
+   ],
+   [
     21,
     "furia_fogueira"
    ],
@@ -19375,6 +20019,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "erupcao_tardia"
    ],
@@ -19401,6 +20049,14 @@
    [
     33,
     "sol_poente"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "jacarirrei": [
@@ -19427,6 +20083,10 @@
    [
     1,
     "mordida"
+   ],
+   [
+    2,
+    "mordida_da_linhagem"
    ],
    [
     2,
@@ -19477,6 +20137,10 @@
     "rugido_ancestral"
    ],
    [
+    8,
+    "vento_de_asa_velha"
+   ],
+   [
     9,
     "sopro_abissal"
    ],
@@ -19529,6 +20193,10 @@
     "sopro_rochoso"
    ],
    [
+    16,
+    "couraca_dos_avos"
+   ],
+   [
     17,
     "furia_fogueira"
    ],
@@ -19563,6 +20231,10 @@
    [
     22,
     "colisao_total"
+   ],
+   [
+    22,
+    "olho_de_fenda"
    ],
    [
     23,
@@ -19603,6 +20275,14 @@
    [
     30,
     "ariete_rocha"
+   ],
+   [
+    30,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    34,
+    "ultimo_rugido"
    ]
   ],
   "pangolito": [
@@ -19629,6 +20309,10 @@
    [
     5,
     "provocacao_rochosa"
+   ],
+   [
+    6,
+    "mordida_da_linhagem"
    ],
    [
     6,
@@ -19669,6 +20353,10 @@
    [
     12,
     "rugido_ancestral"
+   ],
+   [
+    12,
+    "vento_de_asa_velha"
    ],
    [
     13,
@@ -19723,6 +20411,10 @@
     "sopro_verdejante"
    ],
    [
+    20,
+    "couraca_dos_avos"
+   ],
+   [
     21,
     "estilhaco_revidante"
    ],
@@ -19755,6 +20447,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "terremoto"
    ],
@@ -19781,6 +20477,14 @@
    [
     33,
     "meteoro_pequeno"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "pangolaco": [
@@ -19807,6 +20511,10 @@
    [
     1,
     "seixo_rapido"
+   ],
+   [
+    2,
+    "mordida_da_linhagem"
    ],
    [
     2,
@@ -19857,6 +20565,10 @@
     "rugido_ancestral"
    ],
    [
+    8,
+    "vento_de_asa_velha"
+   ],
+   [
     9,
     "sopro_igneo"
    ],
@@ -19909,6 +20621,10 @@
     "sopro_verdejante"
    ],
    [
+    16,
+    "couraca_dos_avos"
+   ],
+   [
     17,
     "estilhaco_revidante"
    ],
@@ -19943,6 +20659,10 @@
    [
     22,
     "colisao_total"
+   ],
+   [
+    22,
+    "olho_de_fenda"
    ],
    [
     23,
@@ -19982,7 +20702,15 @@
    ],
    [
     30,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    30,
     "iceberg_desabado"
+   ],
+   [
+    34,
+    "ultimo_rugido"
    ]
   ],
   "urubraso": [
@@ -20009,6 +20737,10 @@
    [
     5,
     "cinza_cegante"
+   ],
+   [
+    6,
+    "mordida_da_linhagem"
    ],
    [
     6,
@@ -20049,6 +20781,10 @@
    [
     12,
     "rugido_ancestral"
+   ],
+   [
+    12,
+    "vento_de_asa_velha"
    ],
    [
     13,
@@ -20103,6 +20839,10 @@
     "sopro_rochoso"
    ],
    [
+    20,
+    "couraca_dos_avos"
+   ],
+   [
     21,
     "furia_fogueira"
    ],
@@ -20135,6 +20875,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "erupcao_tardia"
    ],
@@ -20161,6 +20905,14 @@
    [
     33,
     "sol_poente"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "urubrasal": [
@@ -20187,6 +20939,10 @@
    [
     1,
     "mordida"
+   ],
+   [
+    2,
+    "mordida_da_linhagem"
    ],
    [
     2,
@@ -20237,6 +20993,10 @@
     "rugido_ancestral"
    ],
    [
+    8,
+    "vento_de_asa_velha"
+   ],
+   [
     9,
     "sopro_abissal"
    ],
@@ -20289,6 +21049,10 @@
     "sopro_rochoso"
    ],
    [
+    16,
+    "couraca_dos_avos"
+   ],
+   [
     17,
     "furia_fogueira"
    ],
@@ -20323,6 +21087,10 @@
    [
     22,
     "colisao_total"
+   ],
+   [
+    22,
+    "olho_de_fenda"
    ],
    [
     23,
@@ -20358,7 +21126,15 @@
    ],
    [
     30,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    30,
     "mergulho_celeste"
+   ],
+   [
+    34,
+    "ultimo_rugido"
    ]
   ],
   "teiuzim": [
@@ -20391,6 +21167,10 @@
     "espinhos_leque"
    ],
    [
+    6,
+    "mordida_da_linhagem"
+   ],
+   [
     7,
     "troca_rapida"
    ],
@@ -20429,6 +21209,10 @@
    [
     12,
     "rugido_ancestral"
+   ],
+   [
+    12,
+    "vento_de_asa_velha"
    ],
    [
     13,
@@ -20483,6 +21267,10 @@
     "sopro_rochoso"
    ],
    [
+    20,
+    "couraca_dos_avos"
+   ],
+   [
     21,
     "seiva_teimosa"
    ],
@@ -20515,6 +21303,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "arvore_desaba"
    ],
@@ -20537,6 +21329,14 @@
    [
     32,
     "lanca_cerne"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "teiurax": [
@@ -20569,6 +21369,10 @@
     "espinhos_leque"
    ],
    [
+    2,
+    "mordida_da_linhagem"
+   ],
+   [
     3,
     "bala_ar"
    ],
@@ -20615,6 +21419,10 @@
    [
     8,
     "rugido_ancestral"
+   ],
+   [
+    8,
+    "vento_de_asa_velha"
    ],
    [
     9,
@@ -20669,6 +21477,10 @@
     "sopro_rochoso"
    ],
    [
+    16,
+    "couraca_dos_avos"
+   ],
+   [
     17,
     "seiva_teimosa"
    ],
@@ -20705,6 +21517,10 @@
     "colisao_total"
    ],
    [
+    22,
+    "olho_de_fenda"
+   ],
+   [
     23,
     "arvore_desaba"
    ],
@@ -20734,7 +21550,15 @@
    ],
    [
     30,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    30,
     "mergulho_celeste"
+   ],
+   [
+    34,
+    "ultimo_rugido"
    ]
   ],
   "choquim": [
@@ -20757,6 +21581,10 @@
    [
     4,
     "garra_ancestral"
+   ],
+   [
+    6,
+    "mordida_da_linhagem"
    ],
    [
     6,
@@ -20797,6 +21625,10 @@
    [
     12,
     "rugido_ancestral"
+   ],
+   [
+    12,
+    "vento_de_asa_velha"
    ],
    [
     13,
@@ -20852,6 +21684,10 @@
    ],
    [
     20,
+    "couraca_dos_avos"
+   ],
+   [
+    20,
     "gota_espelho"
    ],
    [
@@ -20887,6 +21723,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "pressao_abissal"
    ],
@@ -20913,6 +21753,14 @@
    [
     33,
     "chuva_de_mare"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "poravolt": [
@@ -20935,6 +21783,10 @@
    [
     1,
     "mordida"
+   ],
+   [
+    2,
+    "mordida_da_linhagem"
    ],
    [
     2,
@@ -20985,6 +21837,10 @@
     "rugido_ancestral"
    ],
    [
+    8,
+    "vento_de_asa_velha"
+   ],
+   [
     9,
     "sopro_igneo"
    ],
@@ -21038,6 +21894,10 @@
    ],
    [
     16,
+    "couraca_dos_avos"
+   ],
+   [
+    16,
     "gota_espelho"
    ],
    [
@@ -21077,6 +21937,10 @@
     "colisao_total"
    ],
    [
+    22,
+    "olho_de_fenda"
+   ],
+   [
     23,
     "pressao_abissal"
    ],
@@ -21106,7 +21970,15 @@
    ],
    [
     30,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    30,
     "mergulho_celeste"
+   ],
+   [
+    34,
+    "ultimo_rugido"
    ]
   ],
   "trovaque": [
@@ -21148,6 +22020,10 @@
    ],
    [
     1,
+    "mordida_da_linhagem"
+   ],
+   [
+    1,
     "olhar_firme"
    ],
    [
@@ -21177,6 +22053,10 @@
    [
     4,
     "rugido_ancestral"
+   ],
+   [
+    4,
+    "vento_de_asa_velha"
    ],
    [
     5,
@@ -21232,6 +22112,10 @@
    ],
    [
     12,
+    "couraca_dos_avos"
+   ],
+   [
+    12,
     "gota_espelho"
    ],
    [
@@ -21271,6 +22155,10 @@
     "colisao_total"
    ],
    [
+    18,
+    "olho_de_fenda"
+   ],
+   [
     19,
     "pressao_abissal"
    ],
@@ -21300,7 +22188,15 @@
    ],
    [
     26,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    26,
     "mergulho_celeste"
+   ],
+   [
+    30,
+    "ultimo_rugido"
    ],
    [
     32,
@@ -21331,6 +22227,10 @@
    [
     5,
     "provocacao_rochosa"
+   ],
+   [
+    6,
+    "mordida_da_linhagem"
    ],
    [
     6,
@@ -21371,6 +22271,10 @@
    [
     12,
     "rugido_ancestral"
+   ],
+   [
+    12,
+    "vento_de_asa_velha"
    ],
    [
     13,
@@ -21425,6 +22329,10 @@
     "sopro_verdejante"
    ],
    [
+    20,
+    "couraca_dos_avos"
+   ],
+   [
     21,
     "estilhaco_revidante"
    ],
@@ -21457,6 +22365,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "terremoto"
    ],
@@ -21483,6 +22395,14 @@
    [
     33,
     "meteoro_pequeno"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "geodraco": [
@@ -21509,6 +22429,10 @@
    [
     1,
     "seixo_rapido"
+   ],
+   [
+    2,
+    "mordida_da_linhagem"
    ],
    [
     2,
@@ -21559,6 +22483,10 @@
     "rugido_ancestral"
    ],
    [
+    8,
+    "vento_de_asa_velha"
+   ],
+   [
     9,
     "sopro_igneo"
    ],
@@ -21611,6 +22539,10 @@
     "sopro_verdejante"
    ],
    [
+    16,
+    "couraca_dos_avos"
+   ],
+   [
     17,
     "estilhaco_revidante"
    ],
@@ -21645,6 +22577,10 @@
    [
     22,
     "colisao_total"
+   ],
+   [
+    22,
+    "olho_de_fenda"
    ],
    [
     23,
@@ -21684,7 +22620,15 @@
    ],
    [
     30,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    30,
     "iceberg_desabado"
+   ],
+   [
+    34,
+    "ultimo_rugido"
    ]
   ],
   "lanternim": [
@@ -21707,6 +22651,10 @@
    [
     4,
     "garra_ancestral"
+   ],
+   [
+    6,
+    "mordida_da_linhagem"
    ],
    [
     6,
@@ -21747,6 +22695,10 @@
    [
     12,
     "rugido_ancestral"
+   ],
+   [
+    12,
+    "vento_de_asa_velha"
    ],
    [
     13,
@@ -21802,6 +22754,10 @@
    ],
    [
     20,
+    "couraca_dos_avos"
+   ],
+   [
+    20,
     "gota_espelho"
    ],
    [
@@ -21837,6 +22793,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "pressao_abissal"
    ],
@@ -21863,6 +22823,14 @@
    [
     33,
     "chuva_de_mare"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "abissomante": [
@@ -21885,6 +22853,10 @@
    [
     1,
     "mordida"
+   ],
+   [
+    2,
+    "mordida_da_linhagem"
    ],
    [
     2,
@@ -21935,6 +22907,10 @@
     "rugido_ancestral"
    ],
    [
+    8,
+    "vento_de_asa_velha"
+   ],
+   [
     9,
     "sopro_igneo"
    ],
@@ -21988,6 +22964,10 @@
    ],
    [
     16,
+    "couraca_dos_avos"
+   ],
+   [
+    16,
     "gota_espelho"
    ],
    [
@@ -22027,6 +23007,10 @@
     "colisao_total"
    ],
    [
+    22,
+    "olho_de_fenda"
+   ],
+   [
     23,
     "pressao_abissal"
    ],
@@ -22064,7 +23048,15 @@
    ],
    [
     30,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    30,
     "desabamento_mangue"
+   ],
+   [
+    34,
+    "ultimo_rugido"
    ]
   ],
   "pipim": [
@@ -22095,6 +23087,10 @@
    [
     6,
     "lufadas_gemeas"
+   ],
+   [
+    6,
+    "mordida_da_linhagem"
    ],
    [
     7,
@@ -22135,6 +23131,10 @@
    [
     12,
     "sopro_ladrao"
+   ],
+   [
+    12,
+    "vento_de_asa_velha"
    ],
    [
     13,
@@ -22187,6 +23187,10 @@
    [
     19,
     "sopro_verdejante"
+   ],
+   [
+    20,
+    "couraca_dos_avos"
    ],
    [
     21,
@@ -22221,6 +23225,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "raio_da_tempestade"
    ],
@@ -22239,6 +23247,14 @@
    [
     32,
     "corte_horizonte"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "pipaventa": [
@@ -22269,6 +23285,10 @@
    [
     2,
     "lufadas_gemeas"
+   ],
+   [
+    2,
+    "mordida_da_linhagem"
    ],
    [
     3,
@@ -22309,6 +23329,10 @@
    [
     8,
     "sopro_ladrao"
+   ],
+   [
+    8,
+    "vento_de_asa_velha"
    ],
    [
     9,
@@ -22363,6 +23387,10 @@
     "sopro_verdejante"
    ],
    [
+    16,
+    "couraca_dos_avos"
+   ],
+   [
     17,
     "rodamoinho_teimoso"
    ],
@@ -22395,6 +23423,10 @@
     "colisao_total"
    ],
    [
+    22,
+    "olho_de_fenda"
+   ],
+   [
     23,
     "raio_da_tempestade"
    ],
@@ -22413,6 +23445,14 @@
    [
     28,
     "corte_horizonte"
+   ],
+   [
+    30,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    34,
+    "ultimo_rugido"
    ]
   ],
   "rabiolorde": [
@@ -22462,6 +23502,10 @@
    ],
    [
     1,
+    "mordida_da_linhagem"
+   ],
+   [
+    1,
     "olhar_firme"
    ],
    [
@@ -22491,6 +23535,10 @@
    [
     4,
     "sopro_ladrao"
+   ],
+   [
+    4,
+    "vento_de_asa_velha"
    ],
    [
     5,
@@ -22545,6 +23593,10 @@
     "sopro_verdejante"
    ],
    [
+    12,
+    "couraca_dos_avos"
+   ],
+   [
     13,
     "rodamoinho_teimoso"
    ],
@@ -22581,6 +23633,10 @@
     "colisao_total"
    ],
    [
+    18,
+    "olho_de_fenda"
+   ],
+   [
     19,
     "raio_da_tempestade"
    ],
@@ -22606,7 +23662,15 @@
    ],
    [
     26,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    26,
     "cometa_rubro"
+   ],
+   [
+    30,
+    "ultimo_rugido"
    ],
    [
     32,
@@ -22637,6 +23701,10 @@
    [
     5,
     "provocacao_rochosa"
+   ],
+   [
+    6,
+    "mordida_da_linhagem"
    ],
    [
     6,
@@ -22677,6 +23745,10 @@
    [
     12,
     "rugido_ancestral"
+   ],
+   [
+    12,
+    "vento_de_asa_velha"
    ],
    [
     13,
@@ -22731,6 +23803,10 @@
     "sopro_verdejante"
    ],
    [
+    20,
+    "couraca_dos_avos"
+   ],
+   [
     21,
     "estilhaco_revidante"
    ],
@@ -22763,6 +23839,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "terremoto"
    ],
@@ -22789,6 +23869,14 @@
    [
     33,
     "meteoro_pequeno"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "templodraco": [
@@ -22815,6 +23903,10 @@
    [
     1,
     "seixo_rapido"
+   ],
+   [
+    2,
+    "mordida_da_linhagem"
    ],
    [
     2,
@@ -22865,6 +23957,10 @@
     "rugido_ancestral"
    ],
    [
+    8,
+    "vento_de_asa_velha"
+   ],
+   [
     9,
     "sopro_igneo"
    ],
@@ -22917,6 +24013,10 @@
     "sopro_verdejante"
    ],
    [
+    16,
+    "couraca_dos_avos"
+   ],
+   [
     17,
     "estilhaco_revidante"
    ],
@@ -22951,6 +24051,10 @@
    [
     22,
     "colisao_total"
+   ],
+   [
+    22,
+    "olho_de_fenda"
    ],
    [
     23,
@@ -22990,7 +24094,15 @@
    ],
    [
     30,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    30,
     "tronco_desabado"
+   ],
+   [
+    34,
+    "ultimo_rugido"
    ]
   ],
   "umbralim": [
@@ -23021,6 +24133,10 @@
    [
     6,
     "bolhas_acidas"
+   ],
+   [
+    6,
+    "mordida_da_linhagem"
    ],
    [
     7,
@@ -23057,6 +24173,10 @@
    [
     12,
     "sanguessuga"
+   ],
+   [
+    12,
+    "vento_de_asa_velha"
    ],
    [
     13,
@@ -23107,6 +24227,10 @@
     "sopro_verdejante"
    ],
    [
+    20,
+    "couraca_dos_avos"
+   ],
+   [
     21,
     "raiva_charco"
    ],
@@ -23139,6 +24263,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "boca_do_atoleiro"
    ],
@@ -23165,6 +24293,14 @@
    [
     33,
     "lodo_eterno"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "penumbral": [
@@ -23195,6 +24331,10 @@
    [
     2,
     "bolhas_acidas"
+   ],
+   [
+    2,
+    "mordida_da_linhagem"
    ],
    [
     3,
@@ -23239,6 +24379,10 @@
    [
     8,
     "sanguessuga"
+   ],
+   [
+    8,
+    "vento_de_asa_velha"
    ],
    [
     9,
@@ -23289,6 +24433,10 @@
     "sopro_verdejante"
    ],
    [
+    16,
+    "couraca_dos_avos"
+   ],
+   [
     17,
     "raiva_charco"
    ],
@@ -23325,6 +24473,10 @@
     "colisao_total"
    ],
    [
+    22,
+    "olho_de_fenda"
+   ],
+   [
     23,
     "boca_do_atoleiro"
    ],
@@ -23354,7 +24506,15 @@
    ],
    [
     30,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    30,
     "mergulho_celeste"
+   ],
+   [
+    34,
+    "ultimo_rugido"
    ]
   ],
   "eclipsar": [
@@ -23404,6 +24564,10 @@
    ],
    [
     1,
+    "mordida_da_linhagem"
+   ],
+   [
+    1,
     "olhar_firme"
    ],
    [
@@ -23429,6 +24593,10 @@
    [
     4,
     "sanguessuga"
+   ],
+   [
+    4,
+    "vento_de_asa_velha"
    ],
    [
     5,
@@ -23479,6 +24647,10 @@
     "sopro_verdejante"
    ],
    [
+    12,
+    "couraca_dos_avos"
+   ],
+   [
     13,
     "raiva_charco"
    ],
@@ -23515,6 +24687,10 @@
     "colisao_total"
    ],
    [
+    18,
+    "olho_de_fenda"
+   ],
+   [
     19,
     "boca_do_atoleiro"
    ],
@@ -23544,7 +24720,15 @@
    ],
    [
     26,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    26,
     "mergulho_celeste"
+   ],
+   [
+    30,
+    "ultimo_rugido"
    ],
    [
     32,
@@ -23834,6 +25018,10 @@
    ],
    [
     6,
+    "mordida_da_linhagem"
+   ],
+   [
+    6,
     "rajada_centelhas"
    ],
    [
@@ -23873,6 +25061,10 @@
     "fornalha_sedenta"
    ],
    [
+    12,
+    "vento_de_asa_velha"
+   ],
+   [
     14,
     "bramido_que_racha"
    ],
@@ -23905,6 +25097,10 @@
     "grito_de_guerra"
    ],
    [
+    20,
+    "couraca_dos_avos"
+   ],
+   [
     21,
     "furia_fogueira"
    ],
@@ -23927,6 +25123,10 @@
    [
     26,
     "colisao_total"
+   ],
+   [
+    26,
+    "olho_de_fenda"
    ],
    [
     27,
@@ -23954,7 +25154,15 @@
    ],
    [
     34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    34,
     "tronco_desabado"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "infinarco": [
@@ -23985,6 +25193,10 @@
    [
     5,
     "provocacao_rochosa"
+   ],
+   [
+    6,
+    "mordida_da_linhagem"
    ],
    [
     6,
@@ -24019,6 +25231,10 @@
     "geodo_faminto"
    ],
    [
+    12,
+    "vento_de_asa_velha"
+   ],
+   [
     14,
     "bramido_que_racha"
    ],
@@ -24051,6 +25267,10 @@
     "grito_de_guerra"
    ],
    [
+    20,
+    "couraca_dos_avos"
+   ],
+   [
     21,
     "estilhaco_revidante"
    ],
@@ -24071,6 +25291,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "terremoto"
    ],
@@ -24089,6 +25313,14 @@
    [
     33,
     "meteoro_pequeno"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "grimorix": [
@@ -24219,6 +25451,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "chuva_de_parafusos"
+   ],
+   [
     9,
     "olhar_firme"
    ],
@@ -24229,6 +25465,10 @@
    [
     11,
     "laser_runa"
+   ],
+   [
+    14,
+    "ima_vivo"
    ],
    [
     16,
@@ -24251,12 +25491,20 @@
     "proteger"
    ],
    [
+    22,
+    "solda_de_runa"
+   ],
+   [
     26,
     "colisao_total"
    ],
    [
     27,
     "sobrecarga"
+   ],
+   [
+    33,
+    "prensa_runica"
    ]
   ],
   "mastiferio": [
@@ -24277,6 +25525,10 @@
     "troca_rapida"
    ],
    [
+    4,
+    "chuva_de_parafusos"
+   ],
+   [
     5,
     "olhar_firme"
    ],
@@ -24287,6 +25539,10 @@
    [
     7,
     "laser_runa"
+   ],
+   [
+    10,
+    "ima_vivo"
    ],
    [
     12,
@@ -24309,12 +25565,20 @@
     "proteger"
    ],
    [
+    18,
+    "solda_de_runa"
+   ],
+   [
     22,
     "colisao_total"
    ],
    [
     23,
     "sobrecarga"
+   ],
+   [
+    29,
+    "prensa_runica"
    ]
   ],
   "zumbolt": [
@@ -24339,6 +25603,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "chuva_de_parafusos"
+   ],
+   [
     9,
     "feixe_esporos"
    ],
@@ -24353,6 +25621,10 @@
    [
     11,
     "laser_runa"
+   ],
+   [
+    14,
+    "ima_vivo"
    ],
    [
     16,
@@ -24379,6 +25651,10 @@
     "raiz_sugadora"
    ],
    [
+    22,
+    "solda_de_runa"
+   ],
+   [
     26,
     "colisao_total"
    ],
@@ -24389,6 +25665,10 @@
    [
     30,
     "chuva_petalas"
+   ],
+   [
+    33,
+    "prensa_runica"
    ],
    [
     34,
@@ -24417,6 +25697,10 @@
     "troca_rapida"
    ],
    [
+    4,
+    "chuva_de_parafusos"
+   ],
+   [
     5,
     "feixe_esporos"
    ],
@@ -24431,6 +25715,10 @@
    [
     7,
     "laser_runa"
+   ],
+   [
+    10,
+    "ima_vivo"
    ],
    [
     12,
@@ -24457,6 +25745,10 @@
     "raiz_sugadora"
    ],
    [
+    18,
+    "solda_de_runa"
+   ],
+   [
     22,
     "colisao_total"
    ],
@@ -24467,6 +25759,10 @@
    [
     26,
     "chuva_petalas"
+   ],
+   [
+    29,
+    "prensa_runica"
    ],
    [
     30,
@@ -24491,6 +25787,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "chuva_de_parafusos"
+   ],
+   [
     9,
     "olhar_firme"
    ],
@@ -24501,6 +25801,10 @@
    [
     11,
     "laser_runa"
+   ],
+   [
+    14,
+    "ima_vivo"
    ],
    [
     16,
@@ -24523,12 +25827,20 @@
     "proteger"
    ],
    [
+    22,
+    "solda_de_runa"
+   ],
+   [
     26,
     "colisao_total"
    ],
    [
     27,
     "sobrecarga"
+   ],
+   [
+    33,
+    "prensa_runica"
    ]
   ],
   "armadurao": [
@@ -24549,6 +25861,10 @@
     "troca_rapida"
    ],
    [
+    4,
+    "chuva_de_parafusos"
+   ],
+   [
     5,
     "olhar_firme"
    ],
@@ -24559,6 +25875,10 @@
    [
     7,
     "laser_runa"
+   ],
+   [
+    10,
+    "ima_vivo"
    ],
    [
     12,
@@ -24581,12 +25901,20 @@
     "proteger"
    ],
    [
+    18,
+    "solda_de_runa"
+   ],
+   [
     22,
     "colisao_total"
    ],
    [
     23,
     "sobrecarga"
+   ],
+   [
+    29,
+    "prensa_runica"
    ]
   ],
   "caldeirim": [
@@ -24611,6 +25939,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "chuva_de_parafusos"
+   ],
+   [
     9,
     "chama_viva"
    ],
@@ -24625,6 +25957,10 @@
    [
     11,
     "laser_runa"
+   ],
+   [
+    14,
+    "ima_vivo"
    ],
    [
     16,
@@ -24651,6 +25987,10 @@
     "proteger"
    ],
    [
+    22,
+    "solda_de_runa"
+   ],
+   [
     26,
     "colisao_total"
    ],
@@ -24661,6 +26001,10 @@
    [
     30,
     "chuva_cinzas"
+   ],
+   [
+    33,
+    "prensa_runica"
    ],
    [
     34,
@@ -24689,6 +26033,10 @@
     "troca_rapida"
    ],
    [
+    4,
+    "chuva_de_parafusos"
+   ],
+   [
     5,
     "chama_viva"
    ],
@@ -24703,6 +26051,10 @@
    [
     7,
     "laser_runa"
+   ],
+   [
+    10,
+    "ima_vivo"
    ],
    [
     12,
@@ -24729,6 +26081,10 @@
     "proteger"
    ],
    [
+    18,
+    "solda_de_runa"
+   ],
+   [
     22,
     "colisao_total"
    ],
@@ -24739,6 +26095,10 @@
    [
     26,
     "chuva_cinzas"
+   ],
+   [
+    29,
+    "prensa_runica"
    ],
    [
     30,
@@ -24767,6 +26127,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "chuva_de_parafusos"
+   ],
+   [
     9,
     "jato_marinho"
    ],
@@ -24781,6 +26145,10 @@
    [
     11,
     "laser_runa"
+   ],
+   [
+    14,
+    "ima_vivo"
    ],
    [
     16,
@@ -24807,6 +26175,10 @@
     "proteger"
    ],
    [
+    22,
+    "solda_de_runa"
+   ],
+   [
     26,
     "colisao_total"
    ],
@@ -24817,6 +26189,10 @@
    [
     30,
     "chuva_perolas"
+   ],
+   [
+    33,
+    "prensa_runica"
    ],
    [
     34,
@@ -24845,6 +26221,10 @@
     "troca_rapida"
    ],
    [
+    4,
+    "chuva_de_parafusos"
+   ],
+   [
     5,
     "jato_marinho"
    ],
@@ -24859,6 +26239,10 @@
    [
     7,
     "laser_runa"
+   ],
+   [
+    10,
+    "ima_vivo"
    ],
    [
     12,
@@ -24885,6 +26269,10 @@
     "proteger"
    ],
    [
+    18,
+    "solda_de_runa"
+   ],
+   [
     22,
     "colisao_total"
    ],
@@ -24895,6 +26283,10 @@
    [
     26,
     "chuva_perolas"
+   ],
+   [
+    29,
+    "prensa_runica"
    ],
    [
     30,
@@ -24923,6 +26315,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "chuva_de_parafusos"
+   ],
+   [
     9,
     "corrente_ofuscante"
    ],
@@ -24937,6 +26333,10 @@
    [
     11,
     "laser_runa"
+   ],
+   [
+    14,
+    "ima_vivo"
    ],
    [
     16,
@@ -24960,6 +26360,10 @@
    ],
    [
     22,
+    "solda_de_runa"
+   ],
+   [
+    22,
     "sopro_ladrao"
    ],
    [
@@ -24973,6 +26377,10 @@
    [
     30,
     "lamina_vento"
+   ],
+   [
+    33,
+    "prensa_runica"
    ],
    [
     34,
@@ -25001,6 +26409,10 @@
     "troca_rapida"
    ],
    [
+    4,
+    "chuva_de_parafusos"
+   ],
+   [
     5,
     "corrente_ofuscante"
    ],
@@ -25015,6 +26427,10 @@
    [
     7,
     "laser_runa"
+   ],
+   [
+    10,
+    "ima_vivo"
    ],
    [
     12,
@@ -25038,6 +26454,10 @@
    ],
    [
     18,
+    "solda_de_runa"
+   ],
+   [
+    18,
     "sopro_ladrao"
    ],
    [
@@ -25051,6 +26471,10 @@
    [
     26,
     "lamina_vento"
+   ],
+   [
+    29,
+    "prensa_runica"
    ],
    [
     30,
@@ -25079,6 +26503,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "chuva_de_parafusos"
+   ],
+   [
     9,
     "olhar_firme"
    ],
@@ -25093,6 +26521,10 @@
    [
     11,
     "laser_runa"
+   ],
+   [
+    14,
+    "ima_vivo"
    ],
    [
     16,
@@ -25119,6 +26551,10 @@
     "proteger"
    ],
    [
+    22,
+    "solda_de_runa"
+   ],
+   [
     26,
     "colisao_total"
    ],
@@ -25129,6 +26565,10 @@
    [
     30,
     "nevasca_afiada"
+   ],
+   [
+    33,
+    "prensa_runica"
    ],
    [
     34,
@@ -25157,6 +26597,10 @@
     "troca_rapida"
    ],
    [
+    4,
+    "chuva_de_parafusos"
+   ],
+   [
     5,
     "olhar_firme"
    ],
@@ -25171,6 +26615,10 @@
    [
     7,
     "laser_runa"
+   ],
+   [
+    10,
+    "ima_vivo"
    ],
    [
     12,
@@ -25197,6 +26645,10 @@
     "proteger"
    ],
    [
+    18,
+    "solda_de_runa"
+   ],
+   [
     22,
     "colisao_total"
    ],
@@ -25207,6 +26659,10 @@
    [
     26,
     "nevasca_afiada"
+   ],
+   [
+    29,
+    "prensa_runica"
    ],
    [
     30,
@@ -25235,6 +26691,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "chuva_de_parafusos"
+   ],
+   [
     9,
     "lama_toxica"
    ],
@@ -25249,6 +26709,10 @@
    [
     11,
     "laser_runa"
+   ],
+   [
+    14,
+    "ima_vivo"
    ],
    [
     16,
@@ -25275,6 +26739,10 @@
     "sanguessuga"
    ],
    [
+    22,
+    "solda_de_runa"
+   ],
+   [
     26,
     "colisao_total"
    ],
@@ -25285,6 +26753,10 @@
    [
     30,
     "chuva_acida"
+   ],
+   [
+    33,
+    "prensa_runica"
    ],
    [
     34,
@@ -25313,6 +26785,10 @@
     "troca_rapida"
    ],
    [
+    4,
+    "chuva_de_parafusos"
+   ],
+   [
     5,
     "lama_toxica"
    ],
@@ -25327,6 +26803,10 @@
    [
     7,
     "laser_runa"
+   ],
+   [
+    10,
+    "ima_vivo"
    ],
    [
     12,
@@ -25353,6 +26833,10 @@
     "sanguessuga"
    ],
    [
+    18,
+    "solda_de_runa"
+   ],
+   [
     22,
     "colisao_total"
    ],
@@ -25363,6 +26847,10 @@
    [
     26,
     "chuva_acida"
+   ],
+   [
+    29,
+    "prensa_runica"
    ],
    [
     30,
@@ -25391,6 +26879,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "chuva_de_parafusos"
+   ],
+   [
     9,
     "feixe_quartzo"
    ],
@@ -25405,6 +26897,10 @@
    [
     11,
     "laser_runa"
+   ],
+   [
+    14,
+    "ima_vivo"
    ],
    [
     16,
@@ -25431,6 +26927,10 @@
     "proteger"
    ],
    [
+    22,
+    "solda_de_runa"
+   ],
+   [
     26,
     "colisao_total"
    ],
@@ -25441,6 +26941,10 @@
    [
     30,
     "avalanche"
+   ],
+   [
+    33,
+    "prensa_runica"
    ],
    [
     34,
@@ -25469,6 +26973,10 @@
     "troca_rapida"
    ],
    [
+    4,
+    "chuva_de_parafusos"
+   ],
+   [
     5,
     "feixe_quartzo"
    ],
@@ -25483,6 +26991,10 @@
    [
     7,
     "laser_runa"
+   ],
+   [
+    10,
+    "ima_vivo"
    ],
    [
     12,
@@ -25509,6 +27021,10 @@
     "proteger"
    ],
    [
+    18,
+    "solda_de_runa"
+   ],
+   [
     22,
     "colisao_total"
    ],
@@ -25519,6 +27035,10 @@
    [
     26,
     "avalanche"
+   ],
+   [
+    29,
+    "prensa_runica"
    ],
    [
     30,
@@ -25543,6 +27063,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "chuva_de_parafusos"
+   ],
+   [
     9,
     "olhar_firme"
    ],
@@ -25553,6 +27077,10 @@
    [
     11,
     "laser_runa"
+   ],
+   [
+    14,
+    "ima_vivo"
    ],
    [
     16,
@@ -25575,12 +27103,20 @@
     "proteger"
    ],
    [
+    22,
+    "solda_de_runa"
+   ],
+   [
     26,
     "colisao_total"
    ],
    [
     27,
     "sobrecarga"
+   ],
+   [
+    33,
+    "prensa_runica"
    ]
   ],
   "arcatron": [
@@ -25601,6 +27137,10 @@
     "troca_rapida"
    ],
    [
+    4,
+    "chuva_de_parafusos"
+   ],
+   [
     5,
     "olhar_firme"
    ],
@@ -25611,6 +27151,10 @@
    [
     7,
     "laser_runa"
+   ],
+   [
+    10,
+    "ima_vivo"
    ],
    [
     12,
@@ -25633,12 +27177,20 @@
     "proteger"
    ],
    [
+    18,
+    "solda_de_runa"
+   ],
+   [
     22,
     "colisao_total"
    ],
    [
     23,
     "sobrecarga"
+   ],
+   [
+    29,
+    "prensa_runica"
    ]
   ],
   "forjarca": [
@@ -25663,12 +27215,20 @@
     "engrenagem_giratoria"
    ],
    [
+    6,
+    "mordida_da_linhagem"
+   ],
+   [
     7,
     "brasa_arremessada"
    ],
    [
     7,
     "troca_rapida"
+   ],
+   [
+    8,
+    "chuva_de_parafusos"
    ],
    [
     9,
@@ -25687,8 +27247,16 @@
     "golpe_duplo"
    ],
    [
+    12,
+    "vento_de_asa_velha"
+   ],
+   [
     14,
     "bramido_que_racha"
+   ],
+   [
+    14,
+    "ima_vivo"
    ],
    [
     16,
@@ -25711,6 +27279,10 @@
     "grito_de_guerra"
    ],
    [
+    20,
+    "couraca_dos_avos"
+   ],
+   [
     22,
     "fornalha_sedenta"
    ],
@@ -25719,12 +27291,20 @@
     "proteger"
    ],
    [
+    22,
+    "solda_de_runa"
+   ],
+   [
     23,
     "mergulho_do_ceu_velho"
    ],
    [
     26,
     "colisao_total"
+   ],
+   [
+    26,
+    "olho_de_fenda"
    ],
    [
     27,
@@ -25739,8 +27319,20 @@
     "chuva_cinzas"
    ],
    [
+    33,
+    "prensa_runica"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
     34,
     "cometa_rubro"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "espelhion": [
@@ -25765,12 +27357,20 @@
     "engrenagem_giratoria"
    ],
    [
+    6,
+    "mordida_da_linhagem"
+   ],
+   [
     7,
     "bala_ar"
    ],
    [
     7,
     "troca_rapida"
+   ],
+   [
+    8,
+    "chuva_de_parafusos"
    ],
    [
     9,
@@ -25789,8 +27389,16 @@
     "golpe_duplo"
    ],
    [
+    12,
+    "vento_de_asa_velha"
+   ],
+   [
     14,
     "bramido_que_racha"
+   ],
+   [
+    14,
+    "ima_vivo"
    ],
    [
     16,
@@ -25813,8 +27421,16 @@
     "grito_de_guerra"
    ],
    [
+    20,
+    "couraca_dos_avos"
+   ],
+   [
     22,
     "proteger"
+   ],
+   [
+    22,
+    "solda_de_runa"
    ],
    [
     22,
@@ -25829,6 +27445,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "sobrecarga"
    ],
@@ -25841,8 +27461,20 @@
     "lamina_vento"
    ],
    [
+    33,
+    "prensa_runica"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
     34,
     "mergulho_celeste"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "grilhorn": [
@@ -25867,12 +27499,20 @@
     "engrenagem_giratoria"
    ],
    [
+    6,
+    "mordida_da_linhagem"
+   ],
+   [
     7,
     "bolota_lama"
    ],
    [
     7,
     "troca_rapida"
+   ],
+   [
+    8,
+    "chuva_de_parafusos"
    ],
    [
     9,
@@ -25891,8 +27531,16 @@
     "golpe_duplo"
    ],
    [
+    12,
+    "vento_de_asa_velha"
+   ],
+   [
     14,
     "bramido_que_racha"
+   ],
+   [
+    14,
+    "ima_vivo"
    ],
    [
     16,
@@ -25915,6 +27563,10 @@
     "grito_de_guerra"
    ],
    [
+    20,
+    "couraca_dos_avos"
+   ],
+   [
     22,
     "proteger"
    ],
@@ -25923,12 +27575,20 @@
     "sanguessuga"
    ],
    [
+    22,
+    "solda_de_runa"
+   ],
+   [
     23,
     "mergulho_do_ceu_velho"
    ],
    [
     26,
     "colisao_total"
+   ],
+   [
+    26,
+    "olho_de_fenda"
    ],
    [
     27,
@@ -25943,8 +27603,20 @@
     "chuva_acida"
    ],
    [
+    33,
+    "prensa_runica"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
     34,
     "desabamento_mangue"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "teiarca": [
@@ -26103,6 +27775,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "fio_desencapado"
+   ],
+   [
     9,
     "olhar_firme"
    ],
@@ -26113,6 +27789,10 @@
    [
     11,
     "arco_voltaico"
+   ],
+   [
+    14,
+    "rouba_carga"
    ],
    [
     15,
@@ -26132,6 +27812,10 @@
    ],
    [
     22,
+    "nuvem_carregada"
+   ],
+   [
+    22,
     "proteger"
    ],
    [
@@ -26141,6 +27825,10 @@
    [
     27,
     "trovao_rachado"
+   ],
+   [
+    33,
+    "descarga_total"
    ]
   ],
   "poraquel": [
@@ -26165,6 +27853,10 @@
     "troca_rapida"
    ],
    [
+    4,
+    "fio_desencapado"
+   ],
+   [
     5,
     "jato_marinho"
    ],
@@ -26179,6 +27871,10 @@
    [
     7,
     "arco_voltaico"
+   ],
+   [
+    10,
+    "rouba_carga"
    ],
    [
     11,
@@ -26202,6 +27898,10 @@
    ],
    [
     18,
+    "nuvem_carregada"
+   ],
+   [
+    18,
     "proteger"
    ],
    [
@@ -26215,6 +27915,10 @@
    [
     26,
     "chuva_perolas"
+   ],
+   [
+    29,
+    "descarga_total"
    ],
    [
     30,
@@ -26240,6 +27944,10 @@
    ],
    [
     1,
+    "fio_desencapado"
+   ],
+   [
+    1,
     "garra_ancestral"
    ],
    [
@@ -26249,6 +27957,10 @@
    [
     1,
     "jato_marinho"
+   ],
+   [
+    1,
+    "mordida_da_linhagem"
    ],
    [
     1,
@@ -26267,8 +27979,16 @@
     "arco_voltaico"
    ],
    [
+    4,
+    "vento_de_asa_velha"
+   ],
+   [
     6,
     "bramido_que_racha"
+   ],
+   [
+    6,
+    "rouba_carga"
    ],
    [
     7,
@@ -26291,8 +28011,16 @@
     "grito_de_guerra"
    ],
    [
+    12,
+    "couraca_dos_avos"
+   ],
+   [
     14,
     "fonte_sedenta"
+   ],
+   [
+    14,
+    "nuvem_carregada"
    ],
    [
     14,
@@ -26307,6 +28035,10 @@
     "colisao_total"
    ],
    [
+    18,
+    "olho_de_fenda"
+   ],
+   [
     19,
     "trovao_rachado"
    ],
@@ -26319,8 +28051,20 @@
     "chuva_perolas"
    ],
    [
+    25,
+    "descarga_total"
+   ],
+   [
+    26,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
     26,
     "martelo_onda"
+   ],
+   [
+    30,
+    "ultimo_rugido"
    ]
   ],
   "faisquim": [
@@ -26341,6 +28085,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "fio_desencapado"
+   ],
+   [
     9,
     "olhar_firme"
    ],
@@ -26351,6 +28099,10 @@
    [
     11,
     "arco_voltaico"
+   ],
+   [
+    14,
+    "rouba_carga"
    ],
    [
     15,
@@ -26370,6 +28122,10 @@
    ],
    [
     22,
+    "nuvem_carregada"
+   ],
+   [
+    22,
     "proteger"
    ],
    [
@@ -26379,6 +28135,10 @@
    [
     27,
     "trovao_rachado"
+   ],
+   [
+    33,
+    "descarga_total"
    ]
   ],
   "faiscao": [
@@ -26399,6 +28159,10 @@
     "troca_rapida"
    ],
    [
+    4,
+    "fio_desencapado"
+   ],
+   [
     5,
     "olhar_firme"
    ],
@@ -26409,6 +28173,10 @@
    [
     7,
     "arco_voltaico"
+   ],
+   [
+    10,
+    "rouba_carga"
    ],
    [
     11,
@@ -26428,6 +28196,10 @@
    ],
    [
     18,
+    "nuvem_carregada"
+   ],
+   [
+    18,
     "proteger"
    ],
    [
@@ -26437,6 +28209,10 @@
    [
     23,
     "trovao_rachado"
+   ],
+   [
+    29,
+    "descarga_total"
    ]
   ],
   "trovascao": [
@@ -26451,6 +28227,10 @@
    [
     1,
     "feixe_quartzo"
+   ],
+   [
+    1,
+    "fio_desencapado"
    ],
    [
     1,
@@ -26477,6 +28257,10 @@
     "arco_voltaico"
    ],
    [
+    6,
+    "rouba_carga"
+   ],
+   [
     7,
     "carregar_bateria"
    ],
@@ -26498,6 +28282,10 @@
    ],
    [
     14,
+    "nuvem_carregada"
+   ],
+   [
+    14,
     "proteger"
    ],
    [
@@ -26511,6 +28299,10 @@
    [
     22,
     "avalanche"
+   ],
+   [
+    25,
+    "descarga_total"
    ],
    [
     26,
@@ -26535,6 +28327,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "fio_desencapado"
+   ],
+   [
     9,
     "olhar_firme"
    ],
@@ -26545,6 +28341,10 @@
    [
     11,
     "arco_voltaico"
+   ],
+   [
+    14,
+    "rouba_carga"
    ],
    [
     15,
@@ -26564,6 +28364,10 @@
    ],
    [
     22,
+    "nuvem_carregada"
+   ],
+   [
+    22,
     "proteger"
    ],
    [
@@ -26573,6 +28377,10 @@
    [
     27,
     "trovao_rachado"
+   ],
+   [
+    33,
+    "descarga_total"
    ]
   ],
   "fulgurela": [
@@ -26597,6 +28405,10 @@
     "troca_rapida"
    ],
    [
+    4,
+    "fio_desencapado"
+   ],
+   [
     5,
     "corrente_ofuscante"
    ],
@@ -26613,6 +28425,10 @@
     "arco_voltaico"
    ],
    [
+    10,
+    "rouba_carga"
+   ],
+   [
     11,
     "carregar_bateria"
    ],
@@ -26627,6 +28443,10 @@
    [
     15,
     "grito_de_guerra"
+   ],
+   [
+    18,
+    "nuvem_carregada"
    ],
    [
     18,
@@ -26647,6 +28467,10 @@
    [
     26,
     "lamina_vento"
+   ],
+   [
+    29,
+    "descarga_total"
    ],
    [
     30,
@@ -26671,6 +28495,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "fio_desencapado"
+   ],
+   [
     9,
     "olhar_firme"
    ],
@@ -26681,6 +28509,10 @@
    [
     11,
     "arco_voltaico"
+   ],
+   [
+    14,
+    "rouba_carga"
    ],
    [
     15,
@@ -26700,6 +28532,10 @@
    ],
    [
     22,
+    "nuvem_carregada"
+   ],
+   [
+    22,
     "proteger"
    ],
    [
@@ -26709,6 +28545,10 @@
    [
     27,
     "trovao_rachado"
+   ],
+   [
+    33,
+    "descarga_total"
    ]
   ],
   "cuandoltar": [
@@ -26729,6 +28569,10 @@
     "troca_rapida"
    ],
    [
+    4,
+    "fio_desencapado"
+   ],
+   [
     5,
     "olhar_firme"
    ],
@@ -26739,6 +28583,10 @@
    [
     7,
     "arco_voltaico"
+   ],
+   [
+    10,
+    "rouba_carga"
    ],
    [
     11,
@@ -26758,6 +28606,10 @@
    ],
    [
     18,
+    "nuvem_carregada"
+   ],
+   [
+    18,
     "proteger"
    ],
    [
@@ -26767,6 +28619,10 @@
    [
     23,
     "trovao_rachado"
+   ],
+   [
+    29,
+    "descarga_total"
    ]
   ],
   "tevim": [
@@ -26791,6 +28647,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "fio_desencapado"
+   ],
+   [
     9,
     "corrente_ofuscante"
    ],
@@ -26807,6 +28667,10 @@
     "arco_voltaico"
    ],
    [
+    14,
+    "rouba_carga"
+   ],
+   [
     15,
     "carregar_bateria"
    ],
@@ -26821,6 +28685,10 @@
    [
     19,
     "grito_de_guerra"
+   ],
+   [
+    22,
+    "nuvem_carregada"
    ],
    [
     22,
@@ -26841,6 +28709,10 @@
    [
     30,
     "lamina_vento"
+   ],
+   [
+    33,
+    "descarga_total"
    ],
    [
     34,
@@ -26869,6 +28741,10 @@
     "troca_rapida"
    ],
    [
+    4,
+    "fio_desencapado"
+   ],
+   [
     5,
     "corrente_ofuscante"
    ],
@@ -26885,6 +28761,10 @@
     "arco_voltaico"
    ],
    [
+    10,
+    "rouba_carga"
+   ],
+   [
     11,
     "carregar_bateria"
    ],
@@ -26899,6 +28779,10 @@
    [
     15,
     "grito_de_guerra"
+   ],
+   [
+    18,
+    "nuvem_carregada"
    ],
    [
     18,
@@ -26919,6 +28803,10 @@
    [
     26,
     "lamina_vento"
+   ],
+   [
+    29,
+    "descarga_total"
    ],
    [
     30,
@@ -26943,6 +28831,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "fio_desencapado"
+   ],
+   [
     9,
     "olhar_firme"
    ],
@@ -26953,6 +28845,10 @@
    [
     11,
     "arco_voltaico"
+   ],
+   [
+    14,
+    "rouba_carga"
    ],
    [
     15,
@@ -26972,6 +28868,10 @@
    ],
    [
     22,
+    "nuvem_carregada"
+   ],
+   [
+    22,
     "proteger"
    ],
    [
@@ -26981,6 +28881,10 @@
    [
     27,
     "trovao_rachado"
+   ],
+   [
+    33,
+    "descarga_total"
    ]
   ],
   "saguitrao": [
@@ -27005,6 +28909,10 @@
     "troca_rapida"
    ],
    [
+    4,
+    "fio_desencapado"
+   ],
+   [
     5,
     "feixe_esporos"
    ],
@@ -27021,6 +28929,10 @@
     "arco_voltaico"
    ],
    [
+    10,
+    "rouba_carga"
+   ],
+   [
     11,
     "carregar_bateria"
    ],
@@ -27035,6 +28947,10 @@
    [
     15,
     "grito_de_guerra"
+   ],
+   [
+    18,
+    "nuvem_carregada"
    ],
    [
     18,
@@ -27055,6 +28971,10 @@
    [
     26,
     "chuva_petalas"
+   ],
+   [
+    29,
+    "descarga_total"
    ],
    [
     30,
@@ -27083,6 +29003,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "fio_desencapado"
+   ],
+   [
     9,
     "jato_marinho"
    ],
@@ -27097,6 +29021,10 @@
    [
     11,
     "arco_voltaico"
+   ],
+   [
+    14,
+    "rouba_carga"
    ],
    [
     15,
@@ -27120,6 +29048,10 @@
    ],
    [
     22,
+    "nuvem_carregada"
+   ],
+   [
+    22,
     "proteger"
    ],
    [
@@ -27133,6 +29065,10 @@
    [
     30,
     "chuva_perolas"
+   ],
+   [
+    33,
+    "descarga_total"
    ],
    [
     34,
@@ -27161,6 +29097,10 @@
     "troca_rapida"
    ],
    [
+    4,
+    "fio_desencapado"
+   ],
+   [
     5,
     "jato_marinho"
    ],
@@ -27175,6 +29115,10 @@
    [
     7,
     "arco_voltaico"
+   ],
+   [
+    10,
+    "rouba_carga"
    ],
    [
     11,
@@ -27198,6 +29142,10 @@
    ],
    [
     18,
+    "nuvem_carregada"
+   ],
+   [
+    18,
     "proteger"
    ],
    [
@@ -27211,6 +29159,10 @@
    [
     26,
     "chuva_perolas"
+   ],
+   [
+    29,
+    "descarga_total"
    ],
    [
     30,
@@ -27235,6 +29187,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "fio_desencapado"
+   ],
+   [
     9,
     "olhar_firme"
    ],
@@ -27245,6 +29201,10 @@
    [
     11,
     "arco_voltaico"
+   ],
+   [
+    14,
+    "rouba_carga"
    ],
    [
     15,
@@ -27264,6 +29224,10 @@
    ],
    [
     22,
+    "nuvem_carregada"
+   ],
+   [
+    22,
     "proteger"
    ],
    [
@@ -27273,6 +29237,10 @@
    [
     27,
     "trovao_rachado"
+   ],
+   [
+    33,
+    "descarga_total"
    ]
   ],
   "grilovolt": [
@@ -27297,6 +29265,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "fio_desencapado"
+   ],
+   [
     9,
     "olhar_firme"
    ],
@@ -27311,6 +29283,10 @@
    [
     12,
     "ferrao_paralisante"
+   ],
+   [
+    14,
+    "rouba_carga"
    ],
    [
     15,
@@ -27334,6 +29310,10 @@
    ],
    [
     22,
+    "nuvem_carregada"
+   ],
+   [
+    22,
     "proteger"
    ],
    [
@@ -27347,6 +29327,10 @@
    [
     27,
     "trovao_rachado"
+   ],
+   [
+    33,
+    "descarga_total"
    ]
   ],
   "tigrovolt": [
@@ -27367,6 +29351,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "fio_desencapado"
+   ],
+   [
     9,
     "olhar_firme"
    ],
@@ -27377,6 +29365,10 @@
    [
     11,
     "arco_voltaico"
+   ],
+   [
+    14,
+    "rouba_carga"
    ],
    [
     15,
@@ -27396,6 +29388,10 @@
    ],
    [
     22,
+    "nuvem_carregada"
+   ],
+   [
+    22,
     "proteger"
    ],
    [
@@ -27405,6 +29401,10 @@
    [
     27,
     "trovao_rachado"
+   ],
+   [
+    33,
+    "descarga_total"
    ]
   ],
   "solionte": [
@@ -28698,6 +30698,10 @@
   "rinotita": [
    [
     1,
+    "engrenagem_giratoria"
+   ],
+   [
+    1,
     "esmagar"
    ],
    [
@@ -28769,6 +30773,10 @@
     "grito_de_guerra"
    ],
    [
+    11,
+    "laser_runa"
+   ],
+   [
     13,
     "estilhaco_revidante"
    ],
@@ -28791,6 +30799,10 @@
    [
     20,
     "nucleo_montanha"
+   ],
+   [
+    22,
+    "solda_de_runa"
    ],
    [
     24,
@@ -32929,6 +34941,10 @@
     "proteger"
    ],
    [
+    23,
+    "rouba_carga"
+   ],
+   [
     24,
     "ariete_rocha"
    ],
@@ -33167,6 +35183,10 @@
    [
     22,
     "proteger"
+   ],
+   [
+    23,
+    "rouba_carga"
    ],
    [
     24,
@@ -33423,6 +35443,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "fio_desencapado"
+   ],
+   [
     9,
     "corrente_ofuscante"
    ],
@@ -33433,6 +35457,10 @@
    [
     10,
     "golpe_duplo"
+   ],
+   [
+    14,
+    "rouba_carga"
    ],
    [
     15,
@@ -33449,6 +35477,10 @@
    [
     19,
     "grito_de_guerra"
+   ],
+   [
+    22,
+    "nuvem_carregada"
    ],
    [
     22,
@@ -33469,6 +35501,10 @@
    [
     30,
     "lamina_vento"
+   ],
+   [
+    33,
+    "descarga_total"
    ],
    [
     34,
@@ -33565,6 +35601,10 @@
     "proteger"
    ],
    [
+    23,
+    "rouba_carga"
+   ],
+   [
     24,
     "cometa_rubro"
    ],
@@ -33616,6 +35656,10 @@
    ],
    [
     6,
+    "mordida_da_linhagem"
+   ],
+   [
+    6,
     "respingos_serie"
    ],
    [
@@ -33649,6 +35693,10 @@
    [
     12,
     "fonte_sedenta"
+   ],
+   [
+    12,
+    "vento_de_asa_velha"
    ],
    [
     14,
@@ -33688,6 +35736,10 @@
    ],
    [
     20,
+    "couraca_dos_avos"
+   ],
+   [
+    20,
     "gota_espelho"
    ],
    [
@@ -33703,12 +35755,20 @@
     "mergulho_do_ceu_velho"
    ],
    [
+    23,
+    "rouba_carga"
+   ],
+   [
     24,
     "martelo_onda"
    ],
    [
     26,
     "colisao_total"
+   ],
+   [
+    26,
+    "olho_de_fenda"
    ],
    [
     27,
@@ -33731,8 +35791,16 @@
     "chuva_de_mare"
    ],
    [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
     37,
     "trovao_rachado"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "lodestorm": [
@@ -33757,6 +35825,10 @@
     "troca_rapida"
    ],
    [
+    8,
+    "chuva_de_parafusos"
+   ],
+   [
     9,
     "choque_estatico"
    ],
@@ -33767,6 +35839,10 @@
    [
     10,
     "golpe_duplo"
+   ],
+   [
+    14,
+    "ima_vivo"
    ],
    [
     16,
@@ -33793,12 +35869,24 @@
     "proteger"
    ],
    [
+    22,
+    "solda_de_runa"
+   ],
+   [
+    23,
+    "rouba_carga"
+   ],
+   [
     26,
     "colisao_total"
    ],
    [
     27,
     "sobrecarga"
+   ],
+   [
+    33,
+    "prensa_runica"
    ],
    [
     37,
@@ -33829,6 +35917,10 @@
    [
     5,
     "cinza_cegante"
+   ],
+   [
+    6,
+    "mordida_da_linhagem"
    ],
    [
     6,
@@ -33877,6 +35969,10 @@
    [
     12,
     "rugido_ancestral"
+   ],
+   [
+    12,
+    "vento_de_asa_velha"
    ],
    [
     13,
@@ -33931,6 +36027,10 @@
     "sopro_rochoso"
    ],
    [
+    20,
+    "couraca_dos_avos"
+   ],
+   [
     21,
     "furia_fogueira"
    ],
@@ -33967,6 +36067,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "erupcao_tardia"
    ],
@@ -34000,7 +36104,15 @@
    ],
    [
     34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    34,
     "iceberg_desabado"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "quickmire": [
@@ -34035,6 +36147,10 @@
    [
     9,
     "atoleiro"
+   ],
+   [
+    9,
+    "engrenagem_giratoria"
    ],
    [
     9,
@@ -34073,6 +36189,10 @@
     "grito_de_guerra"
    ],
    [
+    19,
+    "laser_runa"
+   ],
+   [
     21,
     "raiva_charco"
    ],
@@ -34097,6 +36217,10 @@
     "miasma_concentrado"
    ],
    [
+    30,
+    "solda_de_runa"
+   ],
+   [
     32,
     "lanca_turfa"
    ],
@@ -34117,6 +36241,10 @@
    [
     4,
     "garra_ancestral"
+   ],
+   [
+    6,
+    "mordida_da_linhagem"
    ],
    [
     7,
@@ -34149,6 +36277,10 @@
    [
     12,
     "rugido_ancestral"
+   ],
+   [
+    12,
+    "vento_de_asa_velha"
    ],
    [
     13,
@@ -34195,6 +36327,10 @@
     "sopro_verdejante"
    ],
    [
+    20,
+    "couraca_dos_avos"
+   ],
+   [
     22,
     "geodo_faminto"
    ],
@@ -34223,6 +36359,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "lamento_final"
    ],
@@ -34249,6 +36389,14 @@
    [
     34,
     "ariete_rocha"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "marrowyrm": [
@@ -34271,6 +36419,10 @@
    [
     1,
     "toque_frio"
+   ],
+   [
+    2,
+    "mordida_da_linhagem"
    ],
    [
     3,
@@ -34299,6 +36451,10 @@
    [
     8,
     "rugido_ancestral"
+   ],
+   [
+    8,
+    "vento_de_asa_velha"
    ],
    [
     9,
@@ -34345,6 +36501,10 @@
     "sopro_verdejante"
    ],
    [
+    16,
+    "couraca_dos_avos"
+   ],
+   [
     18,
     "geodo_faminto"
    ],
@@ -34373,6 +36533,10 @@
     "colisao_total"
    ],
    [
+    22,
+    "olho_de_fenda"
+   ],
+   [
     23,
     "lamento_final"
    ],
@@ -34399,6 +36563,14 @@
    [
     30,
     "ariete_rocha"
+   ],
+   [
+    30,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    34,
+    "ultimo_rugido"
    ]
   ],
   "tarling": [
@@ -34649,6 +36821,10 @@
     "vigilia_das_velas"
    ],
    [
+    2,
+    "mordida_da_linhagem"
+   ],
+   [
     3,
     "brasa_arremessada"
    ],
@@ -34671,6 +36847,10 @@
    [
     6,
     "golpe_duplo"
+   ],
+   [
+    8,
+    "vento_de_asa_velha"
    ],
    [
     10,
@@ -34697,6 +36877,10 @@
     "sede_de_vida"
    ],
    [
+    16,
+    "couraca_dos_avos"
+   ],
+   [
     18,
     "fornalha_sedenta"
    ],
@@ -34713,6 +36897,10 @@
     "colisao_total"
    ],
    [
+    22,
+    "olho_de_fenda"
+   ],
+   [
     23,
     "lamento_final"
    ],
@@ -34726,7 +36914,15 @@
    ],
    [
     30,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    30,
     "cometa_rubro"
+   ],
+   [
+    34,
+    "ultimo_rugido"
    ]
   ],
   "slumbrax": [
@@ -34757,6 +36953,10 @@
    [
     6,
     "lufadas_gemeas"
+   ],
+   [
+    6,
+    "mordida_da_linhagem"
    ],
    [
     7,
@@ -34797,6 +36997,10 @@
    [
     12,
     "sopro_ladrao"
+   ],
+   [
+    12,
+    "vento_de_asa_velha"
    ],
    [
     13,
@@ -34851,6 +37055,10 @@
     "sopro_verdejante"
    ],
    [
+    20,
+    "couraca_dos_avos"
+   ],
+   [
     21,
     "rodamoinho_teimoso"
    ],
@@ -34883,6 +37091,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "raio_da_tempestade"
    ],
@@ -34901,6 +37113,14 @@
    [
     32,
     "corte_horizonte"
+   ],
+   [
+    34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "lanthrall": [
@@ -34923,6 +37143,10 @@
    [
     5,
     "fogo_fatuo"
+   ],
+   [
+    6,
+    "mordida_da_linhagem"
    ],
    [
     7,
@@ -34953,6 +37177,10 @@
     "rugido_ancestral"
    ],
    [
+    12,
+    "vento_de_asa_velha"
+   ],
+   [
     13,
     "sopro_igneo"
    ],
@@ -34995,6 +37223,10 @@
    [
     19,
     "sopro_verdejante"
+   ],
+   [
+    20,
+    "couraca_dos_avos"
    ],
    [
     22,
@@ -35025,6 +37257,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "lamento_final"
    ],
@@ -35050,7 +37286,15 @@
    ],
    [
     34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    34,
     "cometa_rubro"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ],
   "whisperveil": [
@@ -35073,6 +37317,10 @@
    [
     5,
     "fogo_fatuo"
+   ],
+   [
+    6,
+    "mordida_da_linhagem"
    ],
    [
     7,
@@ -35101,6 +37349,10 @@
    [
     12,
     "rugido_ancestral"
+   ],
+   [
+    12,
+    "vento_de_asa_velha"
    ],
    [
     13,
@@ -35147,6 +37399,10 @@
     "sopro_verdejante"
    ],
    [
+    20,
+    "couraca_dos_avos"
+   ],
+   [
     22,
     "proteger"
    ],
@@ -35175,6 +37431,10 @@
     "colisao_total"
    ],
    [
+    26,
+    "olho_de_fenda"
+   ],
+   [
     27,
     "lamento_final"
    ],
@@ -35196,7 +37456,15 @@
    ],
    [
     34,
+    "chuva_do_primeiro_ceu"
+   ],
+   [
+    34,
     "mergulho_celeste"
+   ],
+   [
+    38,
+    "ultimo_rugido"
    ]
   ]
  },

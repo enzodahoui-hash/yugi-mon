@@ -124,9 +124,16 @@ METAL = {
     "martelo_vapor": ("Martelo de Vapor", "medio", "corpo", 62, {"buff": {"alvo": "inimigo", "stat": "debuff_def", "valor": 0.2, "turnos": 2}}, 16),
     "blindagem": ("Blindagem", "medio", "buff", 0, {"buffs": [{"alvo": "si", "stat": "buff_def", "valor": 0.5, "turnos": 3}]}, 19),
     "sobrecarga": ("Sobrecarga", "forte", "corpo", 105, {"recuo": 0.3}, 27),
+    # F20 (26/12): mais 4, para autômato não repetir sempre os mesmos
+    "chuva_de_parafusos": ("Chuva de Parafusos", "basico", "sequencia", 17, {"acertos": [2, 3]}, 8),
+    "ima_vivo": ("Ímã Vivo", "medio", "chao", 55, {"estados": [{"id": "enraizado", "chance": 0.35, "turnos": 2, "valor": 0.0}]}, 14),
+    "solda_de_runa": ("Solda de Runa", "medio", "raio", 54, {"estados": [{"id": "queimadura", "chance": 0.3, "turnos": 3, "valor": 0.06}], "quebra_escudo": True}, 22),
+    "prensa_runica": ("Prensa Rúnica", "forte", "carga", 112, {"carga": True}, 33),
 }
 TEXTO_METAL = {"blindagem": "Placas de runa cobrem o corpo: DEF +50% por 3 turnos.",
-               "sobrecarga": "Solta toda a energia de uma vez; recuo: você perde 30% do dano."}
+               "sobrecarga": "Solta toda a energia de uma vez; recuo: você perde 30% do dano.",
+               "ima_vivo": "35% de chance de prender o alvo por 2 turnos: não troca nem esquiva.",
+               "solda_de_runa": "Quebra o escudo do alvo; 30% de chance de queimar."}
 
 # Lote 2 (dono, 15/12): tipo Elétrico. Forte contra Água, Pântano, Floresta e Metal; fraco contra Fogo, Neve e Pedra.
 # (id: nome, faixa, tipo de animação, poder, mecânica, nível em que aprende, texto)
@@ -149,6 +156,12 @@ ELETRICO = {
                        {"estados": [{"id": "paralisia", "chance": 0.2, "turnos": 2, "valor": 0.0}],
                         "bonus_se": {"encharcado": 1.5}, "precisao": 0.85, "choque": True}, 27,
                        "Dano +50% em alvo Encharcado; 20% de paralisia; precisão 85%."),
+    # F20 (26/12)
+    "fio_desencapado": ("Fio Desencapado", "basico", "sequencia", 17, {"acertos": [2, 3], "choque": True}, 8, "Acerta 2 a 3 vezes."),
+    "rouba_carga": ("Rouba-Carga", "medio", "raio", 53, {"dreno": 0.4, "choque": True}, 14, "Recupera 40% do dano causado."),
+    "nuvem_carregada": ("Nuvem Carregada", "medio", "area", 60,
+                        {"buff": {"alvo": "inimigo", "stat": "debuff_def", "valor": 0.2, "turnos": 2}, "choque": True}, 22, "−20% DEF do alvo por 2 turnos."),
+    "descarga_total": ("Descarga Total", "forte", "corpo", 103, {"recuo": 0.25, "choque": True}, 33, "Recuo: você perde 25% do dano."),
 }
 # golpes exclusivos do trio de felinos errantes (fichas em docs/arte/especies-lote2.json)
 FELINOS = {
@@ -200,6 +213,19 @@ DRAGAO = {
     "chama_primordial": ("Chama Primordial", "forte", "raio", 104,
                          {"estados": [{"id": "medo", "chance": 0.35, "turnos": 2, "valor": 0.25}], "ignora_escudo": True, "precisao": 0.9}, 30,
                          "Ignora escudo e DEF aumentada; 35% de medo; precisão 90%."),
+    # F20 (26/12)
+    "mordida_da_linhagem": ("Mordida da Linhagem", "basico", "corpo", 42,
+                            {"estados": [{"id": "sangramento", "chance": 0.25, "turnos": 3, "valor": 0.05}]}, 6, "25% de sangramento."),
+    "vento_de_asa_velha": ("Vento de Asa Velha", "medio", "area", 55,
+                           {"estados": [{"id": "lento", "chance": 0.5, "turnos": 2, "valor": 0.3}]}, 12, "50% de deixar o alvo lento."),
+    "couraca_dos_avos": ("Couraça dos Avós", "medio", "buff", 0,
+                         {"buffs": [{"alvo": "si", "stat": "buff_def", "valor": 0.3, "turnos": 3}],
+                          "efeito_proprio": [{"id": "reflexo", "turnos": 3, "valor": 0.3}]}, 20, "DEF +30% e devolve 30% do dano por 3 turnos."),
+    "olho_de_fenda": ("Olho de Fenda", "medio", "raio", 52,
+                      {"estados": [{"id": "marcado", "chance": 0.5, "turnos": 2, "valor": 0.0}]}, 26, "50% de marcar: o alvo recebe +25% de dano."),
+    "chuva_do_primeiro_ceu": ("Chuva do Primeiro Céu", "forte", "chuva", 95, {"critico": 0.25, "recarga": 2}, 34, "25% de crítico; descansa 2 turnos."),
+    "ultimo_rugido": ("Último Rugido", "forte", "carga", 110,
+                      {"carga": True, "estados": [{"id": "medo", "chance": 0.4, "turnos": 2, "valor": 0.25}]}, 38, "Concentra por 1 turno e solta; 40% de medo."),
 }
 # golpe próprio da forma final de cada família fantasma
 ASSOMBROS = {
@@ -319,10 +345,10 @@ def main():
         els = [x for x in e["elementos"] if x not in ("neutro", "dragao")] + ([e["raiz"]] if e.get("raiz") else [])
         adianta = 4 * estagio[k]
         lista = {g: 1 for g in e["golpes"]}
-        if els and els[0] == "metal":  # autômatos: os 6 golpes de Metal
+        if els and els[0] == "metal":  # autômatos: os golpes de Metal
             for gid, (*_r, nv) in METAL.items():
                 lista.setdefault(gid, max(1, nv - adianta))
-        elif els and els[0] == "eletrico":  # Elétrico: os 6 golpes do tipo
+        elif els and els[0] == "eletrico":  # Elétrico: os golpes do tipo
             for gid, (*_r, nv, _t) in ELETRICO.items():
                 lista.setdefault(gid, max(1, nv - adianta))
         elif els and els[0] == "fantasma":
@@ -342,8 +368,11 @@ def main():
                 gid = NOMES[els[1]][vaga][0]
                 lista.setdefault(gid, max(1, VAGAS[vaga][4] + extra - adianta))
         if len(els) > 1 and els[1] == "eletrico":  # Elétrico como 2º elemento
-            for gid, extra in (("choque_estatico", 4), ("arco_voltaico", 8), ("trovao_rachado", 10)):
+            for gid, extra in (("choque_estatico", 4), ("arco_voltaico", 8), ("trovao_rachado", 10), ("rouba_carga", 9)):
                 lista.setdefault(gid, max(1, ELETRICO[gid][5] + extra - adianta))
+        if len(els) > 1 and els[1] == "metal":
+            for gid, extra in (("engrenagem_giratoria", 4), ("laser_runa", 8), ("solda_de_runa", 8)):
+                lista.setdefault(gid, max(1, METAL[gid][5] + extra - adianta))
         if "dragao" in e["elementos"]:
             for gid, (*_r, nv, _t) in DRAGAO.items():
                 lista.setdefault(gid, max(1, nv - adianta))
