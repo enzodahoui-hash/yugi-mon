@@ -365,6 +365,10 @@ func lutar(id: String, uids: Array) -> void:
 	var alvo: Mistico = Ginasios.oferta(j, b.caidas, r.tomou, m.rng) if venceu else null
 	if alvo:
 		r.textos.push_front("%s quer vir com você!" % ("★ BRILHANTE! %s" % alvo.nome if alvo.cintilante else alvo.nome))
+	if venceu and gs.size() >= Recordes.TORRE_MIN and b.caidas.size() == gs.size():
+		var rec := Recordes.marcar(j, "torre", ceili(float(Ginasios.cfg().batalha.tempo_max) - b.restante))
+		if rec != "":
+			r.textos.push_front(rec)
 	cena.resultado(venceu, r.tomou, r.textos)
 	await cena.fechou
 	if alvo:

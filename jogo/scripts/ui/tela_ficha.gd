@@ -5,7 +5,7 @@ extends Control
 
 signal mudou
 
-const ABAS := [["atributos", "Atributos"], ["conquistas", "Conquistas"], ["numeros", "Números"]]
+const ABAS := [["atributos", "Atributos"], ["conquistas", "Conquistas"], ["numeros", "Números"], ["recordes", "Recordes"]]
 
 var jogador: Jogador
 var aba := "atributos"
@@ -70,6 +70,8 @@ func _montar() -> void:
 			_montar_conquistas()
 		"numeros":
 			_montar_numeros()
+		"recordes":
+			_montar_recordes()
 	if _escolhendo_titulo:
 		_montar_titulos()
 
@@ -501,6 +503,71 @@ func escolher_titulo(id: String) -> void:
 	Som.efeito("selo_gravar")
 	mudou.emit()
 	_montar()
+
+
+# ---------------------------------------------------------------- recordes
+
+func _painel_recordes(titulo: String, icone: String, nota: String, onde: Rect2) -> VBoxContainer:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 14, Tema.BORDA, 2, 14))
+	p.position = onde.position
+	p.custom_minimum_size = onde.size
+	add_child(p)
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", 3)
+	p.add_child(v)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 8)
+	v.add_child(h)
+	h.add_child(Tema.icone_item(icone, 30))
+	h.add_child(Tema.label(titulo, 20, Tema.OURO, true))
+	v.add_child(Tema.label(nota, 13, Tema.TEXTO_SUAVE))
+	return v
+
+
+func _linha_recorde(v: VBoxContainer, nome: String, valor: String, tem: bool) -> void:
+	var ln := HBoxContainer.new()
+	var a := Tema.label(nome, 15, Tema.TEXTO if tem else Tema.TEXTO_SUAVE)
+	a.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ln.add_child(a)
+	ln.add_child(Tema.label(valor, 16 if tem else 14, Color("#ffe27a") if tem else Tema.TEXTO_SUAVE, tem))
+	v.add_child(ln)
+
+
+func _montar_recordes() -> void:
+	var j := jogador
+	var v := _painel_recordes("Raids e Ozne", "pergaminho_fenda", "Vencer em menos rodadas", Rect2(372, 80, 438, 280))
+	for x in [["raid:1", "1 estrela"], ["raid:2", "2 estrelas"], ["raid:3", "3 estrelas"], ["raid:4", "4 estrelas"], ["raid:5", "5 estrelas"], ["raid:mitica", "Fenda Mítica"], ["ozne", "Ozne"]]:
+		var r := Recordes.valor(j, x[0])
+		_linha_recorde(v, x[1], Recordes.texto(x[0], r) if r > 0 else "sem recorde", r > 0)
+	v = _painel_recordes("Desafio do Mês", "circuito_estrela", "Vencer cada andar em menos rodadas. Recomeça todo mês.", Rect2(822, 80, 438, 400))
+	for k in 12:
+		var r := Recordes.do_desafio(j, k)
+		_linha_recorde(v, "Andar %d" % (k + 1), Recordes.texto("desafio", r) if r > 0 else "sem recorde", r > 0)
+	v = _painel_recordes("Torre mais rápida", "medalha_ouro", "Vencer todas de uma torre com %d guardiãs ou mais" % Recordes.TORRE_MIN, Rect2(372, 372, 438, 108))
+	var tr := Recordes.valor(j, "torre")
+	_linha_recorde(v, "Melhor tempo", Recordes.texto("torre", tr) if tr > 0 else "sem recorde", tr > 0)
+	v = _painel_recordes("Circuito dos Magos", "circuito_eclipse", "A divisão mais alta de cada temporada", Rect2(372, 492, 888, 150))
+	var ts := Recordes.temporadas(j).slice(0, 7)
+	if ts.is_empty():
+		_linha_recorde(v, "Jogue uma série do Circuito para começar.", "", false)
+		return
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 14)
+	v.add_child(h)
+	for t in ts:
+		var inf := Circuito.info(int(t.div))
+		var c := VBoxContainer.new()
+		c.custom_minimum_size.x = 108
+		c.add_theme_constant_override("separation", 0)
+		h.add_child(c)
+		var ic := Tema.icone_item("circuito_" + String(inf.id), 44)
+		ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		c.add_child(ic)
+		for par in [[String(inf.nome), 14, Color(String(inf.cor)).lightened(0.3)], ["agora" if t.get("agora", false) else "temporada %d" % int(t.temporada), 12, Tema.TEXTO_SUAVE]]:
+			var l := Tema.label(par[0], par[1], par[2])
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			c.add_child(l)
 
 
 # ---------------------------------------------------------------- números

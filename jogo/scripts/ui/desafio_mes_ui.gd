@@ -45,6 +45,8 @@ func lutar(a: Dictionary, time: Array) -> void:
 		return
 	var res := {"venceu": ok, "caidos": int(m._acoes.ultimo.caidos), "rodadas": int(m._acoes.ultimo.rodadas)}
 	res.merge(DesafioMes.registrar(m.jogador, a, time, res))
+	if ok and not res.facilitou:
+		res["recorde"] = Recordes.desafio(m.jogador, int(a.k), int(res.rodadas))
 	if res.melhorou:
 		Som.efeito("conquista")
 	m._atualizar_hud()

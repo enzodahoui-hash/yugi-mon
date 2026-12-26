@@ -282,7 +282,10 @@ func _detalhe(a: Dictionary) -> void:
 		_txt(linhas[i], 15, Tema.TEXTO, Vector2(46, 249 + i * 25), c, 340)
 	if resultado.is_empty() and n in [1, 2]:
 		_txt("melhor: %d de 3" % n, 14, Tema.OURO, Vector2(270, 222), c, 130, true, true)
-	_txt("Seu time", 16, Tema.TEXTO, Vector2(16, 330), c, 200, true)
+	var rec := Recordes.do_desafio(jogador, int(a.k))
+	if rec > 0:
+		_txt("Novo recorde!" if String(resultado.get("recorde", "")).begins_with("Novo") else "recorde: rodada %d" % rec, 13, Tema.OURO, Vector2(256, 301), c, 142)
+	_txt("Seu time", 16, Tema.TEXTO, Vector2(16, 330), c, 90, true)
 	var aj := DesafioMes.ajuda(jogador, int(a.k))
 	if aj > 0:
 		_txt("Rival 1 nível mais fraco: vale 1 estrela" if aj == 1 else "Rival %d níveis mais fraco: vale 1 estrela" % aj, 13, Tema.OURO, Vector2(110, 333), c, 288, true)

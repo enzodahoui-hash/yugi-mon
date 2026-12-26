@@ -3722,6 +3722,10 @@ func _raid(f: Dictionary, uids: Array, mapa_da_fenda := "") -> void:
 	var antes := PremioRaid.retrato(jogador)
 	var tudo: Array = textos + Raids.aplicar_resultado(jogador, f, b, aprendizes, rng)
 	if b.estado == Batalha.Estado.VITORIA:
+		if not treino:
+			var rec := Recordes.marcar(jogador, Recordes.id_raid(f), b.rodada)
+			if rec != "":
+				tudo.push_front(rec)
 		var pr := PremioRaid.new()
 		pr.montar(PremioRaid.ganhos(antes, PremioRaid.retrato(jogador)), tudo, int(f.estrelas))
 		camada_modal.add_child(pr)
@@ -5930,6 +5934,10 @@ func abrir_final(time_vivo: Array[Mistico]) -> void:
 	cena.queue_free()
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var res := Final.aplicar_resultado(jogador, b, time_vivo, rng)
+	if b.estado == Batalha.Estado.VITORIA:
+		var rec := Recordes.marcar(jogador, "ozne", b.rodada)
+		if rec != "":
+			res.texto.append(rec)
 	_curar_quem_lutou(time_vivo, true)
 	if b.estado == Batalha.Estado.VITORIA and res.primeira:
 		await _dialogo([
