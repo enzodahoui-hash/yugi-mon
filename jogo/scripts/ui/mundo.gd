@@ -5723,8 +5723,8 @@ const AR_LIVRE := {"": "folha", "floresta": "folha", "vento": "pena", "neve": "f
 func _desenhar_ar_da_sala(c: Control) -> void:
 	var tipo := mapa.particulas
 	var fora := mapa.exterior
-	if fora and festa_ui.nevando:
-		tipo = ""  # a neve da festa cai no lugar das folhas (festa_ui.efeitos)
+	if fora and festa_ui.enfeitado:
+		tipo = ""  # a neve ou as pétalas da festa caem no lugar das folhas (festa_ui.efeitos)
 	elif fora and tipo == "":
 		tipo = String(AR_LIVRE.get(mapa.tema, ""))
 	if tipo != "" and COR_PARTICULA.has(tipo):

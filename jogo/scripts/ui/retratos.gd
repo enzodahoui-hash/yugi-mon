@@ -65,7 +65,7 @@ static func boneco(mapa: Mapa, nome: String) -> String:
 	for ps in mapa.passeios:
 		if String((ps as Dictionary).get("nome", "")) == nome:
 			return String((ps as Dictionary).get("sprite", ""))
-	return ""
+	return Festas.boneco(nome)
 
 
 ## Quadro de frente da folha do mapa. `so_rosto`: só cabeça e ombros (quadrado).

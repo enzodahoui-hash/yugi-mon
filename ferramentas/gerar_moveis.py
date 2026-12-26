@@ -202,6 +202,13 @@ M = {
     "inverno_boneco": ("inverno_boneco", "Boneco de neve que não derrete", "decoracao", 900, {"conjunto": "inverno", "festa": "inverno", "elemento": "neve"}),
     "inverno_lanterna": ("inverno_lanterna", "Lanterna de gelo", "luzes", 700, {"conjunto": "inverno", "festa": "inverno", "luz": "#ffe6a0", "elemento": "neve"}),
     "inverno_guirlanda": ("inverno_guirlanda", "Guirlanda de pinho", "decoracao", 800, {"conjunto": "inverno", "festa": "inverno", "parede": True}),
+    # Festa das Pipas (março): só se troca por Fichas da Festa
+    "pipas_quadro": ("pipas_quadro", "Pipa na parede", "decoracao", 900, {"conjunto": "pipas", "festa": "pipas", "parede": True}),
+    "pipas_varal": ("pipas_varal", "Varal de bandeirinhas", "decoracao", 700, {"conjunto": "pipas", "festa": "pipas", "parede": True}),
+    "pipas_catavento": ("pipas_catavento", "Cata-vento de Aerília", "decoracao", 1200, {"conjunto": "pipas", "festa": "pipas", "elemento": "vento"}),
+    "pipas_vaso": ("pipas_vaso", "Ipê de vaso", "decoracao", 800, {"conjunto": "pipas", "festa": "pipas", "elemento": "floresta"}),
+    "pipas_tapete": ("pipas_tapete", "Tapete do Céu Aberto", "decoracao", 1100, {"conjunto": "pipas", "festa": "pipas", "chao": True}),
+    "pipas_rede": ("pipas_rede", "Rede de descanso", "mesas", 1400, {"conjunto": "pipas", "festa": "pipas", "elemento": "vento"}),
     # Torneio da Escola: só se troca por Medalhas do Torneio (data/semana.json); o preço é o da venda (metade)
     "torneio_taca": ("torneio_taca", "Taça do Torneio", "decoracao", 1500, {"festa": "torneio"}),
     "torneio_vitrine": ("torneio_vitrine", "Vitrine de Medalhas", "decoracao", 1900, {"festa": "torneio"}),
@@ -224,7 +231,7 @@ M = {
 
 CONJUNTOS = {"cabana": "Aconchego da Cabana", "arcano": "Arcano Clássico", "biblioteca": "Biblioteca Arcana",
              "estelar": "Gabinete Estelar", "fornalha": "Fornalha", "gelo": "Gelo Eterno", "mares": "Sete Mares",
-             "inverno": "Inverno Estrelado", "rustico": "Rústico", "real": "Real", "bosque": "Bosque Vivo", "brejo": "Brejo Encantado", "rocha": "Coração da Rocha"}
+             "inverno": "Inverno Estrelado", "pipas": "Céu de Pipas", "rustico": "Rústico", "real": "Real", "bosque": "Bosque Vivo", "brejo": "Brejo Encantado", "rocha": "Coração da Rocha"}
 
 
 def largura(sprite):

@@ -408,7 +408,7 @@ static func origem_festa(d: Dictionary) -> Array:
 			return ["Do nível 45", "Vem ao chegar ao nível 45 de mago."]
 		"guilda":
 			return ["Da Guilda", "Só se troca por Brasões, no Balcão do Salão da Guilda."]
-	return ["Da festa", "Só se troca por Fichas, na Festa do Inverno Estrelado."]
+	return ["Da festa", "Só se troca por Fichas, na %s." % Festas.quando(String(d.festa))]
 
 
 static func comprar(j: Jogador, id: String) -> String:

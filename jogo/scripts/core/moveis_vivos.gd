@@ -164,7 +164,7 @@ static func agenda(j: Jogador, t := -1) -> Array:
 	r.append({"icone": "chama_sequencia", "titulo": "Primeira vitória do dia", "texto": "A próxima vitória dá prêmio" if vd else "Prêmio de hoje já ganho", "pronto": vd})
 	if Festas.ativa() != "":
 		var pf := Festas.presente_disponivel(j)
-		r.append({"icone": "floco_estrela", "titulo": String(Festas.info().nome), "texto": "Presente do dia com a Nívea, na praça" if pf else "Presente de hoje já aberto", "pronto": pf})
+		r.append({"icone": String(Festas.tema().icone), "titulo": String(Festas.info().nome), "texto": Festas.texto("rotina") if pf else "Presente de hoje já aberto", "pronto": pf})
 	if Eventos.carta_disponivel(j):
 		r.append({"icone": "carta_semana", "titulo": "Carta da semana", "texto": "O Pregoeiro está com ela, na praça", "pronto": true})
 	if j.nivel >= int(Raids.dados().nivel_min):

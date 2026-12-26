@@ -24,4 +24,4 @@ Marque [x] só com teste passando e em `main`. A ordem abaixo é a de construç�
 | [x] | F19 | Um destino para o Pó | Gastar Pó (50 mil, uma vez por dia) para chamar um Alfa da espécie que ele escolher, entre as que já viu, sem lendárias. Não mexe em IV. |
 | [x] | F20 | Golpes para Dragão, Elétrico e Metal | 6 golpes de Dragão, 4 de Elétrico e 4 de Metal. Famílias novas de Fantasma e Elétrico só com arte aprovada. |
 | [x] | F21 | Começo com menos avisos | Sistema novo só aparece com o anterior feito e pelo menos 3 lutas depois. No ginásio: "Você tem 3 de 6 criaturas". |
-| [ ] | F10 | Segunda festa, em março | Festa de 2 semanas em março, com o mesmo motor, cenário e música novos e uma brincadeira própria. Depois junho e setembro. Criatura só com arte aprovada. |
+| [x] | F10 | Segunda festa, em março | Festa de 2 semanas em março, com o mesmo motor, cenário e música novos e uma brincadeira própria. Depois junho e setembro. Criatura só com arte aprovada. |

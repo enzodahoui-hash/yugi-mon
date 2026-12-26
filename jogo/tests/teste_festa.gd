@@ -28,6 +28,7 @@ func _initialize() -> void:
 	_especies()
 	_mapas()
 	await _telas()
+	await _pipas()
 	Festas.t_teste = -1
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Jogador.caminho_save))
 	print("teste_festa: ", "FALHOU (%d)" % falhas if falhas else "tudo certo, OK")
@@ -319,3 +320,162 @@ func _telas() -> void:
 	_ok(not w.festa_ui.nevando and not w.festa_ui.botao.visible and not w.mapa.extras.values().any(func(e): return String(e) in ["arvore", "guardia", "teo", "monte"]) and w.festa_ui.textura("casa_vermelha") == null, "depois do dia 6 o mundo volta ao normal")
 	w.queue_free()
 	await process_frame
+
+
+# ================================================================ Festa das Pipas (março): mesmo motor, outra cara
+
+func _pipas() -> void:
+	for caso in [[3, 7, ""], [3, 8, "pipas"], [3, 21, "pipas"], [3, 22, ""]]:
+		_ok(Festas.ativa(_t(2027, caso[0], caso[1])) == caso[2], "data das pipas %s" % [caso])
+	_ok(Festas.dias_restantes(_t(2027, 3, 8)) == 14, "14 dias")
+	# as duas festas têm os mesmos textos, e cada arquivo citado existe
+	var a: Dictionary = Festas.cfg().inverno.tema
+	var b: Dictionary = Festas.cfg().pipas.tema
+	for parte in ["textos", "cores", "falas"]:
+		_ok(a[parte].keys() == b[parte].keys(), "as festas têm os mesmos campos em " + parte)
+	for f in ["inverno", "pipas"]:
+		var t: Dictionary = Festas.cfg()[f].tema
+		_ok(ResourceLoader.exists("res://arte/mapa/%s/%s.png" % [t.pasta, t.centro]) and ResourceLoader.exists("res://arte/mapa/%s.png" % t.monte) and Som.existente(t.musica) == t.musica
+			and ResourceLoader.exists("res://arte/itens/%s.png" % t.icone), f + ": arte, ícone e música existem")
+		var pts: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/%s.json" % t.pontos)).pontos
+		_ok(pts.size() == int(Festas.cfg()[f].marcos[-1].estrelas), "%s: um ponto por estrela (%d)" % [f, pts.size()])
+		for quem in ["guardia", "ajudante"]:
+			_ok(ResourceLoader.exists("res://arte/mapa/%s.png" % Festas.cfg()[f][quem].sprite), "%s: %s tem boneco" % [f, quem])
+		for m in Festas.cfg()[f].missoes.lista:
+			_ok(ResourceLoader.exists("res://arte/itens/%s.png" % m.icone), "%s: ícone de %s" % [f, m.id])
+	Festas.t_teste = _t(2027, 3, 14, 10)
+	var j := _novo(20)
+	for k in ["tutorial_visto", "batalha_guiada_feita", "rastreio_entregue"]:
+		j.mundo[k] = true
+	j.diario["batalhas"] = 5
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 8
+	for p in Festas.info().criaturas.especies:
+		var e: Dictionary = Dados.especies[String(p[0])]
+		_ok(ResourceLoader.exists("res://arte/criaturas/%s.png" % p[0]) and not e.has("arte_pendente") and not e.get("so_saga", false), "%s é criatura que já está no jogo" % p[0])
+	for o in Festas.info().loja:
+		var id := Festas.id_oferta(o)
+		_ok(not Casa.movel(id).is_empty() if o.has("movel") else (Tesouros.eh(id) or id.begins_with("ovo_") or Dados.itens.has(id)), "oferta existe: " + id)
+	for pr in Festas.info().presentes:
+		for it in pr:
+			_ok(String(it[0]) == Festas.FICHA or Tesouros.eh(String(it[0])) or String(it[0]).begins_with("ovo_") or Dados.itens.has(String(it[0])), "presente existe: %s" % it[0])
+	_ok("Pipas" in Casa.comprar(j, "pipas_vaso"), "o móvel explica que vem da Festa das Pipas")
+	_ok("Inverno" in Casa.comprar(j, "inverno_globo"), "e o do inverno, da festa dele")
+	_ok(Festas.boneco("Ana Brisa") == "morador_vento_2" and Festas.boneco("Nívea") == "", "o rosto na conversa é o de quem recebe esta festa")
+	var baloes := {}
+	var mz := Mapa.carregar("reino_inicial")
+	for i in 300:
+		baloes[Falas.balao(j, mz, "morador", rng)] = true
+	_ok(not baloes.has("Neve! Neve!") and baloes.has("Que vento bom!"), "ninguém fala de neve em março")
+	Festas.acender(j, 8)
+	_ok(String(Festas.pegar_marco(j, 1).traje) == "ventania" and j.vestir_traje("ventania") == "" and ResourceLoader.exists("res://arte/mapa/%s.png" % j.sprite_mapa()), "8 pipas dão o traje Ventania")
+	for id in Festas.info().praca:
+		var m := Mapa.carregar(id)
+		var ini := m.chegada if m.chegada != Vector2i(-1, -1) else m.encontrar("S")[0]
+		var antes := Festas._alcance(m, ini)
+		Festas.aplicar(j, m)
+		_ok(antes.size() - Festas._alcance(m, ini).size() == m.extras.size(), id + ": o mastro e os canteiros não fecham caminho")
+		_ok(ResourceLoader.exists("res://arte/mapa/florada/chao_%s.png" % id), id + ": tem chão florido")
+	j.salvar()
+	var w = load("res://scenes/mundo.tscn").instantiate()
+	w.jogador = j
+	w.entrada_real = false
+	w._vaga_apresentada = true
+	root.add_child(w)
+	w._ate_conquistas = 99999
+	await process_frame
+	await process_frame
+	_ok(w.festa_ui.enfeitado and not w.festa_ui.nevando and w.festa_ui.botao.visible, "flores, sem neve")
+	for id in ["reino_inicial", "reino_vento", "reino_neve", "reino_fogo"]:
+		Festas.estado(j).estrelas = {"reino_inicial": 14, "reino_vento": 25, "reino_neve": 6, "reino_fogo": 20}[id]
+		var m := Mapa.carregar(id)
+		Festas.aplicar(j, m)
+		var onde := Vector2i(m.festa_area.position.x + m.festa_area.size.x / 2, m.festa_area.end.y + 1)
+		while not m.passavel(onde):
+			onde.y += 1
+		w._entrar_mapa(id, onde)
+		w.direcao = Vector2i.UP
+		w.veu.color.a = 0.0
+		var com := 0
+		for o in w._objetos:
+			if o.tex is ImageTexture:
+				com += 1
+		_ok(com > 12, "%s: flores e bandeirinhas em %d objetos" % [id, com])
+		w.festa_ui._t_confere = 0.0
+		w.festa_ui.processar(0.1)
+		_ok(Som.tocando == "festa_pipas", id + ": a música das pipas toca perto do mastro")
+		w._fila_recompensa = 0.0
+		for i in 120 if com_janela else 3:
+			await process_frame
+		await _foto("pipas_" + id)
+	var cant: Vector2i = w.mapa.extras.keys().filter(func(c): return w.mapa.extras[c] == "monte")[0]
+	_ok(w._texto_dica(cant).contains("Colher"), "dica do canteiro")
+	Festas.estado(j).estrelas = 14
+	Festas.estado(j).fichas = 420
+	w.festa_ui.abrir()
+	await process_frame
+	var tela: TelaFesta = w.camada_modal.get_children().filter(func(c): return c is TelaFesta)[0]
+	for i in 20:
+		await process_frame
+	await _foto("pipas_tela")
+	tela.aba = "loja"
+	tela._montar()
+	await _foto("pipas_loja")
+	w._fechar_modal(tela)
+	await process_frame
+	w.festa_ui.abrir_guerra()
+	await process_frame
+	var g: TelaPipas = w.camada_modal.get_children().filter(func(c): return c is TelaPipas)[0]
+	g.set_process(false)
+	g.rng.seed = 21
+	await _foto("pipas_voo_inicio")
+	# três jogadores: quem lê o céu inteiro, quem só vai atrás da argola da vez (com atraso de mão) e quem larga a pipa
+	var medias := {}
+	for quem in ["bom", "comum", "parado"]:
+		var soma := 0
+		for vez in 12:
+			Festas.estado(j).guerra.vezes = 0
+			g.rng.seed = 100 + vez
+			g.comecar()
+			var mao := Vector2(320, 360)
+			var passo := 0
+			while g.fase == "jogando":
+				passo += 1
+				if quem != "parado" and passo % (4 if quem == "bom" else 11) == 0:
+					mao = _mirar(g, quem == "bom", rng)
+				g.alvo_p = mao
+				g.avancar(1.0 / 30.0)
+				if vez == 0 and quem == "bom" and com_janela and passo == 390:
+					g._palco.queue_redraw()
+					await _foto("pipas_voo")
+			soma += g.pontos
+		medias[quem] = soma / 12
+	print("  Voo da Pipa, média de pontos: ", medias)
+	_ok(medias.bom >= 420 and medias.bom <= 900 and medias.comum >= 180 and medias.comum < medias.bom and medias.parado < 90, "a brincadeira paga quem joga bem: %s" % medias)
+	g._palco.queue_redraw()
+	await _foto("pipas_voo_fim")
+	w._fechar_modal(g)
+	await process_frame
+	Festas.t_teste = _t(2027, 3, 22)
+	w._entrar_mapa("reino_fogo", w.pos)
+	_ok(not w.festa_ui.enfeitado and w.festa_ui.textura("casa_vermelha") == null, "no dia 22 o mundo volta ao normal")
+	# o jogo ficou aberto até dezembro: o botão e a arte passam a ser os do inverno
+	Festas.t_teste = _t(2027, 12, 20)
+	w._entrar_mapa("reino_fogo", w.pos)
+	_ok(w.festa_ui.nevando and w.festa_ui._da_cara == "inverno", "troca de festa com o jogo aberto")
+	w.queue_free()
+	await process_frame
+
+
+func _mirar(g: TelaPipas, bom: bool, rng: RandomNumberGenerator) -> Vector2:
+	var prox := {}
+	for o in g.coisas:
+		if o.tipo != "nuvem" and not o.pega and o.p.x > g.pipa_p.x - 10.0 and (prox.is_empty() or o.p.x < prox.p.x):
+			prox = o
+	var y: float = prox.p.y if not prox.is_empty() else 360.0
+	if not bom:
+		y += rng.randf_range(-46.0, 46.0)
+	for o in g.coisas:
+		if o.tipo == "nuvem" and not o.pega and absf(o.p.x - g.pipa_p.x) < (170.0 if bom else 90.0) and absf(o.p.y - y) < 90.0:
+			y = o.p.y + (100.0 if y > o.p.y else -100.0)
+	return Vector2(320, y)

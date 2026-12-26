@@ -86,6 +86,7 @@ TRAJES = {
     "festa": ("Trajes de festa (prêmios)", "#8FD8FF", [
         ("inverno_estrelado", "Inverno Estrelado", -1, "casaco azul-noite com barra de pele branca, gorro de lã azul com "
          "uma estrela dourada no lugar do pompom, cachecol vermelho", "azul #324CAB, branco #FBFEFF, dourado #FFD24A"),
+        ("ventania", "Ventania", -1, "capa curta com capuz amarelo de ipê, camisa clara e calça azul de céu", "amarelo #F2B632, azul #3577B5, creme #F4F1E8"),
         ("campeao_torneio", "Campeão do Torneio", -1, "armadura dourada polida com saiote e pano cor de vinho, elmo dourado aberto "
          "no rosto, cinto de couro", "dourado #DC9F34, dourado claro #FFD35C, vinho #A42C4A"),
     ]),
@@ -93,6 +94,7 @@ TRAJES = {
 
 # trajes que não se compram: de onde vêm (sem isto, preço -1 = recompensa de raid)
 ORIGEM = {"inverno_estrelado": "Prêmio da Festa do Inverno Estrelado: 10 estrelas acesas na árvore.",
+          "ventania": "Prêmio da Festa das Pipas: 8 pipas no mastro.",
           "campeao_torneio": "Troca-se por 60 Medalhas do Torneio da Escola, na Semana dos Reinos [Q]."}
 
 COMO_USAR = [

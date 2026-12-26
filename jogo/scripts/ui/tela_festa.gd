@@ -8,7 +8,7 @@ signal mudou
 signal ir_ate_arvore
 signal ir_missao(id: String)
 
-const AZUL := Color("#8fd8ff")
+var AZUL := Festas.cor("destaque")  # a cor da festa
 
 var jogador: Jogador
 var aba := "festa"  # "festa" ou "loja"
@@ -30,7 +30,7 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	size = Vector2(1280, 720)
 	_rng.randomize()
-	Som.entrar(self, Som.existente("festa_inverno"))
+	Som.entrar(self, Som.existente(String(Festas.tema().get("musica", "festa_inverno"))))
 	_montar()
 
 
@@ -47,7 +47,7 @@ func _montar() -> void:
 	btn_presente = null
 	btn_marcos = []
 	var fundo := ColorRect.new()
-	fundo.color = Color("#0d1836")
+	fundo.color = Festas.cor("ceu1")
 	fundo.size = Vector2(1280, 720)
 	add_child(fundo)
 	_palco = Control.new()
@@ -75,12 +75,13 @@ func _fechar_na_frente() -> void:
 
 
 func _desenhar_fundo() -> void:
-	# noite de inverno: céu em faixas, morros de neve e flocos
+	# céu em faixas, morros e o que cai do céu, conforme a festa
+	var dia: bool = Festas.tema().is_empty() or String(Festas.tema().ar) != "neve"
 	for i in 9:
-		_palco.draw_rect(Rect2(0, i * 80, 1280, 80), Color("#0d1836").lerp(Color("#2c4a8f"), i / 8.0))
+		_palco.draw_rect(Rect2(0, i * 80, 1280, 80), Festas.cor("ceu1").lerp(Festas.cor("ceu2"), i / 8.0))
 	var r := RandomNumberGenerator.new()
 	r.seed = 12
-	for i in 60:
+	for i in 0 if dia else 60:
 		var p := Vector2(r.randf() * 1280, r.randf() * 420)
 		_palco.draw_circle(p, 0.8 + r.randf() * 1.3, Color(1, 1, 1, 0.3 + 0.4 * absf(sin(_tempo * (0.5 + r.randf()) + i))))
 	for camada in 2:
@@ -88,9 +89,19 @@ func _desenhar_fundo() -> void:
 		for x in range(0, 1301, 20):
 			pts.append(Vector2(x, 600 + camada * 42 + sin(x * 0.006 + camada * 2.2) * 26))
 		pts.append(Vector2(1300, 720))
-		_palco.draw_colored_polygon(pts, Color("#8fb3e6") if camada == 0 else Color("#dcecff"))
+		_palco.draw_colored_polygon(pts, (Color("#4f9e57") if camada == 0 else Color("#6fbf62")) if dia else (Color("#8fb3e6") if camada == 0 else Color("#dcecff")))
+	if dia:
+		for i in 5:  # nuvens devagar
+			var x := fposmod(i * 290.0 + _tempo * (6 + i), 1500.0) - 110.0
+			for k in 4:
+				_palco.draw_circle(Vector2(x + k * 34, 120 + (i * 83) % 260 - (k % 2) * 12), 30.0 - absf(k - 1.5) * 6, Color(1, 1, 1, 0.16))
+		for i in 70:  # flores nos morros
+			_palco.draw_circle(Vector2(r.randf() * 1280, 660 + r.randf() * 60), 3.0, [Color("#ffc62e"), Color("#f58cb8"), Color("#cdb0f6")][i % 3])
 	if aba == "festa":
 		_ui.desenhar_arvore(_palco, Vector2(224, 640), 1.32, Festas.estrelas(jogador), _tempo)
+	if dia:
+		FestaUI.petalas(_palco, Vector2(1280, 720), _tempo)
+		return
 	for i in 46:
 		var h := absi(hash(Vector2i(i, 3)))
 		var y := fposmod(float(h % 760) + _tempo * (24 + h % 30), 760.0) - 20.0
@@ -119,7 +130,7 @@ func _montar_topo() -> void:
 	hb.position = Vector2(640, 20)
 	hb.add_theme_constant_override("separation", 8)
 	add_child(hb)
-	for par in [["festa", "Árvore e missões"], ["loja", "Loja da festa"]]:
+	for par in [["festa", Festas.texto("aba")], ["loja", "Loja da festa"]]:
 		var chave := String(par[0])
 		var b := Tema.botao(String(par[1]), func():
 			aba = chave
@@ -131,7 +142,7 @@ func _montar_topo() -> void:
 	var p := PanelContainer.new()
 	p.position = Vector2(1046, 16)
 	p.custom_minimum_size = Vector2(206, 52)
-	p.add_theme_stylebox_override("panel", Tema.caixa(Color("#1d2f66", 0.95), 26, Color("#ffd24a"), 2, 6))
+	p.add_theme_stylebox_override("panel", Tema.caixa(Color(Festas.cor("botao"), 0.95), 26, Color("#ffd24a"), 2, 6))
 	add_child(p)
 	var hf := HBoxContainer.new()
 	hf.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -141,12 +152,12 @@ func _montar_topo() -> void:
 	hf.add_child(Tema.label("%s Fichas" % Rotina.milhar(Festas.fichas(jogador)), 19, Color("#ffe08a"), true))
 
 
-func _painel(r: Rect2, borda := Color("#4a6bb8")) -> Panel:
+func _painel(r: Rect2, borda := Festas.cor("borda")) -> Panel:
 	var p := Panel.new()
 	p.position = r.position
 	p.size = r.size
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	p.add_theme_stylebox_override("panel", Tema.caixa(Color("#101d42", 0.92), 16, borda, 2, 0))
+	p.add_theme_stylebox_override("panel", Tema.caixa(Color(Festas.cor("painel"), 0.92), 16, borda, 2, 0))
 	add_child(p)
 	return p
 
@@ -169,12 +180,12 @@ func _montar_arvore() -> void:
 	var n := Festas.estrelas(jogador)
 	var tot := Festas.total_estrelas()
 	var p := _painel(Rect2(66, 650, 316, 50), Color("#ffd24a"))
-	_rotulo(p, "%d de %d estrelas acesas" % [mini(n, tot), tot] if n < tot else "Árvore toda acesa!", 20, Color("#ffe08a"), Rect2(0, 10, 316, 30), true, true)
+	_rotulo(p, Festas.texto("acesas") % [mini(n, tot), tot] if n < tot else Festas.texto("todas"), 20, Color("#ffe08a"), Rect2(0, 10, 316, 30), true, true)
 
 
 func _montar_presente() -> void:
 	var disp := Festas.presente_disponivel(jogador)
-	var p := _painel(Rect2(436, 88, 400, 250), Color("#ffd24a") if disp else Color("#4a6bb8"))
+	var p := _painel(Rect2(436, 88, 400, 250), Color("#ffd24a") if disp else Festas.cor("borda"))
 	_rotulo(p, "Presente do dia", 21, Color.WHITE, Rect2(16, 10, 368, 28), true, true)
 	if not disp:
 		_rotulo(p, "O de hoje já foi aberto.", 17, Tema.TEXTO, Rect2(16, 92, 368, 26), true)
@@ -194,8 +205,8 @@ func _montar_presente() -> void:
 		ic.tooltip_text = Festas.nome_item(String(itens[i][0]))
 		p.add_child(ic)
 		_rotulo(p, "×%d" % int(itens[i][1]), 16, Color.WHITE, Rect2(x0 + i * passo, 108, passo, 22), true, true)
-	_rotulo(p, Festas.texto_itens(itens) + " e 1 estrela na árvore", 14, AZUL, Rect2(20, 134, 360, 44), true)
-	btn_presente = Tema.botao("Abrir presente" if perto else ("Ir até a árvore" if tem_arvore else "Saia para a rua: a árvore fica na praça"), _abrir_presente, true)
+	_rotulo(p, Festas.texto_itens(itens) + " e " + Festas.texto("mais_um"), 14, AZUL, Rect2(20, 134, 360, 44), true)
+	btn_presente = Tema.botao("Abrir presente" if perto else (Festas.texto("ir") if tem_arvore else Festas.texto("longe")), _abrir_presente, true)
 	btn_presente.position = Vector2(436 + 60, 88 + 188)
 	btn_presente.custom_minimum_size = Vector2(280, 48)
 	btn_presente.disabled = not perto and not tem_arvore
@@ -248,7 +259,7 @@ func _montar_missoes() -> void:
 		c.position = Vector2(12, y)
 		c.size = Vector2(372, 88)
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		c.add_theme_stylebox_override("panel", Tema.caixa(Color("#1b3a35") if feito else Color("#1a2a59"), 12, Tema.BOM if feito else Color("#38549a"), 2, 0))
+		c.add_theme_stylebox_override("panel", Tema.caixa(Color("#1b3a35") if feito else Festas.cor("cartao"), 12, Tema.BOM if feito else Festas.cor("cartao_borda"), 2, 0))
 		p.add_child(c)
 		var ic := Tema.icone_item(String(inf.icone), 52)
 		ic.position = Vector2(10, 16)
@@ -275,7 +286,7 @@ func _montar_missoes() -> void:
 			add_child(bi)
 		y += 94
 	var completo := bool((Festas.estado(jogador).missoes as Dictionary).get("completo", false))
-	_rotulo(p, "As 3 de hoje: +%s e mais 1 estrela%s" % [Festas.texto_itens(Festas.info().missoes.completo), "  ✓" if completo else ""], 14, Tema.BOM if completo else Color("#ffe08a"), Rect2(16, y + 6, 364, 44), true)
+	_rotulo(p, "As 3 de hoje: +%s e %s%s" % [Festas.texto_itens(Festas.info().missoes.completo), Festas.texto("as_tres"), "  ✓" if completo else ""], 14, Tema.BOM if completo else Color("#ffe08a"), Rect2(16, y + 6, 364, 44), true)
 
 
 func _montar_marcos() -> void:
@@ -304,7 +315,7 @@ func _montar_marcos() -> void:
 		if pego:
 			ic.modulate = Color(0.5, 0.55, 0.7, 0.7)
 		p.add_child(ic)
-		_rotulo(p, "%d estrelas" % int(mc.estrelas), 15, Color("#ffe08a") if n >= int(mc.estrelas) else AZUL, Rect2(x, 8, larg, 22), true, true)
+		_rotulo(p, Festas.texto("marco") % int(mc.estrelas), 15, Color("#ffe08a") if n >= int(mc.estrelas) else AZUL, Rect2(x, 8, larg, 22), true, true)
 		if pronto:
 			var idx := i
 			var b := Tema.botao("Pegar", func(): _pegar_marco(idx), true)
@@ -315,7 +326,9 @@ func _montar_marcos() -> void:
 		else:
 			_rotulo(p, "Pego ✓" if pego else nome, 14, Tema.BOM if pego else Tema.TEXTO, Rect2(x + 6, 102, larg - 12, 44), true)
 	# o presente e as missões mandam na tela; esta linha só explica de onde vêm as estrelas
-	_rotulo(self, "O presente do dia, cada missão e as 3 missões juntas acendem 1 estrela: até 5 por dia.", 15, Color("#dcecff"), Rect2(436, 352, 400, 60), true)
+	var ex := _rotulo(self, Festas.texto("explica"), 15, Color.WHITE, Rect2(436, 352, 400, 60), true)
+	ex.add_theme_constant_override("outline_size", 5)
+	ex.add_theme_color_override("font_outline_color", Color(Festas.cor("painel"), 0.9))
 	var bl := Tema.botao("Ver a loja da festa", func():
 		aba = "loja"
 		_montar())
@@ -345,7 +358,7 @@ func _pegar_marco(i: int) -> void:
 	var r := Festas.pegar_marco(jogador, i)
 	if r.is_empty():
 		return
-	var tit := "Prêmio das %d estrelas" % int(Festas.info().marcos[i].estrelas)
+	var tit := ("Prêmio: " + Festas.texto("marco")) % int(Festas.info().marcos[i].estrelas)
 	if String(r.traje) != "":
 		var e := jogador.vestir_traje(String(r.traje))
 		tit = "Traje %s: %s" % [String(Dados.trajes[r.traje].nome), "já está vestido!" if e == "" else "guardado no menu Visual."]
@@ -374,7 +387,7 @@ func _montar_loja() -> void:
 		g.add_child(_cartao(o))
 	var ms := _rotulo(self, _msg, 17, Tema.RUIM if _msg_ruim else Tema.BOM, Rect2(40, 668, 1040, 28), true, true)
 	ms.add_theme_constant_override("outline_size", 6)
-	ms.add_theme_color_override("font_outline_color", Color("#0d1836"))
+	ms.add_theme_color_override("font_outline_color", Festas.cor("ceu1"))
 
 
 func _cartao(o: Dictionary) -> Control:
@@ -383,7 +396,7 @@ func _cartao(o: Dictionary) -> Control:
 	var resta := int(o.limite) - Festas.comprados(jogador, o)
 	var p := PanelContainer.new()
 	p.custom_minimum_size = Vector2(290, 116)
-	p.add_theme_stylebox_override("panel", Tema.caixa(Color("#1a2a59") if not movel else Color("#2a2358"), 12, Color("#38549a") if not movel else Color("#7a5fc0"), 2, 5))
+	p.add_theme_stylebox_override("panel", Tema.caixa(Festas.cor("cartao") if not movel else Color("#2a2358"), 12, Festas.cor("cartao_borda") if not movel else Color("#7a5fc0"), 2, 5))
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 10)
 	p.add_child(h)

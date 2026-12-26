@@ -82,7 +82,159 @@
     {"movel": "inverno_lanterna", "preco": 70, "limite": 4},
     {"movel": "inverno_guirlanda", "preco": 80, "limite": 3}
    ],
+   "tema": {
+    "_": "Tudo o que muda na tela de uma festa para outra; as regras são as mesmas. 'pasta' e 'chao' ficam em arte/mapa.",
+    "pasta": "neve", "centro": "arvore_festa", "pontos": "arvore_festa", "acende": "luz", "monte": "neve/monte", "ar": "neve",
+    "musica": "festa_inverno", "icone": "floco_estrela", "jogo": "neve",
+    "cores": {"botao": "#1d2f66", "destaque": "#8fd8ff", "ceu1": "#0d1836", "ceu2": "#2c4a8f", "painel": "#101d42", "borda": "#4a6bb8", "cartao": "#1a2a59", "cartao_borda": "#38549a"},
+    "textos": {
+     "botao": "Festa do Inverno  [F]", "chegou": "Festa do Inverno Estrelado!", "chegou_texto": "Fale com a Nívea, ao lado da árvore da praça.",
+     "sem_centro": "Aqui dentro não há árvore. Saia para a rua: cada reino tem a sua.", "indo": "Indo até a árvore da festa…",
+     "sem_montes": "Os montes daqui já foram cavados. Os outros reinos têm mais 5 cada.", "monte": "o monte de neve mais perto",
+     "mais_um": "1 estrela na árvore", "centro_presente": "[E] Abrir o presente do dia", "centro": "[E] Olhar a árvore da festa",
+     "cavar": "[E] Cavar o monte de neve", "mexeu": "O monte se mexeu… tem alguém aí dentro!", "achou": "Achou na neve!",
+     "aba": "Árvore e missões", "acesas": "%d de %d estrelas acesas", "todas": "Árvore toda acesa!", "ir": "Ir até a árvore", "longe": "Saia para a rua: a árvore fica na praça",
+     "marco": "%d estrelas", "explica": "O presente do dia, cada missão e as 3 missões juntas acendem 1 estrela: até 5 por dia.", "as_tres": "mais 1 estrela",
+     "rotina": "Presente do dia com a Nívea, na praça"
+    },
+    "falas": {
+     "boas_vindas": [
+      "{sorrindo}Nívea: \"Que bom que você veio! Sou a Nívea, guardiã da Estrela do Inverno.\"",
+      "{sorrindo}Nívea: \"Todo ano, por 23 dias, a neve cobre os reinos e a árvore de cada praça espera por luz.\"",
+      "{sorrindo}Nívea: \"Abra o presente do dia e faça as missões: cada uma acende uma estrela. Acenda as 40 e o topo desperta!\"",
+      "{sorrindo}Nívea: \"Tome estas Fichas da Festa para começar. Troque comigo por prêmios que só existem aqui.\""
+     ],
+     "guardia": [
+      "Cada estrela acesa é um dia que você passou com a gente. Quero ver a do topo brilhar!",
+      "Os montes de neve mudam de lugar toda noite. Cave antes que derretam!",
+      "Com esta neve, as criaturas do gelo descem para todos os reinos. Procure na grama alta.",
+      "Suas Fichas só valem até o dia 6. O que sobrar eu troco por Aço Negro, combinado?"
+     ],
+     "ajudante": [
+      "{sorrindo}Téo: \"Guerra de Neve! Você tem %d segundos para acertar tudo o que aparecer.\"",
+      "{sorrindo}Téo: \"Gorro azul vale 10, gorro verde 20, estrela cadente 40. Só não acerta a lanterna! %s\""
+     ]
+    }
+   },
    "guardia": {"nome": "Nívea", "sprite": "guardia_estrela"},
+   "ajudante": {"nome": "Téo", "sprite": "teo_neve"},
+   "praca": {
+    "reino_inicial": [50, 44, 2, 2], "reino_fogo": [29, 51, 3, 2], "reino_agua": [25, 51, 3, 2], "reino_floresta": [38, 50, 3, 2],
+    "reino_pedra": [28, 54, 3, 2], "reino_vento": [21, 52, 3, 2], "reino_neve": [25, 51, 3, 2], "reino_pantano": [21, 52, 3, 2]
+   }
+  },
+  "pipas": {
+   "nome": "Festa das Pipas",
+   "_": "Março (26/12, proposta F10): o motor é o do inverno. Quem recebe são dois magos que já existiam na Liga de Aerília, e as criaturas são as de Vento e Floresta que já estão no jogo.",
+   "de": [3, 8],
+   "ate": [3, 21],
+   "cor": "#ffc62e",
+   "aco_por_ficha": 40,
+   "boas_vindas": {"base": 60, "por_dia_perdido": 20, "max_dias": 8},
+   "presentes": [
+    [["ficha_festa", 30], ["tesouro_prata", 1]],
+    [["ficha_festa", 30], ["doce_universal", 2], ["selo_ouro", 2]],
+    [["ficha_festa", 40], ["tesouro_ouro", 1]],
+    [["ficha_festa", 30], ["incubadora_azul", 1], ["ovo_rara", 1]],
+    [["ficha_festa", 40], ["tesouro_ouro", 1], ["caja_gemeo", 2]],
+    [["ficha_festa", 40], ["doce_universal", 3], ["pitanga_dourada", 3]],
+    [["ficha_festa", 60], ["tesouro_runico", 1], ["ovo_rara", 1]]
+   ],
+   "especiais": {
+    "3-8": {"nome": "Primeiro Vento", "itens": [["ficha_festa", 60], ["tesouro_runico", 1]]},
+    "3-14": {"nome": "Dia do Céu Cheio", "itens": [["ficha_festa", 100], ["tesouro_cristal", 1]], "fogos": true},
+    "3-20": {"nome": "Virada da Estação", "itens": [["ficha_festa", 150], ["tesouro_estelar", 1], ["incubadora_amarela", 1]], "fogos": true},
+    "3-21": {"nome": "Último Voo", "itens": [["ficha_festa", 100], ["tesouro_cristal", 1]], "fogos": true}
+   },
+   "_estrelas": "No save continuam se chamando estrelas; na tela cada uma é uma pipa que sobe no mastro. Até 5 por dia.",
+   "marcos": [
+    {"estrelas": 4, "itens": [["tesouro_ouro", 1], ["ficha_festa", 40]]},
+    {"estrelas": 8, "traje": "ventania", "itens": [["ficha_festa", 40]]},
+    {"estrelas": 12, "itens": [["tesouro_cristal", 1], ["doce_universal", 5]]},
+    {"estrelas": 18, "itens": [["tesouro_estelar", 1], ["incubadora_amarela", 1]]},
+    {"estrelas": 25, "itens": [["tesouro_grimorio", 1], ["ovo_epica", 1], ["ficha_festa", 150]]}
+   ],
+   "missoes": {
+    "por_dia": 3,
+    "premio": [["ficha_festa", 30]],
+    "completo": [["ficha_festa", 50], ["tesouro_prata", 1]],
+    "lista": [
+     {"id": "montes", "chave": "festa_montes", "texto": "Colha %d canteiros", "alvo": [3, 5], "icone": "canteiro_festa", "dica": "Brilham na grama: 5 por reino, por dia."},
+     {"id": "guerra", "chave": "festa_pontos_guerra", "texto": "Faça %d pontos no Voo da Pipa", "alvo": [250, 400], "icone": "argola_vento", "dica": "Fale com o Leo, ao lado do mastro."},
+     {"id": "criaturas", "chave": "festa_criaturas", "texto": "Enfrente %d criaturas da festa", "alvo": [2, 3], "icone": "pipa_festa", "dica": "Na grama alta e nos canteiros."},
+     {"id": "capturas", "chave": "capturas", "texto": "Capture %d criaturas", "alvo": [2, 4], "icone": "selo_ouro", "dica": "Qualquer uma vale."},
+     {"id": "vitorias", "chave": "vitorias", "texto": "Vença %d batalhas", "alvo": [3, 6], "icone": "chama_sequencia", "dica": "Na grama alta de qualquer reino."},
+     {"id": "totens", "chave": "totens_girados", "texto": "Gire %d totens", "alvo": [2, 4], "icone": "ovo_comum", "dica": "Os acesos dão itens e, às vezes, ovos."},
+     {"id": "andar", "chave": "casas_andadas", "texto": "Ande %d passos ao vento", "alvo": [300, 600], "icone": "botas_trilha", "dica": "Andar também choca os ovos."}
+    ]
+   },
+   "montes": {
+    "por_reino": 5,
+    "distancia": 9,
+    "premios": [
+     [46, [["ficha_festa", [4, 9]]]],
+     [16, [["ficha_festa", [3, 5]], ["aco", [120, 320]]]],
+     [10, [["ficha_festa", [3, 5]], ["selo_prata", [1, 3]]]],
+     [8, [["ficha_festa", [3, 5]], ["doce_universal", 1]]],
+     [6, [["ficha_festa", [3, 5]], ["tesouro_bronze", 1]]],
+     [2, [["ficha_festa", 25], ["tesouro_ouro", 1]]],
+     [12, "criatura"]
+    ]
+   },
+   "vitoria": {"chance": 0.4, "fichas": [4, 8], "criatura_da_festa": 15},
+   "guerra": {"por_dia": 3, "segundos": 40, "pontos_por_ficha": 12, "max_fichas": 40},
+   "criaturas": {"chance": 0.16, "especies": [["pipim", 18], ["colibrisa", 16], ["ararinha", 14], ["beijavento", 14], ["cervinho", 12], ["pipaventa", 10], ["planarisco", 10], ["rabiolorde", 6]]},
+   "loja": [
+    {"item": "ovo_epica", "preco": 260, "limite": 2},
+    {"item": "tesouro_prata", "preco": 50, "limite": 10},
+    {"item": "tesouro_runico", "preco": 180, "limite": 5},
+    {"item": "tesouro_estelar", "preco": 480, "limite": 2},
+    {"item": "doce_universal", "preco": 30, "limite": 20},
+    {"item": "selo_ouro", "preco": 15, "limite": 20},
+    {"item": "caja_gemeo", "preco": 20, "limite": 10},
+    {"item": "incubadora_vermelha", "preco": 90, "limite": 3},
+    {"movel": "pipas_quadro", "preco": 90, "limite": 3},
+    {"movel": "pipas_varal", "preco": 70, "limite": 4},
+    {"movel": "pipas_catavento", "preco": 120, "limite": 2},
+    {"movel": "pipas_vaso", "preco": 80, "limite": 4},
+    {"movel": "pipas_tapete", "preco": 110, "limite": 2},
+    {"movel": "pipas_rede", "preco": 140, "limite": 2}
+   ],
+   "tema": {
+    "pasta": "florada", "centro": "mastro", "pontos": "mastro_pipas", "acende": "pipa", "monte": "florada/canteiro", "ar": "petala",
+    "musica": "festa_pipas", "icone": "pipa_festa", "jogo": "pipa",
+    "cores": {"botao": "#14506b", "destaque": "#ffd95a", "ceu1": "#1c5f9c", "ceu2": "#7cc4e8", "painel": "#12384f", "borda": "#4f9dbb", "cartao": "#1a4a63", "cartao_borda": "#3f86a3"},
+    "textos": {
+     "botao": "Festa das Pipas  [F]", "chegou": "Festa das Pipas!", "chegou_texto": "Fale com a Ana Brisa, ao lado do mastro da praça.",
+     "sem_centro": "Aqui dentro não há mastro. Saia para a rua: cada reino tem o seu.", "indo": "Indo até o mastro das pipas…",
+     "sem_montes": "Os canteiros daqui já foram colhidos. Os outros reinos têm mais 5 cada.", "monte": "o canteiro mais perto",
+     "mais_um": "1 pipa no mastro", "centro_presente": "[E] Abrir o presente do dia", "centro": "[E] Olhar o mastro das pipas",
+     "cavar": "[E] Colher o canteiro", "mexeu": "As flores se mexeram… tem alguém aí!", "achou": "Achou entre as flores!",
+     "aba": "Mastro e missões", "acesas": "%d de %d pipas no céu", "todas": "Todas as pipas no céu!", "ir": "Ir até o mastro", "longe": "Saia para a rua: o mastro fica na praça",
+     "marco": "%d pipas", "explica": "O presente do dia, cada missão e as 3 missões juntas soltam 1 pipa: até 5 por dia.", "as_tres": "mais 1 pipa",
+     "rotina": "Presente do dia com a Ana Brisa, na praça"
+    },
+    "falas": {
+     "boas_vindas": [
+      "{sorrindo}Ana Brisa: \"Chegou na hora! Sou a Ana Brisa, da Liga de Aerília. Em março o vento de lá visita todos os reinos.\"",
+      "{sorrindo}Ana Brisa: \"Por 14 dias, os ipês florescem e cada praça ergue um mastro. Falta encher o céu de pipas!\"",
+      "{sorrindo}Ana Brisa: \"Abra o presente do dia e faça as missões: cada uma solta uma pipa. Com 25 sobe a Pipa Rainha!\"",
+      "{sorrindo}Ana Brisa: \"Tome estas Fichas da Festa para começar. Troque comigo por prêmios que só existem aqui.\""
+     ],
+     "guardia": [
+      "Na Liga eu sou o primeiro duelo. Aqui eu só quero ver pipa no céu!",
+      "Os canteiros florescem em outro lugar toda manhã. Colha antes que o vento leve!",
+      "Este vento traz as criaturas do ar para todos os reinos. Procure na grama alta.",
+      "Suas Fichas só valem até o dia 21. O que sobrar eu troco por Aço Negro, combinado?"
+     ],
+     "ajudante": [
+      "{sorrindo}Leo Rajada: \"Quer voar? São %d segundos: leve a pipa com o mouse, o dedo ou as setas.\"",
+      "{sorrindo}Leo Rajada: \"Argola azul vale 10, dourada 25. Fuja das nuvens de trovão, elas tiram 20! %s\""
+     ]
+    }
+   },
+   "guardia": {"nome": "Ana Brisa", "sprite": "morador_vento_2"},
+   "ajudante": {"nome": "Leo Rajada", "sprite": "morador_vento_4"},
    "praca": {
     "reino_inicial": [50, 44, 2, 2], "reino_fogo": [29, 51, 3, 2], "reino_agua": [25, 51, 3, 2], "reino_floresta": [38, 50, 3, 2],
     "reino_pedra": [28, 54, 3, 2], "reino_vento": [21, 52, 3, 2], "reino_neve": [25, 51, 3, 2], "reino_pantano": [21, 52, 3, 2]

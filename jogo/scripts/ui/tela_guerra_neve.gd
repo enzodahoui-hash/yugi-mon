@@ -50,19 +50,41 @@ func _ready() -> void:
 	_tex["estrela"] = load(PASTA + "estrela_alvo.png")
 	_tex["bola"] = load("res://arte/itens/bola_neve.png")
 	Som.entrar(self, Som.existente("festa_inverno"))
+	_montar_palco()
+	_palco.gui_input.connect(func(ev):
+		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+			atirar(ev.position))
+
+
+func _montar_palco() -> void:
 	_palco = Control.new()
 	_palco.size = Vector2(1280, 720)
 	_palco.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_palco.draw.connect(_desenhar)
-	_palco.gui_input.connect(func(ev):
-		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
-			atirar(ev.position))
 	add_child(_palco)
 	_montar_quadro()
 
 
+## O que muda na brincadeira de outra festa (`TelaPipas` troca estas quatro, o passo e o desenho).
+func festa() -> String:
+	return "inverno"
+
+
+func titulo() -> String:
+	return "Guerra de Neve"
+
+
+func instrucao() -> String:
+	return "Clique para jogar bolas de neve durante %d segundos." % int(_duracao())
+
+
+## [desenho, pontos, é ruim?]
+func amostras() -> Array:
+	return [["azul", "+10", false], ["verde", "+20", false], ["estrela", "+40", false], ["lanterna", "-20", true]]
+
+
 func _duracao() -> float:
-	return float(Festas.info("inverno").guerra.segundos)
+	return float(Festas.info(festa()).guerra.segundos)
 
 
 func comecar() -> void:
@@ -88,16 +110,7 @@ func _process(dt: float) -> void:
 
 ## Um passo do jogo (os testes chamam direto).
 func avancar(dt: float) -> void:
-	_t += dt
-	_tremor = maxf(0.0, _tremor - dt * 3.0)
-	for l in _lascas:
-		l.t += dt
-		l.v.y += 620.0 * dt
-		l.p += l.v * dt
-	_lascas = _lascas.filter(func(l): return l.t < 0.6)
-	for x in _textos:
-		x.t += dt
-	_textos = _textos.filter(func(x): return x.t < 0.9)
+	_passar_efeitos(dt)
 	for b in bolas:
 		b.t += dt
 		if b.t >= VOO and not b.get("caiu", false):
@@ -125,6 +138,19 @@ func avancar(dt: float) -> void:
 			estrela = {}
 	if tempo <= 0.0:
 		_terminar()
+
+
+func _passar_efeitos(dt: float) -> void:
+	_t += dt
+	_tremor = maxf(0.0, _tremor - dt * 3.0)
+	for l in _lascas:
+		l.t += dt
+		l.v.y += 620.0 * dt
+		l.p += l.v * dt
+	_lascas = _lascas.filter(func(l): return l.t < 0.6)
+	for x in _textos:
+		x.t += dt
+	_textos = _textos.filter(func(x): return x.t < 0.9)
 
 
 func _nascer() -> void:
@@ -219,20 +245,20 @@ func _montar_quadro() -> void:
 	_quadro = PanelContainer.new()
 	_quadro.position = Vector2(400, 170)
 	_quadro.custom_minimum_size = Vector2(480, 0)
-	_quadro.add_theme_stylebox_override("panel", Tema.caixa(Color("#101d42", 0.96), 20, Color("#8fd8ff"), 3, 20))
+	_quadro.add_theme_stylebox_override("panel", Tema.caixa(Color(Festas.cor("painel"), 0.96), 20, Festas.cor("destaque"), 3, 20))
 	add_child(_quadro)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	_quadro.add_child(v)
 	var recorde := int((Festas.estado(jogador).get("guerra", {}) as Dictionary).get("recorde", 0))
 	if fase == "inicio":
-		_linha(v, "Guerra de Neve", 34, Color.WHITE)
-		_linha(v, "Clique para jogar bolas de neve durante %d segundos." % int(_duracao()), 17, Color("#bfe6ff"))
+		_linha(v, titulo(), 34, Color.WHITE)
+		_linha(v, instrucao(), 17, Color("#bfe6ff"))
 		var h := HBoxContainer.new()
 		h.alignment = BoxContainer.ALIGNMENT_CENTER
 		h.add_theme_constant_override("separation", 18)
 		v.add_child(h)
-		for par in [["azul", "+10"], ["verde", "+20"], ["estrela", "+40"], ["lanterna", "-20"]]:
+		for par in amostras():
 			var c := VBoxContainer.new()
 			var t := TextureRect.new()
 			t.texture = _tex[par[0]]
@@ -241,7 +267,7 @@ func _montar_quadro() -> void:
 			t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			t.custom_minimum_size = Vector2(84, 92)
 			c.add_child(t)
-			_linha(c, String(par[1]), 20, Color("#ff8a8a") if par[0] == "lanterna" else Color("#ffe08a"))
+			_linha(c, String(par[1]), 20, Color("#ff8a8a") if bool(par[2]) else Color("#ffe08a"))
 			h.add_child(c)
 	else:
 		_linha(v, "%d pontos" % pontos, 40, Color("#ffe08a"))
@@ -303,13 +329,17 @@ func _desenhar() -> void:
 	for l in _lascas:
 		c.draw_circle(l.p, 6.0 * (1.0 - l.t / 0.6) + 1.0, Color(1, 1, 1, 0.95))
 	var fonte := get_theme_default_font()
+	_desenhar_textos(c, fonte)
+	c.draw_set_transform(Vector2.ZERO)
+	if fase == "jogando":
+		_placar(c, fonte)
+
+
+func _desenhar_textos(c: Control, fonte: Font) -> void:
 	for x in _textos:
 		var p2: Vector2 = x.p - Vector2(40, 30 + x.t * 60)
 		c.draw_string_outline(fonte, p2, x.s, HORIZONTAL_ALIGNMENT_CENTER, 80, 34, 10, Color("#142454", 1.0 - x.t / 0.9))
 		c.draw_string(fonte, p2, x.s, HORIZONTAL_ALIGNMENT_CENTER, 80, 34, Color(x.cor, 1.0 - x.t / 0.9))
-	c.draw_set_transform(Vector2.ZERO)
-	if fase == "jogando":
-		_placar(c, fonte)
 
 
 func _fileira(c: Control, de: int, ate: int) -> void:
@@ -336,13 +366,13 @@ func _fileira(c: Control, de: int, ate: int) -> void:
 
 
 func _placar(c: Control, fonte: Font) -> void:
-	c.draw_style_box(Tema.caixa(Color("#101d42", 0.88), 18, Color("#8fd8ff"), 2, 0), Rect2(24, 18, 250, 74))
+	c.draw_style_box(Tema.caixa(Color(Festas.cor("painel"), 0.88), 18, Festas.cor("destaque"), 2, 0), Rect2(24, 18, 250, 74))
 	c.draw_string(fonte, Vector2(24, 66), "%d" % pontos, HORIZONTAL_ALIGNMENT_CENTER, 250, 42, Color("#ffe08a"))
-	c.draw_style_box(Tema.caixa(Color("#101d42", 0.88), 18, Color("#8fd8ff"), 2, 0), Rect2(1006, 18, 250, 74))
+	c.draw_style_box(Tema.caixa(Color(Festas.cor("painel"), 0.88), 18, Festas.cor("destaque"), 2, 0), Rect2(1006, 18, 250, 74))
 	c.draw_string(fonte, Vector2(1006, 66), "%d s" % ceili(tempo), HORIZONTAL_ALIGNMENT_CENTER, 250, 42, Color("#ff8a8a") if tempo < 6.0 else Color.WHITE)
 	if combo >= 3:
 		c.draw_string_outline(fonte, Vector2(440, 74), "Combo ×%d" % combo, HORIZONTAL_ALIGNMENT_CENTER, 400, 36, 10, Color("#142454"))
 		c.draw_string(fonte, Vector2(440, 74), "Combo ×%d" % combo, HORIZONTAL_ALIGNMENT_CENTER, 400, 36, Color("#ffd24a"))
 	var f := clampf(tempo / _duracao(), 0.0, 1.0)
 	c.draw_rect(Rect2(300, 26, 680, 10), Color("#101d42", 0.8))
-	c.draw_rect(Rect2(300, 26, 680 * f, 10), Color("#8fd8ff") if f > 0.2 else Color("#ff8a8a"))
+	c.draw_rect(Rect2(300, 26, 680 * f, 10), Festas.cor("destaque") if f > 0.2 else Color("#ff8a8a"))

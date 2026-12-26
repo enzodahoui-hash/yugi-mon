@@ -51,6 +51,7 @@
   "gelo": "Gelo Eterno",
   "mares": "Sete Mares",
   "inverno": "Inverno Estrelado",
+  "pipas": "Céu de Pipas",
   "rustico": "Rústico",
   "real": "Real",
   "bosque": "Bosque Vivo",
@@ -1551,6 +1552,72 @@
    "conjunto": "inverno",
    "festa": "inverno",
    "parede": true
+  },
+  "pipas_quadro": {
+   "nome": "Pipa na parede",
+   "sprite": "obj_int_pipas_quadro",
+   "categoria": "decoracao",
+   "preco": 900,
+   "w": 1,
+   "venda": 450,
+   "conjunto": "pipas",
+   "festa": "pipas",
+   "parede": true
+  },
+  "pipas_varal": {
+   "nome": "Varal de bandeirinhas",
+   "sprite": "obj_int_pipas_varal",
+   "categoria": "decoracao",
+   "preco": 700,
+   "w": 2,
+   "venda": 350,
+   "conjunto": "pipas",
+   "festa": "pipas",
+   "parede": true
+  },
+  "pipas_catavento": {
+   "nome": "Cata-vento de Aerília",
+   "sprite": "obj_int_pipas_catavento",
+   "categoria": "decoracao",
+   "preco": 1200,
+   "w": 1,
+   "venda": 600,
+   "conjunto": "pipas",
+   "festa": "pipas",
+   "elemento": "vento"
+  },
+  "pipas_vaso": {
+   "nome": "Ipê de vaso",
+   "sprite": "obj_int_pipas_vaso",
+   "categoria": "decoracao",
+   "preco": 800,
+   "w": 1,
+   "venda": 400,
+   "conjunto": "pipas",
+   "festa": "pipas",
+   "elemento": "floresta"
+  },
+  "pipas_tapete": {
+   "nome": "Tapete do Céu Aberto",
+   "sprite": "obj_int_pipas_tapete",
+   "categoria": "decoracao",
+   "preco": 1100,
+   "w": 3,
+   "venda": 550,
+   "conjunto": "pipas",
+   "festa": "pipas",
+   "chao": true
+  },
+  "pipas_rede": {
+   "nome": "Rede de descanso",
+   "sprite": "obj_int_pipas_rede",
+   "categoria": "mesas",
+   "preco": 1400,
+   "w": 2,
+   "venda": 700,
+   "conjunto": "pipas",
+   "festa": "pipas",
+   "elemento": "vento"
   },
   "torneio_taca": {
    "nome": "Taça do Torneio",

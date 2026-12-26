@@ -1651,7 +1651,32 @@
   },
   {
    "se": {
-    "festa": true
+    "festa": "pipas"
+   },
+   "peso": 2,
+   "falas": [
+    "Já soltou a sua pipa no mastro da praça? Todo dia tem presente!",
+    "Ipê florido até em Brasária! O vulcão está fingindo que não gostou.",
+    "Colhi um canteiro e achei uma Ficha da festa. Colhi o seguinte e uma abelha me achou.",
+    "Minha pipa fugiu para Aerília. Mandei uma carta. Ela não respondeu."
+   ]
+  },
+  {
+   "se": {
+    "festa": "pipas",
+    "papeis": [
+     "crianca"
+    ]
+   },
+   "peso": 2,
+   "falas": [
+    "O segredo é correr contra o vento. O outro segredo é não olhar para a árvore. Eu olhei tarde.",
+    "Tem presente no mastro da praça! Todo dia! Eu já fui duas vezes hoje, só para conferir."
+   ]
+  },
+  {
+   "se": {
+    "festa": "inverno"
    },
    "peso": 2,
    "falas": [
@@ -1955,7 +1980,7 @@
   },
   {
    "se": {
-    "festa": true,
+    "festa": "inverno",
     "papeis": [
      "crianca"
     ]
@@ -2112,7 +2137,7 @@
   },
   {
    "se": {
-    "festa": true,
+    "festa": "inverno",
     "quem": [
      "Lina"
     ]
@@ -2343,7 +2368,14 @@
    "*bocejo*",
    "Shhh, tem gente dormindo."
   ],
-  "festa": [
+  "festa_pipas": [
+   "Olha a minha pipa!",
+   "Que vento bom!",
+   "Solta mais linha!",
+   "Os ipês floriram!",
+   "Já abriu o presente?"
+  ],
+  "festa_inverno": [
    "Feliz Inverno!",
    "Neve! Neve!",
    "Já abriu o presente?",

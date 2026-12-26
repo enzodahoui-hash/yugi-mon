@@ -110,7 +110,7 @@ static func fatos(j: Jogador, mapa: Mapa) -> Dictionary:
 		if String(Dados.especies.get(id, {}).get("raridade", "")) in Dados.LENDARIAS:
 			lendarias += 1
 	var f := {
-		"festa": Festas.ativa() != "", "noite": hora() >= 19 or hora() < 5, "manha": hora() >= 5 and hora() < 10,
+		"noite": hora() >= 19 or hora() < 5, "manha": hora() >= 5 and hora() < 10,
 		"evento": Eventos.ativo(), "tipo_dia": tipo != "",
 		"comp": comp != null, "comp_cintilante": comp != null and comp.cintilante, "comp_elem": comp.elementos if comp else [],
 		"ferido": time.any(func(x): return x.hp <= 0),
@@ -150,6 +150,9 @@ static func vale(se: Dictionary, f: Dictionary, papel: String, nome: String) -> 
 		match String(k):
 			"quem", "papeis":
 				pass
+			"festa":  # a fala é de uma festa só: "inverno", "pipas"...
+				if Festas.ativa() != String(v):
+					return false
 			"nivel_min":
 				if int(f.nivel) < int(v):
 					return false
@@ -313,7 +316,7 @@ static func balao(j: Jogador, mapa: Mapa, papel: String, rng: RandomNumberGenera
 	if mapa.exterior and (hora() >= 19 or hora() < 5):
 		ops.append_array(b.get("noite", []))
 	if Festas.ativa() != "":
-		ops.append_array(b.get("festa", []))
+		ops.append_array(b.get("festa_" + Festas.ativa(), []))
 	var comp := j.buscar(j.companheiro_uid)
 	if comp:
 		ops.append_array(b.get("comp", []))

@@ -1,6 +1,7 @@
 class_name Festas
 extends RefCounted
-## Festas com data (data/eventos.json): presente do dia embaixo da árvore, 3 missões por dia, estrelas que acendem
+## Festas com data (data/eventos.json; hoje o Inverno Estrelado e a Festa das Pipas): o motor é um só e o que muda
+## de uma para outra fica em `tema`. Presente do dia embaixo da árvore, 3 missões por dia, estrelas que acendem
 ## a árvore e abrem marcos, montes de neve com surpresa, criaturas que só aparecem na festa e a loja que troca
 ## Fichas da Festa. O relógio é o do computador e só anda para a frente: voltar a data não paga duas vezes.
 ## Save: j.festa (campo novo, vazio nos saves antigos). As Fichas que sobram viram Aço Negro quando a festa acaba.
@@ -62,14 +63,42 @@ static func info(id := "") -> Dictionary:
 	return cfg().get(ativa() if id == "" else id, {})
 
 
+## A cara da festa: arte, cores, música, textos e falas (data/eventos.json -> tema).
+static func tema(id := "") -> Dictionary:
+	return info(id).get("tema", {})
+
+
+## "Festa do Inverno Estrelado, de 15/12 a 6/1".
+static func quando(id: String) -> String:
+	var f := info(id)
+	return "" if f.is_empty() else "%s, de %d/%d a %d/%d" % [String(f.nome), int(f.de[1]), int(f.de[0]), int(f.ate[1]), int(f.ate[0])]
+
+
+static func texto(chave: String) -> String:
+	return String((tema().get("textos", {}) as Dictionary).get(chave, ""))
+
+
+static func cor(chave: String) -> Color:
+	return Color(String((tema().get("cores", {}) as Dictionary).get(chave, "#8fd8ff")))
+
+
+## Boneco de quem recebe a festa de hoje, para o retrato da conversa ("" = não é gente da festa).
+static func boneco(nome: String) -> String:
+	for quem in ["guardia", "ajudante"]:
+		var g: Dictionary = info().get(quem, {})
+		if String(g.get("nome", "")) == nome:
+			return String(g.sprite)
+	return ""
+
+
 ## Dia da festa (1 = primeiro) e quantos dias ainda tem, contando hoje.
 static func dia_da_festa(t := -1) -> int:
-	var w := _janela(info(), agora() if t < 0 else t) if ativa(t) != "" else []
+	var w := _janela(info(ativa(t)), agora() if t < 0 else t) if ativa(t) != "" else []
 	return 0 if w.is_empty() else int(w[3]) - int(w[0]) + 1
 
 
 static func dias_restantes(t := -1) -> int:
-	var w := _janela(info(), agora() if t < 0 else t) if ativa(t) != "" else []
+	var w := _janela(info(ativa(t)), agora() if t < 0 else t) if ativa(t) != "" else []
 	return 0 if w.is_empty() else int(w[1]) - int(w[3]) + 1
 
 
@@ -173,7 +202,7 @@ static func especial(t := -1) -> Dictionary:
 	if ativa(t) == "":
 		return {}
 	var d := data(agora() if t < 0 else t)
-	return info().especiais.get("%d-%d" % [int(d.month), int(d.day)], {})
+	return info(ativa(t)).especiais.get("%d-%d" % [int(d.month), int(d.day)], {})
 
 
 ## Os itens do presente de hoje: o da vez no rodízio de 7, mais os da data especial.

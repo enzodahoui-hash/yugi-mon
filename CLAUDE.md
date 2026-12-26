@@ -95,7 +95,7 @@ Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), 
 - Prédio grande nítido: `<nome>_hd.png` tem o triplo do detalhe e `<nome>.png` (1/3) define o espaço que ocupa. Para desenhar um
   prédio novo, use as peças de `gerar_predios_ozne.py` (parede, telhas, janela, porta, coluna, estandarte...).
   Já feitos com elas: `gerar_praca_ozne.py` (fonte, estátuas, barracas, postes), `gerar_natureza.py` (árvores, minérios, cercas,
-  portão), `gerar_casas_ozne.py` (vila e os 5 níveis da casa do jogador), `gerar_quintais.py` e `gerar_pecas_mina.py`. Depois de mudar arte de fora, rode `gerar_neve_festa.py`.
+  portão), `gerar_casas_ozne.py` (vila e os 5 níveis da casa do jogador), `gerar_quintais.py` e `gerar_pecas_mina.py`. Depois de mudar arte de fora, rode `gerar_neve_festa.py` e `gerar_festa_pipas.py`.
 - Personagens do mapa: folha de 192x384 (3 colunas x 4 linhas, quadro de 64x96), desenhada no mesmo tamanho das antigas de 96x192.
   `misticos personagem mapa` já gera assim. Gorro, tiara e pena por cima de uma folha: `por_cima()` em `processar_personagem.py`.
   Folha com uma pose só por direção (3 colunas iguais): `python3 ferramentas/dar_passos.py <id>` cria os dois passos.
@@ -190,6 +190,7 @@ Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), 
 - **Vencer já** [J]: só contra selvagem de até metade do nível do time; paga metade do XP e não conta como vitória limpa nas sagas.
 - **Próximo passo** (`core/proximo_passo.gd`): sem missão, o pergaminho mostra o que está mais perto de acabar e o toque abre. Sistema novo com prêmio ganha uma linha lá.
 - **Chance da raid** (`core/raid_chance.gd`, pesos em `raids.json` → `chance`): a entrada diz Quase impossível, Difícil ou Boa chance. Os pesos vêm de 6.450 raids simuladas; mudou vida, ataque ou desvio das raids, meça de novo.
+- **Festas com data** (F10): hoje são duas, Inverno Estrelado (15/12 a 6/1) e Festa das Pipas (8 a 21/3). As regras são as mesmas (`core/festas.gd`) e a cara de cada uma fica em `eventos.json` → `<festa>.tema`: pasta da arte, peça da praça e seus pontos, música, cores, textos e falas (`Festas.texto`, `Festas.cor`). Nunca escreva nome, cor ou arquivo de uma festa no código. Festa nova = um bloco no JSON, um gerador de cenário como `gerar_festa_pipas.py` e uma brincadeira que estende `TelaGuerraNeve` (como `TelaPipas`); quem recebe é personagem que já existe. Mudou arte de fora? Rode os dois geradores de festa. Teste: `teste_festa`.
 - Raid: 200 de XP do mago e 100 das criaturas por estrela; a 1ª derrota do dia devolve o pergaminho; 4 estrelas só do nível 40; cada derrota na Fenda Mítica tira 8% da vida dela na semana, até 40%. Treino abre na terça e no sábado, e o segundo da semana paga metade.
 - Desafio do Mês: depois de 3 derrotas no andar o rival perde 1 nível por derrota nova (até 5) e a vitória vale 1 estrela (`DesafioMes.ajuda`).
 - "Por que perdi" também na grama: `LicaoDuelo.frases_selvagem`.
