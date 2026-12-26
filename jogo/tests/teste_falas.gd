@@ -83,10 +83,12 @@ func _dados() -> void:
 		_ok(limpo.length() <= 190, "fala curta (%d): %s" % [limpo.length(), limpo.left(50)])
 		_ok(not limpo.contains("\""), "fala sem aspas dentro: %s" % limpo.left(50))
 	var f := Falas.fatos(Jogador.novo("Teste", "fogo", rng), Mapa.carregar("reino_fogo"))
-	var especiais := ["quem", "papeis", "nivel_min", "nivel_max", "sequencia", "posto_min", "casa_min", "capturas_min", "comp_elem", "evento"]
+	var especiais := ["quem", "papeis", "nivel_min", "nivel_max", "sequencia", "posto_min", "casa_min", "capturas_min", "comp_elem", "evento", "festa"]
 	for r in c.reacoes:
 		for k in r.se:
 			_ok(k in especiais or f.has(k), "condição conhecida: %s" % k)
+			if k == "festa":
+				_ok(Festas.cfg().has(String(r.se[k])), "festa que existe: %s" % r.se[k])
 		for t in r.falas:
 			var pronto := String(t).format(f.textos)
 			var corpo := pronto.substr(pronto.find("}") + 1) if pronto.begins_with("{") else pronto

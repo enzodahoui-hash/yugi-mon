@@ -199,7 +199,9 @@ func _tela(rng: RandomNumberGenerator) -> void:
 		if tela.batalha.pode_defender() or not tela.batalha.pode_agir(): break
 		tela.batalha.inimigo.hp = tela.batalha.inimigo.hp_max
 		tela.batalha.mistico_ativo().hp = tela.batalha.mistico_ativo().hp_max
-		tela._agir(func(): tela.batalha.jogador_golpe(0))
+		var at: Mistico = tela.batalha.mistico_ativo()
+		var g := 1 if at.buffs.has("recarga_" + String(at.golpes[0])) else 0  # golpe em recarga não gasta a vez
+		tela._agir(func(): tela.batalha.jogador_golpe(g))
 	while tela._tocando: await process_frame
 	for i in 10: await process_frame
 	_ok(tela.batalha.pode_defender() and not tela.btn_defender.disabled, "o botão acende quando ele junta força")
