@@ -27,19 +27,19 @@ static func _oferta(id: String, preco: int, gemas := false, tipo := "item") -> D
 	return {"id": id, "nome": TelaMochila.nome(id), "serve": TelaMochila.serve(id), "preco": preco, "gemas": gemas, "tipo": tipo, "limite": 0}
 
 
-static func banca(sobra := false) -> Array:
-	return BANCA.keys().map(func(id): return oferta_fruta(String(id), sobra))
+static func banca(sobra := false, j: Jogador = null) -> Array:
+	return BANCA.keys().map(func(id): return oferta_fruta(String(id), sobra, j))
 
 
-static func oferta_fruta(id: String, sobra := false) -> Dictionary:
-	var o := _oferta(id, int(Sobras.PRECOS[id]) if sobra else int(BANCA[id]))
+static func oferta_fruta(id: String, sobra := false, j: Jogador = null) -> Dictionary:
+	var o := _oferta(id, int(Sobras.PRECOS[id]) if sobra else Cerco.preco(j, int(BANCA[id])))
 	o["sobra"] = sobra
 	return o
 
 
 ## Para os botões de um toque (captura e torre): gasta as sobras primeiro; se não der, Aço.
 static func fruta_rapida(j: Jogador, id: String) -> Dictionary:
-	return oferta_fruta(id, Sobras.total(j) >= int(Sobras.PRECOS[id]))
+	return oferta_fruta(id, Sobras.total(j) >= int(Sobras.PRECOS[id]), j)
 
 
 static func icone_moeda(o: Dictionary) -> String:
@@ -53,7 +53,7 @@ static func comprar_fruta(j: Jogador, id: String) -> String:
 
 static func feira(j: Jogador, mapa_id: String) -> Array:
 	var f := Oficios.mercado(j, mapa_id)
-	return f.keys().map(func(id): return _oferta(String(id), int(f[id]), false, "feira"))
+	return f.keys().map(func(id): return _oferta(String(id), Cerco.preco(j, int(f[id])), false, "feira"))
 
 
 static func tem(j: Jogador, o: Dictionary) -> int:

@@ -120,6 +120,8 @@ static func usos(j: Jogador, uid: String, fora_do_andar := -1) -> int:
 
 ## O mesmo, para um andar do Desafio ou da Torre sem Fim (que conta por semana).
 static func usos_em(j: Jogador, uid: String, a: Dictionary) -> int:
+	if a.has("cerco"):  # no cerco, quem vence uma fase já não entra em outra
+		return int(cfg().usos) if Cerco.ja_lutou(j, uid) else 0
 	return TorreSemFim.usos(j, uid) if a.has("torre") else usos(j, uid, int(a.k))
 
 
@@ -130,7 +132,7 @@ static func barra(j: Jogador, m: Mistico, a: Dictionary) -> String:
 	if j.onde_esta(m.uid) != "":
 		return "Ocupada agora"
 	if usos_em(j, m.uid, a) >= int(cfg().usos):
-		return "Já venceu 3"
+		return "Já lutou hoje" if a.has("cerco") else "Já venceu 3"
 	var e: Dictionary = Dados.especies[m.especie_id]
 	var rar := String(e.raridade)
 	if rar in (Runas.info(String(a.liga)).get("veta", []) as Array):

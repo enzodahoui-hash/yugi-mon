@@ -9,7 +9,7 @@ const COMPRAR := 0.62
 
 
 static func lista(j: Jogador, t: int) -> Array:
-	var r: Array = _invasao(j) + _meta(j, t) + _circuito(j, t) + _rivais(j, t) + _torres(j) + _enigma(j) + _torre(j) + _mitica(j, t) + _desafio(j) + _oficina(j)
+	var r: Array = _invasao(j) + _cerco(j) + _meta(j, t) + _circuito(j, t) + _rivais(j, t) + _torres(j) + _enigma(j) + _torre(j) + _mitica(j, t) + _desafio(j) + _oficina(j)
 	r.sort_custom(func(a, b): return float(a.perto) > float(b.perto))
 	return r
 
@@ -43,6 +43,14 @@ static func _invasao(j: Jogador) -> Array:
 		return []
 	return [{"id": "invasao", "titulo": "Invasão Dourada", "texto": "Os Alfas dourados estão chegando." if f == "aviso" else "Faltam %d Alfas dourados: cada um solta um baú." % Invasao.vivos(j).size(),
 		"perto": PRONTO + 0.1, "acao": "invasao", "icone": "invasao"}]
+
+
+static func _cerco(j: Jogador) -> Array:
+	if not Cerco.pode_lutar(j):
+		return []
+	var f := int(Cerco.estado(j).fase)
+	return [{"id": "cerco", "titulo": "Cerco de Domingo", "texto": "%s o castelo: fase %d de %d, só até hoje à noite." % ["Defenda" if Cerco.defendendo(j) else "Tome", f + 1, Cerco.fases().size()],
+		"perto": 0.9 + 0.03 * f, "acao": "cerco", "icone": "cerco"}]
 
 
 static func _torre(j: Jogador) -> Array:

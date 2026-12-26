@@ -353,8 +353,8 @@ func _abrir_escolha() -> void:
 	_escolha.size = Vector2(1224, 568)
 	_escolha.add_theme_stylebox_override("panel", Tema.caixa(Color("#120d26"), 14, Tema.OURO, 2, 0))
 	add_child(_escolha)
-	_txt("Andar %d  ·  %s" % [int(a.k) + 1, a.nome], 21, Tema.OURO, Vector2(20, 10), _escolha, 560, true)
-	_txt("As bolinhas laranja contam os andares que a criatura já venceu %s." % ("nesta semana" if a.has("torre") else "neste mês"), 14, Tema.TEXTO_SUAVE, Vector2(20, 42), _escolha, 640)
+	_txt("%s %d  ·  %s" % ["Fase" if a.has("cerco") else "Andar", int(a.k) + 1, a.nome], 21, Tema.OURO, Vector2(20, 10), _escolha, 560, true)
+	_txt("Quem vence uma fase descansa nas outras: guarde força para o Salão do Trono." if a.has("cerco") else "As bolinhas laranja contam os andares que a criatura já venceu %s." % ("nesta semana" if a.has("torre") else "neste mês"), 14, Tema.TEXTO_SUAVE, Vector2(20, 42), _escolha, 640)
 	var conta := _txt("", 17, Tema.TEXTO, Vector2(700, 18), _escolha, 150, true, true)
 	var sug := Tema.botao("Sugerir", func():
 		time = DesafioMes.sugerir(jogador, a)

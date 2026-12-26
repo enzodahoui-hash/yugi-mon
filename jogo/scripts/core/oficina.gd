@@ -219,7 +219,7 @@ static func preco_loja(j: Jogador, item: String, preco: int) -> int:
 		d = valor(j, "desconto_cobre")
 	elif item in ["selo_prata", "selo_ouro", "selo_diamante"]:
 		d = valor(j, "desconto_nobre")
-	return roundi(preco * (1.0 - d))
+	return Cerco.preco(j, roundi(preco * (1.0 - d)))
 
 
 ## Até quanto custa um móvel que a Loja de Móveis vende para este mago.

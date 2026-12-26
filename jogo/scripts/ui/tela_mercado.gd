@@ -43,7 +43,8 @@ func _ready() -> void:
 		_saldos[m] = Tema.label("", 19, COR_GEMA if m == "essencia_arcana" else COR_ACO, true)
 		h.add_child(_saldos[m])
 		_por(p, h, Vector2(x, 16))
-	_por(p, Tema.label(sub if sub != "" else "Toque no desenho de um item para ver a ficha dele.", 14, Tema.TEXTO_SUAVE), Vector2(28, 54))
+	var castelo := Cerco.desconto(jogador)
+	_por(p, Tema.label((sub if sub != "" else "Toque no desenho de um item para ver a ficha dele.") if castelo <= 0.0 else "O castelo é da sua Ordem: %d%% de desconto em Aço Negro já no preço, até domingo." % roundi(castelo * 100), 14, Tema.TEXTO_SUAVE if castelo <= 0.0 else Tema.OURO), Vector2(28, 54))
 	var rol := ScrollContainer.new()
 	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	rol.size = Vector2(1024, 506)
@@ -98,7 +99,7 @@ func _topo_banca(nome: String, ofertas: Array) -> Control:
 
 func _pagar_com(ofertas: Array, sobra: bool) -> void:
 	for o in ofertas:
-		o.merge(Mercado.oferta_fruta(String(o.id), sobra), true)
+		o.merge(Mercado.oferta_fruta(String(o.id), sobra, jogador), true)
 	msg.text = ""
 	atualizar()
 

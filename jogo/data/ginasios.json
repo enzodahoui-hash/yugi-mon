@@ -93,6 +93,16 @@
   "retomar_h": 24, "retomar_mult": 1.5,
   "recados": ["A Torre {torre} fica comigo agora. Venha buscar, se puder.", "{criatura} lutou bem. Só não bastou.", "Avise a sua Ordem: a Torre {torre} mudou de cor.", "Volte com um time melhor. Eu espero aqui em cima.", "Bela vista daqui da Torre {torre}. Pena que era sua.", "Diga à {criatura} que foi um bom duelo."]
  },
+ "cerco": {
+  "_comentario": "Cerco de domingo (M3, 26/12, core/cerco.gd). rival: qual mago da Ordem (liga_<elemento>_<n>); modo: regra da fase para quem ataca; defesa: para quem defende. nivel_rel soma na média das 9 criaturas de nível mais alto.",
+  "nivel_min": 22, "quedas": 3, "desconto": 0.1, "lumes": 120,
+  "fases": [
+   {"nome": "A Muralha", "texto": "Quebre o portão em 5 rodadas: o dano que você causa nos rivais também racha a madeira.", "rival": 1, "nivel_rel": -2, "forca": 0.8, "esperteza": 0.4, "itens": [["tesouro_bronze", 1]],
+    "modo": {"objetivo": {"tipo": "portao", "vida": 0.6, "rodadas": 5}}, "defesa": {"texto": "Segure a muralha: a luta acaba na rodada 5 e vence quem tiver mais vida.", "modo": {"max_rodadas": 5}}},
+   {"nome": "O Pátio", "texto": "Luta comum contra quem guarda o pátio. Sem relógio apertado: derrube os três.", "rival": 2, "nivel_rel": -2, "forca": 0.8, "esperteza": 0.55, "itens": [["tesouro_prata", 1]]},
+   {"nome": "O Salão do Trono", "texto": "A última luta, contra quem comanda a Ordem. Bate mais forte e quase não erra a escolha.", "rival": 4, "nivel_rel": -1, "forca": 0.85, "esperteza": 0.75, "itens": [["tesouro_ouro", 1]]}
+  ]
+ },
  "rush": {
   "_comentario": "Torres derrubadas no mesmo dia: cada marco paga uma vez.",
   "marcos": [
