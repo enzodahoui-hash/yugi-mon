@@ -92,6 +92,8 @@ def main():
             campeao = k == 4
             por("liga_%s_%d" % (tema, k), nome, tema, "clima" if campeao else ordem[k], lg["finais"] if campeao else tudo, campeao, 1 if campeao else 0,
                 {"sprite": lg["bonecos"][k] if k < len(lg.get("bonecos", [])) else ""})
+    # a Treinadora Vela da Arena (F7): time misturado, fora dos reinos
+    por("arena_vela", "Treinadora Vela", "fogo", "muralha", ["brasalim", "botinho", "granitor", "ramagal", "gelino", "ventrilho"], False, 0, {"sprite": "morador_fogo_6"})
     for i, m in magos.items():
         assert len(m["time"]) >= 3, (i, m["time"])
         for c in m["deck"]:

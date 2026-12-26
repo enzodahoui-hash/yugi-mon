@@ -9,7 +9,7 @@ const COMPRAR := 0.62
 
 
 static func lista(j: Jogador, t: int) -> Array:
-	var r: Array = _meta(j, t) + _circuito(j, t) + _mitica(j, t) + _desafio(j) + _oficina(j)
+	var r: Array = _meta(j, t) + _circuito(j, t) + _rivais(j, t) + _mitica(j, t) + _desafio(j) + _oficina(j)
 	r.sort_custom(func(a, b): return float(a.perto) > float(b.perto))
 	return r
 
@@ -35,6 +35,14 @@ static func _meta(j: Jogador, t: int) -> Array:
 				r.append({"id": "meta_" + String(mt.conta), "titulo": "Meta da semana", "texto": "%s: %s de %s." % [mt.texto, Rotina.milhar(n), Rotina.milhar(int(mt.alvo))],
 					"perto": 0.95 * n / float(mt.alvo), "acao": "semana"})
 	return r
+
+
+static func _rivais(j: Jogador, t: int) -> Array:
+	if not TresRivais.liberado(j) or TresRivais.faltam(j, t) == 0:
+		return []
+	var x: Dictionary = (TresRivais.cfg().rivais as Array).filter(func(r): return not TresRivais.duelou(j, String(r.id), t))[0]
+	return [{"id": "rivais", "titulo": "Duelo marcado", "texto": "%s espera por você nesta semana." % TresRivais.nome(j, String(x.id)),
+		"perto": 0.58 + 0.12 * (3 - TresRivais.faltam(j, t)), "acao": "rivais"}]
 
 
 static func _circuito(j: Jogador, t: int) -> Array:

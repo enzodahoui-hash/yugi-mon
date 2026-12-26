@@ -218,7 +218,7 @@ func duelo(cfg: Dictionary, lutou := [false]) -> bool:
 	var alvo := Runas.pm_alvo(time_vivo, runa, int(cfg.get("nivel_rel", 0))) if Runas.teto(runa) > 0 else 0
 	var inimigos: Array[Mistico] = []
 	if not Rivais.info(rival).is_empty():
-		inimigos = Rivais.montar(m.jogador, rival, n, nivel, alvo)
+		inimigos = Rivais.montar(m.jogador, rival, n, nivel, alvo, cfg.get("linhas", []))
 	elif alvo > 0:
 		inimigos = Runas.montar_time(cfg.get("especies", []), alvo, n, m.rng)
 	else:

@@ -73,10 +73,11 @@ static func forma(linha: String, nivel: int) -> String:
 
 
 ## O time do rival. alvo > 0: PM que cada um deve ter (liga com limite); senão vale o nível.
+## time: linhas próprias deste duelo (TresRivais).
 ## Sempre as mesmas criaturas, com o mesmo IV e os mesmos golpes: dá para estudar e voltar com a resposta.
-static func montar(j: Jogador, id: String, n: int, nivel: int, alvo := 0) -> Array[Mistico]:
+static func montar(j: Jogador, id: String, n: int, nivel: int, alvo := 0, time := []) -> Array[Mistico]:
 	var t: Array[Mistico] = []
-	for linha in linhas(j, id).slice(0, n):
+	for linha in (time if not time.is_empty() else linhas(j, id)).slice(0, n):
 		if not Dados.especies.has(linha):
 			continue
 		var rng := RandomNumberGenerator.new()

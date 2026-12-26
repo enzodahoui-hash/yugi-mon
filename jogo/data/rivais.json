@@ -2024,6 +2024,36 @@
     "supremo_pedra"
    ],
    "sprite": "traje_aco_negro_menina"
+  },
+  "arena_vela": {
+   "nome": "Treinadora Vela",
+   "tema": "fogo",
+   "estilo": "muralha",
+   "time": [
+    "granitor",
+    "ramagal",
+    "botinho",
+    "gelino"
+   ],
+   "reserva": [
+    "brasalim",
+    "ventrilho"
+   ],
+   "deck": [
+    "escudo_runas",
+    "escudo_runas",
+    "bencao",
+    "bencao",
+    "muralha_basalto",
+    "muralha_basalto",
+    "mare_serena",
+    "mare_serena",
+    "brasa_viva",
+    "oleo_arcano",
+    "maldicao",
+    "maldicao"
+   ],
+   "sprite": "morador_fogo_6"
   }
  }
 }

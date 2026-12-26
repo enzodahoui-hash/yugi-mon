@@ -1,0 +1,28 @@
+{
+ "_sobre": "Três rivais que lembram de você (F7, aprovada em 26/12). Regras em scripts/core/tres_rivais.gd, tela em scripts/ui/tela_rivais.gd. 'nivel_rel' é o quanto cada um começa acima do seu time; por semana ele sobe 1 (2 se perdeu o último duelo de vocês, 0 se ganhou), sempre entre 'abaixo' e 'acima' do seu time. 'premio' sai na vitória do duelo marcado da semana; 'premio_tres' ao vencer os três na mesma semana. Nas falas: {placar}, {el} (elemento que mais os venceu) e {novo} (o que ele trouxe para responder).",
+ "nivel_min": 16,
+ "abaixo": 1,
+ "acima": 2,
+ "nivel_max": 50,
+ "vitorias_para_responder": 2,
+ "premio": [["aco", 6000], ["tesouro_prata", 1]],
+ "consolo": [["aco", 600]],
+ "premio_tres": [["tesouro_ouro", 1], ["selo_ouro", 2]],
+ "rivais": [
+  {"id": "vela", "mago": "arena_vela", "nivel_rel": 0, "acima": 1, "forca": 0.5, "esperteza": 0.0,
+   "primeira": "Um duelo por semana, só nós dois. Quero ver a sua formação crescer.",
+   "ganhei": "{placar}. Da última vez a formação falou mais alto. Mudou alguma coisa?",
+   "perdi": "{placar}. Você me pegou no último. Treinei a semana inteira por isso.",
+   "resposta": "{placar}. Suas criaturas de {el} me venceram demais. Hoje eu trouxe uma criatura de {novo}."},
+  {"id": "darian", "mago": "aluno_*_darian", "nivel_rel": 1, "forca": 0.82, "esperteza": 0.08,
+   "primeira": "Marca aí: toda semana, um duelo. Eu anoto o placar.",
+   "ganhei": "{placar}. Ganhei a última, lembra? Eu lembro.",
+   "perdi": "{placar}. Aquela última não conta. Meu time subiu de nível.",
+   "resposta": "{placar}. De novo {el}? Previsível. Olha a criatura de {novo} que eu trouxe."},
+  {"id": "ordem", "mago": "liga_*_3", "nivel_rel": 1, "forca": 0.54, "esperteza": 0.05,
+   "primeira": "Sua Ordem anda tomando as nossas torres. Vamos resolver isso num duelo por semana.",
+   "ganhei": "{placar}. Minha Ordem comemorou a última. Quer tentar de novo?",
+   "perdi": "{placar}. Perdi a última, e a Ordem inteira ficou sabendo. Hoje é diferente.",
+   "resposta": "{placar}. Suas criaturas de {el} nos custaram caro. Hoje eu trouxe uma criatura de {novo}."}
+ ]
+}
