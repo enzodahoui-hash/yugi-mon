@@ -211,6 +211,40 @@ func _tela(rng: RandomNumberGenerator) -> void:
 	tela._verificar_fim()
 	tela._sair()
 	for i in 40: await process_frame
+	# F19: chamar com Pó
+	j.inventario.adicionar("po_arcano", 60000 - j.inventario.quantidade("po_arcano"))
+	j.diario.especies_vistas["tatuzim"] = 1
+	var lendaria: String = Dados.especies.keys().filter(func(x): return Dados.especies[x].raridade == "lendaria")[0]
+	_ok(Alfa.barra_chamado(j, "tatuzim", Rotina.agora()) == "" and not Alfa.atende(lendaria), "espécie vista atende, lendária não")
+	_ok(Alfa.barra_chamado(j, "gotelim", Rotina.agora()) != "" or j.diario.especies_vistas.has("gotelim") or j.diario.especies_capturadas.has("gotelim"), "só quem já foi vista")
+	mundo.abrir_bestiario()
+	var bes: TelaBestiario = await _achar(func(c): return c is TelaBestiario)
+	bes.mostrar("tatuzim")
+	for i in 20: await process_frame
+	_ok(not bes.btn_alfa.disabled, "o botão do Alfa está no Bestiário")
+	await _print("alfa_chamar")
+	bes.btn_alfa.pressed.emit()
+	for i in 10: await process_frame
+	await _print("alfa_chamar_pergunta")
+	var sim: JanelaSim = bes.get_children().filter(func(c): return c is JanelaSim)[0]
+	sim.btn_sim.pressed.emit()
+	w = await _achar(func(c): return c is JanelaAlfa)
+	_ok(w != null and j.inventario.quantidade("po_arcano") == 60000, "ainda não cobrou")
+	if w == null: return
+	w.btn_sair.pressed.emit()
+	for i in 20: await process_frame
+	_ok(j.inventario.quantidade("po_arcano") == 60000 and Alfa.barra_chamado(j, "tatuzim", Rotina.agora()) == "", "desistir não custa nada")
+	mundo.chamar_alfa("tatuzim")
+	w = await _achar(func(c): return c is JanelaAlfa)
+	w.btn_lutar.pressed.emit()
+	tela = await _achar(func(c): return c.get("batalha") != null and c != tela)
+	_ok(tela != null and tela.batalha.alfa and j.inventario.quantidade("po_arcano") == 10000, "aceitou: 50 mil de Pó")
+	_ok(Alfa.barra_chamado(j, "tatuzim", Rotina.agora()).begins_with("Já chamou"), "um por dia")
+	while tela._tocando: await process_frame
+	tela.batalha.fugir()
+	tela._verificar_fim()
+	tela._sair()
+	for i in 40: await process_frame
 	# Vencer já, na tela
 	var t: Control = load("res://scenes/batalha.tscn").instantiate()
 	t.jogador = j

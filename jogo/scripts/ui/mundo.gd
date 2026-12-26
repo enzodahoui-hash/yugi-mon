@@ -3247,6 +3247,18 @@ func oferecer_reanimar(lista: Array, depois := Callable(), recusou := Callable()
 
 ## `procurado`: o contrato da Guilda, quando quem saiu da moita é o Procurado (core/guilda.gd).
 ## `fundo`: cenário da luta (arte/batalha/<fundo>.png); vazio usa o do elemento do inimigo.
+var _alfa_chamado := false  # o próximo Alfa veio do chamado do Bestiário: cobra quando a luta é aceita
+
+
+## F19: gasta Pó para enfrentar um Alfa da espécie escolhida. A luta é na arena do elemento dela, de qualquer lugar.
+func chamar_alfa(id: String) -> void:
+	if bloqueado or Alfa.barra_chamado(jogador, id, Rotina.agora()) != "":
+		return
+	_alfa_chamado = true
+	await _encontro(Progressao.especie_base(id), {}, String(Dados.especies[id].elementos[0]), true)
+	_alfa_chamado = false
+
+
 func _encontro(forcar_especie := "", procurado := {}, fundo := "", forcar_alfa := false) -> void:
 	var time_vivo: Array[Mistico] = []
 	for m in jogador.time():
@@ -3294,6 +3306,9 @@ func _encontro(forcar_especie := "", procurado := {}, fundo := "", forcar_alfa :
 		bloqueado = true
 		var aceitou := await JanelaAlfa.perguntar(camada_modal, ini, time_vivo)
 		bloqueado = false
+		if aceitou and _alfa_chamado:
+			Alfa.cobrar_chamado(jogador, Rotina.agora())
+			_autosalvar()  # sair no meio não devolve o chamado
 		if not aceitou:
 			jogador.diario.especies_vistas[Progressao.especie_base(ini.especie_id)] = int(jogador.diario.especies_vistas.get(Progressao.especie_base(ini.especie_id), 0)) + 1
 			return

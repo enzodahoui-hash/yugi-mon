@@ -67,6 +67,7 @@
     "_": "F1, aprovado em 26/12. Alfa: 1 encontro em 12 do nível 15 em diante, nível do time + niveis_a_mais e mult_hp de vida. A cada 'cada' turnos junta força por um turno e solta um golpe de 'forca' vezes (no máximo 'teto' da vida); quem se defende leva só 'guarda' disso e ele perde a vez seguinte. Alvos medidos em tests/teste_alfa.gd: Auto 60 a 70%, pensando perto de 85%.",
     "nivel_min": 15, "chance": 0.0833, "niveis_a_mais": 2, "mult_hp": 1.5,
     "cada": 3, "forca": 2.4, "teto": 0.8, "guarda": 0.25, "premio": 3,
+    "_chamado": "F19: gastar Pó uma vez por dia para chamar um Alfa de uma espécie já vista (Bestiário). Só cobra se o mago aceitar a luta.", "chamado_po": 50000,
     "_vencer_ja": "Selvagem abaixo de vencer_ja_ate do nível do time: botão Vencer já (mesmo Aço e Pó, xp_vencer_ja do XP).",
     "vencer_ja_desde": 9, "vencer_ja_ate": 0.5, "xp_vencer_ja": 0.5
   },

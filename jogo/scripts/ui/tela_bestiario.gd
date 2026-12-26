@@ -225,6 +225,48 @@ func _marca(id: String) -> String:
 	return ""
 
 
+var btn_alfa: Button  # testes
+
+
+## F19: chamar um Alfa desta espécie com Pó Arcano, uma vez por dia.
+func _tem_chamado(id: String) -> bool:
+	return mundo != null and jogador != null and jogador.nivel >= int(Alfa.cfg().nivel_min) and Alfa.atende(id)
+
+
+func _botao_alfa(id: String) -> void:
+	if not _tem_chamado(id):
+		return
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 8)
+	_detalhe.add_child(h)
+	var barra := Alfa.barra_chamado(jogador, id, Rotina.agora())
+	btn_alfa = Tema.botao("Chamar Alfa  ·  %s" % Rotina.milhar(int(Alfa.cfg().chamado_po)), _pedir_alfa.bind(id))
+	btn_alfa.icon = load("res://arte/itens/po_arcano.png")
+	btn_alfa.expand_icon = true
+	btn_alfa.add_theme_constant_override("icon_max_width", 24)
+	btn_alfa.add_theme_font_size_override("font_size", 15)
+	btn_alfa.custom_minimum_size = Vector2(390 if barra == "" else 200, 36)
+	btn_alfa.disabled = barra != ""
+	h.add_child(btn_alfa)
+	if barra != "":
+		var l := Tema.label(barra, 13, Tema.TEXTO_SUAVE)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size = Vector2(180, 36)
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		h.add_child(l)
+
+
+func _pedir_alfa(id: String) -> void:
+	var base := Progressao.especie_base(id)
+	var nivel := mini(maxi(3, mundo._nivel_medio_time()) + int(Alfa.cfg().niveis_a_mais), int(Dados.progressao.mistico.nivel_max_super))
+	var forma := Alfa._forma(base, nivel)
+	var vem := String(Dados.especies[forma].nome) if ArteCriatura.estado_especie(_quem(), forma) != "nunca" else "Uma forma evoluída"
+	JanelaSim.pedir(self, "Chamar um Alfa?", "%s vem no nível %d, mais forte que o seu time, e paga 3 vezes mais.\n\nCusta %s de Pó Arcano, só se você aceitar a luta.\nUm por dia." % [vem, nivel, Rotina.milhar(int(Alfa.cfg().chamado_po))], "Chamar", func():
+		var m = mundo
+		m._fechar_modal(self)
+		m.chamar_alfa.call_deferred(id), "Cancelar")
+
+
 ## Cinco losangos embaixo da arte: os graus de Maestria.
 func _desenhar_graus(c: Control, g: int, meio := Vector2(63, 95), passo := 12.0, r := 4.0) -> void:
 	for i in 5:
@@ -265,7 +307,7 @@ func mostrar(id: String) -> void:
 
 	var arte := ArteCriatura.new()
 	arte.especie_id = id
-	arte.custom_minimum_size = Vector2(390, 160 if aba_ficha == "diario" and est == "capturada" else 210)
+	arte.custom_minimum_size = Vector2(390, 160 if est == "capturada" and (aba_ficha == "diario" or _tem_chamado(id)) else 210)
 	_detalhe.add_child(arte)
 	arte.sombra = ArteCriatura.sombra_de(_quem(), id)
 	if est == "nunca":
@@ -301,6 +343,7 @@ func mostrar(id: String) -> void:
 		lv.custom_minimum_size = Vector2(390, 0)
 		_detalhe.add_child(lv)
 		_detalhe.add_child(Tema.label("Capture para ver a arte, os atributos e a linha evolutiva.", 14, Tema.TEXTO_SUAVE))
+		_botao_alfa(id)
 		return
 	if jogador and not revelar_tudo:
 		var hb := HBoxContainer.new()
@@ -315,6 +358,7 @@ func mostrar(id: String) -> void:
 			ba.custom_minimum_size = Vector2(120 if ch == "ficha" else 262, 38)
 			ba.add_theme_font_size_override("font_size", 16)
 			hb.add_child(ba)
+		_botao_alfa(id)
 		if aba_ficha == "diario":
 			_diario(Progressao.especie_base(id))
 			return
