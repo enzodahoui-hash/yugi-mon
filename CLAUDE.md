@@ -185,6 +185,8 @@ Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), 
 
 - **Selvagem Alfa** (`core/alfa.gd`, números em `progressao.json` → `alfa`): do nível 15, 1 em 12 encontros naturais. Junta força num turno e solta no outro; Defender [D] segura e tira a vez dele. A janela (`ui/janela_alfa.gd`) sempre avisa antes e sair não custa nada. Alvo medido em `teste_alfa`: Auto 60 a 70%, quem defende 85%.
 - **Chamar um Alfa** (F19): botão no Bestiário, 50 mil de Pó uma vez por dia, só espécie já vista e solta na natureza (`Alfa.atende`); cobra quando a luta é aceita (`mundo.chamar_alfa`).
+- **Golpes por tipo** (F20): Dragão tem 12, Elétrico 10 e Metal 10 (`gerar_golpes.py`). Mudou golpe: rode depois `nomes_especies.py` e o `teste_enigma`.
+- **Um sistema por vez, com 3 lutas entre eles** (F21): `Passos.LUTAS_ENTRE`; o ginásio avisa "Você tem 3 de 6 criaturas".
 - **Vencer já** [J]: só contra selvagem de até metade do nível do time; paga metade do XP e não conta como vitória limpa nas sagas.
 - **Próximo passo** (`core/proximo_passo.gd`): sem missão, o pergaminho mostra o que está mais perto de acabar e o toque abre. Sistema novo com prêmio ganha uma linha lá.
 - **Chance da raid** (`core/raid_chance.gd`, pesos em `raids.json` → `chance`): a entrada diz Quase impossível, Difícil ou Boa chance. Os pesos vêm de 6.450 raids simuladas; mudou vida, ataque ou desvio das raids, meça de novo.

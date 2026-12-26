@@ -257,6 +257,8 @@ func _acoes(tr: Dictionary, minha: String) -> void:
 	elif String(tr.ordem) != "" and String(tr.ordem) != minha:
 		botoes["lutar"] = PecasGinasio.botao(self, "Lutar contra as guardiãs", r, _preparar_luta, true, 20)
 		dica = "Cada derrota tira %d de ânimo; sem ânimo, a torre cai. Vencendo, uma delas pode vir com você." % int(Ginasios.cfg().animo.por_derrota)
+		if _quantas() < int(Ginasios.cfg().batalha.time_max):
+			dica = _grupo_pequeno()
 	else:
 		dica = Ginasios.motivo_torre(jogador, id)
 		if dica == "":
@@ -265,6 +267,16 @@ func _acoes(tr: Dictionary, minha: String) -> void:
 	var so_texto := not (botoes.has("lutar") or botoes.has("deixar"))
 	var p := PecasGinasio.painel(self, Rect2(340, 660, 600, 42) if so_texto else Rect2(16, 652, 440, 58), Color("#150e26", 0.8), Color(1, 1, 1, 0.16), 1)
 	PecasGinasio.texto(p, dica, 17 if so_texto else 15, Tema.TEXTO, Rect2(12, 8 if so_texto else 6, p.size.x - 24, 26 if so_texto else 48), 1 if so_texto else 0)
+
+
+## Criaturas do jogador, contando as caídas e as ocupadas.
+func _quantas() -> int:
+	return jogador.estabulo.size()
+
+
+func _grupo_pequeno() -> String:
+	var n := int(Ginasios.cfg().batalha.time_max)
+	return "Você tem %d de %d criaturas para o grupo. Capture mais para ter reservas quando uma cair." % [_quantas(), n]
 
 
 ## A bandeja de frutas embaixo da arena: as mesmas da captura e o Doce de Ânimo. Tocar numa delas dá na hora; a
@@ -383,7 +395,9 @@ func escolher_time() -> EscolhaMisticos:
 	var livres: Array = jogador.estabulo.filter(func(m): return jogador.onde_esta(m.uid) == "" and not m.caido())
 	livres.sort_custom(func(a, b): return a.pm() > b.pm())
 	var n := int(Ginasios.cfg().batalha.time_max)
-	var e := _escolha(livres, n, "Seu grupo para o ginásio", "Até %d criaturas, uma por vez. Quem cair só volta a lutar depois de uma Poção. As mais fortes já vêm marcadas. Dá para trocar no meio da luta." % n, "Lutar")
+	var e := _escolha(livres, n, "Seu grupo para o ginásio", "Até %d criaturas, uma por vez: a próxima entra quando uma cair. As mais fortes já vêm marcadas." % n, "Lutar")
+	if _quantas() < n:
+		e.ajuda = _grupo_pequeno()
 	e.escolhidos = livres.slice(0, n).map(func(m): return m.uid)
 	e.escolheu.connect(func(uids):
 		e.queue_free()

@@ -48,6 +48,9 @@ func _regras() -> void:
 			j.talentos["domador_1_1"] = true
 			_ok(Passos.feita(j, p), "aprendeu, está feito")
 		_ok(Passos.concluir(j, p) != "", "prêmio de %s" % p.id)
+		j.diario.batalhas += 2
+		_ok(Passos.atual(j).is_empty(), "depois de %s, 2 lutas ainda não bastam" % p.id)
+		j.diario.batalhas += 1
 	_ok(ids == ["rotina", "totem", "oficina", "ginasio", "semana", "arvore"], "ordem: %s" % str(ids))
 	var antes := j.inventario.essencia_mistica
 	_ok(not Passos.apresentar(j, Passos.passo("semana")) or j.inventario.essencia_mistica == antes, "o presente não se repete")
@@ -103,6 +106,10 @@ func _mundo() -> void:
 	await create_timer(1.0).timeout
 	_ok(Passos.estado(j).feitos.has("semana"), "visitou, tarefa feita")
 	await _print("passos_premio")
+	u._t = 0.0
+	await create_timer(0.8).timeout
+	_ok(not u.botao.visible, "o próximo sistema espera 3 lutas")
+	j.diario.batalhas += 3
 	u._t = 0.0
 	await create_timer(0.8).timeout
 	_ok("Árvore" in u._titulo.text and j.inventario.essencia_mistica >= 20, "depois vem a Árvore")

@@ -551,6 +551,14 @@ func _prints() -> void:
 	tr1.guardas = eram
 	var e: EscolhaMisticos = m.ginasios_ui.tela.escolher_time()
 	_ok(e.escolhidos.size() == 6, "o grupo já vem montado com 6")
+	var todas: Array = j.estabulo.duplicate()
+	j.estabulo.assign(todas.slice(0, 3))
+	var e3: EscolhaMisticos = m.ginasios_ui.tela.escolher_time()
+	_ok("3 de 6 criaturas" in e3.ajuda, "com 3 criaturas, avisa: %s" % e3.ajuda)
+	await _foto("ginasio_grupo_pequeno")
+	e3.queue_free()
+	j.estabulo.assign(todas)
+	await process_frame
 	await _foto("ginasio_escolher_time")
 	e.queue_free()
 	m._fechar_modal(m.ginasios_ui.tela)

@@ -2,7 +2,11 @@ class_name Passos
 extends RefCounted
 ## Um sistema novo por vez (C6): cada um abre num nível, com uma frase, uma tarefa curta e um prêmio. Só o primeiro
 ## passo aberto aparece; o seguinte espera a tarefa dele. Dados em data/passos.json.
-## Save: Jogador.mundo.passos {feitos: {id: true}, tinha: {id: true}, visto: id, abriu: {tela: true}}.
+## Save: Jogador.mundo.passos {feitos: {id: true}, tinha: {id: true}, visto: id, abriu: {tela: true},
+## luta: quantas lutas o mago tinha quando fechou o último passo}.
+
+## Lutas entre um sistema novo e o próximo (F21): dá tempo de usar um antes de conhecer outro.
+const LUTAS_ENTRE := 3
 
 static var _lista: Array = []
 
@@ -41,9 +45,11 @@ static func aberto(j: Jogador, id: String) -> bool:
 	return j.nivel >= int(passo(id).nivel) or bool(estado(j).tinha.get(id, false))
 
 
-## O passo que o jogador tem para fazer agora ({} = nenhum).
+## O passo que o jogador tem para fazer agora ({} = nenhum, ou ainda faltam lutas desde o anterior).
 static func atual(j: Jogador) -> Dictionary:
 	var e := estado(j)
+	if e.has("luta") and int(j.diario.get("batalhas", 0)) < int(e.luta) + LUTAS_ENTRE:
+		return {}
 	for p in lista():
 		if j.nivel >= int(p.nivel) and not e.feitos.has(p.id):
 			return p
@@ -87,6 +93,7 @@ static func feita(j: Jogador, p: Dictionary) -> bool:
 ## Fecha o passo e dá o prêmio. Devolve o texto do prêmio.
 static func concluir(j: Jogador, p: Dictionary) -> String:
 	estado(j).feitos[p.id] = true
+	estado(j)["luta"] = int(j.diario.get("batalhas", 0))
 	for it in p.premio:
 		_dar(j, it)
 	return Rotina.texto_itens(p.premio)
