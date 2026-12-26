@@ -249,6 +249,11 @@ static func avancar(j: Jogador, t := -1) -> void:
 	if t < 0:
 		t = agora()
 	_nivel_fixo = nivel_base(j)
+	if ordem(j) != "" and liberado(j):  # o placar conta as torres de todos os reinos, visitados ou não
+		torres_do_mapa("")
+		for mid in _torres:
+			for x in _torres[mid]:
+				torre(j, String(x.id), t)
 	for id in estado(j).torres.keys():
 		if int(estado(j).get("treino", 0)) < 1 and not info(id).is_empty():  # saves de antes de 24/12: as guardiãs antigas ficaram para trás
 			_treinar(j, id, estado(j).torres[id], t, 99)
@@ -258,6 +263,7 @@ static func avancar(j: Jogador, t := -1) -> void:
 		_avancar_torre(j, id, estado(j).torres[id], t)
 	estado(j).treino = 1
 	_nivel_fixo = 0
+	PlacarOrdens.fechar(j, t)
 
 
 ## Os magos treinam: a guardiã que ficou muito abaixo das suas sobe até `n` níveis (nunca passa da sua média).
@@ -303,11 +309,12 @@ static func chance_segurar(j: Jogador, tr: Dictionary, g: Dictionary) -> float:
 
 
 ## Um mago rival ataca a torre com a sua guardiã. Devolve se ela segurou.
-static func atacar_minha(j: Jogador, tr: Dictionary, r: RandomNumberGenerator) -> bool:
+static func atacar_minha(j: Jogador, tr: Dictionary, r: RandomNumberGenerator, t := -1) -> bool:
 	var meu := minha_guarda(tr)
 	var segurou := r.randf() < chance_segurar(j, tr, meu)
 	if segurou:
 		meu["defesas"] = int(meu.get("defesas", 0)) + 1
+		PlacarOrdens.defendeu(j, t if t >= 0 else agora())
 	for g in tr.guardas:
 		g.animo = maxf(0.0, float(g.animo) - float(cfg().animo.ataque_segurou if segurou else cfg().animo.ataque_acertou))
 	return segurou
@@ -319,6 +326,7 @@ static func _passo(j: Jogador, id: String, tr: Dictionary, t: int) -> void:
 	var r := _rng(j, id, int(t / passo))
 	var n: Dictionary = cfg().npc
 	var meu := minha_guarda(tr)
+	PlacarOrdens.segurou(j, tr, t, passo)
 	if int(t / HORA) != int((t - passo) / HORA):
 		_treinar(j, id, tr, t, 1)
 	for g in tr.guardas:
@@ -333,7 +341,7 @@ static func _passo(j: Jogador, id: String, tr: Dictionary, t: int) -> void:
 			var outras := ordens().filter(func(o): return o != ordem(j))
 			o_rival = outras[r.randi() % outras.size()]
 			rival = String(n.magos[r.randi() % n.magos.size()])
-			atacar_minha(j, tr, r)
+			atacar_minha(j, tr, r, t)
 		elif tr.guardas.size() < int(n.guardas_max) and r.randf() < float(n.chance_aliado):
 			tr.guardas.append(_guarda_npc(j, id, String(tr.ordem), t, r))  # um aliado da mesma cor veio ajudar
 	elif not tr.guardas.is_empty() and tr.guardas.size() < int(n.guardas_max) and r.randf() < float(n.chance_reforco):
@@ -343,6 +351,8 @@ static func _passo(j: Jogador, id: String, tr: Dictionary, t: int) -> void:
 			tr.guardas.erase(g)
 			if String(g.uid) != "":
 				_voltou(j, id, g, t, "%s, da %s, venceu" % [rival, nome_ordem(o_rival)] if rival != "" else "ela ficou sem ânimo")
+				if rival != "":
+					PlacarOrdens.anotar_queda(j, id, rival, o_rival, j.buscar(String(g.uid)), t)
 	if tr.guardas.is_empty():
 		_ocupar_npc(j, id, tr, t, r)
 		if o_rival != "":  # quem derrubou fica com a torre
@@ -350,6 +360,20 @@ static func _passo(j: Jogador, id: String, tr: Dictionary, t: int) -> void:
 			for g in tr.guardas:
 				g.sp = especie_para(o_rival, int(g.nivel), r)
 			tr.guardas[0].mago = rival
+	elif meu.is_empty() and t - int(Andarilhos.estado(j).torre.get(id, 0)) >= passo and r.randf() < float(cfg().placar.chance_guerra):
+		_virar(j, id, tr, t, r)
+
+
+## As Ordens também brigam entre si, e aliados seus tomam torres: sem isso o placar ficaria parado.
+static func _virar(j: Jogador, id: String, tr: Dictionary, t: int, r: RandomNumberGenerator) -> void:
+	var nova: Array = ordens().filter(func(o): return o != String(tr.ordem))
+	var o := String(nova[r.randi() % nova.size()])
+	if o == ordem(j) and r.randf() >= float(cfg().placar.chance_aliada):
+		return
+	tr.ordem = o
+	tr.guardas = []
+	for i in r.randi_range(int(cfg().npc.guardas_min), int(cfg().npc.guardas_max) - 1):
+		tr.guardas.append(_guarda_npc(j, id, String(tr.ordem), t, r))
 
 
 static func _noticia(j: Jogador, icone: String, titulo: String, texto: String, cor_n: Color) -> void:
@@ -509,6 +533,9 @@ static func colocar(j: Jogador, id: String, m: Mistico, t := -1) -> String:
 		tr.visto = t
 	tr.ordem = ordem(j)
 	tr.guardas.append({"sp": m.especie_id, "nivel": m.nivel, "semente": 0, "mago": j.nome, "animo": 100.0, "desde": t, "uid": m.uid, "pago": -1, "defesas": 0})
+	if t - int(tr.get("retomada", 0)) < 1800:  # pôs alguém logo depois de retomar: esta guarda também rende mais
+		tr.guardas.back()["retomada"] = true
+	tr.erase("retomada")
 	return ""
 
 
@@ -518,7 +545,8 @@ static func lumes_ao_voltar(_j: Jogador, g: Dictionary, t := -1) -> int:
 		t = agora()
 	var c: Dictionary = cfg().lumes
 	var mi := int((t - int(g.desde)) / 60)
-	return int(mi * float(c.por_hora) / 60.0) + int(g.get("defesas", 0)) * int(c.por_defesa) if mi >= int(c.volta_min) else 0
+	var n := int(mi * float(c.por_hora) / 60.0) + int(g.get("defesas", 0)) * int(c.por_defesa) if mi >= int(c.volta_min) else 0
+	return int(n * PlacarOrdens.mult_retomada()) if g.get("retomada", false) else n
 
 
 ## O que acontece se chamar a guardiã agora, para a pergunta da tela.
@@ -636,7 +664,12 @@ static func fim_da_luta(j: Jogador, id: String, caidas: Array, time: Array, venc
 		if mapa_id != "" and not mapa_id in estado(j).mapas_tomados:
 			estado(j).mapas_tomados.append(mapa_id)
 		textos.append_array(somar_rush(j, t))
-		textos.push_front("A torre ficou sem dono! " + texto_lumes(ganhar_lumes(j, int(cfg().lumes.conquista), t)))
+		PlacarOrdens.tomou(j, t)
+		var volta := PlacarOrdens.retomou(j, id, t)
+		if not volta.is_empty():
+			tr["retomada"] = t
+		var mult := PlacarOrdens.mult_retomada() if not volta.is_empty() else 1.0
+		textos.push_front(("Retomada! %s perdeu a torre. " % volta.mago if not volta.is_empty() else "A torre ficou sem dono! ") + texto_lumes(ganhar_lumes(j, int(int(cfg().lumes.conquista) * mult), t)))
 	j.inventario.adicionar("doce_animo", doces)
 	textos.append("+%d Doce%s de Ânimo, +%d Seiva Arcana" % [doces, "s" if doces > 1 else "", ess])
 	var qf: Array = Captura.dados().queda.ginasio

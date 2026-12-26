@@ -1438,6 +1438,8 @@ func seguir_proximo_passo() -> void:
 			circuito_ui.abrir()
 		"rivais":
 			rivais_ui.abrir()
+		"placar_ordens":
+			ginasios_ui.abrir_placar()
 		"desafio":
 			desafio_mes_ui.abrir()
 		"oficina":

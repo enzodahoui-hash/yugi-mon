@@ -151,7 +151,7 @@ static func agir(j: Jogador, id: String, bot: Dictionary, acao: String, r: Rando
 	elif acao == "atacar" and pode_atacar(j, id, bot, t):
 		res.texto = "%s atacou a Torre %s." % [bot.nome, nome_t]
 		if res.minha:
-			if Ginasios.atacar_minha(j, tr, r):
+			if Ginasios.atacar_minha(j, tr, r, t):
 				var mm := j.buscar(String(meu.uid))
 				res.texto = "%s segurou o ataque de %s na Torre %s! +%d Lumes na volta." % [mm.nome_exibido() if mm else "Sua guardiã", bot.nome, nome_t, int(Ginasios.cfg().lumes.por_defesa)]
 				res["segurou"] = true
@@ -162,6 +162,7 @@ static func agir(j: Jogador, id: String, bot: Dictionary, acao: String, r: Rando
 			if Ginasios.animo_agora(tr, g, t) <= 0.0:
 				if String(g.uid) != "":
 					Ginasios._voltou(j, id, g, t, "%s, da %s, venceu" % [bot.nome, Ginasios.nome_ordem(String(bot.ordem))])
+					PlacarOrdens.anotar_queda(j, id, String(bot.nome), String(bot.ordem), j.buscar(String(g.uid)), t)
 					res["caiu"] = true
 				tr.guardas.erase(g)
 		if tr.guardas.is_empty():
@@ -192,6 +193,7 @@ static func espantar(j: Jogador, id: String, t := -1) -> void:
 	var g := Ginasios.minha_guarda(Ginasios.torre(j, id, t))
 	if not g.is_empty():
 		g["defesas"] = int(g.get("defesas", 0)) + 1
+		PlacarOrdens.defendeu(j, t)
 		g.animo = minf(100.0, float(g.animo) + 15.0)
 
 

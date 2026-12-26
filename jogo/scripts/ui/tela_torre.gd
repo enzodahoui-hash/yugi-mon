@@ -40,6 +40,9 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	size = Vector2(1280, 720)
 	theme = Tema.obter()
+	var rec := PlacarOrdens.recado(jogador, id)
+	if not rec.is_empty():
+		_msg = "%s tomou esta torre de você. Retome em %s: +50%% de Lumes." % [rec.mago, Ginasios.tempo_curto(PlacarOrdens.falta(rec))]
 	_montar()
 
 

@@ -87,6 +87,12 @@
   "doces": [1, 2],
   "doces_conquista": 2
  },
+ "placar": {
+  "_comentario": "Placar das Ordens (F9, 26/12). por_hora: pontos por hora de cada torre; por_torre e por_defesa: o que o jogador soma. premios: Lumes do 1º, 2º e 3º lugar para quem deu ajuda_min pontos. chance_guerra: a cada passo, uma torre sem criatura sua troca de Ordem. chance_aliada: quando cairia para a sua Ordem, a chance de cair mesmo (o resto é com você).",
+  "por_hora": 1, "por_torre": 5, "por_defesa": 1, "ajuda_min": 50, "premios": [150, 80, 40], "chance_guerra": 0.008, "chance_aliada": 0.8,
+  "retomar_h": 24, "retomar_mult": 1.5,
+  "recados": ["A Torre {torre} fica comigo agora. Venha buscar, se puder.", "{criatura} lutou bem. Só não bastou.", "Avise a sua Ordem: a Torre {torre} mudou de cor.", "Volte com um time melhor. Eu espero aqui em cima.", "Bela vista daqui da Torre {torre}. Pena que era sua.", "Diga à {criatura} que foi um bom duelo."]
+ },
  "rush": {
   "_comentario": "Torres derrubadas no mesmo dia: cada marco paga uma vez.",
   "marcos": [

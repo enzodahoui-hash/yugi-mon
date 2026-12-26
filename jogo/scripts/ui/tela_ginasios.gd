@@ -5,6 +5,7 @@ extends Control
 signal mudou
 signal ir_ate(id: String)
 signal montarias
+signal placar
 
 var jogador: Jogador
 var mapa: Mapa
@@ -49,6 +50,7 @@ func _montar() -> void:
 	PecasGinasio.texto(pl, "%d Lumes" % Ginasios.lumes(jogador), 24, Color("#ffe27a"), Rect2(80, 8, 290, 32), 0, true)
 	PecasGinasio.texto(pl, "Hoje: %d de %d" % [Ginasios.lumes_hoje(jogador), Ginasios.limite_dia(jogador)], 15, Tema.TEXTO_SUAVE, Rect2(80, 40, 290, 22))
 	botoes["montarias"] = PecasGinasio.botao(self, "Gastar Lumes", Rect2(620, 28, 224, 48), func(): montarias.emit(), true, 16)
+	botoes["placar"] = PecasGinasio.botao(self, "Placar das Ordens (%dº)" % PlacarOrdens.lugar(jogador), Rect2(366, 28, 240, 48), func(): placar.emit(), false, 16)
 	_minhas()
 	_do_reino()
 	if _msg != "":

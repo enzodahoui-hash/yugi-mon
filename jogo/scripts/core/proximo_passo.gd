@@ -9,7 +9,7 @@ const COMPRAR := 0.62
 
 
 static func lista(j: Jogador, t: int) -> Array:
-	var r: Array = _meta(j, t) + _circuito(j, t) + _rivais(j, t) + _mitica(j, t) + _desafio(j) + _oficina(j)
+	var r: Array = _meta(j, t) + _circuito(j, t) + _rivais(j, t) + _torres(j) + _mitica(j, t) + _desafio(j) + _oficina(j)
 	r.sort_custom(func(a, b): return float(a.perto) > float(b.perto))
 	return r
 
@@ -35,6 +35,17 @@ static func _meta(j: Jogador, t: int) -> Array:
 				r.append({"id": "meta_" + String(mt.conta), "titulo": "Meta da semana", "texto": "%s: %s de %s." % [mt.texto, Rotina.milhar(n), Rotina.milhar(int(mt.alvo))],
 					"perto": 0.95 * n / float(mt.alvo), "acao": "semana"})
 	return r
+
+
+static func _torres(j: Jogador) -> Array:
+	if not Ginasios.liberado(j) or Ginasios.ordem(j) == "":
+		return []
+	var l := PlacarOrdens.recados(j)
+	if l.is_empty():
+		return []
+	var r: Dictionary = l[0][1]
+	return [{"id": "retomar", "titulo": "Tome de volta", "texto": "%s ficou com a Torre %s: +50%% de Lumes por mais %s." % [r.mago, Ginasios.info(String(l[0][0])).nome, Ginasios.tempo_curto(PlacarOrdens.falta(r))],
+		"perto": 0.6, "acao": "placar_ordens"}]
 
 
 static func _rivais(j: Jogador, t: int) -> Array:

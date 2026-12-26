@@ -321,6 +321,28 @@ func abrir_painel() -> void:
 	p.montarias.connect(func():
 		m._fechar_modal(p)
 		m.montarias_ui.abrir_loja())
+	p.placar.connect(func():
+		m._fechar_modal(p)
+		abrir_placar.call_deferred())
+	m._abrir_modal(p)
+
+
+## Placar das Ordens (F9).
+func abrir_placar() -> void:
+	if m.bloqueado:
+		return
+	if not Ginasios.liberado(m.jogador):
+		m._dialogo(["Os ginásios abrem no nível de mago %d." % int(Ginasios.cfg().nivel_min)])
+		return
+	if not await _pedir_cor():
+		return
+	Ginasios.avancar(m.jogador)
+	var p := TelaPlacarOrdens.new()
+	p.jogador = m.jogador
+	p.mapa_id = m.mapa.id
+	p.ir_ate.connect(func(id):
+		m._fechar_modal(p)
+		ir_ate(id))
 	m._abrir_modal(p)
 
 
