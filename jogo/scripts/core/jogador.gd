@@ -488,6 +488,7 @@ func dar_xp(q: int) -> int:
 		pontos_livres += int(Dados.progressao.mago.pontos_atributo_por_nivel)
 		_recompensa_de_nivel()
 	if subiu > 0:
+		TorreSemFim.dar_marcos(self)
 		var t := Espiritos.verificar_presente(self)
 		if t != "":
 			avisos.append(t)

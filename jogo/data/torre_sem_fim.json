@@ -1,0 +1,19 @@
+{
+ "_sobre": "Torre sem Fim e marcos do mago (F8, scripts/core/torre_sem_fim.gd). Uma regra por semana (ids de desafio_mes.json). Força do rival no andar n: forca[0] + forca[1] x n (até forca[2]); esperteza do mesmo jeito; nível = nivel[0] + n / nivel[1] (até nivel[2]). 'quedas' = derrotas por dia. 'usos' = vitórias por criatura na semana. Prêmio a cada 5 andares: aco[0] + aco[1] x n, mais o item da vez. A semana nova começa na metade do recorde (múltiplo de 5).",
+ "nivel_min": 45,
+ "usos": 3,
+ "quedas": 3,
+ "regras": ["mil", "copa", "dois_mil", "clima_a", "clima_b", "sem_cartas", "pesado", "dupla", "relogio", "mana", "frente"],
+ "forca": [0.5, 0.03, 2.5],
+ "esperteza": [0.2, 0.05, 1.0],
+ "nivel": [-2, 6, 6],
+ "aco": [2000, 400],
+ "itens": [["tesouro_prata", 1], ["selo_ouro", 4], ["tesouro_ouro", 1], ["selo_diamante", 1], ["tesouro_runico", 1], ["doce_universal", 10]],
+ "marcos": [
+  {"nivel": 45, "tipo": "movel", "id": "torre_estandarte", "nome": "Estandarte da Torre", "texto": "Para a parede da sua casa."},
+  {"nivel": 55, "tipo": "efeito", "id": "estrelas", "nome": "Rastro de Estrelas", "texto": "Estrelas ficam no chão por onde você passa."},
+  {"nivel": 65, "tipo": "traje", "id": "marco_abissal", "nome": "Armadura do Dragão Abissal", "texto": "Um traje novo no seu guarda-roupa."},
+  {"nivel": 70, "tipo": "efeito", "id": "aura", "nome": "Aura Arcana", "texto": "Um círculo de runas gira debaixo dos seus pés."},
+  {"nivel": 75, "tipo": "traje", "id": "marco_noite", "nome": "Armadura da Noite Celeste", "texto": "Um traje novo no seu guarda-roupa."}
+ ]
+}

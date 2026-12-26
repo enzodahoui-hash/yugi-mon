@@ -118,13 +118,18 @@ static func usos(j: Jogador, uid: String, fora_do_andar := -1) -> int:
 	return n
 
 
+## O mesmo, para um andar do Desafio ou da Torre sem Fim (que conta por semana).
+static func usos_em(j: Jogador, uid: String, a: Dictionary) -> int:
+	return TorreSemFim.usos(j, uid) if a.has("torre") else usos(j, uid, int(a.k))
+
+
 ## Por que esta criatura não entra no andar ("" = pode).
 static func barra(j: Jogador, m: Mistico, a: Dictionary) -> String:
 	if m.caido():
 		return "Exausta"
 	if j.onde_esta(m.uid) != "":
 		return "Ocupada agora"
-	if usos(j, m.uid, int(a.k)) >= int(cfg().usos):
+	if usos_em(j, m.uid, a) >= int(cfg().usos):
 		return "Já venceu 3"
 	var e: Dictionary = Dados.especies[m.especie_id]
 	var rar := String(e.raridade)
@@ -166,7 +171,7 @@ static func sugerir(j: Jogador, a: Dictionary) -> Array[Mistico]:
 	var teto := Runas.teto(String(a.liga))
 	var nota := {}
 	for m in l:
-		nota[m] = float(m.pm() if teto <= 0 else mini(m.pm(), teto)) * (1.0 - 0.06 * usos(j, m.uid, int(a.k)))
+		nota[m] = float(m.pm() if teto <= 0 else mini(m.pm(), teto)) * (1.0 - 0.06 * usos_em(j, m.uid, a))
 	l.sort_custom(func(x, y): return nota[x] > nota[y])
 	var t: Array[Mistico] = []
 	for m in l:

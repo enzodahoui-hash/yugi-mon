@@ -321,7 +321,7 @@ func _vaga(c: Control, p: Vector2, larg: float, m: Mistico, a: Dictionary) -> vo
 	_criatura(m, Rect2(20, 4, larg - 40, 72), v)
 	_txt(m.nome_exibido(), 13, Tema.TEXTO, Vector2(4, 76), v, larg - 8, true, true)
 	_txt("PM %s" % Rotina.milhar(m.pm()), 13, Tema.TEXTO_SUAVE, Vector2(0, 95), v, larg, false, true)
-	_pontos(v, Vector2(larg - 12, 12), DesafioMes.usos(jogador, m.uid, int(a.k)))
+	_pontos(v, Vector2(larg - 12, 12), DesafioMes.usos_em(jogador, m.uid, a))
 
 
 ## Três bolinhas em pé: em quantos andares a criatura já venceu.
@@ -353,8 +353,8 @@ func _abrir_escolha() -> void:
 	_escolha.size = Vector2(1224, 568)
 	_escolha.add_theme_stylebox_override("panel", Tema.caixa(Color("#120d26"), 14, Tema.OURO, 2, 0))
 	add_child(_escolha)
-	_txt("Andar %d  ·  %s" % [andar + 1, a.nome], 21, Tema.OURO, Vector2(20, 10), _escolha, 560, true)
-	_txt("As bolinhas laranja contam os andares que a criatura já venceu neste mês.", 14, Tema.TEXTO_SUAVE, Vector2(20, 42), _escolha, 640)
+	_txt("Andar %d  ·  %s" % [int(a.k) + 1, a.nome], 21, Tema.OURO, Vector2(20, 10), _escolha, 560, true)
+	_txt("As bolinhas laranja contam os andares que a criatura já venceu %s." % ("nesta semana" if a.has("torre") else "neste mês"), 14, Tema.TEXTO_SUAVE, Vector2(20, 42), _escolha, 640)
 	var conta := _txt("", 17, Tema.TEXTO, Vector2(700, 18), _escolha, 150, true, true)
 	var sug := Tema.botao("Sugerir", func():
 		time = DesafioMes.sugerir(jogador, a)
@@ -395,7 +395,7 @@ func _abrir_escolha() -> void:
 		_criatura(m, Rect2(18, 4, 89, 74), b)
 		_txt(m.nome_exibido(), 13, Tema.TEXTO, Vector2(4, 78), b, 117, true, true)
 		_txt("Nv %d  ·  PM %s" % [m.nivel, Rotina.milhar(m.pm())], 12, Tema.TEXTO_SUAVE, Vector2(2, 99), b, 121, false, true)
-		_pontos(b, Vector2(113, 12), DesafioMes.usos(jogador, m.uid, int(a.k)))
+		_pontos(b, Vector2(113, 12), DesafioMes.usos_em(jogador, m.uid, a))
 		b.pressed.connect(func():
 			if m in time:
 				time.erase(m)

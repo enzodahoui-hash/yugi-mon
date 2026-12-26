@@ -521,7 +521,8 @@ func _painel_recordes(titulo: String, icone: String, nota: String, onde: Rect2) 
 	v.add_child(h)
 	h.add_child(Tema.icone_item(icone, 30))
 	h.add_child(Tema.label(titulo, 20, Tema.OURO, true))
-	v.add_child(Tema.label(nota, 13, Tema.TEXTO_SUAVE))
+	if nota != "":
+		v.add_child(Tema.label(nota, 13, Tema.TEXTO_SUAVE))
 	return v
 
 
@@ -544,9 +545,12 @@ func _montar_recordes() -> void:
 	for k in 12:
 		var r := Recordes.do_desafio(j, k)
 		_linha_recorde(v, "Andar %d" % (k + 1), Recordes.texto("desafio", r) if r > 0 else "sem recorde", r > 0)
-	v = _painel_recordes("Torre mais rápida", "medalha_ouro", "Vencer todas de uma torre com %d guardiãs ou mais" % Recordes.TORRE_MIN, Rect2(372, 372, 438, 108))
+	v = _painel_recordes("Torres", "torre_sem_fim", "", Rect2(372, 372, 438, 108))
 	var tr := Recordes.valor(j, "torre")
-	_linha_recorde(v, "Melhor tempo", Recordes.texto("torre", tr) if tr > 0 else "sem recorde", tr > 0)
+	_linha_recorde(v, "Vencer uma torre com %d guardiãs ou mais" % Recordes.TORRE_MIN, Recordes.texto("torre", tr) if tr > 0 else "sem recorde", tr > 0)
+	if TorreSemFim.liberado(j):
+		var tf := TorreSemFim.recorde(j)
+		_linha_recorde(v, "Torre sem Fim", "andar %d" % tf if tf > 0 else "sem recorde", tf > 0)
 	v = _painel_recordes("Circuito dos Magos", "circuito_eclipse", "A divisão mais alta de cada temporada", Rect2(372, 492, 888, 150))
 	var ts := Recordes.temporadas(j).slice(0, 7)
 	if ts.is_empty():

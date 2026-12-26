@@ -129,7 +129,7 @@
    "preco": 10000
   },
   "fantasia_brasalim": {
-   "nome": "Fantasia de Emberlit (o inicial de Fogo)",
+   "nome": "Fantasia de Brasalim (o inicial de Fogo)",
    "categoria": "bichos",
    "preco": 18000
   },
@@ -167,6 +167,18 @@
    "categoria": "festa",
    "preco": -1,
    "origem": "Vem ao chegar à divisão Eclipse no Circuito dos Magos."
+  },
+  "marco_abissal": {
+   "nome": "Armadura do Dragão Abissal",
+   "categoria": "festa",
+   "preco": -1,
+   "origem": "Vem ao chegar ao nível 65 de mago."
+  },
+  "marco_noite": {
+   "nome": "Armadura da Noite Celeste",
+   "categoria": "festa",
+   "preco": -1,
+   "origem": "Vem ao chegar ao nível 75 de mago."
   }
  }
 }

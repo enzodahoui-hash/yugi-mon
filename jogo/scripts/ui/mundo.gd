@@ -117,6 +117,7 @@ var festa_ui: FestaUI  # festa da época: neve, árvore, montes, botão do HUD
 var semana_ui: SemanaUI  # tipo do dia, evento do fim de semana, Pregoeiro
 var passos_ui: PassosUI
 var cronica_ui: CronicaUI  # a história: pistas, perseguições, agentes do Eclipse, balões de quem tem missão
+var torre_ui: TorreSemFimUI  # Torre sem Fim (nível 45) e efeitos dos marcos do mago
 var desafio_mes_ui: DesafioMesUI  # Desafio do Mês: 12 andares com regras
 var enigma_ui: EnigmaUI  # Enigma de Duelo do dia
 var rivais_ui: RivaisUI  # Vela, Darian e o mago de outra Ordem: duelo marcado da semana
@@ -154,6 +155,7 @@ func _ready() -> void:
 	rivais_ui = RivaisUI.new(self)
 	enigma_ui = EnigmaUI.new(self)
 	desafio_mes_ui = DesafioMesUI.new(self)
+	torre_ui = TorreSemFimUI.new(self)
 	casa_ui = CasaUI.new(self)
 	festa_ui = FestaUI.new(self)
 	semana_ui = SemanaUI.new(self)
@@ -186,6 +188,7 @@ func _ready() -> void:
 		Jogador.recuperado = ""
 	if t_ped != "":
 		jogador.avisos.append(t_ped)
+	TorreSemFim.dar_marcos(jogador)  # prêmios de mostrar dos níveis 45 a 75
 	var t_esp := Espiritos.verificar_presente(jogador)  # saves que já passaram do nível 15 ganham o primeiro espírito
 	if t_esp != "":
 		jogador.avisos.append(t_esp)
@@ -1102,6 +1105,8 @@ func _montar() -> void:
 			itens.append(["escudo_duelo", "Três Rivais", "", "Duelos marcados desta semana: faltam %d de 3" % TresRivais.faltam(jogador), rivais_ui.abrir])
 		if DesafioMes.liberado(jogador):
 			itens.append(["desafio_mes", "Desafio do Mês", "", "12 andares com regras: %d de 36 estrelas" % DesafioMes.total(jogador), desafio_mes_ui.abrir])
+		if TorreSemFim.liberado(jogador):
+			itens.append(["torre_sem_fim", "Torre sem Fim", "", "Andar %d  ·  recorde %d" % [int(TorreSemFim.estado(jogador).andar) + 1, TorreSemFim.recorde(jogador)], torre_ui.abrir])
 		itens.append(["ginasio", "Ginásios", "", "Suas torres, guardiãs e Lumes", ginasios_ui.abrir_painel])
 		itens.append(["modo_foto", "Modo Foto", "Z", "Sem painéis, com zoom, filtros e moldura", abrir_foto])
 		itens.append(["cristal_reaprender", "Salvar", "", "Guarda o jogo agora", salvar])
@@ -1448,6 +1453,8 @@ func seguir_proximo_passo() -> void:
 			ginasios_ui.abrir_placar()
 		"desafio":
 			desafio_mes_ui.abrir()
+		"torre":
+			torre_ui.abrir()
 		"oficina":
 			abrir_oficina(String(p.extra))
 		"mitica":
@@ -4664,8 +4671,22 @@ func abrir_trajes(msg := "", erro := false) -> void:
 	topo.add_child(Tema.label("Aço Negro: %s" % Rotina.milhar(jogador.inventario.aco_negro), 19, Tema.OURO))
 	v.add_child(Tema.label(msg if msg != "" else "Clique para vestir. Os trajes da loja custam Aço Negro; os de festa e do Torneio vêm como prêmio.", 15,
 		(Tema.RUIM if erro else Tema.BOM) if msg != "" else Tema.TEXTO_SUAVE))
+	var efs := TorreSemFim.efeitos(jogador)
+	if not efs.is_empty():  # marcos do nível 55 e 70: liga e desliga
+		var le := HBoxContainer.new()
+		le.add_theme_constant_override("separation", 10)
+		le.add_child(Tema.label("Efeitos do mago:", 16, Tema.OURO, true))
+		for ef in efs:
+			var be := Tema.botao("%s: %s" % [ef.nome, "ligado" if ef.ligado else "desligado"], func():
+				TorreSemFim.alternar(jogador, ef.id)
+				jogador.salvar()
+				_fechar_modal(raiz)
+				abrir_trajes())
+			be.add_theme_font_size_override("font_size", 14)
+			le.add_child(be)
+		v.add_child(le)
 	var rol := ScrollContainer.new()
-	rol.custom_minimum_size = Vector2(1150, 520)
+	rol.custom_minimum_size = Vector2(1150, 520 if efs.is_empty() else 472)
 	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(rol)
 	var lista := VBoxContainer.new()
@@ -4674,7 +4695,7 @@ func abrir_trajes(msg := "", erro := false) -> void:
 	var refazer := func(m: String, e: bool):
 		_fechar_modal(raiz)
 		abrir_trajes(m, e)
-	var cats: Dictionary = {"basicos": "Básicos", "mago": "Trajes de mago", "armaduras": "Armaduras", "bichos": "Fantasias de bicho", "festa": "Festas e Torneio"}
+	var cats: Dictionary = {"basicos": "Básicos", "mago": "Trajes de mago", "armaduras": "Armaduras", "bichos": "Fantasias de bicho", "festa": "Festas, Torneio e marcos"}
 	for tid in Dados.trajes:  # categoria nova nunca fica escondida
 		if not cats.has(String(Dados.trajes[tid].categoria)):
 			cats[String(Dados.trajes[tid].categoria)] = String(Dados.trajes[tid].categoria).capitalize()
@@ -4733,7 +4754,7 @@ func _cartao_traje(tid: String, td: Dictionary, refazer: Callable) -> Control:
 			jogador.salvar()
 			refazer.call(e if e != "" else "Você vestiu: %s." % td.nome, e != ""))
 	elif preco < 0:
-		b = Tema.botao("Prêmio de festa" if td.has("origem") else "Recompensa de raid", func(): pass)
+		b = Tema.botao(("Marco do mago" if tid.begins_with("marco_") else "Prêmio de festa") if td.has("origem") else "Recompensa de raid", func(): pass)
 		b.tooltip_text = String(td.get("origem", ""))
 		b.disabled = true
 	else:
@@ -5330,6 +5351,7 @@ func _desenhar_mundo() -> void:
 	for o in lista:
 		match o.tipo:
 			"@":
+				torre_ui.no_chao(c)
 				_desenhar_jogador(c)
 			"festa":
 				festa_ui.desenhar(c, o)

@@ -218,6 +218,8 @@ M = {
     "circuito_estandarte_cristal": ("circuito_estandarte_cristal", "Estandarte de Cristal", "decoracao", 500, {"festa": "circuito", "parede": True}),
     "circuito_estandarte_estrela": ("circuito_estandarte_estrela", "Estandarte da Estrela", "decoracao", 600, {"festa": "circuito", "parede": True}),
     "circuito_estandarte_eclipse": ("circuito_estandarte_eclipse", "Estandarte do Eclipse", "decoracao", 700, {"festa": "circuito", "parede": True}),
+    # marco do nível 45 do mago (data/torre_sem_fim.json)
+    "torre_estandarte": ("torre_estandarte", "Estandarte da Torre", "decoracao", 800, {"festa": "marco", "parede": True}),
 }
 
 CONJUNTOS = {"cabana": "Aconchego da Cabana", "arcano": "Arcano Clássico", "biblioteca": "Biblioteca Arcana",

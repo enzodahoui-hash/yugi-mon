@@ -146,6 +146,9 @@ def main():
     for id_, nome in (("cristal", "Armadura de Cristal"), ("estrela", "Armadura da Estrela"), ("eclipse", "Armadura do Eclipse")):
         cat["trajes"]["circuito_" + id_] = {"nome": nome, "categoria": "festa", "preco": -1,
                                             "origem": "Vem ao chegar à divisão %s no Circuito dos Magos." % id_.capitalize()}
+    # marcos do mago: tingidos do Dragão e da Celeste por gerar_torre_sem_fim.py (níveis em torre_sem_fim.json)
+    for id_, nome, nivel in (("marco_abissal", "Armadura do Dragão Abissal", 65), ("marco_noite", "Armadura da Noite Celeste", 75)):
+        cat["trajes"][id_] = {"nome": nome, "categoria": "festa", "preco": -1, "origem": "Vem ao chegar ao nível %d de mago." % nivel}
     raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     open(os.path.join(raiz, "jogo", "data", "trajes.json"), "w", encoding="utf-8", newline="\n").write(
         json.dumps(cat, ensure_ascii=False, indent=1) + "\n")

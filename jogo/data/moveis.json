@@ -1678,6 +1678,16 @@
    "venda": 350,
    "festa": "circuito",
    "parede": true
+  },
+  "torre_estandarte": {
+   "nome": "Estandarte da Torre",
+   "sprite": "obj_int_torre_estandarte",
+   "categoria": "decoracao",
+   "preco": 800,
+   "w": 1,
+   "venda": 400,
+   "festa": "marco",
+   "parede": true
   }
  }
 }

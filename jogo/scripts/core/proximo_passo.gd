@@ -9,7 +9,7 @@ const COMPRAR := 0.62
 
 
 static func lista(j: Jogador, t: int) -> Array:
-	var r: Array = _meta(j, t) + _circuito(j, t) + _rivais(j, t) + _torres(j) + _enigma(j) + _mitica(j, t) + _desafio(j) + _oficina(j)
+	var r: Array = _meta(j, t) + _circuito(j, t) + _rivais(j, t) + _torres(j) + _enigma(j) + _torre(j) + _mitica(j, t) + _desafio(j) + _oficina(j)
 	r.sort_custom(func(a, b): return float(a.perto) > float(b.perto))
 	return r
 
@@ -35,6 +35,14 @@ static func _meta(j: Jogador, t: int) -> Array:
 				r.append({"id": "meta_" + String(mt.conta), "titulo": "Meta da semana", "texto": "%s: %s de %s." % [mt.texto, Rotina.milhar(n), Rotina.milhar(int(mt.alvo))],
 					"perto": 0.95 * n / float(mt.alvo), "acao": "semana"})
 	return r
+
+
+static func _torre(j: Jogador) -> Array:
+	if not TorreSemFim.liberado(j) or TorreSemFim.folego(j) == 0:
+		return []
+	var n := int(TorreSemFim.estado(j).andar)
+	var falta := 5 - n % 5
+	return [{"id": "torre", "titulo": "Torre sem Fim", "texto": "Falta 1 andar para o próximo prêmio." if falta == 1 else "Faltam %d andares para o próximo prêmio." % falta, "perto": 0.35 + 0.12 * (5 - falta), "acao": "torre"}]
 
 
 static func _enigma(j: Jogador) -> Array:
