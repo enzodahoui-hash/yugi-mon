@@ -9,15 +9,15 @@ var btn_lutar: Button
 var btn_sair: Button
 
 
-static func perguntar(pai: Control, ini: Mistico, time: Array) -> bool:
+static func perguntar(pai: Control, ini: Mistico, time: Array, dourado := false) -> bool:
 	var w := JanelaAlfa.new()
-	w._montar(pai, ini, time)
+	w._montar(pai, ini, time, dourado)
 	var r: bool = await w.escolheu
 	w.queue_free()
 	return r
 
 
-func _montar(pai: Control, ini: Mistico, time: Array) -> void:
+func _montar(pai: Control, ini: Mistico, time: Array, dourado := false) -> void:
 	size = Vector2(1280, 720)
 	theme = Tema.obter()
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -28,13 +28,15 @@ func _montar(pai: Control, ini: Mistico, time: Array) -> void:
 	f.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(f)
 	var p := PanelContainer.new()
-	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 18, VERMELHO, 3, 24))
+	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL if not dourado else Color("#2f2010"), 18, VERMELHO if not dourado else InvasaoUI.OURO, 3, 24))
 	add_child(p)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 26)
 	p.add_child(h)
 	var a := ArteCriatura.new()
 	a.de_mistico(ini)
+	if dourado:
+		a.modulate = Color(1.2, 1.06, 0.76)
 	a.custom_minimum_size = Vector2(270, 270)
 	a.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	h.add_child(a)
@@ -42,7 +44,7 @@ func _montar(pai: Control, ini: Mistico, time: Array) -> void:
 	v.add_theme_constant_override("separation", 10)
 	v.custom_minimum_size = Vector2(500, 0)
 	h.add_child(v)
-	v.add_child(Tema.label("Selvagem Alfa!", 30, VERMELHO, true))
+	v.add_child(Tema.label("Selvagem Alfa!" if not dourado else "Alfa Dourado!", 30, VERMELHO if not dourado else InvasaoUI.OURO, true))
 	v.add_child(Tema.label("%s%s  ·  Nv %d  ·  muito mais vida" % [ini.nome_exibido(), ini.marcas(), ini.nivel], 20, Color.WHITE, true))
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 8)
@@ -61,7 +63,7 @@ func _montar(pai: Control, ini: Mistico, time: Array) -> void:
 	_linha(v, "No seu time, %s." % ("leva vantagem: " + ", ".join(bons.map(func(m): return m.nome_exibido()))) if not bons.is_empty() else "Ninguém do seu time leva vantagem contra ele.",
 		Color("#7dffa0") if not bons.is_empty() else Color("#ffb0a0"))
 	_linha(v, "Ele junta força e solta um golpe enorme. Quando avisar, toque em Defender: tira só %d%% e ele perde a vez." % roundi(float(Alfa.cfg().guarda) * 100.0))
-	_linha(v, "Vencer paga %d× Aço Negro e Pó Arcano, e %d pontos de batalha." % [int(Alfa.cfg().premio), Progressao.quanto_vale("alfa")], Tema.OURO)
+	_linha(v, "Vencer paga %d× Aço Negro e Pó Arcano, e %d pontos de batalha." % [int(Alfa.cfg().premio), Progressao.quanto_vale("alfa")] + (" E ele solta 1 %s." % Rotina.nome_item(String(Invasao.cfg().bau)) if dourado else ""), Tema.OURO)
 	var b := HBoxContainer.new()
 	b.add_theme_constant_override("separation", 14)
 	v.add_child(b)

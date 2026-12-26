@@ -22,6 +22,7 @@ var guiada := false  # primeira batalha do jogo, com dicas na tela
 var amigavel := false  # selvagem comum: golpe do inimigo tira no máximo 1/3 da vida
 var fases: Array = []  # chefe de saga (core/sagas.gd)
 var chefe_saga := {}  # {abertura, fundo}: luta de história, sem captura no fim
+var dourado := false  # Alfa da Invasão Dourada: círculo e nome em ouro
 var alfa := false  # Selvagem Alfa (core/alfa.gd): golpe carregado, prêmio triplo
 var facil := false  # fraco demais: botão "Vencer já"
 var btn_defender: Button
@@ -1403,7 +1404,7 @@ func _preparar_ambiente() -> void:
 			_circ[k].queue_free()
 	if batalha:
 		var aj := arte_jog
-		_circ.ini = EfeitosBatalha.circulo_chao(camada_amb, _base(arte_ini), arte_ini.size.x * (0.56 if alfa else 0.46), JanelaAlfa.VERMELHO if alfa else Tema.cor_elemento(el))
+		_circ.ini = EfeitosBatalha.circulo_chao(camada_amb, _base(arte_ini), arte_ini.size.x * (0.56 if alfa else 0.46), (InvasaoUI.OURO if dourado else JanelaAlfa.VERMELHO) if alfa else Tema.cor_elemento(el))
 		_circ.jog = EfeitosBatalha.circulo_chao(camada_amb, _base(aj), aj.size.x * 0.46, Tema.cor_elemento(String(batalha.mistico_ativo().elementos[0])))
 
 
@@ -1557,7 +1558,7 @@ func _atualizar() -> void:
 	sub_jog.text = "Nv %d · PM %d" % [a.nivel, a.pm()]
 	nome_ini.text = ini.nome_exibido() + ini.marcas(false)
 	estrela_ini.visible = ini.cintilante
-	sub_ini.text = ("ALFA · " if alfa else "") + "Nv %d · PM %d%s" % [ini.nivel, ini.pm(), "  · aprisionado" if batalha.aprisionado else ""]
+	sub_ini.text = ("ALFA DOURADO · " if dourado else ("ALFA · " if alfa else "")) + "Nv %d · PM %d%s" % [ini.nivel, ini.pm(), "  · aprisionado" if batalha.aprisionado else ""]
 	els_ini.text = "HP %d / %d   ·   %s   ·   %s" % [_hp_vis.ini[0], _hp_vis.ini[1], _els(ini.elementos), SeloRaridade.nome(ini.raridade)]
 	_barra(hp_jog, _hp_vis.jog[0], _hp_vis.jog[1], not _tocando)
 	_barra(hp_ini, _hp_vis.ini[0], _hp_vis.ini[1], not _tocando)

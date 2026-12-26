@@ -127,6 +127,7 @@ var montarias_ui: MontariasUI
 var btn_montar: Button
 var andarilhos_ui: AndarilhosUI  # magos que andam entre as torres
 var ginasios_ui: GinasiosUI  # Torres (ginásios de rua) e raids em cima delas
+var invasao_ui: InvasaoUI  # Alfas dourados no mapa por 10 minutos (core/invasao.gd)
 var ermo_ui: ErmoUI  # o lugar sombrio do nível 40 (core/ermo.gd)
 var ultimo_fim := -1  # como acabou a última luta com criatura selvagem (Batalha.Estado)
 var rua_ui: RuaUI  # a Vela na porta da Arena e o Darian com um duelo por dia
@@ -166,6 +167,7 @@ func _ready() -> void:
 	andarilhos_ui = AndarilhosUI.new(self)
 	rua_ui = RuaUI.new(self)
 	ermo_ui = ErmoUI.new(self)
+	invasao_ui = InvasaoUI.new(self)
 	montarias_ui = MontariasUI.new(self)
 	falas_ui = FalasUI.new(self)
 	rng.randomize()
@@ -261,6 +263,7 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 	ginasios_ui.ao_entrar()
 	rua_ui.ao_entrar()
 	ermo_ui.ao_entrar()
+	invasao_ui.ao_entrar()
 	andarilhos_ui.ao_entrar()
 	Companheiro.ao_visitar_reino(jogador, mapa.id)
 	jogador.mundo.mapa = mapa.id
@@ -1455,6 +1458,8 @@ func seguir_proximo_passo() -> void:
 			desafio_mes_ui.abrir()
 		"torre":
 			torre_ui.abrir()
+		"invasao":
+			invasao_ui.abrir()
 		"oficina":
 			abrir_oficina(String(p.extra))
 		"mitica":
@@ -2082,6 +2087,7 @@ func _process(dt: float) -> void:
 	passos_ui.processar(dt)
 	ginasios_ui.processar(dt)
 	andarilhos_ui.processar(dt)
+	invasao_ui.processar(dt)
 	montarias_ui.processar(dt)
 	btn_montar.visible = mapa.exterior and Montarias.pronta(jogador) != ""
 	cronica_ui.processar(dt)
@@ -2507,6 +2513,8 @@ func _texto_dica(f: Vector2i) -> String:
 			return ginasios_ui.dica(ex)
 		if rua_ui.eh(ex):
 			return rua_ui.dica(ex)
+		if invasao_ui.eh(ex):
+			return invasao_ui.dica(ex)
 		return semana_ui.dica(ex) if semana_ui.eh(ex) else festa_ui.dica(ex)
 	var t := mapa.tile(f) if mapa.dentro(f) else ""
 	if not mapa.exterior:
@@ -2614,6 +2622,8 @@ func interagir(c: Vector2i) -> void:
 			cronica_ui.interagir(c)
 		elif ginasios_ui.eh(String(mapa.extras[c])):
 			ginasios_ui.interagir(String(mapa.extras[c]))
+		elif invasao_ui.eh(String(mapa.extras[c])):
+			invasao_ui.interagir(String(mapa.extras[c]))
 		elif rua_ui.eh(String(mapa.extras[c])):
 			rua_ui.interagir(String(mapa.extras[c]))
 		elif semana_ui.eh(String(mapa.extras[c])):
@@ -3304,7 +3314,7 @@ func _encontro(forcar_especie := "", procurado := {}, fundo := "", forcar_alfa :
 		ini.sortear_individuo(rng, int(jogador.atributos.percepcao))
 		Alfa.engrossar(ini)
 		bloqueado = true
-		var aceitou := await JanelaAlfa.perguntar(camada_modal, ini, time_vivo)
+		var aceitou := await JanelaAlfa.perguntar(camada_modal, ini, time_vivo, invasao_ui.lutando >= 0)
 		bloqueado = false
 		if aceitou and _alfa_chamado:
 			Alfa.cobrar_chamado(jogador, Rotina.agora())
@@ -3341,6 +3351,7 @@ func _encontro(forcar_especie := "", procurado := {}, fundo := "", forcar_alfa :
 	cena.guiada = guiada
 	cena.amigavel = true
 	cena.alfa = alfa
+	cena.dourado = invasao_ui.lutando >= 0
 	cena.facil = not guiada and procurado.is_empty() and Alfa.fraco(ini, _nivel_medio_time())
 	var res := {}
 	cena.premiar = func(b2: Batalha): return _premiar_selvagem(b2, cena, res)
@@ -3395,6 +3406,8 @@ func _premiar_selvagem(b: Batalha, cena: Control, res: Dictionary) -> Dictionary
 	if t_comp != "":
 		linhas.append(t_comp)
 	Festas.fichas_da_batalha(jogador, b.inimigo.especie_id, ganhou, rng)
+	if ganhou and invasao_ui.lutando >= 0:
+		Invasao.venceu(jogador, invasao_ui.lutando)
 	if ganhou:
 		for id in Oficios.drop_batalha(jogador, b.inimigo.elementos, rng):
 			linhas.append("+1 %s (despensa de casa)" % Oficios.nome(String(id)))
@@ -5339,6 +5352,7 @@ func _desenhar_mundo() -> void:
 	lista.append_array(cronica_ui.lista())
 	lista.append_array(ginasios_ui.lista())
 	lista.append_array(rua_ui.lista())
+	lista.append_array(invasao_ui.lista())
 	lista.append_array(andarilhos_ui.lista())
 	for k in mapa.npcs:
 		var p: PackedStringArray = String(k).split(",")
@@ -5381,6 +5395,8 @@ func _desenhar_mundo() -> void:
 				rua_ui.desenhar(c, o)
 			"bot":
 				andarilhos_ui.desenhar(c, o)
+			"ouro":
+				invasao_ui.desenhar(c, o)
 			"seguidor":
 				casa_ui.desenhar_seguidor(c, companheiro, _comp_vis, _comp_olha, pos_vis.distance_to(Vector2(pos)) > 0.02)
 				_desenhar_fragmento(c, (_comp_vis + Vector2(0.5, 0.9)) * T - camera - Vector2(0, CasaUI.altura_na_casa(companheiro)))

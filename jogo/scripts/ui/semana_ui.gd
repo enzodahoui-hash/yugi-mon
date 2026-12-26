@@ -24,7 +24,11 @@ func montar() -> void:
 	botao.custom_minimum_size = Vector2(284, 50)
 	botao.focus_mode = Control.FOCUS_NONE
 	botao.tooltip_text = "Tipo do dia, evento do fim de semana e Torneio  [Q]"
-	botao.pressed.connect(abrir)
+	botao.pressed.connect(func():
+		if m.invasao_ui.resumo().is_empty():
+			abrir()
+		else:
+			m.invasao_ui.abrir())
 	_icone = TextureRect.new()
 	_icone.position = Vector2(7, 5)
 	_icone.size = Vector2(40, 40)
@@ -80,15 +84,17 @@ func atualizar() -> void:
 	botao.visible = not Eventos.desligado and m.mapa != null and not Casa.eh_casa(m.mapa.id) and not m.novato()
 	if not botao.visible:
 		return
-	var r := resumo()
+	var inv: Dictionary = m.invasao_ui.resumo()
+	var r := resumo() if inv.is_empty() else inv
+	botao.tooltip_text = "Tipo do dia, evento do fim de semana e Torneio  [Q]" if inv.is_empty() else "Invasão Dourada: quem veio e onde estão"
 	_icone.texture = load(r.icone if String(r.icone).begins_with("res://") else "res://arte/itens/%s.png" % r.icone)
-	_titulo.text = "%s  [Q]" % r.titulo
+	_titulo.text = "%s  [Q]" % r.titulo if inv.is_empty() else String(r.titulo)
 	_sub.text = r.sub
 	var cor: Color = r.cor
 	botao.add_theme_stylebox_override("normal", Tema.caixa(Color("#1d1430").lerp(cor, 0.18), 25, cor, 2, 6))
 	botao.add_theme_stylebox_override("hover", Tema.caixa(Color("#1d1430").lerp(cor, 0.34), 25, Color.WHITE, 2, 6))
 	botao.add_theme_stylebox_override("pressed", Tema.caixa(Color("#120b20"), 25, Tema.OURO, 2, 6))
-	_selo.visible = Eventos.carta_disponivel(m.jogador)
+	_selo.visible = inv.is_empty() and Eventos.carta_disponivel(m.jogador)
 
 
 ## Fica logo abaixo do painel do mago, que muda de altura. Devolve onde o próximo aviso pode começar.

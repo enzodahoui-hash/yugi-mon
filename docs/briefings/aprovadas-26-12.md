@@ -25,3 +25,12 @@ Marque [x] só com teste passando e em `main`. A ordem abaixo é a de construç�
 | [x] | F20 | Golpes para Dragão, Elétrico e Metal | 6 golpes de Dragão, 4 de Elétrico e 4 de Metal. Famílias novas de Fantasma e Elétrico só com arte aprovada. |
 | [x] | F21 | Começo com menos avisos | Sistema novo só aparece com o anterior feito e pelo menos 3 lutas depois. No ginásio: "Você tem 3 de 6 criaturas". |
 | [x] | F10 | Segunda festa, em março | Festa de 2 semanas em março, com o mesmo motor, cenário e música novos e uma brincadeira própria. Depois junho e setembro. Criatura só com arte aprovada. |
+
+## Ideias de Lineage e MU, aprovadas em 26/12 ("Fazer M1 a M6")
+
+- [x] M1 Invasão Dourada: `core/invasao.gd`, `ui/invasao_ui.gd`, `ui/tela_invasao.gd`, números em `semana.json → invasao`
+- [ ] M2 Torre sem Fim com andar de objetivo e chefe que vira ponto de volta
+- [ ] M3 Cerco de domingo pelo castelo
+- [ ] M4 Aura de relíquias
+- [ ] M5 Asas nos marcos (arte só com aprovação)
+- [ ] M6 Prêmio raro com luz e som

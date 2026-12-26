@@ -158,6 +158,7 @@ static func por_cima(m: Node, cv: Control, esc: Vector2, simbolo: float) -> void
 	m.ginasios_ui.desenhar_mini(cv, esc)
 	m.andarilhos_ui.desenhar_mini(cv, esc)
 	m.cronica_ui.desenhar_mini(cv, esc)
+	m.invasao_ui.desenhar_mini(cv, esc)
 
 
 ## O mago: seta que aponta para onde ele olha.
