@@ -106,6 +106,19 @@ func _regras() -> void:
 	_ok(DesafioMes.registrar(j, livre, [j.estabulo[1]], {"venceu": true, "caidos": 1, "rodadas": 9}).estrelas == 1 and DesafioMes.estrelas(j, 1) == 3, "resultado pior não apaga o melhor")
 	livre.k = 3
 	DesafioMes.registrar(j, livre, [j.estabulo[1]], {"venceu": false, "caidos": 3, "rodadas": 5})
+	# F12: 3 derrotas no andar e o rival começa a ceder; assim vale 1 estrela e a conta zera
+	var jf := Jogador.novo("F", "agua", RandomNumberGenerator.new())
+	jf.nivel = 40
+	var a5: Dictionary = DesafioMes.andares()[5]
+	var perdeu := {"venceu": false, "caidos": 3, "rodadas": 5}
+	var vistos: Array = []
+	for i in 10:
+		vistos.append(DesafioMes.ajuda(jf, 5))
+		DesafioMes.registrar(jf, a5, [jf.estabulo[0]], perdeu)
+	_ok(vistos == [0, 0, 0, 0, 1, 2, 3, 4, 5, 5], "o rival cede 1 nível por derrota depois da 3ª, até 5: %s" % [vistos])
+	_ok(DesafioMes.nivel_rival([jf.estabulo[0]], a5, 5) <= DesafioMes.nivel_rival([jf.estabulo[0]], a5), "e o nível cai de verdade")
+	var ganhou := DesafioMes.registrar(jf, a5, [jf.estabulo[0]], {"venceu": true, "caidos": 0, "rodadas": 1})
+	_ok(ganhou.estrelas == 1 and ganhou.facilitou and DesafioMes.ajuda(jf, 5) == 0, "vencer com ajuda vale 1 estrela e volta à dificuldade cheia")
 	_ok(DesafioMes.estrelas(j, 3) == 0 and DesafioMes.usos(j, j.estabulo[1].uid) == 0, "derrota não gasta a criatura")
 	# prêmios
 	var p: Dictionary = DesafioMes.cfg().premios[0]

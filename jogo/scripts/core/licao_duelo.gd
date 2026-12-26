@@ -18,6 +18,49 @@ static func frases(b: BatalhaEstrategica, r: ResumoBatalha, quantas := 2) -> Arr
 	return txt
 
 
+## A mesma lição para a luta contra selvagem (F16): uma criatura por vez, contra um só.
+static func frases_selvagem(b: Batalha, r: ResumoBatalha, quantas := 2) -> Array:
+	var c: Array = []
+	var ini := b.inimigo
+	var bate_em: Array = Dados.elementos.keys().filter(func(e): return Dados.multiplicador(String(e), ini.elementos) > 1.01)
+	var nomes := " ou ".join(bate_em.slice(0, 2).map(func(e): return Dados.nome_elemento(String(e))))
+	# quem lutou batia fraco nele, ou apanhava dobrado
+	var golpes := 0
+	var fracos := 0
+	var pior: Mistico = null
+	var pior_m := 1.01
+	for m in b.time:
+		if int(r.de(m).recebido) + int(r.de(m).golpes) == 0:
+			continue
+		golpes += int(r.de(m).golpes)
+		fracos += int(r.de(m).get("fracos", 0))
+		for e in ini.elementos:
+			var mt := Dados.multiplicador(String(e), m.elementos)
+			if mt > pior_m:
+				pior_m = mt
+				pior = m
+	if golpes >= 2 and float(fracos) / golpes >= 0.4:
+		c.append([1.0 + float(fracos) / golpes, "%d de %d golpes seus bateram em quem resiste a eles.%s" % [fracos, golpes, " Contra %s, leve %s." % [ini.nome, nomes] if nomes != "" else ""]])
+	elif nomes != "" and not b.time.any(func(m): return m.elementos.any(func(e): return String(e) in bate_em)):
+		c.append([0.8, "Ninguém do seu time bate forte em %s. Leve %s." % [ini.nome, nomes]])
+	if pior:
+		c.append([1.2, "%s é fraco contra %s: comece com outra criatura." % [pior.nome_exibido(), Dados.nome_elemento(String(ini.elementos[0]) if Dados.multiplicador(String(ini.elementos[0]), pior.elementos) > 1.01 else String(ini.elementos[-1]))]])
+	var nivel := 0
+	for m in b.time:
+		nivel = maxi(nivel, m.nivel)
+	if ini.nivel >= nivel + 3:
+		c.append([0.5 + (ini.nivel - nivel) * 0.15, "%s está %d níveis acima da sua mais forte. Treine um pouco ou fuja e volte depois." % [ini.nome, ini.nivel - nivel]])
+	if b.time.size() < 3:
+		c.append([0.9, "Você lutou com %d criatura%s. Leve 3: a próxima entra quando uma cai." % [b.time.size(), "" if b.time.size() == 1 else "s"]])
+	if b.alfa and b.alfa_soltos > b.alfa_defendidos:
+		c.append([1.5, "O golpe carregado do Alfa acertou em cheio %d vez%s. Quando ele junta força, toque em Defender." % [b.alfa_soltos - b.alfa_defendidos, "" if b.alfa_soltos - b.alfa_defendidos == 1 else "es"]])
+	c.sort_custom(func(x, y): return float(x[0]) > float(y[0]))
+	var txt: Array = c.slice(0, quantas).map(func(x): return String(x[1]))
+	if txt.is_empty():
+		txt.append("Foi por pouco: %s também estava no fim. Uma carta ou uma Poção a mais vira a luta." % ini.nome if ini.hp * 3 < ini.hp_max else "Faltou dano: suba o nível do time ou use os golpes de recarga assim que voltarem.")
+	return txt
+
+
 static func _pct(v: float) -> int:
 	return roundi(v * 100.0)
 

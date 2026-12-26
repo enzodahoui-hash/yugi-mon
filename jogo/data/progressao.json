@@ -13,7 +13,7 @@
     "xp_base": 30, "xp_expoente": 1.6,
     "_poder": "PM no nível máximo com IV perfeito (15/15/15). A forma final de cada linha é colocada numa faixa: míticas em 'alvo_mitica', lendárias em 'alvo_lendaria', as outras em 'alvo_normal', na ordem da força original da espécie. Só ATQ e DEF sobem (o HP fica), para as batalhas não ficarem mais longas. iv_peso: quanto o IV pesa em cada atributo. 0,087 é o pedido do dono: uma criatura que chega a 3.000 com IV perfeito chega a 2.500 com IV 0.",
     "poder": {"alvo_normal": [3350, 3900], "alvo_lendaria": [4200, 4450], "alvo_mitica": [4600, 4800], "divisor_pm": 29.4, "iv_peso": 0.087, "talentoso_chance": 0.1, "talentoso_iv_min": 12},
-    "veterano": {"_comentario": "Do nível 40 em diante o nível só sobe com vitórias com ela em campo (pedido do dono em 24/12: sem Seiva, Aço ou Pó) e a vitória vale pela dificuldade (25/12: estava fácil demais): 280 pontos do 40 ao 50 e mais 290 até o 55. Selvagem abaixo de selvagem_min do nível dela não conta. Raid vale estrelas + 1. Acumulam sem limite.", "nivel_inicio": 40, "marcas_base": 10, "marcas_por_nivel": 4, "selvagem_min": 0.5, "vale": {"selvagem": 1, "mago": 1, "rua": 2, "torre": 3, "raid_treino": 1, "raid_mitica": 10}},
+    "veterano": {"_comentario": "Do nível 40 em diante o nível só sobe com vitórias com ela em campo (pedido do dono em 24/12: sem Seiva, Aço ou Pó) e a vitória vale pela dificuldade (25/12: estava fácil demais): 280 pontos do 40 ao 50 e mais 290 até o 55. Selvagem abaixo de selvagem_min do nível dela não conta. Raid vale estrelas + 1. Acumulam sem limite.", "nivel_inicio": 40, "marcas_base": 10, "marcas_por_nivel": 4, "selvagem_min": 0.5, "vale": {"selvagem": 1, "alfa": 3, "mago": 1, "rua": 2, "torre": 3, "raid_treino": 1, "raid_mitica": 10}},
     "_acima_do_mago": "Pedido do dono em 25/12 (PM máximo tem de ser desafiador): nenhuma criatura SOBE além do nível do mago + isto. Quem já está acima fica como está.",
     "acima_do_mago": 10,
     "fortalecer": {"po_por_nivel": 60, "po_crescimento": 1.07, "caro_desde": 20, "crescimento_caro": 1.18, "fragmentos_por_nivel": 1, "niveis_por_uso": 1}
@@ -62,6 +62,13 @@
     "gratis_horas": 24,
     "isca_min": 10,
     "isca_peso": 5
+  },
+  "alfa": {
+    "_": "F1, aprovado em 26/12. Alfa: 1 encontro em 12 do nível 15 em diante, nível do time + niveis_a_mais e mult_hp de vida. A cada 'cada' turnos junta força por um turno e solta um golpe de 'forca' vezes (no máximo 'teto' da vida); quem se defende leva só 'guarda' disso e ele perde a vez seguinte. Alvos medidos em tests/teste_alfa.gd: Auto 60 a 70%, pensando perto de 85%.",
+    "nivel_min": 15, "chance": 0.0833, "niveis_a_mais": 2, "mult_hp": 1.5,
+    "cada": 3, "forca": 2.4, "teto": 0.8, "guarda": 0.25, "premio": 3,
+    "_vencer_ja": "Selvagem abaixo de vencer_ja_ate do nível do time: botão Vencer já (mesmo Aço e Pó, xp_vencer_ja do XP).",
+    "vencer_ja_desde": 9, "vencer_ja_ate": 0.5, "xp_vencer_ja": 0.5
   },
   "encontros": {
     "chance_por_passo_base": 0.06,

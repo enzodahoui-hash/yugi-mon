@@ -11,8 +11,11 @@ var ajudantes: Array = []  # magos andarilhos (Andarilhos.no_mapa) que vão junt
 var fenda: Dictionary = {}
 var escolhidos: Array = []  # uids
 var _grade: GridContainer
+var _reforcos: Array = []
 var _btn_entrar: Button
 var _contador: Label
+var chance_lbl: Label  ## "Boa chance", "Difícil" ou "Quase impossível" (F5)
+var conselho_lbl: Label
 
 
 func _ready() -> void:
@@ -85,7 +88,7 @@ func _montar() -> void:
 	esq.add_child(desc)
 	var falta := int(fenda.expira) - Raids.agora()
 	if _treino():
-		var tt := Tema.label("Não gasta pergaminho e fica aberta até você vencer. Uma por semana até o nível %d." % (int(Raids.dados().nivel_min) - 1), 16, Tema.OURO, true)
+		var tt := Tema.label("Não gasta pergaminho e fica aberta até você vencer. Abre na terça e no sábado, até o nível %d.%s" % [int(Raids.dados().nivel_min) - 1, " Esta é a segunda da semana: metade do prêmio, XP inteiro." if int(jogador.raid.get("treino_semana", -1)) == Eventos.semana(Raids.agora()) else ""], 16, Tema.OURO, true)
 		tt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		tt.custom_minimum_size = Vector2(380, 0)
 		esq.add_child(tt)
@@ -96,6 +99,8 @@ func _montar() -> void:
 		tm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		tm.custom_minimum_size = Vector2(380, 0)
 		esq.add_child(tm)
+		if int(fenda.get("perdas", 0)) > 0:
+			esq.add_child(Tema.label("Ele está cansado de lutar com você: %d%% menos vida." % roundi(100.0 * Raids.cansaco(int(fenda.perdas))), 15, Tema.BOM, true))
 	else:
 		esq.add_child(Tema.label("A fenda fecha em %s." % Aprendizes.texto_tempo(maxi(0, falta)), 14, Tema.TEXTO_SUAVE))
 	var pg := Raids.pergaminhos(jogador)
@@ -133,6 +138,14 @@ func _montar() -> void:
 	var esp := Control.new()
 	esp.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	dir.add_child(esp)
+	var hc := HBoxContainer.new()
+	hc.add_theme_constant_override("separation", 14)
+	dir.add_child(hc)
+	chance_lbl = Tema.label("", 24, Tema.OURO, true)
+	hc.add_child(chance_lbl)
+	conselho_lbl = Tema.label("", 14, Tema.TEXTO_SUAVE)
+	conselho_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hc.add_child(conselho_lbl)
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 12)
 	dir.add_child(hb)
@@ -170,9 +183,26 @@ func _atualizar() -> void:
 		b.add_child(mini)
 		_grade.add_child(b)
 	_contador.text = "Seu time na raid: %d/%d Místicos" % [escolhidos.size(), _maximo()]
+	var grupo: Array = escolhidos.map(func(u): return jogador.buscar(u)).filter(func(x): return x != null)
+	var p := RaidChance.chance(fenda, grupo, _ajuda())
+	var fx := RaidChance.faixa(p)
+	chance_lbl.text = String(fx[0]) if not grupo.is_empty() else ""
+	chance_lbl.add_theme_color_override("font_color", fx[1])
+	conselho_lbl.text = RaidChance.conselho(jogador, fenda, grupo, _ajuda()) if not grupo.is_empty() and p < float(Raids.dados().chance.faixas[1]) else ""
 	_btn_entrar.disabled = escolhidos.is_empty() or (Raids.pergaminhos(jogador) <= 0 and not _treino())
 	if not _treino() and Raids.pergaminhos(jogador) <= 0:
 		_btn_entrar.text = "Sem Pergaminho de Fenda (amanhã tem 1 grátis)"
+
+
+## Uma criatura por reforço: a da frente de cada aprendiz e as dos magos andarilhos.
+func _ajuda() -> Array:
+	if _reforcos.is_empty():
+		for a in jogador.aprendizes:
+			var ms := Aprendizes.misticos_de_raid(jogador, a)
+			if not ms.is_empty():
+				_reforcos.append(ms[0])
+		_reforcos.append_array(Andarilhos.reforcos_raid(ajudantes, int(Andarilhos.cfg().reforcos_max) - _reforcos.size()).map(func(x): return x[0]))
+	return _reforcos
 
 
 func alternar(uid: String, on: bool) -> void:

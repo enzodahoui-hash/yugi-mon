@@ -335,7 +335,11 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 		j.diario["derrotas_seguidas"] = 0
 		var xp_txt := 1
 		var mult_seq := Sequencia.mult_anterior(j)  # o bônus que esta vitória já tinha
-		var xp := roundi((20 + nv_pago * 6) * mult_seq)
+		var xp := roundi((20 + nv_pago * 6) * mult_seq * (float(Alfa.cfg().xp_vencer_ja) if b.vencida_ja else 1.0))
+		var pago := float(Alfa.cfg().premio) if b.alfa else 1.0
+		if b.alfa:
+			j.diario["alfas"] = int(j.diario.get("alfas", 0)) + 1
+			resumo.texto.append("Selvagem Alfa vencido: Pó Arcano e Aço Negro ×%d!" % int(pago))
 		var t_desc := Descanso.usar(j)
 		if t_desc != "":
 			resumo.texto.append(t_desc)
@@ -346,7 +350,7 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 				m.estatisticas.vitorias += 1
 				var marcas_antes := m.marcas_batalha
 				var conta := Progressao.selvagem_conta(m, ini.nivel)
-				var subiu := Colecao.dar_xp_mistico(j, m, xp, conta, Progressao.quanto_vale("selvagem"))
+				var subiu := Colecao.dar_xp_mistico(j, m, xp, conta, Progressao.quanto_vale("alfa" if b.alfa else "selvagem"))
 				if not conta and m.nivel >= Progressao.nivel_veterano() and m.nivel < Progressao.nivel_max_de(m.especie_id):
 					fraco = true
 				if m.marcas_batalha > marcas_antes:
@@ -358,10 +362,10 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 			resumo.texto.append("⚔ Selvagem fraco: não deu ponto de batalha")
 		var dobro := Rotina.usar_vitoria(j, Rotina.agora())  # primeira vitória do dia: Pó e Aço multiplicados e um baú
 		var mult_v := float(Rotina.cfg().primeira_vitoria.mult) if dobro else 1.0
-		var po := roundi((60 + nv_pago * 5) * Lar.mult(j, "po") * mult_v * mult_seq)  # pet de floresta/pântano em casa
+		var po := roundi((60 + nv_pago * 5) * Lar.mult(j, "po") * mult_v * mult_seq * pago)  # pet de floresta/pântano em casa
 		j.inventario.adicionar("po_arcano", po)
 		j.inventario.adicionar(Progressao.chave_fragmento(ini.especie_id), 1)
-		var aco := roundi((5 + nv_pago) * Lar.mult(j, "aco") * mult_v * mult_seq * HoraAtiva.usar(j, float(HoraAtiva.cfg().vitoria_s)))
+		var aco := roundi((5 + nv_pago) * Lar.mult(j, "aco") * mult_v * mult_seq * pago * HoraAtiva.usar(j, float(HoraAtiva.cfg().vitoria_s)))
 		j.inventario.aco_negro += aco
 		j.diario.aco_total += aco
 		resumo.texto.append("+%d XP para o time, +%d Pó Arcano, +%d Aço Negro" % [xp * xp_txt, po, aco])
@@ -369,7 +373,7 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 			var extra := Rotina.texto_itens(Rotina.premio_vitoria(j))
 			resumo.texto.append("Primeira vitória do dia: Pó Arcano e Aço Negro ×%d e +%s!" % [int(mult_v), extra])
 			j.avisos.append({"recompensa": ["vitoria_dia", "Primeira vitória do dia!", "+%d Pó Arcano, +%d Aço Negro (×%d) e +%s" % [po, aco, int(mult_v), extra], "#ffcc33"]})
-		if Colecao.dar_xp_mago(j, 15 + nv_pago * 3) > 0:
+		if Colecao.dar_xp_mago(j, roundi((15 + nv_pago * 3) * (float(Alfa.cfg().xp_vencer_ja) if b.vencida_ja else 1.0))) > 0:
 			resumo.texto.append("Você subiu para o nível de mago %d!" % j.nivel)
 		var ch: Dictionary = Espiritos.cfg().chances
 		if j.nivel >= 15 and b.rng.randf() < float(ch.po_vitoria):

@@ -34,7 +34,7 @@ func abrir(andar := -1, resultado := {}) -> void:
 func lutar(a: Dictionary, time: Array) -> void:
 	var rv := Rivais.info(String(a.rival))
 	var extra: Dictionary = (a.modo as Dictionary).duplicate()
-	var cfg := {"nome": String(rv.nome), "rival": String(a.rival), "n": int(a.n), "time": time, "nivel": DesafioMes.nivel_rival(time, a), "nivel_rel": int(a.nivel_rel),
+	var cfg := {"nome": String(rv.nome), "rival": String(a.rival), "n": int(a.n), "time": time, "nivel": DesafioMes.nivel_rival(time, a, DesafioMes.ajuda(m.jogador, int(a.k))), "nivel_rel": int(a.nivel_rel) - DesafioMes.ajuda(m.jogador, int(a.k)),
 		"runa": String(a.liga), "conta_runa": false, "circuito": true, "revanche": false, "clima": String(a.clima), "modo_extra": extra,
 		"legenda": "Desafio do Mês  ·  andar %d: %s" % [int(a.k) + 1, a.nome], "sprite": String(rv.get("sprite", "")),
 		"fundo": "res://arte/batalha/%s.png" % rv.tema, "musica": "batalha_ginasio" if a.chefe else "batalha_mago"}

@@ -50,6 +50,15 @@ func _regras() -> void:
 	Raids.atualizar_fendas(j, fogo, rng, t + 20)
 	_ok(Raids.treino_de(j).is_empty(), "a fenda some")
 	_ok(Raids.treino_disponivel(j, t + 8 * 86400), "na outra semana tem de novo")
+	var seg := Eventos._segunda(t) + 7 * 86400 + 3600
+	var vezes := {}
+	for d in 7:
+		vezes[Raids.vez_do_treino(seg + d * 86400)] = true
+	_ok(Raids.vez_do_treino(seg) != Raids.vez_do_treino(seg + 86400) and Raids.vez_do_treino(seg + 4 * 86400) != Raids.vez_do_treino(seg + 5 * 86400) \
+		and Raids.vez_do_treino(seg + 5 * 86400) == Raids.vez_do_treino(seg + 7 * 86400) and vezes.size() == 3, "abre na terça e no sábado")
+	var aco := int(j.inventario.aco_negro)
+	Raids.aplicar_resultado(j, f, b, [], rng)
+	_ok(int(j.inventario.aco_negro) - aco < 800, "o segundo treino da semana paga metade (%d)" % (int(j.inventario.aco_negro) - aco))
 	j.nivel = 30
 	_ok(not Raids.treino_disponivel(j, t + 8 * 86400), "do 30 em diante, só as raids de verdade")
 	_ok(Passos.feita(j, Passos.passo("raid")), "e o passo do nível 18 está feito")

@@ -1389,7 +1389,11 @@ func _atualizar_hud() -> void:
 ## O pergaminho do HUD: a missão que o mago segue, por inteiro, e quantas outras esperam no Livro.
 func _texto_da_missao() -> String:
 	var id := _missao_em_aberto()
-	if id == "":  # sem missão: guia até o Portão dos Reinos (clicar leva até ele)
+	if id == "" and not _proximo_passo().is_empty():  # sem missão: o que está mais perto de acabar (F2)
+		var px := _proximo_passo()
+		return "[color=#7a2a1a][b]Próximo passo · %s[/b][/color]\n[color=#4a3620]%s[/color]\n[color=#2f7a3a]%s[/color]" % [px.titulo, px.texto,
+			"Clique para ir até lá" if px.acao == "mitica" else "Clique para abrir"]
+	if id == "":  # nada aberto ainda: guia até o Portão dos Reinos (clicar leva até ele)
 		var abertos := _destinos_viagem().filter(func(d): return d.aberto and d.id != mapa.id).size()
 		return "[color=#7a2a1a][b]Próximo passo[/b][/color]\n[color=#4a3620]Use o Portão dos Reinos para viajar (%d reino%s aberto%s).[/color]\n[color=#2f7a3a]Clique aqui para ir até o portão.[/color]" % [abertos, "" if abertos == 1 else "s", "" if abertos == 1 else "s"]
 	var r := TelaMissoes.resumo(jogador, id)
@@ -1406,6 +1410,36 @@ func _texto_da_missao() -> String:
 		t += "\n[color=#2f7a3a]Pronta! Fale com %s.[/color]" % Missoes.nome_giver(id)
 	var outras := _missoes_abertas().size() - 1
 	return t + "\n" + ("%d / %d   ·   " % [r.feito, r.total] if int(r.total) > 0 and not r.pronta else "") + "[color=#2f7a3a]Clique para ir[/color]" + ("[color=#7a5a38]   ·   +%d [lb]J[rb][/color]" % outras if outras > 0 else "")
+
+
+var _proximo := {}
+var _proximo_t := -99999
+
+
+## O próximo passo do pergaminho, refeito de 3 em 3 segundos (a conta olha a Oficina inteira).
+func _proximo_passo() -> Dictionary:
+	if Time.get_ticks_msec() - _proximo_t > 3000:
+		_proximo_t = Time.get_ticks_msec()
+		_proximo = ProximoPasso.atual(jogador, Rotina.agora())
+	return _proximo
+
+
+func seguir_proximo_passo() -> void:
+	_proximo_t = -99999
+	var p := _proximo_passo()
+	match String(p.get("acao", "")):
+		"semana":
+			abrir_rotina("semana")
+		"circuito":
+			circuito_ui.abrir()
+		"desafio":
+			desafio_mes_ui.abrir()
+		"oficina":
+			abrir_oficina(String(p.extra))
+		"mitica":
+			var f: Dictionary = p.extra.f
+			if String(p.extra.mapa) != mapa.id or not ir_ate_alvos({"celulas": [Vector2i(int(f.x), int(f.y))], "interagir": true, "onde": "a Fenda Mítica"}):
+				_toast("A Fenda Mítica abre no reino onde você estiver. Vá para a rua.", Tema.OURO)
 
 
 ## Tudo que está em aberto: histórias ("cron:<id>") e missões.
@@ -1532,6 +1566,9 @@ func ir_para_missao(missao_id := "") -> void:
 	var id := missao_id if missao_id != "" else _missao_em_aberto()
 	if id.begins_with(Cronica.PREFIXO):
 		cronica_ui.ir_para(id.trim_prefix(Cronica.PREFIXO))
+		return
+	if id == "" and not _proximo_passo().is_empty():
+		seguir_proximo_passo()
 		return
 	var a: Dictionary
 	if id == "":
@@ -3189,7 +3226,7 @@ func oferecer_reanimar(lista: Array, depois := Callable(), recusou := Callable()
 
 ## `procurado`: o contrato da Guilda, quando quem saiu da moita é o Procurado (core/guilda.gd).
 ## `fundo`: cenário da luta (arte/batalha/<fundo>.png); vazio usa o do elemento do inimigo.
-func _encontro(forcar_especie := "", procurado := {}, fundo := "") -> void:
+func _encontro(forcar_especie := "", procurado := {}, fundo := "", forcar_alfa := false) -> void:
 	var time_vivo: Array[Mistico] = []
 	for m in jogador.time():
 		if not m.caido():
@@ -3204,6 +3241,7 @@ func _encontro(forcar_especie := "", procurado := {}, fundo := "") -> void:
 		area = Colecao.area_da_isca(jogador, area, Campanha.elemento_do_mapa(mapa.id))
 		iscado = true  # sem visitantes de fora enquanto a isca queima
 	var id := forcar_especie
+	var alfa := forcar_alfa
 	if id == "":
 		id = Ermo.sortear(jogador, area, rng, Rotina.agora()) if ermo_ui.aqui() \
 			else Eventos.sortear_encontro(area, jogador.nivel, int(jogador.atributos.percepcao), rng, area_lut, Campanha.elemento_do_mapa(mapa.id), iscado)
@@ -3214,6 +3252,8 @@ func _encontro(forcar_especie := "", procurado := {}, fundo := "") -> void:
 		var lend := Campanha.sortear_lendaria(jogador.nivel, rng) if not ermo_ui.aqui() else ""
 		if lend != "":
 			id = lend
+		elif not String(Dados.especies[id].raridade) in Dados.LENDARIAS:
+			alfa = Alfa.sortear(jogador, rng)
 	var nivel := Campanha.nivel_selvagem(id, maxi(3, _nivel_medio_time()), int(jogador.atributos.percepcao), rng, Ermo.PISO_NIVEL if ermo_ui.aqui() else 1)
 	var ini := Campanha.criar_selvagem(id, nivel, time_vivo.size(), rng)
 	# a primeira batalha do jogo é guiada: selvagem de nível baixo, sem o bônus "3 contra 1"
@@ -3226,8 +3266,18 @@ func _encontro(forcar_especie := "", procurado := {}, fundo := "") -> void:
 		ini.sortear_individuo(rng, int(jogador.atributos.percepcao), true, Campanha.eh_filhote(nivel, maxi(3, _nivel_medio_time())))
 	else:
 		ini = Guilda.criar_procurado(procurado, maxi(3, _nivel_medio_time()), time_vivo.size(), rng)
+	if alfa:
+		ini = Alfa.criar(id, maxi(3, _nivel_medio_time()), time_vivo.size(), rng, false)
+		ini.sortear_individuo(rng, int(jogador.atributos.percepcao))
+		Alfa.engrossar(ini)
+		bloqueado = true
+		var aceitou := await JanelaAlfa.perguntar(camada_modal, ini, time_vivo)
+		bloqueado = false
+		if not aceitou:
+			jogador.diario.especies_vistas[Progressao.especie_base(ini.especie_id)] = int(jogador.diario.especies_vistas.get(Progressao.especie_base(ini.especie_id), 0)) + 1
+			return
 	# K4: com a Vela do Laço acesa, comuns vão direto para o arremesso (sem batalha)
-	if not guiada and procurado.is_empty() and Colecao.captura_direta(jogador, ini):
+	if not guiada and not alfa and procurado.is_empty() and Colecao.captura_direta(jogador, ini):
 		if Captura.total_de_selos(jogador) > 0:
 			await captura_rapida(ini)
 			return
@@ -3254,6 +3304,8 @@ func _encontro(forcar_especie := "", procurado := {}, fundo := "") -> void:
 	cena.fundo = fundo if fundo != "" else ("ermo" if ermo_ui.aqui() else "")
 	cena.guiada = guiada
 	cena.amigavel = true
+	cena.alfa = alfa
+	cena.facil = not guiada and procurado.is_empty() and Alfa.fraco(ini, _nivel_medio_time())
 	var res := {}
 	cena.premiar = func(b2: Batalha): return _premiar_selvagem(b2, cena, res)
 	camada_modal.add_child(cena)
@@ -3572,6 +3624,8 @@ func abrir_fenda(f: Dictionary, mapa_da_fenda := "", perguntou := false) -> void
 	bloqueado = true
 	minerando = Vector2i(-1, -1)
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
+	if bool(f.get("mitica", false)):
+		f["perdas"] = Raids.perdas_mitica(jogador)
 	var tela := TelaEntradaRaid.new()
 	tela.jogador = jogador
 	tela.fenda = f
@@ -4356,10 +4410,11 @@ var ultimo_desafio := ""  # testes
 var tela_rotina: TelaRotina  # a última aberta
 
 
-func abrir_rotina() -> void:
+func abrir_rotina(aba := "hoje") -> void:
 	if bloqueado:
 		return
 	var t := TelaRotina.new()
+	t.aba = aba
 	tela_rotina = t
 	t.jogador = jogador
 	t.mudou.connect(func():

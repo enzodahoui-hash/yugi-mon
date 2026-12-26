@@ -22,6 +22,10 @@ var guiada := false  # primeira batalha do jogo, com dicas na tela
 var amigavel := false  # selvagem comum: golpe do inimigo tira no máximo 1/3 da vida
 var fases: Array = []  # chefe de saga (core/sagas.gd)
 var chefe_saga := {}  # {abertura, fundo}: luta de história, sem captura no fim
+var alfa := false  # Selvagem Alfa (core/alfa.gd): golpe carregado, prêmio triplo
+var facil := false  # fraco demais: botão "Vencer já"
+var btn_defender: Button
+var btn_vencer: Button
 var _circ := {}  # círculos rúnicos do chão ("ini" e "jog")
 var dica_guiada: PanelContainer
 var dica_guiada_lbl: Label
@@ -384,6 +388,18 @@ func _montar_batalha() -> void:
 		btn_fugir.focus_mode = Control.FOCUS_NONE
 		btn_fugir.tooltip_text = "Sai da batalha sem recompensa"
 		tela.add_child(btn_fugir)
+	if alfa:
+		btn_defender = Tema.botao("Defender", func(): _agir(func(): batalha.defender()), true)
+		btn_defender.tooltip_text = "Gasta a vez para segurar o golpe que o Alfa está preparando (tecla D). O Auto não defende."
+	elif facil:
+		btn_vencer = Tema.botao("Vencer já", func(): _agir(func(): batalha.vencer_ja()), true)
+		btn_vencer.tooltip_text = "Ele é fraco demais para o seu time: mesmo Aço e Pó, metade do XP (tecla J)."
+	for bt in [btn_defender, btn_vencer]:
+		if bt:
+			bt.custom_minimum_size = Vector2(150, 40)
+			bt.position = Vector2(820, 506)
+			bt.focus_mode = Control.FOCUS_NONE
+			tela.add_child(bt)
 	btn_vel = Tema.botao("", _trocar_velocidade)
 	btn_vel.custom_minimum_size = Vector2(58, 40)
 	btn_vel.position = Vector2(1080, 506)
@@ -640,9 +656,13 @@ func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
 	var deck: Array = jogador.deck if jogador else Dados.config_cartas.deck_inicial_teste
 	batalha = Batalha.new(t, ini, deck)
 	batalha.amigavel = amigavel
+	batalha.alfa = alfa
+	batalha.facil = facil
 	batalha.fases = fases.duplicate(true)
 	batalha.sem_captura = not chefe_saga.is_empty()
 	batalha.abertura = String(chefe_saga.get("abertura", ""))
+	if alfa:
+		batalha.abertura = "Um %s ALFA apareceu! Quando ele juntar força, defenda." % ini.nome
 	if jogador:
 		for m in t:
 			m.bonus_esp = Espiritos.bonus_criatura(jogador, m)
@@ -805,6 +825,10 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 		_alternar_auto()
 	elif k == KEY_ESCAPE and FichaBatalha.fechar(tela):
 		pass
+	elif k == KEY_D and btn_defender and not btn_defender.disabled:
+		btn_defender.pressed.emit()
+	elif k == KEY_J and btn_vencer and not btn_vencer.disabled:
+		btn_vencer.pressed.emit()
 	elif k == KEY_C and not btn_usar.disabled:
 		_usar_carta()
 	elif k >= KEY_1 and k <= KEY_4:
@@ -1379,7 +1403,7 @@ func _preparar_ambiente() -> void:
 			_circ[k].queue_free()
 	if batalha:
 		var aj := arte_jog
-		_circ.ini = EfeitosBatalha.circulo_chao(camada_amb, _base(arte_ini), arte_ini.size.x * 0.46, Tema.cor_elemento(el))
+		_circ.ini = EfeitosBatalha.circulo_chao(camada_amb, _base(arte_ini), arte_ini.size.x * (0.56 if alfa else 0.46), JanelaAlfa.VERMELHO if alfa else Tema.cor_elemento(el))
 		_circ.jog = EfeitosBatalha.circulo_chao(camada_amb, _base(aj), aj.size.x * 0.46, Tema.cor_elemento(String(batalha.mistico_ativo().elementos[0])))
 
 
@@ -1533,7 +1557,7 @@ func _atualizar() -> void:
 	sub_jog.text = "Nv %d · PM %d" % [a.nivel, a.pm()]
 	nome_ini.text = ini.nome_exibido() + ini.marcas(false)
 	estrela_ini.visible = ini.cintilante
-	sub_ini.text = "Nv %d · PM %d%s" % [ini.nivel, ini.pm(), "  · aprisionado" if batalha.aprisionado else ""]
+	sub_ini.text = ("ALFA · " if alfa else "") + "Nv %d · PM %d%s" % [ini.nivel, ini.pm(), "  · aprisionado" if batalha.aprisionado else ""]
 	els_ini.text = "HP %d / %d   ·   %s   ·   %s" % [_hp_vis.ini[0], _hp_vis.ini[1], _els(ini.elementos), SeloRaridade.nome(ini.raridade)]
 	_barra(hp_jog, _hp_vis.jog[0], _hp_vis.jog[1], not _tocando)
 	_barra(hp_ini, _hp_vis.ini[0], _hp_vis.ini[1], not _tocando)
@@ -1593,6 +1617,12 @@ func _atualizar() -> void:
 	btn_descartar.text = "Descartar (%d)" % batalha.descartes
 	if btn_fugir:
 		btn_fugir.disabled = not livre or not batalha.pode_agir()
+	if btn_defender:
+		btn_defender.disabled = not livre or not batalha.pode_defender()
+		btn_defender.visible = batalha.estado == Batalha.Estado.AGUARDANDO_JOGADOR
+	if btn_vencer:
+		btn_vencer.disabled = not livre or not batalha.pode_agir()
+		btn_vencer.visible = batalha.estado == Batalha.Estado.AGUARDANDO_JOGADOR
 	deck_lbl.text = "Mana %d/%d (+%d)  ·  Deck %d" % [batalha.mana, batalha.mana_max, batalha.mana_por_turno, batalha.deck.size()]
 
 	for n in caixa_golpes.get_children():
@@ -1667,9 +1697,14 @@ func _atualizar() -> void:
 			perigo_lbl.text = perigo_lbl.text.trim_prefix("Cuidado: ")
 		perigo_lbl.add_theme_font_size_override("font_size", 14 if perigo_lbl.text.length() <= 50 else 12)
 		perigo_lbl.add_theme_color_override("font_color", Color("#ff7a6a") if pa.nocaute != "" else (Color("#ffb0a0") if pa.mult >= 1.0 else Tema.TEXTO_SUAVE))
+	if livre and batalha.pode_defender():
+		perigo_lbl.visible = true
+		perigo_lbl.text = "%s: tira %d · defendendo, %d" % [Dados.golpes[batalha.alfa_preparo].nome, batalha.dano_do_alfa(), batalha.dano_do_alfa(true)]
+		perigo_lbl.add_theme_font_size_override("font_size", 15 if perigo_lbl.text.length() <= 46 else 12)
+		perigo_lbl.add_theme_color_override("font_color", Color("#ff7a6a"))
 	aviso.text = "" if livre else "…"
 	if livre and batalha.pode_agir():
-		aviso.text = "Sua vez! Toque numa criatura para ver a ficha dela."
+		aviso.text = "Ele está juntando força! Toque em Defender." if batalha.pode_defender() else "Sua vez! Toque numa criatura para ver a ficha dela."
 	_atualizar_dica_guiada(livre)
 
 
@@ -2045,6 +2080,20 @@ func _mostrar_fim() -> void:
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD
 	l.custom_minimum_size = Vector2(460, 0)
 	v.add_child(l)
+	if resumo and batalha.estado == Batalha.Estado.DERROTA:  # F16: a lição da derrota, também na grama
+		var cx := PanelContainer.new()
+		cx.name = "Licao"
+		cx.add_theme_stylebox_override("panel", Tema.caixa(Color("#2a1a34"), 10, Color("#ff9d8f", 0.7), 1, 8))
+		var vl := VBoxContainer.new()
+		vl.add_theme_constant_override("separation", 2)
+		cx.add_child(vl)
+		vl.add_child(Tema.label("Por que perdi", 16, Color("#ffb4a6"), true))
+		for f in LicaoDuelo.frases_selvagem(batalha, resumo):
+			var lf := Tema.label("• " + String(f), 15)
+			lf.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			lf.custom_minimum_size = Vector2(440, 0)
+			vl.add_child(lf)
+		v.add_child(cx)
 	if resumo and not batalha.jogador_fugiu:
 		v.add_child(PainelResumo.criar(resumo, batalha.time, "%d turno%s" % [batalha.turno, "" if batalha.turno == 1 else "s"], 460.0))
 	if premiar.is_valid() and premio.is_empty():

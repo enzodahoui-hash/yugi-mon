@@ -1,0 +1,94 @@
+class_name ProximoPasso
+extends RefCounted
+## Sempre um próximo passo na tela (F2, aprovado em 26/12): sem missão aberta, o pergaminho mostra o que está mais
+## perto de acabar. Cada opção: {id, titulo, texto, perto (0 a 1), acao, icone, extra}. Só lê; quem abre é o mundo.
+
+## Coisa já pronta vem na frente; "dá para comprar" fica no meio, para não prender o pergaminho em quem não quer comprar.
+const PRONTO := 1.0
+const COMPRAR := 0.62
+
+
+static func lista(j: Jogador, t: int) -> Array:
+	var r: Array = _meta(j, t) + _circuito(j, t) + _mitica(j, t) + _desafio(j) + _oficina(j)
+	r.sort_custom(func(a, b): return float(a.perto) > float(b.perto))
+	return r
+
+
+## O mais perto de acabar ({} = nada aberto ainda, só nos primeiros níveis).
+static func atual(j: Jogador, t: int) -> Dictionary:
+	var l := lista(j, t)
+	return l[0] if not l.is_empty() else {}
+
+
+static func _meta(j: Jogador, t: int) -> Array:
+	if MetaSemana.pode_escolher(j, t):
+		return [{"id": "meta_premio", "titulo": "Meta da semana", "texto": "Escolha o seu prêmio da semana.", "perto": PRONTO, "acao": "semana"}]
+	var e := MetaSemana.estado(j, t)
+	if bool(e.escolheu):
+		return []
+	var r: Array = []
+	for tr in MetaSemana.trilhas():
+		for x in tr.metas:
+			var mt := MetaSemana.meta(x, e)
+			var n := MetaSemana.progresso(j, x, e)
+			if n < int(mt.alvo):
+				r.append({"id": "meta_" + String(mt.conta), "titulo": "Meta da semana", "texto": "%s: %s de %s." % [mt.texto, Rotina.milhar(n), Rotina.milhar(int(mt.alvo))],
+					"perto": 0.95 * n / float(mt.alvo), "acao": "semana"})
+	return r
+
+
+static func _circuito(j: Jogador, t: int) -> Array:
+	if not Circuito.liberado(j):
+		return []
+	var e := Circuito.estado(j, t)
+	if Circuito.em_serie(j, t):
+		var feitos: int = (e.serie.res as Array).size()
+		var total := int(Circuito.cfg().duelos)
+		return [{"id": "circuito_serie", "titulo": "Circuito dos Magos", "texto": "Sua série está aberta: falta%s %d duelo%s para o prêmio." % ["m" if total - feitos != 1 else "", total - feitos, "" if total - feitos == 1 else "s"],
+			"perto": 0.7 + 0.25 * feitos / total, "acao": "circuito"}]
+	if Circuito.series_restantes(j, t) <= 0:
+		return []
+	return [{"id": "circuito", "titulo": "Circuito dos Magos", "texto": "Comece uma série: você está em %s e ainda tem %d com prêmio hoje." % [Circuito.nome(int(e.pontos)), Circuito.series_restantes(j, t)],
+		"perto": 0.5, "acao": "circuito"}]
+
+
+static func _mitica(j: Jogador, t: int) -> Array:
+	var tem := Raids.mitica_de(j)
+	if tem.is_empty() or not Raids.mitica_disponivel(j, t) or not Raids.gratis_disponivel(j) and Raids.pergaminhos(j) <= 0:
+		return []
+	return [{"id": "mitica", "titulo": "Fenda Mítica", "texto": "%s está na Fenda desta semana. Chame os seus aprendizes." % Dados.especies[String(tem.f.chefe)].nome,
+		"perto": 0.9, "acao": "mitica", "extra": tem}]
+
+
+static func _desafio(j: Jogador) -> Array:
+	if not DesafioMes.liberado(j):
+		return []
+	if DesafioMes.algum_premio(j):
+		return [{"id": "desafio_premio", "titulo": "Desafio do Mês", "texto": "Tem prêmio de estrelas esperando você.", "perto": PRONTO, "acao": "desafio"}]
+	var tem := DesafioMes.total(j)
+	for p in DesafioMes.cfg().premios:
+		if tem < int(p.estrelas):
+			var antes := int(p.estrelas) - 6
+			return [{"id": "desafio", "titulo": "Desafio do Mês", "texto": "Faltam %d estrelas para o próximo prêmio (%d de %d)." % [int(p.estrelas) - tem, tem, int(p.estrelas)] if int(p.estrelas) - tem > 1 \
+				else "Falta 1 estrela para o próximo prêmio.", "perto": 0.3 + 0.62 * clampf((tem - antes) / 6.0, 0.0, 1.0), "acao": "desafio"}]
+	return []
+
+
+## O item da Oficina mais perto: o que já dá para comprar, ou o que só espera Aço.
+static func _oficina(j: Jogador) -> Array:
+	var melhor := {}
+	for ramo in Oficina.ramos():
+		for n in ramo.nos:
+			var id := String(n.id)
+			var preco := Oficina.preco_aco(id)
+			if preco <= 0 or Oficina.tem(j, id) or n.get("em_breve", false) or j.nivel < int(n.nivel) or not (n.pais as Array).all(func(p): return Oficina.tem(j, String(p))):
+				continue
+			var f := minf(1.0, float(j.inventario.aco_negro) / preco)
+			if f < 0.35 or (not melhor.is_empty() and f * COMPRAR <= float(melhor.perto)):
+				continue
+			var falta := Oficina.motivo(j, id)
+			if falta != "" and not falta.begins_with("Falta Aço"):
+				continue  # nível da casa ou provas
+			melhor = {"id": "oficina_" + id, "titulo": "Oficina", "perto": f * COMPRAR, "acao": "oficina", "extra": id,
+				"texto": "Você já pode comprar: %s." % n.nome if falta == "" else "%s: falta pouco Aço (%s de %s)." % [n.nome, Rotina.milhar(j.inventario.aco_negro), Rotina.milhar(preco)]}
+	return [melhor] if not melhor.is_empty() else []

@@ -60,7 +60,7 @@ func _fendas() -> void:
 	_checar(Ginasios.celula(String(f.torre)) == Vector2i(int(f.x), int(f.y)), "em cima de uma torre")
 	_checar(not Raids.aberta(f, t) and Raids.aberta(f, t + 300), "5 minutos no casulo antes de abrir")
 	_checar(Raids.aberta({"x": 1, "y": 1, "expira": t + 9}, t), "fenda de save antigo já nasce aberta")
-	_checar(int(f.estrelas) in [1, 2, 4], "no nível 30 só 1, 2 ou 4 estrelas (%d)" % int(f.estrelas))
+	_checar(int(f.estrelas) in [1, 2], "no nível 30 só 1 ou 2 estrelas (%d)" % int(f.estrelas))
 	_checar(Dados.especies.has(f.chefe), "chefe existe")
 	_checar(not Raids.atualizar_fendas(j, mapa, rng, t + 60), "a próxima espera o intervalo")
 	Raids.atualizar_fendas(j, mapa, rng, t + 1200)
@@ -77,7 +77,7 @@ func _fendas() -> void:
 	# estrelas pelo nível
 	for i in 200:
 		var e := Raids.sortear_estrelas(34, rng)
-		_checar(e != 3 and e != 5, "3★ só no 35, 5★ só no 50")
+		_checar(e < 3, "3★ só no 35, 4★ só no 40, 5★ só no 50")
 	var viu5 := false
 	for i in 400:
 		viu5 = viu5 or Raids.sortear_estrelas(50, rng) == 5
@@ -247,6 +247,25 @@ func _batalha() -> void:
 	_checar(j.inventario.quantidade("po_arcano") > po and int(j.raid.vencidas) == 1 and int(j.raid.perfeitos) == 2, "recompensas e contadores")
 	_checar(int(a.raids) == 1 and int(a.batalhas) == 1, "o aprendiz conta a raid")
 	_checar(not txt.any(func(x): return String(x).contains("em breve")), "a captura já existe (H7): sem 'em breve'")
+	# F4: a 1ª derrota do dia devolve o pergaminho; F5: a mítica cansa 8% por derrota, até 40%
+	var bl := _raid(1, 40, 0, 0, r, 10)
+	bl.comecar()
+	bl.estado = Batalha.Estado.DERROTA
+	var pg := j.inventario.quantidade("pergaminho_fenda")
+	Raids.aplicar_resultado(j, {"estrelas": 1, "chefe": bl.chefe.especie_id}, bl, [], rng)
+	_checar(j.inventario.quantidade("pergaminho_fenda") == pg + 1, "a primeira derrota do dia devolve o pergaminho")
+	var fm := {"estrelas": 5, "chefe": "zenitar", "mitica": true}
+	var cheio := Raids.criar_chefe(fm, 40, 9, _rng_fixo()).hp_max
+	var p0 := RaidChance.chance(fm, bl.proprios(), [])
+	for i in 7:
+		Raids.aplicar_resultado(j, fm, bl, [], rng)
+	_checar(j.inventario.quantidade("pergaminho_fenda") == pg + 1, "as outras não")
+	fm["perdas"] = Raids.perdas_mitica(j)
+	_checar(int(fm.perdas) == 7 and is_equal_approx(Raids.cansaco(7), 0.4), "o cansaço para em 40%")
+	var cansado := Raids.criar_chefe(fm, 40, 9, _rng_fixo()).hp_max
+	_checar(absf(cansado / float(cheio) - 0.6) < 0.02, "e tira vida do chefe (%d de %d)" % [cansado, cheio])
+	_checar(RaidChance.chance(fm, bl.proprios(), []) > p0, "a chance mostrada sobe junto")
+	_checar(Raids.perdas_mitica(j, Raids.agora() + 8 * 86400) == 0, "na outra semana ele volta inteiro")
 	# painel do fim: o que aumentou vira ícone, o resto continua em texto
 	var antes_p := PremioRaid.retrato(j)
 	var txt_p := Raids.aplicar_resultado(j, {"estrelas": 4, "chefe": bw.chefe.especie_id, "elemento": "fogo"}, bw, [], rng)
@@ -399,3 +418,9 @@ func _print(nome: String) -> void:
 		await process_frame
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png("res://prints/%s.png" % nome)
+
+
+func _rng_fixo() -> RandomNumberGenerator:
+	var r := RandomNumberGenerator.new()
+	r.seed = 77
+	return r

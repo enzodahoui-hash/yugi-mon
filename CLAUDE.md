@@ -172,3 +172,13 @@ Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), 
 - **Prêmios no painel do fim** (`ui/premio_luta.gd`): quem abre a `tela_batalha` passa `premiar`, que aplica o resultado e devolve `{ganhos, linhas}`. Prêmio novo de luta na grama entra em `mundo._premiar_selvagem`, nunca em `_toast`. No canto do mapa ficam no máximo 3 avisos; os outros esperam na fila e erro (vermelho) passa na frente.
 - **Captura**: a Carta de Aprisionamento pede dois toques e a fruta continua marcada, dizendo quantas restam.
 - **Raridade visível** (25/12, pedido do dono): `ui/selo_raridade.gd` é o único lugar com nome e cor da raridade de criatura. Está na ficha, nas abas Time e Todas e no Bestiário. Tela nova que mostra criatura usa `SeloRaridade.criar(m.raridade)` ou `SeloRaridade.nome()`, nunca `capitalize()` (saía "Lendaria", sem acento).
+
+## Lutas e raids (26/12, propostas F1, F2, F4, F5, F11, F12 e F16 aprovadas)
+
+- **Selvagem Alfa** (`core/alfa.gd`, números em `progressao.json` → `alfa`): do nível 15, 1 em 12 encontros naturais. Junta força num turno e solta no outro; Defender [D] segura e tira a vez dele. A janela (`ui/janela_alfa.gd`) sempre avisa antes e sair não custa nada. Alvo medido em `teste_alfa`: Auto 60 a 70%, quem defende 85%.
+- **Vencer já** [J]: só contra selvagem de até metade do nível do time; paga metade do XP e não conta como vitória limpa nas sagas.
+- **Próximo passo** (`core/proximo_passo.gd`): sem missão, o pergaminho mostra o que está mais perto de acabar e o toque abre. Sistema novo com prêmio ganha uma linha lá.
+- **Chance da raid** (`core/raid_chance.gd`, pesos em `raids.json` → `chance`): a entrada diz Quase impossível, Difícil ou Boa chance. Os pesos vêm de 6.450 raids simuladas; mudou vida, ataque ou desvio das raids, meça de novo.
+- Raid: 200 de XP do mago e 100 das criaturas por estrela; a 1ª derrota do dia devolve o pergaminho; 4 estrelas só do nível 40; cada derrota na Fenda Mítica tira 8% da vida dela na semana, até 40%. Treino abre na terça e no sábado, e o segundo da semana paga metade.
+- Desafio do Mês: depois de 3 derrotas no andar o rival perde 1 nível por derrota nova (até 5) e a vitória vale 1 estrela (`DesafioMes.ajuda`).
+- "Por que perdi" também na grama: `LicaoDuelo.frases_selvagem`.

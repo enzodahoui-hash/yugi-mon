@@ -40,6 +40,7 @@ static func estado(j: Jogador, t := -1) -> Dictionary:
 		e.mes = m
 		e.andares = {}
 		e.premios = []
+		e.perdas = {}
 	return e
 
 
@@ -179,11 +180,18 @@ static func sugerir(j: Jogador, a: Dictionary) -> Array[Mistico]:
 
 
 ## Nível do rival: o do time que vai lutar, com o ajuste do andar (criatura fraca também serve para vencer).
-static func nivel_rival(time: Array, a: Dictionary) -> int:
+static func nivel_rival(time: Array, a: Dictionary, menos := 0) -> int:
 	var s := 0
 	for m in time:
 		s += (m as Mistico).nivel
-	return maxi(5, s / maxi(1, time.size()) + int(a.nivel_rel))
+	return maxi(5, s / maxi(1, time.size()) + int(a.nivel_rel) - menos)
+
+
+## F12: depois de 3 derrotas no andar, o rival perde 1 nível a cada nova derrota (até 5). Vencer assim vale 1 estrela
+## e zera a conta: as 3 estrelas são sempre na dificuldade cheia.
+static func ajuda(j: Jogador, k: int) -> int:
+	var c: Dictionary = cfg().ajuda
+	return clampi(int((estado(j).get("perdas", {}) as Dictionary).get(str(k), 0)) - int(c.depois), 0, int(c.max))
 
 
 # ================================================================ resultado e prêmios
@@ -198,12 +206,19 @@ static func contar(a: Dictionary, res: Dictionary) -> int:
 ## Anota a luta. O time do andar é o da melhor tentativa. Devolve {estrelas, antes, melhorou}.
 static func registrar(j: Jogador, a: Dictionary, time: Array, res: Dictionary) -> Dictionary:
 	var n := contar(a, res)
+	var pd: Dictionary = estado(j).get_or_add("perdas", {})
+	var facilitou := ajuda(j, int(a.k)) > 0
+	if n > 0:
+		pd.erase(str(int(a.k)))
+		n = 1 if facilitou else n
+	else:
+		pd[str(int(a.k))] = int(pd.get(str(int(a.k)), 0)) + 1
 	var antes := estrelas(j, int(a.k))
 	if n > 0 and n >= antes:
 		estado(j).andares[str(int(a.k))] = {"estrelas": n, "time": time.map(func(m): return m.uid)}
 	if total(j) == 36 and antes < 3 and n == 3:
 		estado(j).completos = int(estado(j).get("completos", 0)) + 1
-	return {"estrelas": n, "antes": antes, "melhorou": n > antes}
+	return {"estrelas": n, "antes": antes, "melhorou": n > antes, "facilitou": facilitou}
 
 
 static func premio_pronto(j: Jogador, p: Dictionary) -> bool:

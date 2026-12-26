@@ -254,7 +254,7 @@ func _detalhe(a: Dictionary) -> void:
 	_txt("Andar %d" % (int(a.k) + 1), 15, Tema.TEXTO_SUAVE, Vector2(112, 12), c, 280)
 	_txt(String(Rivais.info(a.rival).nome), 22, Tema.TEXTO, Vector2(112, 32), c, 286, true)
 	var est := Rivais.estilo(String(a.rival))
-	_txt("estilo %s  ·  nível %d" % [est.nome, DesafioMes.nivel_rival(time, a)] if not time.is_empty() else "estilo %s" % est.nome, 14, Tema.TEXTO_SUAVE, Vector2(112, 66), c, 286)
+	_txt("estilo %s  ·  nível %d" % [est.nome, DesafioMes.nivel_rival(time, a, DesafioMes.ajuda(jogador, int(a.k)))] if not time.is_empty() else "estilo %s" % est.nome, 14, Tema.TEXTO_SUAVE, Vector2(112, 66), c, 286)
 	var rg := _caixa(Vector2(14, 106), Vector2(384, 104), Color("#2a2050"), Color("#8f7be0"), 1, c)
 	_txt("Regra: %s" % a.nome, 18, Tema.OURO, Vector2(12, 6), rg, 360, true)
 	_paragrafo(String(a.texto), 14, Tema.TEXTO, Vector2(12, 34), rg, Vector2(362, 62))
@@ -269,6 +269,8 @@ func _detalhe(a: Dictionary) -> void:
 	var feitas: Array = []
 	if not resultado.is_empty():  # mostra qual foi ganha nesta luta
 		feitas = [resultado.venceu, resultado.venceu and int(resultado.caidos) == 0, resultado.venceu and int(resultado.rodadas) <= int(a.rodadas)]
+		if resultado.get("facilitou", false):
+			feitas = [resultado.venceu, false, false]
 	var lc := Control.new()
 	lc.position = Vector2(16, 248)
 	lc.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -281,6 +283,9 @@ func _detalhe(a: Dictionary) -> void:
 	if resultado.is_empty() and n in [1, 2]:
 		_txt("melhor: %d de 3" % n, 14, Tema.OURO, Vector2(270, 222), c, 130, true, true)
 	_txt("Seu time", 16, Tema.TEXTO, Vector2(16, 330), c, 200, true)
+	var aj := DesafioMes.ajuda(jogador, int(a.k))
+	if aj > 0:
+		_txt("Rival 1 nível mais fraco: vale 1 estrela" if aj == 1 else "Rival %d níveis mais fraco: vale 1 estrela" % aj, 13, Tema.OURO, Vector2(110, 333), c, 288, true)
 	var larg := 124.0
 	for i in int(a.n):
 		_vaga(c, Vector2(14 + i * 130, 356), larg, time[i] if i < time.size() else null, a)

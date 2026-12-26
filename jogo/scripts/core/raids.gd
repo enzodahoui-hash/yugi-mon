@@ -100,10 +100,16 @@ static func atualizar_fendas(j: Jogador, mapa: Mapa, rng: RandomNumberGenerator,
 	return mudou
 
 
-## Tem treino esta semana? (do 18 ao 29, até vencer)
+## Qual abertura de treino vale agora: uma na terça e outra no sábado (F11); cada uma fica até a próxima.
+static func vez_do_treino(t: int) -> int:
+	var d := Eventos.dia_da_semana(t)
+	return Eventos.semana(t) * 2 + (-1 if d < 1 else 0 if d < 5 else 1)
+
+
+## Tem treino agora? (do 18 ao 29, até vencer)
 static func treino_disponivel(j: Jogador, t := -1) -> bool:
 	return j.nivel >= int(dados().treino.nivel) and j.nivel < int(dados().nivel_min) \
-		and int(j.raid.get("treino_semana", -1)) != Eventos.semana(t if t >= 0 else agora())
+		and int(j.raid.get("treino_vez", -1)) != vez_do_treino(t if t >= 0 else agora())
 
 
 ## A fenda de treino aberta: {mapa, f} ({} = nenhuma).
@@ -182,6 +188,18 @@ static func _cuidar_da_mitica(j: Jogador, mapa: Mapa, rng: RandomNumberGenerator
 static func mult_mitica(j: Jogador) -> float:
 	var c: Dictionary = dados().mitica
 	return 1.0 + minf(float(c.cresce_max), int(j.raid.get("mitica_fugas", 0)) * float(c.cresce))
+
+
+## Quantas vezes o mago perdeu para o mítico desta semana (F5: cada derrota tira um pouco da vida dele).
+static func perdas_mitica(j: Jogador, t := -1) -> int:
+	var p: Dictionary = j.raid.get("mitica_perdas", {})
+	return int(p.get("n", 0)) if int(p.get("semana", -1)) == Eventos.semana(t if t >= 0 else agora()) else 0
+
+
+## Fração da vida que ele já perdeu por cansaço.
+static func cansaco(perdas: int) -> float:
+	var c: Dictionary = dados().mitica
+	return minf(float(c.cansa_max), perdas * float(c.cansa))
 
 
 ## Depois da captura: pegou = começa de novo; escapou = a próxima é mais fácil.
@@ -297,7 +315,7 @@ static func criar_chefe(f: Dictionary, nivel_grupo: int, lutadores: int, rng: Ra
 	var e := regra(f)
 	var escala := pow(float(lutadores) / float(dados().grupo_referencia), float(dados().expoente_grupo))
 	var nv := clampi(nivel_grupo + int(e.nivel_rel), 1, Progressao.nivel_max_de(String(f.chefe)))
-	var m := Mistico.criar(String(f.chefe), nv, rng, null, float(e.mult_hp) * escala, float(e.mult_atk))
+	var m := Mistico.criar(String(f.chefe), nv, rng, null, float(e.mult_hp) * escala * (1.0 - cansaco(int(f.get("perdas", 0)))), float(e.mult_atk))
 	m.sortear_golpes(rng)
 	m.ajustar_sexo()
 	return m
@@ -342,7 +360,7 @@ static func aplicar_resultado(j: Jogador, f: Dictionary, b: BatalhaRaid, aprendi
 	txt.append_array(Sequencia.fim_de_batalha(j, b, "raid", venceu))
 	if venceu:
 		if bool(f.get("treino", false)):
-			j.raid["treino_semana"] = Eventos.semana(agora())
+			j.raid["treino_vez"] = vez_do_treino(agora())
 			j.raid["treinos"] = int(j.raid.get("treinos", 0)) + 1
 		if bool(f.get("mitica", false)):
 			j.raid["mitica_semana"] = Eventos.semana(agora())
@@ -355,9 +373,13 @@ static func aplicar_resultado(j: Jogador, f: Dictionary, b: BatalhaRaid, aprendi
 				lv.append(String(f.chefe))
 			j.raid["lendarias_vencidas"] = lv
 		var r: Dictionary = dados().recompensas
-		var po := int(r.po_arcano_por_estrela) * est
-		var aco := int(r.aco_por_estrela) * est
-		var frag := int(r.fragmentos_por_estrela) * est
+		var parte := 1.0
+		if bool(f.get("treino", false)):  # o segundo treino da semana paga metade (F11)
+			parte = float(dados().treino.segundo) if int(j.raid.get("treino_semana", -1)) == Eventos.semana(agora()) else 1.0
+			j.raid["treino_semana"] = Eventos.semana(agora())
+		var po := roundi(int(r.po_arcano_por_estrela) * est * parte)
+		var aco := roundi(int(r.aco_por_estrela) * est * parte)
+		var frag := maxi(1, roundi(int(r.fragmentos_por_estrela) * est * parte))
 		j.inventario.adicionar("po_arcano", po)
 		j.inventario.aco_negro += aco
 		j.diario.aco_total += aco
@@ -394,13 +416,13 @@ static func aplicar_resultado(j: Jogador, f: Dictionary, b: BatalhaRaid, aprendi
 			txt.append("Fendas em Fúria: +1 %s (abra na Rotina)" % Rotina.nome_item(bau))
 		j.inventario.adicionar("po_espiritual", 2 * est)
 		txt.append("+%d Pó Espiritual" % (2 * est))
-		var xp := 40 * est
+		var xp := int(r.xp_por_estrela) * est
 		var t_desc := Descanso.usar(j)
 		if t_desc != "":
 			txt.append(t_desc)
 		for m in b.proprios():
 			Colecao.dar_xp_mistico(j, m, xp, true, pontos_de_batalha(f))
-		if Colecao.dar_xp_mago(j, 30 * est) > 0:
+		if Colecao.dar_xp_mago(j, int(r.xp_mago_por_estrela) * est) > 0:
 			txt.append("Você subiu para o nível de mago %d!" % j.nivel)
 		var fr: Dictionary = Captura.dados().raid_frutas
 		var ganhou: Array = []
@@ -412,7 +434,16 @@ static func aplicar_resultado(j: Jogador, f: Dictionary, b: BatalhaRaid, aprendi
 		if not ganhou.is_empty():
 			txt.append("Frutas: " + ", ".join(ganhou))
 	else:
-		txt.append("A fenda se fechou. O pergaminho foi perdido.")
+		if bool(f.get("mitica", false)):
+			j.raid["mitica_perdas"] = {"semana": Eventos.semana(agora()), "n": perdas_mitica(j) + 1}
+			txt.append("%s ficou cansado: tem %d%% menos vida até a semana virar." % [Dados.especies[String(f.chefe)].nome, roundi(100.0 * cansaco(perdas_mitica(j)))])
+		if not bool(f.get("treino", false)):
+			if String(j.raid.get("perda_dia", "")) != hoje():  # F4: a primeira derrota do dia não custa o pergaminho
+				j.raid["perda_dia"] = hoje()
+				j.inventario.adicionar(String(dados().pergaminho), 1)
+				txt.append("Primeira derrota do dia: o pergaminho voltou para você.")
+			elif not fica(f):
+				txt.append("A fenda se fechou. O pergaminho foi perdido.")
 	for a in aprendizes:
 		var uid := String(b.usado_por.get(String(a.id), ""))
 		for p in Aprendizes.registrar_batalha(a, venceu, uid, true):

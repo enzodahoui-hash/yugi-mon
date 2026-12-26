@@ -115,7 +115,7 @@ static func ganhar(j: Jogador, id: String, nivel_time: int, rng: RandomNumberGen
 # ================================================================ crescer juntos
 
 static func foi_limpa(b: Batalha) -> bool:
-	return b.turno <= int(dados().limpa_turnos) and b.time.all(func(m): return not m.caido())
+	return not b.vencida_ja and b.turno <= int(dados().limpa_turnos) and b.time.all(func(m): return not m.caido())
 
 
 static func progresso(j: Jogador, id: String, p: Dictionary, prog: int) -> Array:

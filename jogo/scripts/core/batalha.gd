@@ -58,6 +58,18 @@ var fases: Array = []
 var sem_captura := false
 var abertura := ""
 const TETO_DANO_AMIGAVEL := 0.34
+## Selvagem Alfa (core/alfa.gd): junta força num turno e solta no outro. Quem se defende leva pouco e ele fica sem fôlego.
+var alfa := false
+var alfa_preparo := ""  # o golpe que ele está preparando ("" = nenhum)
+var em_guarda := false
+var _alfa_cansado := false
+var alfa_soltos := 0  # golpes carregados que ele soltou e quantos foram segurados (lição da derrota)
+var alfa_defendidos := 0
+var _alfa_soltando := false
+var _alfa_desde := 0
+## Selvagem fraco demais: vale o botão "Vencer já".
+var facil := false
+var vencida_ja := false
 ## Último golpe aplicado (só para a tela escolher a animação; não muda regra nenhuma).
 var ultimo_golpe: Dictionary = {}
 ## Quem bateu e quem apanhou no último golpe (a tela estratégica usa para achar as criaturas).
@@ -124,6 +136,7 @@ func novo_turno() -> void:
 	turno += 1
 	mana = mini(mana_max, mana + mana_por_turno)
 	carta_usada_no_turno = false
+	em_guarda = false
 	_fotografar(time + [inimigo])
 	if _efeitos_de_turno():
 		return
@@ -136,7 +149,7 @@ func novo_turno() -> void:
 	jogador_primeiro = true
 	if inimigo.buffs.has("primeiro") and not guiada:
 		jogador_primeiro = false
-	if mistico_ativo().buffs.has("primeiro"):
+	if mistico_ativo().buffs.has("primeiro") or alfa_preparo != "":
 		jogador_primeiro = true
 	_emitir("— Turno %d: %s —" % [turno, "você age primeiro" if jogador_primeiro else "o inimigo age primeiro"], "sistema")
 	_mudar_estado(Estado.AGUARDANDO_JOGADOR)
@@ -672,6 +685,12 @@ func _fim_acao_jogador() -> void:
 
 func _acao_inimigo() -> void:
 	if _perde_acao(inimigo):
+		if alfa_preparo != "":
+			alfa_preparo = ""
+			_alfa_desde = turno
+			_emitir("%s perdeu a força que juntava!" % inimigo.nome_exibido(), "bom")
+		return
+	if alfa and _turno_do_alfa():
 		return
 	var alvo := mistico_ativo()
 	if inimigo.buffs.has("carga"):
@@ -697,6 +716,96 @@ func _acao_inimigo() -> void:
 	if prontos.size() > 1 and rng.randf() < 0.25:  # às vezes varia o golpe
 		melhor = prontos[rng.randi_range(0, prontos.size() - 1)]
 	_usar_golpe(inimigo, alvo, melhor, false)
+	_verificar()
+
+
+## O que o Alfa faz de diferente neste turno. False: ataca como qualquer um.
+func _turno_do_alfa() -> bool:
+	if _alfa_cansado:
+		_alfa_cansado = false
+		_emitir("%s está sem fôlego e não ataca." % inimigo.nome_exibido(), "bom")
+		return true
+	if alfa_preparo != "":
+		var alvo := mistico_ativo()
+		var g := _golpe_do_alfa(alfa_preparo)
+		alfa_preparo = ""
+		_alfa_desde = turno
+		_emitir("%s soltou %s com tudo!" % [inimigo.nome_exibido(), g.nome], "ruim")
+		_alfa_soltando = true
+		alfa_soltos += 1
+		alfa_defendidos += int(em_guarda)
+		_golpe_em(inimigo, alvo, g, false)
+		_alfa_soltando = false
+		if em_guarda and not alvo.caido():
+			_alfa_cansado = true
+			_emitir("%s segurou o golpe! %s ficou sem fôlego." % [alvo.nome_exibido(), inimigo.nome_exibido()], "bom")
+		_verificar()
+		return true
+	if turno - _alfa_desde < int(Alfa.cfg().cada) or inimigo.buffs.has("carga"):
+		return false
+	var melhor := ""
+	var maior := 0.0
+	for gid in inimigo.golpes:
+		if int(Dados.golpes[gid].poder) <= 0 or Dados.golpes[gid].has("so_alvo_fraco"):
+			continue
+		var d := float(_calcular(inimigo, mistico_ativo(), _golpe_do_alfa(gid), false).bruto)
+		if d > maior:
+			maior = d
+			melhor = gid
+	if melhor == "":
+		return false
+	alfa_preparo = melhor
+	golpe_carregando.emit(false, String(Dados.golpes[melhor].elemento))
+	_emitir("%s está juntando força para %s! Defenda no próximo turno." % [inimigo.nome_exibido(), Dados.golpes[melhor].nome], "ruim")
+	return true
+
+
+## O golpe preparado: um acerto só, forte e sem os efeitos especiais do original.
+func _golpe_do_alfa(gid: String) -> Dictionary:
+	var g: Dictionary = Dados.golpes[gid]
+	return {"_id": gid, "nome": g.nome, "elemento": g.elemento, "tipo": String(g.get("tipo", "projetil")), "anim": String(g.get("anim", "varre")),
+		"poder": maxf(60.0, float(g.poder)) * float(Alfa.cfg().forca), "assinatura": true}
+
+
+## O golpe preparado tira quanto? (com e sem defesa; a tela avisa antes)
+func dano_do_alfa(defendendo := false) -> int:
+	if alfa_preparo == "":
+		return 0
+	var alvo := mistico_ativo()
+	var d := minf(float(_calcular(inimigo, alvo, _golpe_do_alfa(alfa_preparo), false).bruto) / (1.0 + float(alvo.bonus_esp.get("hp", 0.0))), alvo.hp_max * float(Alfa.cfg().teto))
+	return roundi(d * (float(Alfa.cfg().guarda) if defendendo else 1.0))
+
+
+func pode_defender() -> bool:
+	return pode_agir() and alfa_preparo != ""
+
+
+## Defender: gasta a vez para segurar o golpe carregado do Alfa.
+func defender() -> void:
+	if not pode_defender():
+		return
+	var a := mistico_ativo()
+	if not _perde_acao(a):
+		em_guarda = true
+		_emitir("%s se prepara para segurar o golpe." % a.nome_exibido(), "info")
+	_fim_acao_jogador()
+
+
+## Vencer já: contra selvagem fraco demais, um golpe resolve.
+func vencer_ja() -> void:
+	if not facil or not pode_agir():
+		return
+	vencida_ja = true
+	var a := mistico_ativo()
+	var tirou := inimigo.hp
+	ultimo_atac = a
+	ultimo_alvo = inimigo
+	ultimo_golpe = Dados.golpes[String(a.golpes[0])].duplicate()
+	ultimo_golpe["_id"] = String(a.golpes[0])
+	inimigo.hp = 0
+	golpe_elemento.emit(String(ultimo_golpe.elemento), true)
+	golpe_acertou.emit(true, tirou, 1.0, 0, inimigo.hp_max)
+	_emitir("%s nem precisou de esforço." % a.nome_exibido(), "bom")
 	_verificar()
 
 
@@ -920,6 +1029,8 @@ func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: boo
 		_emitir("%s usou %s, mas %s sumiu na névoa!" % [atac.nome, g.nome, alvo.nome], lado_bom)
 		return 0
 	var dano := maxi(1, roundi(r.dano * escala * _mod_posicao(atac, alvo, g) / (1.0 + float(alvo.bonus_esp.get("hp", 0.0)))))
+	if _alfa_soltando:
+		dano = maxi(1, roundi(minf(dano, alvo.hp_max * float(Alfa.cfg().teto)) * (float(Alfa.cfg().guarda) if em_guarda else 1.0)))
 	var chance_crit := float(g.get("critico", 0.0)) + (float(atac.buffs.critico.valor) if atac.buffs.has("critico") else 0.0) + _bonus_critico(atac)
 	var critico := chance_crit > 0.0 and rng.randf() < chance_crit
 	if atac.buffs.has("foco"):  # Foco: este golpe é crítico garantido
@@ -947,7 +1058,7 @@ func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: boo
 		_ultimo_folego_usado = true
 		dano = alvo.hp - 1
 		_emitir("Último Fôlego: %s ficou de pé com 1 HP!" % alvo.nome, "bom")
-	if amigavel and not _eh_ini(alvo):
+	if amigavel and not _eh_ini(alvo) and not _alfa_soltando:
 		dano = mini(dano, ceili(alvo.hp_max * TETO_DANO_AMIGAVEL))
 	alvo.hp = maxi(0, alvo.hp - dano)
 	if not _eh_ini(atac) and not g.get("supremo", false):  # M7: diário do companheiro (golpe mais usado, maior dano)
