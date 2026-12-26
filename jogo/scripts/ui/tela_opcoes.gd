@@ -5,10 +5,15 @@ extends Control
 
 signal fechou
 
+const CENA_MUNDO := "res://scenes/mundo.tscn"
+
 const ABAS := [["jogo", "Jogo", "pergaminho"], ["batalha", "Batalha", "⚔"], ["video", "Vídeo", "flor_visao"],
 	["audio", "Áudio", "♪"], ["controles", "Controles", "⌨"]]
 
 var aba := "jogo"
+var jogador: Jogador  # o mago em jogo; aberta pelo menu, vale o do save
+var aviso_arquivo: Label
+var pergunta: JanelaSim  # testes
 var _conteudo: VBoxContainer
 var _botoes_aba := {}
 # os testes antigos usam estes nomes
@@ -103,6 +108,20 @@ func _trocar_aba(id: String) -> void:
 				Config.definir_toque(ts[(ts.find(Config.toque()) + 1) % ts.size()])
 				ControleToque.conferir())
 			_nota("O jogo salva sozinho ao trocar de mapa, de tempos em tempos e ao fechar a janela. O botão Salvar da barra salva na hora.")
+			_titulo("Levar para outro aparelho")
+			var ha := HBoxContainer.new()
+			ha.add_theme_constant_override("separation", 10)
+			_conteudo.add_child(ha)
+			var bs := Tema.botao("Salvar em arquivo", _salvar_arquivo)
+			bs.disabled = jogador == null and not Jogador.tem_save()
+			var bc := Tema.botao("Carregar arquivo", _carregar_arquivo)
+			for ba in [bs, bc]:
+				ba.custom_minimum_size = Vector2(305, 46)
+				ha.add_child(ba)
+			aviso_arquivo = Tema.label("Salve o arquivo aqui, mande para o outro aparelho e carregue lá.", 14, Tema.TEXTO_SUAVE)
+			aviso_arquivo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			aviso_arquivo.custom_minimum_size = Vector2(600, 0)
+			_conteudo.add_child(aviso_arquivo)
 		"batalha":
 			_titulo("Efeitos de batalha")
 			var h := HBoxContainer.new()
@@ -167,6 +186,50 @@ func _trocar_aba(id: String) -> void:
 				l.add_child(Tema.label(par[1], 16, Tema.TEXTO))
 				_conteudo.add_child(l)
 	_atualizar()
+
+
+# ---------------------------------------------------------------- jogo em arquivo
+
+func _avisar_arquivo(t: String, bom: bool) -> void:
+	if is_instance_valid(aviso_arquivo) and aviso_arquivo.is_inside_tree():
+		aviso_arquivo.text = t
+		aviso_arquivo.add_theme_color_override("font_color", Tema.BOM if bom else Color("#ff9d8f"))
+
+
+func _salvar_arquivo() -> void:
+	var j := jogador if jogador != null else Jogador.carregar()
+	if j != null:
+		LevarSave.exportar(self, j, _avisar_arquivo)
+
+
+func _carregar_arquivo() -> void:
+	LevarSave.importar(self, conferir_arquivo)
+
+
+## Mostra quem está no arquivo e quem está aqui antes de trocar.
+func conferir_arquivo(t: String) -> void:
+	if not is_inside_tree():
+		return
+	var lido := LevarSave.ler(t)
+	if lido.erro != "":
+		_avisar_arquivo(lido.erro, false)
+		return
+	var txt := "No arquivo: %s, nível %d, %s." % [lido.nome, lido.nivel, _criaturas(lido.criaturas)]
+	var j := jogador if jogador != null else (Jogador.carregar() if Jogador.tem_save() else null)
+	if j != null:
+		txt += "\nAqui: %s, nível %d, %s.\n\nO jogo daqui sai e entra o do arquivo." % [j.nome, j.nivel, _criaturas(j.estabulo.size())]
+	pergunta = JanelaSim.pedir(self, "Trocar de jogo?" if j != null else "Carregar este jogo?", txt, "Trocar" if j != null else "Carregar", _trocar_jogo.bind(lido), "Cancelar")
+
+
+func _criaturas(n: int) -> String:
+	return "1 criatura" if n == 1 else "%d criaturas" % n
+
+
+func _trocar_jogo(lido: Dictionary) -> void:
+	if LevarSave.aplicar(lido):
+		get_tree().change_scene_to_file(CENA_MUNDO)
+	else:
+		_avisar_arquivo("Não deu para trocar. O seu jogo daqui continua igual.", false)
 
 
 func _titulo(t: String) -> void:

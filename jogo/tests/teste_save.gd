@@ -10,7 +10,7 @@ func _checar(ok: bool, msg: String) -> void:
 
 
 func _apagar() -> void:
-	for fim in ["", ".tmp", ".c1", ".c2", ".c3", ".quebrado", ".antigo", ".antes_de_baixar"]:
+	for fim in ["", ".tmp", ".c1", ".c2", ".c3", ".quebrado", ".antigo", ".antes_de_baixar", ".antes_de_trocar"]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(Jogador.caminho_save + fim))
 
 
@@ -56,6 +56,38 @@ func _initialize() -> void:
 		j.salvar()
 		Jogador._guardar_copia(Jogador.caminho_save, true)
 	_checar([1, 2, 3].map(func(i): return int(Jogador._ler("%s.c%d" % [Jogador.caminho_save, i]).nivel)) == [54, 53, 52], "ficam as três últimas cópias")
+	# levar para outro aparelho (F18)
+	j.nivel = 54
+	j.salvar()
+	_checar(LevarSave.nome_do_arquivo(j).begins_with("misticos-lia-nv54-") and LevarSave.nome_do_arquivo(j).ends_with(".json"), "nome do arquivo")
+	var outro := Jogador.novo("Bia Ávila", "agua", rng)
+	outro.nivel = 12
+	_checar(LevarSave.gravar("user://teste_levar.json", LevarSave.texto(outro)), "grava o arquivo")
+	var lido := LevarSave.ler(FileAccess.get_file_as_string("user://teste_levar.json"))
+	_checar(lido.erro == "" and lido.nome == "Bia Ávila" and lido.nivel == 12, "o arquivo diz quem está nele")
+	for ruim in ["", "oi", "[1,2]", "{\"nome\": \"x\"}", LevarSave.texto(outro).left(900), "{\"versao\": 9999, \"nome\": \"a\", \"nivel\": 1, \"estabulo\": [], \"inventario\": {}, \"diario\": {}}"]:
+		_checar(LevarSave.ler(ruim).erro != "", "arquivo ruim é recusado: " + String(ruim).left(20))
+	var op := TelaOpcoes.new()
+	op.jogador = j
+	root.add_child(op)
+	await process_frame
+	op.conferir_arquivo("oi")
+	_checar(op.pergunta == null and op.aviso_arquivo.text.contains("não é um jogo"), "avisa e não pergunta nada")
+	op.conferir_arquivo(LevarSave.texto(outro))
+	await create_timer(0.3).timeout
+	_checar(op.pergunta != null and Jogador.carregar().nome == "Lia", "pergunta antes de trocar")
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("res://prints/save_trocar.png")
+		op.pergunta.queue_free()
+		await create_timer(0.2).timeout
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("res://prints/save_opcoes.png")
+	op.queue_free()
+	_checar(LevarSave.aplicar(lido) and not j.salvar(), "trocou, e o jogo antigo não grava por cima")
+	_checar(Jogador.carregar().nome == "Bia Ávila" and int(Jogador._ler(Jogador.caminho_save + ".antes_de_trocar").nivel) == 54, "entra o do arquivo e o daqui fica guardado")
+	_checar(j.salvar(), "depois de carregar, volta a gravar")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://teste_levar.json"))
 	# o menu pergunta antes de começar de novo
 	var menu: Control = load("res://scenes/menu.tscn").instantiate()
 	root.add_child(menu)

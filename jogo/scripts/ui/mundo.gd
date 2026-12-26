@@ -3824,6 +3824,7 @@ func abrir_opcoes() -> void:
 	if bloqueado:
 		return
 	var op := TelaOpcoes.new()
+	op.jogador = jogador
 	bloqueado = true
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	camada_modal.add_child(op)

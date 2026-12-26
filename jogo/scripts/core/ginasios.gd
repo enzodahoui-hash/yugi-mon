@@ -700,6 +700,7 @@ static func proximo_rush(j: Jogador, t := -1) -> Dictionary:
 static func somar_rush(j: Jogador, t: int) -> Array:
 	var n := rush_hoje(j, t) + 1
 	estado(j).rush = [hoje(t), n]
+	j.diario["rush_recorde"] = maxi(n, int(j.diario.get("rush_recorde", 0)))  # conquistas
 	for m in cfg().rush.marcos:
 		if int(m.torres) == n:
 			for it in m.itens:

@@ -153,6 +153,25 @@ func _conquistas() -> void:
 	for c in Conquistas.lista():
 		j.conquistas[c.id] = 1
 	_checar(is_equal_approx(Conquistas.bonus(j), 0.10), "teto de 10%")
+	# sistemas de 26/12 (F14): cada contador novo chega na conquista
+	var f := _novo()
+	f.diario["torre_sem_fim"] = {"recorde": 15}
+	f.diario["enigma_duelo"] = {"total": 60}
+	f.diario["desafio_mes"] = {"completos": 3}
+	f.diario["alfas"] = 40
+	Circuito.estado(f)["topo"] = Circuito.cfg().divisoes.size() - 1
+	f.diario.circuito.titulos = [{"temporada": 1, "div": 6}, {"temporada": 2, "div": 6}, {"temporada": 3, "div": 5}]
+	PlacarOrdens.estado(f).vitorias = 1
+	for i in 20:
+		Ginasios.somar_rush(f, 1797811200 + i)
+	var fn: Array = Conquistas.verificar(f).map(func(c): return String(c.id))
+	for id in ["torre_5", "torre_15", "enigma_60", "estrelas_36x3", "alfas_40", "eclipse_3", "placar_1", "rush_20"]:
+		_checar(id in fn, "conquista nova: " + id)
+	_checar(not "torre_30" in fn and not "alfas_200" in fn, "e as que faltam continuam faltando")
+	_checar(Conquistas.titulos(f).any(func(t): return t.texto == "Conquistador das Torres"), "título de 20 torres num dia")
+	_checar(Cronica.ids("saga").size() >= 7, "existem 7 sagas")
+	var lend := Dados.especies.values().filter(func(e): return String(e.raridade) in Dados.LENDARIAS and not e.has("arte_pendente")).size()
+	_checar(lend >= 25 and Dados.especies.values().filter(func(e): return String(e.raridade) == "mitica").size() >= 8, "dá para ter 25 lendárias (%d) e 8 míticas" % lend)
 	# coleção: forma evoluída no estábulo conta
 	var k := _novo()
 	var rng := RandomNumberGenerator.new()

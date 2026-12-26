@@ -93,6 +93,21 @@ static func valor(j: Jogador, c: Dictionary, ret: Dictionary) -> int:
 	match String(c.tipo):
 		"diario":
 			return contador(j, arg)
+		"caminho":  # número dentro de um sistema do diário: "torre_sem_fim/recorde"
+			var par := arg.split("/")
+			return int((j.diario.get(par[0], {}) as Dictionary).get(par[1], 0))
+		"eclipse":  # temporadas em que chegou à divisão mais alta, com a de agora
+			var ci: Dictionary = j.diario.get("circuito", {})
+			var ult: int = (Circuito.cfg().divisoes as Array).size() - 1
+			var n := 1 if int(ci.get("topo", 0)) == ult else 0
+			for x in ci.get("titulos", []):
+				if int(x.div) == ult:
+					n += 1
+			return n
+		"maestria":
+			return Maestria.total(j)
+		"placar":
+			return int(PlacarOrdens.estado(j).vitorias)
 		"nivel_mago":
 			return j.nivel
 		"horas":

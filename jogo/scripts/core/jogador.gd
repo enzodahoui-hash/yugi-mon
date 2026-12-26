@@ -608,7 +608,12 @@ static func from_dict(d: Dictionary) -> Jogador:
 	return j
 
 
+static var travado := false  # entrou um jogo de arquivo (LevarSave): nada grava por cima até ele ser carregado
+
+
 func salvar(caminho := "") -> bool:
+	if travado:
+		return false
 	if caminho == "":
 		caminho = caminho_save
 	# grava ao lado e só então troca: energia que cai no meio nunca corta o save bom
@@ -691,6 +696,7 @@ static func _baixar_sem_luta(j: Jogador, caminho: String) -> Jogador:
 
 
 static func carregar(caminho := "") -> Jogador:
+	travado = false
 	if caminho == "":
 		caminho = caminho_save
 	var d = _ler(caminho)
