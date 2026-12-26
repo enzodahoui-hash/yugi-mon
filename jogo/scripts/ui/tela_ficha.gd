@@ -117,6 +117,17 @@ func _montar_mago() -> void:
 		tr.size = Vector2(200, 200)
 		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(tr)
+	var mold := Circuito.moldura(jogador)  # prêmio do Circuito dos Magos
+	if mold != "":
+		var qm := TextureRect.new()
+		qm.name = "MolduraCircuito"
+		qm.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		qm.texture = load("res://arte/ui/moldura_circuito_%s.png" % mold)
+		qm.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		qm.position = Vector2(62, 32)
+		qm.set_deferred("size", Vector2(248, 240))
+		qm.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(qm)
 	_centro(Tema.label(jogador.nome, 28, Tema.TEXTO, true), 276)
 	var tit := Conquistas.titulo(jogador)
 	_centro(Tema.label(("“%s”" % tit) if tit != "" else "sem título", 17, Tema.OURO if tit != "" else Tema.TEXTO_SUAVE), 312)

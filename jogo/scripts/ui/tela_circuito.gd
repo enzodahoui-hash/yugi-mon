@@ -1,6 +1,6 @@
 class_name TelaCircuito
 extends Control
-## Circuito dos Magos: sua divisão, a liga da semana, os 5 rivais da série e o prêmio por vitórias.
+## Circuito dos Magos: sua divisão, a tabela dos 20 magos, a liga da semana, os 5 rivais da série e o prêmio por vitórias.
 
 signal duelar
 signal trocar_time
@@ -10,6 +10,8 @@ var resultado := {}  ## o duelo que acabou agora (Circuito.registrar), para most
 var t_agora := -1  # testes
 var btn_duelar: Button  # testes
 var btn_time: Button  # testes
+var _lado: Panel
+var _ver_divisoes := false
 
 
 func _agora() -> int:
@@ -30,7 +32,7 @@ func _ready() -> void:
 	_semanas()
 	_serie(e)
 	_premios(e)
-	_escada(e)
+	_direita(e)
 
 
 func _txt(s: String, tam: int, c: Color, p: Vector2, pai: Control, larg: float, forte := false, meio := false) -> Label:
@@ -67,35 +69,40 @@ func _icone(id: String, p: Vector2, tam: int, pai: Control) -> Control:
 func _topo() -> void:
 	_txt("Circuito dos Magos", 32, Tema.OURO, Vector2(28, 10), self, 420, true)
 	var dias := 7 - Eventos.dia_da_semana(_agora()) + 7 * (4 - Circuito.semana(_agora()))
-	_txt("Temporada %d  ·  acaba em %d dia%s  ·  rivais: os magos do jogo" % [Circuito.temporada(_agora()), dias, "" if dias == 1 else "s"], 15, Tema.TEXTO_SUAVE, Vector2(28, 50), self, 700)
+	_txt("Temporada %d, acaba em %d dia%s  ·  a tabela fecha no domingo à noite" % [Circuito.temporada(_agora()), dias, "" if dias == 1 else "s"], 15, Tema.TEXTO_SUAVE, Vector2(28, 50), self, 700)
 
 
 func _divisao(e: Dictionary) -> void:
-	var pts := int(e.pontos)
-	var d := Circuito.divisao(pts)
+	var d := int(e.div)
 	var inf := Circuito.info(d)
 	var cor := Color(String(inf.cor))
+	var tb: Dictionary = Circuito.cfg().tabela
+	var pos := Circuito.posicao_agora(jogador, _agora())
 	var c := _caixa(Vector2(28, 84), Vector2(300, 408), Color("#171230").lerp(cor, 0.1), cor, 2)
-	_icone("circuito_" + String(inf.id), Vector2(70, 12), 160, c)
-	_txt(Circuito.nome(pts), 30, cor.lightened(0.3), Vector2(0, 176), c, 300, true, true)
-	var no_degrau := pts % int(Circuito.cfg().pontos_degrau) if pts < Circuito.teto_pontos() else int(Circuito.cfg().pontos_degrau)
-	var b := ProgressBar.new()
-	b.position = Vector2(30, 226)
-	b.size = Vector2(240, 16)
-	b.custom_minimum_size = Vector2(240, 16)
-	b.show_percentage = false
-	b.max_value = int(Circuito.cfg().pontos_degrau)
-	b.value = no_degrau
-	b.add_theme_stylebox_override("background", Tema.caixa(Color(1, 1, 1, 0.09), 7, Color(0, 0, 0, 0), 0, 0))
-	b.add_theme_stylebox_override("fill", Tema.caixa(cor, 7, Color(0, 0, 0, 0), 0, 0))
-	c.add_child(b)
-	_txt("%d de %d pontos para subir de degrau" % [no_degrau, int(Circuito.cfg().pontos_degrau)] if pts < Circuito.teto_pontos() else "Topo do Circuito!", 14, Tema.TEXTO, Vector2(0, 248), c, 300, false, true)
+	_icone("circuito_" + String(inf.id), Vector2(84, 8), 132, c)
+	_txt("Divisão " + String(inf.nome), 26, cor.lightened(0.3), Vector2(0, 142), c, 300, true, true)
+	_txt("%dº lugar" % pos, 34, Tema.OURO if pos <= int(tb.sobem) else (Color("#ff9d8f") if pos > int(tb.magos) - int(tb.descem) else Tema.TEXTO), Vector2(0, 178), c, 300, true, true)
+	_txt("%d pontos nesta semana" % int(e.pts), 15, Tema.TEXTO, Vector2(0, 224), c, 300, false, true)
+	_txt(_recado(e, pos), 14, Tema.TEXTO_SUAVE, Vector2(0, 247), c, 300, false, true)
 	var perde := int(Circuito.cfg().derrota[d])
 	_txt("Vitória +%d a +30" % int(Circuito.cfg().vitoria), 15, Tema.BOM, Vector2(0, 282), c, 300, true, true)
-	_txt("Derrota −%d" % perde if perde > 0 else "Derrota não tira pontos aqui", 15, Color("#ff9d8f") if perde > 0 else Tema.TEXTO_SUAVE, Vector2(0, 306), c, 300, true, true)
-	_txt("Divisão alcançada não cai", 13, Tema.TEXTO_SUAVE, Vector2(0, 334), c, 300, false, true)
-	_txt("nesta temporada.", 13, Tema.TEXTO_SUAVE, Vector2(0, 352), c, 300, false, true)
-	_txt("Prêmio da temporada: título.", 13, Tema.TEXTO_SUAVE, Vector2(0, 376), c, 300, false, true)
+	_txt("Derrota −%d" % perde if perde > 0 else "Derrota não tira pontos aqui", 15, Color("#ff9d8f") if perde > 0 else Tema.TEXTO_SUAVE, Vector2(0, 304), c, 300, true, true)
+	_txt("Quem você vence perde %d pontos." % int(tb.tira), 13, Tema.TEXTO_SUAVE, Vector2(0, 330), c, 300, false, true)
+	_txt("Sobem os %d primeiros, descem os %d últimos." % [int(tb.sobem), int(tb.descem)], 13, Tema.TEXTO_SUAVE, Vector2(0, 350), c, 300, false, true)
+	_txt("O 1º lugar sobe duas divisões.", 13, Tema.TEXTO_SUAVE, Vector2(0, 370), c, 300, false, true)
+
+
+## Quanto falta para a zona de subir, ou para sair da de descer.
+func _recado(e: Dictionary, pos: int) -> String:
+	var tb: Dictionary = Circuito.cfg().tabela
+	var l := Circuito.tabela_agora(jogador, _agora())
+	if int(e.lutas_sem) == 0:
+		return "Duele para entrar na disputa da semana."
+	if pos <= int(tb.sobem):
+		return "Você está subindo de divisão!" if int(e.div) < 6 else "Você está entre os melhores!"
+	var faixa: int = int(tb.sobem) - 1 if pos <= int(tb.magos) - int(tb.descem) else int(tb.magos) - int(tb.descem) - 1
+	var falta := int(l[faixa].pts) - int(e.pts) + 1
+	return "Faltam %d pontos para %s." % [falta, "subir" if faixa < 10 else "não descer"]
 
 
 func _semanas() -> void:
@@ -123,9 +130,10 @@ func _serie(e: Dictionary) -> void:
 		_txt("Série em andamento" if not s.is_empty() else "Nova série de 5 duelos", 20, Tema.OURO, Vector2(18, 10), c, 380, true)
 	else:
 		var p := int(resultado.pontos)
-		_txt(("Vitória! " if resultado.venceu else "Derrota. ") + ("%+d pontos" % p if p != 0 else "Nenhum ponto perdido"), 20, Tema.BOM if resultado.venceu else Color("#ff9d8f"), Vector2(18, 10), c, 380, true)
-		if resultado.subiu:
-			_txt("Divisão nova!", 20, Tema.OURO, Vector2(300, 10), c, 140, true)
+		_txt(("Vitória! " if resultado.venceu else "Derrota. ") + ("%+d pontos" % p if p != 0 else ("Nenhum ponto perdido" if resultado.vale else "Série extra, sem pontos")), 20, Tema.BOM if resultado.venceu else Color("#ff9d8f"), Vector2(18, 10), c, 380, true)
+		if int(resultado.pos) != int(resultado.pos_antes):
+			var sobe := int(resultado.pos) < int(resultado.pos_antes)
+			_txt("%dº → %dº lugar" % [int(resultado.pos_antes), int(resultado.pos)], 18, Tema.OURO if sobe else Color("#ff9d8f"), Vector2(420, 11), c, 180, true)
 	_txt("%s · %s" % [liga.nome, "até %s de PM" % Rotina.milhar(int(liga.teto)) if int(liga.teto) > 0 else "sem limite"], 14, Color(String(liga.cor)).lightened(0.25), Vector2(18, 38), c, 400)
 	var res: Array = mostra.get("res", [])
 	for k in 5:
@@ -134,7 +142,7 @@ func _serie(e: Dictionary) -> void:
 	if fim:
 		var it: Array = resultado.itens
 		_txt("Série encerrada: %d de 5 vitórias" % int(resultado.vitorias), 18, Tema.TEXTO, Vector2(0, y), c, 604, true, true)
-		_txt("+" + Rotina.texto_itens(it) if not it.is_empty() else "As %d séries com prêmio de hoje já foram. Esta valeu só pontos." % int(Circuito.cfg().series_por_dia), 16, Tema.OURO if not it.is_empty() else Tema.TEXTO_SUAVE, Vector2(0, y + 26), c, 604, true, true)
+		_txt("+" + Rotina.texto_itens(it) if not it.is_empty() else "As %d séries com prêmio de hoje já foram. Esta foi só treino." % int(Circuito.cfg().series_por_dia), 16, Tema.OURO if not it.is_empty() else Tema.TEXTO_SUAVE, Vector2(0, y + 26), c, 604, true, true)
 	elif not s.is_empty():
 		var id := String(s.rivais[res.size()])
 		var est := Rivais.estilo(id)
@@ -224,22 +232,62 @@ func _premios(e: Dictionary) -> void:
 		_txt("%s de Aço" % Rotina.milhar(int(itens[0][1])), 14, Color("#a8ecff"), Vector2(0, 73), cel, 142, true, true)
 
 
-func _escada(e: Dictionary) -> void:
+## A tabela da semana ou a escada das divisões: dois botões em cima trocam uma pela outra.
+func _direita(e: Dictionary) -> void:
+	if is_instance_valid(_lado):
+		_lado.queue_free()
 	var c := _caixa(Vector2(964, 84), Vector2(288, 570), Color("#171230"), Color(1, 1, 1, 0.13))
-	_txt("Divisões", 17, Tema.OURO, Vector2(16, 8), c, 200, true)
-	var atual := Circuito.divisao(int(e.pontos))
-	var ganhos := Circuito.titulos(jogador)
+	_lado = c
+	c.mouse_filter = Control.MOUSE_FILTER_PASS
+	for k in 2:
+		var b := Tema.botao(["Tabela", "Divisões"][k], func():
+			_ver_divisoes = k == 1
+			_direita(e))
+		b.position = Vector2(8 + k * 138, 6)
+		b.custom_minimum_size = Vector2(134, 32)
+		b.add_theme_font_size_override("font_size", 14)
+		b.disabled = _ver_divisoes == (k == 1)
+		c.add_child(b)
+	if _ver_divisoes:
+		_escada(e, c)
+	else:
+		_tabela(c)
+
+
+func _tabela(c: Panel) -> void:
+	var tb: Dictionary = Circuito.cfg().tabela
+	var l := Circuito.tabela_agora(jogador, _agora())
+	for i in l.size():
+		var eu: bool = String(l[i].id) == ""
+		var sobe := i < int(tb.sobem)
+		var desce := i >= int(tb.magos) - int(tb.descem)
+		var cor := Tema.BOM if sobe else (Color("#ff7a6a") if desce else Color(1, 1, 1, 0.5))
+		var linha := Panel.new()
+		linha.position = Vector2(8, 46 + i * 26)
+		linha.size = Vector2(272, 24)
+		linha.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		linha.add_theme_stylebox_override("panel", Tema.caixa(Color("#3a2e10") if eu else Color("#100c22").lerp(cor, 0.1 if sobe or desce else 0.0), 6, Tema.OURO if eu else Color(1, 1, 1, 0.06), 1, 0))
+		c.add_child(linha)
+		_txt("%d" % (i + 1), 14, cor, Vector2(2, 1), linha, 26, true, true)
+		_txt(String(l[i].nome) + ("  (você)" if eu else ""), 14, Tema.OURO if eu else Tema.TEXTO, Vector2(32, 1), linha, 176, eu)
+		var p := _txt(Rotina.milhar(int(l[i].pts)), 14, Tema.TEXTO, Vector2(204, 1), linha, 60, eu)
+		p.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+
+
+func _escada(e: Dictionary, c: Panel) -> void:
+	var atual := int(e.div)
+	var tem: Array = (e.get("premios", []) as Array).map(func(x): return int(x))
 	for k in 7:
 		var d := 6 - k
 		var inf := Circuito.info(d)
 		var cor := Color(String(inf.cor))
 		var l := Panel.new()
-		l.position = Vector2(10, 40 + k * 75)
+		l.position = Vector2(10, 44 + k * 75)
 		l.size = Vector2(268, 69)
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		l.add_theme_stylebox_override("panel", Tema.caixa(Color("#100c22").lerp(cor, 0.2 if d == atual else 0.0), 10, cor if d == atual else Color(1, 1, 1, 0.1), 2 if d == atual else 1, 0))
-		l.modulate.a = 1.0 if d <= int(e.topo) or d == atual + 1 else 0.6
 		c.add_child(l)
 		_icone("circuito_" + String(inf.id), Vector2(6, 5), 58, l)
-		_txt(String(inf.nome), 18, cor.lightened(0.3), Vector2(74, 5), l, 180, true)
-		_txt("“%s”%s" % [Circuito.texto_titulo(jogador, d), "  ✓" if d in ganhos else ""], 13, Tema.TEXTO, Vector2(74, 28), l, 190)
-		_txt("você está aqui" if d == atual else ("alcançada" if d < atual else "%s pontos" % Rotina.milhar(d * 300)), 12, Tema.OURO if d == atual else Tema.TEXTO_SUAVE, Vector2(74, 46), l, 190)
+		_txt(String(inf.nome) + ("  ·  você" if d == atual else ""), 17, cor.lightened(0.3), Vector2(74, 4), l, 190, true)
+		_txt("“%s”%s" % [Circuito.texto_titulo(jogador, d), "  ✓" if d in Circuito.titulos(jogador) else ""], 13, Tema.TEXTO, Vector2(74, 26), l, 190)
+		_txt(", ".join(inf.premios) + ("  ✓" if d in tem else ""), 12, Tema.BOM if d in tem else Tema.TEXTO_SUAVE, Vector2(74, 45), l, 190)

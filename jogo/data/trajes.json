@@ -129,7 +129,7 @@
    "preco": 10000
   },
   "fantasia_brasalim": {
-   "nome": "Fantasia de Emberlit (o inicial de Fogo)",
+   "nome": "Fantasia de Brasalim (o inicial de Fogo)",
    "categoria": "bichos",
    "preco": 18000
   },
@@ -149,6 +149,24 @@
    "categoria": "festa",
    "preco": -1,
    "origem": "Troca-se por 60 Medalhas do Torneio da Escola, na Semana dos Reinos [Q]."
+  },
+  "circuito_cristal": {
+   "nome": "Armadura de Cristal",
+   "categoria": "festa",
+   "preco": -1,
+   "origem": "Vem ao chegar à divisão Cristal no Circuito dos Magos."
+  },
+  "circuito_estrela": {
+   "nome": "Armadura da Estrela",
+   "categoria": "festa",
+   "preco": -1,
+   "origem": "Vem ao chegar à divisão Estrela no Circuito dos Magos."
+  },
+  "circuito_eclipse": {
+   "nome": "Armadura do Eclipse",
+   "categoria": "festa",
+   "preco": -1,
+   "origem": "Vem ao chegar à divisão Eclipse no Circuito dos Magos."
   }
  }
 }

@@ -48,6 +48,7 @@ var desvio_na_tela := false  # o aviso de desvio está aberto (prints)
 var btn_carta: Button
 ## Duelo contra mago: o nível fixo do rival (Rivais.nivel; "" = raid e Ozne), a regra das ligas com limite e se o Auto foi usado.
 var nivel_rival := ""
+var ajuste_rival := {}  # {forca, esperteza} no lugar dos números do nível (Circuito)
 var regra_liga := false
 var usou_auto := false
 var licao := false  # primeiro duelo do jogo: Auto desligado só nele e três dicas curtas
@@ -135,6 +136,9 @@ func _ready() -> void:
 		batalha = BatalhaEstrategica.new(time_jogador, time_inimigo, modo, -1, deck_meu, deck_inimigo)
 		batalha.esperteza = float(BatalhaEstrategica.NIVEIS_RIVAL.get(nivel_rival, -1.0))
 		batalha.forca_rival = float(BatalhaEstrategica.FORCA_RIVAL.get(nivel_rival, 1.0))
+		if not ajuste_rival.is_empty():
+			batalha.esperteza = float(ajuste_rival.esperteza)
+			batalha.forca_rival = float(ajuste_rival.forca)
 	if jogador and not regra_liga:  # nas ligas com limite, nada de fora entra
 		Atributos.aplicar_batalha(jogador, batalha)
 	resumo = ResumoBatalha.new(batalha)

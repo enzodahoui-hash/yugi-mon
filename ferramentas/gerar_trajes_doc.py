@@ -142,6 +142,10 @@ def main():
             cat["trajes"][id_] = {"nome": nome, "categoria": cat_id, "preco": preco}
             if id_ in ORIGEM:
                 cat["trajes"][id_]["origem"] = ORIGEM[id_]
+    # trajes do Circuito dos Magos: tingidos do Campeão do Torneio por gerar_circuito.py (sem pedido de arte)
+    for id_, nome in (("cristal", "Armadura de Cristal"), ("estrela", "Armadura da Estrela"), ("eclipse", "Armadura do Eclipse")):
+        cat["trajes"]["circuito_" + id_] = {"nome": nome, "categoria": "festa", "preco": -1,
+                                            "origem": "Vem ao chegar à divisão %s no Circuito dos Magos." % id_.capitalize()}
     raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     open(os.path.join(raiz, "jogo", "data", "trajes.json"), "w", encoding="utf-8", newline="\n").write(
         json.dumps(cat, ensure_ascii=False, indent=1) + "\n")

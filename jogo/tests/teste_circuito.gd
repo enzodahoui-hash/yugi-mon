@@ -106,45 +106,88 @@ func _circuito() -> void:
 	var j := _jogador()
 	var t := SEG + 3600 * 12
 	_ok(Circuito.temporada(t) == 1 and Circuito.semana(t) == 0 and Circuito.liga(t) == "crescente", "temporada 1 começa na Crescente")
-	_ok(Circuito.liga(t + 14 * 86400) == "copa" and Circuito.liga(t + 28 * 86400) == "livre" and Circuito.temporada(t + 35 * 86400) == 2, "a liga muda toda semana e a temporada dura 5")
-	_ok(Circuito.nome(0) == "Vela I" and Circuito.nome(250) == "Vela III" and Circuito.nome(300) == "Lanterna I" and Circuito.nome(2100) == "Eclipse III", "nomes das divisões")
-	var s := Circuito.comecar(j, rng, t)
+	_ok(Circuito.liga(t + 14 * 86400) == "copa" and Circuito.liga(t + 28 * 86400) == "livre" and Circuito.temporada(t + 35 * 86400) == 2, "a liga muda toda semana, com uma semana de Copa, e a temporada dura 5")
+	_ok(Circuito.nome(0) == "Vela" and Circuito.nome(6) == "Eclipse", "nomes das divisões")
+	# a tabela
+	var l := Circuito.tabela_agora(j, t)
 	var pessoas := {}
+	for x in l:
+		pessoas[String(x.nome)] = true
+	_ok(l.size() == 20 and pessoas.size() == 20, "20 magos diferentes na tabela")
+	_ok(l == Circuito.tabela_agora(j, t), "a tabela é a mesma ao reabrir")
+	for d in 7:
+		var lid := 0
+		for dia in 7:
+			for i in 19:
+				var id := String(Circuito.magos(d, 1)[i])
+				var a := Circuito.pontos_do_mago(id, i, d, 2973, dia * 86400)
+				var b := Circuito.pontos_do_mago(id, i, d, 2973, (dia + 1) * 86400)
+				_ok(b >= a, "os pontos só crescem na semana")
+				_ok(dia > 0 or i > 0 or b > a, "o líder pontua todo dia")
+				lid = maxi(lid, b)
+		_ok(lid > 450 and lid < 1000, "o líder da divisão %d fecha com %d pontos" % [d, lid])
+	var s := Circuito.comecar(j, rng, t)
+	pessoas = {}
 	for id in s.rivais:
 		pessoas[Rivais.pessoa(id)] = true
+		_ok(l.any(func(x): return x.id == id), "o rival está na sua tabela")
 	_ok(s.rivais.size() == 5 and pessoas.size() == 5, "5 rivais diferentes")
-	_ok(String(s.rivais[4]).begins_with("prof_") or String(s.rivais[4]).ends_with("_4"), "o último é professor ou campeão")
+	_ok(Circuito.e_grande(String(s.rivais[4])), "o último é professor ou campeão")
 	_ok(Circuito.comecar(j, rng, t) == s, "série aberta não é sorteada de novo")
 	var aco := j.inventario.aco_negro
 	var r := {}
+	var alvo := String(s.rivais[0])
 	for k in 5:
 		r = Circuito.registrar(j, true, t)
 	_ok(r.fim and r.vitorias == 5 and r.itens == Circuito.cfg().premios[5] and j.inventario.aco_negro == aco + 8000 and j.inventario.quantidade("tesouro_runico") == 1, "5 vitórias: 8.000 e Baú Rúnico")
-	_ok(int(Circuito.estado(j, t).pontos) == 20 + 22 + 24 + 26 + 30, "pontos crescem na sequência e o último vale mais")
+	_ok(int(Circuito.estado(j, t).pts) == 20 + 22 + 24 + 26 + 30, "pontos crescem na sequência e o último vale mais")
+	_ok(int(Circuito.estado(j, t).tirou.get(alvo, 0)) == 15, "quem você vence perde 15 pontos")
+	_ok(Circuito.estado(j, t).premios.map(func(x): return int(x)) == [0] and Casa.guardados(j, "circuito_estandarte_vela") == 1, "a 1ª série dá o estandarte da Vela")
 	for k in 3:
 		Circuito.comecar(j, rng, t)
 		for z in 5:
 			r = Circuito.registrar(j, false, t)
-	_ok(int(Circuito.estado(j, t).pontos) == 122, "nas duas primeiras divisões não se perde ponto")
+	_ok(int(Circuito.estado(j, t).pts) == 122, "nas duas primeiras divisões não se perde ponto")
 	_ok(Circuito.series_restantes(j, t) == 0, "4 séries com prêmio por dia")
 	aco = j.inventario.aco_negro
 	Circuito.comecar(j, rng, t)
 	for z in 5:
 		r = Circuito.registrar(j, true, t)
-	_ok(r.itens.is_empty() and j.inventario.aco_negro == aco and int(Circuito.estado(j, t).pontos) == 244, "a 5ª série vale pontos, sem prêmio")
+	_ok(r.itens.is_empty() and j.inventario.aco_negro == aco and int(Circuito.estado(j, t).pts) == 122, "a 5ª série do dia é treino: sem prêmio e sem pontos")
 	_ok(Circuito.series_restantes(j, t + 86400) == 4, "amanhã voltam as 4")
-	var e := Circuito.estado(j, t)
-	e.pontos = 610
-	e.topo = 2
-	Circuito.comecar(j, rng, t)
-	for z in 5:
-		r = Circuito.registrar(j, false, t)
-	_ok(int(e.pontos) == 600, "divisão alcançada não cai na temporada")
 	j = Jogador.from_dict(JSON.parse_string(JSON.stringify(j.to_dict())))
-	_ok(int(Circuito.estado(j, t).pontos) == 600, "o Circuito volta do save")
+	_ok(int(Circuito.estado(j, t).pts) == 122 and Casa.guardados(j, "circuito_estandarte_vela") == 1, "o Circuito volta do save sem repetir prêmio")
+	# fim da semana: sobe, fica e desce
+	var e := Circuito.estado(j, t)
+	e.pts = 5000
+	Circuito.estado(j, t + 7 * 86400)
+	_ok(int(e.div) == 2 and int(e.pts) == 0 and int(e.ultima.pos) == 1, "o 1º lugar sobe duas divisões")
+	_ok("circuito_estandarte_runa" in Casa.estado(j).inventario_moveis and Circuito.moldura(j) == "runa", "chegar à Runa dá estandarte e moldura")
+	Circuito.estado(j, t + 14 * 86400)
+	_ok(int(e.div) == 2, "semana sem duelo não derruba ninguém")
+	Circuito.comecar(j, rng, t + 14 * 86400)
+	for z in 5:
+		Circuito.registrar(j, false, t + 14 * 86400)
+	Circuito.estado(j, t + 21 * 86400)
+	_ok(int(e.div) == 1 and int(e.topo) == 2 and Circuito.moldura(j) == "runa", "no fim da tabela desce uma, mas o prêmio fica")
 	e = Circuito.estado(j, t + 35 * 86400)
-	_ok(int(e.temporada) == 2 and int(e.pontos) == 0 and Circuito.titulos(j) == [2], "temporada nova: título da Runa e recomeço 2 divisões abaixo")
+	_ok(int(e.temporada) == 2 and int(e.div) == 0 and Circuito.titulos(j) == [2], "temporada nova: título da Runa e recomeço 2 divisões abaixo")
 	_ok(Conquistas.titulos(j).any(func(x): return x.texto == "Mago das Runas"), "o título aparece na Ficha")
+	# save de antes da tabela
+	var velho := _jogador()
+	velho.diario["circuito"] = {"temporada": 1, "pontos": 1250, "topo": 4, "lutas": 30, "dia": -1000, "series": 0, "serie": {}, "titulos": [{"temporada": 0, "div": 3}]}
+	e = Circuito.estado(velho, t)
+	_ok(int(e.div) == 4 and int(e.topo) == 4 and not e.has("pontos") and "circuito_cristal" in velho.trajes and velho.traje_tem_arte("circuito_cristal", "menina"), "save antigo fica na divisão em que estava e recebe os prêmios dela")
+	# o que a divisão muda no rival
+	for liga in ["crescente", "plena", "copa", "livre"]:
+		for d in range(1, 7):
+			var a := Circuito.ajuste(d - 1, liga, false)
+			var b := Circuito.ajuste(d, liga, false)
+			_ok(b.forca > a.forca and b.esperteza > a.esperteza and (liga == "livre" or b.nivel_rel == 0), "%s: a divisão %d é mais dura" % [liga, d])
+	for id in Rivais.dados().magos:
+		for d in 7:
+			var dk := Circuito.deck(id, d)
+			_ok(dk.size() == 12 and dk.all(func(x): return dk.count(x) <= 2 and Dados.cartas.has(x)), "%s: deck da divisão %d tem 12 cartas, até 2 iguais" % [id, d])
 	var lend := _jogador(40, ["brasalim", "botinho", "galhito"])
 	for id in Dados.especies:
 		if Dados.especies[id].raridade == "lendaria":
@@ -218,8 +261,11 @@ func _prints() -> void:
 		var tela := TelaCircuito.new()
 		tela.jogador = j
 		tela.t_agora = t
-		Circuito.estado(j, t).pontos = 742
+		Circuito.estado(j, t).div = 2
 		Circuito.estado(j, t).topo = 2
+		if caso == "nova":
+			Circuito.estado(j, t).lutas_sem = 3
+			Circuito.estado(j, t).pts = 60
 		if caso != "nova":
 			Circuito.comecar(j, rng, t)
 			Rivais.registrar(j, Circuito.proximo(j, t), false)
@@ -231,7 +277,18 @@ func _prints() -> void:
 		await _espera(0.4)
 		await _foto("circuito_" + caso)
 		_ok(tela.btn_duelar.get_global_rect().end.y < 500, "o botão de duelar fica dentro do cartão")
+		if caso == "fim":
+			tela._ver_divisoes = true
+			tela._direita(Circuito.estado(j, t))
+			await _foto("circuito_divisoes")
 		tela.queue_free()
+	Circuito.estado(j, t).premios = [0, 1, 2, 3, 4, 5, 6]
+	var ficha := TelaFicha.new()
+	ficha.jogador = j
+	root.add_child(ficha)
+	await _espera(0.4)
+	await _foto("circuito_ficha")
+	ficha.queue_free()
 	# derrota com "Por que perdi" e revanche
 	var fraco := _jogador(20, ["galhito", "galhito", "brasalim"])
 	var cena := TelaEstrategica.new()

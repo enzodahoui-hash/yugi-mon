@@ -210,6 +210,14 @@ M = {
     # Guilda: só se troca por Brasões (data/guilda.json)
     "guilda_quadro": ("guilda_quadro", "Cartaz de Procurado", "decoracao", 1000, {"festa": "guilda", "parede": True}),
     "guilda_estandarte": ("guilda_estandarte", "Estandarte da Guilda", "decoracao", 1200, {"festa": "guilda", "parede": True}),
+    # Circuito dos Magos: vem ao chegar à divisão (data/circuito.json)
+    "circuito_estandarte_vela": ("circuito_estandarte_vela", "Estandarte da Vela", "decoracao", 100, {"festa": "circuito", "parede": True}),
+    "circuito_estandarte_lanterna": ("circuito_estandarte_lanterna", "Estandarte da Lanterna", "decoracao", 200, {"festa": "circuito", "parede": True}),
+    "circuito_estandarte_runa": ("circuito_estandarte_runa", "Estandarte da Runa", "decoracao", 300, {"festa": "circuito", "parede": True}),
+    "circuito_estandarte_grimorio": ("circuito_estandarte_grimorio", "Estandarte do Grimório", "decoracao", 400, {"festa": "circuito", "parede": True}),
+    "circuito_estandarte_cristal": ("circuito_estandarte_cristal", "Estandarte de Cristal", "decoracao", 500, {"festa": "circuito", "parede": True}),
+    "circuito_estandarte_estrela": ("circuito_estandarte_estrela", "Estandarte da Estrela", "decoracao", 600, {"festa": "circuito", "parede": True}),
+    "circuito_estandarte_eclipse": ("circuito_estandarte_eclipse", "Estandarte do Eclipse", "decoracao", 700, {"festa": "circuito", "parede": True}),
 }
 
 CONJUNTOS = {"cabana": "Aconchego da Cabana", "arcano": "Arcano Clássico", "biblioteca": "Biblioteca Arcana",

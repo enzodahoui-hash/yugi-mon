@@ -1091,7 +1091,7 @@ func _montar() -> void:
 		if Guilda.estado(jogador).aberta:
 			itens.append(["contrato_guilda", "Guilda", "", "Procurados, serviços, posto e Brasões", guilda_ui.abrir])
 		if Circuito.liberado(jogador):
-			itens.append(["circuito_" + String(Circuito.info(Circuito.divisao(int(Circuito.estado(jogador).pontos))).id), "Circuito dos Magos", "", "Séries de 5 duelos, divisões e temporada", circuito_ui.abrir])
+			itens.append(["circuito_" + String(Circuito.info(int(Circuito.estado(jogador).div)).id), "Circuito dos Magos", "", "%dº lugar entre 20 na divisão %s" % [Circuito.posicao_agora(jogador), Circuito.nome(int(Circuito.estado(jogador).div))], circuito_ui.abrir])
 		if DesafioMes.liberado(jogador):
 			itens.append(["desafio_mes", "Desafio do Mês", "", "12 andares com regras: %d de 36 estrelas" % DesafioMes.total(jogador), desafio_mes_ui.abrir])
 		itens.append(["ginasio", "Ginásios", "", "Suas torres, guardiãs e Lumes", ginasios_ui.abrir_painel])

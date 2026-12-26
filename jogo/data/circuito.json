@@ -1,32 +1,26 @@
 {
- "_sobre": "Circuito dos Magos (scripts/core/circuito.gd): séries de 5 duelos contra os magos do jogo, 7 divisões de 3 degraus e temporadas de 5 semanas. 'premios' é pelo número de vitórias na série; só as primeiras 'series_por_dia' pagam. 'derrota' e 'nivel_rel' são por divisão. 'semana_inicial' é a semana (Eventos.semana) da temporada 1.",
+ "_sobre": "Circuito dos Magos (scripts/core/circuito.gd): séries de 5 duelos contra os magos do jogo, 7 divisões, temporadas de 5 semanas (uma delas é a Copa dos Iguais) e uma tabela por semana com 20 magos. 'premios' é pelo número de vitórias na série; só as primeiras 'series_por_dia' pagam e contam pontos. Por divisão: 'derrota' (pontos perdidos), 'forca' (dano do rival), 'esperteza' (fração das jogadas que ele pensa), 'cartas' (cartas fracas do deck dele trocadas por fortes), 'nivel_rel' (só na Liga Aberta; nas ligas com limite o PM é igual), 'lider' (pontos do 1º da tabela na semana) e 'premios' (estandarte, moldura e traje, ganhos ao chegar). 'semana_inicial' é a semana (Eventos.semana) da temporada 1.",
  "nivel_min": 12,
  "duelos": 5,
  "series_por_dia": 4,
  "semana_inicial": 2973,
  "regras": ["crescente", "plena", "copa", "plena", "livre"],
- "degraus": 3,
- "pontos_degrau": 100,
  "vitoria": 20,
  "vitoria_por_seguida": 2,
  "bonus_ultimo": 2,
  "derrota": [0, 0, 10, 12, 15, 18, 20],
  "recuo_temporada": 2,
  "divisoes": [
-  {"id": "vela", "nome": "Vela", "cor": "#e0a86a", "nivel_rel": -2, "titulo": "Portador da Vela", "titulo_f": "Portadora da Vela"},
-  {"id": "lanterna", "nome": "Lanterna", "cor": "#ff9a4a", "nivel_rel": -1, "titulo": "Guia da Lanterna", "titulo_f": "Guia da Lanterna"},
-  {"id": "runa", "nome": "Runa", "cor": "#5fd0ff", "nivel_rel": 0, "titulo": "Mago das Runas", "titulo_f": "Maga das Runas"},
-  {"id": "grimorio", "nome": "Grimório", "cor": "#b58cff", "nivel_rel": 1, "titulo": "Dono do Grimório", "titulo_f": "Dona do Grimório"},
-  {"id": "cristal", "nome": "Cristal", "cor": "#8cf0e0", "nivel_rel": 2, "titulo": "Mago de Cristal", "titulo_f": "Maga de Cristal"},
-  {"id": "estrela", "nome": "Estrela", "cor": "#ffd84a", "nivel_rel": 3, "titulo": "Estrela do Circuito", "titulo_f": "Estrela do Circuito"},
-  {"id": "eclipse", "nome": "Eclipse", "cor": "#ff5a8a", "nivel_rel": 4, "titulo": "Senhor do Eclipse", "titulo_f": "Senhora do Eclipse"}
+  {"id": "vela", "nome": "Vela", "cor": "#e0a86a", "nivel_rel": -2, "titulo": "Portador da Vela", "titulo_f": "Portadora da Vela", "forca": 0.60, "esperteza": 0.00, "cartas": 0, "lider": 700, "premios": ["estandarte"]},
+  {"id": "lanterna", "nome": "Lanterna", "cor": "#ff9a4a", "nivel_rel": -1, "titulo": "Guia da Lanterna", "titulo_f": "Guia da Lanterna", "forca": 0.66, "esperteza": 0.05, "cartas": 0, "lider": 820, "premios": ["estandarte"]},
+  {"id": "runa", "nome": "Runa", "cor": "#5fd0ff", "nivel_rel": -1, "titulo": "Mago das Runas", "titulo_f": "Maga das Runas", "forca": 0.72, "esperteza": 0.10, "cartas": 1, "lider": 780, "premios": ["estandarte", "moldura"]},
+  {"id": "grimorio", "nome": "Grimório", "cor": "#b58cff", "nivel_rel": 0, "titulo": "Dono do Grimório", "titulo_f": "Dona do Grimório", "forca": 0.75, "esperteza": 0.14, "cartas": 1, "lider": 760, "premios": ["estandarte", "moldura"]},
+  {"id": "cristal", "nome": "Cristal", "cor": "#8cf0e0", "nivel_rel": 0, "titulo": "Mago de Cristal", "titulo_f": "Maga de Cristal", "forca": 0.79, "esperteza": 0.18, "cartas": 1, "lider": 720, "premios": ["estandarte", "moldura", "traje"]},
+  {"id": "estrela", "nome": "Estrela", "cor": "#ffd84a", "nivel_rel": 0, "titulo": "Estrela do Circuito", "titulo_f": "Estrela do Circuito", "forca": 0.83, "esperteza": 0.22, "cartas": 2, "lider": 650, "premios": ["estandarte", "moldura", "traje"]},
+  {"id": "eclipse", "nome": "Eclipse", "cor": "#ff5a8a", "nivel_rel": 1, "titulo": "Senhor do Eclipse", "titulo_f": "Senhora do Eclipse", "forca": 0.90, "esperteza": 0.26, "cartas": 2, "lider": 600, "premios": ["estandarte", "moldura", "traje"]}
  ],
- "premios": [
-  [["aco", 400]],
-  [["aco", 800]],
-  [["aco", 2000]],
-  [["aco", 4000], ["tesouro_prata", 1]],
-  [["aco", 6000], ["tesouro_ouro", 1]],
-  [["aco", 8000], ["tesouro_runico", 1]]
- ]
+ "premios": [[["aco", 400]], [["aco", 800]], [["aco", 2000]], [["aco", 4000], ["tesouro_prata", 1]], [["aco", 6000], ["tesouro_ouro", 1]], [["aco", 8000], ["tesouro_runico", 1]]],
+ "forca_liga": {"crescente": 0.12},
+ "forca_ultimo": 0.04,
+ "tabela": {"magos": 20, "sobem": 5, "descem": 5, "tira": 15, "premio_1": [["tesouro_runico", 2]], "premio": [["tesouro_ouro", 1]]}
 }

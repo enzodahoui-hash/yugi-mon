@@ -1608,6 +1608,76 @@
    "venda": 600,
    "festa": "guilda",
    "parede": true
+  },
+  "circuito_estandarte_vela": {
+   "nome": "Estandarte da Vela",
+   "sprite": "obj_int_circuito_estandarte_vela",
+   "categoria": "decoracao",
+   "preco": 100,
+   "w": 1,
+   "venda": 50,
+   "festa": "circuito",
+   "parede": true
+  },
+  "circuito_estandarte_lanterna": {
+   "nome": "Estandarte da Lanterna",
+   "sprite": "obj_int_circuito_estandarte_lanterna",
+   "categoria": "decoracao",
+   "preco": 200,
+   "w": 1,
+   "venda": 100,
+   "festa": "circuito",
+   "parede": true
+  },
+  "circuito_estandarte_runa": {
+   "nome": "Estandarte da Runa",
+   "sprite": "obj_int_circuito_estandarte_runa",
+   "categoria": "decoracao",
+   "preco": 300,
+   "w": 1,
+   "venda": 150,
+   "festa": "circuito",
+   "parede": true
+  },
+  "circuito_estandarte_grimorio": {
+   "nome": "Estandarte do Grimório",
+   "sprite": "obj_int_circuito_estandarte_grimorio",
+   "categoria": "decoracao",
+   "preco": 400,
+   "w": 1,
+   "venda": 200,
+   "festa": "circuito",
+   "parede": true
+  },
+  "circuito_estandarte_cristal": {
+   "nome": "Estandarte de Cristal",
+   "sprite": "obj_int_circuito_estandarte_cristal",
+   "categoria": "decoracao",
+   "preco": 500,
+   "w": 1,
+   "venda": 250,
+   "festa": "circuito",
+   "parede": true
+  },
+  "circuito_estandarte_estrela": {
+   "nome": "Estandarte da Estrela",
+   "sprite": "obj_int_circuito_estandarte_estrela",
+   "categoria": "decoracao",
+   "preco": 600,
+   "w": 1,
+   "venda": 300,
+   "festa": "circuito",
+   "parede": true
+  },
+  "circuito_estandarte_eclipse": {
+   "nome": "Estandarte do Eclipse",
+   "sprite": "obj_int_circuito_estandarte_eclipse",
+   "categoria": "decoracao",
+   "preco": 700,
+   "w": 1,
+   "venda": 350,
+   "festa": "circuito",
+   "parede": true
   }
  }
 }

@@ -244,9 +244,10 @@ func duelo(cfg: Dictionary, lutou := [false]) -> bool:
 	cena.musica = String(cfg.get("musica", "batalha_mago"))
 	cena.deck_inimigo = cfg.get("deck", Modos.adversario("treinadora_vela").get("deck", []))
 	if not Rivais.info(rival).is_empty():
-		cena.deck_inimigo = Rivais.deck(rival)
+		cena.deck_inimigo = cfg.get("deck_rival", Rivais.deck(rival))
 	cena.regra_liga = Runas.teto(runa) > 0
 	cena.nivel_rival = String(cfg.get("nivel_rival", Rivais.nivel(rival) if rival != "" else "mago"))
+	cena.ajuste_rival = {"forca": cfg.forca, "esperteza": cfg.esperteza} if cfg.has("forca") else {}  # divisão do Circuito
 	cena.rival = rival_do_duelo(m.mapa, cfg, runa)
 	var placar := Rivais.texto_placar(m.jogador, rival) if rival != "" else ""
 	if placar != "":

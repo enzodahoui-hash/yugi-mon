@@ -402,6 +402,8 @@ static func origem_festa(d: Dictionary) -> Array:
 	match String(d.festa):
 		"torneio":
 			return ["Do Torneio", "Só se troca por Medalhas do Torneio, na Semana dos Reinos [Q]."]
+		"circuito":
+			return ["Do Circuito", "Vem ao chegar a esta divisão no Circuito dos Magos."]
 		"guilda":
 			return ["Da Guilda", "Só se troca por Brasões, no Balcão do Salão da Guilda."]
 	return ["Da festa", "Só se troca por Fichas, na Festa do Inverno Estrelado."]

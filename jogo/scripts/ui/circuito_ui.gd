@@ -41,7 +41,8 @@ func lutar() -> void:
 	var k := (s.res as Array).size() + 1
 	var tema := String(rv.tema)
 	var antes: int = (s.res as Array).size()
-	var cfg := {"nome": String(rv.nome), "rival": id, "n": 3, "nivel_rel": int(Circuito.info(Circuito.divisao(int(Circuito.estado(j).pontos))).nivel_rel),
+	var aj := Circuito.ajuste(int(Circuito.estado(j).div), String(s.liga), k == int(Circuito.cfg().duelos))
+	var cfg := {"nome": String(rv.nome), "rival": id, "n": 3, "nivel_rel": int(aj.nivel_rel), "forca": aj.forca, "esperteza": aj.esperteza, "deck_rival": Circuito.deck(id, int(Circuito.estado(j).div)),
 		"runa": String(s.liga), "conta_runa": false, "circuito": true, "revanche": false, "legenda": "Circuito dos Magos  ·  duelo %d de %d" % [k, int(Circuito.cfg().duelos)],
 		"sprite": String(rv.get("sprite", "")), "fundo": "res://arte/batalha/%s.png" % tema, "musica": "batalha_ginasio" if k == int(Circuito.cfg().duelos) else "batalha_mago"}
 	var lutou := [false]
@@ -52,7 +53,7 @@ func lutar() -> void:
 	var r := Circuito.registrar(j, ok, -1, na_mao)
 	if int(r.get("aco_mao", 0)) > 0:
 		m._toast("Vitórias na mão: +%s de Aço Negro" % Rotina.milhar(int(r.aco_mao)), Tema.OURO)
-	if r.subiu:
+	if int(r.pos) < int(r.pos_antes):
 		Som.efeito("conquista")
 	m._atualizar_hud()
 	m._autosalvar()
