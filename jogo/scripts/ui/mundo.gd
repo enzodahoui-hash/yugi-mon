@@ -118,6 +118,7 @@ var semana_ui: SemanaUI  # tipo do dia, evento do fim de semana, Pregoeiro
 var passos_ui: PassosUI
 var cronica_ui: CronicaUI  # a história: pistas, perseguições, agentes do Eclipse, balões de quem tem missão
 var desafio_mes_ui: DesafioMesUI  # Desafio do Mês: 12 andares com regras
+var enigma_ui: EnigmaUI  # Enigma de Duelo do dia
 var rivais_ui: RivaisUI  # Vela, Darian e o mago de outra Ordem: duelo marcado da semana
 var circuito_ui: CircuitoUI  # Circuito dos Magos: séries de 5 duelos
 var guilda_ui: GuildaUI  # Procurados, serviços e posto da Guilda
@@ -151,6 +152,7 @@ func _ready() -> void:
 	_acoes = AcoesInterior.new(self)
 	circuito_ui = CircuitoUI.new(self)
 	rivais_ui = RivaisUI.new(self)
+	enigma_ui = EnigmaUI.new(self)
 	desafio_mes_ui = DesafioMesUI.new(self)
 	casa_ui = CasaUI.new(self)
 	festa_ui = FestaUI.new(self)
@@ -1094,6 +1096,8 @@ func _montar() -> void:
 			itens.append(["contrato_guilda", "Guilda", "", "Procurados, serviços, posto e Brasões", guilda_ui.abrir])
 		if Circuito.liberado(jogador):
 			itens.append(["circuito_" + String(Circuito.info(int(Circuito.estado(jogador).div)).id), "Circuito dos Magos", "", "%dº lugar entre 20 na divisão %s" % [Circuito.posicao_agora(jogador), Circuito.nome(int(Circuito.estado(jogador).div))], circuito_ui.abrir])
+		if EnigmaDuelo.liberado(jogador):
+			itens.append(["cristal_reaprender", "Enigma de Duelo", "", "Resolvido! Amanhã tem outro" if EnigmaDuelo.estado(jogador, Rotina.agora()).feito else "Uma luta sem sorte por dia, com prêmio", enigma_ui.abrir])
 		if TresRivais.liberado(jogador):
 			itens.append(["escudo_duelo", "Três Rivais", "", "Duelos marcados desta semana: faltam %d de 3" % TresRivais.faltam(jogador), rivais_ui.abrir])
 		if DesafioMes.liberado(jogador):
@@ -1438,6 +1442,8 @@ func seguir_proximo_passo() -> void:
 			circuito_ui.abrir()
 		"rivais":
 			rivais_ui.abrir()
+		"enigma":
+			enigma_ui.abrir()
 		"placar_ordens":
 			ginasios_ui.abrir_placar()
 		"desafio":

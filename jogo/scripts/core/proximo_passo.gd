@@ -9,7 +9,7 @@ const COMPRAR := 0.62
 
 
 static func lista(j: Jogador, t: int) -> Array:
-	var r: Array = _meta(j, t) + _circuito(j, t) + _rivais(j, t) + _torres(j) + _mitica(j, t) + _desafio(j) + _oficina(j)
+	var r: Array = _meta(j, t) + _circuito(j, t) + _rivais(j, t) + _torres(j) + _enigma(j) + _mitica(j, t) + _desafio(j) + _oficina(j)
 	r.sort_custom(func(a, b): return float(a.perto) > float(b.perto))
 	return r
 
@@ -35,6 +35,12 @@ static func _meta(j: Jogador, t: int) -> Array:
 				r.append({"id": "meta_" + String(mt.conta), "titulo": "Meta da semana", "texto": "%s: %s de %s." % [mt.texto, Rotina.milhar(n), Rotina.milhar(int(mt.alvo))],
 					"perto": 0.95 * n / float(mt.alvo), "acao": "semana"})
 	return r
+
+
+static func _enigma(j: Jogador) -> Array:
+	if not EnigmaDuelo.liberado(j) or EnigmaDuelo.estado(j, Rotina.agora()).feito:
+		return []
+	return [{"id": "enigma", "titulo": "Enigma de Duelo", "texto": "O enigma de hoje ainda não foi resolvido.", "perto": 0.45, "acao": "enigma"}]
 
 
 static func _torres(j: Jogador) -> Array:

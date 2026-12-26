@@ -51,6 +51,7 @@ var nivel_rival := ""
 var ajuste_rival := {}  # {forca, esperteza} no lugar dos números do nível (Circuito)
 var regra_liga := false
 var usou_auto := false
+var enigma := {}  ## luta do Enigma de Duelo (EnigmaDuelo): sem sorte, sem Auto e só com o que está nela
 var licao := false  # primeiro duelo do jogo: Auto desligado só nele e três dicas curtas
 var _dica_licao: PanelContainer
 var painel_carta: PanelContainer
@@ -129,6 +130,9 @@ func _ready() -> void:
 			batalha.talentos_jog = Talentos.efeitos_batalha(jogador)
 		for r in reforcos_raid:
 			batalha.adicionar_reforco(r[0], r[1], r[2])
+	elif not enigma.is_empty():
+		batalha = BatalhaEstrategica.new(time_jogador, time_inimigo, modo, int(enigma.semente), enigma.deck, enigma.deck_rival)
+		EnigmaDuelo.preparar(batalha)
 	elif final_supremo:
 		batalha = BatalhaFinal.new(time_jogador, time_inimigo, final_supremo, modo, -1, jogador.deck if jogador else [], deck_inimigo)
 	else:
@@ -139,7 +143,7 @@ func _ready() -> void:
 		if not ajuste_rival.is_empty():
 			batalha.esperteza = float(ajuste_rival.esperteza)
 			batalha.forca_rival = float(ajuste_rival.forca)
-	if jogador and not regra_liga:  # nas ligas com limite, nada de fora entra
+	if jogador and not regra_liga and enigma.is_empty():  # nas ligas com limite, nada de fora entra
 		Atributos.aplicar_batalha(jogador, batalha)
 	resumo = ResumoBatalha.new(batalha)
 	batalha.nome_adversario = nome_adversario
@@ -394,6 +398,7 @@ func _montar() -> void:
 	btn_auto.tooltip_text = "Ataques automáticos: cada criatura usa o golpe do plano dela em quem está de frente (tecla R liga e desliga)"
 	_pintar_auto()
 	camada_ui.add_child(btn_auto)
+	btn_auto.visible = enigma.is_empty()
 	# botão redondo das cartas (abre a carta da mão)
 	btn_carta = _botao_redondo("Carta", _alternar_carta)
 	btn_carta.position = Vector2(1123, 602)
@@ -973,6 +978,8 @@ func jogar_automatico() -> void:
 
 
 func _alternar_auto() -> void:
+	if not enigma.is_empty():
+		return
 	automatico = not automatico
 	if not licao:  # a escolha feita na lição não muda a preferência do jogador
 		Config.definir_batalha_automatica(automatico)
@@ -990,6 +997,8 @@ func _alternar_auto() -> void:
 
 ## Duelo sem nível de rival: com os ataques automáticos ele segue a mesma regra que você (com nível, vale Batalha.esperteza); o chefe da raid e Ozne continuam jogando como sempre.
 func _rival_pelo_plano() -> void:
+	if not enigma.is_empty():  # ele já segue o plano, e sempre o mesmo
+		return
 	batalha.rival_pelo_plano = automatico and raid_chefe == null and final_supremo == null
 
 
@@ -2072,8 +2081,17 @@ func _mostrar_fim() -> void:
 		painel_v.add_child(lt)
 	else:
 		_reacao_do_rival(venceu, lt)
-	if not venceu:
+	if not enigma.is_empty():
+		lt.text = "Enigma resolvido!" if venceu else "Tente de novo quantas vezes quiser: a mesma jogada dá sempre o mesmo resultado."
+	elif not venceu:
 		_mostrar_licao()
+	if jogador and nivel_rival != "" and enigma.is_empty() and not licao:
+		EnigmaDuelo.anotar(jogador, usou_auto, venceu)
+		var comp := EnigmaDuelo.comparar(jogador)
+		if comp != "":
+			var lc := Tema.label(comp, 15, Color("#9fd8ff"))
+			lc.name = "AutoMao"
+			painel_v.add_child(lc)
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 12)
 	painel_v.add_child(hb)

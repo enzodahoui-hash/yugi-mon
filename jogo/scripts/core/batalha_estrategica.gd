@@ -273,7 +273,7 @@ func _convergir(do_inimigo: bool) -> void:
 					a.buffs[ef.tipo] = {"turnos": 3, "valor": v}
 			"congelar":
 				for a in vivos(time if do_inimigo else inimigos):
-					if rng.randf() < v:
+					if _chance(v):
 						a.buffs.congelado = {"turnos": 9, "valor": 1}
 						_emitir("%s congelou!" % a.nome, "ruim" if do_inimigo else "bom")
 			"cura_time":
@@ -331,7 +331,7 @@ func _efeitos_do_clima() -> void:
 			_emitir("A névoa tóxica fere %s (%d)." % [m.nome, d], "bom" if _eh_ini(m) else "ruim")
 		if c.has("cura_elemento") and String(c.cura_elemento) in m.elementos and m.hp < m.hp_max:
 			_curar(m, maxi(1, roundi(m.hp_max * float(c.valor))), "A floresta viva cura %s" % m.nome)
-		if c.has("congela") and not "neve" in m.elementos and rng.randf() < float(c.congela):
+		if c.has("congela") and not "neve" in m.elementos and _chance(float(c.congela)):
 			m.buffs.congelado = {"turnos": 9, "valor": 1}
 			_emitir("A nevasca congelou %s!" % m.nome, "bom" if _eh_ini(m) else "ruim")
 
@@ -522,7 +522,7 @@ func combo_possivel(atac: Mistico, alvo: Mistico, gid: String) -> Dictionary:
 func _usar_golpe(atac: Mistico, alvo: Mistico, gid: String, do_jogador: bool) -> void:
 	var carregando: bool = bool(Dados.golpes[gid].get("carga", false)) and not atac.buffs.has("carga")
 	var c_cl := clima_info(clima) if clima != "" else {}
-	if not carregando and c_cl.has("erro") and not String(c_cl.get("imune", "-")) in atac.elementos and rng.randf() < float(c_cl.erro):
+	if not carregando and c_cl.has("erro") and not String(c_cl.get("imune", "-")) in atac.elementos and _chance(float(c_cl.erro)):
 		_emitir("%s não enxerga na tempestade de areia e erra!" % atac.nome, "bom" if _eh_ini(atac) else "ruim")
 		atac.buffs.erase("carga")
 		return
@@ -1250,6 +1250,10 @@ func _verificar() -> bool:
 
 ## Acabaram as rodadas: vence quem tiver mais vida (em proporção); no empate, quem causou mais dano.
 func _fim_por_tempo() -> void:
+	if modo.get("so_derrubando", false):  # Enigma de Duelo: passou do limite, não resolveu
+		_emitir("Acabaram as %d rodadas e o rival ainda está de pé." % max_rodadas, "sistema")
+		_mudar_estado(Estado.DERROTA)
+		return
 	var f := func(lado: Array[Mistico]) -> float:
 		var s := 0.0
 		for m in lado:

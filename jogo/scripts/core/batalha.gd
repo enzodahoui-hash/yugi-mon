@@ -40,6 +40,7 @@ var aprisionado := false
 var falhas_captura := 0
 var selo_captura := ""  # selo da captura clássica ("" se foi no arremesso)
 var bonus_captura := 0.0  # Espíritos: soma na chance de captura (fração)
+var sem_sorte := false  # Enigma de Duelo: dano médio, sem crítico nem erro; efeito com chance entra se ela for de metade para cima
 var talentos_jog: Dictionary = {}  # Árvore Arcana do jogador: dano_<tipo>, afinidade, pele_elemental, mestre_elementos, ultimo_folego
 var _ultimo_folego_usado := false
 var rng := RandomNumberGenerator.new()
@@ -211,10 +212,15 @@ func _perde_acao(m: Mistico) -> bool:
 		m.buffs.petrificado["perdeu"] = true
 		_emitir("%s está petrificado e não se move." % m.nome, tipo)
 		return true
-	if m.buffs.has("paralisia") and rng.randf() < 0.25:
+	if m.buffs.has("paralisia") and _chance(0.25):
 		_emitir("%s está paralisado e não consegue agir!" % m.nome, tipo)
 		return true
 	return false
+
+
+## Sorteio de um efeito. No Enigma de Duelo não há sorteio.
+func _chance(p: float) -> bool:
+	return p >= 0.5 if sem_sorte else rng.randf() < p
 
 
 ## Guarda HP e estados de todos no começo do turno (a Areia do Tempo e o Ciclo Eterno voltam a ela).
@@ -248,7 +254,7 @@ func _usar_golpe(atac: Mistico, alvo: Mistico, gid: String, do_jogador: bool) ->
 		atac.buffs.sangramento["corpo"] = true  # sangramento dobra no próximo tique
 	var repetiu: bool = _ultimo_usado.get(atac, "") == gid
 	_ultimo_usado[atac] = gid
-	if atac.buffs.has("confusao") and rng.randf() < 0.3:
+	if atac.buffs.has("confusao") and _chance(0.3):
 		var dc := maxi(1, roundi(_calcular(atac, atac, {"poder": maxf(30.0, float(g.poder)) * 0.5, "elemento": "neutro"}).dano))
 		_ferir(atac, dc)
 		_emitir("%s está confuso e se acertou! (−%d HP)" % [atac.nome, dc], "bom" if not do_jogador else "ruim")
@@ -274,7 +280,7 @@ func _usar_golpe(atac: Mistico, alvo: Mistico, gid: String, do_jogador: bool) ->
 			prec -= float(atac.buffs.cego.valor)
 		if atac.buffs.has("lama"):
 			prec -= 0.25
-		if not g.get("rapido", false) and rng.randf() > prec:
+		if not g.get("rapido", false) and (prec < 0.5 if sem_sorte else rng.randf() > prec):
 			ultimo_golpe = g
 			_emitir("%s usou %s, mas errou!" % [atac.nome, g.nome], "bom" if not do_jogador else "ruim")
 			return
@@ -385,7 +391,7 @@ func _aplicar_estados(atac: Mistico, t: Mistico, g: Dictionary, do_jogador: bool
 		lista.append(g.estado)
 	lista.append_array(g.get("estados", []))
 	for e in lista:
-		if rng.randf() < float(e.chance) and not t.buffs.has(e.id):
+		if _chance(float(e.chance)) and not t.buffs.has(e.id):
 			var b := {"turnos": int(e.turnos), "valor": e.valor}
 			for extra in ["crescente", "incuravel"]:
 				if e.get(extra, false):
@@ -835,6 +841,8 @@ func previsao(atac: Mistico, alvo: Mistico, gid: String, extra := 1.0) -> Dictio
 		return r
 	if not g.get("rapido", false):
 		var prec := float(g.get("precisao", 1.0))
+		if sem_sorte:
+			prec = 1.0
 		if atac.buffs.has("cego"):
 			prec -= float(atac.buffs.cego.valor)
 		if atac.buffs.has("lama"):
@@ -979,7 +987,7 @@ func _calcular(atac: Mistico, alvo: Mistico, g: Dictionary, variar := true) -> D
 			m = mf
 			el = fe
 	var stab := 1.2 if g.elemento in atac.elementos else 1.0
-	var variacao := rng.randf_range(0.9, 1.1) if variar else 1.0
+	var variacao := rng.randf_range(0.9, 1.1) if variar and not sem_sorte else 1.0
 	var poder := float(g.poder)
 	if g.get("desespero", false):  # até o dobro com pouco HP
 		poder *= 1.0 + (1.0 - float(atac.hp) / maxf(1.0, float(atac.hp_max)))
@@ -1022,17 +1030,17 @@ func _aplicar_golpe(atac: Mistico, alvo: Mistico, g: Dictionary, do_jogador: boo
 			_emitir("A barreira de %s anulou %s!" % [alvo.nome, g.nome], lado_bom)
 			return 0
 	var pode_esquivar: bool = not g.get("rapido", false) and not alvo.buffs.has("enraizado")
-	if pode_esquivar and alvo.buffs.has("esquiva") and rng.randf() < float(alvo.buffs.esquiva.valor):
+	if pode_esquivar and alvo.buffs.has("esquiva") and _chance(float(alvo.buffs.esquiva.valor)):
 		_emitir("%s usou %s, mas %s se esquivou como o vento!" % [atac.nome, g.nome, alvo.nome], lado_bom)
 		return 0
-	if pode_esquivar and alvo.buffs.has("invisivel") and rng.randf() < float(alvo.buffs.invisivel.valor):
+	if pode_esquivar and alvo.buffs.has("invisivel") and _chance(float(alvo.buffs.invisivel.valor)):
 		_emitir("%s usou %s, mas %s sumiu na névoa!" % [atac.nome, g.nome, alvo.nome], lado_bom)
 		return 0
 	var dano := maxi(1, roundi(r.dano * escala * _mod_posicao(atac, alvo, g) / (1.0 + float(alvo.bonus_esp.get("hp", 0.0)))))
 	if _alfa_soltando:
 		dano = maxi(1, roundi(minf(dano, alvo.hp_max * float(Alfa.cfg().teto)) * (float(Alfa.cfg().guarda) if em_guarda else 1.0)))
 	var chance_crit := float(g.get("critico", 0.0)) + (float(atac.buffs.critico.valor) if atac.buffs.has("critico") else 0.0) + _bonus_critico(atac)
-	var critico := chance_crit > 0.0 and rng.randf() < chance_crit
+	var critico := chance_crit > 0.0 and not sem_sorte and rng.randf() < chance_crit
 	if atac.buffs.has("foco"):  # Foco: este golpe é crítico garantido
 		critico = true
 		atac.buffs.erase("foco")
