@@ -69,7 +69,7 @@ func _torre(n: int) -> void:
 				for u in 4:
 					c.draw_rect(Rect2(x + 8 + u * m * 0.5 + (t % 2) * 14, y + 16 + t * 15, 18, 2), Color(0, 0, 0, 0.16))
 			c.draw_rect(Rect2(x - 7, y, m * 2 + 14, 8), Color("#120d26"))
-			c.draw_rect(Rect2(x - 5, y + 2, m * 2 + 10, 4), Color("#f2c14e") * Color(luz, luz, luz) if num % 5 == 0 else Color("#a08ad8") * Color(luz, luz, luz))
+			c.draw_rect(Rect2(x - 5, y + 2, m * 2 + 10, 4), (Color("#ff7a8a") if num % 10 == 0 else Color("#f2c14e")) * Color(luz, luz, luz) if num % 5 == 0 else Color("#a08ad8") * Color(luz, luz, luz))
 			var acesa := i < 0
 			for jx in [-0.5, 0.5]:
 				var jr := Rect2(125 + jx * m - 11, y + 30, 22, 38)
@@ -85,12 +85,20 @@ func _torre(n: int) -> void:
 ## Quem espera em cada um dos próximos andares, de baixo para cima.
 func _mago(n: int, i: int) -> void:
 	var a := TorreSemFim.andar(n)
-	var c := _caixa(Vector2(292, 562 - i * 92), Vector2(270, 84), Color("#2a2050") if i == 0 else Color("#171230"), Tema.OURO if i == 0 else (Color("#ff7a8a") if a.chefe else Color(1, 1, 1, 0.15)), 2 if i == 0 or a.chefe else 1)
+	var c := _caixa(Vector2(292, 562 - i * 92), Vector2(270, 84), Color("#2a2050") if i == 0 else Color("#171230"), Tema.OURO if i == 0 else (Color(1, 1, 1, 0.15) if _tipo(a) == "" else _cor_tipo(a)), 2 if i == 0 or a.chefe else 1)
 	_rosto(String(a.rival), Rect2(8, 8, 68, 68), c)
-	_txt("Andar %d%s" % [n, "  ·  chefe" if a.chefe else ""], 14, Color("#ff9d8f") if a.chefe else Tema.TEXTO_SUAVE, Vector2(86, 8), c, 176, true)
+	_txt("Andar %d%s" % [n, _tipo(a)], 14, _cor_tipo(a), Vector2(86, 8), c, 176, true)
 	_txt(String(Rivais.info(a.rival).nome), 16, Tema.TEXTO, Vector2(86, 28), c, 178, true)
 	_txt("estilo %s" % Rivais.estilo(String(a.rival)).nome, 13, Tema.TEXTO_SUAVE, Vector2(86, 53), c, 176)
 	c.modulate.a = 1.0 if i == 0 else 0.92 - i * 0.12
+
+
+static func _tipo(a: Dictionary) -> String:
+	return "  ·  chefe" if a.chefe else ("  ·  objetivo" if a.has("objetivo") else "")
+
+
+static func _cor_tipo(a: Dictionary) -> Color:
+	return Color("#ff9d8f") if a.chefe else (Tema.OURO if a.has("objetivo") else Tema.TEXTO_SUAVE)
 
 
 func _regra_e_premio(n: int) -> void:
@@ -128,15 +136,19 @@ func _regra_e_premio(n: int) -> void:
 			if on:
 				d.draw_colored_polygon(PackedVector2Array([o + Vector2(0, -8), o + Vector2(6, 5), o + Vector2(0, 13), o + Vector2(-6, 5)]), Color("#ffe08a")))
 	f.add_child(d)
-	_paragrafo("Só a derrota gasta uma e amanhã voltam as %d. Segunda, a torre recomeça na metade do recorde." % tot, 14, Tema.TEXTO_SUAVE, Vector2(16, 92), f, Vector2(232, 78))
+	_paragrafo("Só a derrota gasta uma e amanhã voltam as %d. Segunda, você volta ao último chefe vencido." % tot, 14, Tema.TEXTO_SUAVE, Vector2(16, 92), f, Vector2(232, 78))
 
 
 func _lado(a: Dictionary) -> void:
 	var c := _caixa(Vector2(852, 88), Vector2(400, 568), Color("#171230"), Color("#ff7a8a") if a.chefe else Color("#6a58b0"), 2)
 	_rosto(String(a.rival), Rect2(14, 12, 84, 84), c)
-	_txt("Andar %d%s" % [int(a.k) + 1, "  ·  chefe" if a.chefe else ""], 15, Tema.TEXTO_SUAVE, Vector2(112, 12), c, 274)
+	_txt("Andar %d%s" % [int(a.k) + 1, _tipo(a)], 15, Tema.TEXTO_SUAVE, Vector2(112, 12), c, 274)
 	_txt(String(Rivais.info(a.rival).nome), 22, Tema.TEXTO, Vector2(112, 32), c, 276, true)
 	_txt("nível %d  ·  força %d%%" % [DesafioMes.nivel_rival(time, a), roundi(float(a.forca) * 100)] if not time.is_empty() else "força %d%%" % roundi(float(a.forca) * 100), 14, Tema.TEXTO_SUAVE, Vector2(112, 66), c, 276)
+	if a.has("objetivo"):
+		var ob := _caixa(Vector2(12, 440), Vector2(376, 62), Color("#3a2c10"), Tema.OURO, 1, c)
+		_txt(String(a.objetivo.nome), 14, Tema.OURO, Vector2(10, 2), ob, 356, true)
+		_paragrafo(String(a.objetivo.texto), 12, Tema.TEXTO, Vector2(10, 22), ob, Vector2(358, 38))
 	var tit := "A cada andar o rival bate mais forte e pensa melhor."
 	var cor := Tema.TEXTO_SUAVE
 	if not resultado.is_empty():
@@ -147,7 +159,7 @@ func _lado(a: Dictionary) -> void:
 			cor = Tema.OURO
 	_txt(tit, 16 if not resultado.is_empty() else 14, cor, Vector2(16, 112), c, 372, not resultado.is_empty())
 	if not (resultado.get("itens", []) as Array).is_empty():
-		_txt("Você ganhou %s." % Rotina.texto_itens(resultado.itens), 14, Tema.OURO, Vector2(16, 138), c, 372)
+		_txt("Você ganhou %s." % Rotina.texto_itens(resultado.itens) + (" (com o prêmio do andar %d)" % int(resultado.volta) if resultado.has("volta") else ""), 14, Tema.OURO, Vector2(16, 138), c, 372)
 	_txt("Seu time", 16, Tema.TEXTO, Vector2(16, 176), c, 120, true)
 	_paragrafo("O nível do rival acompanha o do seu time: criaturas mais novas também servem para subir.", 13, Tema.TEXTO_SUAVE, Vector2(16, 202), c, Vector2(368, 40))
 	for i in int(a.n):
@@ -158,7 +170,7 @@ func _lado(a: Dictionary) -> void:
 	elif time.is_empty():
 		pr = ["Nenhuma criatura sua cabe nesta regra agora."]
 	if not pr.is_empty():
-		_paragrafo(String(pr[0]), 14, Color("#ff9d8f"), Vector2(16, 392), c, Vector2(368, 44))
+		_paragrafo(String(pr[0]), 14, Color("#ff9d8f"), Vector2(16, 392 if not a.has("objetivo") else 384), c, Vector2(368, 44))
 	var bt := Tema.botao("Escolher time", _abrir_escolha)
 	bt.name = "Escolher"
 	bt.position = Vector2(14, 510)

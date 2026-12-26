@@ -97,6 +97,8 @@ var camada_criaturas: Control
 var camada_fx: Control
 var camada_ui: Control
 var lbl_rodada: Label
+var barra_objetivo: Control  # Torre sem Fim: portão ou relíquia, em cima da arena
+var _obj_vis := {}  # o objetivo como já apareceu na tela (não adianta a animação)
 var faixa_ordem: HBoxContainer
 var painel: PanelContainer
 var painel_v: VBoxContainer
@@ -263,7 +265,57 @@ func _montar_barra_chefe() -> void:
 	_escudo_vis = [0, 0]
 
 
+## Andar com objetivo: o que falta fazer, e a vida do portão ou o caminho da relíquia.
+func _montar_barra_objetivo() -> void:
+	_obj_vis = batalha.objetivo.duplicate()
+	_obj_vis["mostra"] = float(_obj_vis.get("vida", 0))
+	_obj_vis["texto"] = batalha.texto_objetivo()
+	barra_objetivo = Control.new()
+	barra_objetivo.position = Vector2(410, 122)
+	barra_objetivo.size = Vector2(460, 50)
+	barra_objetivo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	barra_objetivo.draw.connect(func():
+		var b := barra_objetivo
+		var f := get_theme_default_font()
+		b.draw_style_box(Tema.caixa(Color(0.06, 0.04, 0.14, 0.88), 10, Tema.OURO, 2, 0), Rect2(Vector2.ZERO, b.size))
+		var portao: bool = _obj_vis.tipo == "portao"
+		b.draw_string(f, Vector2(12, 19), String(_obj_vis.texto), HORIZONTAL_ALIGNMENT_CENTER, 436, 15, Tema.OURO)
+		if portao:
+			var fr := clampf(float(_obj_vis.mostra) / float(_obj_vis.vida_max), 0.0, 1.0)
+			b.draw_rect(Rect2(14, 27, 432, 15), Color(0, 0, 0, 0.8))
+			b.draw_rect(Rect2(16, 29, 428 * fr, 11), Color("#c98a4a"))
+			for i in range(1, 9):  # tábuas do portão
+				b.draw_rect(Rect2(16 + i * 47.5, 29, 2, 11), Color(0, 0, 0, 0.45))
+			var t := "%s / %s" % [Rotina.milhar(roundi(float(_obj_vis.mostra))), Rotina.milhar(int(_obj_vis.vida_max))]
+			b.draw_string_outline(f, Vector2(14, 40), t, HORIZONTAL_ALIGNMENT_CENTER, 432, 12, 4, Color(0, 0, 0, 0.9))
+			b.draw_string(f, Vector2(14, 40), t, HORIZONTAL_ALIGNMENT_CENTER, 432, 12, Color.WHITE)
+		else:  # três passos: derrubar, pegar, entregar
+			var feito := 0 if _obj_vis.leva == null else 2
+			var nomes := ["Derrubar", "Pegar", "Trazer de volta"]
+			for i in 3:
+				var x := 40.0 + i * 138.0
+				b.draw_circle(Vector2(x, 34), 6, Tema.OURO if i < feito else Color(1, 1, 1, 0.22))
+				b.draw_string(f, Vector2(x + 12, 39), nomes[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Tema.TEXTO if i <= feito else Tema.TEXTO_SUAVE))
+	camada_ui.add_child(barra_objetivo)
+
+
+## A relíquia em cima de quem a guarda ou a carrega.
+func _desenhar_reliquia(bar: Control) -> void:
+	var o := Vector2(65, -20 + 3.0 * sin(_t * 3.0))
+	bar.draw_circle(o, 17.0 + 2.0 * sin(_t * 4.0), Color(Tema.OURO, 0.25))
+	bar.draw_colored_polygon(PackedVector2Array([o + Vector2(0, -15), o + Vector2(11, 0), o + Vector2(0, 15), o + Vector2(-11, 0)]), Color("#3a1e00"))
+	bar.draw_colored_polygon(PackedVector2Array([o + Vector2(0, -12), o + Vector2(8, 0), o + Vector2(0, 12), o + Vector2(-8, 0)]), Tema.OURO)
+	bar.draw_colored_polygon(PackedVector2Array([o + Vector2(0, -12), o + Vector2(8, 0), o]), Color("#fff3c0"))
+
+
 func _process(dt: float) -> void:
+	if barra_objetivo and barra_objetivo.visible:
+		if not tocando:
+			_obj_vis.merge(batalha.objetivo, true)
+			_obj_vis.texto = batalha.texto_objetivo()
+		if _obj_vis.tipo == "portao":
+			_obj_vis.mostra = move_toward(float(_obj_vis.mostra), float(_obj_vis.vida), dt * float(_obj_vis.vida_max) * 0.7)
+		barra_objetivo.queue_redraw()
 	if licao and batalha != null and not _formacao:
 		_atualizar_dica_licao()
 	_t += dt
@@ -356,6 +408,8 @@ func _montar() -> void:
 	camada_fx.z_index = 4
 	camada_ui.z_index = 5
 	_montar_topo()
+	if not batalha.objetivo.is_empty():
+		_montar_barra_objetivo()
 	# painel de ações (baixo, à esquerda)
 	painel = PanelContainer.new()
 	painel.position = Vector2(16, PAINEL_Y)
@@ -710,6 +764,8 @@ func _desenhar_barra(bar: Control, m: Mistico) -> void:
 		bar.draw_string_outline(fonte, Vector2(64, 5), quem, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.9))
 		bar.draw_string(fonte, Vector2(64, 5), quem, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Tema.OURO)
 	IconesEstado.desenhar(bar, Vector2(14, 22), m, fonte)
+	if not _obj_vis.is_empty() and _obj_vis.tipo == "reliquia" and m == (_obj_vis.leva if _obj_vis.leva else _obj_vis.guarda) and not m.caido():
+		_desenhar_reliquia(bar)
 	if m.buffs.has("carga") and batalha._eh_ini(m) and not m.caido():  # vai soltar um golpe forte na próxima vez dela
 		var bal := Vector2(65, -26 + 3.0 * sin(_t * 6.0))
 		bar.draw_rect(Rect2(bal - Vector2(62, 13), Vector2(124, 20)), Color("#7a1414"))
@@ -2138,6 +2194,8 @@ func _subir_painel_do_fim() -> void:
 func _mostrar_resumo(venceu: bool) -> void:
 	if barra_chefe:
 		barra_chefe.visible = false
+	if barra_objetivo:
+		barra_objetivo.visible = false
 	if resumo.por.is_empty():
 		return
 	var px := PanelContainer.new()

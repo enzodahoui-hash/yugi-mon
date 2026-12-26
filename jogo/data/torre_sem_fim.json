@@ -7,6 +7,11 @@
  "forca": [0.5, 0.03, 2.5],
  "esperteza": [0.2, 0.05, 1.0],
  "nivel": [-2, 6, 6],
+ "chefe": 0.1,
+ "objetivos": {
+  "portao": {"tipo": "portao", "nome": "Quebre o portão", "vida": 0.6, "rodadas": 5, "texto": "O dano que você causa nos rivais também racha o portão. Ele precisa cair em 5 rodadas."},
+  "reliquia": {"tipo": "reliquia", "nome": "Traga a relíquia", "rodadas": 6, "texto": "Derrube quem guarda a relíquia e mantenha de pé quem a carrega até o fim da rodada seguinte. São 6 rodadas."}
+ },
  "aco": [2000, 400],
  "itens": [["tesouro_prata", 1], ["selo_ouro", 4], ["tesouro_ouro", 1], ["selo_diamante", 1], ["tesouro_runico", 1], ["doce_universal", 10]],
  "marcos": [

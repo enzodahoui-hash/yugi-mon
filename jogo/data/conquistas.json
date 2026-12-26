@@ -249,7 +249,7 @@
   {"id": "rush_10", "cat": "competicao", "nome": "Dez em Fila", "texto": "Tome 10 torres no mesmo dia", "tipo": "diario", "arg": "rush_recorde", "meta": 10, "medalha": "prata"},
   {"id": "rush_20", "cat": "competicao", "nome": "O Dia Mais Longo", "texto": "Tome 20 torres no mesmo dia", "tipo": "diario", "arg": "rush_recorde", "meta": 20, "medalha": "platina", "titulo": ["Conquistador das Torres", "Conquistadora das Torres"]},
   {"id": "placar_1", "cat": "competicao", "nome": "Pela Ordem", "texto": "Sua Ordem termina a semana em 1º no Placar", "tipo": "placar", "meta": 1, "medalha": "ouro"},
-  {"id": "torre_5", "cat": "competicao", "nome": "Primeiro Chefe", "texto": "Vença o andar 5 da Torre sem Fim", "tipo": "caminho", "arg": "torre_sem_fim/recorde", "meta": 5, "medalha": "bronze"},
+  {"id": "torre_5", "cat": "competicao", "nome": "Portão Aberto", "texto": "Vença o andar 5 da Torre sem Fim", "tipo": "caminho", "arg": "torre_sem_fim/recorde", "meta": 5, "medalha": "bronze"},
   {"id": "torre_15", "cat": "competicao", "nome": "Acima das Nuvens", "texto": "Vença o andar 15 da Torre sem Fim", "tipo": "caminho", "arg": "torre_sem_fim/recorde", "meta": 15, "medalha": "prata"},
   {"id": "torre_30", "cat": "competicao", "nome": "Onde o Ar Acaba", "texto": "Vença o andar 30 da Torre sem Fim", "tipo": "caminho", "arg": "torre_sem_fim/recorde", "meta": 30, "medalha": "ouro"}
  ]

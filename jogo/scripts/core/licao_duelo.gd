@@ -11,11 +11,25 @@ static func frases(b: BatalhaEstrategica, r: ResumoBatalha, quantas := 2) -> Arr
 	_forca(b, c)
 	_cartas(b, c)
 	_tempo(b, c)
+	_objetivo(b, c)
 	c.sort_custom(func(x, y): return float(x[0]) > float(y[0]))
 	var txt: Array = c.slice(0, quantas).map(func(x): return String(x[1]))
 	if txt.is_empty():
 		txt.append("Foi por pouco: os dois times causaram quase o mesmo dano. Outra formação pode virar a luta.")
 	return txt
+
+
+## Torre sem Fim: quanto faltou do objetivo.
+static func _objetivo(b: BatalhaEstrategica, c: Array) -> void:
+	var o := b.objetivo
+	if o.is_empty():
+		return
+	if o.tipo == "portao":
+		c.append([9.0, "Faltaram %d%% do portão. Todo dano nos rivais conta: golpes em área e quem bate forte neles racham mais rápido." % ceili(100.0 * int(o.vida) / int(o.vida_max))])
+	elif not o.guarda.caido():
+		c.append([9.0, "%s ficou com a relíquia e %d%% da vida. Leve quem bate forte em %s." % [o.guarda.nome, ceili(100.0 * o.guarda.hp / o.guarda.hp_max), Dados.nome_elemento(String(o.guarda.elementos[0]))]])
+	else:
+		c.append([9.0, "Quem carregava a relíquia caiu. Guarde cura ou escudo para a rodada em que ela muda de mãos."])
 
 
 ## A mesma lição para a luta contra selvagem (F16): uma criatura por vez, contra um só.

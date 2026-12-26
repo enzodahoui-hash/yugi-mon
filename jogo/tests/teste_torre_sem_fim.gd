@@ -45,7 +45,8 @@ func _initialize() -> void:
 	Eventos.t_teste = SEG + 86400 * 2 + 3600 * 12
 	_regras()
 	_marcos()
-	_medir()
+	if not com_janela:
+		_medir()  # a medição não precisa de janela
 	await _mundo()
 	Eventos.t_teste = -1
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Jogador.caminho_save))
@@ -64,7 +65,7 @@ func _regras() -> void:
 	var antes := 0.0
 	for n in range(1, 80):
 		var a := TorreSemFim.andar(n)
-		_ok(a.chefe == (n % 5 == 0) and not Rivais.info(a.rival).is_empty() and (a.chefe or float(a.forca) >= antes), "andar %d" % n)
+		_ok(a.chefe == (n % 10 == 0) and a.has("objetivo") == (n % 10 == 5) and not Rivais.info(a.rival).is_empty() and (a.chefe or float(a.forca) >= antes), "andar %d" % n)
 		antes = 0.0 if a.chefe else float(a.forca)
 	var j := _novo()
 	_ok(not TorreSemFim.liberado(_novo(44)) and TorreSemFim.liberado(j), "abre no 45")
@@ -87,7 +88,11 @@ func _regras() -> void:
 	var j2 := Jogador.from_dict(JSON.parse_string(JSON.stringify(j.to_dict())))
 	_ok(TorreSemFim.recorde(j2) == 23 and int(TorreSemFim.estado(j2).andar) == 5 and TorreSemFim.usos(j2, time[0].uid) == 3, "salva e carrega")
 	Eventos.t_teste += 7 * 86400
-	_ok(int(TorreSemFim.estado(j2).andar) == 10 and TorreSemFim.usos(j2, time[0].uid) == 0, "a semana nova começa na metade do recorde, com todas descansadas")
+	_ok(int(TorreSemFim.estado(j2).andar) == 20 and TorreSemFim.usos(j2, time[0].uid) == 0, "a semana nova começa no último chefe vencido, com todas descansadas")
+	var aco2 := j2.inventario.aco_negro
+	var rv := TorreSemFim.registrar(j2, TorreSemFim.andar(21), [], true)
+	_ok(int(rv.get("volta", 0)) == 20 and j2.inventario.aco_negro == aco2 + 10000, "a primeira vitória da semana paga de novo o chefe do 20")
+	_ok((TorreSemFim.registrar(j2, TorreSemFim.andar(22), [], true).itens as Array).is_empty(), "só a primeira")
 	Eventos.t_teste -= 8 * 86400
 
 
@@ -148,9 +153,9 @@ func _luta(j: Jogador, n: int, t: int, pensa: bool, semente: int) -> bool:
 func _medir() -> void:
 	var j := _novo()
 	var taxas := {}
-	for n in [1, 5, 10, 15, 20, 30]:
+	for n in [1, 4, 5, 10, 14, 15, 20, 25, 30]:
 		var v := [0, 0]
-		var N := 66
+		var N := 44
 		for i in N:
 			for p in 2:
 				if _luta(j, n, SEG + (i % 11) * 7 * 86400 + 60, p == 0, 100 + i):
@@ -221,4 +226,45 @@ func _mundo() -> void:
 		await create_timer(0.8).timeout
 		_ok(TorreSemFim.recorde(j) == 13 and bool(ui.tela.resultado.get("recorde", false)), "volta para a torre com recorde novo")
 		await _foto("torre_vitoria")
+	for n in [15, 25]:  # os dois andares de objetivo
+		TorreSemFim.estado(j).andar = n - 1
+		for c in mundo.camada_modal.get_children():
+			mundo._fechar_modal(c)
+		await create_timer(0.3).timeout
+		mundo.bloqueado = false
+		ui.abrir()
+		await _foto("torre_objetivo_%d" % n)
+		ui.tela.btn_lutar.pressed.emit()
+		await create_timer(0.8).timeout
+		var te: Array = mundo.camada_modal.get_children().filter(func(x): return x is TelaEstrategica)
+		_ok(te.size() == 1 and te[0].barra_objetivo != null, "andar %d abre com o objetivo na tela" % n)
+		if te.size() != 1:
+			continue
+		var cena: TelaEstrategica = te[0]
+		var bo: BatalhaEstrategica = cena.batalha
+		var bot: Array = cena.find_children("*", "Button", true, false).filter(func(x): return x.is_visible_in_tree() and String(x.text).begins_with("Lutar"))
+		if not bot.is_empty():
+			bot[0].pressed.emit()
+		await create_timer(2.5).timeout
+		if n == 25:
+			bo.golpe_acertou.emit(true, int(bo.objetivo.vida_max) / 2, 1.0, 1, 1)
+			await create_timer(1.0).timeout
+			await _foto("torre_portao")
+			bo.golpe_acertou.emit(true, int(bo.objetivo.vida_max), 1.0, 1, 1)
+			_ok(bo._verificar() and bo.estado == Batalha.Estado.VITORIA, "portão no chão vence na hora")
+		else:
+			await _foto("torre_reliquia_guarda")
+			bo.objetivo.guarda.hp = 0
+			bo._verificar()
+			_ok(bo.objetivo.leva != null and bo.estado != Batalha.Estado.VITORIA, "derrubar a guardiã não basta: alguém pega a relíquia")
+			for k in 900:
+				if cena._obj_vis.leva != null: break
+				await process_frame
+			_ok(cena._obj_vis.leva != null, "a tela mostra quem pegou a relíquia")
+			await _foto("torre_reliquia_leva")
+			bo.rodada += 1
+			_ok(bo._entregou() and bo.estado == Batalha.Estado.VITORIA, "segurou uma rodada: trouxe de volta")
+		cena.terminou.emit(bo)
+		await create_timer(0.6).timeout
+		_ok(int(TorreSemFim.estado(j).andar) == n, "o andar %d conta" % n)
 	mundo.free()

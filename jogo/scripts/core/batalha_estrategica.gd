@@ -121,6 +121,7 @@ func _init(p_time: Array[Mistico], p_inimigos: Array[Mistico], p_modo: Dictionar
 	bonus_frente = float(modo.get("bonus_frente", bonus_frente))
 	formacao_padrao(time)
 	formacao_padrao(inimigos)
+	_preparar_objetivo()
 	sinergias_jogador = sinergias_de(time)
 	sinergias_inimigo = sinergias_de(inimigos)
 	_bonus[false] = _somar(sinergias_jogador)
@@ -203,6 +204,8 @@ func _ganhar_medidor(do_inimigo: bool, v: int) -> void:
 ## aliado dá um pouco ao lado que perdeu (chance de virar o jogo).
 func _ao_acertar(alvo_inimigo: bool, dano: int, mult: float, hp: int, _hpm: int) -> void:
 	dano_total[not alvo_inimigo] += dano
+	if alvo_inimigo and objetivo.get("tipo", "") == "portao":
+		objetivo.vida = maxi(0, int(objetivo.vida) - dano)
 	if ultimo_golpe.get("tique", false) or ultimo_golpe.get("convergencia", false) or ultimo_golpe.get("dupla", false):
 		return  # a dupla gasta o medidor: os acertos dela não o enchem de volta
 	var regras: Dictionary = dados_conv().medidor
@@ -562,6 +565,8 @@ func comecar() -> void:
 
 
 func _nova_rodada() -> void:
+	if _entregou():
+		return
 	if max_rodadas > 0 and rodada >= max_rodadas:
 		_fim_por_tempo()
 		return
@@ -1022,6 +1027,7 @@ func _acao_ia(m: Mistico, do_jogador: bool) -> void:
 				continue
 			if not combo_possivel(m, alvo, gid).is_empty():
 				d *= 1.25
+			d *= _peso_objetivo(alvo)
 			opcoes.append({"g": gid, "a": alvo, "v": d})
 	if opcoes.is_empty() and sem_golpe_usavel(m):
 		for alvo in alvos_validos(m, GOLPE_IMPROVISO):
@@ -1214,7 +1220,7 @@ func _melhor_alvo(m: Mistico, gid: String, alvos: Array[Mistico]) -> Mistico:
 	var melhor: Mistico = alvos[0]
 	var v := -1.0
 	for a in alvos:
-		var d := float(dano_estimado(m, a, gid)) * (1.5 if dano_estimado(m, a, gid) >= a.hp else 1.0)
+		var d := float(dano_estimado(m, a, gid)) * (1.5 if dano_estimado(m, a, gid) >= a.hp else 1.0) * _peso_objetivo(a)
 		if d > v:
 			v = d
 			melhor = a
@@ -1237,6 +1243,8 @@ func _efeitos_de_turno() -> bool:
 func _verificar() -> bool:
 	if estado in [Estado.VITORIA, Estado.DERROTA]:
 		return true
+	if not objetivo.is_empty() and _verificar_objetivo():
+		return true
 	if vivos(inimigos).is_empty():
 		_emitir("Vitória! O time de %s caiu." % nome_adversario, "bom")
 		_mudar_estado(Estado.VITORIA)
@@ -1248,8 +1256,82 @@ func _verificar() -> bool:
 	return false
 
 
+# ---------------------------------------------------------------- objetivo (Torre sem Fim)
+
+## Andar com objetivo: {tipo: "portao" | "reliquia", rodadas, vida, vida_max, guarda, leva, desde}. {} = luta comum.
+## Portão: o dano causado nos rivais também racha o portão. Relíquia: derrubar quem a guarda e manter de pé quem a
+## carrega até o fim da rodada seguinte. Derrubar o time inteiro também vence.
+var objetivo := {}
+
+
+func _preparar_objetivo() -> void:
+	var o: Dictionary = modo.get("objetivo", {})
+	if o.is_empty():
+		return
+	objetivo = o.duplicate()
+	max_rodadas = mini(max_rodadas, int(o.rodadas))
+	if o.tipo == "portao":
+		var soma := 0
+		for m in inimigos:
+			soma += m.hp_max
+		objetivo["vida_max"] = maxi(1, roundi(soma * float(o.vida)))
+		objetivo["vida"] = objetivo.vida_max
+	else:
+		# fica na linha da frente, para todo golpe alcançar; entre as da frente, a de mais vida
+		objetivo["guarda"] = inimigos.reduce(func(a, b): return b if casa[b].x < casa[a].x or (casa[b].x == casa[a].x and b.hp_max > a.hp_max) else a)
+		objetivo["leva"] = null
+		objetivo["desde"] = 0
+
+
+## O que falta, em uma frase curta (a tela mostra em cima da arena).
+func texto_objetivo() -> String:
+	if objetivo.is_empty():
+		return ""
+	if objetivo.tipo == "portao":
+		return "Quebre o portão até a rodada %d" % max_rodadas
+	if objetivo.leva == null:
+		return "Derrube %s e pegue a relíquia até a rodada %d" % [objetivo.guarda.nome, max_rodadas]
+	return "%s leva a relíquia: segure até o fim da rodada %d" % [objetivo.leva.nome, int(objetivo.desde) + 1]
+
+
+func _verificar_objetivo() -> bool:
+	if objetivo.tipo == "portao":
+		if int(objetivo.vida) > 0:
+			return false
+		_emitir("O portão caiu!", "bom")
+		_mudar_estado(Estado.VITORIA)
+		return true
+	var leva: Mistico = objetivo.leva
+	if not objetivo.guarda.caido() or (leva and not leva.caido()):
+		return false
+	var de_pe := vivos(proprios())
+	if de_pe.is_empty():
+		return false
+	objetivo.leva = ultimo_atac if ultimo_atac in de_pe else de_pe[0]
+	objetivo.desde = rodada
+	_emitir(("%s caiu e %s pegou a relíquia! " % [leva.nome, objetivo.leva.nome] if leva else "%s pegou a relíquia! " % objetivo.leva.nome) + "Segure até o fim da rodada %d." % (rodada + 1), "bom")
+	return false
+
+
+func _entregou() -> bool:
+	if objetivo.get("leva") == null or objetivo.leva.caido() or rodada <= int(objetivo.desde):
+		return false
+	_emitir("%s trouxe a relíquia de volta!" % objetivo.leva.nome, "bom")
+	_mudar_estado(Estado.VITORIA)
+	return true
+
+
+## Quem escolhe alvo pensando dá mais valor à guardiã (do seu lado) e a quem leva a relíquia (do lado dela).
+func _peso_objetivo(alvo: Mistico) -> float:
+	return 2.5 if not objetivo.is_empty() and alvo in [objetivo.get("guarda"), objetivo.get("leva")] else 1.0
+
+
 ## Acabaram as rodadas: vence quem tiver mais vida (em proporção); no empate, quem causou mais dano.
 func _fim_por_tempo() -> void:
+	if not objetivo.is_empty():  # Torre sem Fim: o objetivo tem hora para acabar
+		_emitir("Acabaram as %d rodadas e %s." % [max_rodadas, "o portão continua de pé" if objetivo.tipo == "portao" else "a relíquia não voltou"], "sistema")
+		_mudar_estado(Estado.DERROTA)
+		return
 	if modo.get("so_derrubando", false):  # Enigma de Duelo: passou do limite, não resolveu
 		_emitir("Acabaram as %d rodadas e o rival ainda está de pé." % max_rodadas, "sistema")
 		_mudar_estado(Estado.DERROTA)

@@ -1,7 +1,8 @@
 class_name TorreSemFim
 extends RefCounted
 ## Torre sem Fim (F8, aprovada em 26/12): do nível 45, andares cada vez mais fortes, uma regra por semana, recorde
-## guardado e prêmio a cada 5 andares. Usa a luta, a escolha de time e as regras do Desafio do Mês.
+## guardado e prêmio a cada 5 andares. Andares 5, 15, 25…: objetivo com hora para acabar; 10, 20, 30…: chefe, que vira
+## o ponto de volta da semana seguinte (M2). Usa a luta, a escolha de time e as regras do Desafio do Mês.
 ## Aqui também ficam os marcos: prêmios de mostrar nos níveis 45, 55, 65, 70 e 75. Dados em data/torre_sem_fim.json.
 ## Save: Jogador.diario.torre_sem_fim {semana, andar, usos: {uid: n}, dia, quedas, recorde} e Jogador.mundo.marcos
 ## {ganhos: [nivel], ligados: {efeito: bool}}.
@@ -23,9 +24,17 @@ static func recorde(j: Jogador) -> int:
 	return int((j.diario.get("torre_sem_fim", {}) as Dictionary).get("recorde", 0))
 
 
-## Onde a semana começa: metade do recorde, em múltiplo de 5. Ninguém refaz tudo desde o chão.
+## Onde a semana começa: o último chefe vencido (10, 20, 30…).
 static func partida(rec: int) -> int:
-	return rec / 2 / 5 * 5
+	return rec / 10 * 10
+
+
+## O objetivo do andar (5, 15, 25…): portão e relíquia se alternam. {} nos outros.
+static func objetivo(n: int) -> Dictionary:
+	if n % 10 != 5:
+		return {}
+	var o: Dictionary = cfg().objetivos["portao" if n / 10 % 2 == 0 else "reliquia"]
+	return o
 
 
 static func estado(j: Jogador, t := -1) -> Dictionary:
@@ -35,6 +44,7 @@ static func estado(j: Jogador, t := -1) -> Dictionary:
 		e.semana = Eventos.semana(t)
 		e.andar = partida(int(e.recorde))
 		e.usos = {}
+		e["volta"] = e.andar  # a primeira vitória da semana paga de novo o chefe do ponto de volta
 	if int(e.dia) != Rotina.dia(t):
 		e.dia = Rotina.dia(t)
 		e.quedas = 0
@@ -80,7 +90,12 @@ static func regra(t := -1) -> Dictionary:
 static func andar(n: int, t := -1) -> Dictionary:
 	t = t if t >= 0 else Eventos.agora()
 	var a := regra(t)
-	var chefe := n % 5 == 0
+	var chefe := n % 10 == 0
+	var ob := objetivo(n)
+	if not ob.is_empty():
+		a.modo = (a.modo as Dictionary).duplicate()
+		a.modo["objetivo"] = ob
+		a["objetivo"] = ob
 	var l: Array = Rivais.dados().magos.keys().filter(func(id): return (String(id).begins_with("prof_") or String(id).ends_with("_4")) == chefe)
 	DesafioMes._embaralhar(l, _rng(t, 1 if chefe else 0))
 	var gente := {}  # Darian e os colegas estão em sete escolas: uma vez cada na fila
@@ -88,9 +103,9 @@ static func andar(n: int, t := -1) -> Dictionary:
 		var novo: bool = not gente.has(Rivais.pessoa(id))
 		gente[Rivais.pessoa(id)] = true
 		return novo)
-	a.merge({"k": n - 1, "el": "", "torre": true, "chefe": chefe, "rodadas": 99, "regra": a.id, "rival": String(l[(n / 5 if chefe else n) % l.size()]),
+	a.merge({"k": n - 1, "el": "", "torre": true, "chefe": chefe, "rodadas": 99, "regra": a.id, "rival": String(l[(n / 10 if chefe else n) % l.size()]),
 		"nivel_rel": mini(int(cfg().nivel[2]), int(cfg().nivel[0]) + n / int(cfg().nivel[1])),
-		"forca": _curva(cfg().forca, n) + (0.05 if chefe else 0.0), "esperteza": _curva(cfg().esperteza, n)}, true)
+		"forca": _curva(cfg().forca, n) + (float(cfg().chefe) if chefe else 0.0), "esperteza": _curva(cfg().esperteza, n)}, true)
 	return a
 
 
@@ -113,6 +128,15 @@ static func registrar(j: Jogador, a: Dictionary, time: Array, venceu: bool) -> D
 		for m in time:
 			e.usos[m.uid] = int(e.usos.get(m.uid, 0)) + 1
 		r.itens = premio(n)
+		if int(e.get("volta", 0)) > 0:
+			r["volta"] = int(e.volta)
+			for it in premio(int(e.volta)):
+				var ja: Array = r.itens.filter(func(x): return x[0] == it[0])
+				if ja.is_empty():
+					r.itens.append(it)
+				else:
+					ja[0][1] = int(ja[0][1]) + int(it[1])
+			e.volta = 0
 		for it in r.itens:
 			Rotina.dar(j, String(it[0]), int(it[1]))
 		if n > int(e.recorde):
