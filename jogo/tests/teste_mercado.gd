@@ -218,7 +218,7 @@ func _telas() -> void:
 func _abas() -> void:
 	m.abrir_time()
 	await process_frame
-	for passo in [["todas", "TelaColecao", "criaturas"], ["prontas", "TelaEvolucao", "criaturas"], ["time", "", "criaturas"]]:
+	for passo in [["todas", "TelaColecao", "criaturas"], ["prontas", "TelaEvolucao", "criaturas"], ["todas", "TelaColecao", "criaturas"]]:
 		_apertar_aba(passo[0])
 		await create_timer(0.2).timeout
 		var c: Node = m.camada_modal.get_child(-1)

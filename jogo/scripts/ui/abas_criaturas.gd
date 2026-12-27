@@ -1,10 +1,10 @@
 class_name AbasCriaturas
 extends RefCounted
-## O cabeçalho igual das duas telas de criaturas: "Criaturas" (Time, Todas, Prontas para evoluir) e "Bestiário"
+## O cabeçalho igual das duas telas de criaturas: "Criaturas" (Minhas criaturas, Prontas para evoluir) e "Bestiário"
 ## (Espécies, Rastreio). Cada aba é a tela de antes, com a tecla de antes; aqui só se passa de uma para a outra.
 
 const GRUPOS := {
-	"criaturas": ["Criaturas", [["time", "Time", "abrir_time"], ["todas", "Todas", "abrir_colecao"], ["prontas", "Prontas para evoluir", "abrir_evolucao"]]],
+	"criaturas": ["Criaturas", [["todas", "Minhas criaturas", "abrir_colecao"], ["prontas", "Prontas para evoluir", "abrir_evolucao"]]],
 	"bestiario": ["Bestiário", [["especies", "Espécies", "abrir_bestiario"], ["rastreio", "Rastreio", "abrir_rastreio"]]],
 }
 

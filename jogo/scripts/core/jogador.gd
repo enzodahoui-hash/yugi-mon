@@ -270,7 +270,22 @@ func alternar_time(uid: String) -> String:
 	return ""
 
 
-## Botão Automático da aba Time: os 3 mais fortes (PM) que estão livres, o mais forte em 1º.
+## Time cheio: `entra` toma o lugar de `sai`, na mesma posição da fila. "" ou o motivo.
+func trocar_no_time(sai: String, entra: String) -> String:
+	var i := time_ids.find(sai)
+	if i < 0 or entra in time_ids or buscar(entra) == null:
+		return "Escolha quem entra e quem sai."
+	time_ids.remove_at(i)
+	var e := alternar_time(entra)  # as mesmas travas: aprendiz, expedição, guilda, ginásio
+	if e != "":
+		time_ids.insert(i, sai)
+		return e
+	time_ids.erase(entra)
+	time_ids.insert(i, entra)
+	return ""
+
+
+## Botão "Os 3 mais fortes": os 3 mais fortes (PM) que estão livres, o mais forte em 1º.
 func time_automatico() -> void:
 	var livres := estabulo.filter(func(m): return onde_esta(m.uid) == "")
 	livres.sort_custom(func(a, b): return a.pm() > b.pm())

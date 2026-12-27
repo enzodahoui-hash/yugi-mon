@@ -100,8 +100,10 @@ func _initialize() -> void:
 	col.ordem = "iv"
 	col.atualizar()
 	await _print("bolsa_colecao")
-	col.abrir_descarte()
-	var d: TelaDescarte = col._sub
+	await _tela_nova(col, k)
+	var d := TelaDescarte.new()  # a que a batalha abre com a bolsa cheia
+	d.jogador = k
+	root.add_child(d)
 	d.mudou.connect(func(): pass)
 	_checar(d.marcadas.size() == Bolsa.fracas(k, 70).size() and not d.marcadas.is_empty(), "já abre com as fracas marcadas")
 	await _print("bolsa_descarte")
@@ -115,6 +117,7 @@ func _initialize() -> void:
 	(d.botoes.mao as Button).pressed.emit()
 	_checar(d.marcadas.is_empty() and not d._lista.is_empty(), "à mão começa sem marcar")
 	await _print("bolsa_mao")
+	d.queue_free()
 	col.queue_free()
 	await process_frame
 	# batalha com a bolsa cheia
@@ -154,3 +157,69 @@ func _initialize() -> void:
 	_checar(j.onde_esta(gin.uid) == "", "voltou para casa")
 	print("BOLSA OK" if falhas == 0 else "BOLSA: %d falhas" % falhas)
 	quit()
+
+
+## Minhas criaturas (27/12): escolher, pôr no lugar de outra, favoritar, descartar uma e descartar várias sem sair da tela.
+func _tela_nova(col: TelaColecao, k: Jogador) -> void:
+	var livre: Mistico = null
+	for m in k.estabulo:
+		if Bolsa.motivo_ficar(k, m) == "":
+			livre = m
+			break
+	k.completar_time()
+	while livre.uid in k.time_ids:
+		livre = k.estabulo.filter(func(m): return Bolsa.motivo_ficar(k, m) == "")[0]
+	col.tocar(livre)
+	_checar(col.sel == livre and not col.botoes.descartar.disabled, "tocar escolhe e mostra o que dá para fazer")
+	await _print("criaturas_escolhida")
+	# time cheio: pergunta quem sai e entra no mesmo lugar
+	var sai: Mistico = k.time()[1]
+	col.botoes.time.pressed.emit()
+	_checar(col.trocando and k.time_ids.size() == 3, "time cheio pergunta quem sai")
+	await _print("criaturas_trocar")
+	col.botoes.sai_1.pressed.emit()
+	_checar(k.time()[1] == livre and not sai.uid in k.time_ids and not col.trocando, "entra no lugar de quem saiu")
+	_checar(col.botoes.descartar.disabled, "quem está no time não pode ser descartada")
+	_checar(k.trocar_no_time(livre.uid, sai.uid) == "" and k.time()[1] == sai, "troca de volta")
+	# favorita trava o descarte
+	col.sel = livre
+	col.atualizar()
+	col.botoes.favorita.pressed.emit()
+	_checar(livre.favorito and col.botoes.descartar.disabled, "favorita não sai")
+	col.botoes.favorita.pressed.emit()
+	# uma só
+	var antes := k.estabulo.size()
+	col.botoes.descartar.pressed.emit()
+	await _print("criaturas_pergunta")
+	_checar(k.estabulo.size() == antes, "pergunta antes")
+	col.janela.btn_sim.pressed.emit()
+	_checar(k.estabulo.size() == antes - 1 and not livre in k.estabulo and col.sel == null, "descarta a escolhida")
+	# várias
+	col._btn_varias.pressed.emit()
+	await _print("criaturas_descarte")
+	col.tocar(k.time()[0])
+	_checar(col.marcadas.is_empty() and col.recado_ruim, "protegida não marca e diz por quê")
+	var n := Bolsa.fracas(k, 70).size()
+	col.botoes.ate70.pressed.emit()
+	_checar(col.marcadas.size() == n and n > 0 and col.filtrados().size() == n, "marca as fracas e mostra só elas")
+	await _print("criaturas_marcadas")
+	var primeira: Mistico = col.filtrados()[0]
+	col.tocar(primeira)
+	_checar(col.marcadas.size() == n - 1, "tocar desmarca")
+	col.tocar(primeira) if primeira in col.filtrados() else col.marcar_fracas(70)
+	for m in col.marcadas.keys().slice(1):  # a batalha, logo abaixo, ainda usa as fracas
+		col.marcadas.erase(m)
+	antes = k.estabulo.size()
+	col.botoes.descartar.pressed.emit()
+	col.janela.btn_sim.pressed.emit()
+	_checar(k.estabulo.size() == antes - 1 and col.descartando, "descarta as marcadas e continua no descarte")
+	col.modo_descarte(false)
+	# filtros num botão só
+	col._abrir_filtros()
+	await _print("criaturas_filtros")
+	col.raridade = "comum"
+	col.atualizar()
+	_checar(col.filtros_ligados() == 1 and col._btn_filtros.text == "Filtros (1)" and col.filtrados().all(func(m): return m.raridade == "comum"), "o botão conta os filtros")
+	col._fechar_filtros()
+	col.limpar_filtros()
+	col.atualizar()

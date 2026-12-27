@@ -265,11 +265,9 @@ func _initialize() -> void:
 	for x in j.estabulo:
 		maior = maxi(maior, x.pm())
 	assert(j.time_ids.size() == 3 and j.time()[0].pm() == maior, "Automático põe os mais fortes, o maior em 1º")
-	cena._time_filtro = "fogo"
 	cena.abrir_time()
 	for i in 20: await process_frame
 	await _print("mundo_time")
-	cena._time_filtro = ""
 	for c in cena.camada_modal.get_children():
 		c.queue_free()
 	cena.bloqueado = false

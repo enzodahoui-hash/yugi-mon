@@ -1070,7 +1070,7 @@ func _montar() -> void:
 	selo_rotina.add_theme_stylebox_override("normal", Tema.caixa(Color("#e0414f"), 11, Color.WHITE, 2, 0))
 	btn_rotina.add_child(selo_rotina)
 	btn_criaturas = _botao_grupo("trevo_dourado", "Criaturas", func(): return [
-		["trevo_dourado", "Criaturas" + ("  (%d prontas!)" % _n_prontas if _n_prontas > 1 else ("  (1 pronta!)" if _n_prontas == 1 else "")), "C", "Time, todas e as prontas para evoluir",
+		["trevo_dourado", "Criaturas" + ("  (%d prontas!)" % _n_prontas if _n_prontas > 1 else ("  (1 pronta!)" if _n_prontas == 1 else "")), "C", "Time, descarte e prontas para evoluir",
 			abrir_evolucao if _n_prontas > 0 else abrir_colecao],
 		["flor_visao", "Bestiário", "K", "As espécies e onde cada uma vive", abrir_bestiario],
 		["ovo_lendaria", "Ovos", "U", "Ovos dos totens e incubadoras", abrir_ovos]])
@@ -3902,278 +3902,12 @@ func abrir_opcoes() -> void:
 		_atualizar_hud())
 
 
-const TIME_POR_PAGINA := 18
-var _time_pagina := 0
-var _time_busca := ""
-var _time_uma := false  # só a mais forte de cada espécie
-var _time_filtro := ""
-var _time_ordem := "forca"
-
-
-## Aba Time: escolhe os 3 Místicos que lutam e quem entra primeiro.
+## O time agora fica dentro de Minhas criaturas (27/12): a tecla T e o botão Time abrem a mesma tela da tecla C.
 func abrir_time(msg := "") -> void:
-	if bloqueado:
-		return
-	var raiz := Control.new()
-	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
-	var fundo := ColorRect.new()
-	fundo.color = Color(Tema.FUNDO, 0.97)
-	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
-	raiz.add_child(fundo)
-	AbasCriaturas.por(raiz, self, jogador, "criaturas", "time")
-	var p := PanelContainer.new()
-	p.position = Vector2(8, 46)
-	p.size = Vector2(1264, 614)
-	p.add_theme_stylebox_override("panel", Tema.caixa(Color(0, 0, 0, 0), 0, Color(0, 0, 0, 0), 0, 16))
-	raiz.add_child(p)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 8)
-	p.add_child(v)
-	var aviso := Tema.label(msg if msg != "" else "%d de 3 no time. Clique num Místico para ver a ficha; o + põe no time e o ✓ tira." % jogador.time_ids.size(), 15, Tema.RUIM if msg != "" else Tema.TEXTO_SUAVE)
-	aviso.position = Vector2(640, 20)
-	raiz.add_child(aviso)
-	var refazer := func(m: String):
-		_fechar_modal(raiz)
-		abrir_time(m)
-	# as 3 vagas do time
-	var vagas := HBoxContainer.new()
-	vagas.add_theme_constant_override("separation", 12)
-	v.add_child(vagas)
-	var time := jogador.time()
-	for i in 3:
-		var caixa := PanelContainer.new()
-		caixa.custom_minimum_size = Vector2(400, 150)
-		var ocupada := i < time.size()
-		caixa.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL_2 if ocupada else Color(Tema.PAINEL_2, 0.4),
-			14, Tema.OURO if i == 0 and ocupada else Tema.BORDA, 2, 10))
-		vagas.add_child(caixa)
-		if not ocupada:
-			var l := Tema.label("Vaga livre\nescolha um Místico abaixo", 16, Tema.TEXTO_SUAVE)
-			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			caixa.add_child(l)
-			continue
-		var m: Mistico = time[i]
-		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", 10)
-		caixa.add_child(h)
-		var a := ArteCriatura.new()
-		a.custom_minimum_size = Vector2(96, 110)
-		a.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		h.add_child(a)
-		a.de_mistico(m)
-		var c := VBoxContainer.new()
-		c.add_theme_constant_override("separation", 3)
-		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		h.add_child(c)
-		c.add_child(Tema.label("1º · entra primeiro" if i == 0 else "%dº da fila" % (i + 1), 14, Tema.OURO, true))
-		c.add_child(Tema.label(m.nome_exibido(), 18, Tema.TEXTO, true))
-		c.add_child(Tema.label("Nv %d  ·  PM %d" % [m.nivel, m.pm()], 14, Tema.TEXTO_SUAVE))
-		var els := HBoxContainer.new()
-		els.add_theme_constant_override("separation", 4)
-		for e in m.elementos:
-			els.add_child(Tema.etiqueta_elemento(e))
-		c.add_child(els)
-		var bts := HBoxContainer.new()
-		bts.add_theme_constant_override("separation", 6)
-		c.add_child(bts)
-		var tirar := Tema.botao("Tirar", func(): refazer.call(jogador.alternar_time(m.uid)))
-		tirar.custom_minimum_size = Vector2(62, 32)
-		tirar.add_theme_font_size_override("font_size", 14)
-		bts.add_child(tirar)
-		var ficha := Tema.botao("Ficha", func():
-			_fechar_modal(raiz)
-			abrir_estabulo(m.uid, true), true)
-		ficha.custom_minimum_size = Vector2(62, 32)
-		ficha.add_theme_font_size_override("font_size", 14)
-		bts.add_child(ficha)
-		if i > 0:
-			var frente := Tema.botao("1º lugar", func():
-				jogador.por_na_frente(m.uid)
-				refazer.call(""))
-			frente.custom_minimum_size = Vector2(84, 32)
-			frente.add_theme_font_size_override("font_size", 14)
-			bts.add_child(frente)
-	# filtros: tipo, ordem e o botão Automático
-	var barra := HBoxContainer.new()
-	barra.add_theme_constant_override("separation", 6)
-	v.add_child(barra)
-	var auto := Tema.botao("⚡ Automático: os 3 mais fortes", func():
-		jogador.time_automatico()
-		refazer.call(""), true)
-	auto.custom_minimum_size = Vector2(0, 36)
-	auto.add_theme_font_size_override("font_size", 14)
-	barra.add_child(auto)
-	var espaco := Control.new()
-	espaco.custom_minimum_size = Vector2(14, 0)
-	barra.add_child(espaco)
-	barra.add_child(Tema.label("Ordem:", 14, Tema.TEXTO_SUAVE))
-	for o in [["forca", "Força"], ["nivel", "Nível"], ["iv", "IV"], ["nome", "Nome"]]:
-		var bo := Tema.botao(o[1], func():
-			_time_ordem = o[0]
-			_time_pagina = 0
-			refazer.call(""))
-		bo.custom_minimum_size = Vector2(0, 36)
-		bo.add_theme_font_size_override("font_size", 14)
-		if _time_ordem == o[0]:
-			bo.add_theme_stylebox_override("normal", Tema.caixa(Color("#7b45d6"), 12, Tema.OURO, 2))
-		barra.add_child(bo)
-	var campo := LineEdit.new()
-	campo.placeholder_text = "Buscar por nome…"
-	campo.text = _time_busca
-	campo.clear_button_enabled = true
-	campo.custom_minimum_size = Vector2(230, 36)
-	campo.name = "BuscaTime"
-	barra.add_child(campo)
-	var uma := Tema.botao("✓ Só a mais forte de cada" if _time_uma else "Só a mais forte de cada", func():
-		_time_uma = not _time_uma
-		_time_pagina = 0
-		refazer.call(""))
-	uma.name = "UmaPorEspecie"
-	uma.tooltip_text = "Esconde as repetidas: fica só a de maior PM de cada espécie"
-	uma.custom_minimum_size = Vector2(0, 36)
-	uma.add_theme_font_size_override("font_size", 14)
-	if _time_uma:
-		uma.add_theme_stylebox_override("normal", Tema.caixa(Color("#7b45d6"), 12, Tema.OURO, 2))
-	barra.add_child(uma)
-	var tipos := HBoxContainer.new()
-	tipos.add_theme_constant_override("separation", 5)
-	v.add_child(tipos)
-	var presentes: Array = [""]
-	for m in jogador.estabulo:
-		for e in m.elementos:
-			if not e in presentes:
-				presentes.append(e)
-	for e in presentes:
-		var nome_e: String = "Todos" if e == "" else Dados.nome_elemento(e)
-		var bt := Tema.botao(nome_e, func():
-			_time_filtro = e
-			_time_pagina = 0
-			refazer.call(""))
-		bt.custom_minimum_size = Vector2(0, 32)
-		bt.add_theme_font_size_override("font_size", 14)
-		var cor_e: Color = Tema.OURO if e == "" else Tema.cor_elemento(e)
-		var sel: bool = _time_filtro == e
-		bt.add_theme_stylebox_override("normal", Tema.caixa(cor_e.darkened(0.3) if sel else cor_e.darkened(0.7), 10, Tema.OURO if sel else cor_e.darkened(0.2), 2, 8))
-		bt.add_theme_color_override("font_color", Color.WHITE if sel else cor_e.lightened(0.3))
-		tipos.add_child(bt)
-	# a lista fica numa caixa só dela: digitar na busca refaz a lista e não a tela, sem perder o cursor
-	var caixa_lista := VBoxContainer.new()
-	caixa_lista.add_theme_constant_override("separation", 8)
-	caixa_lista.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	v.add_child(caixa_lista)
-	_lista_do_time(raiz, caixa_lista, refazer)
-	campo.text_changed.connect(func(x: String):
-		_time_busca = x.strip_edges()
-		_time_pagina = 0
-		_lista_do_time(raiz, caixa_lista, refazer))
-	_abrir_modal(raiz)
+	abrir_colecao(msg)
 
 
-## As cartas da aba Time: filtro, ordem, busca e página.
-func _lista_do_time(raiz: Control, v: VBoxContainer, refazer: Callable) -> void:
-	for x in v.get_children():
-		v.remove_child(x)
-		x.queue_free()
-	var todos: Array = jogador.estabulo.filter(func(x): return _time_filtro == "" or _time_filtro in x.elementos)
-	match _time_ordem:
-		"nivel":
-			todos.sort_custom(func(x, y): return x.nivel > y.nivel or (x.nivel == y.nivel and x.pm() > y.pm()))
-		"iv":
-			todos.sort_custom(func(x, y): return x.iv_porcento() > y.iv_porcento() or (x.iv_porcento() == y.iv_porcento() and x.pm() > y.pm()))
-		"nome":
-			todos.sort_custom(func(x, y): return x.nome_exibido() < y.nome_exibido())
-		_:
-			todos.sort_custom(func(x, y): return x.pm() > y.pm())
-	if _time_busca != "":
-		todos = todos.filter(func(x): return Bolsa.bate_nome(x, _time_busca))
-	if _time_uma:
-		todos = Bolsa.mais_forte_de_cada(todos)
-	# só a página atual vira carta: com 1.500 criaturas a aba abria em 1,8 s
-	var n_pag := maxi(1, ceili(todos.size() / float(TIME_POR_PAGINA)))
-	_time_pagina = clampi(_time_pagina, 0, n_pag - 1)
-	var cab := HBoxContainer.new()
-	cab.add_theme_constant_override("separation", 8)
-	v.add_child(cab)
-	var qtd_l := Tema.label("Seus Místicos (%s de %s)" % [Rotina.milhar(todos.size()), Rotina.milhar(jogador.estabulo.size())], 19, Tema.OURO, true)
-	qtd_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	cab.add_child(qtd_l)
-	if n_pag > 1:
-		for passo in [-1, 1]:
-			var bp := Tema.botao("◀" if passo < 0 else "▶", func():
-				_time_pagina += passo
-				_lista_do_time(raiz, v, refazer))
-			bp.custom_minimum_size = Vector2(46, 32)
-			bp.add_theme_font_size_override("font_size", 14)
-			bp.disabled = (_time_pagina == 0) if passo < 0 else (_time_pagina >= n_pag - 1)
-			cab.add_child(bp)
-			if passo < 0:
-				cab.add_child(Tema.label("Página %d de %d" % [_time_pagina + 1, n_pag], 14, Tema.TEXTO_SUAVE))
-	var rol := ScrollContainer.new()
-	rol.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	rol.custom_minimum_size = Vector2(0, 200)
-	rol.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	v.add_child(rol)
-	var g := GridContainer.new()
-	g.columns = 6
-	g.add_theme_constant_override("h_separation", 8)
-	g.add_theme_constant_override("v_separation", 8)
-	rol.add_child(g)
-	for m in todos.slice(_time_pagina * TIME_POR_PAGINA, (_time_pagina + 1) * TIME_POR_PAGINA):
-		var no_time: bool = m.uid in jogador.time_ids
-		var ocupado: bool = jogador.onde_esta(m.uid) != ""
-		var b := Button.new()
-		b.custom_minimum_size = Vector2(197, 164)
-		b.focus_mode = Control.FOCUS_NONE
-		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		var cor := Tema.cor_elemento(m.elementos[0])
-		b.add_theme_stylebox_override("normal", Tema.caixa(cor.darkened(0.65), 12, Tema.OURO if no_time else cor.darkened(0.3), 3 if no_time else 2, 6))
-		b.add_theme_stylebox_override("hover", Tema.caixa(cor.darkened(0.5), 12, Tema.OURO, 3, 6))
-		b.tooltip_text = "Clique para ver a ficha (fortalecer, evoluir, golpes)"
-		b.pressed.connect(func():
-			_fechar_modal(raiz)
-			abrir_estabulo(m.uid, true))
-		var vv := VBoxContainer.new()
-		vv.set_anchors_preset(Control.PRESET_FULL_RECT)
-		vv.add_theme_constant_override("separation", 0)
-		vv.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(vv)
-		var a := ArteCriatura.new()
-		a.custom_minimum_size = Vector2(197, 116)
-		a.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		vv.add_child(a)
-		a.de_mistico(m)
-		var n := Tema.label(m.nome_exibido(), 14, Tema.TEXTO, true)
-		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		n.clip_text = true
-		vv.add_child(n)
-		var info := "ocupada" if ocupado and not no_time else "Nv %d · PM %d · IV %d%%" % [m.nivel, m.pm(), m.iv_porcento()]
-		var l := Tema.label(info, 14, Tema.OURO if no_time else (Tema.TEXTO_SUAVE if ocupado else cor.lightened(0.4)))
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		vv.add_child(l)
-		for x in [n, l]:
-			x.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var selo := SeloRaridade.criar(m.raridade, 11)
-		selo.position = Vector2(6, 5)
-		selo.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.add_child(selo)
-		# botãozinho no canto: põe ou tira do time sem abrir a ficha
-		var bt_time := Tema.botao("✓" if no_time else "+", func(): refazer.call(jogador.alternar_time(m.uid)))
-		# quadrado e só com o sinal: escrito "+ Time" ele cobria metade da criatura
-		bt_time.add_theme_font_size_override("font_size", 24)
-		for e in [["normal", 0.0], ["hover", 0.15], ["pressed", 0.0]]:
-			bt_time.add_theme_stylebox_override(e[0], Tema.caixa((Color("#b98a1c") if no_time else Color("#4a2d8f")).lightened(e[1]), 10, Color(1, 1, 1, 0.5), 1, 0))
-		bt_time.custom_minimum_size = Vector2(42, 42)
-		bt_time.size = Vector2(42, 42)
-		bt_time.position = Vector2(150, 5)
-		bt_time.tooltip_text = "Tirar do time" if no_time else "Pôr no time"
-		b.add_child(bt_time)
-		g.add_child(b)
-	if todos.is_empty():
-		g.add_child(Tema.label("Nenhum Místico com esses filtros.", 16, Tema.TEXTO_SUAVE))
-
-
-## Abre a ficha das criaturas. Com uid, já abre nela; com voltar_time, ao fechar volta para a aba Time.
+## Abre a ficha das criaturas. Com uid, já abre nela; com voltar_time, ao fechar volta para Minhas criaturas.
 func abrir_estabulo(uid := "", voltar_time := false, voltar := Callable()) -> void:
 	if bloqueado:
 		return
@@ -6301,13 +6035,15 @@ func captura_rapida(ini: Mistico) -> void:
 	_autosalvar()
 
 
-func abrir_colecao() -> void:
+func abrir_colecao(msg := "") -> void:
 	if bloqueado:
 		return
 	var cena := TelaColecao.new()
 	cena.jogador = jogador
 	cena.mundo = self
 	_abrir_modal(cena)
+	if msg != "":
+		cena.dizer(msg, true)
 
 
 ## K7: "Sua expedição voltou" com o que o batedor encontrou enquanto o jogo estava fechado.
