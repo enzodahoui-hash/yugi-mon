@@ -5,15 +5,16 @@ extends RefCounted
 ## Regras sem tela: o mundo e as telas chamam estas funções. Números em data/totens.json e
 ## data/progressao.json (xp_colecao, recompensa_5_niveis).
 
-const INCENSOS := ["vela_laco", "cha_estudo", "isca_aromatica"]  # itens de tempo usados pela mochila
+const INCENSOS := ["vela_laco", "cha_estudo", "isca_aromatica", "pocao_cintilante", "pocao_talento",
+	"pocao_faro", "pocao_fartura", "pocao_desafio"]  # itens de tempo usados pela mochila
 static var _dados: Dictionary = {}
 
 ## Categorias da mochila (tela de coleção e limite). Itens fora daqui caem em "materiais".
 const CATEGORIAS := {
-	"cura": ["pocao", "super_pocao", "reviver"],
+	"cura": ["pocao", "super_pocao", "reviver", "pocao_time"],
 	"selos": ["selo_cobre", "selo_prata", "selo_ouro", "selo_diamante"],
 	"frutas": ["jabuticaba_runica", "pitanga_dourada", "caja_gemeo"],
-	"incensos": ["vela_laco", "cha_estudo", "isca_aromatica"],
+	"incensos": INCENSOS,
 }
 const NOME_CATEGORIA := {"cura": "Cura", "selos": "Selos", "frutas": "Frutas", "incensos": "Vela e Chá",
 	"cartas": "Cartas", "materiais": "Materiais"}
@@ -392,7 +393,7 @@ static func resolver_expedicao(j: Jogador, rng: RandomNumberGenerator, agora := 
 		m.sortear_sexo(rng)
 		m.cintilante = rng.randi_range(1, int(cfg.cintilante_1_em)) == 1
 		if m.cintilante:
-			m.cor_giro = rng.randf_range(0.12, 0.88)
+			m.virar_cintilante(rng)
 		var base := Progressao.especie_base(id)
 		j.diario.especies_vistas[base] = int(j.diario.especies_vistas.get(base, 0)) + 1
 		if m.cintilante:

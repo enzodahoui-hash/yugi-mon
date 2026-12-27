@@ -229,7 +229,7 @@ func _desenhar_estrelas() -> void:
 		return
 	var c := size / 2
 	var r := minf(size.x, size.y) * 0.42
-	var ouro := Color("#ffd86b")
+	var ouro := Color("#ffd86b") if cor_giro <= 1.0 else Color.from_hsv(fposmod(_t * 0.15, 1.0), 0.45, 1.0)
 	# brilho contínuo: 4 estrelinhas que piscam
 	for i in 4:
 		var a := _semente % 100 * 0.1 + i * 1.7

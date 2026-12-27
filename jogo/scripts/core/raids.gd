@@ -388,6 +388,8 @@ static func aplicar_resultado(j: Jogador, f: Dictionary, b: BatalhaRaid, aprendi
 		if rng.randf() < float(r.chance_diamante_por_estrela) * est:
 			j.inventario.adicionar("selo_diamante", 1)
 			txt.append("+1 Selo de Diamante!")
+		if Pocoes.achar_orvalho(j, "raid", rng, est) > 0:
+			txt.append("+1 Orvalho Estelar")
 		if rng.randf() < float(r.chance_envelope_supremo_por_estrela) * est:
 			var c := j.abrir_envelope(true)
 			txt.append("Carta rara: %s!" % Dados.cartas[c].nome)

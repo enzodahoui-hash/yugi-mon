@@ -9,7 +9,7 @@ uniform float tam_pixel = 6.0;
 uniform float giro = 0.0;
 float ruido(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 void fragment() {
-	COLOR.rgb = cintilante_girar(COLOR.rgb, giro);
+	COLOR.rgb = cintilante_no_corpo(COLOR.rgb, giro, UV);
 	vec2 bloco = floor(FRAGCOORD.xy / tam_pixel);
 	float n = ruido(bloco) * 0.6 + (1.0 - SCREEN_UV.y) * 0.25;
 	float limite = progresso * 1.1;

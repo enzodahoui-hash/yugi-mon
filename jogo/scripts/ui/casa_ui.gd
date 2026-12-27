@@ -581,7 +581,9 @@ static func _girar_cor(img: Image, giro: float) -> void:
 		for x in img.get_width():
 			var p := img.get_pixel(x, y)
 			if p.a > 0.02 and p.s > 0.18 and p.v > 0.15:
-				img.set_pixel(x, y, Color.from_hsv(fposmod(p.h + giro, 1.0), p.s, p.v, p.a))
+				# Prismático: arco-íris parado (no mapa a cor não corre)
+				var h := p.h + giro if giro <= 1.0 else giro + y * 0.75 / img.get_height() + x * 0.35 / img.get_width()
+				img.set_pixel(x, y, Color.from_hsv(fposmod(h, 1.0), p.s, p.v, p.a))
 
 
 ## O companheiro que segue o mago (mundo e interiores).

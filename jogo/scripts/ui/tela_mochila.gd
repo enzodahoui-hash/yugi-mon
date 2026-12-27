@@ -13,7 +13,7 @@ const DESTINOS := {"cidade": "abrir_cidade", "mercado": "ir_ao_mercado", "estabu
 	"espiritos": "abrir_espiritos", "ovos": "abrir_ovos", "oficina": "abrir_oficina", "oficios": "abrir_oficios", "arvore": "abrir_arvore",
 	"diario": "abrir_diario", "rastreio": "abrir_rastreio", "montarias": "montarias_ui.abrir_loja", "ginasios": "ginasios_ui.abrir_painel",
 	"guilda": "guilda_ui.abrir", "festa": "festa_ui.abrir", "deck": "abrir_deck",
-	"curar": "", "efeito": "", "envelope": "", "selo": "", "prato": ""}
+	"pocoes": "abrir_pocoes", "curar": "", "efeito": "", "time": "", "envelope": "", "selo": "", "prato": ""}
 const MAX_CURA := 40  # criaturas na lista de cura: com centenas feridas a tela travava
 
 static var _guia: Dictionary = {}
@@ -745,6 +745,9 @@ func _agir(destino: String) -> void:
 		"efeito":
 			var erro := Colecao.usar_efeito(jogador, id)
 			_mudou(erro if erro != "" else "%s valendo: %d min." % [nome(id), ceili(Colecao.efeito_restante(jogador, id) / 60.0)], erro == "")
+		"time":
+			var ruim_t := Pocoes.beber(jogador, id)
+			_mudou(ruim_t if ruim_t != "" else "O time inteiro está de pé e curado.", ruim_t == "")
 		"envelope":
 			if not jogador.inventario.remover(id):
 				return

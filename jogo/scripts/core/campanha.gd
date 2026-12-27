@@ -85,8 +85,11 @@ static func nivel_encontro(nivel_jogador: int, percepcao: int, rng: RandomNumber
 
 ## Sorteia a espécie de um encontro. Peso por raridade; lendária não entra aqui (sortear_lendaria).
 ## pref_elemento: elemento do reino; as espécies dele pesam peso_elemento_reino (só nos sorteios especiais).
+static var mult_raras := 1.0  # Poção do Faro (Pocoes.aplicar)
+
+
 static func sortear_especie(especies_area: Array, nivel_jogador: int, percepcao: int, rng: RandomNumberGenerator, pref_elemento := "") -> String:
-	var pesos := {"comum": 60.0, "incomum": 28.0, "rara": 9.0 + percepcao * 0.1, "epica": 2.5 + percepcao * 0.05, "lendaria": 0.0, "mitica": 0.0, "suprema": 0.0}
+	var pesos := {"comum": 60.0, "incomum": 28.0, "rara": (9.0 + percepcao * 0.1) * mult_raras, "epica": (2.5 + percepcao * 0.05) * mult_raras, "lendaria": 0.0, "mitica": 0.0, "suprema": 0.0}
 	var total := 0.0
 	var pref := float(Dados.progressao.encontros.get("peso_elemento_reino", 1.0)) if pref_elemento != "" else 1.0
 	var ps: Array[float] = []
@@ -339,6 +342,9 @@ static func aplicar_resultado(j: Jogador, b: Batalha, local: String) -> Dictiona
 		var pago := float(Alfa.cfg().premio) if b.alfa else 1.0
 		if b.alfa:
 			j.diario["alfas"] = int(j.diario.get("alfas", 0)) + 1
+			var sorte := RandomNumberGenerator.new()
+			sorte.randomize()
+			Pocoes.achar_orvalho(j, "alfa", sorte)
 			resumo.texto.append("Selvagem Alfa vencido: Pó Arcano e Aço Negro ×%d!" % int(pago))
 		var t_desc := Descanso.usar(j)
 		if t_desc != "":

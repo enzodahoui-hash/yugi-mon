@@ -252,6 +252,48 @@
       "raridade": "incomum",
       "uso": "festa",
       "texto": "Troque com a Nívea, ao lado da árvore. O que sobrar vira Aço Negro no fim da festa."
+    },
+    "pocao_cintilante": {
+      "nome": "Poção Cintilante",
+      "raridade": "épica",
+      "uso": "fora_batalha",
+      "texto": "Por 20 min de jogo: 1 em cada 20 encontros é Cintilante."
+    },
+    "pocao_talento": {
+      "nome": "Poção do Talento",
+      "raridade": "rara",
+      "uso": "fora_batalha",
+      "texto": "Por 20 min de jogo: 1 em cada 3 criaturas vem com IV alto em tudo."
+    },
+    "pocao_faro": {
+      "nome": "Poção do Faro",
+      "raridade": "rara",
+      "uso": "fora_batalha",
+      "texto": "Por 20 min de jogo: raras e super raras aparecem 3 vezes mais."
+    },
+    "pocao_fartura": {
+      "nome": "Poção da Fartura",
+      "raridade": "incomum",
+      "uso": "fora_batalha",
+      "texto": "Por 30 min de jogo: toda criatura nova traz o dobro de fragmentos."
+    },
+    "pocao_desafio": {
+      "nome": "Poção do Desafio",
+      "raridade": "rara",
+      "uso": "fora_batalha",
+      "texto": "Por 20 min de jogo: 1 em cada 4 encontros é um Alfa."
+    },
+    "pocao_time": {
+      "nome": "Poção do Time",
+      "raridade": "incomum",
+      "uso": "fora_batalha",
+      "texto": "Levanta e cura o time inteiro de uma vez."
+    },
+    "orvalho_estelar": {
+      "nome": "Orvalho Estelar",
+      "raridade": "rara",
+      "uso": "alquimia",
+      "texto": "Ingrediente das poções mais fortes. Brilha no escuro."
     }
   }
 }

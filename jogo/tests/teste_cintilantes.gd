@@ -55,8 +55,8 @@ func _initialize() -> void:
 		c.sortear_individuo(rng, 0)
 		if c.cintilante:
 			cint += 1
-			giro_min = minf(giro_min, c.cor_giro)
-			giro_max = maxf(giro_max, c.cor_giro)
+			giro_min = minf(giro_min, fposmod(c.cor_giro, 1.0))  # a Prismática leva +1
+			giro_max = maxf(giro_max, fposmod(c.cor_giro, 1.0))
 	_checar(cint > 1800 and cint < 2200, "~1/100: %d em %d" % [cint, n])
 	_checar(giro_min >= 0.12 and giro_max <= 0.88, "giro entre 0,12 e 0,88 (%.3f a %.3f)" % [giro_min, giro_max])
 	var pai := Mistico.criar("tatuzim", 5, rng)

@@ -15,6 +15,7 @@ var elemento := ""
 var raridade := ""
 var so_favoritos := false
 var so_cintilantes := false
+var so_extraordinarias := false
 var so_lendarias := false
 
 const POR_PAGINA := 30  # só a página vira nó: com 1.500 criaturas a tela abre na hora
@@ -109,7 +110,7 @@ func _ready() -> void:
 			atualizar())
 		b.set_meta("el", el)
 		linha2.add_child(b)
-	for f in [["fav", "★ Favoritos"], ["cint", "✦ Cintilantes"], ["lend", "Lendárias"]]:
+	for f in [["fav", "★ Favoritos"], ["cint", "✦ Cintilantes"], ["lend", "Lendárias"], ["extra", "Extraordinárias"]]:
 		var b := Button.new()
 		b.text = f[1]
 		b.toggle_mode = true
@@ -120,6 +121,7 @@ func _ready() -> void:
 				"fav": so_favoritos = on
 				"cint": so_cintilantes = on
 				"lend": so_lendarias = on
+				"extra": so_extraordinarias = on
 			atualizar())
 		linha2.add_child(b)
 
@@ -189,6 +191,8 @@ func filtrados() -> Array:
 			continue
 		if so_lendarias and not m.raridade in Dados.LENDARIAS:
 			continue
+		if so_extraordinarias and Extraordinaria.grau(m) < 2:
+			continue
 		r.append(m)
 	if uma_por_especie:
 		r = Bolsa.mais_forte_de_cada(r)
@@ -220,7 +224,7 @@ func atualizar() -> void:
 	_contagem.add_theme_color_override("font_color", Tema.RUIM if Bolsa.cheia(jogador) else Tema.TEXTO_SUAVE)
 	var n_fracas := Bolsa.fracas(jogador, 70).size()
 	_btn_descarte.text = "Descartar repetidas" + (" (%d)" % n_fracas if n_fracas > 0 else "")
-	var filtro := str([busca, ordem, elemento, raridade, so_favoritos, so_cintilantes, so_lendarias, uma_por_especie])
+	var filtro := str([busca, ordem, elemento, raridade, so_favoritos, so_cintilantes, so_lendarias, so_extraordinarias, uma_por_especie])
 	if filtro != _filtro_antes:  # filtro novo começa da primeira página
 		pagina = 0
 		_filtro_antes = filtro
@@ -255,7 +259,7 @@ func _carta(m: Mistico) -> Control:
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(239, 196)
 	var cor := Tema.cor_elemento(String(m.elementos[0]) if not m.elementos.is_empty() else "")
-	b.add_theme_stylebox_override("normal", Tema.caixa(Tema.PAINEL_2, 14, Tema.OURO if m.cintilante else cor.darkened(0.2), 2, 6))
+	b.add_theme_stylebox_override("normal", Tema.caixa(Tema.PAINEL_2, 14, Color("#ff9df2") if Extraordinaria.grau(m) == 3 else (Tema.OURO if m.cintilante or Extraordinaria.grau(m) == 2 else cor.darkened(0.2)), 3 if Extraordinaria.grau(m) >= 2 else 2, 6))
 	b.add_theme_stylebox_override("hover", Tema.caixa(Tema.PAINEL_2.lightened(0.08), 14, cor, 3, 6))
 	b.add_theme_stylebox_override("pressed", Tema.caixa(Tema.PAINEL, 14, cor, 3, 6))
 	b.pressed.connect(func(): abrir_criatura(m))
@@ -290,7 +294,7 @@ func _carta(m: Mistico) -> Control:
 		f.position = Vector2(208, 148)
 		b.add_child(f)
 	if m.cintilante:
-		var ci := Tema.label("✦ Cintilante", 12, Tema.OURO, true)
+		var ci := Tema.label("✦ Prismática" if m.prismatica() else "✦ Cintilante", 12, Color("#ff9df2") if m.prismatica() else Tema.OURO, true)
 		ci.position = Vector2(12, 128)
 		b.add_child(ci)
 	var selo := SeloRaridade.criar(m.raridade, 11)

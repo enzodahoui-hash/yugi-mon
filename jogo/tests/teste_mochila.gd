@@ -112,7 +112,7 @@ func _fontes() -> void:
 	for p in Dados.mineracao.drops:
 		for id in Dados.mineracao.drops[p]:
 			mina[id] = true
-	var baus := JSON.stringify(Tesouros.cfg().premios)
+	var baus := JSON.stringify(Tesouros.cfg().premios) + JSON.stringify(_json("baus_mundo").premios)
 	var arbusto: Dictionary = _json("missoes").coleta.drops
 	arbusto.merge(_json("missoes").coleta.raros)
 	var caldeirao := {}
@@ -318,7 +318,7 @@ func _busca(j: Jogador) -> void:
 	var t := _abrir(j)
 	t._campo.text = "pocao"
 	t._campo.text_changed.emit("pocao")
-	_ok(t._casas.has("pocao") and t._casas.has("super_pocao") and t._casas.size() == 2, "a busca ignora acento")
+	_ok(t._casas.has("pocao") and t._casas.has("super_pocao") and t._casas.keys().all(func(x): return String(x).contains("pocao")), "a busca ignora acento")
 	t._campo.text_changed.emit("avalanche")
 	_ok(t._casas.has("pergaminho_avalanche"), "a busca acha pergaminho estando em outra aba")
 	await _foto(t, "mochila_busca")

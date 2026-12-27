@@ -27,3 +27,21 @@ vec3 cintilante_girar(vec3 cor, float giro) {
 	}
 	return cor;
 }
+
+// O que as telas chamam. Prismático (giro acima de 1): um arco-íris corre em diagonal pelo corpo sem parar, e o
+// que é branco ou cinza ganha um reflexo de madrepérola.
+vec3 cintilante_no_corpo(vec3 cor, float giro, vec2 uv) {
+	if (giro <= 1.0) {
+		return cintilante_girar(cor, giro);
+	}
+	float arco = fract(giro + uv.y * 0.75 + uv.x * 0.35 - TIME * 0.14);
+	vec3 hsv = cintilante_rgb_hsv(cor);
+	if (hsv.z <= 0.15) {
+		return cor;
+	}
+	vec3 vivo = cintilante_hsv_rgb(vec3(arco, 0.75, 1.0));
+	if (hsv.y > 0.18) {
+		return mix(cintilante_hsv_rgb(vec3(arco, min(1.0, hsv.y * 1.05), hsv.z)), vivo * hsv.z, 0.25);
+	}
+	return cor * mix(vec3(1.0), vivo, 0.28);
+}

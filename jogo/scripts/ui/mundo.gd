@@ -1110,6 +1110,8 @@ func _montar() -> void:
 			["vigilia" if ResourceLoader.exists("res://arte/itens/vigilia.png") else "lanterna_mineiro", "Vigília", "N", "O mago minera ou caça sozinho", alternar_vigilia]]
 		if BausMundo.liberado(jogador):
 			itens.append(["bau_reforcado", "Baús e tesouros", "", "Mapa do Tesouro completo: ache o X" if BausMundo.tem_mapa(jogador) else "%d abertos hoje  ·  %d de %d pedaços do mapa" % [int(BausMundo.estado(jogador).abertos), mini(int(BausMundo.estado(jogador).pedacos), int(BausMundo.cfg().mapa.pedacos)), int(BausMundo.cfg().mapa.pedacos)], baus_ui.abrir])
+		if Pocoes.liberado(jogador):
+			itens.append(["pocao_cintilante", "Poções", "", "Prepare e beba: cintilantes, IV alto, raras, Alfas", abrir_pocoes])
 		if Guilda.estado(jogador).aberta:
 			itens.append(["contrato_guilda", "Guilda", "", "Procurados, serviços, posto e Brasões", guilda_ui.abrir])
 		if Circuito.liberado(jogador):
@@ -2056,8 +2058,9 @@ func _process(dt: float) -> void:
 		else:
 			_toast(String(av), Tema.OURO)
 	for nome in Colecao.avancar_efeitos(jogador, dt):
-		_toast("%s apagou." % nome, Tema.TEXTO_SUAVE)
+		_toast("%s acabou." % nome, Tema.TEXTO_SUAVE)
 		_atualizar_efeitos_hud()
+	Pocoes.aplicar(jogador)
 	_tempo_hud_efeitos += dt
 	if _tempo_hud_efeitos >= 1.0:
 		_tempo_hud_efeitos = 0.0
@@ -3878,6 +3881,17 @@ func _fechar_modal(cena: Control) -> void:
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bloqueado = false
 	_atualizar_hud()
+
+
+func abrir_pocoes() -> void:
+	if bloqueado:
+		return
+	var t := TelaPocoes.new()
+	t.jogador = jogador
+	t.mudou.connect(func():
+		_atualizar_efeitos_hud()
+		_autosalvar())
+	_abrir_modal(t)
 
 
 func abrir_foto() -> void:

@@ -206,11 +206,18 @@ func adicionar_mistico(m: Mistico, local := "") -> void:
 	m.capturado_em = {"data": Time.get_datetime_string_from_system(false, true), "local": local}
 	estabulo.append(m)
 	var base := Progressao.especie_base(m.especie_id)
-	inventario.adicionar(Progressao.chave_fragmento(m.especie_id), 3 * HoraEspecie.mult_fragmentos(m.especie_id))  # capturar dá fragmentos da espécie
+	inventario.adicionar(Progressao.chave_fragmento(m.especie_id), 3 * HoraEspecie.mult_fragmentos(m.especie_id) * Pocoes.mult_fragmentos(self))  # capturar dá fragmentos da espécie
 	diario.especies_capturadas[base] = diario.especies_capturadas.get(base, 0) + 1
 	if m.cintilante:
 		diario.cintilantes_capturados[m.especie_id] = int(diario.cintilantes_capturados.get(m.especie_id, 0)) + 1
-	var iv_raro := Avaliacao.aviso_nova(self, m)  # IV raro merece festa
+		inventario.adicionar(Pocoes.ORVALHO, int(Pocoes.cfg().orvalho.cintilante))
+	if m.prismatica():
+		diario["prismaticas"] = int(diario.get("prismaticas", 0)) + 1
+	var iv_raro := Extraordinaria.aviso(m)  # duas marcas raras juntas
+	if iv_raro.is_empty():
+		iv_raro = Avaliacao.aviso_nova(self, m)  # IV raro merece festa
+	else:
+		diario["extraordinarias"] = int(diario.get("extraordinarias", 0)) + 1
 	if not iv_raro.is_empty():
 		avisos.append({"recompensa": iv_raro})
 	Maestria.ao_capturar(self, base)

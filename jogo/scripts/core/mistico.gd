@@ -311,6 +311,9 @@ func sortear_sexo(rng: RandomNumberGenerator) -> void:
 ## Chance de um encontro vir Cintilante: 1 em 100, até 1 em 50 com Percepção; lendária, 1 em 40 (progressao.json).
 ## Multiplicador da chance de cintilante dos encontros (Espíritos: Cintila, Vigia Estelar). O mundo atualiza.
 static var mult_cintilante := 1.0
+## Poção Cintilante e Poção do Talento (Pocoes.aplicar): a chance nunca fica abaixo disto.
+static var piso_cintilante := 0.0
+static var piso_talento := 0.0
 
 
 static func chance_cintilante(percepcao: int) -> float:
@@ -323,6 +326,13 @@ func virar_cintilante(rng: RandomNumberGenerator) -> void:
 	var c: Dictionary = Dados.progressao.get("cintilante", {})
 	cintilante = true
 	cor_giro = snappedf(rng.randf_range(float(c.get("giro_min", 0.12)), float(c.get("giro_max", 0.88))), 0.001)
+	if rng.randf() < float(c.get("chance_prismatica", 0.1)):
+		cor_giro += 1.0  # Prismática: a cor muda sem parar (shaders/cintilante.gdshaderinc)
+
+
+## Cintilante de um grau acima: o corpo passa por todas as cores.
+func prismatica() -> bool:
+	return cintilante and cor_giro > 1.0
 
 
 ## Encontro na natureza: sorteia o sexo e a chance de Cintilante.
@@ -336,11 +346,11 @@ func sortear_individuo(rng: RandomNumberGenerator, percepcao := 0, pode_cintilar
 		var mn := int(enc.lendaria_iv_min)
 		iv = {"hp": rng.randi_range(mn, 15), "atk": rng.randi_range(mn, 15), "def": rng.randi_range(mn, 15)}
 		recalcular(false)
-	if rng.randf() < float(enc.lendaria_talentoso_chance if lend else enc.filhote_talentoso_chance if filhote else cfg.get("talentoso_chance", 0.0)):
+	if rng.randf() < maxf(piso_talento, float(enc.lendaria_talentoso_chance if lend else enc.filhote_talentoso_chance if filhote else cfg.get("talentoso_chance", 0.0))):
 		var lo := int(cfg.get("talentoso_iv_min", 12))
 		iv = {"hp": rng.randi_range(lo, 15), "atk": rng.randi_range(lo, 15), "def": rng.randi_range(lo, 15)}
 		recalcular(false)
-	if pode_cintilar and rng.randf() < maxf(Mistico.chance_cintilante(percepcao), float(Dados.progressao.cintilante.chance_lendaria) if lend else 0.0) * mult_cintilante * Eventos.mult_cintilante() * HoraEspecie.mult_cintilante(especie_id):
+	if pode_cintilar and rng.randf() < maxf(piso_cintilante, maxf(Mistico.chance_cintilante(percepcao), float(Dados.progressao.cintilante.chance_lendaria) if lend else 0.0) * mult_cintilante * Eventos.mult_cintilante() * HoraEspecie.mult_cintilante(especie_id)):
 		virar_cintilante(rng)
 
 

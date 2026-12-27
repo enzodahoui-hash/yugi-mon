@@ -1,0 +1,14 @@
+{
+ "_sobre": "Poções do mago (27/12, pedido do dono: 'uma poção que aumenta a quantidade de shiny por captura, cai para 1 em 20' e 'outras ideias para poções também'). Lido por scripts/core/pocoes.gd; a tela é scripts/ui/tela_pocoes.gd. O tempo de cada uma fica em totens.json, em 'efeitos'. O Orvalho Estelar é o ingrediente raro: 'orvalho' diz quem dá e a chance.",
+ "nivel": 13,
+ "ordem": ["pocao_cintilante", "pocao_talento", "pocao_faro", "pocao_fartura", "pocao_desafio", "pocao_time"],
+ "receitas": {
+  "pocao_cintilante": {"cor": "#ffcf4d", "faz": "Cintilante em 1 de cada 20 encontros.", "ingredientes": {"orvalho_estelar": 3, "flor_visao": 1, "erva_cura": 5}, "piso_cintilante": 0.05},
+  "pocao_talento": {"cor": "#5fb8ff", "faz": "1 em cada 3 vem com IV alto em tudo (12 a 15).", "ingredientes": {"orvalho_estelar": 2, "trevo_dourado": 1, "erva_cura": 5}, "piso_talento": 0.34},
+  "pocao_faro": {"cor": "#6fe07a", "faz": "Raras e super raras aparecem 3 vezes mais.", "ingredientes": {"orvalho_estelar": 1, "flor_visao": 1, "erva_cura": 4}, "mult_raras": 3.0},
+  "pocao_fartura": {"cor": "#ff9d3d", "faz": "Toda criatura nova traz o dobro de fragmentos.", "ingredientes": {"trevo_dourado": 1, "erva_cura": 6}, "mult_fragmentos": 2},
+  "pocao_desafio": {"cor": "#c46bff", "faz": "1 em cada 4 encontros é um Alfa.", "ingredientes": {"orvalho_estelar": 1, "erva_cura": 5}, "piso_alfa": 0.25},
+  "pocao_time": {"cor": "#4fe3d0", "faz": "Levanta e cura o time inteiro de uma vez.", "ingredientes": {"erva_cura": 8}}
+ },
+ "orvalho": {"alfa": 0.3, "raid_por_estrela": 0.2, "cintilante": 2}
+}

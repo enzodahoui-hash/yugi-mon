@@ -464,8 +464,13 @@ func _alquimia() -> void:
 				partes.append("%d %s (tem %d)" % [int(r.ingredientes[it]), m._nome_item(String(it)), j.inventario.quantidade(String(it))])
 			ops.append({"texto": "%s%s" % [m._nome_item(String(r.resultado)), (" ×%d" % int(r.qtd)) if int(r.get("qtd", 1)) > 1 else ""],
 				"sub": " + ".join(partes) if Escola.receita_aberta(j, r) else "Desbloqueie no Mural da Oficina [O]", "desabilitado": not Escola.pode_fazer(j, r)})
+		if Pocoes.liberado(j):
+			ops.append({"texto": "Poções especiais  ▸", "sub": "Cintilante, Talento, Faro, Fartura, Desafio e Time"})
 		var i := await menu("Alquimia", "Junte ingredientes dos arbustos e faça poções, reviver e frutas de captura.", ops)
 		if i < 0:
+			return
+		if i == rs.size():
+			m.abrir_pocoes.call_deferred()
 			return
 		if Escola.fazer(j, rs[i]):
 			m._toast("Você fez: %s" % m._nome_item(String(rs[i].resultado)), Tema.BOM)

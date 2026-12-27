@@ -79,6 +79,8 @@ static func feita(j: Jogador, p: Dictionary) -> bool:
 			return int(j.diario.get("totens_girados", 0)) > 0
 		"baus":
 			return BausMundo.total(j) > 0
+		"pocoes":
+			return int(j.diario.get("pocoes_feitas", 0)) > 0
 		"armadura":
 			return Armadura.no_corpo(j).size() >= 2
 		"arvore":

@@ -18,6 +18,7 @@
     {"id": "caja_gemeo", "peso": 4, "qtd": [1, 1]},
     {"id": "pitanga_dourada", "peso": 2, "qtd": [1, 1]},
     {"id": "carta_aleatoria", "peso": 0.8, "qtd": [1, 1]},
+    {"id": "orvalho_estelar", "peso": 1.2, "qtd": [1, 1], "nivel_min": 13},
     {"id": "vela_laco", "peso": 0.4, "qtd": [1, 1]},
     {"id": "cha_estudo", "peso": 0.4, "qtd": [1, 1]}
   ],
@@ -30,7 +31,13 @@
     "_sobre": "Itens de tempo (K4 e K5): minutos de jogo por uso e o máximo acumulado.",
     "vela_laco": {"nome": "Vela do Laço", "min": 30, "max_min": 60},
     "cha_estudo": {"nome": "Chá do Estudo", "min": 30, "max_min": 60},
-    "isca_aromatica": {"nome": "Isca Aromática", "min": 5, "max_min": 15, "mult_encontro": 2.0, "chance_max": 0.5}
+    "isca_aromatica": {"nome": "Isca Aromática", "min": 5, "max_min": 15, "mult_encontro": 2.0, "chance_max": 0.5},
+    "_pocoes": "O que cada poção muda está em pocoes.json.",
+    "pocao_cintilante": {"nome": "Poção Cintilante", "min": 20, "max_min": 60},
+    "pocao_talento": {"nome": "Poção do Talento", "min": 20, "max_min": 60},
+    "pocao_faro": {"nome": "Poção do Faro", "min": 20, "max_min": 60},
+    "pocao_fartura": {"nome": "Poção da Fartura", "min": 30, "max_min": 60},
+    "pocao_desafio": {"nome": "Poção do Desafio", "min": 20, "max_min": 60}
   },
   "expedicao": {
     "_sobre": "K7: a cada 'intervalo_min' minutos com o jogo fechado, 1 encontro (comum ou incomum do reino). No máximo 'max_horas'. Cintilante 1 em 'cintilante_1_em'. Sem XP.",

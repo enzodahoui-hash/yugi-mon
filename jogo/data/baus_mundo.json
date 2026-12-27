@@ -5,12 +5,12 @@
  "tipos": {
   "simples": {"nome": "Baú simples", "cor": "#ffd98a", "premios": 2, "pedaco": 0.1},
   "guardado": {"nome": "Baú guardado", "cor": "#ffb52e", "premios": 2, "pedaco": 0.3, "armadura": "normal", "dica": "Vença o Alfa que toma conta dele."},
-  "assombrado": {"nome": "Baú assombrado", "cor": "#6ff2ff", "premios": 1, "pedaco": 0.3, "fixos": [["espirito_incomum", 3, 1.0], ["espirito_raro", 1, 0.15]], "dica": "Ele foge 3 vezes. Siga as chamas."}
+  "assombrado": {"nome": "Baú assombrado", "cor": "#6ff2ff", "premios": 1, "pedaco": 0.3, "fixos": [["orvalho_estelar", 1, 1.0], ["espirito_incomum", 3, 1.0], ["espirito_raro", 1, 0.15]], "dica": "Ele foge 3 vezes. Siga as chamas."}
  },
  "_premios": "[item, mínimo, máximo, peso, nível mínimo]. O Aço cresce com o nível do mago (aco_nivel: base + nível x por_nivel) e é pouco de propósito: Aço quem dá é a mina.",
  "aco_nivel": {"base": 0.6, "por_nivel": 0.02},
  "premios": [
-  ["aco", 250, 450, 8], ["selo_cobre", 4, 8, 6], ["selo_prata", 2, 3, 6, 10], ["selo_ouro", 1, 1, 4, 20], ["pocao", 3, 5, 5],
+  ["orvalho_estelar", 1, 1, 5, 13], ["aco", 250, 450, 8], ["selo_cobre", 4, 8, 6], ["selo_prata", 2, 3, 6, 10], ["selo_ouro", 1, 1, 4, 20], ["pocao", 3, 5, 5],
   ["super_pocao", 1, 2, 5, 15], ["reviver", 1, 1, 4], ["jabuticaba_runica", 1, 2, 5], ["caja_gemeo", 1, 1, 4], ["pitanga_dourada", 1, 1, 2, 20],
   ["po_arcano", 200, 400, 6], ["essencia", 1, 3, 4], ["carta_aleatoria", 1, 1, 1.5], ["doce_universal", 1, 1, 1.5, 20], ["ovo_incomum", 1, 1, 1]
  ],
@@ -34,6 +34,6 @@
   "pedacos": 4,
   "armadura": "otimo",
   "fixos": [["aco", 2500], ["doce_universal", 3], ["selo_diamante", 1]],
-  "sorte": [["espirito_epico", 1, 3], ["reliquia_epica", 1, 3], ["ovo_epica", 1, 2], ["carta_suprema", 1, 2], ["espirito_lendario", 1, 0.4]]
+  "sorte": [["pocao_cintilante", 2, 3], ["espirito_epico", 1, 3], ["reliquia_epica", 1, 3], ["ovo_epica", 1, 2], ["carta_suprema", 1, 2], ["espirito_lendario", 1, 0.4]]
  }
 }

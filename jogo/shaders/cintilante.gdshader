@@ -6,5 +6,5 @@ shader_type canvas_item;
 uniform float giro = 0.0;
 
 void fragment() {
-	COLOR.rgb = cintilante_girar(COLOR.rgb, giro);
+	COLOR.rgb = cintilante_no_corpo(COLOR.rgb, giro, UV);
 }

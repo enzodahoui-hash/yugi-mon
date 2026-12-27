@@ -21,7 +21,7 @@ float ruido(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.54
 
 void fragment() {
 	vec4 c = COLOR;  // já vem com a textura
-	c.rgb = cintilante_girar(c.rgb, giro);
+	c.rgb = cintilante_no_corpo(c.rgb, giro, UV);
 	// Cintilante: um brilho que passa em diagonal pelo corpo a cada ~4 s
 	if (giro > 0.0 && c.a > 0.5) {
 		float faixa = fract(TIME * 0.25) * 2.4 - 0.7;

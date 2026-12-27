@@ -108,6 +108,8 @@
   "cintilante": {
     "_sobre": "Místicos Cintilantes (docs/briefings/cintilantes.md): só visual. Chance por encontro 1/100, melhora com a Percepção até 1/50; lendária 1/40 (pedido do dono em 24/12: antes era 1/400 e ninguém via). Giro de cor sorteado entre giro_min e giro_max da roda de cores.",
     "chance_base": 0.01,
+    "_prismatica": "Dos cintilantes, 1 em 10 é Prismático (27/12): 1 em 1.000 encontros, ou 1 em 200 com a Poção Cintilante. Só visual.",
+    "chance_prismatica": 0.1,
     "chance_lendaria": 0.025,
     "por_ponto_percepcao": 0.0002,
     "chance_max": 0.02,

@@ -8,8 +8,11 @@ static func cfg() -> Dictionary:
 	return Dados.progressao.alfa
 
 
+static var piso_chance := 0.0  # Poção do Desafio (Pocoes.aplicar)
+
+
 static func sortear(j: Jogador, rng: RandomNumberGenerator) -> bool:
-	return j.nivel >= int(cfg().nivel_min) and rng.randf() < float(cfg().chance)
+	return j.nivel >= int(cfg().nivel_min) and rng.randf() < maxf(piso_chance, float(cfg().chance))
 
 
 ## O Alfa de uma espécie: a forma que ela tem naquele nível, acima do time e com mais vida.
