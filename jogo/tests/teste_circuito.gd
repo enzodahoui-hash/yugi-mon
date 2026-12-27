@@ -96,7 +96,8 @@ func _premios() -> void:
 	_ok(PremioDuelo.prova(j, "fogo", t) == 5000, "prova: 5.000 na primeira")
 	Escola.recompensar_prova(j, "fogo", rng)
 	_ok(Escola.tem_insignia(j, "fogo") and j.inventario.aco_negro == a0 + 5000, "a prova paga 5.000 e dá a Insígnia")
-	_ok(PremioDuelo.pagar_prova(j, "fogo", t + 86400 * 6) == 1000 and PremioDuelo.pagar_prova(j, "fogo", t + 86400 * 6) == 100, "revanche: 1.000 por dia")
+	# a linha acima paga na data do computador: a revanche usa um dia que já passou, para nunca cair no mesmo
+	_ok(PremioDuelo.pagar_prova(j, "fogo", t - 86400 * 6) == 1000 and PremioDuelo.pagar_prova(j, "fogo", t - 86400 * 6) == 100, "revanche: 1.000 por dia")
 	_ok(PremioDuelo.ozne_cheio(j, t), "revanche com Ozne disponível")
 	j.diario["ozne_semana"] = Eventos.semana(t)
 	_ok(not PremioDuelo.ozne_cheio(j, t) and PremioDuelo.ozne_cheio(j, t + 7 * 86400), "uma por semana")
