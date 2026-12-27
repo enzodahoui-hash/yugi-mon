@@ -4718,13 +4718,17 @@ func abrir_trajes(msg := "", erro := false) -> void:
 	var efs := TorreSemFim.efeitos(jogador)
 	if AuraMago.grau(jogador) > 0:
 		efs.append({"id": "reliquias", "nome": "Aura das relíquias %d de 3" % AuraMago.grau(jogador), "ligado": AuraMago.ligada(jogador)})
+	if not Asas.minhas(jogador).is_empty():
+		efs.append({"id": "asas", "nome": Asas.nome(Asas.em_uso(jogador)) if Asas.em_uso(jogador) != "" else "Asas", "ligado": Asas.em_uso(jogador) != ""})
 	if not efs.is_empty():  # marcos do nível 55 e 70 e aura das relíquias: liga e desliga
 		var le := HBoxContainer.new()
 		le.add_theme_constant_override("separation", 10)
 		le.add_child(Tema.label("Efeitos do mago:", 16, Tema.OURO, true))
 		for ef in efs:
 			var be := Tema.botao("%s: %s" % [ef.nome, "ligado" if ef.ligado else "desligado"], func():
-				if ef.id == "reliquias":
+				if ef.id == "asas":
+					Asas.trocar(jogador)
+				elif ef.id == "reliquias":
 					jogador.mundo["aura_reliquias"] = not AuraMago.ligada(jogador)
 				else:
 					TorreSemFim.alternar(jogador, ef.id)
@@ -5691,8 +5695,16 @@ func _desenhar_jogador(c: Control) -> void:
 		_tex[chave] = Pele.textura(ARTE + spr + ".png", jogador.tom_pele)
 	if montarias_ui.desenhar(c, chave if _tex[chave] else "mago", linha):
 		return
+	var asa := Asas.em_uso(jogador)
+	if asa != "" and not _tex.has(asa):
+		_tex[asa] = load(Asas.caminho(asa))
+	var ombro := pos_vis * T - camera + Vector2(T / 2.0, T - 34)
+	if asa != "" and linha != 3:
+		AsasMago.desenhar(c, _tex[asa], ombro, linha, _t, andando)
 	if minerando == Vector2i(-1, -1):
 		_desenhar_pessoa(c, chave if _tex[chave] else "mago", pos_vis, linha, quadro)
+		if asa != "" and linha == 3:
+			AsasMago.desenhar(c, _tex[asa], ombro, linha, _t, andando)
 		return
 	# minerando: corpo inclina para trás ao erguer e para a frente ao bater (squash and stretch)
 	var dirv := Vector2(minerando - pos).normalized()

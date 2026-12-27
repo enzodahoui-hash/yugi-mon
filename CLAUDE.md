@@ -180,6 +180,9 @@ Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), 
 - **Prêmios no painel do fim** (`ui/premio_luta.gd`): quem abre a `tela_batalha` passa `premiar`, que aplica o resultado e devolve `{ganhos, linhas}`. Prêmio novo de luta na grama entra em `mundo._premiar_selvagem`, nunca em `_toast`. No canto do mapa ficam no máximo 3 avisos; os outros esperam na fila e erro (vermelho) passa na frente.
 - **Captura**: a Carta de Aprisionamento pede dois toques e a fruta continua marcada, dizendo quantas restam.
 - **Raridade visível** (25/12, pedido do dono): `ui/selo_raridade.gd` é o único lugar com nome e cor da raridade de criatura. Está na ficha, nas abas Time e Todas e no Bestiário. Tela nova que mostra criatura usa `SeloRaridade.criar(m.raridade)` ou `SeloRaridade.nome()`, nunca `capitalize()` (saía "Lendaria", sem acento).
+- **Prêmio raro** (26/12, M6): todo prêmio épico ou lendário aparece com coluna de luz e som, por `ui/coluna_luz.gd` (`ColunaLuz.festejar(tela, itens)` ou `PremioRaid.item`). Tela nova que entrega prêmio usa um dos dois.
+- **Preço em Aço de loja** passa por `Oficina.preco_loja`/`Mercado`, que já aplicam o desconto do Cerco de domingo (`core/cerco.gd`).
+- **Enfeites do mago** (26/12, M4 e M5): aura das relíquias em `ui/aura_mago.gd`, asas em `core/asas.gd` e `ui/asas_mago.gd`. Só visual, ligam e desligam em Trajes. Asa sem desenho aprovado pelo dono não aparece em lugar nenhum; o desenho entra com `ferramentas/preparar_asas.py`.
 
 ## Lutas e raids (26/12, propostas F1, F2, F4, F5, F11, F12 e F16 aprovadas)
 

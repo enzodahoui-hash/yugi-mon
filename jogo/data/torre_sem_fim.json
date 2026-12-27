@@ -14,6 +14,13 @@
  },
  "aco": [2000, 400],
  "itens": [["tesouro_prata", 1], ["selo_ouro", 4], ["tesouro_ouro", 1], ["selo_diamante", 1], ["tesouro_runico", 1], ["doce_universal", 10]],
+ "asas": [
+  {"nivel": 45, "id": "asas_folha", "nome": "Asas de Folha"},
+  {"nivel": 55, "id": "asas_brasa", "nome": "Asas de Brasa"},
+  {"nivel": 65, "id": "asas_cristal", "nome": "Asas de Cristal"},
+  {"nivel": 70, "id": "asas_tempestade", "nome": "Asas da Tempestade"},
+  {"nivel": 75, "id": "asas_eclipse", "nome": "Asas do Eclipse"}
+ ],
  "marcos": [
   {"nivel": 45, "tipo": "movel", "id": "torre_estandarte", "nome": "Estandarte da Torre", "texto": "Para a parede da sua casa."},
   {"nivel": 55, "tipo": "efeito", "id": "estrelas", "nome": "Rastro de Estrelas", "texto": "Estrelas ficam no chão por onde você passa."},

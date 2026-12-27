@@ -32,5 +32,5 @@ Marque [x] só com teste passando e em `main`. A ordem abaixo é a de construç�
 - [x] M2 Torre sem Fim: objetivo nos andares 5, 15, 25… (portão e relíquia) e chefe nos 10, 20, 30…, que vira o ponto de volta
 - [x] M3 Cerco de domingo pelo castelo
 - [x] M4 Aura de relíquias
-- [ ] M5 Asas nos marcos (arte só com aprovação)
+- [ ] M5 Asas nos marcos: encaixe pronto (`core/asas.gd`, `ui/asas_mago.gd`, `ferramentas/preparar_asas.py`) e prompts em `docs/arte/asas-flow.md`. Espera a arte aprovada pelo dono
 - [x] M6 Prêmio raro com luz e som
