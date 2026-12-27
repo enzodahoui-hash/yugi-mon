@@ -1,0 +1,71 @@
+{
+ "_sobre": "Choque de Magos (27/12): 1 contra 1, os dois escolhem em segredo e tudo é revelado junto. Regras em scripts/core/duelo_choque.gd. Por enquanto só contra a Treinadora Vela.",
+ "regras": {
+  "criaturas": 3,
+  "segundos": 5.0,
+  "poder": 38.0,
+  "quebra": 1.25,
+  "devolve": 1.1,
+  "supremo": 2.2,
+  "supremo_na_guarda": 0.4,
+  "carga_max": 2,
+  "cresce_desde": 3,
+  "cresce": 0.15,
+  "rodadas_max": 24,
+  "mana_inicial": 2,
+  "mana_rodada": 1,
+  "mana_max": 6,
+  "mao": 3,
+  "choque_s": 2.2,
+  "choque_toques": 15,
+  "vantagem_tipo": 0.12,
+  "valor_max": 4
+ },
+ "acoes": {
+  "atacar": {"nome": "Atacar", "ganha": "carregar", "texto": "Quebra quem está carregando"},
+  "carregar": {"nome": "Carregar", "ganha": "contra", "texto": "Duas cargas: golpe supremo"},
+  "contra": {"nome": "Contra-atacar", "ganha": "atacar", "texto": "Devolve o golpe de quem atacou"},
+  "supremo": {"nome": "Golpe supremo", "ganha": "", "texto": "Só o contra-ataque segura"},
+  "trocar": {"nome": "Trocar", "ganha": "", "texto": "Quem entra leva o golpe"}
+ },
+ "cartas": {
+  "buff_atk": "Ataque +50% por 3 rodadas.",
+  "buff_def": "Defesa +50% por 3 rodadas.",
+  "debuff_atk": "O rival perde 30% de ataque por 3 rodadas.",
+  "cura": "Cura 35% da vida.",
+  "reforco": "Quem está no banco dá um golpe rápido.",
+  "fusao": "Seus golpes rendem em dobro por 3 rodadas.",
+  "oleo": "Cura 18% da vida. Metal ganha defesa também.",
+  "chama": "Ataque +25% e o rival queima por 3 rodadas.",
+  "mare": "Cura 10% agora e nas próximas 3 rodadas.",
+  "escudo": "Escudo de 30% da vida por 3 rodadas.",
+  "vento": "Leva 30% menos dano e começa os choques na frente.",
+  "congelar": "O rival perde uma carga e não carrega na próxima rodada.",
+  "dreno": "Por 3 rodadas, 35% do seu dano vira vida.",
+  "veneno": "O rival perde vida e 30% de defesa por 3 rodadas.",
+  "supremo": "Enche a sua carga na hora. Uma vez por duelo."
+ },
+ "magos": {
+  "treinadora_vela": {
+   "nome": "Treinadora Vela",
+   "sprite": "guarda_branco",
+   "forca": [0.35, 0.7],
+   "le_voce": 0.25,
+   "blefe": 0.06,
+   "deck": ["furia_arcana", "furia_arcana", "escudo_runas", "maldicao", "maldicao", "bencao", "brasa_viva", "mare_serena", "muralha_basalto", "toque_glacial"],
+   "manias": [
+    {"quando": "abertura", "faz": "atacar", "peso": 4.0, "texto": "Costuma abrir o duelo atacando."},
+    {"quando": "apanhou", "faz": "contra", "peso": 3.0, "texto": "Quando apanha, espera outro golpe: contra-ataca."},
+    {"quando": "meia_carga", "faz": "carregar", "peso": 2.6, "texto": "Com meia carga, não aguenta: carrega de novo."},
+    {"quando": "pouca_vida", "faz": "atacar", "peso": 3.0, "texto": "Com pouca vida, parte para cima."}
+   ],
+   "falas": {
+    "pede": ["Está bom demais para valer pouco. Dobro!", "Confia no seu time? Então vale o dobro!"],
+    "aceita": ["Aceito! Agora ficou sério.", "Vale o dobro, então. Vem!"],
+    "corre": ["Essa eu não pago. Você venceu.", "Hoje não. Levou esta!"],
+    "venceu": ["Eu li você. Mude o ritmo e volte!", "Repare no que você repete. Eu reparei."],
+    "perdeu": ["Você me leu direitinho!", "É por isso que eu gosto deste trabalho!"]
+   }
+  }
+ }
+}

@@ -119,6 +119,7 @@ var passos_ui: PassosUI
 var cronica_ui: CronicaUI  # a história: pistas, perseguições, agentes do Eclipse, balões de quem tem missão
 var torre_ui: TorreSemFimUI  # Torre sem Fim (nível 45) e efeitos dos marcos do mago
 var desafio_mes_ui: DesafioMesUI  # Desafio do Mês: 12 andares com regras
+var choque_ui: ChoqueUI  # Choque de Magos (por enquanto, só com a Vela)
 var enigma_ui: EnigmaUI  # Enigma de Duelo do dia
 var rivais_ui: RivaisUI  # Vela, Darian e o mago de outra Ordem: duelo marcado da semana
 var circuito_ui: CircuitoUI  # Circuito dos Magos: séries de 5 duelos
@@ -160,6 +161,7 @@ func _ready() -> void:
 	circuito_ui = CircuitoUI.new(self)
 	rivais_ui = RivaisUI.new(self)
 	enigma_ui = EnigmaUI.new(self)
+	choque_ui = ChoqueUI.new(self)
 	desafio_mes_ui = DesafioMesUI.new(self)
 	torre_ui = TorreSemFimUI.new(self)
 	casa_ui = CasaUI.new(self)
@@ -3458,13 +3460,18 @@ func _desafio_arena() -> void:
 	if time_vivo.is_empty():
 		_dialogo(["{sorrindo}Vela: \"Seus Místicos estão exaustos. Descanse primeiro e volte para um duelo!\""])
 		return
+	var opcoes := [{"texto": "Choque de Magos (novo)", "sub": "1 contra 1: os dois escolhem em segredo e tudo é revelado junto", "id": "choque"},
+		{"texto": "Duelo de treino com a Vela", "sub": "1 duelo, com aprendiz de reforço se quiser", "id": "treino"}]
 	if Circuito.liberado(jogador):
-		var qual := await _acoes.menu("Arena", "Vela: \"Treino ou Circuito? No Circuito cada série vale pontos de divisão.\"", [
-			{"texto": "Circuito dos Magos", "sub": "5 duelos seguidos, divisões e prêmio por vitórias"}, {"texto": "Duelo de treino com a Vela", "sub": "1 duelo, com aprendiz de reforço se quiser"}], "Vela")
-		if qual == 0:
-			circuito_ui.abrir()
-		if qual != 1:
-			return
+		opcoes.append({"texto": "Circuito dos Magos", "sub": "5 duelos seguidos, divisões e prêmio por vitórias", "id": "circuito"})
+	var qual := await _acoes.menu("Arena", "Vela: \"Como vamos duelar hoje?\"", opcoes, "Vela")
+	var modo_arena := String(opcoes[qual].id) if qual >= 0 and qual < opcoes.size() else ""
+	if modo_arena == "choque":
+		choque_ui.abrir()
+	elif modo_arena == "circuito":
+		circuito_ui.abrir()
+	if modo_arena != "treino":
+		return
 	await _dialogo(["{sorrindo}Vela: \"Bem-vindo à Arena! Aqui é %d contra %d, cada um na sua casa: frente, meio e trás.\"" % [time_vivo.size(), time_vivo.size()],
 		"{sorrindo}Vela: \"Corpo a corpo só alcança quem está na frente. Pense na formação!\""])
 	var adv := Modos.adversario("treinadora_vela")
