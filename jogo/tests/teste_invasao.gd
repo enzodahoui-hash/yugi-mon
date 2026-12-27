@@ -40,7 +40,8 @@ func _regras() -> void:
 	_ok(Invasao.fase(j, t) == "aviso" and Invasao.fase(j, t + 180) == "valendo" and Invasao.fase(j, t + 780) == "", "3 minutos de aviso e 10 de invasão")
 	_ok(Invasao.andar(j, 1.0, ["reino_fogo"], "reino_fogo", rng, t + 180) == "comecou" and Invasao.andar(j, 1.0, ["reino_fogo"], "reino_fogo", rng, t + 181) == "", "o começo é dito uma vez só")
 	var bronze := j.inventario.quantidade(String(c.bau))
-	_ok(Invasao.venceu(j, 0) == [[c.bau, 1]] and Invasao.venceu(j, 0).is_empty(), "cada Alfa solta 1 baú, uma vez")
+	var so_baus := func(l: Array) -> Array: return l.filter(func(x): return not String(x[0]).begins_with("armadura_"))  # a peça de armadura é sorte
+	_ok(so_baus.call(Invasao.venceu(j, 0)) == [[c.bau, 1]] and Invasao.venceu(j, 0).is_empty(), "cada Alfa solta 1 baú, uma vez")
 	for i in range(1, int(c.quantos)):
 		Invasao.venceu(j, i)
 	_ok(j.inventario.quantidade(String(c.bau)) == bronze + int(c.quantos) and j.inventario.quantidade(String(c.bau_todos)) == 1, "vencer todos dá o baú melhor")

@@ -179,7 +179,7 @@ static func golpe_lendario(j: Jogador) -> int:
 # ================================================================ outros ramos
 
 static func mult_velocidade(j: Jogador) -> float:
-	return (1.0 + maior(j, "velocidade")) * Atributos.mult_velocidade(j) * (1.0 + Cozinha.bonus(j, "velocidade"))
+	return (1.0 + maior(j, "velocidade")) * Atributos.mult_velocidade(j) * (1.0 + Cozinha.bonus(j, "velocidade") + Armadura.bonus(j, "velocidade"))
 
 
 static func bonus_excelente(j: Jogador) -> float:

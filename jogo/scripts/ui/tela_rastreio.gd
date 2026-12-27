@@ -159,7 +159,7 @@ func _desenhar_mapa() -> void:
 		n.queue_free()
 	for n in _info.get_children():
 		n.queue_free()
-	var zonas: Array = Rastreio.zonas_da_especie(escolhida, jogador.nivel, int(jogador.atributos.percepcao)) if escolhida != "" else []
+	var zonas: Array = Rastreio.zonas_da_especie(escolhida, jogador.nivel, Armadura.percepcao(jogador)) if escolhida != "" else []
 	var acesas := {}
 	for z in zonas:
 		acesas["%s/%s" % [z.mapa, z.zona]] = z.chance
@@ -202,7 +202,7 @@ func _desenhar_mapa() -> void:
 	cab.add_child(arte)
 	arte.sombra = ArteCriatura.sombra_de(jogador, escolhida)  # vista e ainda não capturada: só a sombra
 	cab.add_child(Tema.label(String(e.nome), 20, Tema.OURO, true))
-	var esp := Rastreio.chance_especial(escolhida, jogador.nivel, int(jogador.atributos.percepcao))
+	var esp := Rastreio.chance_especial(escolhida, jogador.nivel, Armadura.percepcao(jogador))
 	if esp > 0.0:
 		var nome_cl: String = {"dragao": "dragão", "inseto": "inseto", "automato": "autômato"}.get(Rastreio.classe_especial(escolhida), "")
 		_info.add_child(Tema.label("Qualquer zona de qualquer reino: %s por encontro (%s; ×3 no reino do elemento dela)." % [_pct(esp), nome_cl], 15, Tema.TEXTO))

@@ -280,7 +280,7 @@ static func jogada_sorteada(d: DueloPvp, r: RandomNumberGenerator) -> Array:
 ## Um lado sorteado: 3 criaturas, deck de 12 cartas e formação.
 static func lado_sorteado(nome: String, nivel: int, r: RandomNumberGenerator) -> Dictionary:
 	var ids: Array = Dados.especies.keys().filter(func(i): return String(Dados.especies[i].raridade) in ["comum", "incomum", "rara"])
-	var cartas: Array = Dados.cartas.keys().filter(func(c): return String(Dados.cartas[c].get("efeito", "")) != "prisao")
+	var cartas: Array = Dados.cartas_do_deck().filter(func(c): return String(Dados.cartas[c].get("efeito", "")) != "prisao")
 	var t: Array = []
 	for i in 3:
 		var m := Mistico.criar(ids[r.randi_range(0, ids.size() - 1)], nivel, r)

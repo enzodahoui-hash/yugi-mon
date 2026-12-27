@@ -480,6 +480,10 @@ static func bonus_criatura(j: Jogador, m: Mistico) -> Dictionary:
 	r.atk += Cozinha.bonus_ataque(j, tipos)
 	r.def += Cozinha.bonus(j, "def")
 	r.hp += Cozinha.bonus(j, "hp")
+	# a armadura do mago também: até +10%, e só aqui (duelo contra mago não passa por esta função)
+	var arm := Armadura.bonus_luta(j, tipos)
+	for k in arm:
+		r[k] += float(arm[k])
 	return r
 
 

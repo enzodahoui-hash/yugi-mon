@@ -16,13 +16,15 @@ var t := 0.0
 var _tocou := false
 
 
-## "epica", "lendaria" ou "" (não é raro). Vale para item, "rel|<id>|<raridade>" e "esp|<id>".
+## "epica", "lendaria" ou "" (não é raro). Vale para item, peça de armadura, "rel|<id>|<raridade>" e "esp|<id>".
 static func raridade(id: String) -> String:
 	var r := ""
 	if id.begins_with("rel|"):
 		r = id.get_slice("|", 2)
 	elif id.begins_with("esp|"):
 		r = String(Espiritos.dados(id.get_slice("|", 1)).get("raridade", ""))
+	elif id.begins_with("armadura_"):
+		r = id.get_slice("_", 2)
 	elif not id in FREQUENTES:
 		r = String((Dados.itens.get(id, {}) as Dictionary).get("raridade", ""))
 	r = r.replace("é", "e").trim_suffix("o").trim_suffix("a")

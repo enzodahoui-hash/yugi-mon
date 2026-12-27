@@ -7,7 +7,7 @@ extends RefCounted
 const NIVEIS := [7, 9, 10]
 
 
-## A relíquia equipada de nível mais alto ({} se nenhuma).
+## A relíquia equipada de nível mais alto ({} se nenhuma). A peça de armadura reforçada acende igual (E2).
 static func fonte(j: Jogador) -> Dictionary:
 	var m := {}
 	for sid in j.espiritos_equipados:
@@ -23,7 +23,7 @@ static func grau_do_nivel(n: int) -> int:
 
 
 static func grau(j: Jogador) -> int:
-	return grau_do_nivel(int(fonte(j).get("nivel", 0)))
+	return grau_do_nivel(maxi(int(fonte(j).get("nivel", 0)), int(Armadura.mais_reforcada(j).get("nv", 0))))
 
 
 static func ligada(j: Jogador) -> bool:
@@ -32,6 +32,9 @@ static func ligada(j: Jogador) -> bool:
 
 static func cor(j: Jogador) -> Color:
 	var r := fonte(j)
+	var p := Armadura.mais_reforcada(j)
+	if int(p.get("nv", 0)) > int(r.get("nivel", 0)):
+		return Color(String(Armadura.conjunto(p).cor)).lightened(0.2)
 	if r.is_empty():
 		return Color.WHITE
 	return Tema.cor_elemento(String(Reliquias.conjunto(String(r.id)).get("tipos", ["neutro"])[0])).lightened(0.2)

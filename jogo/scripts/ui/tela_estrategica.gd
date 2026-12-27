@@ -147,6 +147,8 @@ func _ready() -> void:
 			batalha.forca_rival = float(ajuste_rival.forca)
 	if jogador and not regra_liga and enigma.is_empty():  # nas ligas com limite, nada de fora entra
 		Atributos.aplicar_batalha(jogador, batalha)
+	if jogador and raid_chefe:  # a armadura vale na raid, nunca contra outro mago
+		Armadura.aplicar_batalha(jogador, batalha)
 	resumo = ResumoBatalha.new(batalha)
 	batalha.nome_adversario = nome_adversario
 	batalha.nome_jogador = jogador.nome if jogador else "Você"

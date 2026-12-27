@@ -81,6 +81,22 @@ func _initialize() -> void:
 			esp.abrir_fusao(true)
 			esp.fusao._preencher()
 		await _conferir(m, "bolsa de reliquias" if bolsa else "fusao de reliquias")
+	# a armadura vazia, e com a mochila cheia de peças lendárias no máximo
+	m.bloqueado = false
+	m.abrir_armadura()
+	await _conferir(m, "armadura vazia")
+	for i in 60:
+		var pa := Armadura.ganhar(m.jogador, Armadura.ORDEM[i % 5], "lendaria", Armadura.cfg().conjuntos.keys()[i / 5 % 7], dado)
+		pa.nv = 9 + i % 2
+		if i < 5:
+			Armadura.vestir(m.jogador, int(pa.uid))
+	for i in 5:
+		m.bloqueado = false
+		m.abrir_armadura(int(Armadura.pecas(m.jogador)[i].uid))
+		await _conferir(m, "armadura " + Armadura.ORDEM[i])
+	m.bloqueado = false
+	m.abrir_ficha("poder")
+	await _conferir(m, "poder do mago")
 	# a Mochila com o maior deck possível e com o menor
 	for n in [3, 12, 28]:
 		m.jogador.deck.clear()

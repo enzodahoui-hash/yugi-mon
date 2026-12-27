@@ -68,7 +68,7 @@ static func sortear(j: Jogador, area: Array, rng: RandomNumberGenerator, agora: 
 	var f := fantasmas(j)
 	if not f.is_empty() and rng.randf() < float(cfg().fantasma):
 		return _forma(f, rng)
-	return Campanha.sortear_especie(area, j.nivel, int(j.atributos.percepcao), rng)
+	return Campanha.sortear_especie(area, j.nivel, Armadura.percepcao(j), rng)
 
 
 ## Sorteio igual entre as lendárias; o altar prefere uma que o mago ainda não tem.

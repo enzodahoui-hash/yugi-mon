@@ -677,6 +677,9 @@ static func fim_da_luta(j: Jogador, id: String, caidas: Array, time: Array, venc
 	var esp := Espiritos.achados(j, "ginasio", rng)
 	if esp != "":
 		textos.append(esp)
+	var arm := Armadura.achar(j, "ginasio", Campanha.elemento_do_mapa(String(info(id).get("mapa", ""))), rng) if tomou else ""
+	if arm != "":
+		textos.append(arm)
 	return {"tomou": tomou, "textos": textos}
 
 

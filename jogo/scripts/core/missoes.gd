@@ -29,7 +29,7 @@ static func _gerar_jornada() -> Dictionary:
 	var r := {}
 	var reinos: Dictionary = Dados.reinos.get("reinos", {})
 	var carta_do: Dictionary = {}
-	for c in Dados.cartas:
+	for c in Dados.cartas_do_deck():
 		var cd: Dictionary = Dados.cartas[c]
 		if String(cd.get("raridade", "")) == "rara" and cd.get("elemento") != null:
 			carta_do[String(cd.elemento)] = c

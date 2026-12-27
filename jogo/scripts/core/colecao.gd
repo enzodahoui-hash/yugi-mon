@@ -222,7 +222,7 @@ static func mult_xp(j: Jogador) -> int:
 
 ## Dá XP ao mago já com o Chá. Retorna quantos níveis subiu.
 static func dar_xp_mago(j: Jogador, xp: int) -> int:
-	return j.dar_xp(roundi(xp * Criador.mult_xp() * mult_xp(j) * Descanso.mult() * Espiritos.mult(j, "xp") * Lar.mult(j, "xp_mago") * (1.0 + Cozinha.bonus(j, "xp_mago"))))
+	return j.dar_xp(roundi(xp * Criador.mult_xp() * mult_xp(j) * Descanso.mult() * (Espiritos.mult(j, "xp") + Armadura.bonus(j, "xp")) * Lar.mult(j, "xp_mago") * (1.0 + Cozinha.bonus(j, "xp_mago"))))
 
 
 ## Dá XP a um Místico já com o Chá.
@@ -230,7 +230,7 @@ static func dar_xp_mago(j: Jogador, xp: int) -> int:
 static func dar_xp_mistico(j: Jogador, m: Mistico, xp: int, lutou := true, pontos := 1) -> int:
 	if lutou:
 		Progressao.ganhar_marca(m, pontos)
-	return Progressao.dar_xp(m, roundi(xp * Criador.mult_xp() * mult_xp(j) * Descanso.mult() * Atributos.mult_xp_criaturas(j) * Casa.mult_xp_altar(j, m) * Companheiro.mult_xp(j, m) * Espiritos.mult(j, "xp") * Lar.mult(j, "xp") * MoveisVivos.mult_xp(j) * (1.0 + Cozinha.bonus(j, "xp"))), Progressao.limite_do_mago(j.nivel))
+	return Progressao.dar_xp(m, roundi(xp * Criador.mult_xp() * mult_xp(j) * Descanso.mult() * Atributos.mult_xp_criaturas(j) * Casa.mult_xp_altar(j, m) * Companheiro.mult_xp(j, m) * (Espiritos.mult(j, "xp") + Armadura.bonus(j, "xp")) * Lar.mult(j, "xp") * MoveisVivos.mult_xp(j) * (1.0 + Cozinha.bonus(j, "xp"))), Progressao.limite_do_mago(j.nivel))
 
 
 ## A Vela do Laço vale para este encontro? Lendárias, supremas, cintilantes e a batalha guiada têm batalha.

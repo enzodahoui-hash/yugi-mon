@@ -669,6 +669,8 @@ func _iniciar(t: Array[Mistico], ini: Mistico) -> void:
 			m.bonus_esp = Espiritos.bonus_criatura(jogador, m)
 		batalha.bonus_captura = Captura.bonus_do_mago(jogador)
 		Atributos.aplicar_batalha(jogador, batalha)
+		if not guiada:
+			Armadura.aplicar_batalha(jogador, batalha)
 		batalha.talentos_jog = Talentos.efeitos_batalha(jogador)
 	if guiada:
 		batalha.guiada = true

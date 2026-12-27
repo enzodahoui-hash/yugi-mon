@@ -101,7 +101,7 @@ static func recompensar_prova(j: Jogador, tema: String, rng: RandomNumberGenerat
 ## Uma carta do elemento (comum) ou a suprema do elemento. "" se não existir.
 static func carta_do_elemento(tema: String, suprema: bool, rng: RandomNumberGenerator) -> String:
 	var op: Array = []
-	for id in Dados.cartas:
+	for id in Dados.cartas_do_deck():
 		var c: Dictionary = Dados.cartas[id]
 		if String(c.get("elemento", "")) != tema:
 			continue

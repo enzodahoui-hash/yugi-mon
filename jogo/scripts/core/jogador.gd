@@ -190,11 +190,11 @@ func _limitar_copias() -> void:
 func abrir_envelope(suprema: bool) -> String:
 	var opcoes: Array = []
 	if suprema:
-		for id in Dados.cartas:
+		for id in Dados.cartas_do_deck():
 			if Dados.cartas[id].get("efeito", "") == "supremo" and not inventario.cartas.has(id):
 				opcoes.append(id)
 	if opcoes.is_empty():
-		for id in Dados.cartas:
+		for id in Dados.cartas_do_deck():
 			if (Dados.cartas[id].has("elemento") or Dados.cartas[id].get("efeito", "") == "oleo") and Dados.cartas[id].get("efeito", "") != "supremo":
 				opcoes.append(id)
 	var id: String = opcoes.pick_random()

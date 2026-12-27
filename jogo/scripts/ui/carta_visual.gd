@@ -33,7 +33,7 @@ var carta_id := "":
 	set(v):
 		carta_id = v
 		_arte = null
-		var p := "res://arte/cartas/%s.png" % v
+		var p := "res://arte/cartas/%s.png" % String((Dados.cartas.get(v, {}) as Dictionary).get("arte", v))
 		if v != "" and ResourceLoader.exists(p):
 			_arte = load(p)
 		queue_redraw()

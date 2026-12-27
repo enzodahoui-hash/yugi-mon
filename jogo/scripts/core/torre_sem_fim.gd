@@ -137,6 +137,12 @@ static func registrar(j: Jogador, a: Dictionary, time: Array, venceu: bool) -> D
 				else:
 					ja[0][1] = int(ja[0][1]) + int(it[1])
 			e.volta = 0
+		if n % 5 == 0:  # andar com prêmio; o chefe (a cada 10) sempre solta um chapéu
+			var rng := RandomNumberGenerator.new()
+			rng.randomize()
+			var arm := Armadura.sortear_queda(j, "torre", "", rng, 0, n % 10 == 0)
+			if arm != "":
+				r.itens.append([arm, 1])
 		for it in r.itens:
 			Rotina.dar(j, String(it[0]), int(it[1]))
 		if n > int(e.recorde):

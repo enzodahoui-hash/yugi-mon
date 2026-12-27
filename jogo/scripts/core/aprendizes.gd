@@ -224,7 +224,7 @@ static func deck(a: Dictionary) -> Array:
 
 
 static func carta_propria(el: String) -> String:
-	for id in Dados.cartas:
+	for id in Dados.cartas_do_deck():
 		var c: Dictionary = Dados.cartas[id]
 		if String(c.get("elemento", "")) == el and String(c.get("efeito", "")) != "supremo":
 			return id

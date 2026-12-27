@@ -153,6 +153,11 @@ static func venceu(j: Jogador, i: int) -> Array:
 	if vivos(j).is_empty():
 		r.append([String(cfg().bau_todos), 1])
 		j.diario["invasao_completas"] = int(j.diario.get("invasao_completas", 0)) + 1
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var arm := Armadura.sortear_queda(j, "invasao", Campanha.elemento_do_mapa(String(estado(j).get("mapa", ""))), rng, 0, vivos(j).is_empty())
+	if arm != "":
+		r.append([arm, 1])
 	for it in r:
 		Rotina.dar(j, String(it[0]), int(it[1]))
 	return r

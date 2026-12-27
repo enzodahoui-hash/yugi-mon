@@ -6,6 +6,7 @@ extends Control
 
 signal mudou
 signal abrir_mural(no_id: String)
+signal abrir_armadura
 
 const ABAS := [["cozinha", "cozinha_arcana"], ["forja", "fornalha_1"], ["jardim", "jardim"]]
 const COR := {"cozinha": Color("#ff9a4d"), "forja": Color("#8fb4ff"), "jardim": Color("#7fd46a")}
@@ -526,6 +527,8 @@ func _forjar_painel() -> void:
 	var b := _bt("Forjar", _abrir_martelo, Rect2(230, 534, 240, 46), p, 19, true)
 	b.disabled = m != ""
 	botoes["forjar"] = b
+	if Armadura.liberada(jogador):
+		botoes["armadura"] = _bt("Reforçar armadura", func(): abrir_armadura.emit(), Rect2(490, 534, 196, 46), p, 16)
 
 
 func _abrir_martelo() -> void:

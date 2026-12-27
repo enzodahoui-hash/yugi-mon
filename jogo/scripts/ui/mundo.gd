@@ -1087,6 +1087,7 @@ func _montar() -> void:
 		["ficha_mago", "Ficha do Mago" + ("  (%d pontos!)" % jogador.pontos_livres if jogador.pontos_livres > 0 else ""), "M", "Atributos, conquistas, títulos e números", abrir_ficha],
 		["carta_aleatoria", "Deck", "X", "Cartas que vão para a batalha", abrir_deck],
 		["po_espiritual", "Espíritos", "G", "Espíritos e relíquias equipados", abrir_espiritos],
+		["arm_chapeu_agua", "Armadura", "", "Cinco peças, reforço e conjuntos" if Armadura.liberada(jogador) else "Abre no nível %d do mago" % int(Armadura.cfg().nivel), abrir_armadura],
 		["essencia_mistica", "Árvore Arcana", "H", "Talentos com Seiva Arcana", abrir_arvore],
 		["ramo_picaretas", "Oficina", "O", "Picaretas e desbloqueios", abrir_oficina],
 		["montaria_vassoura", "Montarias", "Shift", "Com Lumes ou suas criaturas", montarias_ui.abrir_loja],
@@ -1470,6 +1471,8 @@ func seguir_proximo_passo() -> void:
 			invasao_ui.abrir()
 		"cerco":
 			cerco_ui.abrir()
+		"armadura":
+			abrir_armadura(int(p.extra))
 		"oficina":
 			abrir_oficina(String(p.extra))
 		"mitica":
@@ -2299,7 +2302,7 @@ func _tentar_passo(c: Vector2i) -> void:
 	if mapa.exterior and mapa.tile(pos) == "\"" and not voa:  # quem flutua não acorda a grama
 		if vigilia == null and guilda_ui.pisou_grama():  # o Procurado do contrato apareceu
 			return
-		if rng.randf() < Colecao.chance_encontro(jogador, Campanha.chance_encontro(int(jogador.atributos.percepcao))):
+		if rng.randf() < Colecao.chance_encontro(jogador, Campanha.chance_encontro(Armadura.percepcao(jogador))):
 			caminho.clear()
 			_encontro()
 
@@ -2809,13 +2812,18 @@ func _desenhar_marca_golpe() -> void:
 
 
 ## Uma batida na pedra `cel`: Aço, Golpe Lendário, Veio Duplo, espíritos, relíquias e itens.
+## O reino da mina: "int_mina_pedra_1" → "pedra"; as de Ozne servem a qualquer reino.
+func _elemento_da_mina() -> String:
+	return Campanha.elemento_do_mapa("reino_" + mapa.id.get_slice("_", 2)) if mapa.id.begins_with("int_mina_") else Campanha.elemento_do_mapa(mapa.id)
+
+
 ## `visual` = false na Vigília alcançando o atraso: soma tudo sem efeitos nem avisos.
 func _aplicar_batida(p: PedraMineracao, cel: Vector2i, visual := true) -> bool:
 	var r := p.bater(rng, int(jogador.atributos.fortuna), Oficina.valor(jogador, "itens_pedra"))
 	if r.is_empty():
 		minerando = Vector2i(-1, -1)
 		return false
-	r.aco = roundi(int(r.aco) * Eventos.mult_aco(Espiritos.mult(jogador, "aco") + Oficina.bonus_aco(jogador) + Cozinha.bonus(jogador, "aco")))
+	r.aco = roundi(int(r.aco) * Eventos.mult_aco(Espiritos.mult(jogador, "aco") + Armadura.bonus(jogador, "aco") + Oficina.bonus_aco(jogador) + Cozinha.bonus(jogador, "aco")))
 	var gl := Oficina.golpe_lendario(jogador)
 	if gl > 0 and (int(jogador.diario.batidas_mineracao) + 1) % gl == 0:
 		r.aco = int(r.aco) * 5
@@ -2845,6 +2853,9 @@ func _aplicar_batida(p: PedraMineracao, cel: Vector2i, visual := true) -> bool:
 		var t_esp := Espiritos.achados(jogador, "mina", rng, float(Espiritos.cfg().chances.vigilia) if vigilia else 1.0, "forja")
 		if t_esp != "":
 			_aviso_mina(visual, t_esp, Tema.OURO)
+		var t_arm := Armadura.achar(jogador, "mina", _elemento_da_mina(), rng, 0, float(Armadura.cfg().achar.mina.vigilia) if vigilia else 1.0)
+		if t_arm != "":
+			_aviso_mina(visual, t_arm, Tema.OURO)
 	var topo := Vector2(cel) * T + Vector2(T / 2.0, -T * 0.4)
 	if visual:
 		_textos_mina.append({"p": topo, "txt": "+%d Aço Negro" % int(r.aco), "cor": Color("#9fe3ff"), "vida": 1.4, "grande": false})
@@ -3302,7 +3313,7 @@ func _encontro(forcar_especie := "", procurado := {}, fundo := "", forcar_alfa :
 	var alfa := forcar_alfa
 	if id == "":
 		id = Ermo.sortear(jogador, area, rng, Rotina.agora()) if ermo_ui.aqui() \
-			else Eventos.sortear_encontro(area, jogador.nivel, int(jogador.atributos.percepcao), rng, area_lut, Campanha.elemento_do_mapa(mapa.id), iscado)
+			else Eventos.sortear_encontro(area, jogador.nivel, Armadura.percepcao(jogador), rng, area_lut, Campanha.elemento_do_mapa(mapa.id), iscado)
 	if forcar_especie == "" and int(jogador.diario.get("batalhas", 0)) > 0:
 		var da_festa := Festas.encontro(rng)  # na festa, às vezes é uma criatura da época que sai da grama
 		if da_festa != "":
@@ -4223,6 +4234,26 @@ func abrir_espiritos() -> void:
 	_abrir_modal(t)
 
 
+## Armadura do mago (core/armadura.gd). `uid`: peça que já abre escolhida.
+func abrir_armadura(uid := -1) -> void:
+	if bloqueado:
+		return
+	if not Armadura.liberada(jogador) and Armadura.pecas(jogador).is_empty():
+		_toast("A armadura abre no nível %d do mago." % int(Armadura.cfg().nivel), Tema.TEXTO_SUAVE)
+		return
+	var t := TelaArmadura.new()
+	t.jogador = jogador
+	t.sel = uid
+	t.mudou.connect(func():
+		_aplicar_espiritos()
+		_aura_t = -9.0
+		_autosalvar())
+	t.abrir_mural.connect(func(no_id):
+		_fechar_modal(t)
+		abrir_oficina(no_id))
+	_abrir_modal(t)
+
+
 ## Modo criador (só para o dono, ver core/criador.gd).
 func abrir_criador() -> void:
 	if bloqueado or not Criador.ligado():
@@ -4352,6 +4383,9 @@ func abrir_ficha(aba := "atributos") -> void:
 		_aplicar_espiritos()  # Liderança muda a vida das criaturas
 		_autosalvar()
 		_atualizar_hud())
+	t.ir_para.connect(func(acao: String):
+		_fechar_modal(t)
+		{"espiritos": abrir_espiritos, "armadura": abrir_armadura, "arvore": abrir_arvore}[acao].call())
 	_abrir_modal(t)
 
 
@@ -4682,6 +4716,9 @@ func abrir_oficios(aba := "") -> void:
 	t.abrir_mural.connect(func(no_id):
 		_fechar_modal(t)
 		abrir_oficina(no_id))
+	t.abrir_armadura.connect(func():
+		_fechar_modal(t)
+		abrir_armadura())
 	_abrir_modal(t)
 
 
@@ -4717,7 +4754,7 @@ func abrir_trajes(msg := "", erro := false) -> void:
 		(Tema.RUIM if erro else Tema.BOM) if msg != "" else Tema.TEXTO_SUAVE))
 	var efs := TorreSemFim.efeitos(jogador)
 	if AuraMago.grau(jogador) > 0:
-		efs.append({"id": "reliquias", "nome": "Aura das relíquias %d de 3" % AuraMago.grau(jogador), "ligado": AuraMago.ligada(jogador)})
+		efs.append({"id": "reliquias", "nome": "Aura do mago %d de 3" % AuraMago.grau(jogador), "ligado": AuraMago.ligada(jogador)})
 	if not Asas.minhas(jogador).is_empty():
 		efs.append({"id": "asas", "nome": Asas.nome(Asas.em_uso(jogador)) if Asas.em_uso(jogador) != "" else "Asas", "ligado": Asas.em_uso(jogador) != ""})
 	if not efs.is_empty():  # marcos do nível 55 e 70 e aura das relíquias: liga e desliga
@@ -6503,7 +6540,7 @@ func _vigilia_encontro(mostrar: bool) -> bool:
 		area = Colecao.area_da_isca(jogador, area, Campanha.elemento_do_mapa(mapa.id))
 		iscado = true  # sem visitantes de fora enquanto a isca queima
 	var id := Ermo.sortear(jogador, area, rng, Rotina.agora(), false) if ermo_ui.aqui() else Eventos.sortear_encontro(area, jogador.nivel,
-		int(jogador.atributos.percepcao), rng, Campanha.area_de_lutadores(mapa.id, zona), Campanha.elemento_do_mapa(mapa.id), iscado)
+		Armadura.percepcao(jogador), rng, Campanha.area_de_lutadores(mapa.id, zona), Campanha.elemento_do_mapa(mapa.id), iscado)
 	if id == "" or not Dados.especies.has(id):
 		return true
 	var nivel := Campanha.nivel_selvagem(id, maxi(3, _nivel_medio_time()), int(jogador.atributos.percepcao), rng, Ermo.PISO_NIVEL if ermo_ui.aqui() else 1)

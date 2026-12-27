@@ -77,7 +77,7 @@ func _regras() -> void:
 	_ok(j.inventario.aco_negro == aco, "sem prêmio antes do 5")
 	TorreSemFim.registrar(j, TorreSemFim.andar(4), j.estabulo.slice(3, 6), true)
 	var r5 := TorreSemFim.registrar(j, TorreSemFim.andar(5), j.estabulo.slice(3, 6), true)
-	_ok(j.inventario.aco_negro == aco + 4000 and (r5.itens as Array).size() == 2 and r5.recorde, "andar 5 paga 4.000 e um baú")
+	_ok(j.inventario.aco_negro == aco + 4000 and (r5.itens as Array).filter(func(x): return not String(x[0]).begins_with("armadura_")).size() == 2 and r5.recorde, "andar 5 paga 4.000 e um baú")
 	_ok((TorreSemFim.registrar(j, TorreSemFim.andar(5), [], true).itens as Array).is_empty(), "o mesmo andar não paga duas vezes")
 	for k in 3:
 		TorreSemFim.registrar(j, TorreSemFim.andar(6), time, false)

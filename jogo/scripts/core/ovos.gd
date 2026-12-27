@@ -107,7 +107,7 @@ static func preencher(j: Jogador) -> void:
 ## `tipo` responde "e se eu puser naquela?".
 static func passos(j: Jogador, o: Dictionary, tipo := "") -> int:
 	var t := tipo if tipo != "" else em(o)
-	return ceili(float(o.falta) * (1.0 - float(incubadora(t).get("reduz", 0.0))) / Lar.mult(j, "ovos") - 0.001)
+	return ceili(float(o.falta) * (1.0 - float(incubadora(t).get("reduz", 0.0))) * (1.0 - Armadura.bonus(j, "ovos")) / Lar.mult(j, "ovos") - 0.001)
 
 
 ## O ovo da incubadora fixa que sai se outro precisar do lugar: o que andou menos até agora.

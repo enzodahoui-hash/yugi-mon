@@ -197,3 +197,13 @@ Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), 
 - Raid: 200 de XP do mago e 100 das criaturas por estrela; a 1ª derrota do dia devolve o pergaminho; 4 estrelas só do nível 40; cada derrota na Fenda Mítica tira 8% da vida dela na semana, até 40%. Treino abre na terça e no sábado, e o segundo da semana paga metade.
 - Desafio do Mês: depois de 3 derrotas no andar o rival perde 1 nível por derrota nova (até 5) e a vitória vale 1 estrela (`DesafioMes.ajuda`).
 - "Por que perdi" também na grama: `LicaoDuelo.frases_selvagem`.
+
+## Armadura do mago (27/12, propostas E1 a E6 e E8 a E10 aprovadas)
+
+- Regras em `core/armadura.gd`, números em `data/armaduras.json` (escrito à mão), tela `ui/tela_armadura.gd` (`mundo.abrir_armadura`), ícones em `gerar_icones_armadura.py`. Abre no nível 17. Decisões e o que ficou de fora: `docs/briefings/armadura-do-mago.md`.
+- Cada peça cuida de uma coisa só: chapéu (captura e encontros), manto (vida e defesa), luvas (Aço da mina), botas (andar e ovos), cajado (ataque e carta). O traje continua sendo a aparência: a armadura nunca muda o boneco.
+- Teto combinado com o dono: até **+10%** de ataque, defesa e vida com as cinco peças no máximo (`teto_luta`), somado por fora do teto dos espíritos. Segue os espíritos: vale nas lutas do mapa (grama, Alfa, sagas, invasão) e nas raids. **Não vale em duelo contra mago** (rua, Circuito, Desafio, Torre sem Fim, Cerco) nem na luta de ginásio.
+- Reforço: até o +5 nunca falha; do +6 em diante a falha só gasta material e cada uma soma 10% na próxima. Passar o reforço nunca pode sair mais barato do que reforçar direto (`custo_passar`), e desmontar sempre devolve menos do que custou: o `teste_armadura` confere os dois.
+- Prêmio de peça é o texto `armadura_<peça>_<raridade>_<reino>` (`Armadura.item`) em `Rotina.dar`. Quem solta: `Armadura.achar(j, fonte, tipo, rng)` pela tabela `achar`.
+- Carta do cajado: tem `"cajado": true` em `Dados.cartas`. Quem lista cartas de deck, envelope ou rival usa `Dados.cartas_do_deck()`, nunca `Dados.cartas`.
+- Conjuntos salvos (Captura, Luta, Mina) trocam também o deck de espíritos. Poder do Mago: `core/poder_mago.gd`, só para comparar, nenhuma luta usa. Sistema novo do mago ganha uma linha lá.

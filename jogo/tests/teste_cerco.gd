@@ -85,7 +85,7 @@ func _regras() -> void:
 			Cerco.registrar(j, time, false)
 			_ok(Cerco.folego(j) == 2 and int(e.fase) == 1 and DesafioMes.barra(j, time[0], a) == "", "a derrota gasta só a tentativa")
 		var r := Cerco.registrar(j, time, true)
-		_ok(r.venceu and (r.itens as Array).size() == 1 and r.conquistou == (k == 2) and DesafioMes.barra(j, time[0], a) == "Já lutou hoje", "vitória na fase %d" % (k + 1))
+		_ok(r.venceu and (r.itens as Array).filter(func(x): return not String(x[0]).begins_with("armadura_")).size() == 1 and (k < 2 or (r.itens as Array).any(func(x): return String(x[0]).begins_with("armadura_chapeu"))) and r.conquistou == (k == 2) and DesafioMes.barra(j, time[0], a) == "Já lutou hoje", "vitória na fase %d" % (k + 1))
 	_ok(Ginasios.lumes(j) == lumes + int(Cerco.cfg().lumes) and int(j.diario.cercos) == 1 and not Cerco.pode_lutar(j), "castelo tomado paga uma vez")
 	_ok(Cerco.bandeira(j, String(e.reino)) == "agua" and Mercado.oferta_fruta("pitanga_dourada", false, j).preco == 1080 and Oficina.preco_loja(j, "pocao", 100) == 90, "bandeira sua e 10% nas lojas")
 	_ok(Mercado.oferta_fruta("pitanga_dourada", true, j).preco == Sobras.PRECOS.pitanga_dourada, "sobras não têm desconto")

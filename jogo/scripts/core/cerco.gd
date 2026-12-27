@@ -108,7 +108,12 @@ static func registrar(j: Jogador, time: Array, venceu: bool, t := -1) -> Diction
 		return r
 	for m in time:
 		e.usadas.append(m.uid)
-	r.itens = fases()[int(e.fase)].itens
+	r.itens = fases()[int(e.fase)].itens.duplicate()
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var arm := Armadura.sortear_queda(j, "cerco", Campanha.elemento_do_mapa(String(e.reino)), rng, 0, int(e.fase) + 1 == fases().size())
+	if arm != "":
+		r.itens.append([arm, 1])
 	for it in r.itens:
 		Rotina.dar(j, String(it[0]), int(it[1]))
 	e.fase = int(e.fase) + 1

@@ -1,11 +1,12 @@
 class_name TelaFicha
 extends Control
 ## Ficha do Mago [M]: à esquerda o retrato, o título, o XP, as medalhas e o próximo marco; à direita três
-## abas: Atributos (gastar os pontos de nível), Conquistas (medalhas e prêmios) e Números (estatísticas).
+## abas: Poder (o número que soma tudo e o que sobe mais fácil), Atributos (gastar os pontos de nível), Conquistas (medalhas e prêmios) e Números (estatísticas).
 
 signal mudou
+signal ir_para(acao: String)  # aba Poder: a tela que faz o número subir
 
-const ABAS := [["atributos", "Atributos"], ["conquistas", "Conquistas"], ["numeros", "Números"], ["recordes", "Recordes"]]
+const ABAS := [["poder", "Poder"], ["atributos", "Atributos"], ["conquistas", "Conquistas"], ["numeros", "Números"], ["recordes", "Recordes"]]
 
 var jogador: Jogador
 var aba := "atributos"
@@ -60,10 +61,13 @@ func _montar() -> void:
 			_escolhendo_titulo = false
 			_montar(), aba == id)
 		b.position = Vector2(x, 20)
-		b.custom_minimum_size = Vector2(190, 44)
+		b.custom_minimum_size = Vector2(170, 44)
+		b.add_theme_font_size_override("font_size", 16)
 		add_child(b)
-		x += 200
+		x += 179
 	match aba:
+		"poder":
+			_montar_poder()
 		"atributos":
 			_montar_atributos()
 		"conquistas":
@@ -132,6 +136,7 @@ func _montar_mago() -> void:
 		qm.set_deferred("size", Vector2(248, 240))
 		qm.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(qm)
+	_centro(Tema.label("Poder do Mago: %s" % milhar(PoderMago.total(jogador)), 17, Tema.OURO, true), 24)
 	_centro(Tema.label(jogador.nome, 28, Tema.TEXTO, true), 276)
 	var tit := Conquistas.titulo(jogador)
 	_centro(Tema.label(("“%s”" % tit) if tit != "" else "sem título", 17, Tema.OURO if tit != "" else Tema.TEXTO_SUAVE), 312)
@@ -223,6 +228,47 @@ static func milhar(n: int) -> String:
 			r += "."
 		r += s[i]
 	return ("-" if n < 0 else "") + r
+
+
+# ---------------------------------------------------------------- poder
+
+var botoes_poder := []  # testes
+
+
+func _montar_poder() -> void:
+	botoes_poder = []
+	PecasGinasio.texto(self, milhar(PoderMago.total(jogador)), 54, Tema.OURO, Rect2(372, 78, 888, 66), 1, true)
+	PecasGinasio.texto(self, "Tudo o que é do mago somado num número. Serve para você comparar; nenhuma luta usa ele.", 15, Tema.TEXTO_SUAVE, Rect2(372, 146, 888, 22), 1)
+	var l := PoderMago.partes(jogador)
+	var topo := maxi(1, int(l[0][1]))
+	var y := 184.0
+	for p in l:
+		PecasGinasio.texto(self, String(p[0]), 17, Tema.TEXTO, Rect2(400, y, 160, 24), 0, true)
+		PecasGinasio.painel(self, Rect2(566, y + 5, 520, 14), Color(0, 0, 0, 0.4), Color(0, 0, 0, 0), 0, 7)
+		if int(p[1]) > 0:
+			PecasGinasio.painel(self, Rect2(566, y + 5, maxf(14.0, 520.0 * int(p[1]) / topo), 14), Color("#b58cff"), Color(0, 0, 0, 0), 0, 7)
+		PecasGinasio.texto(self, milhar(int(p[1])), 17, Tema.OURO if int(p[1]) > 0 else Tema.TEXTO_SUAVE, Rect2(1096, y, 130, 24), 2, true)
+		y += 33
+	PecasGinasio.texto(self, "Sobe mais fácil agora", 20, Tema.OURO, Rect2(400, y + 14, 500, 28), 0, true)
+	y += 50
+	var f := PoderMago.facil(jogador)
+	if f.is_empty():
+		PecasGinasio.texto(self, "Nada pronto agora. Lute, minere e abra baús: o que der para subir aparece aqui.", 16, Tema.TEXTO_SUAVE, Rect2(400, y + 6, 826, 26))
+	for it in f:
+		var b := PecasGinasio.botao(self, "", Rect2(400, y, 826, 50), func():
+			if it.acao == "ficha":
+				aba = "atributos"
+				_montar()
+			else:
+				ir_para.emit(it.acao))
+		var ic := Tema.icone_item(String(it.icone), 38)
+		ic.position = Vector2(10, 6)
+		ic.size = Vector2(38, 38)
+		b.add_child(ic)
+		PecasGinasio.texto(b, String(it.texto), 17, Tema.TEXTO, Rect2(60, 13, 620, 26), 0, true)
+		PecasGinasio.texto(b, "Ir ›", 17, Tema.OURO, Rect2(720, 13, 92, 26), 2, true)
+		botoes_poder.append(b)
+		y += 56
 
 
 # ---------------------------------------------------------------- atributos

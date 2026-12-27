@@ -27,6 +27,9 @@ static func retrato(j: Jogador) -> Dictionary:
 	for e in j.espiritos:
 		if ColunaLuz.raridade("esp|" + String(e)) != "":
 			d["esp|" + String(e)] = 1 + Espiritos.copias(j, String(e))
+	for p in Armadura.pecas(j):  # peça de armadura é sempre ícone, mesmo comum
+		var id := Armadura.item(p.peca, p.rar, p.conj)
+		d[id] = int(d.get(id, 0)) + 1
 	return d
 
 
@@ -47,14 +50,14 @@ static func ganhos(antes: Dictionary, depois: Dictionary) -> Array:
 
 ## A linha sem as relíquias e os espíritos raros, que já estão nos ícones.
 static func sem_raros(t: String) -> String:
-	if not (t.contains("(relíquia ") or t.contains("(espírito ")):
+	if not (t.contains("(relíquia ") or t.contains("(espírito ") or t.contains("(armadura ")):
 		return t
 	return ", ".join(Array(t.split(", ")).filter(func(p): return not ["épica)", "lendária)", "épico)", "lendário)"].any(func(f): return String(p).ends_with(f))))
 
 
 ## Linhas que os ícones não contam: captura, espíritos, relíquias, cartas, nível, aprendizes.
 static func linhas(textos: Array) -> Array:
-	return textos.map(func(t): return sem_raros(String(t))).filter(func(t): return t != "" and not (String(t).begins_with("Raid vencida!") or String(t).begins_with("Frutas:") or String(t).ends_with("Pó Espiritual") or String(t).ends_with("Seiva Arcana")))
+	return textos.map(func(t): return sem_raros(String(t))).filter(func(t): return t != "" and not (String(t).contains("(armadura ") or String(t).begins_with("Raid vencida!") or String(t).begins_with("Frutas:") or String(t).ends_with("Pó Espiritual") or String(t).ends_with("Seiva Arcana")))
 
 
 func montar(lista: Array, textos: Array, estrelas: int) -> void:

@@ -1,0 +1,566 @@
+{
+ "_sobre": "Armadura do mago (aprovada em 27/12: E1 a E6, E8, E9, E10). Lida por scripts/core/armadura.gd. Vale nas lutas do mapa e nas raids; nunca no Circuito nem em duelo contra mago (P5).",
+ "nivel": 17,
+ "mochila": 60,
+ "_pecas": "Valores por raridade (comum, rara, epica, lendaria) no +0; cada reforço soma 'por_reforco' do valor. O conjunto todo no máximo para em 'teto_luta' (P2: até +10%).",
+ "por_reforco": 0.06,
+ "teto_luta": 0.1,
+ "pecas": {
+  "chapeu": {
+   "nome": "Chapéu",
+   "para": "captura e encontros",
+   "efeitos": {
+    "captura": [
+     0.02,
+     0.035,
+     0.05,
+     0.075
+    ],
+    "percepcao": [
+     1,
+     1.25,
+     1.5,
+     2
+    ]
+   },
+   "de": "Cerco de Domingo e Torre sem Fim"
+  },
+  "manto": {
+   "nome": "Manto",
+   "para": "vida e defesa do time",
+   "efeitos": {
+    "hp": [
+     0.012,
+     0.02,
+     0.03,
+     0.044
+    ],
+    "def": [
+     0.012,
+     0.02,
+     0.03,
+     0.044
+    ]
+   },
+   "de": "Ginásios"
+  },
+  "luvas": {
+   "nome": "Luvas",
+   "plural": true,
+   "para": "mina e Aço Negro",
+   "efeitos": {
+    "aco": [
+     0.03,
+     0.05,
+     0.075,
+     0.1
+    ]
+   },
+   "de": "Mina"
+  },
+  "botas": {
+   "nome": "Botas",
+   "plural": true,
+   "para": "andar e chocar ovos",
+   "efeitos": {
+    "ovos": [
+     0.04,
+     0.06,
+     0.09,
+     0.125
+    ],
+    "velocidade": [
+     0.01,
+     0.015,
+     0.02,
+     0.03
+    ]
+   },
+   "de": "Invasão Dourada"
+  },
+  "cajado": {
+   "nome": "Cajado",
+   "para": "ataque e cartas",
+   "efeitos": {
+    "atk": [
+     0.012,
+     0.02,
+     0.03,
+     0.044
+    ]
+   },
+   "de": "Raids"
+  }
+ },
+ "efeitos": {
+  "captura": "captura",
+  "percepcao": "Percepção nos encontros",
+  "hp": "vida do time",
+  "def": "defesa do time",
+  "aco": "Aço da mina",
+  "ovos": "passos a menos nos ovos",
+  "velocidade": "velocidade",
+  "atk": "ataque do time",
+  "xp": "XP",
+  "mana": "mana no começo da luta"
+ },
+ "conjuntos": {
+  "fogo": {
+   "nome": "Fornalha",
+   "de": "da Fornalha",
+   "tipos": [
+    "fogo",
+    "dragao"
+   ],
+   "cor": "#ff7a3c"
+  },
+  "agua": {
+   "nome": "Maré Alta",
+   "de": "da Maré Alta",
+   "tipos": [
+    "agua"
+   ],
+   "cor": "#4aa8ff"
+  },
+  "pedra": {
+   "nome": "Rocha Viva",
+   "de": "da Rocha Viva",
+   "tipos": [
+    "pedra",
+    "metal"
+   ],
+   "cor": "#c9a06a"
+  },
+  "vento": {
+   "nome": "Ventania",
+   "de": "da Ventania",
+   "tipos": [
+    "vento",
+    "eletrico"
+   ],
+   "cor": "#8fe6d0"
+  },
+  "neve": {
+   "nome": "Geada",
+   "de": "da Geada",
+   "tipos": [
+    "neve"
+   ],
+   "cor": "#bfe9ff"
+  },
+  "floresta": {
+   "nome": "Mata Fechada",
+   "de": "da Mata Fechada",
+   "tipos": [
+    "floresta"
+   ],
+   "cor": "#6fd06a"
+  },
+  "pantano": {
+   "nome": "Lodo Antigo",
+   "de": "do Lodo Antigo",
+   "tipos": [
+    "pantano",
+    "fantasma"
+   ],
+   "cor": "#a77be0"
+  }
+ },
+ "bonus_conjunto": {
+  "3": {
+   "atk": 0.03
+  },
+  "5": {
+   "def": 0.03
+  }
+ },
+ "_linhas": "Linhas extras por raridade e a faixa de cada uma. Uma peça nunca repete a mesma linha.",
+ "linhas": {
+  "comum": 0,
+  "rara": 1,
+  "epica": 2,
+  "lendaria": 3
+ },
+ "faixas": {
+  "captura": [
+   0.01,
+   0.03
+  ],
+  "aco": [
+   0.01,
+   0.04
+  ],
+  "xp": [
+   0.02,
+   0.05
+  ],
+  "mana": [
+   1,
+   1
+  ]
+ },
+ "tetos": {
+  "captura": 0.2,
+  "aco": 0.3,
+  "xp": 0.2,
+  "mana": 2,
+  "ovos": 0.25,
+  "velocidade": 0.06
+ },
+ "sortear_po": {
+  "rara": 6,
+  "epica": 12,
+  "lendaria": 20
+ },
+ "_reforco": "Do +1 ao +5 nunca falha. A falha só gasta o material (P3) e soma 'por_falha' à próxima chance até ficar garantido. +7, +9 e +10 acendem a aura.",
+ "reforco": {
+  "aco": [
+   800,
+   1200,
+   1800,
+   2600,
+   3600,
+   6000,
+   9000,
+   13000,
+   18000,
+   26000
+  ],
+  "minerio": [
+   1,
+   1,
+   2,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   10
+  ],
+  "chance": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   0.6,
+   0.45,
+   0.35,
+   0.25,
+   0.18
+  ],
+  "por_falha": 0.1,
+  "mult": {
+   "comum": 0.5,
+   "rara": 1.0,
+   "epica": 1.6,
+   "lendaria": 2.4
+  }
+ },
+ "passar_aco_por_nivel": 500,
+ "desmontar": {
+  "po": {
+   "comum": 1,
+   "rara": 4,
+   "epica": 10,
+   "lendaria": 25
+  },
+  "aco_devolve": 0.5
+ },
+ "_achar": "O que cada atividade solta: peça, chance e o sorteio de raridade.",
+ "sorteios": {
+  "normal": {
+   "comum": 0.6,
+   "rara": 0.3,
+   "epica": 0.09,
+   "lendaria": 0.01
+  },
+  "bom": {
+   "comum": 0.28,
+   "rara": 0.48,
+   "epica": 0.2,
+   "lendaria": 0.04
+  },
+  "otimo": {
+   "rara": 0.55,
+   "epica": 0.35,
+   "lendaria": 0.1
+  }
+ },
+ "achar": {
+  "raid": {
+   "peca": "cajado",
+   "chance": [
+    0.25,
+    0.35,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "sorteio": [
+    "normal",
+    "normal",
+    "normal",
+    "bom",
+    "otimo"
+   ]
+  },
+  "ginasio": {
+   "peca": "manto",
+   "chance": 0.22,
+   "sorteio": "normal"
+  },
+  "mina": {
+   "peca": "luvas",
+   "chance": 0.004,
+   "vigilia": 0.3,
+   "sorteio": "normal"
+  },
+  "invasao": {
+   "peca": "botas",
+   "chance": 0.3,
+   "sorteio": "normal",
+   "todos": "bom"
+  },
+  "cerco": {
+   "peca": "chapeu",
+   "chance": 0.4,
+   "sorteio": "normal",
+   "tomou": "otimo"
+  },
+  "torre": {
+   "peca": "chapeu",
+   "chance": 0.35,
+   "sorteio": "normal",
+   "chefe": "bom"
+  }
+ },
+ "_salvos": "Três conjuntos salvos (E8): cada um leva junto um deck de espíritos (número em Espiritos.DECKS) e diz o que 'Montar' procura.",
+ "salvos": [
+  {
+   "nome": "Captura",
+   "deck": 2,
+   "procura": [
+    "captura",
+    "percepcao"
+   ]
+  },
+  {
+   "nome": "Luta",
+   "deck": 0,
+   "procura": [
+    "atk",
+    "def",
+    "hp",
+    "mana"
+   ]
+  },
+  {
+   "nome": "Mina",
+   "deck": 1,
+   "procura": [
+    "aco"
+   ]
+  }
+ ],
+ "poder": {
+  "nivel": 100,
+  "atributo": 40,
+  "talento": 60,
+  "reliquia": {
+   "comum": 15,
+   "rara": 40,
+   "epica": 90,
+   "lendaria": 180
+  },
+  "medalha": {
+   "bronze": 10,
+   "prata": 25,
+   "ouro": 60,
+   "platina": 150
+  },
+  "peca": {
+   "comum": 60,
+   "rara": 150,
+   "epica": 320,
+   "lendaria": 650
+  },
+  "por_reforco": 0.15,
+  "linha": 40
+ },
+ "cartas": {
+  "cajado_fogo_epica": {
+   "nome": "Centelha da Fornalha",
+   "custo": 2,
+   "raridade": "epica",
+   "efeito": "chama",
+   "elemento": "fogo",
+   "valor": 0.2,
+   "critico": 0.2,
+   "queima": 0.06,
+   "turnos": 3,
+   "arte": "brasa_viva",
+   "cajado": true,
+   "texto": "ATK +20% e 20% de crítico por 3 turnos; o inimigo queima (6% do HP por turno). Vem do cajado: 1 vez por luta."
+  },
+  "cajado_fogo_lendaria": {
+   "nome": "Centelha da Fornalha",
+   "custo": 1,
+   "raridade": "lendaria",
+   "efeito": "chama",
+   "elemento": "fogo",
+   "valor": 0.25,
+   "critico": 0.25,
+   "queima": 0.075,
+   "turnos": 3,
+   "arte": "brasa_viva",
+   "cajado": true,
+   "texto": "ATK +25% e 25% de crítico por 3 turnos; o inimigo queima (7.5% do HP por turno). Vem do cajado: 1 vez por luta."
+  },
+  "cajado_agua_epica": {
+   "nome": "Sopro da Maré Alta",
+   "custo": 2,
+   "raridade": "epica",
+   "efeito": "mare",
+   "elemento": "agua",
+   "valor": 0.08,
+   "turnos": 4,
+   "arte": "mare_serena",
+   "cajado": true,
+   "texto": "Cura 8% do HP agora e mais 8% a cada turno, por 4 turnos. Vem do cajado: 1 vez por luta."
+  },
+  "cajado_agua_lendaria": {
+   "nome": "Sopro da Maré Alta",
+   "custo": 1,
+   "raridade": "lendaria",
+   "efeito": "mare",
+   "elemento": "agua",
+   "valor": 0.1,
+   "turnos": 4,
+   "arte": "mare_serena",
+   "cajado": true,
+   "texto": "Cura 10% do HP agora e mais 10% a cada turno, por 4 turnos. Vem do cajado: 1 vez por luta."
+  },
+  "cajado_pedra_epica": {
+   "nome": "Casca da Rocha Viva",
+   "custo": 2,
+   "raridade": "epica",
+   "efeito": "escudo",
+   "elemento": "pedra",
+   "valor": 0.32,
+   "turnos": 3,
+   "arte": "muralha_basalto",
+   "cajado": true,
+   "texto": "Escudo que absorve dano igual a 32% do HP máximo (até 3 turnos). Vem do cajado: 1 vez por luta."
+  },
+  "cajado_pedra_lendaria": {
+   "nome": "Casca da Rocha Viva",
+   "custo": 1,
+   "raridade": "lendaria",
+   "efeito": "escudo",
+   "elemento": "pedra",
+   "valor": 0.4,
+   "turnos": 3,
+   "arte": "muralha_basalto",
+   "cajado": true,
+   "texto": "Escudo que absorve dano igual a 40% do HP máximo (até 3 turnos). Vem do cajado: 1 vez por luta."
+  },
+  "cajado_vento_epica": {
+   "nome": "Rajada da Ventania",
+   "custo": 2,
+   "raridade": "epica",
+   "efeito": "vento",
+   "elemento": "vento",
+   "valor": 0.24,
+   "turnos": 3,
+   "arte": "passo_do_vento",
+   "cajado": true,
+   "texto": "Por 3 turnos, sua criatura age primeiro e tem 24% de chance de esquivar. Vem do cajado: 1 vez por luta."
+  },
+  "cajado_vento_lendaria": {
+   "nome": "Rajada da Ventania",
+   "custo": 1,
+   "raridade": "lendaria",
+   "efeito": "vento",
+   "elemento": "vento",
+   "valor": 0.3,
+   "turnos": 3,
+   "arte": "passo_do_vento",
+   "cajado": true,
+   "texto": "Por 3 turnos, sua criatura age primeiro e tem 30% de chance de esquivar. Vem do cajado: 1 vez por luta."
+  },
+  "cajado_neve_epica": {
+   "nome": "Beijo da Geada",
+   "custo": 2,
+   "raridade": "epica",
+   "efeito": "debuff_atk",
+   "valor": 0.28,
+   "turnos": 4,
+   "arte": "maldicao",
+   "cajado": true,
+   "texto": "O inimigo perde 28% de ATK por 4 turnos. Vem do cajado: 1 vez por luta."
+  },
+  "cajado_neve_lendaria": {
+   "nome": "Beijo da Geada",
+   "custo": 1,
+   "raridade": "lendaria",
+   "efeito": "debuff_atk",
+   "valor": 0.35,
+   "turnos": 4,
+   "arte": "maldicao",
+   "cajado": true,
+   "texto": "O inimigo perde 35% de ATK por 4 turnos. Vem do cajado: 1 vez por luta."
+  },
+  "cajado_floresta_epica": {
+   "nome": "Seiva da Mata Fechada",
+   "custo": 2,
+   "raridade": "epica",
+   "efeito": "dreno",
+   "elemento": "floresta",
+   "valor": 0.28,
+   "turnos": 3,
+   "arte": "raiz_sedenta",
+   "cajado": true,
+   "texto": "Por 3 turnos, seus golpes devolvem 28% do dano como HP. Vem do cajado: 1 vez por luta."
+  },
+  "cajado_floresta_lendaria": {
+   "nome": "Seiva da Mata Fechada",
+   "custo": 1,
+   "raridade": "lendaria",
+   "efeito": "dreno",
+   "elemento": "floresta",
+   "valor": 0.35,
+   "turnos": 3,
+   "arte": "raiz_sedenta",
+   "cajado": true,
+   "texto": "Por 3 turnos, seus golpes devolvem 35% do dano como HP. Vem do cajado: 1 vez por luta."
+  },
+  "cajado_pantano_epica": {
+   "nome": "Bafo do Lodo Antigo",
+   "custo": 2,
+   "raridade": "epica",
+   "efeito": "veneno",
+   "elemento": "pantano",
+   "valor": 0.06,
+   "defesa": 0.24,
+   "turnos": 3,
+   "arte": "nevoa_toxica",
+   "cajado": true,
+   "texto": "O inimigo é envenenado (6% do HP por turno) e perde 24% de DEF por 3 turnos. Vem do cajado: 1 vez por luta."
+  },
+  "cajado_pantano_lendaria": {
+   "nome": "Bafo do Lodo Antigo",
+   "custo": 1,
+   "raridade": "lendaria",
+   "efeito": "veneno",
+   "elemento": "pantano",
+   "valor": 0.075,
+   "defesa": 0.3,
+   "turnos": 3,
+   "arte": "nevoa_toxica",
+   "cajado": true,
+   "texto": "O inimigo é envenenado (8% do HP por turno) e perde 30% de DEF por 3 turnos. Vem do cajado: 1 vez por luta."
+  }
+ }
+}

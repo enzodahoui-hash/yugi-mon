@@ -9,7 +9,7 @@ const COMPRAR := 0.62
 
 
 static func lista(j: Jogador, t: int) -> Array:
-	var r: Array = _invasao(j) + _cerco(j) + _meta(j, t) + _circuito(j, t) + _rivais(j, t) + _torres(j) + _enigma(j) + _torre(j) + _mitica(j, t) + _desafio(j) + _oficina(j)
+	var r: Array = _invasao(j) + _cerco(j) + _meta(j, t) + _circuito(j, t) + _rivais(j, t) + _torres(j) + _enigma(j) + _torre(j) + _mitica(j, t) + _desafio(j) + _armadura(j) + _oficina(j)
 	r.sort_custom(func(a, b): return float(a.perto) > float(b.perto))
 	return r
 
@@ -120,6 +120,17 @@ static func _desafio(j: Jogador) -> Array:
 			var antes := int(p.estrelas) - 6
 			return [{"id": "desafio", "titulo": "Desafio do Mês", "texto": "Faltam %d estrelas para o próximo prêmio (%d de %d)." % [int(p.estrelas) - tem, tem, int(p.estrelas)] if int(p.estrelas) - tem > 1 \
 				else "Falta 1 estrela para o próximo prêmio.", "perto": 0.3 + 0.62 * clampf((tem - antes) / 6.0, 0.0, 1.0), "acao": "desafio"}]
+	return []
+
+
+## Peça melhor que a vestida, esperando na mochila.
+static func _armadura(j: Jogador) -> Array:
+	if not Armadura.liberada(j):
+		return []
+	for s in Armadura.ORDEM:
+		var p := Armadura.melhor_solta(j, s)
+		if not p.is_empty():
+			return [{"id": "armadura", "titulo": "Armadura", "texto": "%s é melhor do que o que você veste." % Armadura.nome(p), "perto": 0.7, "acao": "armadura", "extra": int(p.uid)}]
 	return []
 
 

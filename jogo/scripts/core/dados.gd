@@ -30,6 +30,7 @@ static var progressao: Dictionary = {}
 static var trajes: Dictionary = {}  # catálogo de trajes (data/trajes.json)
 static var espiritos: Dictionary = {}  # data/espiritos.json (config + lista)
 static var reliquias: Dictionary = {}  # data/reliquias.json
+static var armaduras: Dictionary = {}  # data/armaduras.json (armadura do mago)
 static var talentos: Dictionary = {}  # data/talentos.json (Árvore Arcana)
 static var oficina: Dictionary = {}  # data/oficina.json (Mural da Oficina)
 static var oficios: Dictionary = {}  # data/oficios.json (Cozinha, Forja e Jardim)
@@ -85,6 +86,8 @@ static func carregar() -> void:
 	trajes = _ler_json("res://data/trajes.json").get("trajes", {}) if FileAccess.file_exists("res://data/trajes.json") else {}
 	espiritos = _ler_json("res://data/espiritos.json")
 	reliquias = _ler_json("res://data/reliquias.json")
+	armaduras = _ler_json("res://data/armaduras.json")
+	cartas.merge(armaduras.cartas, true)  # as do cajado só entram na luta: ver cartas_do_deck
 	talentos = _ler_json("res://data/talentos.json")
 	oficina = _ler_json("res://data/oficina.json")
 	oficios = _ler_json("res://data/oficios.json")
@@ -109,6 +112,11 @@ static func _montar_linhas() -> void:
 			linha.append(atual)
 		_linha[id] = linha
 		_estagio[id] = linha.find(id)
+
+
+## As cartas que o mago pode ganhar e pôr no deck (as do cajado ficam de fora).
+static func cartas_do_deck() -> Array:
+	return cartas.keys().filter(func(id): return not cartas[id].get("cajado", false))
 
 
 ## Calcula, para cada espécie, a base de HP/ATQ/DEF com IV perfeito ("poder"), de modo que a forma final

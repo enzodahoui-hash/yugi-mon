@@ -67,6 +67,11 @@ static func dar(j: Jogador, item: String, qtd: int) -> void:
 		var dado := RandomNumberGenerator.new()
 		dado.randomize()
 		Reliquias.ganhar_varias(j, item.trim_prefix("reliquia_"), qtd, dado)
+	elif item.begins_with("armadura_"):
+		var sorte := RandomNumberGenerator.new()
+		sorte.randomize()
+		for i in qtd:
+			Armadura.receber(j, item, sorte)
 	else:
 		j.inventario.adicionar(item, qtd)
 
@@ -82,6 +87,8 @@ static func nome_item(item: String) -> String:
 		return "Espírito " + String(Espiritos.cfg().raridades.get(item.trim_prefix("espirito_"), {}).get("nome", ""))
 	if item.begins_with("reliquia_"):
 		return "Relíquia " + String(Reliquias.cfg().raridades.get(item.trim_prefix("reliquia_"), {}).get("nome", ""))
+	if item.begins_with("armadura_"):
+		return Armadura.nome(Armadura.do_item(item))
 	return String(Dados.itens.get(item, {}).get("nome", item))
 
 
@@ -90,8 +97,9 @@ static func icone_item(item: String) -> String:
 		return "aco_negro"
 	if item == "essencia":
 		return "essencia_arcana"
-	if item.begins_with("ovo_"):
-		return item
+	if item.begins_with("armadura_"):
+		var p := Armadura.do_item(item)
+		return Armadura.icone(p.peca, p.conj)
 	return item
 
 
