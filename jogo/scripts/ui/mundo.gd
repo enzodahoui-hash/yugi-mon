@@ -4903,7 +4903,7 @@ func abrir_deck(msg := "", foco := "") -> void:
 		n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		ver.add_child(n)
-		var r := Tema.label("%s  ·  %d de mana" % [String(cd.get("raridade", "comum")).capitalize(), int(cd.custo)], 14, CartaVisual.COR_RARIDADE.get(String(cd.get("raridade", "comum")), Tema.TEXTO))
+		var r := Tema.label("%s  ·  %d de mana" % [String(CartaVisual.NOME_RARIDADE.get(cd.get("raridade", "comum"), cd.get("raridade", "comum"))).capitalize(), int(cd.custo)], 14, CartaVisual.COR_RARIDADE.get(String(cd.get("raridade", "comum")), Tema.TEXTO))
 		r.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		ver.add_child(r)
 		var tx := Tema.label(String(cd.texto), 16)

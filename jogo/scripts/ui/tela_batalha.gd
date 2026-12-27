@@ -1605,7 +1605,7 @@ func _atualizar() -> void:
 	else:
 		carta_nome.text = c.nome
 		carta_custo.text = " %d " % c.custo
-		carta_rar.text = String(c.raridade).to_upper()
+		carta_rar.text = String(CartaVisual.NOME_RARIDADE.get(c.raridade, c.raridade)).to_upper()
 		carta_texto.text = c.texto
 		var longa: bool = String(c.texto).length() > 70  # letra menor: a carta comprida saía por baixo da tela
 		carta_texto.add_theme_font_size_override("font_size", 12 if longa else 13)

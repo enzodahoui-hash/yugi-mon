@@ -16,6 +16,7 @@ const COR_RARIDADE := {
 	"comum": Color("#b9b4c9"), "incomum": Color("#6fe39a"), "rara": Color("#5aa8ff"),
 	"epica": Color("#c77dff"), "lendaria": Color("#f2c14e"), "suprema": Color("#ffd23d"),
 }
+const NOME_RARIDADE := {"epica": "épica", "lendaria": "lendária"}  # as que têm acento
 const ARTE_EFEITO := {
 	"buff_atk": {"cor": Color("#ff7a3d"), "cor2": Color("#5a1a10")},
 	"buff_def": {"cor": Color("#4fb3ff"), "cor2": Color("#0f2a55")},
@@ -131,7 +132,7 @@ func _draw() -> void:
 	var cor_r: Color = COR_RARIDADE.get(rar, Color.WHITE)
 	var tr := int(clampf(15 * k, 7, 22))
 	if size.x >= 120:
-		draw_string(fonte, rt.position + Vector2(0, fonte.get_ascent(tr)), rar.to_upper(), HORIZONTAL_ALIGNMENT_CENTER, rt.size.x, tr, cor_r.darkened(0.35))
+		draw_string(fonte, rt.position + Vector2(0, fonte.get_ascent(tr)), String(NOME_RARIDADE.get(rar, rar)).to_upper(), HORIZONTAL_ALIGNMENT_CENTER, rt.size.x, tr, cor_r.darkened(0.35))
 		# texto do efeito
 		if so_arte:
 			return
