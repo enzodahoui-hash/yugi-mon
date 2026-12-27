@@ -16,7 +16,7 @@ static func resumir(textos: Array) -> Array:
 	var xp_mago := 0
 	var frutas: Array = Captura.dados().frutas.keys().map(func(id): return String(Dados.itens[id].nome))
 	for x in textos:
-		var t := String(x)
+		var t := PremioRaid.sem_raros(String(x))
 		if t == "" or JA_CONTADO.any(func(c): return t.begins_with(c)) or t.ends_with("Pó Espiritual") \
 				or (t.begins_with("+") and frutas.any(func(f): return t.contains(f))):
 			continue
@@ -54,7 +54,7 @@ static func criar(ganhos: Array, linhas: Array) -> PremioLuta:
 		for i in lista.size():
 			var na_linha := mini(COLUNAS, lista.size() - i / COLUNAS * COLUNAS)
 			var x := (COLUNAS - na_linha) * PremioRaid.LARG_ITEM / 2.0 + i % COLUNAS * PremioRaid.LARG_ITEM
-			PremioRaid.item(g, String(lista[i][0]), int(lista[i][1]), Vector2(x, i / COLUNAS * 98))
+			PremioRaid.item(g, String(lista[i][0]), int(lista[i][1]), Vector2(x, i / COLUNAS * 98), 0.3 + i * 0.35)
 		p.add_child(g)
 	for x in linhas.slice(0, MAX_LINHAS):
 		var l := Tema.label(String(x), 15, Tema.OURO if String(x).begins_with("Missão pronta") or String(x).contains("seguidas!") or String(x).begins_with("Primeira vitória") else Tema.TEXTO)

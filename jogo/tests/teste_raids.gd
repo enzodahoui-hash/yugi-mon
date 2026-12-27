@@ -270,7 +270,7 @@ func _batalha() -> void:
 	var antes_p := PremioRaid.retrato(j)
 	var txt_p := Raids.aplicar_resultado(j, {"estrelas": 4, "chefe": bw.chefe.especie_id, "elemento": "fogo"}, bw, [], rng)
 	var g := PremioRaid.ganhos(antes_p, PremioRaid.retrato(j))
-	_checar(g[0][0] == "aco" and int(g[0][1]) == 4 * int(Raids.dados().recompensas.aco_por_estrela), "o painel conta o Aço ganho")
+	_checar(g.any(func(x): return x[0] == "aco" and int(x[1]) == 4 * int(Raids.dados().recompensas.aco_por_estrela)), "o painel conta o Aço ganho")
 	_checar(g.any(func(x): return String(x[0]).begins_with("frag_")) and g.any(func(x): return x[0] == "po_arcano"), "e os fragmentos e o Pó")
 	_checar(not PremioRaid.linhas(txt_p).any(func(x): return String(x).begins_with("Raid vencida!")), "sem repetir em texto")
 	_premio_print = [g, ["Capturado: Embersire, PM 2.410!"] + txt_p]

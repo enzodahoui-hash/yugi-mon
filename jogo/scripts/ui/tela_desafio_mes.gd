@@ -244,6 +244,7 @@ func _pegar(p: Dictionary) -> void:
 	_msg = "Você recebeu: %s." % Rotina.texto_itens(it)
 	mudou.emit()
 	_montar()
+	ColunaLuz.festejar(self, it)
 
 
 # ================================================================ o andar aberto

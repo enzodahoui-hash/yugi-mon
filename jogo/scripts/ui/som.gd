@@ -20,7 +20,7 @@ const AJUSTE := {
 	"moeda": -10.0, "aco": -9.0, "recompensa": -8.0, "doce": -8.0, "critico": -5.0, "golpe_metal": -7.0, "golpe_eletrico": -8.0,
 	"golpe_neve": -7.0, "arremesso": -8.0, "captura_tremer": -6.0, "carta": -9.0, "buff": -9.0, "debuff": -9.0, "cura": -8.0,
 	"suspense": -7.0, "batimento": -2.0, "bau_estouro": -3.0, "porta": -11.0, "encontro": -10.0, "bonus": -11.0, "viagem": -9.0,
-	"totem_girar": -11.0, "login": -9.0, "nivel": -10.0, "conquista": -10.0, "evolucao": -8.0,
+	"totem_girar": -11.0, "login": -9.0, "nivel": -10.0, "premio_epico": -8.0, "premio_lendario": -6.0, "conquista": -10.0, "evolucao": -8.0,
 }
 const INTERFACE := ["ui_clique", "ui_abrir", "ui_fechar", "ui_erro", "selo_gravar"]
 ## Quem toca se a faixa pedida não existir.

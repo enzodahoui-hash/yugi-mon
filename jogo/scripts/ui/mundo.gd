@@ -127,6 +127,9 @@ var montarias_ui: MontariasUI
 var btn_montar: Button
 var andarilhos_ui: AndarilhosUI  # magos que andam entre as torres
 var ginasios_ui: GinasiosUI  # Torres (ginásios de rua) e raids em cima delas
+var _aura_t := -9.0  # aura das relíquias (ui/aura_mago.gd)
+var _aura_grau := 0
+var _aura_cor := Color.WHITE
 var cerco_ui: CercoUI  # cerco de domingo: bandeiras no castelo, tela e lutas (core/cerco.gd)
 var invasao_ui: InvasaoUI  # Alfas dourados no mapa por 10 minutos (core/invasao.gd)
 var ermo_ui: ErmoUI  # o lugar sombrio do nível 40 (core/ermo.gd)
@@ -4713,13 +4716,18 @@ func abrir_trajes(msg := "", erro := false) -> void:
 	v.add_child(Tema.label(msg if msg != "" else "Clique para vestir. Os trajes da loja custam Aço Negro; os de festa e do Torneio vêm como prêmio.", 15,
 		(Tema.RUIM if erro else Tema.BOM) if msg != "" else Tema.TEXTO_SUAVE))
 	var efs := TorreSemFim.efeitos(jogador)
-	if not efs.is_empty():  # marcos do nível 55 e 70: liga e desliga
+	if AuraMago.grau(jogador) > 0:
+		efs.append({"id": "reliquias", "nome": "Aura das relíquias %d de 3" % AuraMago.grau(jogador), "ligado": AuraMago.ligada(jogador)})
+	if not efs.is_empty():  # marcos do nível 55 e 70 e aura das relíquias: liga e desliga
 		var le := HBoxContainer.new()
 		le.add_theme_constant_override("separation", 10)
 		le.add_child(Tema.label("Efeitos do mago:", 16, Tema.OURO, true))
 		for ef in efs:
 			var be := Tema.botao("%s: %s" % [ef.nome, "ligado" if ef.ligado else "desligado"], func():
-				TorreSemFim.alternar(jogador, ef.id)
+				if ef.id == "reliquias":
+					jogador.mundo["aura_reliquias"] = not AuraMago.ligada(jogador)
+				else:
+					TorreSemFim.alternar(jogador, ef.id)
 				jogador.salvar()
 				_fechar_modal(raiz)
 				abrir_trajes())
@@ -5395,6 +5403,11 @@ func _desenhar_mundo() -> void:
 		match o.tipo:
 			"@":
 				torre_ui.no_chao(c)
+				if absf(_t - _aura_t) > 0.5:  # procurar a relíquia mais forte a cada quadro pesaria
+					_aura_t = _t
+					_aura_grau = AuraMago.grau(jogador) if AuraMago.ligada(jogador) else 0
+					_aura_cor = AuraMago.cor(jogador)
+				AuraMago.desenhar(c, pos_vis * T - camera + Vector2(T * 0.5, T - 6), _aura_grau, _aura_cor, _t)
 				_desenhar_jogador(c)
 			"festa":
 				festa_ui.desenhar(c, o)

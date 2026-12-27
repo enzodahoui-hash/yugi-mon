@@ -376,6 +376,7 @@ func lutar(id: String, uids: Array) -> void:
 	m.camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	var b: BatalhaGinasio = await cena.terminou
 	var venceu := b.estado == BatalhaGinasio.Estado.VITORIA
+	var antes := PremioRaid.retrato(j)
 	var r := Ginasios.fim_da_luta(j, id, b.caidas, time, venceu, m.rng, -1, b.entraram)
 	if venceu:
 		Sagas.juntos(j, "ginasio", 1, time)
@@ -391,7 +392,8 @@ func lutar(id: String, uids: Array) -> void:
 		var rec := Recordes.marcar(j, "torre", ceili(float(Ginasios.cfg().batalha.tempo_max) - b.restante))
 		if rec != "":
 			r.textos.push_front(rec)
-	cena.resultado(venceu, r.tomou, r.textos)
+	cena.resultado(venceu, r.tomou, r.textos.map(func(x): return PremioRaid.sem_raros(String(x))).filter(func(x): return x != ""))
+	ColunaLuz.festejar(cena, PremioRaid.ganhos(antes, PremioRaid.retrato(j)), Vector2(640, 150))
 	await cena.fechou
 	if alvo:
 		await _capturar(id, alvo)

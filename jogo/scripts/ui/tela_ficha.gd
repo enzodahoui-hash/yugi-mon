@@ -104,6 +104,8 @@ func _montar_mago() -> void:
 			var a := _tempo * 0.18 + TAU * i / 14.0
 			luz.draw_colored_polygon(PackedVector2Array([c, c + Vector2.from_angle(a - 0.09) * 210, c + Vector2.from_angle(a + 0.09) * 210]), Color(cor, 0.07))
 		luz.draw_circle(c, 104, Color(cor, 0.12))
+		if AuraMago.ligada(jogador):
+			AuraMago.desenhar(luz, Vector2(166, 236), AuraMago.grau(jogador), AuraMago.cor(jogador), _tempo, 2.1)
 		luz.draw_arc(c, 108, 0, TAU, 64, Color(cor, 0.5), 2)
 		for i in 6:
 			var a := -_tempo * 0.4 + TAU * i / 6.0

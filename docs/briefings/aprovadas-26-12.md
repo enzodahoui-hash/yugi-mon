@@ -31,6 +31,6 @@ Marque [x] só com teste passando e em `main`. A ordem abaixo é a de construç�
 - [x] M1 Invasão Dourada: `core/invasao.gd`, `ui/invasao_ui.gd`, `ui/tela_invasao.gd`, números em `semana.json → invasao`
 - [x] M2 Torre sem Fim: objetivo nos andares 5, 15, 25… (portão e relíquia) e chefe nos 10, 20, 30…, que vira o ponto de volta
 - [x] M3 Cerco de domingo pelo castelo
-- [ ] M4 Aura de relíquias
+- [x] M4 Aura de relíquias
 - [ ] M5 Asas nos marcos (arte só com aprovação)
-- [ ] M6 Prêmio raro com luz e som
+- [x] M6 Prêmio raro com luz e som

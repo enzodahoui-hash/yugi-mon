@@ -88,6 +88,8 @@ func lutar(a: Dictionary, time: Array) -> void:
 	m._atualizar_hud()
 	m._autosalvar()
 	abrir(r)
+	if is_instance_valid(tela):
+		ColunaLuz.festejar(tela, r.get("itens", []))
 
 
 # ================================================================ desenho

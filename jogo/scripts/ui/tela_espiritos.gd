@@ -620,7 +620,7 @@ func _linha_reliquia(r: Dictionary, presa: bool, quantas := 1) -> Control:
 			v.add_child(Tema.label(motivo, 11, Tema.RUIM))
 	var cn := Reliquias.custo_nivel(r)
 	var bf := _mini("Nível · %d Aço" % cn if cn > 0 else "Nível máx.", func():
-		_resultado(Reliquias.fortalecer(jogador, uid), "Relíquia no nível %d." % (int(r.nivel) + 1)))
+		_resultado(Reliquias.fortalecer(jogador, uid), _texto_nivel(uid, int(r.nivel) + 1)))
 	bf.disabled = cn <= 0 or jogador.inventario.aco_negro < cn
 	bts.add_child(bf)
 	if not presa:
@@ -656,3 +656,11 @@ func _fechar_na_frente() -> void:
 	for c in get_children():
 		if c.has_meta("fechar_modal"):
 			move_child(c, -1)
+
+
+## Nos níveis 7, 9 e 10 de uma relíquia equipada a aura do mago acende ou cresce.
+func _texto_nivel(uid: String, n: int) -> String:
+	var t := "Relíquia no nível %d." % n
+	if n in AuraMago.NIVEIS and String(AuraMago.fonte(jogador).get("uid", "")) == uid:
+		t += [" A aura do mago acendeu!", " A aura do mago ficou mais forte!", " A aura do mago está no máximo!"][AuraMago.grau_do_nivel(n) - 1]
+	return t

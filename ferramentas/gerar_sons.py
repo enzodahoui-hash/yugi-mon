@@ -198,6 +198,17 @@ def efeitos():
     s["viagem"] = mix(ruido(0.9, rng, 2600, 0.5, ataque=0.35, queda=0.6), tom(lambda t: 330 * 2 ** (t * 1.8), 0.9, "seno", 0.4, ataque=0.3))
     s["encontro"] = mix(*[tom(lambda t, f=f: f, 0.11, "quadrada", 0.35) for f in (392, 523, 392, 523, 659, 880)], em=[i * 0.075 for i in range(6)])
     s["bonus"] = mix(*[tom(lambda t, f=f: f, 0.16, "quadrada", 0.3) for f in (880, 1175, 1760)], em=[0, 0.06, 0.12])
+    # prêmio raro (M6): a luz que sobe do chão e o sino que fica no ar; o lendário tem o grave e mais uma volta de sinos
+    rng = random.Random(126)
+    def sino(f, dur, vol):
+        return mix(tom(lambda t: f, dur, "seno", vol, queda=0.35), tom(lambda t: f * 2.76, dur * 0.5, "seno", vol * 0.35, queda=0.2), tom(lambda t: f * 5.4, dur * 0.25, "seno", vol * 0.18, queda=0.15))
+    s["premio_epico"] = mix(tom(lambda t: 220 * 2 ** (t * 3.4), 0.5, "triangulo", 0.35, ataque=0.3, queda=0.3), ruido(0.6, rng, 7000, 0.14, ataque=0.35, queda=0.4),
+                            *[sino(f, 1.3, 0.34) for f in (740, 1109, 1480)], em=[0, 0, 0.42, 0.52, 0.62])
+    s["premio_lendario"] = mix(tom(lambda t: 110 * 2 ** (t * 2.6), 0.8, "serra", 0.22, ataque=0.5, queda=0.4), ruido(0.9, rng, 7500, 0.18, ataque=0.6, queda=0.4),
+                               tom(lambda t: 73.4 - 8 * t, 1.6, "triangulo", 0.8, queda=0.5), *[sino(f, 1.9, 0.32) for f in (587, 880, 1175, 1480, 1760, 2349)],
+                               em=[0, 0, 0.72, 0.72, 0.84, 0.96, 1.08, 1.2, 1.38])
+    if len(sys.argv) > 2 and sys.argv[1] == "efeitos":  # só os pedidos: efeitos <nome> ...
+        s = {k: v for k, v in s.items() if k in sys.argv[2:]}
     for nome, a in s.items():
         salvar(os.path.join(JOGO, "audio", "sfx", nome + ".wav"), a)
     print("ok %d efeitos" % len(s))
