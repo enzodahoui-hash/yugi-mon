@@ -18,6 +18,9 @@ var sel := -1  # uid da peça aberta
 var filtro := ""  # peça do corpo, "" = todas
 var msg := ""
 var ruim := false
+var album := false  # mostrando o Álbum no lugar das peças
+var album_sel := ""  # "chapeu_fogo"
+var album_novas: Array = []  # as que ganham a etiqueta "nova" nesta visita
 var botoes := {}  # testes
 var _corpo: Control
 var _icone_sel: Control
@@ -65,18 +68,34 @@ func atualizar() -> void:
 		_corpo.remove_child(c)
 		c.queue_free()
 	botoes.clear()
-	PecasGinasio.texto(_corpo, "Armadura do mago", 28, Tema.OURO, Rect2(24, 12, 330, 38), 0, true)
-	PecasGinasio.texto(_corpo, msg if msg != "" else "Vale no mapa e nas raids. Duelo contra mago é sem armadura.", 15,
+	PecasGinasio.texto(_corpo, "Álbum de armaduras" if album else "Armadura do mago", 28, Tema.OURO, Rect2(24, 12, 330, 38), 0, true)
+	PecasGinasio.texto(_corpo, msg if msg != "" else ("Complete um reino e ganhe o título dele." if album else "Vale no mapa e nas raids. Duelo contra mago é sem armadura."), 15,
 		(Tema.RUIM if ruim else Tema.BOM) if msg != "" else Tema.TEXTO_SUAVE, Rect2(330, 20, 500, 24))
 	var x := 850.0
 	for it in [["aco_negro", jogador.inventario.aco_negro], ["fragmento_minerio", Casa.quanto_tem(jogador, "fragmento_minerio")], ["po_espiritual", jogador.inventario.quantidade("po_espiritual")]]:
 		_icone(String(it[0]), Vector2(x, 14), 32, _corpo)
 		PecasGinasio.texto(_corpo, Rotina.milhar(int(it[1])), 17, Tema.TEXTO, Rect2(x + 38, 18, 96, 24), 0, true)
 		x += 138
-	_mago()
-	_detalhe()
-	_mochila()
+	if album:
+		AlbumArmaduraUI.montar(self, _corpo)
+	else:
+		_mago()
+		_detalhe()
+		_mochila()
+	var novas: int = Armadura.estado(jogador).get("album_novas", []).size()
+	botoes["album"] = PecasGinasio.botao(_corpo, "Voltar às peças" if album else "Álbum  %d de %d%s" % [AlbumArmadura.achadas(jogador), AlbumArmadura.total(), "  (%d nova%s)" % [novas, "" if novas == 1 else "s"] if novas > 0 else ""],
+		Rect2(20, 666, 280, 46), trocar_album, false, 17)
 	msg = ""
+
+
+func trocar_album() -> void:
+	album = not album
+	if album:
+		AlbumArmadura.estado(jogador)
+		album_novas = Armadura.estado(jogador).album_novas.duplicate()
+		AlbumArmadura.ver(jogador)
+		mudou.emit()
+	atualizar()
 
 
 func _icone(id: String, p: Vector2, tam: float, pai: Control) -> Control:

@@ -95,6 +95,10 @@ func _initialize() -> void:
 		m.abrir_armadura(int(Armadura.pecas(m.jogador)[i].uid))
 		await _conferir(m, "armadura " + Armadura.ORDEM[i])
 	m.bloqueado = false
+	m.abrir_armadura()
+	m.camada_modal.get_child(-1).trocar_album()
+	await _conferir(m, "album de armaduras")
+	m.bloqueado = false
 	m.abrir_ficha("poder")
 	await _conferir(m, "poder do mago")
 	# a Mochila com o maior deck possível e com o menor

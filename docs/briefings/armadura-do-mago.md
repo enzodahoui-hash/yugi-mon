@@ -19,5 +19,5 @@ E7.
 ## Recusado (não propor de novo sem o dono pedir)
 E12, E13, E14, E15, E16, E17.
 
-## Sem resposta
-E11 (Álbum). Não fazer até ele responder.
+## Aprovado depois (27/12)
+E11 Álbum: 35 peças (7 reinos x 5), um título por reino, um pelo álbum inteiro e 4 molduras do retrato. Sem força.

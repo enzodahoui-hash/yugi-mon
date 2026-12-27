@@ -131,6 +131,10 @@ static func _armadura(j: Jogador) -> Array:
 		var p := Armadura.melhor_solta(j, s)
 		if not p.is_empty():
 			return [{"id": "armadura", "titulo": "Armadura", "texto": "%s é melhor do que o que você veste." % Armadura.nome(p), "perto": 0.7, "acao": "armadura", "extra": int(p.uid)}]
+	for c in Armadura.cfg().conjuntos:  # álbum: falta uma peça para o título do reino
+		if AlbumArmadura.do_reino(j, c) == Armadura.ORDEM.size() - 1:
+			var s: String = Armadura.ORDEM.filter(func(x): return not AlbumArmadura.tem(j, x, c))[0]
+			return [{"id": "album", "titulo": "Álbum de armaduras", "texto": "Falta só: %s. Cai em: %s." % [Armadura.nome({"peca": s, "conj": c}), Armadura.cfg().pecas[s].de], "perto": 0.4, "acao": "album"}]
 	return []
 
 

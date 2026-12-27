@@ -230,6 +230,7 @@ static func ganhar(j: Jogador, peca: String, rar: String, conj: String, rng: Ran
 	for i in int(cfg().linhas[rar]):
 		p.linhas.append(_sortear_linha(rng, p.linhas.map(func(l): return l[0])))
 	e.pecas.append(p)
+	AlbumArmadura.registrar(j, p)
 	if e.pecas.size() > int(cfg().mochila):
 		var fraca := {}
 		for q in e.pecas:

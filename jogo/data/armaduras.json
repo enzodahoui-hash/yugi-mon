@@ -2,6 +2,24 @@
  "_sobre": "Armadura do mago (aprovada em 27/12: E1 a E6, E8, E9, E10). Lida por scripts/core/armadura.gd. Vale nas lutas do mapa e nas raids; nunca no Circuito nem em duelo contra mago (P5).",
  "nivel": 17,
  "mochila": 60,
+ "_album": "Álbum (E11): 7 reinos x 5 peças. Só título e moldura, nunca força. 'pecas' = quantas diferentes; com 'rar', só contam as daquela raridade.",
+ "album": {
+  "titulo": "Guardião do Arsenal",
+  "titulo_f": "Guardiã do Arsenal",
+  "molduras": [
+   {"id": "ferro", "nome": "Moldura de Ferro", "pecas": 10, "cor": "#a7a5bd"},
+   {"id": "prata", "nome": "Moldura de Prata", "pecas": 20, "cor": "#c4d4ea"},
+   {"id": "ouro", "nome": "Moldura de Ouro", "pecas": 35, "cor": "#f6c450"},
+   {"id": "arcana", "nome": "Moldura Arcana", "pecas": 35, "rar": "lendaria", "cor": "#b07afa"}
+  ],
+  "dica": {
+   "chapeu": "No Cerco vem do reino cercado; na Torre, de qualquer um.",
+   "manto": "É do reino da torre que você tomar.",
+   "luvas": "É do reino da mina em que você bater.",
+   "botas": "É do reino invadido.",
+   "cajado": "O tipo da raid escolhe o reino."
+  }
+ },
  "_pecas": "Valores por raridade (comum, rara, epica, lendaria) no +0; cada reforço soma 'por_reforco' do valor. O conjunto todo no máximo para em 'teto_luta' (P2: até +10%).",
  "por_reforco": 0.06,
  "teto_luta": 0.1,

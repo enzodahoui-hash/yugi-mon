@@ -1473,6 +1473,8 @@ func seguir_proximo_passo() -> void:
 			cerco_ui.abrir()
 		"armadura":
 			abrir_armadura(int(p.extra))
+		"album":
+			abrir_armadura(-1, true)
 		"oficina":
 			abrir_oficina(String(p.extra))
 		"mitica":
@@ -4235,7 +4237,7 @@ func abrir_espiritos() -> void:
 
 
 ## Armadura do mago (core/armadura.gd). `uid`: peça que já abre escolhida.
-func abrir_armadura(uid := -1) -> void:
+func abrir_armadura(uid := -1, no_album := false) -> void:
 	if bloqueado:
 		return
 	if not Armadura.liberada(jogador) and Armadura.pecas(jogador).is_empty():
@@ -4244,6 +4246,8 @@ func abrir_armadura(uid := -1) -> void:
 	var t := TelaArmadura.new()
 	t.jogador = jogador
 	t.sel = uid
+	if no_album:
+		t.ready.connect(t.trocar_album)
 	t.mudou.connect(func():
 		_aplicar_espiritos()
 		_aura_t = -9.0

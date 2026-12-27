@@ -50,6 +50,7 @@ func _initialize() -> void:
 	_quedas()
 	_salvos_e_poder()
 	_cartas()
+	_album()
 	await _duelo_sem_armadura()
 	await _mundo()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Jogador.caminho_save))
@@ -246,6 +247,55 @@ func _cartas() -> void:
 				_ok(b.carta_atual != Armadura.carta_de(p) and not b.deck.has(Armadura.carta_de(p)), "e só sai uma vez")
 
 
+## E11: o álbum lembra de tudo, dá título e moldura, e não dá força.
+func _album() -> void:
+	var j := _novo()
+	_ok(Conquistas.titulos(j).is_empty() and AlbumArmadura.arte_moldura(j) == "" and AlbumArmadura.total() == 35, "começa sem nada")
+	# save de antes do álbum: as peças que já tinha entram
+	var p := Armadura.ganhar(j, "botas", "rara", "neve", rng)
+	Armadura.estado(j).erase("album")
+	_ok(AlbumArmadura.tem(j, "botas", "neve", "rara") and not AlbumArmadura.tem(j, "botas", "neve", "epica") and AlbumArmadura.achadas(j) == 1, "save antigo já entra com as peças que tem")
+	Armadura.desmontar(j, int(p.uid))
+	_ok(Armadura.pecas(j).is_empty() and AlbumArmadura.achadas(j) == 1, "desmontar não tira do álbum")
+	var antes := j.avisos.size()
+	for s in Armadura.ORDEM:
+		_ok(Conquistas.titulos(j).is_empty(), "título só com as cinco")
+		Armadura.ganhar(j, s, "comum", "fogo", rng)
+	_ok(Conquistas.titulos(j).any(func(t): return t.id == "album:fogo" and t.texto == "Mago da Fornalha") and j.avisos.size() == antes + 1, "reino completo: título e um aviso")
+	for s in ["chapeu", "manto", "luvas", "botas"]:
+		Armadura.ganhar(j, s, "comum", "agua", rng)
+	Armadura.montar(j)
+	_ok(ProximoPasso.lista(j, 0).any(func(x): return x.id == "album" and String(x.texto).contains("Cajado da Maré Alta")), "o próximo passo diz a peça que falta")
+	for s in ["chapeu", "manto", "luvas", "botas"]:
+		AlbumArmadura.estado(j).erase(s + "_agua")
+	antes = j.avisos.size()
+	Armadura.ganhar(j, "botas", "comum", "fogo", rng)
+	_ok(j.avisos.size() == antes and AlbumArmadura.achadas(j) == 6, "peça repetida não avisa de novo")
+	j.titulo_ativo = "album:fogo"
+	_ok(Conquistas.titulo(j) == "Mago da Fornalha", "o título funciona")
+	for c in Armadura.cfg().conjuntos:
+		for s in Armadura.ORDEM:
+			Armadura.ganhar(j, s, "comum", c, rng)
+	_ok(AlbumArmadura.achadas(j) == 35 and AlbumArmadura.molduras(j).map(func(m): return m.id) == ["album_ferro", "album_prata", "album_ouro"], "35 peças: três molduras")
+	_ok(AlbumArmadura.arte_moldura(j).ends_with("album_ouro.png") and Conquistas.titulos(j).any(func(t): return t.texto == "Guardião do Arsenal"), "a melhor aparece sozinha, e o título do álbum inteiro")
+	AlbumArmadura.escolher_moldura(j, "album_ferro")
+	_ok(AlbumArmadura.usando(j, "album_ferro") and not AlbumArmadura.usando(j, "album_ouro"), "dá para escolher outra")
+	AlbumArmadura.escolher_moldura(j, "nenhuma")
+	_ok(AlbumArmadura.arte_moldura(j) == "" and AlbumArmadura.usando(j, "nenhuma"), "ou nenhuma")
+	for c in Armadura.cfg().conjuntos:
+		for s in Armadura.ORDEM:
+			Armadura.ganhar(j, s, "lendaria", c, rng)
+	_ok(AlbumArmadura.molduras(j).size() == 4, "todas lendárias: a Moldura Arcana")
+	for m in AlbumArmadura.cfg().molduras:
+		_ok(ResourceLoader.exists("res://arte/ui/moldura_album_%s.png" % m.id), "arte da " + String(m.nome))
+	var k: Jogador = Jogador.from_dict(JSON.parse_string(JSON.stringify(j.to_dict())))
+	_ok(AlbumArmadura.achadas(k, "lendaria") == 35 and AlbumArmadura.usando(k, "nenhuma") and Conquistas.titulo(k) == "Mago da Fornalha", "o save guarda")
+	# nada de força: tirando as peças, sobra zero
+	for s in Armadura.ORDEM:
+		Armadura.tirar(k, s)
+	_ok(Armadura.bonus(k, "captura") == 0.0 and Armadura.bonus_luta(k, ["fogo"]).atk == 0.0 and PoderMago.partes(k).any(func(x): return x[0] == "Armadura" and int(x[1]) == 0), "o álbum não dá força nenhuma")
+
+
 func _duelo_sem_armadura() -> void:
 	var j := _novo()
 	_conjunto(j, "fogo", "lendaria", 10)
@@ -346,6 +396,25 @@ func _mundo() -> void:
 	_ok(Armadura.fracas(j).is_empty(), "desmonta as fracas")
 	await _foto("armadura_mina")
 	t.botoes.salvo_1.pressed.emit()
+	# o álbum
+	for i in 30:
+		Armadura.ganhar(j, Armadura.ORDEM[i % 5], Armadura.sortear_raridade("bom", rng), Armadura.cfg().conjuntos.keys()[(i * 3) % 7], rng)
+	for s in Armadura.ORDEM:
+		Armadura.ganhar(j, s, "epica", "vento", rng)
+	t.atualizar()
+	await _foto("armadura_com_album")
+	t.botoes.album.pressed.emit()
+	_ok(t.album and Armadura.estado(j).album_novas.is_empty(), "abre o álbum e as novas contam como vistas")
+	t.botoes.album_botas_agua.pressed.emit()
+	await _foto("armadura_album")
+	t.botoes.moldura_album_ferro.pressed.emit()
+	_ok(AlbumArmadura.usando(j, "album_ferro"), "o botão usa a moldura")
+	t.botoes.album.pressed.emit()
+	_ok(not t.album, "volta às peças")
+	await _fechar(mundo)
+	mundo.abrir_armadura(-1, true)
+	await process_frame
+	_ok(mundo.camada_modal.get_child(-1).album, "o próximo passo abre direto no álbum")
 	await _fechar(mundo)
 	mundo.abrir_ficha("poder")
 	await _foto("ficha_poder")

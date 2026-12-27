@@ -125,19 +125,20 @@ func _montar_mago() -> void:
 		tr.size = Vector2(200, 200)
 		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(tr)
-	var mold := Circuito.moldura(jogador)  # prêmio do Circuito dos Magos
+	var mold := AlbumArmadura.arte_moldura(jogador)  # prêmio do Circuito dos Magos ou do Álbum de armaduras
 	if mold != "":
 		var qm := TextureRect.new()
-		qm.name = "MolduraCircuito"
+		qm.name = "MolduraRetrato"
 		qm.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		qm.texture = load("res://arte/ui/moldura_circuito_%s.png" % mold)
+		qm.texture = load(mold)
 		qm.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		qm.position = Vector2(62, 32)
 		qm.set_deferred("size", Vector2(248, 240))
 		qm.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(qm)
-	_centro(Tema.label("Poder do Mago: %s" % milhar(PoderMago.total(jogador)), 17, Tema.OURO, true), 24)
-	_centro(Tema.label(jogador.nome, 28, Tema.TEXTO, true), 276)
+	var placa := PecasGinasio.painel(self, Rect2(86, 250, 200, 26), Color("#150e26"), Tema.OURO, 1, 8)
+	PecasGinasio.texto(placa, "Poder  %s" % milhar(PoderMago.total(jogador)), 16, Tema.OURO, Rect2(0, 1, 200, 24), 1, true)
+	_centro(Tema.label(jogador.nome, 28, Tema.TEXTO, true), 278)
 	var tit := Conquistas.titulo(jogador)
 	_centro(Tema.label(("“%s”" % tit) if tit != "" else "sem título", 17, Tema.OURO if tit != "" else Tema.TEXTO_SUAVE), 312)
 	_centro(Tema.label("%s  ·  Nível %d" % [cl.get("nome", ""), jogador.nivel], 17, cor), 336)
