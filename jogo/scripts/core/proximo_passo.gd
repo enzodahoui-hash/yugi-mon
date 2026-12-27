@@ -9,7 +9,7 @@ const COMPRAR := 0.62
 
 
 static func lista(j: Jogador, t: int) -> Array:
-	var r: Array = _invasao(j) + _cerco(j) + _meta(j, t) + _circuito(j, t) + _rivais(j, t) + _torres(j) + _enigma(j) + _torre(j) + _mitica(j, t) + _desafio(j) + _armadura(j) + _oficina(j)
+	var r: Array = _invasao(j) + _cerco(j) + _meta(j, t) + _circuito(j, t) + _rivais(j, t) + _torres(j) + _enigma(j) + _torre(j) + _mitica(j, t) + _desafio(j) + _armadura(j) + _baus(j) + _oficina(j)
 	r.sort_custom(func(a, b): return float(a.perto) > float(b.perto))
 	return r
 
@@ -51,6 +51,19 @@ static func _cerco(j: Jogador) -> Array:
 	var f := int(Cerco.estado(j).fase)
 	return [{"id": "cerco", "titulo": "Cerco de Domingo", "texto": "%s o castelo: fase %d de %d, só até hoje à noite." % ["Defenda" if Cerco.defendendo(j) else "Tome", f + 1, Cerco.fases().size()],
 		"perto": 0.9 + 0.03 * f, "acao": "cerco", "icone": "cerco"}]
+
+
+static func _baus(j: Jogador) -> Array:
+	if not BausMundo.liberado(j):
+		return []
+	if BausMundo.tem_mapa(j):
+		return [{"id": "tesouro", "titulo": "Mapa do Tesouro", "texto": "O seu mapa está inteiro. Descubra que lugar é este e cave no X.", "perto": 0.85, "acao": "baus", "icone": "mapa_tesouro"}]
+	var m := BausMundo.proximo_marco(j)
+	if m.is_empty():
+		return []
+	var n := int(BausMundo.estado(j).abertos)
+	return [{"id": "baus", "titulo": "Baús pelo mundo", "texto": "%d de %d baús hoje para ganhar %s." % [n, int(m[0]), Rotina.conta(int(m[2]), Rotina.nome_item(String(m[1])))],
+		"perto": 0.25 + 0.6 * n / float(m[0]), "acao": "baus", "icone": "bau_reforcado"}]
 
 
 static func _torre(j: Jogador) -> Array:

@@ -131,6 +131,7 @@ var _aura_t := -9.0  # aura das relíquias (ui/aura_mago.gd)
 var _aura_grau := 0
 var _aura_cor := Color.WHITE
 var cerco_ui: CercoUI  # cerco de domingo: bandeiras no castelo, tela e lutas (core/cerco.gd)
+var baus_ui: BausUI  # baús do dia espalhados pelos reinos e o Mapa do Tesouro (core/baus_mundo.gd)
 var invasao_ui: InvasaoUI  # Alfas dourados no mapa por 10 minutos (core/invasao.gd)
 var ermo_ui: ErmoUI  # o lugar sombrio do nível 40 (core/ermo.gd)
 var ultimo_fim := -1  # como acabou a última luta com criatura selvagem (Batalha.Estado)
@@ -173,6 +174,7 @@ func _ready() -> void:
 	ermo_ui = ErmoUI.new(self)
 	invasao_ui = InvasaoUI.new(self)
 	cerco_ui = CercoUI.new(self)
+	baus_ui = BausUI.new(self)
 	montarias_ui = MontariasUI.new(self)
 	falas_ui = FalasUI.new(self)
 	rng.randomize()
@@ -270,6 +272,7 @@ func _entrar_mapa(id: String, onde: Vector2i, na_chegada := false) -> void:
 	ermo_ui.ao_entrar()
 	invasao_ui.ao_entrar()
 	cerco_ui.ao_entrar()
+	baus_ui.ao_entrar()
 	andarilhos_ui.ao_entrar()
 	Companheiro.ao_visitar_reino(jogador, mapa.id)
 	jogador.mundo.mapa = mapa.id
@@ -1105,6 +1108,8 @@ func _montar() -> void:
 		var itens: Array = [["pergaminho", "Livro de Missões", "J", "A Crônica, histórias e missões", abrir_diario],
 			["calendario_rotina", "Semana dos Reinos", "Q", "Tipo do dia, eventos e Torneio", semana_ui.abrir],
 			["vigilia" if ResourceLoader.exists("res://arte/itens/vigilia.png") else "lanterna_mineiro", "Vigília", "N", "O mago minera ou caça sozinho", alternar_vigilia]]
+		if BausMundo.liberado(jogador):
+			itens.append(["bau_reforcado", "Baús e tesouros", "", "Mapa do Tesouro completo: ache o X" if BausMundo.tem_mapa(jogador) else "%d abertos hoje  ·  %d de %d pedaços do mapa" % [int(BausMundo.estado(jogador).abertos), mini(int(BausMundo.estado(jogador).pedacos), int(BausMundo.cfg().mapa.pedacos)), int(BausMundo.cfg().mapa.pedacos)], baus_ui.abrir])
 		if Guilda.estado(jogador).aberta:
 			itens.append(["contrato_guilda", "Guilda", "", "Procurados, serviços, posto e Brasões", guilda_ui.abrir])
 		if Circuito.liberado(jogador):
@@ -1471,6 +1476,8 @@ func seguir_proximo_passo() -> void:
 			invasao_ui.abrir()
 		"cerco":
 			cerco_ui.abrir()
+		"baus":
+			baus_ui.abrir()
 		"armadura":
 			abrir_armadura(int(p.extra))
 		"album":
@@ -2104,6 +2111,7 @@ func _process(dt: float) -> void:
 	andarilhos_ui.processar(dt)
 	invasao_ui.processar(dt)
 	cerco_ui.processar(dt)
+	baus_ui.processar(dt)
 	montarias_ui.processar(dt)
 	btn_montar.visible = mapa.exterior and Montarias.pronta(jogador) != ""
 	cronica_ui.processar(dt)
@@ -2533,6 +2541,8 @@ func _texto_dica(f: Vector2i) -> String:
 			return invasao_ui.dica(ex)
 		if cerco_ui.eh(ex):
 			return cerco_ui.dica(ex)
+		if baus_ui.eh(ex):
+			return baus_ui.dica(ex)
 		return semana_ui.dica(ex) if semana_ui.eh(ex) else festa_ui.dica(ex)
 	var t := mapa.tile(f) if mapa.dentro(f) else ""
 	if not mapa.exterior:
@@ -2644,6 +2654,8 @@ func interagir(c: Vector2i) -> void:
 			invasao_ui.interagir(String(mapa.extras[c]))
 		elif cerco_ui.eh(String(mapa.extras[c])):
 			cerco_ui.interagir(String(mapa.extras[c]))
+		elif baus_ui.eh(String(mapa.extras[c])):
+			baus_ui.interagir(String(mapa.extras[c]))
 		elif rua_ui.eh(String(mapa.extras[c])):
 			rua_ui.interagir(String(mapa.extras[c]))
 		elif semana_ui.eh(String(mapa.extras[c])):
@@ -3436,6 +3448,8 @@ func _premiar_selvagem(b: Batalha, cena: Control, res: Dictionary) -> Dictionary
 	Festas.fichas_da_batalha(jogador, b.inimigo.especie_id, ganhou, rng)
 	if ganhou and invasao_ui.lutando >= 0:
 		Invasao.venceu(jogador, invasao_ui.lutando)
+	if ganhou and baus_ui.lutando >= 0:
+		BausMundo.do_mapa(jogador, mapa.id)[baus_ui.lutando].caiu = true
 	if ganhou:
 		for id in Oficios.drop_batalha(jogador, b.inimigo.elementos, rng):
 			linhas.append("+1 %s (despensa de casa)" % Oficios.nome(String(id)))
@@ -5419,6 +5433,7 @@ func _desenhar_mundo() -> void:
 	lista.append_array(rua_ui.lista())
 	lista.append_array(invasao_ui.lista())
 	lista.append_array(cerco_ui.lista())
+	lista.append_array(baus_ui.lista())
 	lista.append_array(andarilhos_ui.lista())
 	for k in mapa.npcs:
 		var p: PackedStringArray = String(k).split(",")
@@ -5470,6 +5485,8 @@ func _desenhar_mundo() -> void:
 				invasao_ui.desenhar(c, o)
 			"cerco":
 				cerco_ui.desenhar(c, o)
+			"bau":
+				baus_ui.desenhar(c, o)
 			"seguidor":
 				casa_ui.desenhar_seguidor(c, companheiro, _comp_vis, _comp_olha, pos_vis.distance_to(Vector2(pos)) > 0.02)
 				_desenhar_fragmento(c, (_comp_vis + Vector2(0.5, 0.9)) * T - camera - Vector2(0, CasaUI.altura_na_casa(companheiro)))

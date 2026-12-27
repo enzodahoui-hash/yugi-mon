@@ -25,6 +25,8 @@ static func raridade(id: String) -> String:
 		r = String(Espiritos.dados(id.get_slice("|", 1)).get("raridade", ""))
 	elif id.begins_with("armadura_"):
 		r = id.get_slice("_", 2)
+	elif id.begins_with("espirito_") or id.begins_with("reliquia_"):
+		r = id.get_slice("_", 1)
 	elif not id in FREQUENTES:
 		r = String((Dados.itens.get(id, {}) as Dictionary).get("raridade", ""))
 	r = r.replace("é", "e").trim_suffix("o").trim_suffix("a")

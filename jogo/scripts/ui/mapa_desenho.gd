@@ -22,12 +22,16 @@ func _init(mundo: Node) -> void:
 
 
 func tipo(c: Vector2i) -> String:
-	var t: String = m.mapa.tile(c)
-	if m.mapa.predios.has(t) or (t in PREDIOS and not m.mapa.sprites.has(t)):
+	return tipo_de(m.mapa, c)
+
+
+static func tipo_de(mapa: Mapa, c: Vector2i) -> String:
+	var t: String = mapa.tile(c)
+	if mapa.predios.has(t) or (t in PREDIOS and not mapa.sprites.has(t)):
 		return "predio"
 	if t in "TPY":
 		return "copa"
-	match m.mapa.chao_de(c):
+	match mapa.chao_de(c):
 		"~": return "agua"
 		"=", ":", "_", "g": return "caminho"
 		"\"": return "grama"
@@ -121,7 +125,7 @@ func pintar(img: Image, c: Vector2i, q: int) -> void:
 		img.fill_rect(Rect2i(o + Vector2i(2, 2), Vector2i(q - 4, q - 4)), Color("#bfe6ff"))
 	elif String(m.mapa.extras.get(c, "")) == "arvore":
 		_copa(img, o, q, Color("#1f9a6c"))
-	elif not m.mapa.passavel(c):  # objeto pequeno: só um ponto discreto
+	elif not m.mapa.passavel(c) and not String(m.mapa.extras.get(c, "")).begins_with("bau|"):  # objeto pequeno: só um ponto discreto
 		img.fill_rect(Rect2i(o + Vector2i(q / 3, q / 3), Vector2i(q / 3, q / 3)), (_cor[tp] as Color).darkened(0.3))
 
 
@@ -159,6 +163,7 @@ static func por_cima(m: Node, cv: Control, esc: Vector2, simbolo: float) -> void
 	m.andarilhos_ui.desenhar_mini(cv, esc)
 	m.cronica_ui.desenhar_mini(cv, esc)
 	m.invasao_ui.desenhar_mini(cv, esc)
+	m.baus_ui.desenhar_mini(cv, esc)
 
 
 ## O mago: seta que aponta para onde ele olha.

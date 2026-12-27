@@ -1,0 +1,39 @@
+{
+ "_sobre": "Baús pelo mundo (27/12, pedido do dono: 'quero esse drop bem interessante, baús espalhados pelo game, deck de espíritos'). Todo dia cada reino esconde 5: 3 simples, 1 guardado por um Alfa e 1 assombrado, que foge 3 vezes. O deck de espíritos escolhido na hora puxa um prêmio a mais. Lido por scripts/core/baus_mundo.gd; no mapa é scripts/ui/baus_ui.gd.",
+ "nivel": 8,
+ "por_mapa": ["simples", "simples", "simples", "guardado", "assombrado"],
+ "tipos": {
+  "simples": {"nome": "Baú simples", "cor": "#ffd98a", "premios": 2, "pedaco": 0.1},
+  "guardado": {"nome": "Baú guardado", "cor": "#ffb52e", "premios": 2, "pedaco": 0.3, "armadura": "normal", "dica": "Vença o Alfa que toma conta dele."},
+  "assombrado": {"nome": "Baú assombrado", "cor": "#6ff2ff", "premios": 1, "pedaco": 0.3, "fixos": [["espirito_incomum", 3, 1.0], ["espirito_raro", 1, 0.15]], "dica": "Ele foge 3 vezes. Siga as chamas."}
+ },
+ "_premios": "[item, mínimo, máximo, peso, nível mínimo]. O Aço cresce com o nível do mago (aco_nivel: base + nível x por_nivel) e é pouco de propósito: Aço quem dá é a mina.",
+ "aco_nivel": {"base": 0.6, "por_nivel": 0.02},
+ "premios": [
+  ["aco", 250, 450, 8], ["selo_cobre", 4, 8, 6], ["selo_prata", 2, 3, 6, 10], ["selo_ouro", 1, 1, 4, 20], ["pocao", 3, 5, 5],
+  ["super_pocao", 1, 2, 5, 15], ["reviver", 1, 1, 4], ["jabuticaba_runica", 1, 2, 5], ["caja_gemeo", 1, 1, 4], ["pitanga_dourada", 1, 1, 2, 20],
+  ["po_arcano", 200, 400, 6], ["essencia", 1, 3, 4], ["carta_aleatoria", 1, 1, 1.5], ["doce_universal", 1, 1, 1.5, 20], ["ovo_incomum", 1, 1, 1]
+ ],
+ "_decks": "Cada deck puxa até 'por_dia' vezes por dia. A força soma os espíritos dele (pontos por raridade + meia por estrela acima da 1ª) e diz a chama: 1, 2 ou 3. 'puxa' tem uma lista por chama: [item, quantidade, chance]. armadura:<sorteio> vira peça do reino onde está o baú; frutas sorteia as da captura.",
+ "deck": {
+  "por_dia": 4,
+  "pontos": {"incomum": 1, "raro": 2, "epico": 3, "lendario": 5},
+  "chamas": [1, 5, 11],
+  "puxa": [
+   {"texto": "armadura do reino", "icone": "arm_chapeu_fogo", "chama": [[["armadura:normal", 1, 0.45], ["super_pocao", 1, 1.0]], [["armadura:normal", 1, 1.0]], [["armadura:bom", 1, 1.0], ["super_pocao", 2, 1.0]]]},
+   {"texto": "minério e Gemas", "icone": "fragmento_minerio", "chama": [[["fragmento_minerio", 1, 1.0], ["essencia", 1, 1.0]], [["fragmento_minerio", 2, 1.0], ["essencia", 3, 1.0]], [["fragmento_minerio", 3, 1.0], ["essencia", 6, 1.0]]]},
+   {"texto": "selos e frutas", "icone": "selo_ouro", "chama": [[["selo_prata", 2, 1.0], ["frutas", 1, 1.0]], [["selo_ouro", 1, 1.0], ["frutas", 2, 1.0]], [["selo_ouro", 2, 1.0], ["frutas", 3, 1.0], ["selo_diamante", 1, 0.25]]]},
+   {"texto": "espíritos e estudo", "icone": "po_espiritual", "chama": [[["espirito_incomum", 2, 1.0]], [["espirito_incomum", 3, 1.0], ["espirito_raro", 1, 0.15]], [["espirito_incomum", 4, 1.0], ["espirito_raro", 1, 0.35], ["cha_estudo", 1, 0.5]]]}
+  ]
+ },
+ "assombrado": {"fugas": 3, "perto": 2.6, "de": 7, "ate": 13},
+ "ve_de": 13,
+ "marcos": [[5, "selo_ouro", 2], [10, "tesouro_prata", 1], [20, "bau_espiritual", 1], [30, "tesouro_runico", 1]],
+ "mapa": {
+  "_sobre": "Mapa do Tesouro: 4 pedaços viram um mapa desenhado de um lugar de um reino aberto. O X está no chão de verdade. Não tem prazo. 'fixos' sempre vêm; 'sorte' é um só, sorteado pelo peso.",
+  "pedacos": 4,
+  "armadura": "otimo",
+  "fixos": [["aco", 2500], ["doce_universal", 3], ["selo_diamante", 1]],
+  "sorte": [["espirito_epico", 1, 3], ["reliquia_epica", 1, 3], ["ovo_epica", 1, 2], ["carta_suprema", 1, 2], ["espirito_lendario", 1, 0.4]]
+ }
+}
