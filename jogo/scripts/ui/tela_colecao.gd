@@ -54,7 +54,7 @@ var _sub: Control = null  # tela por cima (criatura ou expedição)
 
 const ORDENS := [["poder", "Mais fortes"], ["fracas", "Mais fracas"], ["iv", "Maior IV"], ["nivel", "Maior nível"], ["recente", "Mais recentes"], ["nome", "Nome (A a Z)"], ["numero", "Nº do Bestiário"]]
 const RARIDADES := [["", "Todas"], ["comum", "Comum"], ["incomum", "Incomum"], ["rara", "Rara"], ["epica", "Épica"], ["lendaria", "Lendária"], ["mitica", "Mítica"]]
-const ELEMENTOS := ["fogo", "agua", "floresta", "pedra", "vento", "neve", "pantano", "metal", "eletrico", "fantasma", "dragao"]
+const ELEMENTOS := ["fogo", "agua", "floresta", "pedra", "vento", "neve", "pantano", "metal", "eletrico", "fantasma", "dragao", "neutro"]
 const RAPIDAS := [["ate50", "IV até 50%", 50], ["ate70", "IV até 70%", 70], ["ate89", "Todas as fracas", 89]]
 const VERMELHO := Color("#ff7a6a")
 
@@ -631,7 +631,7 @@ func _montar_filtros() -> void:
 	var i := 0
 	for el in [""] + ELEMENTOS:
 		var e: String = el
-		_ficha_filtro(p, "Todos" if e == "" else Dados.nome_elemento(e), Rect2(18 + (i % 6) * 139, 42 + (i / 6) * 50, 133, 44), elemento == e, Tema.OURO if e == "" else Tema.cor_elemento(e),
+		_ficha_filtro(p, "Todos" if e == "" else Dados.nome_elemento(e), Rect2(18 + (i % 7) * 119, 42 + (i / 7) * 50, 113, 44), elemento == e, Tema.OURO if e == "" else Tema.cor_elemento(e),
 				mudar.bind(func(): elemento = e))
 		i += 1
 	PecasGinasio.texto(p, "Raridade", 17, Tema.OURO, Rect2(20, 148, 200, 26), 0, true)
