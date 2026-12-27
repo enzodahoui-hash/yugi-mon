@@ -110,7 +110,7 @@ static func _circuito(j: Jogador, t: int) -> Array:
 			"perto": 0.7 + 0.25 * feitos / total, "acao": "circuito"}]
 	if Circuito.series_restantes(j, t) <= 0:
 		return []
-	return [{"id": "circuito", "titulo": "Circuito dos Magos", "texto": "Comece uma série: você está na divisão %s e ainda tem %d com prêmio hoje." % [Circuito.nome(int(e.div)), Circuito.series_restantes(j, t)],
+	return [{"id": "circuito", "titulo": "Circuito dos Magos", "texto": "Divisão %s. Comece uma série: %d com prêmio hoje." % [Circuito.nome(int(e.div)), Circuito.series_restantes(j, t)],
 		"perto": 0.5, "acao": "circuito"}]
 
 

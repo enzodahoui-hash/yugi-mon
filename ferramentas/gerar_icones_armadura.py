@@ -1,109 +1,509 @@
-"""Ícones das peças da armadura do mago: 5 peças nas cores dos 7 reinos (jogo/arte/itens/arm_<peça>_<reino>.png).
-Desenho próprio em SVG, passado para PNG pelo Chromium do Playwright (só na máquina de quem gera; o jogo usa os PNG).
-Uso: python3 ferramentas/gerar_icones_armadura.py"""
-import json, subprocess, tempfile
+"""Arte das 35 peças da armadura do mago (jogo/arte/itens/arm_<peça>_<reino>.png).
+Pedido do dono (27/12): "artes exclusivas, interessantes, diferentes, criativas". Nenhuma peça é a outra repintada:
+cada reino tem uma ideia (vulcão e forja, mar, golem, vendaval, gelo, mata viva, brejo) e cada peça tem a sua forma.
+Desenho próprio em SVG, passado para PNG pelo Chromium do Playwright (só na máquina de quem gera).
+Uso: python3 ferramentas/gerar_icones_armadura.py [peça ou reino...]"""
+import json, math, subprocess, sys, tempfile
 from pathlib import Path
+
+from PIL import Image
 
 RAIZ = Path(__file__).resolve().parent.parent
 SAIDA = RAIZ / "jogo/arte/itens"
 # claro, cor, escuro, metal claro, metal escuro, brilho
 CORES = {
     "fogo": ("#ff9a5c", "#c8402a", "#5e1420", "#ffd98a", "#a8641e", "#ffb13d"),
-    "agua": ("#7cc8ff", "#2b6fc4", "#142c6b", "#e6f4ff", "#6f93b8", "#5fe0ff"),
+    "agua": ("#7cc8ff", "#2b6fc4", "#142c6b", "#fff3d6", "#d79a6c", "#5fe0ff"),
     "pedra": ("#d9b98c", "#8a6440", "#3f2a1e", "#d6d3cc", "#6d6a70", "#ffcf6b"),
-    "vento": ("#b9f5e4", "#4aa99a", "#1b4d56", "#f4f0d0", "#a8a070", "#d6fff2"),
-    "neve": ("#ffffff", "#9cc3e6", "#4a6a9e", "#e3f3ff", "#7f9cc4", "#bff0ff"),
-    "floresta": ("#a4dc7a", "#3f8b46", "#1a4326", "#e8c07a", "#7b5326", "#d8ff8a"),
-    "pantano": ("#c7a0f0", "#6d48a8", "#2c1a52", "#b9d68a", "#5a6e34", "#a8ff7a"),
+    "vento": ("#c9fbec", "#4fb8a5", "#1b4d56", "#fff6d0", "#b99a4c", "#e6fff6"),
+    "neve": ("#ffffff", "#8dbbe6", "#36558f", "#f0f8ff", "#8aa5cc", "#aeeaff"),
+    "floresta": ("#a9e06f", "#3f8b46", "#1a4326", "#e8c07a", "#6f4824", "#ffe27a"),
+    "pantano": ("#c79af5", "#7043ad", "#2c1a52", "#c9e88a", "#4f6b2e", "#a8ff7a"),
 }
-# símbolo de cada reino, num quadro de 20x20 com centro em 0,0
-SIMBOLO = {
-    "fogo": "M0,-10 C6,-4 8,0 7,4 C6,9 2,10 0,10 C-3,10 -7,8 -7,3 C-7,0 -4,-2 -4,-5 C-2,-4 -1,-3 -1,-1 C1,-4 1,-7 0,-10Z",
-    "agua": "M0,-10 C5,-3 8,1 8,4 A8,7 0 0 1 -8,4 C-8,1 -5,-3 0,-10Z",
-    "pedra": "M0,-9 L8,-4 L8,5 L0,10 L-8,5 L-8,-4Z",
-    "vento": "M-9,-3 C-4,-9 7,-9 8,-2 C8,3 1,4 0,0 C2,1 4,0 3,-2 C1,-5 -5,-4 -9,-3Z M-8,3 C-3,1 0,4 3,6 C6,8 9,6 9,3 C9,10 2,11 -1,8 C-4,5 -6,4 -8,3Z",
-    "neve": "M-1.2,-10H1.2V-5L5,-8L6.5,-6L2,-1.2H10V1.2H2L6.5,6L5,8L1.2,5V10H-1.2V5L-5,8L-6.5,6L-2,1.2H-10V-1.2H-2L-6.5,-6L-5,-8L-1.2,-5Z",
-    "floresta": "M8,-9 C9,2 4,9 -5,8 L-8,10 L-7,6 C-9,-3 -2,-8 8,-9Z",
-    "pantano": "M0,-9 C7,-9 10,-3 9,1 H3 V7 C3,10 -3,10 -3,7 V1 H-9 C-10,-3 -7,-9 0,-9Z",
-}
+K = "#1c1228"
+C = P = D = M = N = B = ""  # cores do reino da vez
 
 
-def simbolo(el, x, y, k, cor, ct="none", cl=0):
-    return f'<path d="{SIMBOLO[el]}" transform="translate({x},{y}) scale({k})" fill="{cor}" stroke="{ct}" stroke-width="{cl}"/>'
+def f(d, cor="url(#pano)", w=3, resto=""):
+    """Forma com contorno."""
+    return f'<path d="{d}" fill="{cor}" stroke="{K}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round" {resto}/>'
 
 
-def chapeu(e):
-    return f'''
-<path d="M10,96 C14,84 44,78 66,78 C92,78 116,86 119,95 C121,104 92,113 64,113 C36,113 8,106 10,96Z" fill="url(#pano)" {T}/>
-<path d="M22,98 C38,105 92,105 108,96 C104,103 84,108 64,108 C44,108 28,105 22,98Z" fill="{D}" opacity=".55"/>
-<path d="M33,92 C36,66 44,44 57,28 C66,17 82,10 101,15 C108,17 109,24 103,26 C93,27 87,31 86,38 C88,56 95,76 98,91 C82,100 48,101 33,92Z" fill="url(#pano)" {T}/>
-<path d="M57,28 C66,17 82,10 101,15 C92,17 74,24 68,38 C60,56 57,78 58,97 C49,97 39,96 33,92 C36,66 44,44 57,28Z" fill="{C}" opacity=".35"/>
-<path d="M86,38 C80,42 74,44 70,42 M88,52 C82,58 76,60 72,58" fill="none" stroke="{D}" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
-<path d="M33,92 C34,87 35,82 36,78 C54,85 78,85 95,77 C96,82 97,87 98,91 C82,100 48,101 33,92Z" fill="url(#metal)" {T}/>
-<circle cx="66" cy="88" r="13" fill="{D}" {T}/><circle cx="66" cy="88" r="10.5" fill="url(#gema)"/>{simbolo(e,66,88,.72,"#fff")}
-<circle cx="103" cy="21" r="6" fill="url(#gema)" {T}/>'''
+def s(d, cor, op=1.0):
+    """Mancha sem contorno (luz e sombra)."""
+    return f'<path d="{d}" fill="{cor}" opacity="{op}"/>'
 
 
-def manto(e):
-    return f'''
-<path d="M44,24 C30,30 22,42 18,60 C13,82 10,100 9,114 C24,121 42,112 50,117 C60,123 70,123 79,117 C88,112 105,121 119,114 C118,100 115,82 110,60 C106,42 98,30 84,24Z" fill="url(#pano)" {T}/>
-<path d="M50,40 C46,66 42,92 40,114 C44,114 47,115 50,117 C60,123 70,123 79,117 C82,115 85,114 88,114 C86,92 82,66 78,40Z" fill="{D}" opacity=".8"/>
-<path d="M34,40 C28,62 24,88 23,115 M94,40 C100,62 104,88 105,115" fill="none" stroke="{D}" stroke-width="3" stroke-linecap="round" opacity=".6"/>
-<path d="M27,46 C22,66 18,88 16,108" fill="none" stroke="{C}" stroke-width="4" stroke-linecap="round" opacity=".7"/>
-<path d="M9,114 C24,121 42,112 50,117 C60,123 70,123 79,117 C88,112 105,121 119,114 L118,107 C104,113 88,105 79,110 C70,115 60,115 50,110 C42,105 26,113 10,107Z" fill="url(#metal)" stroke="{D}" stroke-width="1.5"/>
-<path d="M38,14 C32,22 34,34 44,42 C52,47 76,47 84,42 C94,34 96,22 90,14 C86,24 78,29 64,29 C50,29 42,24 38,14Z" fill="url(#pano)" {T}/>
-<path d="M40,18 C44,28 52,33 64,33 C76,33 84,28 88,18" fill="none" stroke="{M}" stroke-width="3" stroke-linecap="round"/>
-<circle cx="64" cy="45" r="14" fill="url(#metal)" {T}/><circle cx="64" cy="45" r="10" fill="url(#gema)"/>{simbolo(e,64,45,.7,"#fff")}'''
+def l(d, cor, w=2.5, op=1.0):
+    """Traço."""
+    return f'<path d="{d}" fill="none" stroke="{cor}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" opacity="{op}"/>'
 
 
-def luvas(e):
-    uma = f'''<path d="M22,62 C18,56 16,44 20,41 C25,38 28,46 31,53 L30,26 C30,19 39,19 40,26 L42,46 L43,19 C44,12 53,13 53,20 L53,46 L56,23 C57,16 66,18 65,25 L63,50 L67,34 C69,28 77,30 75,37 L69,70 C67,80 62,84 60,88 L30,88 C29,78 26,69 22,62Z" fill="url(#pano)" {T}/>
-<path d="M36,52 L37,28 M48,48 L48,22 M59,50 L60,27" stroke="{C}" stroke-width="3" stroke-linecap="round" opacity=".6"/>
-<path d="M32,66 C40,60 56,60 66,64" fill="none" stroke="{D}" stroke-width="2.5" opacity=".55"/>
-<path d="M27,86 L63,86 L68,112 C54,118 36,118 22,112Z" fill="url(#pano)" {T}/>
-<path d="M27,84 L63,84 L65,94 C52,98 38,98 25,94Z" fill="url(#metal)" {T}/>
-<circle cx="46" cy="72" r="9" fill="url(#metal)" stroke="{D}" stroke-width="2"/><circle cx="46" cy="72" r="6.5" fill="url(#gema)"/>{simbolo(e,46,72,.46,"#fff")}'''
-    return f'<g transform="translate(128,6) scale(-.86,.86) rotate(-8 64 64)">{uma}</g><g transform="translate(-3,10) scale(.94) rotate(-6 64 64)">{uma}</g>'
+def o(x, y, r, cor="url(#gema)", w=2.6):
+    b = f' stroke="{K}" stroke-width="{w}"' if w else ""
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{cor}"{b}/>'
 
 
-def botas(e):
-    uma = f'''<path d="M34,16 L70,16 L69,68 C76,78 100,80 106,92 C109,98 108,104 107,108 L34,108 C31,92 35,76 35,62Z" fill="url(#pano)" {T}/>
-<path d="M40,24 L42,64 C42,78 39,90 40,102" fill="none" stroke="{C}" stroke-width="5" stroke-linecap="round" opacity=".55"/>
-<path d="M68,68 C62,74 54,76 47,75 M71,75 C65,82 57,85 50,84" fill="none" stroke="{D}" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
-<path d="M33,104 L108,104 C109,110 108,115 106,117 L76,117 L72,112 L58,117 L34,117 C31,113 32,108 33,104Z" fill="{D}" {T}/>
-<path d="M30,13 C42,8 62,8 74,13 L73,30 C62,35 42,35 31,30Z" fill="url(#metal)" {T}/>
-<circle cx="52" cy="22" r="9" fill="url(#gema)" stroke="{D}" stroke-width="2"/>{simbolo(e,52,22,.6,"#fff")}
-<path d="M86,83 C96,86 104,91 106,99 L92,99 C91,92 89,87 86,83Z" fill="url(#metal)" stroke="{D}" stroke-width="2"/>'''
-    return f'<g transform="translate(28,-2) scale(.88)"><g opacity=".96">{uma}</g></g><g transform="translate(-14,10) scale(.95)">{uma}</g>'
+def gema(x, y, r):
+    return o(x, y, r) + f'<ellipse cx="{x - r * .32}" cy="{y - r * .38}" rx="{r * .3}" ry="{r * .2}" fill="#fff" opacity=".9"/>'
 
 
-def cajado(e):
-    return f'''
-<g transform="translate(-4,6) scale(.95) rotate(38 64 64)">
-<path d="M60,50 C57,72 66,86 61,104 C59,116 62,126 64,134 C68,126 69,116 68,104 C72,86 64,72 68,50Z" fill="url(#madeira)" {T}/>
-<path d="M63,58 C61,74 69,88 64,106" fill="none" stroke="#fff" stroke-width="1.6" opacity=".35"/>
-<path d="M57,72 L70,69 L71,77 L58,80Z M58,98 L70,95 L71,103 L59,106Z" fill="url(#metal)" stroke="{D}" stroke-width="2"/>
-<path d="M41,-14 C22,8 30,44 56,52 L58,60 L70,60 L72,52 C98,44 106,8 87,-14 C94,8 88,34 72,40 C66,42 62,42 56,40 C40,34 34,8 41,-14Z" fill="url(#metal)" {T}/>
-<circle cx="64" cy="13" r="23" fill="{B}" opacity=".3"/>
-<circle cx="64" cy="13" r="17" fill="url(#gema)" {T}/>
-</g>
-<g transform="translate(86.6,28.6)">{simbolo(e,0,0,1.05,"#fff")}</g>
-<path d="M104,8 l2,5 5,2 -5,2 -2,5 -2,-5 -5,-2 5,-2Z M72,8 l1.4,3.5 3.6,1.5 -3.6,1.5 -1.4,3.5 -1.4,-3.5 -3.6,-1.5 3.6,-1.5Z" fill="#fff"/>'''
+def g(t, *partes):
+    return f'<g transform="{t}">{"".join(partes)}</g>'
 
 
-T = 'stroke="#1c1228" stroke-width="3.2" stroke-linejoin="round"'
-itens = []
-for el, (C, P, D, M, N, B) in CORES.items():
-    defs = f'''<defs><linearGradient id="pano" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{C}"/><stop offset=".45" stop-color="{P}"/><stop offset="1" stop-color="{D}"/></linearGradient>
-<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="{M}"/><stop offset="1" stop-color="{N}"/></linearGradient>
-<linearGradient id="madeira" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b98350"/><stop offset="1" stop-color="#4c2c1c"/></linearGradient>
-<radialGradient id="gema" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="{B}"/><stop offset="1" stop-color="{D}"/></radialGradient></defs>'''
-    for nome, f in (("chapeu", chapeu), ("manto", manto), ("luvas", luvas), ("botas", botas), ("cajado", cajado)):
-        itens.append({"arq": str(SAIDA / f"arm_{nome}_{el}.png"),
-                      "html": f'<body style="margin:0;background:transparent"><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="-2 -2 132 132">{defs}{f(el)}</svg></body>'})
-with tempfile.TemporaryDirectory() as d:
-    (Path(d) / "i.json").write_text(json.dumps(itens))
-    js = '''const {chromium}=require('playwright');(async()=>{const l=JSON.parse(require('fs').readFileSync(process.argv[1]));const b=await chromium.launch();
-const p=await b.newPage({viewport:{width:128,height:128}});for(const i of l){await p.setContent(i.html);await p.screenshot({path:i.arq,omitBackground:true});}await b.close();})();'''
-    subprocess.run(["node", "-e", js, str(Path(d) / "i.json")], check=True)
-print(len(itens), "ícones")
+def halo(x, y, r):
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="url(#luz)"/>'
+
+
+def brilho(x, y, k=1.0, cor="#fff"):
+    return f'<path d="M0,-6 L1.6,-1.6 L6,0 L1.6,1.6 L0,6 L-1.6,1.6 L-6,0 L-1.6,-1.6Z" transform="translate({x},{y}) scale({k})" fill="{cor}"/>'
+
+
+def chama(x, y, k=1.0, giro=0):
+    return g(f"translate({x},{y}) rotate({giro}) scale({k})",
+             f("M0,0 C-11,-2 -14,-13 -8,-21 C-7,-16 -5,-15 -4,-16 C-6,-25 -1,-32 5,-37 C4,-29 14,-23 12,-11 C11,-4 6,0 0,0Z", "url(#lava)", 2.6 / k),
+             s("M0,-2 C-6,-3 -7,-10 -3,-14 C-1,-11 0,-12 1,-19 C5,-14 8,-10 6,-6 C5,-3 3,-2 0,-2Z", "#fff3b0", .95))
+
+
+def cristal(x, y, k=1.0, giro=0, cor="url(#gelo)"):
+    return g(f"translate({x},{y}) rotate({giro}) scale({k})",
+             f("M-7,0 L-8,-20 L0,-34 L8,-20 L7,0Z", cor, 2.6 / k), s("M-7,0 L-8,-20 L0,-34 L-1,-16 L-1,0Z", "#fff", .45), l("M8,-20 L-1,-16 L-8,-20", "#fff", 1.2, .6))
+
+
+def folha(x, y, k=1.0, giro=0, cor="url(#folha)"):
+    return g(f"translate({x},{y}) rotate({giro}) scale({k})",
+             f("M0,0 C-11,-8 -11,-22 0,-34 C11,-22 11,-8 0,0Z", cor, 2.4 / k), l("M0,-3 V-27 M0,-10 L-5,-15 M0,-10 L5,-15 M0,-17 L-4,-22 M0,-17 L4,-22", D, 1.4, .6))
+
+
+def pena(x, y, k=1.0, giro=0, cor="url(#pena)"):
+    return g(f"translate({x},{y}) rotate({giro}) scale({k})",
+             f("M0,0 C-7,8 -8,26 0,40 C8,26 7,8 0,0Z", cor, 2.2 / k), l("M0,3 V34 M0,16 L-4,20 M0,16 L4,20 M0,25 L-3,29", D, 1.2, .45))
+
+
+def flor(x, y, k=1.0, cor="#ff9ac2"):
+    return g(f"translate({x},{y}) scale({k})", *[g(f"rotate({i * 72})", f("M0,0 C-6,-4 -5,-12 0,-12 C5,-12 6,-4 0,0Z", cor, 1.8)) for i in range(5)], o(0, 0, 3.4, "#ffe27a", 1.6))
+
+
+def espiral(x, y, k=1.0, cor="#fff", w=3):
+    return g(f"translate({x},{y}) scale({k})", l("M0,0 C3,-3 7,1 4,5 C0,9 -8,6 -8,-1 C-8,-10 4,-13 10,-7 C15,-1 13,9 6,13", cor, w))
+
+
+# ================================================================ chapéus
+
+def chapeu_fogo():  # um vulcão de usar na cabeça
+    return "".join([
+        '<g opacity=".75">', o(52, 14, 7, "#8a7f92", 2), o(66, 8, 9, "#a79bae", 2), o(79, 15, 6, "#8a7f92", 2), "</g>",
+        f("M6,100 L16,88 L34,90 L46,84 L84,84 L98,90 L112,87 L122,100 L110,112 L88,110 L74,117 L52,116 L38,110 L18,112Z", "url(#rocha)"),
+        l("M20,100 L36,103 L46,99 M84,101 L98,104 L108,98 M60,108 L68,112", "#ff8a2b", 3), l("M20,100 L36,103 L46,99 M84,101 L98,104 L108,98", "#ffe08a", 1.2),
+        f("M28,96 L40,62 L46,56 L50,32 L80,32 L84,54 L92,64 L100,96 C78,105 50,105 28,96Z", "url(#rocha)"),
+        s("M28,96 L40,62 L46,56 L50,32 L58,34 L52,62 L46,70 L42,100Z", "#fff", .13),
+        f("M47,32 C52,26 78,26 83,32 C82,38 76,37 75,44 C74,52 79,58 77,68 C76,74 70,73 70,66 C70,58 66,54 65,48 C63,54 66,64 63,78 C61,88 53,86 54,77 C55,66 58,56 55,46 C54,38 48,38 47,32Z", "url(#lava)"),
+        s("M53,32 C58,29 72,29 77,32 C73,35 57,35 53,32Z", "#fff3b0"), l("M59,46 C61,56 58,66 58,77 M71,42 C71,52 74,58 73,66", "#fff0a8", 2.4, .9),
+        l("M86,72 L82,80 L88,88 M38,80 L44,84 L42,92", "#ff8a2b", 2.6), chama(65, 33, .62), brilho(96, 40, .8, "#ffd36b"), brilho(36, 42, .6, "#ffd36b")])
+
+
+def chapeu_agua():  # náutilo na cabeça e uma onda no lugar da aba
+    raios = "".join(l(f"M66,54 L{66 + 40 * math.cos(a):.1f},{54 + 38 * math.sin(a):.1f}", "#b5653f", 2, .55) for a in [i * .42 + 2.7 for i in range(9)])
+    return "".join([
+        f("M30,92 C18,66 30,30 62,20 C96,10 116,40 106,68 C102,82 94,90 88,96Z", "url(#concha)"), raios,
+        f("M66,54 C66,46 78,46 79,56 C80,70 60,76 52,64 C42,48 56,32 73,34 C92,36 98,56 92,72 C90,80 86,86 82,92 L62,94 C74,88 82,78 82,64 C82,50 72,42 64,44 C54,47 54,60 62,63 C68,65 72,60 66,54Z", "url(#concha2)", 2.4),
+        l("M40,44 C46,32 58,25 70,25", "#fff", 4, .8),
+        f("M4,98 C6,84 20,78 28,88 C34,78 48,80 52,90 C60,80 74,82 78,91 C86,80 98,80 103,90 C112,82 124,90 124,100 C122,112 98,118 64,118 C30,118 6,112 4,98Z", "url(#mar)"),
+        l("M9,98 C11,90 20,87 25,94 M33,93 C38,87 46,88 48,95 M58,94 C62,88 70,89 74,96 M84,95 C88,88 96,88 99,95 M107,96 C112,91 118,94 119,100", "#fff", 3.4),
+        l("M20,107 C44,113 84,113 108,107", "#aee9ff", 2.4, .8), gema(64, 104, 8), o(16, 74, 3.4, "#d8f6ff", 1.8), o(24, 66, 2.2, "#d8f6ff", 1.4), o(114, 74, 3, "#d8f6ff", 1.6)])
+
+
+def chapeu_pedra():  # a cabeça de um golem
+    return "".join([
+        cristal(46, 34, .72, -20, "url(#ambar)"), cristal(84, 34, .72, 20, "url(#ambar)"), cristal(65, 32, .95, 0, "url(#ambar)"),
+        f("M24,50 L34,34 L58,28 L88,30 L104,46 L108,80 L100,108 L82,116 L46,116 L28,108 L20,80Z", "url(#pedra)"),
+        s("M24,50 L34,34 L58,28 L56,44 L38,54 L36,86 L28,108 L20,80Z", "#fff", .22), s("M104,46 L108,80 L100,108 L82,116 L86,92 L94,80 L92,52Z", K, .25),
+        f("M18,60 L30,54 L34,62 L58,60 L64,66 L70,60 L94,62 L98,54 L110,60 L108,72 L92,74 L72,74 L64,82 L56,74 L36,74 L20,72Z", "url(#metal)"),
+        f("M36,78 L56,78 L60,88 L54,92 L38,90Z", K, 2), f("M92,78 L72,78 L68,88 L74,92 L90,90Z", K, 2),
+        o(48, 85, 4.6, B, 0), o(80, 85, 4.6, B, 0), o(48, 85, 2, "#fff", 0), o(80, 85, 2, "#fff", 0), halo(48, 85, 9), halo(80, 85, 9),
+        f("M44,100 H84 V106 H78 V110 H72 V106 H56 V110 H50 V106 H44Z", K, 1.5), l("M88,38 L82,46 L88,54 M30,92 L38,96", D, 2.4, .8),
+        s("M26,46 C32,38 44,33 54,32 C50,38 46,37 44,42 C40,40 36,46 32,46 C30,50 27,50 26,46Z", "#7fae4c"), gema(64, 48, 6.5)])
+
+
+def funil(x, y, k=1.0):
+    """Redemoinho de ponta para baixo, com a ponta em (x, y)."""
+    faixa = lambda a, b, c, d: f(f"M{a},{b} C{a + (c - a) * .25},{b + 13} {a + (c - a) * .75},{d + 13} {c},{d} C{c + 7},{d + 8} {c - 2},{d + 14} {c - (c - a) * .3},{d + 17} C{a + (c - a) * .4},{b + 21} {a + 4},{b + 17} {a},{b}Z", "url(#pena)", 2.4 / k)
+    return g(f"translate({x},{y}) scale({k})",
+             f("M0,2 C-14,-6 -8,-20 -18,-32 C-30,-46 -24,-58 -40,-74 C-46,-88 -22,-94 4,-94 C32,-94 52,-88 46,-74 C32,-60 34,-46 22,-34 C10,-22 18,-10 0,2Z", "url(#pano)", 3 / k),
+             f'<ellipse cx="3" cy="-79" rx="38" ry="9" fill="{D}" stroke="{K}" stroke-width="{2.4 / k}"/>', espiral(3, -80, .95, "#c9fbec", 2.6),
+             faixa(-44, -72, 50, -74), faixa(-32, -52, 38, -56), faixa(-22, -34, 26, -38), faixa(-13, -18, 15, -21))
+
+
+def chapeu_vento():  # um redemoinho preso na aba, com asas
+    asa = "".join([pena(0, 0, .9, 96), pena(1, -6, 1.02, 114), pena(3, -12, 1.06, 132), pena(6, -17, .96, 150)])
+    return "".join([
+        g("translate(86,88)", g("scale(-1,1)", asa)), g("translate(42,88)", asa),
+        f("M8,104 C14,88 42,86 64,86 C86,86 114,88 120,104 C114,118 88,120 64,120 C40,120 14,118 8,104Z", "url(#metal)"), s("M20,106 C36,96 92,96 108,106 C96,115 32,115 20,106Z", D, .45),
+        funil(63, 103, 1.02), folha(112, 26, .44, 60), folha(16, 44, .4, -50), f("M44,100 C54,106 74,106 84,100 L85,108 C74,114 54,114 43,108Z", "url(#pano)", 2.6), gema(64, 107, 7.5)])
+
+
+def chapeu_neve():  # coroa de estilhaços sobre pele macia
+    pelo = "M12,92 C8,84 16,78 22,82 C24,74 36,74 40,80 C46,72 58,74 62,80 C68,72 80,74 84,80 C90,73 102,76 104,83 C112,79 120,86 116,94 C122,102 114,110 106,107 C102,115 90,114 86,109 C80,116 68,115 64,110 C58,116 46,115 42,109 C36,115 24,113 22,106 C12,109 6,100 12,92Z"
+    return "".join([
+        halo(64, 48, 44), cristal(24, 86, 1.1, -28), cristal(104, 86, 1.1, 28), cristal(42, 84, 1.55, -13), cristal(86, 84, 1.55, 13), cristal(64, 84, 2.15, 0),
+        f(pelo, "url(#pelo)"), l("M26,90 C30,86 34,88 35,92 M52,88 C56,84 61,87 61,91 M78,88 C82,85 87,87 87,91 M100,92 C104,89 108,91 108,95 M34,103 C38,100 42,102 43,105 M70,104 C74,101 78,102 79,106", "#9fb9de", 2.4),
+        *[f(f"M{x - 4},{y} L{x},{y + c} L{x + 4},{y}Z", "url(#gelo)", 2) for x, y, c in ((26, 108, 12), (46, 110, 15), (84, 110, 15), (102, 107, 12))],
+        gema(64, 95, 10), brilho(38, 26, 1), brilho(94, 24, .8), brilho(110, 52, .7)])
+
+
+def chapeu_floresta():  # capuz de folhas com galhada florida e um ninho
+    galho = "M0,0 C-6,-12 -18,-16 -22,-30 M-12,-15 C-20,-15 -27,-13 -32,-20 M-19,-24 C-16,-32 -18,-38 -14,-44 M-22,-30 C-28,-34 -30,-40 -28,-46"
+    chifre = lambda k: g(f"translate({46 if k > 0 else 82},50) scale({k},1)", l(galho, K, 10), l(galho, "#8a5a2e", 5.6), l(galho, "#d09a5a", 1.8, .8), folha(-31, -19, .42, -70), folha(-14, -43, .4, 20), folha(-28, -45, .4, -25))
+    camada = lambda y, n, r, k: "".join(folha(64 + (i - (n - 1) / 2) * r, y - abs(i - (n - 1) / 2) * 3.5 + 28 * k, k, 180 + (i - (n - 1) / 2) * -9) for i in range(n))
+    return "".join([
+        chifre(1), chifre(-1),
+        f("M18,108 C14,70 34,34 64,32 C94,34 114,70 110,108 C100,116 88,114 84,106 C86,84 78,68 64,68 C50,68 42,84 44,106 C40,114 28,116 18,108Z", "url(#folha)"),
+        s("M44,106 C42,84 50,68 64,68 C78,68 86,84 84,106 C76,112 52,112 44,106Z", K, .82),
+        folha(24, 112, .95, -6), folha(38, 116, .9, 8), folha(104, 112, .95, 6), folha(90, 116, .9, -8), folha(26, 86, .85, 12), folha(102, 86, .85, -12), folha(38, 68, .8, 34), folha(90, 68, .8, -34),
+        f("M44,42 C44,52 84,52 84,42 C82,56 74,60 64,60 C54,60 46,56 44,42Z", "url(#madeira)"), l("M46,46 L56,52 M52,44 L64,54 M64,45 L76,53 M72,44 L82,48", "#e8c07a", 1.8),
+        o(56, 41, 6, "#d9f3ff", 2.2), o(70, 41, 6, "#ffe9c4", 2.2), flor(34, 30, .8), flor(98, 34, .7, "#ffd36b")])
+
+
+def chapeu_pantano():  # cogumelo que olha de volta
+    return "".join([
+        f("M40,70 C44,86 38,102 32,112 C48,121 80,121 96,112 C90,102 84,86 88,70Z", "url(#osso)"), l("M50,78 C52,92 48,104 46,112 M64,80 V115 M78,78 C76,92 80,104 82,112", "#8fa35a", 2.2, .6),
+        f("M6,68 C4,34 34,10 66,12 C100,12 124,38 122,68 C122,78 112,80 108,74 C102,82 92,82 88,75 C82,84 70,84 64,76 C58,84 46,84 40,76 C34,82 24,82 20,74 C14,80 6,78 6,68Z", "url(#pano)"),
+        s("M14,60 C16,36 40,18 62,18 C44,26 28,42 26,62 C22,66 16,66 14,60Z", "#fff", .25),
+        *[o(x, y, r, "url(#lodo)", 2.4) + o(x - r * .3, y - r * .3, r * .28, "#fff", 0) for x, y, r in ((38, 38, 8), (66, 28, 10), (94, 40, 7.5), (54, 56, 6), (82, 58, 8), (106, 60, 4.5), (24, 58, 4.5))],
+        f("M18,73 C17,82 19,90 22,90 C25,90 25,82 25,76Z M100,77 C99,86 101,96 104,96 C107,96 108,84 108,75Z", "url(#lodo)", 2.2),
+        o(52, 95, 8, "#fbffd9"), o(77, 95, 8, "#fbffd9"), o(54, 96, 3.6, K, 0), o(75, 96, 3.6, K, 0), s("M43,90 C47,84 57,84 61,91 L61,86 C56,80 47,81 43,86Z M68,91 C72,84 82,84 86,90 L86,86 C82,81 73,80 68,86Z", "#7a8f42"),
+        o(112, 100, 3, B, 0), o(16, 100, 2.4, B, 0), halo(112, 100, 7), halo(16, 100, 6)])
+
+
+# ================================================================ mantos
+
+def manto_fogo():  # asas de fênix fechadas
+    pen = lambda x, y, k, r: g(f"translate({x},{y}) rotate({r}) scale({k})", f("M0,0 C-10,10 -10,30 0,48 C10,30 10,10 0,0Z", "url(#lava)", 2.4 / k), l("M0,6 V36", "#fff3b0", 2.2, .8))
+    lado = "".join([pen(30, 62, 1.15, 14), pen(42, 68, 1.12, 6), pen(54, 70, 1.1, 0), pen(24, 46, 1, 20), pen(36, 50, 1.02, 10), pen(49, 53, 1, 3)])
+    return "".join([
+        f("M64,40 L40,60 L46,106 L64,100 L82,106 L88,60Z", D), lado, g("translate(128,0) scale(-1,1)", lado),
+        f("M64,30 C48,24 30,30 16,48 C26,46 28,50 26,58 C34,52 40,54 40,62 C48,54 56,54 60,62 L64,56 L68,62 C72,54 80,54 88,62 C88,54 94,52 102,58 C100,50 102,46 112,48 C98,30 80,24 64,30Z", "url(#pano)"),
+        l("M28,42 C38,34 50,32 60,36 M100,42 C90,34 78,32 68,36", C, 3.4, .9), chama(22, 44, .66, -30), chama(106, 44, .66, 30), chama(38, 30, .56, -12), chama(90, 30, .56, 12),
+        f("M50,24 C56,32 72,32 78,24 L82,34 C74,44 54,44 46,34Z", "url(#metal)"), gema(64, 42, 9)])
+
+
+def manto_agua():  # capa de escamas que quebra em onda
+    esc = "".join(l(f"M{x - 7},{y} C{x - 6},{y + 8} {x + 6},{y + 8} {x + 7},{y}", "#bfeaff", 2.2, .65) for y, xs in ((50, (43, 57, 71, 85)), (60, (36, 50, 64, 78, 92)), (70, (43, 57, 71, 85, 99, 29)), (80, (36, 50, 64, 78, 92))) for x in xs)
+    return "".join([
+        f("M40,22 C28,34 18,60 12,92 C24,104 100,104 114,90 C110,60 100,34 88,22Z", "url(#mar)"), esc,
+        f("M8,98 C2,84 16,76 24,84 C30,72 44,74 47,85 C54,75 68,76 71,87 C78,76 92,77 95,88 C102,76 120,80 121,96 C121,110 108,118 102,108 C100,103 106,99 109,102 C104,94 94,98 94,106 C90,120 74,122 70,110 C66,122 50,122 46,110 C42,120 26,121 24,108 C18,112 10,108 8,98Z", "url(#mar)"),
+        l("M13,97 C10,88 18,84 24,90 M31,92 C33,82 42,82 43,92 M54,93 C56,84 65,84 67,94 M78,94 C80,85 89,85 91,95 M101,95 C104,86 114,88 115,97", "#fff", 4),
+        f("M36,18 C30,34 42,46 64,48 C86,46 98,34 92,18 C88,30 78,36 64,36 C50,36 40,30 36,18Z", "url(#concha)"), l("M42,28 L40,38 M52,34 L50,45 M76,34 L78,45 M86,28 L88,38", "#b5653f", 2.2, .7),
+        *[o(x, y, 4, "#fff", 2) for x, y in ((46, 52), (54, 56), (74, 56), (82, 52))], gema(64, 57, 8.5), o(20, 64, 3, "#d8f6ff", 1.6), o(112, 58, 3.4, "#d8f6ff", 1.6)])
+
+
+def manto_pedra():  # placas de rocha empilhadas
+    return "".join([
+        f("M36,84 L92,84 L98,114 L80,120 L64,114 L48,120 L30,114Z", "url(#pedra)"), s("M36,84 L50,84 L46,118 L30,114Z", "#fff", .18),
+        f("M26,60 L102,60 L108,88 L88,98 L64,92 L40,98 L20,88Z", "url(#pedra)"), s("M26,60 L44,60 L36,96 L20,88Z", "#fff", .2), s("M84,60 L102,60 L108,88 L92,96Z", K, .22),
+        f("M34,34 L94,34 L104,62 L84,72 L64,66 L44,72 L24,62Z", "url(#pedra)"), s("M34,34 L52,34 L42,70 L24,62Z", "#fff", .24),
+        f("M4,40 L14,20 L34,14 L46,28 L42,50 L22,58 L8,54Z", "url(#metal)"), f("M124,40 L114,20 L94,14 L82,28 L86,50 L106,58 L120,54Z", "url(#metal)"),
+        s("M8,40 L16,22 L33,17 L30,30 L18,36 L14,52Z", "#fff", .45), l("M24,30 L30,40 L24,48 M104,28 L98,38 L104,48", D, 2.4, .7),
+        cristal(18, 24, .55, -26, "url(#ambar)"), cristal(28, 18, .7, -8, "url(#ambar)"), cristal(110, 24, .55, 26, "url(#ambar)"), cristal(100, 18, .7, 8, "url(#ambar)"),
+        l("M64,72 V88 M58,78 L64,72 L70,78 M56,102 L64,98 L72,102 M64,98 V110 M36,76 L44,80 M92,76 L84,80", K, 5), l("M64,72 V88 M58,78 L64,72 L70,78 M56,102 L64,98 L72,102 M64,98 V110 M36,76 L44,80 M92,76 L84,80", B, 2.6),
+        s("M28,60 C36,56 40,60 46,60 C44,68 38,64 36,70 C32,64 28,68 28,60Z M80,85 C88,82 94,86 100,86 C98,92 92,90 90,95 C86,90 82,92 80,85Z", "#7fae4c"), gema(64, 48, 11)])
+
+
+def manto_vento():  # duas asas brancas dobradas nas costas
+    asa = "".join([pena(18, 50, 1.45, 10), pena(29, 54, 1.5, 6), pena(40, 56, 1.5, 2), pena(51, 56, 1.4, -2), pena(17, 36, 1.1, 18), pena(27, 40, 1.12, 10), pena(38, 42, 1.12, 5), pena(49, 42, 1.1, 0)])
+    return "".join([
+        asa, g("translate(128,0) scale(-1,1)", asa),
+        f("M64,34 C50,18 26,16 12,36 C8,44 12,52 20,50 C26,54 34,56 38,52 C46,56 56,54 64,46 C72,54 82,56 90,52 C94,56 102,54 108,50 C116,52 120,44 116,36 C102,16 78,18 64,34Z", "url(#pano)"),
+        l("M18,38 C28,26 44,26 56,38 M110,38 C100,26 84,26 72,38", "#fff", 3.6, .85),
+        f("M56,50 C50,72 58,88 46,112 C56,106 62,96 64,84 C66,96 74,106 84,114 C72,88 78,72 72,50Z", "url(#metal)", 2.6),
+        o(64, 44, 13, "url(#metal)"), o(64, 44, 9.5, D, 1.6), espiral(63, 44, .62, "#fff", 3.4), brilho(110, 74, .8), brilho(16, 90, .7)])
+
+
+def manto_neve():  # gola de pele alta e barra de estilhaços
+    pontas = "M20,96 L10,112 L22,108 L28,122 L38,109 L46,125 L56,110 L64,127 L72,110 L82,125 L90,109 L100,122 L106,108 L118,112 L108,96Z"
+    gola = "M14,44 C6,36 14,24 24,28 C26,16 42,12 48,22 C54,14 74,14 80,22 C86,12 102,16 104,28 C114,24 122,36 114,44 C122,54 112,64 102,59 C98,68 84,68 80,60 C74,68 54,68 48,60 C44,68 30,68 26,59 C16,64 6,54 14,44Z"
+    floco = "M0,-13 V13 M-11.3,-6.5 L11.3,6.5 M-11.3,6.5 L11.3,-6.5 M-4,-11 L0,-7 L4,-11 M-4,11 L0,7 L4,11 M-11.5,-1.5 L-6,-3.5 L-7.5,-9 M11.5,1.5 L6,3.5 L7.5,9 M-11.5,1.5 L-6,3.5 L-7.5,9 M11.5,-1.5 L6,-3.5 L7.5,-9"
+    return "".join([
+        f(pontas, "url(#gelo)"), f("M34,46 C26,66 20,84 16,100 C40,110 88,110 112,100 C108,84 102,66 94,46Z", "url(#noite)"), l("M36,62 C30,76 28,88 26,98 M92,62 C98,76 100,88 102,98", "#cfe6ff", 2.4, .55),
+        g("translate(64,86) scale(1.05)", l(floco, "#fff", 2.6)), g("translate(37,86) scale(.42)", l(floco, "#cfe6ff", 3.4)), g("translate(91,86) scale(.42)", l(floco, "#cfe6ff", 3.4)),
+        f(gola, "url(#pelo)"), l("M22,40 C26,34 32,36 33,42 M44,34 C48,28 55,30 56,36 M74,34 C78,29 85,31 86,37 M98,40 C102,35 107,37 107,43 M30,54 C34,50 39,52 40,56 M88,54 C92,50 97,52 98,56", "#9fb9de", 2.6),
+        cristal(52, 56, .5, 180), cristal(76, 56, .5, 180), f("M64,34 L76,46 L64,64 L52,46Z", "url(#gelo)"), s("M64,34 L52,46 L64,64Z", "#fff", .5), brilho(20, 74, .8), brilho(112, 78, .7)])
+
+
+def manto_floresta():  # camadas de folhas presas por cipó
+    fila = lambda y, xs, k: "".join(folha(x, y + 30 * k - abs(x - 64) * .12, k, 180 + (64 - x) * -.42) for x in xs)
+    outono = "".join(folha(x, y, k, r, "url(#outono)") for x, y, k, r in ((40, 114, .95, 170), (90, 98, .9, 192), (60, 84, .85, 178)))
+    return "".join([
+        f("M38,30 C24,54 18,84 18,102 C40,112 88,112 110,102 C110,84 104,54 90,30Z", D), fila(82, (24, 38, 52, 64, 76, 90, 104), 1.18), fila(63, (28, 42, 57, 71, 86, 100), 1.14), fila(44, (34, 49, 64, 79, 94), 1.1), outono,
+        fila(28, (38, 51, 77, 90), .95), l("M34,34 C44,46 54,40 64,46 C74,40 84,46 94,34", K, 8), l("M34,34 C44,46 54,40 64,46 C74,40 84,46 94,34", "#8a5a2e", 4.4), l("M34,34 C44,46 54,40 64,46", "#d09a5a", 1.4),
+        l("M94,34 C102,42 98,50 106,54 C110,56 112,52 109,50", K, 5), l("M94,34 C102,42 98,50 106,54 C110,56 112,52 109,50", "#6fbf4a", 2.4), flor(64, 46, 1.45), flor(36, 32, .8, "#ffd36b"), flor(92, 32, .8, "#fff"),
+        g("translate(84,74) rotate(24)", f('M-5,0 C-5,-7 5,-7 5,0 C5,6 -5,6 -5,0Z', "#e0414f", 1.8), l("M0,-5 V5", K, 1.4), o(-2.4, 0, 1, K, 0), o(2.4, 1, 1, K, 0))])
+
+
+def manto_pantano():  # mariposa da lua com olhos nas asas
+    asa = "".join([
+        f("M60,50 C44,18 14,14 6,30 C2,48 12,64 24,70 C14,84 12,104 20,120 L28,110 L34,122 L40,108 L48,116 C56,100 62,76 60,50Z", "url(#pano)"),
+        l("M56,50 C42,34 24,28 14,34 M56,56 C42,52 26,52 20,58 M56,64 C44,76 34,92 28,106 M58,70 C52,84 48,98 46,110", D, 2.4, .7),
+        o(28, 43, 11.5, "url(#lodo)"), o(28, 43, 7, "#2c1a52", 0), o(28, 43, 3.6, "#f4ffd0", 0), o(37, 88, 8.5, "url(#lodo)"), o(37, 88, 5, "#2c1a52", 0), o(37, 88, 2.4, "#f4ffd0", 0),
+        l("M8,32 C12,22 28,22 40,32", C, 3, .8), s("M10,40 C12,52 18,60 24,64 C20,54 16,46 16,38Z", "#fff", .18)])
+    ant = lambda k: g(f"translate(64,34) scale({k},1)", l("M4,0 C8,-12 16,-20 26,-22 M9,-10 L16,-8 M13,-15 L21,-13 M18,-19 L25,-16 M8,-11 L7,-18 M13,-16 L13,-23 M19,-20 L20,-27", K, 5), l("M4,0 C8,-12 16,-20 26,-22 M9,-10 L16,-8 M13,-15 L21,-13 M18,-19 L25,-16 M8,-11 L7,-18 M13,-16 L13,-23 M19,-20 L20,-27", "#c9e88a", 2.2))
+    return "".join([ant(1), ant(-1), asa, g("translate(128,0) scale(-1,1)", asa), f("M52,38 C56,30 72,30 76,38 C82,50 76,58 64,62 C52,58 46,50 52,38Z", "url(#pelo)"), l("M56,44 L58,50 M64,42 V50 M72,44 L70,50", "#8a70b8", 2), f("M58,60 C56,78 60,94 64,104 C68,94 72,78 70,60Z", "url(#osso)", 2.4), l("M59,70 H69 M60,79 H68 M61,88 H67", D, 2, .7), gema(64, 58, 8)])
+
+
+# ================================================================ luvas
+
+def luvas_fogo():  # manopla de forja, com fornalha nas costas da mão
+    return "".join([
+        chama(38, 30, .85, -14), chama(56, 24, .95, -4), chama(75, 25, .9, 6), chama(92, 34, .75, 16),
+        f("M28,38 C28,30 44,28 47,36 C49,26 64,25 67,34 C69,26 84,27 86,36 C89,30 102,33 102,42 L102,70 C102,80 94,84 90,86 L36,86 C28,82 26,74 27,64Z", "url(#rocha)"),
+        l("M47,36 V52 M67,34 V52 M86,36 V52", K, 3), f("M27,60 C18,58 12,66 16,74 C20,84 34,84 42,80 C50,76 46,66 38,66Z", "url(#rocha)"), l("M32,40 C36,36 42,36 44,40 M52,38 C56,33 62,34 64,38 M71,38 C75,34 81,35 83,40", "#b9a6b8", 2.6, .8),
+        f("M46,54 H92 V80 H46Z", "url(#lava)"), s("M50,70 C56,58 62,76 69,62 C75,74 82,58 89,70 V80 H50Z", "#fff3b0", .9), l("M57,54 V80 M69,54 V80 M81,54 V80", K, 5), l("M57,55 V79 M69,55 V79 M81,55 V79", "#8a7f92", 2),
+        f("M30,84 H98 L106,114 C84,122 44,122 22,114Z", "url(#metal)"), l("M30,98 C48,104 80,104 100,98", N, 3), *[o(x, y, 3, D, 1.6) for x, y in ((34, 108), (54, 112), (74, 112), (94, 108))], o(64, 93, 6), brilho(112, 52, .8, "#ffd36b"), brilho(12, 44, .6, "#ffd36b")])
+
+
+def luvas_agua():  # mão com membranas e barbatana
+    return "".join([
+        f("M92,88 C108,80 118,62 120,42 C124,68 122,96 100,112Z", "url(#concha)"), l("M98,92 C108,84 114,72 117,60 M100,100 C110,92 116,82 119,72", "#b5653f", 2.2, .8),
+        f("M30,60 C16,52 8,40 10,30 C20,38 24,30 34,18 C40,30 44,22 54,8 C60,22 64,20 76,12 C78,26 84,28 98,26 C94,40 92,50 90,62Z", "#8fe6ff", 3, 'fill-opacity=".72"'),
+        f("M12,32 C8,24 16,20 21,27 L42,56 L32,18 C30,9 41,7 44,16 L54,50 L54,10 C54,1 66,1 66,10 L68,50 L76,16 C78,8 89,10 87,20 L80,54 L95,32 C100,25 108,31 104,39 L88,72 C86,84 82,88 80,92 L42,92 C40,84 34,76 30,66Z", "url(#mar)"),
+        l("M36,20 L48,54 M60,10 V48 M81,20 L74,52 M18,28 L36,54", "#d8f6ff", 2.8, .75), *[l(f"M{x - 6},{y} C{x - 5},{y + 6} {x + 5},{y + 6} {x + 6},{y}", "#bfeaff", 2, .7) for x, y in ((50, 60), (64, 58), (78, 62), (57, 82), (71, 82))],
+        f("M36,88 C44,94 50,86 58,92 C64,86 72,94 86,88 L94,112 C86,120 78,110 70,118 C62,110 54,122 46,114 C38,120 32,116 28,112Z", "url(#concha)"), l("M40,96 L36,110 M54,97 L52,112 M68,97 L70,112 M81,96 L86,110", "#b5653f", 2.4, .7),
+        o(64, 74, 10, "#fff"), s("M57,72 C58,66 64,65 67,67 C62,68 59,71 58,76Z", "#bfe0ff"), o(110, 24, 4, "#d8f6ff", 1.8), o(118, 14, 2.6, "#d8f6ff", 1.4), o(8, 60, 3.2, "#d8f6ff", 1.6)])
+
+
+def luvas_pedra():  # punho de golem
+    return "".join([
+        cristal(36, 32, .8, -22, "url(#ambar)"), cristal(56, 26, 1, -6, "url(#ambar)"), cristal(78, 26, 1, 8, "url(#ambar)"), cristal(98, 34, .8, 22, "url(#ambar)"),
+        f("M22,40 L34,26 L46,30 L50,56 L26,62Z", "url(#pedra)"), f("M44,28 L58,20 L70,26 L70,56 L48,56Z", "url(#pedra)"), f("M68,26 L82,20 L94,28 L90,58 L69,56Z", "url(#pedra)"), f("M92,30 L106,30 L114,44 L108,62 L89,58Z", "url(#pedra)"),
+        f("M24,58 L48,52 L92,54 L110,60 L108,84 L92,94 L40,94 L24,82Z", "url(#pedra)"), s("M24,58 L48,52 L44,72 L36,92 L24,82Z", "#fff", .22), s("M110,60 L108,84 L92,94 L96,72Z", K, .25),
+        f("M14,60 L26,52 L50,62 L58,74 L48,84 L28,82 L14,74Z", "url(#metal)"), s("M18,62 L27,56 L44,62 L28,68Z", "#fff", .5),
+        l("M70,64 L78,72 L70,82 L62,74Z M84,66 L96,68 M84,80 L94,78", K, 6), l("M70,64 L78,72 L70,82 L62,74Z M84,66 L96,68 M84,80 L94,78", B, 2.8),
+        f("M34,92 L96,92 L104,116 L84,122 L64,118 L46,122 L26,116Z", "url(#metal)"), l("M48,98 L44,114 M82,98 L88,114", N, 3), s("M34,94 C42,90 50,96 58,93 C56,102 48,98 46,106 C40,98 34,102 34,94Z", "#7fae4c"), gema(66, 106, 7), l("M34,34 L40,42 M80,30 L76,40", D, 2.2, .7)])
+
+
+def luvas_vento():  # os dedos são penas de asa
+    dedo = lambda x, y, k, r: g(f"translate({x},{y}) rotate({r}) scale({k})", f("M-6,4 C-12,-14 -11,-38 2,-58 C13,-38 12,-14 6,4Z", "url(#pena)", 2.8 / k), l("M0,0 C0,-18 0,-34 2,-48 M0,-12 L-6,-19 M0,-12 L6,-19 M0,-24 L-6,-31 M1,-24 L7,-31 M1,-35 L-4,-41 M1,-35 L6,-41", P, 1.8, .7))
+    return "".join([
+        dedo(24, 72, .72, -58), dedo(41, 54, .92, -20), dedo(55, 48, 1.05, -7), dedo(71, 48, 1.05, 6), dedo(86, 54, .94, 20),
+        *[f(f"M{x - 8},{y + 9} C{x - 10},{y - 3} {x - 4},{y - 8} {x},{y - 8} C{x + 4},{y - 8} {x + 10},{y - 3} {x + 8},{y + 9}Z", "url(#metal)", 2.4) for x, y in ((41, 53), (55, 47), (71, 47), (86, 53))],
+        f("M32,60 C40,50 86,50 95,60 C100,76 96,88 90,96 L40,96 C34,92 32,86 28,82 C18,80 14,72 20,66 C26,62 30,66 32,60Z", "url(#pano)"), l("M38,62 C46,57 58,56 66,56", "#fff", 3.4, .6),
+        o(65, 76, 14, D, 2.4), espiral(64, 77, .92, "#fff", 3.4),
+        *[pena(x, 100, .74, r) for x, r in ((36, 38), (45, 24), (55, 10), (75, -10), (85, -24), (94, -38))], pena(65, 101, .82, 0),
+        f("M36,92 C50,100 80,100 94,92 L96,103 C80,112 50,112 34,103Z", "url(#metal)"), l("M12,34 C18,26 26,26 28,32 M108,30 C116,28 120,36 114,40", "#fff", 3, .85)])
+
+
+def luvas_neve():  # garra de gelo com punho de pele
+    garra = lambda x, y, k, r: g(f"translate({x},{y}) rotate({r}) scale({k})", f("M-7,2 C-9,-14 -4,-30 6,-42 C6,-28 9,-14 7,2Z", "url(#gelo)", 2.6 / k), s("M-6,2 C-8,-14 -4,-28 5,-40 C1,-26 -1,-14 -1,2Z", "#fff", .6))
+    pelo = "M20,98 C12,92 18,82 27,85 C30,77 42,77 46,84 C52,77 64,77 68,84 C74,77 86,78 89,85 C98,81 108,90 101,99 C108,108 98,117 90,112 C84,120 74,119 69,113 C62,120 50,119 46,113 C40,119 28,118 26,111 C16,113 12,104 20,98Z"
+    return "".join([
+        garra(38, 40, .95, -14), garra(56, 32, 1.08, -5), garra(75, 32, 1.05, 5), garra(93, 42, .9, 15), garra(16, 62, .8, -34),
+        f("M30,44 C30,36 45,34 47,42 C49,32 65,32 66,40 C68,32 84,33 85,42 C88,35 101,38 101,48 L99,74 C98,84 92,88 90,92 L36,92 C32,84 30,76 28,70 C18,72 8,68 10,60 C13,53 24,56 30,58Z", "url(#noite)"),
+        l("M47,42 V58 M66,41 V58 M85,43 V58", D, 2.8), l("M34,46 C37,41 42,41 44,45 M52,43 C55,38 61,38 63,42 M72,43 C75,38 80,39 82,43", "#dff0ff", 2.6, .8),
+        f("M64,56 L76,66 L72,82 L56,82 L52,66Z", "url(#gelo)"), s("M64,56 L52,66 L56,82 L64,70Z", "#fff", .55), l("M52,66 L64,70 L76,66 M64,70 V82", "#5f8ac4", 1.4),
+        f(pelo, "url(#pelo)"), l("M28,96 C32,91 37,93 38,97 M52,93 C56,88 61,90 62,95 M76,94 C80,89 85,91 86,96 M40,107 C44,103 49,105 50,109 M66,106 C70,102 75,104 76,108", "#9fb9de", 2.5), brilho(108, 26, 1), brilho(20, 28, .8), brilho(114, 70, .6)])
+
+
+def luvas_floresta():  # mão de madeira viva com uma flor na palma
+    dedo = lambda d: l(d, K, 14) + l(d, "#7b5326", 9.4) + l(d, "#c98f4f", 2.4, .8)
+    return "".join([
+        dedo("M46,66 C40,50 32,44 30,24"), dedo("M58,60 C56,44 52,34 53,12"), dedo("M72,60 C74,44 78,32 77,13"), dedo("M84,66 C92,52 98,44 100,26"), dedo("M38,82 C26,78 18,70 12,56"),
+        folha(30, 24, .5, -20), folha(53, 12, .3, -10), folha(77, 13, .34, 14), folha(100, 26, .5, 26), folha(12, 56, .42, -34),
+        f("M38,64 C46,54 82,54 92,64 C100,78 92,94 84,100 L46,100 C36,94 30,78 38,64Z", "url(#madeira)"), l("M42,72 C46,84 44,92 48,98 M88,72 C84,84 86,92 82,98 M50,62 C60,58 72,58 80,62", "#3c2412", 2.2, .7),
+        g("translate(65,78)", *[g(f"rotate({i * 45})", f("M0,0 C-9,-6 -8,-19 0,-22 C8,-19 9,-6 0,0Z", "#ff9ac2" if i % 2 else "#ffc4dc", 2)) for i in range(8)], o(0, 0, 7, "url(#gema)", 2.2)),
+        l("M34,96 C48,106 56,92 66,102 C76,92 86,106 98,96", K, 7), l("M34,96 C48,106 56,92 66,102 C76,92 86,106 98,96", "#6fbf4a", 3.6),
+        *[folha(x, 94, .82, 180 + r) for x, r in ((34, 26), (46, 12), (86, -12), (98, -26))], folha(58, 96, .84, 184), folha(74, 96, .84, 176), brilho(110, 58, .7, "#ffe27a"), brilho(20, 30, .6, "#ffe27a")])
+
+
+def luvas_pantano():  # mão de rã, com ventosas e lodo
+    dedo = lambda d: l(d, K, 15) + l(d, "#7043ad", 10) + l(d, "#c79af5", 2.6, .7)
+    pontas = ((28, 22), (54, 12), (80, 14), (104, 30), (12, 58))
+    return "".join([
+        f("M28,22 C40,40 46,34 54,12 C64,36 70,36 80,14 C84,40 92,42 104,30 L90,72 L40,72 C28,72 18,66 12,58 C24,52 28,40 28,22Z", "#a8ff7a", 2.6, 'fill-opacity=".45"'),
+        dedo("M48,72 C40,54 34,42 28,24"), dedo("M58,66 C58,48 56,32 54,14"), dedo("M72,66 C76,48 80,32 80,16"), dedo("M84,72 C94,56 100,46 104,32"), dedo("M42,84 C28,80 20,72 13,60"),
+        *[o(x, y, 10, "url(#lodo)") + o(x, y, 5, "#4f6b2e", 0) + o(x - 3, y - 4, 2.2, "#fff", 0) for x, y in pontas],
+        f("M38,72 C46,58 84,58 92,72 C98,86 92,96 86,102 L46,102 C38,96 32,86 38,72Z", "url(#pano)"), *[o(x, y, r, C, 0) for x, y, r in ((50, 76, 4), (62, 70, 3), (78, 74, 4.6), (84, 86, 3), (56, 88, 3))], gema(68, 86, 8),
+        f("M30,98 C40,92 90,92 100,98 C106,104 104,112 98,110 C96,118 90,122 88,112 C82,110 80,116 78,122 C74,126 70,120 70,112 C64,110 62,116 58,116 C52,116 54,110 48,111 C46,120 40,122 38,112 C30,114 24,106 30,98Z", "url(#lodo)"), l("M38,101 C52,97 78,97 92,101", "#fff", 2.6, .7),
+        o(112, 66, 3.6, "url(#lodo)", 1.8), o(118, 54, 2.2, "url(#lodo)", 1.4), o(16, 92, 3, "url(#lodo)", 1.6)])
+
+
+# ================================================================ botas
+
+def _par(uma, atras="translate(30,-4) scale(.86)", frente="translate(-8,8) scale(.94)"):
+    return g(atras, uma) + g(frente, uma)
+
+
+def botas_fogo():  # propulsor no calcanhar
+    uma = "".join([
+        chama(24, 92, .95, -98), chama(26, 104, .7, -104),
+        f("M38,20 L76,20 L74,62 C84,70 104,76 110,92 L110,104 L34,104 C28,90 38,76 38,60Z", "url(#rocha)"), l("M46,30 L46,62 C44,76 40,86 40,96", "#b9a6b8", 4, .5),
+        f("M30,102 L112,102 L112,114 L92,114 L88,108 L60,108 L56,114 L30,114Z", "url(#lava)"), l("M36,107 H54 M92,108 H108", "#fff3b0", 2.4),
+        f("M34,14 C48,8 66,8 80,14 L79,32 C64,38 50,38 35,32Z", "url(#metal)"), f("M74,62 C86,70 104,76 110,92 L90,96 C90,84 80,76 68,74Z", "url(#metal)"), l("M80,72 C90,78 96,84 99,92", N, 2.4),
+        l("M52,46 L60,54 L52,64 L62,74 L58,86", "#ff8a2b", 3.4), l("M52,46 L60,54 L52,64 L62,74 L58,86", "#ffe08a", 1.4), f("M22,84 H38 V108 H22 C18,100 18,92 22,84Z", "url(#metal)"), o(57, 22, 7)])
+    return _par(uma, "translate(30,-6) scale(.84)", "translate(-2,8) scale(.92)")
+
+
+def botas_agua():  # cavalo-marinho: ponta enrolada e barbatanas
+    uma = "".join([
+        f("M36,30 C22,34 14,48 12,62 C20,58 24,62 24,70 C30,66 34,68 38,72Z", "url(#concha)"), l("M34,40 C26,44 20,52 18,58 M35,52 C31,54 28,58 27,64", "#b5653f", 2.2, .8),
+        f("M38,20 L72,20 C70,40 70,54 74,64 C82,76 98,80 108,76 C122,70 122,52 110,50 C102,49 98,58 104,62 C98,64 92,58 94,50 C98,38 120,38 124,56 C128,80 112,100 96,106 L34,106 C32,90 40,72 38,50Z", "url(#mar)"),
+        *[l(f"M{x - 7},{y} C{x - 5},{y + 6} {x + 5},{y + 6} {x + 7},{y}", "#bfeaff", 2.2, .7) for x, y in ((48, 46), (62, 46), (55, 56), (48, 68), (62, 68), (56, 80), (72, 82), (48, 92), (66, 94), (84, 94))],
+        f("M18,110 C20,100 34,98 40,104 C48,98 58,98 62,104 C70,98 80,98 84,104 C92,98 106,98 110,108 C106,118 24,120 18,110Z", "#aee9ff"), l("M26,109 C30,104 36,105 38,109 M48,109 C52,104 58,105 60,109 M72,109 C76,104 82,105 84,109", "#fff", 3),
+        f("M34,16 C40,22 46,12 54,18 C62,12 68,22 76,16 L74,32 C62,40 48,40 36,32Z", "url(#concha)"), o(55, 28, 6, "#fff")])
+    return _par(uma, "translate(26,-6) scale(.8)", "translate(-8,8) scale(.92)")
+
+
+def botas_pedra():  # pés de golem
+    uma = "".join([
+        cristal(44, 28, .7, -18, "url(#ambar)"), cristal(58, 24, .85, 0, "url(#ambar)"), cristal(72, 28, .7, 18, "url(#ambar)"),
+        f("M34,34 L46,26 L72,26 L82,34 L80,62 L36,62Z", "url(#pedra)"), s("M34,34 L46,26 L50,40 L46,62 L36,62Z", "#fff", .24),
+        f("M30,58 L84,58 L88,82 L28,82Z", "url(#metal)"), l("M50,60 L46,80 M68,60 L72,80", N, 3),
+        f("M26,80 L88,80 L112,88 L118,102 L116,116 L24,116 L20,98Z", "url(#pedra)"), s("M26,80 L44,80 L36,116 L24,116 L20,98Z", "#fff", .22), f("M74,96 L88,84 L112,88 L118,102 L116,116 L96,116 L92,104Z", "url(#metal)"), l("M98,94 L102,104 M110,92 L112,102", N, 2.6),
+        l("M58,40 L66,48 L58,56 L50,48Z M40,96 H56 L62,104", K, 6), l("M58,40 L66,48 L58,56 L50,48Z M40,96 H56 L62,104", B, 2.8), s("M28,82 C36,78 42,84 50,81 C48,90 42,86 40,93 C34,87 30,90 28,82Z", "#7fae4c")])
+    return _par(uma, "translate(30,-8) scale(.8)", "translate(-12,6) scale(.94)")
+
+
+def botas_vento():  # botas aladas pisando em nuvem
+    asa = "".join([pena(0, 0, .8, 70), pena(-1, -6, .95, 88), pena(1, -13, 1.02, 106), pena(6, -18, .92, 126)])
+    uma = "".join([
+        g("translate(40,56)", asa),
+        f("M40,20 L74,18 C70,40 72,56 80,66 C92,72 104,70 108,62 C112,54 104,50 100,56 C98,46 114,42 118,56 C122,76 106,94 88,100 L38,100 C34,84 42,66 40,44Z", "url(#pano)"), l("M48,30 C50,50 46,70 46,90", "#fff", 4.4, .6), l("M54,54 L72,48 M54,64 L76,60 M52,74 L82,72", "#fff6d0", 3),
+        f("M36,16 C48,22 62,8 78,14 L75,30 C62,26 50,36 38,30Z", "url(#metal)"), espiral(60, 84, .7, "#fff", 3),
+        f("M18,108 C16,98 28,96 32,100 C36,92 50,92 54,99 C60,92 74,92 78,99 C84,92 98,94 98,102 C108,100 112,110 104,114 C96,119 30,119 24,115 C20,114 18,112 18,108Z", "#fff"), l("M30,109 C34,104 40,105 42,109 M56,109 C60,104 66,105 68,109 M80,109 C84,105 90,106 92,110", "#9fd9cc", 2.6)])
+    return _par(uma, "translate(28,-6) scale(.8)", "translate(-2,8) scale(.92)")
+
+
+def botas_neve():  # patins de gelo com pele
+    pelo = "M30,24 C24,16 32,8 40,12 C44,5 56,5 60,11 C66,5 78,7 80,14 C90,12 92,24 86,30 C90,38 80,44 74,39 C68,45 58,44 55,39 C49,45 38,43 36,37 C28,39 24,31 30,24Z"
+    uma = "".join([
+        f("M22,112 L112,112 C122,112 126,104 122,98 L118,102 L24,102Z", "url(#gelo)"), l("M28,107 H114", "#fff", 2.6), f("M36,92 L46,92 L44,104 L38,104Z M86,92 L96,92 L98,104 L90,104Z", "url(#metal)", 2.4),
+        f("M36,30 L78,30 L76,60 C88,66 106,70 110,84 C112,90 110,94 108,96 L32,96 C28,80 38,66 38,52Z", "url(#noite)"), l("M44,44 C44,60 40,76 40,88", "#cfe6ff", 4, .55), l("M56,50 L74,54 M54,60 L76,64 M52,70 L82,72", "#fff", 3), l("M74,50 L56,56 M76,60 L54,66", "#fff", 3),
+        f("M82,64 C96,68 108,74 110,86 L96,92 C94,82 88,74 78,70Z", "url(#gelo)"), f(pelo, "url(#pelo)"), l("M36,24 C40,19 45,21 46,25 M56,22 C60,17 65,19 66,24 M74,26 C77,22 82,23 82,27 M44,34 C48,30 52,32 53,35", "#9fb9de", 2.4), cristal(26, 74, .6, -70), cristal(28, 86, .5, -84)])
+    return _par(uma, "translate(26,-6) scale(.8)", "translate(-8,8) scale(.92)") + brilho(18, 18, .9) + brilho(114, 30, .8)
+
+
+def botas_floresta():  # tocos com raízes e cogumelos
+    cog = lambda x, y, k, r=0: g(f"translate({x},{y}) rotate({r}) scale({k})", f("M-4,0 L-3,-12 H3 L4,0Z", "#fff0d0", 2.2), f("M-13,-10 C-13,-24 13,-24 13,-10 C8,-7 -8,-7 -13,-10Z", "#e0483f", 2.4), o(-5, -15, 2.4, "#fff", 0), o(4, -17, 2, "#fff", 0), o(8, -12, 1.6, "#fff", 0))
+    raiz = "M96,96 C108,94 112,102 122,98 M92,106 C104,104 108,114 120,112 M38,104 C28,102 24,112 14,108"
+    uma = "".join([
+        l(raiz, K, 11), l(raiz, "#7b5326", 6.4), l(raiz, "#c98f4f", 1.8, .7),
+        f("M38,22 L78,22 C74,40 74,54 80,64 C94,70 106,80 106,96 C106,106 102,114 96,114 L36,114 C28,98 40,80 38,58Z", "url(#madeira)"), l("M48,34 C50,54 44,74 44,104 M60,34 C62,56 56,78 58,106 M70,40 C70,58 72,72 84,82 C92,88 94,98 92,106", "#3c2412", 2.4, .65),
+        f("M56,66 C50,70 50,80 57,82 C64,82 66,70 56,66Z", "#3c2412", 2.2), l("M56,71 C54,74 55,78 58,78", "#c98f4f", 1.6), cog(34, 76, .8, -34), cog(30, 92, .62, -40),
+        *[folha(x, 30, .7, r) for x, r in ((36, -46), (46, -20), (58, 0), (70, 20), (80, 46))], l("M34,30 C48,40 68,40 82,30", K, 7), l("M34,30 C48,40 68,40 82,30", "#6fbf4a", 3.6), flor(58, 36, .8), folha(98, 82, .5, 30)])
+    return _par(uma, "translate(28,-6) scale(.8)", "translate(-8,6) scale(.94)")
+
+
+def botas_pantano():  # botas de caracol, com casco e olhinhos
+    uma = "".join([
+        l("M98,78 C100,66 106,62 108,54 M106,82 C110,72 118,70 120,62", K, 8), l("M98,78 C100,66 106,62 108,54 M106,82 C110,72 118,70 120,62", "#c79af5", 4), o(108, 52, 6, "#fbffd9", 2.2), o(120, 60, 5.4, "#fbffd9", 2.2), o(109, 52, 2.6, K, 0), o(121, 60, 2.4, K, 0),
+        f("M46,20 L80,20 C76,40 78,54 82,64 C96,68 112,76 114,92 C116,104 112,110 106,110 L40,110 C34,94 46,74 46,54Z", "url(#pano)"), l("M54,34 C54,56 50,72 50,96", C, 4, .6), *[o(x, y, r, C, 0) for x, y, r in ((70, 48, 3), (66, 66, 4), (84, 80, 4), (98, 88, 3), (74, 92, 3))],
+        o(36, 80, 25, "url(#lodo)", 3), l("M36,80 C40,75 46,80 42,87 C36,94 24,88 25,77 C26,64 44,60 52,70 C58,80 54,92 46,98", "#4f6b2e", 4.4), l("M20,70 C24,62 32,58 40,59", "#fff", 3.4, .8),
+        f("M20,112 C26,104 40,106 50,107 C70,104 100,104 116,108 C122,112 116,118 108,117 L28,118 C22,118 18,116 20,112Z", "url(#lodo)"), l("M32,112 H60 M74,112 H100", "#fff", 2.4, .6),
+        f("M40,14 C46,22 52,12 60,18 C68,12 76,22 84,14 C90,22 86,32 78,32 C72,38 54,38 48,32 C40,32 36,22 40,14Z", "#6fae4a"), l("M48,24 H78 M62,19 V32", "#d8ff9a", 2, .7), g("translate(78,20)", *[g(f"rotate({i * 60})", f("M0,0 C-4,-3 -3,-9 0,-10 C3,-9 4,-3 0,0Z", "#ffc4f0", 1.6)) for i in range(6)], o(0, 0, 2.6, "#ffe27a", 1.4))])
+    return _par(uma, "translate(26,-6) scale(.8)", "translate(-12,8) scale(.92)")
+
+
+# ================================================================ cajados (de pé, com a cabeça em 64,20; depois deitados na diagonal)
+
+def _haste(cor="url(#madeira)", d="M60,46 L59,132 C60,140 68,140 69,132 L68,46Z"):
+    return f(d, cor)
+
+
+def _deitar(*partes):
+    return g("translate(-6,8) scale(.93) rotate(36 64 64)", *partes)
+
+
+def cajado_fogo():  # braseiro de forja aceso
+    presa = f("M36,30 C22,18 22,-2 36,-14 C34,0 40,10 50,20Z", "url(#metal)")
+    return _deitar(
+        _haste("url(#rocha)"), l("M64,72 L61,82 L67,92 L62,100 M64,116 V128", "#ff8a2b", 2.8), f("M54,100 H74 V109 H54Z", "url(#metal)", 2.6), halo(64, 2, 54),
+        chama(48, 30, 1, -16), chama(80, 30, 1, 16), chama(64, 32, 1.65), presa, g("translate(128,0) scale(-1,1)", presa),
+        f("M32,24 C42,31 86,31 96,24 C98,46 84,60 72,62 L76,72 H52 L56,62 C44,60 30,46 32,24Z", "url(#rocha)"), l("M36,31 C50,37 78,37 92,31", "#ff8a2b", 4.4), l("M36,31 C50,37 78,37 92,31", "#ffe08a", 1.8), gema(64, 49, 8)) + brilho(52, 12, .8, "#ffd36b") + brilho(120, 70, .7, "#ffd36b")
+
+
+def cajado_agua():  # tridente de coral com uma pérola
+    cor = "M64,54 C62,66 66,78 63,92 C61,106 66,118 64,134"
+    return _deitar(
+        l(cor, K, 12), l(cor, "url(#concha)", 7), l("M63,92 L54,86 M65,104 L74,98 M64,74 L73,70", K, 8), l("M63,92 L54,86 M65,104 L74,98 M64,74 L73,70", "#ff9d7a", 4),
+        f("M58,52 V0 L52,4 L64,-26 L76,4 L70,0 V52Z", "url(#mar)"), f("M58,46 C36,46 26,28 30,-4 L22,2 L31,-22 L44,-2 L37,-4 C36,18 44,30 58,32Z", "url(#mar)"), f("M70,46 C92,46 102,28 98,-4 L106,2 L97,-22 L84,-2 L91,-4 C92,18 84,30 70,32Z", "url(#mar)"),
+        l("M62,-14 V28 M32,-8 C32,16 38,32 52,38 M96,-8 C96,16 90,32 76,38", "#d8f6ff", 2.4, .8), halo(64, 38, 19), o(64, 38, 13, "#fff"), s("M54,37 C54,29 62,26 67,28 C61,30 57,34 57,42Z", "#bfe0ff"), f("M52,54 C58,48 70,48 76,54 L73,62 H55Z", "url(#concha)", 2.6)) + o(44, 20, 4, "#d8f6ff", 1.8) + o(36, 32, 2.6, "#d8f6ff", 1.4) + o(118, 74, 3.6, "#d8f6ff", 1.8)
+
+
+def cajado_pedra():  # rochas que flutuam em volta de um cristal
+    return _deitar(
+        f("M56,62 L72,58 L74,84 L54,88Z", "url(#pedra)"), f("M55,94 L73,90 L71,112 L57,114Z", "url(#pedra)"), f("M58,120 L70,117 L66,138 L60,138Z", "url(#pedra)"), l("M64,86 V94 M64,112 V120", B, 5, .9), l("M60,68 L68,74 L60,80 M61,100 L67,106", K, 5), l("M60,68 L68,74 L60,80 M61,100 L67,106", B, 2.4),
+        halo(64, 18, 40), g("translate(64,46)", cristal(0, 0, 1.75, 0, "url(#ambar)")), g("translate(64,44) rotate(180)", f("M-12,0 L0,14 L12,0Z", "url(#ambar)", 2.6)),
+        f("M20,2 L36,-8 L42,14 L36,34 L22,28Z", "url(#pedra)"), f("M108,2 L92,-8 L86,14 L92,34 L106,28Z", "url(#pedra)"), s("M20,2 L36,-8 L32,12 L22,28Z", "#fff", .25), s("M108,2 L106,28 L96,20 L100,2Z", K, .22), f("M34,42 L48,46 L46,58 L36,54Z", "url(#pedra)", 2.6), f("M94,42 L80,46 L82,58 L92,54Z", "url(#pedra)", 2.6), f("M50,-28 L60,-34 L64,-24 L54,-20Z", "url(#pedra)", 2.4), l("M27,8 L32,14 L28,22 M101,8 L96,14 L100,22", B, 2.4))
+
+
+def cajado_vento():  # cata-vento com fitas
+    pa = lambda r, cor: g(f"rotate({r})", f("M0,0 L0,-40 C16,-38 26,-26 24,-12 C18,-20 10,-18 0,0Z", cor), s("M2,-6 L2,-37 C10,-35 17,-30 20,-22 C14,-24 8,-18 2,-6Z", "#fff", .4))
+    return _deitar(
+        l("M70,56 C88,62 84,78 100,80 C108,82 108,92 100,96", K, 8), l("M70,56 C88,62 84,78 100,80 C108,82 108,92 100,96", "#fff6d0", 4.4), l("M58,60 C42,66 48,82 34,86", K, 8), l("M58,60 C42,66 48,82 34,86", P, 4.4),
+        _haste("url(#osso)"), l("M60,70 L68,64 M60,84 L68,78 M60,98 L68,92 M60,112 L68,106", P, 3.6), g("translate(64,18)", *[pa(i * 60, "url(#pano)" if i % 2 else "url(#metal)") for i in range(6)], o(0, 0, 9, "url(#metal)"), gema(0, 0, 5.6))) + l("M22,24 C30,14 42,14 48,20 M112,92 C120,86 122,76 118,70", "#fff", 3, .85)
+
+
+def cajado_neve():  # floco gigante com pingentes
+    braco = "".join([f("M-4.6,0 L-5,-32 L0,-42 L5,-32 L4.6,0Z", "url(#gelo)", 2.6), f("M-3,-16 L-16,-28 L-14,-19 L-3,-9Z M3,-16 L16,-28 L14,-19 L3,-9Z", "url(#gelo)", 2.2), s("M-4,0 L-4.4,-31 L0,-40 V0Z", "#fff", .6)])
+    return _deitar(
+        _haste("url(#noite)"), f("M54,60 L74,60 L70,72 H58Z M57,96 H71 V103 H57Z", "url(#metal)", 2.6), l("M62,76 V92 M62,108 V126", "#cfe6ff", 2.2, .8), halo(64, 14, 46), g("translate(64,14)", *[g(f"rotate({i * 60})", braco) for i in range(6)], f("M0,-14 L12,-7 V7 L0,14 L-12,7 V-7Z", "url(#noite)"), gema(0, 0, 8)),
+        f("M52,60 L48,80 L45,60Z M76,60 L80,76 L84,60Z", "url(#gelo)", 2.2)) + brilho(34, 20, 1) + brilho(118, 84, .9) + brilho(56, 98, .6)
+
+
+def cajado_floresta():  # galho vivo que segura um fruto de luz
+    h = "M64,136 C60,112 70,98 62,78 C56,60 34,54 32,28 C30,4 52,-16 74,-10 C94,-4 98,18 84,28"
+    return _deitar(
+        l(h, K, 15), l(h, "#7b5326", 10), l("M62,132 C59,112 68,98 60,78 C54,62 34,54 30,28 C29,8 48,-12 70,-9", "#c98f4f", 2.6, .85), l("M63,84 C74,78 78,70 88,70", K, 8), l("M63,84 C74,78 78,70 88,70", "#7b5326", 4.4),
+        folha(88, 70, .62, 70), folha(34, 14, .8, -64), folha(48, -8, .85, -30), folha(74, -10, .85, 16), folha(93, 6, .75, 58), folha(38, 46, .66, -90), folha(66, 108, .6, 64),
+        l("M84,28 L74,30", K, 3), halo(66, 32, 24), f("M66,14 C80,18 84,34 76,46 C72,52 60,52 56,46 C48,34 52,18 66,14Z", "url(#fruto)"), s("M56,30 C56,24 60,19 65,18 C61,24 60,32 61,40 C57,38 56,34 56,30Z", "#fff", .7), folha(66, 18, .42, -60), folha(66, 18, .42, 60), flor(34, 32, .8), flor(62, 92, .62, "#fff")) + brilho(100, 22, .7, "#ffe27a") + brilho(66, 50, .5, "#ffe27a")
+
+
+def cajado_pantano():  # planta carnívora mordendo um fogo-fátuo
+    h = "M64,136 C56,120 72,108 63,92 C56,80 68,70 64,52"
+    dentes = lambda r: g(f"translate(64,22) rotate({r})", f("M0,24 C-34,20 -40,-14 -14,-34 C-22,-12 -10,8 0,12Z", "url(#pano)"), s("M-6,18 C-28,12 -32,-12 -16,-28 C-24,-8 -16,8 -6,12Z", "#ff8ad0", .55), *[f(f"M{x},{y} L{x + dx},{y + dy} L{x + 4},{y + 7}Z", "#fffbe0", 1.6) for x, y, dx, dy in ((-18, -26, 11, 2), (-20, -15, 12, 0), (-18, -4, 12, -2), (-12, 4, 9, -5))])
+    return _deitar(
+        l(h, K, 13), l(h, "#4f6b2e", 8.4), l(h, "#c9e88a", 2.2, .8), *[f(d, "#c9e88a", 1.6) for d in ("M58,120 L50,116 L60,114Z", "M70,104 L78,100 L68,98Z", "M59,82 L51,78 L61,76Z")], folha(66, 64, .8, 62, "url(#folha)"), folha(62, 72, .8, -66, "url(#folha)"),
+        halo(64, 6, 34), dentes(-8), g("translate(128,0) scale(-1,1)", dentes(-8)), f("M50,42 C52,56 76,56 78,42 C72,48 56,48 50,42Z", "url(#folha)"), g("translate(64,20) scale(.78)", f("M0,6 C-13,4 -16,-9 -9,-18 C-8,-13 -5,-12 -4,-14 C-6,-24 0,-31 6,-36 C5,-28 15,-20 13,-7 C12,1 6,6 0,6Z", "url(#lodo)", 3)), o(60, 13, 2.4, K, 0), o(69, 13, 2.4, K, 0)) + o(54, 14, 3, B, 0) + o(118, 72, 2.6, B, 0) + halo(54, 14, 7) + halo(118, 72, 6)
+
+
+def defs():
+    lin = lambda i, cs, v=(0, 0, 1, 1): f'<linearGradient id="{i}" x1="{v[0]}" y1="{v[1]}" x2="{v[2]}" y2="{v[3]}">' + "".join(f'<stop offset="{k / (len(cs) - 1)}" stop-color="{c}"/>' for k, c in enumerate(cs)) + "</linearGradient>"
+    V = (0, 0, 0, 1)
+    return "<defs>" + "".join([
+        f'<radialGradient id="luz"><stop offset="0" stop-color="{B}" stop-opacity=".75"/><stop offset=".5" stop-color="{B}" stop-opacity=".28"/><stop offset="1" stop-color="{B}" stop-opacity="0"/></radialGradient>',
+        lin("pano", (C, P, D)), lin("metal", ("#fff", M, N), V), lin("madeira", ("#b98350", "#7b5326", "#432814")), lin("rocha", ("#7d6c80", "#4c3c52", "#2a1c30")),
+        lin("lava", ("#ffe066", "#ff9a2e", "#e2401f"), V), lin("mar", ("#a6e6ff", "#3f93e0", "#1c3f99")), lin("concha", ("#fff6e2", "#ffd2a6", "#e98a68")), lin("concha2", ("#ffb98c", "#e27b5e", "#a84a4a")),
+        lin("pedra", ("#c9b59c", "#8d7760", "#54412f")), lin("ambar", ("#fff2b8", "#ffc14a", "#d0761c"), V), lin("gelo", ("#f4fdff", "#a4dcff", "#5a93dc")), lin("noite", ("#8fb8f2", "#4a6fc0", "#263a80")),
+        lin("pelo", ("#ffffff", "#eef4ff", "#b9cbe8"), V), lin("pena", ("#ffffff", "#e2fbf3", "#93d6c6"), V), lin("folha", ("#b8ea78", "#55a848", "#22602f")), lin("outono", ("#ffd36b", "#ee8a3a", "#a8402a")),
+        lin("osso", ("#fffbe6", "#e9e2b8", "#a8a468")), lin("lodo", ("#e9ffa8", "#9be84e", "#4a9a34")), lin("fruto", ("#fff6b0", "#ffc83d", "#f0803a"), V),
+        f'<radialGradient id="gema" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="{B}"/><stop offset="1" stop-color="{D}"/></radialGradient>']) + "</defs>"
+
+
+def main():
+    global C, P, D, M, N, B
+    so = set(sys.argv[1:])
+    itens = []
+    for el, cores in CORES.items():
+        C, P, D, M, N, B = cores
+        for peca in ("chapeu", "manto", "luvas", "botas", "cajado"):
+            if so and not so & {peca, el, f"{peca}_{el}"}:
+                continue
+            svg = globals()[f"{peca}_{el}"]()
+            itens.append({"arq": str(SAIDA / f"arm_{peca}_{el}.png"),
+                          "html": f'<body style="margin:0;background:transparent"><svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="-40 -40 208 208">{defs()}{svg}</svg></body>'})
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / "i.json").write_text(json.dumps(itens))
+        js = '''const {chromium}=require('playwright');(async()=>{const l=JSON.parse(require('fs').readFileSync(process.argv[1]));const b=await chromium.launch();
+const p=await b.newPage({viewport:{width:520,height:520}});for(const i of l){await p.setContent(i.html);await p.screenshot({path:i.arq,omitBackground:true});}await b.close();})();'''
+        subprocess.run(["node", "-e", js, str(Path(d) / "i.json")], check=True)
+    for i in itens:  # recorta no desenho (a luz solta não conta) e centraliza em 176 (maior serrilha nos quadros pequenos)
+        im = Image.open(i["arq"]).convert("RGBA")
+        x0, y0, x1, y1 = im.getchannel("A").point(lambda a: 255 if a > 200 else 0).getbbox()
+        lado = max(x1 - x0, y1 - y0) * 1.04
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        im.transform((176, 176), Image.Transform.EXTENT, (cx - lado / 2, cy - lado / 2, cx + lado / 2, cy + lado / 2), Image.Resampling.BICUBIC).save(i["arq"], optimize=True)
+    print(len(itens), "peças")
+
+
+if __name__ == "__main__":
+    main()

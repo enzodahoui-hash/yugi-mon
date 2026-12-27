@@ -8,6 +8,8 @@ signal abrir_mural(no_id: String)
 
 const FUNDO := Color("#171022")
 const LUGAR := {"chapeu": Vector2(174, 66), "manto": Vector2(14, 186), "cajado": Vector2(14, 316), "luvas": Vector2(334, 186), "botas": Vector2(334, 316)}
+## A peça que serve de desenho geral de cada lugar (silhueta vazia, filtros e "Onde cada peça cai").
+const FORMA := {"chapeu": "fogo", "manto": "neve", "luvas": "pedra", "botas": "neve", "cajado": "agua"}
 const LADO := 92.0
 ## Nomes curtos para o quadro das somas (os inteiros ficam na peça).
 const CURTO := {"atk": "ataque", "hp": "vida", "def": "defesa", "captura": "captura", "percepcao": "Percepção", "aco": "Aço da mina", "xp": "XP", "mana": "mana", "velocidade": "andar", "ovos": "chocar"}
@@ -172,8 +174,8 @@ func _mago() -> void:
 			var b := PecasGinasio.botao(p, "", Rect2(o, Vector2(LADO, LADO)), func():
 				filtro = s
 				atualizar())
-			var fant := _icone(Armadura.icone(s, "pedra"), Vector2(14, 10), 64, b)
-			fant.modulate = Color(0.1, 0.08, 0.16, 0.8)
+			var fant := _icone(Armadura.icone(s, FORMA[s]), Vector2(14, 10), 64, b)
+			fant.modulate = Color(1, 1, 1, 0.36)  # apagada, mas dá para ver o que vai ali
 			botoes["lugar_" + s] = b
 		else:
 			botoes["lugar_" + s] = _quadro(q, Rect2(o, Vector2(LADO, LADO)), func():
@@ -226,11 +228,11 @@ func _detalhe() -> void:
 		return
 	var cor := Reliquias.cor(q.rar)
 	var vestida := int(Armadura.vestidas(jogador).get(q.peca, -1)) == sel
-	_icone_sel = _icone(Armadura.icone(q.peca, q.conj), Vector2(14, 12), 92, p)
-	_icone_sel.pivot_offset = Vector2(46, 46)
-	PecasGinasio.texto(p, Armadura.nome(q), 21, cor.lightened(0.2), Rect2(116, 12, 296, 54), 0, true)
-	PecasGinasio.texto(p, "%s%s" % [Armadura.nome_raridade(q.rar).capitalize(), " · vestida" if vestida else ""], 15, cor, Rect2(116, 66, 200, 22))
-	PecasGinasio.texto(p, "Cuida de %s" % String(Armadura.tipo(q).para), 13, Tema.TEXTO_SUAVE, Rect2(116, 87, 296, 20))
+	_icone_sel = _icone(Armadura.icone(q.peca, q.conj), Vector2(10, 6), 106, p)
+	_icone_sel.pivot_offset = Vector2(53, 53)
+	PecasGinasio.texto(p, Armadura.nome(q), 21, cor.lightened(0.2), Rect2(124, 12, 288, 54), 0, true)
+	PecasGinasio.texto(p, "%s%s" % [Armadura.nome_raridade(q.rar).capitalize(), " · vestida" if vestida else ""], 15, cor, Rect2(124, 66, 200, 22))
+	PecasGinasio.texto(p, "Cuida de %s" % String(Armadura.tipo(q).para), 13, Tema.TEXTO_SUAVE, Rect2(124, 87, 288, 20))
 	# o que dá, e quanto dará no próximo reforço
 	var y := 114.0
 	var prox := Armadura.efeitos(q, int(q.nv) + 1)
@@ -331,7 +333,7 @@ func _onde_cai(p: Control) -> void:
 	var y := 70.0
 	for s in Armadura.ORDEM:
 		var t: Dictionary = Armadura.cfg().pecas[s]
-		_icone(Armadura.icone(s, {"chapeu": "vento", "manto": "agua", "luvas": "pedra", "botas": "floresta", "cajado": "fogo"}[s]), Vector2(20, y), 72, p)
+		_icone(Armadura.icone(s, FORMA[s]), Vector2(20, y), 72, p)
 		PecasGinasio.texto(p, "%s: %s" % [t.nome, t.para], 17, Tema.TEXTO, Rect2(108, y + 10, 300, 26), 0, true)
 		PecasGinasio.texto(p, String(t.de), 15, Tema.TEXTO_SUAVE, Rect2(108, y + 36, 300, 24))
 		y += 94
@@ -409,7 +411,7 @@ func _mochila() -> void:
 			_rolar = 0
 			atualizar(), filtro == s, 13)
 		if s != "":
-			_icone(Armadura.icone(s, "pedra"), Vector2(7, 5), 34, b)
+			_icone(Armadura.icone(s, FORMA[s]), Vector2(7, 5), 34, b)
 			b.tooltip_text = String(Armadura.cfg().pecas[s].nome)
 		botoes["filtro_" + s] = b
 		k += 1

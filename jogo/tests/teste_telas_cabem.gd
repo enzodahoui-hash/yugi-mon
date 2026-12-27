@@ -25,7 +25,7 @@ func _initialize() -> void:
 	for i in 6:
 		await process_frame
 	m.jogador.mundo["intro_feita"] = true
-	for nome in ["mochila", "deck", "time", "estabulo", "diario", "bestiario", "espiritos", "arvore", "ficha", "rotina", "oficina", "oficios",
+	for nome in ["menu", "mochila", "deck", "time", "estabulo", "diario", "bestiario", "espiritos", "arvore", "ficha", "rotina", "oficina", "oficios",
 			"trajes", "colecao", "selos_vigilia", "ovos", "creche", "evolucao", "rastreio", "opcoes", "cidade", "aprendizes", "viagem", "loja"]:
 		m.bloqueado = false
 		m.call("abrir_" + nome)

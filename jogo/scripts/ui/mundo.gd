@@ -1086,15 +1086,18 @@ func _montar() -> void:
 	btn_criaturas.add_child(selo_evolucao)
 	selo_casa = selo_evolucao.duplicate()
 	btn_casa.add_child(selo_casa)
-	btn_mago = _botao_grupo("essencia_mistica", "Mago", func(): return [
-		["ficha_mago", "Ficha do Mago" + ("  (%d pontos!)" % jogador.pontos_livres if jogador.pontos_livres > 0 else ""), "M", "Atributos, conquistas, títulos e números", abrir_ficha],
-		["carta_aleatoria", "Deck", "X", "Cartas que vão para a batalha", abrir_deck],
-		["po_espiritual", "Espíritos", "G", "Espíritos e relíquias equipados", abrir_espiritos],
-		["arm_chapeu_agua", "Armadura", "", "Cinco peças, reforço e conjuntos" if Armadura.liberada(jogador) else "Abre no nível %d do mago" % int(Armadura.cfg().nivel), abrir_armadura],
-		["essencia_mistica", "Árvore Arcana", "H", "Talentos com Seiva Arcana", abrir_arvore],
-		["ramo_picaretas", "Oficina", "O", "Picaretas e desbloqueios", abrir_oficina],
-		["montaria_vassoura", "Montarias", "Shift", "Com Lumes ou suas criaturas", montarias_ui.abrir_loja],
-		["✦", "Trajes", "V", "Roupas do mago", abrir_trajes]])
+	btn_mago = _botao_grupo("essencia_mistica", "Mago", func():
+		var melhor: bool = Armadura.liberada(jogador) and Armadura.ORDEM.any(func(x): return not Armadura.melhor_solta(jogador, x).is_empty())
+		return ["Ficar mais forte",
+			["ficha_mago", "Ficha do Mago", "M", "%d pontos para gastar!" % jogador.pontos_livres if jogador.pontos_livres > 0 else "Atributos e conquistas", abrir_ficha],
+			["essencia_mistica", "Árvore Arcana", "H", "Talentos com Seiva Arcana", abrir_arvore],
+			["ramo_picaretas", "Oficina", "O", "Picaretas e desbloqueios", abrir_oficina],
+			["montaria_vassoura", "Montarias", "Shift", "Com Lumes ou criaturas", montarias_ui.abrir_loja],
+			"Equipar",
+			["arm_chapeu_agua", "Armadura", "", "Tem peça melhor na bolsa!" if melhor else ("Cinco peças e conjuntos" if Armadura.liberada(jogador) else "Abre no nível %d do mago" % int(Armadura.cfg().nivel)), abrir_armadura],
+			["po_espiritual", "Espíritos", "G", "Espíritos e relíquias", abrir_espiritos],
+			["carta_aleatoria", "Deck", "X", "Cartas da batalha", abrir_deck],
+			["✦", "Trajes", "V", "A roupa que aparece", abrir_trajes]])
 	hb.add_child(btn_mago)
 	selo_mago = Tema.label("!", 15, Color.WHITE, true)  # pontos de atributo esperando
 	selo_mago.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1104,35 +1107,7 @@ func _montar() -> void:
 	selo_mago.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	selo_mago.add_theme_stylebox_override("normal", Tema.caixa(Color("#e0414f"), 11, Color.WHITE, 2, 0))
 	btn_mago.add_child(selo_mago)
-	hb.add_child(_botao_grupo("⚙", "Menu", func():
-		var itens: Array = [["pergaminho", "Livro de Missões", "J", "A Crônica, histórias e missões", abrir_diario],
-			["calendario_rotina", "Semana dos Reinos", "Q", "Tipo do dia, eventos e Torneio", semana_ui.abrir],
-			["vigilia" if ResourceLoader.exists("res://arte/itens/vigilia.png") else "lanterna_mineiro", "Vigília", "N", "O mago minera ou caça sozinho", alternar_vigilia]]
-		if BausMundo.liberado(jogador):
-			itens.append(["bau_reforcado", "Baús e tesouros", "", "Mapa do Tesouro completo: ache o X" if BausMundo.tem_mapa(jogador) else "%d abertos hoje  ·  %d de %d pedaços do mapa" % [int(BausMundo.estado(jogador).abertos), mini(int(BausMundo.estado(jogador).pedacos), int(BausMundo.cfg().mapa.pedacos)), int(BausMundo.cfg().mapa.pedacos)], baus_ui.abrir])
-		if Pocoes.liberado(jogador):
-			itens.append(["pocao_cintilante", "Poções", "", "Prepare e beba: cintilantes, IV alto, raras, Alfas", abrir_pocoes])
-		if Guilda.estado(jogador).aberta:
-			itens.append(["contrato_guilda", "Guilda", "", "Procurados, serviços, posto e Brasões", guilda_ui.abrir])
-		if Circuito.liberado(jogador):
-			itens.append(["circuito_" + String(Circuito.info(int(Circuito.estado(jogador).div)).id), "Circuito dos Magos", "", "%dº lugar entre 20 na divisão %s" % [Circuito.posicao_agora(jogador), Circuito.nome(int(Circuito.estado(jogador).div))], circuito_ui.abrir])
-		if EnigmaDuelo.liberado(jogador):
-			itens.append(["cristal_reaprender", "Enigma de Duelo", "", "Resolvido! Amanhã tem outro" if EnigmaDuelo.estado(jogador, Rotina.agora()).feito else "Uma luta sem sorte por dia, com prêmio", enigma_ui.abrir])
-		if TresRivais.liberado(jogador):
-			itens.append(["escudo_duelo", "Três Rivais", "", "Duelos marcados desta semana: faltam %d de 3" % TresRivais.faltam(jogador), rivais_ui.abrir])
-		if DesafioMes.liberado(jogador):
-			itens.append(["desafio_mes", "Desafio do Mês", "", "12 andares com regras: %d de 36 estrelas" % DesafioMes.total(jogador), desafio_mes_ui.abrir])
-		if TorreSemFim.liberado(jogador):
-			itens.append(["torre_sem_fim", "Torre sem Fim", "", "Andar %d  ·  recorde %d" % [int(TorreSemFim.estado(jogador).andar) + 1, TorreSemFim.recorde(jogador)], torre_ui.abrir])
-		itens.append(["ginasio", "Ginásios", "", "Suas torres, guardiãs e Lumes", ginasios_ui.abrir_painel])
-		if Cerco.liberado(jogador):
-			itens.append(["cerco", "Cerco de Domingo", "", ("O castelo é seu até domingo" if Cerco.desconto(jogador) > 0.0 else "É hoje: tome o castelo") if Cerco.domingo() else "Começa em %s" % Eventos.duracao(Cerco.falta()), cerco_ui.abrir])
-		itens.append(["modo_foto", "Modo Foto", "Z", "Sem painéis, com zoom, filtros e moldura", abrir_foto])
-		itens.append(["cristal_reaprender", "Salvar", "", "Guarda o jogo agora", salvar])
-		itens.append(["⚙", "Opções", "", "Som, tela e controles", abrir_opcoes])
-		if Criador.ligado():
-			itens.append(["cristal_reaprender", "Modo criador", "F1", "Nível, XP, doces, frutas e o que mais quiser", abrir_criador])
-		return itens))
+	hb.add_child(Tema.botao_dock("⚙", "Menu", "", abrir_menu))
 
 	btn_montar = Tema.botao_dock("montaria_cervo", "Montar", "Shift", montarias_ui.alternar)
 	btn_montar.visible = false
@@ -1456,9 +1431,10 @@ func _proximo_passo() -> Dictionary:
 	return _proximo
 
 
-func seguir_proximo_passo() -> void:
+func seguir_proximo_passo(p := {}) -> void:
 	_proximo_t = -99999
-	var p := _proximo_passo()
+	if p.is_empty():
+		p = _proximo_passo()
 	match String(p.get("acao", "")):
 		"semana":
 			abrir_rotina("semana")
@@ -1747,7 +1723,7 @@ func _letreiro_na_tela() -> bool:
 
 
 func _proximo_letreiro() -> void:
-	if _letreiros.is_empty() or bloqueado or _letreiro_na_tela():
+	if _letreiros.is_empty() or bloqueado or _letreiro_na_tela() or is_instance_valid(_grupo_aberto):
 		return
 	var l: Array = _letreiros.pop_front()
 	_letreiro_dados = l
@@ -3883,6 +3859,14 @@ func _fechar_modal(cena: Control) -> void:
 	_atualizar_hud()
 
 
+func abrir_menu() -> void:
+	if bloqueado:
+		return
+	var t := TelaMenu.new()
+	t.m = self
+	_abrir_modal(t)
+
+
 func abrir_pocoes() -> void:
 	if bloqueado:
 		return
@@ -4325,6 +4309,7 @@ func _botao_grupo(icone: String, nome: String, itens: Callable) -> Button:
 
 
 ## Menu pequeno que sobe de um botão da barra: cada linha tem ícone, nome, para que serve e a tecla.
+## Um texto solto na lista começa outra coluna com esse título.
 var _grupo_aberto: Control
 
 
@@ -4339,6 +4324,7 @@ func _abrir_grupo(botao: Button, itens: Array) -> void:
 	_fechar_grupo()
 	if era or bloqueado:
 		return
+	_recolher_letreiro()  # o menu nunca abre embaixo de um letreiro
 	var raiz := Control.new()
 	raiz.set_anchors_preset(Control.PRESET_FULL_RECT)
 	raiz.set_meta("botao", botao)
@@ -4354,10 +4340,18 @@ func _abrir_grupo(botao: Button, itens: Array) -> void:
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", Tema.caixa(Color(Tema.PAINEL, 0.97), 14, Tema.OURO, 2, 8))
 	raiz.add_child(p)
-	var v := VBoxContainer.new()
-	v.add_theme_constant_override("separation", 4)
-	p.add_child(v)
+	var colunas := HBoxContainer.new()
+	colunas.add_theme_constant_override("separation", 14)
+	p.add_child(colunas)
+	var v: VBoxContainer = null
 	for it in itens:
+		if v == null or it is String:
+			v = VBoxContainer.new()
+			v.add_theme_constant_override("separation", 4)
+			colunas.add_child(v)
+		if it is String:
+			v.add_child(Tema.label("  " + it, 18, Tema.OURO, true))
+			continue
 		var b := Button.new()
 		b.custom_minimum_size = Vector2(300, 52)
 		b.focus_mode = Control.FOCUS_NONE
@@ -4389,11 +4383,12 @@ func _abrir_grupo(botao: Button, itens: Array) -> void:
 		t.add_child(Tema.label(String(it[1]) + ("   [%s]" % it[2] if String(it[2]) != "" else ""), 16, Tema.TEXTO))
 		t.add_child(Tema.label(String(it[3]), 14, Tema.TEXTO_SUAVE))
 		v.add_child(b)
+		b.custom_minimum_size.x = maxf(300.0, h.get_combined_minimum_size().x + 24.0)  # a frase nunca passa da borda
 	p.reset_size()
-	var alto := itens.size() * 56 + 18
+	var alto := p.get_combined_minimum_size().y
 	var s := minf(escala_hud(), (botao.global_position.y - 14.0) / alto)
 	p.scale = Vector2(s, s)
-	p.position = Vector2(clampf(botao.global_position.x, 8, 1280 - 320 * s), botao.global_position.y - alto * s - 6)
+	p.position = Vector2(clampf(botao.global_position.x, 8, 1272 - p.get_combined_minimum_size().x * s), botao.global_position.y - alto * s - 6)
 
 
 # ================================================================ Ficha do Mago, conquistas e sequência
