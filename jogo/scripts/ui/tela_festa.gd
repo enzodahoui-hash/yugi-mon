@@ -421,7 +421,7 @@ func _cartao(o: Dictionary) -> Control:
 	nome.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	nome.custom_minimum_size = Vector2(178, 40)
 	v.add_child(nome)
-	v.add_child(Tema.label("Esgotado" if resta <= 0 else "Resta%s %d" % ["" if resta == 1 else "m", resta], 13, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.label("Esgotado" if resta <= 0 else "Resta%s %d" % ["" if resta == 1 else "m", resta], 14, Tema.TEXTO_SUAVE))
 	var preco := int(o.preco)
 	var b := Tema.botao("%d Fichas" % preco, func():
 		var e := Festas.comprar(jogador, o)

@@ -364,7 +364,7 @@ func _montar_copias() -> void:
 	v.add_theme_constant_override("separation", 6)
 	p.add_child(v)
 	v.add_child(Tema.label("%s %s" % [String(_palavras().varios).capitalize(), _palavras().plural[grau]], 18, _cor(grau).lightened(0.25), true))
-	var d := Tema.label(String(_palavras().regra), 13, Tema.TEXTO_SUAVE)
+	var d := Tema.label(String(_palavras().regra), 14, Tema.TEXTO_SUAVE)
 	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	d.custom_minimum_size = Vector2(386, 0)
 	v.add_child(d)

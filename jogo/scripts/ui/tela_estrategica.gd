@@ -429,7 +429,7 @@ func _montar() -> void:
 	log_lbl.scroll_following = true
 	log_lbl.scroll_active = false
 	log_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	log_lbl.add_theme_font_size_override("normal_font_size", 13)
+	log_lbl.add_theme_font_size_override("normal_font_size", 14)
 	log_lbl.add_theme_constant_override("outline_size", 4)
 	log_lbl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
 	camada_ui.add_child(log_lbl)

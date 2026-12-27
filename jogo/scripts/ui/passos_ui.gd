@@ -33,7 +33,7 @@ func montar() -> void:
 	_icone.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	botao.add_child(_icone)
 	_titulo = Tema.label("", 15, Tema.OURO, true)
-	_sub = Tema.label("", 13, Color("#e8dcff"))
+	_sub = Tema.label("", 14, Color("#e8dcff"))
 	for par in [[_titulo, 4.0], [_sub, 25.0]]:
 		par[0].position = Vector2(54, par[1])
 		par[0].size = Vector2(222, 22)

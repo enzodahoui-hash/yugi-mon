@@ -360,7 +360,7 @@ func _montar_batalha() -> void:
 	carta_custo = Tema.label("", 18, Color.WHITE)
 	carta_custo.add_theme_stylebox_override("normal", Tema.caixa(Tema.MANA, 14, Color.WHITE, 1, 2))
 	hc.add_child(carta_custo)
-	carta_rar = Tema.label("", 12, Tema.TEXTO_SUAVE)
+	carta_rar = Tema.label("", 14, Tema.TEXTO_SUAVE)
 	vc.add_child(carta_rar)
 	carta_texto = Tema.label("", 13)
 	carta_texto.autowrap_mode = TextServer.AUTOWRAP_WORD
@@ -415,13 +415,13 @@ func _montar_batalha() -> void:
 		btn_auto.tooltip_text = "O jogo escolhe os golpes e as cartas por você até desligar (tecla R). A captura continua sendo sua."
 		tela.add_child(btn_auto)
 	_pintar_controles()
-	deck_lbl = Tema.label("", 12, Tema.TEXTO_SUAVE)
+	deck_lbl = Tema.label("", 14, Tema.TEXTO_SUAVE)
 	vb.add_child(deck_lbl)
 
 	var vg := VBoxContainer.new()
 	vg.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(vg)
-	vg.add_child(Tema.label("GOLPES", 13, Tema.TEXTO_SUAVE))
+	vg.add_child(Tema.label("GOLPES", 14, Tema.TEXTO_SUAVE))
 	caixa_golpes = HBoxContainer.new()
 	caixa_golpes.add_theme_constant_override("separation", 10)
 	vg.add_child(caixa_golpes)
@@ -1653,7 +1653,7 @@ func _atualizar() -> void:
 	for n in caixa_troca.get_children():
 		n.queue_free()
 	var obrig := batalha.estado == Batalha.Estado.TROCA_OBRIGATORIA
-	caixa_troca.add_child(Tema.label("ESCOLHA QUEM ENTRA" if obrig else "TROCAR", 13, Tema.OURO if obrig else Tema.TEXTO_SUAVE))
+	caixa_troca.add_child(Tema.label("ESCOLHA QUEM ENTRA" if obrig else "TROCAR", 14, Tema.OURO if obrig else Tema.TEXTO_SUAVE))
 	for i in batalha.time.size():
 		var m: Mistico = batalha.time[i]
 		var b := Tema.botao("%s%s" % [m.nome_exibido(), m.marcas()], func(): _agir(func(): batalha.jogador_trocar(i)))
@@ -1663,7 +1663,7 @@ func _atualizar() -> void:
 		b.clip_text = true
 		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		var vida := Tema.label("em campo" if i == batalha.ativo and not m.caido() else ("caído" if m.caido() else "PM %d · %d/%d" % [m.pm(), m.hp, m.hp_max]), 12, Tema.TEXTO_SUAVE)
+		var vida := Tema.label("em campo" if i == batalha.ativo and not m.caido() else ("caído" if m.caido() else "PM %d · %d/%d" % [m.pm(), m.hp, m.hp_max]), 14, Tema.TEXTO_SUAVE)
 		vida.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
 		vida.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 		vida.grow_vertical = Control.GROW_DIRECTION_BOTH
@@ -1974,7 +1974,7 @@ func _linha_frutas(v: VBoxContainer) -> void:
 					Som.efeito("doce")
 				_janela_captura())
 			b.disabled = Mercado.saldo(jogador, of) < int(of.preco)
-		b.add_theme_font_size_override("font_size", 13)
+		b.add_theme_font_size_override("font_size", 14)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		if marcada:
 			b.modulate = Color(1.15, 1.1, 0.7)

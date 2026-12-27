@@ -125,14 +125,14 @@ func _cartao(id: String, d: Dictionary, campo: String) -> Button:
 		t.texture = load("res://arte/interiores/%s.png" % casca)
 		t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	b.add_child(t)
-	var n := Tema.label(String(d.nome), 12, Color.WHITE)
+	var n := Tema.label(String(d.nome), 14, Color.WHITE)
 	n.position = Vector2(8, 58)
 	n.clip_text = true
 	n.set_deferred("size", Vector2(152, 16))
 	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(n)
 	var em_uso: bool = Decoracao.usando(jogador, comodo)[campo] == id
-	var pr := Tema.label("em uso" if em_uso else ("sua" if Decoracao.tem(jogador, _aba, id) else "%s Aço" % Rotina.milhar(Oficina.preco_decoracao(jogador, int(d.preco)))), 12, Tema.BOM if em_uso else (Color("#ffd98a") if not Decoracao.tem(jogador, _aba, id) else Tema.TEXTO_SUAVE))
+	var pr := Tema.label("em uso" if em_uso else ("sua" if Decoracao.tem(jogador, _aba, id) else "%s Aço" % Rotina.milhar(Oficina.preco_decoracao(jogador, int(d.preco)))), 14, Tema.BOM if em_uso else (Color("#ffd98a") if not Decoracao.tem(jogador, _aba, id) else Tema.TEXTO_SUAVE))
 	pr.position = Vector2(8, 73)
 	pr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(pr)

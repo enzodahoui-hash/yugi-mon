@@ -179,12 +179,12 @@ func _desenhar_mapa() -> void:
 		card.add_child(v)
 		v.add_child(Tema.label(Rastreio.nome_reino(mid), 15, cor.lightened(0.3), true))
 		if not mid in abertos:
-			v.add_child(Tema.label("(ainda fechado)", 12, Tema.TEXTO_SUAVE))
+			v.add_child(Tema.label("(ainda fechado)", 14, Tema.TEXTO_SUAVE))
 		for z in Rastreio.mapa(mid).zonas:
 			if (z.get("especies", []) as Array).is_empty():
 				continue
 			var k := "%s/%s" % [mid, z.nome]
-			var l := Tema.label(("● %s  %s" % [z.nome, _pct(acesas[k])]) if acesas.has(k) else ("· " + String(z.nome)), 12, Tema.OURO if acesas.has(k) else Tema.TEXTO_SUAVE, acesas.has(k))
+			var l := Tema.label(("● %s  %s" % [z.nome, _pct(acesas[k])]) if acesas.has(k) else ("· " + String(z.nome)), 14, Tema.OURO if acesas.has(k) else Tema.TEXTO_SUAVE, acesas.has(k))
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			l.custom_minimum_size = Vector2(180, 0)
 			v.add_child(l)
@@ -219,7 +219,7 @@ func _desenhar_mapa() -> void:
 		h.add_child(Tema.label("%s · %s: %s por encontro" % [z.reino, z.zona, _pct(z.chance)], 15, Tema.TEXTO))
 		var custo := "grátis (visitou nas últimas %d h)" % int(Rastreio.cfg().gratis_horas) if Rastreio.gratis(jogador, z.mapa, agora) \
 			else "1 Bússola (tem %d)" % jogador.inventario.quantidade("bussola_rastreio")
-		h.add_child(Tema.label(custo, 13, Tema.TEXTO_SUAVE))
+		h.add_child(Tema.label(custo, 14, Tema.TEXTO_SUAVE))
 		var zz: Dictionary = z
 		var b := Tema.botao("Ir para lá", func(): ir(zz))
 		b.disabled = not String(z.mapa) in abertos

@@ -349,7 +349,7 @@ func _montar_barra() -> void:
 	v.add_theme_constant_override("separation", 4)
 	_barra.add_child(v)
 	v.add_child(Tema.label("Móveis guardados", 18, Tema.OURO, true))
-	_lbl_aconchego = Tema.label("", 13, Color("#ffd98a"))
+	_lbl_aconchego = Tema.label("", 14, Color("#ffd98a"))
 	v.add_child(_lbl_aconchego)
 	_atualizar_lbl_aconchego()
 	var info := Casa.info_nivel(Casa.nivel(m.jogador))
@@ -388,7 +388,7 @@ func _atualizar_inv() -> void:
 		n.queue_free()
 	var inv: Dictionary = Casa.estado(m.jogador).inventario_moveis
 	if inv.is_empty():
-		_lista_inv.add_child(Tema.label("Nada guardado. Compre na Loja de Móveis (Cidade de Ozne) ou guarde um móvel com Del.", 13, Tema.TEXTO_SUAVE))
+		_lista_inv.add_child(Tema.label("Nada guardado. Compre na Loja de Móveis (Cidade de Ozne) ou guarde um móvel com Del.", 14, Tema.TEXTO_SUAVE))
 		(_lista_inv.get_child(0) as Label).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		(_lista_inv.get_child(0) as Label).custom_minimum_size = Vector2(270, 0)
 		return
@@ -796,7 +796,7 @@ func _cartao_movel(raiz: Control, id: String) -> Control:
 	var tem := int(Casa.estado(j).inventario_moveis.get(id, 0))
 	if tem > 0:
 		extra += "\nGuardado: %d" % tem
-	var l := Tema.label(extra, 12, Tema.TEXTO_SUAVE)
+	var l := Tema.label(extra, 14, Tema.TEXTO_SUAVE)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size = Vector2(190, 0)
 	v.add_child(l)
@@ -884,7 +884,7 @@ func _montar_ampliar(raiz: Control) -> void:
 			info = "Mago nível %d\n%s Aço Negro\n" % [int(d.nivel_mago), Rotina.milhar(int(d.custo))] + info
 		var li := Tema.label(info, 14, Tema.TEXTO_SUAVE)
 		c.add_child(li)
-		var lb := Tema.label(String(d.libera), 13, Tema.TEXTO)
+		var lb := Tema.label(String(d.libera), 14, Tema.TEXTO)
 		lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		lb.custom_minimum_size = Vector2(216, 0)
 		c.add_child(lb)
@@ -896,7 +896,7 @@ func _montar_ampliar(raiz: Control) -> void:
 			b.disabled = mot != ""
 			c.add_child(b)
 			if mot != "":
-				var lm := Tema.label(mot, 13, Tema.RUIM)
+				var lm := Tema.label(mot, 14, Tema.RUIM)
 				lm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				lm.custom_minimum_size = Vector2(216, 0)
 				c.add_child(lm)
@@ -1003,7 +1003,7 @@ func abrir_diario_companheiro() -> void:
 	var tarefa: Array = Companheiro.TAREFAS.get(mi.elementos[0], Companheiro.TAREFAS.neutro)
 	v.add_child(Tema.label("Em casa, %s %s." % [mi.nome_exibido(), tarefa[0]], 15, Tema.TEXTO_SUAVE))
 	var benef := ["3: traz 1 fruta da horta por dia", "5: deixa 1 item comum na porta por dia", "7: +5% de XP para ele", "10: título Inseparável e anda atrás de você no mapa"]
-	var lb := Tema.label("Presentes da amizade: " + " · ".join(benef), 13, Tema.TEXTO_SUAVE)
+	var lb := Tema.label("Presentes da amizade: " + " · ".join(benef), 14, Tema.TEXTO_SUAVE)
 	lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	lb.custom_minimum_size = Vector2(780, 0)
 	v.add_child(lb)
@@ -1154,7 +1154,7 @@ func atualizar_painel() -> void:
 	var tv := VBoxContainer.new()
 	tv.add_theme_constant_override("separation", 0)
 	tv.add_child(Tema.label(String(inf.get("nome", "Casa")), 21, Tema.OURO, true))
-	tv.add_child(Tema.label("Casa nível %d de 5" % Casa.nivel(j), 13, Tema.TEXTO_SUAVE))
+	tv.add_child(Tema.label("Casa nível %d de 5" % Casa.nivel(j), 14, Tema.TEXTO_SUAVE))
 	topo.add_child(tv)
 	_painel_v.add_child(topo)
 	# Aconchego
@@ -1184,7 +1184,7 @@ func atualizar_painel() -> void:
 	var pv := VBoxContainer.new()
 	pv.add_theme_constant_override("separation", 0)
 	pv.add_child(Tema.label(("Pet: %s  %s" % [p.nome_exibido(), "♥".repeat(mini(5, (Lar.afeto(j) + 1) / 2))]) if p else "Sem pet", 14, Tema.TEXTO, true))
-	var lb := Tema.label(Lar.texto_bonus(j), 12, Tema.BOM if p else Tema.TEXTO_SUAVE)
+	var lb := Tema.label(Lar.texto_bonus(j), 14, Tema.BOM if p else Tema.TEXTO_SUAVE)
 	lb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	lb.custom_minimum_size = Vector2(190 if p else 236, 0)
 	pv.add_child(lb)
@@ -1203,7 +1203,7 @@ func atualizar_painel() -> void:
 	_painel_v.add_child(g)
 	var of := _botao_icone("cozinha_arcana", "Ofícios: cozinhar, forjar e plantar", func(): m.abrir_oficios())
 	of.custom_minimum_size = Vector2(236, 40)
-	of.add_theme_font_size_override("font_size", 13)
+	of.add_theme_font_size_override("font_size", 14)
 	var colher := Oficios.avisos(j, int(Time.get_unix_time_from_system()))
 	if colher > 0:
 		of.text = "Ofícios: %d para colher!" % colher
@@ -1307,7 +1307,7 @@ func _montar_editor_topo() -> void:
 	var t := Tema.label("✎  EDITOR DA CASA", 18, Color("#d7c2ff"), true)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(t)
-	var dica := Tema.label("Clique: pegar / soltar  ·  R: girar  ·  T: pintar  ·  Del: guardar  ·  F ou Esc: sair", 12, Tema.TEXTO_SUAVE)
+	var dica := Tema.label("Clique: pegar / soltar  ·  R: girar  ·  T: pintar  ·  Del: guardar  ·  F ou Esc: sair", 14, Tema.TEXTO_SUAVE)
 	dica.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(dica)
 	var h := HBoxContainer.new()
@@ -1315,9 +1315,9 @@ func _montar_editor_topo() -> void:
 	h.add_theme_constant_override("separation", 6)
 	var pp := Tema.botao("Piso e parede", abrir_decoracao)
 	pp.custom_minimum_size = Vector2(0, 28)
-	pp.add_theme_font_size_override("font_size", 11)
+	pp.add_theme_font_size_override("font_size", 14)
 	h.add_child(pp)
-	h.add_child(Tema.label("Luz:", 13, Tema.TEXTO))
+	h.add_child(Tema.label("Luz:", 14, Tema.TEXTO))
 	for id in Lar.cfg().climas:
 		var cid := String(id)
 		var b := Tema.botao(String(Lar.cfg().climas[cid].get("curto", Lar.cfg().climas[cid].nome)), func():
@@ -1327,7 +1327,7 @@ func _montar_editor_topo() -> void:
 			_editor_topo.queue_free()
 			_montar_editor_topo())
 		b.custom_minimum_size = Vector2(0, 28)
-		b.add_theme_font_size_override("font_size", 11)
+		b.add_theme_font_size_override("font_size", 14)
 		b.toggle_mode = true
 		b.button_pressed = Lar.clima(m.jogador) == cid
 		h.add_child(b)
@@ -1582,7 +1582,7 @@ func _montar_pet(raiz: Control) -> void:
 		ln.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		ln.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		bv.add_child(ln)
-		var lb2 := Tema.label("+ " + String(Lar.tipo_bonus(cand)[1]), 11, Tema.BOM)
+		var lb2 := Tema.label("+ " + String(Lar.tipo_bonus(cand)[1]), 14, Tema.BOM)
 		lb2.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		lb2.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		lb2.custom_minimum_size = Vector2(140, 0)

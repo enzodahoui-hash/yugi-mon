@@ -280,3 +280,8 @@ func _tela() -> void:
 	mundo.baus_ui.tela.fechar_aba()
 	await _esperar(5)
 	_ok(not mundo.bloqueado, "Esc fecha e solta o mago")
+	# virou o dia com o mago parado no mapa: os baús novos aparecem sem erro
+	Eventos.t_teste += 86400
+	await _esperar(10)
+	var novos := BausMundo.do_mapa(j, mundo.mapa.id)
+	_ok(novos.size() == BausMundo.cfg().por_mapa.size() and novos.all(func(b): return not b.aberto), "meia-noite traz os baús do dia novo")

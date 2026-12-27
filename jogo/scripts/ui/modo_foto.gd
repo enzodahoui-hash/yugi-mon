@@ -97,7 +97,7 @@ func _montar_barra() -> void:
 		var bt := Tema.botao(b[0], b[1], b[2])
 		bt.custom_minimum_size = Vector2(0, 44)
 		h.add_child(bt)
-	h.add_child(Tema.label("Setas ou arrastar:\nmover a câmera", 13, Tema.TEXTO_SUAVE))
+	h.add_child(Tema.label("Setas ou arrastar:\nmover a câmera", 14, Tema.TEXTO_SUAVE))
 	_aviso = Tema.label("", 17, Color.WHITE, true)
 	_aviso.position = Vector2(24, 606)
 	add_child(_aviso)

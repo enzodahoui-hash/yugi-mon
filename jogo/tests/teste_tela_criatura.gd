@@ -10,7 +10,7 @@ func _initialize() -> void:
 	cena.jogador.nivel = 1
 	cena._atual().nivel = 30
 	cena._atualizar()
-	assert(cena.btn_fortalecer.disabled and cena.btn_fortalecer.text.contains("MAGO NO NÍVEL 21"), "limite do mago")
+	assert(cena.btn_fortalecer.disabled and cena.btn_fortalecer.text.contains("mago no nível 21"), "limite do mago")
 	await _print("criatura_limite_mago")
 	cena._atual().nivel = 14
 	cena._atual().recalcular()
@@ -63,6 +63,24 @@ func _initialize() -> void:
 		await _print("criatura_raridade_" + r.raridade)
 	cena.indice = 3
 	cena._atualizar()
+	# as outras abas, e a ficha de uma criatura Única
+	for a in ["atributos", "golpes", "mais"]:
+		cena._botoes_aba[a].pressed.emit()
+		assert(cena._paginas[a].visible and not cena._paginas.crescer.visible, "aba " + a)
+		await _print("criatura_aba_" + a)
+	var u: Mistico = Mistico.criar("jaguaraz", 45, RandomNumberGenerator.new(), {"atk": 15, "def": 15, "hp": 15})
+	u.cintilante = true
+	u.cor_giro = 1.4
+	u.peso_kg = float(Dados.especies.jaguaraz.peso_kg) * 1.25 * 1.25
+	cena.jogador.adicionar_mistico(u)
+	cena.indice = cena.jogador.estabulo.find(u)
+	cena._botoes_aba.crescer.pressed.emit()
+	await create_timer(0.5).timeout
+	await _print("criatura_unica")
+	cena._passar(-1)
+	assert(cena._atual() != u, "a seta passa para a outra")
+	cena.indice = 3
+	cena._atualizar()
 	# tela de golpes: equipados, disponíveis com custo e próximos por nível
 	cena._abrir_golpes()
 	await _print("criatura_golpes")
@@ -84,7 +102,7 @@ func _initialize() -> void:
 	fav.recalcular()
 	cena._atualizar()
 	assert(cena.recursos_lbl.text.contains("1 / 10"), "vitórias que ela pede, na tela")
-	assert(cena.btn_fortalecer.disabled and cena.btn_fortalecer.text.contains("9 PONTOS DE BATALHA"), "botão diz quantos pontos faltam")
+	assert(cena.btn_fortalecer.disabled and cena.btn_fortalecer.text.contains("9 pontos de batalha"), "botão diz quantos pontos faltam")
 	await create_timer(1.0).timeout  # espera a entrada da arte terminar
 	await _print("criatura_marcas")
 	# com as vitórias, sobe sem gastar mais nada
@@ -102,7 +120,7 @@ func _initialize() -> void:
 	cena.indice = cena.jogador.estabulo.find(l)
 	l.marcas_batalha = 6
 	cena._atualizar()
-	assert(cena.hp_lbl.text.contains("Nível 52 de 55") and cena.recursos_lbl.text.contains("6 / 58"), "vai até o 55")
+	assert(cena.nivel_lbl.text.contains("Nível 52 de 55") and cena.recursos_lbl.text.contains("6 / 58"), "vai até o 55")
 	await create_timer(1.0).timeout
 	await _print("criatura_nivel_55")
 	l.nivel = 55

@@ -319,7 +319,7 @@ func _montar_detalhe() -> void:
 	for r in ordem:
 		ids.append_array(Ovos.especies_de(escolhido, String(r)).map(func(id): return [id, r]))
 	var ver := Tema.botao("Ver as %d criaturas" % ids.size() if ids.size() > 1 else "Ver a criatura", abrir_aba)
-	ver.add_theme_font_size_override("font_size", 13)
+	ver.add_theme_font_size_override("font_size", 14)
 	_botao(ver, Vector2(222, 5), Vector2(180, 28), p)
 	botoes["ver"] = ver
 	if Ovos.da_creche(escolhido):

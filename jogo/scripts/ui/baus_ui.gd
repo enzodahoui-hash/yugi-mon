@@ -61,7 +61,12 @@ func eh(k: String) -> bool:
 
 
 func _info(k: String) -> Dictionary:
-	return BausMundo.do_mapa(m.jogador, m.mapa.id)[int(k.trim_prefix("bau|"))]
+	var i := int(k.trim_prefix("bau|"))
+	var l := BausMundo.do_mapa(m.jogador, m.mapa.id)
+	if i >= l.size():  # virou o dia com o mago parado aqui: os baús novos já valem
+		l = BausMundo.espalhar(m.jogador, m.mapa)
+		_por_no_mapa.call_deferred()
+	return l[i]
 
 
 func _abertos() -> Array:

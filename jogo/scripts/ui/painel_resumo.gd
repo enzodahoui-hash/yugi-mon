@@ -55,7 +55,7 @@ func _linha(m: Mistico, d: Dictionary, topo: float, larg: float, k: int) -> Cont
 	v.add_child(hn)
 	hn.add_child(Tema.label(m.nome_exibido(), 16, Color.WHITE, true))
 	if m == destaque:
-		var s := Tema.label("DESTAQUE", 12, Color("#3a2200"))
+		var s := Tema.label("DESTAQUE", 14, Color("#3a2200"))
 		s.add_theme_stylebox_override("normal", Tema.caixa(Tema.OURO, 8, Color.WHITE, 1, 2))
 		hn.add_child(s)
 	var partes: Array = []
@@ -65,7 +65,7 @@ func _linha(m: Mistico, d: Dictionary, topo: float, larg: float, k: int) -> Cont
 		partes.append("%d crítico%s" % [int(d.criticos), "s" if int(d.criticos) > 1 else ""])
 	if m.caido():
 		partes.append("caiu")
-	var det := Tema.label(" · ".join(partes), 13, Tema.TEXTO_SUAVE)
+	var det := Tema.label(" · ".join(partes), 14, Tema.TEXTO_SUAVE)
 	det.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	det.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	hn.add_child(det)
@@ -76,7 +76,7 @@ func _linha(m: Mistico, d: Dictionary, topo: float, larg: float, k: int) -> Cont
 	b.add_theme_stylebox_override("background", Tema.caixa(Color(1, 1, 1, 0.08), 8, Color(0, 0, 0, 0), 0, 0))
 	b.add_theme_stylebox_override("fill", Tema.caixa(Tema.OURO if m == destaque else Tema.cor_elemento(String(m.elementos[0])), 8, Color(0, 0, 0, 0), 0, 0))
 	v.add_child(b)
-	var n := Tema.label("%d de dano" % int(d.causado), 13, Color.WHITE)
+	var n := Tema.label("%d de dano" % int(d.causado), 14, Color.WHITE)
 	n.add_theme_constant_override("outline_size", 5)
 	n.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
 	n.position = Vector2(8, 0)

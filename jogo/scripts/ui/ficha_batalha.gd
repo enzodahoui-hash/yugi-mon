@@ -106,4 +106,4 @@ func _montar(m: Mistico, do_jogador: bool, extra: String) -> void:
 			le.append("[color=#%s]%s %s[/color]%s%s" % [(e.cor as Color).to_html(false), e.icone, e.nome,
 				(" (%d turno%s)" % [e.turnos, "s" if e.turnos > 1 else ""]) if int(e.turnos) > 0 else "", (" [color=#cfc8ea]" + expl + "[/color]") if expl != "" else ""])
 		_texto(v, "\n".join(le), 14)
-	v.add_child(Tema.label("Seu time" if do_jogador else "Toque na ficha para fechar", 13, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.label("Seu time" if do_jogador else "Toque na ficha para fechar", 14, Tema.TEXTO_SUAVE))

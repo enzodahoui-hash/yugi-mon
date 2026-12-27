@@ -137,10 +137,10 @@ func _montar_topo() -> void:
 	vs.add_theme_constant_override("separation", -2)
 	hs.add_child(vs)
 	vs.add_child(Tema.label("Sequência: %d dia%s" % [seq, "" if seq == 1 else "s"], 22, Color("#ffcf7a") if seq > 0 else Tema.TEXTO_SUAVE, true))
-	vs.add_child(Tema.label("Recorde %d  ·  1 dia de folga não quebra" % int(Rotina.estado(jogador).recorde), 12, Tema.TEXTO_SUAVE))
+	vs.add_child(Tema.label("Recorde %d  ·  1 dia de folga não quebra" % int(Rotina.estado(jogador).recorde), 14, Tema.TEXTO_SUAVE))
 	var sem := Rotina.semanas(jogador, agora())
 	if sem > 0:
-		vs.add_child(Tema.label("Semana %d: +%d%% de Aço em todo baú" % [sem + 1, roundi((Rotina.mult_semana(jogador, agora()) - 1.0) * 100)], 12, Tema.BOM))
+		vs.add_child(Tema.label("Semana %d: +%d%% de Aço em todo baú" % [sem + 1, roundi((Rotina.mult_semana(jogador, agora()) - 1.0) * 100)], 14, Tema.BOM))
 
 
 # ---------------------------------------------------------------- abas e meta da semana
@@ -326,7 +326,7 @@ func _perguntar_espirito(i: int) -> void:
 		tr.set_deferred("size", Vector2(120, 112))
 		c.add_child(tr)
 		_tx(String(d.nome), 18, Tema.TEXTO, Vector2(0, 118), 238, c, true, true)
-		var ef := Tema.label("\n".join(Espiritos.textos_efeitos(String(ops[k]), 1)), 13, Tema.TEXTO_SUAVE)
+		var ef := Tema.label("\n".join(Espiritos.textos_efeitos(String(ops[k]), 1)), 14, Tema.TEXTO_SUAVE)
 		ef.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		ef.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		ef.position = Vector2(10, 144)
@@ -541,7 +541,7 @@ func _montar_trilha() -> void:
 	var t := Tema.label("Trilha dos 28 presentes", 17, Tema.TEXTO, true)
 	t.position = Vector2(40, 340)
 	add_child(t)
-	var s := Tema.label("%d de 28  ·  faltar um dia não apaga" % pos, 13, Tema.TEXTO_SUAVE)
+	var s := Tema.label("%d de 28  ·  faltar um dia não apaga" % pos, 14, Tema.TEXTO_SUAVE)
 	s.position = Vector2(258, 344)
 	add_child(s)
 	var trilha := Control.new()
@@ -578,12 +578,12 @@ func _montar_trilha() -> void:
 			ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			p.add_child(ic)
 			if int(itens[k][1]) > 1:
-				var q := Tema.label("×%d" % int(itens[k][1]), 13, Tema.OURO, true)
+				var q := Tema.label("×%d" % int(itens[k][1]), 14, Tema.OURO, true)
 				q.position = Vector2(30 + k * 40, 26)
 				q.add_theme_constant_override("outline_size", 5)
 				q.add_theme_color_override("font_outline_color", Color(0.05, 0.03, 0.12))
 				p.add_child(q)
-		var n := Tema.label("%d" % int(m.dia), 12, cor.lightened(0.4), true)
+		var n := Tema.label("%d" % int(m.dia), 14, cor.lightened(0.4), true)
 		n.position = Vector2(0, 43)
 		n.size = Vector2(larg, 18)
 		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

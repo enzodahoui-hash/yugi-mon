@@ -171,7 +171,7 @@ func _atualizar() -> void:
 		b.custom_minimum_size = Vector2(258, 58)
 		b.text = "%s%s\nNv %d · PM %d" % [m.nome_exibido(), m.marcas(), m.nivel, m.pm()]
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.add_theme_font_size_override("font_size", 13)
+		b.add_theme_font_size_override("font_size", 14)
 		b.add_theme_stylebox_override("pressed", Tema.caixa(Tema.PAINEL_2, 12, Tema.OURO, 3))
 		b.toggled.connect(func(on): alternar(m.uid, on))
 		var mini := ArteCriatura.new()

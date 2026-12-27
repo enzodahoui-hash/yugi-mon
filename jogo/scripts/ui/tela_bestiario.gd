@@ -189,7 +189,7 @@ func _cartao(id: String) -> Control:
 	a.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(a)
 	a.sombra = ArteCriatura.sombra_de(_quem(), id)  # coleção em sombra (Fase M)
-	var n := Tema.label("%03d" % (_ordem.find(id) + 1), 12, Tema.TEXTO_SUAVE)
+	var n := Tema.label("%03d" % (_ordem.find(id) + 1), 14, Tema.TEXTO_SUAVE)
 	n.position = Vector2(6, 2)
 	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(n)
@@ -249,7 +249,7 @@ func _botao_alfa(id: String) -> void:
 	btn_alfa.disabled = barra != ""
 	h.add_child(btn_alfa)
 	if barra != "":
-		var l := Tema.label(barra, 13, Tema.TEXTO_SUAVE)
+		var l := Tema.label(barra, 14, Tema.TEXTO_SUAVE)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.custom_minimum_size = Vector2(180, 36)
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -367,14 +367,14 @@ func mostrar(id: String) -> void:
 	desc.custom_minimum_size = Vector2(390, 0)
 	_detalhe.add_child(desc)
 	if e.has("inspiracao"):
-		_detalhe.add_child(Tema.label("Inspirada em: %s" % e.inspiracao, 13, Tema.TEXTO_SUAVE))
+		_detalhe.add_child(Tema.label("Inspirada em: %s" % e.inspiracao, 14, Tema.TEXTO_SUAVE))
 
 	for par in [["HP", "hp"], ["ATK", "atk"], ["DEF", "def"], ["VEL", "vel"]]:
 		_detalhe.add_child(_barra(par[0], int(e.get(par[1], 50))))
 
 	_detalhe.add_child(Tema.label(_texto_linha(id), 14, Tema.TEXTO_SUAVE))
 	if jogador:
-		_detalhe.add_child(Tema.label("★ Cintilantes: vistos %d  ·  capturados %d" % [_cintilantes("cintilantes_vistos", id), _cintilantes("cintilantes_capturados", id)], 13, Tema.OURO))
+		_detalhe.add_child(Tema.label("★ Cintilantes: vistos %d  ·  capturados %d" % [_cintilantes("cintilantes_vistos", id), _cintilantes("cintilantes_capturados", id)], 14, Tema.OURO))
 		# o espaço do Cintilante: sombra dourada "???" até capturar um; depois, a cor especial
 		var hc := HBoxContainer.new()
 		_detalhe.add_child(hc)
@@ -401,7 +401,7 @@ func mostrar(id: String) -> void:
 	if ArteCriatura.falta_arte(id):
 		extra.append("Ainda sem retrato no Bestiário")
 	if not extra.is_empty():
-		var x := Tema.label(" · ".join(extra), 13, Tema.OURO)
+		var x := Tema.label(" · ".join(extra), 14, Tema.OURO)
 		x.autowrap_mode = TextServer.AUTOWRAP_WORD
 		x.custom_minimum_size = Vector2(390, 0)
 		_detalhe.add_child(x)

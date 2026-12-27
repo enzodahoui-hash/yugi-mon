@@ -100,7 +100,7 @@ func _ready() -> void:
 		b.text = Dados.nome_elemento(el)
 		b.toggle_mode = true
 		b.add_theme_color_override("font_color", Tema.cor_elemento(el))
-		b.add_theme_font_size_override("font_size", 13)
+		b.add_theme_font_size_override("font_size", 14)
 		var e: String = el
 		b.pressed.connect(func():
 			elemento = "" if elemento == e else e
@@ -110,11 +110,16 @@ func _ready() -> void:
 			atualizar())
 		b.set_meta("el", el)
 		linha2.add_child(b)
+	# numa linha própria: junto dos 11 elementos, os últimos caíam atrás das cartas
+	var linha3 := HBoxContainer.new()
+	linha3.position = Vector2(24, 150)
+	linha3.add_theme_constant_override("separation", 6)
+	add_child(linha3)
 	for f in [["fav", "★ Favoritos"], ["cint", "✦ Cintilantes"], ["lend", "Lendárias"], ["extra", "Extraordinárias"]]:
 		var b := Button.new()
 		b.text = f[1]
 		b.toggle_mode = true
-		b.add_theme_font_size_override("font_size", 13)
+		b.add_theme_font_size_override("font_size", 14)
 		var k: String = f[0]
 		b.toggled.connect(func(on):
 			match k:
@@ -123,11 +128,11 @@ func _ready() -> void:
 				"lend": so_lendarias = on
 				"extra": so_extraordinarias = on
 			atualizar())
-		linha2.add_child(b)
+		linha3.add_child(b)
 
 	var rolagem := ScrollContainer.new()
-	rolagem.position = Vector2(20, 158)
-	rolagem.size = Vector2(1244, 498)
+	rolagem.position = Vector2(20, 200)
+	rolagem.size = Vector2(1244, 456)
 	_rolagem = rolagem
 	rolagem.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(rolagem)
@@ -265,14 +270,14 @@ func _carta(m: Mistico) -> Control:
 	b.pressed.connect(func(): abrir_criatura(m))
 	var a := ArteCriatura.new()
 	a.de_mistico(m)
-	a.position = Vector2(52, 30)
-	a.size = Vector2(134, 112)
+	a.position = Vector2(30, 24)
+	a.size = Vector2(178, 128)
 	a.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(a)
 	var pw := Tema.label("%d" % poder(m), 26, Tema.OURO, true)
 	pw.position = Vector2(12, 4)
 	b.add_child(pw)
-	var pl := Tema.label("PODER", 10, Tema.TEXTO_SUAVE)
+	var pl := Tema.label("PODER", 14, Tema.TEXTO_SUAVE)
 	pl.position = Vector2(14, 34)
 	b.add_child(pl)
 	var nv := Tema.label("Nv %d" % m.nivel, 14, Tema.TEXTO_SUAVE)
@@ -284,7 +289,7 @@ func _carta(m: Mistico) -> Control:
 	iv.size = Vector2(78, 20)
 	iv.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	b.add_child(iv)
-	var tri := Tema.label("%d/%d/%d" % [int(m.iv.atk), int(m.iv.def), int(m.iv.hp)], 11, Tema.TEXTO_SUAVE)
+	var tri := Tema.label("%d/%d/%d" % [int(m.iv.atk), int(m.iv.def), int(m.iv.hp)], 14, Tema.TEXTO_SUAVE)
 	tri.position = Vector2(150, 48)
 	tri.size = Vector2(78, 16)
 	tri.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -294,7 +299,7 @@ func _carta(m: Mistico) -> Control:
 		f.position = Vector2(208, 148)
 		b.add_child(f)
 	if m.cintilante:
-		var ci := Tema.label("✦ Prismática" if m.prismatica() else "✦ Cintilante", 12, Color("#ff9df2") if m.prismatica() else Tema.OURO, true)
+		var ci := Tema.label("✦ Prismática" if m.prismatica() else "✦ Cintilante", 14, Color("#ff9df2") if m.prismatica() else Tema.OURO, true)
 		ci.position = Vector2(12, 128)
 		b.add_child(ci)
 	var selo := SeloRaridade.criar(m.raridade, 11)
@@ -324,7 +329,7 @@ func _carta(m: Mistico) -> Control:
 	vida.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(vida)
 	if uid_fora(m.uid) != "":
-		var fo := Tema.label(uid_fora(m.uid), 11, Tema.RUIM)
+		var fo := Tema.label(uid_fora(m.uid), 14, Tema.RUIM)
 		fo.position = Vector2(12, 56)
 		b.add_child(fo)
 	return b
@@ -339,7 +344,7 @@ func abrir_criatura(m: Mistico) -> void:
 	var cena: Control = load("res://scenes/criatura.tscn").instantiate()
 	cena.jogador = jogador
 	cena.indice = jogador.estabulo.find(m)
-	_abrir_sub(cena, Vector2(30, 58))  # em cima à esquerda: embaixo cobria os botões da ficha
+	_abrir_sub(cena)  # a faixa de baixo da ficha é livre para os botões de voltar
 
 
 func _abrir_sub(cena: Control, onde := Vector2(930, 666)) -> void:

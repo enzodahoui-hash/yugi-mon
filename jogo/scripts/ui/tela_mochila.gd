@@ -513,7 +513,7 @@ func _botao_aba(a: Dictionary, ids: Array) -> Button:
 	_por(b, Tema.icone_item(String(a.icone), 42), Vector2(10, 10))
 	_por(b, Tema.label(String(a.nome), 17, Tema.TEXTO, true), Vector2(62, 8))
 	var tem := ids.filter(func(i): return quantidade(jogador, i) > 0).size()
-	_por(b, Tema.label("%d tipo%s" % [tem, "" if tem == 1 else "s"], 13, Tema.TEXTO_SUAVE), Vector2(62, 33))
+	_por(b, Tema.label("%d tipo%s" % [tem, "" if tem == 1 else "s"], 14, Tema.TEXTO_SUAVE), Vector2(62, 33))
 	var novos := ids.filter(func(i): return eh_novo(jogador, i)).size()
 	if novos > 0:
 		_por(b, _selo_novo(str(novos)), Vector2(166, 6))
@@ -522,7 +522,7 @@ func _botao_aba(a: Dictionary, ids: Array) -> Button:
 
 
 func _selo_novo(t: String) -> Label:
-	var l := Tema.label(t, 13, Color.WHITE, true)
+	var l := Tema.label(t, 14, Color.WHITE, true)
 	l.add_theme_stylebox_override("normal", Tema.caixa(Color("#e0414f"), 9, Color.WHITE, 1, 0))
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return l
@@ -554,7 +554,7 @@ func _casa(id: String) -> Button:
 		var ie := _simbolo(el, 30)
 		ie.size = Vector2(30, 30)
 		_por(b, ie, Vector2(8, 46))
-	var n := Tema.label(nome(id).trim_prefix("Pergaminho: "), 13, Tema.TEXTO if q > 0 else Tema.TEXTO_SUAVE)
+	var n := Tema.label(nome(id).trim_prefix("Pergaminho: "), 14, Tema.TEXTO if q > 0 else Tema.TEXTO_SUAVE)
 	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	n.custom_minimum_size = Vector2(129, 0)
 	n.max_lines_visible = 2
@@ -570,15 +570,15 @@ func _casa(id: String) -> Button:
 		_por(b, l, Vector2(53, 3))
 	if not liberado(jogador, id)[0]:
 		ic.modulate.a = 0.55
-		_por(b, Tema.label("fechado", 12, Tema.RUIM, true), Vector2(7, 4))
+		_por(b, Tema.label("fechado", 14, Tema.RUIM, true), Vector2(7, 4))
 	elif eh_novo(jogador, id):
 		var novo := _selo_novo("NOVO")
 		_por(b, novo, Vector2(5, 4))
 		b.set_meta("novo", novo)
 	elif id.begins_with("selo_") and jogador.selo_padrao == id.substr(5):
-		_por(b, Tema.label("★ padrão", 12, Tema.OURO, true), Vector2(7, 4))
+		_por(b, Tema.label("★ padrão", 14, Tema.OURO, true), Vector2(7, 4))
 	elif id in Colecao.INCENSOS and Colecao.efeito_ativo(jogador, id):
-		_por(b, Tema.label("ativo", 12, Tema.BOM, true), Vector2(7, 4))
+		_por(b, Tema.label("ativo", 14, Tema.BOM, true), Vector2(7, 4))
 	for c in b.get_children():
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.pressed.connect(func(): escolher(id))
@@ -672,7 +672,7 @@ func _montar_ficha() -> void:
 			bv.set_meta("vender", n_v)
 			bv.custom_minimum_size = Vector2(0, 38)
 			bv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			bv.add_theme_font_size_override("font_size", 13)
+			bv.add_theme_font_size_override("font_size", 14)
 			bv.disabled = n_v == 10 and q < 10
 			h.add_child(bv)
 

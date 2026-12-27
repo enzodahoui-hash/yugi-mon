@@ -1,47 +1,53 @@
 extends Control
-## Tela de detalhes do Místico (GDD 12.2).
-## Topo: arco de nível, PM, arte da criatura, favorito. Cartão: nome, HP, tipos,
-## peso/altura, IV, golpes, linha evolutiva, Fortalecer, Evoluir, companheiro e estatísticas.
+## Ficha do Místico (GDD 12.2; refeita em 27/12, pedido do dono: "mais clara e bem trabalhada", no PC e no celular).
+## À esquerda o palco: a criatura grande no cenário do elemento, PM, raridade, nome e as marcas que a fazem rara.
+## À direita a ficha clara em quatro abas (Crescer, Atributos, Golpes e Mais), com letra e botões de tocar com o dedo.
+## Setas do teclado, os botões ou arrastar o dedo no palco trocam de criatura.
 
-const ESCURO := Color("#3a3552")
-const SUAVE := Color("#8a85a3")
+const ESCURO := Color("#2c2745")
+const SUAVE := Color("#6b6588")
+const CLARO := Color("#f1eff8")
+const LINHA := Color("#dcd8ea")
+const PALCO := 524.0
+const ABAS := [["crescer", "Crescer"], ["atributos", "Atributos"], ["golpes", "Golpes"], ["mais", "Mais"]]
+
+static var aba := "crescer"  # fica a mesma ao passar de uma criatura para outra
 
 var jogador: Jogador
 var indice := 0
 var _t := 0.0
 var _cor := Color.WHITE
 var _cor2 := Color.WHITE
-var arco: Control
+var _cenario: Texture2D
+var _arraste := 0.0
 var arte: ArteCriatura
 var brilho: ColorRect
 var pm_lbl: Label
 var estrela: Button
 var contador_lbl: Label
 var nome_lbl: Label
-var estrela_cint: Label
 var tipos_box: HBoxContainer
+var marcas_box: VBoxContainer
 var selo_rar: SeloRaridade
 var hp_barra: ProgressBar
 var hp_lbl: Label
 var btn_curar: Button
-var medidas_box: HBoxContainer
-var iv_caixa: VBoxContainer
-var golpes_box: VBoxContainer
+var nivel_lbl: Label
 var recursos_lbl: Label
-var linha_box: HBoxContainer
 var btn_fortalecer: Button
 var btn_evoluir: Button
 var btn_doces: Button  # trocar Doces Universais por fragmentos
 var tela_doces: TrocaDoce
 var _uid_ouvido := ""
-var evol_lbl: Label
 var btn_companheiro: Button
 var btn_montar: Button
 var janela: JanelaSim  # testes
 var btn_aprendizes: Button
 var _tela_aprendizes: Control
-var stats_lbl: Label
 var msg_lbl: Label
+var _painel: Panel
+var _botoes_aba := {}
+var _paginas := {}
 
 
 func _ready() -> void:
@@ -57,7 +63,6 @@ func _ready() -> void:
 func _process(dt: float) -> void:
 	_t += dt
 	queue_redraw()
-	arco.queue_redraw()
 
 
 ## Jogador de demonstração quando a tela é aberta sozinha.
@@ -78,237 +83,172 @@ func _jogador_demo() -> Jogador:
 	return j
 
 
-# ================================================================ fundo
+# ================================================================ palco
 
 func _draw() -> void:
-	var faixas := 20
-	for i in faixas:
-		var a := float(i) / faixas
-		draw_rect(Rect2(0, size.y * a, size.x, size.y / faixas + 1), _cor.darkened(0.25).lerp(_cor2.darkened(0.7), a))
-	# raios de luz girando atrás da criatura
-	var c := Vector2(size.x / 2, 190)
-	var alta := _atual().raridade in Dados.LENDARIAS  # lendária e mítica: raios na cor da raridade
-	var raio := Color(SeloRaridade.cor(_atual().raridade), 0.16) if alta else Color(1, 1, 1, 0.045)
-	for i in 12:
-		var ang := _t * 0.12 + i * TAU / 12
-		var p1 := c + Vector2(cos(ang - 0.08), sin(ang - 0.08)) * 900
-		var p2 := c + Vector2(cos(ang + 0.08), sin(ang + 0.08)) * 900
-		draw_colored_polygon(PackedVector2Array([c, p1, p2]), raio)
-	# partículas do elemento
-	for i in 26:
+	var m := _atual()
+	if _cenario:
+		draw_texture_rect(_cenario, Rect2(Vector2.ZERO, Vector2(1280, 720)), false, Color(0.62, 0.62, 0.68))
+	draw_rect(Rect2(0, 0, 1280, 720), Color(_cor2.darkened(0.55), 0.35 if _cenario else 1.0))
+	# raios atrás dela: brancos, na cor da raridade, dourados (cintilante) ou em arco-íris (prismática)
+	var c := Vector2(PALCO / 2.0, 320)
+	var forte := m.cintilante or m.raridade in Dados.LENDARIAS
+	for i in 14:
+		var ang := _t * 0.1 + i * TAU / 14
+		var raio := Color(1, 1, 1, 0.07)
+		if m.prismatica():
+			raio = Color(Color.from_hsv(fposmod(i / 14.0 + _t * 0.05, 1.0), 0.65, 1.0), 0.26)
+		elif m.cintilante:
+			raio = Color(1.0, 0.82, 0.3, 0.2)
+		elif forte:
+			raio = Color(SeloRaridade.cor(m.raridade), 0.2)
+		draw_colored_polygon(PackedVector2Array([c, c + Vector2.from_angle(ang - 0.1) * 560, c + Vector2.from_angle(ang + 0.1) * 560]), raio)
+	for i in 5:  # halo macio
+		draw_circle(c, 230.0 - i * 38.0, Color(_cor.lightened(0.5), 0.055 if forte else 0.04))
+	# faixas escuras em cima e embaixo, para o PM e o nome lerem bem em qualquer cenário
+	for i in 14:
+		draw_rect(Rect2(0, i * 10, PALCO + 40, 10), Color(0.05, 0.03, 0.12, 0.62 * (1.0 - i / 14.0)))
+		draw_rect(Rect2(0, 720 - (i + 1) * 18, 1280, 18), Color(0.05, 0.03, 0.12, 0.85 * (1.0 - i / 14.0)))
+	for i in 18:  # poeira do elemento
 		var fase := fposmod(_t * 0.07 + i * 0.173, 1.0)
-		var x := fposmod(i * 131.7 + sin(_t * 0.8 + i) * 18.0, size.x)
-		draw_circle(Vector2(x, size.y * (1.0 - fase)), 2.0 + i % 3, Color(_cor.lightened(0.5), 0.5 * (1.0 - fase)))
+		draw_circle(Vector2(fposmod(i * 131.7 + sin(_t * 0.8 + i) * 18.0, PALCO), 640.0 * (1.0 - fase)), 2.0 + i % 3, Color(_cor.lightened(0.55), 0.55 * (1.0 - fase)))
+
+
+func _gui_input(ev: InputEvent) -> void:
+	if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
+		if ev.pressed:
+			_arraste = ev.position.x if ev.position.x < PALCO else -1.0
+		elif _arraste >= 0.0 and absf(ev.position.x - _arraste) > 70.0:
+			_passar(1 if ev.position.x < _arraste else -1)
+
+
+func _unhandled_key_input(ev: InputEvent) -> void:
+	if not ev.is_pressed() or ev.is_echo() or _golpes_tela and is_instance_valid(_golpes_tela) or _tela_aprendizes or is_instance_valid(tela_doces):
+		return
+	if ev.keycode in [KEY_LEFT, KEY_RIGHT]:
+		get_viewport().set_input_as_handled()
+		_passar(1 if ev.keycode == KEY_RIGHT else -1)
+
+
+func _passar(passo: int) -> void:
+	indice = posmod(indice + passo, jogador.estabulo.size())
+	msg_lbl.text = ""
+	_atualizar()
+	arte.modulate.a = 0.0
+	arte.position.x = ARTE.position.x + passo * 50
+	var tw := create_tween().set_parallel()
+	tw.tween_property(arte, "modulate:a", 1.0, 0.25)
+	tw.tween_property(arte, "position:x", ARTE.position.x, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
 # ================================================================ montagem
 
-func _montar() -> void:
-	arco = Control.new()
-	arco.position = Vector2(390, 34)
-	arco.size = Vector2(500, 260)
-	arco.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	arco.draw.connect(_desenhar_arco)
-	add_child(arco)
+const ARTE := Rect2(62, 134, 400, 352)
 
+
+func _montar() -> void:
 	brilho = ColorRect.new()
 	brilho.color = Color(1, 1, 1, 0)
 	brilho.set_anchors_preset(Control.PRESET_FULL_RECT)
 	brilho.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	arte = ArteCriatura.new()
-	arte.position = Vector2(500, 64)
-	arte.size = Vector2(280, 250)
+	arte.position = ARTE.position
+	arte.size = ARTE.size
+	arte.pivot_offset = ARTE.size / 2.0
 	arte.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(arte)
 
-	pm_lbl = Tema.label("", 40, Color.WHITE, true)
-	pm_lbl.position = Vector2(490, 2)
-	pm_lbl.size = Vector2(300, 52)
-	pm_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_child(pm_lbl)
+	selo_rar = SeloRaridade.criar("comum", 19)
+	selo_rar.position = Vector2(20, 18)
+	add_child(selo_rar)
+	pm_lbl = PecasGinasio.texto(self, "", 50, Color.WHITE, Rect2(0, 60, PALCO, 62), 1, true)
+	contador_lbl = PecasGinasio.texto(self, "", 17, Color("#e6e1f7"), Rect2(270, 24, 160, 26), 2, true)
 
-	estrela = Button.new()
-	estrela.position = Vector2(1180, 20)
-	estrela.flat = true
-	estrela.add_theme_font_size_override("font_size", 40)
-	estrela.tooltip_text = "Favoritar (aparece no filtro Favoritos das Criaturas)"
-	estrela.pressed.connect(func():
+	estrela = _redondo("☆", Vector2(446, 12), 60, 32, func():
 		_atual().favorito = not _atual().favorito
 		jogador.salvar()
 		_atualizar())
-	add_child(estrela)
+	estrela.tooltip_text = "Favoritar (aparece no filtro Favoritos das Criaturas)"
+	_redondo("◀", Vector2(12, 286), 68, 26, _passar.bind(-1)).tooltip_text = "Criatura anterior"
+	_redondo("▶", Vector2(444, 286), 68, 26, _passar.bind(1)).tooltip_text = "Próxima criatura"
 
-	# só aparece em quem consegue levar o mago nas costas
-	btn_montar = Tema.botao("", _montar_nela)
-	btn_montar.position = Vector2(946, 26)
-	btn_montar.size = Vector2(220, 48)
-	btn_montar.add_theme_font_size_override("font_size", 17)
-	add_child(btn_montar)
-	contador_lbl = Tema.label("", 16, Color(1, 1, 1, 0.8), true)
-	contador_lbl.position = Vector2(30, 24)
-	add_child(contador_lbl)
-
-	var ant := _seta("◀", -1)
-	ant.position = Vector2(30, 150)
-	add_child(ant)
-	var prox := _seta("▶", 1)
-	prox.position = Vector2(1184, 150)
-	add_child(prox)
-
-	var cartao := PanelContainer.new()
-	cartao.position = Vector2(110, 296)
-	cartao.size = Vector2(1060, 360)
-	var s := StyleBoxFlat.new()
-	s.bg_color = Color("#f7f6fb")
-	s.set_corner_radius_all(24)
-	s.content_margin_left = 30
-	s.content_margin_right = 30
-	s.content_margin_top = 14
-	s.content_margin_bottom = 12
-	s.shadow_size = 22
-	s.shadow_color = Color(0, 0, 0, 0.3)
-	cartao.add_theme_stylebox_override("panel", s)
-	add_child(cartao)
-
-	var cols := HBoxContainer.new()
-	cols.add_theme_constant_override("separation", 34)
-	cartao.add_child(cols)
-
-	# coluna esquerda: identidade, IV e golpes
-	var esq := VBoxContainer.new()
-	esq.custom_minimum_size = Vector2(500, 0)
-	esq.add_theme_constant_override("separation", 7)
-	cols.add_child(esq)
-	var topo := HBoxContainer.new()
-	topo.add_theme_constant_override("separation", 12)
-	esq.add_child(topo)
-	nome_lbl = Tema.label("", 30, ESCURO)
-	topo.add_child(nome_lbl)
-	estrela_cint = Tema.label("★", 30, Color("#d99a12"))  # Cintilante (dourada)
-	estrela_cint.tooltip_text = "Místico Cintilante"
-	estrela_cint.mouse_filter = Control.MOUSE_FILTER_PASS
-	topo.add_child(estrela_cint)
+	nome_lbl = PecasGinasio.texto(self, "", 36, Color.WHITE, Rect2(10, 484, PALCO - 20, 50), 1, true)
+	nome_lbl.autowrap_mode = TextServer.AUTOWRAP_OFF
 	tipos_box = HBoxContainer.new()
 	tipos_box.alignment = BoxContainer.ALIGNMENT_CENTER
-	tipos_box.add_theme_constant_override("separation", 6)
-	topo.add_child(tipos_box)
+	tipos_box.add_theme_constant_override("separation", 8)
+	tipos_box.position = Vector2(10, 536)
+	tipos_box.size = Vector2(PALCO - 20, 34)
+	tipos_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(tipos_box)
+	marcas_box = VBoxContainer.new()
+	marcas_box.position = Vector2(10, 582)
+	marcas_box.size = Vector2(PALCO - 20, 120)
+	marcas_box.add_theme_constant_override("separation", 6)
+	marcas_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(marcas_box)
+
+	# a ficha
+	_painel = PecasGinasio.painel(self, Rect2(PALCO + 8, 12, 736, 642), CLARO, Color.WHITE, 2, 24)
+	_painel.mouse_filter = Control.MOUSE_FILTER_STOP
+	hp_lbl = PecasGinasio.texto(_painel, "", 21, ESCURO, Rect2(26, 12, 440, 30))
 	hp_barra = ProgressBar.new()
-	hp_barra.custom_minimum_size = Vector2(0, 12)
+	hp_barra.position = Vector2(26, 45)
+	hp_barra.custom_minimum_size = Vector2(440, 16)
 	hp_barra.show_percentage = false
-	hp_barra.add_theme_stylebox_override("background", Tema.caixa(Color("#e4e2ee"), 6, Color(0, 0, 0, 0), 0, 0))
-	esq.add_child(hp_barra)
-	var linha_hp := HBoxContainer.new()
-	linha_hp.add_theme_constant_override("separation", 10)
-	esq.add_child(linha_hp)
-	hp_lbl = Tema.label("", 16, ESCURO)
-	hp_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	linha_hp.add_child(hp_lbl)
+	hp_barra.add_theme_stylebox_override("background", Tema.caixa(LINHA, 8, Color(0, 0, 0, 0), 0, 0))
+	_painel.add_child(hp_barra)
+	hp_barra.set_deferred("size", Vector2(440, 16))
 	# cura direto daqui com o item certo da bolsa (Poção, Super Poção ou Pena de Retorno)
-	btn_curar = Tema.botao("", _curar)
-	btn_curar.custom_minimum_size = Vector2(0, 34)
-	btn_curar.add_theme_font_size_override("font_size", 14)
-	linha_hp.add_child(btn_curar)
-	medidas_box = HBoxContainer.new()
-	medidas_box.add_theme_constant_override("separation", 26)
-	esq.add_child(medidas_box)
-	var sep := HSeparator.new()
-	sep.add_theme_stylebox_override("separator", Tema.caixa(Color("#e4e2ee"), 0, Color(0, 0, 0, 0), 0, 0))
-	esq.add_child(sep)
-	iv_caixa = VBoxContainer.new()
-	iv_caixa.add_theme_constant_override("separation", 3)
-	esq.add_child(iv_caixa)
-	golpes_box = VBoxContainer.new()
-	golpes_box.add_theme_constant_override("separation", 4)
-	esq.add_child(golpes_box)
+	btn_curar = _botao(_painel, "", Rect2(486, 12, 226, 52), _curar, false, 17)
+	for i in ABAS.size():
+		var id: String = ABAS[i][0]
+		_botoes_aba[id] = _botao(_painel, ABAS[i][1], Rect2(24 + i * 173, 78, 167, 54), func():
+			aba = id
+			_atualizar(), false, 19)
+		var pg := Control.new()
+		pg.position = Vector2(24, 146)
+		pg.size = Vector2(688, 484)
+		pg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_painel.add_child(pg)
+		_paginas[id] = pg
 
-	# coluna direita: progressão
-	var dir := VBoxContainer.new()
-	dir.custom_minimum_size = Vector2(440, 0)
-	dir.add_theme_constant_override("separation", 8)
-	cols.add_child(dir)
-	recursos_lbl = Tema.label("", 14, ESCURO)
-	recursos_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	recursos_lbl.custom_minimum_size = Vector2(440, 0)
-	dir.add_child(recursos_lbl)
-	btn_fortalecer = Tema.botao("", _fortalecer, true)
-	btn_fortalecer.add_theme_color_override("font_disabled_color", Color(1, 1, 1, 0.92))
-	btn_fortalecer.custom_minimum_size = Vector2(0, 50)
-	dir.add_child(btn_fortalecer)
-	linha_box = HBoxContainer.new()
-	linha_box.add_theme_constant_override("separation", 4)
-	dir.add_child(linha_box)
-	btn_evoluir = Tema.botao("", _evoluir, true)
-	btn_evoluir.add_theme_color_override("font_disabled_color", Color(1, 1, 1, 0.92))
-	btn_evoluir.custom_minimum_size = Vector2(0, 50)
-	dir.add_child(btn_evoluir)
-	evol_lbl = Tema.label("", 14, SUAVE)
-	evol_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	evol_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	evol_lbl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var linha_ev := HBoxContainer.new()
-	linha_ev.custom_minimum_size = Vector2(440, 0)
-	linha_ev.add_theme_constant_override("separation", 8)
-	linha_ev.add_child(evol_lbl)
-	btn_doces = Tema.botao("", abrir_doces)
-	btn_doces.custom_minimum_size = Vector2(0, 32)
-	btn_doces.add_theme_font_size_override("font_size", 13)
-	linha_ev.add_child(btn_doces)
-	dir.add_child(linha_ev)
-	btn_companheiro = Tema.botao("", func():
-		jogador.companheiro_uid = _atual().uid
-		msg_lbl.text = "%s agora caminha ao seu lado." % _atual().nome_exibido()
-		_atualizar())
-	# lado a lado: um embaixo do outro, a ficha passava do fim da tela
-	var par := HBoxContainer.new()
-	par.add_theme_constant_override("separation", 8)
-	dir.add_child(par)
-	btn_aprendizes = Tema.botao("", func():
-		if Ginasios.torre_de(jogador, _atual().uid) != "":
-			chamar_do_ginasio()
-		else:
-			abrir_aprendizes())
-	for b in [btn_companheiro, btn_aprendizes]:
-		b.custom_minimum_size = Vector2(216, 40)
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.clip_text = true
-		b.add_theme_font_size_override("font_size", 14)
-		par.add_child(b)
-	stats_lbl = Tema.label("", 13, SUAVE)
-	dir.add_child(stats_lbl)
-	msg_lbl = Tema.label("", 16, Tema.BOM, true)
-	msg_lbl.position = Vector2(330, 234)  # deixa livre o canto do selo de raridade
-	msg_lbl.size = Vector2(620, 58)
-	msg_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	msg_lbl.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	msg_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # aviso comprido quebra a linha em vez de sair da tela
-	add_child(msg_lbl)
-	# a raridade em destaque, presa na borda do cartão, logo acima do nome
-	selo_rar = SeloRaridade.criar("comum", 18)
-	selo_rar.position = Vector2(134, 270)
-	add_child(selo_rar)
-
+	msg_lbl = PecasGinasio.texto(self, "", 16, Color("#b9ffd6"), Rect2(PALCO + 16, 656, 380, 62), 0, true)
+	msg_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	add_child(brilho)
 
 
-func _seta(t: String, passo: int) -> Button:
-	var b := Button.new()
-	b.text = t
-	b.custom_minimum_size = Vector2(66, 66)
-	b.add_theme_font_size_override("font_size", 26)
-	b.add_theme_stylebox_override("normal", Tema.caixa(Color(0, 0, 0, 0.28), 33))
-	b.add_theme_stylebox_override("hover", Tema.caixa(Color(0, 0, 0, 0.45), 33))
-	b.add_theme_stylebox_override("pressed", Tema.caixa(Color(0, 0, 0, 0.6), 33))
-	b.pressed.connect(func():
-		indice = posmod(indice + passo, jogador.estabulo.size())
-		msg_lbl.text = ""
-		_atualizar()
-		arte.modulate.a = 0.0
-		arte.position.x = 500 + passo * 40
-		var tw := create_tween().set_parallel()
-		tw.tween_property(arte, "modulate:a", 1.0, 0.25)
-		tw.tween_property(arte, "position:x", 500.0, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT))
+func _redondo(t: String, pos: Vector2, lado: float, tam: int, acao: Callable) -> Button:
+	var b := PecasGinasio.botao(self, t, Rect2(pos, Vector2(lado, lado)), acao, false, tam)
+	for e in [["normal", 0.42], ["hover", 0.62], ["pressed", 0.78]]:
+		b.add_theme_stylebox_override(e[0], Tema.caixa(Color(0.05, 0.03, 0.12, float(e[1])), int(lado / 2.0), Color(1, 1, 1, 0.35), 2, 0))
 	return b
+
+
+## Botão da ficha clara. Destaque = a ação principal; apagado continua legível (cinza com letra escura).
+func _botao(pai: Control, t: String, r: Rect2, acao: Callable, destaque := false, tam := 20) -> Button:
+	var b := PecasGinasio.botao(pai, t, r, acao, destaque, tam)
+	var cor := Color("#6a3bd1") if destaque else Color.WHITE
+	var letra := Color.WHITE if destaque else ESCURO
+	for e in [["normal", cor], ["hover", cor.lightened(0.12) if destaque else Color("#ece7fb")], ["pressed", cor.darkened(0.12)]]:
+		b.add_theme_stylebox_override(e[0], Tema.caixa(e[1], 14, Color("#4c259f") if destaque else Color("#b9b0d6"), 2, 4))
+	b.add_theme_stylebox_override("disabled", Tema.caixa(Color("#e2dfec"), 14, Color("#cbc6da"), 2, 4))
+	for e in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(e, letra)
+	b.add_theme_color_override("font_disabled_color", Color("#5d5775"))
+	return b
+
+
+func _cartao(pai: Control, r: Rect2) -> Panel:
+	return PecasGinasio.painel(pai, r, Color.WHITE, LINHA, 2, 18)
+
+
+## Barra de progresso clara com o texto ao lado: "tem / precisa".
+func _barra(pai: Control, r: Rect2, fracao: float, cor: Color) -> void:
+	PecasGinasio.painel(pai, r, LINHA, Color(0, 0, 0, 0), 0, int(r.size.y / 2.0))
+	if fracao > 0.0:
+		PecasGinasio.painel(pai, Rect2(r.position, Vector2(maxf(r.size.y, r.size.x * minf(1.0, fracao)), r.size.y)), cor, Color(0, 0, 0, 0), 0, int(r.size.y / 2.0))
 
 
 # ================================================================ atualização
@@ -346,204 +286,324 @@ func _atual() -> Mistico:
 
 func _atualizar() -> void:
 	var m := _atual()
+	if m.uid != _uid_ouvido and _uid_ouvido != "":
+		msg_lbl.text = ""  # o recado era da outra
 	if m.uid != _uid_ouvido:  # cada criatura se apresenta com o próprio grito
 		_uid_ouvido = m.uid
 		Som.voz_de(m)
 	_cor = Color(Dados.elementos[m.elementos[0]].cor)
 	_cor2 = Color(Dados.elementos[m.elementos[-1]].cor)
+	_cenario = null
+	for e in m.elementos:
+		if _cenario == null and ResourceLoader.exists("res://arte/batalha/%s.png" % e):
+			_cenario = load("res://arte/batalha/%s.png" % e)
+	if _cenario == null:
+		_cenario = load("res://arte/batalha/inicial.png")
 	arte.de_mistico(m)
-	pm_lbl.text = "PM %d" % m.pm()
-	btn_montar.visible = Montarias.leva(m.especie_id)
-	if btn_montar.visible:
-		var nela := _montado_em(m)
-		btn_montar.text = "Descer" if nela else "Montar  ·  ×%s" % str(Montarias.vel_mistico(m)).replace(".", ",")
-		btn_montar.disabled = Montarias.motivo_mistico(jogador, m) != ""
-		btn_montar.tooltip_text = Montarias.motivo_mistico(jogador, m) if btn_montar.disabled else "Ela leva você pelo mapa, no lugar do companheiro"
+	pm_lbl.text = "PM %s" % Rotina.milhar(m.pm())
 	estrela.text = "★" if m.favorito else "☆"
 	estrela.add_theme_color_override("font_color", Tema.OURO if m.favorito else Color.WHITE)
-	contador_lbl.text = "Estábulo  %d / %d" % [indice + 1, jogador.estabulo.size()]
-
+	contador_lbl.text = "%d de %d" % [indice + 1, jogador.estabulo.size()]
 	nome_lbl.text = m.nome_exibido() + m.marcas(false)
-	estrela_cint.visible = m.cintilante
+	nome_lbl.add_theme_font_size_override("font_size", 36 if nome_lbl.text.length() <= 18 else 28)
 	selo_rar.mostrar(m.raridade)
-	for c in tipos_box.get_children():
-		c.queue_free()
+	_limpar(tipos_box)
 	for e in m.elementos:
-		tipos_box.add_child(Tema.etiqueta_elemento(e))
+		var et := Tema.etiqueta_elemento(e)
+		(et.get_child(0) as Label).add_theme_font_size_override("font_size", 18)
+		tipos_box.add_child(et)
+	tipos_box.add_child(_chip("IV %d%%" % m.iv_porcento(), Color("#ffb347") if m.iv_porcento() >= 82 else Color("#e6e1f7"), 18))
 	if jogador.companheiro_uid == m.uid:
-		tipos_box.add_child(Tema.label("✦ companheiro", 14, Color("#b07a12")))
+		tipos_box.add_child(_chip("✦ Companheira", Tema.OURO, 18))
+	_montar_marcas(m)
+
 	hp_barra.max_value = m.hp_max
 	hp_barra.value = m.hp
-	hp_barra.add_theme_stylebox_override("fill", Tema.caixa(Color("#4fcf8e") if m.hp > m.hp_max * 0.3 else Tema.RUIM, 6, Color(0, 0, 0, 0), 0, 0))
-	hp_lbl.text = "HP %d / %d      Nível %d de %d      ATK %d   ·   DEF %d" % [m.hp, m.hp_max, m.nivel, Progressao.nivel_max_de(m.especie_id), m.atk, m.def]
+	hp_barra.add_theme_stylebox_override("fill", Tema.caixa(Color("#2fa86a") if m.hp > m.hp_max * 0.3 else Color("#d5443f"), 8, Color(0, 0, 0, 0), 0, 0))
+	hp_lbl.text = "Vida %d / %d" % [m.hp, m.hp_max] if not m.caido() else "Caída: precisa de poção"
 	var cura := jogador.melhor_cura(m)
 	btn_curar.disabled = cura == ""
-	if cura != "":
-		btn_curar.text = "✚ %s  ×%d" % [Dados.itens[cura].nome, jogador.inventario.quantidade(cura)]
-	elif m.hp >= m.hp_max:
-		btn_curar.text = "HP cheio"
-	else:
-		btn_curar.text = "Sem item de cura"
+	btn_curar.text = "✚ %s ×%d" % [Dados.itens[cura].nome, jogador.inventario.quantidade(cura)] if cura != "" else ("Vida cheia" if m.hp >= m.hp_max else "Sem item de cura")
 
-	for c in medidas_box.get_children():
+	for id in _paginas:
+		_limpar(_paginas[id])
+		_paginas[id].visible = id == aba
+		var b: Button = _botoes_aba[id]
+		var acesa: bool = id == aba
+		b.add_theme_stylebox_override("normal", Tema.caixa(ESCURO if acesa else Color("#e2ddf0"), 14, ESCURO if acesa else Color("#c9c2de"), 2, 4))
+		b.add_theme_stylebox_override("hover", Tema.caixa(ESCURO if acesa else Color("#d3cbe9"), 14, ESCURO, 2, 4))
+		for e in ["font_color", "font_hover_color", "font_pressed_color"]:
+			b.add_theme_color_override(e, Color.WHITE if acesa else ESCURO)
+	_pagina_crescer(m, _paginas.crescer)
+	_pagina_atributos(m, _paginas.atributos)
+	_pagina_golpes(m, _paginas.golpes)
+	_pagina_mais(m, _paginas.mais)
+	_botoes_aba.crescer.text = "Crescer ●" if not btn_fortalecer.disabled or not btn_evoluir.disabled else "Crescer"
+	queue_redraw()
+
+
+func _limpar(no: Node) -> void:
+	for c in no.get_children():
+		no.remove_child(c)
 		c.queue_free()
-	for par in [["%.1f kg" % m.peso_kg, "peso"], ["%.2f m" % m.altura_m, "altura"]]:
-		var v := VBoxContainer.new()
-		v.add_theme_constant_override("separation", -4)
-		v.add_child(Tema.label(par[0], 18, ESCURO))
-		v.add_child(Tema.label(par[1], 12, SUAVE))
-		medidas_box.add_child(v)
 
-	for c in iv_caixa.get_children():
-		c.queue_free()
-	var pct := m.iv_porcento()
-	var nota := "Perfeito!" if pct == 100 else ("Excelente" if pct >= 82 else ("Bom" if pct >= 67 else ("Razoável" if pct >= 51 else "Fraco")))
-	iv_caixa.add_child(Tema.label("Avaliação de IV  ·  %d%%  ·  %s  ·  chega a %s de PM" % [pct, nota, Rotina.milhar(Avaliacao.pm_maximo(m))], 14, SUAVE))
-	iv_caixa.tooltip_text = "No nível %d, na forma final: %s de PM (a perfeita chega a %s).\nNota de duelo: %d/100 na liga de 1.000 de PM, %d/100 na de 2.000.\nCompare todas em Criaturas ▸ Evolução." % [Avaliacao.nivel_max(m.especie_id),
-		Rotina.milhar(Avaliacao.pm_maximo(m)), Rotina.milhar(Avaliacao.pm_perfeito(m.especie_id)), Avaliacao.nota_duelo(m, Runas.teto("crescente")), Avaliacao.nota_duelo(m, Runas.teto("plena"))]
-	for k in ["hp", "atk", "def"]:
-		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", 10)
-		var nome := Tema.label({"hp": "HP", "atk": "ATK", "def": "DEF"}[k], 13, ESCURO)
-		nome.custom_minimum_size = Vector2(36, 0)
-		h.add_child(nome)
-		var b := ProgressBar.new()
-		b.max_value = 15
-		b.value = m.iv[k]
-		b.custom_minimum_size = Vector2(300, 10)
-		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		b.show_percentage = false
-		b.add_theme_stylebox_override("background", Tema.caixa(Color("#e4e2ee"), 5, Color(0, 0, 0, 0), 0, 0))
-		b.add_theme_stylebox_override("fill", Tema.caixa(Color("#e0532f") if m.iv[k] == 15 else Color("#f2a93b"), 5, Color(0, 0, 0, 0), 0, 0))
-		h.add_child(b)
-		h.add_child(Tema.label("%d/15" % m.iv[k], 13, ESCURO))
-		iv_caixa.add_child(h)
 
-	for c in golpes_box.get_children():
-		c.queue_free()
-	for g in m.golpes:
-		var gd: Dictionary = Dados.golpes[g]
-		var h := HBoxContainer.new()
-		h.add_theme_constant_override("separation", 10)
-		var nome := Tema.label(gd.nome, 17, ESCURO)
-		nome.custom_minimum_size = Vector2(190, 0)
-		h.add_child(nome)
-		if Dados.elementos.has(gd.elemento):
-			h.add_child(Tema.etiqueta_elemento(gd.elemento))
-		else:
-			h.add_child(Tema.label("Neutro", 13, SUAVE))
-		h.add_child(Tema.label("poder %d" % gd.poder, 15, SUAVE))
-		h.tooltip_text = String(gd.get("texto", ""))
-		golpes_box.add_child(h)
-	var novos := 0
-	for gid in m.golpes_aprendidos():
-		if not gid in m.golpes and m.golpe_novo(gid):
-			novos += 1
-	var bg := Tema.botao("Golpes ▸  %d aprendidos%s" % [m.golpes_aprendidos().size(), ("  ·  %d novo(s)!" % novos) if novos > 0 else ""], _abrir_golpes)
-	bg.custom_minimum_size = Vector2(0, 34)
-	bg.add_theme_font_size_override("font_size", 15)
-	golpes_box.add_child(bg)
+func _chip(t: String, cor: Color, tam := 17) -> PanelContainer:
+	var p := PanelContainer.new()
+	p.mouse_filter = Control.MOUSE_FILTER_PASS
+	p.add_theme_stylebox_override("panel", Tema.caixa(cor, 16, Color.WHITE, 1, 3))
+	p.add_child(Tema.label(t, tam, Color("#16122a")))
+	return p
 
+
+## O que faz esta criatura ser rara, com a chance de verdade. Duas marcas viram faixa de Extraordinária.
+func _montar_marcas(m: Mistico) -> void:
+	_limpar(marcas_box)
+	var l := Extraordinaria.marcas(m)
+	if l.is_empty() or l.size() == 1 and l[0].id == "raridade":  # a raridade já está no canto
+		return
+	var h := HBoxContainer.new()
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_theme_constant_override("separation", 8)
+	for x in l:
+		var ch := _chip(("★ " if x.id in ["cintilante", "prismatica"] else "") + String(x.nome), Color(String(x.cor)), 17 if l.size() < 4 else 14)
+		if int(x.em) > 0:
+			ch.tooltip_text = "Nasce assim: %s" % Extraordinaria.texto_um_em(int(x.em))
+		h.add_child(ch)
+	marcas_box.add_child(h)
+	var nome := Extraordinaria.nome(m)
+	var n := Extraordinaria.um_em(m)
+	var t := ("%s · " % nome.to_upper() if nome != "" else "") + ("%s nasce assim" % Extraordinaria.texto_um_em(n) if n > 1 else "")
+	var f := Tema.label(t.trim_suffix(" · "), 20 if nome != "" else 17, Color("#ff9df2") if nome == "Única" else (Tema.OURO if nome != "" else Color("#e6e1f7")), true)
+	f.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	marcas_box.add_child(f)
+
+
+## PM que ela terá no próximo nível.
+func _pm_proximo(m: Mistico) -> int:
+	var d := Mistico.from_dict(m.to_dict())
+	d.nivel += 1
+	d.recalcular()
+	return d.pm()
+
+
+func _pagina_crescer(m: Mistico, pg: Control) -> void:
 	var fk := Progressao.chave_fragmento(m.especie_id)
 	var c := Progressao.custo_fortalecer(m)
-	var base_nome: String = Dados.especies[Progressao.especie_base(m.especie_id)].nome
-	# "tem / precisa" de cada recurso, para saber na hora o que falta
 	var tem_po := jogador.inventario.quantidade("po_arcano")
 	var tem_fr := jogador.inventario.quantidade(fk)
+	var maximo := Progressao.nivel_max_de(m.especie_id)
 	var veterana: bool = m.nivel >= Progressao.nivel_veterano()  # do 40 em diante: só vitórias com ela
-	var no_max: bool = m.nivel >= Progressao.nivel_max_de(m.especie_id)
-	if veterana:
-		recursos_lbl.text = "Fragmentos: %d" % tem_fr if no_max else "⚔ Pontos de batalha: %d / %d %s\nVencer com ela: grama 1, torre 3, raid 2 a 6, mítica 10." % [
-			m.marcas_batalha, c.marcas, _ok(m.marcas_batalha >= int(c.marcas))]
-	else:
-		recursos_lbl.text = "Fortalecer:  ✧ Pó Arcano %d / %d %s       ◆ Fragmentos: %d" % [tem_po, c.po_arcano, _ok(tem_po >= c.po_arcano), tem_fr]
-	recursos_lbl.tooltip_text = "Fragmentos de %s servem para evoluir." % base_nome + ("\nVale vencer com ela em campo: grama e duelo 1 (selvagem com menos da metade do nível dela não conta), mago na rua 2, torre 3, raid as estrelas + 1, mítica 10. Os pontos acumulam e cada nível pede mais que o anterior. Não gasta Pó, Aço nem Seiva." if veterana else "")
-	recursos_lbl.mouse_filter = Control.MOUSE_FILTER_STOP
+	var no_max: bool = m.nivel >= maximo
 	var falta := maxi(0, int(c.marcas) - m.marcas_batalha)
 	var espera: bool = not no_max and m.nivel >= Progressao.limite_do_mago(jogador.nivel)  # subiu tudo o que o mago deixa
+	# 1) nível
+	var a := _cartao(pg, Rect2(0, 0, 688, 208))
+	nivel_lbl = PecasGinasio.texto(a, "Nível %d de %d" % [m.nivel, maximo], 26, ESCURO, Rect2(22, 10, 330, 36))
+	if not no_max:
+		PecasGinasio.texto(a, "PM %s  ▸  %s" % [Rotina.milhar(m.pm()), Rotina.milhar(_pm_proximo(m))], 20, Color("#1f8a55"), Rect2(352, 14, 314, 32), 2)
+	_barra(a, Rect2(22, 50, 644, 12), m.nivel / float(maximo), _cor.darkened(0.15))
+	var tem := 0
+	var pede := 0
+	if not no_max:
+		tem = m.marcas_batalha if veterana else tem_po
+		pede = int(c.marcas) if veterana else int(c.po_arcano)
+	var ic := Tema.icone_item("po_arcano", 44) if not veterana else null
+	if ic and not no_max:
+		ic.position = Vector2(20, 76)
+		ic.set_meta("ficha_item", "po_arcano")
+		a.add_child(ic)
+	recursos_lbl = PecasGinasio.texto(a, "Ela já está no nível mais alto que alcança." if no_max else ("⚔ Pontos de batalha: %s / %s" if veterana else "Pó Arcano: %s / %s") % [Rotina.milhar(tem), Rotina.milhar(pede)],
+		19, ESCURO, Rect2(74 if ic and not no_max else 22, 72, 590, 26))
+	if veterana and not no_max:
+		PecasGinasio.texto(a, "Vença com ela: grama 1, torre 3, raid 2 a 6, mítica 10.", 16, SUAVE, Rect2(22, 98, 640, 24))
+	elif not no_max:
+		_barra(a, Rect2(74, 102, 592, 14), tem / maxf(1.0, pede), Color("#2fa86a") if tem >= pede else Color("#d9822b"))
+	recursos_lbl.tooltip_text = "Vale vencer com ela em campo: grama e duelo 1 (selvagem com menos da metade do nível dela não conta), mago na rua 2, torre 3, raid as estrelas + 1, mítica 10. Os pontos acumulam e cada nível pede mais que o anterior. Não gasta Pó, Aço nem Seiva." if veterana else ""
+	recursos_lbl.mouse_filter = Control.MOUSE_FILTER_STOP
+	btn_fortalecer = _botao(a, "", Rect2(20, 132, 648, 62), _fortalecer, true, 21)
 	btn_fortalecer.disabled = no_max or espera or falta > 0 or tem_po < c.po_arcano
 	if no_max:
 		btn_fortalecer.text = "Nível máximo"
 	elif espera:
-		btn_fortalecer.text = "SOBE COM O MAGO NO NÍVEL %d" % (m.nivel + 1 - Progressao.limite_do_mago(0))
+		btn_fortalecer.text = "Sobe com o mago no nível %d" % (m.nivel + 1 - Progressao.limite_do_mago(0))
 	elif falta > 0:
-		btn_fortalecer.text = "FALTA%s  ⚔ %d PONTO%s DE BATALHA" % ["" if falta == 1 else "M", falta, "" if falta == 1 else "S"]
-	elif veterana:
-		btn_fortalecer.text = "SUBIR PARA O NÍVEL %d   (⚔ %d)" % [m.nivel + 1, c.marcas]
+		btn_fortalecer.text = "Falta%s ⚔ %d ponto%s de batalha" % ["" if falta == 1 else "m", falta, "" if falta == 1 else "s"]
 	elif tem_po < c.po_arcano:
-		btn_fortalecer.text = "FORTALECER   faltam ✧ %d de Pó Arcano" % (c.po_arcano - tem_po)
+		btn_fortalecer.text = "Falta %s de Pó Arcano" % Rotina.milhar(int(c.po_arcano) - tem_po)
 	else:
-		btn_fortalecer.text = "FORTALECER   (gasta ✧ %d)" % c.po_arcano
-
-	_montar_linha(m)
+		btn_fortalecer.text = "Subir para o nível %d" % (m.nivel + 1)
+	# 2) evolução
+	var b := _cartao(pg, Rect2(0, 220, 688, 264))
+	var sozinha: bool = Progressao.especie_base(m.especie_id) == m.especie_id and not Dados.especies[m.especie_id].has("evolucao")
+	if not sozinha:
+		_montar_linha(m, b)
 	var ev := Progressao.checar_evolucao(m, jogador.inventario)
+	btn_evoluir = _botao(b, "", Rect2(20, 188, 648, 62), _evoluir, true, 21)
+	btn_doces = _botao(b, "Trocar Doces (%d)" % jogador.inventario.quantidade("doce_universal"), Rect2(466, 132, 202, 48), abrir_doces, false, 16)
+	btn_doces.visible = jogador.inventario.quantidade("doce_universal") > 0 and Progressao.fragmentos_faltando(m, jogador.inventario) > 0
 	if ev.para == "":
-		btn_evoluir.text = "Forma final" if Progressao.especie_base(m.especie_id) != m.especie_id else "Esta espécie não evolui"
+		btn_evoluir.text = "Forma final"
 		btn_evoluir.disabled = true
-		evol_lbl.text = ""
-	else:
-		btn_evoluir.text = "EVOLUIR  →  %s" % Dados.especies[ev.para].nome
-		btn_evoluir.disabled = not ev.pode
-		evol_lbl.text = ("Pronto para evoluir!  " if ev.pode else "") + _requisitos_evolucao(m)
-	var doces := jogador.inventario.quantidade("doce_universal")
-	btn_doces.visible = doces > 0 and Progressao.fragmentos_faltando(m, jogador.inventario) > 0
-	btn_doces.text = "Trocar Doces por ◆ (%d)" % doces
-	btn_companheiro.text = ("✦ Anda com você: ◆ em %d casas" % Companheiro.passos_faltando(jogador, m)) if jogador.companheiro_uid == m.uid else "Levar como companheiro"
-	btn_companheiro.tooltip_text = "Quem anda com você acha 1 fragmento da própria família a cada %d casas do mapa. Só um de cada vez, e não conta na Vigília." % Companheiro.passos_por_fragmento(m)
-	btn_companheiro.disabled = jogador.companheiro_uid == m.uid
-	var com := Aprendizes.com_quem(jogador, m.uid)
-	btn_aprendizes.text = ("Aprendizes ▸ (com %s)" % Aprendizes.nome(Aprendizes.buscar(jogador, com))) if com != "" \
-		else ("Aprendizes ▸" if not jogador.aprendizes.is_empty() or Aprendizes.vaga_pendente(jogador) else "Aprendizes ▸ (nível %d)" % int(Aprendizes.dados().niveis_vaga[0]))
-	if Ginasios.torre_de(jogador, m.uid) != "":
-		btn_aprendizes.text = "Chamar do ginásio"
-	var st2: Dictionary = m.estatisticas
-	stats_lbl.text = "Batalhas %d  ·  Vitórias %d  ·  Derrotas %d\nCapturado em %s  ·  %s" % [st2.batalhas, st2.vitorias, st2.derrotas, m.capturado_em.local, m.capturado_em.data.substr(0, 10)]
-	queue_redraw()
+		if sozinha:  # não evolui: no lugar da linha, quem ela é
+			btn_evoluir.visible = false
+			btn_doces.visible = false
+			PecasGinasio.texto(b, "Forma única", 24, ESCURO, Rect2(22, 14, 640, 34))
+			PecasGinasio.texto(b, String(Dados.especies[m.especie_id].get("descricao", "")), 19, SUAVE, Rect2(22, 50, 644, 56))
+			var els: Array = Dados.elementos.keys().filter(func(e): return e != "neutro")
+			_tipos(b, "Forte contra", els.filter(func(e): return m.elementos.any(func(meu): return Dados.multiplicador(meu, [e]) > 1.0)), 120)
+			_tipos(b, "Cuidado com", els.filter(func(e): return Dados.multiplicador(e, m.elementos) > 1.0), 168)
+			PecasGinasio.texto(b, "Fragmentos da família: %s" % Rotina.milhar(tem_fr), 17, SUAVE, Rect2(22, 222, 640, 28))
+			return
+		PecasGinasio.texto(b, "Fragmentos da família: %s" % Rotina.milhar(tem_fr), 17, SUAVE, Rect2(22, 146, 440, 28))
+		return
+	btn_evoluir.text = "Evoluir para %s" % Dados.especies[ev.para].nome
+	btn_evoluir.disabled = not ev.pode
+	var req: Dictionary = Dados.especies[m.especie_id].evolucao
+	var linhas: Array = []
+	if req.has("nivel"):
+		linhas.append(["Nível", m.nivel, int(req.nivel)])
+	if req.has("fragmentos"):
+		linhas.append(["Fragmentos", tem_fr, int(req.fragmentos)])
+	for i in linhas.size():
+		var x: Array = linhas[i]
+		var bom: bool = x[1] >= x[2]
+		var px := 22 + i * 222
+		PecasGinasio.texto(b, "%s %s / %s" % [x[0], Rotina.milhar(x[1]), Rotina.milhar(x[2])], 17, Color("#1f8a55") if bom else ESCURO, Rect2(px, 134, 214, 26))
+		_barra(b, Rect2(px, 164, 200, 12), x[1] / maxf(1.0, x[2]), Color("#2fa86a") if bom else Color("#d9822b"))
 
 
-func _montar_linha(m: Mistico) -> void:
-	for c in linha_box.get_children():
-		c.queue_free()
+## Linha de tipos: o nome à esquerda e uma etiqueta por elemento.
+func _tipos(pai: Control, nome: String, els: Array, y: float) -> void:
+	PecasGinasio.texto(pai, nome, 18, ESCURO, Rect2(22, y + 5, 130, 30))
+	var h := HBoxContainer.new()
+	h.position = Vector2(154, y)
+	h.add_theme_constant_override("separation", 6)
+	for e in els:
+		var et := Tema.etiqueta_elemento(e)
+		(et.get_child(0) as Label).add_theme_font_size_override("font_size", 16 if els.size() < 6 else 14)
+		h.add_child(et)
+	if els.is_empty():
+		h.add_child(Tema.label("ninguém", 18, SUAVE))
+	pai.add_child(h)
+
+
+func _montar_linha(m: Mistico, pai: Control) -> void:
 	var linha := [Progressao.especie_base(m.especie_id)]
 	while Dados.especies[linha[-1]].has("evolucao"):
 		linha.append(Dados.especies[linha[-1]].evolucao.para)
+	var passo := 688.0 / linha.size()
 	for i in linha.size():
 		var id: String = linha[i]
+		var eu := id == m.especie_id
+		var x := passo * i
 		if i > 0:
-			var seta := Tema.label("›", 26, SUAVE)
-			seta.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			linha_box.add_child(seta)
-		var v := VBoxContainer.new()
-		v.add_theme_constant_override("separation", -6)
+			PecasGinasio.texto(pai, "▸", 28, SUAVE, Rect2(x - 20, 34, 40, 40), 1)
+		if eu and linha.size() > 1:
+			PecasGinasio.painel(pai, Rect2(x + passo / 2.0 - 84, 8, 168, 118), Color(_cor.lightened(0.6), 0.6), _cor, 2, 14)
 		var a := ArteCriatura.new()
+		a.de_mistico(m)  # a família aparece na cor dela
 		a.especie_id = id
 		a.animar = false
-		a.custom_minimum_size = Vector2(110, 66)
+		a.position = Vector2(x + passo / 2.0 - 75, 12)
+		a.size = Vector2(150, 84)
 		a.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		if id != m.especie_id:
-			a.modulate = Color(1, 1, 1, 0.55)
-		v.add_child(a)
-		var n := Tema.label(Dados.especies[id].nome, 12, ESCURO if id == m.especie_id else SUAVE)
-		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		v.add_child(n)
-		linha_box.add_child(v)
+		if not eu:
+			a.modulate = Color(1, 1, 1, 0.65)
+		pai.add_child(a)
+		PecasGinasio.texto(pai, Dados.especies[id].nome, 16, ESCURO if eu else SUAVE, Rect2(x + passo / 2.0 - 90, 98, 180, 24), 1)
 
 
-func _desenhar_arco() -> void:
-	var m := _atual()
-	var centro := Vector2(250, 250)
-	var raio := 215.0
-	arco.draw_arc(centro, raio, PI, TAU, 64, Color(1, 1, 1, 0.3), 5.0, true)
-	var maximo := float(Progressao.nivel_max_de(m.especie_id))
-	var t := clampf(float(m.nivel) / maximo, 0.0, 1.0)
-	var ang := PI + PI * t
-	arco.draw_arc(centro, raio, PI, ang, 64, Color.WHITE, 5.0, true)
-	var ponta := centro + Vector2(cos(ang), sin(ang)) * raio
-	arco.draw_circle(ponta, 10.0 + sin(_t * 4.0) * 1.5, Color(1, 1, 1, 0.35))
-	arco.draw_circle(ponta, 7.0, Color.WHITE)
+func _pagina_atributos(m: Mistico, pg: Control) -> void:
+	var a := _cartao(pg, Rect2(0, 0, 688, 236))
+	var valor := {"hp": m.hp_max, "atk": m.atk, "def": m.def}
+	var nomes := {"hp": "Vida", "atk": "Ataque", "def": "Defesa"}
+	var i := 0
+	for k in ["hp", "atk", "def"]:
+		var y := 14 + i * 72
+		PecasGinasio.texto(a, nomes[k], 20, ESCURO, Rect2(22, y + 14, 100, 30))
+		PecasGinasio.texto(a, Rotina.milhar(valor[k]), 30, ESCURO, Rect2(120, y + 5, 110, 44), 2)
+		for q in 15:  # um bloco por ponto de IV
+			var cheio: bool = q < int(m.iv[k])
+			PecasGinasio.painel(a, Rect2(256 + q * 22, y + 16, 18, 26), (Color("#e0532f") if int(m.iv[k]) == 15 else Color("#f2a93b")) if cheio else LINHA, Color(0, 0, 0, 0), 0, 5)
+		PecasGinasio.texto(a, "%d/15" % m.iv[k], 20, ESCURO, Rect2(592, y + 13, 78, 30), 2)
+		i += 1
+	var pct := m.iv_porcento()
+	var nota := "Perfeita!" if pct == 100 else ("Excelente" if pct >= 82 else ("Boa" if pct >= 67 else ("Razoável" if pct >= 51 else "Fraca")))
+	var b := _cartao(pg, Rect2(0, 248, 688, 128))
+	PecasGinasio.texto(b, "IV %d%%" % pct, 32, Color("#c2491f") if pct >= 82 else ESCURO, Rect2(22, 14, 170, 46))
+	PecasGinasio.texto(b, nota, 20, SUAVE, Rect2(22, 62, 170, 30))
+	PecasGinasio.texto(b, "No nível %d chega a %s de PM" % [Avaliacao.nivel_max(m.especie_id), Rotina.milhar(Avaliacao.pm_maximo(m))], 19, ESCURO, Rect2(206, 14, 464, 28))
+	PecasGinasio.texto(b, "A perfeita desta família chega a %s" % Rotina.milhar(Avaliacao.pm_perfeito(m.especie_id)), 17, SUAVE, Rect2(206, 46, 464, 26))
+	PecasGinasio.texto(b, "Nota de duelo: %d na liga de 1.000 · %d na de 2.000" % [Avaliacao.nota_duelo(m, Runas.teto("crescente")), Avaliacao.nota_duelo(m, Runas.teto("plena"))], 17, SUAVE, Rect2(206, 78, 464, 26))
+	var tam := Extraordinaria.tamanho(m)
+	var l := [["Peso", "%s kg" % ("%.1f" % m.peso_kg).replace(".", ",")], ["Altura", "%s m" % ("%.2f" % m.altura_m).replace(".", ",")], ["Tamanho", tam if tam != "" else "Normal"]]
+	for q in l.size():
+		var c := _cartao(pg, Rect2(q * 232, 388, 224, 96))
+		PecasGinasio.texto(c, l[q][1], 24, ESCURO, Rect2(8, 14, 208, 36), 1)
+		PecasGinasio.texto(c, l[q][0], 17, SUAVE, Rect2(8, 54, 208, 26), 1)
 
 
-# ================================================================ ações
+func _pagina_golpes(m: Mistico, pg: Control) -> void:
+	for i in 2:
+		var gid := String(m.golpes[i]) if i < m.golpes.size() else ""
+		var c := _cartao_golpe(gid, Vector2(688, 146), "Golpe %d" % (i + 1), Tema.BORDA.lightened(0.5), false, func():
+			_slot_escolhido = i
+			_abrir_golpes())
+		c.position = Vector2(0, i * 158)
+		c.size = Vector2(688, 146)
+		pg.add_child(c)
+	var novos := 0
+	for gid in m.golpes_aprendidos():
+		if not gid in m.golpes and m.golpe_novo(gid):
+			novos += 1
+	_botao(pg, "Trocar golpes" + (" (%d novo%s!)" % [novos, "" if novos == 1 else "s"] if novos > 0 else ""), Rect2(0, 322, 688, 62), _abrir_golpes, true, 21)
+	_botoes_aba.golpes.text = "Golpes ●" if novos > 0 else "Golpes"
+	var c2 := _cartao(pg, Rect2(0, 396, 688, 88))
+	PecasGinasio.texto(c2, "%d golpes aprendidos" % m.golpes_aprendidos().size(), 19, ESCURO, Rect2(22, 12, 640, 28))
+	var bloq: Array = m.golpes_bloqueados()
+	PecasGinasio.texto(c2, "Próximo: %s, no nível %d" % [Dados.golpes[String(bloq[0][1])].nome, int(bloq[0][0])] if not bloq.is_empty() else "Já aprendeu todos os da espécie.", 17, SUAVE, Rect2(22, 44, 640, 28))
+
+
+func _pagina_mais(m: Mistico, pg: Control) -> void:
+	var guarda := Ginasios.torre_de(jogador, m.uid) != ""
+	btn_companheiro = _botao(pg, "", Rect2(0, 0, 688, 62), func():
+		jogador.companheiro_uid = _atual().uid
+		msg_lbl.text = "%s agora caminha ao seu lado." % _atual().nome_exibido()
+		_atualizar())
+	btn_companheiro.text = ("✦ Anda com você: ◆ em %d casas" % Companheiro.passos_faltando(jogador, m)) if jogador.companheiro_uid == m.uid else "Levar como companheira"
+	btn_companheiro.disabled = jogador.companheiro_uid == m.uid
+	PecasGinasio.texto(pg, "Acha 1 fragmento da família a cada %d casas andadas no mapa." % Companheiro.passos_por_fragmento(m), 17, SUAVE, Rect2(6, 66, 676, 26))
+	btn_aprendizes = _botao(pg, "", Rect2(0, 102, 688, 62), func():
+		if Ginasios.torre_de(jogador, _atual().uid) != "":
+			chamar_do_ginasio()
+		else:
+			abrir_aprendizes())
+	var com := Aprendizes.com_quem(jogador, m.uid)
+	btn_aprendizes.text = ("Aprendizes ▸ (com %s)" % Aprendizes.nome(Aprendizes.buscar(jogador, com))) if com != "" \
+		else ("Aprendizes ▸" if not jogador.aprendizes.is_empty() or Aprendizes.vaga_pendente(jogador) else "Aprendizes ▸ (nível %d)" % int(Aprendizes.dados().niveis_vaga[0]))
+	if guarda:
+		btn_aprendizes.text = "Chamar do ginásio"
+	PecasGinasio.texto(pg, "Ela está guardando uma torre." if guarda else "Seus aprendizes lutam nas raids com a criatura que você der a eles.", 17, SUAVE, Rect2(6, 168, 676, 26))
+	# só em quem consegue levar o mago nas costas
+	btn_montar = _botao(pg, "", Rect2(0, 204, 688, 62), _montar_nela)
+	btn_montar.visible = Montarias.leva(m.especie_id)
+	if btn_montar.visible:
+		var motivo := Montarias.motivo_mistico(jogador, m)
+		btn_montar.text = "Descer" if _montado_em(m) else "Montar  ·  ×%s" % str(Montarias.vel_mistico(m)).replace(".", ",")
+		btn_montar.disabled = motivo != ""
+		PecasGinasio.texto(pg, motivo if motivo != "" else "Ela leva você pelo mapa, no lugar do companheiro.", 17, SUAVE, Rect2(6, 270, 676, 26))
+	var st: Dictionary = m.estatisticas
+	var l := [["Batalhas", st.batalhas], ["Vitórias", st.vitorias], ["Derrotas", st.derrotas]]
+	for q in 3:
+		var c := _cartao(pg, Rect2(q * 232, 308, 224, 92))
+		PecasGinasio.texto(c, Rotina.milhar(int(l[q][1])), 28, ESCURO, Rect2(8, 10, 208, 40), 1)
+		PecasGinasio.texto(c, l[q][0], 17, SUAVE, Rect2(8, 54, 208, 26), 1)
+	var c2 := _cartao(pg, Rect2(0, 412, 688, 72))
+	var dia := String(m.capturado_em.data).substr(0, 10).split("-")
+	PecasGinasio.texto(c2, "Com você desde %s" % ("%s/%s/%s" % [dia[2], dia[1], dia[0]] if dia.size() == 3 else String(m.capturado_em.data)), 18, ESCURO, Rect2(20, 8, 648, 28))
+	PecasGinasio.texto(c2, String(m.capturado_em.local), 17, SUAVE, Rect2(20, 36, 648, 28))
+
 
 # ================================================================ tela Golpes
 
@@ -648,9 +708,9 @@ func _abrir_golpes() -> void:
 			var h := HBoxContainer.new()
 			h.add_theme_constant_override("separation", 6)
 			chip.add_child(h)
-			h.add_child(Tema.label("Nv %d" % int(par[0]), 13, Tema.OURO, true))
-			h.add_child(Tema.label(String(g.nome), 13, Tema.TEXTO))
-			h.add_child(Tema.label(_forca(g), 12, Tema.TEXTO_SUAVE))
+			h.add_child(Tema.label("Nv %d" % int(par[0]), 14, Tema.OURO, true))
+			h.add_child(Tema.label(String(g.nome), 14, Tema.TEXTO))
+			h.add_child(Tema.label(_forca(g), 14, Tema.TEXTO_SUAVE))
 			fluxo.add_child(chip)
 
 	# pergaminhos que servem para este Místico
@@ -679,7 +739,7 @@ func _abrir_golpes() -> void:
 	for par in servem:
 		var b := Tema.botao("Ensinar %s" % Dados.golpes[par[1]].nome, _ensinar.bind(par[0], par[1]))
 		b.custom_minimum_size = Vector2(0, 34)
-		b.add_theme_font_size_override("font_size", 13)
+		b.add_theme_font_size_override("font_size", 14)
 		perg.add_child(b)
 	if servem.is_empty():
 		perg.add_child(Tema.label(("nenhum dos seus %d serve para esta criatura." % outros) if outros > 0 else "nenhum. A biblioteca da escola de cada reino vende.", 14, Tema.TEXTO_SUAVE))
@@ -691,7 +751,7 @@ func _titulo_secao(t: String, sub: String) -> Control:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 12)
 	h.add_child(Tema.label(t, 16, Tema.OURO, true))
-	h.add_child(Tema.label(sub, 13, Tema.TEXTO_SUAVE))
+	h.add_child(Tema.label(sub, 14, Tema.TEXTO_SUAVE))
 	return h
 
 
@@ -702,6 +762,7 @@ func _forca(g: Dictionary) -> String:
 
 ## Cartão de golpe: ícone do tipo, nome, elemento · tipo · poder, descrição e um selo no canto.
 func _cartao_golpe(gid: String, tam: Vector2, selo: String, cor_selo: Color, destaque: bool, acao: Callable) -> Button:
+	var grande := tam.y > 100.0  # o da ficha: letra e ícone maiores
 	var b := Button.new()
 	b.custom_minimum_size = tam
 	b.focus_mode = Control.FOCUS_NONE
@@ -720,7 +781,7 @@ func _cartao_golpe(gid: String, tam: Vector2, selo: String, cor_selo: Color, des
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(h)
 	if gid == "":
-		var l := Tema.label("Vazio", 16, Tema.TEXTO_SUAVE)
+		var l := Tema.label("Vazio. Toque para escolher um golpe." if grande else "Vazio", 20 if grande else 16, Tema.TEXTO_SUAVE)
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		h.add_child(l)
 	else:
@@ -728,7 +789,7 @@ func _cartao_golpe(gid: String, tam: Vector2, selo: String, cor_selo: Color, des
 		b.tooltip_text = String(g.get("texto", ""))
 		var ic := TextureRect.new()
 		ic.texture = EfeitosBatalha.macia("tipo_" + String(g.get("tipo", "projetil")))
-		ic.custom_minimum_size = Vector2(34, 34)
+		ic.custom_minimum_size = Vector2(68, 68) if grande else Vector2(34, 34)
 		ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -740,13 +801,17 @@ func _cartao_golpe(gid: String, tam: Vector2, selo: String, cor_selo: Color, des
 		tx.add_theme_constant_override("separation", 0)
 		tx.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		h.add_child(tx)
-		var nome := Tema.label(String(g.nome), 16, Tema.TEXTO, true)
+		var nome := Tema.label(String(g.nome), 26 if grande else 16, Tema.TEXTO, true)
 		var partes: Array = [Dados.nome_elemento(g.elemento), String(Dados.tipos_golpe.get(String(g.get("tipo", "projetil")), "")), _forca(g)]
-		var info := Tema.label(" · ".join(partes.filter(func(x): return x != "")), 13, cor.lightened(0.45))
-		var desc := Tema.label(String(g.get("texto", "")), 12, Tema.TEXTO_SUAVE)
-		desc.clip_text = true
-		desc.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		desc.custom_minimum_size = Vector2(tam.x - 80, 0)
+		var info := Tema.label(" · ".join(partes.filter(func(x): return x != "")), 19 if grande else 13, cor.lightened(0.45))
+		var desc := Tema.label(String(g.get("texto", "")), 17 if grande else 12, Tema.TEXTO.darkened(0.08) if grande else Tema.TEXTO_SUAVE)
+		if grande:
+			desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			desc.custom_minimum_size = Vector2(tam.x - 130, 0)
+		else:
+			desc.clip_text = true
+			desc.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			desc.custom_minimum_size = Vector2(tam.x - 80, 0)
 		for l in [nome, info, desc]:
 			l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			tx.add_child(l)
@@ -754,11 +819,11 @@ func _cartao_golpe(gid: String, tam: Vector2, selo: String, cor_selo: Color, des
 	var chip := PanelContainer.new()
 	chip.add_theme_stylebox_override("panel", Tema.caixa(cor_selo, 7, Color(0, 0, 0, 0), 0, 3))
 	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var t := Tema.label(selo, 11, Color("#16122a"))
+	var t := Tema.label(selo, 15 if grande else 11, Color("#16122a"))
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	chip.add_child(t)
 	b.add_child(chip)
-	chip.position = Vector2(tam.x - 14 - selo.length() * 7.4, 6)
+	chip.position = Vector2(tam.x - 14 - selo.length() * (10.2 if grande else 7.4), 6)
 	return b
 
 
@@ -783,23 +848,6 @@ func _ensinar(item: String, gid: String) -> void:
 	if m.ensinar(gid) and jogador.inventario.remover(item):
 		msg_lbl.text = "%s aprendeu %s! (equipar é grátis)" % [m.nome_exibido(), Dados.golpes[gid].nome]
 	_abrir_golpes()
-
-
-func _ok(v: bool) -> String:
-	return "✔" if v else "✘"
-
-
-## Requisitos da evolução com "tem / precisa" de cada um.
-func _requisitos_evolucao(m: Mistico) -> String:
-	var ev: Dictionary = Dados.especies[m.especie_id].evolucao
-	var inv := jogador.inventario
-	var partes: Array = []
-	if ev.has("nivel"):
-		partes.append("Nível %d / %d %s" % [m.nivel, int(ev.nivel), _ok(m.nivel >= int(ev.nivel))])
-	if ev.has("fragmentos"):
-		var f := inv.quantidade(Progressao.chave_fragmento(m.especie_id))
-		partes.append("Fragmentos %d / %d %s" % [f, int(ev.fragmentos), _ok(f >= int(ev.fragmentos))])
-	return "   ·   ".join(partes)
 
 
 func _montado_em(m: Mistico) -> bool:
@@ -854,8 +902,14 @@ func abrir_doces() -> void:
 	tela_doces = t
 
 
-## O Esc do mundo fecha primeiro a janela dos doces, depois a ficha.
+## O Esc do mundo fecha primeiro a janela dos doces ou os golpes, depois a ficha.
 func fechar_aba() -> bool:
+	if is_instance_valid(_golpes_tela) and not _golpes_tela.is_queued_for_deletion():
+		_atual().golpes_vistos_nivel = _atual().nivel
+		_golpes_tela.queue_free()
+		_golpes_tela = null
+		_atualizar()
+		return true
 	if not is_instance_valid(tela_doces) or tela_doces.is_queued_for_deletion():
 		return false
 	tela_doces.fechar()

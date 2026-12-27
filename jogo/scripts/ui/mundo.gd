@@ -1038,7 +1038,7 @@ func _montar() -> void:
 	for par in [[btn_lugares, -8.0, 114.0], [btn_mapa, 112.0, 98.0]]:
 		var bt: Button = par[0]
 		bt.focus_mode = Control.FOCUS_NONE
-		bt.add_theme_font_size_override("font_size", 13)
+		bt.add_theme_font_size_override("font_size", 14)
 		for est in ["normal", "hover", "pressed"]:
 			var cx: StyleBox = Tema.obter().get_stylebox(est, "Button").duplicate()
 			cx.set_content_margin_all(4)
@@ -1165,7 +1165,7 @@ func _montar() -> void:
 	marca_golpe.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	marca_golpe.draw.connect(_desenhar_marca_golpe)
 	barra_mina.add_child(marca_golpe)
-	barra_mina_dica = Tema.label("", 13, Tema.TEXTO_SUAVE)
+	barra_mina_dica = Tema.label("", 14, Tema.TEXTO_SUAVE)
 	vm.add_child(barra_mina_dica)
 	rng_visual.randomize()
 
@@ -3945,7 +3945,7 @@ func abrir_time(msg := "") -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	p.add_child(v)
-	var aviso := Tema.label(msg if msg != "" else "%d de 3 no time. Clique num Místico para ver a ficha; + Time põe ou tira." % jogador.time_ids.size(), 15, Tema.RUIM if msg != "" else Tema.TEXTO_SUAVE)
+	var aviso := Tema.label(msg if msg != "" else "%d de 3 no time. Clique num Místico para ver a ficha; o + põe no time e o ✓ tira." % jogador.time_ids.size(), 15, Tema.RUIM if msg != "" else Tema.TEXTO_SUAVE)
 	aviso.position = Vector2(640, 20)
 	raiz.add_child(aviso)
 	var refazer := func(m: String):
@@ -3982,7 +3982,7 @@ func abrir_time(msg := "") -> void:
 		c.add_theme_constant_override("separation", 3)
 		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(c)
-		c.add_child(Tema.label("1º · entra primeiro" if i == 0 else "%dº da fila" % (i + 1), 13, Tema.OURO, true))
+		c.add_child(Tema.label("1º · entra primeiro" if i == 0 else "%dº da fila" % (i + 1), 14, Tema.OURO, true))
 		c.add_child(Tema.label(m.nome_exibido(), 18, Tema.TEXTO, true))
 		c.add_child(Tema.label("Nv %d  ·  PM %d" % [m.nivel, m.pm()], 14, Tema.TEXTO_SUAVE))
 		var els := HBoxContainer.new()
@@ -3995,20 +3995,20 @@ func abrir_time(msg := "") -> void:
 		c.add_child(bts)
 		var tirar := Tema.botao("Tirar", func(): refazer.call(jogador.alternar_time(m.uid)))
 		tirar.custom_minimum_size = Vector2(62, 32)
-		tirar.add_theme_font_size_override("font_size", 12)
+		tirar.add_theme_font_size_override("font_size", 14)
 		bts.add_child(tirar)
 		var ficha := Tema.botao("Ficha", func():
 			_fechar_modal(raiz)
 			abrir_estabulo(m.uid, true), true)
 		ficha.custom_minimum_size = Vector2(62, 32)
-		ficha.add_theme_font_size_override("font_size", 12)
+		ficha.add_theme_font_size_override("font_size", 14)
 		bts.add_child(ficha)
 		if i > 0:
 			var frente := Tema.botao("1º lugar", func():
 				jogador.por_na_frente(m.uid)
 				refazer.call(""))
 			frente.custom_minimum_size = Vector2(84, 32)
-			frente.add_theme_font_size_override("font_size", 12)
+			frente.add_theme_font_size_override("font_size", 14)
 			bts.add_child(frente)
 	# filtros: tipo, ordem e o botão Automático
 	var barra := HBoxContainer.new()
@@ -4067,7 +4067,7 @@ func abrir_time(msg := "") -> void:
 			_time_pagina = 0
 			refazer.call(""))
 		bt.custom_minimum_size = Vector2(0, 32)
-		bt.add_theme_font_size_override("font_size", 13)
+		bt.add_theme_font_size_override("font_size", 14)
 		var cor_e: Color = Tema.OURO if e == "" else Tema.cor_elemento(e)
 		var sel: bool = _time_filtro == e
 		bt.add_theme_stylebox_override("normal", Tema.caixa(cor_e.darkened(0.3) if sel else cor_e.darkened(0.7), 10, Tema.OURO if sel else cor_e.darkened(0.2), 2, 8))
@@ -4139,7 +4139,7 @@ func _lista_do_time(raiz: Control, v: VBoxContainer, refazer: Callable) -> void:
 		var no_time: bool = m.uid in jogador.time_ids
 		var ocupado: bool = jogador.onde_esta(m.uid) != ""
 		var b := Button.new()
-		b.custom_minimum_size = Vector2(197, 150)
+		b.custom_minimum_size = Vector2(197, 164)
 		b.focus_mode = Control.FOCUS_NONE
 		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		var cor := Tema.cor_elemento(m.elementos[0])
@@ -4155,7 +4155,7 @@ func _lista_do_time(raiz: Control, v: VBoxContainer, refazer: Callable) -> void:
 		vv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(vv)
 		var a := ArteCriatura.new()
-		a.custom_minimum_size = Vector2(197, 92)
+		a.custom_minimum_size = Vector2(197, 116)
 		a.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		vv.add_child(a)
 		a.de_mistico(m)
@@ -4163,8 +4163,8 @@ func _lista_do_time(raiz: Control, v: VBoxContainer, refazer: Callable) -> void:
 		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		n.clip_text = true
 		vv.add_child(n)
-		var info := "✦ no time" if no_time else ("ocupado" if ocupado else "Nv %d · PM %d · IV %d%%" % [m.nivel, m.pm(), m.iv_porcento()])
-		var l := Tema.label(info, 13, Tema.OURO if no_time else (Tema.TEXTO_SUAVE if ocupado else cor.lightened(0.4)))
+		var info := "ocupada" if ocupado and not no_time else "Nv %d · PM %d · IV %d%%" % [m.nivel, m.pm(), m.iv_porcento()]
+		var l := Tema.label(info, 14, Tema.OURO if no_time else (Tema.TEXTO_SUAVE if ocupado else cor.lightened(0.4)))
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		vv.add_child(l)
 		for x in [n, l]:
@@ -4174,11 +4174,14 @@ func _lista_do_time(raiz: Control, v: VBoxContainer, refazer: Callable) -> void:
 		selo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(selo)
 		# botãozinho no canto: põe ou tira do time sem abrir a ficha
-		var bt_time := Tema.botao("✓ Time" if no_time else "+ Time", func(): refazer.call(jogador.alternar_time(m.uid)))
-		bt_time.add_theme_font_size_override("font_size", 12)
-		bt_time.custom_minimum_size = Vector2(70, 26)
-		bt_time.size = Vector2(70, 26)
-		bt_time.position = Vector2(121, 4)
+		var bt_time := Tema.botao("✓" if no_time else "+", func(): refazer.call(jogador.alternar_time(m.uid)))
+		# quadrado e só com o sinal: escrito "+ Time" ele cobria metade da criatura
+		bt_time.add_theme_font_size_override("font_size", 24)
+		for e in [["normal", 0.0], ["hover", 0.15], ["pressed", 0.0]]:
+			bt_time.add_theme_stylebox_override(e[0], Tema.caixa((Color("#b98a1c") if no_time else Color("#4a2d8f")).lightened(e[1]), 10, Color(1, 1, 1, 0.5), 1, 0))
+		bt_time.custom_minimum_size = Vector2(42, 42)
+		bt_time.size = Vector2(42, 42)
+		bt_time.position = Vector2(150, 5)
 		bt_time.tooltip_text = "Tirar do time" if no_time else "Pôr no time"
 		b.add_child(bt_time)
 		g.add_child(b)
@@ -4384,7 +4387,7 @@ func _abrir_grupo(botao: Button, itens: Array) -> void:
 		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		h.add_child(t)
 		t.add_child(Tema.label(String(it[1]) + ("   [%s]" % it[2] if String(it[2]) != "" else ""), 16, Tema.TEXTO))
-		t.add_child(Tema.label(String(it[3]), 12, Tema.TEXTO_SUAVE))
+		t.add_child(Tema.label(String(it[3]), 14, Tema.TEXTO_SUAVE))
 		v.add_child(b)
 	p.reset_size()
 	var alto := itens.size() * 56 + 18
@@ -6368,7 +6371,7 @@ func mostrar_retorno_expedicao(res: Array) -> void:
 		vv.add_child(a)
 		vv.add_child(Tema.label("%s%s  Nv %d" % ["★ " if e.cintilante else "", Dados.especies[e.especie].nome, e.nivel], 13))
 		var st := "Capturado" if e.capturado else ("Escapou do selo" if e.selo != "" else "Só visto (sem selo)")
-		vv.add_child(Tema.label(st, 13, Tema.BOM if e.capturado else Tema.TEXTO_SUAVE))
+		vv.add_child(Tema.label(st, 14, Tema.BOM if e.capturado else Tema.TEXTO_SUAVE))
 		g.add_child(c)
 	_abrir_modal(raiz)
 
@@ -6671,7 +6674,7 @@ func _mostrar_resumo_vigilia(v: Vigilia) -> void:
 			cv.add_theme_constant_override("separation", 0)
 			cv.add_child(Tema.label("%s%s" % ["★ " if e.cintilante else "", Dados.especies[e.especie].nome], 13))
 			var iv := int(e.get("iv", 0))
-			cv.add_child(Tema.label("Nv %d  ·  IV %d%%" % [e.nivel, iv], 13, Tema.OURO if iv >= 90 else Tema.BOM if iv >= 80 else Tema.TEXTO_SUAVE, iv >= 90))
+			cv.add_child(Tema.label("Nv %d  ·  IV %d%%" % [e.nivel, iv], 14, Tema.OURO if iv >= 90 else Tema.BOM if iv >= 80 else Tema.TEXTO_SUAVE, iv >= 90))
 			g.add_child(c)
 		if v.capturas.size() > 70:
 			vb.add_child(Tema.label("… e mais %d no estábulo." % (v.capturas.size() - 70), 14, Tema.TEXTO_SUAVE))

@@ -39,7 +39,7 @@ func montar() -> void:
 	_titulo = Tema.label("", 15, Color.WHITE, true)
 	_titulo.position = Vector2(54, 4)
 	botao.add_child(_titulo)
-	_sub = Tema.label("", 13, Color("#e8dcff"))
+	_sub = Tema.label("", 14, Color("#e8dcff"))
 	_sub.position = Vector2(54, 25)
 	botao.add_child(_sub)
 	_selo = Tema.label("!", 14, Color.WHITE, true)

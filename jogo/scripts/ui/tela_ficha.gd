@@ -149,7 +149,7 @@ func _montar_mago() -> void:
 	b.max_value = falta
 	b.value = jogador.xp
 	add_child(b)
-	_centro(Tema.label("%d / %d XP" % [jogador.xp, falta], 13, Tema.TEXTO_SUAVE), 382)
+	_centro(Tema.label("%d / %d XP" % [jogador.xp, falta], 14, Tema.TEXTO_SUAVE), 382)
 	var n_tit := Conquistas.titulos(jogador).size()
 	var bt := Tema.botao("Trocar título (%d)" % n_tit if n_tit > 0 else "Títulos vêm das conquistas", func():
 		_escolhendo_titulo = not _escolhendo_titulo
@@ -318,7 +318,7 @@ func _linha_atributo(id: String, y: float) -> void:
 	var nome := Tema.label(String(inf.nome), 19, cor, true)
 	nome.position = Vector2(446, y + 6)
 	add_child(nome)
-	var tx := Tema.label(String(inf.texto), 12, Tema.TEXTO_SUAVE)
+	var tx := Tema.label(String(inf.texto), 14, Tema.TEXTO_SUAVE)
 	tx.position = Vector2(446, y + 44)
 	add_child(tx)
 	# barra de pontos
@@ -337,7 +337,7 @@ func _linha_atributo(id: String, y: float) -> void:
 	q.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	add_child(q)
 	# o que dá agora
-	var agora := Tema.label("\n".join(Atributos.textos(id, n, true)), 13, Tema.TEXTO if n > 0 else Tema.TEXTO_SUAVE)
+	var agora := Tema.label("\n".join(Atributos.textos(id, n, true)), 14, Tema.TEXTO if n > 0 else Tema.TEXTO_SUAVE)
 	agora.position = Vector2(796, y + 4)
 	agora.size = Vector2(290, 60)
 	agora.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -445,11 +445,11 @@ func _chip(id: String, nome: String, icone: String, f: int, total: int) -> Butto
 	ic.position = Vector2(7, 8)
 	ic.size = Vector2(26, 26)
 	b.add_child(ic)
-	var l := Tema.label(nome, 13, Tema.TEXTO)
+	var l := Tema.label(nome, 14, Tema.TEXTO)
 	l.position = Vector2(38, 3 if total > 0 else 11)
 	b.add_child(l)
 	if total > 0:
-		var q := Tema.label("%d de %d" % [f, total], 11, Tema.OURO if completa else Tema.TEXTO_SUAVE)
+		var q := Tema.label("%d de %d" % [f, total], 14, Tema.OURO if completa else Tema.TEXTO_SUAVE)
 		q.position = Vector2(38, 21)
 		b.add_child(q)
 	return b
@@ -475,7 +475,7 @@ func _cartao(c: Dictionary) -> Control:
 	nome.position = Vector2(78, 5)
 	_uma_linha(nome, Vector2(350, 24))
 	r.add_child(nome)
-	var tx := Tema.label("Conquista secreta: descubra jogando." if oculta else String(c.texto), 13, Tema.TEXTO_SUAVE)
+	var tx := Tema.label("Conquista secreta: descubra jogando." if oculta else String(c.texto), 14, Tema.TEXTO_SUAVE)
 	tx.position = Vector2(78, 28)
 	_uma_linha(tx, Vector2(350, 20))
 	r.add_child(tx)
@@ -483,7 +483,7 @@ func _cartao(c: Dictionary) -> Control:
 		var partes: Array = ["+%s%% às criaturas" % _num(float(md.bonus) * 100.0)]
 		if c.has("titulo"):
 			partes.append("título “%s”" % String(c.titulo[1 if jogador.genero == "menina" else 0]))
-		var ok := Tema.label("✓ " + "  ·  ".join(partes), 13, Tema.BOM)
+		var ok := Tema.label("✓ " + "  ·  ".join(partes), 14, Tema.BOM)
 		ok.position = Vector2(78, 56)
 		_uma_linha(ok, Vector2(350, 20))
 		r.add_child(ok)
@@ -497,12 +497,12 @@ func _cartao(c: Dictionary) -> Control:
 		b.value = mini(v, meta)
 		r.add_child(b)
 		var pct := String(c.tipo) in ["tipo_pct", "bestiario"]
-		var q := Tema.label("%d%% de %d%%" % [mini(v, meta), meta] if pct else "%s / %s" % [milhar(mini(v, meta)), milhar(meta)], 12, Tema.TEXTO)
+		var q := Tema.label("%d%% de %d%%" % [mini(v, meta), meta] if pct else "%s / %s" % [milhar(mini(v, meta)), milhar(meta)], 14, Tema.TEXTO)
 		q.position = Vector2(296, 47)
 		q.size = Vector2(132, 20)
 		q.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		r.add_child(q)
-		var pr := Tema.label(("Título + " if c.has("titulo") else "Prêmio: ") + Rotina.texto_itens(Conquistas.premio(jogador, id)), 11, Tema.OURO)
+		var pr := Tema.label(("Título + " if c.has("titulo") else "Prêmio: ") + Rotina.texto_itens(Conquistas.premio(jogador, id)), 14, Tema.OURO)
 		pr.position = Vector2(78, 66)
 		_uma_linha(pr, Vector2(350, 18))
 		r.add_child(pr)
@@ -529,7 +529,7 @@ func _montar_titulos() -> void:
 	v.add_theme_constant_override("separation", 8)
 	p.add_child(v)
 	v.add_child(Tema.label("Escolha o seu título", 24, Tema.OURO, true))
-	v.add_child(Tema.label("Ele aparece embaixo do seu nome no mapa e nos duelos.", 13, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.label("Ele aparece embaixo do seu nome no mapa e nos duelos.", 14, Tema.TEXTO_SUAVE))
 	var sc := ScrollContainer.new()
 	sc.custom_minimum_size = Vector2(448, 380)
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -571,7 +571,7 @@ func _painel_recordes(titulo: String, icone: String, nota: String, onde: Rect2) 
 	h.add_child(Tema.icone_item(icone, 30))
 	h.add_child(Tema.label(titulo, 20, Tema.OURO, true))
 	if nota != "":
-		v.add_child(Tema.label(nota, 13, Tema.TEXTO_SUAVE))
+		v.add_child(Tema.label(nota, 14, Tema.TEXTO_SUAVE))
 	return v
 
 
@@ -693,7 +693,7 @@ func _montar_numeros() -> void:
 		a.size = Vector2(88, 88)
 		a.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		p.add_child(a)
-		var t1 := Tema.label(String(par[0]), 13, Tema.TEXTO_SUAVE)
+		var t1 := Tema.label(String(par[0]), 14, Tema.TEXTO_SUAVE)
 		t1.position = Vector2(104, 10)
 		p.add_child(t1)
 		var t2 := Tema.label(m.nome_exibido(), 20, Tema.TEXTO, true)

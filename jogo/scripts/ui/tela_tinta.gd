@@ -56,7 +56,7 @@ func _ready() -> void:
 		n.position = Vector2(12, 116)
 		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(n)
-		var pr := Tema.label("em uso" if atual else ("grátis" if int(t.preco) == 0 else "%d de Aço" % Oficina.preco_decoracao(jogador, int(t.preco))), 13, Tema.BOM if atual else (Tema.RUIM if b.disabled else Color("#ffd98a")))
+		var pr := Tema.label("em uso" if atual else ("grátis" if int(t.preco) == 0 else "%d de Aço" % Oficina.preco_decoracao(jogador, int(t.preco))), 14, Tema.BOM if atual else (Tema.RUIM if b.disabled else Color("#ffd98a")))
 		pr.position = Vector2(12, 135)
 		pr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(pr)

@@ -80,7 +80,7 @@ func _montar() -> void:
 		for x in Sagas.tipos_bons(lutas[i]).slice(0, 4 if lutas.size() == 1 else 3):
 			h.add_child(Tema.etiqueta_elemento(x[0]))
 			if x[1] > 2.0:
-				h.add_child(Tema.label("em dobro!", 13, Tema.BOM))
+				h.add_child(Tema.label("em dobro!", 14, Tema.BOM))
 		y += 38
 	var caixa := PanelContainer.new()
 	caixa.add_theme_stylebox_override("panel", Tema.caixa(Color("#2b2146"), 10, Color(Tema.OURO, 0.5), 1, 12))

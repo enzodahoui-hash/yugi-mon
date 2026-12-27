@@ -146,6 +146,7 @@ func _jogo() -> void:
 	var j := Jogador.novo("Teste", "agua", rng)
 	j.mundo["tutorial_visto"] = true
 	j.nivel = 19
+	BausMundo.estado(j).dito = true  # o letreiro dos baús faria a festa de nível esperar na fila
 	var mundo = load("res://scenes/mundo.tscn").instantiate()
 	mundo.jogador = j
 	mundo.entrada_real = false

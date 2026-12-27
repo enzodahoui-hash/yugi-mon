@@ -157,13 +157,13 @@ func _ficha(a: Dictionary) -> Control:
 	ph.add_child(Tema.etiqueta_elemento(String(c.elemento)))
 	ph.add_child(Tema.label("  " + String(Aprendizes.posto(a).nome), 17, Tema.OURO, true))
 	tv.add_child(ph)
-	tv.add_child(Tema.label(String(c.personalidade), 13, Tema.TEXTO_SUAVE))
+	tv.add_child(Tema.label(String(c.personalidade), 14, Tema.TEXTO_SUAVE))
 	# progresso de posto
 	var prox := Aprendizes.proximo_posto(a)
 	var txt := "Posto máximo." if prox.is_empty() else "Próximo: %s — batalhas %d/%d%s" % [prox.nome, int(a.batalhas), int(prox.batalhas),
 		(" · raids %d/%d" % [int(a.raids), int(prox.raids)]) if int(prox.raids) > 0 else ""]
 	v.add_child(Tema.label(txt, 14, Tema.TEXTO))
-	var pt := Tema.label(String(Aprendizes.posto(a).texto), 13, Tema.TEXTO_SUAVE)
+	var pt := Tema.label(String(Aprendizes.posto(a).texto), 14, Tema.TEXTO_SUAVE)
 	pt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	pt.custom_minimum_size = Vector2(350, 36)
 	v.add_child(pt)
