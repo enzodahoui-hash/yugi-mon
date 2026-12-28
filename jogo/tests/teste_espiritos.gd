@@ -145,6 +145,7 @@ func _initialize() -> void:
 	# tela
 	var tela := TelaEspiritos.new()
 	tela.jogador = j
+	tela.theme = Tema.obter()
 	root.add_child(tela)
 	await process_frame
 	await process_frame
@@ -167,9 +168,90 @@ func _initialize() -> void:
 	tela.aba = "reliquias"
 	tela._montar()
 	await _print("espiritos_reliquias")
+	await _toques()
 	tela.queue_free()
 	print("ESPIRITOS OK" if falhas == 0 else "ESPIRITOS FALHOU (%d)" % falhas)
 	quit(1 if falhas > 0 else 0)
+
+
+func _achar(t: Control, chave: String, valor: Variant) -> Button:
+	for b in t.find_children("*", "Button", true, false):
+		if b.has_meta(chave) and b.get_meta(chave) == valor and not _saindo(b):
+			return b
+	return null
+
+
+## O botão está num painel que já foi mandado embora (a tela remontou)?
+func _saindo(b: Node) -> bool:
+	var n := b
+	while n != null:
+		if n.is_queued_for_deletion():
+			return true
+		n = n.get_parent()
+	return false
+
+
+## A tela inteira só pelos toques: aba, encaixe, pôr, trocar (2 toques), nível, tirar e desmontar.
+func _toques() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	var j := Jogador.novo("Toques", "fogo", rng)
+	j.nivel = 60
+	j.inventario.aco_negro = 50000
+	for id in ["forjador", "aurelion", "fagulhim", "gotelim", "brotelim"]:
+		Espiritos.ganhar(j, id)
+	j.espiritos["forjador"]["estrelas"] = 3
+	j.espiritos_equipados = ["forjador", "fagulhim"]
+	Reliquias.ganhar(j, "amuleto_brasa", "rara")
+	var a := String(j.reliquias[-1].uid)
+	Reliquias.ganhar(j, "amuleto_concha", "comum")
+	var b := String(j.reliquias[-1].uid)
+	Reliquias.ganhar(j, "cristal_igneo", "epica")
+	var c := String(j.reliquias[-1].uid)
+	for i in 3:
+		Reliquias.ganhar(j, "anel_magma", "comum")
+	for r in ["selo_perola", "anel_raiz", "cristal_abissal", "selo_fogofatuo"]:
+		Reliquias.ganhar(j, r, ["comum", "rara", "epica", "lendaria"][r.length() % 4])
+	var t := TelaEspiritos.new()
+	t.jogador = j
+	t.theme = Tema.obter()
+	root.add_child(t)
+	await process_frame
+	await _print("espiritos_colecao")
+	_achar(t, "aba", "reliquias").pressed.emit()
+	_checar(t.sel == "forjador" and t.encaixe == 0, "abre no primeiro encaixe livre")
+	_achar(t, "reliquia", a).pressed.emit()
+	t.btn_rel.por.pressed.emit()
+	_checar(Reliquias.no_encaixe(j, "forjador", 0) == a, "Pôr no encaixe prende a escolhida")
+	_achar(t, "encaixe", 1).pressed.emit()
+	_achar(t, "reliquia", b).pressed.emit()
+	_checar(t.btn_rel.por.disabled, "o segundo amuleto não entra")
+	_achar(t, "reliquia", c).pressed.emit()
+	await _print("espiritos_reliquias_bolsa")
+	t.btn_rel.por.pressed.emit()
+	_checar(Reliquias.conjuntos_ativos(j, "forjador") == ["brasa"], "duas da Brasa fecham o conjunto")
+	_achar(t, "encaixe", 0).pressed.emit()
+	_achar(t, "reliquia", b).pressed.emit()
+	t.btn_rel.por.pressed.emit()
+	_checar(Reliquias.no_encaixe(j, "forjador", 0) == a, "a troca pede o segundo toque")
+	await _print("espiritos_reliquias_trocar")
+	t.btn_rel.por.pressed.emit()
+	_checar(Reliquias.no_encaixe(j, "forjador", 0) == b and Reliquias.buscar(j, a).is_empty(), "no segundo toque troca")
+	t.btn_rel.nivel_preso.pressed.emit()
+	_checar(int(Reliquias.buscar(j, b).nivel) == 2, "sobe o nível da que está presa")
+	t.btn_rel.tirar.pressed.emit()
+	_checar(Reliquias.no_encaixe(j, "forjador", 0) == "" and not Reliquias.buscar(j, b).is_empty(), "Tirar devolve à bolsa")
+	_achar(t, "reliquia", b).pressed.emit()
+	t.btn_rel.desmontar.pressed.emit()
+	_checar(not Reliquias.buscar(j, b).is_empty(), "a de nível 2 pede o segundo toque")
+	t.btn_rel.desmontar.pressed.emit()
+	_checar(Reliquias.buscar(j, b).is_empty(), "e desmonta no segundo")
+	_achar(t, "filtro", "Anéis").pressed.emit()
+	_checar(_achar(t, "reliquia", Reliquias.buscar(j, t.rel).uid) != null and String(Reliquias.peca(Reliquias.buscar(j, t.rel).id).peca) == "anel", "o filtro mostra só anéis")
+	_achar(t, "aba", "espiritos").pressed.emit()
+	_achar(t, "filtro", "Só os meus").pressed.emit()
+	_checar(_achar(t, "espirito", "umbravel") == null and _achar(t, "espirito", "aurelion") != null, "Só os meus esconde os que faltam")
+	t.queue_free()
 
 
 func _print(nome: String) -> void:

@@ -40,7 +40,7 @@ static func valor(r: Dictionary) -> float:
 
 static func texto_efeito(r: Dictionary) -> String:
 	var p := peca(r.id)
-	var v := roundi(valor(r) * 1000) / 10.0
+	var v := str(roundi(valor(r) * 1000) / 10.0).trim_suffix(".0").replace(".", ",")
 	var c := conjunto(r.id)
 	match String(p.peca):
 		"amuleto":

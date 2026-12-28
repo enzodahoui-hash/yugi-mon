@@ -99,6 +99,7 @@ func _initialize() -> void:
 	# tela
 	var tela := TelaArvore.new()
 	tela.jogador = j
+	tela.theme = Tema.obter()
 	root.add_child(tela)
 	await process_frame
 	await process_frame
