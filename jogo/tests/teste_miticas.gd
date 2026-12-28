@@ -114,9 +114,8 @@ func _fenda() -> void:
 	# vitória fecha a semana
 	var f: Dictionary = Raids.mitica_de(j).f
 	var time: Array[Mistico] = [Mistico.criar("brasoberano", 40, rng)]
-	var b := BatalhaRaid.new(time, Raids.criar_chefe(f, 40, 1, rng), Modos.modo("raid"), Raids.info(f), 1)
-	b.comecar()
-	b.estado = Batalha.Estado.VITORIA
+	var b := LutaRaid.new(time, Raids.criar_chefe(f, 40, 1, rng), Raids.info(f), 1)
+	b._acabar(true)
 	Raids.aplicar_resultado(j, f, b, [], rng)
 	_ok(not Raids.mitica_disponivel(j) and Raids.mitica_disponivel(j, t + 8 * 86400), "uma vitória por semana")
 	_ok(String(f.chefe) in j.raid.lendarias_vencidas, "acende no mural")
@@ -165,19 +164,17 @@ func _luta() -> void:
 			var r := RandomNumberGenerator.new()
 			r.seed = 900 + i
 			var f := {"estrelas": 5, "chefe": Raids.dados().mitica.rodizio[i % 8] if c[1] else Raids.escolher_chefe(5, "", r), "mitica": c[1]}
-			var b := BatalhaRaid.new(_time(c[2], r), Raids.criar_chefe(f, c[2], 6 + c[3], r), Modos.modo("raid"), Raids.info(f), i, Dados.config_cartas.deck_inicial_teste)
+			var ajuda: Array = []
 			for k in c[3]:
 				var a := Aprendizes.novo(["iris", "nara", "otto"][k])
 				a.posto = 2
 				var j := Jogador.new()
 				j.nivel = c[2]
 				var cop: Array = _time(c[2], r).slice(0, 3).map(func(m): return Aprendizes.mistico_de_batalha(j, a, m))
-				b.adicionar_reforco(cop[0], Aprendizes.info_batalha(a), cop.slice(1))
-			b.comecar()
-			b.jogar_ate_o_fim(func():
-				var x := r.randf()
-				return "perfeito" if x < 0.3 else ("parcial" if x < 0.6 else "falhou"))
-			v += 1 if b.estado == Batalha.Estado.VITORIA else 0
+				ajuda.append([cop[0], Aprendizes.info_batalha(a), cop.slice(1)])
+			var b := LutaRaid.new(_time(c[2], r), Raids.criar_chefe(f, c[2], 6 + c[3], r), Raids.info(f), i, ajuda)
+			b.jogar_sozinha(0.35, 0.6, r)
+			v += 1 if b.venceu() else 0
 		res[c[0]] = v * 100.0 / n
 		print("Raid %s: vitória %d%%" % [c[0], roundi(v * 100.0 / n)])
 	_ok(res["mítica + 3 Adeptos nv 50"] > 20.0 and res["mítica + 3 Adeptos nv 50"] < res["5★ + 3 Adeptos nv 50"], "mais difícil que a de 5 estrelas, mas dá")

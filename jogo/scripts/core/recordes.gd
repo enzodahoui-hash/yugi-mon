@@ -1,6 +1,6 @@
 class_name Recordes
 extends RefCounted
-## Recordes pessoais (F6, aprovada em 26/12): menos rodadas em cada raid, em Ozne e em cada andar do Desafio do Mês,
+## Recordes pessoais (F6, aprovada em 26/12): a raid mais rápida, menos rodadas em Ozne e em cada andar do Desafio do Mês,
 ## torre mais rápida e a melhor divisão de cada temporada do Circuito. Não dá prêmio: é motivo para refazer melhor.
 ## Save: Jogador.diario.recordes {id: {v: valor, d: dia}}. O andar do Desafio guarda também o mês (m): mês novo, luta nova.
 
@@ -15,8 +15,9 @@ static func valor(j: Jogador, id: String) -> int:
 	return int((todos(j).get(id, {}) as Dictionary).get("v", 0))
 
 
+## Em segundos desde 28/12 (a luta virou em tempo real); os antigos, em rodadas, ficam no save com o id "raid:".
 static func id_raid(f: Dictionary) -> String:
-	return "raid:mitica" if bool(f.get("mitica", false)) else "raid:%d" % int(f.estrelas)
+	return "raid_s:mitica" if bool(f.get("mitica", false)) else "raid_s:%d" % int(f.estrelas)
 
 
 ## Guarda se for melhor (menor) e devolve a frase para mostrar no fim da luta. "" = não foi recorde.
@@ -54,7 +55,7 @@ static func _frase(id: String, v: int, antes: int) -> String:
 
 
 static func texto(id: String, v: int) -> String:
-	if id == "torre":
+	if id == "torre" or id.begins_with("raid_s:"):
 		return "%d min %02d s" % [v / 60, v % 60] if v >= 60 else "%d segundo%s" % [v, "" if v == 1 else "s"]
 	return "%d rodada%s" % [v, "" if v == 1 else "s"]
 

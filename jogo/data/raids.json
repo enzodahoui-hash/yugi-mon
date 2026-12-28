@@ -1,7 +1,7 @@
 {
-  "_sobre": "Raids lendárias (Fase H6, docs/briefings/raids-aprendizes-captura.md §2). Lido por scripts/core/raids.gd e scripts/core/batalha_raid.gd. Fendas: até 'max_por_reino' por mapa de reino, em cima de uma torre: 'casulo_s' fechadas e depois 'duracao_s' abertas (tempo real); uma nova aparece 'intervalo_s' depois da última. Estrelas: nível mínimo do mago, tipo do chefe (final, dragao, lendaria), níveis acima da média do grupo, vida (× a vida normal, para 9 lutadores; escala com o tamanho do grupo pelo expoente), ataque, ações por rodada e fases. Escudo: fração da vida máxima que aparece em cada limiar. Desvio: janela do perfeito (total, em segundos) e da margem de cada lado; 'janela_maior' é a opção de acessibilidade.",
+  "_sobre": "Raids lendárias (Fase H6, docs/briefings/raids-aprendizes-captura.md §2). Lido por scripts/core/raids.gd e scripts/core/luta_raid.gd. Fendas: até 'max_por_reino' por mapa de reino, em cima de uma torre: 'casulo_s' fechadas e depois 'duracao_s' abertas (tempo real); uma nova aparece 'intervalo_s' depois da última. Estrelas: nível mínimo do mago, tipo do chefe (final, dragao, lendaria), níveis acima da média do grupo, vida (× a vida normal, para 9 lutadores; escala com o tamanho do grupo pelo expoente), ataque e fases. Escudo: fração da vida máxima que aparece em cada limiar.",
   "_mitica": "Fenda Mítica (pedido do dono em 24/12): uma por semana, do nível 'nivel' em diante, no reino onde o mago está. Já nasce aberta, gasta pergaminho a cada tentativa e fica até vencer ou virar a semana. O mítico da semana sai de 'rodizio', na ordem; os de 'depois_de_ozne' só entram para quem venceu a batalha final (antes disso, a vez passa para outro). 'regra' troca os campos da raid de 5 estrelas. Se ele escapar da captura, a chance da próxima semana cresce 'cresce', até 'cresce_max'.",
-  "mitica": {"nivel": 40, "rodizio": ["zenitar", "forjarca", "luamar", "invictor", "cumulux", "infinarco", "neveter", "heptarion"], "depois_de_ozne": ["heptarion"], "regra": {"nivel_rel": 5, "mult_hp": 18.5, "mult_atk": 1.5}, "cresce": 0.5, "cresce_max": 2.0, "cansa": 0.08, "cansa_max": 0.4},
+  "mitica": {"nivel": 40, "rodizio": ["zenitar", "forjarca", "luamar", "invictor", "cumulux", "infinarco", "neveter", "heptarion"], "depois_de_ozne": ["heptarion"], "regra": {"nivel_rel": 5, "mult_hp": 16.0, "mult_atk": 1.45}, "cresce": 0.5, "cresce_max": 2.0, "cansa": 0.08, "cansa_max": 0.4},
   "_treino": "Fenda de treino (V4): do nível 18 ao 29, duas por semana (terça e sábado; a segunda paga a fração 'segundo') no reino onde o mago está. Já nasce aberta, não gasta pergaminho e só some com a vitória. Os campos de 'regra' trocam os da estrela 1.",
   "treino": {"nivel": 18, "segundo": 0.5, "regra": {"nivel_rel": -2, "mult_hp": 7.0, "mult_atk": 0.9}},
   "nivel_min": 30,
@@ -9,8 +9,6 @@
   "casulo_s": 300,
   "duracao_s": 3600,
   "intervalo_s": 1200,
-  "limite_rodadas": 20,
-  "especial_a_cada": 3,
   "time_jogador": 6,
   "pergaminho": "pergaminho_fenda",
   "pergaminhos_gratis_por_dia": 1,
@@ -19,23 +17,21 @@
   "expoente_grupo": 0.85,
   "escudo": {"limiares": [1.0, 0.6, 0.3], "fracao": 0.12},
   "estrelas": {
-    "1": {"nivel_min": 30, "chefe": "final",    "nivel_rel": 0, "mult_hp": 14.0, "mult_atk": 1.05, "acoes": 2, "fases": 1, "poder_especial": 70},
-    "2": {"nivel_min": 30, "chefe": "final",    "nivel_rel": 2, "mult_hp": 17.0, "mult_atk": 1.15, "acoes": 2, "fases": 1, "poder_especial": 80},
-    "3": {"nivel_min": 35, "chefe": "dragao",   "nivel_rel": 3, "mult_hp": 17.85, "mult_atk": 1.2,  "acoes": 3, "fases": 1, "poder_especial": 90},
-    "4": {"nivel_min": 40, "chefe": "lendaria", "nivel_rel": 4, "mult_hp": 20.5, "mult_atk": 1.2,  "acoes": 3, "fases": 1, "poder_especial": 100},
-    "5": {"nivel_min": 50, "chefe": "lendaria", "nivel_rel": 5, "mult_hp": 13.3, "mult_atk": 1.25, "acoes": 3, "fases": 2, "poder_especial": 110}
+    "1": {"nivel_min": 30, "chefe": "final",    "nivel_rel": 0, "mult_hp": 14.0, "mult_atk": 1.05, "fases": 1},
+    "2": {"nivel_min": 30, "chefe": "final",    "nivel_rel": 2, "mult_hp": 17.0, "mult_atk": 1.15, "fases": 1},
+    "3": {"nivel_min": 35, "chefe": "dragao",   "nivel_rel": 3, "mult_hp": 17.85, "mult_atk": 1.2,  "fases": 1},
+    "4": {"nivel_min": 40, "chefe": "lendaria", "nivel_rel": 4, "mult_hp": 20.5, "mult_atk": 1.2,  "fases": 1},
+    "5": {"nivel_min": 50, "chefe": "lendaria", "nivel_rel": 5, "mult_hp": 15.5, "mult_atk": 1.25, "fases": 2}
   },
   "peso_estrelas": {"1": 30, "2": 30, "3": 20, "4": 14, "5": 6},
-  "desvio": {
-    "janela_perfeito": 0.25,
-    "margem": 0.25,
-    "janela_maior": 0.5,
-    "reducao_perfeito": 0.85,
-    "reducao_parcial": 0.40,
-    "perfeitos_para_foco": 2,
-    "perfeito_escudo": 0.5,
-    "perfeito_mana": 1,
-    "tempo_anel": 1.4
+  "_luta": "A luta em tempo real (28/12). Troca os números de ginasios.json → batalha que aparecem aqui. vida_chefe: × a vida do chefe; ini_bote_s: preparo visível do golpe comum; ini_preparo_s: do especial; esquiva_reduz e esquiva_reduz_forte: quanto o desvio tira de cada um; perfeito_s: deslizar até tantos segundos antes do especial é perfeito e solta o contragolpe (fração da vida). Mexeu? Rode teste_raids.",
+  "luta": {
+    "vida_chefe": 1.0, "tempo_max": 180, "tempo_longo": 240,
+    "ini_ritmo": [1.5, 2.1], "ini_bote_s": 0.6, "ini_bote_min_s": 0.6, "ini_poder_rapido": 40, "ini_energia": 17, "ini_energia_sofrer": 0.25, "ini_energia_inicio": 0,
+    "ini_preparo_s": [1.3, 1.6], "ini_segura_max": 1, "ini_mult_carregado": 2.2,
+    "esquiva_s": 0.6, "esquiva_espera": 0.95, "esquiva_fila": 0.45, "esquiva_reduz": 0.75, "esquiva_reduz_forte": 0.8, "energia_desvio": 25,
+    "perfeito_s": 0.4, "contragolpe": 0.012,
+    "aliado_ritmo": [1.3, 1.9], "aliado_energia": 14, "aliado_alvo": 0.35
   },
   "recompensas": {
     "po_arcano_por_estrela": 300, "xp_mago_por_estrela": 200, "xp_por_estrela": 100,
@@ -44,6 +40,6 @@
     "chance_diamante_por_estrela": 0.06, "chance_envelope": 0.5,
     "chance_envelope_supremo_por_estrela": 0.04
   },
-  "_chance": "Quanto a tela da raid diz antes de gastar o pergaminho (F5). Pesos tirados de 6.450 raids simuladas (jogando com cuidado, metade dos desvios): previsto até 20% venceu 9%, 40 a 65% venceu 53%, 65 a 85% venceu 74%, acima disso 95%. 'faixas': até onde vai Quase impossível e até onde vai Difícil.",
-  "chance": {"base": -2.42, "nota": 2.18, "duas_fases": -2.36, "mitica": -2.23, "tamanho": -0.56, "ajuda": 0.41, "nivel": -0.15, "faixas": [0.2, 0.65]}
+  "_chance": "Quanto a tela da raid diz antes de gastar o pergaminho (F5). LutaRaid.previsto() faz a conta e estes pesos viram chance: tirados de 1.050 raids simuladas em 28/12 (desviando de 1 em 3 golpes comuns e de 60% dos especiais): previsto até 20% venceu 4%, 40 a 65% venceu 47%, 65 a 85% venceu 76%, acima disso 98%. 'faixas': até onde vai Quase impossível e até onde vai Difícil.",
+  "chance": {"base": 1.5, "nota": 5.4, "faixas": [0.2, 0.65]}
 }

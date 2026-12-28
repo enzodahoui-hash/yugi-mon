@@ -154,7 +154,7 @@
   "cargas_max": 2,
   "esquiva_s": 0.5,
   "esquiva_espera": 1.3,
-  "esquiva_reduz": 0.8,
+  "esquiva_reduz": 0.8, "esquiva_reduz_forte": 1.0, "esquiva_fila": 0.4, "ini_bote_s": 0.24, "ini_bote_min_s": 0.0,
   "troca_s": 1.0,
   "escolha_s": 8.0,
   "ini_ritmo": [0.6, 0.78],

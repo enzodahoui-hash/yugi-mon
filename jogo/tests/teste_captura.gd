@@ -212,8 +212,8 @@ func _recompensas() -> void:
 	var f := {"id": "t", "estrelas": 3, "elemento": "fogo", "chefe": Raids.candidatos_chefe("final")[0], "fim": Raids.agora() + 3600}
 	var total := 0
 	for i in 20:
-		var b := BatalhaRaid.new(j.time(), Raids.criar_chefe(f, 45, 3, rng), Modos.modo("raid"), Raids.info(f), i)
-		b.estado = Batalha.Estado.VITORIA
+		var b := LutaRaid.new(j.time(), Raids.criar_chefe(f, 45, 3, rng), Raids.info(f), i)
+		b._acabar(true)
 		var antes := j.inventario.quantidade("jabuticaba_runica")
 		var txt := Raids.aplicar_resultado(j, f, b, [], rng)
 		total += j.inventario.quantidade("jabuticaba_runica") - antes

@@ -3758,25 +3758,28 @@ func _raid(f: Dictionary, uids: Array, mapa_da_fenda := "") -> void:
 	var chefe := Raids.criar_chefe(f, nivel, time_raid.size() + reforcos.size(), rng)
 	bloqueado = true
 	minerando = Vector2i(-1, -1)
-	var cena := TelaEstrategica.new()
-	cena.automatico = Config.batalha_automatica()
-	cena.jogador = jogador
-	cena.time_jogador = time_raid
-	cena.raid_chefe = chefe
-	cena.raid_info = Raids.info(f)
-	cena.reforcos_raid = reforcos
-	cena.licao = treino and int(jogador.raid.get("treinos", 0)) == 0  # a primeira ensina em 3 dicas, sem Auto
-	cena.automatico = cena.automatico and not cena.licao
-	cena.modo = Modos.modo("raid")
-	cena.nome_adversario = chefe.nome
+	for m in time_raid:  # espíritos e armadura valem na raid
+		m.bonus_esp = Espiritos.bonus_criatura(jogador, m)
+	var cena := TelaRaid.new()
+	cena.time = time_raid
+	cena.chefe = chefe
+	cena.info = Raids.info(f)
+	cena.ajuda = reforcos
+	cena.talentos = Talentos.efeitos_batalha(jogador)
+	cena.energia_inicial = 10.0 * (Atributos.valor(jogador, "arcano", "mana_inicial") + Armadura.bonus(jogador, "mana"))
+	cena.reino = mapa.reino if mapa.reino != "" else "inicial"
+	cena.minha_ordem = Ginasios.ordem(jogador)
+	cena.licao = treino and int(jogador.raid.get("treinos", 0)) == 0  # a primeira ensina a hora de deslizar
+	cena.conselho = RaidChance.conselho(jogador, f, time_raid, reforcos)
 	camada_modal.add_child(cena)
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
-	var b: BatalhaRaid = await cena.terminou
+	await cena.terminou
+	var b: LutaRaid = cena.b
 	cena.queue_free()
-	for m in time_raid:
-		m.buffs.clear()
+	b.guardar_caidas()
+	Espiritos.limpar_bonus(time_raid)
 	var textos: Array = []
-	if b.estado == Batalha.Estado.VITORIA:  # H7: a tela de captura com arremesso
+	if b.venceu():  # H7: a tela de captura com arremesso
 		var alvo := Raids.capturavel(chefe, rng, int(jogador.atributos.percepcao))
 		var sessao := Captura.new(alvo, Raids.chances_captura(b, aprendizes.size()), 1.0, -1, true)
 		var tc := TelaCaptura.new()
@@ -3794,13 +3797,13 @@ func _raid(f: Dictionary, uids: Array, mapa_da_fenda := "") -> void:
 				textos.append("%s escapou, mas deixou rastro: na próxima Fenda Mítica a chance é %s× maior." % [alvo.nome, String.num(Raids.mult_mitica(jogador), 1).replace(".", ",")])
 		jogador.diario.especies_vistas[Progressao.especie_base(alvo.especie_id)] = int(jogador.diario.especies_vistas.get(Progressao.especie_base(alvo.especie_id), 0)) + 1
 		textos.append_array(sessao.aplicar(jogador, "Fenda de raid"))
-	if Raids.fica(f) and b.estado == Batalha.Estado.VITORIA:
+	if Raids.fica(f) and b.venceu():
 		Raids.remover_fenda(jogador, mapa_da_fenda if mapa_da_fenda != "" else mapa.id, f)
 	var antes := PremioRaid.retrato(jogador)
 	var tudo: Array = textos + Raids.aplicar_resultado(jogador, f, b, aprendizes, rng)
-	if b.estado == Batalha.Estado.VITORIA:
+	if b.venceu():
 		if not treino:
-			var rec := Recordes.marcar(jogador, Recordes.id_raid(f), b.rodada)
+			var rec := Recordes.marcar(jogador, Recordes.id_raid(f), b.segundos())
 			if rec != "":
 				tudo.push_front(rec)
 		var pr := PremioRaid.new()
@@ -3817,7 +3820,7 @@ func _raid(f: Dictionary, uids: Array, mapa_da_fenda := "") -> void:
 		elif Raids.fica(f):
 			_toast("A Fenda Mítica continua aberta até a semana virar.", TelaTorre.COR_MITICA)
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_curar_quem_lutou(time_raid)
+	_curar_quem_lutou(b.entraram)
 	bloqueado = false
 	_atualizar_hud()
 	_autosalvar()

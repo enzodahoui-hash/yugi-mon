@@ -110,6 +110,11 @@ static func perder(j: Jogador) -> Array:
 static func fim_de_batalha(j: Jogador, b: Batalha, tipo: String, venceu: bool, dificil := false) -> Array:
 	if b.supremo_usado:
 		_mais(j, "supremos_usados")
+	return fim_de_luta(j, b.time, b.rng, tipo, venceu, func(): return Talentos.premiar_batalha(j, b, tipo), dificil)
+
+
+## O mesmo para qualquer luta: `time` são os Místicos que lutaram do lado do mago; `premiar` paga a Seiva e diz quanto.
+static func fim_de_luta(j: Jogador, time: Array, rng: RandomNumberGenerator, tipo: String, venceu: bool, premiar: Callable, dificil := false) -> Array:
 	if tipo in ["duelo", "final"]:
 		_mais(j, "duelos_vencidos" if venceu else "duelos_perdidos")
 	if not venceu:
@@ -119,24 +124,24 @@ static func fim_de_batalha(j: Jogador, b: Batalha, tipo: String, venceu: bool, d
 	if Time.get_datetime_dict_from_system().hour in [2, 3, 4]:
 		_mais(j, "vitorias_madrugada")
 	var de_pe: Array = []
-	for m in b.time:
+	for m in time:
 		if not m.caido():
 			de_pe.append(m)
-	if de_pe.size() == b.time.size() and b.time.size() >= 2:
+	if de_pe.size() == time.size() and time.size() >= 2:
 		_mais(j, "vitorias_perfeitas")
-	if de_pe.size() == 1 and b.time.size() >= 2 and de_pe[0].hp <= de_pe[0].hp_max * 0.1:
+	if de_pe.size() == 1 and time.size() >= 2 and de_pe[0].hp <= de_pe[0].hp_max * 0.1:
 		_mais(j, "vitorias_por_um_fio")
-	if b.time.size() == 3:
+	if time.size() == 3:
 		var base := {}
-		for m in b.time:
+		for m in time:
 			base[Progressao.especie_base(m.especie_id)] = true
 		if base.size() == 1:
 			_mais(j, "vitorias_time_gemeo")
-	var ess := Talentos.premiar_batalha(j, b, tipo)
+	var ess := int(premiar.call())
 	var txt := vencer(j)
 	if ess > 0:
 		txt.push_front("+%d Seiva Arcana" % ess)
-	var esp := Espiritos.achados(j, tipo, b.rng)
+	var esp := Espiritos.achados(j, tipo, rng)
 	if esp != "":
 		txt.append(esp)
 	return txt

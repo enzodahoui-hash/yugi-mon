@@ -81,8 +81,8 @@ func _montar() -> void:
 	esq.add_child(arte)
 	esq.add_child(Tema.label("%s gigante" % Dados.especies[fenda.chefe].nome, 24, Tema.TEXTO, true))
 	var info := Raids.regra(fenda)
-	var desc := Tema.label("Age %d vezes por rodada, ergue escudos em 100%%, 60%% e 30%% da vida e a cada %d rodadas solta um golpe especial: deslize para desviar! Desvio perfeito quebra metade do escudo (ou fere o chefe) e dá 1 de mana; 2 seguidos dão golpe crítico.%s Limite de %d rodadas." % [
-		int(info.acoes), int(Raids.dados().especial_a_cada), " Tem 2 fases." if int(info.fases) > 1 else "", int(Raids.dados().limite_rodadas)], 14, Tema.TEXTO_SUAVE)
+	var desc := Tema.label("Luta em tempo real, uma criatura sua por vez. Toque para atacar. Quando ele recuar para bater, deslize para o lado: o golpe dói bem menos. Desvio na hora certa do especial fere o chefe. Escudo em 100%%, 60%% e 30%% da vida.%s Você tem %d minutos." % [
+		" Tem 2 fases." if int(info.fases) > 1 else "", int(Raids.dados().luta.tempo_longo if int(info.fases) > 1 or _mitica() else Raids.dados().luta.tempo_max) / 60], 15, Tema.TEXTO_SUAVE)
 	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	desc.custom_minimum_size = Vector2(380, 0)
 	esq.add_child(desc)

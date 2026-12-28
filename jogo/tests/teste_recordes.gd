@@ -22,7 +22,7 @@ func _initialize() -> void:
 	_ok(Recordes.marcar(j, "raid:3", 9, t) == "Novo recorde! 9 rodadas, 3 rodadas a menos que antes.", "a frase diz quanto melhorou")
 	_ok(Recordes.marcar(j, "raid:3", 0, t) == "" and Recordes.valor(j, "raid:3") == 9, "valor vazio não entra")
 	_ok(Recordes.marcar(j, "torre", 95, t).contains("1 min 35 s") and Recordes.marcar(j, "torre", 88, t).contains("7 segundos a menos"), "tempo da torre")
-	_ok(Recordes.id_raid({"estrelas": 5, "mitica": true}) == "raid:mitica" and Recordes.id_raid({"estrelas": 4}) == "raid:4", "a mítica tem recorde próprio")
+	_ok(Recordes.id_raid({"estrelas": 5, "mitica": true}) == "raid_s:mitica" and Recordes.id_raid({"estrelas": 4}) == "raid_s:4", "a mítica tem recorde próprio")
 	_ok(Recordes.desafio(j, 2, 8, t) != "" and Recordes.do_desafio(j, 2, t) == 8, "recorde do andar")
 	var outro := t + 40 * 86400
 	_ok(Recordes.do_desafio(j, 2, outro) == 0 and Recordes.desafio(j, 2, 11, outro).begins_with("Primeiro") and Recordes.do_desafio(j, 2, outro) == 11, "mês novo começa do zero")

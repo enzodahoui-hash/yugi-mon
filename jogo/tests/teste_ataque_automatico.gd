@@ -48,7 +48,6 @@ func _rodar() -> void:
 	_golpes()
 	_save()
 	await _tela_duelo()
-	await _tela_raid()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Config.caminho))
 	print("ATAQUE AUTOMATICO OK" if falhas == 0 else "ATAQUE AUTOMATICO COM %d FALHAS" % falhas)
 	quit(0 if falhas == 0 else 1)
@@ -187,40 +186,5 @@ func _tela_duelo() -> void:
 		if not t.tocando and t.batalha.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA]:
 			break
 	_ok(t.batalha.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA], "o duelo vai até o fim sozinho")
-	t.queue_free()
-	await process_frame
-
-
-func _tela_raid() -> void:
-	var f := {"estrelas": 4, "chefe": Raids.escolher_chefe(4, "fogo", rng), "tipo": "fogo", "x": 1, "y": 1}
-	var t := TelaEstrategica.new()
-	t.jogador = Jogador.novo("Teste", "fogo", rng)
-	t.automatico = true
-	t.time_jogador = _time(["brasoberano", "glaciomar", "silvanteon", "monturrak", "ciclonarca", "mangrakor"], 45)
-	t.raid_chefe = Raids.criar_chefe(f, 45, 9, rng)
-	t.raid_info = Raids.info(f)
-	for k in 3:
-		t.reforcos_raid.append([Mistico.criar(["nevascor", "brasalim", "marevoa"][k], 45, rng), {"nome": ["Íris", "Nara", "Otto"][k], "posto": "Adepto"}, []])
-	t.modo = Modos.modo("raid")
-	t.auto_desvio = "perfeito"
-	t.entrada_animada = false
-	root.add_child(t)
-	await process_frame
-	await process_frame
-	_cabe(t, "formação da raid")
-	await _foto("raid_formacao")
-	t._velocidade = 3.0
-	t.comecar_luta()
-	await create_timer(0.5).timeout
-	_cabe(t, "raid")
-	_ok(not t.batalha.rival_pelo_plano, "o chefe da raid joga como sempre")
-	await _foto("raid")
-	var r0 := t.batalha.rodada
-	for i in 9000:
-		await process_frame
-		if t.batalha.rodada > r0 or t.batalha.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA]:
-			break
-	_ok(t.batalha.rodada > r0, "a raid passa a rodada sozinha")
-	Engine.time_scale = 1.0
 	t.queue_free()
 	await process_frame

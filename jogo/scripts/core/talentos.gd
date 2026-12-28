@@ -170,8 +170,6 @@ static func premiar_batalha(j: Jogador, b: Batalha, tipo: String) -> int:
 	var e: Dictionary = cfg().essencia
 	var q := 0
 	match tipo:
-		"raid":
-			q = roundi(int(e.raid_por_estrela) * (b as BatalhaRaid).estrelas * mult_essencia(j)) if b is BatalhaRaid else 0
 		"final":
 			q = roundi(int(e.final_revanche if bool(j.mundo.get("ozne_vencido", false)) else e.final) * mult_essencia(j))
 		"duelo":
@@ -183,6 +181,10 @@ static func premiar_batalha(j: Jogador, b: Batalha, tipo: String) -> int:
 		_:
 			q = essencia_vitoria(j, "selvagem", b.inimigo.nivel if b.inimigo else 1)
 	return ganhar_essencia(j, q)
+
+
+static func premiar_raid(j: Jogador, estrelas: int) -> int:
+	return ganhar_essencia(j, roundi(int(cfg().essencia.raid_por_estrela) * estrelas * mult_essencia(j)))
 
 
 ## Prêmio fixo dos dados ("torre", "missao", "capitulo"), já com os bônus do mago.

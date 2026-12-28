@@ -1,8 +1,8 @@
 extends SceneTree
 ## Fase H6: raids. Fendas no mapa (até 2 por reino, 1 hora, só a partir do nível 30), Pergaminho de Fenda
-## (1 grátis por dia), chefe gigante por estrelas, escudo em fases, golpe especial a cada 3 rodadas com
-## desvio por deslize (perfeito −85%, parcial −40%), Foco com 2 perfeitos, 2ª fase nas 5 estrelas,
-## limite de 20 rodadas, aprendizes com reserva e recompensas. Simula cenários para o equilíbrio.
+## (1 grátis por dia), chefe gigante por estrelas, escudo em fases, luta em
+## tempo real: todo golpe tem preparo e dá para desviar, desvio perfeito do especial fere o chefe, 2ª fase nas
+## 5 estrelas, limite de tempo, aprendizes com reserva e recompensas. Simula cenários para o equilíbrio.
 ## Com vídeo, salva o mapa com a fenda, a entrada, o aviso de desvio e o resultado.
 
 var _premio_print: Array = []
@@ -43,7 +43,6 @@ func _dados() -> void:
 		_checar(Dados.especies[id].raridade == "lendaria" and id != "heptarion", "lendária %s" % id)
 	for id in Raids.candidatos_chefe("dragao"):
 		_checar(Dados.especies[id].get("classe", "") == "dragao" and not Dados.especies[id].has("evolucao"), "dragão final %s" % id)
-	_checar(Modos.modo("raid").get("max_rodadas", 0) == float(Raids.dados().limite_rodadas) and int(Raids.dados().limite_rodadas) == 20, "limite de 20 rodadas")
 
 
 func _fendas() -> void:
@@ -103,12 +102,55 @@ func _pergaminho() -> void:
 	_checar(Raids.pergaminhos(j, "2026-12-14") == 2, "no dia seguinte ganha outro grátis")
 
 
+## Todo golpe do chefe avisa antes e cai na hora certa; o deslize vale nos dois.
 func _desvio() -> void:
-	_checar(BatalhaRaid.julgar(0.0, true) == "perfeito" and BatalhaRaid.julgar(0.12, true) == "perfeito", "dentro de 0,25 s: perfeito")
-	_checar(BatalhaRaid.julgar(-0.2, true) == "parcial" and BatalhaRaid.julgar(0.37, true) == "parcial", "um pouco cedo ou tarde: desvio")
-	_checar(BatalhaRaid.julgar(0.4, true) == "falhou" and BatalhaRaid.julgar(0.0, false) == "falhou", "tarde demais ou direção errada")
-	_checar(BatalhaRaid.julgar(0.24, true, true) == "perfeito", "janela maior (0,5 s)")
-	_checar(is_equal_approx(BatalhaRaid.reducao("perfeito"), 0.85) and is_equal_approx(BatalhaRaid.reducao("parcial"), 0.4) and BatalhaRaid.reducao("falhou") == 0.0, "reduções")
+	var r := _rng_fixo()
+	var perdas := {}
+	for modo in ["nada", "cedo", "na_hora"]:
+		var b := _raid(3, 40, 0, 0, r, 12)
+		b.rng.seed = 12
+		var falta := -1.0
+		var tipo := ""
+		var hp := 0.0
+		var comuns := 0
+		var soma := {"bote": [], "preparo": []}
+		for i in 1600:
+			b.eu().hp = b.eu().hp_max
+			hp = b.eu().hp
+			if tipo != "":
+				falta -= 0.05
+				if (modo == "na_hora" and falta < 0.22) or (modo == "cedo" and falta < 0.52):
+					b.esquivar(1)
+			b.tick(0.05)
+			for e in b.eventos:
+				if e.tipo in ["bote", "preparo"]:
+					_checar(float(e.s) >= (0.55 if e.tipo == "bote" else 1.2), "tempo para ver o golpe (%s, %.2f s)" % [e.tipo, e.s])
+					tipo = e.tipo
+					falta = e.s
+				elif e.tipo == "dano" and e.em == "eu":
+					_checar(tipo != "" and absf(falta) < 0.11, "o dano cai no fim do preparo (%.2f)" % falta)
+					(soma[tipo] as Array).append(float(e.dano) / b.eu().hp_max)
+					comuns += int(not e.forte)
+					tipo = ""
+			b.eventos.clear()
+		for t in soma:
+			perdas[modo + t] = soma[t].reduce(func(a, x): return a + x, 0.0) / maxf(1.0, soma[t].size())
+		_checar(comuns > 10 and soma.preparo.size() >= 3, "bate dos dois jeitos")
+		if modo != "nada":
+			_checar(b.esquivas > 12, "%s: desvia de quase todos (%d)" % [modo, b.esquivas])
+		_checar((b.desvios_perfeitos > 0) == (modo == "na_hora"), "perfeito é só bem na hora do especial (%s: %d)" % [modo, b.desvios_perfeitos])
+	print("Desvio: golpe comum tira %d%% e cai para %d%%; especial tira %d%% e cai para %d%%" % [perdas.nadabote * 100, perdas.na_horabote * 100, perdas.nadapreparo * 100, perdas.na_horapreparo * 100])
+	_checar(perdas.na_horabote < perdas.nadabote * 0.4 and perdas.na_horapreparo < perdas.nadapreparo * 0.35, "desviar diminui muito o dano dos dois")
+	# deslize pedido um tiquinho cedo demais não se perde
+	var b2 := _raid(1, 40, 0, 0, r, 5)
+	b2._pausa = 0.0
+	_checar(b2.esquivar(1), "desvia")
+	var n := b2.esquivas
+	b2.tick(0.6)
+	_checar(b2.esquivar(-1), "o segundo fica guardado")
+	b2.eventos.clear()
+	b2.tick(0.4)
+	_checar(b2.eventos.any(func(e): return e.tipo == "esquiva" and e.lado == -1), "e sai sozinho quando dá (%d)" % n)
 
 
 ## Time do jogador: 6 formas finais (raras e épicas), sem lendárias.
@@ -122,125 +164,98 @@ func _time(nivel: int, r: RandomNumberGenerator) -> Array[Mistico]:
 	return t
 
 
-func _raid(est: int, nivel: int, n_aprendizes: int, posto: int, r: RandomNumberGenerator, semente: int) -> BatalhaRaid:
+func _raid(est: int, nivel: int, n_aprendizes: int, posto: int, r: RandomNumberGenerator, semente: int) -> LutaRaid:
 	var t := _time(nivel, r)
 	var f := {"estrelas": est, "chefe": Raids.escolher_chefe(est, "", r)}
-	var chefe := Raids.criar_chefe(f, nivel, 6 + n_aprendizes, r)
-	var b := BatalhaRaid.new(t, chefe, Modos.modo("raid"), Raids.info(f), semente, Dados.config_cartas.deck_inicial_teste)
-	var ids := ["iris", "nara", "otto"]
+	var ajuda: Array = []
 	for k in n_aprendizes:
-		var a := Aprendizes.novo(ids[k])
+		var a := Aprendizes.novo(["iris", "nara", "otto"][k])
 		a.posto = posto
-		var ms := _time(nivel, r).slice(0, 3)
 		var j := Jogador.new()
 		j.nivel = nivel
-		var copias: Array = ms.map(func(m): return Aprendizes.mistico_de_batalha(j, a, m))
-		b.adicionar_reforco(copias[0], Aprendizes.info_batalha(a), copias.slice(1))
-	return b
+		var copias: Array = _time(nivel, r).slice(0, 3).map(func(m): return Aprendizes.mistico_de_batalha(j, a, m))
+		ajuda.append([copias[0], Aprendizes.info_batalha(a), copias.slice(1)])
+	return LutaRaid.new(t, Raids.criar_chefe(f, nivel, 6 + n_aprendizes, r), Raids.info(f), semente, ajuda)
 
 
 func _batalha() -> void:
 	var r := RandomNumberGenerator.new()
 	r.seed = 77
 	var b := _raid(4, 45, 3, 2, r, 3)
-	_checar(b.time.size() == 9 and b.proprios().size() == 6 and b.reforcos.size() == 3, "6 seus + 1 de cada aprendiz")
-	_checar(b.inimigos.size() == 1 and b.casa[b.chefe] == Vector2i(0, 1), "chefe sozinho, na frente")
-	var casas := {}
-	for m in b.time:
-		casas[b.casa[m]] = true
-	_checar(casas.size() == 9, "cada um numa casa da grade 3x3")
-	b.comecar()
-	_checar(b.escudo_chefe > 0, "começa com escudo (100%)")
-	_checar(b.ordem_rodada.filter(func(x): return x == b.chefe).size() == 3, "chefe de 4★ age 3 vezes por rodada")
-	# o escudo absorve antes da vida
-	var hp0 := b.chefe.hp
-	var esc0 := b.escudo_chefe
-	b._aplicar_golpe(b.time[0], b.chefe, Dados.golpes[b.time[0].golpes[0]], true)
-	_checar(b.chefe.hp == hp0 or b.escudo_chefe == 0, "o escudo protege a vida")
-	_checar(b.escudo_chefe < esc0 or b.escudo_chefe == 0, "o escudo gasta")
-	# golpe especial na 3ª rodada
-	var viu := false
-	var passos := 0
-	while passos < 400 and not b.estado in [Batalha.Estado.VITORIA, Batalha.Estado.DERROTA]:
-		passos += 1
-		if b.aguardando_desvio():
-			viu = true
-			_checar(b.rodada % 3 == 0, "especial nas rodadas múltiplas de 3")
-			_checar(not b.pode_agir(), "ninguém age enquanto espera o desvio")
-			var hp_antes: Array = b.vivos(b.time).map(func(m): return m.hp)
-			var vivos_antes := b.vivos(b.time)
-			b.resolver_desvio("perfeito")
-			var perdeu := 0
-			for i in vivos_antes.size():
-				perdeu += int(hp_antes[i]) - vivos_antes[i].hp
-			_checar(perdeu >= 0, "perfeito ainda pode raspar")
+	_checar(b.proprios().size() == 6 and b.aliados.size() == 3 and b.escudo > 0.0, "6 seus, 3 aprendizes e o chefe com escudo")
+	# um por vez: só a primeira apanha
+	b.tick(12.0 / 60.0)
+	for i in 200:
+		b.tick(0.05)
+		if b.escolha > 0.0 or b.estado != BatalhaGinasio.Estado.LUTANDO:
 			break
-		b.acao_automatica() if b.pode_agir() else null
-		if not b.pode_agir() and not b.aguardando_desvio():
-			break
-	_checar(viu, "o chefe prepara o golpe especial")
-	# desvio perfeito: racha o escudo, dá mana e, sem escudo, fere o chefe sem derrubar
-	var bp := _raid(4, 45, 0, 0, r, 31)
-	bp.comecar()
-	bp.mana = 0
-	var e0 := bp.escudo_chefe
-	bp._premiar_perfeito()
-	_checar(bp.mana == 1 and bp.escudo_chefe == e0 - ceili(bp.escudo_max * float(Raids.dados().desvio.perfeito_escudo)), "perfeito racha o escudo e dá 1 de mana")
-	bp.escudo_chefe = 0
-	var h0 := bp.chefe.hp
-	bp._premiar_perfeito()
-	_checar(bp.chefe.hp < h0, "sem escudo, o contragolpe fere o chefe")
-	bp.escudo_chefe = 0
-	bp.chefe.hp = 3
-	bp._premiar_perfeito()
-	_checar(bp.chefe.hp == 1 and bp.estado != Batalha.Estado.VITORIA, "mas não derruba sozinho")
-	# Foco com 2 perfeitos seguidos
-	var b2 := _raid(1, 40, 0, 0, r, 4)
-	b2.comecar()
-	b2.perfeitos_seguidos = 1
-	b2._preparar_especial()
-	b2.resolver_desvio("perfeito")
-	_checar(b2.desvios_perfeitos == 1 and b2.perfeitos_seguidos == 0, "2º perfeito zera a sequência")
-	_checar(b2.lider() == null or b2.lider().buffs.has("foco") or b2.estado == Batalha.Estado.VITORIA, "Foco no líder")
+	_checar(range(1, 6).all(func(i): return b.time[i].hp == b.time[i].hp_max), "uma criatura por vez")
+	_checar(b.dano_aprendizes > 0 and b.dano_jogador == 0, "os aprendizes batem sozinhos")
+	# o escudo absorve antes da vida e volta em 60% e 30%
+	var e := _raid(4, 45, 0, 0, r, 3)
+	var hp0: float = e.ini().hp
+	var esc0: float = e.escudo
+	e._ferir_guarda([10.0, 1.0], false)
+	_checar(e.ini().hp == hp0 and e.escudo == esc0 - 10.0, "o escudo protege a vida")
+	e.escudo = 0.0
+	e._ferir_guarda([hp0 * 0.41, 1.0], false)
+	_checar(e.escudo > 0.0, "volta em 60%")
+	# desvio perfeito: racha o escudo; sem escudo, fere sem derrubar
+	esc0 = e.escudo
+	e._contragolpe()
+	_checar(e.escudo < esc0, "o contragolpe racha o escudo")
+	e.escudo = 0.0
+	e.ini().hp = 3.0
+	e._contragolpe()
+	_checar(e.ini().hp >= 1.0 and not e.venceu(), "mas não derruba sozinho")
 	# 2ª fase
 	var b5 := _raid(5, 50, 0, 0, r, 5)
-	b5.comecar()
-	b5.chefe.hp = 0
-	_checar(not b5._verificar() and b5.fase == 2 and b5.chefe.hp == b5.chefe.hp_max, "5★: volta para a 2ª fase")
-	b5.chefe.hp = 0
-	_checar(b5._verificar() and b5.estado == Batalha.Estado.VITORIA, "vence na 2ª fase")
-	# limite de rodadas
+	b5.escudo = 0.0
+	b5._ferir_guarda([1e9, 1.0], true)
+	_checar(b5.fase == 2 and b5.ini().hp == b5.ini().hp_max and not b5.venceu(), "5★: volta para a 2ª fase")
+	b5.escudo = 0.0
+	b5._ferir_guarda([1e9, 1.0], true)
+	_checar(b5.venceu(), "vence na 2ª fase")
+	# tempo
 	var bt := _raid(1, 40, 0, 0, r, 6)
-	bt.comecar()
-	bt._fim_por_tempo()
-	_checar(bt.estado == Batalha.Estado.DERROTA, "acabou o tempo: a raid falha")
-	# reserva do aprendiz entra quando o 1º cai
+	bt.restante = 0.01
+	bt._pausa = 0.0
+	bt.tick(0.05)
+	_checar(bt.estado == BatalhaGinasio.Estado.DERROTA, "acabou o tempo: a raid falha")
+	# reserva do aprendiz
 	var br := _raid(1, 40, 1, 0, r, 7)
-	br.comecar()
-	var primeiro: Mistico = br.reforcos[0]
-	var casa_antes: Vector2i = br.casa[primeiro]
-	primeiro.hp = 0
-	br._trocar_reforcos_caidos()
-	_checar(br.reforcos.size() == 2 and br.casa[br.reforcos[1]] == casa_antes, "a reserva entra na mesma casa")
-	_checar(br.usado_por["iris"] == br.reforcos[1].uid, "registra quem lutou")
+	br.aliados[0].l.hp = 0.0
+	br._reserva(br.aliados[0])
+	_checar(not br.aliados[0].l.caiu() and br.usado_por["iris"] == br.aliados[0].l.m.uid, "a reserva entra e fica registrada")
 	# Supremo do posto Mago, 1 vez por raid
 	var bm := _raid(2, 50, 1, 3, r, 8)
-	bm.comecar()
-	var refm: Mistico = bm.reforcos[0]
-	bm._carta_reforco(refm)
-	_checar(bm._supremo_aprendiz.has("iris"), "aprendiz Mago usa o Supremo")
-	bm.rodada += 5
-	var antes := bm.cartas_reforco
-	bm._carta_reforco(refm)
-	_checar(bm.cartas_reforco == antes + 1 and bm._supremo_aprendiz.size() == 1, "o Supremo só 1 vez; depois, carta comum")
+	var vezes := 0
+	for i in 500:
+		bm.eu().hp = bm.eu().hp_max
+		bm.aliados[0].l.hp = bm.aliados[0].l.hp_max
+		bm.ini().hp = bm.ini().hp_max
+		bm.tick(0.05)
+		vezes += bm.eventos.filter(func(x): return x.tipo == "supremo").size()
+		bm.eventos.clear()
+	_checar(vezes == 1, "aprendiz Mago usa o Supremo só 1 vez (%d)" % vezes)
+	# Árvore Arcana: dano a mais e Último Fôlego
+	var ba := _raid(1, 40, 0, 0, r, 9)
+	var gr: Dictionary = ba.eu().rapido
+	var normal: float = ba._dano_com(ba.eu(), ba.ini(), gr, 100.0, 1.0)[0]
+	ba.talentos = {"dano_" + String(gr.elemento): 0.5, "ultimo_folego": 1.0}
+	_checar(float(ba._dano_com(ba.eu(), ba.ini(), gr, 100.0, 1.0)[0]) > normal * 1.4, "o talento de dano vale")
+	_checar(ba._segurar(1e9) == ba.eu().hp - 1.0 and ba._segurar(1e9) == 1e9, "Último Fôlego uma vez")
+	# caídas
+	ba.time[0].hp = 0.0
+	ba.guardar_caidas()
+	_checar(ba.time[0].m.caido() and not ba.time[1].m.caido(), "quem caiu espera uma poção")
 	# resultado e recompensas
 	var j := Jogador.novo("Teste", "fogo", rng)
 	j.nivel = 40
 	var a := Aprendizes.novo("iris")
 	j.aprendizes.append(a)
 	var bw := _raid(1, 40, 0, 0, r, 9)
-	bw.comecar()
-	bw.estado = Batalha.Estado.VITORIA
+	bw._acabar(true)
 	bw.desvios_perfeitos = 2
 	var po := j.inventario.quantidade("po_arcano")
 	var txt := Raids.aplicar_resultado(j, {"estrelas": 1, "chefe": bw.chefe.especie_id}, bw, [a], rng)
@@ -249,8 +264,7 @@ func _batalha() -> void:
 	_checar(not txt.any(func(x): return String(x).contains("em breve")), "a captura já existe (H7): sem 'em breve'")
 	# F4: a 1ª derrota do dia devolve o pergaminho; F5: a mítica cansa 8% por derrota, até 40%
 	var bl := _raid(1, 40, 0, 0, r, 10)
-	bl.comecar()
-	bl.estado = Batalha.Estado.DERROTA
+	bl._acabar(false)
 	var pg := j.inventario.quantidade("pergaminho_fenda")
 	Raids.aplicar_resultado(j, {"estrelas": 1, "chefe": bl.chefe.especie_id}, bl, [], rng)
 	_checar(j.inventario.quantidade("pergaminho_fenda") == pg + 1, "a primeira derrota do dia devolve o pergaminho")
@@ -276,18 +290,18 @@ func _batalha() -> void:
 	_premio_print = [g, ["Capturado: Embersire, PM 2.410!"] + txt_p]
 
 
-## Cenários de equilíbrio (100 raids cada). desvio: chance de perfeito / parcial.
+## Cenários de equilíbrio (100 raids cada). Os dois últimos números: chance de desviar do golpe comum e do especial.
 func _simular() -> void:
 	var cenarios := [
-		["1★ sozinho, nv 32", 1, 32, 0, 0, 0.3, 0.3],
-		["2★ sozinho, nv 35", 2, 35, 0, 0, 0.3, 0.3],
-		["3★ sozinho, nv 40", 3, 40, 0, 0, 0.3, 0.3],
-		["4★ sozinho, nv 45", 4, 45, 0, 0, 0.3, 0.3],
+		["1★ sozinho, nv 32", 1, 32, 0, 0, 0.35, 0.6],
+		["2★ sozinho, nv 35", 2, 35, 0, 0, 0.35, 0.6],
+		["3★ sozinho, nv 40", 3, 40, 0, 0, 0.35, 0.6],
+		["4★ sozinho, nv 45", 4, 45, 0, 0, 0.35, 0.6],
 		["4★ sozinho, nv 45, sem desviar", 4, 45, 0, 0, 0.0, 0.0],
-		["4★ sozinho, nv 45, só perfeitos", 4, 45, 0, 0, 1.0, 0.0],
-		["4★ + 3 Adeptos, nv 45", 4, 45, 3, 2, 0.3, 0.3],
-		["4★ + 3 Adeptos, nv 50", 4, 50, 3, 2, 0.3, 0.3],
-		["5★ + 3 Magos, nv 50", 5, 50, 3, 3, 0.3, 0.3],
+		["4★ sozinho, nv 45, desviando de tudo", 4, 45, 0, 0, 1.0, 1.0],
+		["4★ + 3 Adeptos, nv 45", 4, 45, 3, 2, 0.35, 0.6],
+		["4★ + 3 Adeptos, nv 50", 4, 50, 3, 2, 0.35, 0.6],
+		["5★ + 3 Magos, nv 50", 5, 50, 3, 3, 0.35, 0.6],
 	]
 	var res := {}
 	for c in cenarios:
@@ -297,21 +311,15 @@ func _simular() -> void:
 			var r := RandomNumberGenerator.new()
 			r.seed = 5000 + i
 			var b := _raid(c[1], c[2], c[3], c[4], r, i)
-			b.comecar()
-			var pp: float = c[5]
-			var pa: float = c[6]
-			b.jogar_ate_o_fim(func():
-				var x := r.randf()
-				return "perfeito" if x < pp else ("parcial" if x < pp + pa else "falhou"))
-			if b.estado == Batalha.Estado.VITORIA:
-				v += 1
-			rod += b.rodada
+			b.jogar_sozinha(c[5], c[6], r)
+			v += int(b.venceu())
+			rod += b.segundos()
 		res[c[0]] = v
-		print("Raid %s: vitória %d%% · %.1f rodadas" % [c[0], v, rod / 100.0])
+		print("Raid %s: vitória %d%% · %d s" % [c[0], v, rod / 100])
 	_checar(res["4★ sozinho, nv 45"] > 0, "4★ dá para vencer sozinho")
 	_checar(res["4★ + 3 Adeptos, nv 45"] > res["4★ sozinho, nv 45"], "aprendizes ajudam")
 	_checar(res["4★ sozinho, nv 45"] >= res["4★ sozinho, nv 45, sem desviar"], "desviar ajuda")
-	_checar(res["4★ sozinho, nv 45, só perfeitos"] >= res["4★ sozinho, nv 45, sem desviar"] + 10, "desviar tudo muda a luta")
+	_checar(res["4★ sozinho, nv 45, desviando de tudo"] >= res["4★ sozinho, nv 45, sem desviar"] + 10, "desviar tudo muda a luta")
 
 
 # ---------------------------------------------------------------- prints
@@ -373,42 +381,66 @@ func _prints() -> void:
 	var a: Dictionary = j.aprendizes[0]
 	var ms := Aprendizes.misticos_de_raid(j, a)
 	var chefe := Raids.criar_chefe(f, 45, 7, rng)
-	var tela := TelaEstrategica.new()
-	tela.jogador = j
-	tela.time_jogador = time_raid
-	tela.raid_chefe = chefe
-	tela.raid_info = Raids.info(f)
-	tela.reforcos_raid = [[ms[0], Aprendizes.info_batalha(a), ms.slice(1)]]
-	tela.modo = Modos.modo("raid")
-	tela.auto_desvio = "perfeito"
+	var tela := TelaRaid.new()
+	tela.time = time_raid
+	tela.chefe = chefe
+	tela.info = Raids.info(f)
+	tela.ajuda = [[ms[0], Aprendizes.info_batalha(a), ms.slice(1)]]
+	tela.reino = "fogo"
+	tela.licao = true
+	tela.semente = 21
+	tela.pausada = true
 	root.add_child(tela)
-	await _print("raid_formacao")
-	tela.comecar_luta()
-	var b: BatalhaRaid = tela.batalha
-	var desvio_ok := false
-	for i in 3000:
-		if tela.desvio_na_tela and not desvio_ok:
-			desvio_ok = true
-			for k in 20:  # o anel no meio do caminho
-				await process_frame
-			await _print("raid_desvio")
-		if not tela.tocando and b.pode_agir():
-			if desvio_ok and b.rodada >= 4:
-				break
-			tela.jogar_automatico()
-		await process_frame
-	_checar(desvio_ok, "a tela mostra o aviso de desvio")
+	await create_timer(1.2).timeout
 	await _print("raid_batalha")
-	for i in 600:
-		if not tela.tocando:
-			break
-		await process_frame
-	b.chefe.hp = 0
-	b._verificar()
-	tela._mostrar_fim()
+	var b := tela.luta()
+	# o dedo: pouco não vale, passou do ponto vale uma vez, e a volta sem levantar o dedo vale outra
+	b._pausa = 0.0
+	_dedo(tela, true, 600)
+	_mover(tela, 600, 618)
+	_checar(_deslizes(b) == 0 and tela._puxa > 0.4, "a criatura se inclina junto com o dedo")
+	_mover(tela, 618, 640)
+	_mover(tela, 640, 700)
+	_checar(_deslizes(b) == 1, "um deslize, um desvio (%d)" % _deslizes(b))
 	for i in 30:
+		tela.avancar(0.05)
+		b.eu().hp = b.eu().hp_max
+	_mover(tela, 700, 690)
+	_mover(tela, 690, 640)
+	_checar(_deslizes(b) == 1, "voltar o dedo desvia de novo (%d)" % _deslizes(b))
+	_dedo(tela, false, 640)
+	_checar(not tela._segurando, "soltar para de atacar")
+	for i in 30:
+		tela.avancar(0.05)
+		b.eu().hp = b.eu().hp_max
+	b.restante = b.tempo_total()
+	var viu := {}
+	for i in 900:
+		tela.avancar(1.0 / 30.0)
+		b.eu().hp = maxf(b.eu().hp, b.eu().hp_max * 0.5)
 		await process_frame
+		if b._ini_bote and b._ini_t < 0.12 and not viu.has("bote"):
+			viu["bote"] = true
+			await _print("raid_golpe")
+			_checar(b.esquivar(1), "dá para deslizar no golpe comum")
+			tela.avancar(0.01)
+			await create_timer(0.14).timeout
+			_checar(absf(tela._passo) > 25.0, "a criatura sai do lugar (%.0f px)" % tela._passo)
+			await _print("raid_desvio")
+		if b.ini_preparo > 0.0 and b.ini_preparo < 0.6 and not viu.has("preparo"):
+			viu["preparo"] = true
+			_checar(is_instance_valid(tela._faixa), "o especial diz o nome")
+			await _print("raid_especial")
+		if viu.size() == 2:
+			break
+	_checar(viu.size() == 2, "o chefe bate dos dois jeitos")
+	b.fase = b.fases
+	b.escudo = 0.0
+	b._ferir_guarda([1e9, 1.0], true)
+	tela.avancar(0.01)
+	await create_timer(1.8).timeout
 	await _print("raid_fim")
+	_checar(b.venceu(), "o chefe cai")
 	tela.queue_free()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(Config.caminho))
 
@@ -418,6 +450,27 @@ func _print(nome: String) -> void:
 		await process_frame
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png("res://prints/%s.png" % nome)
+
+
+## Desvios pedidos desde o último quadro da tela.
+func _deslizes(b: LutaRaid) -> int:
+	return b.eventos.filter(func(e): return e.tipo == "esquiva").size()
+
+
+func _dedo(tela: Control, baixo: bool, x: float) -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	e.pressed = baixo
+	e.position = Vector2(x, 300)
+	tela._gui_input(e)
+
+
+func _mover(tela: Control, de: float, para: float) -> void:
+	var e := InputEventMouseMotion.new()
+	e.position = Vector2(para, 300)
+	e.relative = Vector2(para - de, 0)
+	e.velocity = e.relative * 60.0
+	tela._gui_input(e)
 
 
 func _rng_fixo() -> RandomNumberGenerator:

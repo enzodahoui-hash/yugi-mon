@@ -42,9 +42,8 @@ func _regras() -> void:
 	# vitória fecha a semana
 	var f: Dictionary = Raids.treino_de(j).f
 	var time: Array[Mistico] = [Mistico.criar(j.estabulo[0].especie_id, 18, rng)]
-	var b := BatalhaRaid.new(time, Raids.criar_chefe(f, 18, 1, rng), Modos.modo("raid"), Raids.info(f), 1)
-	b.comecar()
-	b.estado = Batalha.Estado.VITORIA
+	var b := LutaRaid.new(time, Raids.criar_chefe(f, 18, 1, rng), Raids.info(f), 1)
+	b._acabar(true)
 	Raids.aplicar_resultado(j, f, b, [], rng)
 	_ok(not Raids.treino_disponivel(j) and int(j.raid.treinos) == 1, "vencer fecha o treino da semana")
 	Raids.atualizar_fendas(j, fogo, rng, t + 20)
@@ -110,15 +109,18 @@ func _telas() -> void:
 	m._fenda_escolhida.emit([j.estabulo.slice(0, 5).map(func(x): return x.uid)])
 	for i in 6:
 		await process_frame
-	var luta: TelaEstrategica = null
+	var luta: TelaRaid = null
 	for c in m.camada_modal.get_children():
-		if c is TelaEstrategica:
+		if c is TelaRaid:
 			luta = c
 	_ok(luta != null and luta.licao and Raids.pergaminhos(j) == 1, "entra com as dicas e sem gastar pergaminho")
 	if luta:
-		await create_timer(1.0).timeout
-		_ok(not luta.automatico, "a primeira vem com o Auto desligado")
-		luta.comecar_luta()
-		await create_timer(2.5).timeout
-		_ok(luta._dica_licao != null and luta._dica_licao.visible, "a dica aparece na sua vez")
+		_ok(not luta._auto, "a primeira vem com você no comando")
+		var viu := false
+		for k in 400:
+			await process_frame
+			if luta.b._ini_bote and luta._dica.contains("deslize"):
+				viu = true
+				break
+		_ok(viu, "a dica diz a hora de deslizar")
 		await _foto("dica")

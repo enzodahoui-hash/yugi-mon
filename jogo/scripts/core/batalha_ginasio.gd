@@ -41,17 +41,19 @@ var _carga := -1.0        # golpe carregado do jogador saindo
 var _quer_carga := false  # pedido no meio de um golpe rápido: sai assim que der
 var _esquiva := 0.0       # janela em que o dano quase não passa
 var _espera_esquiva := 0.0
+var _quer_esquiva := 0    # deslize guardado: -1 ou 1
 var _pausa := 0.8         # troca de guardiã / de criatura
 var _ini_t := 1.6         # até o próximo golpe rápido da guardiã
 var ini_preparo := -1.0   # > 0: ela se encolhe e o golpe carregado cai em X s
 var ini_preparo_total := 1.0
+var _ini_bote := false    # o golpe rápido dela já saiu e cai quando _ini_t zerar: a tela mostra o movimento antes do dano
 var _ini_segura := -1.0   # energia cheia: quantos golpes rápidos ela ainda dá antes de preparar
 var desvios_perfeitos := 0
 var escolha := -1.0       # > 0: a sua caiu e o mago tem X s para mandar outra (a luta espera)
 
 
 func _init(p_time: Array, p_guardas: Array, semente := -1) -> void:
-	_c = Ginasios.cfg().batalha
+	_c = _numeros()
 	if semente >= 0:
 		rng.seed = semente
 	else:
@@ -66,6 +68,11 @@ func _init(p_time: Array, p_guardas: Array, semente := -1) -> void:
 		l.guarda = g.get("guarda", {})
 		l.energia = float(_c.ini_energia_inicio)
 		guardas.append(l)
+
+
+## Os números da luta; a raid (core/luta_raid.gd) troca alguns.
+func _numeros() -> Dictionary:
+	return Ginasios.cfg().batalha
 
 
 ## `f` é quanto sobra do PM pelo ânimo: o PM é ataque × √defesa × √vida, então cada atributo leva a raiz de f.
@@ -109,10 +116,14 @@ func vivos() -> int:
 
 
 func _dano(a: Lutador, d: Lutador, g: Dictionary, poder: float) -> Array:
+	return _dano_com(a, d, g, poder, rng.randf_range(0.92, 1.08))
+
+
+func _dano_com(a: Lutador, d: Lutador, g: Dictionary, poder: float, sorte: float) -> Array:
 	var mult := Dados.multiplicador(String(g.elemento), d.m.elementos)
 	var stab := 1.2 if g.elemento in a.m.elementos else 1.0
 	var nivel := Mistico.fator(a.m.especie_id, a.m.nivel)  # a vida cresce com o nível: o dano acompanha, e a luta dura igual do 5 ao 50
-	return [maxf(1.0, roundf(poder * nivel * (a.atk / d.def) * mult * stab * rng.randf_range(0.92, 1.08) * float(_c.mult_dano))), mult]
+	return [maxf(1.0, roundf(poder * nivel * (a.atk / d.def) * mult * stab * sorte * float(_c.mult_dano))), mult]
 
 
 func _poder_carregado(g: Dictionary) -> float:
@@ -162,8 +173,12 @@ func carregar() -> bool:
 	return true
 
 
-## Esquivar vale para qualquer lado. Só não dá no meio do próprio golpe carregado.
+## Esquivar vale para qualquer lado. Só não dá no meio do próprio golpe carregado. Pedido um tiquinho antes da hora
+## (`esquiva_fila` s) fica guardado e sai assim que der: o deslize nunca se perde.
 func esquivar(lado := 1) -> bool:
+	if estado == Estado.LUTANDO and _espera_esquiva > 0.0 and _espera_esquiva <= float(_c.esquiva_fila) and _carga < 0.0 and not eu().caiu():
+		_quer_esquiva = lado
+		return true
 	if estado != Estado.LUTANDO or _espera_esquiva > 0.0 or _carga >= 0.0 or eu().caiu():
 		return false
 	_esquiva = float(_c.esquiva_s)
@@ -222,6 +237,10 @@ func tick(dt: float) -> void:
 		_pausa -= dt
 		return
 	_ocupado = maxf(0.0, _ocupado - dt)
+	if _quer_esquiva != 0 and _espera_esquiva <= 0.0:
+		var lado := _quer_esquiva
+		_quer_esquiva = 0
+		esquivar(lado)
 	if _quer_carga and livre():
 		carregar()
 	if _carga >= 0.0:
@@ -237,18 +256,30 @@ func tick(dt: float) -> void:
 			_golpe_da_guarda(true)
 	else:
 		_ini_t -= dt
+		if not _ini_bote and _ini_t <= float(_c.ini_bote_s) and not _vai_preparar():
+			_ini_bote = true
+			_ini_t = maxf(_ini_t, float(_c.ini_bote_min_s))
+			eventos.append({"tipo": "bote", "s": _ini_t, "golpe": ini().rapido})
 		if _ini_t <= 0.0:
-			if ini().energia >= 100.0 and _ini_segura < 0.0:
-				_ini_segura = rng.randi_range(0, int(_c.ini_segura_max))  # não dá para contar os golpes: só olhando
-			if ini().energia >= 100.0 and _ini_segura <= 0.0:
+			if not _ini_bote:
 				_ini_segura = -1.0
 				ini_preparo_total = rng.randf_range(float(_c.ini_preparo_s[0]), float(_c.ini_preparo_s[1]))
 				ini_preparo = ini_preparo_total
 				eventos.append({"tipo": "preparo", "s": ini_preparo_total, "golpe": ini().carregado})
 			else:
+				_ini_bote = false
 				_ini_segura = maxf(-1.0, _ini_segura - 1.0) if _ini_segura > 0.0 else _ini_segura
 				_golpe_da_guarda(false)
 	_esquiva = maxf(0.0, _esquiva - dt)
+
+
+## Com a energia cheia ela ainda dá de 0 a `ini_segura_max` golpes rápidos: não dá para contar, só olhando.
+func _vai_preparar() -> bool:
+	if ini().energia < 100.0:
+		return false
+	if _ini_segura < 0.0:
+		_ini_segura = rng.randi_range(0, int(_c.ini_segura_max))
+	return _ini_segura <= 0.0
 
 
 func _golpe_da_guarda(forte: bool) -> void:
@@ -259,16 +290,18 @@ func _golpe_da_guarda(forte: bool) -> void:
 	var r := _dano(l, eu(), g, _poder_carregado(g) * float(_c.ini_mult_carregado) if forte else float(_c.ini_poder_rapido))
 	var esquivou := _esquiva > 0.0
 	if esquivou:
-		r[0] = 0.0 if forte else maxf(1.0, roundf(float(r[0]) * (1.0 - float(_c.esquiva_reduz))))
+		var tira := float(_c.esquiva_reduz_forte if forte else _c.esquiva_reduz)
+		r[0] = 0.0 if tira >= 1.0 else maxf(1.0, roundf(float(r[0]) * (1.0 - tira)))
 		esquivas += 1
 		if forte:  # o carregado passou no vazio: metade da energia de presente
 			desvios_perfeitos += 1
 			eu().energia = minf(_teto(), eu().energia + float(_c.energia_desvio))
 	l.energia = 0.0 if forte else minf(100.0, l.energia + float(_c.ini_energia))
-	eu().hp = maxf(0.0, eu().hp - float(r[0]))
+	eu().hp = maxf(0.0, eu().hp - _segurar(float(r[0])))
 	eu().energia = minf(_teto(), eu().energia + float(_c.energia_sofrer))
 	eventos.append({"tipo": "dano", "em": "eu", "dano": int(r[0]), "mult": r[1], "forte": forte, "esquivou": esquivou, "golpe": g})
 	if eu().caiu():
+		_quer_esquiva = 0
 		_carga = -1.0
 		_quer_carga = false
 		eventos.append({"tipo": "caiu", "quem": "eu", "i": atual})
@@ -279,6 +312,11 @@ func _golpe_da_guarda(forte: bool) -> void:
 		eventos.append({"tipo": "escolha"})
 		if vivos() == 1:  # só sobrou uma: não há o que escolher
 			trocar(_proxima())
+
+
+## Dano que chega mesmo na criatura em campo (a raid tem o Último Fôlego da Árvore Arcana).
+func _segurar(d: float) -> float:
+	return d
 
 
 func _proxima() -> int:
@@ -298,6 +336,7 @@ func _ferir_guarda(r: Array, forte: bool) -> void:
 		return
 	caidas.append(l.guarda)
 	ini_preparo = -1.0
+	_ini_bote = false
 	_ini_segura = -1.0
 	eventos.append({"tipo": "caiu", "quem": "ini", "i": ini_atual})
 	if ini_atual + 1 >= guardas.size():

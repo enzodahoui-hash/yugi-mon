@@ -15,6 +15,10 @@ const DELA := Vector2(850, 500)
 const LADO_MEU := 500.0
 const LADO_DELA := 340.0
 
+var pe_meu := MEU
+var pe_dela := DELA
+var lado_meu := LADO_MEU
+var lado_dela := LADO_DELA
 var time: Array = []     # Mistico
 var guardas: Array = []  # [{m, fator, guarda}]
 var reino := "inicial"
@@ -44,6 +48,11 @@ var _vis_ini := 1.0
 var _tremor := 0.0
 var _som := -1
 var _tw_preparo: Tween
+var _tw_meu: Tween       # o meu golpe carregado no ar
+var _tw_esquiva: Tween
+var _passo := 0.0        # quanto a minha criatura saiu do lugar no desvio
+var _puxa := 0.0         # ela acompanha o dedo antes do deslize completar
+var _puxa_vis := 0.0
 var _sair_pedido := false
 var _tipos := {}  # ícone de cada elemento, guardado aqui: load() dentro do _draw vira quadrado branco
 
@@ -54,20 +63,20 @@ func _ready() -> void:
 	theme = Tema.obter()
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	clip_contents = true
-	b = BatalhaGinasio.new(time, guardas, semente)
+	b = _criar_luta()
 	for el in Dados.elementos:
 		var ic := "res://arte/itens/tipo_%s.png" % el
 		if ResourceLoader.exists(ic):
 			_tipos[el] = load(ic)
-	Som.entrar(self, "batalha_ginasio")
-	_arena = ArenaGinasio.criar(self, reino, Ginasios.cor(ordem_rival))
+	_montar_fundo()
 	var chao := Control.new()
 	chao.size = size
 	chao.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	chao.draw.connect(func(): _desenhar_chao(chao))
 	add_child(chao)
-	_arte_ini = _nova_arte(DELA, LADO_DELA, false)
-	_arte = _nova_arte(MEU, LADO_MEU, true)
+	_arte_ini = _nova_arte(pe_dela, lado_dela, false)
+	_por_ajuda()
+	_arte = _nova_arte(pe_meu, lado_meu, true)
 	_fx = Control.new()
 	_fx.size = size
 	_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -84,6 +93,26 @@ func _ready() -> void:
 	AnimAcao.entrada(_arte, 0.15)
 	Som.voz_de(b.ini().m)
 	_aviso("Lute!", Tema.OURO, 54)
+
+
+func _criar_luta() -> BatalhaGinasio:
+	return BatalhaGinasio.new(time, guardas, semente)
+
+
+func _montar_fundo() -> void:
+	Som.entrar(self, "batalha_ginasio")
+	_arena = ArenaGinasio.criar(self, reino, Ginasios.cor(ordem_rival))
+
+
+## A torcida se anima (só a arena da torre tem torcida).
+func _vibrar(s: float) -> void:
+	if _arena:
+		_arena.vibrar(s)
+
+
+## A raid põe aqui as criaturas dos aprendizes, atrás da do mago.
+func _por_ajuda() -> void:
+	pass
 
 
 func _nova_arte(pe: Vector2, lado: float, espelha: bool) -> ArteCriatura:
@@ -158,21 +187,34 @@ func _atualizar_tiras() -> void:
 
 # ================================================================ entrada
 
+## Deslize curto já vale: DESLIZE px para o lado, medidos do ponto em que o dedo mudou de sentido. Sem levantar o dedo dá para
+## desviar de novo, e quem segura continua atacando. Enquanto o dedo anda, a criatura se inclina junto.
+const DESLIZE := 34.0
+
 func _gui_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT:
+		_puxa = 0.0
+		_deslizou = false
 		if ev.pressed:
 			_toque_de = ev.position
 			_segurando = true
-			_deslizou = false
 			tocar()
 		else:
 			_segurando = false
 			_toque_de = Vector2.INF
-	elif ev is InputEventMouseMotion and _segurando and not _deslizou and _toque_de != Vector2.INF:
-		var v: Vector2 = ev.position - _toque_de
-		if v.length() > 60.0:
-			_deslizou = true  # um deslize = uma esquiva; o dedo pode continuar na tela
-			esquivar(-1 if v.x < 0.0 else 1)
+	elif ev is InputEventMouseMotion and _segurando and _toque_de != Vector2.INF:
+		var dx: float = ev.position.x - _toque_de.x
+		if _deslizou:  # espera o dedo parar ou voltar para contar outro deslize
+			if signf(ev.relative.x) != signf(dx) or absf(ev.velocity.x) < 60.0:
+				_deslizou = false
+				_toque_de = ev.position
+			return
+		_puxa = clampf(dx / DESLIZE, -1.0, 1.0)
+		if absf(dx) >= DESLIZE and absf(dx) > absf(ev.position.y - _toque_de.y) * 0.7:
+			_deslizou = true
+			_puxa = 0.0
+			_toque_de = ev.position
+			esquivar(-1 if dx < 0.0 else 1)
 
 
 func _input(ev: InputEvent) -> void:
@@ -319,13 +361,15 @@ func _process(dt: float) -> void:
 	_vis_ini = move_toward(_vis_ini, b.ini().hp / b.ini().hp_max, dt * 1.2)
 	_tremor = maxf(0.0, _tremor - dt * 30.0)
 	position = Vector2(randf_range(-_tremor, _tremor), randf_range(-_tremor, _tremor)) if _tremor > 0.0 and not Config.qualidade_baixa() else Vector2.ZERO
+	_puxa_vis = lerpf(_puxa_vis, _puxa, 1.0 - exp(-dt * 18.0))
+	_arte.position.x = pe_meu.x - lado_meu / 2.0 + _passo + _puxa_vis * 16.0
 	_arte.brilho = 0.8 if b.pode_carregar() else 0.0
 	_hud.queue_redraw()
 	_btn_carga.queue_redraw()
 
 
 func avancar(dt: float) -> void:
-	if (_segurando and not _deslizou) or _auto:
+	if _segurando or _auto:
 		b.tocar()
 	b.tick(minf(dt, 0.1))
 	var evs := b.eventos.duplicate()
@@ -346,29 +390,35 @@ func _mostrar(ev: Dictionary) -> void:
 			var em := _arte if meu else _arte_ini
 			var el := String(ev.golpe.elemento)
 			var alvo := _centro(em)
-			if ev.forte and ev.esquivou:  # passou ao lado
-				EfeitosBatalha.projetil(_fx, _centro(de), Vector2(560, 760), el, 1.6)
-				_arena.vibrar(0.5)
+			if not meu and not ev.forte:  # o meu golpe rápido: o bote sai agora e o número aparece quando a faísca chega
+				_bote(de, 34.0)
+				_risco(_centro(de), alvo, Tema.cor_elemento(el), 1.0)
+				await get_tree().create_timer(VOO).timeout
+				if not is_inside_tree():
+					return
+			if ev.forte and ev.esquivou:  # caiu no lugar onde ela estava
+				EfeitosBatalha.impacto(_fx, pe_meu - Vector2(0, 40), el, 1.1, _centro(de))
+				_vibrar(0.5)
 				_usou(b.ini().m, ev.golpe)
 			elif ev.forte:
-				EfeitosBatalha.projetil(_fx, _centro(de), alvo, el, 1.6)
 				EfeitosBatalha.impacto(_fx, alvo, el, 1.8, _centro(de))
 				Som.golpe(el)
 				_tremor = 9.0
-				_arena.vibrar(0.8)
+				_vibrar(0.8)
 				_usou((b.eu() if not meu else b.ini()).m, ev.golpe)
 			else:
-				_risco(_centro(de), alvo, Tema.cor_elemento(el), 1.0)
 				EfeitosBatalha.clarao(_fx, alvo + Vector2(randf_range(-24, 24), randf_range(-30, 30)), Tema.cor_elemento(el).lightened(0.3), 46.0, 0.18)
 				Som.golpe(el, -9.0, randf_range(0.95, 1.12))
-			_bote(de, (120.0 if meu else 46.0) if ev.forte else 26.0)
 			if ev.esquivou and ev.forte:
-				_numero(alvo, "Desviou!", Color("#9ff0ff"), 38)
+				_numero(alvo, "Desviou!" if int(ev.dano) == 0 else "Desviou! −%d" % int(ev.dano), Color("#9ff0ff"), 38)
 				Som.efeito("conquista", -10.0, 1.4)
 			elif ev.esquivou:
-				_numero(alvo, "−%d" % int(ev.dano), Color("#9ff0ff"), 22)
+				_numero(alvo, "Desviou! −%d" % int(ev.dano), Color("#9ff0ff"), 24)
 			else:
-				AnimAcao.levar_dano(em, false, ev.forte)
+				if em == _arte_ini and _tw_preparo and _tw_preparo.is_running():
+					_piscar(em)  # apanhar não esconde o movimento que avisa o golpe dela
+				else:
+					AnimAcao.levar_dano(em, false, ev.forte)
 				var cor := Color("#ff7a66") if meu else (Color("#ffe27a") if float(ev.mult) > 1.0 else Color.WHITE)
 				_numero(alvo, str(int(ev.dano)), cor, 40 if ev.forte else 26)
 				if float(ev.mult) > 1.0 and ev.forte:
@@ -377,18 +427,24 @@ func _mostrar(ev: Dictionary) -> void:
 					_numero(alvo + Vector2(0, 34), "Resistiu", Tema.TEXTO_SUAVE, 18)
 			_atualizar_tiras()
 		"preparo":
-			_encolher(float(ev.s))
+			_encolher(float(ev.s), String(ev.golpe.elemento))
+		"bote":
+			_bote_dela(float(ev.s), Tema.cor_elemento(String(ev.golpe.elemento)))
 		"carregando":
-			EfeitosBatalha.aura(_fx, MEU, _centro(_arte), String(ev.golpe.elemento), float(b._c.carregado_s))
+			EfeitosBatalha.aura(_fx, pe_meu, _centro(_arte), String(ev.golpe.elemento), float(b._c.carregado_s))
 			_numero(_centro(_arte) + Vector2(0, -150), String(ev.golpe.nome) + "!", Tema.OURO, 26)
 			Som.voz_de(b.eu().m)
+			var sai := float(b._c.carregado_s) - VOO_FORTE  # sai antes para bater na hora do dano
+			_tw_meu = _arte.create_tween()
+			_tw_meu.tween_property(_arte, "pose_desloc", Vector2(26, 4), sai * 0.7).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+			_tw_meu.parallel().tween_property(_arte, "pose_esmaga", Vector2(1.08, 0.9), sai * 0.7)
+			_tw_meu.tween_interval(sai * 0.3)
+			_tw_meu.tween_callback(func(): EfeitosBatalha.projetil(_fx, _centro(_arte), _centro(_arte_ini), String(ev.golpe.elemento), 1.6))
+			_tw_meu.tween_property(_arte, "pose_desloc", Vector2(-50, 0), 0.1).set_ease(Tween.EASE_OUT)
+			_tw_meu.parallel().tween_property(_arte, "pose_esmaga", Vector2.ONE, 0.1)
+			_tw_meu.tween_property(_arte, "pose_desloc", Vector2.ZERO, 0.24).set_trans(Tween.TRANS_SINE)
 		"esquiva":
-			var tw := _arte.create_tween()
-			var x := MEU.x - LADO_MEU / 2.0
-			tw.tween_property(_arte, "position:x", x + float(ev.lado) * 118.0, 0.10).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
-			tw.tween_interval(0.16)
-			tw.tween_property(_arte, "position:x", x, 0.16)
-			Som.efeito("arremesso", -8.0, 1.3)
+			_animar_esquiva(float(ev.lado))
 		"escolha":
 			if b.escolha > 0.0:
 				_abrir_escolha()
@@ -401,8 +457,12 @@ func _mostrar(ev: Dictionary) -> void:
 			_atualizar_tiras()
 		"caiu":
 			var a := _arte if ev.quem == "eu" else _arte_ini
+			if _tw_meu and ev.quem == "eu":
+				_tw_meu.kill()
+			if _tw_preparo and ev.quem == "ini":
+				_tw_preparo.kill()
 			Som.efeito("desmaio")
-			_arena.vibrar(1.6)
+			_vibrar(1.6)
 			_numero(_centro(a) + Vector2(0, -60), "Caiu!", Color("#ff8a7a") if ev.quem == "eu" else Color("#9dff9a"), 34)
 			AnimAcao.desmaiar(a)
 		"proxima":
@@ -419,31 +479,103 @@ func _mostrar(ev: Dictionary) -> void:
 			_segurando = false
 			if ev.venceu:
 				AnimAcao.vitoria(_arte)
-				_arena.vibrar(4.0)
+				_vibrar(4.0)
 			Som.jingle("vitoria" if ev.venceu else "derrota")
 			await get_tree().create_timer(1.1).timeout
 			if is_inside_tree():
 				terminou.emit(b)
 
 
-## O preparo do golpe carregado: ela recua, abaixa, treme cada vez mais e segura um instante antes do salto.
-func _encolher(s: float) -> void:
-	var salto := 0.2  # o salto começa antes do golpe: quem espera por ele ainda desvia
-	_tw_preparo = _arte_ini.create_tween().set_parallel()
-	_tw_preparo.tween_property(_arte_ini, "pose_desloc", Vector2(-70, -26), salto).set_delay(s - salto).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-	_tw_preparo.tween_property(_arte_ini, "pose_esmaga", Vector2(0.94, 1.08), salto).set_delay(s - salto)
-	_tw_preparo.tween_property(_arte_ini, "pose_desloc", Vector2(52, 10), s * 0.45).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
-	_tw_preparo.tween_property(_arte_ini, "pose_esmaga", Vector2(1.14, 0.78), s * 0.45).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
-	_tw_preparo.tween_method(func(k: float): _arte_ini.pose_giro = 0.09 * k + sin(k * 46.0) * 0.03 * k, 0.0, 1.0, s - salto)
+## Um passo largo e macio: sai depressa, desliza até o fim da janela que protege e volta sem tranco.
+func _animar_esquiva(lado: float) -> void:
+	if _tw_esquiva:
+		_tw_esquiva.kill()
+	var vai := 0.17
+	var fica := maxf(0.05, float(b._c.esquiva_s) - vai)
+	var longe := lado * lado_meu * 0.24
+	_tw_esquiva = create_tween()
+	_tw_esquiva.tween_property(self, "_passo", longe, vai).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	_tw_esquiva.parallel().tween_property(_arte, "pose_giro", lado * 0.16, vai).set_ease(Tween.EASE_OUT)
+	_tw_esquiva.parallel().tween_property(_arte, "elevar", 16.0, vai * 0.6).set_ease(Tween.EASE_OUT)
+	_tw_esquiva.tween_property(self, "_passo", longe * 1.08, fica)
+	_tw_esquiva.parallel().tween_property(_arte, "elevar", 0.0, 0.14).set_ease(Tween.EASE_IN)
+	_tw_esquiva.tween_property(self, "_passo", 0.0, 0.26).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
+	_tw_esquiva.parallel().tween_property(_arte, "pose_giro", 0.0, 0.26).set_ease(Tween.EASE_IN_OUT)
+	_poeira(pe_meu, lado)
+	Som.efeito("arremesso", -8.0, 1.3)
+
+
+func _piscar(a: ArteCriatura) -> void:
+	a.self_modulate = Color(1.9, 1.7, 1.7)
+	a.create_tween().tween_property(a, "self_modulate", Color.WHITE, 0.14)
+
+
+## Riscos no chão atrás do passo.
+func _poeira(pe: Vector2, lado: float) -> void:
+	var n := Control.new()
+	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var est := {"f": 0.0}
+	n.draw.connect(func():
+		var f: float = est.f
+		for i in 5:
+			var y := pe.y - 26.0 - i * 13.0
+			var x := pe.x - lado * (30.0 - i * 9.0) + lado * f * 60.0
+			n.draw_line(Vector2(x, y), Vector2(x - lado * (110.0 - i * 12.0) * (1.0 - f), y), Color(1, 1, 1, 0.4 * (1.0 - f)), 5.0 - i * 0.6))
+	add_child(n)
+	move_child(n, _arte.get_index())  # atrás dela
+	var tw := n.create_tween()
+	tw.tween_method(func(v: float):
+		est.f = v
+		n.queue_redraw(), 0.0, 1.0, 0.32)
+	tw.tween_callback(n.queue_free)
+
+
+const VOO := 0.13        # a faísca do golpe rápido
+const VOO_FORTE := 0.24  # EfeitosBatalha.projetil
+
+## O golpe rápido dela, de olho no relógio da luta: recua, salta e a faísca chega em `s`, junto com o dano.
+func _bote_dela(s: float, cor: Color) -> void:
+	if _tw_preparo:
+		_tw_preparo.kill()
+	var recua := maxf(0.02, s - VOO)
+	var fundo := clampf(s / 0.6, 0.35, 1.0)  # quanto mais tempo, mais claro o gesto
+	_tw_preparo = _arte_ini.create_tween()
+	_tw_preparo.tween_property(_arte_ini, "pose_desloc", Vector2(34, 4) * fundo, recua).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	_tw_preparo.parallel().tween_property(_arte_ini, "pose_esmaga", Vector2.ONE.lerp(Vector2(1.08, 0.9), fundo), recua).set_ease(Tween.EASE_OUT)
+	_tw_preparo.parallel().tween_property(_arte_ini, "pose_giro", 0.07 * fundo, recua)
+	_tw_preparo.tween_callback(func(): _risco(_centro(_arte_ini), pe_meu - Vector2(0, lado_meu * 0.45), cor, 1.0))
+	_tw_preparo.tween_property(_arte_ini, "pose_desloc", Vector2(-44, 0), VOO).set_ease(Tween.EASE_IN)
+	_tw_preparo.parallel().tween_property(_arte_ini, "pose_esmaga", Vector2(0.96, 1.05), VOO)
+	_tw_preparo.parallel().tween_property(_arte_ini, "pose_giro", -0.05, VOO)
+	_soltar_pose()
+
+
+## Volta ao lugar depois de um golpe.
+func _soltar_pose() -> void:
+	_tw_preparo.tween_property(_arte_ini, "pose_desloc", Vector2.ZERO, 0.22).set_trans(Tween.TRANS_SINE)
+	_tw_preparo.parallel().tween_property(_arte_ini, "pose_esmaga", Vector2.ONE, 0.2)
+	_tw_preparo.parallel().tween_property(_arte_ini, "pose_giro", 0.0, 0.2)
+
+
+## O preparo do golpe carregado: ela recua, abaixa, treme cada vez mais, segura um instante e salta. O golpe cai em `s`.
+func _encolher(s: float, el: String) -> void:
+	if _tw_preparo:
+		_tw_preparo.kill()
+	var salto := VOO_FORTE  # quem espera pelo salto ainda desvia
+	var desce := s * 0.45
+	_tw_preparo = _arte_ini.create_tween()
+	_tw_preparo.tween_property(_arte_ini, "pose_desloc", Vector2(52, 10), desce).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	_tw_preparo.parallel().tween_property(_arte_ini, "pose_esmaga", Vector2(1.14, 0.78), desce).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	_tw_preparo.parallel().tween_method(func(k: float): _arte_ini.pose_giro = 0.09 * k + sin(k * 46.0) * 0.03 * k, 0.0, 1.0, s - salto)
+	_tw_preparo.tween_callback(func(): EfeitosBatalha.projetil(_fx, _centro(_arte_ini), pe_meu - Vector2(0, lado_meu * 0.4), el, 1.6))
+	_tw_preparo.tween_property(_arte_ini, "pose_desloc", Vector2(-110, -26), salto).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	_tw_preparo.parallel().tween_property(_arte_ini, "pose_esmaga", Vector2(0.94, 1.08), salto)
+	_tw_preparo.parallel().tween_property(_arte_ini, "pose_giro", -0.08, salto)
+	_soltar_pose()
 
 
 ## Investida curta para a frente (a arte olha para a esquerda: x < 0 é a frente dela).
 func _bote(a: ArteCriatura, quanto: float) -> void:
-	if a == _arte_ini and _tw_preparo:
-		_tw_preparo.kill()
-		_tw_preparo = null
-		a.pose_giro = 0.0
-		a.create_tween().tween_property(a, "pose_esmaga", Vector2.ONE, 0.12)
 	var tw := a.create_tween()
 	tw.tween_property(a, "pose_desloc", Vector2(-quanto, 0), 0.07).set_ease(Tween.EASE_OUT)
 	tw.tween_property(a, "pose_desloc", Vector2.ZERO, 0.14)
@@ -476,6 +608,7 @@ func _numero(p: Vector2, txt: String, cor: Color, tam: int) -> void:
 	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	n.size = Vector2(360, 50)
 	n.position = p + Vector2(-180 + randf_range(-26, 26), -90)
+	n.position.x = clampf(n.position.x, -70.0, 990.0)  # nunca cortado na borda
 	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fx.add_child(n)
 	var tw := n.create_tween().set_parallel()
@@ -514,7 +647,7 @@ func _usou(m: Mistico, golpe: Dictionary) -> void:
 
 ## Um aro na cor de cada lado, no piso.
 func _desenhar_chao(c: Control) -> void:
-	for par in [[MEU - Vector2(0, LADO_MEU * 0.08), 190.0, minha_ordem], [DELA - Vector2(0, LADO_DELA * 0.08), 140.0, ordem_rival]]:
+	for par in [[pe_meu - Vector2(0, lado_meu * 0.08), 190.0, minha_ordem], [pe_dela - Vector2(0, lado_dela * 0.08), 140.0, ordem_rival]]:
 		var cor: Color = Ginasios.cor(String(par[2]))
 		var raio: float = par[1]
 		c.draw_set_transform(par[0], 0.0, Vector2(1.0, 0.3))
@@ -596,7 +729,17 @@ func _desenhar_hud() -> void:
 		_hud.draw_colored_polygon(pts, Ginasios.cor(ordem_rival) if viva else Color(0.2, 0.18, 0.26, 0.9))
 		pts.append(pts[0])
 		_hud.draw_polyline(pts, Color.WHITE if i == b.ini_atual else Color(0, 0, 0, 0.8), 2.5)
-	# vida das outras criaturas, nas tiras de baixo
+	_vida_das_tiras()
+	if _t < 6.0:
+		_hud.draw_style_box(Tema.caixa(Color("#150e26", 0.8 * clampf(6.0 - _t, 0.0, 1.0)), 10, Color(0, 0, 0, 0), 0, 0), Rect2(836, 632, 324, 64))
+		var linhas := ["Toque para atacar (segure para repetir)", "Ela se encolheu? Deslize para o lado!"]
+		for i in 2:
+			_hud.draw_string(f, Vector2(836, 658 + i * 25), linhas[i], HORIZONTAL_ALIGNMENT_CENTER, 324, 15, Color(1, 1, 1, clampf(6.0 - _t, 0.0, 1.0)))
+
+
+## A vida e a energia de cada criatura, nas tiras do lado.
+func _vida_das_tiras() -> void:
+	var f := get_theme_default_font()
 	for i in _tiras.size():
 		var l: BatalhaGinasio.Lutador = b.time[i]
 		var r := Rect2(_tiras[i].position + Vector2(10, 59), Vector2(72, 8))
@@ -607,11 +750,6 @@ func _desenhar_hud() -> void:
 			_hud.draw_rect(Rect2(r.position + Vector2(0, 9), Vector2(72.0 * (l.energia - 100.0) / 100.0, 4)), COR_SEGUNDA)
 		_hud.draw_string_outline(f, _tiras[i].position + Vector2(7, 18), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, 4, Color(0, 0, 0, 0.8))
 		_hud.draw_string(f, _tiras[i].position + Vector2(7, 18), str(i + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Tema.TEXTO_SUAVE)
-	if _t < 6.0:
-		_hud.draw_style_box(Tema.caixa(Color("#150e26", 0.8 * clampf(6.0 - _t, 0.0, 1.0)), 10, Color(0, 0, 0, 0), 0, 0), Rect2(836, 632, 324, 64))
-		var linhas := ["Toque para atacar (segure para repetir)", "Ela se encolheu? Deslize para o lado!"]
-		for i in 2:
-			_hud.draw_string(f, Vector2(836, 658 + i * 25), linhas[i], HORIZONTAL_ALIGNMENT_CENTER, 324, 15, Color(1, 1, 1, clampf(6.0 - _t, 0.0, 1.0)))
 
 
 ## O botão do golpe carregado enche de baixo para cima na cor do golpe. Cheio, enche de novo por cima, num tom mais claro:
@@ -642,7 +780,7 @@ func _desenhar_carga() -> void:
 	var tex: Texture2D = _tipos.get(String(g.elemento))
 	if tex:
 		_btn_carga.draw_texture_rect(tex, Rect2(c - Vector2(30, 46), Vector2(60, 60)), false, Color.WHITE if pronto else Color(1, 1, 1, 0.55))
-	_btn_carga.draw_string_outline(f, Vector2(4, 132), String(g.nome), HORIZONTAL_ALIGNMENT_CENTER, 168, 15, 5, Color(0, 0, 0, 0.9))
+	_btn_carga.draw_string_outline(f, Vector2(4, 132), String(g.nome), HORIZONTAL_ALIGNMENT_CENTER, 168, 15, 9, Color(0.05, 0.02, 0.1))
 	_btn_carga.draw_string(f, Vector2(4, 132), String(g.nome), HORIZONTAL_ALIGNMENT_CENTER, 168, 15, Color.WHITE)
 
 

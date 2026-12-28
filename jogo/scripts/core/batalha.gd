@@ -21,7 +21,7 @@ signal hp_mudou(alvo_inimigo: bool, valor: int, hp_restante: int, hp_max: int)
 ## Golpe de apoio (sem dano) ou proteção: a tela mostra a aura em quem usou.
 signal golpe_suporte(atac: Mistico, g: Dictionary)
 
-enum Estado { AGUARDANDO_JOGADOR, TROCA_OBRIGATORIA, CAPTURA, CAPTURADO, FUGIU, DERROTA, VITORIA, AGUARDANDO_DESVIO }
+enum Estado { AGUARDANDO_JOGADOR, TROCA_OBRIGATORIA, CAPTURA, CAPTURADO, FUGIU, DERROTA, VITORIA }
 
 var time: Array[Mistico] = []
 var ativo := 0

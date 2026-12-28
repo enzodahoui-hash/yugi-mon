@@ -311,7 +311,7 @@ func _atualizar() -> void:
 			else "Sem partículas nem tremor de tela: só brilhos e números. Mais leve e mais calmo para os olhos."
 	if is_instance_valid(_btn_janela) and _btn_janela.is_inside_tree():
 		_btn_janela.set_pressed_no_signal(Config.janela_maior())
-		_btn_janela.text = "Janela maior para o desvio perfeito (0,5 s): " + _lig(Config.janela_maior())
+		_btn_janela.text = "Mais tempo para desviar dos golpes: " + _lig(Config.janela_maior())
 	if is_instance_valid(_btn_animacoes) and _btn_animacoes.is_inside_tree():
 		_btn_animacoes.text = ("Completas (balanço, câmera e fundo em camadas)" if Config.animacoes_completas() else "Reduzidas (só respiração e ações)") + "  ·  trocar"
 	if is_instance_valid(_btn_auto) and _btn_auto.is_inside_tree():

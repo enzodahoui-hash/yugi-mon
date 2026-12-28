@@ -6,7 +6,7 @@ extends Batalha
 ## Cada lado tem uma grade 3x3: coluna 0 = frente, 1 = meio, 2 = trás; linha 0 a 2.
 ## Todos agem uma vez por rodada, na ordem da velocidade. Golpes corpo a corpo só alcançam a
 ## coluna ocupada mais à frente do outro lado; golpes à distância alcançam qualquer um.
-## Frente: +20% no dano corpo a corpo. Trás: −25% de dano recebido (raids e Ozne: 10% e 10%). Mover gasta a ação.
+## Frente: +20% no dano corpo a corpo. Trás: −25% de dano recebido (Ozne: 10% e 10%). Mover gasta a ação.
 ## Todas as mecânicas de golpe (estados, carga, recuo, dreno…) vêm da Batalha clássica.
 
 const FRENTE := 0
@@ -74,12 +74,11 @@ var reforco_info: Dictionary = {}  # o último aprendiz posto (a Arena só leva 
 var cartas_reforco := 0
 var _info_reforco := {}  # Mistico -> info do aprendiz dele
 var _ultima_carta := {}  # id do aprendiz -> rodada da última carta (a 1ª sai já na 1ª vez dele)
-## Reservas dos aprendizes (raids): Místico em campo -> os próximos que entram quando ele cair.
+## Reservas dos aprendizes: Místico em campo -> os próximos que entram quando ele cair.
 var _reservas := {}
-var _supremo_aprendiz := {}  # id do aprendiz -> já usou o Supremo nesta raid
 ## id do aprendiz -> uid do Místico que ele mais usou nesta batalha (para o favorito).
 var usado_por := {}
-## Nos ataques automáticos o mago rival joga pela mesma regra (cada um em quem está de frente). Nas raids, não.
+## Nos ataques automáticos o mago rival joga pela mesma regra (cada um em quem está de frente).
 var rival_pelo_plano := false
 ## Nível do mago rival nos duelos: chance de cada jogada dele ser pensada; no resto ele segue o plano.
 ## É fixo por rival e não muda com o seu Auto. −1 = pensa sempre (chefes e Ozne).
@@ -89,7 +88,7 @@ const NIVEIS_RIVAL := {"aluno": 0.0, "mago": 0.15, "mestre": 0.4}
 const FORCA_RIVAL := {"aluno": 0.8, "mago": 0.7, "mestre": 0.87}
 var forca_rival := 1.0
 var esperteza := -1.0
-## Regras dos duelos contra magos (aprovadas pelo dono em 24/12). Raids e Ozne ficam com as antigas.
+## Regras dos duelos contra magos (aprovadas pelo dono em 24/12). Ozne fica com as antigas.
 var bonus_frente := 0.2
 var defesa_tras := 0.25
 var tam_mao := 3
@@ -114,7 +113,7 @@ func _init(p_time: Array[Mistico], p_inimigos: Array[Mistico], p_modo: Dictionar
 	if modo.get("mana_cheia", false):  # Desafio do Mês
 		mana = mana_max
 	mana_ini = mana
-	if modo.get("raid", false) or modo.get("final", false):
+	if modo.get("final", false):
 		bonus_frente = 0.1
 		defesa_tras = 0.1
 		tam_mao = 1
@@ -645,8 +644,6 @@ func _proxima_vez() -> void:
 			continue
 		if _rival_sozinho(m):
 			_acao_ia(m, false)
-			if estado == Estado.AGUARDANDO_DESVIO:  # raid: o chefe prepara o golpe especial
-				return
 			continue
 		ativo = maxi(0, time.find(m))
 		_mudar_estado(Estado.AGUARDANDO_JOGADOR)
@@ -848,17 +845,6 @@ func _carta_reforco(m: Mistico) -> void:
 	for a in alvos:
 		if a.hp < alvo.hp:
 			alvo = a
-	# posto Mago: 1 Golpe Supremo de carta por raid, do elemento dele
-	if modo.get("raid", false) and info.get("supremo_raid", false) and not _supremo_aprendiz.has(aid):
-		var sid := "supremo_" + String(info.get("elemento", ""))
-		if Dados.cartas.has(sid):
-			_supremo_aprendiz[aid] = true
-			_ultima_carta[aid] = rodada
-			cartas_reforco += 1
-			carta_usada.emit(false, sid)
-			_emitir("%s (aprendiz) usa o Golpe Supremo %s!" % [String(info.get("nome", "Aprendiz")), Dados.cartas[sid].nome], "bom")
-			_efeito_carta_ia(Dados.cartas[sid], m, alvo, true)
-			return
 	var deck_r: Array = info.get("deck", []).filter(func(id): return Dados.cartas.has(id) and String(Dados.cartas[id].get("efeito", "")) not in ["prisao", "supremo"])
 	if deck_r.is_empty():
 		return

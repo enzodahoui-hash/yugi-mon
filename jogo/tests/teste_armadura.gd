@@ -299,29 +299,27 @@ func _album() -> void:
 func _duelo_sem_armadura() -> void:
 	var j := _novo()
 	_conjunto(j, "fogo", "lendaria", 10)
-	for raid in [false, true]:
-		var t := TelaEstrategica.new()
-		t.jogador = j
-		var time: Array[Mistico] = []
-		time.assign(j.time())
-		t.time_jogador = time
-		if raid:
-			var f := {"chefe": "brasalim", "estrelas": 3, "elemento": "fogo"}
-			t.raid_chefe = Raids.criar_chefe(f, 30, 3, rng)
-			t.raid_info = Raids.info(f)
-			t.modo = Modos.modo("raid")
-		else:
-			var ini: Array[Mistico] = [Mistico.criar("marevoa", 30, rng), Mistico.criar("tatuzim", 30, rng), Mistico.criar("brasalim", 30, rng)]
-			t.time_inimigo = ini
-			t.modo = Modos.modo("3x3")
-		root.add_child(t)
-		await process_frame
-		var na_mao: Array = t.batalha.mao + t.batalha.deck
-		var tem: bool = na_mao.any(func(c): return String(c).begins_with("cajado_"))
-		var bonus: float = float(j.estabulo[0].bonus_esp.get("atk", 0.0))
-		_ok(tem == raid and (bonus > 0.05) == raid, "%s: carta do cajado %s, bônus %f" % ["raid" if raid else "duelo", tem, bonus])
-		t.free()
-		Espiritos.limpar_bonus(j.time())
+	var t := TelaEstrategica.new()
+	t.jogador = j
+	var time: Array[Mistico] = []
+	time.assign(j.time())
+	t.time_jogador = time
+	var ini: Array[Mistico] = [Mistico.criar("marevoa", 30, rng), Mistico.criar("tatuzim", 30, rng), Mistico.criar("brasalim", 30, rng)]
+	t.time_inimigo = ini
+	t.modo = Modos.modo("3x3")
+	root.add_child(t)
+	await process_frame
+	var tem: bool = (t.batalha.mao + t.batalha.deck).any(func(c): return String(c).begins_with("cajado_"))
+	_ok(not tem and float(j.estabulo[0].bonus_esp.get("atk", 0.0)) <= 0.05, "duelo contra mago: sem carta do cajado e sem bônus")
+	t.free()
+	# na raid as peças valem no ataque, na defesa e na vida
+	var f := {"chefe": "brasalim", "estrelas": 3, "elemento": "fogo"}
+	var sem := LutaRaid.new(j.time(), Raids.criar_chefe(f, 30, 3, rng), Raids.info(f), 1)
+	for m in j.time():
+		m.bonus_esp = Espiritos.bonus_criatura(j, m)
+	var com := LutaRaid.new(j.time(), Raids.criar_chefe(f, 30, 3, rng), Raids.info(f), 1)
+	_ok(com.eu().atk > sem.eu().atk * 1.04 and com.eu().hp_max > sem.eu().hp_max * 1.02, "raid: a armadura vale (ataque %.0f e %.0f)" % [sem.eu().atk, com.eu().atk])
+	Espiritos.limpar_bonus(j.time())
 
 
 func _foto(nome: String) -> void:

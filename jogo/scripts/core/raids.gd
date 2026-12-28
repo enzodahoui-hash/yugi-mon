@@ -2,7 +2,7 @@ class_name Raids
 extends RefCounted
 ## Raids (Fase H6, docs/briefings/raids-aprendizes-captura.md §2): fendas que aparecem no mapa de cada
 ## reino por 1 hora (até 2 por reino), Pergaminho de Fenda para entrar (1 grátis por dia), chefe gigante
-## por estrelas e recompensas. A batalha está em batalha_raid.gd. Números em data/raids.json.
+## por estrelas e recompensas. A luta está em luta_raid.gd. Números em data/raids.json.
 ## No save: Jogador.raid = {fendas: {mapa: [fenda]}, proxima: {mapa: hora}, gratis_dia, feitas, vencidas, perfeitos}.
 ## Uma fenda: {x, y, torre, estrelas, chefe, elemento, abre, expira}. Ela nasce em cima de uma Torre (data/torres.json):
 ## até `abre` é um casulo com contagem; depois o chefe fica no altar por 1 hora. Fenda de save antigo não tem `abre`.
@@ -331,7 +331,7 @@ static func capturavel(chefe: Mistico, rng: RandomNumberGenerator, percepcao := 
 
 
 ## Chances de arremesso ganhas na raid.
-static func chances_captura(b: BatalhaRaid, aprendizes_que_lutaram: int) -> int:
+static func chances_captura(b: LutaRaid, aprendizes_que_lutaram: int) -> int:
 	return Captura.chances_raid(aprendizes_que_lutaram, b.dano_jogador, b.dano_aprendizes, b.desvios_perfeitos)
 
 
@@ -342,22 +342,22 @@ static func pontos_de_batalha(f: Dictionary) -> int:
 	return Progressao.quanto_vale("raid_treino") if bool(f.get("treino", false)) else int(f.estrelas) + 1
 
 
-## Configuração da batalha para BatalhaRaid.
+## Configuração da luta para LutaRaid.
 static func info(f: Dictionary) -> Dictionary:
 	var e := regra(f)
-	return {"estrelas": int(f.estrelas), "acoes": int(e.acoes), "fases": int(e.fases), "poder_especial": int(e.poder_especial)}
+	return {"estrelas": int(f.estrelas), "fases": int(e.fases)}
 
 
 # ---------------------------------------------------------------- resultado
 
 ## Aplica o fim da raid: recompensas na vitória e registro dos aprendizes. Retorna textos.
-static func aplicar_resultado(j: Jogador, f: Dictionary, b: BatalhaRaid, aprendizes: Array, rng: RandomNumberGenerator) -> Array:
+static func aplicar_resultado(j: Jogador, f: Dictionary, b: LutaRaid, aprendizes: Array, rng: RandomNumberGenerator) -> Array:
 	var txt: Array = []
-	var venceu := b.estado == Batalha.Estado.VITORIA
+	var venceu := b.venceu()
 	j.raid.feitas = int(j.raid.get("feitas", 0)) + 1
 	j.raid.perfeitos = int(j.raid.get("perfeitos", 0)) + b.desvios_perfeitos
 	var est := int(f.estrelas)
-	txt.append_array(Sequencia.fim_de_batalha(j, b, "raid", venceu))
+	txt.append_array(Sequencia.fim_de_luta(j, b.proprios(), b.rng, "raid", venceu, func(): return Talentos.premiar_raid(j, est)))
 	if venceu:
 		if bool(f.get("treino", false)):
 			j.raid["treino_vez"] = vez_do_treino(agora())
