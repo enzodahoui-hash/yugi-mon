@@ -1,5 +1,5 @@
 {
- "_sobre": "Choque de Magos (27/12): 1 contra 1, os dois escolhem em segredo e tudo é revelado junto. Regras em scripts/core/duelo_choque.gd. Por enquanto só contra a Treinadora Vela.",
+ "_sobre": "Choque de Magos (27/12): 1 contra 1, os dois escolhem em segredo e tudo é revelado junto. Regras em scripts/core/duelo_choque.gd. Vale com a Vela, alunos, professores, Ligas, Três Rivais e Circuito (28/12).",
  "regras": {
   "criaturas": 3,
   "segundos": 5.0,
@@ -44,6 +44,77 @@
   "dreno": "Por 3 rodadas, 35% do seu dano vira vida.",
   "veneno": "O rival perde vida e 30% de defesa por 3 rodadas.",
   "supremo": "Enche a sua carga na hora. Uma vez por duelo."
+ },
+ "_estilos": "Cada mago de data/rivais.json tira daqui 4 manias do estilo dele, sempre as mesmas (DueloChoque.mago). Quem tem ficha em magos usa a própria.",
+ "estilos": {
+   "agressor": [
+    {"quando": "abertura", "faz": "atacar", "peso": 4.0, "texto": "Costuma abrir o duelo atacando."},
+    {"quando": "bateu", "faz": "atacar", "peso": 3.0, "texto": "Se acerta um golpe, ataca de novo."},
+    {"quando": "pouca_vida", "faz": "atacar", "peso": 3.0, "texto": "Com pouca vida, parte para cima."},
+    {"quando": "vantagem", "faz": "atacar", "peso": 2.6, "texto": "Com vantagem de tipo, prefere atacar."},
+    {"quando": "meia_carga", "faz": "carregar", "peso": 2.6, "texto": "Com meia carga, corre para o supremo."},
+    {"quando": "voce_carga", "faz": "atacar", "peso": 3.0, "texto": "Se você tem meia carga, ataca."}
+   ],
+   "muralha": [
+    {"quando": "abertura", "faz": "contra", "peso": 4.0, "texto": "Começa fechado: contra-ataca."},
+    {"quando": "apanhou", "faz": "contra", "peso": 3.0, "texto": "Quando apanha, contra-ataca."},
+    {"quando": "pouca_vida", "faz": "contra", "peso": 3.0, "texto": "Com pouca vida, se fecha: contra-ataca."},
+    {"quando": "bateu", "faz": "carregar", "peso": 2.6, "texto": "Se acerta um golpe, aproveita e carrega."},
+    {"quando": "voce_carga", "faz": "contra", "peso": 2.6, "texto": "Se você tem meia carga, contra-ataca."},
+    {"quando": "desvantagem", "faz": "contra", "peso": 2.6, "texto": "Em desvantagem de tipo, contra-ataca."}
+   ],
+   "ligeiro": [
+    {"quando": "abertura", "faz": "carregar", "peso": 4.0, "texto": "Costuma abrir o duelo carregando."},
+    {"quando": "meia_carga", "faz": "carregar", "peso": 3.0, "texto": "Com meia carga, não espera: carrega."},
+    {"quando": "apanhou", "faz": "atacar", "peso": 3.0, "texto": "Quando apanha, devolve na hora: ataca."},
+    {"quando": "bateu", "faz": "carregar", "peso": 2.6, "texto": "Se acerta um golpe, aproveita e carrega."},
+    {"quando": "desvantagem", "faz": "trocar", "peso": 5.0, "texto": "Em desvantagem de tipo, troca de criatura."},
+    {"quando": "pouca_vida", "faz": "carregar", "peso": 2.6, "texto": "Com pouca vida, aposta na carga."}
+   ],
+   "desgaste": [
+    {"quando": "abertura", "faz": "contra", "peso": 4.0, "texto": "Começa esperando: contra-ataca."},
+    {"quando": "bateu", "faz": "contra", "peso": 3.0, "texto": "Depois de acertar, espera: contra-ataca."},
+    {"quando": "apanhou", "faz": "carregar", "peso": 3.0, "texto": "Quando apanha, tenta carregar."},
+    {"quando": "voce_carga", "faz": "atacar", "peso": 3.0, "texto": "Se você tem meia carga, ataca."},
+    {"quando": "pouca_vida", "faz": "contra", "peso": 3.0, "texto": "Com pouca vida, se fecha: contra-ataca."},
+    {"quando": "meia_carga", "faz": "atacar", "peso": 2.6, "texto": "Com meia carga, disfarça: ataca."}
+   ],
+   "clima": [
+    {"quando": "abertura", "faz": "carregar", "peso": 4.0, "texto": "Costuma abrir o duelo carregando."},
+    {"quando": "vantagem", "faz": "atacar", "peso": 3.0, "texto": "Com vantagem de tipo, prefere atacar."},
+    {"quando": "desvantagem", "faz": "trocar", "peso": 5.0, "texto": "Em desvantagem de tipo, troca de criatura."},
+    {"quando": "apanhou", "faz": "contra", "peso": 3.0, "texto": "Quando apanha, contra-ataca."},
+    {"quando": "meia_carga", "faz": "carregar", "peso": 2.6, "texto": "Com meia carga, corre para o supremo."},
+    {"quando": "pouca_vida", "faz": "atacar", "peso": 3.0, "texto": "Com pouca vida, parte para cima."}
+   ]
+ },
+ "_niveis": "dano: força do golpe do mago; forca: quanto ele empurra na disputa (0 a 1); le_voce: chance de responder ao que você repete; mania: quanto as manias pesam.",
+ "niveis": {
+  "aluno": {"dano": 0.95, "forca": [0.25, 0.55], "le_voce": 0.3, "blefe": 0.12, "mania": 1.25},
+  "mago": {"dano": 1.0, "forca": [0.35, 0.7], "le_voce": 0.45, "blefe": 0.06, "mania": 1.0},
+  "mestre": {"dano": 1.05, "forca": [0.45, 0.8], "le_voce": 0.55, "blefe": 0.05, "mania": 0.85}
+ },
+ "_circuito": "Uma linha por divisão (Vela a Eclipse), no lugar do nível do mago. O último da série soma ultimo no dano.",
+ "circuito": [
+  {"dano": 0.86, "forca": [0.2, 0.5], "le_voce": 0.0, "blefe": 0.12, "mania": 1.3},
+  {"dano": 0.9, "forca": [0.25, 0.55], "le_voce": 0.12, "blefe": 0.1, "mania": 1.2},
+  {"dano": 0.94, "forca": [0.3, 0.6], "le_voce": 0.22, "blefe": 0.08, "mania": 1.1},
+  {"dano": 0.98, "forca": [0.35, 0.65], "le_voce": 0.32, "blefe": 0.07, "mania": 1.0},
+  {"dano": 1.02, "forca": [0.4, 0.7], "le_voce": 0.4, "blefe": 0.06, "mania": 0.92},
+  {"dano": 1.06, "forca": [0.45, 0.75], "le_voce": 0.48, "blefe": 0.05, "mania": 0.86},
+  {"dano": 1.1, "forca": [0.5, 0.85], "le_voce": 0.55, "blefe": 0.05, "mania": 0.8}
+ ],
+ "ultimo": 0.04,
+ "_acertos": "Somados ao dano do mago, medidos em 28/12 para nenhum estilo ficar de graça ou impossível.",
+ "dano_estilo": {"agressor": 0.05, "ligeiro": 0.07, "desgaste": 0.07, "clima": 0.03, "muralha": -0.08},
+ "_falas": "pede, aceita e corre por pessoa ou por nível; venceu e perdeu vêm de data/falas_duelo.json.",
+ "falas": {
+  "aluno": {"pede": ["Vale o dobro? Eu topo!", "Aposto que você não aceita o dobro!"], "aceita": ["Dobro? Pode ser!", "Aceito. Ai, que nervoso."], "corre": ["Dobro, não! Você ganhou.", "Melhor parar por aqui."]},
+  "mago": {"pede": ["Que tal valer o dobro?", "Este duelo merece valer mais. Dobro!"], "aceita": ["Aceito. Mostre o que tem.", "Dobro aceito."], "corre": ["Sei quando parar. É seu.", "Não vou pagar para ver."]},
+  "mestre": {"pede": ["Dobro. Vamos ver se você confia no que leu.", "Um mago de verdade aceitaria o dobro."], "aceita": ["Aceito. Agora preste atenção.", "Muito bem. Vale o dobro."], "corre": ["Boa leitura. A vitória é sua.", "Reconheço uma derrota quando a vejo."]},
+  "darian": {"pede": ["Dobro. Ou está com medo?", "Vamos dobrar. Quero ver a sua cara no fim."], "aceita": ["Claro que aceito. Eu não corro.", "Dobro? Achei que não ia pedir."], "corre": ["Tenho mais o que fazer. Fica com essa.", "Não corri. Só cansei."]},
+  "lina": {"pede": ["Dobro! Dobro! Diz que sim!", "Vamos deixar mais divertido? Vale o dobro!"], "aceita": ["Oba, aceito!", "Dobro? Agora ficou bom!"], "corre": ["Ai, essa não. Você venceu!", "Tá, tá, essa é sua!"]},
+  "tobi": {"pede": ["Pelos meus cálculos… dobro?", "O livro diz para pedir o dobro agora."], "aceita": ["Aceito… acho. Aceito!", "A chance é razoável. Aceito."], "corre": ["Os números não ajudam. Desisto.", "O livro diz para correr agora."]}
  },
  "magos": {
   "treinadora_vela": {

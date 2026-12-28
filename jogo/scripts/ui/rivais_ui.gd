@@ -20,19 +20,21 @@ func abrir(resultado := {}) -> void:
 	tela.jogador = m.jogador
 	tela.resultado = resultado
 	var t := tela
-	t.duelar.connect(func(id: String):
+	t.duelar.connect(func(id: String, choque: bool):
 		m._fechar_modal(t)
-		lutar.call_deferred(id))
+		lutar.call_deferred(id, choque))
 	m._abrir_modal(t)
 
 
-func lutar(id: String) -> void:
+func lutar(id: String, choque := false) -> void:
 	var j: Jogador = m.jogador
 	if TresRivais.duelou(j, id):
 		return
 	var time: Array = j.time().filter(func(x): return not x.caido())
 	var lutou := [false]
-	var ok: bool = await m._acoes.duelo(TresRivais.duelo(j, id), lutou)
+	var cfg := TresRivais.duelo(j, id)
+	cfg["choque"] = choque
+	var ok: bool = await m._acoes.duelo(cfg, lutou)
 	if not lutou[0]:
 		return
 	var r := TresRivais.registrar(j, id, ok, time)

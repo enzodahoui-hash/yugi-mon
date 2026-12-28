@@ -2,11 +2,12 @@ class_name TelaRivais
 extends Control
 ## Os três rivais (F7): cada um com nível, placar, time de agora, o que ele diz e o duelo marcado da semana.
 
-signal duelar(id: String)
+signal duelar(id: String, choque: bool)  # choque: no Choque de Magos; senão, o duelo clássico
 
 var jogador: Jogador
 var resultado := {}  ## TresRivais.registrar, quando volta de um duelo
-var botoes := {}  # testes
+var botoes := {}  # testes (o duelo clássico)
+var botoes_choque := {}
 
 
 func _ready() -> void:
@@ -106,15 +107,22 @@ func _cartao(id: String, p: Vector2) -> void:
 		_txt(String(Dados.especies[esp].nome), 13, Tema.TEXTO, Vector2(0, 84), cel, 120, true, true)
 		_txt("novo no time" if trocou else " / ".join((Dados.especies[esp].elementos as Array).map(func(e): return String(Dados.elementos[e].nome))), 12,
 			Tema.OURO if trocou else Tema.TEXTO_SUAVE, Vector2(0, 103), cel, 120, false, true)
-	var txt := "Duelar"
 	if foi:
-		txt = ("Você venceu. " if id in TresRivais.estado(jogador).venceu else "Você perdeu. ") + "Volta na segunda"
-	var b := Tema.botao(txt, func(): duelar.emit(id), not foi)
-	b.position = Vector2(14, 376)
-	b.custom_minimum_size = Vector2(372, 48)
-	b.disabled = foi or jogador.time().filter(func(m): return not m.caido()).is_empty()
-	c.add_child(b)
-	botoes[id] = b
+		var f2 := Tema.botao(("Você venceu. " if id in TresRivais.estado(jogador).venceu else "Você perdeu. ") + "Volta na segunda", func(): pass)
+		f2.position = Vector2(14, 376)
+		f2.custom_minimum_size = Vector2(372, 48)
+		f2.disabled = true
+		c.add_child(f2)
+		botoes[id] = f2
+		return
+	var sem_time := jogador.time().filter(func(m): return not m.caido()).is_empty()
+	for k in 2:
+		var b := Tema.botao(["Choque de Magos", "Clássico"][k], func(): duelar.emit(id, k == 0), k == 0)
+		b.position = Vector2([14, 232][k], 376)
+		b.custom_minimum_size = Vector2([210, 154][k], 48)
+		b.disabled = sem_time
+		c.add_child(b)
+		(botoes_choque if k == 0 else botoes)[id] = b
 
 
 func _premios() -> void:

@@ -13,6 +13,7 @@ func _init(duelo: DueloChoque, lado: int, ficha: Dictionary, semente := -1) -> v
 	d = duelo
 	q = lado
 	info = ficha
+	_eu().forca = float(info.get("dano", 1.0)) + float(DueloChoque.dados().dano_estilo.get(info.get("estilo", ""), 0.0))
 	if semente >= 0:
 		rng.seed = semente
 	else:
@@ -44,7 +45,7 @@ func pesos() -> Dictionary:
 		p.trocar = 0.45
 	for m in info.get("manias", []):
 		if _vale(String(m.quando)):
-			p[m.faz] = float(p[m.faz]) * float(m.peso)
+			p[m.faz] = float(p[m.faz]) * (1.0 + (float(m.peso) - 1.0) * float(info.get("mania", 1.0)))
 	return p
 
 
@@ -55,6 +56,14 @@ func _vale(quando: String) -> bool:
 			return d.rodada == 1
 		"apanhou":
 			return eu.sofreu > 0.0 and eu.causou <= 0.0
+		"bateu":
+			return eu.causou > 0.0 and eu.sofreu <= 0.0
+		"vantagem":
+			return d.rende(q) > d.rende(1 - q)
+		"desvantagem":
+			return d.rende(q) < d.rende(1 - q)
+		"voce_carga":
+			return _ele().carga == int(d.c.carga_max) - 1
 		"meia_carga":
 			return eu.carga == int(d.c.carga_max) - 1
 		"pouca_vida":

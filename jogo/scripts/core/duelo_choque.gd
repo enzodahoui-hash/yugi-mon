@@ -36,6 +36,7 @@ class Lado:
 	var causou := 0.0
 	var usou_supremo_carta := false
 	var folego := false       # já entrou no Último Fôlego
+	var forca := 1.0          # peso do dano: só os magos do jogo mudam (nível e divisão)
 
 	func eu() -> Lutador:
 		return time[atual]
@@ -74,8 +75,61 @@ static func dados() -> Dictionary:
 	return _dados
 
 
+static var _fichas := {}
+
+
+## Ficha do mago no Choque: a escrita à mão (`magos`) ou a montada de data/rivais.json, com 4 manias do estilo dele.
+## A mesma pessoa tem as mesmas manias em todos os reinos.
 static func mago(id: String) -> Dictionary:
-	return dados().magos.get(id, {})
+	var magos: Dictionary = dados().magos
+	var quem := chave(id)
+	if magos.has(quem):
+		return magos[quem]
+	var rv := Rivais.info(id)
+	if rv.is_empty():
+		return {}
+	if not _fichas.has(id):
+		var nv := Rivais.nivel(id)
+		var f := {"nome": String(rv.nome), "sprite": String(rv.get("sprite", "")), "deck": rv.deck, "estilo": String(rv.estilo), "mania": 1.0,
+			"manias": _manias(quem, String(rv.estilo)), "falas": (dados().falas.get(quem, dados().falas[nv]) as Dictionary).duplicate()}
+		var grupo := ("campeao" if id.ends_with("_4") else "liga") if id.begins_with("liga_") else "geral"
+		var fd := ApresentacaoDuelo.ficha(quem, grupo)
+		f.falas["venceu"] = fd.get("venceu", [])
+		f.falas["perdeu"] = fd.get("perdeu", [])
+		_fichas[id] = com_ajuste(f, dados().niveis[nv])
+	return _fichas[id]
+
+
+## A pessoa, que é quem guarda as manias já percebidas.
+static func chave(id: String) -> String:
+	return id if dados().magos.has(id) or Rivais.info(id).is_empty() else Rivais.pessoa(id)
+
+
+static func _manias(quem: String, estilo: String) -> Array:
+	var r := RandomNumberGenerator.new()
+	r.seed = hash("choque|" + quem)
+	var todas: Array = (dados().estilos[estilo] as Array).duplicate()
+	while todas.size() > 4:
+		todas.remove_at(r.randi_range(1, todas.size() - 1))  # a da abertura fica sempre: é a primeira que se aprende
+	return todas
+
+
+## A ficha com outra força: {dano, forca, le_voce, blefe, mania}. `mania` multiplica o peso das manias.
+static func com_ajuste(f: Dictionary, aj: Dictionary) -> Dictionary:
+	var r := f.duplicate()
+	for k in aj:
+		r[k] = aj[k]
+	return r
+
+
+## O rival na divisão do Circuito: quem manda é a divisão, não o nível do mago.
+static func no_circuito(id: String, div: int, ultimo: bool) -> Dictionary:
+	var l: Array = dados().circuito
+	var r := com_ajuste(mago(id), l[clampi(div, 0, l.size() - 1)])
+	r["deck"] = Circuito.deck(id, div)
+	if ultimo:
+		r.dano = float(r.dano) + float(dados().ultimo)
+	return r
 
 
 func _init(time_a: Array, time_b: Array, deck_a: Array, deck_b: Array, semente := -1) -> void:
@@ -181,6 +235,13 @@ func _mult(l: Lado, alvo: Lutador, g: Dictionary) -> float:
 	return maxf(m, Dados.mult_forte) if l.tem("fusao") else m
 
 
+## O quanto a criatura cresceu. Na liga com limite de PM ela encolhe, e o golpe encolhe junto.
+static func _fator(m: Mistico) -> float:
+	if m.teto_pm <= 0:
+		return Mistico.fator(m.especie_id, m.nivel)
+	return float(m.atk) / maxf(1.0, Mistico.atributo(m.especie_id, "atk", int(m.iv.atk)))
+
+
 ## Dano de um golpe, antes do que a rodada faz com ele.
 func dano(q: int, supremo := false) -> float:
 	var l: Lado = lados[q]
@@ -188,7 +249,7 @@ func dano(q: int, supremo := false) -> float:
 	var a := l.eu()
 	var d := r.eu()
 	var g: Dictionary = a.forte if supremo else a.rapido
-	var x := float(c.poder) * Mistico.fator(a.m.especie_id, a.m.nivel) * (float(a.m.atk) / maxf(1.0, d.m.def))
+	var x := float(c.poder) * l.forca * _fator(a.m) * (float(a.m.atk) / maxf(1.0, d.m.def))
 	x *= _mult(l, d, g) * (1.2 if g.elemento in a.m.elementos else 1.0)
 	x *= (1.0 + l.v("ataque") + l.v("chama")) * (1.0 - l.v("fraco"))
 	x /= (1.0 + r.v("defesa")) * (1.0 - r.v("veneno_def"))
@@ -566,7 +627,7 @@ static func registrar(j: Jogador, venceu: bool, vale: int) -> int:
 
 
 static func manias_vistas(j: Jogador, id: String) -> int:
-	return mini(int(ficha(j).manias.get(id, 0)), (mago(id).get("manias", []) as Array).size())
+	return mini(int(ficha(j).manias.get(chave(id), 0)), (mago(id).get("manias", []) as Array).size())
 
 
 ## Cada duelo até o fim revela mais uma mania do rival. Devolve o texto da nova ("" = já conhece todas).
@@ -575,5 +636,5 @@ static func aprender_mania(j: Jogador, id: String) -> String:
 	var n := manias_vistas(j, id)
 	if n >= ms.size():
 		return ""
-	ficha(j).manias[id] = n + 1
+	ficha(j).manias[chave(id)] = n + 1
 	return String(ms[n].texto)

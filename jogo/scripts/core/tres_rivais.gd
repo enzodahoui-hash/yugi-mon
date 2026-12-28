@@ -129,7 +129,7 @@ static func fala(j: Jogador, id: String) -> String:
 	var d := info(id)
 	var r: Dictionary = estado(j).r[id]
 	var p := Rivais.placar(j, String(r.mago))
-	if p == Vector2i.ZERO:
+	if p == Vector2i.ZERO or int(r.ult) < 0:  # o placar pode vir da rua ou da escola: o marcado ainda não aconteceu
 		return String(d.primeira)
 	var placar := "Estamos em %d a %d" % [p.x, p.y] if p.x == p.y else ("%d a %d para você" % [p.x, p.y] if p.x > p.y else "%d a %d para mim" % [p.y, p.x])
 	var a := resposta(j, id)

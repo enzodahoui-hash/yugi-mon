@@ -3,7 +3,7 @@ extends RefCounted
 ## Circuito dos Magos (data/circuito.json): séries de 5 duelos contra os magos do jogo, divisões e temporadas.
 ## A regra (liga) muda toda semana, e toda semana há uma tabela com 20 magos: 5 sobem e 5 descem de divisão.
 ## Os prêmios são só de mostrar (título, estandarte, moldura e traje), nunca força.
-## Save: Jogador.diario.circuito {temporada, div, topo, sem, pts, lutas, lutas_sem, tirou, dia, series, serie: {rivais, res, liga, premiada}, titulos, premios}.
+## Save: Jogador.diario.circuito {temporada, div, topo, sem, pts, lutas, lutas_sem, tirou, dia, series, serie: {rivais, res, liga, premiada, choque}, titulos, premios}.
 
 static var _cfg: Dictionary = {}
 
@@ -271,7 +271,8 @@ static func barrados(time: Array, id_liga: String) -> Array:
 
 
 ## Sorteia os 5 rivais entre os 19 da sua tabela: 4 alunos ou magos das Ligas e, no fim, um professor ou campeão.
-static func comecar(j: Jogador, rng: RandomNumberGenerator, t := -1) -> Dictionary:
+## `choque`: a série inteira é no Choque de Magos (28/12). Escolhe-se uma vez, para ninguém trocar no duelo difícil.
+static func comecar(j: Jogador, rng: RandomNumberGenerator, t := -1, choque := false) -> Dictionary:
 	t = t if t >= 0 else agora()
 	var e := estado(j, t)
 	if not (e.serie as Dictionary).is_empty():
@@ -285,7 +286,7 @@ static func comecar(j: Jogador, rng: RandomNumberGenerator, t := -1) -> Dictiona
 	escolhidos.append(String(grandes[rng.randi_range(0, grandes.size() - 1)]))
 	var premiada := int(e.series) < int(cfg().series_por_dia)
 	e.series = int(e.series) + 1
-	e.serie = {"rivais": escolhidos, "res": [], "liga": liga(t), "premiada": premiada}
+	e.serie = {"rivais": escolhidos, "res": [], "liga": liga(t), "premiada": premiada, "choque": choque}
 	return e.serie
 
 

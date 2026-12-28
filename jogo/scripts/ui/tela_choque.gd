@@ -21,6 +21,13 @@ var jogador: Jogador
 var time: Array = []       # Mistico: o time inteiro; você escolhe três
 var rivais: Array = []     # Mistico
 var rival_id := "treinadora_vela"
+var info := {}             # ficha do rival já ajustada (DueloChoque.no_circuito); vazia = a ficha dele
+var sprite := ""           # boneco do rival, se a ficha não tiver
+var legenda := ""          # onde é o duelo e o limite de PM
+var musica := "batalha_mago"
+var cor := Color("#c9a0ff")
+var pode_treinar := false  # só na Arena: treino sem relógio e sem prêmio
+var pode_revanche := true
 var reino := "inicial"
 var semente := -1
 var pausada := false       # prints e testes: o relógio não anda
@@ -62,15 +69,15 @@ func _ready() -> void:
 	theme = Tema.obter()
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	clip_contents = true
-	_info = DueloChoque.mago(rival_id)
+	_info = info if not info.is_empty() else DueloChoque.mago(rival_id)
 	for n in ["atacar", "carregar", "contra", "supremo", "trocar", "verso"]:
 		_icones[n] = load("res://arte/ui/choque/%s.png" % n)
 	for el in Dados.elementos:
 		var ic := "res://arte/itens/tipo_%s.png" % el
 		if ResourceLoader.exists(ic):
 			_tipos[el] = load(ic)
-	Som.entrar(self, "batalha_mago")
-	_arena = ArenaGinasio.criar(self, reino, Color("#c9a0ff"))
+	Som.entrar(self, musica)
+	_arena = ArenaGinasio.criar(self, reino, cor)
 	_veu_folego = ColorRect.new()
 	_veu_folego.color = Color(0.05, 0.0, 0.12, 0.62)
 	_veu_folego.size = size
@@ -109,7 +116,9 @@ func _montar_preparo() -> void:
 		_carta_time(p, i, Rect2(40 + i * 118, 290, 110, 178))
 	# o rival e o que você já sabe dele
 	var r := PecasGinasio.painel(p, Rect2(772, 256, 328, 268), Color("#120b22"), Color("#c0453a"), 2, 14)
-	PecasGinasio.texto(r, String(_info.nome), 20, Color("#ffb7a8"), Rect2(14, 8, 300, 28), 0, true)
+	PecasGinasio.texto(r, String(_info.nome), 20, Color("#ffb7a8"), Rect2(14, 8, 200, 28), 0, true)
+	if _info.has("estilo"):  # as manias saem do estilo: quem já enfrentou um igual sabe o que esperar
+		PecasGinasio.texto(r, String(Rivais.dados().estilos[_info.estilo].nome), 15, Tema.TEXTO_SUAVE, Rect2(194, 12, 120, 24), 2)
 	for i in mini(rivais.size(), 3):
 		PecasGinasio.criatura(r, rivais[i], Rect2(14 + i * 102, 38, 88, 88))
 	var ms: Array = _info.get("manias", [])
@@ -121,12 +130,14 @@ func _montar_preparo() -> void:
 	if jogador:
 		var f := DueloChoque.ficha(jogador)
 		PecasGinasio.texto(p, "Seus pontos: %d   Recorde: %d   Vitórias: %d   Derrotas: %d" % [f.pontos, f.recorde, f.vitorias, f.derrotas], 16, Tema.TEXTO_SUAVE, Rect2(40, 486, 700, 26))
+	if legenda != "":
+		PecasGinasio.texto(p, legenda, 16, Color("#9fe0ff"), Rect2(40, 512, 700, 26))
 	PecasGinasio.botao(p, "Voltar", Rect2(40, 568, 170, 56), func(): fechou.emit("saiu"), false, 18)
-	var tr := PecasGinasio.botao(p, "Treinar sem relógio", Rect2(520, 568, 260, 56), func(): comecar(false), false, 18)
-	var va := PecasGinasio.botao(p, "Valendo pontos", Rect2(800, 568, 300, 56), func(): comecar(true), true, 20)
-	PecasGinasio.texto(p, "Treino não dá prêmio nem pontos. Valendo, são 5 segundos por escolha.", 14, Tema.TEXTO_SUAVE, Rect2(520, 536, 580, 24), 2)
+	var va := PecasGinasio.botao(p, "Valendo pontos" if pode_treinar else "Começar o duelo", Rect2(800, 568, 300, 56), func(): comecar(true), true, 20)
+	PecasGinasio.texto(p, "Treino não dá prêmio nem pontos. Valendo, são 5 segundos por escolha." if pode_treinar else "São 5 segundos por escolha.", 14, Tema.TEXTO_SUAVE, Rect2(520, 536, 580, 24), 2)
 	var falta := escolhidos.size() < mini(time.size(), int(DueloChoque.dados().regras.criaturas))
-	tr.disabled = falta
+	if pode_treinar:
+		PecasGinasio.botao(p, "Treinar sem relógio", Rect2(520, 568, 260, 56), func(): comecar(false), false, 18).disabled = falta
 	va.disabled = falta
 
 
@@ -241,11 +252,11 @@ func _por_magos() -> void:
 		eu = Pele.textura("res://arte/personagens/%s_costas.png" % Jogador.id_arte(jogador.genero, jogador.fase_vida()), jogador.tom_pele)
 	if eu:
 		_mago[0] = _figura(self, eu, Rect2(60, 212, 220, 430))
-	var ele := Retratos.corpo(rival_id)
+	var ele := Retratos.corpo(Retratos.id_de(String(_info.nome)))
 	if ele:
 		_mago[1] = _figura(self, ele, Rect2(1040, 170, 160, 290))
 	else:
-		ele = Retratos.do_boneco(String(_info.sprite), false)
+		ele = Retratos.do_boneco(String(_info.sprite) if String(_info.sprite) != "" else sprite, false)
 		if ele:
 			var k := maxf(1.0, floorf(230.0 / ele.get_height()))
 			var tam := Vector2(ele.get_size()) * k
@@ -1095,5 +1106,6 @@ func resultado(linhas: Array, mania := "") -> void:
 		var m := PecasGinasio.painel(p, Rect2(40, 346, 560, 76), Color("#2b1c50"), Color("#9fe0ff"), 2, 12)
 		PecasGinasio.texto(m, "Você percebeu uma mania do rival", 15, Color("#9fe0ff"), Rect2(0, 8, 560, 24), 1)
 		PecasGinasio.texto(m, mania, 18, Color.WHITE, Rect2(0, 34, 560, 30), 1)
-	PecasGinasio.botao(p, "Continuar", Rect2(70, 446, 230, 58), func(): fechou.emit(""), v, 20)
-	PecasGinasio.botao(p, "Revanche" if not v else "Jogar de novo", Rect2(340, 446, 230, 58), func(): fechou.emit("revanche"), not v, 20)
+	PecasGinasio.botao(p, "Continuar", Rect2(70 if pode_revanche else 205, 446, 230, 58), func(): fechou.emit(""), v or not pode_revanche, 20)
+	if pode_revanche:
+		PecasGinasio.botao(p, "Revanche" if not v else "Jogar de novo", Rect2(340, 446, 230, 58), func(): fechou.emit("revanche"), not v, 20)

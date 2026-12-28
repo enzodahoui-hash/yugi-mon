@@ -22,19 +22,19 @@ func abrir(resultado := {}) -> void:
 	tela.jogador = m.jogador
 	tela.resultado = resultado
 	var t := tela
-	t.duelar.connect(func():
+	t.duelar.connect(func(choque: bool):
 		m._fechar_modal(t)
-		lutar.call_deferred())
+		lutar.call_deferred(choque))
 	t.trocar_time.connect(func():
 		m._fechar_modal(t)
 		m.abrir_time.call_deferred())
 	m._abrir_modal(t)
 
 
-func lutar() -> void:
+func lutar(choque := false) -> void:
 	var j: Jogador = m.jogador
 	if not Circuito.em_serie(j):
-		Circuito.comecar(j, m.rng)
+		Circuito.comecar(j, m.rng, -1, choque)
 	var s: Dictionary = Circuito.estado(j).serie
 	var id := Circuito.proximo(j)
 	var rv := Rivais.info(id)
@@ -45,6 +45,9 @@ func lutar() -> void:
 	var cfg := {"nome": String(rv.nome), "rival": id, "n": 3, "nivel_rel": int(aj.nivel_rel), "forca": aj.forca, "esperteza": aj.esperteza, "deck_rival": Circuito.deck(id, int(Circuito.estado(j).div)),
 		"runa": String(s.liga), "conta_runa": false, "circuito": true, "revanche": false, "legenda": "Circuito dos Magos  ·  duelo %d de %d" % [k, int(Circuito.cfg().duelos)],
 		"sprite": String(rv.get("sprite", "")), "fundo": "res://arte/batalha/%s.png" % tema, "musica": "batalha_ginasio" if k == int(Circuito.cfg().duelos) else "batalha_mago"}
+	if bool(s.get("choque", false)):
+		cfg["choque"] = true
+		cfg["ficha_choque"] = DueloChoque.no_circuito(id, int(Circuito.estado(j).div), k == int(Circuito.cfg().duelos))
 	var lutou := [false]
 	var ok: bool = await m._acoes.duelo(cfg, lutou)
 	var na_mao: bool = m._acoes.venceu_na_mao

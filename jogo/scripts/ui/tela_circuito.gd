@@ -2,7 +2,7 @@ class_name TelaCircuito
 extends Control
 ## Circuito dos Magos: sua divisão, a tabela dos 20 magos, a liga da semana, os 5 rivais da série e o prêmio por vitórias.
 
-signal duelar
+signal duelar(choque: bool)  # só vale ao começar a série: depois ela segue no mesmo jeito
 signal trocar_time
 
 var jogador: Jogador
@@ -10,6 +10,7 @@ var resultado := {}  ## o duelo que acabou agora (Circuito.registrar), para most
 var t_agora := -1  # testes
 var btn_duelar: Button  # testes
 var btn_time: Button  # testes
+var btn_classico: Button  # só antes de começar a série
 var _lado: Panel
 var _ver_divisoes := false
 
@@ -134,7 +135,7 @@ func _serie(e: Dictionary) -> void:
 		if int(resultado.pos) != int(resultado.pos_antes):
 			var sobe := int(resultado.pos) < int(resultado.pos_antes)
 			_txt("%dº → %dº lugar" % [int(resultado.pos_antes), int(resultado.pos)], 18, Tema.OURO if sobe else Color("#ff9d8f"), Vector2(420, 11), c, 180, true)
-	_txt("%s · %s" % [liga.nome, "até %s de PM" % Rotina.milhar(int(liga.teto)) if int(liga.teto) > 0 else "sem limite"], 14, Color(String(liga.cor)).lightened(0.25), Vector2(18, 38), c, 400)
+	_txt(("Choque de Magos · " if bool(mostra.get("choque", false)) else ("Duelo clássico · " if not mostra.is_empty() else "")) + "%s · %s" % [liga.nome, "até %s de PM" % Rotina.milhar(int(liga.teto)) if int(liga.teto) > 0 else "sem limite"], 14, Color(String(liga.cor)).lightened(0.25), Vector2(18, 38), c, 400)
 	var res: Array = mostra.get("res", [])
 	for k in 5:
 		_rival(c, Vector2(18 + k * 115, 64), String(mostra.rivais[k]) if not mostra.is_empty() else "", res[k] if k < res.size() else null, not fim and not s.is_empty() and k == res.size(), k)
@@ -148,7 +149,10 @@ func _serie(e: Dictionary) -> void:
 		var est := Rivais.estilo(id)
 		var placar := Rivais.texto_placar(jogador, id)
 		_txt("Próximo: %s  ·  estilo %s" % [Rivais.info(id).nome, est.nome], 17, Tema.TEXTO, Vector2(18, y), c, 570, true)
-		_txt("%s%s." % [String(est.texto)[0].to_upper(), String(est.texto).substr(1)], 14, Tema.TEXTO_SUAVE, Vector2(18, y + 25), c, 570)
+		var dica := "%s%s." % [String(est.texto)[0].to_upper(), String(est.texto).substr(1)]
+		if bool(s.get("choque", false)):
+			dica = "Manias que você já percebeu: %d de %d. Cada duelo mostra mais uma." % [DueloChoque.manias_vistas(jogador, id), (DueloChoque.mago(id).manias as Array).size()]
+		_txt(dica, 14, Tema.TEXTO_SUAVE, Vector2(18, y + 25), c, 570)
 		_txt(placar + "." if placar != "" else "Vocês nunca duelaram.", 14, Color("#8fd0ff"), Vector2(18, y + 45), c, 570)
 	else:
 		_txt("Quatro magos e, no fim, um professor ou campeão. Você luta quando quiser:", 14, Tema.TEXTO_SUAVE, Vector2(18, y), c, 570)
@@ -158,19 +162,21 @@ func _serie(e: Dictionary) -> void:
 	var fora := Circuito.barrados(time, liga_id)
 	if not fora.is_empty():
 		_txt(" ".join(fora), 14, Color("#ff9d8f"), Vector2(18, 262), c, 570, true)
-	var txt := "Começar a série"
-	if not s.is_empty():
-		txt = "Duelo %d de 5" % (res.size() + 1)
-	elif fim:
-		txt = "Nova série"
-	btn_duelar = Tema.botao(txt, func(): duelar.emit(), true)
+	var nova := s.is_empty()  # a série inteira segue o jeito escolhido no começo
+	btn_duelar = Tema.botao("Série em Choque" if nova else "Duelo %d de 5" % (res.size() + 1), func(): duelar.emit(nova or bool(s.get("choque", false))), true)
 	btn_duelar.position = Vector2(344 + 18, 168 + 270 + (12 if not fora.is_empty() else 0))
-	btn_duelar.custom_minimum_size = Vector2(300, 46 if fora.is_empty() else 38)
+	btn_duelar.custom_minimum_size = Vector2(196 if nova else 300, 46 if fora.is_empty() else 38)
 	btn_duelar.disabled = not fora.is_empty() or time.is_empty()
 	add_child(btn_duelar)
+	if nova:
+		btn_classico = Tema.botao("Série clássica", func(): duelar.emit(false))
+		btn_classico.position = Vector2(344 + 224, btn_duelar.position.y)
+		btn_classico.custom_minimum_size = Vector2(178, btn_duelar.custom_minimum_size.y)
+		btn_classico.disabled = btn_duelar.disabled
+		add_child(btn_classico)
 	btn_time = Tema.botao("Trocar o time", func(): trocar_time.emit())
-	btn_time.position = Vector2(344 + 330, btn_duelar.position.y)
-	btn_time.custom_minimum_size = Vector2(256, btn_duelar.custom_minimum_size.y)
+	btn_time.position = Vector2(344 + (412 if nova else 330), btn_duelar.position.y)
+	btn_time.custom_minimum_size = Vector2(174 if nova else 256, btn_duelar.custom_minimum_size.y)
 	add_child(btn_time)
 
 
