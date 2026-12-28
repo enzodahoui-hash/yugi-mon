@@ -122,9 +122,41 @@ func _initialize() -> void:
 	tela.sel = "picareta_vermelha"
 	tela._montar()
 	await _print("oficina_bloqueado")
+	# toques: ramo, cartão, comprar e o que ele abre
+	_tocar(tela, "ramo", "casa")
+	_checar(tela.ramo == "casa" and tela.sel == "" and _achar(tela, "no", "casa_2") != null, "o ramo mostra os cartões dele")
+	_checar(_achar(tela, "no", "picareta_comum") == null, "e só os dele")
+	for ra in Oficina.ramos():
+		_tocar(tela, "ramo", String(ra.id))
+		for nn in ra.nos:
+			_checar(_achar(tela, "no", String(nn.id)) != null, "cartão de " + String(nn.nome))
+		if ra.id == "captura":
+			await _print("oficina_captura")
+	_tocar(tela, "ramo", "picaretas")
+	_tocar(tela, "no", "cabo_freixo")
+	_checar(tela.sel == "cabo_freixo", "tocar no cartão abre a ficha")
+	for bt in tela.find_children("*", "Button", true, false):
+		if bt.text == "Comprar" and not bt.is_queued_for_deletion():
+			bt.pressed.emit()
+			break
+	_checar(Oficina.tem(j2, "cabo_freixo") and j2.inventario.aco_negro == 6000, "o botão Comprar compra")
 	tela.queue_free()
 	print("OFICINA OK" if falhas == 0 else "OFICINA FALHOU (%d)" % falhas)
 	quit(1 if falhas > 0 else 0)
+
+
+func _achar(t: Control, chave: String, valor: String) -> Button:
+	for b in t.find_children("*", "Button", true, false):
+		if b.has_meta(chave) and String(b.get_meta(chave)) == valor and not b.is_queued_for_deletion():
+			return b
+	return null
+
+
+func _tocar(t: Control, chave: String, valor: String) -> void:
+	var b := _achar(t, chave, valor)
+	_checar(b != null, "botão %s %s" % [chave, valor])
+	if b != null:
+		b.pressed.emit()
 
 
 func _print(nome: String) -> void:

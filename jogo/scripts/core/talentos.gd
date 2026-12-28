@@ -63,7 +63,7 @@ static func motivo(j: Jogador, id: String) -> String:
 	var c := int(d.camada)
 	if d.get("marco", false):
 		if nos_comprados_na_camada(j, String(d.ramo), c) < 4:
-			return "Exige 4 talentos da camada %d deste ramo (%d/4)." % [c, nos_comprados_na_camada(j, String(d.ramo), c)]
+			return "Exige 4 talentos desta etapa (%d de 4)." % [nos_comprados_na_camada(j, String(d.ramo), c)]
 		if c > 1 and not tem(j, "%s_m%d" % [d.ramo, c - 1]):
 			return "Exige o marco anterior."
 	elif c > 1 and not tem(j, "%s_m%d" % [d.ramo, c - 1]):
@@ -82,6 +82,19 @@ static func comprar(j: Jogador, id: String) -> String:
 	j.inventario.essencia_mistica -= int(no(id).custo)
 	j.talentos[id] = true
 	return ""
+
+
+## Talentos comuns da etapa que dá para aprender agora, na ordem, até onde a Seiva alcança.
+static func ao_alcance(j: Jogador, ramo: String, camada: int) -> Array:
+	var l: Array = []
+	var resta: int = j.inventario.essencia_mistica
+	for id in nos_do_ramo(ramo):
+		var d := no(id)
+		if int(d.camada) != camada or d.get("marco", false) or motivo(j, id) != "" or int(d.custo) > resta:
+			continue
+		resta -= int(d.custo)
+		l.append(id)
+	return l
 
 
 static func essencia_gasta(j: Jogador) -> int:

@@ -103,6 +103,7 @@ Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), 
   Folha com uma pose só por direção (3 colunas iguais): `python3 ferramentas/dar_passos.py <id>` cria os dois passos.
 - Salas: `gerar_interiores.py` põe os móveis com função e `mobiliar_salas.py` enche o resto com as peças do tema, sem fechar caminho. Móvel novo
   (quadro na parede do fundo: `na_parede`) precisa de uma frase em `data/curiosidades.json` (o `teste_salas` acusa) e de entrar em `TIPO` ou `TEMA`.
+- Telas do Mural e da Árvore (28/12): um ramo do Mural por vez (`ramo`) e uma etapa da Árvore aberta (`etapa`: Raiz, Tronco, Copa); nada abaixo de 15 px. Ramo com mais de 10 nós não cabe na grade do Mural. Talento com efeito novo entra em `ICONES` da `tela_arvore.gd`.
 - Mural da Oficina: nó novo sem sistema entra em `EM_BREVE` do `gerar_oficina.py`; hoje nenhum está lá, e o `teste_desbloqueios` acusa "em breve" nos dados. Item de tempo novo entra em `Colecao.INCENSOS` e em `totens.json` → `efeitos`.
 - Tela nova do mundo: cabe em 1280x720 com o save cheio (deck de 25 cartas, dinheiro de sete dígitos). Entre com ela no `teste_telas_cabem`, que abre todas e acusa o que passa da borda e item sem ícone.
 - Desenho: textura usada em `_draw` vem de `_textura()` ou de uma variável do nó; `load()` local vira quadrado branco.

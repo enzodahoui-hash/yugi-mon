@@ -114,6 +114,28 @@ func _initialize() -> void:
 	tela.sel = "elemental_fogo_2"
 	tela._montar()
 	await _print("arvore_elemental")
+	# de uma vez: só o que a Seiva paga, e o marco continua à parte
+	var j3 := Jogador.novo("Novo", "agua", rng)
+	j3.nivel = 12
+	j3.inventario.essencia_mistica = 65
+	_checar(Talentos.ao_alcance(j3, "domador", 1).size() == 3 and Talentos.ao_alcance(j3, "domador", 2).is_empty(), "65 de Seiva pagam 3 talentos da Raiz")
+	tela.jogador = j3
+	tela.ramo = "domador"
+	tela.sel = ""
+	tela.etapa = 0
+	tela._montar()
+	_checar(tela.etapa == 1, "abre na primeira etapa que falta")
+	for bt in tela.find_children("*", "Button", true, false):
+		if bt.has_meta("varios") and not bt.is_queued_for_deletion():
+			bt.pressed.emit()
+			break
+	_checar(j3.talentos.size() == 3 and j3.inventario.essencia_mistica == 5, "o botão aprende os 3")
+	for bt in tela.find_children("*", "Button", true, false):
+		if bt.has_meta("etapa") and int(bt.get_meta("etapa")) == 3 and not bt.is_queued_for_deletion():
+			bt.pressed.emit()
+			break
+	_checar(tela.etapa == 3, "tocar na faixa abre a etapa")
+	await _print("arvore_copa")
 	tela.queue_free()
 	print("TALENTOS OK" if falhas == 0 else "TALENTOS FALHOU (%d)" % falhas)
 	quit(1 if falhas > 0 else 0)
