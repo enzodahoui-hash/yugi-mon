@@ -151,7 +151,7 @@ static func estado_especie(j: Jogador, id: String) -> String:
 	if j == null:
 		return "capturada"
 	var base := Progressao.especie_base(id)
-	if j.diario.especies_capturadas.has(id):
+	if j.diario.especies_capturadas.has(id) or j.diario.get("evolucoes", {}).has(id):  # a forma que já evoluiu de novo continua sua
 		return "capturada"
 	for m in j.estabulo:
 		if m.especie_id == id:

@@ -6506,10 +6506,11 @@ func escolher_runa(adversario: String, time: Array, premio_fixo := 0) -> String:
 	return id
 
 
-func abrir_rastreio() -> void:
+func abrir_rastreio(especie := "") -> void:
 	if bloqueado or not Rastreio.desbloqueado(jogador):
 		return
 	var cena := TelaRastreio.new()
+	cena.escolhida = especie
 	cena.jogador = jogador
 	cena.mundo = self
 	_abrir_modal(cena)

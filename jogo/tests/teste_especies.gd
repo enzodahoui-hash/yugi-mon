@@ -204,6 +204,8 @@ func _initialize() -> void:
 	tela.mudar_filtro("lutador")
 	tela.mostrar("invictor")
 	await _print("bestiario_lutadores")
+	tela.queue_free()
+	await _bestiario_novo()
 
 	if falhas == 0:
 		print("ESPECIES OK")
@@ -217,3 +219,79 @@ func _print(nome: String) -> void:
 		return
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png("res://prints/%s.png" % nome)
+
+
+## Bestiário refeito (29/12): busca, situação, filtros que somam e quanto falta em cada tipo.
+func _bestiario_novo() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 29
+	var j := Jogador.novo("Aprendiz", "fogo", rng)
+	for id in ["tatuzim", "colibrisa", "botinho", "rubrinho", "granitor", "ventrilho"]:
+		j.diario.especies_vistas[id] = 1
+	for id in ["brasalim", "tatuzim", "corujito", "granitor", "marevoa"]:
+		j.diario.especies_vistas[id] = 1
+		j.diario.especies_capturadas[id] = 3
+	j.diario["evolucoes"] = {"brasarion": 1, "brasoberano": 1}
+	var t := TelaBestiario.new()
+	t.jogador = j
+	root.add_child(t)
+	await process_frame
+	_checar(ArteCriatura.estado_especie(j, "brasarion") == "capturada", "a forma do meio continua sua depois de evoluir de novo")
+	_checar(t.contar(t._ordem) == [7, t._ordem.size()], "conta as 7 formas (%s)" % str(t.contar(t._ordem)))
+	_checar(t._grade.get_child_count() == 24 and t._paginas() == ceili(t._ordem.size() / 24.0), "24 por página (%d páginas)" % t._paginas())
+	await _print("bestiario_novo")
+	var alto := 0.0
+	var maior := ""
+	for id in t._ordem:  # a ficha de qualquer uma cabe acima do botão Fechar
+		t._estado[id] = "capturada"
+		j.diario.especies_capturadas[id] = 1
+		t.mostrar(id)
+		await process_frame
+		await process_frame
+		if t._detalhe.get_combined_minimum_size().y > alto:
+			alto = t._detalhe.get_combined_minimum_size().y
+			maior = id
+	_checar(alto <= 606.0, "a ficha mais comprida cabe (%d, %s)" % [alto, maior])
+	j.diario.especies_capturadas = {"brasalim": 3, "tatuzim": 3, "corujito": 3, "granitor": 3, "marevoa": 3}
+	for id in t._ordem:
+		t._estado[id] = ArteCriatura.estado_especie(j, id)
+	t.mostrar("brasalim")
+	t._mudar_pagina(-1)
+	_checar(t.pagina == 0, "não passa da primeira página")
+	t._mudar_pagina(99)
+	_checar(t.pagina == t._paginas() - 1 and t._grade.get_child_count() > 0, "a última página tem espécies")
+	t._botoes_situacao["tenho"].pressed.emit()
+	_checar(t.ids_filtrados().size() == 7 and t.pagina == 0, "Tenho mostra as 7")
+	t._botoes_situacao["faltam"].pressed.emit()
+	_checar(t.ids_filtrados().size() == t._ordem.size() - 7, "Faltam mostra o resto")
+	t._botoes_situacao["evoluir"].pressed.emit()
+	var so: Array = t.ids_filtrados()
+	_checar("ondaris" in so and "basaltor" in so and not "glaciomar" in so and not "brasarion" in so, "Só evoluir: a forma seguinte de quem você tem")
+	t.mostrar("ondaris")
+	await _print("bestiario_so_evoluir")
+	t.limpar_filtros()
+	t._abrir_filtros()
+	await process_frame
+	var pecas: Array = t._filtros.find_children("*", "Button", true, false).filter(func(b): return b.has_meta("filtro"))
+	_checar(pecas.size() >= 20, "o quadro tem tipos, raridades e grupos (%d)" % pecas.size())
+	pecas.filter(func(b): return b.get_meta("filtro") == "fogo")[0].pressed.emit()
+	await process_frame
+	await process_frame
+	pecas = t._filtros.find_children("*", "Button", true, false).filter(func(b): return b.has_meta("filtro") and b.get_meta("filtro") == "rara")
+	pecas[0].pressed.emit()
+	await process_frame
+	await process_frame
+	_checar(t.filtros_ligados() == 2 and t.ids_filtrados().all(func(id): return "fogo" in Dados.especies[id].elementos and Dados.especies[id].raridade == "rara"), "tipo e raridade somam")
+	await _print("bestiario_filtros")
+	t._fechar_filtros()
+	await _print("bestiario_filtrado")
+	t.limpar_filtros()
+	t._campo.text = "tatu"
+	t._campo.text_changed.emit("tatu")
+	_checar("tatuzim" in t.ids_filtrados() and t.ids_filtrados().size() <= 3, "a busca acha pelo nome antigo")
+	var escondida: String = t._ordem.filter(func(id): return t._estado[id] == "nunca")[0]
+	t._campo.text_changed.emit(String(Dados.especies[escondida].nome))
+	_checar(not escondida in t.ids_filtrados(), "a busca não entrega quem você nunca viu")
+	await _print("bestiario_vazio")
+	t.queue_free()
+	await process_frame

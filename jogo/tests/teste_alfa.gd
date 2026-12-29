@@ -220,6 +220,15 @@ func _tela(rng: RandomNumberGenerator) -> void:
 	_ok(Alfa.barra_chamado(j, "tatuzim", Rotina.agora()) == "" and not Alfa.atende(lendaria), "espécie vista atende, lendária não")
 	_ok(Alfa.barra_chamado(j, "gotelim", Rotina.agora()) != "" or j.diario.especies_vistas.has("gotelim") or j.diario.especies_capturadas.has("gotelim"), "só quem já foi vista")
 	mundo.abrir_bestiario()
+	var b0: TelaBestiario = await _achar(func(c): return c is TelaBestiario)
+	b0.mostrar("tatuzim")
+	await process_frame
+	b0._detalhe.find_children("*", "Button", true, false).filter(func(b): return b.text == "Ver no Rastreio")[0].pressed.emit()
+	var ras: TelaRastreio = await _achar(func(c): return c is TelaRastreio)
+	_ok(ras != null and ras.escolhida == "tatuzim", "Ver no Rastreio abre na mesma espécie")
+	mundo._fechar_modal(ras)
+	await process_frame
+	mundo.abrir_bestiario()
 	var bes: TelaBestiario = await _achar(func(c): return c is TelaBestiario)
 	bes.mostrar("tatuzim")
 	for i in 20: await process_frame
