@@ -257,7 +257,8 @@ func _mundo() -> void:
 			bo.objetivo.guarda.hp = 0
 			bo._verificar()
 			_ok(bo.objetivo.leva != null and bo.estado != Batalha.Estado.VITORIA, "derrubar a guardiã não basta: alguém pega a relíquia")
-			for k in 900:
+			var ate := Time.get_ticks_msec() + 25000  # por tempo: com a máquina cheia, contar quadros falhava
+			while Time.get_ticks_msec() < ate:
 				if cena._obj_vis.leva != null: break
 				await process_frame
 			_ok(cena._obj_vis.leva != null, "a tela mostra quem pegou a relíquia")

@@ -173,6 +173,7 @@ func _tela(rng: RandomNumberGenerator) -> void:
 	mundo.jogador = j
 	mundo.entrada_real = false
 	mundo._vaga_apresentada = true
+	mundo._ate_conquistas = 99999  # uma conquista paga Pó e estragaria a conta do chamado
 	root.add_child(mundo)
 	for i in 30: await process_frame
 	for i in 60:
