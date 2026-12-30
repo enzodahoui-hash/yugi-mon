@@ -814,7 +814,7 @@ func _toque_na_criatura(ev: InputEvent, do_jogador: bool) -> void:
 	if not (batalha.pode_agir() or batalha.estado == Batalha.Estado.TROCA_OBRIGATORIA):
 		return
 	if not FichaBatalha.fechar(tela):
-		FichaBatalha.abrir(tela, batalha.mistico_ativo() if do_jogador else batalha.inimigo, do_jogador)
+		FichaBatalha.abrir(tela, batalha.mistico_ativo() if do_jogador else batalha.inimigo, do_jogador, "", -1 if do_jogador else _pm_ini())
 
 
 ## Atalhos: 1 a 4 golpes, C carta, V velocidade, R automático, Esc fecha a ficha.
@@ -1560,8 +1560,11 @@ func _atualizar() -> void:
 	sub_jog.text = "Nv %d · PM %d" % [a.nivel, a.pm()]
 	nome_ini.text = ini.nome_exibido() + ini.marcas(false)
 	estrela_ini.visible = ini.cintilante
-	sub_ini.text = ("ALFA DOURADO · " if dourado else ("ALFA · " if alfa else "")) + "Nv %d · PM %d%s" % [ini.nivel, ini.pm(), "  · aprisionado" if batalha.aprisionado else ""]
-	els_ini.text = "HP %d / %d   ·   %s   ·   %s" % [_hp_vis.ini[0], _hp_vis.ini[1], _els(ini.elementos), SeloRaridade.nome(ini.raridade)]
+	nome_ini.add_theme_font_size_override("font_size", 22 if nome_ini.text.length() < 11 else 19)  # nome comprido não empurra o PM
+	sub_ini.text = "Nv %d%s · PM %d" % [ini.nivel, _nivel_que_chega(), _pm_ini()]
+	sub_ini.tooltip_text = _dica_pm()
+	sub_ini.mouse_filter = Control.MOUSE_FILTER_PASS
+	els_ini.text = _linha_ini(ini)
 	_barra(hp_jog, _hp_vis.jog[0], _hp_vis.jog[1], not _tocando)
 	_barra(hp_ini, _hp_vis.ini[0], _hp_vis.ini[1], not _tocando)
 	hp_txt_jog.text = "HP %d / %d   ·   %s" % [_hp_vis.jog[0], _hp_vis.jog[1], _els(a.elementos)]
@@ -1840,6 +1843,41 @@ func _perguntar_fruta() -> void:
 	v.add_child(Tema.botao_sair("✕  Sair da batalha (deixar ir)", func(): batalha.desistir_captura(); _mostrar_fim()))
 
 
+## Vida, elementos, raridade e marcas do inimigo. Sem espaço para tudo, a raridade sai daqui (continua na ficha).
+func _linha_ini(ini: Mistico) -> String:
+	var p := ["HP %d / %d" % [_hp_vis.ini[0], _hp_vis.ini[1]], _els(ini.elementos), SeloRaridade.nome(ini.raridade)]
+	if alfa or dourado:
+		p.append("ALFA DOURADO" if dourado else "ALFA")
+	if batalha.aprisionado:
+		p.append("presa")
+	var larg := func(sep: String) -> float: return els_ini.get_theme_font("font").get_string_size(sep.join(p), HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+	if larg.call("  ·  ") <= 376.0:
+		return "  ·  ".join(p)
+	p.remove_at(2)
+	if larg.call("  ·  ") <= 376.0:
+		return "  ·  ".join(p)
+	if larg.call(" · ") > 376.0 and dourado:
+		p[2] = "ALFA"
+	return " · ".join(p)
+
+
+## O PM com que a criatura chega na bolsa. A vida e o ataque a mais que ela tem na luta não contam.
+func _pm_ini() -> int:
+	return Progressao.pm_na_bolsa(batalha.inimigo, "selvagem", batalha.sem_captura)
+
+
+func _dica_pm() -> String:
+	if batalha.sem_captura:
+		return "Na luta ela tem mais vida e ataque que o normal."
+	return "PM que ela vai ter com você. Na luta ela tem mais vida e ataque."
+
+
+## Selvagem acima do teto chega mais baixa: sem isto o PM parece pequeno para o nível.
+func _nivel_que_chega() -> String:
+	var nv := Progressao.nivel_chegada(batalha.inimigo.especie_id, "selvagem", batalha.inimigo.nivel)
+	return " (vem no %d)" % nv if nv < batalha.inimigo.nivel and not batalha.sem_captura else ""
+
+
 func _captura_arremesso() -> void:
 	for c in sobreposicao.get_children():
 		c.queue_free()
@@ -1851,7 +1889,7 @@ func _captura_arremesso() -> void:
 	tc.usa_selos_do_jogador = true
 	if batalha.fruta_captura != "" and jogador.inventario.quantidade(batalha.fruta_captura) > 0:
 		tc.fruta = batalha.fruta_captura
-	tc.titulo = "%s está enfraquecido!" % batalha.inimigo.nome_exibido()
+	tc.titulo = "%s está enfraquecido!  ·  PM %d" % [batalha.inimigo.nome_exibido(), _pm_ini()]
 	sobreposicao.add_child(tc)
 	await tc.terminou
 	antes_premio = PremioRaid.retrato(jogador)

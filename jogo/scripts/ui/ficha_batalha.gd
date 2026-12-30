@@ -6,7 +6,7 @@ extends PanelContainer
 const LARG := 372.0
 
 
-static func abrir(pai: Control, m: Mistico, do_jogador: bool, extra := "") -> FichaBatalha:
+static func abrir(pai: Control, m: Mistico, do_jogador: bool, extra := "", pm := -1) -> FichaBatalha:
 	fechar(pai)
 	var f := FichaBatalha.new()
 	f.name = "FichaBatalha"
@@ -14,7 +14,7 @@ static func abrir(pai: Control, m: Mistico, do_jogador: bool, extra := "") -> Fi
 	f.mouse_filter = Control.MOUSE_FILTER_STOP
 	f.add_theme_stylebox_override("panel", Tema.caixa(Color(0.07, 0.05, 0.15, 0.97), 16, Tema.cor_elemento(String(m.elementos[0])), 3, 12))
 	pai.add_child(f)
-	f._montar(m, do_jogador, extra)
+	f._montar(m, do_jogador, extra, pm)
 	f.reset_size()
 	var alt := f.get_combined_minimum_size().y
 	# do lado contrário da criatura, para não tampar quem o jogador está olhando
@@ -77,7 +77,7 @@ func _texto(v: VBoxContainer, bb: String, tam := 15) -> void:
 	v.add_child(r)
 
 
-func _montar(m: Mistico, do_jogador: bool, extra: String) -> void:
+func _montar(m: Mistico, do_jogador: bool, extra: String, pm: int) -> void:
 	custom_minimum_size = Vector2(LARG, 0)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 5)
@@ -85,7 +85,7 @@ func _montar(m: Mistico, do_jogador: bool, extra: String) -> void:
 	add_child(v)
 	var t := Tema.label(m.nome_exibido() + m.marcas(), 22, Tema.OURO, true)
 	v.add_child(t)
-	v.add_child(Tema.label("Nv %d · PM %d · %s · HP %d/%d%s" % [m.nivel, m.pm(), SeloRaridade.nome(m.raridade), m.hp, m.hp_max, extra], 14, Tema.TEXTO_SUAVE))
+	v.add_child(Tema.label("Nv %d · PM %d · %s · HP %d/%d%s" % [m.nivel, pm if pm >= 0 else m.pm(), SeloRaridade.nome(m.raridade), m.hp, m.hp_max, extra], 14, Tema.TEXTO_SUAVE))
 	_texto(v, _cores(m.elementos))
 	var fr := fraquezas(m)
 	_texto(v, "[color=#ff9d8f]Apanha mais de:[/color]  " + _cores(fr.apanha))

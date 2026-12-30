@@ -111,6 +111,13 @@ static func chegar(m: Mistico, origem: String, rng: RandomNumberGenerator) -> bo
 	return true
 
 
+## O PM que a selvagem vai ter na bolsa: sem a vida e o ataque a mais que ela só tem na luta, e já no nível de chegada
+## (pedido do dono em 30/12). `fica` = não dá para capturar: PM normal no nível dela.
+static func pm_na_bolsa(m: Mistico, origem := "selvagem", fica := false) -> int:
+	var nv := m.nivel if fica else nivel_chegada(m.especie_id, origem, m.nivel)
+	return Mistico.criar(m.especie_id, nv, RandomNumberGenerator.new(), m.iv).pm()
+
+
 ## Deixou algum rastro de luta? Grama e torre contam batalha; duelo e raid só deixam golpe, XP ou ponto de batalha.
 static func ja_lutou(m: Mistico) -> bool:
 	var e: Dictionary = m.estatisticas

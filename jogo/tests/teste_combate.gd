@@ -13,6 +13,7 @@ func _initialize() -> void:
 	Dados.garantir()
 	rng.seed = 77
 	_previsao()
+	_pm_da_bolsa()
 	_automatico()
 	_resumo()
 	_velocidade()
@@ -83,6 +84,24 @@ func _previsao() -> void:
 		_ok(int(am.previsao.max) <= ceili(m.hp_max * 0.34), "a ameaça respeita o teto da batalha comum")
 	forte.hp = 1
 	_ok(String(ba.previsao(m, forte, GOLPE).nocaute) == "certo", "nocaute certo com o alvo em 1 de vida")
+
+
+## O PM que a luta mostra (30/12) é o PM com que a criatura entra na bolsa, de verdade.
+func _pm_da_bolsa() -> void:
+	for id in ["rubrossauro", "brasalim", "marevoa", "gelino", "zenitar"]:
+		for nivel in [8, 23, 45]:
+			for alfa in [false, true]:
+				var j := Jogador.novo("T", "fogo", rng)
+				var ini := Campanha.criar_selvagem(id, nivel, 3, rng)
+				if alfa:
+					Alfa.engrossar(ini)
+				var na_luta := ini.pm()
+				var mostra := Progressao.pm_na_bolsa(ini)
+				var b := Batalha.new(_time(["gelino"], 40), ini, [], 3)
+				b.estado = Batalha.Estado.CAPTURADO
+				Campanha.aplicar_resultado(j, b, "teste")
+				_ok(j.estabulo.back() == ini and ini.pm() == mostra, "%s do %d: mostra PM %d e chega com %d" % [id, nivel, mostra, ini.pm()])
+				_ok(mostra < na_luta, "%s do %d: o PM inflado da luta (%d) não aparece" % [id, nivel, na_luta])
 
 
 const GOLPE := "investida"
@@ -201,6 +220,24 @@ func _tela_comum() -> void:
 	_ok(cena.perigo_lbl.get_global_rect().end.x <= 1246.0, "aviso de perigo dentro do painel")
 	await _foto("carta_longa")
 	cena.batalha.carta_atual = guardada
+	# o painel do inimigo cabe com qualquer espécie, mesmo Alfa Dourado, presa e acima do nível de chegada
+	cena.alfa = true
+	cena.dourado = true
+	cena.batalha.aprisionado = true
+	for id in Dados.especies:
+		var g := Mistico.criar(id, 50, rng, {"hp": 15, "atk": 15, "def": 15}, 4.0, 1.4)
+		g.cintilante = true
+		g.sexo = "macho"
+		cena.batalha.inimigo = g
+		cena._hp_vis.ini = [g.hp, g.hp_max]
+		cena._atualizar()
+		await process_frame
+		_ok(cena.els_ini.get_parent().get_global_rect().end.x <= 1250.0 and cena.sub_ini.get_global_rect().end.x <= 1250.0, "painel do inimigo cabe: %s (%d; linhas %d e %d)" % [g.nome, cena.sub_ini.get_global_rect().end.x, cena.sub_ini.get_parent().get_combined_minimum_size().x, cena.els_ini.get_combined_minimum_size().x])
+	cena.alfa = false
+	cena.dourado = false
+	cena.batalha.aprisionado = false
+	cena.batalha.inimigo = ini
+	cena._hp_vis.ini = [ini.hp, ini.hp_max]
 	cena._atualizar()
 	var cl := InputEventMouseButton.new()
 	cl.button_index = MOUSE_BUTTON_LEFT
