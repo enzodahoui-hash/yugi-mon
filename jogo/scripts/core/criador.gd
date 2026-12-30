@@ -1,14 +1,18 @@
 class_name Criador
 extends RefCounted
 ## Modo criador (pedido do dono em 24/12: "liberado apenas para mim, podendo aumentar de nível e assim sentir").
-## Liga com `misticos criador` ou pelo botão do Menu (30/12: "onde fica o modo criador"), só no Godot do projeto: a versão
-## do navegador e o jogo exportado nunca têm.
+## Liga com `misticos criador` ou pelo botão do Menu (30/12: "onde fica o modo criador"), no Godot do projeto. No
+## navegador (30/12: "estou sem o pc") só com o link do dono, que leva a chave; aqui fica apenas o SHA-256 dela, porque o
+## repositório é público. O jogo exportado para outros lugares nunca tem.
 ## Joga num save à parte (cópia do de verdade), para testar à vontade sem estragar o progresso.
 
 const SAVE := "user://save_criador.json"
+const CHAVE_SHA := "5c766b317feee9af1ce619b6ace7229c65635b1352d5ba85e5db3ff6d48b7c1d"
+const CHAVE_GUARDADA := "user://criador_web.txt"  # quem abriu pelo link uma vez não precisa dele de novo neste navegador
 
 static var forcado := false  # testes
 static var escolha := -1  # -1: vale o comando com que o jogo abriu; 0: voltou ao jogo de verdade; 1: entrou pelo botão
+static var _web := -1  # -1: ainda não olhou o endereço da página
 static var xp_vezes := 1  # XP ganho nas lutas e em tudo mais, enquanto o jogo estiver aberto
 
 
@@ -16,9 +20,31 @@ static func ligado() -> bool:
 	return forcado or (disponivel() and (escolha == 1 or escolha < 0 and "--criador" in OS.get_cmdline_user_args()))
 
 
-## O botão só existe no computador do dono, com o Godot do projeto.
+## O botão só existe para o dono: no computador, com o Godot do projeto; no navegador, com a chave.
 static func disponivel() -> bool:
-	return OS.has_feature("editor") and not OS.has_feature("web")
+	return _aberto_no_navegador() if OS.has_feature("web") else OS.has_feature("editor")
+
+
+static func chave_serve(chave: String) -> bool:
+	return chave != "" and chave.sha256_text() == CHAVE_SHA
+
+
+## Endereço com `#criador=CHAVE`: abre direto no modo criador, guarda a chave e a tira da barra de endereço.
+static func _aberto_no_navegador() -> bool:
+	if _web < 0:
+		_web = 0
+		var link := str(JavaScriptBridge.eval("(location.hash.match(/criador=([a-z0-9]+)/)||['',''])[1]"))
+		if chave_serve(link):
+			_web = 1
+			escolha = 1
+			var f := FileAccess.open(CHAVE_GUARDADA, FileAccess.WRITE)
+			if f != null:
+				f.store_string(link)
+				f.close()
+			JavaScriptBridge.eval("history.replaceState(null, '', location.pathname + location.search)")
+		elif FileAccess.file_exists(CHAVE_GUARDADA) and chave_serve(FileAccess.get_file_as_string(CHAVE_GUARDADA)):
+			_web = 1
+	return _web == 1
 
 
 ## Entra ou sai. O save só troca em `preparar`, já no menu inicial: enquanto o mundo antigo está aberto, tudo o que ele

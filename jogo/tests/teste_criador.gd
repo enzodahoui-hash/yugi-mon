@@ -165,6 +165,7 @@ func _initialize() -> void:
 		tm.ir(mundo.pos + Vector2i(5, 0))
 		_ok(not mundo.bloqueado, "tocar no mapa fecha e anda")
 	Criador.forcado = false
+	_ok(not Criador.chave_serve("") and not Criador.chave_serve("errada") and Criador.CHAVE_SHA.length() == 64, "no navegador só com a chave certa")
 	# entrar e sair pelo botão (30/12): só decide aqui; o save troca no menu inicial. Nada é lido nem escrito.
 	Criador.escolher(true)
 	_ok(Criador.ligado() and Jogador.caminho_save == "user://save_teste_criador.json", "escolher não troca o save com o mundo aberto")

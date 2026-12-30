@@ -151,7 +151,7 @@ func _montar_inicio() -> void:
 	var bo := Tema.botao("Opções", abrir_opcoes)
 	bo.custom_minimum_size = Vector2(300, 46)
 	caixa.add_child(bo)
-	if Criador.disponivel():  # só no computador do dono (30/12: "já coloca desde o começo")
+	if Criador.disponivel():  # só para o dono (30/12: "já coloca desde o começo")
 		var bc := Tema.botao("Voltar ao meu jogo" if Criador.ligado() else "Modo criador", func():
 			Criador.escolher(not Criador.ligado())
 			get_tree().change_scene_to_file("res://scenes/menu.tscn"))
@@ -161,7 +161,7 @@ func _montar_inicio() -> void:
 	bs.custom_minimum_size = Vector2(300, 46)
 	caixa.add_child(bs)
 
-	var rodape := Tema.label("MODO CRIADOR: jogo separado, o seu de verdade não muda  ·  F1 abre o painel" if Criador.ligado() else "versão de desenvolvimento  ·  nome provisório", 14, Tema.TEXTO_SUAVE)
+	var rodape := Tema.label("MODO CRIADOR: jogo separado, o seu de verdade não muda  ·  F1 ou Menu abre o painel" if Criador.ligado() else "versão de desenvolvimento  ·  nome provisório", 14, Tema.TEXTO_SUAVE)
 	rodape.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	rodape.grow_horizontal = Control.GROW_DIRECTION_BEGIN  # texto maior que a caixa cresce para dentro da tela
 	rodape.offset_left = -360
