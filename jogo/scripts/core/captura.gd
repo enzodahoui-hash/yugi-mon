@@ -328,6 +328,9 @@ func aplicar(j: Jogador, local: String) -> Array:
 	var txt: Array = []
 	if resultado == "capturado":
 		var m := mistico
+		var dado := RandomNumberGenerator.new()
+		dado.randomize()
+		Progressao.chegar(m, "selvagem", dado)  # Vela do Laço e Vigília (30/12): o mesmo teto da grama. Torre e raid já vêm no nível certo
 		m.hp = m.hp_max
 		m.buffs.clear()
 		var primeira := Colecao.primeira_captura(j, m.especie_id)

@@ -166,6 +166,7 @@ Ordem combinada com o dono: terminar a Fase H, depois a Fase J (2.5D aprovado), 
 
 ## Modo criador, decks de espíritos e mapa (24/12)
 
+- Teto de chegada na Vela do Laço e na Vigília (30/12, aprovado pelo dono): `Captura.aplicar` passa toda captura por `Progressao.chegar`, então também elas chegam no máximo no 30.
 - **PM na luta** (30/12): contra selvagem, a tela mostra `Progressao.pm_na_bolsa` (o PM que ela vai ter com o jogador, já no nível de chegada), nunca `ini.pm()`, que vem inflado pela vida e pelo ataque de luta.
 - **Modo criador** (`core/criador.gd`, `ui/tela_criador.gd`): só para o dono. Liga com `misticos criador` (argumento `--criador`) ou pelo botão "Modo criador" da tela inicial e do Menu, no Godot do projeto; "Voltar ao meu jogo" sai. O save só troca no menu inicial (`Criador.preparar`), nunca com o mundo aberto. No navegador só abre com o link do dono (`#criador=CHAVE`; no código fica só o SHA-256, o repositório é público: nunca escreva a chave em arquivo do projeto); sem a chave, nada aparece. Usa `save_criador.json`, uma cópia do save de verdade. F1 abre o painel. Moeda ou fruta nova entra nas listas do topo de `tela_criador.gd`.
   "Tudo do jogo" (30/12, pedido do dono: "adiciono qualquer coisa, menos criaturas"): oito abas em `Criador.ABAS`, com `catalogo` (o que existe) e `dar`; "Pôr tudo no máximo" é `Criador.no_maximo`. Sistema novo com coisas para ter ganha uma aba ou entra numa delas; criatura nenhuma entra por ali.

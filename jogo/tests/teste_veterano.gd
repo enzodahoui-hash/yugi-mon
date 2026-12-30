@@ -93,6 +93,24 @@ func _initialize() -> void:
 	_checar(Progressao.chegar(velho, "selvagem", ceu) and velho.nivel <= 32 and velho.pm() < pm_antes * 0.65, "a selvagem do 48 chega no 30, com menos de 65%% do PM (%d de %d)" % [velho.pm(), pm_antes])
 	_checar(velho.golpes.all(func(g): return g in velho.golpes_aprendidos()) and velho.golpes.size() > 0 and velho.hp == velho.hp_max, "com golpes que ela já sabe e vida cheia")
 	_checar(not Progressao.chegar(Mistico.criar(m.especie_id, 12, ceu), "selvagem", ceu), "do nível baixo ela chega igual")
+	# Vela do Laço e Vigília entram pela mesma porta (pedido do dono em 30/12)
+	for caso in [["brasalim", 48, 30], ["brasalim", 12, 12]]:
+		var dono := Jogador.novo("Teto", "fogo", ceu)
+		var s := Captura.new(Mistico.criar(caso[0], caso[1], ceu), 3)
+		s.resultado = "capturado"
+		s.aplicar(dono, "Rota do Norte")
+		var na_bolsa: Mistico = dono.estabulo.back()
+		_checar(na_bolsa.nivel == caso[2] and na_bolsa.hp == na_bolsa.hp_max and na_bolsa.pm() == Mistico.criar(caso[0], caso[2], ceu, na_bolsa.iv).pm(), "Vela do Laço: do %d chega no %d (%d)" % [caso[1], caso[2], na_bolsa.nivel])
+		var dorme := Jogador.novo("Vigia", "fogo", ceu)
+		dorme.inventario.adicionar("selo_ouro", 300)
+		var pegou := 0
+		for i in 60:
+			if Vigilia.tentar_captura(dorme, Mistico.criar(caso[0], caso[1], ceu), "Rota do Norte", ceu).get("resultado", "") == "capturado":
+				pegou += 1
+				_checar(dorme.estabulo.back().nivel == caso[2], "Vigília: do %d chega no %d" % [caso[1], caso[2]])
+			if pegou >= 3:
+				break
+		_checar(pegou > 0, "a Vigília capturou no teste")
 	_checar(Progressao.selvagem_conta(top, 25) and not Progressao.selvagem_conta(top, 24), "selvagem com menos da metade do nível não conta")
 	_checar(Raids.pontos_de_batalha({"estrelas": 4}) == 5 and Raids.pontos_de_batalha({"estrelas": 5, "mitica": true}) == 10, "raid vale mais")
 	# a criatura não sobe além do nível do mago + 10; o que passou guarda e espera
