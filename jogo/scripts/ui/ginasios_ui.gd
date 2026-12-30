@@ -56,7 +56,7 @@ func dica(k: String) -> String:
 	if not f.is_empty() and Raids.aberta(f):
 		return "[E] Torre %s: raid %s" % [Ginasios.info(id).nome, "★".repeat(int(f.estrelas))]
 	var tr := Ginasios.torre(m.jogador, id)
-	return "[E] Torre %s (%s)" % [Ginasios.info(id).nome, Ginasios.nome_ordem(String(tr.ordem))]
+	return "[E] Torre %s (%s)%s" % [Ginasios.info(id).nome, Ginasios.nome_ordem(String(tr.ordem)), ": só lendárias" if Ginasios.so_lendarias(id) else ""]
 
 
 func interagir(k: String) -> void:
@@ -365,7 +365,7 @@ func lutar(id: String, uids: Array) -> void:
 	var cena := TelaBatalhaGinasio.new()
 	cena.time = time
 	cena.guardas = gs
-	cena.reino = m.mapa.reino if m.mapa.reino != "" else "inicial"
+	cena.reino = Ginasios.arena(m.mapa.id)
 	cena.nome_torre = String(Ginasios.info(id).nome)
 	cena.ordem_rival = String(tr.ordem)
 	cena.minha_ordem = Ginasios.ordem(j)
@@ -382,7 +382,7 @@ func lutar(id: String, uids: Array) -> void:
 			l.m.hp = 0
 	m._curar_quem_lutou(b.entraram)
 	m._autosalvar()
-	var alvo: Mistico = Ginasios.oferta(j, b.caidas, r.tomou, m.rng) if venceu else null
+	var alvo: Mistico = Ginasios.oferta(j, b.caidas, r.tomou, m.rng, id) if venceu else null
 	if alvo:
 		r.textos.push_front("%s quer vir com você!" % ("★ BRILHANTE! %s" % alvo.nome if alvo.cintilante else alvo.nome))
 	if venceu and gs.size() >= Recordes.TORRE_MIN and b.caidas.size() == gs.size():

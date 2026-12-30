@@ -3315,7 +3315,9 @@ func _encontro(forcar_especie := "", procurado := {}, fundo := "", forcar_alfa :
 		var da_festa := Festas.encontro(rng)  # na festa, às vezes é uma criatura da época que sai da grama
 		if da_festa != "":
 			id = da_festa
-		var lend := Campanha.sortear_lendaria(jogador.nivel, rng) if not ermo_ui.aqui() else ""
+		var lend := Campanha.sortear_lendaria(jogador, rng) if not ermo_ui.aqui() else ""
+		if Campanha.garantia_lendaria(jogador) == 10 and jogador.nivel >= int(Dados.progressao.encontros.lendaria_nivel_min_jogador):
+			_toast("A grama ficou quieta… Uma lendária está por perto!", Tema.OURO)
 		if lend != "":
 			id = lend
 		elif not String(Dados.especies[id].raridade) in Dados.LENDARIAS:

@@ -68,6 +68,8 @@ static func tabela(j: Jogador, t := -1) -> Array:
 	t = t if t >= 0 else Ginasios.agora()
 	var tem := {}
 	for id in Ginasios.estado(j).torres:
+		if Ginasios.so_lendarias(id):
+			continue
 		var o := String(Ginasios.estado(j).torres[id].ordem)
 		tem[o] = int(tem.get(o, 0)) + 1
 	var r := _ordenar(_semana(j, t), Ginasios.ordem(j))

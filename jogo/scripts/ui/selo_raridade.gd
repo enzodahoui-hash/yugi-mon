@@ -13,7 +13,7 @@ const EXPLICA := {
 	"incomum": "Um pouco mais difícil de achar que a comum.",
 	"rara": "Difícil de achar, e mais forte que as comuns.",
 	"epica": "Super rara: chega ao nível 55.",
-	"lendaria": "Entre as mais fortes do jogo: chega ao nível 55 e só aparece do nível 30 do mago em diante.",
+	"lendaria": "Entre as mais fortes do jogo: chega ao nível 55 e só aparece do nível 20 do mago em diante.",
 	"mitica": "As mais fortes de todas, acima das lendárias: chegam ao nível 55.",
 	"suprema": "Acima de todas."}
 

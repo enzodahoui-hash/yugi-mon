@@ -127,18 +127,33 @@ func _initialize() -> void:
 	_checar(not cont.has("jaguaraz") and not cont.has("grimorix"), "nível 20: nem lendária nem supremo")
 	var lend := 0
 	var vistas := {}
+	var mago := Jogador.novo("Lia", "fogo", rng)
+	mago.nivel = 19
+	for i in 2000:
+		_checar(Campanha.sortear_lendaria(mago, rng) == "", "nível 19: nenhuma lendária")
+	_checar(int(mago.diario.get("sem_lendaria", 0)) == 0, "antes do 20 a garantia não conta")
+	mago.nivel = 20
+	var seca := 0
+	var maior := 0
+	var primeira := 0
 	for i in 20000:
-		_checar(Campanha.sortear_lendaria(29, rng) == "", "nível 29: nenhuma lendária")
-		var id := Campanha.sortear_lendaria(30, rng)
+		var id := Campanha.sortear_lendaria(mago, rng)
 		_checar(not id in ["grimorix", "heptarion"], "o par de Ozne nunca sai da grama")
+		seca += 1
 		if id != "":
+			if lend == 0:
+				primeira = seca
+			maior = maxi(maior, seca)
+			seca = 0
 			lend += 1
 			vistas[id] = 1
-	_checar(lend > 130 and lend < 230, "nível 30: 1 lendária em ~110 encontros (%d em 20000)" % lend)
+	print("lendárias na grama: 1 em %.0f, a primeira no encontro %d, maior espera %d" % [20000.0 / lend, primeira, maior])
+	_checar(lend > 370 and lend < 490, "nível 20: 1 lendária em ~47 encontros (%d em 20000)" % lend)
+	_checar(primeira <= 25 and maior == 80, "garantia: a primeira em até 25, as outras em até 80")
 	_checar(vistas.size() == Campanha.lendarias_selvagens().size(), "sorteio total: todas aparecem (%d)" % vistas.size())
-	_checar(Campanha.chance_lendaria(30) == Campanha.chance_lendaria(60), "mesma chance do 30 ao fim")
+	_checar(Campanha.chance_lendaria(20) == Campanha.chance_lendaria(60), "mesma chance do 20 ao fim")
 	for i in 60:
-		_checar(Dados.especies[Campanha.especie_arbusto_secreto(rng, 29)].raridade == "epica", "arbusto secreto antes do 30: só Épica")
+		_checar(Dados.especies[Campanha.especie_arbusto_secreto(rng, 19)].raridade == "epica", "arbusto secreto antes do 20: só Épica")
 	var iv := 0.0
 	for i in 500:
 		var m := Mistico.criar("jaguaraz", 30, rng)

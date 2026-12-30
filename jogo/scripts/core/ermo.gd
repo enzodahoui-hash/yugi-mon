@@ -61,7 +61,7 @@ static func chance_lendaria(j: Jogador, agora: int) -> float:
 
 ## Um encontro na grama do Ermo. `com_lendaria` é falso na Vigília: lendária é para quem está jogando.
 static func sortear(j: Jogador, area: Array, rng: RandomNumberGenerator, agora: int, com_lendaria := true) -> String:
-	if com_lendaria and rng.randf() < chance_lendaria(j, agora):
+	if com_lendaria and Campanha.vem_lendaria(j, chance_lendaria(j, agora), rng):
 		return lendaria(j, rng)
 	if rng.randf() < float(cfg().dragao):
 		return _forma(dragoes(), rng)

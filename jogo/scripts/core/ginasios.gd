@@ -46,6 +46,21 @@ static func celula(id: String) -> Vector2i:
 	return Vector2i(int(i.x), int(i.y))
 
 
+## Torre do Ermo de Umbra: só lendária ou mítica fica de guarda, dos magos e do jogador (pedido do dono em 30/12).
+static func so_lendarias(id: String) -> bool:
+	return bool(info(id).get("so_lendarias", false))
+
+
+static func mapa_so_lendarias(mapa_id: String) -> bool:
+	return torres_do_mapa(mapa_id).any(func(t): return bool(t.get("so_lendarias", false)))
+
+
+## O cenário das lutas de ginásio neste mapa (arte/batalha).
+static func arena(mapa_id: String) -> String:
+	var el := Campanha.elemento_do_mapa(mapa_id)
+	return "ermo" if mapa_id == Ermo.MAPA else (el if el != "" else "inicial")
+
+
 ## Esta célula é base de uma torre? (quem espalha coisas pelo mapa pergunta aqui)
 static func ocupa(mapa_id: String, c: Vector2i) -> bool:
 	return torres_do_mapa(mapa_id).any(func(t): return int(t.y) == c.y and absi(int(t.x) - c.x) <= 1)
@@ -157,8 +172,23 @@ static func nivel_base(j: Jogador) -> int:
 static func _guarda_npc(j: Jogador, id: String, o: String, t: int, r: RandomNumberGenerator) -> Dictionary:
 	var nivel := clampi(nivel_base(j) + r.randi_range(int(cfg().npc.nivel_de), int(cfg().npc.nivel_ate)), 3, 50)
 	var el := o if r.randf() < 0.65 else Campanha.elemento_do_mapa(String(info(id).mapa))
-	return {"sp": especie_para(el, nivel, r), "nivel": nivel, "semente": r.randi() % 1000000, "mago": String(cfg().npc.magos[r.randi() % cfg().npc.magos.size()]),
+	return {"sp": especie_da_torre(j, id, el, nivel, r), "nivel": nivel, "semente": r.randi() % 1000000, "mago": String(cfg().npc.magos[r.randi() % cfg().npc.magos.size()]),
 		"animo": 100.0, "desde": t, "uid": "", "pago": -1}
+
+
+## A espécie que um mago deixa nesta torre. No Ermo, uma lendária que ainda não esteja de guarda ali.
+static func especie_da_torre(j: Jogador, id: String, el: String, nivel: int, r: RandomNumberGenerator) -> String:
+	if not so_lendarias(id):
+		return especie_para(el, nivel, r)
+	return lendaria_para(el, r, estado(j).torres.get(id, {"guardas": []}).guardas.map(func(g): return String(g.sp)))
+
+
+static func lendaria_para(el: String, r: RandomNumberGenerator, fora: Array = []) -> String:
+	var l: Array = Campanha.lendarias_selvagens().filter(func(sp): return not sp in fora)
+	var do_el: Array = l.filter(func(sp): return el in Dados.especies[sp].elementos)
+	if not do_el.is_empty():
+		l = do_el
+	return String(l[r.randi() % l.size()])
 
 
 ## Espécie comum do elemento, já na forma que esse nível permite.
@@ -338,7 +368,8 @@ static func _passo(j: Jogador, id: String, tr: Dictionary, t: int) -> void:
 	var r := _rng(j, id, int(t / passo))
 	var n: Dictionary = cfg().npc
 	var meu := minha_guarda(tr)
-	PlacarOrdens.segurou(j, tr, t, passo)
+	if not so_lendarias(id):  # o Ermo só abre no 40: o placar é a guerra dos reinos, que todo mundo alcança
+		PlacarOrdens.segurou(j, tr, t, passo)
 	if int(t / HORA) != int((t - passo) / HORA):
 		_treinar(j, id, tr, t, 1)
 	for g in tr.guardas:
@@ -370,7 +401,7 @@ static func _passo(j: Jogador, id: String, tr: Dictionary, t: int) -> void:
 		if o_rival != "":  # quem derrubou fica com a torre
 			tr.ordem = o_rival
 			for g in tr.guardas:
-				g.sp = especie_para(o_rival, int(g.nivel), r)
+				g.sp = especie_da_torre(j, id, o_rival, int(g.nivel), r)
 			tr.guardas[0].mago = rival
 	elif meu.is_empty() and t - int(Andarilhos.estado(j).torre.get(id, 0)) >= passo and r.randf() < float(cfg().placar.chance_guerra):
 		_virar(j, id, tr, t, r)
@@ -497,10 +528,12 @@ static func falta_recompensa(g: Dictionary, t := -1) -> int:
 
 # ================================================================ pôr, tirar e alimentar
 
-## Por que a criatura não pode defender ("" = pode).
-static func motivo_guarda(j: Jogador, m: Mistico) -> String:
+## Por que a criatura não pode defender ("" = pode). `id`: a torre, quando já se sabe qual.
+static func motivo_guarda(j: Jogador, m: Mistico, id := "") -> String:
 	if m == null:
 		return "Escolha uma criatura."
+	if id != "" and so_lendarias(id) and not m.raridade in Dados.LENDARIAS:
+		return "As torres do Ermo só aceitam lendárias e míticas."
 	if m.uid == j.companheiro_uid:
 		return "%s é sua companheira de passeio." % m.nome_exibido()
 	if Montarias.estado(j).montado and Montarias.escolhida(j) == m:
@@ -510,8 +543,8 @@ static func motivo_guarda(j: Jogador, m: Mistico) -> String:
 	return Guilda.motivo_criatura(j, m)
 
 
-static func candidatas(j: Jogador) -> Array:
-	var r: Array = j.estabulo.filter(func(m): return motivo_guarda(j, m) == "")
+static func candidatas(j: Jogador, id := "") -> Array:
+	var r: Array = j.estabulo.filter(func(m): return motivo_guarda(j, m, id) == "")
 	r.sort_custom(func(a, b): return a.pm() > b.pm())
 	return r
 
@@ -537,7 +570,7 @@ static func colocar(j: Jogador, id: String, m: Mistico, t := -1) -> String:
 		t = agora()
 	var porque := motivo_torre(j, id)
 	if porque == "":
-		porque = motivo_guarda(j, m)
+		porque = motivo_guarda(j, m, id)
 	if porque != "":
 		return porque
 	var tr := torre(j, id, t)
@@ -673,7 +706,7 @@ static func fim_da_luta(j: Jogador, id: String, caidas: Array, time: Array, venc
 		ess += Talentos.premiar(j, "torre")
 		estado(j).conquistas = int(estado(j).conquistas) + 1
 		var mapa_id := String(info(id).get("mapa", ""))
-		if mapa_id != "" and not mapa_id in estado(j).mapas_tomados:
+		if mapa_id.begins_with("reino_") and not mapa_id in estado(j).mapas_tomados:
 			estado(j).mapas_tomados.append(mapa_id)
 		textos.append_array(somar_rush(j, t))
 		PlacarOrdens.tomou(j, t)
@@ -763,11 +796,24 @@ static func trocar(j: Jogador, o: Dictionary, t := -1) -> String:
 # ================================================================ captura
 
 ## Depois da vitória: sorteia se alguém quer vir. Com o azar acumulado, uma hora é certa.
-static func oferta(j: Jogador, caidas: Array, tomou: bool, rng: RandomNumberGenerator) -> Mistico:
+## No Ermo as guardiãs são lendárias: quando uma quer vir, as outras só no dia seguinte.
+static func oferta(j: Jogador, caidas: Array, tomou: bool, rng: RandomNumberGenerator, id := "") -> Mistico:
 	var e := estado(j)
+	if so_lendarias(id):
+		var c: Dictionary = cfg().captura
+		if not lendaria_pode_vir(j) or rng.randf() >= float(c.lendaria_conquista if tomou else c.lendaria):
+			return null
+		var l := sortear_captura(caidas, tomou, rng, true)
+		if l:
+			e["lendaria_dia"] = hoje(agora())
+		return l
 	var m := sortear_captura(caidas, tomou, rng, int(e.sem_oferta) >= int(cfg().captura.sem_sorte))
 	e.sem_oferta = 0 if m else int(e.sem_oferta) + 1
 	return m
+
+
+static func lendaria_pode_vir(j: Jogador) -> bool:
+	return int(estado(j).get("lendaria_dia", -1)) != hoje(agora())
 
 
 ## O menor e o maior PM que o sorteio do IV pode dar a esta guardiã capturada.

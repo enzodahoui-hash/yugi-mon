@@ -73,7 +73,7 @@ func _montar() -> void:
 	var minha := Ginasios.ordem(jogador)
 	var cor := Ginasios.cor(o)
 	PecasGinasio.fundo(self, cor)
-	ArenaGinasio.criar(self, Campanha.elemento_do_mapa(mapa_id), cor if o != "" else Color("#8d86a0"))
+	ArenaGinasio.criar(self, Ginasios.arena(mapa_id), cor if o != "" else Color("#8d86a0"))
 	var f := Raids.na_torre(jogador, mapa_id, id)
 	_raid_aberta = not f.is_empty() and Raids.aberta(f)
 	var tv := PecasGinasio.torre_viva(self, o, Vector2(640, 412), 1.15)
@@ -89,6 +89,9 @@ func _montar() -> void:
 		PecasGinasio.figura(topo, "res://arte/itens/tipo_%s.png" % o, Rect2(16, 48, 30, 30), false)
 	PecasGinasio.texto(topo, Ginasios.nome_ordem(o) + ("  (a sua)" if o == minha and o != "" else ""), 17, Color.WHITE, Rect2(54 if o != "" else 16, 50, 230, 26), 0, true)
 	PecasGinasio.texto(topo, "%d de %d guardiãs" % [tr.guardas.size(), int(Ginasios.cfg().vagas)], 15, Tema.TEXTO_SUAVE, Rect2(250, 52, 146, 24), 2)
+	if Ginasios.so_lendarias(id):
+		var sl := PecasGinasio.painel(self, Rect2(434, 12, 236, 40), Color("#150e26", 0.86), Tema.OURO, 2)
+		PecasGinasio.texto(sl, "Só entra lendária", 18, Tema.OURO, Rect2(8, 7, 220, 26), 1, true)
 	_ficha(tr, minha)
 	if not f.is_empty():
 		_raid(f)
@@ -252,18 +255,24 @@ func _raid(f: Dictionary) -> void:
 func _acoes(tr: Dictionary, minha: String) -> void:
 	var r := Rect2(470, 652, 340, 58)
 	var dica := ""
+	var so_lend := Ginasios.so_lendarias(id)
 	if not Ginasios.liberado(jogador):
 		dica = "Os ginásios abrem no nível de mago %d. Você está no %d." % [int(Ginasios.cfg().nivel_min), jogador.nivel]
 	elif String(tr.ordem) != "" and String(tr.ordem) != minha:
 		botoes["lutar"] = PecasGinasio.botao(self, "Lutar contra as guardiãs", r, _preparar_luta, true, 20)
 		dica = "Cada derrota tira %d de ânimo; sem ânimo, a torre cai. Vencendo, uma delas pode vir com você." % int(Ginasios.cfg().animo.por_derrota)
+		if so_lend:
+			dica = "Guardiãs lendárias: leve o seu melhor grupo. " + ("Vencendo, uma delas pode querer vir com você." if Ginasios.lendaria_pode_vir(jogador) else "Uma já quis vir hoje; amanhã tem de novo.")
 		if _quantas() < int(Ginasios.cfg().batalha.time_max):
 			dica = _grupo_pequeno()
 	else:
 		dica = Ginasios.motivo_torre(jogador, id)
 		if dica == "":
-			botoes["deixar"] = PecasGinasio.botao(self, "Deixar uma criatura", r, escolher_guarda, true, 20)
-			dica = "Ela junta %d Lumes por hora e volta com eles quando cair. Com %d horas de guarda, mais %d no dia." % [int(Ginasios.cfg().lumes.por_hora), int(Ginasios.cfg().lumes.horas), int(Ginasios.cfg().lumes.diaria)]
+			if so_lend and Ginasios.candidatas(jogador, id).is_empty():
+				dica = "Só lendárias e míticas defendem aqui, e nenhuma sua está livre."
+			else:
+				botoes["deixar"] = PecasGinasio.botao(self, "Deixar uma criatura", r, escolher_guarda, true, 20)
+				dica = "Ela junta %d Lumes por hora e volta com eles quando cair. Com %d horas de guarda, mais %d no dia." % [int(Ginasios.cfg().lumes.por_hora), int(Ginasios.cfg().lumes.horas), int(Ginasios.cfg().lumes.diaria)]
 	var so_texto := not (botoes.has("lutar") or botoes.has("deixar"))
 	var p := PecasGinasio.painel(self, Rect2(340, 660, 600, 42) if so_texto else Rect2(16, 652, 440, 58), Color("#150e26", 0.8), Color(1, 1, 1, 0.16), 1)
 	PecasGinasio.texto(p, dica, 17 if so_texto else 15, Tema.TEXTO, Rect2(12, 8 if so_texto else 6, p.size.x - 24, 26 if so_texto else 48), 1 if so_texto else 0)
@@ -367,7 +376,7 @@ func _escolha(lista: Array, maximo: int, titulo: String, ajuda: String, ok: Stri
 
 
 func escolher_guarda() -> EscolhaMisticos:
-	var e := _escolha(Ginasios.candidatas(jogador), 1, "Quem fica na torre?", "Ela sai do estábulo enquanto defende. Você pode chamar de volta quando quiser.", "Deixar aqui")
+	var e := _escolha(Ginasios.candidatas(jogador, id), 1, "Quem fica na torre?", "Ela sai do estábulo enquanto defende. Você pode chamar de volta quando quiser.", "Deixar aqui")
 	e.escolheu.connect(func(uids):
 		var m := jogador.buscar(String(uids[0]))
 		var r := Ginasios.colocar(jogador, id, m)

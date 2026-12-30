@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Gera o mapa do Ermo de Umbra (jogo/data/mapas/ermo_umbra.json), o lugar sombrio do nível 40.
 
-Não é um reino: não tem escola, torres nem raids. Tem o Portão dos Dragões (chegada), o Abrigo do Vigia (descanso e
+Não é um reino: não tem escola nem raids. As três torres (só lendárias) são postas por posicionar_torres.py. Tem o Portão dos Dragões (chegada), o Abrigo do Vigia (descanso e
 mercado), a Catedral Partida, o Covil do Crânio, o Farol Apagado e a Cripta. As regras ficam em core/ermo.gd e
 data/ermo.json; a arte veio do dono (docs/arte/ermo-flow.md).
 
@@ -172,7 +172,8 @@ def gerar():
         "26,48": {"nome": "Vigia do Abrigo", "sprite": "explorador", "falas": [
             "Vigia do Abrigo: \"Bem-vindo ao Ermo. Aqui a noite não acaba e quase nada é fraco.\"",
             "Vigia do Abrigo: \"Cada vitória na grama daqui solta uma Chama de Umbra. Leve as chamas ao altar da Catedral e uma lendária responde.\"",
-            "Vigia do Abrigo: \"O Covil, o Farol e a Cripta acordam uma vez por dia. Passe em todos antes de ir embora.\""]},
+            "Vigia do Abrigo: \"O Covil, o Farol e a Cripta acordam uma vez por dia. Passe em todos antes de ir embora.\"",
+            "Vigia do Abrigo: \"As três torres daqui só aceitam criaturas lendárias. Quem vence as guardiãs às vezes volta com uma delas.\""]},
         "37,52": {"nome": "Guarda do Portão", "sprite": "guarda_azul", "falas": [
             "Guarda do Portão: \"O portão funciona dos dois lados. Se o time cansar, é só voltar.\"",
             "Guarda do Portão: \"Fantasmas só chegam perto de quem já ganhou a confiança da família deles. As Sagas contam como.\""]},

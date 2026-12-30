@@ -16,6 +16,7 @@ fonte = open(os.path.join(RAIZ, "jogo", "scripts", "core", "mapa.gd"), encoding=
 BLOQUEIA = re.search(r'const BLOQUEIA := "(.+)"', fonte).group(1)
 ALTAS = "TPYRQHCMGZJVIE13U"
 REINOS = ["reino_inicial", "reino_fogo", "reino_agua", "reino_floresta", "reino_pedra", "reino_vento", "reino_neve", "reino_pantano"]
+ERMO = "ermo_umbra"  # não é reino: as torres dele só aceitam lendárias (pedido do dono em 30/12)
 
 
 def ler(nome):
@@ -76,6 +77,9 @@ def regioes(mapa_id, zonas):
             if z["nome"] in preferidos:
                 r.append((z["nome"], z["ret"], preferidos[z["nome"]]))
         return r
+    if mapa_id == ERMO:
+        preferidos = {"Campo dos Ossos": (18, 30), "Costa do Farol": (53, 23), "Bosque Torto": (26, 41)}
+        return [(z["nome"], z["ret"], preferidos[z["nome"]]) for z in zonas if z["nome"] in preferidos]
     capital = zonas[1]
     r.append((capital["nome"], capital["ret"], (35, 38)))
     for z in zonas[3:]:
@@ -89,7 +93,7 @@ def main():
     cronica = ler("cronica.json")
     eventos = ler("eventos.json")
     saida = {"_comentario": "Gerado por ferramentas/posicionar_torres.py: não edite à mão. x, y = casa do meio da base (a torre ocupa x-1 a x+1).", "torres": {}}
-    for mid in REINOS:
+    for mid in REINOS + [ERMO]:
         m = ler("mapas/%s.json" % mid)
         g, larg, alt = m["grade"], m["largura"], m["altura"]
         proibe = set(da_cronica(cronica, mid)) | set(pares([m.get("npcs", {}), m.get("portas", {}), m.get("passeios", []), m.get("placas", {}), m.get("chegada", [])], []))
@@ -123,7 +127,7 @@ def main():
                         continue  # a árvore da festa é alta e larga
                     if any(abs(a - x) + abs(b - y) < 14 for a, b in feitas):
                         continue
-                    if any(t(x + i, y + j) in "HD@" for i in range(-5, 6) for j in range(-5, 6)):
+                    if any(t(x + i, y + j) in ("HD@x24zuX" if mid == ERMO else "HD@") for i in range(-5, 6) for j in range(-5, 6)):
                         continue
                     rua = min([abs(i) + abs(j) for i in range(-6, 7) for j in range(-6, 7) if t(x + i, y + j) in "=:"], default=9)
                     # atrás dela, prédio ou árvore atrapalha a leitura; na frente, árvore tampa a base
@@ -139,7 +143,9 @@ def main():
                 continue
             _, x, y, rua, atras, frente = melhor
             feitas.append((x, y))
-            lista.append({"id": "%s_%d" % (mid.replace("reino_", ""), len(lista) + 1), "nome": nome, "x": x, "y": y})
+            lista.append({"id": "%s_%d" % (mid.replace("reino_", "").replace("_umbra", ""), len(lista) + 1), "nome": nome, "x": x, "y": y})
+            if mid == ERMO:
+                lista[-1]["so_lendarias"] = True
             print("%-15s %-28s %3d,%-3d rua %d atrás %d frente %d" % (mid, nome, x, y, rua, atras, frente))
         saida["torres"][mid] = lista
     with open(os.path.join(D, "torres.json"), "w", encoding="utf-8") as f:

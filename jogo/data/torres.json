@@ -226,6 +226,29 @@
     "x": 58,
     "y": 50
    }
+  ],
+  "ermo_umbra": [
+   {
+    "id": "ermo_1",
+    "nome": "Campo dos Ossos",
+    "x": 21,
+    "y": 31,
+    "so_lendarias": true
+   },
+   {
+    "id": "ermo_2",
+    "nome": "Costa do Farol",
+    "x": 46,
+    "y": 15,
+    "so_lendarias": true
+   },
+   {
+    "id": "ermo_3",
+    "nome": "Bosque Torto",
+    "x": 26,
+    "y": 40,
+    "so_lendarias": true
+   }
   ]
  }
 }

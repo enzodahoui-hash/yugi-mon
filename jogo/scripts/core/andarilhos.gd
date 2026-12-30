@@ -35,7 +35,7 @@ static func no_mapa(j: Jogador, mapa_id: String, t := -1) -> Array:
 		var o: String = minha if i == 0 and minha != "" else (Ginasios.ordens()[r.randi() % Ginasios.ordens().size()] if i == 1 else outras[r.randi() % outras.size()])
 		var nv := clampi(Ginasios.nivel_base(j) + r.randi_range(-1, 3), 5, 50)
 		res.append({"nome": nome, "ordem": o, "nivel": nv, "sprite": String(c.visual[nome][0]), "tom": int(c.visual[nome][1]),
-			"sp": Ginasios.especie_para(o, nv, r), "semente": r.randi() % 1000000})
+			"sp": Ginasios.lendaria_para(o, r) if Ginasios.mapa_so_lendarias(mapa_id) else Ginasios.especie_para(o, nv, r), "semente": r.randi() % 1000000})
 	return res
 
 
@@ -66,8 +66,10 @@ static func criaturas(bot: Dictionary, n := 2) -> Array:
 	var r := RandomNumberGenerator.new()
 	r.seed = int(bot.semente)
 	var res: Array = []
+	var lend: bool = Dados.especies[bot.sp].raridade in Dados.LENDARIAS  # mago do Ermo: todas as dele são lendárias
 	for i in n:
-		var m := Mistico.criar(String(bot.sp) if i == 0 else Ginasios.especie_para(String(bot.ordem), int(bot.nivel), r), int(bot.nivel), r)
+		var sp: String = String(bot.sp) if i == 0 else (Ginasios.lendaria_para(String(bot.ordem), r, [bot.sp]) if lend else Ginasios.especie_para(String(bot.ordem), int(bot.nivel), r))
+		var m := Mistico.criar(sp, int(bot.nivel), r)
 		m.ajustar_sexo()
 		res.append(m)
 	return res
@@ -197,7 +199,8 @@ static func agir(j: Jogador, id: String, bot: Dictionary, acao: String, r: Rando
 
 static func _por_guarda(j: Jogador, id: String, tr: Dictionary, bot: Dictionary, t: int, r: RandomNumberGenerator) -> void:
 	var g := Ginasios._guarda_npc(j, id, String(bot.ordem), t, r)
-	g.sp = String(bot.sp)
+	if not Ginasios.so_lendarias(id) or Dados.especies[bot.sp].raridade in Dados.LENDARIAS:
+		g.sp = String(bot.sp)
 	g.nivel = int(bot.nivel)
 	g.mago = String(bot.nome)
 	tr.guardas.append(g)

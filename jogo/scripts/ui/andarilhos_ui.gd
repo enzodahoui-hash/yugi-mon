@@ -417,7 +417,7 @@ func duelar(b: Dictionary, defesa: bool) -> void:
 	var cena := TelaBatalhaGinasio.new()
 	cena.time = time
 	cena.guardas = Andarilhos.criaturas(b).map(func(x): return {"m": x, "fator": 1.0, "guarda": {}})
-	cena.reino = m.mapa.reino if m.mapa.reino != "" else "inicial"
+	cena.reino = Ginasios.arena(m.mapa.id)
 	cena.nome_torre = String(Ginasios.info(String(b.alvo)).nome) if defesa else ""
 	cena.titulo = "" if defesa else "Duelo com %s" % b.nome
 	cena.ordem_rival = String(b.ordem)

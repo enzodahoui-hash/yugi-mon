@@ -142,13 +142,31 @@ static func chance_lendaria(nivel_jogador: int) -> float:
 	return float(enc.lendaria_chance) if nivel_jogador >= int(enc.lendaria_nivel_min_jogador) else 0.0
 
 
-## Do nível 30 em diante, a mesma chance em todo encontro da grama: 3 a 4 por semana para quem joga 1 a 2 h por dia
-## (com o arbusto secreto). Sorteio igual entre todas. "" = não foi desta vez. A Vigília não usa: lendária é para quem está jogando.
-static func sortear_lendaria(nivel_jogador: int, rng: RandomNumberGenerator) -> String:
-	if rng.randf() >= chance_lendaria(nivel_jogador):
+## Do nível 20 em diante, a mesma chance em todo encontro da grama (números em progressao.json → encontros). Sorteio igual entre todas. "" = não foi desta vez. A Vigília não usa: lendária é para quem está jogando.
+static func sortear_lendaria(j: Jogador, rng: RandomNumberGenerator) -> String:
+	if not vem_lendaria(j, chance_lendaria(j.nivel), rng):
 		return ""
 	var l := lendarias_selvagens()
 	return String(l[rng.randi_range(0, l.size() - 1)]) if not l.is_empty() else ""
+
+
+## Quantos encontros faltam, no máximo, para a próxima lendária da grama. A primeira da vida vem mais cedo.
+static func garantia_lendaria(j: Jogador) -> int:
+	var enc: Dictionary = Dados.progressao.encontros
+	var teto := int(enc.lendaria_garantia if int(j.diario.get("lendarias_grama", 0)) > 0 else enc.lendaria_primeira)
+	return maxi(1, teto - int(j.diario.get("sem_lendaria", 0)))
+
+
+## Um encontro na grama, contado: vem lendária? Pela chance ou porque a garantia chegou.
+static func vem_lendaria(j: Jogador, chance: float, rng: RandomNumberGenerator) -> bool:
+	if chance <= 0.0:
+		return false
+	if rng.randf() < chance or garantia_lendaria(j) <= 1:
+		j.diario["sem_lendaria"] = 0
+		j.diario["lendarias_grama"] = int(j.diario.get("lendarias_grama", 0)) + 1
+		return true
+	j.diario["sem_lendaria"] = int(j.diario.get("sem_lendaria", 0)) + 1
+	return false
 
 
 ## Dragões que podem aparecer em qualquer reino: as primeiras formas.
@@ -262,7 +280,7 @@ static func arbusto_secreto_espera(j: Jogador, agora: float) -> int:
 	return maxi(0, int(t + ARBUSTO_SECRETO_RECARGA - agora))
 
 
-## Sorteia a espécie do arbusto secreto: 80% Épica, 20% Lendária (do nível 30 de mago em diante; antes, sempre Épica).
+## Sorteia a espécie do arbusto secreto: 80% Épica, 20% Lendária (do nível 20 de mago em diante; antes, sempre Épica).
 static func especie_arbusto_secreto(rng: RandomNumberGenerator, nivel_jogador := 50) -> String:
 	var lendarias := lendarias_selvagens()
 	if chance_lendaria(nivel_jogador) > 0.0 and rng.randf() < 0.2 and not lendarias.is_empty():

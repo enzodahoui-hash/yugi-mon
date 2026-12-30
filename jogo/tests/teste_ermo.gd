@@ -50,7 +50,7 @@ func _initialize() -> void:
 		n.fant += int("fantasma" in e.elementos and String(e.raridade) != "lendaria")
 		_ok(String(e.raridade) != "mitica", "mítica não sai da grama")
 	print("Ermo, em 100 encontros: lendárias %.1f, dragões %.1f, fantasmas %.1f" % [n.lend / 200.0, n.drag / 200.0, n.fant / 200.0])
-	_ok(n.lend > 360 and n.lend < 520, "lendária 1 em 45")
+	_ok(n.lend > 680 and n.lend < 900, "lendária 1 em ~26, com a garantia (%d)" % n.lend)
 	_ok(n.drag > 2200 and n.fant > 2800, "dragões e fantasmas de verdade")
 	_ok(not range(3000).any(func(_i): return String(Dados.especies[Ermo.sortear(j, area, rng, T0, false)].raridade) == "lendaria"), "na Vigília não vem lendária")
 
@@ -76,6 +76,8 @@ func _initialize() -> void:
 	_ok(range(20).all(func(_i): return Ermo.lendaria(j, rng, true) == lends[0]), "o altar prefere a que falta")
 	for id in lends.slice(1):
 		j.diario.especies_capturadas.erase(Progressao.especie_base(id))
+
+	_torres(j, rng)
 
 	# no mundo
 	for i in 5:
@@ -104,12 +106,18 @@ func _initialize() -> void:
 	for l in "x24zu":
 		var cel: Vector2i = mundo.mapa.encontrar(l)[0]
 		_ok(mundo._texto_dica(cel) != "" and not mundo.mapa.caminho(mundo.pos, cel + Vector2i.DOWN).is_empty(), "dá para chegar em " + l)
+	for t in Ginasios.torres_do_mapa(Ermo.MAPA):
+		var pe := Vector2i(int(t.x), int(t.y) + 1)
+		_ok(mundo.ginasios_ui.eh(String(mundo.mapa.extras.get(pe + Vector2i.UP, ""))) and not mundo.mapa.caminho(mundo.pos, pe).is_empty(), "dá para chegar na torre " + String(t.nome))
+	_ok(Raids.fendas_de(j, Ermo.MAPA).is_empty(), "sem raid no Ermo")
+	_ok(not mundo.andarilhos_ui.bots.is_empty() and mundo.andarilhos_ui.bots.all(func(x): return Dados.especies[x.sp].raridade in Dados.LENDARIAS), "magos do Ermo andam com lendárias")
 	mundo.revelado.fill(1)
 	await create_timer(1.0).timeout
 	var some: Array = mundo.get_children().slice(mundo.nevoa_cv.get_index()).filter(func(n): return n is CanvasItem and n.visible)
 	for no in some:  # só o lugar na foto
 		no.visible = false
-	for par in [["portao", Vector2i(35, 53)], ["catedral", Vector2i(35, 20)], ["covil", Vector2i(11, 26)], ["farol", Vector2i(59, 21)], ["cripta", Vector2i(56, 37)], ["lago", Vector2i(48, 45)], ["bosque", Vector2i(14, 50)]]:
+	for par in [["portao", Vector2i(35, 53)], ["catedral", Vector2i(35, 20)], ["covil", Vector2i(11, 26)], ["farol", Vector2i(59, 21)], ["cripta", Vector2i(56, 37)], ["lago", Vector2i(48, 45)], ["bosque", Vector2i(14, 50)]] \
+			+ Ginasios.torres_do_mapa(Ermo.MAPA).map(func(t): return [String(t.id).replace("ermo", "torre"), Vector2i(int(t.x) + 2, int(t.y) + 2)]):
 		mundo.pos = par[1]
 		mundo.pos_vis = Vector2(mundo.pos)
 		if par[0] == "farol":
@@ -120,6 +128,7 @@ func _initialize() -> void:
 	for no in some:
 		if is_instance_valid(no):
 			no.visible = true
+	await _tela_da_torre(mundo, j)
 	# a luta da grama solta chama e a cena usa o fundo do Ermo
 	mundo.ermo_ui.depois_da_batalha(true, true)
 	mundo.ermo_ui.depois_da_batalha(true, false)
@@ -137,3 +146,72 @@ func _initialize() -> void:
 	await _foto("ermo_altar")
 	print("ERMO OK" if falhas == 0 else "FALHAS: %d" % falhas)
 	quit(1 if falhas > 0 else 0)
+
+
+## As três torres do Ermo: só lendária ou mítica fica de guarda, dos magos e do jogador (pedido do dono em 30/12).
+func _torres(j: Jogador, rng: RandomNumberGenerator) -> void:
+	Ginasios.escolher_ordem(j, "fogo")
+	var so := func(id: String) -> bool: return Ginasios.torre(j, id, Ginasios.agora_falso).guardas.all(func(g): return Dados.especies[g.sp].raridade in Dados.LENDARIAS)
+	Ginasios.agora_falso = T0
+	Ginasios.avancar(j)
+	for t in Ginasios.torres_do_mapa(Ermo.MAPA):
+		_ok(Ginasios.so_lendarias(t.id) and so.call(t.id) and Ginasios.torre(j, t.id).guardas.size() >= 2, "guardiãs lendárias em " + String(t.nome))
+	_ok(not Ginasios.so_lendarias("fogo_1") and Ginasios.torre(j, "fogo_1").guardas.all(func(g): return not Dados.especies[g.sp].raridade in Dados.LENDARIAS), "nos reinos nada muda")
+	for i in 72:  # três dias de guerra das torres, com magos agindo
+		Ginasios.agora_falso += 3600
+		Ginasios.avancar(j)
+		for t in Ginasios.torres_do_mapa(Ermo.MAPA):
+			for bot in Andarilhos.no_mapa(j, Ermo.MAPA):
+				_ok(Andarilhos.criaturas(bot).all(func(m): return m.raridade in Dados.LENDARIAS), "as criaturas do mago são lendárias")
+				for acao in ["atacar", "fortalecer", "ocupar"]:
+					Andarilhos.agir(j, t.id, bot, acao, rng)
+			_ok(so.call(t.id), "torre continua só de lendárias")
+	# o jogador
+	var tr := Ginasios.torre(j, "ermo_1")
+	tr.guardas = []
+	tr.ordem = ""
+	tr.visto = Ginasios.agora_falso
+	var comum := Mistico.criar("brasoberano", 42, rng)
+	var lend := Mistico.criar("jaguaraz", 42, rng)
+	var mit := Mistico.criar("cumulux", 42, rng)
+	for m in [comum, lend, mit]:
+		j.adicionar_mistico(m)
+	_ok(Ginasios.colocar(j, "ermo_1", comum).contains("lendárias") and tr.guardas.is_empty(), "comum não entra")
+	_ok(comum in Ginasios.candidatas(j) and not comum in Ginasios.candidatas(j, "ermo_1") and mit in Ginasios.candidatas(j, "ermo_1"), "a lista só mostra quem pode")
+	_ok(Ginasios.colocar(j, "ermo_1", lend) == "" and Ginasios.minha_guarda(tr).uid == lend.uid, "lendária entra")
+	Ginasios.recolher(j, "ermo_1")
+	# uma lendária por dia quer vir
+	var caidas: Array = Ginasios.torre(j, "ermo_2").guardas
+	var vieram := 0
+	for i in 60:
+		var m := Ginasios.oferta(j, caidas, true, rng, "ermo_2")
+		if m:
+			vieram += 1
+			_ok(m.raridade in Dados.LENDARIAS and m.nivel <= 25, "vem lendária, no nível de chegada (%d)" % m.nivel)
+	_ok(vieram == 1, "uma por dia: vieram %d" % vieram)
+	Ginasios.agora_falso += 86400
+	_ok(range(60).any(func(_i): return Ginasios.oferta(j, caidas, true, rng, "ermo_2") != null), "amanhã tem de novo")
+	Ginasios.agora_falso = 0
+	j.mundo.erase("ginasios")
+	Ginasios.escolher_ordem(j, "fogo")
+	j.estabulo.erase(comum)
+
+
+func _tela_da_torre(mundo: Control, j: Jogador) -> void:
+	mundo.bloqueado = false
+	await mundo.ginasios_ui.abrir("ermo_1")
+	await create_timer(0.4).timeout
+	var tl: TelaTorre = mundo.ginasios_ui.tela
+	_ok(tl.botoes.has("lutar"), "dá para lutar")
+	await _foto("ermo_torre")
+	var tr := Ginasios.torre(j, "ermo_1")
+	tr.guardas = []
+	tr.ordem = ""
+	tl._montar()
+	await _foto("ermo_torre_vaga")
+	_ok(tl.botoes.has("deixar"), "torre vaga: deixar uma lendária")
+	var e := tl.escolher_guarda()
+	_ok(e.lista.size() > 0 and e.lista.all(func(m): return m.raridade in Dados.LENDARIAS), "só lendárias para escolher")
+	await _foto("ermo_torre_escolha")
+	mundo._fechar_modal(tl)
+	mundo.bloqueado = false
