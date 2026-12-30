@@ -67,9 +67,12 @@ func _regras() -> void:
 	_ok(fs.size() == 1 and fs[0].has("torre") and Raids.aberta(fs[0], t), "ela já nasce aberta numa torre")
 	Raids.atualizar_fendas(j, mapa, rng, t + 3600)
 	_ok(acha.call(t + 3600).size() == 1, "não repete")
-	var novo := _jogador(29)
+	var novo := _jogador(24)
 	Raids.atualizar_fendas(novo, mapa, rng, t)
-	_ok(Raids.fendas_de(novo, "reino_fogo", t).filter(func(f): return bool(f.get("lendaria", false))).is_empty(), "antes do nível 30 não vem")
+	_ok(Raids.fendas_de(novo, "reino_fogo", t).filter(func(f): return bool(f.get("lendaria", false))).is_empty(), "antes do nível 25 não vem")
+	novo.nivel = 25
+	Raids.atualizar_fendas(novo, mapa, rng, t)
+	_ok(Raids.fendas_de(novo, "reino_fogo", t).any(func(f): return bool(f.get("lendaria", false))), "no 25 ela vem")
 	# perder cansa, vencer tira da semana
 	var f: Dictionary = fs[0]
 	var grupo: Array = j.estabulo.slice(0, 6)
