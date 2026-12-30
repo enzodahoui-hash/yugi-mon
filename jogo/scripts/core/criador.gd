@@ -73,3 +73,135 @@ static func moeda(j: Jogador, id: String, n: int) -> void:
 		"essencia_mistica": j.inventario.essencia_mistica += n
 		"lumes": Ginasios.estado(j).lumes = int(Ginasios.estado(j).lumes) + n
 		_: j.inventario.adicionar(id, n)
+
+
+# ================================================================ tudo do jogo (30/12)
+## Pedido do dono: "adiciono qualquer coisa no jogo, menos criaturas". O painel lista o catálogo de cada aba e dá o que
+## ele tocar; `no_maximo` deixa o mago como seria no fim do jogo. Criatura nenhuma entra por aqui.
+
+const ABAS := [["itens", "Itens"], ["espiritos", "Espíritos"], ["reliquias", "Relíquias"], ["armaduras", "Armaduras"], ["cartas", "Cartas"],
+	["oficina", "Oficina"], ["visual", "Trajes e montarias"], ["moveis", "Móveis"]]
+
+
+## [{id, nome, icone, tem, unico}]. `unico`: só dá para ter um.
+static func catalogo(j: Jogador, aba: String) -> Array:
+	var r: Array = []
+	match aba:
+		"itens":
+			for id in Dados.itens:
+				r.append(_x(id, Dados.itens[id].nome, id, j.inventario.quantidade(id)))
+		"espiritos":
+			for e in Espiritos.lista():
+				r.append(_x(e.id, e.nome, "res://arte/criaturas/espirito_%s.png" % e.id, Espiritos.copias(j, String(e.id)) + int(j.espiritos.has(String(e.id)))))
+		"reliquias":
+			for id in Reliquias.cfg().pecas:
+				r.append(_x(id, Reliquias.peca(id).nome, Reliquias.icone(id), j.reliquias.filter(func(x): return x.id == id).size()))
+		"armaduras":
+			for c in Armadura.cfg().conjuntos:
+				for p in Armadura.cfg().pecas:
+					r.append(_x("%s_%s" % [p, c], Armadura.nome({"peca": p, "conj": c, "rar": "lendaria", "nv": 0}), "arm_%s_%s" % [p, c],
+						Armadura.pecas(j).filter(func(x): return x.peca == p and x.conj == c).size()))
+		"cartas":
+			for id in Dados.cartas:
+				r.append(_x(id, Dados.cartas[id].nome, "res://arte/cartas/%s.png" % (String(Dados.cartas[id].get("arte", id)) if ResourceLoader.exists("res://arte/cartas/%s.png" % Dados.cartas[id].get("arte", id)) else "bencao"), int(j.inventario.cartas.get(id, 0))))
+		"oficina":
+			for ramo in Oficina.ramos():
+				for n in ramo.nos:
+					r.append(_x(n.id, n.nome, String(n.get("icone", n.id)), int(Oficina.tem(j, String(n.id))), true))
+		"visual":
+			for id in Montarias.cfg().ordem:
+				r.append(_x(id, Montarias.info(id).nome, "montaria_" + String(id), int(Montarias.tem(j, id)), true))
+			for id in Dados.trajes:
+				if Jogador.traje_tem_arte(id, j.genero):
+					r.append(_x(id, Dados.trajes[id].nome, "traje:" + (("traje_%s_%s" % [id, j.genero]) if id != "aprendiz" else "protagonista_%s_crianca" % j.genero), int(j.possui_traje(id)), true))
+		"moveis":
+			for id in Casa.catalogo().moveis:
+				r.append(_x(id, Casa.catalogo().moveis[id].nome, "res://arte/mapa/%s.png" % Casa.catalogo().moveis[id].sprite, int(Casa.estado(j).inventario_moveis.get(id, 0))))
+	return r
+
+
+static func _x(id: String, nome: String, icone: String, tem: int, unico := false) -> Dictionary:
+	return {"id": id, "nome": nome, "icone": icone, "tem": tem, "unico": unico}
+
+
+static func dar(j: Jogador, aba: String, id: String, n: int) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	match aba:
+		"itens":
+			j.inventario.adicionar(id, n)
+		"espiritos":
+			for i in n:
+				Espiritos.ganhar(j, id)
+		"reliquias":
+			for i in n:
+				Reliquias.ganhar(j, id, "lendaria")
+		"armaduras":
+			var p := id.split("_")
+			for i in n:
+				Armadura.ganhar(j, p[0], "lendaria", p[1], rng)
+		"cartas":
+			for i in n:
+				j.ganhar_carta(id)
+		"oficina":
+			if Oficina._nivel_casa(id) > 0:
+				var c := Casa.estado(j)
+				if Casa.nivel(j) < Oficina._nivel_casa(id):  # como Casa.ampliar, sem preço nem provas
+					for m in c.moveis:
+						Casa._inv_mais(c, String(m.id), 1)
+					c.moveis = []
+					c.montado = {}
+					c.nivel = Oficina._nivel_casa(id)
+			elif not id in j.oficina:
+				j.oficina.append(id)
+				if id in Oficina.PICARETAS:
+					j.picareta_equipada = id
+		"visual":
+			if id in Montarias.cfg().ordem:
+				if not Montarias.tem(j, id):
+					Montarias.estado(j).tem.append(id)
+			elif not j.possui_traje(id):
+				j.trajes.append(id)
+		"moveis":
+			Casa._inv_mais(Casa.estado(j), id, n)
+
+
+## Um (ou `n`) de cada coisa da aba.
+static func dar_aba(j: Jogador, aba: String, n: int) -> void:
+	for x in catalogo(j, aba):
+		if not (x.unico and x.tem > 0):
+			dar(j, aba, String(x.id), 1 if x.unico else n)
+
+
+## O mago como no fim do jogo: nível 50, tudo comprado, espíritos com 5 estrelas, relíquias e armadura no máximo, vestidas.
+static func no_maximo(j: Jogador) -> void:
+	nivel_do_mago(j, 99)
+	for a in ["oficina", "visual"]:
+		dar_aba(j, a, 1)
+	dar_aba(j, "itens", 100)
+	for c in Dados.cartas:
+		while int(j.inventario.cartas.get(c, 0)) < Jogador.MAX_COPIAS:
+			j.ganhar_carta(c)
+	for e in Espiritos.lista():
+		if not j.espiritos.has(String(e.id)):
+			Espiritos.ganhar(j, String(e.id))
+		j.espiritos[String(e.id)].estrelas = 5
+	Espiritos.montar_deck(j)
+	for id in Reliquias.cfg().pecas:
+		if not j.reliquias.any(func(x): return x.id == id and x.raridade == "lendaria"):
+			Reliquias.ganhar(j, id, "lendaria")
+	for x in j.reliquias:
+		if x.raridade == "lendaria":
+			x.nivel = int(Reliquias.cfg().nivel_max)
+	var o := Ginasios.ordem(j)
+	var conj := o if Armadura.cfg().conjuntos.has(o) else "fogo"
+	for p in Armadura.cfg().pecas:
+		var tem: Array = Armadura.pecas(j).filter(func(x): return x.peca == p and x.conj == conj and x.rar == "lendaria")
+		var q: Dictionary = tem[0] if not tem.is_empty() else {}
+		if q.is_empty():
+			dar(j, "armaduras", "%s_%s" % [p, conj], 1)
+			q = Armadura.pecas(j)[-1]
+		q.nv = Armadura.NIVEL_MAX
+		Armadura.vestir(j, int(q.uid))
+	for m in [["aco", 1000000], ["essencia_arcana", 5000], ["essencia_mistica", 50000], ["lumes", 10000], ["po_arcano", 50000], ["po_espiritual", 5000]]:
+		moeda(j, m[0], m[1])

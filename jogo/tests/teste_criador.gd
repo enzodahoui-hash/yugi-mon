@@ -91,6 +91,37 @@ func _initialize() -> void:
 	for b in t.find_children("*", "Button", true, false):
 		_ok(b.get_global_rect().end.x <= 1280 and b.get_global_rect().end.y <= 720, "botão na tela: " + b.text)
 	await _foto("criador")
+	# tudo do jogo: cada aba lista, dá e cabe na tela; criatura nenhuma entra por aqui
+	var antes := j.estabulo.size()
+	t.botoes.modo1.pressed.emit()
+	await process_frame
+	for ab in Criador.ABAS:
+		t.botoes["aba_" + ab[0]].pressed.emit()
+		await process_frame
+		var l := Criador.catalogo(j, ab[0])
+		_ok(l.size() >= 20, "aba %s com %d coisas" % [ab[0], l.size()])
+		for x in l:
+			_ok(String(x.nome) != "" and (not String(x.icone).begins_with("res://") or ResourceLoader.exists(String(x.icone))), "figura de " + x.id)
+		var bt_dar: String = t.botoes.keys().filter(func(q): return String(q).begins_with("dar_"))[0]
+		var soma := l.reduce(func(s, x): return s + int(x.tem), 0) as int
+		t.botoes[bt_dar].pressed.emit()
+		await process_frame
+		_ok(Criador.catalogo(j, ab[0]).reduce(func(s, x): return s + int(x.tem), 0) > soma, "o botão dá na aba " + ab[0])
+		for b in t.find_children("*", "Button", true, false):
+			_ok(b.get_global_rect().end.x <= 1280 and b.get_global_rect().end.y <= 720, "botão na tela: " + b.text)
+		await _foto("criador_" + ab[0])
+	t.botoes.aba_moveis.pressed.emit()
+	await process_frame
+	t.botoes.busca.text_submitted.emit("cama")
+	await process_frame
+	_ok(t.botoes.keys().filter(func(q): return String(q).begins_with("dar_")).size() > 0, "a busca acha")
+	t._maximo()
+	await process_frame
+	_ok(j.nivel == int(Dados.progressao.mago.nivel_max) and j.estabulo.size() == antes, "no máximo, com as mesmas criaturas")
+	_ok(Criador.catalogo(j, "oficina").all(func(x): return x.tem > 0) and Criador.catalogo(j, "visual").all(func(x): return x.tem > 0), "Oficina, trajes e montarias completos")
+	_ok(j.espiritos.values().all(func(x): return int(x.estrelas) == 5) and Armadura.no_corpo(j).size() == 5 and Armadura.no_corpo(j).all(func(p): return int(p.nv) == Armadura.NIVEL_MAX), "espíritos e armadura no topo")
+	var volta := Jogador.from_dict(JSON.parse_string(JSON.stringify(j.to_dict())))
+	_ok(volta.nivel == j.nivel and volta.espiritos.size() == j.espiritos.size() and Armadura.no_corpo(volta).size() == 5, "o save guarda tudo")
 	mundo._fechar_modal(t)
 	await process_frame
 	mundo.bloqueado = false

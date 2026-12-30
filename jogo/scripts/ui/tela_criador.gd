@@ -12,6 +12,11 @@ var jogador: Jogador
 var botoes := {}  # testes
 var msg := ""
 var copiou := false
+var aba := ""         # "" = painel de sempre; senão, uma de Criador.ABAS
+var pagina := 0
+var busca := ""
+
+const POR_PAGINA := 24
 
 
 func _ready() -> void:
@@ -33,6 +38,27 @@ func _montar() -> void:
 	move_child(f, 0)
 	_txt("Modo criador", 30, Tema.OURO, Vector2(30, 14))
 	_txt("Este é um jogo separado: o seu de verdade não muda.", 16, Tema.TEXTO_SUAVE, Vector2(270, 26))
+	for i in 2:
+		var bt := _bt(["Mago e moedas", "Tudo do jogo"][i], func():
+			aba = "" if i == 0 else "itens"
+			pagina = 0
+			busca = ""
+			msg = ""
+			_montar(), (aba == "") == (i == 0))
+		bt.position = Vector2(700 + i * 184, 14)
+		bt.size = Vector2(176, 42)
+		add_child(bt)
+		botoes["modo%d" % i] = bt
+	var mx := _bt("Pôr tudo no máximo", func():
+		JanelaSim.pedir(self, "Pôr tudo no máximo?", "Mago no nível máximo, Oficina toda comprada, espíritos, relíquias e armadura no topo. Suas criaturas não mudam.", "Pôr no máximo", _maximo, "Cancelar"), true)
+	mx.position = Vector2(1068, 14)
+	mx.size = Vector2(188, 42)
+	add_child(mx)
+	botoes["maximo"] = mx
+	if aba != "":
+		_tudo()
+		_pe()
+		return
 	# mago
 	var p := _painel(Rect2(24, 66, 604, 190), "Mago: nível %d" % jogador.nivel)
 	_linha(p, 44, [["−10", _nivel.bind(-10)], ["−1", _nivel.bind(-1)], ["+1", _nivel.bind(1)], ["+5", _nivel.bind(5)], ["+10", _nivel.bind(10)], ["Máximo", _nivel.bind(99)]], "nivel")
@@ -69,6 +95,115 @@ func _montar() -> void:
 	for m in MOEDAS:
 		_item(p, m[0], m[1], m[2], y)
 		y += 35.0
+	_pe()
+
+
+func _maximo() -> void:
+	_feito("Tudo no máximo.", func(): Criador.no_maximo(jogador))
+
+
+## A página "Tudo do jogo": uma aba por tipo de coisa, com busca.
+func _tudo() -> void:
+	var larg := 1232.0 / Criador.ABAS.size()
+	for i in Criador.ABAS.size():
+		var id := String(Criador.ABAS[i][0])
+		var b := _bt(Criador.ABAS[i][1], func():
+			aba = id
+			pagina = 0
+			busca = ""
+			msg = ""
+			_montar(), aba == id)
+		b.position = Vector2(24 + i * larg, 68)
+		b.size = Vector2(larg - 6, 42)
+		add_child(b)
+		botoes["aba_" + id] = b
+	var l := Criador.catalogo(jogador, aba)
+	if busca != "":
+		l = l.filter(func(x): return busca.to_lower() in String(x.nome).to_lower())
+	var unicos: bool = not l.is_empty() and l[0].unico
+	var ed := LineEdit.new()
+	ed.placeholder_text = "Buscar nome"
+	ed.text = busca
+	ed.position = Vector2(24, 116)
+	ed.size = Vector2(300, 40)
+	ed.text_submitted.connect(func(t):
+		busca = t
+		pagina = 0
+		_montar())
+	add_child(ed)
+	botoes["busca"] = ed
+	var todos := _bt("Dar todos desta aba" if unicos else "Dar 10 de cada desta aba", func(): _feito("Aba inteira entregue.", func(): Criador.dar_aba(jogador, aba, 10 if aba != "armaduras" else 1)), true)
+	if aba == "armaduras":
+		todos.text = "Dar 1 de cada desta aba"
+	todos.position = Vector2(336, 118)
+	todos.size = Vector2(250, 40)
+	add_child(todos)
+	botoes["todos"] = todos
+	if aba in ["reliquias", "armaduras"]:
+		_txt("Todas vêm lendárias.%s" % (" A mochila guarda %d peças." % int(Armadura.cfg().mochila) if aba == "armaduras" else ""), 15, Tema.TEXTO_SUAVE, Vector2(600, 127))
+	var pags := maxi(1, ceili(l.size() / float(POR_PAGINA)))
+	pagina = clampi(pagina, 0, pags - 1)
+	if pags > 1:
+		for s in 2:
+			var d := _bt("◀" if s == 0 else "▶", func():
+				pagina = posmod(pagina + (-1 if s == 0 else 1), pags)
+				_montar())
+			d.position = Vector2(1080 + s * 128, 118)
+			d.size = Vector2(48, 40)
+			add_child(d)
+			botoes["pag%d" % s] = d
+		var lp := _txt("%d de %d" % [pagina + 1, pags], 16, Tema.TEXTO, Vector2(1128, 127))
+		lp.size = Vector2(80, 24)
+		lp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if l.is_empty():
+		_txt("Nada com esse nome.", 18, Tema.TEXTO_SUAVE, Vector2(24, 190))
+	var parte := l.slice(pagina * POR_PAGINA, (pagina + 1) * POR_PAGINA)
+	for i in parte.size():
+		_coisa(parte[i], Rect2(24 + (i % 3) * 411, 168 + (i / 3) * 61, 403, 55))
+
+
+func _coisa(x: Dictionary, r: Rect2) -> void:
+	var p := Panel.new()
+	p.add_theme_stylebox_override("panel", Tema.caixa(Tema.PAINEL, 10, Tema.OURO if x.tem > 0 else Tema.BORDA, 2, 0))
+	p.position = r.position
+	p.size = r.size
+	add_child(p)
+	var ic := String(x.icone)
+	if ic.begins_with("traje:"):
+		PecasGinasio.figura(p, "", Rect2(8, 4, 43, 47)).texture = Retratos.do_boneco(ic.trim_prefix("traje:"), false)
+	elif ic.begins_with("res://"):
+		PecasGinasio.figura(p, ic, Rect2(8, 6, 43, 43), false)
+	elif aba == "itens":
+		var t := Tema.icone_item(ic, 40)
+		t.position = Vector2(9, 7)
+		p.add_child(t)
+	else:
+		PecasGinasio.figura(p, "res://arte/itens/%s.png" % ic, Rect2(8, 6, 43, 43), false)
+	var ln := _txt(String(x.nome), 15, Tema.TEXTO, Vector2(60, 5), p)
+	ln.clip_text = true
+	ln.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	ln.size = Vector2(196 if not x.unico else 224, 24)
+	_txt(("É seu" if x.tem > 0 else "Falta") if x.unico else "Você tem %s" % Rotina.milhar(int(x.tem)), 14, Tema.OURO if x.tem > 0 else Tema.TEXTO_SUAVE, Vector2(60, 28), p)
+	var id := String(x.id)
+	if x.unico:
+		if x.tem > 0:
+			return
+		var b := _bt("Dar", func(): _feito("%s agora é seu." % x.nome, func(): Criador.dar(jogador, aba, id, 1)))
+		b.position = Vector2(290, 8)
+		b.size = Vector2(104, 40)
+		p.add_child(b)
+		botoes["dar_" + id] = b
+		return
+	for k in 2:
+		var n: int = [1, 10][k]
+		var b := _bt("+%d" % n, func(): _feito("+%d %s." % [n, x.nome], func(): Criador.dar(jogador, aba, id, n)))
+		b.position = Vector2(262 + k * 68, 8)
+		b.size = Vector2(64, 40)
+		p.add_child(b)
+		botoes["dar_%s%d" % [id, k]] = b
+
+
+func _pe() -> void:
 	if msg != "":
 		var lm := _txt(msg, 17, Tema.BOM, Vector2(24, 664))
 		lm.size = Vector2(1080, 26)
