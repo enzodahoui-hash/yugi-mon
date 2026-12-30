@@ -8,7 +8,7 @@ static func chance(f: Dictionary, grupo: Array, ajuda: Array) -> float:
 	if grupo.is_empty():
 		return 0.0
 	var c: Dictionary = Raids.dados().chance
-	return 1.0 / (1.0 + exp(-(float(c.base) + float(c.nota) * log(maxf(0.01, nota(f, grupo, ajuda))))))
+	return 1.0 / (1.0 + exp(-((float(Raids.dados().lendaria.chance_base) if bool(f.get("lendaria", false)) else float(c.base)) + float(c.nota) * log(maxf(0.01, nota(f, grupo, ajuda))))))
 
 
 ## [texto, cor] para a tela.

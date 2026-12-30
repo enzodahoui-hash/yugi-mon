@@ -39,6 +39,24 @@ static func no_mapa(j: Jogador, mapa_id: String, t := -1) -> Array:
 	return res
 
 
+## Os `n` magos que enchem a sala de uma Raid Lendária: os que estão no mapa e outros que vêm correndo de longe. De
+## qualquer Ordem: contra uma lendária todo mundo luta junto. Os mesmos durante as 2 horas do turno.
+static func para_a_sala(j: Jogador, mapa_id: String, n: int, t := -1) -> Array:
+	if t < 0:
+		t = Ginasios.agora()
+	var res := no_mapa(j, mapa_id, t)
+	var r := RandomNumberGenerator.new()
+	r.seed = hash("sala|%s|%d" % [mapa_id, int(t / (int(cfg().troca_h) * Ginasios.HORA))])
+	var nomes: Array = cfg().visual.keys().filter(func(x): return not res.any(func(b): return b.nome == x))
+	while res.size() < n and not nomes.is_empty():
+		var nome: String = nomes.pop_at(r.randi() % nomes.size())
+		var o: String = Ginasios.ordens()[r.randi() % Ginasios.ordens().size()]
+		var nv := clampi(Ginasios.nivel_base(j) + r.randi_range(-1, 3), 5, 50)
+		res.append({"nome": nome, "ordem": o, "nivel": nv, "sprite": String(cfg().visual[nome][0]), "tom": int(cfg().visual[nome][1]),
+			"sp": Ginasios.especie_para(o, nv, r), "semente": r.randi() % 1000000})
+	return res.slice(0, n)
+
+
 static func aliado(j: Jogador, bot: Dictionary) -> bool:
 	return Ginasios.ordem(j) != "" and String(bot.ordem) == Ginasios.ordem(j)
 
@@ -248,10 +266,10 @@ static func fim_do_duelo(j: Jogador, bot: Dictionary, b: BatalhaGinasio, time: A
 # ================================================================ raid
 
 ## [criatura, info, reservas] de cada mago, como os aprendizes entram na raid.
-static func reforcos_raid(bots: Array, vagas: int) -> Array:
+static func reforcos_raid(bots: Array, vagas: int, teto := -1, quantas := 2) -> Array:
 	var res: Array = []
-	for b in bots.slice(0, maxi(0, mini(vagas, int(cfg().ajuda_raid)))):
-		var ms := criaturas(b)
-		res.append([ms[0], {"id": "andarilho_" + String(b.nome), "nome": String(b.nome), "elemento": String(b.ordem), "posto": "Mago andarilho",
+	for b in bots.slice(0, maxi(0, mini(vagas, teto if teto >= 0 else int(cfg().ajuda_raid)))):
+		var ms := criaturas(b, quantas)
+		res.append([ms[0], {"id": "andarilho_" + String(b.nome), "nome": String(b.nome), "elemento": String(b.ordem), "posto": "Mago andarilho", "sprite": String(b.get("sprite", "")), "tom": int(b.get("tom", 0)),
 			"deck": Aprendizes.dados().deck_base.duplicate(), "carta_a_cada": 3, "escolhe_melhor": false, "supremo_raid": false}, ms.slice(1)])
 	return res

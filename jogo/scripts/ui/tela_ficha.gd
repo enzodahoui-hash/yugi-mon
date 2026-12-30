@@ -587,7 +587,7 @@ func _linha_recorde(v: VBoxContainer, nome: String, valor: String, tem: bool) ->
 func _montar_recordes() -> void:
 	var j := jogador
 	var v := _painel_recordes("Raids e Ozne", "pergaminho_fenda", "Vencer em menos rodadas", Rect2(372, 80, 438, 280))
-	for x in [["raid_s:1", "1 estrela"], ["raid_s:2", "2 estrelas"], ["raid_s:3", "3 estrelas"], ["raid_s:4", "4 estrelas"], ["raid_s:5", "5 estrelas"], ["raid_s:mitica", "Fenda Mítica"], ["ozne", "Ozne"]]:
+	for x in [["raid_s:1", "1 estrela"], ["raid_s:2", "2 estrelas"], ["raid_s:3", "3 estrelas"], ["raid_s:4", "4 estrelas"], ["raid_s:5", "5 estrelas"], ["raid_s:lendaria", "Raid Lendária"], ["raid_s:mitica", "Fenda Mítica"], ["ozne", "Ozne"]]:
 		var r := Recordes.valor(j, x[0])
 		_linha_recorde(v, x[1], Recordes.texto(x[0], r) if r > 0 else "sem recorde", r > 0)
 	v = _painel_recordes("Desafio do Mês", "circuito_estrela", "Vencer cada andar em menos rodadas. Recomeça todo mês.", Rect2(822, 80, 438, 400))

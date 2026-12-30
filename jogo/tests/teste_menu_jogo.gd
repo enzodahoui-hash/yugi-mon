@@ -70,7 +70,7 @@ func _initialize() -> void:
 	# cada botão fecha o menu e abre a tela dele
 	var tela: TelaMenu = m.camada_modal.get_child(-1)
 	var nomes: Array = tela.find_children("*", "Button", true, false).filter(func(b): return b.has_meta("nome") and not b.disabled).map(func(b): return b.get_meta("nome"))
-	_ok(nomes.size() == 13, "7 de lutar e 6 de aventura no nível 60: %s" % [nomes])
+	_ok(nomes.size() == 14, "8 de lutar e 6 de aventura no nível 60: %s" % [nomes])
 	for nome in nomes:
 		if nome == "Vigília":
 			continue  # não é tela: liga na hora

@@ -12,11 +12,13 @@ class Aliado:
 	var info: Dictionary = {}
 	var fila: Array = []  # Mistico de reserva
 	var t := 1.0
+	var dano := 0
 	var supremo := false  # posto Mago: o primeiro golpe carregado dele vale o dobro
 
 var chefe: Mistico
 var estrelas := 1
 var fases := 1
+var forca_ajuda := 1.0       # na Raid Lendária vem muita gente e cada golpe deles vale menos
 var fase := 1
 var escudo := 0.0
 var escudo_max := 0.0
@@ -36,6 +38,7 @@ func _init(p_time: Array, p_chefe: Mistico, p_info: Dictionary, semente := -1, a
 	chefe = p_chefe
 	estrelas = int(p_info.get("estrelas", 1))
 	fases = int(p_info.get("fases", 1))
+	forca_ajuda = float(p_info.get("forca_ajuda", 1.0))
 	super(p_time, [{"m": p_chefe, "fator": 1.0, "guarda": {}}], semente)
 	restante = tempo_total()
 	ini().hp_max = maxf(1.0, p_chefe.hp_max * float(_c.vida_chefe))
@@ -110,6 +113,11 @@ func _longa() -> bool:
 	return chefe.raridade == "mitica"
 
 
+## Lugar do jogador entre todos que bateram no chefe (1 = quem mais feriu).
+func lugar_no_dano() -> int:
+	return 1 + aliados.filter(func(a): return a.dano > dano_jogador).size()
+
+
 ## As criaturas do próprio mago.
 func proprios() -> Array:
 	return time.map(func(l): return l.m)
@@ -142,6 +150,7 @@ func tick(dt: float) -> void:
 			if forte:
 				a.l.energia = 0.0
 			var r := _dano(a.l, ini(), g, _poder_carregado(g) * (6.0 if a.supremo else 3.0) if forte else float(_c.poder_rapido) * 2.0)
+			r[0] = maxf(1.0, roundf(float(r[0]) * forca_ajuda))
 			if forte and a.supremo:
 				a.supremo = false
 				eventos.append({"tipo": "supremo", "a": a})
@@ -215,6 +224,7 @@ func _ferir_chefe(r: Array, forte: bool, g: Dictionary, a: Aliado) -> void:
 	var d := minf(float(r[0]), escudo + l.hp)
 	if a:
 		dano_aprendizes += int(d)
+		a.dano += int(d)
 	else:
 		dano_jogador += int(d)
 		l.energia = minf(100.0, l.energia + float(_c.ini_energia_sofrer) * (4.0 if forte else 1.0))
@@ -285,7 +295,7 @@ func previsto() -> float:
 	for a in aliados:
 		var n := 100.0 / float(c.aliado_energia)
 		var ritmo := (float(c.aliado_ritmo[0]) + float(c.aliado_ritmo[1])) / 2.0
-		ajuda += (n * _media(a.l, ini(), a.l.rapido, float(c.poder_rapido) * 2.0) + _media(a.l, ini(), a.l.carregado, _poder_carregado(a.l.carregado) * 3.0)) / ((n + 1.0) * ritmo)
+		ajuda += (n * _media(a.l, ini(), a.l.rapido, float(c.poder_rapido) * 2.0) + _media(a.l, ini(), a.l.carregado, _poder_carregado(a.l.carregado) * 3.0)) / ((n + 1.0) * ritmo) * forca_ajuda
 	var golpes := 100.0 / float(c.ini_energia)  # comuns entre um especial e outro
 	var ciclo := (golpes + 1.0) * (float(c.ini_ritmo[0]) + float(c.ini_ritmo[1])) / 2.0 + float(c.ini_preparo_s[0])
 	var dano := 0.0
@@ -302,6 +312,3 @@ func previsto() -> float:
 	var esc: Dictionary = Raids.dados().escudo
 	return dano / (ini().hp_max * fases * (1.0 + float(esc.fracao) * esc.limiares.size()))
 
-
-func _media(a: Lutador, d: Lutador, g: Dictionary, poder: float) -> float:
-	return float(_dano_com(a, d, g, poder, 1.0)[0])

@@ -206,6 +206,18 @@ static func pm_agora(j: Jogador, tr: Dictionary, g: Dictionary, t := -1) -> int:
 	return roundi(m.pm() * fator(animo_agora(tr, g, t))) if m else 0
 
 
+## As guardiãs como a luta recebe, na ordem em que entram: da mais fraca para a mais forte.
+static func guardas_da_luta(j: Jogador, id: String) -> Array:
+	var tr := torre(j, id)
+	var gs: Array = []
+	for g in tr.guardas:
+		var m := mistico_de(j, g)
+		if m:
+			gs.append({"m": m, "fator": fator(animo_agora(tr, g)), "guarda": g})
+	gs.sort_custom(func(a, b): return a.m.pm() * a.fator < b.m.pm() * b.fator)
+	return gs
+
+
 ## A guardiã do jogador nesta torre ({} = nenhuma).
 static func minha_guarda(tr: Dictionary) -> Dictionary:
 	for g in tr.guardas:

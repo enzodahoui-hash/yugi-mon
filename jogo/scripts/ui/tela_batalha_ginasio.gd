@@ -295,19 +295,13 @@ func _abrir_escolha() -> void:
 	for k in vivas.size():
 		var i: int = vivas[k]
 		var mi: Mistico = b.time[i].m
-		var el: Array = mi.elementos
-		var da := 0.0  # o melhor golpe dela contra a guardiã
-		for g in [b.time[i].rapido, b.time[i].carregado]:
-			da = maxf(da, Dados.multiplicador(String(g.elemento), b.ini().m.elementos))
-		var leva := 0.0
-		for e in b.ini().m.elementos:
-			leva = maxf(leva, Dados.multiplicador(String(e), el))
+		var st := TimeIdeal.frente(b.time[i], b.ini())
 		var c := Button.new()
 		c.name = "entra_%d" % i
 		c.position = Vector2(x0 + k * (larg + 14.0), 282)
 		c.size = Vector2(larg, 226)
 		c.focus_mode = Control.FOCUS_NONE
-		var cor := Color("#7dff9a") if da > 1.0 and leva <= 1.0 else (Color("#ff8a7a") if leva > 1.0 and da <= 1.0 else Color("#8a74b8"))
+		var cor := EscolhaMisticos.COR_VANTAGEM if st > 0 else EscolhaMisticos.COR_DESVANTAGEM if st < 0 else Color("#8a74b8")
 		c.add_theme_stylebox_override("normal", Tema.caixa(Color("#1d1430", 0.96), 14, cor, 3, 0))
 		c.add_theme_stylebox_override("hover", Tema.caixa(Color("#33235a", 0.98), 14, Color.WHITE, 4, 0))
 		c.add_theme_stylebox_override("pressed", Tema.caixa(Color("#120b20", 0.98), 14, Tema.OURO, 4, 0))
@@ -315,7 +309,7 @@ func _abrir_escolha() -> void:
 		_escolha.add_child(c)
 		PecasGinasio.criatura(c, mi, Rect2(33, 6, 120, 120))
 		var linhas := [[mi.nome_exibido(), 16, Tema.TEXTO, 128], ["PM %d" % mi.pm(), 19, Tema.OURO, 150],
-			["Leva vantagem" if cor == Color("#7dff9a") else ("Em desvantagem" if cor == Color("#ff8a7a") else "Luta igual"), 15, cor.lightened(0.2), 178]]
+			["Leva vantagem" if st > 0 else "Em desvantagem" if st < 0 else "Luta igual", 15, cor.lightened(0.2), 178]]
 		for l in linhas:
 			var lb := Tema.label(String(l[0]), int(l[1]), l[2], true)
 			lb.position = Vector2(4, float(l[3]))

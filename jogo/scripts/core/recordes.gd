@@ -17,7 +17,7 @@ static func valor(j: Jogador, id: String) -> int:
 
 ## Em segundos desde 28/12 (a luta virou em tempo real); os antigos, em rodadas, ficam no save com o id "raid:".
 static func id_raid(f: Dictionary) -> String:
-	return "raid_s:mitica" if bool(f.get("mitica", false)) else "raid_s:%d" % int(f.estrelas)
+	return "raid_s:mitica" if bool(f.get("mitica", false)) else "raid_s:lendaria" if bool(f.get("lendaria", false)) else "raid_s:%d" % int(f.estrelas)
 
 
 ## Guarda se for melhor (menor) e devolve a frase para mostrar no fim da luta. "" = não foi recorde.

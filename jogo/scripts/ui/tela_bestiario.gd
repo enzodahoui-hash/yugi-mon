@@ -565,7 +565,7 @@ func mostrar(id: String) -> void:
 		var onde: Array = []
 		for z in zs.slice(0, 3):
 			onde.append("%s (%s)" % [z.zona, z.reino])
-		var lv := Tema.label("Onde achar: %s." % ("; ".join(onde) if not onde.is_empty() else ("uma Fenda Mítica" if e.raridade == "mitica" else "um lugar que você não lembra")), 15, Tema.TEXTO)
+		var lv := Tema.label("Onde achar: %s." % ("; ".join(onde) if not onde.is_empty() else ("uma Fenda Mítica" if e.raridade == "mitica" else "encontros raros" if e.raridade == "lendaria" else "um lugar que você não lembra")), 15, Tema.TEXTO)
 		lv.autowrap_mode = TextServer.AUTOWRAP_WORD
 		lv.custom_minimum_size = Vector2(390, 0)
 		_detalhe.add_child(lv)
@@ -629,6 +629,8 @@ func mostrar(id: String) -> void:
 			ac.sombra = ArteCriatura.Sombra.DOURADA
 		hc.add_child(Tema.label("★ Cintilantes: %d vistos  ·  %d seus" % [_cintilantes("cintilantes_vistos", id), _cintilantes("cintilantes_capturados", id)], 15, Tema.OURO))
 	var extra: Array = []
+	if Raids.reino_da_lendaria(id) != "":
+		extra.append(Raids.texto_lendaria(id))
 	if String(e.raridade) == "mitica" and not e.get("unico_por_save", false):
 		extra.append("Fenda Mítica: uma por semana, do nível %d em diante" % int(e.nivel_minimo_jogador))
 	elif e.has("nivel_minimo_jogador"):

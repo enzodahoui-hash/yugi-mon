@@ -9,7 +9,7 @@ const FAZER := Color("#e0414f")
 const FEITO := Color("#2f9e63")
 const POR_GRUPO := 8
 const ICONES := {"semana": "calendario_rotina", "rivais": "escudo_duelo", "enigma": "cristal_reaprender", "desafio": "desafio_mes", "torre": "torre_sem_fim",
-	"placar_ordens": "ginasio", "armadura": "arm_chapeu_agua", "album": "arm_cajado_fogo", "oficina": "ramo_picaretas", "mitica": "pergaminho_fenda"}
+	"placar_ordens": "ginasio", "armadura": "arm_chapeu_agua", "album": "arm_cajado_fogo", "oficina": "ramo_picaretas", "mitica": "pergaminho_fenda", "lendaria": "pergaminho_fenda"}
 
 var m  # o mundo
 
@@ -63,6 +63,10 @@ func lutar() -> Array:
 	if Ginasios.liberado(j):
 		var n := Ginasios.minhas(j).size()
 		r.append(["ginasio", "Ginásios", "", "Tome a sua primeira torre" if n == 0 else ("1 torre é sua" if n == 1 else "%d torres são suas" % n), m.ginasios_ui.abrir_painel, ""])
+	if j.nivel >= int(Raids.dados().nivel_min):
+		var ls := Raids.lendarias_da_semana(j)
+		var venceu := ls.filter(func(x): return x.vencida).size()
+		r.append(["pergaminho_fenda", "Raids Lendárias", "", "Abrem no nível %d" % int(Raids.dados().lendaria.nivel) if j.nivel < int(Raids.dados().lendaria.nivel) else "%d de %d vencidas na semana" % [venceu, ls.size()], m.abrir_lendarias, "ok" if venceu == ls.size() else ""])
 	if TresRivais.liberado(j):
 		var f := TresRivais.faltam(j)
 		r.append(["escudo_duelo", "Três Rivais", "", "Feitos! Voltam na segunda" if f == 0 else ("Falta 1 duelo da semana" if f == 1 else "Faltam %d duelos da semana" % f), m.rivais_ui.abrir, "ok" if f == 0 else str(f)])

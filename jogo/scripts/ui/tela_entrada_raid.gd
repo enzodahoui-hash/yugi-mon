@@ -14,6 +14,7 @@ var _grade: GridContainer
 var _reforcos: Array = []
 var _btn_entrar: Button
 var _contador: Label
+var btn_ideal: Button  # testes
 var chance_lbl: Label  ## "Boa chance", "Difícil" ou "Quase impossível" (F5)
 var conselho_lbl: Label
 
@@ -37,6 +38,10 @@ func _treino() -> bool:
 
 func _mitica() -> bool:
 	return bool(fenda.get("mitica", false))
+
+
+func _lendaria() -> bool:
+	return bool(fenda.get("lendaria", false))
 
 
 func _maximo() -> int:
@@ -70,7 +75,7 @@ func _montar() -> void:
 	esq.custom_minimum_size = Vector2(380, 660)
 	esq.add_theme_constant_override("separation", 8)
 	add_child(esq)
-	esq.add_child(Tema.label("Fenda de treino" if _treino() else "Fenda Mítica" if _mitica() else "Fenda de raid", 30, TelaTorre.COR_MITICA if _mitica() else Tema.OURO, true))
+	esq.add_child(Tema.label("Fenda de treino" if _treino() else "Fenda Mítica" if _mitica() else "Raid Lendária" if _lendaria() else "Fenda de raid", 30, TelaTorre.COR_MITICA if _mitica() else Tema.OURO, true))
 	esq.add_child(Tema.label("★".repeat(est) + "☆".repeat(5 - est), 30, Tema.OURO))
 	var arte := ArteCriatura.new()
 	var m := Mistico.criar(String(fenda.chefe), 30, RandomNumberGenerator.new())
@@ -101,6 +106,13 @@ func _montar() -> void:
 		esq.add_child(tm)
 		if int(fenda.get("perdas", 0)) > 0:
 			esq.add_child(Tema.label("Ele está cansado de lutar com você: %d%% menos vida." % roundi(100.0 * Raids.cansaco(int(fenda.perdas))), 15, Tema.BOM, true))
+	elif _lendaria():
+		var tl := Tema.label("Uma por reino, toda semana. Fica até você vencer ou a semana virar. Outros magos esperam na sala para lutar com você.", 15, Tema.OURO, true)
+		tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		tl.custom_minimum_size = Vector2(380, 0)
+		esq.add_child(tl)
+		if int(fenda.get("perdas", 0)) > 0:
+			esq.add_child(Tema.label("Ela está cansada de lutar com você: %d%% menos vida." % roundi(100.0 * Raids.cansaco(int(fenda.perdas), fenda)), 15, Tema.BOM, true))
 	else:
 		esq.add_child(Tema.label("A fenda fecha em %s." % Aprendizes.texto_tempo(maxi(0, falta)), 14, Tema.TEXTO_SUAVE))
 	var pg := Raids.pergaminhos(jogador)
@@ -112,8 +124,19 @@ func _montar() -> void:
 	dir.custom_minimum_size = Vector2(800, 660)
 	dir.add_theme_constant_override("separation", 8)
 	add_child(dir)
+	var alto := HBoxContainer.new()
+	alto.add_theme_constant_override("separation", 10)
+	dir.add_child(alto)
 	_contador = Tema.label("", 20, Tema.OURO, true)
-	dir.add_child(_contador)
+	_contador.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	alto.add_child(_contador)
+	btn_ideal = Tema.botao("Melhor time", func(): _usar(TimeIdeal.para_raid(disponiveis(), fenda, _maximo())), true)
+	btn_ideal.tooltip_text = "As que levam vantagem contra este chefe; sem elas, as mais fortes em luta igual"
+	alto.add_child(btn_ideal)
+	alto.add_child(Tema.botao("Mais fortes", func():
+		var ds := disponiveis()
+		ds.sort_custom(func(a, b): return a.pm() > b.pm())
+		_usar(ds.slice(0, _maximo()))))
 	var sc := ScrollContainer.new()
 	sc.custom_minimum_size = Vector2(800, 330)
 	dir.add_child(sc)
@@ -133,7 +156,9 @@ func _montar() -> void:
 		var nomes: Array = a.emprestados.map(func(uid): return jogador.buscar(uid)).filter(func(x): return x != null).map(func(x): return x.nome_exibido())
 		h.add_child(Tema.label("%s (%s): %s" % [Aprendizes.nome(a), Aprendizes.posto(a).nome, ", ".join(nomes) if not nomes.is_empty() else "sem Místicos emprestados (fica de fora)"], 14,
 			Tema.TEXTO if not nomes.is_empty() else Tema.TEXTO_SUAVE))
-	if not ajudantes.is_empty():
+	if _lendaria():
+		dir.add_child(Tema.label("%d magos entram com você: %s." % [ajudantes.size(), ", ".join(ajudantes.map(func(b): return String(b.nome)))], 15, Color("#d9ffd0")))
+	elif not ajudantes.is_empty():
 		dir.add_child(Tema.label("Magos andarilhos entram com você: " + ", ".join(ajudantes.map(func(b): return "%s (%s, Nv %d)" % [b.nome, Ginasios.nome_ordem(String(b.ordem)), int(b.nivel)])), 15, Color("#d9ffd0")))
 	var esp := Control.new()
 	esp.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -149,7 +174,7 @@ func _montar() -> void:
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 12)
 	dir.add_child(hb)
-	_btn_entrar = Tema.botao("Entrar no treino" if _treino() else "Entrar na fenda (gasta 1 pergaminho)", func(): entrar.emit(escolhidos.duplicate()), true)
+	_btn_entrar = Tema.botao("Entrar no treino" if _treino() else "Ir para a sala dos magos" if _lendaria() else "Entrar na fenda (gasta 1 pergaminho)", func(): entrar.emit(escolhidos.duplicate()), true)
 	_btn_entrar.custom_minimum_size = Vector2(420, 54)
 	hb.add_child(_btn_entrar)
 	var c := Tema.botao("Agora não", func(): cancelar.emit())
@@ -201,8 +226,14 @@ func _ajuda() -> Array:
 			var ms := Aprendizes.misticos_de_raid(jogador, a)
 			if not ms.is_empty():
 				_reforcos.append(ms[0])
-		_reforcos.append_array(Andarilhos.reforcos_raid(ajudantes, int(Andarilhos.cfg().reforcos_max) - _reforcos.size()).map(func(x): return x[0]))
+		_reforcos.append_array(Andarilhos.reforcos_raid(ajudantes, ajudantes.size(), ajudantes.size()).map(func(x): return x[0]))
 	return _reforcos
+
+
+func _usar(l: Array) -> void:
+	Som.efeito("ui_clique")
+	escolhidos = l.map(func(m): return m.uid)
+	_atualizar.call_deferred()
 
 
 func alternar(uid: String, on: bool) -> void:

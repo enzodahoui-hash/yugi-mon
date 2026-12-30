@@ -551,6 +551,19 @@ func _prints() -> void:
 	tr1.guardas = eram
 	var e: EscolhaMisticos = m.ginasios_ui.tela.escolher_time()
 	_ok(e.escolhidos.size() == 6, "o grupo já vem montado com 6")
+	# o melhor time (30/12): vantagem primeiro, sem quem perde no tipo enquanto houver outra
+	var lutam := Ginasios.guardas_da_luta(j, "fogo_1")
+	var ideal: Array = e.escolhidos.duplicate()
+	var sit := TimeIdeal.situacoes(e.lista, lutam)
+	var boas: int = sit.values().filter(func(s): return s >= 0).size()
+	var levou: int = ideal.filter(func(u): return int(sit[u]) >= 0).size()
+	_ok(levou >= mini(6, boas) - 1, "só leva quem perde no tipo quando falta outra (%d de %d)" % [levou, boas])
+	e.botoes.fortes.pressed.emit()
+	await process_frame
+	_ok(e.escolhidos != ideal and e.escolhidos.size() == 6, "Mais fortes troca o grupo")
+	e.botoes.ideal.pressed.emit()
+	await process_frame
+	_ok(e.escolhidos == ideal, "Melhor time volta")
 	var todas: Array = j.estabulo.duplicate()
 	j.estabulo.assign(todas.slice(0, 3))
 	var e3: EscolhaMisticos = m.ginasios_ui.tela.escolher_time()

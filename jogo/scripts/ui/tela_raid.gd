@@ -10,6 +10,8 @@ const COR_ESCUDO := Color("#7fd0ff")
 const ALTO := 400.0  # altura do chefe na tela, qualquer que seja a espécie
 const LUGARES := [Vector2(908, 694), Vector2(1034, 640), Vector2(1078, 512)]
 const LADO_AJUDA := 178.0
+const MULTIDAO := [Vector2(1096, 462), Vector2(1000, 486), Vector2(904, 510), Vector2(1096, 578), Vector2(1000, 602), Vector2(904, 626), Vector2(1096, 700), Vector2(1000, 712), Vector2(908, 716)]  # Raid Lendária: a sala inteira
+const LADO_MULTIDAO := 116.0
 const BARRA := Rect2(400, 42, 600, 24)
 
 var chefe: Mistico
@@ -21,6 +23,7 @@ var licao := false          # a primeira raid diz a hora de deslizar
 var conselho := ""          # o que levar da próxima vez, se perder
 
 var _arte_ajuda := {}       # LutaRaid.Aliado -> ArteCriatura
+var _rostos := {}           # LutaRaid.Aliado -> rosto do mago
 var _bolha := 0.0           # brilho do escudo ao apanhar
 var _faixa: PanelContainer  # nome do especial
 var _cor_preparo := Color.WHITE
@@ -56,12 +59,16 @@ func _montar_fundo() -> void:
 
 
 func _por_ajuda() -> void:
-	for i in mini(luta().aliados.size(), LUGARES.size()):
+	var muitos := luta().aliados.size() > LUGARES.size()
+	var onde: Array = MULTIDAO if muitos else LUGARES
+	for i in mini(luta().aliados.size(), onde.size()):
 		var al: LutaRaid.Aliado = luta().aliados[i]
-		var a := _nova_arte(LUGARES[i], LADO_AJUDA, false)
+		var a := _nova_arte(onde[i], LADO_MULTIDAO if muitos else LADO_AJUDA, false)
 		_por(a, al.l.m)
 		AnimAcao.entrada(a, 0.1 * i)
 		_arte_ajuda[al] = a
+		if al.info.has("sprite"):
+			_rostos[al] = Retratos.do_boneco(String(al.info.sprite))
 
 
 ## Os lados da tela escurecem e a fenda brilha embaixo do chefe.
@@ -260,14 +267,23 @@ func _desenhar_hud() -> void:
 		if al.l.caiu():
 			continue
 		var y := a.position.y + PecasGinasio.topo(al.l.m, a.size.y) - 14.0
+		var larg := 96.0
 		var r := Rect2(a.position.x + a.size.x / 2.0 - 48, y, 96, 9)
+		if a.size.x < LADO_AJUDA:  # multidão: rosto do mago ao lado e barra mais curta, sem descer da linha da fila
+			larg = 58.0
+			r = Rect2(a.position.x + a.size.x / 2.0 - 16, maxf(y, a.position.y + 14.0), larg, 7)
+			if _rostos.get(al) != null:
+				_hud.draw_texture_rect(_rostos[al], Rect2(r.position - Vector2(29, 20), Vector2(27, 27)), false)
 		_hud.draw_rect(r.grow(2), Color(0, 0, 0, 0.75))
-		_hud.draw_rect(Rect2(r.position, Vector2(96.0 * al.l.hp / al.l.hp_max, 9)), Color("#4fd06a") if al.l.hp > al.l.hp_max * 0.4 else Color("#f0604a"))
-		_escrever(String(al.info.get("nome", "")), Rect2(r.position - Vector2(40, 22), Vector2(176, 20)), 15, Tema.OURO)
+		_hud.draw_rect(Rect2(r.position, Vector2(larg * al.l.hp / al.l.hp_max, r.size.y)), Color("#4fd06a") if al.l.hp > al.l.hp_max * 0.4 else Color("#f0604a"))
+		if larg < 96.0:
+			_escrever(String(al.info.get("nome", "")), Rect2(r.position - Vector2(1, 20), Vector2(90, 18)), 14, Tema.OURO, HORIZONTAL_ALIGNMENT_LEFT)
+		else:
+			_escrever(String(al.info.get("nome", "")), Rect2(r.position - Vector2(40, 22), Vector2(176, 20)), 15, Tema.OURO)
 	_vida_das_tiras()
 	if _t < _dica_ate and b.estado == BatalhaGinasio.Estado.LUTANDO and b.escolha <= 0.0:
 		var larg := get_theme_default_font().get_string_size(_dica, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x + 48.0
-		var q := Rect2(640 - larg / 2.0, 488, larg, 38)
+		var q := Rect2((640.0 if luta().aliados.size() <= LUGARES.size() else 566.0) - larg / 2.0, 488, larg, 38)
 		_hud.draw_style_box(Tema.caixa(Color("#150e26", 0.9), 12, Tema.OURO, 2, 0), q)
 		_escrever(_dica, Rect2(q.position + Vector2(0, 7), q.size), 20, Color.WHITE)
 
@@ -289,9 +305,12 @@ func _quadro_do_fim(venceu: bool) -> void:
 		["Seu dano", "%s  (%d%%)" % [Rotina.milhar(l.dano_jogador), roundi(100.0 * l.dano_jogador / total)]],
 		["Golpes desviados", "%d de %d" % [l.esquivas, l.golpes_do_chefe]],
 		["Desvios perfeitos no especial", str(l.desvios_perfeitos)]]
+	if l.aliados.size() > LUGARES.size():
+		linhas.append(["Seu lugar no dano", "%dº de %d magos" % [l.lugar_no_dano(), l.aliados.size() + 1]])
+	var passo := 34 if linhas.size() < 5 else 28
 	for i in linhas.size():
-		PecasGinasio.texto(p, linhas[i][0], 18, Tema.TEXTO_SUAVE, Rect2(60, 128 + i * 34, 300, 28))
-		PecasGinasio.texto(p, linhas[i][1], 19, Tema.TEXTO, Rect2(330, 127 + i * 34, 190, 28), 2, true)
+		PecasGinasio.texto(p, linhas[i][0], 18, Tema.TEXTO_SUAVE, Rect2(60, 128 + i * passo, 300, 28))
+		PecasGinasio.texto(p, linhas[i][1], 19, Tema.TEXTO, Rect2(330, 127 + i * passo, 190, 28), 2, true)
 	if not venceu and conselho != "":
 		PecasGinasio.texto(p, conselho, 17, Color("#ffe27a"), Rect2(40, 272, 500, 48), 1)
 	PecasGinasio.botao(p, "Capturar" if venceu else "Continuar", Rect2(180, 326, 220, 54), func(): terminou.emit(b), true, 20)

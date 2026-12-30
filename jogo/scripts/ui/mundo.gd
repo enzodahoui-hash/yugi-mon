@@ -1464,6 +1464,8 @@ func seguir_proximo_passo(p := {}) -> void:
 			abrir_armadura(-1, true)
 		"oficina":
 			abrir_oficina(String(p.extra))
+		"lendarias":
+			abrir_lendarias()
 		"mitica":
 			var f: Dictionary = p.extra.f
 			if String(p.extra.mapa) != mapa.id or not ir_ate_alvos({"celulas": [Vector2i(int(f.x), int(f.y))], "interagir": true, "onde": "a Fenda Mítica"}):
@@ -3649,6 +3651,9 @@ func _atualizar_fendas() -> void:
 		if bool(nova.get("mitica", false)):
 			_toast("Fenda Mítica na Torre %s! %s espera por você esta semana." % [Ginasios.info(String(nova.torre)).nome, Dados.especies[nova.chefe].nome], TelaTorre.COR_MITICA)
 			continue
+		if bool(nova.get("lendaria", false)):
+			_toast("Raid Lendária na Torre %s! %s fica até a semana virar." % [Ginasios.info(String(nova.torre)).nome, Dados.especies[nova.chefe].nome], Tema.OURO)
+			continue
 		_toast("Um casulo de raid %s apareceu na Torre %s! Abre em %d min." % ["★".repeat(int(nova.estrelas)), Ginasios.info(String(nova.torre)).nome, ceili((int(nova.abre) - Raids.agora()) / 60.0)], Tema.OURO)
 
 
@@ -3690,6 +3695,8 @@ func _desenhar_fendas(c: Control) -> void:
 
 signal _fenda_escolhida(r: Array)
 
+var sala: SalaRaid  # testes: a sala aberta agora
+
 
 ## Entrada da fenda: escolhe os 6 Místicos, gasta o pergaminho e começa a raid.
 func abrir_fenda(f: Dictionary, mapa_da_fenda := "", perguntou := false) -> void:
@@ -3701,22 +3708,59 @@ func abrir_fenda(f: Dictionary, mapa_da_fenda := "", perguntou := false) -> void
 	bloqueado = true
 	minerando = Vector2i(-1, -1)
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_STOP
-	if bool(f.get("mitica", false)):
-		f["perdas"] = Raids.perdas_mitica(jogador)
+	if Raids.da_semana(f):
+		f["perdas"] = Raids.perdas(jogador, f)
+	var magos := _magos_na_raid(f)
 	var tela := TelaEntradaRaid.new()
 	tela.jogador = jogador
 	tela.fenda = f
-	tela.ajudantes = _magos_na_raid(f)
+	tela.ajudantes = magos
 	camada_modal.add_child(tela)
 	tela.entrar.connect(func(uids): _fenda_escolhida.emit([uids]))
 	tela.cancelar.connect(func(): _fenda_escolhida.emit([]))
 	var r: Array = await _fenda_escolhida
 	tela.queue_free()
+	if not r.is_empty() and bool(f.get("lendaria", false)) and not await _sala_da_lendaria(f, r[0], magos):
+		r = []
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bloqueado = false
 	if r.is_empty() or not (bool(f.get("treino", false)) or Raids.gastar_pergaminho(jogador)):
 		return
-	await _raid(f, r[0], mapa_da_fenda)
+	await _raid(f, r[0], mapa_da_fenda, magos)
+
+
+## A sala da Raid Lendária: os magos chegam e a luta começa. Falso = saiu, e nada foi gasto.
+func _sala_da_lendaria(f: Dictionary, uids: Array, magos: Array) -> bool:
+	var s := SalaRaid.new()
+	s.jogador = jogador
+	s.fenda = f
+	s.reino = mapa.reino if mapa.reino != "" else "inicial"
+	s.lider = jogador.buscar(String(uids[0]))
+	for a in jogador.aprendizes:
+		var ms := Aprendizes.misticos_de_raid(jogador, a)
+		if not ms.is_empty():
+			s.magos.append({"nome": Aprendizes.nome(a), "aprendiz": String(a.id), "nivel": ms[0].nivel, "ordem": String(Aprendizes.candidato(String(a.id)).get("elemento", "")), "m": ms[0]})
+	for b in magos:
+		s.magos.append({"nome": b.nome, "nivel": b.nivel, "ordem": b.ordem, "sprite": b.sprite, "tom": b.tom, "m": Andarilhos.criaturas(b, 1)[0]})
+	sala = s
+	camada_modal.add_child(s)
+	var vai: bool = await s.terminou
+	s.queue_free()
+	sala = null
+	return vai
+
+
+## As sete lendárias da semana e onde cada uma está.
+func abrir_lendarias() -> void:
+	if bloqueado:
+		return
+	var t := TelaLendarias.new()
+	t.jogador = jogador
+	t.mapa = mapa
+	t.ir.connect(func(torre):
+		_fechar_modal(t)
+		ginasios_ui.ir_ate(torre))
+	_abrir_modal(t)
 
 
 ## Andarilhos que entram junto: os da torre da fenda, até completar 3 reforços com os seus aprendizes.
@@ -3724,6 +3768,8 @@ func _magos_na_raid(f: Dictionary) -> Array:
 	if not f.has("torre"):
 		return []
 	var n: int = jogador.aprendizes.filter(func(a): return not Aprendizes.misticos_de_raid(jogador, a).is_empty()).size()
+	if bool(f.get("lendaria", false)):  # vem a sala inteira
+		return Andarilhos.para_a_sala(jogador, mapa.id, maxi(0, int(Raids.dados().lendaria.sala.magos) - n))
 	return andarilhos_ui.na_raid(String(f.torre)).slice(0, clampi(int(Andarilhos.cfg().reforcos_max) - n, 0, int(Andarilhos.cfg().ajuda_raid)))
 
 
@@ -3736,7 +3782,7 @@ func ir_para_treino() -> void:
 	ginasios_ui.ir_ate(String(tr.f.torre))
 
 
-func _raid(f: Dictionary, uids: Array, mapa_da_fenda := "") -> void:
+func _raid(f: Dictionary, uids: Array, mapa_da_fenda := "", magos: Array = []) -> void:
 	var treino := bool(f.get("treino", false))
 	if not Raids.fica(f):  # a de treino e a mítica ficam até vencer
 		Raids.remover_fenda(jogador, mapa_da_fenda if mapa_da_fenda != "" else mapa.id, f)
@@ -3753,7 +3799,7 @@ func _raid(f: Dictionary, uids: Array, mapa_da_fenda := "") -> void:
 			continue
 		aprendizes.append(a)
 		reforcos.append([ms[0], Aprendizes.info_batalha(a), ms.slice(1)])
-	reforcos.append_array(Andarilhos.reforcos_raid(_magos_na_raid(f), int(Andarilhos.cfg().reforcos_max) - reforcos.size()))
+	reforcos.append_array(Andarilhos.reforcos_raid(magos, magos.size(), magos.size()))
 	var nivel := _nivel_medio(time_raid)
 	var chefe := Raids.criar_chefe(f, nivel, time_raid.size() + reforcos.size(), rng)
 	bloqueado = true
@@ -3818,7 +3864,7 @@ func _raid(f: Dictionary, uids: Array, mapa_da_fenda := "") -> void:
 		if treino:
 			_toast("A fenda de treino continua aberta. Tente de novo quando quiser.", Tema.OURO)
 		elif Raids.fica(f):
-			_toast("A Fenda Mítica continua aberta até a semana virar.", TelaTorre.COR_MITICA)
+			_toast("%s continua lá até a semana virar." % Dados.especies[String(f.chefe)].nome, Tema.OURO if bool(f.get("lendaria", false)) else TelaTorre.COR_MITICA)
 	camada_modal.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_curar_quem_lutou(b.entraram)
 	bloqueado = false

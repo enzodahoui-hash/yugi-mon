@@ -9,7 +9,7 @@ const COMPRAR := 0.62
 
 
 static func lista(j: Jogador, t: int) -> Array:
-	var r: Array = _invasao(j) + _cerco(j) + _meta(j, t) + _circuito(j, t) + _rivais(j, t) + _torres(j) + _enigma(j) + _torre(j) + _mitica(j, t) + _desafio(j) + _armadura(j) + _baus(j) + _oficina(j)
+	var r: Array = _invasao(j) + _cerco(j) + _meta(j, t) + _circuito(j, t) + _rivais(j, t) + _torres(j) + _enigma(j) + _torre(j) + _mitica(j, t) + _lendaria(j, t) + _desafio(j) + _armadura(j) + _baus(j) + _oficina(j)
 	r.sort_custom(func(a, b): return float(a.perto) > float(b.perto))
 	return r
 
@@ -112,6 +112,16 @@ static func _circuito(j: Jogador, t: int) -> Array:
 		return []
 	return [{"id": "circuito", "titulo": "Circuito dos Magos", "texto": "Divisão %s. Comece uma série: %d com prêmio hoje." % [Circuito.nome(int(e.div)), Circuito.series_restantes(j, t)],
 		"perto": 0.5, "acao": "circuito"}]
+
+
+static func _lendaria(j: Jogador, t: int) -> Array:
+	if j.nivel < int(Raids.dados().lendaria.nivel) or not Raids.gratis_disponivel(j) and Raids.pergaminhos(j) <= 0:
+		return []
+	var faltam: Array = Raids.lendarias_da_semana(j, t).filter(func(x): return not x.vencida)
+	if faltam.is_empty():
+		return []
+	return [{"id": "lendaria", "titulo": "Raids Lendárias", "texto": "Falta %s nesta semana. Outros magos entram com você." % Dados.especies[String(faltam[0].chefe)].nome if faltam.size() == 1 else "%d reinos têm uma lendária esperando. Outros magos entram com você." % faltam.size(),
+		"perto": 0.88 if faltam.size() < 7 else 0.8, "acao": "lendarias"}]
 
 
 static func _mitica(j: Jogador, t: int) -> Array:

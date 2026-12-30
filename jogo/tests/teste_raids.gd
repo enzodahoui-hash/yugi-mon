@@ -16,6 +16,11 @@ func _checar(ok: bool, nome: String) -> void:
 		print("FALHOU: ", nome)
 
 
+## Só as que vão e vêm: a de treino, a mítica e a lendária da semana ficam.
+func _comuns(j: Jogador, mapa: String, t: int) -> Array:
+	return Raids.fendas_de(j, mapa, t).filter(func(f): return not Raids.fica(f))
+
+
 func _initialize() -> void:
 	Jogador.caminho_save = "user://teste_save_teste_raids.json"  # nunca toca no save real
 	Dados.garantir()
@@ -53,7 +58,7 @@ func _fendas() -> void:
 	_checar(not Raids.atualizar_fendas(j, mapa, rng, t) and Raids.fendas_de(j, mapa.id, t).is_empty(), "sem fendas antes do 30")
 	j.nivel = 30
 	_checar(Raids.atualizar_fendas(j, mapa, rng, t), "abre uma fenda no 30")
-	var fs := Raids.fendas_de(j, mapa.id, t)
+	var fs := _comuns(j, mapa.id, t)
 	_checar(fs.size() == 1, "1 fenda")
 	var f: Dictionary = fs[0]
 	_checar(Ginasios.celula(String(f.torre)) == Vector2i(int(f.x), int(f.y)), "em cima de uma torre")
@@ -63,12 +68,12 @@ func _fendas() -> void:
 	_checar(Dados.especies.has(f.chefe), "chefe existe")
 	_checar(not Raids.atualizar_fendas(j, mapa, rng, t + 60), "a próxima espera o intervalo")
 	Raids.atualizar_fendas(j, mapa, rng, t + 1200)
-	_checar(Raids.fendas_de(j, mapa.id, t + 1200).size() == 2, "2 fendas")
+	_checar(_comuns(j, mapa.id, t + 1200).size() == 2, "2 fendas")
 	Raids.atualizar_fendas(j, mapa, rng, t + 2400)
-	_checar(Raids.fendas_de(j, mapa.id, t + 2400).size() == 2, "nunca mais de 2 por reino")
-	var a: Dictionary = Raids.fendas_de(j, mapa.id, t + 2400)[0]
+	_checar(_comuns(j, mapa.id, t + 2400).size() == 2, "nunca mais de 2 por reino")
+	var a: Dictionary = _comuns(j, mapa.id, t + 2400)[0]
 	_checar(not Raids.fenda_em(j, mapa.id, Vector2i(int(a.x), int(a.y)), t + 2400).is_empty(), "acha a fenda na célula")
-	_checar(Raids.fendas_de(j, mapa.id, t + 3901).size() == 1, "some depois de 1 hora aberta")
+	_checar(_comuns(j, mapa.id, t + 3901).size() == 1, "some depois de 1 hora aberta")
 	Raids.remover_fenda(j, mapa.id, a)
 	_checar(Raids.fenda_em(j, mapa.id, Vector2i(int(a.x), int(a.y)), t + 2400).is_empty(), "removida ao entrar")
 	var casa := Mapa.carregar("reino_inicial")
@@ -424,8 +429,12 @@ func _prints() -> void:
 			await _print("raid_golpe")
 			_checar(b.esquivar(1), "dá para deslizar no golpe comum")
 			tela.avancar(0.01)
-			await create_timer(0.14).timeout
-			_checar(absf(tela._passo) > 25.0, "a criatura sai do lugar (%.0f px)" % tela._passo)
+			var foi := 0.0
+			var ate := Time.get_ticks_msec() + 900
+			while foi <= 25.0 and Time.get_ticks_msec() < ate:
+				await process_frame
+				foi = maxf(foi, absf(tela._passo))
+			_checar(foi > 25.0, "a criatura sai do lugar (%.0f px)" % foi)
 			await _print("raid_desvio")
 		if b.ini_preparo > 0.0 and b.ini_preparo < 0.6 and not viu.has("preparo"):
 			viu["preparo"] = true

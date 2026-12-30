@@ -126,6 +126,11 @@ func _dano_com(a: Lutador, d: Lutador, g: Dictionary, poder: float, sorte: float
 	return [maxf(1.0, roundf(poder * nivel * (a.atk / d.def) * mult * stab * sorte * float(_c.mult_dano))), mult]
 
 
+## O golpe sem sorteio, para as contas de antes da luta (time ideal, chance da raid).
+func _media(a: Lutador, d: Lutador, g: Dictionary, poder: float) -> float:
+	return float(_dano_com(a, d, g, poder, 1.0)[0])
+
+
 func _poder_carregado(g: Dictionary) -> float:
 	return clampf(float(g.poder), float(_c.carregado_min), float(_c.carregado_max))
 

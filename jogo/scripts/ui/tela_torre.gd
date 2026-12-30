@@ -241,7 +241,7 @@ func _raid(f: Dictionary) -> void:
 	var t := func() -> String:
 		if bool(f.get("treino", false)):
 			return "Fica até você vencer"
-		if bool(f.get("mitica", false)):
+		if Raids.da_semana(f):
 			return "Fica até a semana virar"
 		return "Vai embora em %s" % PecasGinasio.relogio(maxi(0, int(f.expira) - Raids.agora())) if aberta else "Abre em %s" % PecasGinasio.relogio(maxi(0, int(f.abre) - Raids.agora()))
 	_relogios.append([PecasGinasio.texto(p, t.call(), 15, Color("#ffc08a") if aberta else Color("#ffb0d4"), Rect2(92, 58, 220, 22)), t])
@@ -390,15 +390,15 @@ func _preparar_luta() -> void:
 		escolher_time()
 
 
-## Quem pode lutar: tudo que não está ocupado nem caído. As mais fortes já vêm marcadas.
+## Quem pode lutar: tudo que não está ocupado nem caído. O melhor time contra estas guardiãs já vem marcado (TimeIdeal).
 func escolher_time() -> EscolhaMisticos:
 	var livres: Array = jogador.estabulo.filter(func(m): return jogador.onde_esta(m.uid) == "" and not m.caido())
 	livres.sort_custom(func(a, b): return a.pm() > b.pm())
 	var n := int(Ginasios.cfg().batalha.time_max)
-	var e := _escolha(livres, n, "Seu grupo para o ginásio", "Até %d criaturas, uma por vez: a próxima entra quando uma cair. As mais fortes já vêm marcadas." % n, "Lutar")
+	var e := _escolha(livres, n, "Seu grupo para o ginásio", "", "Lutar")
+	e.guardas = Ginasios.guardas_da_luta(jogador, id)
 	if _quantas() < n:
 		e.ajuda = _grupo_pequeno()
-	e.escolhidos = livres.slice(0, n).map(func(m): return m.uid)
 	e.escolheu.connect(func(uids):
 		e.queue_free()
 		lutar.emit(uids))
