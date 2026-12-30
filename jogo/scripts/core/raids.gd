@@ -87,6 +87,11 @@ static func fenda_em(j: Jogador, mapa_id: String, c: Vector2i, t := -1) -> Dicti
 	return {}
 
 
+## Nível em que o Pergaminho de Fenda começa a servir: a Raid Lendária abre antes das raids comuns.
+static func nivel_abre() -> int:
+	return mini(int(dados().nivel_min), int(dados().lendaria.nivel))
+
+
 ## Tira as expiradas e, se for a hora, põe um casulo novo numa torre livre do reino.
 ## Retorna true se alguma fenda apareceu ou sumiu.
 static func atualizar_fendas(j: Jogador, mapa: Mapa, rng: RandomNumberGenerator, t := -1) -> bool:

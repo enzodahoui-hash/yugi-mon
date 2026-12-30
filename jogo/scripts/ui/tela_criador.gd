@@ -83,7 +83,7 @@ func _montar() -> void:
 		["+4 cópias de cada", func(): _feito("+4 cópias de cada espírito que você tem.", func():
 			for id in jogador.espiritos:
 				jogador.espiritos[id]["copias"] = Espiritos.copias(jogador, id) + 4)]], "esp")
-	_linha(p, 92, [["Copiar o meu jogo de verdade para cá", _copiar]], "copiar")
+	_linha(p, 92, [["Copiar o meu jogo para cá", _copiar], ["Voltar ao meu jogo", _sair]], "copiar")
 	botoes.copiar0.disabled = not Criador.tem_de_verdade()
 	_txt("Copiar apaga o jogo do criador e volta ao menu.", 13, Tema.TEXTO_SUAVE, Vector2(16, 142), p)
 	# doces e frutas, selos, moedas
@@ -256,6 +256,12 @@ func _copiar() -> void:
 		if Criador.copiar_de_verdade():
 			copiou = true
 			get_tree().change_scene_to_file("res://scenes/menu.tscn"), "Cancelar")
+
+
+## Fechar a tela já salva o jogo do criador; o menu inicial volta ao de verdade.
+func _sair() -> void:
+	Criador.escolher(false)
+	get_tree().change_scene_to_file("res://scenes/menu.tscn")
 
 
 func _feito(texto: String, fn: Callable) -> void:

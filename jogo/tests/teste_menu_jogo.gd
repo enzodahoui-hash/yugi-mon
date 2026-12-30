@@ -45,7 +45,7 @@ func _initialize() -> void:
 	root.add_child(m)
 	m._ate_conquistas = 99999
 	await _quadros(20)
-	for caso in [["novo", 3], ["meio", 14], ["cheio", 60]]:
+	for caso in [["novo", 3], ["meio", 14], ["vinte_e_cinco", 25], ["cheio", 60]]:
 		j.nivel = caso[1]
 		if caso[0] == "cheio":
 			Guilda.estado(j).aberta = true
@@ -55,6 +55,8 @@ func _initialize() -> void:
 		m.abrir_menu()
 		await _print("menu_" + caso[0])
 		var t: TelaMenu = m.camada_modal.get_child(-1)
+		if j.nivel == 25:
+			_ok(t.lutar().any(func(x): return x[1] == "Raids Lendárias" and "venc" in String(x[3])), "Raids Lendárias no Menu já no 25")
 		for g in [t.lutar(), t.aventura()]:
 			_ok(g.size() <= TelaMenu.POR_GRUPO, "%s: o grupo cabe (%d)" % [caso[0], g.size()])
 			_ok(g.filter(func(x): return not (x[4] as Callable).is_valid()).size() <= 1, "%s: só um item por abrir" % caso[0])

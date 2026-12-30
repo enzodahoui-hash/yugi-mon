@@ -198,7 +198,7 @@ static func liberado(j: Jogador, id: String) -> Array:
 		"rastreio":
 			return [Rastreio.desbloqueado(j), "O Rastreio abre no nível %d de mago." % int(Rastreio.cfg().nivel)]
 		"raids":
-			return [j.nivel >= int(Raids.dados().nivel_min), "Raids abrem no nível %d de mago." % int(Raids.dados().nivel_min)]
+			return [j.nivel >= Raids.nivel_abre(), "Raids abrem no nível %d de mago." % Raids.nivel_abre()]
 		"oficios":
 			return [Oficios.algum_aberto(j), "Ofícios abrem no Mural da Oficina."]
 		"festa":

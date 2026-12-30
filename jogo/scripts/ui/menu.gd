@@ -151,6 +151,12 @@ func _montar_inicio() -> void:
 	var bo := Tema.botao("Opções", abrir_opcoes)
 	bo.custom_minimum_size = Vector2(300, 46)
 	caixa.add_child(bo)
+	if Criador.disponivel():  # só no computador do dono (30/12: "já coloca desde o começo")
+		var bc := Tema.botao("Voltar ao meu jogo" if Criador.ligado() else "Modo criador", func():
+			Criador.escolher(not Criador.ligado())
+			get_tree().change_scene_to_file("res://scenes/menu.tscn"))
+		bc.custom_minimum_size = Vector2(300, 46)
+		caixa.add_child(bc)
 	var bs := Tema.botao("Sair", func(): get_tree().quit())
 	bs.custom_minimum_size = Vector2(300, 46)
 	caixa.add_child(bs)

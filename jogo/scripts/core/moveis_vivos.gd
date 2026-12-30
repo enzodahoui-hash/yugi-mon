@@ -167,7 +167,7 @@ static func agenda(j: Jogador, t := -1) -> Array:
 		r.append({"icone": String(Festas.tema().icone), "titulo": String(Festas.info().nome), "texto": Festas.texto("rotina") if pf else "Presente de hoje já aberto", "pronto": pf})
 	if Eventos.carta_disponivel(j):
 		r.append({"icone": "carta_semana", "titulo": "Carta da semana", "texto": "O Pregoeiro está com ela, na praça", "pronto": true})
-	if j.nivel >= int(Raids.dados().nivel_min):
+	if j.nivel >= Raids.nivel_abre():
 		var rg := Raids.gratis_disponivel(j)
 		r.append({"icone": "ev_fendas", "titulo": "Raid grátis do dia", "texto": "Nenhum pergaminho gasto" if rg else "Já usada hoje", "pronto": rg})
 	if Oficios.aberto(j, "jardim"):

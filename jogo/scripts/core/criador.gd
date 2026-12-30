@@ -1,17 +1,31 @@
 class_name Criador
 extends RefCounted
 ## Modo criador (pedido do dono em 24/12: "liberado apenas para mim, podendo aumentar de nível e assim sentir").
-## Só liga com `misticos criador`, no Godot do projeto: a versão do navegador e o jogo exportado nunca têm.
+## Liga com `misticos criador` ou pelo botão do Menu (30/12: "onde fica o modo criador"), só no Godot do projeto: a versão
+## do navegador e o jogo exportado nunca têm.
 ## Joga num save à parte (cópia do de verdade), para testar à vontade sem estragar o progresso.
 
 const SAVE := "user://save_criador.json"
 
 static var forcado := false  # testes
+static var escolha := -1  # -1: vale o comando com que o jogo abriu; 0: voltou ao jogo de verdade; 1: entrou pelo botão
 static var xp_vezes := 1  # XP ganho nas lutas e em tudo mais, enquanto o jogo estiver aberto
 
 
 static func ligado() -> bool:
-	return forcado or (OS.has_feature("editor") and not OS.has_feature("web") and "--criador" in OS.get_cmdline_user_args())
+	return forcado or (disponivel() and (escolha == 1 or escolha < 0 and "--criador" in OS.get_cmdline_user_args()))
+
+
+## O botão só existe no computador do dono, com o Godot do projeto.
+static func disponivel() -> bool:
+	return OS.has_feature("editor") and not OS.has_feature("web")
+
+
+## Entra ou sai. O save só troca em `preparar`, já no menu inicial: enquanto o mundo antigo está aberto, tudo o que ele
+## salvar ainda vai para o jogo dele. Quem chama salva antes e abre a cena do menu depois.
+static func escolher(entrar: bool) -> void:
+	escolha = 1 if entrar else 0
+	xp_vezes = 1
 
 
 static func mult_xp() -> int:
@@ -20,7 +34,11 @@ static func mult_xp() -> int:
 
 ## Chamado pelo menu: troca para o save do criador e, na primeira vez, copia o jogo de verdade.
 static func preparar() -> void:
-	if not ligado() or forcado:
+	if forcado:
+		return
+	if not ligado():
+		if Jogador.caminho_save == SAVE:
+			Jogador.caminho_save = Jogador.CAMINHO_SAVE
 		return
 	Jogador.caminho_save = SAVE
 	if not FileAccess.file_exists(SAVE):

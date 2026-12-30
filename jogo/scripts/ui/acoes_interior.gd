@@ -619,10 +619,10 @@ func _mapa_fendas(portal: bool) -> void:
 		var f: Dictionary = a.f
 		var resta := maxi(0, int(f.expira) - t)
 		ops.append({"texto": "%s  %s — %s" % ["★".repeat(int(f.estrelas)), Dados.especies.get(String(f.chefe), {}).get("nome", "?"), a.reino],
-			"sub": "fecha em %d min · %s" % [resta / 60, "entrar pelo portal" if portal else "ir até a fenda"]})
+			"sub": "%s · %s" % ["fica até a semana virar" if Raids.da_semana(f) else "fecha em %d min" % (resta / 60), "entrar pelo portal" if portal else "ir até a fenda"]})
 	var txt := ("O portal leva direto a uma raid aberta e gasta um Pergaminho de Fenda (você tem %d)." % Raids.pergaminhos(j)) if portal else "O mapa rúnico mostra as fendas abertas nos 7 reinos."
 	if abertas.is_empty():
-		txt += "\nNenhuma fenda aberta agora. Elas surgem nas torres dos reinos a partir do nível %d." % int(Raids.dados().get("nivel_min", 30))
+		txt += "\nNenhuma fenda aberta agora. Elas surgem nas torres dos reinos a partir do nível %d." % Raids.nivel_abre()
 	var i := await menu("Portal das Fendas" if portal else "Mapa rúnico", txt, ops)
 	if i < 0:
 		return
@@ -729,8 +729,8 @@ func _observatorio() -> void:
 		if hora > 0:
 			proximas.append([hora, String(Dados.reinos.reinos[tema].nome)])
 	proximas.sort_custom(func(a, b): return a[0] < b[0])
-	if j.nivel < int(Raids.dados().get("nivel_min", 30)):
-		linhas.append("As estrelas dizem que as fendas só vão se abrir para você a partir do nível %d." % int(Raids.dados().get("nivel_min", 30)))
+	if j.nivel < Raids.nivel_abre():
+		linhas.append("As estrelas dizem que as fendas só vão se abrir para você a partir do nível %d." % Raids.nivel_abre())
 	elif not proximas.is_empty():
 		linhas.append("A próxima fenda deve surgir em %s." % proximas[0][1])
 	linhas.append("Clima: cada reino tem o seu (calor, chuva, floresta viva, nevasca, névoa tóxica, ventania e tempestade de areia) nas provas e na Liga.")

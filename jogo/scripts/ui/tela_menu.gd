@@ -32,6 +32,8 @@ func _ready() -> void:
 	var pe: Array = [["Modo Foto [Z]", m.abrir_foto], ["Opções", m.abrir_opcoes]]
 	if Criador.ligado():
 		pe.append(["Modo criador [F1]", m.abrir_criador])
+	elif Criador.disponivel():
+		PecasGinasio.botao(self, "Modo criador", Rect2(204 + pe.size() * 184, 652, 170, 52), _entrar_criador)
 	var salvar := PecasGinasio.botao(self, "Salvar jogo", Rect2(20, 652, 170, 52), func(): pass)
 	salvar.pressed.connect(func():
 		m.salvar()
@@ -45,6 +47,13 @@ func _ready() -> void:
 func _ir(acao: Callable) -> void:
 	m._fechar_modal(self)
 	acao.call()
+
+
+func _entrar_criador() -> void:
+	JanelaSim.pedir(self, "Entrar no modo criador?", "É um jogo separado para testar tudo. O seu jogo fica salvo como está e você volta quando quiser.", "Entrar", func():
+		m._autosalvar()
+		Criador.escolher(true)
+		get_tree().change_scene_to_file("res://scenes/menu.tscn"))
 
 
 ## Até 3 coisas mais perto de acabar, uma de cada sistema.
@@ -63,7 +72,7 @@ func lutar() -> Array:
 	if Ginasios.liberado(j):
 		var n := Ginasios.minhas(j).size()
 		r.append(["ginasio", "Ginásios", "", "Tome a sua primeira torre" if n == 0 else ("1 torre é sua" if n == 1 else "%d torres são suas" % n), m.ginasios_ui.abrir_painel, ""])
-	if j.nivel >= int(Raids.dados().nivel_min):
+	if j.nivel >= int(Raids.dados().treino.nivel):
 		var ls := Raids.lendarias_da_semana(j)
 		var venceu := ls.filter(func(x): return x.vencida).size()
 		r.append(["pergaminho_fenda", "Raids Lendárias", "", "Abrem no nível %d" % int(Raids.dados().lendaria.nivel) if j.nivel < int(Raids.dados().lendaria.nivel) else "%d de %d vencidas na semana" % [venceu, ls.size()], m.abrir_lendarias, "ok" if venceu == ls.size() else ""])
